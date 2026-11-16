@@ -1,8 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { App } from './App';
 import { fixtureData } from './test/fixtures';
 import { expectNoForbiddenWords } from './test/forbiddenWords';
+
+// Ces tests parcourent l’outil, qui est à « /outil ».
+beforeEach(() => window.history.replaceState(null, '', '#/outil'));
+afterEach(() => window.history.replaceState(null, '', '/'));
 
 describe('App', () => {
   it('affiche le bandeau et la première question', async () => {
