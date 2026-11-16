@@ -39,9 +39,11 @@ export function UniversityCard({
         <p className="small">{university.city}</p>
         <Restrictions university={university} />
         {status === 'ok' ? (
-          <p className="badge">{`${covered} cours sur ${total} ${covered > 1 ? 'couverts' : 'couvert'}`}</p>
+          <p className="badge" data-status={status}>{`${covered} cours sur ${total} ${covered > 1 ? 'couverts' : 'couvert'}`}</p>
         ) : (
-          <p className="badge">{status === 'catalogue_non_lu' ? 'Catalogue non lu cette année' : 'Catalogue non public'}</p>
+          <p className="badge" data-status={status}>
+            {status === 'catalogue_non_lu' ? 'Catalogue non lu cette année' : 'Catalogue non public'}
+          </p>
         )}
         {onToggleChoice && (
           <button type="button" className={chosen ? "btn btn--ghost" : "btn"} onClick={onToggleChoice}>

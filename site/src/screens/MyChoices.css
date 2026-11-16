@@ -1,12 +1,19 @@
+.choices__uni {
+  display: grid;
+  gap: var(--space-4);
+}
+
 .choices__head {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
   align-items: flex-start;
   justify-content: space-between;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
 }
 
 .choices__name {
   margin: 0;
-  font-size: var(--text-lg);
+  font-size: var(--text-xl);
 }
