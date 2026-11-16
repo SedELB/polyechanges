@@ -6,8 +6,10 @@ import { NAV_PAGES } from '../registry';
 import { navigate } from '../router';
 import { fixtureData } from '../test/fixtures';
 import { expectNoForbiddenWords } from '../test/forbiddenWords';
+import { useDocumentTitle } from './documentTitle';
 import { PageView } from './PageView';
 import { INDEPENDENCE_STATEMENT } from './SiteFooter';
+import { SiteShell } from './SiteShell';
 
 const today = new Date('2026-11-10T12:00:00');
 const renderApp = (load: () => Promise<typeof fixtureData> = async () => fixtureData) => render(<App load={load} today={today} />);
@@ -108,12 +110,37 @@ describe('coquille du site', () => {
     expect(button).toHaveFocus();
   });
 
-  it('changer de page referme le menu', async () => {
+  it('changer de page ou toucher en dehors de l’en-tête referme le menu', async () => {
     await loadedApp();
     const button = within(siteHeader()).getByRole('button', { name: 'Menu' });
     fireEvent.click(button);
+    fireEvent.pointerDown(within(siteHeader()).getByRole('navigation'));
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.pointerDown(screen.getByRole('main'));
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(button);
     act(() => navigate('/nulle-part'));
     expect(button).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('une page peut préciser le titre de l’onglet (useDocumentTitle), après celui du registre', () => {
+    function Detail() {
+      useDocumentTitle('National Taiwan University');
+      return <p>Détail</p>;
+    }
+    const { rerender } = render(
+      <SiteShell meta={null} nav={[]} path="/universites/ntu-tw" title="Université">
+        <Detail />
+      </SiteShell>,
+    );
+    expect(document.title).toBe('National Taiwan University · Polyéchanges');
+    rerender(
+      <SiteShell meta={null} nav={[]} path="/methode" title="Méthode">
+        <p>Méthode</p>
+      </SiteShell>,
+    );
+    expect(document.title).toBe('Méthode · Polyéchanges');
   });
 
   it('une adresse inconnue affiche « Page introuvable » et un lien vers l’accueil', async () => {
