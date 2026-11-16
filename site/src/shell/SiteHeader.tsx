@@ -26,7 +26,8 @@ function useHeaderHeight(ref: RefObject<HTMLElement | null>): void {
 
 /**
  * En-tête collant : le bandeau non officiel (toujours visible), puis la marque et le menu des pages. Sur petit
- * écran, le bouton « Menu » ouvre et ferme le menu ; Échap ou un changement de page le referme.
+ * écran, le bouton « Menu » ouvre et ferme le menu ; Échap, un toucher en dehors ou un changement de page le
+ * referme.
  */
 export function SiteHeader({ meta, nav }: { meta: SiteMeta | null; nav: readonly NavPage[] }) {
   const { path } = useLocation();
@@ -37,6 +38,7 @@ export function SiteHeader({ meta, nav }: { meta: SiteMeta | null; nav: readonly
   const buttonRef = useRef<HTMLButtonElement>(null);
   useHeaderHeight(headerRef);
 
+  // Menu ouvert : Échap le referme (focus rendu au bouton), comme un toucher en dehors de l’en-tête.
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -44,8 +46,15 @@ export function SiteHeader({ meta, nav }: { meta: SiteMeta | null; nav: readonly
       setOpenOn(null);
       buttonRef.current?.focus();
     };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setOpenOn(null);
+    };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
   }, [open]);
 
   return (
