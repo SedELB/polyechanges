@@ -149,7 +149,7 @@ describe('decodeSelection', () => {
   it('écarte et signale les valeurs inconnues ou non admissibles', () => {
     // KR : aucune université de ce pays dans les données ; SSH3501 : cours de Poly non admissible.
     const { selection, dropped } = decode('pays=KR&trimestre=ete&cours=INF3710,INF9999,SSH3501&choix=ntu-tw,mit-us&etape=fin');
-    expect(selection).toEqual(sel({ sigles: ['INF3710'], choices: ['ntu-tw'] }));
+    expect(selection).toEqual(sel({ sigles: ['INF3710'], choices: ['ntu-tw'], step: 'choix' }));
     expect(dropped).toEqual(['KR', 'ete', 'INF9999', 'SSH3501', 'mit-us', 'fin']);
   });
 
@@ -168,7 +168,7 @@ describe('decodeSelection', () => {
       'etape=fin&etape=fin',
     ].join('&');
     expect(decode(query)).toEqual({
-      selection: sel({ choices: ['ntu-tw', 'nycu-tw', 'ncku-tw'] }),
+      selection: sel({ choices: ['ntu-tw', 'nycu-tw', 'ncku-tw'], step: 'choix' }),
       dropped: ['ZZ', 'INF9999', 'tohoku-jp', 'fin'],
     });
     expect(decode('pays=ZZ&cours=ZZ&choix=ZZ&etape=ZZ').dropped).toEqual(['ZZ']);
@@ -227,10 +227,27 @@ describe('decodeSelection', () => {
     expect(decode(query)).toEqual({ selection: expect.objectContaining({ step }), dropped: [] });
   });
 
-  it("une étape inconnue est signalée et l'étape par défaut s'applique", () => {
+  it("une étape inconnue est signalée et ramenée à la plus avancée qui peut s'ouvrir", () => {
     expect(decode('pays=TW&cours=INF3710&etape=Resultats')).toEqual({
-      selection: sel({ countryCode: 'TW', sigles: ['INF3710'], step: 'cours' }),
+      selection: sel({ countryCode: 'TW', sigles: ['INF3710'], step: 'resultats' }),
       dropped: ['Resultats'],
+    });
+    // Lien coupé en fin d'adresse, là où s'écrit l'étape.
+    expect(decode('pays=TW&cours=INF3710&etape=resul').selection.step).toBe('resultats');
+    expect(decode('pays=TW&cours=INF3710&choix=ntu-tw&etape=fin').selection.step).toBe('choix');
+    expect(decode('choix=ntu-tw&etape=fin').selection.step).toBe('choix');
+    expect(decode('pays=TW&etape=fin').selection.step).toBe('cours');
+    expect(decode('etape=fin')).toEqual({ selection: sel(), dropped: ['fin'] });
+  });
+
+  it("une étape reconnue l'emporte sur les inconnues ; une étape vide vaut une étape absente", () => {
+    expect(decode('pays=TW&cours=INF3710&choix=ntu-tw&etape=fin&etape=cours')).toEqual({
+      selection: sel({ countryCode: 'TW', sigles: ['INF3710'], choices: ['ntu-tw'], step: 'cours' }),
+      dropped: ['fin'],
+    });
+    expect(decode('pays=TW&cours=INF3710&choix=ntu-tw&etape=%20')).toEqual({
+      selection: sel({ countryCode: 'TW', sigles: ['INF3710'], choices: ['ntu-tw'], step: 'cours' }),
+      dropped: [],
     });
   });
 
