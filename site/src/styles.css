@@ -73,8 +73,9 @@
   --container: 72rem;
   --container-narrow: 46rem;
   --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
-  /* Hauteur de ce qui reste collé en haut de l’écran (bandeau) : décalage des barres collantes. */
-  --header-height: 2.25rem;
+  /* Hauteur de l’en-tête collant, pour décaler les barres collantes : valeur de repli, remplacée par la hauteur
+     mesurée (shell/SiteHeader.tsx). */
+  --header-height: 6.25rem;
   --duration: 150ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
 }
@@ -126,7 +127,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  /* Le focus et les ancres ne passent pas sous ce qui est collé en haut de l’écran. */
+  /* Le focus et les ancres ne passent pas sous l’en-tête collant. */
   scroll-padding-top: calc(var(--header-height) + var(--space-4));
 }
 
@@ -343,11 +344,8 @@ textarea {
 
 /* ---------------------------------------------------------------- Bandeau */
 
-/* Mention non officielle, toujours visible : une rangée discrète, collée en haut de l’écran. */
+/* Mention non officielle : une rangée discrète en tête de l’en-tête collant, donc toujours visible. */
 .banner {
-  position: sticky;
-  top: 0;
-  z-index: 50;
   color: var(--ink-soft);
   background: var(--surface-2);
   border-bottom: 1px solid var(--line);

@@ -1,7 +1,47 @@
-/* À l’impression, seul le tableau de l’ébauche choisie est imprimé. */
 @media print {
-  /* Filet de sécurité : tout ce qui reste en dehors du tableau est invisible. */
-  body * {
+  /* Sur papier, toujours les couleurs du thème clair : du texte clair d’un thème sombre serait illisible. */
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f2f4f8;
+    --ink: #000000;
+    --ink-soft: #3d4658;
+    --line: #c9d1de;
+    --line-strong: #9aa6ba;
+    --brand: #1d4ed8;
+    --brand-strong: #1e3a8a;
+    --brand-soft: #eef3ff;
+    --on-brand: #ffffff;
+    --level-high: #0f7b55;
+    --level-high-soft: #e6f5ee;
+    --level-mid: #9a5b00;
+    --level-mid-soft: #fdf1de;
+    --level-low: #b42318;
+    --level-low-soft: #fdecea;
+    --shadow-sm: none;
+    --shadow: none;
+    --shadow-lg: none;
+  }
+
+  /* Impression ordinaire d’une page : le bandeau non officiel reste, la navigation disparaît. */
+  .skip-link,
+  .site-header__menu,
+  .site-nav,
+  .site-footer__nav,
+  .stepper,
+  .btn--back {
+    display: none !important;
+  }
+
+  .site-header,
+  .picker__bar {
+    position: static;
+  }
+
+  /* Bouton « Imprimer » de l’ébauche : seul le tableau de l’université choisie est imprimé.
+     Filet de sécurité : tout ce qui reste en dehors du tableau est invisible. */
+  body:has(.is-printing) * {
     visibility: hidden;
   }
 
@@ -10,16 +50,33 @@
     visibility: visible;
   }
 
-  /* Le reste de la page ne prend aucune place, pour éviter les pages blanches. */
+  /* Le reste de la page ne prend aucune place, pour éviter les pages blanches : en-tête (bandeau et menu compris),
+     pied de page, lien d’évitement, étapes, bouton « Retour », autres universités et reste de l’ébauche. */
+  body:has(.is-printing) .skip-link,
+  body:has(.is-printing) .site-header,
   body:has(.is-printing) .banner,
-  body:has(.is-printing) main.page > :not(.choices),
+  body:has(.is-printing) .site-footer,
+  body:has(.is-printing) .stepper,
+  body:has(.is-printing) .page > :not(.choices),
   body:has(.is-printing) .choices > :not(.choices__uni),
   body:has(.is-printing) .choices__uni:not(:has(.is-printing)),
   body:has(.is-printing) .choices__head,
   body:has(.is-printing) .choices__uni > .restrictions,
-  body:has(.is-printing) .contract > :not(.contract-print),
+  body:has(.is-printing) .contract > :not(.contract-print) {
+    display: none !important;
+  }
+
+  /* Même filet pour une autre mise en page du contenu : ce qui ne contient pas le tableau disparaît. */
+  body:has(.is-printing) .site-main :not(:has(.is-printing)):not(.is-printing):not(.is-printing *) {
+    display: none !important;
+  }
+
   .contract__noprint {
     display: none !important;
+  }
+
+  body:has(.is-printing) .page {
+    padding: 0;
   }
 
   .contract__scroll {
@@ -27,14 +84,14 @@
   }
 
   .choices__uni {
+    padding: 0;
     border: 0;
     box-shadow: none;
-    padding: 0;
   }
 
   .contract-print.is-printing {
     width: 100%;
-    background: #fff;
     color: #000;
+    background: #fff;
   }
 }
