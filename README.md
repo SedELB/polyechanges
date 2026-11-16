@@ -40,15 +40,16 @@ npm run build        # construction du site (site/dist)
 |---|---|---|---|
 | `ci/verifications` | `main` | Flux GitHub Actions « Vérifications » : tests, types et construction sur toute branche autre que `main` et sur chaque demande de fusion, sous Linux et sous Windows. Dependabot mensuel, regroupé. | terminé |
 | `fix/installation-windows` | `main` | `npm run setup` : installation sans compilation sous Windows. | terminé |
-| `feat/fondation-site` | `main` | Système de design sobre et professionnel (clair et sombre, contraste AA), en-tête avec navigation, pied de page, lien d’évitement, routeur par ancre sans dépendance et registre de pages (une page = un fichier). L’outil garde exactement le même comportement. | en cours |
-| `feat/accueil` | `feat/fondation-site` | Page d’accueil : promesse, exemple réel tiré des données, chiffres clés, fonctionnement en 4 étapes, raisons de s’y fier, publics. | à venir |
-| `feat/universites` | `feat/fondation-site` | Annuaire des 15 universités partenaires et fiche par université (faits sourcés, trimestres, restrictions, correspondances les plus fortes). | logique terminée, page à venir |
-| `feat/explorer-cours` | `feat/fondation-site` | Recherche dans les 1 492 cours en anglais (filtres, surlignage, correspondances). | logique en cours |
-| `feat/guide-echange` | `feat/fondation-site` | Guide de l’échange à Poly, chaque phrase reliée à sa source archivée. | recherche en cours |
-| `feat/methode` | `feat/fondation-site` | Page « Méthode et fiabilité » : provenance, calcul des niveaux, calibration à l’aveugle, gel du critère, limites. | logique en cours |
-| `feat/espace-coordination` | `feat/fondation-site` | Vue des personnes coordonnatrices : matrice de couverture cours × universités, tableau filtrable des correspondances, export CSV pour Excel. | logique terminée, page à venir |
-| `feat/presentation-poly` | `feat/fondation-site` | Page de présentation à Polytechnique : constat, apport, fiabilité, coûts, vie privée, feuille de route, proposition de pilote. Version imprimable. | à venir |
-| `feat/lien-partage` | `feat/fondation-site` | Lien qui rouvre l’outil sur la sélection d’une étudiante ou d’un étudiant (pays, trimestre, cours, universités gardées), sans donnée personnelle. | logique terminée, intégration à venir |
+| `feat/fondation-site` | `main` | Système de design sobre et professionnel (clair et sombre, contraste AA vérifié par un test qui lit les jetons), en-tête avec navigation, pied de page, lien d’évitement, routeur par ancre sans dépendance, registre de pages (une page = un fichier), composants réutilisables. L’outil garde le même comportement et passe à l’adresse `#/outil`. | construite (761 tests), revue en cours |
+| `feat/accueil` | `feat/fondation-site` | Page d’accueil : promesse, exemple réel tiré des données, chiffres clés, fonctionnement en 4 étapes, raisons de s’y fier, publics. | en construction |
+| `feat/universites` | `feat/fondation-site` | Annuaire des 15 universités partenaires et fiche par université (faits sourcés, trimestres, restrictions, correspondances les plus fortes). | logique terminée et durcie, page en construction |
+| `feat/explorer-cours` | `feat/fondation-site` | Recherche dans les 1 492 cours en anglais (filtres, surlignage, correspondances). | logique terminée, page en construction |
+| `feat/guide-echange` | `feat/fondation-site` | Guide de l’échange à Poly, chaque phrase reliée à sa source archivée (180 faits vérifiés). | recherche terminée, page en construction |
+| `feat/methode` | `feat/fondation-site` | Page « Méthode et fiabilité » : provenance, calcul des niveaux, calibration à l’aveugle, gel du critère, limites. | contenu terminé (chiffres vérifiés par test), page en construction |
+| `feat/espace-coordination` | `feat/fondation-site` | Vue des personnes coordonnatrices : matrice de couverture cours × universités, tableau filtrable des correspondances, export CSV pour Excel. | logique terminée, page en construction |
+| `feat/presentation-poly` | `feat/fondation-site` | Page de présentation à Polytechnique : constat (sourcé), apport, fiabilité, coûts, vie privée, feuille de route, proposition de pilote. Version imprimable. | en construction |
+| `feat/ebauche-formulaire` | `feat/fondation-site` | L’ébauche de contrat suit la structure du formulaire officiel « Contrat d’études hors Québec » ; avertissement au-delà de 15 crédits ; règle du code ING500x expliquée avec sa source (correction). | en construction |
+| `feat/lien-partage` | `feat/fondation-site` | Lien qui rouvre l’outil sur la sélection d’une étudiante ou d’un étudiant (pays, trimestre, cours, universités gardées), sans donnée personnelle. | logique terminée et durcie, intégration en construction |
 | `docs/readme` | `main` | Ce fichier, et l’exception `!README.md` dans `.gitignore`. | en cours |
 
 **Ordre de fusion conseillé :** `fix/installation-windows`, `ci/verifications`, `feat/fondation-site`, puis les branches de pages dans n’importe quel ordre (elles n’ajoutent que leurs propres fichiers), puis `docs/readme`.
@@ -80,6 +81,29 @@ Ajouter un programme demande des grilles de notions pour chacun de ses cours, do
 
 ### Outils de capture d’écran hors du dépôt
 Les captures utilisent `playwright-core` (Microsoft) avec le Chrome déjà installé, depuis un dossier temporaire : aucune dépendance ajoutée au projet pour cela.
+
+---
+
+## Comment fonctionnent les échanges à Poly (ce que la recherche a établi)
+
+Résumé non officiel des pages publiques de Polytechnique Montréal, lues dans leurs copies de l’Internet Archive (captures de 2025 et 2026). **180 faits** ont été relevés par 6 agents de recherche (accueil international, admissibilité, contrat d’études, financement, partenaires, programme), puis **revérifiés un par un** par 6 agents indépendants : 164 confirmés tels quels, 9 affirmations resserrées, 7 citations corrigées, aucun rejet. Ce sont ces faits, et eux seuls, qui alimentent le guide et la présentation du site. Les pages et le personnel de Poly font foi.
+
+- **Qui :** le Programme d’échanges internationaux (PEI), au Service aux étudiants de Polytechnique (SEP), sous la Direction des affaires académiques et de l’expérience étudiante ; la personne responsable des échanges du département pour les équivalences ; le Registrariat, qui publie le *Guide pour les contrats d’études hors Québec* (ECP.02P, rév. 01-2021) et reçoit les contrats.
+- **La demande** se fait sur MoveON, l’année qui précède le départ (en 2026 : du 5 au 19 janvier pour l’automne 2026 ou l’hiver 2027 ; du 1er au 17 mai pour l’hiver 2027). On y **classe trois destinations** ([source](https://web.archive.org/web/20260416232240/https://etudiant.polymtl.ca/echanges-internationaux/3-preparer-la-demande-de-participation)).
+- **Un contrat d’études par choix**, dès la demande : c’est à l’étudiant de *« chercher dans les répertoires de cours des universités d’accueil des cours équivalents »* à ceux qui lui restent ([même source](https://web.archive.org/web/20260416232240/https://etudiant.polymtl.ca/echanges-internationaux/3-preparer-la-demande-de-participation)). C’est exactement l’étape que Polyéchanges outille.
+- **Aucun précédent pour le génie logiciel :** le seul document des cours déjà acceptés chez des partenaires couvre *« pour l’instant […] seulement »* le génie mécanique et aérospatial (même source). Le département de génie informatique et génie logiciel écrit lui-même que peu d’universités offrent un cursus complet de génie logiciel, mais qu’elles offrent des cours semblables qui pourraient être crédités ([source](https://web.archive.org/web/20250216123551/https://www.polymtl.ca/gigl/programmes-d%C3%A9tudes/baccalaur%C3%A9at/volet-international)).
+- **La sélection** (février ou mai) : moyenne cumulative 30 % ; motivation académique et professionnelle (dont l’intérêt pour les cours offerts), motivation personnelle, intégration et préparation (dont *« un choix de cours cohérent »*) 17,5 % chacune.
+- **Après la sélection**, la personne responsable des échanges du département vérifie le contrat (descriptifs de cours et charges de travail à l’appui), le modifie au besoin et le signe ; c’est elle qui juge de la pertinence et de la charge.
+- **Les règles de charge** que l’outil applique sont confirmées : temps plein = 12 crédits Poly par trimestre (12 à 15 recommandés) ; ECTS = 2 × crédits Poly sur l’ensemble des cours, tolérance de 15 % ; sinon, heures de contact comparées aux deux premiers chiffres du triplet horaire ; au plus 6 crédits hors génie (SSH500x) ; SSH3501 et les cours de communication de 1 crédit jamais au contrat.
+- **Argent :** inscription à temps plein et droits de scolarité payés à Poly, aucun droit de scolarité à l’université d’accueil (d’autres frais peuvent s’y appliquer) ; bourse de mobilité si le financement du ministère est renouvelé (2 500 $ par trimestre en 2025-2026).
+- **Au retour :** les cours réussis du contrat apparaissent avec la mention « Y » (crédits comptés, moyenne inchangée) ; un rapport de séjour est obligatoire.
+
+### Ce que la recherche a changé dans le produit
+- **Une erreur de l’outil actuel :** le Guide écrit que dans « ING500x », *« le « ING » sera remplacé par le sigle du programme »* ; l’outil affiche « ING500x » tel quel. Aucun exemple archivé ne donne le code exact pour le génie logiciel (LOG500x est seulement probable) : la branche `feat/ebauche-formulaire` garde le code mais explique la règle, avec sa source, et renvoie à la personne coordonnatrice. On ne devine pas un code officiel.
+- **Nouvel avertissement :** plus de 15 crédits Poly dépasse la charge à temps plein indiquée (12 à 15).
+- **L’ébauche suit le formulaire officiel** « Contrat d’études hors Québec » (établissement, pays, trimestre, unité de mesure, cours d’accueil en regard des cours de Poly), sans lignes de signature : elle ne doit jamais passer pour le formulaire.
+- **Piège de vocabulaire :** les textes officiels disent que la personne coordonnatrice *« approuve »* le contrat ; le site s’interdit ce mot (test `forbiddenWords`), donc les citations affichées sont coupées avec « […] » ou choisies ailleurs dans la même page.
+- **Incohérences relevées dans les pages publiques** (à signaler au PEI comme un relevé utile, pas comme une critique) : poste téléphonique 2404 ou 5821 ; fin de la période de mai le 15 ou le 17 ; délais de modification du contrat différents entre le Guide de 2021 (1er novembre / 1er mars) et les Règlements 2025-2026 (15 décembre / 15 mars).
 
 ---
 
