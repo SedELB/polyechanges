@@ -1,0 +1,314 @@
+/* Coquille du site : lien d’évitement, en-tête collant (bandeau, marque, menu), contenu, pied de page. */
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.site-main {
+  flex: 1 0 auto;
+}
+
+/* Le contenu reçoit le focus à chaque changement de page (tabIndex -1) : pas de contour pour ce focus-là. */
+.site-main:focus {
+  outline: none;
+}
+
+/* ------------------------------------------------------ Lien d’évitement */
+
+/* Hors de l’écran jusqu’à ce qu’il reçoive le focus : c’est le premier arrêt de la touche Tab. */
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-4);
+  font-weight: 600;
+  color: var(--on-brand);
+  text-decoration: none;
+  background: var(--brand);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(calc(-100% - 2 * var(--space-2)));
+}
+
+.skip-link:hover {
+  color: var(--on-brand);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------------------------------------------------------------- En-tête */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.site-header__bar {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4rem;
+}
+
+.brand {
+  display: inline-flex;
+  gap: 0.625rem;
+  align-items: center;
+  min-height: var(--tap);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--ink);
+}
+
+.brand__mark {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+
+.brand-mark__a {
+  stroke: var(--brand);
+}
+
+.brand-mark__b {
+  stroke: var(--accent);
+}
+
+/* Menu des pages */
+.site-nav__list {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 var(--space-3);
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+
+.site-nav__link:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.site-nav__link[aria-current='page'] {
+  color: var(--brand-strong);
+  background: var(--brand-soft);
+}
+
+/* Bouton « Menu » : seulement sur petit écran. */
+.site-header__menu {
+  display: none;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.site-header__menu:hover {
+  background: var(--surface-2);
+}
+
+/* Trois traits, qui deviennent une croix quand le menu est ouvert. */
+.site-header__menu-icon,
+.site-header__menu-icon::before,
+.site-header__menu-icon::after {
+  display: block;
+  width: 1.125rem;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  transition:
+    transform var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+
+.site-header__menu-icon {
+  position: relative;
+}
+
+.site-header__menu-icon::before,
+.site-header__menu-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.site-header__menu-icon::before {
+  top: -6px;
+}
+
+.site-header__menu-icon::after {
+  top: 6px;
+}
+
+.site-header__menu[aria-expanded='true'] .site-header__menu-icon {
+  background: transparent;
+}
+
+.site-header__menu[aria-expanded='true'] .site-header__menu-icon::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.site-header__menu[aria-expanded='true'] .site-header__menu-icon::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (max-width: 47.9375rem) {
+  .site-header__menu {
+    display: inline-flex;
+  }
+
+  /* Le menu se déplie sous l’en-tête, par-dessus la page : la hauteur de l’en-tête ne change pas. */
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    padding: var(--space-2) var(--gutter) var(--space-4);
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .site-nav:not([data-open='true']) {
+    display: none;
+  }
+
+  .site-nav__list {
+    flex-direction: column;
+  }
+
+  .site-nav__link {
+    width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------- Pied de page */
+
+.site-footer {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5) var(--space-7);
+  padding-block: var(--space-7) var(--space-6);
+}
+
+@media (min-width: 48rem) {
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .site-footer__nav {
+    justify-self: end;
+  }
+
+  .site-footer__legal {
+    grid-column: 1 / -1;
+  }
+}
+
+.site-footer__about {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 62ch;
+}
+
+.site-footer__brand {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.site-footer__brand .brand__mark {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.site-footer__links {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-footer__link:hover,
+.site-footer__link[aria-current='page'] {
+  color: var(--brand-strong);
+}
+
+.site-footer__link:hover {
+  text-decoration: underline;
+}
+
+/* Mention d’indépendance et date des données, sous un filet pleine largeur. */
+.site-footer__legal {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.site-footer__statement {
+  max-width: 80ch;
+  color: var(--ink);
+}
+
+.site-footer__meta {
+  font-variant-numeric: tabular-nums;
+}

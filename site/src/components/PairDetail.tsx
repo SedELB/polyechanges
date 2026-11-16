@@ -1,12 +1,14 @@
 import { explainWorkload, hostContactHours } from '../../../shared/workload';
 import type { PolyCourseOut, SiteData } from '../../../shared/siteData';
-import type { HostTerm, Level, PolyCourse, University, Workload } from '../../../shared/types';
+import type { HostTerm, PolyCourse, University, Workload } from '../../../shared/types';
 import type { Candidate, PairResult } from '../logic/rank';
-import { CYCLE_LABEL, formatCredits, formatDay, formatGap, formatHigh, formatLow, formatNumber as fmt } from '../logic/format';
+import { CYCLE_LABEL, formatCredits, formatDay, formatGap, formatHigh, formatLow, formatNumber as fmt, LEVEL_LABEL } from '../logic/format';
 import { FactSource } from './FactSource';
 import './PairDetail.css';
 
-export const LEVEL_LABEL: Record<Level, string> = { elevee: 'élevée', moyenne: 'moyenne', faible: 'faible' };
+/** Libellés des niveaux, désormais dans logic/format ; réexportés pour les imports existants. */
+export { LEVEL_LABEL } from '../logic/format';
+
 const HOST_TERM_LABEL: Record<HostTerm, string> = { fall: 'automne', spring: 'printemps' };
 
 const WORKLOAD_TEXT: Record<Workload, string> = {
