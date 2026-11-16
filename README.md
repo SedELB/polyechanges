@@ -18,7 +18,7 @@ Polyéchanges aide les étudiantes et étudiants en génie logiciel de Polytechn
 - **A real error found in the existing tool:** Poly's official contract guide says that in « ING500x », « ING » must be replaced by the program's code. The tool prints `ING500x` literally (details below).
 - **New design and site structure** (`feat/fondation-site`): sober, accessible design in light and dark (contrast checked by a test), a site header and footer, a router, and a page registry where adding a page means adding one file. The tool works exactly as before, now at `#/outil`.
 - **Logic for 5 features, finished, tested and checked by a second agent that tried to break it:** coordinator view, course search, share link, university statistics, methodology figures. Three real bugs were found and fixed.
-- **The pages** (home, universities, courses, guide, methodology, coordination, pitch for Poly, form-based draft, share link) were still being built by agents when you set the 30-minute deadline. What passed its tests at the checkpoint is kept; the rest is kept aside safely (see “État au point de contrôle”).
+- **Checkpoint (10:42, your 30-minute deadline):** home page, course explorer, coordinator view and share link are in; the universities page did not compile and was set aside (git stash); methodology content is in but its page file was not written yet; guide, pitch and form-based draft were not started. **Everything merges without conflict into `integration/presentation`: 1,193 tests pass, typecheck and build are clean.**
 - **Incident:** your PC went to sleep at about 02:47 and froze all work until 09:05 (Windows sleeps after 15 minutes idle on AC power). For a next overnight run: `powercfg /change standby-timeout-ac 0`.
 
 **How to look at it:** see “Examiner le travail” at the end (one command per branch, or the integration branch that merges everything).
@@ -81,7 +81,44 @@ npm run build        # construction du site (site/dist)
 
 ### État au point de contrôle
 
-<!-- POINT-DE-CONTROLE -->
+*16 novembre, 10 h 42 : arrêt des agents pour respecter le délai de 30 minutes demandé.* Règle appliquée à chaque branche : le travail en cours n’est gardé que s’il passe les tests **et** la vérification des types ; sinon il est mis de côté dans une remise git nommée (`git stash list`), rien n’est perdu.
+
+| Branche | Résultat au point de contrôle |
+|---|---|
+| `feat/accueil` | **Page d’accueil gardée** (3 commits) : promesse, boutons « Trouver mes équivalences » et « Comment ça marche », exemple réel calculé à partir des données (INF3710 Fichiers et bases de données ↔ IC3011 Database Systems de Taiwan Tech, niveau élevée, 9 notions sur 10, charge conforme, avec sa source). Tests de l’outil passés à `#/outil`. |
+| `feat/espace-coordination` | **Page gardée** (5 commits) : présentation pour les personnes coordonnatrices, encadré « Niveaux non vérifiés par un humain », matrice et tableau des correspondances (première version, non relue). |
+| `feat/explorer-cours` | **Page gardée** (3 commits) : recherche dans les 1 492 cours, filtres à facettes (pays, université, cycle…), fiches de cours avec leur source (première version, non relue). |
+| `feat/lien-partage` | **Intégration à l’outil gardée** (5 commits), 308 tests du site. |
+| `feat/methode` | **Contenu et composants gardés** (4 commits), mais le fichier de page (`methode.page.tsx`) n’existait pas encore : `#/methode` affiche « Page introuvable ». |
+| `feat/universites` | **Logique gardée** (4 commits). La page en cours ne compilait pas : mise de côté dans la remise « point de contrôle universites : non vérifié ». |
+| `feat/guide-echange`, `feat/presentation-poly`, `feat/ebauche-formulaire` | Agents lancés à 10 h 20, arrêtés avant d’avoir écrit un fichier : branches identiques à la fondation. Les 180 faits vérifiés de la recherche sont prêts pour les construire. |
+| `integration/presentation` | **Toutes les branches fusionnées sans conflit : 1 193 tests passés (106 fichiers), types et construction sans erreur.** |
+
+**Visible dans le site intégré :** l’accueil, l’outil (`#/outil`), « Cours » et « Coordination » dans le menu. **Liens encore sans page :** Méthode, Guide, Universités, Présentation (ils affichent « Page introuvable »).
+
+**Défauts connus à corriger :** les pages gardées au point de contrôle n’ont pas eu leur revue (les relecteurs ont été arrêtés) ; dans « Cours », la case « Taïwan » des filtres passe sur deux lignes ; le lien « Comment le niveau est calculé » de l’accueil mène à la page Méthode, pas encore créée.
+
+### Captures (1440 px, thème clair)
+
+Avant (l’outil sur `main`) :
+
+![Avant : l’outil sur main](.github/readme/avant-outil.png)
+
+Après, accueil :
+
+![Accueil](.github/readme/accueil.png)
+
+L’outil, même parcours, nouveau design :
+
+![Outil](.github/readme/outil.png)
+
+Explorer les cours :
+
+![Explorer les cours](.github/readme/cours.png)
+
+Espace coordination :
+
+![Espace coordination](.github/readme/coordination.png)
 
 ---
 
