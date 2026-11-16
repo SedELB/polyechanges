@@ -87,6 +87,7 @@ describe('coquille du site', () => {
     const links = within(nav).getAllByRole('link');
     expect(links.map((a) => a.textContent)).toEqual(NAV_PAGES.map((p) => p.nav.label));
     expect(links.map((a) => a.getAttribute('href'))).toEqual(NAV_PAGES.map((p) => `#${p.path}`));
+    act(() => navigate('/outil'));
     expect(within(nav).getByRole('link', { name: 'Équivalences' })).toHaveAttribute('aria-current', 'page');
   });
 

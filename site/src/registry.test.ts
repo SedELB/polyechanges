@@ -8,11 +8,14 @@ const modules = (pages: Record<string, PageDefinition>): Record<string, PageModu
   Object.fromEntries(Object.entries(pages).map(([file, page]) => [file, { page }]));
 
 describe('registre des pages', () => {
-  it('découvre la page de l’outil, à l’accueil, dans le menu, avec les données', () => {
-    const outil = PAGES.find((p) => p.path === '/');
+  it('découvre la page de l’outil, dans le menu, avec les données ; la racine l’affiche en attendant l’accueil', () => {
+    const outil = PAGES.find((p) => p.path === '/outil');
     expect(outil).toMatchObject({ title: 'Trouver mes équivalences', nav: { label: 'Équivalences', order: 20 } });
     expect(outil?.needsData).not.toBe(false);
-    expect(NAV_PAGES.find((p) => p.path === '/')?.nav.label).toBe('Équivalences');
+    expect(NAV_PAGES.find((p) => p.path === '/outil')?.nav.label).toBe('Équivalences');
+    const racine = PAGES.find((p) => p.path === '/');
+    expect(racine?.Component).toBe(outil?.Component);
+    expect(racine?.nav).toBeUndefined();
   });
 
   it('le menu du site suit le rang des pages', () => {
