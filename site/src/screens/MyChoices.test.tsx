@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fixtureData } from '../test/fixtures';
 import { expectNoForbiddenWords } from '../test/forbiddenWords';
@@ -7,9 +8,9 @@ import { MyChoices } from './MyChoices';
 const onRemove = vi.fn();
 const onBack = vi.fn();
 
-function renderChoices(ids: string[], data = fixtureData) {
+function renderChoices(ids: string[], data = fixtureData, share?: ReactNode) {
   return render(
-    <MyChoices data={data} ids={ids} term="automne" selectedSigles={['INF3710', 'LOG3430']} onRemove={onRemove} onBack={onBack} />,
+    <MyChoices data={data} ids={ids} term="automne" selectedSigles={['INF3710', 'LOG3430']} onRemove={onRemove} onBack={onBack} share={share} />,
   );
 }
 
@@ -73,6 +74,19 @@ describe('MyChoices', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Copier le tableau' }));
     const lines = vi.mocked(navigator.clipboard.writeText).mock.calls[0]![0].split('\n');
     expect(lines.find((l) => l.startsWith('CSIE3020'))!.split('\t')).toContain('Cycles supérieurs');
+  });
+
+  it('place le partage de la sélection sous l’introduction, avant les universités', () => {
+    renderChoices(['ntu-tw'], fixtureData, <button type="button">Partager</button>);
+    const actions = screen.getByRole('button', { name: 'Partager' }).parentElement!;
+    expect(actions).toHaveClass('choices__actions');
+    expect(actions.previousElementSibling).toHaveTextContent(/^Jusqu’à 3 universités/);
+    expect(actions.nextElementSibling).toBe(screen.getByRole('article', { name: 'National Taiwan University' }));
+  });
+
+  it('sans université gardée, pas de partage', () => {
+    renderChoices([], fixtureData, <button type="button">Partager</button>);
+    expect(screen.queryByRole('button', { name: 'Partager' })).toBeNull();
   });
 
   it('retire un choix', () => {
