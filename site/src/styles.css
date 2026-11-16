@@ -290,7 +290,7 @@ textarea {
   border-block: 1px solid var(--line);
 }
 
-.section__inner > * + * {
+.section__inner > :not(:first-child) {
   margin-top: var(--space-5);
 }
 
@@ -298,7 +298,8 @@ textarea {
   max-width: 40ch;
 }
 
-.stack > * + * {
+/* « :not(:first-child) » plutôt que « * + * » : la spécificité (0,2,0) l’emporte sur un « margin: 0 » de composant. */
+.stack > :not(:first-child) {
   margin-top: var(--stack-space, var(--space-5));
 }
 
@@ -657,7 +658,7 @@ a.card--interactive {
   color: var(--callout-ink);
 }
 
-.callout__content > * + * {
+.callout__content > :not(:first-child) {
   margin-top: var(--space-2);
 }
 
@@ -738,8 +739,10 @@ a.card--interactive {
 
 /* -------------------------------------------------------------- Tableaux */
 
-/* Cadre d’un tableau : filet, coins arrondis, défilement horizontal sur petit écran. */
+/* Cadre d’un tableau : filet, coins arrondis, défilement horizontal sur petit écran (positionné : les textes
+   masqués du tableau y restent). */
 .table-wrap {
+  position: relative;
   overflow-x: auto;
   background: var(--surface);
   border: 1px solid var(--line);

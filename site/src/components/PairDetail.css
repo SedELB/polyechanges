@@ -1,5 +1,6 @@
 .pair {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   padding: var(--space-2) 0 var(--space-4);
 }
@@ -7,6 +8,7 @@
 .pair__candidate,
 .pair__block {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
 }
 
@@ -30,12 +32,14 @@
 
 .pair__descs {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
 }
 
 /* Les deux descriptions, côte à côte sur grand écran, chacune sur sa surface. */
 .pair__descs > div {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-1);
   align-content: start;
   padding: var(--space-3);
@@ -46,7 +50,7 @@
 
 @media (min-width: 45rem) {
   .pair__descs {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

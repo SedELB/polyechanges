@@ -36,12 +36,14 @@ export function SiteFooter({ meta, nav }: { meta: SiteMeta | null; nav: readonly
             </ul>
           </nav>
         )}
-        <p className="site-footer__statement">{INDEPENDENCE_STATEMENT}</p>
-        {meta && (
-          <p className="site-footer__meta">
-            Données exportées le {formatDay(meta.generatedAt)} · version du critère de comparaison : {meta.criterionVersion}
-          </p>
-        )}
+        <div className="site-footer__legal">
+          <p className="site-footer__statement">{INDEPENDENCE_STATEMENT}</p>
+          {meta && (
+            <p className="site-footer__meta">
+              Données exportées le {formatDay(meta.generatedAt)} · version du critère de comparaison : {meta.criterionVersion}
+            </p>
+          )}
+        </div>
       </div>
     </footer>
   );

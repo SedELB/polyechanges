@@ -3,12 +3,13 @@
 }
 
 .contract__title {
-  margin: 0;
   font-size: var(--text-lg);
 }
 
-/* Cadre du tableau : filet, coins arrondis, défilement horizontal sur petit écran. */
+/* Cadre du tableau : filet, coins arrondis, défilement horizontal sur petit écran. Positionné, il retient aussi
+   les textes masqués (position absolue) du tableau, qui sinon élargiraient la page. */
 .contract__scroll {
+  position: relative;
   overflow-x: auto;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -21,13 +22,15 @@
   font-size: var(--text-sm);
 }
 
+/* « break-word » et non « anywhere » : les colonnes gardent la largeur de leur plus long mot ; sur téléphone, le
+   tableau défile dans son cadre au lieu de couper les mots en deux. */
 .contract__table th,
 .contract__table td {
   padding: 0.625rem 0.75rem;
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--line);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .contract__table thead th {
@@ -61,6 +64,7 @@
 /* Vérification de charge du total. */
 .contract__check {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-1);
   padding: var(--space-3) var(--space-4);
   background: var(--surface-2);
@@ -130,6 +134,7 @@
 
 .contract__form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   padding: var(--space-4);
 }
@@ -150,6 +155,7 @@
 
 .contract__form label {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-1);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -158,6 +164,8 @@
 /* Champs : 16 px au moins (pas de zoom forcé sur iPhone), contour à 3:1 sur la surface. */
 .contract__form input,
 .contract__form select {
+  width: 100%;
+  min-width: 0;
   min-height: var(--tap);
   padding: 0 var(--space-3);
   font: inherit;

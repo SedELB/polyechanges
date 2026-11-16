@@ -1,5 +1,6 @@
 .picker {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 
@@ -13,7 +14,10 @@
   gap: var(--space-2) var(--space-4);
   align-items: center;
   justify-content: space-between;
-  box-shadow: var(--shadow);
+  /* La première ombre, du fond de la page, masque la liste qui défile dans l’espace sous l’en-tête. */
+  box-shadow:
+    0 calc(-1 * var(--space-2) - 1px) 0 var(--bg),
+    var(--shadow);
 }
 
 /* Sur un écran très bas (téléphone à l’horizontale), la barre défile avec la page pour laisser voir la liste. */
@@ -141,6 +145,7 @@
 
 .picker__label {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-1);
   min-height: var(--tap);
   padding: var(--space-2) 0;
