@@ -1,0 +1,997 @@
+/* Espace coordination : introduction, réglages communs, matrice de couverture et détail d’une case, tableau des
+   correspondances, lecture des niveaux. Seulement les jetons de styles.css : les deux thèmes suivent d’eux-mêmes. */
+
+.coord-lead {
+  max-width: 72ch;
+  color: var(--ink-soft);
+}
+
+/* ------------------------------------------------------------ Introduction */
+
+.coord-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .coord-intro {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+}
+
+.coord-intro__text {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 65ch;
+}
+
+.coord-intro__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.coord-intro__list li::marker {
+  color: var(--brand);
+}
+
+.coord-stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 30rem) {
+  .coord-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .coord-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------------- Réglages */
+
+.coord-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5) var(--space-7);
+}
+
+.coord-controls__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  padding-top: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 56rem) {
+  .coord-controls {
+    grid-template-columns: repeat(2, minmax(0, max-content));
+  }
+
+  .coord-controls__summary {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Grand écran : les chiffres des réglages passent en colonne, à droite des deux barres. */
+@media (min-width: 75rem) {
+  .coord-controls {
+    grid-template-columns: minmax(0, max-content) minmax(0, max-content) minmax(0, 1fr);
+  }
+
+  .coord-controls__summary {
+    flex-direction: column;
+    grid-column: 3;
+    align-self: start;
+    justify-self: end;
+    padding: 0 0 0 var(--space-6);
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+.coord-controls__figure strong {
+  margin-right: 0.125rem;
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* Barre de segments : boutons radio natifs, invisibles mais focalisables, sous leur libellé. */
+.coord-seg {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.coord-seg__legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-weight: 700;
+}
+
+.coord-seg__track {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0.25rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line-input);
+  border-radius: calc(var(--radius-sm) + 0.25rem);
+}
+
+.coord-seg__option {
+  position: relative;
+  display: inline-flex;
+}
+
+.coord-seg__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.coord-seg__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+
+.coord-seg__option:hover .coord-seg__label {
+  background: var(--surface);
+}
+
+.coord-seg__input:checked + .coord-seg__label {
+  color: var(--on-brand);
+  background: var(--brand);
+  box-shadow: var(--shadow-sm);
+}
+
+.coord-seg__input:focus-visible + .coord-seg__label {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.coord-seg__hint {
+  max-width: 54ch;
+  margin-top: var(--space-2);
+}
+
+/* Contraste élevé de Windows : les fonds disparaissent, l’option choisie garde un cadre. */
+@media (forced-colors: active) {
+  .coord-seg__input:checked + .coord-seg__label {
+    border-color: Highlight;
+  }
+}
+
+@media (max-width: 29.9375rem) {
+  .coord-seg__track {
+    display: flex;
+  }
+
+  .coord-seg__option {
+    flex: 1 1 auto;
+  }
+
+  .coord-seg__label {
+    width: 100%;
+    padding: 0 var(--space-3);
+    font-size: var(--text-sm);
+  }
+}
+
+/* ----------------------------------------------------------------- Légende */
+
+.coord-legend {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.coord-legend__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  align-items: center;
+}
+
+.coord-legend__title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.coord-legend__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-sm);
+  list-style: none;
+}
+
+.coord-legend__items > li {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.coord-legend__empty {
+  display: inline-flex;
+  justify-content: center;
+  min-width: 2.25rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.coord-legend .coord-chip {
+  min-width: 2.25rem;
+}
+
+/* ---------------------------------------------------------------- Pastille */
+
+/* Meilleur niveau d’une case : élevée en aplat, moyenne et faible en teinte, comme les pastilles de niveau. */
+.coord-chip {
+  --chip-ink: var(--ink-soft);
+  --chip-bg: var(--surface-2);
+  --chip-line: color-mix(in srgb, var(--chip-ink) 35%, transparent);
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: baseline;
+  justify-content: center;
+  min-width: 2.5rem;
+  padding: 0.125rem 0.375rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  color: var(--chip-ink);
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-line);
+  border-radius: 6px;
+}
+
+.coord-chip[data-level='elevee'] {
+  --chip-ink: var(--surface);
+  --chip-bg: var(--level-high);
+  --chip-line: var(--level-high);
+}
+
+.coord-chip[data-level='moyenne'] {
+  --chip-ink: var(--level-mid);
+  --chip-bg: var(--level-mid-soft);
+}
+
+.coord-chip[data-level='faible'] {
+  --chip-ink: var(--level-low);
+  --chip-bg: var(--level-low-soft);
+}
+
+.coord-chip__count {
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- Matrice */
+
+/* Cadre qui défile dans les deux sens : en-têtes et première colonne restent visibles (cellules collantes, en
+   bordures séparées pour qu’elles gardent leurs filets). */
+.coord-matrix {
+  --coord-first: 13rem;
+  --coord-col: 3.9rem;
+  --coord-head-1: 2rem;
+  position: relative;
+  max-height: min(75vh, 48rem);
+  max-height: min(75dvh, 48rem);
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  /* Au clavier, la case atteinte ne passe pas sous les en-têtes, la colonne des cours ou les totaux. */
+  scroll-padding: 5.5rem 0 var(--tap) var(--coord-first);
+}
+
+.coord-matrix:focus-visible {
+  outline-offset: 2px;
+}
+
+.coord-matrix__table {
+  width: 100%;
+  min-width: calc(var(--coord-first) + var(--coord-unis, 15) * var(--coord-col));
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.coord-matrix__col-course {
+  width: var(--coord-first);
+}
+
+.coord-matrix th,
+.coord-matrix td {
+  padding: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.coord-matrix thead th {
+  position: sticky;
+  z-index: 2;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.coord-matrix__countries th {
+  top: 0;
+  height: var(--coord-head-1);
+  padding: 0 var(--space-2);
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Noms courts : coupés aux espaces seulement (« Science / Tokyo »), jamais au milieu d’un mot. */
+.coord-matrix__universities th {
+  top: var(--coord-head-1);
+  padding: 0.5rem 0.125rem;
+  font-size: 0.75rem;
+  text-align: center;
+  vertical-align: bottom;
+  overflow-wrap: normal;
+  border-bottom-color: var(--line-strong);
+}
+
+.coord-matrix .coord-matrix__corner {
+  top: 0;
+  left: 0;
+  z-index: 4;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: bottom;
+  color: var(--ink);
+  border-right: 1px solid var(--line-strong);
+  border-bottom-color: var(--line-strong);
+}
+
+.coord-matrix__status {
+  display: block;
+  margin-top: 0.125rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+/* Filet entre deux pays, de haut en bas de la matrice. */
+.coord-matrix [data-group-start='true'] {
+  border-left: 1px solid var(--line-strong);
+}
+
+.coord-matrix .coord-matrix__course {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  padding: 0.375rem 0.75rem;
+  text-align: left;
+  vertical-align: middle;
+  border-right: 1px solid var(--line-strong);
+}
+
+.coord-matrix__sigle {
+  display: block;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.coord-matrix__title {
+  display: block;
+  overflow: hidden;
+  font-size: var(--text-xs);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.coord-matrix__cell {
+  height: var(--tap);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.coord-matrix__cell[data-empty] {
+  color: var(--ink-soft);
+}
+
+.coord-matrix__cell[data-empty='inconnu'] {
+  font-size: var(--text-xs);
+  background: var(--surface-2);
+}
+
+/* Ligne survolée ou qui contient le focus : teinte opaque, pour que la colonne collante reste lisible. */
+.coord-matrix tbody tr:hover > *,
+.coord-matrix tbody tr:focus-within > * {
+  background: color-mix(in srgb, var(--brand-soft) 55%, var(--surface));
+}
+
+.coord-matrix__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0.25rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.coord-matrix__button:hover {
+  background: var(--brand-soft);
+}
+
+/* Contour à l’intérieur de la case : le cadre qui défile ne le coupe pas. */
+.coord-matrix__button:focus-visible {
+  outline-offset: -3px;
+}
+
+.coord-matrix__button[aria-expanded='true'] {
+  background: var(--brand-soft);
+  box-shadow: inset 0 0 0 2px var(--brand);
+}
+
+.coord-matrix tfoot th,
+.coord-matrix tfoot td {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  height: var(--tap);
+  font-weight: 700;
+  text-align: center;
+  vertical-align: middle;
+  color: var(--ink);
+  background: var(--surface-2);
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 0;
+}
+
+.coord-matrix tfoot .coord-matrix__course {
+  z-index: 3;
+  text-align: left;
+}
+
+.coord-matrix tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* ------------------------------------------------------- Détail d’une case */
+
+.coord-detail-area {
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+}
+
+.coord-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  border-color: var(--line-strong);
+  border-top: 3px solid var(--brand);
+  box-shadow: var(--shadow);
+}
+
+.coord-detail__head {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.coord-detail__titles {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.coord-detail__title {
+  font-size: var(--text-xl);
+  scroll-margin-top: calc(var(--header-height) + var(--space-5));
+}
+
+.coord-detail__pair {
+  display: grid;
+  gap: 0.125rem;
+  color: var(--ink-soft);
+}
+
+.coord-detail__pair > :first-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.coord-detail__close {
+  flex: none;
+}
+
+.coord-detail__table {
+  min-width: 52rem;
+}
+
+/* Dans les tableaux, les mots ne se coupent qu’en dernier recours : la largeur des colonnes suit les mots entiers,
+   et une pastille de niveau tient sur une ligne. */
+.coord-detail__table,
+.coord-pairs__table {
+  overflow-wrap: break-word;
+}
+
+.coord-detail__table .badge,
+.coord-pairs__table .badge {
+  white-space: nowrap;
+}
+
+.coord-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+}
+
+/* Code en gras et sous-ligne (titre, précision) dans les cellules des tableaux. */
+.coord-code {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.coord-sub {
+  display: block;
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.coord-sub--ink {
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+/* ----------------------------------------------------------------- Filtres */
+
+.coord-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.coord-filters__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .coord-filters__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coord-field--search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .coord-filters__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.5fr);
+  }
+
+  .coord-field--search {
+    grid-column: auto;
+  }
+}
+
+.coord-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  align-content: start;
+}
+
+.coord-field__label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.coord-field__hint {
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+}
+
+/* Liste déroulante : apparence propre, chevron dessiné en CSS. */
+.coord-select {
+  position: relative;
+  display: block;
+}
+
+.coord-select::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0.95rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--ink-soft);
+  border-bottom: 2px solid var(--ink-soft);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* Champ de recherche : loupe dessinée par un masque, de la couleur du texte secondaire. */
+.coord-search {
+  position: relative;
+  display: block;
+}
+
+.coord-search::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0.875rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  background: var(--ink-soft);
+  transform: translateY(-50%);
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='8.5' cy='8.5' r='5.75' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='m13 13 4.5 4.5' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='8.5' cy='8.5' r='5.75' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='m13 13 4.5 4.5' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.coord-select select,
+.coord-input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-4);
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-input);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.coord-select select {
+  padding-right: 2.5rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  appearance: none;
+}
+
+.coord-search .coord-input {
+  padding-left: 2.5rem;
+}
+
+.coord-select select:hover,
+.coord-input:hover {
+  border-color: var(--ink-soft);
+}
+
+.coord-select select:focus-visible,
+.coord-input:focus-visible {
+  border-color: var(--brand);
+}
+
+.coord-input::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
+.coord-filters__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.coord-filters__status {
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  scroll-margin-top: calc(var(--header-height) + var(--space-6));
+}
+
+.coord-filters__status strong {
+  font-size: var(--text-lg);
+  color: var(--ink);
+}
+
+.coord-filters__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.coord-filters__note {
+  max-width: 82ch;
+}
+
+/* --------------------------------------------- Tableau des correspondances */
+
+.coord-pairs {
+  position: relative;
+  max-height: min(75vh, 48rem);
+  max-height: min(75dvh, 48rem);
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  scroll-padding-top: 3.5rem;
+}
+
+.coord-pairs__table {
+  min-width: 62rem;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.coord-pairs__table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0;
+  vertical-align: bottom;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.coord-pairs__table thead th:last-child {
+  padding: 0.625rem 0.875rem;
+}
+
+/* Largeurs des colonnes : cours Poly, université, cours d’accueil, niveau, contenu, charge, cycle, trimestres,
+   source. */
+.coord-pairs__table th:nth-child(1) {
+  width: 15%;
+}
+
+.coord-pairs__table th:nth-child(2) {
+  width: 10%;
+}
+
+.coord-pairs__table th:nth-child(3) {
+  width: 21%;
+}
+
+.coord-pairs__table th:nth-child(4) {
+  width: 10.5%;
+}
+
+.coord-pairs__table th:nth-child(5) {
+  width: 9%;
+}
+
+.coord-pairs__table th:nth-child(n + 6):nth-child(-n + 8) {
+  width: 9.5%;
+}
+
+.coord-pairs__table th:nth-child(9) {
+  width: 6%;
+}
+
+/* En-tête triable : tout l’en-tête est le bouton ; la flèche suit l’ordre (aria-sort sur l’en-tête). */
+.coord-sort {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0.5rem 0.875rem;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: inherit;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.num > .coord-sort {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.coord-sort:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--brand-soft) 65%, var(--surface-2));
+}
+
+.coord-sort:focus-visible {
+  outline-offset: -3px;
+}
+
+.coord-sort[data-sorted] {
+  color: var(--brand-strong);
+}
+
+.coord-sort__icon {
+  flex: none;
+  width: 0.625rem;
+  height: 0.875rem;
+  background: currentColor;
+  opacity: 0.55;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 1.5 8.5 5.5h-7zM5 12.5 1.5 8.5h7z' fill='black'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 1.5 8.5 5.5h-7zM5 12.5 1.5 8.5h7z' fill='black'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.coord-sort[data-sorted] .coord-sort__icon {
+  opacity: 1;
+}
+
+.coord-sort[data-sorted='asc'] .coord-sort__icon {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 3 9 8.5H1z' fill='black'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 3 9 8.5H1z' fill='black'/%3E%3C/svg%3E");
+}
+
+.coord-sort[data-sorted='desc'] .coord-sort__icon {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 11 1 5.5h8z' fill='black'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 11 1 5.5h8z' fill='black'/%3E%3C/svg%3E");
+}
+
+.coord-pairs__empty {
+  max-width: 72ch;
+}
+
+/* ------------------------------------------------------------- Pagination */
+
+.coord-pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: center;
+}
+
+.coord-pager__info {
+  min-width: 9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* Chevrons dessinés en CSS (::after est déjà la zone de toucher des petits boutons). */
+.coord-pager__prev::before,
+.coord-pager__next::before {
+  content: '';
+  flex: none;
+  width: 0.45em;
+  height: 0.45em;
+  border-bottom: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+}
+
+.coord-pager__prev::before {
+  transform: translateX(0.12em) rotate(45deg);
+}
+
+.coord-pager__next::before {
+  order: 1;
+  transform: translateX(-0.12em) rotate(-135deg);
+}
+
+/* ----------------------------------------------------- Lecture des niveaux */
+
+.coord-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@media (min-width: 56rem) {
+  .coord-guide {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: var(--space-7);
+    align-items: start;
+  }
+}
+
+.coord-guide__intro {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.coord-guide__levels {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.coord-guide__level {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.coord-guide__level:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.coord-guide__level dd {
+  margin: 0;
+}
+
+/* ----------------------------------------------------------------- Papier */
+
+@media print {
+  .coord-matrix,
+  .coord-pairs {
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+  }
+
+  .coord-matrix thead th,
+  .coord-matrix tfoot > tr > *,
+  .coord-matrix .coord-matrix__course,
+  .coord-pairs__table thead th {
+    position: static;
+  }
+
+  .coord-filters,
+  .coord-pager,
+  .coord-detail__close,
+  .coord-detail__actions {
+    display: none;
+  }
+}
