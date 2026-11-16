@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import type { SiteData } from '../../../shared/siteData';
 import type { CountryCode, PolyTerm } from '../../../shared/types';
 import { TermToggle } from '../components/TermToggle';
@@ -20,6 +20,7 @@ export function Results({
   choiceError = null,
   onToggleChoice,
   onOpenChoices,
+  share,
 }: {
   data: SiteData;
   countryCode: CountryCode;
@@ -33,6 +34,8 @@ export function Results({
   choiceError?: string | null;
   onToggleChoice?: (universityId: string) => void;
   onOpenChoices?: () => void;
+  /** Partage de la sélection (lien à copier), rangé avec « Voir mes choix ». */
+  share?: ReactNode;
 }) {
   const ranked = useMemo(
     () => rankUniversities({ data, countryCode, term, selectedSigles }),
@@ -40,6 +43,7 @@ export function Results({
   );
   const year = departureYear ?? defaultDepartureYear(term, today);
   const nothingCovered = ranked.every((r) => r.covered === 0);
+  const showChoices = onOpenChoices !== undefined && choices.length > 0;
 
   return (
     <section className="results stack" aria-labelledby="results-title">
@@ -61,10 +65,15 @@ export function Results({
           {choiceError}
         </p>
       )}
-      {onOpenChoices && choices.length > 0 && (
-        <button type="button" className="btn" onClick={onOpenChoices}>
-          {`Voir mes choix (${choices.length})`}
-        </button>
+      {(showChoices || share) && (
+        <div className="results__actions">
+          {showChoices && (
+            <button type="button" className="btn" onClick={onOpenChoices}>
+              {`Voir mes choix (${choices.length})`}
+            </button>
+          )}
+          {share}
+        </div>
       )}
       <div className="results__list">
         {ranked.map((r) => (
