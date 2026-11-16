@@ -232,6 +232,7 @@
 
 .site-footer__inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5) var(--space-7);
   padding-block: var(--space-7) var(--space-6);
 }
@@ -245,8 +246,7 @@
     justify-self: end;
   }
 
-  .site-footer__statement,
-  .site-footer__meta {
+  .site-footer__legal {
     grid-column: 1 / -1;
   }
 }
@@ -296,12 +296,17 @@
   text-decoration: underline;
 }
 
-/* La mention d’indépendance : en encre pleine, séparée par un filet. */
+/* Mention d’indépendance et date des données, sous un filet pleine largeur. */
+.site-footer__legal {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
 .site-footer__statement {
   max-width: 80ch;
-  padding-top: var(--space-5);
   color: var(--ink);
-  border-top: 1px solid var(--line);
 }
 
 .site-footer__meta {

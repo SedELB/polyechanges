@@ -1,5 +1,6 @@
 .worldmap {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 
@@ -47,13 +48,13 @@
 .worldmap__dot {
   fill: var(--map-dot);
   stroke: var(--map-dot-ring);
-  stroke-width: 1.2;
+  stroke-width: 1;
   pointer-events: none;
 }
 
 .worldmap__dot[data-active='true'] {
   stroke: var(--accent);
-  stroke-width: 2.4;
+  stroke-width: 1.8;
 }
 
 .worldmap__caption {
