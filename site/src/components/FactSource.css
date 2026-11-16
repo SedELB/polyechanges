@@ -1,5 +1,10 @@
+/* Conteneur en ligne et flexible : sa ligne de base reste celle de « source », même panneau ouvert
+   (un inline-block prendrait celle de la dernière ligne du panneau et sauterait vers le haut). */
 .fact-source {
-  display: inline-block;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 100%;
   font-size: var(--text-xs);
   vertical-align: baseline;
 }
@@ -9,28 +14,54 @@
   font-style: italic;
 }
 
+.fact-source details {
+  max-width: 100%;
+}
+
+/* Cible de 44 px de haut, mais des marges négatives gardent la hauteur de la ligne de texte. */
 .fact-source summary {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
-  padding: 0 var(--space-2);
-  color: var(--violet);
-  font-weight: 800;
+  margin-block: calc((var(--tap) - 1.5em) / -2);
+  padding: 0 var(--space-1);
+  font-weight: 600;
+  color: var(--brand);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  list-style: none;
+  border-radius: var(--radius-sm);
   cursor: pointer;
+}
+
+.fact-source summary::-webkit-details-marker {
+  display: none;
+}
+
+.fact-source summary:hover,
+.fact-source details[open] > summary {
+  color: var(--brand-strong);
+  text-decoration-thickness: 2px;
 }
 
 .fact-source__panel {
   display: grid;
   gap: var(--space-1);
   max-width: 100%;
+  margin-top: var(--space-1);
   padding: var(--space-3);
-  background: var(--paper-2);
-  border: 2px solid var(--line);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
 }
 
 .fact-source__quote {
+  padding-left: var(--space-2);
   font-style: italic;
+  color: var(--ink-soft);
+  border-left: 2px solid var(--line-strong);
 }
