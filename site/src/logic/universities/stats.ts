@@ -1,5 +1,15 @@
 import type { HostCourseOut, MatchOut, PolyCourseOut, SiteData } from '../../../../shared/siteData';
-import type { CountryCode, Level, University } from '../../../../shared/types';
+import {
+  UNIVERSITY_FACTS,
+  type CountryCode,
+  type HostTerm,
+  type Level,
+  type Provenance,
+  type TermDates,
+  type University,
+  type UniversityFact,
+} from '../../../../shared/types';
+import { formatDay } from '../format';
 import type { RankedUniversity } from '../rank';
 
 /** État du catalogue d'une université, tel que le classement le donne. */
@@ -34,10 +44,11 @@ export interface UniversityStats {
   polySiglesMatched: string[];
   /** Au plus `MAX_BEST_PAIRS` paires : niveau décroissant, contenu couvert décroissant, puis code du cours. */
   bestPairs: UniversityPair[];
-  /** Plus ancien horodatage de collecte de ses cours, tel qu'exporté ; null sans cours. */
+  /** Plus ancien horodatage de collecte de ses cours, tel qu'exporté ; null sans cours ni date lisible. */
   oldestCollectedAt: string | null;
-  /** Plus récent horodatage de collecte de ses cours, tel qu'exporté ; null sans cours. */
+  /** Plus récent horodatage de collecte de ses cours, tel qu'exporté ; null sans cours ni date lisible. */
   latestCollectedAt: string | null;
+  /** Même règle que le classement. */
   status: UniversityStatus;
 }
 
@@ -49,6 +60,7 @@ export interface CountrySummary {
   matches: number;
 }
 
+/** Nombre de meilleures paires gardées par université. */
 export const MAX_BEST_PAIRS = 5;
 
 /** Pays couverts, dans l'ordre d'affichage. */
@@ -186,4 +198,85 @@ export function countrySummary(data: SiteData): CountrySummary[] {
   for (const c of data.hostCourses) add(countryOf.get(c.universityId), 'courses');
   for (const m of data.matches) add(hostCountry.get(m.hostCourseId), 'matches');
   return [...summaries.values()];
+}
+
+/** Faits affichés en texte sur la fiche d'une université ; les coordonnées servent à la carte. */
+export type DisplayedFact = Exclude<UniversityFact, 'coordinates'>;
+
+/** Affichage d'un fait : son libellé et sa valeur mise en forme, null quand le fait n'est pas publié. */
+export interface UniversityFactRow {
+  fact: DisplayedFact;
+  label: string;
+  format: (u: University) => string | null;
+}
+
+/** Fait publié prêt à afficher, avec sa source quand elle a été relevée. */
+export interface FactRow {
+  fact: DisplayedFact;
+  label: string;
+  value: string;
+  provenance: Provenance | undefined;
+}
+
+const CREDIT_SYSTEM_LABEL: Record<University['creditSystem'], string> = { ECTS: 'ECTS', local: 'crédits locaux' };
+
+/** Texte publié sans espaces autour ; null s'il est vide. */
+function text(value: string | null): string | null {
+  const trimmed = value?.trim() ?? '';
+  return trimmed === '' ? null : trimmed;
+}
+
+/** Date d'un trimestre d'accueil au format du site ; null si elle n'est pas publiée. */
+const termDay =
+  (term: HostTerm, key: keyof TermDates) =>
+  (u: University): string | null => {
+    const iso = u.terms[term]?.[key] ?? null;
+    return iso === null ? null : formatDay(iso);
+  };
+
+const FACT_DISPLAY: Record<DisplayedFact, Omit<UniversityFactRow, 'fact'>> = {
+  name: { label: 'Nom', format: (u) => text(u.name) },
+  city: { label: 'Ville', format: (u) => text(u.city) },
+  website: { label: 'Site web', format: (u) => text(u.website) },
+  catalogUrl: { label: 'Catalogue des cours', format: (u) => text(u.catalogUrl) },
+  creditSystem: { label: 'Système de crédits', format: (u) => CREDIT_SYSTEM_LABEL[u.creditSystem] },
+  contactHoursPerCredit: {
+    label: 'Valeur d’un crédit',
+    // Valeur publiée telle quelle (11,25 h), sans arrondi au dixième.
+    format: (u) =>
+      u.contactHoursPerCredit === null ? null : `${String(u.contactHoursPerCredit).replace('.', ',')} h de contact par crédit`,
+  },
+  'terms.fall.start': { label: 'Début du trimestre d’automne', format: termDay('fall', 'start') },
+  'terms.fall.end': { label: 'Fin du trimestre d’automne', format: termDay('fall', 'end') },
+  'terms.fall.examsEnd': { label: 'Fin des examens d’automne', format: termDay('fall', 'examsEnd') },
+  'terms.spring.start': { label: 'Début du trimestre de printemps', format: termDay('spring', 'start') },
+  'terms.spring.end': { label: 'Fin du trimestre de printemps', format: termDay('spring', 'end') },
+  'terms.spring.examsEnd': { label: 'Fin des examens de printemps', format: termDay('spring', 'examsEnd') },
+  restrictions: { label: 'Restrictions pour les étudiants d’échange', format: (u) => text(u.restrictions) },
+  exchangeContact: { label: 'Contact des échanges', format: (u) => text(u.exchangeContact) },
+  catalogPublic: { label: 'Catalogue public', format: (u) => (u.catalogPublic ? 'oui' : 'non') },
+};
+
+/** Faits affichés sur la fiche d'une université, dans l'ordre de `UNIVERSITY_FACTS`, coordonnées exclues. */
+export const UNIVERSITY_FACT_ROWS: readonly UniversityFactRow[] = UNIVERSITY_FACTS.filter(
+  (fact): fact is DisplayedFact => fact !== 'coordinates',
+).map((fact) => ({ fact, ...FACT_DISPLAY[fact] }));
+
+/** Faits publiés de l'université, dans l'ordre d'affichage, chacun avec sa source ; un fait non publié est omis. */
+export function factRows(university: University): FactRow[] {
+  return UNIVERSITY_FACT_ROWS.flatMap(({ fact, label, format }): FactRow[] => {
+    const value = format(university);
+    return value === null ? [] : [{ fact, label, value, provenance: university.provenance[fact] }];
+  });
+}
+
+/** Étendue d'un trimestre d'accueil sur un calendrier, en dates ISO. */
+export interface TermSpan {
+  start: string | null;
+  end: string | null;
+}
+
+/** Du début à la fin des examens, ou à défaut à la fin du trimestre ; null pour une borne non publiée. */
+export function termSpan(dates: TermDates | null): TermSpan {
+  return { start: dates?.start ?? null, end: dates?.examsEnd ?? dates?.end ?? null };
 }

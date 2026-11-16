@@ -2,10 +2,22 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { HostCourseOut, MatchOut, SiteData } from '../../../../shared/siteData';
-import type { Level } from '../../../../shared/types';
+import { UNIVERSITY_FACTS, type Level, type University } from '../../../../shared/types';
 import { fixtureData } from '../../test/fixtures';
+import { expectNoForbiddenWords } from '../../test/forbiddenWords';
 import { rankUniversities } from '../rank';
-import { COUNTRY_ORDER, MAX_BEST_PAIRS, countrySummary, universityStats, type UniversityStats } from './stats';
+import {
+  COUNTRY_ORDER,
+  MAX_BEST_PAIRS,
+  UNIVERSITY_FACT_ROWS,
+  countrySummary,
+  factRows,
+  termSpan,
+  universityStats,
+  type DisplayedFact,
+  type FactRow,
+  type UniversityStats,
+} from './stats';
 
 const pairCount = (s: UniversityStats): number => s.matches.elevee + s.matches.moyenne + s.matches.faible;
 
@@ -149,6 +161,100 @@ describe('countrySummary', () => {
   });
 });
 
+const ntu = fixtureData.universities.find((u) => u.id === 'ntu-tw')!;
+const ncku = fixtureData.universities.find((u) => u.id === 'ncku-tw')!;
+const values = (u: University) => factRows(u).map((r) => [r.fact, r.value]);
+
+/** Échoue si un libellé ou une valeur contient un mot que le site ne doit jamais employer. */
+function expectNoForbiddenFacts(rows: FactRow[]): void {
+  const el = document.createElement('div');
+  el.textContent = rows.map((r) => `${r.label} : ${r.value}`).join('\n');
+  expectNoForbiddenWords(el);
+}
+
+describe('UNIVERSITY_FACT_ROWS', () => {
+  it('décrit chaque fait sauf les coordonnées, dans l’ordre des faits, avec un libellé propre à chacun', () => {
+    expect(UNIVERSITY_FACT_ROWS.map((r) => r.fact)).toEqual(UNIVERSITY_FACTS.filter((f) => f !== 'coordinates'));
+    const labels = UNIVERSITY_FACT_ROWS.map((r) => r.label);
+    expect(new Set(labels).size).toBe(labels.length);
+    expect(labels.every((l) => l.trim() !== '')).toBe(true);
+  });
+});
+
+describe('factRows', () => {
+  it('met en forme les faits publiés de NTU, dans l’ordre, sans les faits non publiés', () => {
+    expect(values(ntu)).toEqual([
+      ['name', 'National Taiwan University'],
+      ['city', 'Taipei'],
+      ['website', 'https://www.ntu.example.tw/'],
+      ['catalogUrl', 'https://www.ntu.example.tw/catalog'],
+      ['creditSystem', 'crédits locaux'],
+      ['contactHoursPerCredit', '18 h de contact par crédit'],
+      ['terms.fall.start', '14 septembre 2026'],
+      ['terms.fall.end', '25 décembre 2026'],
+      ['terms.fall.examsEnd', '15 janvier 2027'],
+      ['terms.spring.start', '22 février 2027'],
+      ['terms.spring.end', '11 juin 2027'],
+      ['terms.spring.examsEnd', '25 juin 2027'],
+      ['catalogPublic', 'oui'],
+    ]);
+  });
+
+  it('ECTS et catalogue non public ; ni adresse de catalogue ni heures par crédit quand elles manquent', () => {
+    const rows = Object.fromEntries(values(ncku));
+    expect(rows).toMatchObject({ creditSystem: 'ECTS', catalogPublic: 'non' });
+    expect(rows).not.toHaveProperty('catalogUrl');
+    expect(rows).not.toHaveProperty('contactHoursPerCredit');
+  });
+
+  it('heures par crédit telles que publiées, avec la virgule décimale', () => {
+    const row = factRows({ ...ntu, contactHoursPerCredit: 11.25 }).find((r) => r.fact === 'contactHoursPerCredit');
+    expect(row?.value).toBe('11,25 h de contact par crédit');
+  });
+
+  it('omet les dates non publiées et un trimestre absent', () => {
+    const u: University = { ...ntu, terms: { fall: { start: '2026-09-01', end: null, examsEnd: '2026-12-18' }, spring: null } };
+    expect(values(u).filter(([fact]) => fact.startsWith('terms.'))).toEqual([
+      ['terms.fall.start', '1er septembre 2026'],
+      ['terms.fall.examsEnd', '18 décembre 2026'],
+    ]);
+  });
+
+  it('texte publié sans espaces autour ; un texte blanc compte comme non publié', () => {
+    const rows = Object.fromEntries(values({ ...ntu, restrictions: '  GEM students may take up to 3 courses.\n', exchangeContact: '  ' }));
+    expect(rows.restrictions).toBe('GEM students may take up to 3 courses.');
+    expect(rows).not.toHaveProperty('exchangeContact');
+  });
+
+  it('joint la source de chaque fait, rien quand elle n’a pas été relevée', () => {
+    const row = (fact: DisplayedFact) => factRows(ntu).find((r) => r.fact === fact);
+    expect(row('contactHoursPerCredit')?.provenance).toMatchObject({ quote: 'One credit equals 18 hours of contact' });
+    expect(row('terms.fall.start')?.provenance).toMatchObject({ quote: 'Fall semester begins Sep 14' });
+    // Le fixture ne relève pas la source du site web : la ligne reste, sans source.
+    expect(row('website')).toMatchObject({ value: 'https://www.ntu.example.tw/', provenance: undefined });
+  });
+
+  it('aucun mot interdit dans les libellés ni dans les valeurs', () => {
+    expectNoForbiddenFacts(fixtureData.universities.flatMap((u) => factRows(u)));
+  });
+});
+
+describe('termSpan', () => {
+  it('du début à la fin des examens', () => {
+    expect(termSpan({ start: '2026-09-14', end: '2026-12-25', examsEnd: '2027-01-15' })).toEqual({ start: '2026-09-14', end: '2027-01-15' });
+  });
+
+  it('sans fin des examens, jusqu’à la fin du trimestre', () => {
+    expect(termSpan({ start: '2026-09-01', end: '2026-12-14', examsEnd: null })).toEqual({ start: '2026-09-01', end: '2026-12-14' });
+  });
+
+  it('borne non publiée ou trimestre absent : null', () => {
+    expect(termSpan({ start: null, end: null, examsEnd: '2026-08-05' })).toEqual({ start: null, end: '2026-08-05' });
+    expect(termSpan({ start: '2026-09-14', end: null, examsEnd: null })).toEqual({ start: '2026-09-14', end: null });
+    expect(termSpan(null)).toEqual({ start: null, end: null });
+  });
+});
+
 /** Export versionné du site (site/public/data), lu tel quel. */
 function readPublishedData(): SiteData {
   const read = (file: string): unknown => JSON.parse(readFileSync(resolve('site/public/data', `${file}.json`), 'utf8'));
@@ -231,6 +337,20 @@ describe('données publiées', () => {
     for (const countryCode of COUNTRY_ORDER) {
       for (const r of rankUniversities({ data, countryCode, term: 'automne', selectedSigles: [] })) {
         expect(stats.get(r.university.id)!.status, r.university.id).toBe(r.status);
+      }
+    }
+  });
+
+  it('chaque fait affiché a sa source ; aucun mot interdit', () => {
+    const rows = data.universities.flatMap((u) => factRows(u).map((r) => ({ id: u.id, ...r })));
+    expect(rows.filter((r) => r.provenance === undefined).map((r) => `${r.id} ${r.fact}`)).toEqual([]);
+    expectNoForbiddenFacts(rows);
+  });
+
+  it('étendue de chaque trimestre publié : le début précède la fin', () => {
+    for (const u of data.universities) {
+      for (const span of [termSpan(u.terms.fall), termSpan(u.terms.spring)]) {
+        if (span.start !== null && span.end !== null) expect(Date.parse(span.start), u.id).toBeLessThan(Date.parse(span.end));
       }
     }
   });
