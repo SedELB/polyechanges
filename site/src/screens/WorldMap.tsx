@@ -44,6 +44,8 @@ const PHONE_MAP_PX = 340;
 const MIN_TARGET_PX = 24;
 const HIT_RADIUS = Math.max(12, (MIN_TARGET_PX / 2) * (VIEW_BOX.w / PHONE_MAP_PX));
 const MIN_TARGET_UNITS = MIN_TARGET_PX * (VIEW_BOX.w / PHONE_MAP_PX);
+/** Rayon des points des universités : assez petit pour laisser voir la Corée et Taïwan sous les points. */
+const DOT_RADIUS = 2.3;
 
 const SHAPES: Shape[] = (() => {
   const topology = worldTopology as unknown as Topology;
@@ -151,7 +153,7 @@ export function WorldMap({ universities, onSelect }: { universities: University[
               className="worldmap__dot"
               cx={dot.x}
               cy={dot.y}
-              r={3.2}
+              r={DOT_RADIUS}
               data-university={dot.id}
               data-active={active === dot.country ? 'true' : undefined}
             >

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import type { PolyCourseOut, SiteData } from '../../../shared/siteData';
-import { CYCLE_LABEL } from '../logic/format';
+import { CYCLE_LABEL, LEVEL_LABEL } from '../logic/format';
 import type { RankedUniversity } from '../logic/rank';
 import { FactSource } from './FactSource';
-import { LEVEL_LABEL, PairDetail } from './PairDetail';
+import { PairDetail } from './PairDetail';
 import { Restrictions } from './Restrictions';
 import './UniversityCard.css';
 
@@ -39,9 +39,11 @@ export function UniversityCard({
         <p className="small">{university.city}</p>
         <Restrictions university={university} />
         {status === 'ok' ? (
-          <p className="badge">{`${covered} cours sur ${total} ${covered > 1 ? 'couverts' : 'couvert'}`}</p>
+          <p className="badge" data-status={status}>{`${covered} cours sur ${total} ${covered > 1 ? 'couverts' : 'couvert'}`}</p>
         ) : (
-          <p className="badge">{status === 'catalogue_non_lu' ? 'Catalogue non lu cette année' : 'Catalogue non public'}</p>
+          <p className="badge" data-status={status}>
+            {status === 'catalogue_non_lu' ? 'Catalogue non lu cette année' : 'Catalogue non public'}
+          </p>
         )}
         {onToggleChoice && (
           <button type="button" className={chosen ? "btn btn--ghost" : "btn"} onClick={onToggleChoice}>

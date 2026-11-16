@@ -1,14 +1,12 @@
-.results__note {
-  border-left-color: var(--teal);
-}
-
 .results__empty {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   justify-items: start;
 }
 
 .results__list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
