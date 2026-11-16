@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { SiteData } from '../../../shared/siteData';
 import type { PolyTerm } from '../../../shared/types';
 import { ContractDraftView } from '../components/ContractDraft';
@@ -15,6 +15,7 @@ export function MyChoices({
   selectedSigles,
   onRemove,
   onBack,
+  share,
 }: {
   data: SiteData;
   ids: string[];
@@ -22,6 +23,8 @@ export function MyChoices({
   selectedSigles: string[];
   onRemove: (id: string) => void;
   onBack: () => void;
+  /** Partage de la sélection (lien à copier), sous l’introduction ; absent tant qu’aucune université n’est gardée. */
+  share?: ReactNode;
 }) {
   const [manual, setManual] = useState<Record<string, ManualEntry[]>>(() => loadManual());
 
@@ -69,6 +72,7 @@ export function MyChoices({
       </h1>
       <p className="notice">Niveaux calculés automatiquement, non vérifiés par un humain</p>
       <p className="small">Jusqu’à 3 universités, gardées dans ce navigateur. Les cours sont ceux que tu as sélectionnés, pour le trimestre {term}.</p>
+      {share && <div className="choices__actions">{share}</div>}
       {chosen.map((r) => {
         const entries = manual[r.university.id] ?? [];
         const draft = buildContractDraft({

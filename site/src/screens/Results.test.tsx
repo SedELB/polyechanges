@@ -178,6 +178,22 @@ describe('Results', () => {
     expect(screen.queryByText(/dates de l’année 2027-2028/)).toBeNull();
   });
 
+  it('range le partage de la sélection avec « Voir mes choix », avant la liste', () => {
+    renderResults({ choices: ['ntu-tw'], onOpenChoices: vi.fn(), share: <button type="button">Partager</button> });
+    const actions = screen.getByRole('button', { name: 'Voir mes choix (1)' }).parentElement!;
+    expect(actions).toHaveClass('results__actions');
+    expect(within(actions).getByRole('button', { name: 'Partager' })).toBeInTheDocument();
+    expect(actions.nextElementSibling).toHaveClass('results__list');
+  });
+
+  it('sans université gardée, le partage reste ; sans partage ni choix, pas de rangée d’actions', () => {
+    const { container, rerender, props } = renderResults({ share: <button type="button">Partager</button> });
+    expect(screen.getByRole('button', { name: 'Partager' }).parentElement).toHaveClass('results__actions');
+    expect(screen.queryByRole('button', { name: /Voir mes choix/ })).toBeNull();
+    rerender(<Results {...props} share={undefined} />);
+    expect(container.querySelector('.results__actions')).toBeNull();
+  });
+
   it('affiche les dates du trimestre d’hiver après bascule', () => {
     renderResults({ term: 'hiver', departureYear: 2027 });
     const group = screen.getByRole('group', { name: 'Dates de National Taiwan University' });

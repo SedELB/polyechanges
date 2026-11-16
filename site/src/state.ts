@@ -14,7 +14,9 @@ export type Action =
   | { type: 'chooseCountry'; countryCode: CountryCode }
   | { type: 'toggleCourse'; sigle: string }
   | { type: 'setCourses'; sigles: string[] }
-  | { type: 'setTerm'; term: PolyTerm };
+  | { type: 'setTerm'; term: PolyTerm }
+  /** Sélection rouverte d'un lien de partage : elle remplace étape, pays, cours et trimestre. */
+  | { type: 'openSelection'; selection: AppState };
 
 export const initialState: AppState = { step: 'pays', countryCode: null, selectedSigles: [], term: 'automne' };
 
@@ -35,5 +37,7 @@ export function reducer(state: AppState, action: Action): AppState {
       return { ...state, selectedSigles: action.sigles };
     case 'setTerm':
       return { ...state, term: action.term };
+    case 'openSelection':
+      return { ...action.selection, selectedSigles: [...action.selection.selectedSigles] };
   }
 }
