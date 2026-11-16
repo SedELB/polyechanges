@@ -1,0 +1,41 @@
+# Vérifie chaque branche de travail et chaque demande de fusion, sans rien publier.
+# La publication reste le rôle de pages.yml (envoi sur main) : ici, on s'assure seulement qu'une branche
+# pourrait être fusionnée sans casser le site : tests, types et construction, sous Linux et sous Windows
+# (le projet se développe sous Windows ; GitHub Pages construit sous Linux).
+name: Vérifications
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un nouvel envoi sur la même branche annule la vérification précédente, devenue inutile.
+concurrency:
+  group: verifications-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifier:
+    name: Tests, types et construction (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # Même installation que la publication : les scripts d'installation restent permis (esbuild, onnxruntime-node).
+      # Les machines GitHub ont les outils de compilation que better-sqlite3 peut demander.
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
