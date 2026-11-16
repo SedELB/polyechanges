@@ -114,21 +114,20 @@ const readItems = (params: URLSearchParams, key: Key): string[] =>
   clean(params.getAll(key).flatMap((v) => v.split(',').map(decodeItem)));
 
 /**
- * Valeurs reconnues par `parse`, sans doublon, `max` au plus, dans l'ordre du lien. Les autres vont dans `dropped` ;
- * un doublon d'une valeur gardée n'y va pas (elle figure dans la sélection).
+ * Valeurs reconnues par `parse` (qui rend la valeur elle-même, typée), sans doublon, `max` au plus, dans l'ordre du
+ * lien ; les autres vont dans `dropped`, une fois chacune.
  */
 function keep<T extends string>(
   values: string[],
   parse: (v: string) => T | undefined,
   max: number,
-  dropped: string[],
+  dropped: Set<string>,
 ): T[] {
   const kept: T[] = [];
-  for (const v of values) {
+  for (const v of new Set(values)) {
     const value = parse(v);
-    if (value !== undefined && kept.includes(value)) continue;
     if (value !== undefined && kept.length < max) kept.push(value);
-    else dropped.push(v);
+    else dropped.add(v);
   }
   return kept;
 }
@@ -143,15 +142,16 @@ function keep<T extends string>(
  * cours, `choix` une université. Sans `etape` reconnue, l'outil s'ouvre sur la carte sans pays, sinon sur le choix
  * des cours.
  *
- * `dropped` donne chaque valeur du lien écartée (inconnue, non admissible, en trop, étape inconnue ou ramenée), par
- * clé dans l'ordre du format ; les doublons, les valeurs vides et les clés inconnues sont ignorés sans être signalés.
+ * `dropped` donne une fois chaque valeur du lien écartée (inconnue, non admissible, en trop, étape inconnue ou
+ * ramenée), par clé dans l'ordre du format ; les doublons d'une valeur gardée, les valeurs vides et les clés inconnues
+ * sont ignorés sans être signalés.
  */
 export function decodeSelection(query: string | URLSearchParams, data: SiteData): DecodedSelection {
   const params = typeof query === 'string' ? new URLSearchParams(query) : query;
   const countries = new Map<string, CountryCode>(data.universities.map((u) => [u.countryCode, u.countryCode]));
   const eligible = new Set(data.polyCourses.filter((c) => c.eligible).map((c) => c.sigle));
   const universityIds = new Set(data.universities.map((u) => u.id));
-  const dropped: string[] = [];
+  const dropped = new Set<string>();
 
   const content: Content = {
     countryCode: keep(readValues(params, 'pays'), (v) => countries.get(v), 1, dropped).at(0) ?? null,
@@ -161,8 +161,8 @@ export function decodeSelection(query: string | URLSearchParams, data: SiteData)
   };
   const wanted = keep(readValues(params, 'etape'), (v) => (isStep(v) ? v : undefined), 1, dropped).at(0);
   const step = reachableStep(wanted ?? defaultStep(content.countryCode), content);
-  if (wanted !== undefined && step !== wanted) dropped.push(wanted);
-  return { selection: { ...content, step }, dropped };
+  if (wanted !== undefined && step !== wanted) dropped.add(wanted);
+  return { selection: { ...content, step }, dropped: [...dropped] };
 }
 
 /**

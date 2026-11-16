@@ -160,6 +160,30 @@ describe('decodeSelection', () => {
     });
   });
 
+  it('signale une seule fois une valeur écartée répétée, même sous plusieurs clés', () => {
+    const query = [
+      'pays=ZZ&pays=ZZ',
+      'cours=INF9999,INF9999&cours=INF9999',
+      'choix=ntu-tw,nycu-tw,ncku-tw,tohoku-jp,tohoku-jp',
+      'etape=fin&etape=fin',
+    ].join('&');
+    expect(decode(query)).toEqual({
+      selection: sel({ choices: ['ntu-tw', 'nycu-tw', 'ncku-tw'] }),
+      dropped: ['ZZ', 'INF9999', 'tohoku-jp', 'fin'],
+    });
+    expect(decode('pays=ZZ&cours=ZZ&choix=ZZ&etape=ZZ').dropped).toEqual(['ZZ']);
+    // Étape ramenée qui est aussi une valeur écartée d'une autre clé.
+    expect(decode('cours=choix&etape=choix')).toEqual({ selection: sel(), dropped: ['choix'] });
+  });
+
+  it('écarte les noms hérités des objets JavaScript', () => {
+    const query = 'pays=constructor&trimestre=__proto__&cours=toString,hasOwnProperty&choix=valueOf&etape=__proto__';
+    expect(decode(query)).toEqual({
+      selection: sel(),
+      dropped: ['constructor', '__proto__', 'toString', 'hasOwnProperty', 'valueOf'],
+    });
+  });
+
   it('garde 3 universités au plus et signale les suivantes', () => {
     expect(decode('choix=ntu-tw,nycu-tw,ncku-tw,tohoku-jp&etape=choix')).toEqual({
       selection: sel({ choices: ['ntu-tw', 'nycu-tw', 'ncku-tw'], step: 'choix' }),
