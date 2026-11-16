@@ -76,7 +76,7 @@ function OutilPage({ data, today }: DataPageProps) {
 }
 
 export const page: PageDefinition = {
-  path: '/',
+  path: '/outil',
   title: 'Trouver mes équivalences',
   nav: { label: 'Équivalences', order: 20 },
   Component: OutilPage,
