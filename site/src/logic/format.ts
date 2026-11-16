@@ -1,4 +1,5 @@
 import type { HostCourseOut } from '../../../shared/siteData';
+import type { Level } from '../../../shared/types';
 
 /** Nombre au dixième, virgule décimale. */
 export const formatNumber = (n: number): string => String(Math.round(n * 10) / 10).replace('.', ',');
@@ -38,3 +39,6 @@ export const formatCredits = (n: number, suffix = ''): string => `${formatNumber
 
 /** Cycle d’études d’un cours d’accueil, tel qu’affiché. */
 export const CYCLE_LABEL: Record<HostCourseOut['level'], string> = { undergrad: '1er cycle', grad: 'Cycles supérieurs' };
+
+/** Niveau d’une correspondance, tel qu’affiché. */
+export const LEVEL_LABEL: Record<Level, string> = { elevee: 'élevée', moyenne: 'moyenne', faible: 'faible' };

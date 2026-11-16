@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import type { PolyCourseOut, SiteData } from '../../../shared/siteData';
-import { CYCLE_LABEL } from '../logic/format';
+import { CYCLE_LABEL, LEVEL_LABEL } from '../logic/format';
 import type { RankedUniversity } from '../logic/rank';
 import { FactSource } from './FactSource';
-import { LEVEL_LABEL, PairDetail } from './PairDetail';
+import { PairDetail } from './PairDetail';
 import { Restrictions } from './Restrictions';
 import './UniversityCard.css';
 
