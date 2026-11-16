@@ -23,6 +23,7 @@ const collectClasses = () => document.querySelectorAll('[class]').forEach((el) =
 
 /** Parcourt l’outil jusqu’à Mes choix, en notant les classes rencontrées à l’étape des cours et à la dernière. */
 async function toMyChoices() {
+  window.history.replaceState(null, '', '#/outil');
   render(<App load={async () => data} today={new Date('2026-11-10T12:00:00')} />);
   fireEvent.click(await screen.findByRole('button', { name: 'Taïwan, 3 universités' }));
   fireEvent.click(screen.getByRole('checkbox', { name: /INF3710/ }));
