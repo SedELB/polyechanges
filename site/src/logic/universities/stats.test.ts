@@ -275,6 +275,8 @@ describe('données publiées', () => {
   const RANK: Record<Level, number> = { elevee: 2, moyenne: 1, faible: 0 };
   /** Niveau puis contenu couvert en un seul nombre (le contenu couvert est entre 0 et 1). */
   const strength = (m: MatchOut): number => RANK[m.level] * 10 + m.contentScore;
+  /** Faits affichés de chaque fiche, avec l'identifiant de l'université. */
+  const facts = data.universities.flatMap((u) => factRows(u).map((r) => ({ id: u.id, ...r })));
 
   it('une entrée par université (15), dans l’ordre des données', () => {
     expect(data.universities).toHaveLength(15);
@@ -342,9 +344,19 @@ describe('données publiées', () => {
   });
 
   it('chaque fait affiché a sa source ; aucun mot interdit', () => {
-    const rows = data.universities.flatMap((u) => factRows(u).map((r) => ({ id: u.id, ...r })));
-    expect(rows.filter((r) => r.provenance === undefined).map((r) => `${r.id} ${r.fact}`)).toEqual([]);
-    expectNoForbiddenFacts(rows);
+    expect(facts.filter((r) => r.provenance === undefined).map((r) => `${r.id} ${r.fact}`)).toEqual([]);
+    expectNoForbiddenFacts(facts);
+  });
+
+  it('chaque date de trimestre publiée devient un jour lisible ; heures par crédit sans arrondi', () => {
+    // Les 54 dates publiées, aucune laissée en AAAA-MM-JJ.
+    const dates = facts.filter((r) => r.fact.startsWith('terms.'));
+    expect(dates).toHaveLength(54);
+    for (const r of dates) expect(r.value, `${r.id} ${r.fact}`).toMatch(/^(1er|[2-9]|[12]\d|3[01]) \p{Ll}+ 20\d\d$/u);
+    const hours = new Map(facts.filter((r) => r.fact === 'contactHoursPerCredit').map((r) => [r.id, r.value]));
+    expect(hours.size).toBe(11);
+    expect(hours.get('doshisha-jp')).toBe('11,25 h de contact par crédit');
+    expect(hours.get('ntu-tw')).toBe('16 h de contact par crédit');
   });
 
   it('étendue de chaque trimestre publié : le début précède la fin', () => {
