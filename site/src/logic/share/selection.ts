@@ -24,6 +24,7 @@ type Key = 'pays' | 'trimestre' | 'cours' | 'choix' | 'etape';
 
 /** Étapes dans l'ordre du parcours. */
 const STEPS: readonly Step[] = ['pays', 'cours', 'resultats', 'choix'];
+const LAST_STEP = STEPS[STEPS.length - 1];
 
 /** Ce qu'il faut pour ouvrir chaque étape. */
 const OPENS: Record<Step, (c: Content) => boolean> = {
@@ -139,8 +140,8 @@ function keep<T extends string>(
  * reconnue l'emporte ; les espaces autour d'une valeur sont ignorés.
  *
  * L'étape demandée est ramenée à la plus avancée qui peut s'ouvrir : `cours` veut un pays, `resultats` un pays et un
- * cours, `choix` une université. Sans `etape` reconnue, l'outil s'ouvre sur la carte sans pays, sinon sur le choix
- * des cours.
+ * cours, `choix` une université. Une étape inconnue est ramenée de même depuis la dernière (`choix`). Sans `etape`,
+ * l'outil s'ouvre sur la carte sans pays, sinon sur le choix des cours.
  *
  * `dropped` donne une fois chaque valeur du lien écartée (inconnue, non admissible, en trop, étape inconnue ou
  * ramenée), par clé dans l'ordre du format ; les doublons d'une valeur gardée, les valeurs vides et les clés inconnues
@@ -159,8 +160,11 @@ export function decodeSelection(query: string | URLSearchParams, data: SiteData)
     sigles: keep(readItems(params, 'cours'), (v) => (eligible.has(v) ? v : undefined), Infinity, dropped),
     choices: keep(readItems(params, 'choix'), (v) => (universityIds.has(v) ? v : undefined), MAX_CHOICES, dropped),
   };
-  const wanted = keep(readValues(params, 'etape'), (v) => (isStep(v) ? v : undefined), 1, dropped).at(0);
-  const step = reachableStep(wanted ?? defaultStep(content.countryCode), content);
+  const requested = readValues(params, 'etape');
+  const wanted = keep(requested, (v) => (isStep(v) ? v : undefined), 1, dropped).at(0);
+  // Étape inconnue : ramenée depuis la dernière, comme une étape qui ne peut pas s'ouvrir.
+  const from = wanted ?? (requested.length > 0 ? LAST_STEP : defaultStep(content.countryCode));
+  const step = reachableStep(from, content);
   if (wanted !== undefined && step !== wanted) dropped.add(wanted);
   return { selection: { ...content, step }, dropped: [...dropped] };
 }
