@@ -158,8 +158,8 @@ describe('coquille du site', () => {
     const back = screen.getByRole('link', { name: 'Revenir à l’accueil' });
     expect(back).toHaveAttribute('href', '#/');
     fireEvent.click(back);
-    expect(await screen.findByText('Où voulez-vous aller ?')).toBeInTheDocument();
-    expect(document.title).toBe('Trouver mes équivalences · Polyéchanges');
+    expect(await screen.findByRole('heading', { level: 1, name: /Trouve les cours qui comptent pour ton échange/ })).toBeInTheDocument();
+    expect(document.title).toBe('Accueil · Polyéchanges');
   });
 
   it('le titre de l’onglet suit la page ; le focus va au contenu à chaque changement de page, pas à l’ouverture', async () => {
