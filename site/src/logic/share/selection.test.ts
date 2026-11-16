@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { SiteData } from '../../../../shared/siteData';
 import type { CountryCode, PolyTerm } from '../../../../shared/types';
@@ -317,5 +319,107 @@ describe('isEmptySelection', () => {
     expect(isEmptySelection(sel({ choices: ['ntu-tw'] }))).toBe(false);
     expect(isEmptySelection(sel({ term: 'hiver' }))).toBe(false);
     expect(isEmptySelection(example)).toBe(false);
+  });
+});
+
+/** Générateur pseudo-aléatoire à graine (mulberry32) : les mêmes tirages à chaque passage. */
+function seeded(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** `count` éléments distincts de `items`, dans un ordre tiré au hasard. */
+function sample<T>(random: () => number, items: readonly T[], count: number): T[] {
+  const pool = [...items];
+  for (let i = 0; i < Math.min(count, pool.length); i += 1) {
+    const j = i + Math.floor(random() * (pool.length - i));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, count);
+}
+
+const readData = <T>(file: string): T => JSON.parse(readFileSync(resolve('site/public/data', `${file}.json`), 'utf8')) as T;
+
+describe('données réelles (site/public/data)', () => {
+  const real: SiteData = {
+    meta: readData('meta'),
+    universities: readData('universities'),
+    polyCourses: readData('poly-courses'),
+    hostCourses: readData('host-courses'),
+    matches: readData('matches'),
+    notions: readData('notions'),
+  };
+  const eligible = real.polyCourses.filter((c) => c.eligible).map((c) => c.sigle);
+  const ineligible = real.polyCourses.filter((c) => !c.eligible).map((c) => c.sigle);
+  const ids = real.universities.map((u) => u.id);
+  const countries = [...new Set(real.universities.map((u) => u.countryCode))];
+  const country = real.universities[0].countryCode;
+
+  it("l'exemple du format se relit tel quel", () => {
+    expect(decodeSelection(EXAMPLE, real)).toEqual({ selection: example, dropped: [] });
+  });
+
+  it("chaque cours admissible fait l'aller-retour, seul ou tous ensemble dans l'ordre donné", () => {
+    expect(eligible.length).toBeGreaterThan(0);
+    for (const sigle of eligible) {
+      const s = sel({ countryCode: country, sigles: [sigle], step: 'resultats' });
+      expect(roundTrip(s, real), sigle).toEqual({ selection: s, dropped: [] });
+    }
+    const all = sel({ countryCode: country, sigles: [...eligible].reverse(), step: 'resultats' });
+    expect(roundTrip(all, real)).toEqual({ selection: all, dropped: [] });
+  });
+
+  it('les cours non admissibles sont écartés et signalés', () => {
+    expect(ineligible.length).toBeGreaterThan(0);
+    const { selection, dropped } = decodeSelection(`pays=${country}&cours=${[...ineligible, eligible[0]].join(',')}`, real);
+    expect(selection.sigles).toEqual([eligible[0]]);
+    expect(dropped).toEqual(ineligible);
+  });
+
+  it("chaque université fait l'aller-retour, seule ou par 3", () => {
+    expect(ids.length).toBeGreaterThan(0);
+    for (const id of ids) {
+      const s = sel({ choices: [id], step: 'choix' });
+      expect(roundTrip(s, real), id).toEqual({ selection: s, dropped: [] });
+    }
+    for (let i = 0; i < ids.length; i += MAX_CHOICES) {
+      const s = sel({ countryCode: country, choices: ids.slice(i, i + MAX_CHOICES), step: 'choix' });
+      expect(roundTrip(s, real)).toEqual({ selection: s, dropped: [] });
+    }
+  });
+
+  it("chaque pays d'au moins une université fait l'aller-retour", () => {
+    for (const countryCode of countries) {
+      const s = sel({ countryCode, step: 'cours' });
+      expect(roundTrip(s, real), countryCode).toEqual({ selection: s, dropped: [] });
+    }
+  });
+
+  it("sigles, identifiants et codes de pays réels s'écrivent tels quels dans le lien", () => {
+    const choices = ids.slice(0, MAX_CHOICES);
+    const query = encodeSelection(sel({ countryCode: country, term: 'hiver', sigles: eligible, choices, step: 'choix' }));
+    expect(query).toBe(`pays=${country}&trimestre=hiver&cours=${eligible.join(',')}&choix=${choices.join(',')}&etape=choix`);
+    expect(query).toMatch(/^[A-Za-z0-9=&,-]+$/);
+  });
+
+  it("des sélections tirées au hasard font l'aller-retour (graine fixe)", () => {
+    const random = seeded(20261116);
+    const pick = <T>(items: readonly T[]): T => items[Math.floor(random() * items.length)];
+    for (let i = 0; i < 500; i += 1) {
+      const s = sel({
+        countryCode: random() < 0.2 ? null : pick(countries),
+        term: pick<PolyTerm>(['automne', 'hiver']),
+        sigles: sample(random, eligible, Math.floor(random() * 6)),
+        choices: sample(random, ids, Math.floor(random() * (MAX_CHOICES + 1))),
+        step: pick(STEPS),
+      });
+      expect(roundTrip(s, real), encodeSelection(s)).toEqual({ selection: { ...s, step: expectedStep(s) }, dropped: [] });
+    }
   });
 });
