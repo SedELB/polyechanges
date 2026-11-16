@@ -1,0 +1,24 @@
+# Mises à jour proposées une fois par mois, regroupées pour limiter le bruit.
+# Chaque proposition passe par le flux « Vérifications » avant toute fusion.
+# Le modèle de comparaison n'est pas concerné : il est épinglé par le critère gelé (data/criterion/), et
+# @huggingface/transformers est ignoré pour qu'une mise à jour ne change jamais les niveaux en silence.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      outils-de-developpement:
+        dependency-type: development
+      dependances-du-site:
+        dependency-type: production
+        exclude-patterns:
+          - '@huggingface/transformers'
+    ignore:
+      - dependency-name: '@huggingface/transformers'
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
