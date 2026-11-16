@@ -226,11 +226,11 @@ function text(value: string | null): string | null {
   return trimmed === '' ? null : trimmed;
 }
 
-/** Date d'un trimestre d'accueil au format du site ; null si elle n'est pas publiée. */
+/** Date d'un trimestre d'accueil au format du site ; null si elle n'est pas publiée (absente ou blanche). */
 const termDay =
   (term: HostTerm, key: keyof TermDates) =>
   (u: University): string | null => {
-    const iso = u.terms[term]?.[key] ?? null;
+    const iso = text(u.terms[term]?.[key] ?? null);
     return iso === null ? null : formatDay(iso);
   };
 
@@ -276,7 +276,7 @@ export interface TermSpan {
   end: string | null;
 }
 
-/** Du début à la fin des examens, ou à défaut à la fin du trimestre ; null pour une borne non publiée. */
+/** Du début à la fin des examens, ou à défaut à la fin du trimestre ; null pour une borne non publiée (absente ou blanche). */
 export function termSpan(dates: TermDates | null): TermSpan {
-  return { start: dates?.start ?? null, end: dates?.examsEnd ?? dates?.end ?? null };
+  return { start: text(dates?.start ?? null), end: text(dates?.examsEnd ?? null) ?? text(dates?.end ?? null) };
 }

@@ -220,6 +220,11 @@ describe('factRows', () => {
     ]);
   });
 
+  it('une date blanche compte comme non publiée, comme pour la vérification des sources', () => {
+    const u: University = { ...ntu, terms: { fall: { start: '', end: '  ', examsEnd: '2026-12-18' }, spring: null } };
+    expect(values(u).filter(([fact]) => fact.startsWith('terms.'))).toEqual([['terms.fall.examsEnd', '18 décembre 2026']]);
+  });
+
   it('texte publié sans espaces autour ; un texte blanc compte comme non publié', () => {
     const rows = Object.fromEntries(values({ ...ntu, restrictions: '  GEM students may take up to 3 courses.\n', exchangeContact: '  ' }));
     expect(rows.restrictions).toBe('GEM students may take up to 3 courses.');
@@ -252,6 +257,10 @@ describe('termSpan', () => {
     expect(termSpan({ start: null, end: null, examsEnd: '2026-08-05' })).toEqual({ start: null, end: '2026-08-05' });
     expect(termSpan({ start: '2026-09-14', end: null, examsEnd: null })).toEqual({ start: '2026-09-14', end: null });
     expect(termSpan(null)).toEqual({ start: null, end: null });
+  });
+
+  it('date blanche : non publiée, sans masquer la fin du trimestre', () => {
+    expect(termSpan({ start: ' ', end: '2026-12-14', examsEnd: '' })).toEqual({ start: null, end: '2026-12-14' });
   });
 });
 
