@@ -2,9 +2,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { findQuoteSpans, snapshotText } from '../provenance/snapshotText.js';
 import type { PoliteFetcher } from '../fetch/politeFetch.js';
-import { MOVEON_DASHBOARD_URL, MOVEON_FRAMEWORKS, dashboardForm, fetchDashboardPartners, parseMoveOnDashboard, splitPrograms } from './moveOnDashboard.js';
+import { MOVEON_DASHBOARD_URL, MOVEON_FRAMEWORKS, dashboardForm, detailForm, fetchDashboardPartners, parseMoveOnDashboard, splitPrograms } from './moveOnDashboard.js';
 
 const sample = readFileSync(new URL('./fixtures/dashboard-sample.json', import.meta.url), 'utf8');
+const detailSample = readFileSync(new URL('./fixtures/detail-sample.json', import.meta.url), 'utf8');
 const fullCopy = new URL('../../data/raw/_recherche/moveon/moveon-list.json', import.meta.url);
 
 describe('dashboardForm', () => {
@@ -15,6 +16,41 @@ describe('dashboardForm', () => {
       'searched_data[framework_name_ids]': '10',
       ajaxload: '0',
     });
+  });
+});
+
+describe('detailForm', () => {
+  it("demande la fiche détaillée d'une entente par core_id et relation_id", () => {
+    expect(detailForm('369', '1195')).toEqual({
+      action: 'load_report_data_on_ajax_load',
+      'searched_data[publisher_id]': '10',
+      'searched_data[core_id]': '369',
+      'searched_data[relation_id]': '1195',
+      ajaxload: '0',
+    });
+  });
+});
+
+describe('parseMoveOnDashboard sur une fiche détaillée', () => {
+  const [p] = parseMoveOnDashboard(detailSample);
+
+  it('lit les champs propres à la fiche, en plus de ceux de la liste', () => {
+    expect(p).toMatchObject({ relationId: '1195', coreId: '369', name: 'Stellenbosch University' });
+    const f = p.fields;
+    expect(f.gpa?.value).toBe('2.6');
+    expect(f.languageRequirements?.value).toMatch(/^Oui - Équivalent à English B2/);
+    expect(f.housing?.value).toBe('Oui');
+    expect(f.fallTerm?.value).toBe('Juillet à Décembre');
+    expect(f.winterTerm?.value).toBe('Février à Juillet');
+    expect(f.contact?.value).toBe('exchange@sun.ac.za');
+    expect(f.comments?.value).toContain('ZAR 9');
+  });
+
+  it('chaque extrait est une ligne exacte du texte de la copie JSON, valeurs sur plusieurs lignes comprises', async () => {
+    const pages = await snapshotText(Buffer.from(detailSample), 'application/json');
+    for (const quote of [p.nameQuote, ...Object.values(p.fields).map((f) => f!.quote)]) {
+      expect(findQuoteSpans(pages, quote)).toHaveLength(1);
+    }
   });
 });
 
