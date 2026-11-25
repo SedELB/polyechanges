@@ -10,8 +10,16 @@ export interface TestServer {
   close(): Promise<void>;
 }
 
+export interface TestServerOptions {
+  /** Contenu de robots.txt (défaut : tout est permis sauf /prive). */
+  robotsTxt?: string;
+  /** Statut de robots.txt aux `robotsFailures` premiers appels (ex. 429), puis 200. */
+  robotsStatus?: number;
+  robotsFailures?: number;
+}
+
 /** Petit serveur local pour les tests : robots.txt, /catalogue, /prive/x, /pdf, /panne et des routes de panne. */
-export async function startTestServer(): Promise<TestServer> {
+export async function startTestServer(options: TestServerOptions = {}): Promise<TestServer> {
   const userAgents: string[] = [];
   const hits: string[] = [];
   const appels = new Map<string, number>();
@@ -24,8 +32,13 @@ export async function startTestServer(): Promise<TestServer> {
     const route = path.split('?')[0];
     userAgents.push(String(req.headers['user-agent'] ?? ''));
     if (path === '/robots.txt') {
+      if (options.robotsStatus !== undefined && n <= (options.robotsFailures ?? Infinity)) {
+        res.statusCode = options.robotsStatus;
+        res.end('refus');
+        return;
+      }
       res.setHeader('content-type', 'text/plain');
-      res.end('User-agent: *\nDisallow: /prive\n');
+      res.end(options.robotsTxt ?? 'User-agent: *\nDisallow: /prive\n');
     } else if (route === '/echo') {
       const chunks: Buffer[] = [];
       req.on('data', (c: Buffer) => chunks.push(c));
@@ -51,6 +64,19 @@ export async function startTestServer(): Promise<TestServer> {
         res.setHeader('content-type', 'text/html');
         res.end('revenu');
       }
+    } else if (route === '/trop-vite' || route === '/trop-vite-long') {
+      // 429 au premier appel de cette URL exacte (Retry-After : 2 s, ou 120 s pour la variante longue), puis succès
+      if (n === 1) {
+        res.statusCode = 429;
+        res.setHeader('retry-after', route === '/trop-vite' ? '2' : '120');
+        res.end('trop de requêtes');
+      } else {
+        res.setHeader('content-type', 'text/html');
+        res.end('servi');
+      }
+    } else if (route === '/toujours429') {
+      res.statusCode = 429;
+      res.end('trop de requêtes');
     } else if (route === '/toujours503') {
       res.statusCode = 503;
       res.end('indisponible');

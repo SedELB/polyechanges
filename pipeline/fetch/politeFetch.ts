@@ -40,7 +40,28 @@ export interface PoliteFetcherOptions {
 
 interface Robots {
   isAllowed(url: string, ua?: string): boolean | undefined;
+  getCrawlDelay(ua?: string): number | undefined;
 }
+
+/** Attente maximale demandée par un `Retry-After` (429 ou 503) que le collecteur accepte de respecter. */
+export const MAX_RETRY_AFTER_MS = 60_000;
+
+/** Lit `Retry-After` (secondes ou date HTTP) en millisecondes, plafonné à `MAX_RETRY_AFTER_MS` ; 0 s'il est absent ou illisible. */
+export function retryAfterMs(header: string | null, nowMs: number): number {
+  if (!header) return 0;
+  const value = header.trim();
+  let ms: number;
+  if (/^\d+$/.test(value)) ms = Number(value) * 1000;
+  else {
+    const date = Date.parse(value);
+    if (Number.isNaN(date)) return 0;
+    ms = date - nowMs;
+  }
+  return Math.min(MAX_RETRY_AFTER_MS, Math.max(0, ms));
+}
+
+/** Statuts qui méritent une nouvelle tentative, en plus des erreurs réseau : trop de requêtes, et toute erreur 5xx. */
+const isRetryable = (status: number) => status === 429 || status >= 500;
 
 // Les types du paquet (CommonJS) ne décrivent pas l'import par défaut sous NodeNext.
 const robotsParser = robotsModule as unknown as (url: string, robotsTxt: string) => Robots;
@@ -54,13 +75,18 @@ export function createPoliteFetcher(opts: PoliteFetcherOptions = {}): PoliteFetc
   const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
 
   const lastRequestAt = new Map<string, number>();
+  /** Délai propre à un hôte : max(minDelayMs, Crawl-delay de son robots.txt). */
+  const delayByOrigin = new Map<string, number>();
+  /** Pas de requête vers cet hôte avant cet instant (Retry-After). */
+  const notBefore = new Map<string, number>();
   const robotsByOrigin = new Map<string, Promise<Robots | null>>();
 
   async function waitTurn(origin: string): Promise<void> {
     // Le créneau est réservé de façon synchrone : deux appels concurrents ne partagent jamais le même.
     const last = lastRequestAt.get(origin);
     const t = now();
-    const slot = last === undefined ? t : Math.max(t, last + minDelayMs);
+    const delay = delayByOrigin.get(origin) ?? minDelayMs;
+    const slot = Math.max(t, last === undefined ? t : last + delay, notBefore.get(origin) ?? t);
     lastRequestAt.set(origin, slot);
     if (slot > t) await sleep(slot - t);
   }
@@ -97,7 +123,10 @@ export function createPoliteFetcher(opts: PoliteFetcherOptions = {}): PoliteFetc
     return Buffer.concat(chunks);
   }
 
-  /** Une requête vers l'hôte, lecture du corps comprise, avec délai et nouvelles tentatives (5xx, erreur réseau, délai dépassé). */
+  /**
+   * Une requête vers l'hôte, lecture du corps comprise, avec délai et nouvelles tentatives (429, 5xx, erreur réseau,
+   * délai dépassé). Un 429 ou un 503 avec `Retry-After` repousse la tentative suivante d'autant (60 s au plus).
+   */
   async function request(url: string, form?: Record<string, string>): Promise<Fetched> {
     const origin = new URL(url).origin;
     let lastError: unknown;
@@ -113,7 +142,11 @@ export function createPoliteFetcher(opts: PoliteFetcherOptions = {}): PoliteFetc
           signal: AbortSignal.timeout(timeoutMs),
         });
         const body = await readBody(res, url);
-        if (res.status >= 500) throw new Error(`HTTP ${res.status} pour ${url}`);
+        if (isRetryable(res.status)) {
+          const wait = retryAfterMs(res.headers.get('retry-after'), now());
+          if (wait > 0) notBefore.set(origin, Math.max(notBefore.get(origin) ?? 0, now() + wait));
+          throw new Error(`HTTP ${res.status} pour ${url}`);
+        }
         return {
           status: res.status,
           ok: res.ok,
@@ -131,9 +164,15 @@ export function createPoliteFetcher(opts: PoliteFetcherOptions = {}): PoliteFetc
 
   async function loadRobots(origin: string): Promise<Robots | null> {
     const robotsUrl = `${origin}/robots.txt`;
+    // Un 429 ou un 5xx persistant fait échouer `request` : l'hôte n'est alors pas considéré comme ouvert.
     const res = await request(robotsUrl);
     if (!res.ok) return null; // pas de robots.txt (404 et autres 4xx) : tout est permis
-    return robotsParser(robotsUrl, res.body.toString('utf8'));
+    const robots = robotsParser(robotsUrl, res.body.toString('utf8'));
+    const crawlDelay = robots.getCrawlDelay(USER_AGENT);
+    if (crawlDelay !== undefined && Number.isFinite(crawlDelay) && crawlDelay > 0) {
+      delayByOrigin.set(origin, Math.max(minDelayMs, crawlDelay * 1000));
+    }
+    return robots;
   }
 
   function getRobots(origin: string): Promise<Robots | null> {
