@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { findQuoteSpans, snapshotText } from '../provenance/snapshotText.js';
-import { MOVEON_FRAMEWORKS, dashboardForm, parseMoveOnDashboard, splitPrograms } from './moveOnDashboard.js';
+import type { PoliteFetcher } from '../fetch/politeFetch.js';
+import { MOVEON_DASHBOARD_URL, MOVEON_FRAMEWORKS, dashboardForm, fetchDashboardPartners, parseMoveOnDashboard, splitPrograms } from './moveOnDashboard.js';
 
 const sample = readFileSync(new URL('./fixtures/dashboard-sample.json', import.meta.url), 'utf8');
 const fullCopy = new URL('../../data/raw/_recherche/moveon/moveon-list.json', import.meta.url);
@@ -83,5 +84,23 @@ describe('parseMoveOnDashboard', () => {
     expect(new Set(all.map((p) => p.countryCode)).size).toBe(36);
     expect(all.filter((p) => p.fields.places).length).toBe(134);
     expect(all.filter((p) => p.lat === null).length).toBe(13);
+  });
+});
+
+describe('fetchDashboardPartners', () => {
+  it('demande la liste des échanges en POST et la lit, sans GET', async () => {
+    const calls: { url: string; form?: Record<string, string> }[] = [];
+    const fetcher: PoliteFetcher = {
+      get: async () => {
+        throw new Error('GET inattendu');
+      },
+      post: async (url, form) => {
+        calls.push({ url, form });
+        return { body: Buffer.from(sample), contentType: 'text/html; charset=UTF-8', url };
+      },
+    };
+    const partners = await fetchDashboardPartners(fetcher);
+    expect(calls).toEqual([{ url: MOVEON_DASHBOARD_URL, form: dashboardForm(MOVEON_FRAMEWORKS.exchange) }]);
+    expect(partners.map((p) => p.name)).toEqual(['Stellenbosch University', 'Doshisha University']);
   });
 });

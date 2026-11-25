@@ -5,7 +5,7 @@ import type { University } from '../../shared/types.js';
 import { locateInPages } from '../provenance/verify.js';
 import { snapshotText } from '../provenance/snapshotText.js';
 import { mergeDashboard, slugFor, type DashboardCopy } from './dashboardRegistry.js';
-import { parseMoveOnDashboard } from './moveOnDashboard.js';
+import { MOVEON_DASHBOARD_URL, parseMoveOnDashboard } from './moveOnDashboard.js';
 import { loadUniversities, parseUniversities } from './registry.js';
 
 const sampleBody = readFileSync(new URL('./fixtures/dashboard-sample.json', import.meta.url));
@@ -111,7 +111,11 @@ describe('mergeDashboard', () => {
   const registryFile = new URL('../../data/universities.json', import.meta.url);
   it.skipIf(realCopy === undefined || !existsSync(registryFile))('copie réelle : les 15 du registre retrouvées, 121 ajoutées sans erreur', async () => {
     const body = readFileSync(new URL(realCopy!, dir));
-    const registry = loadUniversities(registryFile.pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+    // Le registre d'avant la fusion : sans les universités que la fusion a déjà ajoutées (nom lu dans MoveOn).
+    const registry = loadUniversities(registryFile.pathname.replace(/^\/([A-Za-z]:)/, '$1')).filter(
+      (u) => u.provenance.name?.url !== MOVEON_DASHBOARD_URL,
+    );
+    expect(registry).toHaveLength(15);
     const partners = parseMoveOnDashboard(body.toString('utf8'));
     const { universities, added, missing, invalidCoordinates } = mergeDashboard(registry, partners, await copyOf(body));
     expect(missing).toEqual([]);

@@ -68,6 +68,7 @@ export interface University {
   terms: Record<HostTerm, TermDates | null>;
   restrictions: string | null;
   exchangeContact: string | null;
+  /** `false` = catalogue non public (sourcé) ; `true` sans source = pas encore vérifié, la fiche ne l'affiche pas. */
   catalogPublic: boolean;
   provenance: Partial<Record<UniversityFact, Provenance>>;
 }

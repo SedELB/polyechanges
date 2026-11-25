@@ -287,7 +287,11 @@ const FACT_DISPLAY: Record<DisplayedFact, Omit<UniversityFactRow, 'fact'>> = {
   'terms.spring.examsEnd': { label: 'Fin des examens de printemps', format: termDay('spring', 'examsEnd') },
   restrictions: { label: 'Restrictions pour les étudiants d’échange', format: (u) => text(u.restrictions) },
   exchangeContact: { label: 'Contact des échanges', format: (u) => text(u.exchangeContact) },
-  catalogPublic: { label: 'Catalogue public', format: (u) => (u.catalogPublic ? 'oui' : 'non') },
+  catalogPublic: {
+    label: 'Catalogue public',
+    // Sans source, `true` veut dire « pas encore vérifié » : rien n'est affiché.
+    format: (u) => (u.provenance.catalogPublic === undefined && u.catalogPublic ? null : u.catalogPublic ? 'oui' : 'non'),
+  },
 };
 
 /** Faits affichés sur la fiche d'une université, dans l'ordre de `UNIVERSITY_FACTS`, coordonnées exclues. */

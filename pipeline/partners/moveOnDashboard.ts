@@ -1,3 +1,4 @@
+import type { PoliteFetcher } from '../fetch/politeFetch.js';
 import { normalizeText } from '../provenance/snapshotText.js';
 
 /**
@@ -137,4 +138,10 @@ export function splitPrograms(value: string): string[] {
     .split('||')
     .map((s) => s.trim())
     .filter((s) => s !== '');
+}
+
+/** Télécharge la liste des échanges étudiants du tableau de bord, sans copie brute (vérification du registre). */
+export async function fetchDashboardPartners(fetcher: PoliteFetcher, url: string = MOVEON_DASHBOARD_URL): Promise<DashboardPartner[]> {
+  const res = await fetcher.post(url, dashboardForm(MOVEON_FRAMEWORKS.exchange));
+  return parseMoveOnDashboard(res.body.toString('utf8'));
 }

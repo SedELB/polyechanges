@@ -267,6 +267,11 @@ describe('factRows', () => {
     expect(rows).not.toHaveProperty('contactHoursPerCredit');
   });
 
+  it('« catalogue public : oui » sans source n’est pas affiché (pas encore vérifié)', () => {
+    const unchecked = { ...ntu, catalogPublic: true, provenance: { ...ntu.provenance, catalogPublic: undefined } };
+    expect(Object.fromEntries(values(unchecked))).not.toHaveProperty('catalogPublic');
+  });
+
   it('heures par crédit telles que publiées, avec la virgule décimale', () => {
     const row = factRows({ ...ntu, contactHoursPerCredit: 11.25 }).find((r) => r.fact === 'contactHoursPerCredit');
     expect(row?.value).toBe('11,25 h de contact par crédit');
