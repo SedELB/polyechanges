@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { openDb, type Db } from '../db/open.js';
 import { createPoliteFetcher } from './politeFetch.js';
-import { readSnapshot, takeSnapshot } from './snapshots.js';
+import { readSnapshot, savedFileType, takeSnapshot } from './snapshots.js';
 import { startTestServer, type TestServer } from './testServer.js';
 
 let server: TestServer;
@@ -58,5 +58,12 @@ describe('takeSnapshot', () => {
     const s = await takeSnapshot(db, fetcher, 'ntu-pdf', `${server.base}/pdf`, tmp);
     expect(s.path).toBe(`ntu-pdf/${s.sha256}.pdf`);
     expect(readSnapshot(s, tmp).toString()).toContain('%PDF');
+  });
+});
+
+describe('savedFileType', () => {
+  it('accepte une copie JSON enregistrée et refuse une extension inconnue', () => {
+    expect(savedFileType('data/saved/x/liste.JSON')).toEqual({ contentType: 'application/json', ext: 'json' });
+    expect(() => savedFileType('liste.xml')).toThrow(/\.json/);
   });
 });

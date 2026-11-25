@@ -97,7 +97,7 @@ async function rewriteLinesViews(): Promise<number> {
   const dirs = [RAW_DIR, ...readdirSync(RAW_DIR).map((d) => join(RAW_DIR, d)).filter((d) => statSync(d).isDirectory())];
   for (const dir of dirs) {
     for (const name of readdirSync(dir)) {
-      const m = /^([0-9a-f]{64})\.(html|pdf|txt)$/.exec(name);
+      const m = /^([0-9a-f]{64})\.(html|json|pdf|txt)$/.exec(name);
       if (!m || !existsSync(join(dir, `${m[1]}.lines.txt`))) continue;
       const pages = await snapshotText(readFileSync(join(dir, name)), RAW_CONTENT_TYPES[m[2]]);
       writeFileSync(join(dir, `${m[1]}.lines.txt`), linesListing(pages));

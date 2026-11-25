@@ -91,7 +91,22 @@ export function decodeText(body: Buffer): string {
   return body.toString('utf8');
 }
 
-/** Texte d'une copie brute : pages, puis lignes (une seule page pour du HTML ou du texte brut). */
+/**
+ * Lignes d'un document JSON : une par valeur simple, « chemin = valeur » (`a.b[0].c = texte`), dans l'ordre du
+ * fichier. Les chaînes vides et `null` sont omises ; la valeur est normalisée comme une ligne de texte.
+ */
+function jsonLines(value: unknown, path = ''): string[] {
+  if (value === null || value === undefined) return [];
+  if (Array.isArray(value)) return value.flatMap((v, i) => jsonLines(v, `${path}[${i}]`));
+  if (typeof value === 'object') {
+    return Object.entries(value as Record<string, unknown>).flatMap(([k, v]) => jsonLines(v, path === '' ? k : `${path}.${k}`));
+  }
+  const text = normalizeText(String(value));
+  if (text === '') return [];
+  return [path === '' ? `= ${text}` : `${path} = ${text}`];
+}
+
+/** Texte d'une copie brute : pages, puis lignes (une seule page pour du HTML, du JSON ou du texte brut). */
 export async function snapshotText(body: Buffer, contentType: string): Promise<string[][]> {
   const type = contentType.toLowerCase();
   if (type.includes('pdf')) {
@@ -100,6 +115,7 @@ export async function snapshotText(body: Buffer, contentType: string): Promise<s
     return text.map((page) => page.split(/\r?\n/).map(normalizeText).filter((l) => l !== ''));
   }
   if (type.includes('text/plain')) return [plainLines(decodeText(body))];
+  if (type.includes('json')) return [jsonLines(JSON.parse(decodeText(body)))];
   return [htmlLines(body.toString('utf8'))];
 }
 
