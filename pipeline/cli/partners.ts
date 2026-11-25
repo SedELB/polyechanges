@@ -4,7 +4,7 @@ import { openDb } from '../db/open.js';
 import { createPoliteFetcher } from '../fetch/politeFetch.js';
 import { diffPartners, fetchMoveOnPartners } from '../partners/moveOn.js';
 import { fetchDashboardPartners } from '../partners/moveOnDashboard.js';
-import { mergeLatestDashboard, snapshotDashboard, latestDashboardEntries, snapshotDetails } from '../partners/moveOnSnapshot.js';
+import { mergeLatestDashboard, snapshotDashboard, latestDashboardEntries, snapshotDetails, mergeLatestDetails } from '../partners/moveOnSnapshot.js';
 import { UNIVERSITIES_PATH, buildSkeleton, loadUniversities, parseUniversities } from '../partners/registry.js';
 
 async function init(force: boolean): Promise<number> {
@@ -62,9 +62,12 @@ async function moveOnWrite(): Promise<number> {
       join('data', 'raw'),
       loadUniversities(),
     );
-    parseUniversities(JSON.parse(JSON.stringify(universities)));
-    writeFileSync(UNIVERSITIES_PATH, `${JSON.stringify(universities, null, 2)}
+    const details = await mergeLatestDetails(db, join('data', 'raw'), universities);
+    parseUniversities(JSON.parse(JSON.stringify(details.universities)));
+    writeFileSync(UNIVERSITIES_PATH, `${JSON.stringify(details.universities, null, 2)}
 `);
+    console.log(`${details.read.length} fiches détaillées lues.`);
+    for (const name of details.unknown) console.log(`Fiche d'une université absente du registre : ${name}`);
     console.log(`copie lue : ${join('data', 'raw', snapshot.path)} (${snapshot.fetchedAt})`);
     console.log(`${added.length} universités ajoutées ; ${universities.length} dans ${UNIVERSITIES_PATH}.`);
     for (const id of missing) console.log(`Absente de la copie MoveOn (gardée) : ${id}`);

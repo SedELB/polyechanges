@@ -53,6 +53,11 @@ export const UNIVERSITY_FACTS = [
   'exchange.gpa',
   'exchange.languages',
   'exchange.programs',
+  'exchange.languageRequirements',
+  'exchange.housing',
+  'exchange.fallTerm',
+  'exchange.winterTerm',
+  'exchange.comments',
 ] as const;
 export type UniversityFact = (typeof UNIVERSITY_FACTS)[number];
 
@@ -91,9 +96,21 @@ export interface ExchangeFacts {
   languages: string | null;
   /** Programmes de génie offerts (à titre indicatif), séparés par « || » comme dans MoveOn. */
   programs: string | null;
+  /** Champs de la fiche détaillée MoveOn (une copie par entente) ; absents = fiche pas encore lue. */
+  languageRequirements?: string | null;
+  housing?: string | null;
+  /** Dates approximatives, en texte tel que publié. */
+  fallTerm?: string | null;
+  winterTerm?: string | null;
+  comments?: string | null;
 }
 
 export const EXCHANGE_FACT_KEYS = ['places', 'applications', 'gpa', 'languages', 'programs'] as const satisfies readonly (keyof ExchangeFacts)[];
+
+/**
+ * Champs lus dans la fiche détaillée de chaque entente. « Contact » n'est pas repris : il nomme des personnes.
+ */
+export const DETAIL_FACT_KEYS = ['languageRequirements', 'housing', 'fallTerm', 'winterTerm', 'comments'] as const satisfies readonly (keyof ExchangeFacts)[];
 
 export interface HostCourseInput {
   code: string;

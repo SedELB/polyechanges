@@ -155,6 +155,11 @@ export function filledFacts(u: University): UniversityFact[] {
       case 'exchange.gpa':
       case 'exchange.languages':
       case 'exchange.programs':
+      case 'exchange.languageRequirements':
+      case 'exchange.housing':
+      case 'exchange.fallTerm':
+      case 'exchange.winterTerm':
+      case 'exchange.comments':
         return filled(u.exchange?.[fact.slice('exchange.'.length) as keyof ExchangeFacts]);
       default: {
         const [, term, key] = fact.split('.') as ['terms', 'fall' | 'spring', 'start' | 'end' | 'examsEnd'];
