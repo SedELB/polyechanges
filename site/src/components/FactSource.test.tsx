@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import type { Provenance } from '../../../shared/types';
 import { FactSource } from './FactSource';
 
@@ -29,6 +29,26 @@ describe('FactSource', () => {
     render(<FactSource label="fin des examens" provenance={p} />);
     expect(screen.getByText('Contexte : « 2026 Academic Calendar » (ligne 3)')).toBeInTheDocument();
     expect(screen.getByText('Contexte : « Month of December » (ligne 8)')).toBeInTheDocument();
+  });
+  it('se place dans un paragraphe sans HTML invalide, et le bouton ouvre puis referme le panneau', () => {
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <p>
+        Texte <FactSource label="restrictions" provenance={base} />
+      </p>,
+    );
+    expect(errors).not.toHaveBeenCalled();
+    errors.mockRestore();
+    const button = screen.getByRole('button', { name: 'source' });
+    const panel = document.getElementById(button.getAttribute('aria-controls') ?? '') as HTMLElement;
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(panel).not.toBeVisible();
+    fireEvent.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    expect(panel).toBeVisible();
+    fireEvent.keyDown(panel, { key: 'Escape' });
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(button).toHaveFocus();
   });
   it('sans contexte, n’affiche aucune ligne de contexte', () => {
     render(<FactSource label="fin des examens" provenance={base} />);
