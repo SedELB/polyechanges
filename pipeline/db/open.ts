@@ -71,6 +71,10 @@ const migrations: ((db: Db) => void)[] = [
       ALTER TABLE universities_new RENAME TO universities;
     `);
   },
+  // 5 : faits de l'entente publiés par MoveOn (places, candidatures, moyenne, langues, programmes), en JSON ; NULL = non publié
+  (db) => {
+    db.exec('ALTER TABLE universities ADD COLUMN exchange_json TEXT');
+  },
 ];
 
 function migrate(db: Db): void {

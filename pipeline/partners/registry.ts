@@ -45,6 +45,15 @@ const universitySchema = z.object({
   restrictions: z.string().nullable(),
   exchangeContact: z.string().nullable(),
   catalogPublic: z.boolean(),
+  exchange: z
+    .object({
+      places: z.string().min(1).nullable(),
+      applications: z.string().min(1).nullable(),
+      gpa: z.string().min(1).nullable(),
+      languages: z.string().min(1).nullable(),
+      programs: z.string().min(1).nullable(),
+    })
+    .optional(),
   /** Facultatif dans le fichier : absent = aucune source. */
   provenance: z.partialRecord(z.enum(UNIVERSITY_FACTS), provenanceSchema).default({}),
 });

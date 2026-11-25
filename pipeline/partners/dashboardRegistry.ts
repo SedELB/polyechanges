@@ -1,4 +1,4 @@
-import type { Provenance, University, UniversityFact } from '../../shared/types.js';
+import { EXCHANGE_FACT_KEYS, type ExchangeFacts, type Provenance, type University, type UniversityFact } from '../../shared/types.js';
 import { findQuote, normalizeText } from '../provenance/snapshotText.js';
 import { normalizeName } from './moveOn.js';
 import type { DashboardPartner } from './moveOnDashboard.js';
@@ -12,7 +12,7 @@ export interface DashboardCopy {
 }
 
 export interface DashboardMerge {
-  /** Le registre d'abord, dans son ordre et inchangé, puis les nouvelles universités dans l'ordre de MoveOn. */
+  /** Le registre d'abord, dans son ordre (seuls les faits de l'entente sont relus), puis les nouvelles universités dans l'ordre de MoveOn. */
   universities: University[];
   /** Identifiants des universités ajoutées. */
   added: string[];
@@ -61,6 +61,35 @@ function coordinatesQuote(copy: DashboardCopy, p: DashboardPartner): string {
   throw new Error(`Coordonnées de ${p.name} introuvables comme deux lignes voisines de la copie MoveOn`);
 }
 
+/**
+ * Faits de l'entente (places, candidatures, moyenne, langues, programmes) tels que publiés, chacun avec son extrait.
+ * `undefined` quand MoveOn n'en publie aucun.
+ */
+function exchangeFacts(
+  copy: DashboardCopy,
+  p: DashboardPartner,
+): { exchange: ExchangeFacts; facts: Partial<Record<UniversityFact, Provenance>> } | undefined {
+  const exchange: ExchangeFacts = { places: null, applications: null, gpa: null, languages: null, programs: null };
+  const facts: Partial<Record<UniversityFact, Provenance>> = {};
+  for (const key of EXCHANGE_FACT_KEYS) {
+    const field = p.fields[key];
+    if (!field) continue;
+    exchange[key] = field.value;
+    facts[`exchange.${key}`] = provenance(copy, field.quote);
+  }
+  return Object.keys(facts).length === 0 ? undefined : { exchange, facts };
+}
+
+/** Remplace les faits de l'entente d'une université par ceux de la copie (les anciens sont retirés, même s'ils ne sont plus publiés). */
+function withExchange(u: University, copy: DashboardCopy, p: DashboardPartner): University {
+  const { exchange: _old, ...rest } = u;
+  const kept = Object.fromEntries(Object.entries(u.provenance).filter(([fact]) => !fact.startsWith('exchange.')));
+  const found = exchangeFacts(copy, p);
+  return found
+    ? { ...rest, exchange: found.exchange, provenance: { ...kept, ...found.facts } }
+    : { ...rest, provenance: kept };
+}
+
 /** Nouvelle université tirée de MoveOn : seuls les faits publiés sont remplis, avec leur extrait ; le reste est non publié. */
 function fromDashboard(copy: DashboardCopy, p: DashboardPartner, id: string): University {
   const facts: Partial<Record<UniversityFact, Provenance>> = { name: provenance(copy, p.nameQuote) };
@@ -91,10 +120,12 @@ function fromDashboard(copy: DashboardCopy, p: DashboardPartner, id: string): Un
 
 /**
  * Ajoute au registre les universités de la liste MoveOn qu'il ne connaît pas (même nom normalisé). Les universités
- * déjà présentes gardent leurs faits et leur identifiant ; un identifiant en double est une erreur.
+ * déjà présentes gardent leurs faits et leur identifiant, sauf les faits de l'entente (`exchange`), relus dans la copie
+ * pour toutes ; un identifiant en double est une erreur.
  */
 export function mergeDashboard(registry: University[], partners: DashboardPartner[], copy: DashboardCopy): DashboardMerge {
   const known = new Set(registry.map((u) => u.moveOnName));
+  const byName = new Map(partners.map((p) => [normalizeName(p.name), p]));
   const ids = new Set(registry.map((u) => u.id));
   const seen = new Set<string>();
   const added: University[] = [];
@@ -107,11 +138,17 @@ export function mergeDashboard(registry: University[], partners: DashboardPartne
     if (ids.has(id)) throw new Error(`Identifiant en double : ${id} (« ${name} »)`);
     ids.add(id);
     known.add(name);
-    added.push(fromDashboard(copy, p, id));
+    added.push(withExchange(fromDashboard(copy, p, id), copy, p));
     if (p.lat !== null && !plausible(p)) invalidCoordinates.push(id);
   }
   return {
-    universities: [...registry, ...added],
+    universities: [
+      ...registry.map((u) => {
+        const p = byName.get(u.moveOnName);
+        return p ? withExchange(u, copy, p) : u;
+      }),
+      ...added,
+    ],
     added: added.map((u) => u.id),
     missing: registry.filter((u) => !seen.has(u.moveOnName)).map((u) => u.id),
     invalidCoordinates,

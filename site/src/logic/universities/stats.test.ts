@@ -12,6 +12,7 @@ import {
   UNIVERSITY_FACT_ROWS,
   countrySummary,
   factRows,
+  programList,
   termSpan,
   universityStats,
   type DisplayedFact,
@@ -294,6 +295,28 @@ describe('factRows', () => {
     const rows = Object.fromEntries(values({ ...ntu, restrictions: '  GEM students may take up to 3 courses.\n', exchangeContact: '  ' }));
     expect(rows.restrictions).toBe('GEM students may take up to 3 courses.');
     expect(rows).not.toHaveProperty('exchangeContact');
+  });
+
+  it('faits de l’entente MoveOn tels que publiés, programmes séparés par des virgules ; absents sans `exchange`', () => {
+    const u: University = {
+      ...ntu,
+      exchange: {
+        places: '5 places disponibles pour 2026-2027',
+        applications: '0 candidature (2025-2026)',
+        gpa: '2.5/4',
+        languages: '  ',
+        programs: 'Génie civil|| Génie logiciel||',
+      },
+    };
+    expect(values(u).filter(([fact]) => fact.startsWith('exchange.'))).toEqual([
+      ['exchange.places', '5 places disponibles pour 2026-2027'],
+      ['exchange.applications', '0 candidature (2025-2026)'],
+      ['exchange.gpa', '2.5/4'],
+      ['exchange.programs', 'Génie civil, Génie logiciel'],
+    ]);
+    expect(programList(u)).toEqual(['Génie civil', 'Génie logiciel']);
+    expect(programList(ntu)).toEqual([]);
+    expect(values(ntu).some(([fact]) => fact.startsWith('exchange.'))).toBe(false);
   });
 
   it('joint la source de chaque fait, rien quand elle n’a pas été relevée', () => {
