@@ -1,5 +1,6 @@
 import type { HostCourseOut, PolyCourseOut, SiteData } from '../../../../shared/siteData';
 import type { CountryCode, Level, PolyTerm, University } from '../../../../shared/types';
+import { countryName } from '../countries';
 import { TERM_MAP, type Candidate, type RankedUniversity } from '../rank';
 
 /** Trimestre de départ à Poly, ou `tous` : aucun filtre de trimestre. */
@@ -26,9 +27,21 @@ export function countryRank(code: CountryCode): number {
   return rank === -1 ? COUNTRY_ORDER.length : rank;
 }
 
-/** Universités : pays (CN, JP, KR, TW), puis nom en ordre français. */
+/**
+ * Pays : CN, JP, KR, TW, puis les autres par nom français et par code. Chaque pays est ainsi contigu (une seule
+ * colonne de groupe dans la matrice de couverture).
+ */
+export function compareCountries(a: CountryCode, b: CountryCode): number {
+  return (
+    countryRank(a) - countryRank(b) ||
+    countryName(a).localeCompare(countryName(b), 'fr') ||
+    (a < b ? -1 : a > b ? 1 : 0)
+  );
+}
+
+/** Universités : pays (voir `compareCountries`), puis nom en ordre français. */
 export function compareUniversities(a: University, b: University): number {
-  return countryRank(a.countryCode) - countryRank(b.countryCode) || a.name.localeCompare(b.name, 'fr');
+  return compareCountries(a.countryCode, b.countryCode) || a.name.localeCompare(b.name, 'fr');
 }
 
 /** Candidats : niveau décroissant, contenu couvert décroissant, puis code du cours d'accueil (ordre du classement). */

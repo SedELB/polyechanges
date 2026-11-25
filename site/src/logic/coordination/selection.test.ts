@@ -64,6 +64,19 @@ describe('compareUniversities', () => {
     expect(sorted.map((u) => u.name)).toEqual(['École A', 'Ecole B', 'Zeta University']);
   });
 
+  it('range les autres pays après TW, par nom français, chacun d’un seul tenant', () => {
+    const at = (id: string, name: string, countryCode: string): University => ({ ...university('ntu-tw'), id, name, countryCode });
+    const sorted = [
+      at('fr2', 'B', 'FR'),
+      at('de', 'A', 'DE'),
+      at('fr1', 'A', 'FR'),
+      at('za', 'A', 'ZA'),
+      at('tw', 'Z', 'TW'),
+    ].sort(compareUniversities);
+    // Afrique du Sud, Allemagne, France : ordre des noms français, pas des codes.
+    expect(sorted.map((u) => u.id)).toEqual(['tw', 'za', 'de', 'fr1', 'fr2']);
+  });
+
   it('suit l’ordre des pays', () => {
     expect((['TW', 'KR', 'JP', 'CN'] as const).map(countryRank)).toEqual([3, 2, 1, 0]);
   });
