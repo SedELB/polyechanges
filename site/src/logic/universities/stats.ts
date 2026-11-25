@@ -22,10 +22,21 @@ export interface UniversityPair {
   poly: PolyCourseOut;
 }
 
+/** Un cours de Poly qui a au moins une paire dans l'université : nombre de ses paires et la plus forte. */
+export interface PolyCourseCoverage {
+  poly: PolyCourseOut;
+  /** Paires de ce cours de Poly avec les cours de l'université. */
+  pairs: number;
+  /** Sa paire la plus forte, dans l'ordre de `bestPairs`. */
+  best: UniversityPair;
+}
+
 /** Chiffres d'une université partenaire, tirés de ses cours lus et de leurs paires. */
 export interface UniversityStats {
   /** Cours d'accueil lus. */
   courses: number;
+  /** Cours dont la source dit qu'ils sont donnés en anglais ; les autres sont de langue non précisée. */
+  english: number;
   /** Cours de 1er cycle. */
   undergrad: number;
   /** Cours des cycles supérieurs. */
@@ -44,6 +55,8 @@ export interface UniversityStats {
   polySiglesMatched: string[];
   /** Au plus `MAX_BEST_PAIRS` paires : niveau décroissant, contenu couvert décroissant, puis code du cours. */
   bestPairs: UniversityPair[];
+  /** Cours de Poly présents dans les données qui ont au moins une paire ici, triés par sigle. */
+  coverage: PolyCourseCoverage[];
   /** Plus ancien horodatage de collecte de ses cours, tel qu'exporté ; null sans cours ni date lisible. */
   oldestCollectedAt: string | null;
   /** Plus récent horodatage de collecte de ses cours, tel qu'exporté ; null sans cours ni date lisible. */
@@ -126,8 +139,11 @@ function levelCounts(matches: readonly MatchOut[]): Record<Level, number> {
   return counts;
 }
 
-/** Meilleures paires ; une paire dont le cours de Poly manque aux données est comptée mais pas montrée. */
-function bestPairs(
+/**
+ * Paires montrables, de la plus forte à la plus faible ; une paire dont le cours d'accueil ou le cours de Poly manque
+ * aux données est comptée mais pas montrée.
+ */
+function rankedPairs(
   matches: readonly MatchOut[],
   hostById: ReadonlyMap<number, HostCourseOut>,
   polyBySigle: ReadonlyMap<string, PolyCourseOut>,
@@ -138,8 +154,14 @@ function bestPairs(
       const poly = polyBySigle.get(match.polySigle);
       return course && poly ? [{ match, course, poly }] : [];
     })
-    .sort(comparePairs)
-    .slice(0, MAX_BEST_PAIRS);
+    .sort(comparePairs);
+}
+
+/** Paires regroupées par cours de Poly, triées par sigle ; la plus forte est la première de son groupe. */
+function coverageOf(ranked: readonly UniversityPair[]): PolyCourseCoverage[] {
+  return [...groupBy(ranked, (p) => p.poly.sigle).values()]
+    .map((pairs) => ({ poly: pairs[0]!.poly, pairs: pairs.length, best: pairs[0]! }))
+    .sort((a, b) => byCode(a.poly.sigle, b.poly.sigle));
 }
 
 /**
@@ -157,11 +179,13 @@ export function universityStats(data: SiteData): Map<string, UniversityStats> {
     data.universities.map((university): [string, UniversityStats] => {
       const courses = coursesOf.get(university.id) ?? [];
       const matches = matchesOf.get(university.id) ?? [];
+      const ranked = rankedPairs(matches, hostById, polyBySigle);
       const { oldest, latest } = collectedRange(courses);
       return [
         university.id,
         {
           courses: courses.length,
+          english: count(courses, (c) => c.language === 'en'),
           undergrad: count(courses, (c) => c.level === 'undergrad'),
           grad: count(courses, (c) => c.level === 'grad'),
           withDescription: count(courses, (c) => c.description.trim() !== ''),
@@ -170,7 +194,8 @@ export function universityStats(data: SiteData): Map<string, UniversityStats> {
           termUnknown: count(courses, (c) => c.terms.length === 0),
           matches: levelCounts(matches),
           polySiglesMatched: [...new Set(matches.map((m) => m.polySigle))].sort(byCode),
-          bestPairs: bestPairs(matches, hostById, polyBySigle),
+          bestPairs: ranked.slice(0, MAX_BEST_PAIRS),
+          coverage: coverageOf(ranked),
           oldestCollectedAt: oldest,
           latestCollectedAt: latest,
           status: statusOf(university, unread),

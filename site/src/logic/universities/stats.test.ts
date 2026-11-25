@@ -54,9 +54,18 @@ describe('universityStats', () => {
     expect(stats.get('nycu-tw')).toMatchObject({ matches: { elevee: 1, moyenne: 0, faible: 0 }, polySiglesMatched: ['INF3710'] });
   });
 
+  it('compte les cours dont la source dit qu’ils sont donnés en anglais', () => {
+    // CSIE3060 est de langue non précisée.
+    expect(stats.get('ntu-tw')).toMatchObject({ courses: 6, english: 5 });
+    expect(stats.get('nycu-tw')).toMatchObject({ courses: 1, english: 1 });
+    const unknown = withHosts((c) => ({ ...c, language: 'unknown' }));
+    expect(universityStats(unknown).get('ntu-tw')).toMatchObject({ courses: 6, english: 0 });
+  });
+
   it('université sans cours : tout à zéro, sans paire ni date de collecte', () => {
     expect(stats.get('ncku-tw')).toEqual({
       courses: 0,
+      english: 0,
       undergrad: 0,
       grad: 0,
       withDescription: 0,
@@ -66,6 +75,7 @@ describe('universityStats', () => {
       matches: { elevee: 0, moyenne: 0, faible: 0 },
       polySiglesMatched: [],
       bestPairs: [],
+      coverage: [],
       oldestCollectedAt: null,
       latestCollectedAt: null,
       status: 'catalogue_non_public',
@@ -78,8 +88,42 @@ describe('universityStats', () => {
       matches: { elevee: 0, moyenne: 0, faible: 0 },
       polySiglesMatched: [],
       bestPairs: [],
+      coverage: [],
       status: 'ok',
     });
+  });
+
+  it('couverture : chaque cours de Poly apparié, par sigle, avec son nombre de paires et la plus forte', () => {
+    const coverage = stats.get('ntu-tw')!.coverage;
+    expect(coverage.map((c) => [c.poly.sigle, c.pairs, c.best.course.code, c.best.match.level])).toEqual([
+      // CSIE3050 et CSIE3060 couvrent INF3405 à 50 % : la paire moyenne l’emporte sur la faible.
+      ['INF3405', 2, 'CSIE3060', 'moyenne'],
+      ['INF3710', 2, 'CSIE3010', 'elevee'],
+      ['LOG3430', 2, 'CSIE3020', 'moyenne'],
+    ]);
+    for (const c of coverage) {
+      expect(c.best.poly).toBe(c.poly);
+      expect(c.best.match.polySigle).toBe(c.poly.sigle);
+    }
+    expect(stats.get('nycu-tw')!.coverage.map((c) => [c.poly.sigle, c.pairs])).toEqual([['INF3710', 1]]);
+  });
+
+  it('couverture : à égalité de niveau, le contenu couvert puis le code du cours départagent', () => {
+    // Deux paires faibles de LOG3430 : la plus couverte gagne, puis, à égalité, le plus petit code.
+    const extra = [
+      { ...fixtureData.matches[4]!, hostCourseId: 5, contentScore: 0.9 },
+      { ...fixtureData.matches[4]!, hostCourseId: 6, contentScore: 0.9 },
+    ];
+    const data = { ...fixtureData, matches: fixtureData.matches.filter((m) => m.polySigle !== 'LOG3430' || m.hostCourseId !== 2).concat(extra) };
+    const log = universityStats(data).get('ntu-tw')!.coverage.find((c) => c.poly.sigle === 'LOG3430')!;
+    expect([log.pairs, log.best.course.code]).toEqual([3, 'CSIE3050']);
+  });
+
+  it('couverture : un cours de Poly absent des données n’y figure pas, mais reste dans les sigles appariés', () => {
+    const data = { ...fixtureData, polyCourses: fixtureData.polyCourses.filter((p) => p.sigle !== 'INF3405') };
+    const s = universityStats(data).get('ntu-tw')!;
+    expect(s.coverage.map((c) => c.poly.sigle)).toEqual(['INF3710', 'LOG3430']);
+    expect(s.polySiglesMatched).toEqual(['INF3405', 'INF3710', 'LOG3430']);
   });
 
   it('garde au plus cinq paires : niveau, puis contenu couvert, puis code du cours', () => {
@@ -321,6 +365,7 @@ describe('données publiées', () => {
   it('chiffres de chaque université cohérents entre eux', () => {
     for (const [id, s] of stats) {
       expect(s.undergrad + s.grad, id).toBe(s.courses);
+      expect(s.english, id).toBeLessThanOrEqual(s.courses);
       expect(s.withDescription, id).toBeLessThanOrEqual(s.courses);
       expect(s.fall + s.spring + s.termUnknown, id).toBeGreaterThanOrEqual(s.courses);
       expect(s.oldestCollectedAt === null, id).toBe(s.courses === 0);
@@ -341,6 +386,18 @@ describe('données publiées', () => {
         const next = s.bestPairs[i + 1];
         if (next && strength(next.match) === strength(p.match)) expect(p.course.code <= next.course.code, id).toBe(true);
       });
+    }
+  });
+
+  it('couverture : tous les cours de Poly appariés, chacun avec toutes ses paires et la plus forte', () => {
+    for (const [id, s] of stats) {
+      const own = data.matches.filter((m) => hostById.get(m.hostCourseId)?.universityId === id);
+      expect(s.coverage.map((c) => c.poly.sigle), id).toEqual(s.polySiglesMatched);
+      expect(s.coverage.reduce((n, c) => n + c.pairs, 0), id).toBe(own.length);
+      for (const c of s.coverage) {
+        const strongest = Math.max(...own.filter((m) => m.polySigle === c.poly.sigle).map(strength));
+        expect(strength(c.best.match), `${id} ${c.poly.sigle}`).toBe(strongest);
+      }
     }
   });
 

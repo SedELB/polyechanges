@@ -1,0 +1,374 @@
+/* Fiche d’une université partenaire (« /universites/:id »). Jetons de styles.css uniquement ; les chiffres clés et
+   les nombres par niveau viennent de universites.css. */
+
+/* -------------------------------------------------------- Fil d’Ariane */
+
+/* Même bande que l’en-tête de page, juste au-dessus : les deux se lisent comme un seul bloc. */
+.uni-crumbs {
+  background: var(--surface);
+}
+
+.uni-crumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  align-items: center;
+  margin-block: 0;
+  padding: var(--space-3) 0 0;
+  font-size: var(--text-sm);
+  list-style: none;
+}
+
+.uni-crumbs__list > li {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+/* Chevron entre deux étapes, dessiné en CSS : rien n’est ajouté au texte lu. */
+.uni-crumbs__list > li + li::before {
+  content: '';
+  flex: none;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-top: 1.5px solid var(--ink-soft);
+  border-right: 1.5px solid var(--ink-soft);
+  transform: rotate(45deg);
+}
+
+.uni-crumbs__list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 600;
+}
+
+.uni-crumbs__list [aria-current='page'] {
+  color: var(--ink-soft);
+}
+
+.uni-crumbs + .page-header .page-header__inner {
+  padding-top: var(--space-3);
+}
+
+/* ------------------------------------------------------------- En-tête */
+
+.uni-header__moveon {
+  flex: 1 1 100%;
+  margin-top: calc(-1 * var(--space-3));
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.uni-header__actions {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Lien externe : icône de sortie, de la couleur du texte. */
+.uni-external__icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+a.uni-external:not(.btn) {
+  display: inline-flex;
+  gap: 0.4em;
+  align-items: center;
+}
+
+/* ------------------------------------------------------------ Sections */
+
+.uni-section__lead {
+  max-width: 70ch;
+  color: var(--ink-soft);
+}
+
+.uni-section__note {
+  max-width: 70ch;
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.uni-section__link {
+  min-height: var(--tap);
+  font-weight: 600;
+}
+
+/* ----------------------------------------------------- Fiche (faits) */
+
+/* Colonne de lecture : des valeurs courtes ne flottent pas dans un tableau de toute la largeur. */
+.uni-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  max-width: 54rem;
+}
+
+.uni-facts th[scope='row'] {
+  width: 30%;
+  min-width: 7.5rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.uni-facts td {
+  color: var(--ink);
+}
+
+.uni-facts__url {
+  overflow-wrap: anywhere;
+}
+
+.uni-facts__none {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+/* ----------------------------------------------------------- Trimestres */
+
+.uni-terms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .uni-terms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.uni-term {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.uni-term__head {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.uni-term__title {
+  font-size: var(--text-lg);
+}
+
+.uni-term__poly {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.uni-term__period {
+  font-weight: 700;
+}
+
+.uni-term__dates {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.uni-term__date {
+  display: grid;
+  grid-template-columns: minmax(7rem, 38%) minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  font-size: var(--text-sm);
+  border-bottom: 1px solid var(--line);
+}
+
+.uni-term__date > dt {
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.uni-term__date > dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.uni-term__missing {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.uni-term__warning {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--level-mid-soft);
+  border-left: 3px solid var(--level-mid);
+  border-radius: var(--radius-sm);
+}
+
+.uni-term__courses {
+  margin-top: auto;
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+/* -------------------------------------------------------- Cours (chiffres) */
+
+.uni-figures > .stat {
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* ---------------------------------------------- Correspondances les plus fortes */
+
+.uni-pairs__summary {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.uni-pairs {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uni-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Grand écran : une ligne par paire, le niveau et la charge dans une colonne à droite. */
+@media (min-width: 64rem) {
+  .uni-pair {
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  .uni-pair .uni-pair__meta {
+    flex-direction: column;
+    gap: var(--space-1);
+    align-items: flex-start;
+    align-self: stretch;
+    justify-content: center;
+    padding: 0 0 0 var(--space-5);
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+.uni-pair__courses {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: start;
+}
+
+@media (min-width: 48rem) {
+  .uni-pair__courses {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+.uni-pair__course {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  align-items: baseline;
+  min-width: 0;
+}
+
+.uni-pair__side {
+  flex: 1 1 100%;
+  margin-bottom: 0.125rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.uni-pair__code {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.uni-pair__cycle {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+/* Flèche entre les deux cours : vers la droite côte à côte, vers le bas l’un sous l’autre. */
+.uni-pair__arrow {
+  align-self: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--ink-soft);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8h10M8.5 3.5 13 8l-4.5 4.5' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8h10M8.5 3.5 13 8l-4.5 4.5' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transform: rotate(90deg);
+}
+
+@media (min-width: 48rem) {
+  .uni-pair__arrow {
+    transform: none;
+  }
+}
+
+.uni-pair__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  padding-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+}
+
+/* ------------------------------------------------------- Cours de Poly */
+
+/* Assez large pour garder chaque titre lisible : sur téléphone, le tableau défile dans son cadre. */
+.uni-coverage {
+  min-width: 40rem;
+}
+
+.uni-coverage th[scope='row'] {
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.uni-coverage__code {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------- Suite */
+
+.uni-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  align-items: center;
+}
