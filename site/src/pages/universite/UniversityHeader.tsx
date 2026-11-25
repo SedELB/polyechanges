@@ -47,7 +47,7 @@ export function UniversityHeader({ university, stats, compared }: { university: 
   return (
     <>
       <Breadcrumbs university={university} />
-      <PageHeader eyebrow="Université partenaire" title={university.name} lead={`${university.city}, ${countryName(university.countryCode)}`}>
+      <PageHeader eyebrow="Université partenaire" title={university.name} lead={[university.city.trim(), countryName(university.countryCode)].filter(Boolean).join(', ')}>
         {otherMoveOnName && (
           <p className="uni-header__moveon">
             Nom dans MoveON : <span lang="en">{moveOn}</span>
@@ -57,9 +57,11 @@ export function UniversityHeader({ university, stats, compared }: { university: 
           <Link to={toolPath(university)} className="btn">
             {COMPARE_LABEL}
           </Link>
-          <ExternalLink href={university.website} className="btn btn--secondary">
-            Site web de l’université
-          </ExternalLink>
+          {university.website.trim() !== '' && (
+            <ExternalLink href={university.website} className="btn btn--secondary">
+              Site web de l’université
+            </ExternalLink>
+          )}
           {university.catalogUrl && (
             <ExternalLink href={university.catalogUrl} className="btn btn--secondary">
               Catalogue des cours
