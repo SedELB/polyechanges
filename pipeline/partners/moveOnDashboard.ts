@@ -20,7 +20,22 @@ export function dashboardForm(frameworkId: number): Record<string, string> {
   };
 }
 
-/** Libellés MoveOn (entités HTML décodées) → nom du champ. */
+/**
+ * Corps du formulaire POST qui demande la fiche détaillée d'une entente (même action que la liste). La réponse a
+ * la forme de la liste, avec une seule entrée et plus de champs (essai du 25 nov. 2026 sur Stellenbosch :
+ * exigences linguistiques, résidences, dates des sessions, contact, commentaires, documents, adresse, téléphone).
+ */
+export function detailForm(coreId: string, relationId: string): Record<string, string> {
+  return {
+    action: 'load_report_data_on_ajax_load',
+    'searched_data[publisher_id]': '10',
+    'searched_data[core_id]': coreId,
+    'searched_data[relation_id]': relationId,
+    ajaxload: '0',
+  };
+}
+
+/** Libellés MoveOn (entités HTML décodées) → nom du champ. Les six derniers ne paraissent que dans la fiche détaillée. */
 const FIELD_LABELS: Readonly<Record<string, DashboardFieldName>> = {
   'Type de mobilité': 'mobility',
   'Programmes de génie offerts (à titre indicatif)': 'programs',
@@ -29,9 +44,28 @@ const FIELD_LABELS: Readonly<Record<string, DashboardFieldName>> = {
   'Moyenne requise': 'gpa',
   "Langue d'enseignement": 'languages',
   Ville: 'city',
+  'Exigences linguistiques': 'languageRequirements',
+  'Résidences disponibles': 'housing',
+  'Date approx. session automne': 'fallTerm',
+  'Date approx session hiver': 'winterTerm',
+  Contact: 'contact',
+  'Commentaires supplémentaires': 'comments',
 };
 
-export type DashboardFieldName = 'mobility' | 'programs' | 'places' | 'applications' | 'gpa' | 'languages' | 'city';
+export type DashboardFieldName =
+  | 'mobility'
+  | 'programs'
+  | 'places'
+  | 'applications'
+  | 'gpa'
+  | 'languages'
+  | 'city'
+  | 'languageRequirements'
+  | 'housing'
+  | 'fallTerm'
+  | 'winterTerm'
+  | 'contact'
+  | 'comments';
 
 /** Valeur publiée telle quelle, et la ligne exacte de la copie JSON qui la porte (« chemin = valeur »). */
 export interface DashboardField {
