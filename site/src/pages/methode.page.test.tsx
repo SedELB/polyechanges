@@ -53,6 +53,13 @@ describe('page Méthode', () => {
     expect(today).toHaveTextContent(`${published.matches.length} ont un niveau`);
   });
 
+  it('la phrase sur les ECTS ne compte que les universités dont le système de crédits est publié', () => {
+    const { container } = show(published);
+    const known = published.universities.filter((u) => u.creditSystem !== null).length;
+    expect(known).toBeLessThan(published.universities.length);
+    expect(container).toHaveTextContent(`des ${known} universités dont le système de crédits est publié`);
+  });
+
   it('les limites disent que les niveaux ne sont vérifiés par aucun humain', () => {
     show(published);
     const limits = screen.getByRole('region', { name: 'Limites connues' });

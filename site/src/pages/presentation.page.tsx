@@ -93,7 +93,8 @@ function PresentationPage({ data }: PageProps) {
       </Section>
       <Section id="chiffres" title="En chiffres" tone="muted" narrow>
         <div className="methode-stats">
-          <Stat value={integer(figures.universities)} label="universités lues" />
+          <Stat value={integer(figures.universities)} label="universités partenaires" />
+          <Stat value={integer(figures.catalogsRead)} label="catalogues lus" />
           <Stat value={integer(figures.hostCourses)} label="cours d’accueil" />
           <Stat value={integer(figures.gridCourses)} label="cours de Poly comparés" />
           <Stat value={integer(figures.matches)} label="correspondances proposées" />

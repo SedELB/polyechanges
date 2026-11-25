@@ -267,8 +267,8 @@ export function LevelSection({ data, figures, example }: { data: SiteData; figur
           </p>
           <p className="small">
             {ects === 0
-              ? `Aujourd’hui, aucune des ${integer(figures.universities)} universités ne compte en ECTS : toutes sont comparées en heures de contact.`
-              : `Aujourd’hui, ${integer(ects)} des ${integer(figures.universities)} universités comptent en ECTS.`}
+              ? `Aujourd’hui, aucune des ${integer(figures.creditSystemKnown)} universités dont le système de crédits est publié ne compte en ECTS : toutes sont comparées en heures de contact.`
+              : `Aujourd’hui, ${integer(ects)} des ${integer(figures.creditSystemKnown)} universités dont le système de crédits est publié comptent en ECTS.`}
           </p>
         </li>
       </ol>
