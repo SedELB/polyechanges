@@ -304,6 +304,12 @@ const FACT_DISPLAY: Record<DisplayedFact, Omit<UniversityFactRow, 'fact'>> = {
       return list.length === 0 ? null : list.join(', ');
     },
   },
+  // Faits de la fiche détaillée MoveOn de l'entente, tels que publiés (« Contact » n'est pas repris).
+  'exchange.languageRequirements': { label: 'Exigences linguistiques', format: (u) => text(u.exchange?.languageRequirements ?? null) },
+  'exchange.housing': { label: 'Résidences disponibles', format: (u) => text(u.exchange?.housing ?? null) },
+  'exchange.fallTerm': { label: 'Session d’automne (dates approximatives)', format: (u) => text(u.exchange?.fallTerm ?? null) },
+  'exchange.winterTerm': { label: 'Session d’hiver (dates approximatives)', format: (u) => text(u.exchange?.winterTerm ?? null) },
+  'exchange.comments': { label: 'Commentaires de l’entente', format: (u) => text(u.exchange?.comments ?? null) },
 };
 
 /** Programmes de génie publiés pour l'entente (MoveOn les sépare par « || ») ; liste vide si non publiés. */

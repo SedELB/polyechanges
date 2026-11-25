@@ -319,6 +319,25 @@ describe('factRows', () => {
     expect(values(ntu).some(([fact]) => fact.startsWith('exchange.'))).toBe(false);
   });
 
+  it('faits de la fiche détaillée tels que publiés, après ceux de la liste ; non publiés omis', () => {
+    const u: University = {
+      ...ntu,
+      exchange: {
+        places: null, applications: null, gpa: null, languages: null, programs: null,
+        languageRequirements: 'B2 en anglais',
+        housing: 'Oui',
+        fallTerm: null,
+        winterTerm: 'Janvier à juin',
+        comments: '  ',
+      },
+    };
+    expect(factRows(u).filter((r) => r.fact.startsWith('exchange.')).map((r) => [r.label, r.value])).toEqual([
+      ['Exigences linguistiques', 'B2 en anglais'],
+      ['Résidences disponibles', 'Oui'],
+      ['Session d’hiver (dates approximatives)', 'Janvier à juin'],
+    ]);
+  });
+
   it('joint la source de chaque fait, rien quand elle n’a pas été relevée', () => {
     const row = (fact: DisplayedFact) => factRows(ntu).find((r) => r.fact === fact);
     expect(row('contactHoursPerCredit')?.provenance).toMatchObject({ quote: 'One credit equals 18 hours of contact' });

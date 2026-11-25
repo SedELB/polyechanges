@@ -4,7 +4,7 @@ import type { Db } from '../db/open.js';
 import { RobotsDisallowedError, type PoliteFetcher } from '../fetch/politeFetch.js';
 import { readSnapshot, takeSnapshot, type RawSnapshot } from '../fetch/snapshots.js';
 import { snapshotText } from '../provenance/snapshotText.js';
-import { mergeDashboard, type DashboardCopy, type DashboardMerge } from './dashboardRegistry.js';
+import { mergeDashboard, mergeDetails, type DashboardCopy, type DashboardMerge, type DetailCopy, type DetailsMerge } from './dashboardRegistry.js';
 import { MOVEON_DASHBOARD_URL, MOVEON_FRAMEWORKS, dashboardForm, detailForm, parseMoveOnDashboard, type DashboardPartner } from './moveOnDashboard.js';
 
 /** Source de la liste des ententes d'échange : une seule pour tout le registre, rattachée à aucune université. */
@@ -200,4 +200,42 @@ export async function snapshotDetails(
     }
   }
   return run;
+}
+
+/** Copie vérifiée (empreinte) et son texte, prête à citer. */
+async function verifiedCopy(snapshot: RawSnapshot, rawDir: string): Promise<{ body: Buffer; copy: DashboardCopy }> {
+  const body = readSnapshot(snapshot, rawDir);
+  const sha256 = createHash('sha256').update(body).digest('hex');
+  if (sha256 !== snapshot.sha256) throw new Error(`Copie modifiée : ${snapshot.path} (sha256 ${sha256}, attendu ${snapshot.sha256})`);
+  return { body, copy: { url: snapshot.url, retrievedAt: snapshot.fetchedAt, sha256, pages: await snapshotText(body, 'application/json') } };
+}
+
+/**
+ * Fusionne au registre la dernière copie lisible de chaque fiche détaillée (sources `moveon-fiche-*`), sans rien
+ * télécharger ; une fiche refusée (autre entente) est ignorée, une copie modifiée arrête tout.
+ */
+export async function mergeLatestDetails(db: Db, rawDir: string, registry: University[]): Promise<DetailsMerge> {
+  const rows = db
+    .prepare(
+      `SELECT id, source_id AS sourceId, url, fetched_at AS fetchedAt, sha256, path, content_type AS contentType
+       FROM snapshots WHERE source_id LIKE 'moveon-fiche-%' ORDER BY source_id, fetched_at DESC, id DESC`,
+    )
+    .all() as RawSnapshot[];
+  const details: DetailCopy[] = [];
+  const done = new Set<string>();
+  for (const snapshot of rows) {
+    if (done.has(snapshot.sourceId)) continue;
+    const relationId = snapshot.sourceId.slice('moveon-fiche-'.length);
+    const { body, copy } = await verifiedCopy(snapshot, rawDir);
+    let partners: DashboardPartner[];
+    try {
+      partners = parseMoveOnDashboard(body.toString('utf8'));
+    } catch {
+      continue;
+    }
+    if (partners.length !== 1 || partners[0].relationId !== relationId) continue;
+    done.add(snapshot.sourceId);
+    details.push({ copy, partner: partners[0] });
+  }
+  return mergeDetails(registry, details);
 }

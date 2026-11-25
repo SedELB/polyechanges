@@ -1,4 +1,4 @@
-import { EXCHANGE_FACT_KEYS, type ExchangeFacts, type Provenance, type University, type UniversityFact } from '../../shared/types.js';
+import { DETAIL_FACT_KEYS, EXCHANGE_FACT_KEYS, type ExchangeFacts, type Provenance, type University, type UniversityFact } from '../../shared/types.js';
 import { findQuote, normalizeText } from '../provenance/snapshotText.js';
 import { normalizeName } from './moveOn.js';
 import type { DashboardPartner } from './moveOnDashboard.js';
@@ -80,14 +80,68 @@ function exchangeFacts(
   return Object.keys(facts).length === 0 ? undefined : { exchange, facts };
 }
 
-/** Remplace les faits de l'entente d'une université par ceux de la copie (les anciens sont retirés, même s'ils ne sont plus publiés). */
-function withExchange(u: University, copy: DashboardCopy, p: DashboardPartner): University {
+const NO_EXCHANGE: ExchangeFacts = { places: null, applications: null, gpa: null, languages: null, programs: null };
+
+/** Retire de la provenance les faits `exchange.<clé>` des clés données. */
+function withoutFacts(u: University, keys: readonly string[]): Partial<Record<UniversityFact, Provenance>> {
+  const drop = new Set(keys.map((k) => `exchange.${k}`));
+  return Object.fromEntries(Object.entries(u.provenance).filter(([fact]) => !drop.has(fact)));
+}
+
+/** Assemble `exchange` : absent quand aucun champ n'est publié. */
+function assemble(u: University, exchange: ExchangeFacts, provenance: Partial<Record<UniversityFact, Provenance>>): University {
   const { exchange: _old, ...rest } = u;
-  const kept = Object.fromEntries(Object.entries(u.provenance).filter(([fact]) => !fact.startsWith('exchange.')));
+  const published = Object.values(exchange).some((v) => v !== null && v !== undefined);
+  return published ? { ...rest, exchange, provenance } : { ...rest, provenance };
+}
+
+/**
+ * Remplace les faits de la liste (places, candidatures, moyenne, langues, programmes) par ceux de la copie (les anciens
+ * sont retirés, même s'ils ne sont plus publiés) ; les champs de la fiche détaillée sont gardés.
+ */
+function withExchange(u: University, copy: DashboardCopy, p: DashboardPartner): University {
+  const details = Object.fromEntries(DETAIL_FACT_KEYS.filter((k) => u.exchange?.[k] !== undefined).map((k) => [k, u.exchange?.[k]]));
   const found = exchangeFacts(copy, p);
-  return found
-    ? { ...rest, exchange: found.exchange, provenance: { ...kept, ...found.facts } }
-    : { ...rest, provenance: kept };
+  return assemble(u, { ...(found?.exchange ?? NO_EXCHANGE), ...details }, { ...withoutFacts(u, EXCHANGE_FACT_KEYS), ...found?.facts });
+}
+
+/** Fiche détaillée d'une entente : sa copie et ce qu'on y lit. */
+export interface DetailCopy {
+  copy: DashboardCopy;
+  partner: DashboardPartner;
+}
+
+export interface DetailsMerge {
+  universities: University[];
+  /** Identifiants des universités dont la fiche a été lue. */
+  read: string[];
+  /** Fiches dont l'université n'est pas dans le registre (nom MoveOn). */
+  unknown: string[];
+}
+
+/**
+ * Relit dans la fiche détaillée de chaque entente les champs de `DETAIL_FACT_KEYS`, chacun avec son extrait dans la
+ * copie de la fiche ; les anciens sont retirés (non publié = absent de la fiche). Universités sans fiche : inchangées.
+ */
+export function mergeDetails(registry: University[], details: DetailCopy[]): DetailsMerge {
+  const byName = new Map(details.map((d) => [normalizeName(d.partner.name), d]));
+  const known = new Set(registry.map((u) => u.moveOnName));
+  const read: string[] = [];
+  const universities = registry.map((u) => {
+    const d = byName.get(u.moveOnName);
+    if (d === undefined) return u;
+    read.push(u.id);
+    const exchange: ExchangeFacts = { ...(u.exchange ?? NO_EXCHANGE) };
+    const facts: Partial<Record<UniversityFact, Provenance>> = {};
+    for (const key of DETAIL_FACT_KEYS) {
+      const field = d.partner.fields[key];
+      exchange[key] = field ? field.value : null;
+      if (field) facts[`exchange.${key}`] = provenance(d.copy, field.quote);
+    }
+    return assemble(u, exchange, { ...withoutFacts(u, DETAIL_FACT_KEYS), ...facts });
+  });
+  const unknown = details.filter((d) => !known.has(normalizeName(d.partner.name))).map((d) => d.partner.name);
+  return { universities, read, unknown };
 }
 
 /** Nouvelle université tirée de MoveOn : seuls les faits publiés sont remplis, avec leur extrait ; le reste est non publié. */

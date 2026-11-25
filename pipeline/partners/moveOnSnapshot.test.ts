@@ -6,7 +6,7 @@ import { openDb, type Db } from '../db/open.js';
 import type { PoliteFetcher } from '../fetch/politeFetch.js';
 import { MOVEON_DASHBOARD_URL, dashboardForm, detailForm, MOVEON_FRAMEWORKS } from './moveOnDashboard.js';
 import { RobotsDisallowedError } from '../fetch/politeFetch.js';
-import { MOVEON_DASHBOARD_SOURCE_ID, detailSourceId, latestDashboardEntries, latestDashboardSnapshot, mergeLatestDashboard, snapshotDashboard, snapshotDetail, snapshotDetails } from './moveOnSnapshot.js';
+import { MOVEON_DASHBOARD_SOURCE_ID, detailSourceId, latestDashboardEntries, latestDashboardSnapshot, mergeLatestDashboard, mergeLatestDetails, snapshotDashboard, snapshotDetail, snapshotDetails } from './moveOnSnapshot.js';
 import { parseUniversities } from './registry.js';
 
 const sample = readFileSync(new URL('./fixtures/dashboard-sample.json', import.meta.url));
@@ -172,5 +172,25 @@ describe('snapshotDetails', () => {
 
   it('sans copie de la liste, demande de la télécharger d’abord', () => {
     expect(() => latestDashboardEntries(db, tmp)).toThrow(/partners:moveon/);
+  });
+});
+
+describe('mergeLatestDetails', () => {
+  const detailFetcher: PoliteFetcher = { ...fetcher, post: async (url) => ({ body: detail, contentType: 'text/html', url }) };
+
+  it('fusionne la dernière copie de chaque fiche, et refuse une copie modifiée', async () => {
+    const { snapshot, partner } = await snapshotDetail(db, detailFetcher, tmp, { coreId: '369', relationId: '1195' });
+    const registry = parseUniversities([
+      {
+        id: 'stellenbosch-za', name: partner.name, moveOnName: partner.name, countryCode: 'ZA', city: '', lat: null, lng: null,
+        website: '', catalogUrl: null, creditSystem: null, contactHoursPerCredit: null, terms: { fall: null, spring: null },
+        restrictions: null, exchangeContact: null, catalogPublic: true,
+      },
+    ]);
+    const merged = await mergeLatestDetails(db, tmp, registry);
+    expect(merged.read).toEqual(['stellenbosch-za']);
+    expect(merged.universities[0].provenance['exchange.housing']?.sha256).toBe(snapshot.sha256);
+    appendFileSync(join(tmp, snapshot.path), ' ');
+    await expect(mergeLatestDetails(db, tmp, registry)).rejects.toThrow(/modifiée/);
   });
 });

@@ -52,6 +52,11 @@ const universitySchema = z.object({
       gpa: z.string().min(1).nullable(),
       languages: z.string().min(1).nullable(),
       programs: z.string().min(1).nullable(),
+      languageRequirements: z.string().min(1).nullable().optional(),
+      housing: z.string().min(1).nullable().optional(),
+      fallTerm: z.string().min(1).nullable().optional(),
+      winterTerm: z.string().min(1).nullable().optional(),
+      comments: z.string().min(1).nullable().optional(),
     })
     .optional(),
   /** Facultatif dans le fichier : absent = aucune source. */

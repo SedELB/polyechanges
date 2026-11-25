@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { University } from '../../shared/types.js';
 import { locateInPages } from '../provenance/verify.js';
 import { snapshotText } from '../provenance/snapshotText.js';
-import { mergeDashboard, slugFor, type DashboardCopy } from './dashboardRegistry.js';
+import { mergeDashboard, mergeDetails, slugFor, type DashboardCopy } from './dashboardRegistry.js';
 import { MOVEON_DASHBOARD_URL, parseMoveOnDashboard } from './moveOnDashboard.js';
 import { loadUniversities, parseUniversities } from './registry.js';
 
@@ -154,5 +154,53 @@ describe('mergeDashboard', () => {
     expect(universities).toHaveLength(partners.length);
     expect(added).toHaveLength(partners.length - registry.length);
     expect(parseUniversities(JSON.parse(JSON.stringify(universities)))).toHaveLength(partners.length);
+  });
+});
+
+describe('mergeDetails', () => {
+  const detailBody = readFileSync(new URL('./fixtures/detail-sample.json', import.meta.url));
+
+  async function stellenbosch(): Promise<University> {
+    const [p] = parseMoveOnDashboard(detailBody.toString('utf8'));
+    return { ...doshisha, id: 'stellenbosch-za', name: p.name, moveOnName: p.name, countryCode: 'ZA' };
+  }
+
+  it('relit les champs de la fiche, chacun avec son extrait exact dans la copie de la fiche', async () => {
+    const copy = await copyOf(detailBody);
+    const [partner] = parseMoveOnDashboard(detailBody.toString('utf8'));
+    const u = await stellenbosch();
+    const { universities, read, unknown } = mergeDetails([u, doshisha], [{ copy, partner }]);
+    expect(read).toEqual(['stellenbosch-za']);
+    expect(unknown).toEqual([]);
+    expect(universities[1]).toBe(doshisha);
+    const merged = universities[0];
+    expect(merged.exchange?.housing).toBe('Oui');
+    expect(merged.exchange?.places).toBeNull();
+    expect(merged.exchange).not.toHaveProperty('contact');
+    for (const key of ['languageRequirements', 'housing', 'fallTerm', 'winterTerm', 'comments'] as const) {
+      const fact = merged.provenance[`exchange.${key}`];
+      if (merged.exchange?.[key] === null) {
+        expect(fact).toBeUndefined();
+        continue;
+      }
+      expect(fact?.sha256).toBe(copy.sha256);
+      expect(locateInPages(copy.pages, fact!)).toEqual({ status: 'inchangé', found: fact!.locator });
+    }
+    expect(() => parseUniversities(JSON.parse(JSON.stringify(universities)))).not.toThrow();
+  });
+
+  it('la relecture de la liste garde les champs de la fiche', async () => {
+    const copy = await copyOf(detailBody);
+    const [partner] = parseMoveOnDashboard(detailBody.toString('utf8'));
+    const withDetails = mergeDetails([await stellenbosch()], [{ copy, partner }]).universities;
+    const again = mergeDashboard(withDetails, [partner], copy).universities[0];
+    expect(again.exchange?.housing).toBe('Oui');
+    expect(again.provenance['exchange.housing']).toEqual(withDetails[0].provenance['exchange.housing']);
+  });
+
+  it('signale une fiche dont l’université n’est pas au registre', async () => {
+    const copy = await copyOf(detailBody);
+    const [partner] = parseMoveOnDashboard(detailBody.toString('utf8'));
+    expect(mergeDetails([doshisha], [{ copy, partner }]).unknown).toEqual([partner.name]);
   });
 });
