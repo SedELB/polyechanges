@@ -1,4 +1,4 @@
-import type { CountryCode, HostCourseInput } from '../../shared/types.js';
+import type { CountryCode, HostCourseInput, University } from '../../shared/types.js';
 import { hostContactHours } from '../../shared/workload.js';
 import { activeHostCourses } from '../db/hostCourses.js';
 import type { Db } from '../db/open.js';
@@ -264,7 +264,7 @@ export interface SampleEntry {
     sourceUrl: string;
   };
   workload: {
-    creditSystem: 'ECTS' | 'local';
+    creditSystem: University['creditSystem'];
     polyCredits: number;
     polyEctsEquivalent: number;
     polyWeeks: number;

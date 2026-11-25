@@ -22,6 +22,7 @@ function factValue(u: University, fact: UniversityFact): string {
     case 'contactHoursPerCredit':
       return u.contactHoursPerCredit === null ? 'non publié' : `${tenth(u.contactHoursPerCredit)} h de contact par crédit`;
     case 'creditSystem':
+      if (u.creditSystem === null) return 'non publié';
       return u.creditSystem === 'ECTS' ? 'crédits ECTS' : 'crédits propres à l’université';
     case 'terms.fall.start':
       return u.terms.fall?.start ? `automne : début le ${formatDay(u.terms.fall.start)}` : 'non publié';

@@ -57,7 +57,7 @@ function WorkloadBlock({ candidate, poly, university, data }: { candidate: Candi
         {e.gap !== null && <li>Écart : {formatGap(e.gap)}</li>}
       </ul>
       <p className="small">
-        Système de crédits : {university.creditSystem}{" "}
+        Système de crédits : {university.creditSystem ?? "non publié"}{" "}
         <FactSource label="système de crédits" provenance={university.provenance.creditSystem} />
         {university.creditSystem === "local" && university.contactHoursPerCredit !== null && (
           <>

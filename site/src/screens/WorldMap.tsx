@@ -70,8 +70,10 @@ const SHAPES: Shape[] = (() => {
   return shapes;
 })();
 
-function hasPlausibleCoordinates(u: University): boolean {
+function hasPlausibleCoordinates(u: University): u is University & { lat: number; lng: number } {
   return (
+    u.lat !== null &&
+    u.lng !== null &&
     Number.isFinite(u.lat) &&
     Number.isFinite(u.lng) &&
     Math.abs(u.lat) <= 90 &&
