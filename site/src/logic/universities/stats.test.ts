@@ -203,6 +203,22 @@ describe('countrySummary', () => {
       { countryCode: 'TW', universities: 3, courses: 7, matches: 7 },
     ]);
   });
+
+  it('ajoute les autres pays des données après les quatre, dans l’ordre de leur nom', () => {
+    const [first] = fixtureData.universities;
+    const data: SiteData = {
+      ...fixtureData,
+      universities: [
+        ...fixtureData.universities,
+        { ...first!, id: 'b-se', countryCode: 'SE' },
+        { ...first!, id: 'a-de', countryCode: 'DE' },
+      ],
+    };
+    expect(countrySummary(data).slice(4)).toEqual([
+      { countryCode: 'DE', universities: 1, courses: 0, matches: 0 },
+      { countryCode: 'SE', universities: 1, courses: 0, matches: 0 },
+    ]);
+  });
 });
 
 const ntu = fixtureData.universities.find((u) => u.id === 'ntu-tw')!;

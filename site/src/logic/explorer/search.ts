@@ -334,7 +334,7 @@ export function facets(index: ExplorerIndex, query: ExplorerQuery): Facets {
     // Un cours écarté par deux de ces filtres ne compte dans aucune facette.
     if (Number(country) + Number(university) + Number(cycle) < 2) continue;
     if (!filters.rest(entry) || textScore(entry, tokens) === null) continue;
-    if (university && cycle) counts.countryCode[entry.university.countryCode] += 1;
+    if (university && cycle) counts.countryCode[entry.university.countryCode] = (counts.countryCode[entry.university.countryCode] ?? 0) + 1;
     if (country && cycle) counts.universityId[entry.university.id] += 1;
     if (country && university) counts.cycle[entry.course.level] += 1;
   }

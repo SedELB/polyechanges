@@ -5,7 +5,7 @@ import type { Cycle, ExplorerIndex } from '../../logic/explorer/search';
 import { CYCLE_LABEL } from '../../logic/format';
 import type { FilterCounts } from './counts';
 import { formatCount } from './format';
-import { COUNTRY_CODES, type ExplorerState } from './state';
+import { type ExplorerState } from './state';
 
 export const FILTERS_PANEL_ID = 'cours-filtres-panneau';
 const TITLE_ID = 'cours-filtres-titre';
@@ -40,7 +40,7 @@ function Count({ n }: { n: number }) {
 /** Pays qui ont au moins une université dans les données, dans l’ordre de leur nom. */
 function countriesOf(universities: readonly University[]): CountryCode[] {
   const present = new Set(universities.map((u) => u.countryCode));
-  return COUNTRY_CODES.filter((code) => present.has(code)).sort((a, b) => collator.compare(countryShortName(a), countryShortName(b)));
+  return [...present].sort((a, b) => collator.compare(countryShortName(a), countryShortName(b)));
 }
 
 function RadioList<T extends string>({

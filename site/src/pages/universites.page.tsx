@@ -39,7 +39,6 @@ function resultText(shown: number, country: CountryCode | null, search: string):
  * par ville (« ?q= »), cartes regroupées par pays avec le résumé de chaque pays.
  */
 function UniversitesPage({ data, query }: DataPageProps) {
-  const country = parseCountry(query.get('pays'));
   const urlSearch = query.get('q') ?? '';
   // La recherche suit l’adresse (précédent, lien partagé) mais reste à elle si l’adresse ne peut être réécrite.
   const [search, setSearch] = useState(urlSearch);
@@ -51,6 +50,7 @@ function UniversitesPage({ data, query }: DataPageProps) {
 
   const stats = useMemo(() => universityStats(data), [data]);
   const summaries = useMemo(() => countrySummary(data), [data]);
+  const country = parseCountry(query.get('pays'), summaries.map((s) => s.countryCode));
   const terms = useMemo(() => searchTerms(search), [search]);
   const found = useMemo(() => data.universities.filter((u) => matchesSearch(u, terms)), [data, terms]);
 

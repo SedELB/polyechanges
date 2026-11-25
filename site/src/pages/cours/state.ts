@@ -40,8 +40,6 @@ export const INITIAL_STATE: ExplorerState = {
   withMatches: false,
 };
 
-export const COUNTRY_CODES: readonly CountryCode[] = ['CN', 'JP', 'KR', 'TW'];
-
 /** Valeurs écrites dans l’adresse, en français. */
 const CYCLE_VALUE: Record<Cycle, string> = { undergrad: 'premier', grad: 'superieurs' };
 const TERM_VALUE: Record<HostTerm, string> = { fall: 'automne', spring: 'printemps' };
@@ -64,14 +62,13 @@ export function canonicalText(text: string): string {
   return text.replace(/\s+/gu, ' ').trim();
 }
 
-const isCountry = (value: string): value is CountryCode => (COUNTRY_CODES as readonly string[]).includes(value);
-
 /**
  * Recherche cohérente avec les données : pays connus, triés et sans doublon ; université connue et d’un des pays
  * cochés (sinon retirée) ; texte sans espaces superflus.
  */
 export function normalizeState(state: ExplorerState, index: ExplorerIndex): ExplorerState {
-  const countryCodes = [...new Set(state.countryCodes)].filter(isCountry).sort();
+  const present = new Set(index.universities.map((u) => u.countryCode));
+  const countryCodes = [...new Set(state.countryCodes)].filter((code) => present.has(code)).sort();
   const university = state.universityId === null ? undefined : index.universityById.get(state.universityId);
   const keepUniversity = university !== undefined && (countryCodes.length === 0 || countryCodes.includes(university.countryCode));
   return { ...state, text: canonicalText(state.text), countryCodes, universityId: keepUniversity ? university.id : null };
@@ -88,7 +85,7 @@ export function parseState(params: URLSearchParams, index: ExplorerIndex): Explo
     .getAll(PARAMS.country)
     .flatMap((value) => value.split(','))
     .map((value) => value.trim().toUpperCase())
-    .filter(isCountry);
+    .filter((value) => /^[A-Z]{2}$/.test(value));
   return normalizeState(
     {
       text: params.get(PARAMS.text) ?? '',
