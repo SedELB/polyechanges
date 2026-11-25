@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, MouseEvent } from 'react';
-import { hrefFor, navigate, parseHash, useLocation } from './router';
+import { hrefFor, navigate, parseHash, samePath, useLocation } from './router';
 
 export interface LinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
   /** Destination interne : « /chemin », avec au besoin « ?requête ». */
@@ -13,7 +13,7 @@ export interface LinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>,
  */
 export function Link({ to, onClick, ...rest }: LinkProps) {
   const location = useLocation();
-  const current = parseHash(hrefFor(to)).path === location.path;
+  const current = samePath(parseHash(hrefFor(to)).path, location.path);
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);

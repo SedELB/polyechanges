@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { hrefFor, Link, matchPath, navigate, parseHash, resolveRoute, useLocation } from '.';
+import { hrefFor, Link, matchPath, navigate, parseHash, resolveRoute, samePath, useLocation } from '.';
 
 afterEach(() => window.history.replaceState(null, '', '/'));
 
@@ -132,6 +132,18 @@ describe('Link', () => {
     expect(screen.getByTestId('where')).toHaveTextContent('/methode|');
     expect(method).toHaveAttribute('aria-current', 'page');
     expect(home).not.toHaveAttribute('aria-current');
+  });
+
+  it('marque la page courante quand le navigateur encode les accents du chemin', () => {
+    window.history.replaceState(null, '', '#/r%C3%A9sum%C3%A9');
+    render(<Link to="/résumé">Résumé</Link>);
+    expect(screen.getByRole('link')).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('samePath compare les segments décodés', () => {
+    expect(samePath('/r%C3%A9sum%C3%A9', '/résumé')).toBe(true);
+    expect(samePath('/universites/a', '/universites')).toBe(false);
+    expect(samePath('/%E0%A4%A', '/%E0%A4%A')).toBe(true);
   });
 
   it('la requête ne compte pas pour la page courante', () => {

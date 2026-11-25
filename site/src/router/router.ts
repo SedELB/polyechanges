@@ -45,6 +45,13 @@ function segmentsOf(path: string): string[] {
   return path.split('/').filter(Boolean);
 }
 
+/** Deux chemins mènent-ils à la même page ? Les segments sont comparés décodés (« /r%C3%A9sum%C3%A9 » = « /résumé »). */
+export function samePath(a: string, b: string): boolean {
+  const left = segmentsOf(a);
+  const right = segmentsOf(b);
+  return left.length === right.length && left.every((segment, i) => (safeDecode(segment) ?? segment) === (safeDecode(right[i]) ?? right[i]));
+}
+
 /**
  * Compare un chemin à un motif (« /universites/:id »). Rend les paramètres décodés (`{ id: 'ntu-tw' }`), un objet vide
  * pour un motif sans paramètre, ou `null` si le chemin ne correspond pas.
