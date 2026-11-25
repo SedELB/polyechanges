@@ -3,8 +3,8 @@ import { dirname, join } from 'node:path';
 import { openDb } from '../db/open.js';
 import { createPoliteFetcher } from '../fetch/politeFetch.js';
 import { diffPartners, fetchMoveOnPartners } from '../partners/moveOn.js';
-import { snapshotDashboard } from '../partners/moveOnSnapshot.js';
-import { UNIVERSITIES_PATH, buildSkeleton, loadUniversities } from '../partners/registry.js';
+import { mergeLatestDashboard, snapshotDashboard } from '../partners/moveOnSnapshot.js';
+import { UNIVERSITIES_PATH, buildSkeleton, loadUniversities, parseUniversities } from '../partners/registry.js';
 
 async function init(force: boolean): Promise<number> {
   if (existsSync(UNIVERSITIES_PATH) && !force) {
@@ -48,12 +48,37 @@ async function moveOn(): Promise<number> {
   }
 }
 
+/**
+ * Ajoute au registre les universités de la dernière copie MoveOn (sans télécharger) et l'écrit, après validation.
+ * Les universités déjà présentes restent inchangées.
+ */
+async function moveOnWrite(): Promise<number> {
+  const db = openDb(join('data', 'polyechanges.sqlite'));
+  try {
+    const { snapshot, universities, added, missing, invalidCoordinates } = await mergeLatestDashboard(
+      db,
+      join('data', 'raw'),
+      loadUniversities(),
+    );
+    parseUniversities(JSON.parse(JSON.stringify(universities)));
+    writeFileSync(UNIVERSITIES_PATH, `${JSON.stringify(universities, null, 2)}
+`);
+    console.log(`copie lue : ${join('data', 'raw', snapshot.path)} (${snapshot.fetchedAt})`);
+    console.log(`${added.length} universités ajoutées ; ${universities.length} dans ${UNIVERSITIES_PATH}.`);
+    for (const id of missing) console.log(`Absente de la copie MoveOn (gardée) : ${id}`);
+    for (const id of invalidCoordinates) console.log(`Coordonnées hors bornes dans MoveOn (laissées non publiées) : ${id}`);
+    return 0;
+  } finally {
+    db.close();
+  }
+}
+
 async function main(): Promise<number> {
   const [command, ...flags] = process.argv.slice(2);
   if (command === 'init') return init(flags.includes('--force'));
   if (command === 'check') return check();
-  if (command === 'moveon') return moveOn();
-  console.error('Usage : npm run partners:init [-- --force] | npm run partners:check | npm run partners:moveon');
+  if (command === 'moveon') return flags.includes('--write') ? moveOnWrite() : moveOn();
+  console.error('Usage : npm run partners:init [-- --force] | npm run partners:check | npm run partners:moveon [-- --write]');
   return 2;
 }
 

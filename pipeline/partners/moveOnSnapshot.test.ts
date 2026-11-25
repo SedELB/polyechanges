@@ -1,11 +1,12 @@
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { appendFileSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openDb, type Db } from '../db/open.js';
 import type { PoliteFetcher } from '../fetch/politeFetch.js';
 import { MOVEON_DASHBOARD_URL, dashboardForm, MOVEON_FRAMEWORKS } from './moveOnDashboard.js';
-import { MOVEON_DASHBOARD_SOURCE_ID, snapshotDashboard } from './moveOnSnapshot.js';
+import { MOVEON_DASHBOARD_SOURCE_ID, latestDashboardSnapshot, mergeLatestDashboard, snapshotDashboard } from './moveOnSnapshot.js';
+import { parseUniversities } from './registry.js';
 
 const sample = readFileSync(new URL('./fixtures/dashboard-sample.json', import.meta.url));
 
@@ -63,5 +64,35 @@ describe('snapshotDashboard', () => {
       { id: MOVEON_DASHBOARD_SOURCE_ID, university_id: null, url: MOVEON_DASHBOARD_URL },
     ]);
     expect(db.prepare('SELECT COUNT(*) AS n FROM snapshots').get()).toEqual({ n: 2 });
+  });
+});
+
+describe('mergeLatestDashboard', () => {
+  it('sans copie enregistrée : erreur qui dit quoi lancer', async () => {
+    expect(latestDashboardSnapshot(db)).toBeUndefined();
+    await expect(mergeLatestDashboard(db, tmp, [])).rejects.toThrow(/partners:moveon/);
+  });
+
+  it('lit la dernière copie, sans télécharger, et chaque fait ajouté la cite', async () => {
+    await snapshotDashboard(db, fetcher, tmp);
+    const { snapshot: second } = await snapshotDashboard(db, fetcher, tmp);
+    calls.length = 0;
+    const { snapshot, universities, added, missing } = await mergeLatestDashboard(db, tmp, []);
+    expect(calls).toEqual([]);
+    expect(snapshot.id).toBe(second.id);
+    expect(missing).toEqual([]);
+    expect(added.length).toBe(universities.length);
+    expect(added.length).toBeGreaterThan(0);
+    expect(parseUniversities(JSON.parse(JSON.stringify(universities)))).toHaveLength(added.length);
+    const sources = JSON.stringify(universities);
+    expect(sources).toContain(second.sha256);
+    expect(sources).toContain(second.fetchedAt);
+    expect(sources).toContain(MOVEON_DASHBOARD_URL);
+  });
+
+  it('refuse une copie modifiée après son enregistrement', async () => {
+    const { snapshot } = await snapshotDashboard(db, fetcher, tmp);
+    appendFileSync(join(tmp, snapshot.path), ' ');
+    await expect(mergeLatestDashboard(db, tmp, [])).rejects.toThrow(/Copie modifiée/);
   });
 });
