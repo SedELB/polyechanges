@@ -1,0 +1,508 @@
+/* Répertoire des universités partenaires (« /universites ») et éléments repris par leur fiche : chiffres clés, recherche,
+   filtre par pays, cartes, nombres de correspondances par niveau. Jetons de styles.css uniquement. */
+
+/* ------------------------------------------------------------ Chiffres clés */
+
+/* Rangée de chiffres sous l’introduction de l’en-tête, sur toute la largeur de la colonne. */
+.page-header__actions:has(> .unis-kpis) {
+  justify-self: stretch;
+}
+
+.unis-kpis {
+  display: grid;
+  flex: 1 1 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: var(--space-2) 0 0;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 48rem) {
+  .unis-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Ordre lu : libellé, valeur, précision ; ordre vu : valeur, libellé, précision. */
+.unis-kpi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.unis-kpi > dt {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.unis-kpi > dd {
+  margin: 0;
+}
+
+.unis-kpi > dd:first-of-type {
+  order: -1;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--brand-strong);
+}
+
+.unis-kpi > .unis-kpi__hint {
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+/* ------------------------------------------------------------ Mise en page */
+
+.unis-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+/* ------------------------------------------------------- Recherche et pays */
+
+.unis-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4) var(--space-6);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 64rem) {
+  .unis-filters {
+    grid-template-columns: minmax(16rem, 1fr) auto;
+    align-items: end;
+  }
+}
+
+.unis-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.unis-search__label,
+.unis-chips__label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.unis-search__field {
+  position: relative;
+}
+
+.unis-search__icon {
+  position: absolute;
+  top: 50%;
+  left: 0.875rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* 16 px au moins (pas de zoom forcé sur téléphone), contour à 3:1 sur la surface. */
+.unis-search__input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-3) var(--space-2) 2.75rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-input);
+  border-radius: var(--radius-sm);
+}
+
+.unis-search__input::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
+.unis-search__input:hover {
+  border-color: var(--ink-soft);
+}
+
+.unis-search__input:focus-visible {
+  border-color: var(--brand);
+}
+
+.unis-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.unis-chips__label {
+  flex: 1 1 100%;
+}
+
+/* Pastille d’un pays, avec le nombre d’universités qui répondent à la recherche ; celle qui est choisie est pleine. */
+.unis-chip {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 var(--space-2) 0 var(--space-4);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+
+.unis-chip:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.unis-chip[aria-pressed='true'] {
+  color: var(--on-brand);
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.unis-chip__count {
+  min-width: 1.75rem;
+  padding: 0 0.4375rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.75rem;
+  text-align: center;
+  color: var(--ink-soft);
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+}
+
+.unis-chip[aria-pressed='true'] .unis-chip__count {
+  color: var(--brand-strong);
+  background: var(--surface);
+}
+
+/* Nombre d’universités affichées, annoncé à chaque changement. */
+.unis-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+  margin-top: calc(-1 * var(--space-3));
+}
+
+.unis-results__count {
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* ------------------------------------------------------------------ Pays */
+
+.unis-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.unis-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.unis-group__title {
+  font-size: var(--text-xl);
+}
+
+.unis-group__summary {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------------------- Cartes */
+
+/* Une colonne sur téléphone, deux sur tablette, trois puis quatre sur grand écran (un pays tient sur une rangée). */
+.unis-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .unis-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .unis-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 80rem) {
+  .unis-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.unis-grid > li {
+  display: flex;
+  min-width: 0;
+}
+
+.unis-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.unis-card__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-1);
+}
+
+.unis-card__name {
+  font-size: var(--text-lg);
+  line-height: 1.3;
+}
+
+.unis-card__place {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.unis-card__facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.unis-card__fact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-1);
+}
+
+.unis-card__fact > dt {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.unis-card__fact > dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 0.125rem;
+  margin: 0;
+}
+
+.unis-card__value {
+  font-weight: 600;
+}
+
+.unis-card__figure {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.unis-card__detail,
+.unis-card__note {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.unis-card__status {
+  margin-bottom: var(--space-1);
+  color: var(--level-mid);
+  background: var(--level-mid-soft);
+  border-color: color-mix(in srgb, var(--level-mid) 30%, transparent);
+}
+
+.unis-card__more {
+  margin-top: auto;
+}
+
+.unis-card__link {
+  min-height: var(--tap);
+}
+
+/* Toute la carte mène à la fiche : le lien s’étend sur la carte, son contour de focus reste sur le lien. */
+.unis-card__link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.unis-card:hover .unis-card__link {
+  color: var(--brand-strong);
+  text-decoration: underline;
+}
+
+/* Les rubriques des cartes d’une même rangée s’alignent d’une carte à l’autre : en-tête, cours, correspondances,
+   crédits, lien. Sans « subgrid », chaque carte garde sa mise en page en colonne. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 40rem) {
+    .unis-grid > li {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+    }
+
+    .unis-card {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+    }
+
+    .unis-card__facts {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+    }
+
+    .unis-card__fact--status {
+      grid-row: 1 / span 2;
+    }
+
+    .unis-card__fact--credits {
+      grid-row: 3;
+    }
+
+    .unis-card__more {
+      margin-top: 0;
+      align-self: end;
+    }
+  }
+}
+
+/* ---------------------------------------------- Correspondances par niveau */
+
+/* Les trois niveaux toujours dans le même ordre ; chaque nombre est nommé par sa pastille. */
+.unis-levels {
+  margin: 0;
+}
+
+.unis-levels__name,
+.unis-levels__count {
+  margin: 0;
+}
+
+.unis-levels__count {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.unis-levels__item[data-zero='true'] .unis-levels__count {
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* Côte à côte : le nombre au-dessus de sa pastille. */
+.unis-levels[data-layout='row'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+}
+
+.unis-levels[data-layout='row'] .unis-levels__item {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-1);
+  align-items: flex-start;
+}
+
+.unis-levels[data-layout='row'] .unis-levels__count {
+  font-size: var(--text-xl);
+  line-height: 1.15;
+}
+
+/* Une ligne par niveau, les nombres alignés à droite. */
+.unis-levels[data-layout='list'] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  width: 100%;
+}
+
+.unis-levels[data-layout='list'] .unis-levels__item {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.unis-levels[data-layout='list'] .unis-levels__count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------- Légende */
+
+.unis-legend {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  .unis-legend {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+.unis-legend dt {
+  font-weight: 700;
+}
+
+.unis-legend dd {
+  margin: var(--space-1) 0 0;
+  color: var(--ink-soft);
+}
