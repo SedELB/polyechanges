@@ -7,15 +7,19 @@ import type { PoliteFetcher } from './politeFetch.js';
 
 export type RawSnapshot = SnapshotRow;
 
-/** Télécharge `url`, range la copie brute sous `<rawDir>/<sourceId>/<sha256>.<ext>` et enregistre une ligne `snapshots`. */
+/**
+ * Télécharge `url`, range la copie brute sous `<rawDir>/<sourceId>/<sha256>.<ext>` et enregistre une ligne `snapshots`.
+ * Avec `form`, la page est demandée en POST (formulaire urlencodé), comme la liste des partenaires de MoveOn.
+ */
 export async function takeSnapshot(
   db: Db,
   fetcher: PoliteFetcher,
   sourceId: string,
   url: string,
   rawDir: string,
+  form?: Record<string, string>,
 ): Promise<RawSnapshot> {
-  const { body, contentType, url: finalUrl } = await fetcher.get(url);
+  const { body, contentType, url: finalUrl } = form === undefined ? await fetcher.get(url) : await fetcher.post(url, form);
   const sha256 = createHash('sha256').update(body).digest('hex');
   const type = contentType.toLowerCase();
   const ext = type.includes('pdf') ? 'pdf' : type.includes('json') ? 'json' : 'html';

@@ -54,6 +54,12 @@ describe('takeSnapshot', () => {
     expect(readSnapshot(s, tmp).toString()).toContain('catalogue');
   });
 
+  it('demande la page en POST quand un formulaire est donné', async () => {
+    const s = await takeSnapshot(db, fetcher, 'ntu-catalogue', `${server.base}/echo`, tmp, { action: 'liste', 'a[b]': '10' });
+    expect(readSnapshot(s, tmp).toString()).toBe('POST application/x-www-form-urlencoded action=liste&a%5Bb%5D=10');
+    expect(s.url).toBe(`${server.base}/echo`);
+  });
+
   it("utilise l'extension pdf pour un contenu PDF", async () => {
     const s = await takeSnapshot(db, fetcher, 'ntu-pdf', `${server.base}/pdf`, tmp);
     expect(s.path).toBe(`ntu-pdf/${s.sha256}.pdf`);
