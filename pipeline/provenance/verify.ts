@@ -13,11 +13,12 @@ export interface RawCopy {
 /** Type de contenu d'une copie brute d'après son extension dans le magasin. */
 export const RAW_CONTENT_TYPES: Readonly<Record<string, string>> = {
   html: 'text/html',
+  json: 'application/json',
   pdf: 'application/pdf',
   txt: 'text/plain',
 };
 
-/** Cherche la copie brute `<sha256>.html|pdf|txt` dans le magasin (un sous-dossier par source). */
+/** Cherche la copie brute `<sha256>.html|json|pdf|txt` dans le magasin (un sous-dossier par source). */
 export function findRawCopy(sha256: string, rawDir: string): RawCopy | null {
   if (!existsSync(rawDir)) return null;
   const dirs = [rawDir, ...readdirSync(rawDir).map((d) => join(rawDir, d)).filter((d) => statSync(d).isDirectory())];
