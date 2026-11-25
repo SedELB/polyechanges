@@ -37,6 +37,17 @@ describe('buildCoverage : lignes et colonnes', () => {
     expect(status).toEqual({ 'tohoku-jp': 'ok', 'ncku-tw': 'catalogue_non_public', 'ntu-tw': 'ok', 'nycu-tw': 'catalogue_non_lu' });
   });
 
+  it('laisse hors de la matrice un catalogue non lu sans aucun cours publié', () => {
+    const data: SiteData = {
+      ...fixtureData,
+      meta: { ...fixtureData.meta, unreadCatalogs: ['nycu-tw'] },
+      hostCourses: fixtureData.hostCourses.filter((c) => c.universityId !== 'nycu-tw'),
+    };
+    for (const opts of [FALL, SPRING, ALL]) {
+      expect(buildCoverage(data, opts).columns.map((c) => c.university.id)).toEqual(['tohoku-jp', 'ncku-tw', 'ntu-tw']);
+    }
+  });
+
   it('chaque case existe, une case sans candidat est vide', () => {
     expect(Object.keys(coverage.cells)).toEqual(['INF3405', 'INF3710', 'LOG3430']);
     for (const sigle of Object.keys(coverage.cells)) {

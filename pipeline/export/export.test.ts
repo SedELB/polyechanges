@@ -11,7 +11,7 @@ import { upsertPolyCourses } from '../db/polyCourses.js';
 import { recordRun } from '../db/runs.js';
 import { upsertUniversity } from '../db/universities.js';
 import { loadCriterion } from '../criterion/loadCriterion.js';
-import { exportSiteData } from './export.js';
+import { exportSiteData, exportUniversities } from './export.js';
 
 const prov: Provenance = {
   url: 'https://u.example', retrievedAt: '2026-01-01', sha256: 'abc', locator: { page: 1, line: 2 }, quote: 'Taipei',
@@ -236,5 +236,40 @@ describe('exportSiteData', () => {
     upsertUniversity(db, uni('a-tw', { city: { ...prov, stale: true } }));
     await expect(exportSiteData(db, 'v0', tmp, criterionDir)).rejects.toThrow(/city.*a-tw/);
     expect(readdirSync(tmp)).toHaveLength(0);
+  });
+});
+
+describe('exportUniversities', () => {
+  it('refuse sans export complet préalable', () => {
+    expect(() => exportUniversities(db, tmp)).toThrow(/export complet/);
+  });
+
+  it('ajoute les nouvelles universités sans toucher aux cours ni aux paires, et note leur catalogue non lu', async () => {
+    await exportSiteData(db, 'v0', tmp, criterionDir);
+    const before = Object.fromEntries(
+      ['host-courses', 'matches', 'poly-courses', 'notions'].map((n) => [n, readFileSync(join(tmp, `${n}.json`), 'utf8')]),
+    );
+    const meta = read('meta');
+    upsertUniversity(db, uni('new-fr'));
+    upsertUniversity(db, { ...uni('closed-fr'), catalogPublic: false });
+    const result = exportUniversities(db, tmp);
+    expect(result).toEqual({ added: ['closed-fr', 'new-fr'], removed: [], unread: ['a-tw', 'new-fr'] });
+    expect(read('universities').map((u: University) => u.id)).toEqual(['a-tw', 'closed-fr', 'new-fr', 'ntu-tw']);
+    expect(read('meta')).toEqual({ ...meta, unreadCatalogs: ['a-tw', 'new-fr'] });
+    for (const [n, text] of Object.entries(before)) expect(readFileSync(join(tmp, `${n}.json`), 'utf8')).toBe(text);
+    expect(readdirSync(tmp).filter((f) => f.endsWith('.tmp'))).toHaveLength(0);
+  });
+
+  it('refuse si des cours publiés viennent d’une université absente', async () => {
+    await exportSiteData(db, 'v0', tmp, criterionDir);
+    const courses = read('host-courses');
+    writeFileSync(join(tmp, 'host-courses.json'), JSON.stringify([...courses, { ...courses[0], universityId: 'ghost-fr' }]));
+    expect(() => exportUniversities(db, tmp)).toThrow(/ghost-fr/);
+  });
+
+  it('bloque si un fait d’université est périmé', async () => {
+    await exportSiteData(db, 'v0', tmp, criterionDir);
+    upsertUniversity(db, uni('a-tw', { city: { ...prov, stale: true } }));
+    expect(() => exportUniversities(db, tmp)).toThrow(/city.*a-tw/);
   });
 });
