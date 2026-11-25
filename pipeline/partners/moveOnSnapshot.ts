@@ -5,7 +5,7 @@ import type { PoliteFetcher } from '../fetch/politeFetch.js';
 import { readSnapshot, takeSnapshot, type RawSnapshot } from '../fetch/snapshots.js';
 import { snapshotText } from '../provenance/snapshotText.js';
 import { mergeDashboard, type DashboardCopy, type DashboardMerge } from './dashboardRegistry.js';
-import { MOVEON_DASHBOARD_URL, MOVEON_FRAMEWORKS, dashboardForm, parseMoveOnDashboard, type DashboardPartner } from './moveOnDashboard.js';
+import { MOVEON_DASHBOARD_URL, MOVEON_FRAMEWORKS, dashboardForm, detailForm, parseMoveOnDashboard, type DashboardPartner } from './moveOnDashboard.js';
 
 /** Source de la liste des ententes d'échange : une seule pour tout le registre, rattachée à aucune université. */
 export const MOVEON_DASHBOARD_SOURCE_ID = 'moveon-tableau-de-bord';
@@ -17,6 +17,20 @@ function isJson(body: Buffer): boolean {
   } catch {
     return false;
   }
+}
+
+/**
+ * WordPress (admin-ajax.php) annonce `text/html` pour une réponse JSON : la copie est rangée et lue comme JSON
+ * dès que le corps en est un, sinon les extraits « chemin = valeur » ne s'y retrouveraient pas.
+ */
+function asJson(fetcher: PoliteFetcher): PoliteFetcher {
+  return {
+    get: (u) => fetcher.get(u),
+    post: async (u, form) => {
+      const result = await fetcher.post(u, form);
+      return isJson(result.body) ? { ...result, contentType: 'application/json' } : result;
+    },
+  };
 }
 
 export interface DashboardSnapshot {
@@ -39,18 +53,45 @@ export async function snapshotDashboard(
     `INSERT INTO sources (id, university_id, kind, url, reader) VALUES (?, NULL, 'html', ?, 'moveon-dashboard')
      ON CONFLICT(id) DO NOTHING`,
   ).run(MOVEON_DASHBOARD_SOURCE_ID, url);
-  // WordPress (admin-ajax.php) annonce `text/html` pour une réponse JSON : la copie est rangée et lue comme JSON
-  // dès que le corps en est un, sinon les extraits « chemin = valeur » ne s'y retrouveraient pas.
-  const asJson: PoliteFetcher = {
-    get: (u) => fetcher.get(u),
-    post: async (u, form) => {
-      const result = await fetcher.post(u, form);
-      return isJson(result.body) ? { ...result, contentType: 'application/json' } : result;
-    },
-  };
-  const snapshot = await takeSnapshot(db, asJson, MOVEON_DASHBOARD_SOURCE_ID, url, rawDir, dashboardForm(MOVEON_FRAMEWORKS.exchange));
+  const snapshot = await takeSnapshot(db, asJson(fetcher), MOVEON_DASHBOARD_SOURCE_ID, url, rawDir, dashboardForm(MOVEON_FRAMEWORKS.exchange));
   const partners = parseMoveOnDashboard(readSnapshot(snapshot, rawDir).toString('utf8'));
   return { snapshot, partners };
+}
+
+/** Source d'une fiche détaillée MoveOn : une par entente (`relation_id`), toutes à la même adresse POST. */
+export function detailSourceId(relationId: string): string {
+  if (!/^\d+$/.test(relationId)) throw new Error(`relation_id MoveOn invalide : ${relationId}`);
+  return `moveon-fiche-${relationId}`;
+}
+
+export interface DetailSnapshot {
+  snapshot: RawSnapshot;
+  partner: DashboardPartner;
+}
+
+/**
+ * Télécharge la fiche détaillée d'une entente (POST `detailForm`), la range comme copie brute
+ * `<rawDir>/moveon-fiche-<relation_id>/<sha256>.json` avec sa ligne `snapshots`, et la lit.
+ * Refuse une réponse qui ne porte pas exactement cette entente.
+ */
+export async function snapshotDetail(
+  db: Db,
+  fetcher: PoliteFetcher,
+  rawDir: string,
+  ids: { coreId: string; relationId: string },
+  url: string = MOVEON_DASHBOARD_URL,
+): Promise<DetailSnapshot> {
+  const sourceId = detailSourceId(ids.relationId);
+  db.prepare(
+    `INSERT INTO sources (id, university_id, kind, url, reader) VALUES (?, NULL, 'html', ?, 'moveon-fiche')
+     ON CONFLICT(id) DO NOTHING`,
+  ).run(sourceId, url);
+  const snapshot = await takeSnapshot(db, asJson(fetcher), sourceId, url, rawDir, detailForm(ids.coreId, ids.relationId));
+  const partners = parseMoveOnDashboard(readSnapshot(snapshot, rawDir).toString('utf8'));
+  if (partners.length !== 1 || partners[0].relationId !== ids.relationId || partners[0].coreId !== ids.coreId) {
+    throw new Error(`Fiche MoveOn inattendue pour relation_id ${ids.relationId} : ${partners.length} entrée(s)`);
+  }
+  return { snapshot, partner: partners[0] };
 }
 
 /** Dernière copie enregistrée de la liste MoveOn (la plus récente, puis la dernière insérée). */
