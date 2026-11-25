@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { openDb } from '../db/open.js';
 import { createPoliteFetcher } from '../fetch/politeFetch.js';
 import { diffPartners, fetchMoveOnPartners } from '../partners/moveOn.js';
+import { fetchDashboardPartners } from '../partners/moveOnDashboard.js';
 import { mergeLatestDashboard, snapshotDashboard } from '../partners/moveOnSnapshot.js';
 import { UNIVERSITIES_PATH, buildSkeleton, loadUniversities, parseUniversities } from '../partners/registry.js';
 
@@ -19,9 +20,10 @@ async function init(force: boolean): Promise<number> {
   return 0;
 }
 
+/** Compare le registre à la liste des échanges du tableau de bord MoveOn (toutes les universités, tous les pays). */
 async function check(): Promise<number> {
   const registry = loadUniversities();
-  const live = await fetchMoveOnPartners(createPoliteFetcher());
+  const live = (await fetchDashboardPartners(createPoliteFetcher())).map((p) => ({ moveOnName: p.name }));
   const { missing, unknown } = diffPartners(registry, live);
   if (missing.length === 0 && unknown.length === 0) {
     console.log(`Le registre correspond à MoveOn (${registry.length} partenaires).`);

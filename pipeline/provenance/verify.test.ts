@@ -52,8 +52,12 @@ describe('missingProvenance', () => {
     id: 'x', name: 'X University', moveOnName: 'X', countryCode: 'TW', city: 'Taipei', lat: 1, lng: 2,
     website: 'https://x.example', catalogUrl: null, creditSystem: 'local', contactHoursPerCredit: null,
     terms: { fall: { start: '2026-09-07', end: '2027-01-08', examsEnd: '2027-01-08' }, spring: null },
-    restrictions: null, exchangeContact: null, catalogPublic: true, provenance: {},
+    restrictions: null, exchangeContact: null, catalogPublic: false, provenance: {},
   };
+  it('« catalogue public » sans source veut dire « pas encore vérifié » : aucune source exigée', () => {
+    expect(missingProvenance({ ...base, catalogPublic: true })).not.toContain('catalogPublic');
+    expect(missingProvenance({ ...base, catalogPublic: false })).toContain('catalogPublic');
+  });
   it('signale chaque fait non vide sans source', () => {
     const u: University = { ...base, provenance: { 'terms.fall.start': prov('a'.repeat(64), 1, 'x') } };
     expect(missingProvenance(u)).toEqual([

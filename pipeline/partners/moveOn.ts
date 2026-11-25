@@ -81,7 +81,7 @@ export async function fetchMoveOnPartners(fetcher: PoliteFetcher): Promise<MoveO
 /** `missing` : dans le registre mais absents de MoveOn. `unknown` : dans MoveOn mais absents du registre. */
 export function diffPartners(
   registry: University[],
-  live: MoveOnPartner[],
+  live: readonly Pick<MoveOnPartner, 'moveOnName'>[],
 ): { missing: string[]; unknown: string[] } {
   const registryNames = new Set(registry.map((u) => normalizeName(u.moveOnName)));
   const liveNames = new Set(live.map((p) => normalizeName(p.moveOnName)));

@@ -148,7 +148,8 @@ export function filledFacts(u: University): UniversityFact[] {
       case 'contactHoursPerCredit': return filled(u.contactHoursPerCredit);
       case 'restrictions': return filled(u.restrictions);
       case 'exchangeContact': return filled(u.exchangeContact);
-      case 'catalogPublic': return true;
+      // `true` sans source = pas encore vérifié (valeur par défaut d'une université ajoutée) ; « non public » doit être sourcé.
+      case 'catalogPublic': return !u.catalogPublic;
       default: {
         const [, term, key] = fact.split('.') as ['terms', 'fall' | 'spring', 'start' | 'end' | 'examsEnd'];
         return filled(u.terms[term]?.[key]);
