@@ -4,11 +4,12 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openDb, type Db } from '../db/open.js';
 import type { PoliteFetcher } from '../fetch/politeFetch.js';
-import { MOVEON_DASHBOARD_URL, dashboardForm, MOVEON_FRAMEWORKS } from './moveOnDashboard.js';
-import { MOVEON_DASHBOARD_SOURCE_ID, latestDashboardSnapshot, mergeLatestDashboard, snapshotDashboard } from './moveOnSnapshot.js';
+import { MOVEON_DASHBOARD_URL, dashboardForm, detailForm, MOVEON_FRAMEWORKS } from './moveOnDashboard.js';
+import { MOVEON_DASHBOARD_SOURCE_ID, detailSourceId, latestDashboardSnapshot, mergeLatestDashboard, snapshotDashboard, snapshotDetail } from './moveOnSnapshot.js';
 import { parseUniversities } from './registry.js';
 
 const sample = readFileSync(new URL('./fixtures/dashboard-sample.json', import.meta.url));
+const detail = readFileSync(new URL('./fixtures/detail-sample.json', import.meta.url));
 
 let tmp: string;
 let db: Db;
@@ -94,5 +95,34 @@ describe('mergeLatestDashboard', () => {
     const { snapshot } = await snapshotDashboard(db, fetcher, tmp);
     appendFileSync(join(tmp, snapshot.path), ' ');
     await expect(mergeLatestDashboard(db, tmp, [])).rejects.toThrow(/Copie modifiée/);
+  });
+});
+
+describe('snapshotDetail', () => {
+  const ids = { coreId: '369', relationId: '1195' };
+  const detailFetcher: PoliteFetcher = {
+    ...fetcher,
+    post: async (url, form) => {
+      calls.push({ method: 'POST', url, form });
+      return { body: detail, contentType: 'text/html; charset=UTF-8', url };
+    },
+  };
+
+  it('demande la fiche en POST, la range en .json sous sa propre source et la lit', async () => {
+    const { snapshot, partner } = await snapshotDetail(db, detailFetcher, tmp, ids);
+    expect(calls).toEqual([{ method: 'POST', url: MOVEON_DASHBOARD_URL, form: detailForm('369', '1195') }]);
+    expect(snapshot.sourceId).toBe('moveon-fiche-1195');
+    expect(snapshot.path).toBe(`moveon-fiche-1195/${snapshot.sha256}.json`);
+    expect(partner.fields.housing?.value).toBe('Oui');
+    const source = db.prepare('SELECT university_id AS u, reader FROM sources WHERE id = ?').get('moveon-fiche-1195');
+    expect(source).toEqual({ u: null, reader: 'moveon-fiche' });
+  });
+
+  it('refuse une fiche qui porte une autre entente', async () => {
+    await expect(snapshotDetail(db, detailFetcher, tmp, { coreId: '369', relationId: '9999' })).rejects.toThrow(/inattendue/);
+  });
+
+  it('refuse un relation_id qui ne serait pas un nombre (nom de dossier)', () => {
+    expect(() => detailSourceId('../x')).toThrow(/invalide/);
   });
 });
