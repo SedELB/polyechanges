@@ -51,6 +51,12 @@ describe('page Présentation', () => {
     show(published);
     const figures = screen.getByRole('region', { name: 'En chiffres' });
     expect(figures).toHaveTextContent(String(published.matches.length));
+    // Partenaires et catalogues lus sont distincts : 136 universités, mais seulement celles aux cours publiés sont « lues ».
+    const read = new Set(published.hostCourses.map((h) => h.universityId)).size;
+    expect(read).toBeLessThan(published.universities.length);
+    expect(figures).toHaveTextContent(`${published.universities.length}universités partenaires`);
+    expect(figures).toHaveTextContent(`${read}catalogues lus`);
+    expect(figures).not.toHaveTextContent('universités lues');
     expect(screen.getByRole('link', { name: 'Méthode' })).toBeInTheDocument();
   });
 });

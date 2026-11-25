@@ -38,6 +38,10 @@ export interface Overview {
   sourcedFacts: number;
   /** Universités dont les crédits sont des ECTS. */
   ectsUniversities: number;
+  /** Universités dont le système de crédits est publié (ECTS ou crédits locaux). */
+  creditSystemKnown: number;
+  /** Universités dont au moins un cours d'accueil est publié. */
+  catalogsRead: number;
   polyCourses: number;
   /** Cours de Poly dotés d'une grille, et leurs notions. */
   gridCourses: number;
@@ -68,6 +72,8 @@ export function overview(data: SiteData): Overview {
     unknownLanguage: data.hostCourses.filter((h) => h.language === 'unknown').length,
     sourcedFacts: data.universities.reduce((n, u) => n + Object.values(u.provenance).filter((p) => p !== undefined).length, 0),
     ectsUniversities: data.universities.filter((u) => u.creditSystem === 'ECTS').length,
+    creditSystemKnown: data.universities.filter((u) => u.creditSystem !== null).length,
+    catalogsRead: new Set(data.hostCourses.map((h) => h.universityId)).size,
     polyCourses: data.polyCourses.length,
     gridCourses: grids.length,
     notions: grids.reduce((a, b) => a + b, 0),
