@@ -44,8 +44,8 @@ interface UniversityRow {
   move_on_name: string;
   country_code: University['countryCode'];
   city: string;
-  lat: number;
-  lng: number;
+  lat: number | null;
+  lng: number | null;
   website: string;
   catalog_url: string | null;
   credit_system: University['creditSystem'];

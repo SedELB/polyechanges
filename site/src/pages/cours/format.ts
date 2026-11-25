@@ -21,11 +21,12 @@ export function resultCountLabel(total: number, searching = true): string {
 
 /** Valeurs affichées sous leur libellé (« Crédits », « Trimestre », « Langue ») : « Non publié » suffit. */
 
-/** « 3 crédits locaux », « 1 crédit local », « 6 crédits ECTS », ou « Non publiés ». */
+/** « 3 crédits locaux », « 1 crédit local », « 6 crédits ECTS », « 3 crédits » (système non publié), ou « Non publiés ». */
 export function creditsLabel(credits: number | null, system: University['creditSystem']): string {
   if (credits === null) return 'Non publiés';
   const plural = Math.abs(credits) >= 2;
   if (system === 'ECTS') return `${formatNumber(credits)} ${plural ? 'crédits' : 'crédit'} ECTS`;
+  if (system === null) return `${formatNumber(credits)} ${plural ? 'crédits' : 'crédit'}`;
   return `${formatNumber(credits)} ${plural ? 'crédits locaux' : 'crédit local'}`;
 }
 

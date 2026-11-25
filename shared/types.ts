@@ -1,4 +1,7 @@
-export type CountryCode = 'CN' | 'JP' | 'KR' | 'TW';
+/** Code de pays ISO 3166-1 alpha-2 en majuscules (« JP »), comme dans MoveOn. Hong Kong est noté CN dans les données. */
+export type CountryCode = string;
+/** Les quatre pays du premier périmètre, ceux dont les catalogues sont lus. */
+export type CoveredCountryCode = 'CN' | 'JP' | 'KR' | 'TW';
 export type HostTerm = 'fall' | 'spring';
 export type PolyTerm = 'automne' | 'hiver';
 export type Language = 'en' | 'other' | 'unknown';
@@ -54,11 +57,13 @@ export interface University {
   moveOnName: string;
   countryCode: CountryCode;
   city: string;
-  lat: number;
-  lng: number;
+  /** null quand la source n'en publie pas (13 universités sur 136 dans MoveOn) ; lat et lng sont null ensemble. */
+  lat: number | null;
+  lng: number | null;
   website: string;
   catalogUrl: string | null;
-  creditSystem: 'ECTS' | 'local';
+  /** null = non publié. */
+  creditSystem: 'ECTS' | 'local' | null;
   contactHoursPerCredit: number | null;
   terms: Record<HostTerm, TermDates | null>;
   restrictions: string | null;

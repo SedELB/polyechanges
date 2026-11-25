@@ -62,8 +62,22 @@ describe('loadUniversities', () => {
     expect(() => loadUniversities(write([{ ...entry, provenance: { inconnu: prov } }]))).toThrow();
   });
 
-  it('refuse une entrée invalide', () => {
-    expect(() => loadUniversities(write([{ ...entry, countryCode: 'FR' }]))).toThrow();
+  it('accepte tout pays en code ISO 2 majuscule, refuse les autres écritures', () => {
+    expect(loadUniversities(write([{ ...entry, countryCode: 'FR' }]))[0].countryCode).toBe('FR');
+    for (const countryCode of ['fr', 'FRA', 'F', '', 'F1']) {
+      expect(() => loadUniversities(write([{ ...entry, countryCode }]))).toThrow();
+    }
+  });
+
+  it('accepte un système de crédits et des coordonnées non publiés (null)', () => {
+    const [u] = loadUniversities(write([{ ...entry, creditSystem: null, lat: null, lng: null }]));
+    expect([u.creditSystem, u.lat, u.lng]).toEqual([null, null, null]);
+  });
+
+  it('refuse une latitude sans longitude, ou hors bornes', () => {
+    expect(() => loadUniversities(write([{ ...entry, lat: null }]))).toThrow(/Coordonnées incomplètes pour doshisha-jp/);
+    expect(() => loadUniversities(write([{ ...entry, lat: 91 }]))).toThrow();
+    expect(() => loadUniversities(write([{ ...entry, lng: -181 }]))).toThrow();
   });
 
   it('refuse deux universités avec le même identifiant', () => {

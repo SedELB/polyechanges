@@ -243,7 +243,7 @@ export interface FactRow {
   provenance: Provenance | undefined;
 }
 
-const CREDIT_SYSTEM_LABEL: Record<University['creditSystem'], string> = { ECTS: 'ECTS', local: 'crédits locaux' };
+const CREDIT_SYSTEM_LABEL: Record<NonNullable<University['creditSystem']>, string> = { ECTS: 'ECTS', local: 'crédits locaux' };
 
 /** Texte publié sans espaces autour ; null s'il est vide. */
 function text(value: string | null): string | null {
@@ -264,7 +264,7 @@ const FACT_DISPLAY: Record<DisplayedFact, Omit<UniversityFactRow, 'fact'>> = {
   city: { label: 'Ville', format: (u) => text(u.city) },
   website: { label: 'Site web', format: (u) => text(u.website) },
   catalogUrl: { label: 'Catalogue des cours', format: (u) => text(u.catalogUrl) },
-  creditSystem: { label: 'Système de crédits', format: (u) => CREDIT_SYSTEM_LABEL[u.creditSystem] },
+  creditSystem: { label: 'Système de crédits', format: (u) => (u.creditSystem === null ? null : CREDIT_SYSTEM_LABEL[u.creditSystem]) },
   contactHoursPerCredit: {
     label: 'Valeur d’un crédit',
     // Valeur publiée telle quelle (11,25 h), sans arrondi au dixième.

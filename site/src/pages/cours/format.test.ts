@@ -21,6 +21,8 @@ describe('fiche d’un cours', () => {
     expect(creditsLabel(1, 'local')).toBe('1 crédit local');
     expect(creditsLabel(1.5, 'ECTS')).toBe('1,5 crédit ECTS');
     expect(creditsLabel(6, 'ECTS')).toBe('6 crédits ECTS');
+    expect(creditsLabel(3, null)).toBe('3 crédits');
+    expect(creditsLabel(1, null)).toBe('1 crédit');
     expect(creditsLabel(null, 'local')).toBe('Non publiés');
   });
 
