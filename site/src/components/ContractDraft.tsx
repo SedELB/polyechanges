@@ -1,6 +1,8 @@
 import { useRef, useState, type FormEvent } from 'react';
 import type { University, Workload } from '../../../shared/types';
 import type { ContractDraft as Draft, ManualEntry } from '../logic/contract';
+import { FactSource } from './FactSource';
+import { ORIENTATION_CODE_RULE } from '../content/guide/contractRules';
 import { CYCLE_LABEL, formatCredits, formatDay, formatGap, formatHigh, formatLow, formatNumber } from '../logic/format';
 import type { PairResult } from '../logic/rank';
 import './ContractDraft.css';
@@ -96,6 +98,12 @@ function ManualForm({ onAdd }: { onAdd: (entry: ManualEntry) => void }) {
             <option value="hors_genie">Cours hors génie (SSH500x)</option>
           </select>
         </label>
+        {kind === 'orientation' && (
+          <p className="small">
+            {ORIENTATION_CODE_RULE.text}{' '}
+            <FactSource label="Code ING500x" provenance={ORIENTATION_CODE_RULE.provenance} />
+          </p>
+        )}
         <label>
           Code du cours d’accueil
           <input value={code} onChange={(e) => setCode(e.target.value)} />

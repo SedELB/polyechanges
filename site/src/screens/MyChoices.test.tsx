@@ -142,6 +142,14 @@ describe('MyChoices', () => {
     expect(screen.queryByText(/LOG500/)).toBeNull();
   });
 
+  it('explique le code ING500x, avec sa source, sans inventer le sigle du programme', () => {
+    renderChoices(['ntu-tw']);
+    expect(screen.getByText(/« ING » est à remplacer par le sigle de votre programme/)).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Source : Code ING500x' })).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Type de cours'), { target: { value: 'hors_genie' } });
+    expect(screen.queryByText(/« ING » est à remplacer/)).toBeNull();
+  });
+
   function addManual(code: string) {
     fireEvent.change(screen.getByLabelText('Code du cours d’accueil'), { target: { value: code } });
     fireEvent.change(screen.getByLabelText('Titre du cours d’accueil'), { target: { value: 'Titre ' + code } });

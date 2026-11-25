@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { HostCourseOut } from '../../../shared/siteData';
 import type { PolyCourse } from '../../../shared/types';
 import { fixtureData } from '../test/fixtures';
-import { buildContractDraft, manualPolyCode, type ManualEntry } from './contract';
+import { buildContractDraft, manualPolyCode, WARNING_OVERLOAD, type ManualEntry } from './contract';
 import type { PairResult } from './rank';
 
 const meta = fixtureData.meta;
@@ -63,6 +63,15 @@ describe('buildContractDraft', () => {
     expect(d.warnings).toContain('Plus de 6 crédits hors génie (SSH500x)');
     expect(d.warnings).toContain('Les cours ajoutés à la main ne sont pas inclus dans la vérification de charge');
     expect(d.warnings).not.toContain('Moins de 12 crédits Poly : temps plein non atteint');
+  });
+
+  it('avertit au-delà de 15 crédits Poly, pas à 15', () => {
+    const at15 = buildContractDraft({ university: ntu, pairs, polyCourses, manual: [manual('orientation', 3), manual('orientation', 3), manual('orientation', 3)], meta });
+    expect(at15.totalPolyCredits).toBe(15);
+    expect(at15.warnings).not.toContain(WARNING_OVERLOAD);
+    const over = buildContractDraft({ university: ntu, pairs, polyCourses, manual: [manual('orientation', 3), manual('orientation', 3), manual('orientation', 4)], meta });
+    expect(over.totalPolyCredits).toBe(16);
+    expect(over.warnings).toContain(WARNING_OVERLOAD);
   });
 
   it('vérifie la charge totale des lignes appariées', () => {

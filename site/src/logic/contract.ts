@@ -4,9 +4,12 @@ import { explainWorkload, hostContactHours, type WorkloadExplanation } from '../
 import type { PairResult } from './rank';
 
 export const MIN_FULL_TIME_CREDITS = 12;
+/** Haut de la fourchette « entre 12 et 15 crédits au baccalauréat » du site étudiant (content/guide, preparer:111). */
+export const MAX_FULL_TIME_CREDITS = 15;
 export const MAX_OUTSIDE_ENGINEERING_CREDITS = 6;
 
 export const WARNING_FULL_TIME = 'Moins de 12 crédits Poly : temps plein non atteint';
+export const WARNING_OVERLOAD = 'Plus de 15 crédits Poly : au-delà de la charge à temps plein indiquée (12 à 15 crédits au baccalauréat)';
 export const WARNING_OUTSIDE = 'Plus de 6 crédits hors génie (SSH500x)';
 export const WARNING_MANUAL = 'Les cours ajoutés à la main ne sont pas inclus dans la vérification de charge';
 
@@ -103,6 +106,7 @@ export function buildContractDraft(input: {
 
   const warnings: string[] = [];
   if (totalPolyCredits < MIN_FULL_TIME_CREDITS) warnings.push(WARNING_FULL_TIME);
+  if (totalPolyCredits > MAX_FULL_TIME_CREDITS) warnings.push(WARNING_OVERLOAD);
   if (outsideCredits > MAX_OUTSIDE_ENGINEERING_CREDITS) warnings.push(WARNING_OUTSIDE);
   if (manual.length > 0) warnings.push(WARNING_MANUAL);
 
