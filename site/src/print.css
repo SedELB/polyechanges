@@ -34,9 +34,10 @@
     display: none !important;
   }
 
+  /* !important : l’en-tête collant ne doit se répéter sur aucune page imprimée, quelle que soit la feuille de page. */
   .site-header,
   .picker__bar {
-    position: static;
+    position: static !important;
   }
 
   /* Bouton « Imprimer » de l’ébauche : seul le tableau de l’université choisie est imprimé.

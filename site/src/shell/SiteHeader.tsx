@@ -31,9 +31,14 @@ function useHeaderHeight(ref: RefObject<HTMLElement | null>): void {
  */
 export function SiteHeader({ meta, nav }: { meta: SiteMeta | null; nav: readonly NavPage[] }) {
   const { path } = useLocation();
-  // Le menu est ouvert pour une page donnée : en changer le referme sans effet de bord.
-  const [openOn, setOpenOn] = useState<string | null>(null);
-  const open = openOn === path;
+  // Tout changement de page (lien, Précédent, Suivant) referme le menu, même pour revenir à la page où il était
+  // ouvert : l’état est ajusté pendant le rendu, sans effet de bord.
+  const [open, setOpen] = useState(false);
+  const [shownPath, setShownPath] = useState(path);
+  if (shownPath !== path) {
+    setShownPath(path);
+    setOpen(false);
+  }
   const headerRef = useRef<HTMLElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   useHeaderHeight(headerRef);
@@ -43,11 +48,11 @@ export function SiteHeader({ meta, nav }: { meta: SiteMeta | null; nav: readonly
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
-      setOpenOn(null);
+      setOpen(false);
       buttonRef.current?.focus();
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (!headerRef.current?.contains(event.target as Node)) setOpenOn(null);
+      if (!headerRef.current?.contains(event.target as Node)) setOpen(false);
     };
     document.addEventListener('keydown', onKeyDown);
     document.addEventListener('pointerdown', onPointerDown);
@@ -71,7 +76,7 @@ export function SiteHeader({ meta, nav }: { meta: SiteMeta | null; nav: readonly
           className="site-header__menu"
           aria-expanded={open}
           aria-controls={NAV_ID}
-          onClick={() => setOpenOn(open ? null : path)}
+          onClick={() => setOpen(!open)}
         >
           <span className="site-header__menu-icon" aria-hidden="true" />
           Menu
@@ -80,7 +85,7 @@ export function SiteHeader({ meta, nav }: { meta: SiteMeta | null; nav: readonly
           <ul className="site-nav__list">
             {nav.map((page) => (
               <li key={page.path}>
-                <Link to={page.path} className="site-nav__link" onClick={() => setOpenOn(null)}>
+                <Link to={page.path} className="site-nav__link" onClick={() => setOpen(false)}>
                   {page.nav.label}
                 </Link>
               </li>

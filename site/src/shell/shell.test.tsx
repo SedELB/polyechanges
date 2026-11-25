@@ -128,6 +128,20 @@ describe('coquille du site', () => {
     expect(button).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('revenir avec Précédent à la page où le menu était ouvert le laisse fermé', async () => {
+    await loadedApp();
+    const button = within(siteHeader()).getByRole('button', { name: 'Menu' });
+    fireEvent.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    const before = window.location.hash;
+    act(() => navigate('/nulle-part'));
+    act(() => {
+      window.history.replaceState(null, '', before || '#/');
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+  });
+
   it('une page peut préciser le titre de l’onglet (useDocumentTitle), après celui du registre', () => {
     function Detail() {
       useDocumentTitle('National Taiwan University');
