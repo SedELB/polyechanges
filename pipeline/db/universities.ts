@@ -1,14 +1,14 @@
 import type { Db } from './open.js';
-import type { University } from '../../shared/types.js';
+import type { ExchangeFacts, University } from '../../shared/types.js';
 
 export function upsertUniversity(db: Db, u: University): void {
   db.prepare(
     `INSERT INTO universities (id, name, move_on_name, country_code, city, lat, lng, website,
        catalog_url, credit_system, contact_hours_per_credit, terms_json, restrictions,
-       exchange_contact, catalog_public, provenance_json)
+       exchange_contact, catalog_public, exchange_json, provenance_json)
      VALUES (@id, @name, @moveOnName, @countryCode, @city, @lat, @lng, @website,
        @catalogUrl, @creditSystem, @contactHoursPerCredit, @terms, @restrictions,
-       @exchangeContact, @catalogPublic, @provenance)
+       @exchangeContact, @catalogPublic, @exchange, @provenance)
      ON CONFLICT(id) DO UPDATE SET
        name = excluded.name, move_on_name = excluded.move_on_name,
        country_code = excluded.country_code, city = excluded.city, lat = excluded.lat,
@@ -17,7 +17,7 @@ export function upsertUniversity(db: Db, u: University): void {
        contact_hours_per_credit = excluded.contact_hours_per_credit,
        terms_json = excluded.terms_json, restrictions = excluded.restrictions,
        exchange_contact = excluded.exchange_contact, catalog_public = excluded.catalog_public,
-       provenance_json = excluded.provenance_json`,
+       exchange_json = excluded.exchange_json, provenance_json = excluded.provenance_json`,
   ).run({
     id: u.id,
     name: u.name,
@@ -34,6 +34,7 @@ export function upsertUniversity(db: Db, u: University): void {
     restrictions: u.restrictions,
     exchangeContact: u.exchangeContact,
     catalogPublic: u.catalogPublic ? 1 : 0,
+    exchange: u.exchange ? JSON.stringify(u.exchange) : null,
     provenance: JSON.stringify(u.provenance),
   });
 }
@@ -54,6 +55,7 @@ interface UniversityRow {
   restrictions: string | null;
   exchange_contact: string | null;
   catalog_public: number;
+  exchange_json: string | null;
   provenance_json: string;
 }
 
@@ -78,6 +80,7 @@ export function getUniversity(db: Db, id: string): University | null {
     restrictions: r.restrictions,
     exchangeContact: r.exchange_contact,
     catalogPublic: r.catalog_public === 1,
+    ...(r.exchange_json === null ? {} : { exchange: JSON.parse(r.exchange_json) as ExchangeFacts }),
     provenance: JSON.parse(r.provenance_json) as University['provenance'],
   };
 }

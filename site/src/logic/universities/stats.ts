@@ -292,7 +292,27 @@ const FACT_DISPLAY: Record<DisplayedFact, Omit<UniversityFactRow, 'fact'>> = {
     // Sans source, `true` veut dire « pas encore vérifié » : rien n'est affiché.
     format: (u) => (u.provenance.catalogPublic === undefined && u.catalogPublic ? null : u.catalogPublic ? 'oui' : 'non'),
   },
+  // Faits de l'entente : texte publié par le tableau de bord MoveOn de Poly, tel quel.
+  'exchange.places': { label: 'Places disponibles', format: (u) => text(u.exchange?.places ?? null) },
+  'exchange.applications': { label: 'Candidatures reçues', format: (u) => text(u.exchange?.applications ?? null) },
+  'exchange.gpa': { label: 'Moyenne requise', format: (u) => text(u.exchange?.gpa ?? null) },
+  'exchange.languages': { label: 'Langue d’enseignement', format: (u) => text(u.exchange?.languages ?? null) },
+  'exchange.programs': {
+    label: 'Programmes de génie offerts (à titre indicatif)',
+    format: (u) => {
+      const list = programList(u);
+      return list.length === 0 ? null : list.join(', ');
+    },
+  },
 };
+
+/** Programmes de génie publiés pour l'entente (MoveOn les sépare par « || ») ; liste vide si non publiés. */
+export function programList(u: University): string[] {
+  return (u.exchange?.programs ?? '')
+    .split('||')
+    .map((s) => s.trim())
+    .filter((s) => s !== '');
+}
 
 /** Faits affichés sur la fiche d'une université, dans l'ordre de `UNIVERSITY_FACTS`, coordonnées exclues. */
 export const UNIVERSITY_FACT_ROWS: readonly UniversityFactRow[] = UNIVERSITY_FACTS.filter(

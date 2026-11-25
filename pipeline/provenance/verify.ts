@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { UNIVERSITY_FACTS, type Provenance, type University, type UniversityFact } from '../../shared/types.js';
+import { UNIVERSITY_FACTS, type ExchangeFacts, type Provenance, type University, type UniversityFact } from '../../shared/types.js';
 import { findQuote, isSubstantialQuote, snapshotText } from './snapshotText.js';
 
 export type FactStatus = 'inchangé' | 'déplacé' | 'introuvable' | 'copie_absente';
@@ -150,6 +150,12 @@ export function filledFacts(u: University): UniversityFact[] {
       case 'exchangeContact': return filled(u.exchangeContact);
       // `true` sans source = pas encore vérifié (valeur par défaut d'une université ajoutée) ; « non public » doit être sourcé.
       case 'catalogPublic': return !u.catalogPublic;
+      case 'exchange.places':
+      case 'exchange.applications':
+      case 'exchange.gpa':
+      case 'exchange.languages':
+      case 'exchange.programs':
+        return filled(u.exchange?.[fact.slice('exchange.'.length) as keyof ExchangeFacts]);
       default: {
         const [, term, key] = fact.split('.') as ['terms', 'fall' | 'spring', 'start' | 'end' | 'examsEnd'];
         return filled(u.terms[term]?.[key]);

@@ -54,7 +54,12 @@ describe('mergeDashboard', () => {
     expect(added).toEqual(['stellenbosch-university-za']);
     expect(missing).toEqual([]);
     expect(invalidCoordinates).toEqual([]);
-    expect(universities[0]).toBe(doshisha);
+    // Le registre garde ses faits ; seuls les faits de l'entente sont relus dans la copie.
+    const { exchange, provenance, ...rest } = universities[0];
+    const { provenance: _p, ...doshishaRest } = doshisha;
+    expect(rest).toEqual(doshishaRest);
+    expect(exchange).toMatchObject({ languages: expect.any(String) });
+    expect(Object.keys(provenance).every((f) => f.startsWith('exchange.'))).toBe(true);
     const za = universities[1];
     expect(za).toMatchObject({
       name: 'Stellenbosch University',
@@ -66,7 +71,24 @@ describe('mergeDashboard', () => {
       creditSystem: null,
       catalogUrl: null,
     });
-    expect(Object.keys(za.provenance).sort()).toEqual(['city', 'coordinates', 'name']);
+    expect(za.exchange).toEqual({
+      places: "1 x 1 pour le trimestre d'hiver 2027",
+      applications: '0 candidature (2025-2026) ; 1 candidature 2026-2027',
+      gpa: '2.6',
+      languages: 'Anglais',
+      programs: 'Génie civil|| Génie électrique|| Génie industriel|| Génie informatique|| Génie logiciel',
+    });
+    expect(Object.keys(za.provenance).sort()).toEqual([
+      'city',
+      'coordinates',
+      'exchange.applications',
+      'exchange.gpa',
+      'exchange.languages',
+      'exchange.places',
+      'exchange.programs',
+      'name',
+    ]);
+    expect(za.provenance['exchange.gpa']?.quote).toBe('labelvalue[0].informatics[0].relations[5].fullname = 2.6');
     expect(za.provenance.coordinates?.quote).toBe('labelvalue[0].latitude = -33.9322 labelvalue[0].longitude = 18.8586');
     // Chaque extrait se retrouve à sa position dans la copie, et le registre obtenu est valide.
     for (const p of Object.values(za.provenance)) {
@@ -74,6 +96,15 @@ describe('mergeDashboard', () => {
       expect(locateInPages(copy.pages, p)).toEqual({ status: 'inchangé', found: p.locator });
     }
     expect(parseUniversities(JSON.parse(JSON.stringify(universities)))).toHaveLength(2);
+  });
+
+  it('retire les faits de l’entente que MoveOn ne publie plus', async () => {
+    const copy = await copyOf(sampleBody);
+    const partners = parseMoveOnDashboard(sampleBody.toString('utf8')).map((p) => ({ ...p, fields: {} }));
+    const old = { ...doshisha, exchange: { places: 'x', applications: null, gpa: null, languages: null, programs: null } };
+    const [u] = mergeDashboard([old], partners, copy).universities;
+    expect(u.exchange).toBeUndefined();
+    expect(u.provenance).toEqual({});
   });
 
   it('signale les universités du registre absentes de MoveOn', async () => {

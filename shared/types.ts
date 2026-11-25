@@ -48,6 +48,11 @@ export const UNIVERSITY_FACTS = [
   'restrictions',
   'exchangeContact',
   'catalogPublic',
+  'exchange.places',
+  'exchange.applications',
+  'exchange.gpa',
+  'exchange.languages',
+  'exchange.programs',
 ] as const;
 export type UniversityFact = (typeof UNIVERSITY_FACTS)[number];
 
@@ -70,8 +75,25 @@ export interface University {
   exchangeContact: string | null;
   /** `false` = catalogue non public (sourcé) ; `true` sans source = pas encore vérifié, la fiche ne l'affiche pas. */
   catalogPublic: boolean;
+  /** Faits de l'entente publiés par le tableau de bord MoveOn de Poly ; absent = non publié. */
+  exchange?: ExchangeFacts;
   provenance: Partial<Record<UniversityFact, Provenance>>;
 }
+
+/**
+ * Faits de l'entente d'échange, en texte libre tel que publié dans MoveOn (« 5 places disponibles pour 2026-2027 ») :
+ * rien n'est interprété ni converti. `null` = non publié.
+ */
+export interface ExchangeFacts {
+  places: string | null;
+  applications: string | null;
+  gpa: string | null;
+  languages: string | null;
+  /** Programmes de génie offerts (à titre indicatif), séparés par « || » comme dans MoveOn. */
+  programs: string | null;
+}
+
+export const EXCHANGE_FACT_KEYS = ['places', 'applications', 'gpa', 'languages', 'programs'] as const satisfies readonly (keyof ExchangeFacts)[];
 
 export interface HostCourseInput {
   code: string;
