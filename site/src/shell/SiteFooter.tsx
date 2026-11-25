@@ -20,7 +20,7 @@ export function SiteFooter({ meta, nav }: { meta: SiteMeta | null; nav: readonly
           </p>
           <p>
             Polyéchanges aide les étudiantes et les étudiants en génie logiciel à repérer les cours probablement
-            équivalents dans les universités partenaires d’Asie, avec la source de chaque information.
+            équivalents dans les universités partenaires, avec la source de chaque information.
           </p>
         </div>
         {nav.length > 0 && (
