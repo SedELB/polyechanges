@@ -1,3 +1,4 @@
+import { countryName } from '../../logic/countries';
 import type { HostCourseOut, MatchOut, PolyCourseOut, SiteData } from '../../../../shared/siteData';
 import type { CountryCode, Level, University } from '../../../../shared/types';
 
@@ -5,9 +6,6 @@ import type { CountryCode, Level, University } from '../../../../shared/types';
  * Ce que l'accueil tire des données du site, calculé à l'affichage : chiffres clés, exemple de correspondance et
  * destinations. Rien n'y est recopié à la main.
  */
-
-/** Nom des pays ou territoires des universités partenaires. */
-export const COUNTRY_LABEL: Record<CountryCode, string> = { CN: 'Chine', JP: 'Japon', KR: 'Corée du Sud', TW: 'Taïwan' };
 
 const LEVELS: readonly Level[] = ['elevee', 'moyenne', 'faible'];
 const LEVEL_RANK: Record<Level, number> = { elevee: 2, moyenne: 1, faible: 0 };
@@ -52,7 +50,7 @@ export interface Destination {
 
 /** Pays ou territoires triés par nom, en français. */
 function sortCountries(codes: Iterable<CountryCode>): CountryCode[] {
-  return [...new Set(codes)].sort((a, b) => (COUNTRY_LABEL[a] ?? a).localeCompare(COUNTRY_LABEL[b] ?? b, 'fr'));
+  return [...new Set(codes)].sort((a, b) => countryName(a).localeCompare(countryName(b), 'fr'));
 }
 
 /** Correspondances dont le cours de Poly, le cours d'accueil et l'université sont dans les données. */

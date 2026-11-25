@@ -1,6 +1,7 @@
+import { countryName, inCountry } from '../logic/countries';
 import { useMemo, useState } from 'react';
 import type { CountryCode, University } from '../../../shared/types';
-import { COUNTRY_NAME, IN_COUNTRY, parseCountry } from '../content/universites/pays';
+import { parseCountry } from '../content/universites/pays';
 import { COUNTRY_ORDER, countrySummary, universityStats } from '../logic/universities/stats';
 import { Link, navigate } from '../router';
 import { PageHeader, Section } from '../ui';
@@ -26,7 +27,7 @@ function directoryPath(country: CountryCode | null, search: string): string {
 
 /** Phrase lue après chaque changement de filtre : combien d’universités sont affichées, et pourquoi. */
 function resultText(shown: number, country: CountryCode | null, search: string): string {
-  const where = country ? ` ${IN_COUNTRY[country]}` : '';
+  const where = country ? ` ${inCountry(country)}` : '';
   const query = search.trim();
   if (query === '') return `${countOf(shown, 'université', 'universités')}${where}`;
   if (shown === 0) return `Aucune université ne correspond à « ${query} »${where}.`;
@@ -75,7 +76,7 @@ function UniversitesPage({ data, query }: DataPageProps) {
 
   const chips: { code: CountryCode | null; label: string }[] = [
     { code: null, label: 'Tous' },
-    ...countries.map((s) => ({ code: s.countryCode, label: COUNTRY_NAME[s.countryCode] })),
+    ...countries.map((s) => ({ code: s.countryCode, label: countryName(s.countryCode) })),
   ];
 
   return (
@@ -171,7 +172,7 @@ function UniversitesPage({ data, query }: DataPageProps) {
             <section key={summary.countryCode} className="unis-group" aria-labelledby={headingId}>
               <div className="unis-group__head">
                 <h2 id={headingId} className="unis-group__title">
-                  {COUNTRY_NAME[summary.countryCode]}
+                  {countryName(summary.countryCode)}
                 </h2>
                 <p className="unis-group__summary">
                   {countOf(summary.universities, 'université', 'universités')} ·{' '}

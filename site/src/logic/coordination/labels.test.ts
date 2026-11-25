@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { expectNoForbiddenWords } from '../../test/forbiddenWords';
-import { COUNTRY_LABEL, HOST_TERM_LABEL, LEVEL_LABEL, TEXT_USED_LABEL, WORKLOAD_LABEL, termsLabel } from './labels';
+import { HOST_TERM_LABEL, LEVEL_LABEL, TEXT_USED_LABEL, WORKLOAD_LABEL, termsLabel } from './labels';
 
 describe('termsLabel', () => {
   it('nomme les trimestres dans l’ordre de l’année', () => {
@@ -17,7 +17,7 @@ describe('termsLabel', () => {
 describe('libellés', () => {
   it('n’emploient aucun mot interdit', () => {
     const container = document.createElement('div');
-    container.textContent = [COUNTRY_LABEL, HOST_TERM_LABEL, LEVEL_LABEL, TEXT_USED_LABEL, WORKLOAD_LABEL]
+    container.textContent = [HOST_TERM_LABEL, LEVEL_LABEL, TEXT_USED_LABEL, WORKLOAD_LABEL]
       .flatMap((labels) => Object.values(labels))
       .join(' ');
     expect(() => expectNoForbiddenWords(container)).not.toThrow();

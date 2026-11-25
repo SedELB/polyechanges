@@ -1,7 +1,8 @@
+import { countryShortName } from '../../logic/countries';
 import { useId, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import type { CountryCode } from '../../../../shared/types';
 import type { Coverage, CoverageCell, CoverageColumn, CoverageSummary } from '../../logic/coordination/coverage';
-import { COUNTRY_LABEL, LEVEL_LABEL } from '../../logic/coordination/labels';
+import { LEVEL_LABEL } from '../../logic/coordination/labels';
 import { shortName } from '../../content/coordination/universites';
 import { LEVEL_LETTER, count, formatInt } from './text';
 import { cellKey, type CellRef } from './view';
@@ -221,7 +222,7 @@ export function CoverageMatrix({ coverage, summary, settings, selected, detailId
                 className="coord-matrix__country"
                 data-group-start={g > 0 ? 'true' : undefined}
               >
-                {COUNTRY_LABEL[group.code]}
+                {countryShortName(group.code)}
               </th>
             ))}
           </tr>

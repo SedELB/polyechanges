@@ -1,3 +1,4 @@
+import { countryShortName } from '../logic/countries';
 import { useMemo, useState } from 'react';
 import { geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
@@ -7,7 +8,6 @@ import type { CountryCode, University } from '../../../shared/types';
 import './WorldMap.css';
 
 export const COUNTRY_ISO_NUMERIC: Record<CountryCode, string> = { CN: '156', JP: '392', KR: '410', TW: '158' };
-export const COUNTRY_NAMES_FR: Record<CountryCode, string> = { CN: 'Chine', JP: 'Japon', KR: 'Corée', TW: 'Taïwan' };
 
 const COUNTRY_CODES = Object.keys(COUNTRY_ISO_NUMERIC) as CountryCode[];
 const CODE_BY_ISO = new Map(COUNTRY_CODES.map((code) => [COUNTRY_ISO_NUMERIC[code], code]));
@@ -105,7 +105,7 @@ export function WorldMap({ universities, onSelect }: { universities: University[
     [universities],
   );
 
-  const caption = active ? `${COUNTRY_NAMES_FR[active]} · ${countLabel(counts[active])}` : 'Touche un pays en couleur sur la carte, ou choisis-le ci-dessous.';
+  const caption = active ? `${countryShortName(active)} · ${countLabel(counts[active])}` : 'Touche un pays en couleur sur la carte, ou choisis-le ci-dessous.';
 
   return (
     <section className="worldmap" aria-label="Carte du monde">
@@ -175,7 +175,7 @@ export function WorldMap({ universities, onSelect }: { universities: University[
             <button
               type="button"
               className="worldmap__button"
-              aria-label={`${COUNTRY_NAMES_FR[code]}, ${countLabel(counts[code])}`}
+              aria-label={`${countryShortName(code)}, ${countLabel(counts[code])}`}
               data-active={active === code ? 'true' : undefined}
               onClick={() => onSelect(code)}
               onFocus={() => setActive(code)}
@@ -184,7 +184,7 @@ export function WorldMap({ universities, onSelect }: { universities: University[
               onMouseLeave={() => setActive(null)}
               onTouchEnd={() => setActive(null)}
             >
-              <span className="worldmap__button-name">{COUNTRY_NAMES_FR[code]}</span>
+              <span className="worldmap__button-name">{countryShortName(code)}</span>
               <span className="worldmap__button-count">{countLabel(counts[code])}</span>
             </button>
           </li>

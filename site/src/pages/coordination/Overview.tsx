@@ -1,6 +1,6 @@
+import { countryShortName } from '../../logic/countries';
 import type { SiteData } from '../../../../shared/siteData';
 import type { Level } from '../../../../shared/types';
-import { COUNTRY_LABEL } from '../../logic/coordination/labels';
 import { COUNTRY_ORDER, comparableCourses, selectMatches } from '../../logic/coordination/selection';
 import { Callout, Stat } from '../../ui';
 import { LEVEL_COUNT, LEVELS, count, formatInt } from './text';
@@ -14,7 +14,7 @@ export function overviewFigures(data: SiteData) {
   return {
     courses: comparableCourses(data).length,
     universities: data.universities.length,
-    countries: COUNTRY_ORDER.filter((code) => codes.has(code)).map((code) => COUNTRY_LABEL[code]),
+    countries: COUNTRY_ORDER.filter((code) => codes.has(code)).map((code) => countryShortName(code)),
     matches: matches.length,
     byLevel,
     hostCourses: data.hostCourses.filter((c) => data.universities.some((u) => u.id === c.universityId)).length,

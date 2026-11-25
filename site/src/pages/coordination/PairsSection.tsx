@@ -1,9 +1,10 @@
+import { countryShortName } from '../../logic/countries';
 import { useEffect, useId, useMemo, useRef, useState, type Ref } from 'react';
 import type { PolyCourseOut, SiteData } from '../../../../shared/siteData';
 import type { Level, University, Workload } from '../../../../shared/types';
 import { shortName } from '../../content/coordination/universites';
 import { pairsCsv } from '../../logic/coordination/csv';
-import { COUNTRY_LABEL, LEVEL_LABEL, WORKLOAD_LABEL, termsLabel } from '../../logic/coordination/labels';
+import { LEVEL_LABEL, WORKLOAD_LABEL, termsLabel } from '../../logic/coordination/labels';
 import { pairRows, sortRows, type PairRow, type PairSortKey, type SortDirection } from '../../logic/coordination/pairs';
 import type { CycleFilter, TermFilter } from '../../logic/coordination/selection';
 import { CYCLE_LABEL } from '../../logic/format';
@@ -210,7 +211,7 @@ export function PairsSection({
               <select id={`${id}-universite`} value={filters.universityId} onChange={(e) => set('universityId', e.target.value)}>
                 <option value="">Toutes les universités</option>
                 {byCountry.map((group) => (
-                  <optgroup key={group.code} label={COUNTRY_LABEL[group.code]}>
+                  <optgroup key={group.code} label={countryShortName(group.code)}>
                     {group.list.map((u) => (
                       <option key={u.id} value={u.id}>
                         {u.name}
@@ -352,7 +353,7 @@ export function PairsSection({
                     <span className="coord-code" title={row.universityName}>
                       {names.get(row.universityId) ?? row.universityName}
                     </span>
-                    <span className="coord-sub">{COUNTRY_LABEL[row.countryCode]}</span>
+                    <span className="coord-sub">{countryShortName(row.countryCode)}</span>
                   </td>
                   <td>
                     <span className="coord-code">{row.hostCode}</span>

@@ -1,7 +1,8 @@
+import { countryShortName } from '../countries';
 import type { SiteMeta } from '../../../../shared/siteData';
 import { round3 } from '../../../../shared/workload';
 import { CYCLE_LABEL, formatDay } from '../format';
-import { COUNTRY_LABEL, LEVEL_LABEL, TEXT_USED_LABEL, WORKLOAD_LABEL, termsLabel } from './labels';
+import { LEVEL_LABEL, TEXT_USED_LABEL, WORKLOAD_LABEL, termsLabel } from './labels';
 import type { PairRow } from './pairs';
 
 export type CsvValue = string | number | null;
@@ -99,7 +100,7 @@ function pairFields(row: PairRow): CsvValue[] {
     row.polyTitle,
     row.polyCredits,
     row.universityName,
-    COUNTRY_LABEL[row.countryCode],
+    countryShortName(row.countryCode),
     row.hostCode,
     row.hostTitle,
     row.hostCredits,

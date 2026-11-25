@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { MatchOut, SiteData } from '../../../../shared/siteData';
 import { fixtureData } from '../../test/fixtures';
-import { COUNTRY_LABEL, destinations, formatCount, homeFigures, joinFr, notionCounts, strongestPair, universitiesLabel } from './figures';
+import { countryName } from '../../logic/countries';
+import { destinations, formatCount, homeFigures, joinFr, notionCounts, strongestPair, universitiesLabel } from './figures';
 
 const withMatches = (matches: MatchOut[], over: Partial<SiteData> = {}): SiteData => ({ ...fixtureData, matches, ...over });
 const fixtureMatch = (sigle: string, hostCourseId: number): MatchOut =>
@@ -46,7 +47,7 @@ describe('chiffres clés de l’accueil', () => {
         ...fixtureData.universities,
       ],
     };
-    expect(homeFigures(data).countries.map((c) => COUNTRY_LABEL[c])).toEqual(['Chine', 'Corée du Sud', 'Japon', 'Taïwan']);
+    expect(homeFigures(data).countries.map((c) => countryName(c))).toEqual(['Chine', 'Corée du Sud', 'Japon', 'Taïwan']);
   });
 });
 

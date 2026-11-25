@@ -1,9 +1,6 @@
 import type { MatchOut } from '../../../../shared/siteData';
 import type { CountryCode, HostTerm, Level, Workload } from '../../../../shared/types';
 
-/** Pays, comme sur la carte. */
-export const COUNTRY_LABEL: Record<CountryCode, string> = { CN: 'Chine', JP: 'Japon', KR: 'Corée', TW: 'Taïwan' };
-
 export const LEVEL_LABEL: Record<Level, string> = { elevee: 'élevée', moyenne: 'moyenne', faible: 'faible' };
 
 export const WORKLOAD_LABEL: Record<Workload, string> = {

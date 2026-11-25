@@ -1,8 +1,8 @@
+import { countryShortName } from '../../logic/countries';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { HostCourseOut, MatchOut, PolyCourseOut } from '../../../../shared/siteData';
 import type { SearchHit } from '../../logic/explorer/search';
 import { CYCLE_LABEL, formatDay } from '../../logic/format';
-import { COUNTRY_NAMES_FR } from '../../screens/WorldMap';
 import { LevelBadge } from '../../ui';
 import { excerptAround } from './excerpt';
 import { creditsLabel, languageLabel, sourceHost, termsLabel } from './format';
@@ -125,7 +125,7 @@ export function CourseResult({
         </h3>
         <p className="cours-result__university">
           <Highlight text={university.name} tokens={tokens} />
-          <span className="cours-result__country">{COUNTRY_NAMES_FR[university.countryCode]}</span>
+          <span className="cours-result__country">{countryShortName(university.countryCode)}</span>
         </p>
       </div>
       <dl className="cours-facts">

@@ -1,7 +1,8 @@
+import { countryShortName } from '../../logic/countries';
 import { useId, type Ref } from 'react';
 import { shortName } from '../../content/coordination/universites';
 import type { Coverage } from '../../logic/coordination/coverage';
-import { COUNTRY_LABEL, WORKLOAD_LABEL, termsLabel } from '../../logic/coordination/labels';
+import { WORKLOAD_LABEL, termsLabel } from '../../logic/coordination/labels';
 import { CYCLE_LABEL, formatCredits, formatDay } from '../../logic/format';
 import { Link } from '../../router';
 import { LevelBadge } from '../../ui';
@@ -53,7 +54,7 @@ export function CellDetail({ cell, coverage, settings, headingRef, onClose, onSh
           </h3>
           <p className="coord-detail__pair">
             <span>{`${poly.title} (${formatCredits(poly.credits, ' Poly')})`}</span>
-            <span>{`${university.name} · ${university.city}, ${COUNTRY_LABEL[university.countryCode]}`}</span>
+            <span>{`${university.name} · ${university.city}, ${countryShortName(university.countryCode)}`}</span>
           </p>
           <p className="small">
             {content.candidates.length > 0
