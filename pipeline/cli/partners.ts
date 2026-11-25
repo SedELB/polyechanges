@@ -4,7 +4,7 @@ import { openDb } from '../db/open.js';
 import { createPoliteFetcher } from '../fetch/politeFetch.js';
 import { diffPartners, fetchMoveOnPartners } from '../partners/moveOn.js';
 import { fetchDashboardPartners } from '../partners/moveOnDashboard.js';
-import { mergeLatestDashboard, snapshotDashboard } from '../partners/moveOnSnapshot.js';
+import { mergeLatestDashboard, snapshotDashboard, latestDashboardEntries, snapshotDetails } from '../partners/moveOnSnapshot.js';
 import { UNIVERSITIES_PATH, buildSkeleton, loadUniversities, parseUniversities } from '../partners/registry.js';
 
 async function init(force: boolean): Promise<number> {
@@ -75,12 +75,36 @@ async function moveOnWrite(): Promise<number> {
   }
 }
 
+/**
+ * Copie la fiche détaillée de chaque entente de la dernière liste MoveOn (sans retélécharger la liste).
+ * Une requête à la fois, au rythme de politeFetch ; les fiches déjà copiées sont sautées.
+ */
+async function moveOnDetails(): Promise<number> {
+  const db = openDb(join('data', 'polyechanges.sqlite'));
+  try {
+    const entries = latestDashboardEntries(db, join('data', 'raw'));
+    let done = 0;
+    const run = await snapshotDetails(db, createPoliteFetcher(), join('data', 'raw'), entries, (relationId, status) => {
+      done += 1;
+      console.log(`[${done}/${entries.length}] fiche ${relationId} : ${status}`);
+    });
+    console.log(`${run.copied.length} fiches copiées, ${run.skipped.length} déjà copiées, ${run.failed.length} en échec.`);
+    for (const { relationId, error } of run.failed) console.log(`Échec ${relationId} : ${error}`);
+    return run.failed.length === 0 ? 0 : 1;
+  } finally {
+    db.close();
+  }
+}
+
 async function main(): Promise<number> {
   const [command, ...flags] = process.argv.slice(2);
   if (command === 'init') return init(flags.includes('--force'));
   if (command === 'check') return check();
-  if (command === 'moveon') return flags.includes('--write') ? moveOnWrite() : moveOn();
-  console.error('Usage : npm run partners:init [-- --force] | npm run partners:check | npm run partners:moveon [-- --write]');
+  if (command === 'moveon') {
+    if (flags.includes('--fiches')) return moveOnDetails();
+    return flags.includes('--write') ? moveOnWrite() : moveOn();
+  }
+  console.error('Usage : npm run partners:init [-- --force] | npm run partners:check | npm run partners:moveon [-- --write | --fiches]');
   return 2;
 }
 
