@@ -506,3 +506,14 @@
   margin: var(--space-1) 0 0;
   color: var(--ink-soft);
 }
+
+/* Filtre par programme : sur toute la largeur, sous la recherche et les pays. */
+.unis-chips--programme {
+  grid-column: 1 / -1;
+}
+
+.unis-chips__note {
+  flex: 1 1 100%;
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}

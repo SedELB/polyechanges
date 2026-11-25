@@ -1,4 +1,5 @@
 import type { University } from '../../../../shared/types';
+import { programList } from '../../logic/universities/stats';
 
 /**
  * Texte ramené à sa forme de recherche : sans accents ni casse, la ponctuation devenue espace (« Yang-Ming » et
@@ -27,4 +28,15 @@ export function matchesSearch(university: University, terms: readonly string[]):
   if (terms.length === 0) return true;
   const haystack = ` ${foldText(`${university.name} ${university.moveOnName} ${university.city}`)} `;
   return terms.every((term) => haystack.includes(term));
+}
+
+/** Libellé publié par MoveOn pour le programme de génie logiciel, sous sa forme de recherche. */
+const SOFTWARE_PROGRAM = foldText('Génie logiciel');
+
+/**
+ * Vrai si la liste « Programmes de génie offerts (à titre indicatif) » publiée pour l’entente contient « Génie
+ * logiciel » mot pour mot (aux accents et à la casse près) ; une liste non publiée donne faux.
+ */
+export function offersSoftware(university: University): boolean {
+  return programList(university).some((program) => foldText(program) === SOFTWARE_PROGRAM);
 }
