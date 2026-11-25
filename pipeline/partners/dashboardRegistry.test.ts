@@ -1,0 +1,123 @@
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import type { University } from '../../shared/types.js';
+import { locateInPages } from '../provenance/verify.js';
+import { snapshotText } from '../provenance/snapshotText.js';
+import { mergeDashboard, slugFor, type DashboardCopy } from './dashboardRegistry.js';
+import { parseMoveOnDashboard } from './moveOnDashboard.js';
+import { loadUniversities, parseUniversities } from './registry.js';
+
+const sampleBody = readFileSync(new URL('./fixtures/dashboard-sample.json', import.meta.url));
+
+async function copyOf(body: Buffer): Promise<DashboardCopy> {
+  return {
+    url: 'https://polymtl.adv-pub.moveonca.com/ap-dashboard/admin-ajax.php',
+    retrievedAt: '2026-11-25',
+    sha256: createHash('sha256').update(body).digest('hex'),
+    pages: await snapshotText(body, 'application/json'),
+  };
+}
+
+const doshisha: University = {
+  id: 'doshisha-jp',
+  name: 'Doshisha University',
+  moveOnName: 'Doshisha University',
+  countryCode: 'JP',
+  city: 'Kyoto',
+  lat: 35.03,
+  lng: 135.76,
+  website: 'https://www.doshisha.ac.jp',
+  catalogUrl: null,
+  creditSystem: 'local',
+  contactHoursPerCredit: 1,
+  terms: { fall: null, spring: null },
+  restrictions: null,
+  exchangeContact: null,
+  catalogPublic: true,
+  provenance: {},
+};
+
+describe('slugFor', () => {
+  it('nom en minuscules ASCII, sans accents ni ponctuation, suivi du pays', () => {
+    expect(slugFor('Stellenbosch University', 'ZA')).toBe('stellenbosch-university-za');
+    expect(slugFor("École Polytechnique Fédérale de Lausanne (EPFL)", 'CH')).toBe('ecole-polytechnique-federale-de-lausanne-epfl-ch');
+    expect(() => slugFor('東京大学', 'JP')).toThrow(/sans lettre latine/);
+  });
+});
+
+describe('mergeDashboard', () => {
+  it('garde le registre tel quel et ajoute les universités inconnues avec leurs extraits', async () => {
+    const copy = await copyOf(sampleBody);
+    const partners = parseMoveOnDashboard(sampleBody.toString('utf8'));
+    const { universities, added, missing, invalidCoordinates } = mergeDashboard([doshisha], partners, copy);
+    expect(added).toEqual(['stellenbosch-university-za']);
+    expect(missing).toEqual([]);
+    expect(invalidCoordinates).toEqual([]);
+    expect(universities[0]).toBe(doshisha);
+    const za = universities[1];
+    expect(za).toMatchObject({
+      name: 'Stellenbosch University',
+      countryCode: 'ZA',
+      city: 'Stellenbosch',
+      lat: -33.9322,
+      lng: 18.8586,
+      website: '',
+      creditSystem: null,
+      catalogUrl: null,
+    });
+    expect(Object.keys(za.provenance).sort()).toEqual(['city', 'coordinates', 'name']);
+    expect(za.provenance.coordinates?.quote).toBe('labelvalue[0].latitude = -33.9322 labelvalue[0].longitude = 18.8586');
+    // Chaque extrait se retrouve à sa position dans la copie, et le registre obtenu est valide.
+    for (const p of Object.values(za.provenance)) {
+      expect(p.sha256).toBe(copy.sha256);
+      expect(locateInPages(copy.pages, p)).toEqual({ status: 'inchangé', found: p.locator });
+    }
+    expect(parseUniversities(JSON.parse(JSON.stringify(universities)))).toHaveLength(2);
+  });
+
+  it('signale les universités du registre absentes de MoveOn', async () => {
+    const copy = await copyOf(sampleBody);
+    const partners = parseMoveOnDashboard(sampleBody.toString('utf8')).filter((p) => p.countryCode !== 'JP');
+    expect(mergeDashboard([doshisha], partners, copy).missing).toEqual(['doshisha-jp']);
+  });
+
+  it('laisse non publiées des coordonnées hors bornes, sans les corriger', async () => {
+    const copy = await copyOf(sampleBody);
+    const partners = parseMoveOnDashboard(sampleBody.toString('utf8')).map((p) =>
+      p.countryCode === 'ZA' ? { ...p, lat: 38707163, lng: -9135517 } : p,
+    );
+    const { universities, invalidCoordinates } = mergeDashboard([doshisha], partners, copy);
+    expect(invalidCoordinates).toEqual(['stellenbosch-university-za']);
+    expect(universities[1]).toMatchObject({ lat: null, lng: null });
+    expect(universities[1].provenance.coordinates).toBeUndefined();
+  });
+
+  it('refuse un identifiant déjà pris par une autre université', async () => {
+    const copy = await copyOf(sampleBody);
+    const partners = parseMoveOnDashboard(sampleBody.toString('utf8'));
+    const taken = { ...doshisha, id: 'stellenbosch-university-za', moveOnName: 'Autre', name: 'Autre' };
+    expect(() => mergeDashboard([doshisha, taken], partners, copy)).toThrow(/Identifiant en double : stellenbosch-university-za/);
+  });
+
+  it('refuse un extrait absent de la copie', async () => {
+    const copy = { ...(await copyOf(sampleBody)), pages: [['autre chose']] };
+    const partners = parseMoveOnDashboard(sampleBody.toString('utf8'));
+    expect(() => mergeDashboard([doshisha], partners, copy)).toThrow(/Extrait introuvable/);
+  });
+
+  const dir = new URL('../../data/raw/moveon-tableau-de-bord/', import.meta.url);
+  const realCopy = existsSync(dir) ? readdirSync(dir).find((f) => f.endsWith('.json')) : undefined;
+  const registryFile = new URL('../../data/universities.json', import.meta.url);
+  it.skipIf(realCopy === undefined || !existsSync(registryFile))('copie réelle : les 15 du registre retrouvées, 121 ajoutées sans erreur', async () => {
+    const body = readFileSync(new URL(realCopy!, dir));
+    const registry = loadUniversities(registryFile.pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+    const partners = parseMoveOnDashboard(body.toString('utf8'));
+    const { universities, added, missing, invalidCoordinates } = mergeDashboard(registry, partners, await copyOf(body));
+    expect(missing).toEqual([]);
+    expect(invalidCoordinates).toEqual(['tecnico-lisboa-ist-pt']);
+    expect(universities).toHaveLength(partners.length);
+    expect(added).toHaveLength(partners.length - registry.length);
+    expect(parseUniversities(JSON.parse(JSON.stringify(universities)))).toHaveLength(partners.length);
+  });
+});
