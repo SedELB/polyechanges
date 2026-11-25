@@ -5,7 +5,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { openDb, type Db } from '../db/open.js';
 import type { PoliteFetcher } from '../fetch/politeFetch.js';
 import { MOVEON_DASHBOARD_URL, dashboardForm, detailForm, MOVEON_FRAMEWORKS } from './moveOnDashboard.js';
-import { MOVEON_DASHBOARD_SOURCE_ID, detailSourceId, latestDashboardSnapshot, mergeLatestDashboard, snapshotDashboard, snapshotDetail } from './moveOnSnapshot.js';
+import { RobotsDisallowedError } from '../fetch/politeFetch.js';
+import { MOVEON_DASHBOARD_SOURCE_ID, detailSourceId, latestDashboardEntries, latestDashboardSnapshot, mergeLatestDashboard, snapshotDashboard, snapshotDetail, snapshotDetails } from './moveOnSnapshot.js';
 import { parseUniversities } from './registry.js';
 
 const sample = readFileSync(new URL('./fixtures/dashboard-sample.json', import.meta.url));
@@ -124,5 +125,52 @@ describe('snapshotDetail', () => {
 
   it('refuse un relation_id qui ne serait pas un nombre (nom de dossier)', () => {
     expect(() => detailSourceId('../x')).toThrow(/invalide/);
+  });
+});
+
+describe('snapshotDetails', () => {
+  const good = { coreId: '369', relationId: '1195' };
+  const bad = (n: number) => ({ coreId: '1', relationId: String(9000 + n) });
+  const detailFetcher: PoliteFetcher = {
+    ...fetcher,
+    post: async (url, form) => {
+      calls.push({ method: 'POST', url, form });
+      return { body: detail, contentType: 'text/html; charset=UTF-8', url };
+    },
+  };
+
+  it('copie chaque fiche une fois, saute celles déjà copiées et note les échecs sans s’arrêter', async () => {
+    const seen: string[] = [];
+    const first = await snapshotDetails(db, detailFetcher, tmp, [good, bad(1)], (id, status) => seen.push(`${id} ${status}`));
+    expect(first.copied).toEqual(['1195']);
+    expect(first.failed.map((f) => f.relationId)).toEqual(['9001']);
+    expect(seen).toEqual(['1195 copiée', '9001 échec']);
+    calls.length = 0;
+    const second = await snapshotDetails(db, detailFetcher, tmp, [good, bad(1)]);
+    expect(second.skipped).toEqual(['1195']);
+    expect(second.failed.map((f) => f.relationId)).toEqual(['9001']); // la fiche refusée est redemandée
+    expect(calls).toHaveLength(1);
+  });
+
+  it('s’arrête après trois échecs de suite', async () => {
+    await expect(snapshotDetails(db, detailFetcher, tmp, [bad(1), bad(2), bad(3), good])).rejects.toThrow(/3 fiches en échec/);
+    expect(calls).toHaveLength(3);
+  });
+
+  it('s’arrête tout de suite si robots.txt interdit la page', async () => {
+    const refused: PoliteFetcher = { ...fetcher, post: async (url) => { calls.push({ method: 'POST', url }); throw new RobotsDisallowedError(url); } };
+    await expect(snapshotDetails(db, refused, tmp, [good, good])).rejects.toBeInstanceOf(RobotsDisallowedError);
+    expect(calls).toHaveLength(1);
+  });
+
+  it('lit les ententes de la dernière copie de la liste, et refuse une copie modifiée', async () => {
+    const { snapshot, partners } = await snapshotDashboard(db, fetcher, tmp);
+    expect(latestDashboardEntries(db, tmp)).toEqual(partners.map((p) => ({ coreId: p.coreId, relationId: p.relationId, name: p.name })));
+    appendFileSync(join(tmp, snapshot.path), ' ');
+    expect(() => latestDashboardEntries(db, tmp)).toThrow(/modifiée/);
+  });
+
+  it('sans copie de la liste, demande de la télécharger d’abord', () => {
+    expect(() => latestDashboardEntries(db, tmp)).toThrow(/partners:moveon/);
   });
 });

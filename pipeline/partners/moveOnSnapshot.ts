@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { University } from '../../shared/types.js';
 import type { Db } from '../db/open.js';
-import type { PoliteFetcher } from '../fetch/politeFetch.js';
+import { RobotsDisallowedError, type PoliteFetcher } from '../fetch/politeFetch.js';
 import { readSnapshot, takeSnapshot, type RawSnapshot } from '../fetch/snapshots.js';
 import { snapshotText } from '../provenance/snapshotText.js';
 import { mergeDashboard, type DashboardCopy, type DashboardMerge } from './dashboardRegistry.js';
@@ -87,11 +87,21 @@ export async function snapshotDetail(
      ON CONFLICT(id) DO NOTHING`,
   ).run(sourceId, url);
   const snapshot = await takeSnapshot(db, asJson(fetcher), sourceId, url, rawDir, detailForm(ids.coreId, ids.relationId));
-  const partners = parseMoveOnDashboard(readSnapshot(snapshot, rawDir).toString('utf8'));
-  if (partners.length !== 1 || partners[0].relationId !== ids.relationId || partners[0].coreId !== ids.coreId) {
-    throw new Error(`Fiche MoveOn inattendue pour relation_id ${ids.relationId} : ${partners.length} entrée(s)`);
+  const partner = readDetail(snapshot, rawDir, ids);
+  if (partner === undefined) throw new Error(`Fiche MoveOn inattendue pour relation_id ${ids.relationId}`);
+  return { snapshot, partner };
+}
+
+/** L'entente lue dans une copie de fiche, si la copie porte exactement celle-là (une seule entrée). */
+function readDetail(snapshot: RawSnapshot, rawDir: string, ids: { coreId: string; relationId: string }): DashboardPartner | undefined {
+  let partners: DashboardPartner[];
+  try {
+    partners = parseMoveOnDashboard(readSnapshot(snapshot, rawDir).toString('utf8'));
+  } catch {
+    return undefined;
   }
-  return { snapshot, partner: partners[0] };
+  const [partner] = partners;
+  return partners.length === 1 && partner.relationId === ids.relationId && partner.coreId === ids.coreId ? partner : undefined;
 }
 
 /** Dernière copie enregistrée de la liste MoveOn (la plus récente, puis la dernière insérée). */
@@ -126,4 +136,68 @@ export async function mergeLatestDashboard(db: Db, rawDir: string, registry: Uni
     pages: await snapshotText(body, 'application/json'),
   };
   return { snapshot, ...mergeDashboard(registry, partners, copy) };
+}
+
+/** Ententes (core_id, relation_id) de la dernière copie de la liste MoveOn, après vérification de son empreinte. */
+export function latestDashboardEntries(db: Db, rawDir: string): { coreId: string; relationId: string; name: string }[] {
+  const snapshot = latestDashboardSnapshot(db);
+  if (snapshot === undefined) throw new Error('Aucune copie de la liste MoveOn : lance d’abord npm run partners:moveon');
+  const body = readSnapshot(snapshot, rawDir);
+  const sha256 = createHash('sha256').update(body).digest('hex');
+  if (sha256 !== snapshot.sha256) throw new Error(`Copie modifiée : ${snapshot.path} (sha256 ${sha256}, attendu ${snapshot.sha256})`);
+  return parseMoveOnDashboard(body.toString('utf8')).map((p) => ({ coreId: p.coreId, relationId: p.relationId, name: p.name }));
+}
+
+/** Échecs consécutifs au-delà desquels la collecte des fiches s'arrête. */
+export const MAX_FAILURES_IN_A_ROW = 3;
+
+export interface DetailsRun {
+  copied: string[];
+  skipped: string[];
+  failed: { relationId: string; error: string }[];
+}
+
+/**
+ * Copie, une à une (le délai par hôte de politeFetch s'applique entre chaque), la fiche détaillée de chaque entente.
+ * Une fiche déjà copiée (copie lisible qui porte bien cette entente) est sautée : relancer la commande reprend
+ * là où elle s'était arrêtée, et redemande les fiches refusées.
+ * Une fiche en échec est notée et la suite continue ; un refus de robots.txt, ou trois échecs de suite
+ * (serveur qui refuse ou ne répond plus), arrête tout : rien d'autre n'est demandé.
+ */
+export async function snapshotDetails(
+  db: Db,
+  fetcher: PoliteFetcher,
+  rawDir: string,
+  entries: { coreId: string; relationId: string }[],
+  onProgress?: (relationId: string, status: 'copiée' | 'déjà copiée' | 'échec') => void,
+  url: string = MOVEON_DASHBOARD_URL,
+): Promise<DetailsRun> {
+  const run: DetailsRun = { copied: [], skipped: [], failed: [] };
+  const copies = db.prepare(
+    `SELECT id, source_id AS sourceId, url, fetched_at AS fetchedAt, sha256, path, content_type AS contentType
+     FROM snapshots WHERE source_id = ?`,
+  );
+  const alreadyCopied = (ids: { coreId: string; relationId: string }) =>
+    (copies.all(detailSourceId(ids.relationId)) as RawSnapshot[]).some((copy) => readDetail(copy, rawDir, ids) !== undefined);
+  let failuresInARow = 0;
+  for (const ids of entries) {
+    if (alreadyCopied(ids)) {
+      run.skipped.push(ids.relationId);
+      onProgress?.(ids.relationId, 'déjà copiée');
+      continue;
+    }
+    try {
+      await snapshotDetail(db, fetcher, rawDir, ids, url);
+      run.copied.push(ids.relationId);
+      failuresInARow = 0;
+      onProgress?.(ids.relationId, 'copiée');
+    } catch (error) {
+      if (error instanceof RobotsDisallowedError) throw error;
+      run.failed.push({ relationId: ids.relationId, error: error instanceof Error ? error.message : String(error) });
+      onProgress?.(ids.relationId, 'échec');
+      failuresInARow += 1;
+      if (failuresInARow >= MAX_FAILURES_IN_A_ROW) throw new Error(`${MAX_FAILURES_IN_A_ROW} fiches en échec de suite : collecte arrêtée`);
+    }
+  }
+  return run;
 }
