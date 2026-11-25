@@ -26,6 +26,12 @@ describe('canonicalText', () => {
 });
 
 describe('parseState', () => {
+  it('garde un pays hors des quatre s’il a une université dans les données, et ignore les autres', () => {
+    const [first] = fixtureData.universities;
+    const wider = buildIndex({ ...fixtureData, universities: [...fixtureData.universities, { ...first!, id: 'x-se', countryCode: 'SE' }] });
+    expect(parseState(new URLSearchParams('pays=se,DE,TW'), wider).countryCodes).toEqual(['SE', 'TW']);
+  });
+
   it('adresse sans paramètre : la recherche initiale', () => {
     expect(parse('')).toEqual(INITIAL_STATE);
   });

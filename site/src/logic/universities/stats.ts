@@ -1,3 +1,4 @@
+import { countryName } from '../countries';
 import type { HostCourseOut, MatchOut, PolyCourseOut, SiteData } from '../../../../shared/siteData';
 import {
   UNIVERSITY_FACTS,
@@ -205,7 +206,10 @@ export function universityStats(data: SiteData): Map<string, UniversityStats> {
   );
 }
 
-/** Chiffres de chaque pays couvert, dans l'ordre de `COUNTRY_ORDER` ; un pays sans université compte zéro. */
+/**
+ * Chiffres de chaque pays : ceux de `COUNTRY_ORDER` d'abord (zéro sans université), puis les autres pays des
+ * données dans l'ordre de leur nom.
+ */
 export function countrySummary(data: SiteData): CountrySummary[] {
   const summaries = new Map(
     COUNTRY_ORDER.map((countryCode): [CountryCode, CountrySummary] => [
@@ -213,6 +217,10 @@ export function countrySummary(data: SiteData): CountrySummary[] {
       { countryCode, universities: 0, courses: 0, matches: 0 },
     ]),
   );
+  const others = [...new Set(data.universities.map((u) => u.countryCode))]
+    .filter((code) => !summaries.has(code))
+    .sort((a, b) => countryName(a).localeCompare(countryName(b), 'fr'));
+  for (const countryCode of others) summaries.set(countryCode, { countryCode, universities: 0, courses: 0, matches: 0 });
   const countryOf = new Map(data.universities.map((u) => [u.id, u.countryCode]));
   const hostCountry = new Map(data.hostCourses.map((c) => [c.id, countryOf.get(c.universityId)]));
   const add = (countryCode: CountryCode | undefined, key: Exclude<keyof CountrySummary, 'countryCode'>): void => {
