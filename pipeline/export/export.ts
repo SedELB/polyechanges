@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { HostCourseOut, MatchOut, PolyCourseOut, SiteData, SiteMeta } from '../../shared/siteData.js';
 import { SITE_DATA_FILES } from '../../shared/siteData.js';
@@ -261,4 +261,52 @@ export async function exportSiteData(
     rmSync(staging, { recursive: true, force: true });
     throw err;
   }
+}
+
+function readPublished<T>(outDir: string, name: string): T {
+  const file = join(outDir, `${name}.json`);
+  if (!existsSync(file)) throw new Error(`Export des universités bloqué : ${file} est absent (lance d'abord un export complet)`);
+  return JSON.parse(readFileSync(file, 'utf8')) as T;
+}
+
+function writeAtomic(file: string, value: unknown): void {
+  const staging = `${file}.tmp`;
+  writeFileSync(staging, `${JSON.stringify(value, null, 2)}
+`, 'utf8');
+  renameSync(staging, file);
+}
+
+/**
+ * Republie seulement universities.json et meta.unreadCatalogs, sans toucher aux cours ni aux paires déjà publiés.
+ * Sert quand la base locale n'a pas les catalogues (nouveau poste) mais que le registre a changé.
+ * Catalogues non lus : ceux déjà notés comme tels, plus chaque nouvelle université au catalogue public
+ * qui n'a aucun cours publié.
+ */
+export function exportUniversities(db: Db, outDir: string): { added: string[]; removed: string[]; unread: string[] } {
+  const universities = (db.prepare('SELECT id FROM universities ORDER BY id').all() as { id: string }[])
+    .map((r) => getUniversity(db, r.id))
+    .filter((u): u is University => u !== null);
+  assertExportable(db, universities);
+  const meta = readPublished<SiteMeta>(outDir, 'meta');
+  const previous = new Set(readPublished<University[]>(outDir, 'universities').map((u) => u.id));
+  const hostCourses = readPublished<HostCourseOut[]>(outDir, 'host-courses');
+  const ids = new Set(universities.map((u) => u.id));
+  for (const c of hostCourses) {
+    if (!ids.has(c.universityId)) {
+      throw new Error(`Export des universités bloqué : des cours publiés viennent de ${c.universityId}, absente du registre`);
+    }
+  }
+  const withCourses = new Set(hostCourses.map((c) => c.universityId));
+  const unread = universities
+    .filter((u) =>
+      previous.has(u.id) ? meta.unreadCatalogs.includes(u.id) : u.catalogPublic && !withCourses.has(u.id),
+    )
+    .map((u) => u.id);
+  writeAtomic(join(outDir, 'universities.json'), universities);
+  writeAtomic(join(outDir, 'meta.json'), { ...meta, unreadCatalogs: unread });
+  return {
+    added: universities.filter((u) => !previous.has(u.id)).map((u) => u.id),
+    removed: [...previous].filter((id) => !ids.has(id)).sort(),
+    unread,
+  };
 }

@@ -38,7 +38,10 @@ export interface CoverageCell {
 export interface Coverage {
   /** Cours de Poly comparés qui ont une grille de notions, triés par sigle. */
   rows: PolyCourseOut[];
-  /** Toutes les universités : pays (CN, JP, KR, TW), puis nom en ordre français. */
+  /**
+   * Universités, sauf celles au catalogue non lu sans aucun cours publié : pays (CN, JP, KR, TW, puis les autres),
+   * puis nom en ordre français.
+   */
   columns: CoverageColumn[];
   /** Case par sigle, puis par identifiant d'université ; chaque case existe, même vide. */
   cells: Record<string, Record<string, CoverageCell>>;
@@ -59,10 +62,6 @@ function toCell(candidates: Candidate[]): CoverageCell {
  */
 export function buildCoverage(data: SiteData, opts: CoverageOptions): Coverage {
   const rows = comparableCourses(data);
-  const columns = [...data.universities]
-    .sort(compareUniversities)
-    .map((university): CoverageColumn => ({ university, status: catalogStatus(university, data.meta.unreadCatalogs) }));
-
   const bySigle = new Map<string, Map<string, Candidate[]>>();
   for (const { candidate, poly, university } of selectMatches(data, opts)) {
     const byUniversity = bySigle.get(poly.sigle) ?? new Map<string, Candidate[]>();
@@ -71,6 +70,13 @@ export function buildCoverage(data: SiteData, opts: CoverageOptions): Coverage {
     byUniversity.set(university.id, list);
     list.push(candidate);
   }
+  // Une université au catalogue non lu dont aucun cours n'est publié n'aurait qu'une colonne de « n.d. » : elle est
+  // laissée hors de la matrice (les 121 universités ajoutées depuis MoveOn), quel que soit le trimestre choisi.
+  const withCourses = new Set(data.hostCourses.map((c) => c.universityId));
+  const columns = [...data.universities]
+    .sort(compareUniversities)
+    .map((university): CoverageColumn => ({ university, status: catalogStatus(university, data.meta.unreadCatalogs) }))
+    .filter(({ university, status }) => status !== 'catalogue_non_lu' || withCourses.has(university.id));
 
   const cells = Object.fromEntries(
     rows.map((row) => [

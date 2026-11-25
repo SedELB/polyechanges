@@ -71,9 +71,11 @@ describe('recherche sur les données réelles', () => {
 
   it('facettes sans filtre : chaque cours compté une fois par facette', () => {
     const f = facets(index, {});
-    expect(Object.keys(f.universityId)).toHaveLength(15);
+    // Toutes les universités ont leur facette ; les 121 au catalogue non lu sont à zéro.
+    expect(Object.keys(f.universityId)).toHaveLength(136);
+    expect(Object.values(f.universityId).filter((n) => n > 0)).toHaveLength(15);
     expect([sum(f.countryCode), sum(f.universityId), sum(f.cycle)]).toEqual([1492, 1492, 1492]);
-    for (const u of data.universities) expect(f.universityId[u.id]).toBe(count((c) => c.universityId === u.id));
+    for (const u of data.universities) expect(f.universityId[u.id] ?? 0).toBe(count((c) => c.universityId === u.id));
     expect(f.cycle).toEqual({ undergrad: count((c) => c.level === 'undergrad'), grad: count((c) => c.level === 'grad') });
   });
 

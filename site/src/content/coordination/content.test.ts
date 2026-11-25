@@ -12,8 +12,12 @@ const readJson = <T>(...parts: string[]): T => JSON.parse(readFileSync(path.reso
 describe('noms courts des universités', () => {
   const universities = readJson<University[]>('site/public/data/universities.json');
 
-  it('chaque université de l’export a son nom court, distinct des autres', () => {
-    expect(universities.filter((u) => !(u.id in UNIVERSITY_SHORT_NAMES)).map((u) => u.id)).toEqual([]);
+  it('chaque université aux cours publiés a son nom court ; tous les noms courts sont distincts', () => {
+    // Les universités au catalogue non lu (sans cours) n'ont pas de colonne dans la matrice : le nom complet suffit.
+    const withCourses = new Set(
+      readJson<{ universityId: string }[]>('site/public/data/host-courses.json').map((c) => c.universityId),
+    );
+    expect(universities.filter((u) => withCourses.has(u.id) && !(u.id in UNIVERSITY_SHORT_NAMES)).map((u) => u.id)).toEqual([]);
     const names = universities.map(shortName);
     expect(new Set(names).size).toBe(universities.length);
     // Pas de nom court pour une université qui n’est plus dans l’export.

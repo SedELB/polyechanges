@@ -3,7 +3,7 @@ import type { University } from '../../../../shared/types';
 /**
  * Noms courts des universités partenaires, par identifiant : en-têtes des colonnes de la matrice et cellules du
  * tableau des correspondances. Le nom complet reste affiché en infobulle et lu par les lecteurs d’écran. Ce sont les
- * sigles ou noms d’usage des universités elles-mêmes ; le test vérifie que chaque université de l’export en a un.
+ * sigles ou noms d’usage des universités elles-mêmes ; le test vérifie que chaque université dont des cours sont publiés en a un.
  */
 export const UNIVERSITY_SHORT_NAMES: Readonly<Record<string, string>> = {
   'cityu-hk': 'CityUHK',

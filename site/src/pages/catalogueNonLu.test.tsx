@@ -8,11 +8,11 @@ import { ToolStateProvider } from '../toolState';
 import { expectNoForbiddenWords } from '../test/forbiddenWords';
 
 /**
- * État « catalogue non encore lu » : la fusion MoveOn (`npm run partners:moveon -- --write`) ajoute 121 universités
- * sans cours, sans système de crédits, sans site ni catalogue, et 13 sans coordonnées. Chaque page doit tenir sur ces
- * données avant qu’elles soient publiées.
+ * État « catalogue non encore lu » : la fusion MoveOn (`npm run partners:moveon -- --write`, publiée par
+ * `npm run export -- --universites`) a ajouté 121 universités sans cours, sans système de crédits, sans site ni
+ * catalogue, dont 13 sans coordonnées. Chaque page doit tenir sur ces données publiées.
  */
-const published: SiteData = {
+const data: SiteData = {
   meta: JSON.parse(readFileSync('site/public/data/meta.json', 'utf8')),
   universities: JSON.parse(readFileSync('site/public/data/universities.json', 'utf8')),
   polyCourses: JSON.parse(readFileSync('site/public/data/poly-courses.json', 'utf8')),
@@ -21,34 +21,9 @@ const published: SiteData = {
   notions: JSON.parse(readFileSync('site/public/data/notions.json', 'utf8')),
 };
 
-const COUNTRIES = ['FR', 'DE', 'CH', 'BE', 'ES', 'IT', 'SE', 'NL', 'BR', 'MX', 'SG', 'ZA', 'AU', 'GB', 'JP', 'KR'];
-
-/** Même forme que `mergeDashboard` (pipeline/partners/dashboardRegistry.ts) pour une université ajoutée. */
-function unread(i: number): University {
-  const countryCode = COUNTRIES[i % COUNTRIES.length];
-  const withCoordinates = i % 10 !== 0;
-  return {
-    id: `universite-${i}-${countryCode.toLowerCase()}`,
-    name: `Université ${i}`,
-    moveOnName: `Université ${i}`,
-    countryCode,
-    city: i % 7 === 0 ? '' : `Ville ${i}`,
-    lat: withCoordinates ? 10 + (i % 50) : null,
-    lng: withCoordinates ? -20 + i : null,
-    website: '',
-    catalogUrl: null,
-    creditSystem: null,
-    contactHoursPerCredit: null,
-    terms: { fall: null, spring: null },
-    restrictions: null,
-    exchangeContact: null,
-    catalogPublic: true,
-    provenance: {},
-  };
-}
-
-const extra = Array.from({ length: 136 - published.universities.length }, (_, i) => unread(i));
-const data: SiteData = { ...published, universities: [...published.universities, ...extra] };
+const unread: University[] = data.universities.filter((u) => data.meta.unreadCatalogs.includes(u.id));
+const withoutPlace = unread.find((u) => u.lat === null && !u.city)!;
+const withPlace = unread.find((u) => u.lat !== null && u.city)!;
 const today = new Date('2026-11-25T12:00:00');
 
 afterEach(() => {
@@ -68,9 +43,12 @@ function show(path: string, params: Record<string, string> = {}, query = '') {
 }
 
 describe('catalogue non encore lu (136 universités)', () => {
-  it('les données de test ont 136 universités, dont des pays hors des quatre premiers', () => {
+  it('les données publiées ont 136 universités, dont 121 au catalogue non lu', () => {
     expect(data.universities).toHaveLength(136);
     expect(new Set(data.universities.map((u) => u.id)).size).toBe(136);
+    expect(unread).toHaveLength(121);
+    expect(withoutPlace).toBeDefined();
+    expect(withPlace).toBeDefined();
   });
 
   it.each(PAGES.filter((p) => !p.path.includes(':')).map((p) => p.path))(
@@ -84,8 +62,8 @@ describe('catalogue non encore lu (136 universités)', () => {
   );
 
   it.each([
-    ['sans coordonnées ni ville', extra[0]],
-    ['avec coordonnées', extra[1]],
+    ['sans coordonnées ni ville', withoutPlace],
+    ['avec coordonnées', withPlace],
   ])('la fiche d’une université %s s’affiche sans lien vide ni erreur', (_, u) => {
     const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
     const { container } = show('/universites/:id', { id: u.id });
@@ -99,7 +77,7 @@ describe('catalogue non encore lu (136 universités)', () => {
   it('les filtres de /universites acceptent un pays ajouté', () => {
     const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
     const { container } = show('/universites', {}, 'pays=FR');
-    expect(container).toHaveTextContent(extra.find((u) => u.countryCode === 'FR')!.name);
+    expect(container).toHaveTextContent(unread.find((u) => u.countryCode === 'FR')!.name);
     expect(errors).not.toHaveBeenCalled();
   });
 });

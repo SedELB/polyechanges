@@ -352,8 +352,8 @@ describe('données publiées', () => {
   /** Faits affichés de chaque fiche, avec l'identifiant de l'université. */
   const facts = data.universities.flatMap((u) => factRows(u).map((r) => ({ id: u.id, ...r })));
 
-  it('une entrée par université (15), dans l’ordre des données', () => {
-    expect(data.universities).toHaveLength(15);
+  it('une entrée par université (136), dans l’ordre des données', () => {
+    expect(data.universities).toHaveLength(136);
     expect([...stats.keys()]).toEqual(data.universities.map((u) => u.id));
   });
 
@@ -367,18 +367,21 @@ describe('données publiées', () => {
 
   it('chaque pays totalise ses universités, et les pays tout l’export', () => {
     const summary = countrySummary(data);
-    expect(summary.map((c) => [c.countryCode, c.universities])).toEqual([
+    expect(summary.slice(0, 4).map((c) => [c.countryCode, c.universities])).toEqual([
       ['CN', 3],
       ['JP', 4],
       ['KR', 4],
       ['TW', 4],
     ]);
+    // Les 32 autres pays de MoveOn suivent ; la France en compte le plus.
+    expect(summary).toHaveLength(36);
+    expect(summary.find((c) => c.countryCode === 'FR')?.universities).toBe(36);
     for (const c of summary) {
       const own = data.universities.filter((u) => u.countryCode === c.countryCode).map((u) => stats.get(u.id)!);
       expect(c.courses, c.countryCode).toBe(own.reduce((n, s) => n + s.courses, 0));
       expect(c.matches, c.countryCode).toBe(own.reduce((n, s) => n + pairCount(s), 0));
     }
-    expect(summary.reduce((n, c) => n + c.universities, 0)).toBe(15);
+    expect(summary.reduce((n, c) => n + c.universities, 0)).toBe(136);
     expect(summary.reduce((n, c) => n + c.courses, 0)).toBe(1492);
     expect(summary.reduce((n, c) => n + c.matches, 0)).toBe(489);
   });
