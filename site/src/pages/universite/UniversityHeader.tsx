@@ -1,5 +1,5 @@
+import { countryName } from '../../logic/countries';
 import type { University } from '../../../../shared/types';
-import { COUNTRY_NAME } from '../../content/universites/pays';
 import type { UniversityStats } from '../../logic/universities/stats';
 import { Link } from '../../router';
 import { PageHeader } from '../../ui';
@@ -25,7 +25,7 @@ export function Breadcrumbs({ university }: { university: University }) {
           <Link to="/universites">Universités</Link>
         </li>
         <li>
-          <Link to={countryPath(university)}>{COUNTRY_NAME[university.countryCode]}</Link>
+          <Link to={countryPath(university)}>{countryName(university.countryCode)}</Link>
         </li>
         <li>
           <span aria-current="page">{university.name}</span>
@@ -47,7 +47,7 @@ export function UniversityHeader({ university, stats, compared }: { university: 
   return (
     <>
       <Breadcrumbs university={university} />
-      <PageHeader eyebrow="Université partenaire" title={university.name} lead={`${university.city}, ${COUNTRY_NAME[university.countryCode]}`}>
+      <PageHeader eyebrow="Université partenaire" title={university.name} lead={`${university.city}, ${countryName(university.countryCode)}`}>
         {otherMoveOnName && (
           <p className="uni-header__moveon">
             Nom dans MoveON : <span lang="en">{moveOn}</span>

@@ -1,8 +1,8 @@
+import { countryShortName } from '../../logic/countries';
 import { useMemo, useRef, useState } from 'react';
 import type { CountryCode, HostTerm, University } from '../../../../shared/types';
 import type { Cycle, ExplorerIndex } from '../../logic/explorer/search';
 import { CYCLE_LABEL } from '../../logic/format';
-import { COUNTRY_NAMES_FR } from '../../screens/WorldMap';
 import type { FilterCounts } from './counts';
 import { formatCount } from './format';
 import { COUNTRY_CODES, type ExplorerState } from './state';
@@ -40,7 +40,7 @@ function Count({ n }: { n: number }) {
 /** Pays qui ont au moins une université dans les données, dans l’ordre de leur nom. */
 function countriesOf(universities: readonly University[]): CountryCode[] {
   const present = new Set(universities.map((u) => u.countryCode));
-  return COUNTRY_CODES.filter((code) => present.has(code)).sort((a, b) => collator.compare(COUNTRY_NAMES_FR[a], COUNTRY_NAMES_FR[b]));
+  return COUNTRY_CODES.filter((code) => present.has(code)).sort((a, b) => collator.compare(countryShortName(a), countryShortName(b)));
 }
 
 function RadioList<T extends string>({
@@ -177,7 +177,7 @@ export function Filters({
                   onChange={() => toggleCountry(code)}
                 />
                 <span className="cours-chip__box" aria-hidden="true" />
-                <span className="cours-chip__name">{COUNTRY_NAMES_FR[code]}</span>
+                <span className="cours-chip__name">{countryShortName(code)}</span>
                 <Count n={counts.countries[code]} />
               </label>
             ))}
@@ -197,7 +197,7 @@ export function Filters({
             >
               <option value="">{`Toutes les universités (${formatCount(allUniversities)})`}</option>
               {groups.map((group) => (
-                <optgroup key={group.code} label={COUNTRY_NAMES_FR[group.code]}>
+                <optgroup key={group.code} label={countryShortName(group.code)}>
                   {group.universities.map((u) => (
                     <option key={u.id} value={u.id}>
                       {`${u.name} (${formatCount(counts.universities[u.id] ?? 0)})`}

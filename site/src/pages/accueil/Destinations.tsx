@@ -1,13 +1,15 @@
+import { countryName } from '../../logic/countries';
 import { useMemo } from 'react';
 import type { SiteData } from '../../../../shared/siteData';
 import { Link } from '../../router';
 import { Section } from '../../ui';
-import { COUNTRY_LABEL, destinations, universitiesLabel } from './figures';
+import { destinations, universitiesLabel } from './figures';
 
 export const DESTINATIONS_ID = 'destinations';
 
 /** Cartes en attente des données : autant que de pays connus, sans texte. */
-const PLACEHOLDER_CARDS = Object.keys(COUNTRY_LABEL).length;
+/** Cartes grises pendant le chargement. */
+const PLACEHOLDER_CARDS = 4;
 
 /**
  * Destinations : une carte par pays ou territoire, avec ses universités partenaires ; la carte entière mène à la
@@ -36,7 +38,7 @@ export function Destinations({ data }: { data: SiteData | null }) {
             <li key={countryCode} className="accueil-destinations__item" data-country={countryCode}>
               <h3 className="accueil-destinations__title">
                 <Link to={`/universites?pays=${countryCode}`} className="accueil-destinations__link">
-                  {COUNTRY_LABEL[countryCode] ?? countryCode}
+                  {countryName(countryCode)}
                 </Link>
               </h3>
               <p className="accueil-destinations__count">{universitiesLabel(universities.length)}</p>

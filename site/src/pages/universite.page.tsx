@@ -1,6 +1,6 @@
+import { inCountry } from '../logic/countries';
 import { useMemo } from 'react';
 import type { University } from '../../../shared/types';
-import { IN_COUNTRY } from '../content/universites/pays';
 import { universityStats } from '../logic/universities/stats';
 import { Link } from '../router';
 import { useDocumentTitle } from '../shell/documentTitle';
@@ -38,7 +38,7 @@ function NextSteps({ university }: { university: University }) {
   return (
     <Section id="suite" title="Comparer tes cours">
       <p className="uni-section__lead">
-        L’outil classe les universités partenaires {IN_COUNTRY[university.countryCode]} selon les cours que tu choisis et
+        L’outil classe les universités partenaires {inCountry(university.countryCode)} selon les cours que tu choisis et
         prépare une ébauche de contrat d’études, à faire vérifier par la personne coordonnatrice des échanges du
         département.
       </p>
@@ -47,7 +47,7 @@ function NextSteps({ university }: { university: University }) {
           {COMPARE_LABEL}
         </Link>
         <Link to={countryPath(university)} className="link-arrow">
-          Autres universités {IN_COUNTRY[university.countryCode]}
+          Autres universités {inCountry(university.countryCode)}
         </Link>
       </div>
     </Section>

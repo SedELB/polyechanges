@@ -1,10 +1,11 @@
+import { countryName } from '../../logic/countries';
 import { useMemo } from 'react';
 import type { SiteData } from '../../../../shared/siteData';
 import type { Workload } from '../../../../shared/types';
 import { formatDay } from '../../logic/format';
 import { Link } from '../../router';
 import { LevelBadge } from '../../ui';
-import { COUNTRY_LABEL, notionCounts, strongestPair, type HomePair } from './figures';
+import { notionCounts, strongestPair, type HomePair } from './figures';
 import { ExternalIcon, PairIcon } from './icons';
 
 export const EXAMPLE_TITLE_ID = 'accueil-exemple-titre';
@@ -35,7 +36,7 @@ function NotionGauge({ found, total }: { found: number; total: number }) {
 function PairBody({ pair }: { pair: HomePair }) {
   const { match, poly, course, university } = pair;
   const { found, total } = notionCounts(match);
-  const country = COUNTRY_LABEL[university.countryCode] ?? university.countryCode;
+  const country = countryName(university.countryCode);
   return (
     <>
       <div className="accueil-example__courses">

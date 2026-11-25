@@ -1,7 +1,7 @@
+import { countryShortName } from '../../logic/countries';
 import type { SiteData } from '../../../../shared/siteData';
 import type { CountryCode } from '../../../../shared/types';
 import { decodeSelection, isEmptySelection, type SharedSelection } from '../../logic/share/selection';
-import { COUNTRY_NAMES_FR } from '../../screens/WorldMap';
 import { isStep, STEP_LABELS } from './steps';
 
 /** Clés du lien de partage (voir `encodeSelection`). */
@@ -57,7 +57,7 @@ const plural = (count: number, one: string, many: string) => `${count} ${count >
 export function selectionSummary(selection: SharedSelection): string {
   const { countryCode, term, sigles, choices } = selection;
   return [
-    countryCode === null ? null : COUNTRY_NAMES_FR[countryCode],
+    countryCode === null ? null : countryShortName(countryCode),
     `départ en ${term}`,
     sigles.length > 0 ? `${sigles.length} cours de Poly` : null,
     choices.length > 0 ? plural(choices.length, 'université gardée', 'universités gardées') : null,

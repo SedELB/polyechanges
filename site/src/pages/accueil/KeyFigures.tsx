@@ -1,9 +1,10 @@
+import { countryName } from '../../logic/countries';
 import { useMemo, type ReactNode } from 'react';
 import type { SiteData } from '../../../../shared/siteData';
 import type { Level } from '../../../../shared/types';
 import { formatDay } from '../../logic/format';
 import { Section, Stat } from '../../ui';
-import { COUNTRY_LABEL, formatCount, homeFigures, joinFr, LEVEL_ORDER, type HomeFigures } from './figures';
+import { formatCount, homeFigures, joinFr, LEVEL_ORDER, type HomeFigures } from './figures';
 
 export const FIGURES_ID = 'chiffres';
 
@@ -39,7 +40,7 @@ const FIGURES: readonly Figure[] = [
     key: 'pays',
     value: (f) => formatCount(f.countries.length),
     label: 'pays ou territoires',
-    hint: (f) => joinFr(f.countries.map((code) => COUNTRY_LABEL[code] ?? code)),
+    hint: (f) => joinFr(f.countries.map((code) => countryName(code))),
   },
   {
     key: 'anglais',

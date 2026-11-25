@@ -1,6 +1,6 @@
+import { countryName } from '../../logic/countries';
 import type { University } from '../../../../shared/types';
 import { CATALOG_STATUS_LABEL, CATALOG_STATUS_NOTE } from '../../content/universites/catalogue';
-import { COUNTRY_NAME } from '../../content/universites/pays';
 import type { UniversityStats } from '../../logic/universities/stats';
 import { Link } from '../../router';
 import { creditParts, languageNote } from './facts';
@@ -25,7 +25,7 @@ export function UniversityTile({ university, stats }: { university: University; 
           {university.name}
         </h3>
         <p className="unis-card__place">
-          {university.city}, {COUNTRY_NAME[university.countryCode]}
+          {university.city}, {countryName(university.countryCode)}
         </p>
       </header>
 

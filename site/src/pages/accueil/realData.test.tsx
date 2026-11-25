@@ -4,10 +4,11 @@ import { fileURLToPath } from 'node:url';
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { SITE_DATA_FILES, type SiteData } from '../../../../shared/siteData';
+import { countryName } from '../../logic/countries';
 import { formatDay } from '../../logic/format';
 import { expectNoForbiddenWords } from '../../test/forbiddenWords';
 import { AccueilPage } from './AccueilPage';
-import { COUNTRY_LABEL, destinations, formatCount, homeFigures, notionCounts, strongestPair } from './figures';
+import { destinations, formatCount, homeFigures, notionCounts, strongestPair } from './figures';
 
 // Les données publiées du site (site/public/data), lues sur le disque comme le site les charge.
 const dataDir = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'public', 'data');
@@ -29,7 +30,7 @@ describe('accueil sur les données publiées', () => {
     expect(f.universities).toBe(data.universities.length);
     expect(f.universities).toBeGreaterThan(0);
     expect(f.countries).toHaveLength(new Set(data.universities.map((u) => u.countryCode)).size);
-    expect(f.countries.every((code) => COUNTRY_LABEL[code] !== undefined)).toBe(true);
+    expect(f.countries.every((code) => countryName(code) !== code)).toBe(true);
     expect(f.catalogsRead).toBeLessThanOrEqual(f.universities);
     expect(f.coursesRead).toBe(data.hostCourses.length);
     expect(f.englishCourses).toBe(data.hostCourses.filter((c) => c.language === 'en').length);

@@ -3,7 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { University } from '../../../shared/types';
 import { fixtureData } from '../test/fixtures';
 import { expectNoForbiddenWords } from '../test/forbiddenWords';
-import { COUNTRY_ISO_NUMERIC, COUNTRY_NAMES_FR, WorldMap } from './WorldMap';
+import { countryShortName } from '../logic/countries';
+import { COUNTRY_ISO_NUMERIC, WorldMap } from './WorldMap';
 
 const onSelect = vi.fn();
 
@@ -34,7 +35,7 @@ describe('WorldMap', () => {
   it('trouve les quatre pays dans la carte, chemins masqués aux lecteurs d’écran', () => {
     const { container } = render(<WorldMap universities={fixtureData.universities} onSelect={onSelect} />);
     expect(Object.keys(COUNTRY_ISO_NUMERIC)).toHaveLength(4);
-    expect(COUNTRY_NAMES_FR.TW).toBe('Taïwan');
+    expect(countryShortName('TW')).toBe('Taïwan');
     for (const code of ['CN', 'JP', 'KR', 'TW']) {
       const path = container.querySelector(`[data-country="${code}"]`)!;
       expect(path.getAttribute('d')).toMatch(/^M/);
