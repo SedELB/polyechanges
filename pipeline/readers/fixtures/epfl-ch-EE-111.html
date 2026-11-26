@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" class="tablesaw-enhanced">
+
+<head>
+<meta name="isa_raw_url" content="http://isa.epfl.ch/imoniteur_ISAP/!itffichecours.xml?ww_i_matiere=2563554108&ww_x_anneeAcad=2026-2027&ww_i_section=943936&ww_i_niveau=6683111&ww_c_langue=en">        <meta name="description" content="Ce cours présente une introduction à la théorie et aux méthodes d'analyse et de résolution des circuits électriques.">
+        <link rel="canonical" href="https://edu.epfl.ch/coursebook/en/circuits-and-systems-EE-111">
+<title>Circuits and systems - EE-111 - EPFL</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="shortcut icon" type="image/x-icon" href="https://web2018.epfl.ch/8.4.0/icons/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://web2018.epfl.ch/8.4.0/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://web2018.epfl.ch/8.4.0/icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://web2018.epfl.ch/8.4.0/icons/apple-touch-icon.png">
+
+<link rel="stylesheet" href="https://web2018.epfl.ch/8.4.0/css/elements.min.css">
+
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PJGBG5R');</script>
+    <link rel="stylesheet" href="/assets/css/graph-search-widget.css">
+</head>
+
+
+<body>
+
+<div class="site d-flex flex-column min-vh-100">
+<header role="banner" class="header header-light">
+    <div class="header-light-content">
+        <a class="logo" href="//www.epfl.ch">
+            <img src="https://web2018.epfl.ch/8.4.0/icons/epfl-logo.svg"
+                 alt="Logo EPFL, École polytechnique fédérale de Lausanne"
+                 class="img-fluid">
+        </a>
+
+        <p class="site-title">
+            <a href="/studyplan/en">Coursebooks</a>
+        </p>
+
+        <!-- search -->
+        <form action="//search.epfl.ch" class="d-xl-none">
+            <a id="search-mobile-toggle" class="search-mobile-toggle searchform-controller" href="#">
+                <svg class="icon" aria-hidden="true">
+                    <use xlink:href="#icon-search"></use>
+                </svg>
+                <span class="toggle-label sr-only">Show / hide the search form</span>
+            </a>
+            <div class="input-group search-mobile" role="search">
+
+                <div class="input-group-prepend">
+                        <span class="input-group-text">
+                            <svg class="icon" aria-hidden="true">
+                                <use xlink:href="#icon-search"></use>
+                            </svg>
+                        </span>
+                </div>
+                <label for="q-mobile" class="sr-only">Search</label>
+                <input type="text" class="form-control" id="q-mobile" name="q" placeholder="Search">
+                <div class="input-group-append">
+                    <a id="search-mobile-close" class="search-mobile-close searchform-controller" href="#">
+                        <svg class="icon" aria-hidden="true">
+                            <use xlink:href="#icon-close"></use>
+                        </svg>
+                        <span class="toggle-label sr-only">Hide the search form</span>
+                    </a>
+                </div>
+            </div>
+        </form>
+        <div class="dropdown dropright search d-none d-xl-block">
+            <a class="dropdown-toggle" href="#" data-toggle="dropdown" title="Search">
+                <svg class="icon" aria-hidden="true">
+                    <use xlink:href="#icon-search"></use>
+                </svg>
+            </a>
+            <form action="//search.epfl.ch" class="dropdown-menu border-0 p-0">
+                <div class="search-form mt-1 input-group">
+                    <label for="q" class="sr-only">Search</label>
+                    <input type="text" class="form-control" id="q" name="q" placeholder="Search...">
+                    <button type="submit" class="d-none d-xl-block btn btn-primary input-group-append">Search
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <nav class="nav-lang nav-lang-short ml-auto">
+            <ul><li><a aria-label="Français" href="/coursebook/fr/circuits-et-systemes-EE-111">FR</a></li><li><span aria-label="English" class="active">EN</span></li></ul>
+        </nav>
+    </div>
+</header>
+    <!-- body -->
+    <div class="main-container">
+        <!-- breadcrumb -->
+<div class="breadcrumb-container">
+    <nav aria-label="breadcrumb" class="breadcrumb-wrapper">
+        <ol class="breadcrumb pb-0">
+            <li class="breadcrumb-item">
+                <a href="//www.epfl.ch" title="Go to main site" aria-label="Go to main site" class="bread-link bread-home">
+                    <svg class="icon" aria-hidden="true">
+                        <use xlink:href="#icon-home"></use>
+                    </svg>
+                </a>
+            </li>
+            <li class="breadcrumb-item expand-links">
+                <button class="btn btn-expand-links" aria-expanded="false" title="Display the complete path">
+                    <span class="dots" aria-hidden="true">…</span>
+                    <span class="sr-only">Display the complete path</span>
+                </button>
+            </li>
+                    <li class="breadcrumb-item">
+                        <a href="/index.en.html">
+                            Study plans
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="">
+                            Coursebooks
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item active">
+                        Circuits and systems
+                    </li>
+        </ol>
+    </nav>
+</div>
+        <!-- main container -->
+        <div class="nav-toggle-layout nav-aside-layout">
+            <div class="w-100 pb-3">
+                <main id="main" role="main" class="content container-grid">
+                    <div class="container mt-5">
+                        <header class="page-header d-xl-flex justify-content-xl-between align-items-xl-center mb-5">
+                            <h1 class="mb-4 mb-xl-0">Circuits and systems</h1>
+
+                            <div class="col-xl-3 text-left text-xl-right px-0">
+                            <a href="https://isa.epfl.ch/imoniteur_ISAP/!GEDPUBLICREPORTS.pdf?ww_i_reportModel=1696552884&ww_i_reportModelXsl=1696552963&ww_i_itemplan=5054200739&ww_c_langue=en">
+                                <button class="btn btn-sm btn-secondary">
+                                    <svg class="icon feather mb-1" aria-hidden="true">
+                                        <use xlink:href="#download"></use>
+                                    </svg>
+                                    Download the coursebook (PDF)
+                                </button>
+                            </a>
+                            </div>
+                        </header>
+
+                        <div class="row">
+                            <div class="course-details col-xl-7">
+                                <div class="course-summary mb-5">
+                                    <p>EE-111 / <strong>coefficient 3</strong></p>
+                                    <p><strong>Teacher: </strong> <a href='https://people.epfl.ch/106170?lang=en'>Rachidi-Haeri Farhad</a></p>
+                                    <p><strong>Language:</strong> French</p>
+                                </div>
+                                <hr>
+                                    <div class="mt-5">
+                                                <h2 class="h5">Résumé</h2>
+                                                <p>Ce cours présente une introduction à la théorie et aux méthodes d'analyse et de résolution des circuits électriques.</p>
+                                    </div>
+                                    <div class="mt-5">
+                                                <h2 class="h5">Contenu</h2>
+                                            <div class="collapse collapse-partial" id="course-content">
+                                                <p><p><b>1. Concepts de base et lois fondamentales</b></p> <p>-&#160;&#160;&#160;&#160;&#160;&#160; charge, courant, tension<br>-&#160;&#160;&#160;&#160;&#160;&#160; puissance et &#233;nergie<br>-&#160;&#160;&#160;&#160;&#160;&#160; &#233;l&#233;ments de circuits (R, L, C, sources ind&#233;p. et command&#233;es, inductances coupl&#233;es)<br>-&#160;&#160;&#160;&#160;&#160;&#160; lois de Kirchhoff<br>-&#160;&#160;&#160;&#160;&#160;&#160; limitations des &#233;quations de Kirchhoff<br>-&#160;&#160;&#160;&#160;&#160;&#160; Combinaison d&#191;&#233;l&#233;ments/m&#233;thodes de r&#233;duction de circuit<br>-&#160;&#160;&#160;&#160;&#160;&#160; Diviseurs de tension/courant<br>-&#160;&#160;&#160;&#160;&#160;&#160; Substitution de source</p> <p><b>2. Th&#233;or&#232;mes fondamentaux</b></p> <p>-&#160;&#160;&#160;&#160;&#160;&#160; Th&#233;or&#232;me de Th&#233;venin<br>-&#160;&#160;&#160;&#160;&#160;&#160; Th&#233;or&#232;me de Norton<br>-&#160;&#160;&#160;&#160;&#160;&#160; Transfert maximal de puissance<br>-&#160;&#160;&#160;&#160;&#160;&#160; Th&#233;or&#232;me de Superposition</p> <p><b>3. M&#233;thodes d&#191;analyse</b></p> <p>-&#160;&#160;&#160;&#160;&#160;&#160; Analyse nodale<br>-&#160;&#160;&#160;&#160;&#160;&#160; Analyse de maille</p> <p><b>5. Analyse des circuits en r&#233;gime sinuso&#239;dal</b></p> <p>-&#160;&#160;&#160;&#160;&#160;&#160; Phaseurs et calcul complexe<br>-&#160;&#160;&#160;&#160;&#160;&#160; Imp&#233;dance et admittance<br>-&#160;&#160;&#160;&#160;&#160;&#160; Puissance active et r&#233;active<br>-&#160;&#160;&#160;&#160;&#160;&#160; Th&#233;or&#232;mes de Th&#233;venin et Norton en r&#233;gime sinuso&#239;dal<br>-&#160;&#160;&#160;&#160;&#160;&#160; Transfert de Puissance active<br>-&#160;&#160;&#160;&#160;&#160;&#160; Optimisation pour la transmission d'information et pour la transmission d'&#233;nergie</p> <p><b>6. Circuits en r&#233;gime triphas&#233;</b></p> <p>-&#160;&#160;&#160;&#160;&#160;&#160; Syst&#232;mes triphas&#233;s sym&#233;triques<br>-&#160;&#160;&#160;&#160;&#160;&#160; Transformation triangle-&#233;toile<br>-&#160;&#160;&#160;&#160;&#160;&#160; Puissances en r&#233;gime triphas&#233;<br>-&#160;&#160;&#160;&#160;&#160;&#160; Syst&#232;mes triphas&#233;s asym&#233;triques</p> <p><b>7. R&#233;gimes transitoires</b></p> <p>-&#160;&#160;&#160;&#160;&#160;&#160; R&#233;ponse impulsionnelle et indicielle<br>-&#160;&#160;&#160;&#160;&#160;&#160; M&#233;thode d&#191;analyse<br>-&#160;&#160;&#160;&#160;&#160;&#160; R&#233;ponse indicielle des circuits du premier ordre, constantes de temps<br>-&#160;&#160;&#160;&#160;&#160;&#160; R&#233;ponse indicielle de circuits du second ordre</p> <p><b>8. Quadrip&#244;les</b></p> <p>-&#160;&#160;&#160;&#160;&#160;&#160; Param&#232;tres d'imp&#233;dance et d'admittance<br>-&#160;&#160;&#160;&#160;&#160;&#160; Param&#232;tres hybrides<br>-&#160;&#160;&#160;&#160;&#160;&#160; Param&#232;tres de transmission<br>-&#160;&#160;&#160;&#160;&#160;&#160; Relation entre param&#232;tres</p> <p><b>9. Introduction &#224; l'application de la transform&#233;e de Fourier/Lappalce &#224; l'analyse des circuits</b></p> <p>- &#160; &#160; &#160;Transformation de Fourier<br>- &#160; &#160; &#160;Propri&#233;t&#233;s de la transform&#233;e de Fourier<br>- &#160; &#160; &#160;Application aux circuits &#233;lectriques<br>- &#160; &#160; &#160;Introduction &#224; la transform&#233;e de Laplace</p> <p><strong>10. R&#233;ponse fr&#233;quentielle et diagramme de Bode</strong></p> <p>- &#160; &#160; &#160;Fonction de transfert<br>- &#160; &#160; &#160;Logarithmes et d&#233;cibels<br>- &#160; &#160; &#160;Diagramme de Bode</p></p>
+                                            </div>
+                                            <button class="collapsed btn btn-light btn-block btn-sm mt-3" aria-expanded="false" data-toggle="collapse" data-target="#course-content" aria-controls="course-content">
+                                                Show more
+                                                <svg class="icon ml-2 mb-1" aria-hidden="true"><use xlink:href="#icon-triangle"></use></svg>
+                                            </button>
+                                    </div>
+                                    <div class="mt-5">
+                                                <h2 class="h5">Acquis de formation</h2>
+                                                <p>A la fin de ce cours l'étudiant.e doit être capable de:<br></p>
+                                                <p><ul><li>Analyser Un circuit &#233;lectrique en r&#233;gime permanent et transitoire.</li></ul></p>
+                                    </div>
+                                    <div class="mt-5">
+                                                <h2 class="h5">Méthode d'enseignement</h2>
+                                                <p><p>Ex cathedra. Exercices sur papier. Exercices sur ordinateur en utilisant le logiciel LTSpice.</p></p>
+                                    </div>
+                                    <div class="mt-5">
+                                                <h2 class="h5">Méthode d'évaluation</h2>
+                                                <p><p>Examen &#233;crit</p></p>
+                                    </div>
+                                    <div class="mt-5">
+                                                <h2 class="h5">Encadrement</h2>
+                                                <p><table><tbody><tr><td>
+Office hours
+     </td><td>
+Oui
+     </td></tr><tr><td>
+Assistant.e.s
+     </td><td>
+Oui
+     </td></tr><tr><td>
+Forum électronique
+     </td><td>
+Oui
+     </td></tr></tbody></table></p>
+                                    </div>
+                                    <div class="mt-5">
+                                                <h2 class="h5">Ressources</h2>
+                                                <h2 class="h6">Bibliographie</h2>
+                                                <p><p>C.K. Alexander et M.N.O. Sadiku, Analyse des circuits &#233;lectriques, De Boeck, 2012 &#160;</p> <p>&#160;</p> <p>&#160;</p></p>
+                                                <h2 class="h6">Ressources en bibliothèque</h2>
+                                                <p><ul><li><a href='https://slsp-epfl.primo.exlibrisgroup.com/discovery/search?query=any,contains,%22EE-111%202026-2027%22&tab=41SLSP_EPF_MyInst_and_CI&search_scope=MyInst_and_CI&vid=41SLSP_EPF:prod&offset=0'>Retrouver la référence à la Bibliothèque</a></li></ul></p>
+                                                <h2 class="h6">Polycopiés</h2>
+                                                <p><p>Support distribu&#233; sur moodle: Notes de cour, &#233;nonc&#233;s d'exercice et vid&#233;os d&#233;crivant les simulations sur ordinateurs.</p></p>
+                                                <h2 class="h6">Liens Moodle</h2>
+                                                <p><ul><li><link><a class="moodle_resource_link" href="https://go.epfl.ch/EE-111">https://go.epfl.ch/EE-111</a></link></li></ul></p>
+                                                <h2 class="h6">Vidéos</h2>
+                                                <p><ul><li><link><a class="video_resource_link" href="https://www.youtube.com/watch?v=xGh5VbGfE6k&amp;list=PLnPMhRj8_Ux5mEVPqh5CpVOUkkUDAxhQK">https://www.youtube.com/watch?v=xGh5VbGfE6k&amp;list=PLnPMhRj8_Ux5mEVPqh5CpVOUkkUDAxhQK</a></link></li></ul></p>
+                                    </div>
+                            </div>
+                            <div class="course-infos col-xl-4 offset-xl-1 mt-5 mt-lg-0">
+                                <div class="study-plans">
+                                    <h2 class="h5">In the programs</h2>
+
+                                    <button class="collapse-title collapse-title-desktop " type="button" data-toggle="collapse" data-target="#bama_prop-el_1" aria-expanded="true" aria-controls="bama_prop-el_1">
+                                        Electrical and Electronics Engineering<br>
+                                        <span class="d-block font-weight-normal">2026-2027  Bachelor semester 2</span>
+                                    </button>
+                                    <div class="collapse-item collapse-item-desktop show" id="bama_prop-el_1" style="">
+                                        <ul class="list-bullet">
+                                                <li><strong>Semester:</strong> Spring</li>
+                                                <li><strong>Exam form:</strong> Written (summer session)</li>
+                                                <li><strong>Subject examined:</strong> Circuits and systems</li>
+                                                <li><strong>Courses:</strong> 2 Hour(s) per week x 14 weeks</li>
+                                                <li><strong>Exercises:</strong> 1 Hour(s) per week x 14 weeks</li>
+                                                <li><strong>Type:</strong> mandatory</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="course-schedule mt-5">
+                                    <h2 class="h5">Reference week</h2>
+                                    <table aria-hidden="true" class="semaineDeRef"><tbody><tr><td class='time'>&nbsp;</td><td>Mo</td><td>Tu</td><td>We</td><td>Th</td><td>Fr</td></tr><tr><td class="time">8-9</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td class="time">9-10</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td class="time">10-11</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td class="time">11-12</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td class="time">12-13</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td class="time">13-14</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td class="time">14-15</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td class="time">15-16</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td class="time">16-17</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td class="time">17-18</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td class="time">18-19</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td class="time">19-20</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td class="time">20-21</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td class="time">21-22</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table>
+                                    <div class="coursebook-week-caption mt-4" role="presentation" aria-hidden="true">
+                                        <p>Légendes:</p>
+                                        <p class="caption caption-cours">
+                                            <span class="caption-icon"></span>
+                                            Lecture
+                                        </p>
+                                        <p class="caption caption-exercice">
+                                            <span class="caption-icon"></span>
+                                            Exercise, TP
+                                        </p>
+                                        <p class="caption caption-projet">
+                                            <span class="caption-icon"></span>
+                                            Project, Lab, other
+                                        </p>
+                                    </div>
+
+                                    <!-- accessible content for screen readers -->
+                                    
+                                </div>
+
+                            <div class="my-5" id="relatedcourses">
+                                <h2 class="h5 mb-2">Related courses</h2>
+                                <p class="text-muted text-sm font-italic mb-4">Results from
+                                    <a href="https://graphsearch.epfl.ch">graphsearch.epfl.ch</a>.
+                                </p>
+                                <graph-widget-course-courses
+                                    course-id="EE-111"
+                                    locale="en"
+                                    limit="5"
+                                >
+                                </graph-widget-course-courses>
+                            </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+    <!-- footer -->
+    <div class="bg-gray-100 pt-5">
+        <div class="container">
+<footer class="footer-light">
+    <div class="row">
+        <div class="col-6 mx-auto mx-md-0 mb-4 col-md-3 col-lg-2">
+            <a href="//www.epfl.ch">
+                <img src="https://web2018.epfl.ch/8.4.0/icons/epfl-logo.svg"
+                     alt="Logo EPFL, Ecole polytechnique fédérale de Lausanne" class="img-fluid">
+            </a>
+        </div>
+        <div class="col-md-9 col-lg-10 mb-4">
+            <div class="ml-md-2 ml-lg-5">
+                <ul class="list-inline list-unstyled">
+                    <li class="list-inline-item">Contact</li>
+                    <li class="list-inline-item text-muted pl-3"><small>EPFL CH-1015 Lausanne</small>
+                    </li>
+                    <li class="list-inline-item text-muted pl-3"><small>+41 21 693 11 11</small></li>
+                </ul>
+                <div class="footer-light-socials">
+                    <p class="footer-title footer-title-no-underline">Follow the pulses of EPFL on social networks</p>
+                    <ul class="social-icon-list list-inline">
+                        <li>
+                            <a href="https://www.facebook.com/epflcampus"
+                            class="social-icon social-icon-facebook social-icon-negative" rel="noopener" target="_blank">
+                                <svg class="icon" aria-hidden="true"><use xlink:href="#icon-facebook"></use></svg>
+                                <span class="sr-only">Follow us on Facebook.</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://instagram.com/epflcampus"
+                            class="social-icon social-icon-instagram social-icon-negative" rel="noopener" target="_blank">
+                                <svg class="icon" aria-hidden="true"><use xlink:href="#icon-instagram"></use></svg>
+                                <span class="sr-only">Follow us on Instagram.</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/school/epfl/"
+                            class="social-icon social-icon-linkedin social-icon-negative" rel="noopener" target="_blank">
+                                <svg class="icon" aria-hidden="true"><use xlink:href="#icon-linkedin"></use></svg>
+                                <span class="sr-only">Follow us on LinkedIn.</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://social.epfl.ch/@epfl/" 
+                            class="social-icon social-icon-mastodon social-icon-negative" rel="noopener" target="_blank">
+                                <svg class="icon" aria-hidden="true"><use xlink:href="#icon-mastodon"></use></svg>
+                                <span class="sr-only">Follow us on Mastodon.</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://x.com/epfl" class="social-icon social-icon-x social-icon-negative"
+                            rel="noopener" target="_blank">
+                                <svg class="icon" aria-hidden="true"><use xlink:href="#icon-x"></use></svg>
+                                <span class="sr-only">Follow us on X.</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.youtube.com/user/epflnews"
+                            class="social-icon social-icon-youtube social-icon-negative" rel="noopener" target="_blank">
+                                <svg class="icon" aria-hidden="true"><use xlink:href="#icon-youtube"></use></svg>
+                                <span class="sr-only">Follow us on Youtube.</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-legal">
+                    <div class="footer-legal-links">
+                        <a href="https://www.epfl.ch/about/overview/regulations-and-guidelines/disclaimer/">Accessibility</a>
+                        <a href="https://www.epfl.ch/about/overview/regulations-and-guidelines/disclaimer/">Legal notice</a>
+                        <a href="https://go.epfl.ch/privacy-policy/">Privacy Policy</a>
+                    </div>
+                    <div>
+                        <p>© 2026 EPFL, all rights reserved</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<button id="back-to-top" class="btn btn-primary btn-back-to-top">
+    <span class="sr-only">Back to top</span>
+    <svg class="icon" aria-hidden="true">
+        <use xlink:href="#icon-chevron-top"></use>
+    </svg>
+</button>        </div>
+    </div>
+</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PJGBG5R"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<script>
+    svgPath = 'https://web2018.epfl.ch/8.4.0/icons/icons.svg';
+    featherSvgPath = 'https://web2018.epfl.ch/8.4.0/icons/feather-sprite.svg';
+</script>
+  
+<script src="https://web2018.epfl.ch/8.4.0/js/elements.min.js"></script><script src="https://cdn.jsdelivr.net/gh/epflgraph/graphsearch_widgets@v1.0.2/dist/index.js" type="module"></script>
+<script>
+  // Hide Related courses if errors.
+  jQuery(function(){
+    setTimeout(function() {
+      const sr = jQuery('graph-widget-course-courses')[0].shadowRoot
+      const l = jQuery(sr).find('graph-widget-section').length
+      if (l === 0) {
+        jQuery('#relatedcourses').hide();
+      }
+    }, 1000)
+  });
+</script>
+</body>
+</html>
