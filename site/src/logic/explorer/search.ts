@@ -323,7 +323,8 @@ export function facets(index: ExplorerIndex, query: ExplorerQuery): Facets {
   const tokens = tokenize(query.text ?? '');
   const filters = filtersOf(query);
   const counts: Facets = {
-    countryCode: { ...NO_COUNTRY },
+    // Chaque pays de l'annuaire a son compte, même sans cours lu (sinon « NaN » dans les filtres).
+    countryCode: { ...NO_COUNTRY, ...Object.fromEntries(index.universities.map((u) => [u.countryCode, 0])) },
     universityId: Object.fromEntries(index.universities.map((u) => [u.id, 0])),
     cycle: { undergrad: 0, grad: 0 },
   };
