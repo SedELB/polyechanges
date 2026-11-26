@@ -123,14 +123,26 @@ export function contextProblem(fact: UniversityFact, p: Provenance, kind: RawKin
 }
 
 /** Hors ligne : relit la copie brute du fait et y cherche son extrait. */
+/** Copies déjà trouvées et lues, par sha256 : une vérification complète relit chaque copie une seule fois. */
+export type CopyCache = Map<string, Promise<{ copy: RawCopy; pages: string[][] } | null>>;
+
+function readCopy(sha256: string, rawDir: string, cache?: CopyCache): Promise<{ copy: RawCopy; pages: string[][] } | null> {
+  const cached = cache?.get(sha256);
+  if (cached) return cached;
+  const copy = findRawCopy(sha256, rawDir);
+  const read = copy ? snapshotText(readFileSync(copy.path), copy.contentType).then((pages) => ({ copy, pages })) : Promise.resolve(null);
+  cache?.set(sha256, read);
+  return read;
+}
+
 export async function verifyProvenance(
   p: Provenance,
   rawDir: string,
+  cache?: CopyCache,
 ): Promise<{ status: FactStatus; found: { page: number; line: number } | null; contextFound?: (Pos | null)[]; contextMisplaced?: true }> {
-  const copy = findRawCopy(p.sha256, rawDir);
-  if (!copy) return { status: 'copie_absente', found: null };
-  const pages = await snapshotText(readFileSync(copy.path), copy.contentType);
-  return locateInPages(pages, p, rawKind(copy.contentType));
+  const read = await readCopy(p.sha256, rawDir, cache);
+  if (!read) return { status: 'copie_absente', found: null };
+  return locateInPages(read.pages, p, rawKind(read.copy.contentType));
 }
 
 const filled = (v: unknown): boolean => v !== null && v !== undefined && v !== '';
@@ -199,14 +211,15 @@ export async function verifyAll(
   rawDir: string,
 ): Promise<{ total: number; problems: FactProblem[] }> {
   const out = { total: 0, problems: [] as FactProblem[] };
+  const cache: CopyCache = new Map();
   for (const u of universities) {
     for (const [fact, p] of Object.entries(u.provenance) as [UniversityFact, Provenance][]) {
       out.total++;
       if (p.stale) out.problems.push({ universityId: u.id, fact, status: 'stale', provenance: p });
-      const copy = findRawCopy(p.sha256, rawDir);
+      const copy = (await readCopy(p.sha256, rawDir, cache))?.copy;
       const invalid = contextProblem(fact, p, copy ? rawKind(copy.contentType) : null);
       if (invalid) out.problems.push({ universityId: u.id, fact, status: 'contexte_invalide', provenance: p, detail: invalid });
-      const { status, contextMisplaced } = await verifyProvenance(p, rawDir);
+      const { status, contextMisplaced } = await verifyProvenance(p, rawDir, cache);
       if (contextMisplaced) {
         out.problems.push({ universityId: u.id, fact, status: 'contexte_invalide', provenance: p, detail: 'aucune occurrence du contexte à un endroit admis par rapport à l’extrait principal' });
       } else if (status !== 'inchangé') out.problems.push({ universityId: u.id, fact, status, provenance: p });
