@@ -2,7 +2,7 @@ import { useRef, useState, type FormEvent } from 'react';
 import type { University, Workload } from '../../../shared/types';
 import type { ContractDraft as Draft, ManualEntry } from '../logic/contract';
 import { FactSource } from './FactSource';
-import { ORIENTATION_CODE_RULE } from '../content/guide/contractRules';
+import { NEVER_IN_CONTRACT_RULE, ORIENTATION_CODE_RULE } from '../content/guide/contractRules';
 import { CYCLE_LABEL, formatCredits, formatDay, formatGap, formatHigh, formatLow, formatNumber } from '../logic/format';
 import type { PairResult } from '../logic/rank';
 import './ContractDraft.css';
@@ -253,6 +253,10 @@ export function ContractDraftView({
           </table>
         </div>
         <p className="small">{CONTRACT_REMINDER}</p>
+        <p className="small">
+          {NEVER_IN_CONTRACT_RULE.text}{' '}
+          <FactSource label="Cours exclus du contrat" provenance={NEVER_IN_CONTRACT_RULE.provenance} />
+        </p>
       </div>
 
       <div className="contract__check">

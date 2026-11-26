@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { CONTRACT_GUIDE_COPY, ORIENTATION_CODE_RULE } from './contractRules';
+import { CONTRACT_GUIDE_COPY, NEVER_IN_CONTRACT_RULE, ORIENTATION_CODE_RULE } from './contractRules';
 
-const rules = [ORIENTATION_CODE_RULE];
+const rules = [ORIENTATION_CODE_RULE, NEVER_IN_CONTRACT_RULE];
 const haveCopy = existsSync(CONTRACT_GUIDE_COPY.pdf) && existsSync(CONTRACT_GUIDE_COPY.text);
 
 describe('règles du Guide pour les contrats d’études', () => {
