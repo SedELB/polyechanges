@@ -1,5 +1,3 @@
-import type { SiteMeta } from '../../../shared/siteData';
-import { formatDay } from '../logic/format';
 import type { NavPage } from '../pages/types';
 import { Link } from '../router';
 import { BrandMark } from './BrandMark';
@@ -8,8 +6,8 @@ import { BrandMark } from './BrandMark';
 export const INDEPENDENCE_STATEMENT =
   'Polyéchanges est un projet étudiant indépendant : il n’est ni publié ni validé par Polytechnique Montréal. Il ne remplace ni la personne coordonnatrice des échanges du département, ni le contrat d’études officiel.';
 
-/** Pied de page : description, mention d’indépendance, date des données et version du critère, liens des pages. */
-export function SiteFooter({ meta, nav }: { meta: SiteMeta | null; nav: readonly NavPage[] }) {
+/** Pied de page : description, mention d’indépendance, liens des pages. */
+export function SiteFooter({ nav }: { nav: readonly NavPage[] }) {
   return (
     <footer className="site-footer">
       <div className="container site-footer__inner">
@@ -38,11 +36,6 @@ export function SiteFooter({ meta, nav }: { meta: SiteMeta | null; nav: readonly
         )}
         <div className="site-footer__legal">
           <p className="site-footer__statement">{INDEPENDENCE_STATEMENT}</p>
-          {meta && (
-            <p className="site-footer__meta">
-              Données exportées le {formatDay(meta.generatedAt)} · version du critère de comparaison : {meta.criterionVersion}
-            </p>
-          )}
         </div>
       </div>
     </footer>

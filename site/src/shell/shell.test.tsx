@@ -50,11 +50,11 @@ describe('coquille du site', () => {
   it('l’en-tête porte le bandeau non officiel, une seule fois, et la marque', async () => {
     await loadedApp();
     expect(screen.getAllByText(/Projet étudiant non officiel/)).toHaveLength(1);
-    expect(screen.getAllByText(/Données du/)).toHaveLength(1);
     const header = siteHeader();
     expect(screen.getByRole('banner')).toBe(header);
-    expect(within(header).getByText('Projet étudiant non officiel · critère v0')).toBeInTheDocument();
-    expect(within(header).getByText('Données du 10 novembre 2026')).toBeInTheDocument();
+    expect(within(header).getByText('Projet étudiant non officiel')).toBeInTheDocument();
+    // Ni date des données ni version du critère dans l’en-tête (demande de l’utilisateur).
+    expect(within(header).queryByText(/Données du|critère/)).toBeNull();
     const brand = within(header).getByRole('link', { name: 'Polyéchanges' });
     expect(brand).toHaveAttribute('href', '#/');
     expect(brand.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
@@ -69,7 +69,7 @@ describe('coquille du site', () => {
     expectNoForbiddenWords(document.body);
   });
 
-  it('le pied de page dit que le projet est indépendant, avec la date des données et la version du critère', async () => {
+  it('le pied de page dit que le projet est indépendant, sans date des données ni version du critère', async () => {
     await loadedApp();
     const footer = screen.getByRole('contentinfo');
     expect(footer).toBe(siteFooter());
@@ -77,7 +77,7 @@ describe('coquille du site', () => {
       'Polyéchanges est un projet étudiant indépendant : il n’est ni publié ni validé par Polytechnique Montréal. Il ne remplace ni la personne coordonnatrice des échanges du département, ni le contrat d’études officiel.',
     );
     expect(within(footer).getByText(INDEPENDENCE_STATEMENT)).toBeInTheDocument();
-    expect(within(footer).getByText(/Données exportées le 10 novembre 2026/)).toHaveTextContent('version du critère de comparaison : v0');
+    expect(within(footer).queryByText(/Données exportées|critère de comparaison/)).toBeNull();
     expect(within(footer).queryByText(/Projet étudiant non officiel/)).toBeNull();
     const links = within(within(footer).getByRole('navigation', { name: 'Pages du site' })).getAllByRole('link');
     expect(links.map((a) => a.textContent)).toEqual(NAV_PAGES.map((p) => p.nav.label));
@@ -148,13 +148,13 @@ describe('coquille du site', () => {
       return <p>Détail</p>;
     }
     const { rerender } = render(
-      <SiteShell meta={null} nav={[]} path="/universites/ntu-tw" title="Université">
+      <SiteShell nav={[]} path="/universites/ntu-tw" title="Université">
         <Detail />
       </SiteShell>,
     );
     expect(document.title).toBe('National Taiwan University · Polyéchanges');
     rerender(
-      <SiteShell meta={null} nav={[]} path="/methode" title="Méthode">
+      <SiteShell nav={[]} path="/methode" title="Méthode">
         <p>Méthode</p>
       </SiteShell>,
     );

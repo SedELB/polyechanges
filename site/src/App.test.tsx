@@ -13,8 +13,6 @@ describe('App', () => {
     render(<App load={async () => fixtureData} today={new Date('2026-11-10T12:00:00')} />);
     expect(await screen.findByText('Où voulez-vous aller ?')).toBeInTheDocument();
     expect(screen.getByText(/Projet étudiant non officiel/)).toBeInTheDocument();
-    expect(screen.getByText(/critère v0/)).toBeInTheDocument();
-    expect(screen.getByText(/Données du 10 novembre 2026/)).toBeInTheDocument();
     expectNoForbiddenWords(document.body);
   });
 
