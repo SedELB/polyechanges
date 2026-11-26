@@ -5,8 +5,10 @@ import { ContractDraftView } from '../components/ContractDraft';
 import { Restrictions } from '../components/Restrictions';
 import { loadManual, saveManual } from '../logic/choices';
 import { buildContractDraft, type ManualEntry } from '../logic/contract';
-import { rankUniversities, type RankedUniversity } from '../logic/rank';
+import { rankUniversities, TERM_MAP, type RankedUniversity } from '../logic/rank';
 import { Comparison } from './Comparison';
+import { CalendarExport } from '../components/CalendarExport';
+import { depositEvents, termEvents } from '../logic/calendar/events';
 import './MyChoices.css';
 
 export function MyChoices({
@@ -83,7 +85,13 @@ export function MyChoices({
       </h1>
       <p className="notice">Niveaux calculés automatiquement, non vérifiés par un humain</p>
       <p className="small">Jusqu’à 3 universités, gardées dans ce navigateur. Les cours sont ceux que tu as sélectionnés, pour le trimestre {term}.</p>
-      {share && <div className="choices__actions">{share}</div>}
+      <div className="choices__actions">
+        {share}
+        <CalendarExport
+          events={[...depositEvents(), ...chosen.flatMap((r) => termEvents(r.university, TERM_MAP[term]))]}
+          fileName="polyechanges-mes-dates.ics"
+        />
+      </div>
       <Comparison items={chosen.map((ranked, i) => ({ ranked, draft: drafts[i]! }))} term={term} />
       {chosen.map((r, i) => {
         const entries = manual[r.university.id] ?? [];
