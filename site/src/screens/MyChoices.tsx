@@ -6,6 +6,7 @@ import { Restrictions } from '../components/Restrictions';
 import { loadManual, saveManual } from '../logic/choices';
 import { buildContractDraft, type ManualEntry } from '../logic/contract';
 import { rankUniversities, type RankedUniversity } from '../logic/rank';
+import { Comparison } from './Comparison';
 import './MyChoices.css';
 
 export function MyChoices({
@@ -65,6 +66,16 @@ export function MyChoices({
     );
   }
 
+  const drafts = chosen.map((r) =>
+    buildContractDraft({
+      university: r.university,
+      pairs: r.pairs,
+      polyCourses: data.polyCourses,
+      manual: manual[r.university.id] ?? [],
+      meta: data.meta,
+    }),
+  );
+
   return (
     <section className="choices stack" aria-labelledby="choices-title">
       <h1 id="choices-title" className="question">
@@ -73,15 +84,10 @@ export function MyChoices({
       <p className="notice">Niveaux calculés automatiquement, non vérifiés par un humain</p>
       <p className="small">Jusqu’à 3 universités, gardées dans ce navigateur. Les cours sont ceux que tu as sélectionnés, pour le trimestre {term}.</p>
       {share && <div className="choices__actions">{share}</div>}
-      {chosen.map((r) => {
+      <Comparison items={chosen.map((ranked, i) => ({ ranked, draft: drafts[i]! }))} term={term} />
+      {chosen.map((r, i) => {
         const entries = manual[r.university.id] ?? [];
-        const draft = buildContractDraft({
-          university: r.university,
-          pairs: r.pairs,
-          polyCourses: data.polyCourses,
-          manual: entries,
-          meta: data.meta,
-        });
+        const draft = drafts[i]!;
         const update = (next: ManualEntry[]) => {
           const all = { ...manual, [r.university.id]: next };
           if (next.length === 0) delete all[r.university.id];
