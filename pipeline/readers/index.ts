@@ -11,3 +11,4 @@ import './doshisha-jp-syllabus.js';
 import './cityu-hk.js';
 import './cityu-hk-catalogue.js';
 import './kth-se.js';
+import './epfl-ch.js';
