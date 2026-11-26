@@ -126,8 +126,8 @@ describe.each([
 
 describe('lecture des jetons', () => {
   it('trouve les deux thèmes et le calcul suit la formule WCAG', () => {
-    expect(light.bg).toBe('#f5f7fb');
-    expect(dark.bg).toBe('#0b1220');
+    expect(light.bg).toBe('#faf6ef');
+    expect(dark.bg).toBe('#1b1613');
     expect(contrast('#000000', '#ffffff')).toBeCloseTo(21, 5);
     expect(contrast('#1d4ed8', '#ffffff')).toBeCloseTo(6.7, 1);
   });

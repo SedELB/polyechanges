@@ -5,7 +5,7 @@
 }
 
 .termtoggle__label {
-  font-weight: 700;
+  font-weight: var(--weight-strong);
 }
 
 /* Les deux départs : des pastilles ; celle qui est choisie prend la couleur de marque. */
@@ -57,6 +57,6 @@
 
 .termdates__warn {
   flex-basis: 100%;
-  font-weight: 700;
+  font-weight: var(--weight-strong);
   color: var(--level-mid);
 }

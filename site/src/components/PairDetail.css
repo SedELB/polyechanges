@@ -75,7 +75,7 @@
   align-items: center;
   padding: 0.125rem 0.625rem;
   font-size: var(--text-sm);
-  font-weight: 700;
+  font-weight: var(--weight-strong);
   color: var(--level-ink);
   background: var(--level-bg);
   border: 1px solid color-mix(in srgb, var(--level-ink) 30%, transparent);
@@ -107,7 +107,7 @@
 }
 
 .pair__workload {
-  font-weight: 700;
+  font-weight: var(--weight-strong);
 }
 
 .pair__workload[data-workload='trop_legere'],

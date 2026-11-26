@@ -1,4 +1,6 @@
-// Le système de design d’abord : les feuilles de style des composants, importées ensuite, peuvent le préciser.
+// Les polices, puis le système de design : les feuilles de style des composants, importées ensuite, peuvent le
+// préciser.
+import './fonts.css';
 import './styles.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

@@ -24,7 +24,7 @@
   min-height: var(--tap);
   margin-block: calc((var(--tap) - 1.5em) / -2);
   padding: 0 var(--space-1);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   color: var(--brand);
   text-decoration: underline;
   text-decoration-thickness: 1px;
