@@ -99,7 +99,7 @@ describe('base de données', () => {
       old.close();
 
       const db = openDb(path);
-      expect(db.pragma('user_version', { simple: true })).toBe(5);
+      expect(db.pragma('user_version', { simple: true })).toBe(6);
       expect(db.prepare('SELECT * FROM sources').all()).toEqual([
         { id: 'ntu-tw', university_id: 'ntu-tw', kind: 'html', url: 'https://example.org/a', reader: 'ntu-tw' },
       ]);
@@ -156,7 +156,7 @@ describe('base de données', () => {
   }
 
   function expectKept(db: ReturnType<typeof openDb>): void {
-    expect(db.pragma('user_version', { simple: true })).toBe(5);
+    expect(db.pragma('user_version', { simple: true })).toBe(6);
     expect(db.prepare('SELECT id, provenance_json FROM universities').all()).toEqual([{ id: 'ntu-tw', provenance_json: '{}' }]);
     expect(db.prepare('SELECT code, snapshot_id, source_page, source_line FROM host_courses').all()).toEqual([
       { code: 'CSIE1000', snapshot_id: 7, source_page: null, source_line: null },

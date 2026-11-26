@@ -157,7 +157,10 @@ export function CourseResult({
           <span className="visually-hidden">{` : page de ${course.code} (nouvel onglet)`}</span>
         </a>
         {' · '}
-        <span className="cours-result__date">{`relevé le ${formatDay(course.collectedAt)}`}</span>
+        <span className="cours-result__date">
+          {`relevé le ${formatDay(course.collectedAt)}`}
+          {course.publishedOn !== undefined && `, tel que publié le ${formatDay(course.publishedOn)}`}
+        </span>
       </p>
     </article>
   );

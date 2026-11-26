@@ -49,8 +49,10 @@ describe('page Méthode', () => {
     const today = screen.getByRole('region', { name: 'Les correspondances aujourd’hui' });
     const levels = { elevee: 0, moyenne: 0, faible: 0 };
     for (const m of published.matches) levels[m.level]++;
-    for (const n of Object.values(levels)) expect(today).toHaveTextContent(String(n));
-    expect(today).toHaveTextContent(`${published.matches.length} ont un niveau`);
+    // toHaveTextContent ramène les espaces insécables à des espaces simples.
+    const count = (n: number) => new Intl.NumberFormat('fr-CA').format(n).replace(/\s/g, ' ');
+    for (const n of Object.values(levels)) expect(today).toHaveTextContent(count(n));
+    expect(today).toHaveTextContent(`${count(published.matches.length)} ont un niveau`);
   });
 
   it('la phrase sur les ECTS ne compte que les universités dont le système de crédits est publié', () => {

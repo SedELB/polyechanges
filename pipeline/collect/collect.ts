@@ -11,6 +11,7 @@ import { findCode, lineSupportsCourse, snapshotText } from '../provenance/snapsh
 import { checkGuards, type GuardResult } from './guards.js';
 import { mergeCourses, type LocatedCourse, type SourceCourses } from './merge.js';
 import { getReader } from './readers.js';
+import { readPublishedCourses, sourcesToRead } from './published.js';
 import { missingSavedPages, skippedSavedWarning, staleSavedWarning, takeSavedSnapshots } from './saved.js';
 import type { SourceFile } from './sourceFile.js';
 
@@ -205,17 +206,21 @@ async function sourcePages(
 export async function collectUniversity(
   db: Db,
   fetcher: PoliteFetcher,
-  sources: SourceFile[],
+  allSources: SourceFile[],
   rawDir: string,
   now: string,
   opts?: CollectOptions,
 ): Promise<CollectResult> {
+  // Source `published` : lue seulement quand des pages enregistrées manquent (voir `sourcesToRead`).
+  const chosen = sourcesToRead(allSources, opts?.rootDir);
+  const sources = chosen.sources;
   const universityId = sources[0]?.universityId;
   if (universityId === undefined || universityId === null) throw new Error(`La source ${sources[0]?.id ?? '?'} n'a pas d'université`);
   const strange = sources.find((s) => s.universityId !== universityId);
   if (strange) throw new Error(`La source ${strange.id} n'est pas une source de l'université ${universityId}`);
   for (const source of sources) {
-    upsertSource(db, { ...source, universityId, url: source.urls[0] ?? `manual:${source.id}` });
+    const url = source.urls[0] ?? (source.kind === 'published' ? `published:${source.id}` : `manual:${source.id}`);
+    upsertSource(db, { ...source, universityId, url });
   }
 
   const previous = activeHostCourses(db, universityId).length;
@@ -237,6 +242,11 @@ export async function collectUniversity(
     return withLines({ status: 'failed', diff: null, reason }, warnings, notes);
   };
   const named = (source: SourceFile, message: string): string => (several ? `${source.id} : ${message}` : message);
+  for (const s of sources.filter((x) => x.kind === 'published')) {
+    notes.push(`Cours relus tels que publiés le ${s.publishedOn ?? '?'} (source ${s.id}) : pages enregistrées absentes de ce poste`);
+  }
+  // Date de collecte d'origine des cours relus d'une source `published`, par copie brute.
+  const publishedDates = new Map<number, string>();
 
   // Pages enregistrées absentes : l'université est ignorée, ce n'est pas un échec.
   const absent = sources.flatMap((s) => missingSavedPages(s, opts?.rootDir).map((m) => m.file));
@@ -244,6 +254,16 @@ export async function collectUniversity(
 
   const read: SourceCourses[] = [];
   for (const source of sources) {
+    if (source.kind === 'published') {
+      try {
+        const published = readPublishedCourses(db, source, opts?.rootDir);
+        for (const [id, date] of published.collectedAt) publishedDates.set(id, date);
+        read.push({ sourceId: source.id, priority: source.priority ?? 0, enrich: false, courses: published.courses });
+      } catch (err) {
+        return fail(named(source, err instanceof Error ? err.message : String(err)));
+      }
+      continue;
+    }
     let pages: Page[];
     let snapshots: RawSnapshot[];
     let found: HostCourseInput[];
@@ -279,7 +299,8 @@ export async function collectUniversity(
   }
   const found = merged.courses.map((m) => m.course);
   const guard = checkGuards(found, previous, {
-    descriptionsPublished: !noDescriptions(sources),
+    // Cours relus tels que publiés : ils ont passé les garde-fous lors de leur collecte d'origine.
+    descriptionsPublished: !noDescriptions(sources) && !chosen.published,
     acceptLoss: opts?.acceptLoss !== undefined,
     target: universityId,
   });
@@ -294,6 +315,7 @@ export async function collectUniversity(
       (c) => byCode.get(c.code)?.snapshotId ?? null,
       now,
       (c) => byCode.get(c.code)?.locator ?? null,
+      (c) => publishedDates.get(byCode.get(c.code)?.snapshotId ?? -1) ?? now,
     );
     for (const [i, source] of sources.entries()) {
       recordRun(db, {

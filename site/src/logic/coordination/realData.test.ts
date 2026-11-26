@@ -22,7 +22,7 @@ const data: SiteData = {
 };
 
 /** Correspondances de l’export réel. */
-const MATCHES = 489;
+const MATCHES = 1363;
 const TERMS: readonly TermFilter[] = ['tous', 'automne', 'hiver'];
 const CYCLES: readonly CycleFilter[] = ['tous', 'undergrad', 'grad'];
 const LEVELS: readonly Level[] = ['elevee', 'moyenne', 'faible'];
@@ -49,6 +49,9 @@ describe('données réelles : matrice de couverture', () => {
       ...Array<CountryCode>(4).fill('JP'),
       ...Array<CountryCode>(4).fill('KR'),
       ...Array<CountryCode>(4).fill('TW'),
+      'FI',
+      ...Array<CountryCode>(4).fill('SE'),
+      'CH',
     ]);
     // Dans un même pays, ordre français des noms.
     const universities = coverage.columns.map((c) => c.university);
@@ -58,7 +61,7 @@ describe('données réelles : matrice de couverture', () => {
     expect(cellsOf(coverage).filter(({ cell }) => cell === undefined)).toEqual([]);
   });
 
-  it('`tous` : 489 candidats en tout, chaque correspondance une seule fois, dans sa case', () => {
+  it('`tous` : 1 363 candidats en tout, chaque correspondance une seule fois, dans sa case', () => {
     expect(data.matches).toHaveLength(MATCHES);
     const seen = new Map<MatchOut, number>();
     for (const { sigle, universityId, cell } of cellsOf(coverage)) {
@@ -144,7 +147,7 @@ describe('données réelles : matrice de couverture', () => {
 describe('données réelles : tableau des paires', () => {
   const rows = pairRows(data);
 
-  it('sans filtre : 489 lignes, une par correspondance', () => {
+  it('sans filtre : 1 363 lignes, une par correspondance', () => {
     expect(rows).toHaveLength(MATCHES);
     expect(new Set(rows.map((r) => key(r.polySigle, r.hostCourseId)))).toEqual(new Set(data.matches.map((m) => key(m.polySigle, m.hostCourseId))));
     expect(rows.filter((r) => r.termUnknown !== (r.hostTerms.length === 0))).toEqual([]);
@@ -188,7 +191,7 @@ describe('données réelles : export CSV', () => {
   const records = lines.slice(2).map((l) => l.split(';'));
   const column = (header: string): string[] => [...new Set(records.map((r) => r[PAIRS_CSV_HEADER.indexOf(header)]!))];
 
-  it('489 + 2 lignes : la mention, les en-têtes, puis une ligne par paire', () => {
+  it('1 363 + 2 lignes : la mention, les en-têtes, puis une ligne par paire', () => {
     expect(csv.charCodeAt(0)).toBe(0xfeff);
     // Aucun CR ni LF hors des fins de ligne : chaque ligne est un enregistrement entier.
     expect(/\r(?!\n)|(?<!\r)\n/.test(csv)).toBe(false);
@@ -203,7 +206,7 @@ describe('données réelles : export CSV', () => {
 
   it('valeurs en français, nombres à virgule décimale', () => {
     const outside = (header: string, allowed: readonly string[]) => column(header).filter((v) => !allowed.includes(v));
-    expect(outside('Pays', ['Chine', 'Japon', 'Corée', 'Taïwan'])).toEqual([]);
+    expect(outside('Pays', ['Chine', 'Japon', 'Corée', 'Taïwan', 'Suède', 'Suisse', 'Finlande'])).toEqual([]);
     expect(outside('Cycle', ['1er cycle', 'Cycles supérieurs'])).toEqual([]);
     expect(outside('Trimestres', ['automne', 'printemps', 'automne, printemps', 'non publié'])).toEqual([]);
     expect(outside('Niveau', ['élevée', 'moyenne', 'faible'])).toEqual([]);

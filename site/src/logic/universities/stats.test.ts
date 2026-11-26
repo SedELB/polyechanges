@@ -411,12 +411,12 @@ describe('données publiées', () => {
     expect([...stats.keys()]).toEqual(data.universities.map((u) => u.id));
   });
 
-  it('les 1 492 cours et les 489 paires se répartissent entre les universités sans perte', () => {
+  it('les 2 386 cours et les 1 363 paires se répartissent entre les universités sans perte', () => {
     const all = [...stats.values()];
-    expect(data.hostCourses).toHaveLength(1492);
-    expect(data.matches).toHaveLength(489);
-    expect(all.reduce((n, s) => n + s.courses, 0)).toBe(1492);
-    expect(all.reduce((n, s) => n + pairCount(s), 0)).toBe(489);
+    expect(data.hostCourses).toHaveLength(2386);
+    expect(data.matches).toHaveLength(1363);
+    expect(all.reduce((n, s) => n + s.courses, 0)).toBe(2386);
+    expect(all.reduce((n, s) => n + pairCount(s), 0)).toBe(1363);
   });
 
   it('chaque pays totalise ses universités, et les pays tout l’export', () => {
@@ -436,8 +436,8 @@ describe('données publiées', () => {
       expect(c.matches, c.countryCode).toBe(own.reduce((n, s) => n + pairCount(s), 0));
     }
     expect(summary.reduce((n, c) => n + c.universities, 0)).toBe(136);
-    expect(summary.reduce((n, c) => n + c.courses, 0)).toBe(1492);
-    expect(summary.reduce((n, c) => n + c.matches, 0)).toBe(489);
+    expect(summary.reduce((n, c) => n + c.courses, 0)).toBe(2386);
+    expect(summary.reduce((n, c) => n + c.matches, 0)).toBe(1363);
   });
 
   it('chiffres de chaque université cohérents entre eux', () => {

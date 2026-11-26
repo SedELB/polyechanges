@@ -33,6 +33,11 @@ export interface HostCourseOut {
   snapshotSha256: string | null;
   /** Année du catalogue d'où vient la description, quand elle est plus ancienne que la liste des cours (absent sinon). */
   descriptionsDated?: string;
+  /**
+   * Cours relu tel que publié par le site le (AAAA-MM-JJ) : pages enregistrées absentes du poste qui a fait l'export,
+   * provenance d'origine gardée (absent sinon).
+   */
+  publishedOn?: string;
 }
 
 /** Cours de Poly exporté, avec l'adresse de la page d'où il a été lu. */

@@ -29,11 +29,11 @@ const sum = (counts: Record<string, number>, keys?: readonly string[]): number =
   (keys?.length ? keys : Object.keys(counts)).reduce((n, key) => n + (counts[key] ?? 0), 0);
 
 describe('recherche sur les données réelles', () => {
-  it('sans texte ni filtre : les 1 492 cours d’accueil, chacun une fois', () => {
+  it('sans texte ni filtre : les 2 386 cours d’accueil, chacun une fois', () => {
     const { total, results } = searchCourses(index, {});
-    expect(total).toBe(1492);
-    expect(data.hostCourses).toHaveLength(1492);
-    expect(new Set(results.map((r) => r.course.id)).size).toBe(1492);
+    expect(total).toBe(2386);
+    expect(data.hostCourses).toHaveLength(2386);
+    expect(new Set(results.map((r) => r.course.id)).size).toBe(2386);
   });
 
   it('avec correspondances : autant de cours que d’identifiants distincts dans matches.json', () => {
@@ -71,10 +71,10 @@ describe('recherche sur les données réelles', () => {
 
   it('facettes sans filtre : chaque cours compté une fois par facette', () => {
     const f = facets(index, {});
-    // Toutes les universités ont leur facette ; les 121 au catalogue non lu sont à zéro.
+    // Toutes les universités ont leur facette ; les 115 au catalogue non lu sont à zéro.
     expect(Object.keys(f.universityId)).toHaveLength(136);
-    expect(Object.values(f.universityId).filter((n) => n > 0)).toHaveLength(15);
-    expect([sum(f.countryCode), sum(f.universityId), sum(f.cycle)]).toEqual([1492, 1492, 1492]);
+    expect(Object.values(f.universityId).filter((n) => n > 0)).toHaveLength(21);
+    expect([sum(f.countryCode), sum(f.universityId), sum(f.cycle)]).toEqual([2386, 2386, 2386]);
     for (const u of data.universities) expect(f.universityId[u.id] ?? 0).toBe(count((c) => c.universityId === u.id));
     expect(f.cycle).toEqual({ undergrad: count((c) => c.level === 'undergrad'), grad: count((c) => c.level === 'grad') });
   });
