@@ -110,7 +110,14 @@ function PresentationPage({ data }: PageProps) {
         </ul>
       </Section>
       <Section id="contact" title="Contact" tone="muted" narrow>
-        <p className="methode-lead">À compléter.</p>
+        <p className="methode-lead">
+          Le code et le suivi du projet sont sur GitHub :{' '}
+          <a href="https://github.com/SedELB/polyechanges" target="_blank" rel="noreferrer">
+            github.com/SedELB/polyechanges
+            <span className="visually-hidden"> (nouvel onglet)</span>
+          </a>
+          .
+        </p>
       </Section>
     </>
   );

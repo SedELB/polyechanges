@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { SiteData } from '../../../shared/siteData';
 import { fixtureData } from '../test/fixtures';
@@ -42,7 +42,13 @@ describe('page Présentation', () => {
     }
     const problem = screen.getByRole('region', { name: 'Le problème' });
     expect(problem.querySelectorAll('.fact-source:not(.fact-source--missing)')).toHaveLength(CITED_QUOTES.length);
-    expect(screen.getByRole('region', { name: 'Contact' })).toHaveTextContent('À compléter');
+    const contact = screen.getByRole('region', { name: 'Contact' });
+    expect(contact).not.toHaveTextContent('À compléter');
+    expect(contact).not.toHaveTextContent('@');
+    expect(within(contact).getByRole('link', { name: /github\.com\/SedELB\/polyechanges/ })).toHaveAttribute(
+      'href',
+      'https://github.com/SedELB/polyechanges',
+    );
     expectNoForbiddenWords(container);
     expect(errors).not.toHaveBeenCalled();
   });

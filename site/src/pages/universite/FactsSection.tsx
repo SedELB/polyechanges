@@ -72,6 +72,12 @@ export function FactsSection({ university }: { university: University }) {
           </tbody>
         </table>
       </div>
+      {university.exchange !== undefined && (
+        <p className="uni-facts__none">
+          Les coordonnées de personnes publiées dans MoveOn ne sont pas reprises ici : consultez la fiche de l’entente
+          publiée par Poly dans MoveOn.
+        </p>
+      )}
       {restrictions ? (
         <Restrictions university={university} />
       ) : (

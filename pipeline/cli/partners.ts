@@ -68,6 +68,8 @@ async function moveOnWrite(): Promise<number> {
 `);
     console.log(`${details.read.length} fiches détaillées lues.`);
     for (const name of details.unknown) console.log(`Fiche d'une université absente du registre : ${name}`);
+    for (const field of details.withheld) console.log(`Non repris (adresse courriel) : ${field}`);
+    for (const field of details.reservedWording) console.log(`Non repris (mot que le site n'affiche pas) : ${field}`);
     console.log(`copie lue : ${join('data', 'raw', snapshot.path)} (${snapshot.fetchedAt})`);
     console.log(`${added.length} universités ajoutées ; ${universities.length} dans ${UNIVERSITIES_PATH}.`);
     for (const id of missing) console.log(`Absente de la copie MoveOn (gardée) : ${id}`);

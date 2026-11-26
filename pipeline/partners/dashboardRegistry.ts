@@ -117,16 +117,39 @@ export interface DetailsMerge {
   read: string[];
   /** Fiches dont l'université n'est pas dans le registre (nom MoveOn). */
   unknown: string[];
+  /** Champs non repris parce qu'ils contiennent une adresse courriel (« identifiant.champ »). */
+  withheld: string[];
+  /** Champs non repris parce qu'ils emploient un mot que le site n'affiche jamais (`hasReservedWording`). */
+  reservedWording: string[];
+}
+
+/**
+ * Mots que le site n'affiche jamais, même cités (règle de `site/src/test/forbiddenWords.ts`) : un champ de fiche qui
+ * en contient un n'est pas repris en attendant une décision sur les citations.
+ */
+export function hasReservedWording(text: string): boolean {
+  return /approuv|équivalent officiel|equivalent officiel/i.test(text);
+}
+
+/**
+ * Rien de nominatif n'est repris des fiches MoveOn (décision du 26 nov. 2026) : un champ qui contient « @ » (adresse
+ * courriel, souvent avec le nom d'une personne) est laissé de côté en entier, sans caviardage.
+ */
+export function hasPersonalContact(text: string): boolean {
+  return text.includes('@');
 }
 
 /**
  * Relit dans la fiche détaillée de chaque entente les champs de `DETAIL_FACT_KEYS`, chacun avec son extrait dans la
  * copie de la fiche ; les anciens sont retirés (non publié = absent de la fiche). Universités sans fiche : inchangées.
+ * Un champ avec une adresse courriel n'est pas repris (`hasPersonalContact`) et figure dans `withheld`.
  */
 export function mergeDetails(registry: University[], details: DetailCopy[]): DetailsMerge {
   const byName = new Map(details.map((d) => [normalizeName(d.partner.name), d]));
   const known = new Set(registry.map((u) => u.moveOnName));
   const read: string[] = [];
+  const withheld: string[] = [];
+  const reservedWording: string[] = [];
   const universities = registry.map((u) => {
     const d = byName.get(u.moveOnName);
     if (d === undefined) return u;
@@ -134,14 +157,19 @@ export function mergeDetails(registry: University[], details: DetailCopy[]): Det
     const exchange: ExchangeFacts = { ...(u.exchange ?? NO_EXCHANGE) };
     const facts: Partial<Record<UniversityFact, Provenance>> = {};
     for (const key of DETAIL_FACT_KEYS) {
-      const field = d.partner.fields[key];
+      const published = d.partner.fields[key];
+      const personal = published !== undefined && hasPersonalContact(published.value);
+      const reserved = published !== undefined && !personal && hasReservedWording(published.value);
+      const field = personal || reserved ? undefined : published;
+      if (personal) withheld.push(`${u.id}.${key}`);
+      if (reserved) reservedWording.push(`${u.id}.${key}`);
       exchange[key] = field ? field.value : null;
       if (field) facts[`exchange.${key}`] = provenance(d.copy, field.quote);
     }
     return assemble(u, exchange, { ...withoutFacts(u, DETAIL_FACT_KEYS), ...facts });
   });
   const unknown = details.filter((d) => !known.has(normalizeName(d.partner.name))).map((d) => d.partner.name);
-  return { universities, read, unknown };
+  return { universities, read, unknown, withheld, reservedWording };
 }
 
 /** Nouvelle université tirée de MoveOn : seuls les faits publiés sont remplis, avec leur extrait ; le reste est non publié. */
