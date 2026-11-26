@@ -46,6 +46,23 @@ describe('lecteur kth-se', () => {
     expect(course.description).toMatch(/^Prime numbers, the Fundamental Theorem of Arithmetic/);
   });
 
+  it('sans occurrence affichée, lit la langue des occurrences dans l’état embarqué de la page (DD2380)', () => {
+    const [course] = readKthCourses([page('DD2380')]);
+    expect(course).toMatchObject({ code: 'DD2380', language: 'en', terms: ['fall'] });
+  });
+
+  it('langue des occurrences : anglais si une occurrence est en anglais, autre si aucune, inconnue sans donnée', () => {
+    const state = (langs: string[]) =>
+      `<h1>XX2000 Test 7.5 credits</h1><script>window.__compressedData__DATA = "${encodeURIComponent(
+        JSON.stringify({ courseData: { roundsBySemester: { 20262: langs.map((l) => ({ round_tutoring_language: l })) } } }),
+      )}";</script>`;
+    const read = (html: string) => readKthCourses([{ url: courseUrl('XX2000'), body: Buffer.from(html), contentType: 'text/html' }])[0].language;
+    expect(read(state(['Swedish', 'English']))).toBe('en');
+    expect(read(state(['Swedish']))).toBe('other');
+    expect(read(state([]))).toBe('unknown');
+    expect(read('<h1>XX2000 Test 7.5 credits</h1><script>window.__compressedData__DATA = "%7B";</script>')).toBe('unknown');
+  });
+
   it('ne garde qu’un exemplaire d’un code lu deux fois', () => {
     expect(readKthCourses([page('SF1698'), page('DD2257'), page('SF1698')]).map((c) => c.code)).toEqual(['SF1698', 'DD2257']);
   });

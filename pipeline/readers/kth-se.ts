@@ -55,16 +55,45 @@ function languageOf(value: string): Language {
 }
 
 /**
+ * Langues d'enseignement de toutes les occurrences, lues dans l'état que la page embarque
+ * (`window.__compressedData__DATA`, JSON encodé en URL : courseData.roundsBySemester.<AAAAN>[i].round_tutoring_language).
+ * Sert quand la page propose plusieurs occurrences sans en afficher une (pas de ligne « Language of instruction »).
+ */
+function roundLanguages(html: string): string[] {
+  const match = html.match(/window\.__compressedData__DATA\s*=\s*"([^"]*)"/);
+  if (!match) return [];
+  let data: unknown;
+  try {
+    data = JSON.parse(decodeURIComponent(match[1]));
+  } catch {
+    return [];
+  }
+  const bySemester = (data as { courseData?: { roundsBySemester?: Record<string, unknown> } })?.courseData?.roundsBySemester;
+  if (!bySemester || typeof bySemester !== 'object') return [];
+  return Object.values(bySemester)
+    .flatMap((rounds) => (Array.isArray(rounds) ? rounds : []))
+    .map((r) => (r as { round_tutoring_language?: unknown })?.round_tutoring_language)
+    .filter((l): l is string => typeof l === 'string' && l.trim() !== '');
+}
+
+/** Anglais si au moins une occurrence est donnée en anglais (comme « Swedish/English » dans la grille), sinon autre ; inconnue sans donnée. */
+function languageOfRounds(languages: string[]): Language {
+  if (languages.length === 0) return 'unknown';
+  return languages.some((l) => /\bEnglish\b/.test(l)) ? 'en' : 'other';
+}
+
+/**
  * Lecteur des pages « About course » de KTH (www.kth.se/student/kurser/kurs/<code>?l=en), rendues côté serveur.
  * Titre et crédits viennent du h1 (« DD2257 Visualization 7.5 credits ») ; description = « Course contents »,
- * plan = « Intended learning outcomes » ; cycle d'études = « Education cycle » ; langue = « Language of instruction »
- * de l'occurrence affichée ; trimestres = options du sélecteur « Termin ». Les adresses viennent de la recherche de
+ * plan = « Intended learning outcomes » ; cycle d’études = « Education cycle » ; langue = « Language of instruction »
+ * de l’occurrence affichée, sinon celle des occurrences de l’état embarqué (roundLanguages) ; trimestres = options du sélecteur « Termin ». Les adresses viennent de la recherche de
  * cours de KTH filtrée sur les cours donnés en anglais (voir kth-se.discover.ts).
  */
 export const readKthCourses: Reader = (pages) => {
   const byCode = new Map<string, HostCourseInput>();
   for (const page of pages) {
-    const $ = cheerio.load(page.body.toString('utf8'));
+    const html = page.body.toString('utf8');
+    const $ = cheerio.load(html);
     const heading = clean($('h1').first().text()).replace(/\n/g, ' ');
     const match = heading.match(/^([A-Z0-9]{5,7})\s+(.+?)\s+(\d+(?:\.\d+)?)\s+credits$/);
     if (!match) throw new Error(`Page de cours KTH illisible (titre « ${heading} ») : ${page.url}`);
@@ -74,6 +103,7 @@ export const readKthCourses: Reader = (pages) => {
     const outcomes = section($, 'Intended learning outcomes');
     const cycle = section($, 'Education cycle');
     const credits = Number(creditsText);
+    const shown = offeringField($, 'Language of instruction');
     byCode.set(code, {
       code,
       title,
@@ -81,7 +111,7 @@ export const readKthCourses: Reader = (pages) => {
       outline: outcomes || null,
       credits: credits > 0 ? credits : null,
       contactHours: null,
-      language: languageOf(offeringField($, 'Language of instruction')),
+      language: shown ? languageOf(shown) : languageOfRounds(roundLanguages(html)),
       terms: termsOf($),
       level: /^Second cycle|^Third cycle/.test(cycle) ? 'grad' : 'undergrad',
       sourceUrl: page.url,
