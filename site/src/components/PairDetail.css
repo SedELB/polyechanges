@@ -12,18 +12,19 @@
   gap: var(--space-2);
 }
 
+/* Carte « correspondance » : bordure pointillée discrète, comme un coupon de carnet. */
 .pair__candidate {
   gap: var(--space-3);
   padding: var(--space-4);
   background: var(--surface-2);
-  border: 1px solid var(--line);
+  border: 1.5px dashed var(--line-strong);
   border-radius: var(--radius);
 }
 
 .pair__cand-title {
   margin: 0;
-  font-size: var(--text-md);
-  line-height: 1.35;
+  font-size: var(--text-lg);
+  line-height: 1.3;
 }
 
 .pair__desc {
@@ -66,39 +67,9 @@
   font-size: var(--text-sm);
 }
 
-/* Niveau d’une correspondance : pastille colorée, même code que .badge--level. */
+/* Niveau d’une correspondance : le tampon de .badge--level (styles.css), à la taille du texte voisin. */
 .pair__level {
-  --level-ink: var(--level-low);
-  --level-bg: var(--level-low-soft);
-  display: inline-flex;
-  gap: 0.375rem;
-  align-items: center;
-  padding: 0.125rem 0.625rem;
   font-size: var(--text-sm);
-  font-weight: var(--weight-strong);
-  color: var(--level-ink);
-  background: var(--level-bg);
-  border: 1px solid color-mix(in srgb, var(--level-ink) 30%, transparent);
-  border-radius: var(--radius-pill);
-}
-
-.pair__level::before {
-  content: '';
-  flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  background: currentColor;
-  border-radius: 50%;
-}
-
-.pair__level[data-level='elevee'] {
-  --level-ink: var(--level-high);
-  --level-bg: var(--level-high-soft);
-}
-
-.pair__level[data-level='moyenne'] {
-  --level-ink: var(--level-mid);
-  --level-bg: var(--level-mid-soft);
 }
 
 .pair__block {
