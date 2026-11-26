@@ -74,6 +74,12 @@ describe('catalogue non encore lu (136 universités)', () => {
     expect(errors).not.toHaveBeenCalled();
   });
 
+  it('la fiche d’une entente MoveOn renvoie à MoveOn pour les coordonnées de personnes', () => {
+    const u = data.universities.find((x) => x.exchange !== undefined)!;
+    const { container } = show('/universites/:id', { id: u.id });
+    expect(container).toHaveTextContent('Les coordonnées de personnes publiées dans MoveOn ne sont pas reprises ici');
+  });
+
   it('les filtres de /universites acceptent un pays ajouté', () => {
     const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
     const { container } = show('/universites', {}, 'pays=FR');

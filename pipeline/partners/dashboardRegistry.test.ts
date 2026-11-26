@@ -198,6 +198,28 @@ describe('mergeDetails', () => {
     expect(again.provenance['exchange.housing']).toEqual(withDetails[0].provenance['exchange.housing']);
   });
 
+  it('ne reprend pas un champ qui contient une adresse courriel, et le signale', async () => {
+    const copy = await copyOf(detailBody);
+    const [partner] = parseMoveOnDashboard(detailBody.toString('utf8'));
+    const comments = { value: 'Écrire à Jeanne Tremblay (jeanne.tremblay@example.org).', quote: 'x' };
+    const withEmail = { ...partner, fields: { ...partner.fields, comments } };
+    const { universities, withheld } = mergeDetails([await stellenbosch()], [{ copy, partner: withEmail }]);
+    expect(withheld).toEqual(['stellenbosch-za.comments']);
+    expect(universities[0].exchange?.comments).toBeNull();
+    expect(universities[0].provenance['exchange.comments']).toBeUndefined();
+    expect(universities[0].exchange?.housing).toBe('Oui');
+  });
+
+  it('ne reprend pas un champ qui emploie un mot que le site n’affiche jamais', async () => {
+    const copy = await copyOf(detailBody);
+    const [partner] = parseMoveOnDashboard(detailBody.toString('utf8'));
+    const comments = { value: 'Les cours approuvés au contrat seront reconnus.', quote: 'x' };
+    const merged = mergeDetails([await stellenbosch()], [{ copy, partner: { ...partner, fields: { ...partner.fields, comments } } }]);
+    expect(merged.reservedWording).toEqual(['stellenbosch-za.comments']);
+    expect(merged.withheld).toEqual([]);
+    expect(merged.universities[0].exchange?.comments).toBeNull();
+  });
+
   it('signale une fiche dont l’université n’est pas au registre', async () => {
     const copy = await copyOf(detailBody);
     const [partner] = parseMoveOnDashboard(detailBody.toString('utf8'));
