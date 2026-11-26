@@ -67,11 +67,20 @@ function browserName(code: string): string | null {
   }
 }
 
+/**
+ * « Tous les pays » : l'outil classe alors les universités du monde entier pour les cours choisis (cours d'abord).
+ * Valeur du paramètre `pays` d'un lien de partage.
+ */
+export const ALL_COUNTRIES = 'tous';
+
+export const isAllCountries = (code: CountryCode | null): boolean => code === ALL_COUNTRIES;
+
 /** Codes dont le nom et la préposition sont écrits ici (les pays de la liste des échanges). */
 export const KNOWN_COUNTRY_CODES: readonly CountryCode[] = Object.keys(KNOWN);
 
 /** Nom du pays en français (« Corée du Sud ») ; le code lui-même s'il est inconnu partout. */
 export function countryName(code: CountryCode): string {
+  if (code === ALL_COUNTRIES) return 'Tous les pays';
   return KNOWN[code]?.[0] ?? browserName(code) ?? code;
 }
 
@@ -85,5 +94,6 @@ export function countryShortName(code: CountryCode): string {
  * parenthèses (« (Égypte) »), faute de connaître son genre.
  */
 export function inCountry(code: CountryCode): string {
+  if (code === ALL_COUNTRIES) return 'dans tous les pays';
   return KNOWN[code]?.[1] ?? `(${countryName(code)})`;
 }
