@@ -698,10 +698,15 @@ a.card--interactive {
 }
 
 /* Niveau d’une correspondance : élevée, moyenne ou faible, en tampon de carnet (double filet de sa couleur, coins
-   à peine arrondis, légère inclinaison). Le mot du niveau est toujours écrit : la couleur ne fait que le redire. */
-.badge--level {
+   à peine arrondis, légère inclinaison). Le mot du niveau est toujours écrit : la couleur ne fait que le redire.
+   .badge--level et .pair__level (détail d’une paire) partagent ce dessin. */
+.badge--level,
+.pair__level {
   --badge-ink: var(--ink-soft);
   --badge-bg: var(--surface-2);
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
   min-height: 1.75rem;
   padding: 0.125rem 0.5rem;
   font-weight: var(--weight-strong);
@@ -714,7 +719,8 @@ a.card--interactive {
   transform: rotate(var(--stamp-tilt));
 }
 
-.badge--level::before {
+.badge--level::before,
+.pair__level::before {
   content: '';
   flex: none;
   width: 0.4375rem;
@@ -723,12 +729,19 @@ a.card--interactive {
   border-radius: 50%;
 }
 
-.badge--level[data-level='elevee'] {
+.pair__level {
+  --badge-ink: var(--level-low);
+  --badge-bg: var(--level-low-soft);
+}
+
+.badge--level[data-level='elevee'],
+.pair__level[data-level='elevee'] {
   --badge-ink: var(--level-high);
   --badge-bg: var(--level-high-soft);
 }
 
-.badge--level[data-level='moyenne'] {
+.badge--level[data-level='moyenne'],
+.pair__level[data-level='moyenne'] {
   --badge-ink: var(--level-mid);
   --badge-bg: var(--level-mid-soft);
 }
@@ -894,6 +907,9 @@ a.card--interactive {
 }
 
 /* -------------------------------------------------- Cours et universités */
+
+/* Noms de cours en Fraunces (--font-display) et carte « correspondance » à bordure pointillée (--line-strong,
+   1,5 px, dashed) : appliqués dans la feuille de chaque composant. */
 
 /* Cycle d'études d'un cours d'accueil : les cycles supérieurs se remarquent. */
 .cycle[data-cycle='grad'] {
