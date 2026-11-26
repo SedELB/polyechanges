@@ -2,6 +2,7 @@ import type { SiteData } from '../../../../shared/siteData';
 import type { CountryCode, PolyTerm } from '../../../../shared/types';
 import type { Step } from '../../state';
 import { MAX_CHOICES } from '../choices';
+import { ALL_COUNTRIES } from '../countries';
 import { TERM_MAP } from '../rank';
 
 /** Ce qu'un lien de partage rouvre : pays, trimestre, cours de Poly cochés, universités gardées et étape. */
@@ -82,7 +83,7 @@ function settle(sel: SharedSelection): SharedSelection {
 
 /**
  * Paramètres du lien de partage (sans « ? » de tête), dans cet ordre fixe, chacun omis quand il n'apporte rien :
- * - `pays` : code du pays (`TW`) ;
+ * - `pays` : code du pays (`TW`), ou `tous` pour les universités du monde entier ;
  * - `trimestre` : `hiver` ; omis en automne, le trimestre par défaut ;
  * - `cours` : sigles cochés, séparés par des virgules, dans l'ordre de la sélection ;
  * - `choix` : identifiants des universités gardées (3 au plus), séparés par des virgules, dans l'ordre ;
@@ -150,6 +151,7 @@ function keep<T extends string>(
 export function decodeSelection(query: string | URLSearchParams, data: SiteData): DecodedSelection {
   const params = typeof query === 'string' ? new URLSearchParams(query) : query;
   const countries = new Map<string, CountryCode>(data.universities.map((u) => [u.countryCode, u.countryCode]));
+  countries.set(ALL_COUNTRIES, ALL_COUNTRIES);
   const eligible = new Set(data.polyCourses.filter((c) => c.eligible).map((c) => c.sigle));
   const universityIds = new Set(data.universities.map((u) => u.id));
   const dropped = new Set<string>();

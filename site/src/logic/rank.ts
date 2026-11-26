@@ -1,5 +1,6 @@
 import type { HostCourseOut, MatchOut, SiteData } from '../../../shared/siteData';
 import type { CountryCode, HostTerm, Level, PolyTerm, University } from '../../../shared/types';
+import { ALL_COUNTRIES } from './countries';
 
 export const TERM_MAP: Record<PolyTerm, HostTerm> = { automne: 'fall', hiver: 'spring' };
 
@@ -36,6 +37,7 @@ function compareCandidates(a: Candidate, b: Candidate): number {
   );
 }
 
+/** `countryCode` vaut `ALL_COUNTRIES` pour classer les universités du monde entier. */
 export function rankUniversities(input: {
   data: SiteData;
   countryCode: CountryCode;
@@ -50,7 +52,7 @@ export function rankUniversities(input: {
   const unread = new Set(data.meta.unreadCatalogs);
 
   const ranked = data.universities
-    .filter((u) => u.countryCode === countryCode)
+    .filter((u) => countryCode === ALL_COUNTRIES || u.countryCode === countryCode)
     .map((university): RankedUniversity => {
       const candidatesBySigle = new Map<string, Candidate[]>();
       for (const polySigle of sigles) {

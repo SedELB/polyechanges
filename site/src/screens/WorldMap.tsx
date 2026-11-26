@@ -1,4 +1,4 @@
-import { countryShortName } from '../logic/countries';
+import { ALL_COUNTRIES, countryShortName } from '../logic/countries';
 import { useMemo, useState } from 'react';
 import { geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
@@ -125,7 +125,19 @@ function countLabel(count: number): string {
   return `${count} ${count > 1 ? 'universités' : 'université'}`;
 }
 
-export function WorldMap({ universities, onSelect }: { universities: University[]; onSelect: (c: CountryCode) => void }) {
+/**
+ * Carte des pays partenaires. Avec `withAllCountries`, un premier bouton « Tous les pays » choisit `ALL_COUNTRIES` :
+ * l'outil classe alors les universités du monde entier (cours d'abord).
+ */
+export function WorldMap({
+  universities,
+  onSelect,
+  withAllCountries = false,
+}: {
+  universities: University[];
+  onSelect: (c: CountryCode) => void;
+  withAllCountries?: boolean;
+}) {
   const [active, setActive] = useState<CountryCode | null>(null);
 
   const counts = useMemo(() => {
@@ -222,6 +234,19 @@ export function WorldMap({ universities, onSelect }: { universities: University[
       </p>
 
       <ul className="worldmap__buttons">
+        {withAllCountries && (
+          <li>
+            <button
+              type="button"
+              className="worldmap__button"
+              aria-label={`Tous les pays, ${countLabel(universities.length)}`}
+              onClick={() => onSelect(ALL_COUNTRIES)}
+            >
+              <span className="worldmap__button-name">Tous les pays</span>
+              <span className="worldmap__button-count">{countLabel(universities.length)}</span>
+            </button>
+          </li>
+        )}
         {covered.map((code) => (
           <li key={code}>
             <button

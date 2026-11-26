@@ -1,9 +1,10 @@
-import { useMemo, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import type { SiteData } from '../../../shared/siteData';
 import type { CountryCode, PolyTerm } from '../../../shared/types';
 import { TermToggle } from '../components/TermToggle';
 import { UniversityCard } from '../components/UniversityCard';
-import { rankUniversities } from '../logic/rank';
+import { countryShortName, isAllCountries } from '../logic/countries';
+import { rankUniversities, type RankedUniversity } from '../logic/rank';
 import { departureYear as defaultDepartureYear } from '../logic/termDates';
 import './Results.css';
 
@@ -43,6 +44,11 @@ export function Results({
   );
   const year = departureYear ?? defaultDepartureYear(term, today);
   const nothingCovered = ranked.every((r) => r.covered === 0);
+  const world = isAllCountries(countryCode);
+  const [showAll, setShowAll] = useState(false);
+  // Tous les pays : seules les universités qui couvrent au moins un cours, les autres sur demande.
+  const hidden = world && !showAll ? ranked.filter((r) => r.covered === 0).length : 0;
+  const shown = hidden > 0 ? ranked.filter((r) => r.covered > 0) : ranked;
   const showChoices = onOpenChoices !== undefined && choices.length > 0;
 
   return (
@@ -51,12 +57,21 @@ export function Results({
         Où ces cours existent-ils ?
       </h1>
       <p className="notice results__note">Niveaux calculés automatiquement, non vérifiés par un humain</p>
-      <TermToggle term={term} onChange={onTermChange} universities={ranked.map((r) => r.university)} departureYear={year} />
+      {world && (
+        <p className="small">
+          Universités de tous les pays, classées par nombre de cours couverts pour le trimestre choisi.
+        </p>
+      )}
+      <TermToggle term={term} onChange={onTermChange} universities={shown.map((r) => r.university)} departureYear={year} />
       {nothingCovered && (
         <div className="notice results__empty">
-          <p>Aucun équivalent trouvé dans ce pays pour les cours choisis.</p>
+          <p>
+            {world
+              ? 'Aucun équivalent trouvé, dans aucun pays, pour les cours choisis.'
+              : 'Aucun équivalent trouvé dans ce pays pour les cours choisis.'}
+          </p>
           <button type="button" className="btn" onClick={onOtherCountry}>
-            Choisir un autre pays
+            {world ? 'Choisir un pays' : 'Choisir un autre pays'}
           </button>
         </div>
       )}
@@ -76,16 +91,27 @@ export function Results({
         </div>
       )}
       <div className="results__list">
-        {ranked.map((r) => (
+        {shown.map((r) => (
           <UniversityCard
             key={r.university.id}
-            ranked={r}
+            ranked={world ? withCountry(r) : r}
             data={data}
             chosen={choices.includes(r.university.id)}
             onToggleChoice={onToggleChoice ? () => onToggleChoice(r.university.id) : undefined}
           />
         ))}
       </div>
+      {hidden > 0 && !nothingCovered && (
+        <button type="button" className="btn btn--ghost" onClick={() => setShowAll(true)}>
+          {hidden === 1 ? "Voir aussi l’université sans équivalent pour ces cours" : `Voir aussi les ${hidden} universités sans équivalent pour ces cours`}
+        </button>
+      )}
     </section>
   );
+}
+
+/** Tous les pays : la ville de la carte porte aussi le pays (« Taipei · Taïwan »), la carte restant inchangée. */
+function withCountry(r: RankedUniversity): RankedUniversity {
+  const { university } = r;
+  return { ...r, university: { ...university, city: [university.city, countryShortName(university.countryCode)].filter(Boolean).join(' · ') } };
 }
