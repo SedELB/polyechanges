@@ -4,6 +4,7 @@ import type { HostTerm, PolyCourse, University, Workload } from '../../../shared
 import type { Candidate, PairResult } from '../logic/rank';
 import { CYCLE_LABEL, formatCredits, formatDay, formatGap, formatHigh, formatLow, formatNumber as fmt, LEVEL_LABEL } from '../logic/format';
 import { FactSource } from './FactSource';
+import { pairReportUrl } from '../logic/report';
 import './PairDetail.css';
 
 /** Libellés des niveaux, désormais dans logic/format ; réexportés pour les imports existants. */
@@ -172,6 +173,16 @@ function CandidateDetail({ candidate, poly, university, data, heading }: { candi
         </a>
         , collecté le {formatDay(course.collectedAt)}
         {course.sourceLine !== null && ` · ligne ${course.sourceLine} de la copie conservée`}
+      </p>
+      <p className="small">
+        <a
+          href={pairReportUrl({ university, poly, course, match, criterionVersion: data.meta.criterionVersion })}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Signaler une erreur sur cette paire
+        </a>{' '}
+        (issue GitHub pré-remplie, sans données personnelles)
       </p>
     </section>
   );
