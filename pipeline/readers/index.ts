@@ -14,3 +14,4 @@ import './kth-se.js';
 import './epfl-ch.js';
 import './aalto-fi.js';
 import './chalmers-se.js';
+import './lund-se.js';
