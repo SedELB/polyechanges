@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { getReader } from '../collect/readers.js';
 import './index.js';
 import { readEpflCourses } from './epfl-ch.js';
-import { courseUrlsFromSitemap } from './epfl-ch.discover.js';
+import { courseUrlsFromSitemap, isNotACourse } from './epfl-ch.discover.js';
 
 const URLS: Record<string, string> = {
   'CS-320': 'https://edu.epfl.ch/coursebook/en/computer-language-processing-CS-320',
@@ -80,6 +80,33 @@ describe('découverte epfl-ch', () => {
       'https://edu.epfl.ch/coursebook/en/computer-language-processing-CS-320',
       'https://edu.epfl.ch/coursebook/en/information-theory-COM-404',
     ]);
+  });
+
+  it('écarte les projets de master, stages, projets de recherche et projets de semestre', () => {
+    const base = 'https://edu.epfl.ch/coursebook/en/';
+    for (const slug of [
+      'master-project-in-computer-science-CS-599',
+      'internship-credited-with-master-project-master-in-cybersecurity-CS-594',
+      'engineering-internship-credited-with-master-project-master-in-communication-systems-COM-597',
+      'research-project-in-electrical-engineering-EE-573',
+      'optional-research-project-in-data-science-COM-508',
+      'semester-research-project-in-data-science-COM-412',
+      'project-fall-CS-698',
+      'project-in-electrical-engineering-EE-399',
+    ]) {
+      expect(isNotACourse(base + slug), slug).toBe(true);
+    }
+    for (const slug of [
+      'interactive-theorem-proving-project-CS-642',
+      'transdisciplinary-project-EE-493',
+      'software-project-management-CS-401',
+      'computer-language-processing-CS-320',
+    ]) {
+      expect(isNotACourse(base + slug), slug).toBe(false);
+    }
+    const xml = `<urlset><url><loc>${base}master-project-in-computer-science-CS-599</loc></url>
+      <url><loc>${base}computer-language-processing-CS-320</loc></url></urlset>`;
+    expect(courseUrlsFromSitemap(xml)).toEqual([base + 'computer-language-processing-CS-320']);
   });
 
   it('refuse un plan du site sans cours retenu', () => {
