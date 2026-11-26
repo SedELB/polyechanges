@@ -1,6 +1,6 @@
 /**
- * Marque de Polyéchanges, dessin original : deux anneaux entrelacés, deux universités liées par l’échange. Bleu de
- * marque et accent orangé (variables CSS, donc adaptés au thème sombre). Décorative : le nom l’accompagne toujours.
+ * Marque de Polyéchanges, dessin original : deux anneaux entrelacés, deux universités liées par l’échange. Terre cuite
+ * de marque et accent sarcelle (variables CSS, donc adaptés au thème sombre). Décorative : le nom l’accompagne toujours.
  * Même dessin que public/favicon.svg.
  */
 export function BrandMark({ className }: { className?: string }) {

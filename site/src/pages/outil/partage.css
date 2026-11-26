@@ -15,7 +15,7 @@
   gap: var(--space-1);
   align-items: center;
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
 }
 
 .outil-lien__etat[data-state='ok'] {
@@ -45,7 +45,7 @@
   gap: var(--space-1);
   max-width: var(--container-narrow);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
 }
 
 /* Champ : 16 px au moins (pas de zoom forcé sur iPhone), contour à 3:1 sur la surface. */
@@ -106,7 +106,7 @@
 }
 
 .outil-avis__titre {
-  font-weight: 700;
+  font-weight: var(--weight-strong);
   color: var(--avis-ink);
 }
 

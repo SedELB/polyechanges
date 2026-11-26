@@ -28,7 +28,7 @@
   align-items: center;
   min-height: var(--tap);
   padding: var(--space-2) var(--space-4);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   color: var(--on-brand);
   text-decoration: none;
   background: var(--brand);
@@ -51,9 +51,8 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--surface);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
 }
 
 .site-header__bar {
@@ -69,9 +68,10 @@
   gap: 0.625rem;
   align-items: center;
   min-height: var(--tap);
-  font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: 1.3125rem;
+  font-weight: var(--weight-display);
+  letter-spacing: -0.01em;
   color: var(--ink);
   text-decoration: none;
 }
@@ -103,12 +103,14 @@
   list-style: none;
 }
 
+/* Page en cours : encre pleine et trait de terre cuite dessous, comme un mot souligné au crayon. */
 .site-nav__link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
   padding: 0 var(--space-3);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   color: var(--ink-soft);
   text-decoration: none;
   border-radius: var(--radius-sm);
@@ -123,8 +125,18 @@
 }
 
 .site-nav__link[aria-current='page'] {
-  color: var(--brand-strong);
-  background: var(--brand-soft);
+  color: var(--ink);
+}
+
+.site-nav__link[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  right: var(--space-3);
+  bottom: 0.4375rem;
+  left: var(--space-3);
+  height: 2px;
+  background: var(--brand);
+  border-radius: 1px;
 }
 
 /* Bouton « Menu » : seulement sur petit écran. */
@@ -134,10 +146,10 @@
   align-items: center;
   min-height: var(--tap);
   padding: 0 var(--space-4);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   color: var(--ink);
   background: var(--surface);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-input);
   border-radius: var(--radius-sm);
   cursor: pointer;
 }
@@ -203,7 +215,7 @@
     right: 0;
     left: 0;
     padding: var(--space-2) var(--gutter) var(--space-4);
-    background: var(--surface);
+    background: var(--bg);
     border-bottom: 1px solid var(--line);
     box-shadow: var(--shadow-lg);
   }
@@ -219,6 +231,16 @@
   .site-nav__link {
     width: 100%;
   }
+
+  /* Dans le menu déplié, le trait de la page en cours passe à gauche du lien. */
+  .site-nav__link[aria-current='page']::after {
+    top: var(--space-2);
+    right: auto;
+    bottom: var(--space-2);
+    left: 0;
+    width: 3px;
+    height: auto;
+  }
 }
 
 /* ---------------------------------------------------------- Pied de page */
@@ -226,7 +248,7 @@
 .site-footer {
   font-size: var(--text-sm);
   color: var(--ink-soft);
-  background: var(--surface);
+  background: var(--surface-2);
   border-top: 1px solid var(--line);
 }
 
@@ -261,8 +283,9 @@
   display: inline-flex;
   gap: var(--space-2);
   align-items: center;
-  font-size: var(--text-md);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-display);
   color: var(--ink);
 }
 
@@ -282,7 +305,7 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   color: var(--ink);
   text-decoration: none;
 }

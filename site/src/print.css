@@ -4,24 +4,35 @@
     color-scheme: light;
     --bg: #ffffff;
     --surface: #ffffff;
-    --surface-2: #f2f4f8;
+    --surface-2: #f8f3ea;
     --ink: #000000;
-    --ink-soft: #3d4658;
-    --line: #c9d1de;
-    --line-strong: #9aa6ba;
-    --brand: #1d4ed8;
-    --brand-strong: #1e3a8a;
-    --brand-soft: #eef3ff;
+    --ink-soft: #4a4038;
+    --line: #d8ccb9;
+    --line-strong: #a8977f;
+    --brand: #8a3d1d;
+    --brand-strong: #6e2f15;
+    --brand-soft: #fcf2eb;
     --on-brand: #ffffff;
-    --level-high: #0f7b55;
-    --level-high-soft: #e6f5ee;
-    --level-mid: #9a5b00;
-    --level-mid-soft: #fdf1de;
-    --level-low: #b42318;
-    --level-low-soft: #fdecea;
+    --level-high: #2f6b4f;
+    --level-high-soft: #e5f0e8;
+    --level-mid: #7a4f0a;
+    --level-mid-soft: #f8ecd4;
+    --level-low: #9e2f2a;
+    --level-low-soft: #f8e4e0;
     --shadow-sm: none;
     --shadow: none;
     --shadow-lg: none;
+  }
+
+  /* Le bandeau non officiel s’imprime en encre sur blanc (les fonds ne s’impriment pas toujours), sous un filet. */
+  .banner {
+    color: var(--ink);
+    background: none;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .banner__tag {
+    color: var(--ink);
   }
 
   /* Impression ordinaire d’une page : le bandeau non officiel reste, la navigation disparaît. */
