@@ -13,7 +13,7 @@ export function Comparison({ items, term }: { items: ComparedUniversity[]; term:
     <section className="stack" aria-labelledby="comparison-title">
       <h2 id="comparison-title">Comparer côte à côte</h2>
       <div className="table-wrap">
-        <table className="table">
+        <table className="table choices__compare">
           <caption>{`Comparaison de ${items.length} universités, trimestre ${term}`}</caption>
           <thead>
             <tr>
