@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, type MouseEvent, type ReactNode } from 'react';
-import type { SiteMeta } from '../../../shared/siteData';
 import type { NavPage } from '../pages/types';
 import { formatDocumentTitle } from './documentTitle';
 import { SiteFooter } from './SiteFooter';
@@ -14,13 +13,11 @@ export const MAIN_ID = 'contenu';
  * suit la page.
  */
 export function SiteShell({
-  meta,
   nav,
   path,
   title,
   children,
 }: {
-  meta: SiteMeta | null;
   nav: readonly NavPage[];
   /** Chemin de la page affichée. */
   path: string;
@@ -56,11 +53,11 @@ export function SiteShell({
       <a className="skip-link" href={`#${MAIN_ID}`} onClick={skipToContent}>
         Aller au contenu
       </a>
-      <SiteHeader meta={meta} nav={nav} />
+      <SiteHeader nav={nav} />
       <main id={MAIN_ID} ref={mainRef} tabIndex={-1} className="site-main">
         {children}
       </main>
-      <SiteFooter meta={meta} nav={nav} />
+      <SiteFooter nav={nav} />
     </>
   );
 }

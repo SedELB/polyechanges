@@ -180,9 +180,8 @@ describe('accueil avec les données', () => {
     expect(tile('anglais')).toEqual(['7', 'cours en anglais lus', 'sur 8 cours lus dans les catalogues']);
     expect(tile('poly')).toEqual(['3', 'cours de Poly comparés', 'chacun avec sa grille de notions']);
     expect(tile('paires')).toEqual(['7', 'correspondances proposées', '2 élevées, 3 moyennes et 2 faibles']);
-    expect(screen.getByText('Données du 10 novembre 2026').closest('p')).toHaveTextContent(
-      'Données du 10 novembre 2026 · critère de comparaison v0',
-    );
+    // Ni date des données ni version du critère sous les chiffres (demande de l’utilisateur).
+    expect(screen.queryByText(/Données du|critère de comparaison v/)).toBeNull();
   });
 
   it('une carte par pays, avec ses universités, qui mène à la liste des universités du pays', () => {

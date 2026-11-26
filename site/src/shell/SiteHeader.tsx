@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
-import type { SiteMeta } from '../../../shared/siteData';
 import { Banner } from '../components/Banner';
 import type { NavPage } from '../pages/types';
 import { Link, useLocation } from '../router';
@@ -29,7 +28,7 @@ function useHeaderHeight(ref: RefObject<HTMLElement | null>): void {
  * écran, le bouton « Menu » ouvre et ferme le menu ; Échap, un toucher en dehors ou un changement de page le
  * referme.
  */
-export function SiteHeader({ meta, nav }: { meta: SiteMeta | null; nav: readonly NavPage[] }) {
+export function SiteHeader({ nav }: { nav: readonly NavPage[] }) {
   const { path } = useLocation();
   // Tout changement de page (lien, Précédent, Suivant) referme le menu, même pour revenir à la page où il était
   // ouvert : l’état est ajusté pendant le rendu, sans effet de bord.
@@ -64,7 +63,7 @@ export function SiteHeader({ meta, nav }: { meta: SiteMeta | null; nav: readonly
 
   return (
     <header ref={headerRef} className="site-header">
-      <Banner meta={meta} />
+      <Banner />
       <div className="container site-header__bar">
         <Link to="/" className="brand" aria-current={undefined}>
           <BrandMark className="brand__mark" />

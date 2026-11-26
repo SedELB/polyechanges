@@ -413,15 +413,6 @@
   font-size: clamp(2rem, 1.75rem + 1.2vw, 2.625rem);
 }
 
-.accueil-figures__meta {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Chaque moitié de la ligne reste d’un seul tenant : « v1 » ne part pas seul à la ligne. */
-.accueil-figures__meta-part {
-  white-space: nowrap;
-}
-
 /* ------------------------------------------------------------- Étapes */
 
 .accueil-steps {

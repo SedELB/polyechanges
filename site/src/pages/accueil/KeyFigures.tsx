@@ -2,7 +2,6 @@ import { countryName } from '../../logic/countries';
 import { useMemo, type ReactNode } from 'react';
 import type { SiteData } from '../../../../shared/siteData';
 import type { Level } from '../../../../shared/types';
-import { formatDay } from '../../logic/format';
 import { Section, Stat } from '../../ui';
 import { formatCount, homeFigures, joinFr, LEVEL_ORDER, type HomeFigures } from './figures';
 
@@ -97,17 +96,6 @@ export function KeyFigures({ data }: { data: SiteData | null }) {
           </li>
         ))}
       </ul>
-      <p className="small accueil-figures__meta">
-        {data ? (
-          <>
-            <span className="accueil-figures__meta-part">{`Données du ${formatDay(data.meta.generatedAt)}`}</span>
-            {' · '}
-            <span className="accueil-figures__meta-part">{`critère de comparaison ${data.meta.criterionVersion}`}</span>
-          </>
-        ) : (
-          <Pending wide />
-        )}
-      </p>
     </Section>
   );
 }

@@ -29,7 +29,7 @@ export function App({ load = defaultLoad, today = new Date() }: AppProps) {
 
   return (
     <ToolStateProvider data={data}>
-      <SiteShell meta={data?.meta ?? null} nav={NAV_PAGES} path={location.path} title={match?.route.title ?? NOT_FOUND_TITLE}>
+      <SiteShell nav={NAV_PAGES} path={location.path} title={match?.route.title ?? NOT_FOUND_TITLE}>
         {match ? (
           <PageView
             key={location.path}
