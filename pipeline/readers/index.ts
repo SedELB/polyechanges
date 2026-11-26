@@ -15,3 +15,4 @@ import './epfl-ch.js';
 import './aalto-fi.js';
 import './chalmers-se.js';
 import './lund-se.js';
+import './uppsala-se.js';
