@@ -60,7 +60,7 @@
 .worldmap__caption {
   min-height: 1.6em;
   font-size: var(--text-md);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   text-align: center;
   color: var(--ink);
 }
@@ -130,7 +130,7 @@
 .worldmap__button-name {
   grid-column: 1;
   font-size: var(--text-lg);
-  font-weight: 700;
+  font-weight: var(--weight-strong);
   line-height: 1.3;
 }
 

@@ -27,7 +27,7 @@
 }
 .methode-toc__title {
   margin: 0 0 var(--space-2);
-  font-weight: 700;
+  font-weight: var(--weight-strong);
 }
 .methode-toc__list {
   display: flex;
@@ -49,7 +49,7 @@
   width: 1.6em;
   height: 1.6em;
   font-size: var(--text-xs);
-  font-weight: 700;
+  font-weight: var(--weight-strong);
   color: var(--on-brand);
   background: var(--brand);
   border-radius: var(--radius-pill);
@@ -93,7 +93,7 @@ ol.methode-method {
 .methode-example__step-title {
   margin: 0 0 var(--space-2);
   font-size: var(--text-md);
-  font-weight: 700;
+  font-weight: var(--weight-strong);
 }
 .methode-point__icon {
   width: 1.75rem;
@@ -107,7 +107,7 @@ ol.methode-method {
 }
 .methode-chain__number,
 .methode-method__number {
-  font-weight: 700;
+  font-weight: var(--weight-strong);
   color: var(--brand);
 }
 .methode-chain__example,
@@ -121,7 +121,7 @@ ol.methode-method {
 .methode-chain__example-label,
 .methode-calc__label,
 .methode-notions__label {
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   color: var(--ink);
 }
 .methode-facts,
@@ -157,7 +157,7 @@ ol.methode-method {
 
 /* Bandes et niveaux */
 .methode-band {
-  font-weight: 600;
+  font-weight: var(--weight-strong);
 }
 .methode-levels__none {
   color: var(--ink-soft);
@@ -189,7 +189,7 @@ ol.methode-method {
   fill: var(--ink-soft);
 }
 .methode-chart__text[data-bold='true'] {
-  font-weight: 700;
+  font-weight: var(--weight-strong);
 }
 .methode-chart__text[data-tabular='true'] {
   font-variant-numeric: tabular-nums;
