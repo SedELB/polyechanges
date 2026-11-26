@@ -7,6 +7,32 @@ import { PairDetail } from './PairDetail';
 import { Restrictions } from './Restrictions';
 import './UniversityCard.css';
 
+/**
+ * Contact des échanges : aucune adresse courriel n'est publiée (décision du 26 nov. 2026) ; la carte renvoie vers le
+ * site de l'université quand il est connu.
+ */
+function ExchangeContact({ university }: { university: RankedUniversity['university'] }) {
+  if (university.exchangeContact) {
+    return (
+      <p>
+        Contact des échanges : {university.exchangeContact}{' '}
+        <FactSource label="contact des échanges" provenance={university.provenance.exchangeContact} />
+      </p>
+    );
+  }
+  if (university.website) {
+    return (
+      <p>
+        Contact des échanges : voir le{' '}
+        <a href={university.website} target="_blank" rel="noreferrer">
+          site de l’université<span className="visually-hidden"> (nouvel onglet)</span>
+        </a>
+      </p>
+    );
+  }
+  return <p>Contact des échanges non publié</p>;
+}
+
 export function UniversityCard({
   ranked,
   data,
@@ -58,10 +84,7 @@ export function UniversityCard({
             Les pages du catalogue de cette université n’ont pas été lues cette année : la liste de ses cours n’est pas
             connue, ce qui ne veut pas dire qu’aucun cours ne correspond.
           </p>
-          <p>
-            {university.exchangeContact ? `Contact des échanges : ${university.exchangeContact}` : 'Contact des échanges non publié'}{' '}
-            <FactSource label="contact des échanges" provenance={university.provenance.exchangeContact} />
-          </p>
+          <ExchangeContact university={university} />
         </div>
       ) : status === 'catalogue_non_public' ? (
         <div className="ucard__body">
@@ -69,10 +92,7 @@ export function UniversityCard({
             Le catalogue des cours n’est pas public{' '}
             <FactSource label="catalogue public" provenance={university.provenance.catalogPublic} />
           </p>
-          <p>
-            {university.exchangeContact ? `Contact des échanges : ${university.exchangeContact}` : 'Contact des échanges non publié'}{' '}
-            <FactSource label="contact des échanges" provenance={university.provenance.exchangeContact} />
-          </p>
+          <ExchangeContact university={university} />
         </div>
       ) : (
         <ul className="ucard__pairs">

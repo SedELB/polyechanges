@@ -47,6 +47,19 @@ describe('Results', () => {
     expect(within(c).getByText(/echange@ncku\.example\.tw/)).toBeInTheDocument();
   });
 
+  it('sans contact publié, la carte renvoie vers le site de l’université', () => {
+    const data = {
+      ...fixtureData,
+      universities: fixtureData.universities.map((u) =>
+        u.id === 'ncku-tw' ? { ...u, exchangeContact: null, website: 'https://ncku.example.tw/' } : u,
+      ),
+    };
+    renderResults({ data });
+    const link = within(card('Cheng Kung')).getByRole('link', { name: /site de l’université/ });
+    expect(link).toHaveAttribute('href', 'https://ncku.example.tw/');
+    expect(within(card('Cheng Kung')).queryByText(/mailto|@/)).toBeNull();
+  });
+
   it('un catalogue non lu cette année le dit, sans liste vide présentée comme complète', () => {
     const data = { ...fixtureData, meta: { ...fixtureData.meta, unreadCatalogs: ['nycu-tw'] } };
     renderResults({ data });

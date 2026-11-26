@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import type { University } from '../../../../shared/types';
 import { FactSource } from '../../components/FactSource';
 import { Restrictions } from '../../components/Restrictions';
@@ -11,22 +10,7 @@ export function sheetRows(university: University): FactRow[] {
   return factRows(university).filter((row) => !row.fact.startsWith('terms.') && row.fact !== 'restrictions');
 }
 
-const EMAIL = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/;
-
-/** Texte publié dont les adresses courriel deviennent des liens. */
-function withEmailLinks(text: string): ReactNode[] {
-  return text.split(EMAIL).map((part, i) =>
-    i % 2 === 1 ? (
-      <a key={i} href={`mailto:${part}`}>
-        {part}
-      </a>
-    ) : (
-      part
-    ),
-  );
-}
-
-/** Valeur d’un fait : lien pour une adresse web, courriel cliquable pour le contact, texte sinon. */
+/** Valeur d’un fait : lien pour une adresse web, texte sinon (aucun lien courriel). */
 function FactValue({ row }: { row: FactRow }) {
   if (row.fact === 'website' || row.fact === 'catalogUrl') {
     return (
@@ -36,7 +20,7 @@ function FactValue({ row }: { row: FactRow }) {
       </a>
     );
   }
-  if (row.fact === 'exchangeContact') return <span lang="en">{withEmailLinks(row.value)}</span>;
+  if (row.fact === 'exchangeContact') return <span lang="en">{row.value}</span>;
   return <>{row.value}</>;
 }
 

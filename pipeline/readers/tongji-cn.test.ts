@@ -120,6 +120,8 @@ describe('trimestres des cours fusionnés de Tongji', () => {
       ? readdirSync(rawDir)
           .filter((f) => f.endsWith('.lines.txt'))
           .map((f) => readFileSync(new URL(f, rawDir), 'utf8'))
+          // seules les listes de cours comptent (le dossier garde aussi la page d'accueil, source d'un fait)
+          .filter((text) => /\|\s*(Fall|Spring)\s*\||\d{4}-\d{4} [12] /.test(text))
       : [];
     if (lists.length === 0) return; // copies brutes absentes du dépôt : couvert par les fixtures
     const manual = JSON.parse(
