@@ -6,12 +6,13 @@ import { PairDetail } from './PairDetail';
 
 const MESSAGE = 'Description non publiée par l’université : seul le titre a été comparé.';
 
-function renderWith(description: string, textUsed: 'description' | 'titre', descriptionsDated?: string) {
+function renderWith(description: string, textUsed: 'description' | 'titre', descriptionsDated?: string, publishedOn?: string) {
   const match = fixtureData.matches[0];
   const course = {
     ...fixtureData.hostCourses.find((c) => c.id === match.hostCourseId)!,
     description,
     ...(descriptionsDated === undefined ? {} : { descriptionsDated }),
+    ...(publishedOn === undefined ? {} : { publishedOn }),
   };
   const pair: PairResult = {
     polySigle: match.polySigle,
@@ -45,6 +46,13 @@ describe('PairDetail, description du cours d’accueil', () => {
   it('n’indique aucun catalogue quand la description est vide', () => {
     renderWith('', 'titre', '2020');
     expect(screen.queryByText(/Description tirée du catalogue/)).toBeNull();
+  });  it('un cours relu tel que publié donne la date de cette publication à côté de sa collecte', () => {
+    renderWith('Relational model and SQL queries.', 'description', undefined, '2026-11-12');
+    expect(screen.getByText(/, tel que publié le 12 novembre 2026/)).toBeInTheDocument();
+  });
+  it('un cours collecté normalement ne parle d’aucune publication', () => {
+    renderWith('Relational model and SQL queries.', 'description');
+    expect(screen.queryByText(/tel que publié/)).toBeNull();
   });
 });
 

@@ -171,6 +171,7 @@ function CandidateDetail({ candidate, poly, university, data, heading }: { candi
           {course.code}, page du cours
         </a>
         , collecté le {formatDay(course.collectedAt)}
+        {course.publishedOn !== undefined && `, tel que publié le ${formatDay(course.publishedOn)}`}
         {course.sourceLine !== null && ` · ligne ${course.sourceLine} de la copie conservée`}
       </p>
     </section>

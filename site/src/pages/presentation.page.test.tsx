@@ -56,7 +56,7 @@ describe('page Présentation', () => {
   it('les chiffres viennent des données publiées', () => {
     show(published);
     const figures = screen.getByRole('region', { name: 'En chiffres' });
-    expect(figures).toHaveTextContent(String(published.matches.length));
+    expect(figures).toHaveTextContent(new Intl.NumberFormat('fr-CA').format(published.matches.length).replace(/\s/g, ' ')); // toHaveTextContent ramène les espaces insécables à des espaces simples
     // Partenaires et catalogues lus sont distincts : 136 universités, mais seulement celles aux cours publiés sont « lues ».
     const read = new Set(published.hostCourses.map((h) => h.universityId)).size;
     expect(read).toBeLessThan(published.universities.length);

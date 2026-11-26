@@ -9,8 +9,12 @@ const sourceFileSchema = z.object({
   id: z.string().min(1),
   /** Nul seulement pour la source de Poly. */
   universityId: z.string().min(1).nullable(),
-  /** `saved` : page enregistrée à la main depuis un navigateur, jamais téléchargée par le pipeline. */
-  kind: z.enum(['html', 'pdf', 'manual', 'saved']),
+  /**
+   * `saved` : page enregistrée à la main depuis un navigateur, jamais téléchargée par le pipeline. `published` : cours
+   * de l'université tels que publiés par le site (`site/public/data/host-courses.json`), avec leurs provenances
+   * publiées ; lus seulement quand des pages enregistrées manquent (voir `collect/published.ts`).
+   */
+  kind: z.enum(['html', 'pdf', 'manual', 'saved', 'published']),
   urls: z.array(z.string().url()),
   /**
    * Source `saved` seulement : un fichier par adresse, dans le même ordre, en chemin depuis la racine du dépôt
@@ -28,6 +32,8 @@ const sourceFileSchema = z.object({
   descriptionsDated: z.string().regex(/^\d{4}$/).optional(),
   /** Explication en français, obligatoire quand `descriptions` vaut `none`. */
   descriptionsNote: z.string().optional(),
+  /** Source `published` seulement (obligatoire) : date (AAAA-MM-JJ) de la publication relue, affichée par le site. */
+  publishedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
 });
 
 export type SourceFile = z.infer<typeof sourceFileSchema>;
@@ -44,7 +50,14 @@ function underSavedDir(file: string, universityId: string): boolean {
 /** Valide une fiche de source. Une source non manuelle doit avoir au moins une adresse. */
 export function parseSourceFile(raw: unknown): SourceFile {
   const source = sourceFileSchema.parse(raw);
-  if (source.kind !== 'manual' && source.urls.length === 0) {
+  if (source.kind === 'published') {
+    if (source.universityId === null || source.publishedOn === undefined || source.urls.length > 0) {
+      throw new Error(`La fiche de source ${source.id} (published) doit avoir une université, une date publishedOn et aucune adresse`);
+    }
+  } else if (source.publishedOn !== undefined) {
+    throw new Error(`La fiche de source ${source.id} : publishedOn ne vaut que pour une source published`);
+  }
+  if (source.kind !== 'manual' && source.kind !== 'published' && source.urls.length === 0) {
     throw new Error(`La fiche de source ${source.id} n'a aucune adresse`);
   }
   if (source.kind === 'saved' && (source.files === undefined || source.files.length !== source.urls.length)) {

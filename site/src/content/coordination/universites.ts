@@ -21,6 +21,12 @@ export const UNIVERSITY_SHORT_NAMES: Readonly<Record<string, string>> = {
   'ntu-tw': 'NTU',
   'ntust-tw': 'Taiwan Tech',
   'nycu-tw': 'NYCU',
+  'aalto-university-fi': 'Aalto',
+  'chalmers-tekniska-hogskola-se': 'Chalmers',
+  'kungliga-tekniska-hogskolan-kth-se': 'KTH',
+  'lunds-universitet-se': 'Lund',
+  'uppsala-universitet-se': 'Uppsala',
+  'ecole-polytechnique-federale-epf-lausanne-ch': 'EPFL',
 };
 
 /**

@@ -90,6 +90,8 @@ export function applyCollection(
   snapshotFor: (c: HostCourseInput) => number | null,
   collectedAt: string,
   locatorFor: (c: HostCourseInput) => { page: number; line: number } | null = () => null,
+  /** Date de collecte de chaque cours (défaut `collectedAt`) : celle d'origine pour un cours relu tel que publié. */
+  collectedAtFor: (c: HostCourseInput) => string = () => collectedAt,
 ): CollectionDiff {
   const previous = new Map(activeHostCourses(db, universityId).map((c) => [c.code, c]));
   const diff: CollectionDiff = { added: [], removed: [], modified: [] };
@@ -123,7 +125,7 @@ export function applyCollection(
       level: c.level,
       sourceUrl: c.sourceUrl,
       snapshotId: snapshotFor(c),
-      collectedAt,
+      collectedAt: collectedAtFor(c),
       sourcePage: locator?.page ?? null,
       sourceLine: locator?.line ?? null,
     });

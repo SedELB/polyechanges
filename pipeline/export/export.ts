@@ -85,12 +85,24 @@ function datedUrls(sourcesDir: string): Map<string, string> {
   return dated;
 }
 
+/** Date de la publication relue par chaque source `published` (par identifiant de source). */
+function publishedDates(sourcesDir: string): Map<string, string> {
+  const dates = new Map<string, string>();
+  if (!existsSync(sourcesDir)) return dates;
+  for (const source of loadSourceFiles(sourcesDir)) {
+    if (source.kind === 'published' && source.publishedOn !== undefined) dates.set(source.id, source.publishedOn);
+  }
+  return dates;
+}
+
 function hostCourses(db: Db, sourcesDir: string): HostCourseOut[] {
   const dated = datedUrls(sourcesDir);
+  const published = publishedDates(sourcesDir);
   const rows = db
     .prepare(
       `SELECT h.id, h.university_id, h.code, h.title, h.description, h.credits, h.contact_hours, h.language,
-         h.terms_json, h.level, h.source_url, h.collected_at, h.source_page, h.source_line, s.sha256
+         h.terms_json, h.level, h.source_url, h.collected_at, h.source_page, h.source_line, s.sha256,
+         s.source_id
        FROM host_courses h LEFT JOIN snapshots s ON s.id = h.snapshot_id
        WHERE h.active = 1 AND h.language IN ('en', 'unknown')
        ORDER BY h.id`,
@@ -111,6 +123,7 @@ function hostCourses(db: Db, sourcesDir: string): HostCourseOut[] {
     source_page: number | null;
     source_line: number | null;
     sha256: string | null;
+    source_id: string | null;
   }[];
   return rows.map((r) => ({
     id: r.id,
@@ -130,6 +143,8 @@ function hostCourses(db: Db, sourcesDir: string): HostCourseOut[] {
     snapshotSha256: r.sha256,
     // Seule l'adresse d'une description tirée d'un catalogue daté porte l'année (la description donne l'adresse du cours).
     ...(r.description.trim() !== '' && dated.has(r.source_url) ? { descriptionsDated: dated.get(r.source_url) } : {}),
+    // Cours relu tel que publié (source `published`) : la date de cette publication.
+    ...(r.source_id !== null && published.has(r.source_id) ? { publishedOn: published.get(r.source_id) } : {}),
   }));
 }
 

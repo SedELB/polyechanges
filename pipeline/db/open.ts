@@ -75,6 +75,22 @@ const migrations: ((db: Db) => void)[] = [
   (db) => {
     db.exec('ALTER TABLE universities ADD COLUMN exchange_json TEXT');
   },
+  // 6 : type `published` (cours relus tels que publiés par le site, quand les pages enregistrées manquent)
+  (db) => {
+    db.exec(`
+      CREATE TABLE sources_new (
+        id TEXT PRIMARY KEY,
+        university_id TEXT REFERENCES universities(id),
+        kind TEXT NOT NULL CHECK (kind IN ('html','pdf','manual','saved','published')),
+        url TEXT NOT NULL,
+        reader TEXT NOT NULL
+      );
+      INSERT INTO sources_new (id, university_id, kind, url, reader)
+        SELECT id, university_id, kind, url, reader FROM sources;
+      DROP TABLE sources;
+      ALTER TABLE sources_new RENAME TO sources;
+    `);
+  },
 ];
 
 function migrate(db: Db): void {

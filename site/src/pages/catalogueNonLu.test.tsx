@@ -9,7 +9,7 @@ import { expectNoForbiddenWords } from '../test/forbiddenWords';
 
 /**
  * État « catalogue non encore lu » : la fusion MoveOn (`npm run partners:moveon -- --write`, publiée par
- * `npm run export -- --universites`) a ajouté 121 universités sans cours, sans système de crédits, sans site ni
+ * `npm run export -- --universites`) a ajouté 121 universités sans cours (115 depuis la lecture de KTH, EPFL, Aalto, Chalmers, Lund et Uppsala), sans système de crédits, sans site ni
  * catalogue, dont 13 sans coordonnées. Chaque page doit tenir sur ces données publiées.
  */
 const data: SiteData = {
@@ -43,10 +43,10 @@ function show(path: string, params: Record<string, string> = {}, query = '') {
 }
 
 describe('catalogue non encore lu (136 universités)', () => {
-  it('les données publiées ont 136 universités, dont 121 au catalogue non lu', () => {
+  it('les données publiées ont 136 universités, dont 115 au catalogue non lu', () => {
     expect(data.universities).toHaveLength(136);
     expect(new Set(data.universities.map((u) => u.id)).size).toBe(136);
-    expect(unread).toHaveLength(121);
+    expect(unread).toHaveLength(115);
     expect(withoutPlace).toBeDefined();
     expect(withPlace).toBeDefined();
   });
