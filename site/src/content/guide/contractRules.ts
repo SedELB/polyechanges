@@ -28,3 +28,9 @@ export const ORIENTATION_CODE_RULE = {
   text: 'Dans « ING500x », « ING » est à remplacer par le sigle de votre programme et « x » par le nombre de crédits Poly. Le site ne devine pas ce sigle : confirmez le code avec la personne coordonnatrice des échanges de votre département.',
   provenance: source(2, 69, 'où le « ING » sera remplacé par le sigle du'),
 };
+
+/** Cours qui ne figurent jamais au contrat : l'outil ne les compare pas (pipeline/poly/eligibility.ts). */
+export const NEVER_IN_CONTRACT_RULE = {
+  text: 'SSH3501 Éthique appliquée à l’ingénierie et les cours de Communication écrite et orale de 1 crédit ne figurent jamais au contrat d’études hors Québec : l’outil ne les compare pas.',
+  provenance: source(2, 65, 'En aucun cas le cours SSH3501 Éthique appliquée à l’ingénierie'),
+};

@@ -150,6 +150,12 @@ describe('MyChoices', () => {
     expect(screen.queryByText(/« ING » est à remplacer/)).toBeNull();
   });
 
+  it('rappelle, avec sa source, que SSH3501 et les cours CÉO de 1 crédit ne figurent jamais au contrat', () => {
+    renderChoices(['ntu-tw']);
+    expect(screen.getByText(/ne figurent jamais au contrat d’études hors Québec/)).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Source : Cours exclus du contrat' })).toBeInTheDocument();
+  });
+
   function addManual(code: string) {
     fireEvent.change(screen.getByLabelText('Code du cours d’accueil'), { target: { value: code } });
     fireEvent.change(screen.getByLabelText('Titre du cours d’accueil'), { target: { value: 'Titre ' + code } });
