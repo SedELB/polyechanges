@@ -1,4 +1,6 @@
+import { CalendarExport } from '../components/CalendarExport';
 import { FactSource } from '../components/FactSource';
+import { depositEvents } from '../logic/calendar/events';
 import { GUIDE_PAGES, GUIDE_SECTIONS, guideProvenance } from '../content/guide/guide';
 import { Link } from '../router';
 import { Callout, PageHeader, Section } from '../ui';
@@ -31,6 +33,11 @@ function GuidePage() {
               </li>
             ))}
           </ul>
+          {section.id === 'calendrier' && (
+            <p>
+              <CalendarExport events={depositEvents()} fileName="polyechanges-periodes-de-depot.ics" label="Ajouter les périodes de dépôt à mon agenda (.ics)" />
+            </p>
+          )}
         </Section>
       ))}
       <Section title="Pages consultées" narrow>

@@ -111,4 +111,10 @@ describe('WorldMap', () => {
     expect(container.querySelector('[data-country="TW"]')).toHaveAttribute('data-active', 'true');
     expectNoForbiddenWords(container);
   });
+
+  it('« Tous les pays » choisit les universités du monde entier', () => {
+    render(<WorldMap universities={fixtureData.universities} onSelect={onSelect} withAllCountries />);
+    fireEvent.click(screen.getByRole('button', { name: 'Tous les pays, 4 universités' }));
+    expect(onSelect).toHaveBeenCalledWith('tous');
+  });
 });

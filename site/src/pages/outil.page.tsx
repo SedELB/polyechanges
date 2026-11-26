@@ -12,7 +12,7 @@ import { useSharedLink } from './outil/useSharedLink';
 import type { DataPageProps, PageDefinition } from './types';
 
 /**
- * L’outil en quatre étapes : pays, cours, universités, mes choix. Son état vit au-dessus des pages (toolState).
+ * L’outil en quatre étapes : pays (ou tous les pays), cours, universités, mes choix. Son état vit au-dessus des pages (toolState).
  * Une adresse avec un lien de partage (`#/outil?pays=TW&cours=…`) rouvre la sélection qu’il porte.
  */
 function OutilPage({ data, today, query }: DataPageProps) {
@@ -35,7 +35,11 @@ function OutilPage({ data, today, query }: DataPageProps) {
       {state.step === 'pays' && (
         <>
           <h1 className="question">Où voulez-vous aller ?</h1>
-          <WorldMap universities={data.universities} onSelect={(countryCode) => dispatch({ type: 'chooseCountry', countryCode })} />
+          <WorldMap
+            universities={data.universities}
+            withAllCountries
+            onSelect={(countryCode) => dispatch({ type: 'chooseCountry', countryCode })}
+          />
         </>
       )}
       {state.step === 'cours' && (

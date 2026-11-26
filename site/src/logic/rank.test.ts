@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fixtureData } from '../test/fixtures';
+import { ALL_COUNTRIES } from './countries';
 import { TERM_MAP, rankUniversities } from './rank';
 import { departureYear } from './termDates';
 
@@ -128,5 +129,15 @@ describe('un cours d’accueil pour un seul cours de Poly', () => {
     const ids = r.pairs.flatMap((p) => [p.best, ...p.alternatives]).filter(Boolean).map((c) => c!.course.id);
     expect(r.pairs[1]!.alternatives.map((c) => c.course.code)).toEqual(['CSIE3030']);
     expect(ids.filter((id) => id === 1)).toHaveLength(1);
+  });
+
+  it('tous les pays : classe les universités du monde entier', () => {
+    const r = rankUniversities({ ...base, countryCode: ALL_COUNTRIES, selectedSigles: ['INF3710', 'LOG3430'] });
+    expect(r.map((u) => [u.university.id, u.covered])).toEqual([
+      ['ntu-tw', 2],
+      ['nycu-tw', 1],
+      ['tohoku-jp', 0],
+      ['ncku-tw', 0],
+    ]);
   });
 });
