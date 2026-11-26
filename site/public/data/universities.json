@@ -9,7 +9,7 @@
     "lng": 24.65405,
     "website": "",
     "catalogUrl": null,
-    "creditSystem": null,
+    "creditSystem": "ECTS",
     "contactHoursPerCredit": null,
     "terms": {
       "fall": null,
@@ -120,6 +120,16 @@
           "line": 27
         },
         "quote": "labelvalue[0].informatics[0].relations[8].fullname = More information on Incoming Exchange Students webpage: https://www.aalto.fi/en/international-students/incoming-exchange-students Welcome to Aalto University: https://www.aalto.fi/en/international-students/welcome-to-aalto-university"
+      },
+      "creditSystem": {
+        "url": "https://www.aalto.fi/en/international-students/how-to-apply-for-exchange-studies",
+        "retrievedAt": "2026-11-26T07:19:21.330Z",
+        "sha256": "d0cb76bce1a5906b397764f740b8bc638b0a0810e2b671b2b32a6fee38eacaa3",
+        "locator": {
+          "page": 1,
+          "line": 83
+        },
+        "quote": "Full workload at Aalto is 30 ECTS credits per semester."
       }
     }
   },
