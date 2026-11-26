@@ -22,7 +22,7 @@
   transition: fill var(--duration) var(--ease);
 }
 
-/* Pays pas encore couverts : un gris neutre, simple repère. */
+/* Pays pas encore couverts : un beige neutre, simple repère. */
 .worldmap__land--soon {
   fill: var(--map-land);
 }
@@ -44,7 +44,7 @@
   cursor: pointer;
 }
 
-/* Universités : points pleins cerclés, lisibles sur le bleu ; anneau de la couleur d’accent pour le pays actif. */
+/* Universités : points pleins cerclés, lisibles sur la terre cuite ; anneau de la couleur d’accent pour le pays actif. */
 .worldmap__dot {
   fill: var(--map-dot);
   stroke: var(--map-dot-ring);
@@ -60,7 +60,7 @@
 .worldmap__caption {
   min-height: 1.6em;
   font-size: var(--text-md);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   text-align: center;
   color: var(--ink);
 }
@@ -129,8 +129,9 @@
 
 .worldmap__button-name {
   grid-column: 1;
+  font-family: var(--font-display);
   font-size: var(--text-lg);
-  font-weight: 700;
+  font-weight: var(--weight-display);
   line-height: 1.3;
 }
 
