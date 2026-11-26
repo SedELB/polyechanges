@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fixtureData } from '../test/fixtures';
@@ -202,5 +202,30 @@ describe('MyChoices', () => {
     renderChoices(['ntu-tw']);
     fireEvent.click(screen.getByRole('button', { name: 'Copier le tableau' }));
     expect(await screen.findByText(/Copie impossible/)).toBeInTheDocument();
+  });
+
+  it('compare côte à côte dès 2 universités gardées', () => {
+    renderChoices(['ntu-tw']);
+    expect(screen.queryByRole('heading', { name: 'Comparer côte à côte' })).toBeNull();
+    cleanup();
+    renderChoices(['ntu-tw', 'tohoku-jp']);
+    const table = screen.getByRole('table', { name: 'Comparaison de 2 universités, trimestre automne' });
+    expect(within(table).getByRole('columnheader', { name: 'Tohoku University' })).toBeInTheDocument();
+    const row = within(table).getByRole('row', { name: /Cours couverts/ });
+    expect(within(row).getByText('2 sur 2')).toBeInTheDocument();
+    expect(within(table).getAllByText('non publié').length).toBeGreaterThan(0);
+    expectNoForbiddenWords(document.body);
+  });
+
+  it('exporte en .ics les périodes de dépôt et les dates sourcées des universités gardées', async () => {
+    const createObjectURL = vi.fn(() => 'blob:x');
+    Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() });
+    renderChoices(['tohoku-jp']);
+    fireEvent.click(screen.getByRole('button', { name: /Ajouter les dates à mon agenda \(\.ics\), 5 dates sourcées/ }));
+    const blob = (createObjectURL.mock.calls[0] as unknown as [Blob])[0];
+    expect(blob.type).toBe('text/calendar;charset=utf-8');
+    const text = await blob.text();
+    expect(text).toContain('DTSTART;VALUE=DATE:20261001');
+    expect(text).toContain('DTSTART;VALUE=DATE:20270104');
   });
 });

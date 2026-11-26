@@ -125,7 +125,7 @@ describe('decodeSelection', () => {
   });
 
   it('relit chaque sélection écrite (aller-retour)', () => {
-    const countries: (CountryCode | null)[] = [null, 'TW', 'JP'];
+    const countries: (CountryCode | null)[] = [null, 'TW', 'JP', 'tous'];
     const terms: PolyTerm[] = ['automne', 'hiver'];
     // LOG3900 : admissible mais non comparé ; ncku-tw : catalogue non public.
     const sigleSets: string[][] = [[], ['INF3710'], ['LOG3900', 'INF3710', 'LOG3430']];
@@ -142,8 +142,8 @@ describe('decodeSelection', () => {
               expect(encodeSelection(back.selection)).toBe(encodeSelection(s));
               if (back.selection.step === step) sameStep += 1;
             }
-    // 216 sélections, dont 150 dont l'étape peut s'ouvrir telle quelle.
-    expect(sameStep).toBe(150);
+    // 288 sélections (dont « tous les pays »), dont 210 dont l'étape peut s'ouvrir telle quelle.
+    expect(sameStep).toBe(210);
   });
 
   it('écarte et signale les valeurs inconnues ou non admissibles', () => {

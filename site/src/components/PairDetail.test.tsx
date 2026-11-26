@@ -115,3 +115,14 @@ describe('PairDetail, calcul de charge', () => {
     expect(screen.getByText(/\(1 crédit × 18 h\)/)).toBeInTheDocument();
   });
 });
+
+describe('PairDetail, signaler une erreur', () => {
+  it('donne un lien vers une issue GitHub pré-remplie pour la paire', () => {
+    renderWith('Relational model, SQL.', 'description');
+    const link = screen.getByRole('link', { name: 'Signaler une erreur sur cette paire' });
+    const url = new URL(link.getAttribute('href')!);
+    expect(url.origin + url.pathname).toBe('https://github.com/SedELB/polyechanges/issues/new');
+    expect(url.searchParams.get('title')).toBe('Erreur sur la paire INF3710 ↔ CSIE3010 (National Taiwan University)');
+    expect(link).toHaveAttribute('rel', 'noreferrer');
+  });
+});

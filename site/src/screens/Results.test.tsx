@@ -213,4 +213,35 @@ describe('Results', () => {
     expect(within(group).getByText(/22 février 2027/)).toBeInTheDocument();
     expect(within(group).queryByText(/dates de l’année/)).toBeNull();
   });
+
+  it('tous les pays : les universités qui couvrent un cours, avec leur pays, les autres sur demande', () => {
+    renderResults({ countryCode: 'tous' });
+    expect(screen.getAllByRole('article')).toHaveLength(2);
+    expect(within(card('National Taiwan University')).getByText('Taipei · Taïwan')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Voir aussi les 2 universités sans équivalent pour ces cours' }));
+    expect(screen.getAllByRole('article')).toHaveLength(4);
+    expect(within(card('Tohoku')).getByText('Sendai · Japon')).toBeInTheDocument();
+    expectNoForbiddenWords(document.body);
+  });
+
+  it('tous les pays sans aucun équivalent le dit', () => {
+    renderResults({ countryCode: 'tous', selectedSigles: ['LOG3900'] });
+    expect(screen.getByText('Aucun équivalent trouvé, dans aucun pays, pour les cours choisis.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Choisir un pays' })).toBeInTheDocument();
+  });
+
+  it('filtre la liste sur les faits de l’entente, un fait non publié ne passant pas', () => {
+    const data = {
+      ...fixtureData,
+      universities: fixtureData.universities.map((u) =>
+        u.id === 'nycu-tw' ? { ...u, exchange: { places: '2 places restantes', applications: null, gpa: '2.5/4', languages: null, programs: null } } : u,
+      ),
+    };
+    renderResults({ data });
+    expect(screen.getAllByRole('article')).toHaveLength(3);
+    fireEvent.click(screen.getByRole('button', { name: /^Places restantes/ }));
+    expect(screen.getAllByRole('article')).toHaveLength(1);
+    expect(card('Yang Ming')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /candidatures au plus/ })).toBeNull();
+  });
 });
