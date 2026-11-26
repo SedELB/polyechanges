@@ -19,6 +19,14 @@ describe('filterCounts', () => {
     });
   });
 
+  it('un pays de l’annuaire sans cours lu compte 0, pas undefined', () => {
+    const withSweden = buildIndex({
+      ...fixtureData,
+      universities: [...fixtureData.universities, { ...fixtureData.universities[0], id: 'kth-se', countryCode: 'SE' }],
+    });
+    expect(filterCounts(withSweden, {}).countries.SE).toBe(0);
+  });
+
   it('chaque compte est le total que donnerait ce choix, les autres filtres restant ceux de la recherche', () => {
     const query: ExplorerQuery = { text: 'software', countryCodes: ['TW'], cycle: 'grad', term: 'spring', withMatches: true };
     const counts = filterCounts(index, query);
