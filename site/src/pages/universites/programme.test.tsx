@@ -6,6 +6,7 @@ import type { SiteData } from '../../../../shared/siteData';
 import { PAGES } from '../../registry';
 import { ToolStateProvider } from '../../toolState';
 import { expectNoForbiddenWords } from '../../test/forbiddenWords';
+import { matchesExchangeFilters, NO_EXCHANGE_FILTERS } from '../../logic/universities/exchangeFilters';
 import { offersSoftware } from './search';
 
 /** Filtre « Génie logiciel offert » de /universites, sur les données publiées (liste MoveOn des programmes). */
@@ -84,5 +85,21 @@ describe('/universites?programme=logiciel', () => {
     expect(container.querySelector('.unis-results__count')!.textContent).toMatch(
       new RegExp(`^${n} universités? offrant le génie logiciel `),
     );
+  });
+});
+
+describe('/universites, filtres de l’entente (places, candidatures, moyenne)', () => {
+  it('se combinent par l’adresse, et le décompte nomme chaque filtre', () => {
+    const filters = { ...NO_EXCHANGE_FILTERS, places: true, candidatures: true, moyenne: true };
+    const expected = data.universities.filter((u) => matchesExchangeFilters(u, filters));
+    const { container } = show('places=oui&candidatures=peu&moyenne=2.5');
+    for (const name of [/Places restantes/, /2 candidatures au plus/, /Moyenne requise de 2,5 au plus/])
+      expect(screen.getByRole('button', { name })).toHaveAttribute('aria-pressed', 'true');
+    expect(container).toHaveTextContent(
+      `${expected.length} universités avec des places restantes, avec 2 candidatures au plus, demandant une moyenne de 2,5 au plus`,
+    );
+    const outside = data.universities.find((u) => !matchesExchangeFilters(u, filters))!;
+    expect(container).not.toHaveTextContent(outside.name);
+    expectNoForbiddenWords(container);
   });
 });

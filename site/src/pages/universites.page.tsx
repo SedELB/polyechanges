@@ -6,32 +6,40 @@ import { COUNTRY_ORDER, countrySummary, universityStats } from '../logic/univers
 import { Link, navigate } from '../router';
 import { PageHeader, Section } from '../ui';
 import { countOf, formatCount } from './universites/format';
-import { matchesSearch, offersSoftware, searchTerms } from './universites/search';
+import { matchesSearch, searchTerms } from './universites/search';
+import { ExchangeFilterChips } from '../components/ExchangeFilterChips';
+import {
+  anyExchangeFilter,
+  exchangeFiltersPhrase,
+  matchesExchangeFilters,
+  NO_EXCHANGE_FILTERS,
+  readExchangeFilters,
+  writeExchangeFilters,
+  type ExchangeFilters,
+} from '../logic/universities/exchangeFilters';
 import { UniversityTile } from './universites/UniversityTile';
 import type { DataPageProps, PageDefinition } from './types';
 import './universites/universites.css';
 
 const SEARCH_ID = 'unis-recherche';
 const COUNTRIES_LABEL_ID = 'unis-pays';
-const PROGRAM_LABEL_ID = 'unis-programme';
-/** Valeur de « ?programme= » qui garde les universités où MoveOn publie « Génie logiciel ». */
-const SOFTWARE_PARAM = 'logiciel';
 
 const byName = (a: University, b: University): number => a.name.localeCompare(b.name, 'fr');
 
-/** Adresse du répertoire pour un pays (ou tous), une recherche (ou aucune) et le filtre génie logiciel. */
-function directoryPath(country: CountryCode | null, search: string, software: boolean): string {
+/** Adresse du répertoire pour un pays (ou tous), une recherche (ou aucune) et les filtres de l’entente. */
+function directoryPath(country: CountryCode | null, search: string, filters: ExchangeFilters): string {
   const params = new URLSearchParams();
   if (country) params.set('pays', country);
   if (search.trim() !== '') params.set('q', search);
-  if (software) params.set('programme', SOFTWARE_PARAM);
+  writeExchangeFilters(params, filters);
   const query = params.toString();
   return query === '' ? '/universites' : `/universites?${query}`;
 }
 
 /** Phrase lue après chaque changement de filtre : combien d’universités sont affichées, et pourquoi. */
-function resultText(shown: number, country: CountryCode | null, search: string, software: boolean): string {
-  const where = `${software ? ' offrant le génie logiciel' : ''}${country ? ` ${inCountry(country)}` : ''}`;
+function resultText(shown: number, country: CountryCode | null, search: string, filters: ExchangeFilters): string {
+  const phrase = exchangeFiltersPhrase(filters);
+  const where = `${phrase ? ` ${phrase}` : ''}${country ? ` ${inCountry(country)}` : ''}`;
   const query = search.trim();
   if (query === '') return `${countOf(shown, 'université', 'universités')}${where}`;
   if (shown === 0) return `Aucune université ne correspond à « ${query} »${where}.`;
@@ -40,7 +48,8 @@ function resultText(shown: number, country: CountryCode | null, search: string, 
 
 /**
  * Répertoire des universités partenaires : filtre par pays (synchronisé avec « ?pays= »), recherche par nom ou
- * par ville (« ?q= »), universités où MoveOn publie « Génie logiciel » (« ?programme=logiciel »), cartes regroupées par pays avec le résumé de chaque pays.
+ * par ville (« ?q= »), filtres de l’entente MoveOn (« ?programme=logiciel », « ?places=oui », « ?candidatures=peu »,
+ * « ?moyenne=2.5 »), cartes regroupées par pays avec le résumé de chaque pays.
  */
 function UniversitesPage({ data, query }: DataPageProps) {
   const urlSearch = query.get('q') ?? '';
@@ -56,15 +65,9 @@ function UniversitesPage({ data, query }: DataPageProps) {
   const summaries = useMemo(() => countrySummary(data), [data]);
   const country = parseCountry(query.get('pays'), summaries.map((s) => s.countryCode));
   const terms = useMemo(() => searchTerms(search), [search]);
-  const software = query.get('programme') === SOFTWARE_PARAM;
-  const found = useMemo(
-    () => data.universities.filter((u) => matchesSearch(u, terms) && (!software || offersSoftware(u))),
-    [data, terms, software],
-  );
-  const softwareCount = useMemo(
-    () => data.universities.filter((u) => matchesSearch(u, terms) && offersSoftware(u)).length,
-    [data, terms],
-  );
+  const filters = readExchangeFilters(query);
+  const searched = useMemo(() => data.universities.filter((u) => matchesSearch(u, terms)), [data, terms]);
+  const found = searched.filter((u) => matchesExchangeFilters(u, filters));
 
   const countries = summaries.filter((s) => s.universities > 0);
   const foundIn = (code: CountryCode | null) => found.filter((u) => code === null || u.countryCode === code).length;
@@ -74,9 +77,9 @@ function UniversitesPage({ data, query }: DataPageProps) {
     .filter((group) => group.universities.length > 0);
   const shown = groups.reduce((n, group) => n + group.universities.length, 0);
 
-  const go = (nextCountry: CountryCode | null, nextSearch: string, nextSoftware = software) => {
+  const go = (nextCountry: CountryCode | null, nextSearch: string, nextFilters = filters) => {
     try {
-      navigate(directoryPath(nextCountry, nextSearch, nextSoftware), { replace: true });
+      navigate(directoryPath(nextCountry, nextSearch, nextFilters), { replace: true });
     } catch {
       // Navigateur qui limite les réécritures d’adresse : le filtre reste affiché, l’adresse suivra au prochain changement.
     }
@@ -165,30 +168,16 @@ function UniversitesPage({ data, query }: DataPageProps) {
               );
             })}
           </div>
-          <div className="unis-chips unis-chips--programme" role="group" aria-labelledby={PROGRAM_LABEL_ID}>
-            <span id={PROGRAM_LABEL_ID} className="unis-chips__label">
-              Programme
-            </span>
-            <button
-              type="button"
-              className="unis-chip"
-              aria-pressed={software}
-              onClick={() => go(country, search, !software)}
-            >
-              Génie logiciel offert
-              <span className="visually-hidden">, </span>
-              <span className="unis-chip__count">
-                {formatCount(softwareCount)}
-                <span className="visually-hidden">{softwareCount >= 2 ? ' universités' : ' université'}</span>
-              </span>
-            </button>
-            <span className="unis-chips__note">Selon la liste « Programmes de génie offerts (à titre indicatif) » publiée dans MoveOn.</span>
-          </div>
+          <ExchangeFilterChips
+            universities={searched}
+            filters={filters}
+            onToggle={(key) => go(country, search, { ...filters, [key]: !filters[key] })}
+          />
         </div>
 
         <div className="unis-results">
           <p className="unis-results__count" aria-live="polite">
-            {resultText(shown, country, search, software)}
+            {resultText(shown, country, search, filters)}
           </p>
           {shown === 0 && (
             <button
@@ -196,10 +185,10 @@ function UniversitesPage({ data, query }: DataPageProps) {
               className="btn btn--secondary"
               onClick={() => {
                 setSearch('');
-                go(country, '', false);
+                go(country, '', NO_EXCHANGE_FILTERS);
               }}
             >
-              {software ? 'Effacer la recherche et le filtre' : 'Effacer la recherche'}
+              {anyExchangeFilter(filters) ? 'Effacer la recherche et les filtres' : 'Effacer la recherche'}
             </button>
           )}
         </div>
