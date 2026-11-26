@@ -34,4 +34,9 @@ describe('page Guide', () => {
     expect(cal).toHaveTextContent('du 4 au 18 janvier 2027');
     expect(cal).toHaveTextContent('du 30 avril au 17 mai 2027');
   });
+
+  it('le calendrier propose les périodes de dépôt en .ics', () => {
+    show();
+    expect(screen.getByRole('button', { name: /périodes de dépôt à mon agenda \(\.ics\), 2 dates sourcées/ })).toBeInTheDocument();
+  });
 });

@@ -216,4 +216,16 @@ describe('MyChoices', () => {
     expect(within(table).getAllByText('non publié').length).toBeGreaterThan(0);
     expectNoForbiddenWords(document.body);
   });
+
+  it('exporte en .ics les périodes de dépôt et les dates sourcées des universités gardées', async () => {
+    const createObjectURL = vi.fn(() => 'blob:x');
+    Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() });
+    renderChoices(['tohoku-jp']);
+    fireEvent.click(screen.getByRole('button', { name: /Ajouter les dates à mon agenda \(\.ics\), 5 dates sourcées/ }));
+    const blob = (createObjectURL.mock.calls[0] as unknown as [Blob])[0];
+    expect(blob.type).toBe('text/calendar;charset=utf-8');
+    const text = await blob.text();
+    expect(text).toContain('DTSTART;VALUE=DATE:20261001');
+    expect(text).toContain('DTSTART;VALUE=DATE:20270104');
+  });
 });
