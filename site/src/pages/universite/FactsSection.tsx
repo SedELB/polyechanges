@@ -1,5 +1,6 @@
 import type { University } from '../../../../shared/types';
 import { FactSource } from '../../components/FactSource';
+import { QuotedText } from '../../components/QuotedText';
 import { Restrictions } from '../../components/Restrictions';
 import { factRows, type FactRow } from '../../logic/universities/stats';
 import { Section } from '../../ui';
@@ -10,7 +11,10 @@ export function sheetRows(university: University): FactRow[] {
   return factRows(university).filter((row) => !row.fact.startsWith('terms.') && row.fact !== 'restrictions');
 }
 
-/** Valeur d’un fait : lien pour une adresse web, texte sinon (aucun lien courriel). */
+/**
+ * Valeur d’un fait : lien pour une adresse web ; commentaires de l’entente cités tels quels, entre guillemets (texte de
+ * Poly dans MoveOn, qui peut employer un mot que le site n’écrit pas) ; texte sinon (aucun lien courriel).
+ */
 function FactValue({ row }: { row: FactRow }) {
   if (row.fact === 'website' || row.fact === 'catalogUrl') {
     return (
@@ -21,6 +25,9 @@ function FactValue({ row }: { row: FactRow }) {
     );
   }
   if (row.fact === 'exchangeContact') return <span lang="en">{row.value}</span>;
+  if (row.fact === 'exchange.comments' && row.provenance) {
+    return <QuotedText text={row.value} source={row.provenance.url} />;
+  }
   return <>{row.value}</>;
 }
 

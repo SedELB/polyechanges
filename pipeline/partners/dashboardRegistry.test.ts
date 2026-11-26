@@ -210,14 +210,15 @@ describe('mergeDetails', () => {
     expect(universities[0].exchange?.housing).toBe('Oui');
   });
 
-  it('ne reprend pas un champ qui emploie un mot que le site n’affiche jamais', async () => {
+  it('reprend tel quel, avec son extrait, un champ qui emploie un mot que le site n’écrit jamais (affiché en citation)', async () => {
     const copy = await copyOf(detailBody);
     const [partner] = parseMoveOnDashboard(detailBody.toString('utf8'));
     const comments = { value: 'Les cours approuvés au contrat seront reconnus.', quote: 'x' };
     const merged = mergeDetails([await stellenbosch()], [{ copy, partner: { ...partner, fields: { ...partner.fields, comments } } }]);
     expect(merged.reservedWording).toEqual(['stellenbosch-za.comments']);
     expect(merged.withheld).toEqual([]);
-    expect(merged.universities[0].exchange?.comments).toBeNull();
+    expect(merged.universities[0].exchange?.comments).toBe('Les cours approuvés au contrat seront reconnus.');
+    expect(merged.universities[0].provenance['exchange.comments']?.quote).toBe('x');
   });
 
   it('signale une fiche dont l’université n’est pas au registre', async () => {

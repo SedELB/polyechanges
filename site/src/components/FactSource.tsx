@@ -1,6 +1,7 @@
 import { useId, useState, type KeyboardEvent } from 'react';
 import type { Provenance } from '../../../shared/types';
 import { formatDay } from '../logic/format';
+import { QuotedText } from './QuotedText';
 import './FactSource.css';
 
 /**
@@ -41,7 +42,7 @@ export function FactSource({ label, provenance }: { label: string; provenance: P
           {provenance.url}
         </a>
         <span>consulté le {formatDay(provenance.retrievedAt)}</span>
-        <span className="fact-source__quote">{`« ${provenance.quote} »`}</span>
+        <QuotedText className="fact-source__quote" text={provenance.quote} source={provenance.url} />
         {provenance.context?.map((c, i) => (
           <span key={i} className="fact-source__quote">{`Contexte : « ${c.quote} » (ligne ${c.locator.line})`}</span>
         ))}
