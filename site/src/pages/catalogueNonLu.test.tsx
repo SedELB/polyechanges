@@ -80,6 +80,24 @@ describe('catalogue non encore lu (136 universités)', () => {
     expect(container).toHaveTextContent('Les coordonnées de personnes publiées dans MoveOn ne sont pas reprises ici');
   });
 
+  it('un commentaire de Poly qui emploie « approuvé » est cité entre guillemets, avec sa source', () => {
+    for (const id of ['korea-kr', 'institut-national-des-sciences-appliquees-de-lyon-groupe-des-insa-fr']) {
+      const u = data.universities.find((x) => x.id === id)!;
+      expect(u.exchange?.comments).toMatch(/approuv/);
+      const { container } = show('/universites/:id', { id });
+      const cited = [...container.querySelectorAll('[data-cited-from]')].map((el) => el.textContent);
+      // la valeur affichée et l'extrait du panneau « source » sont tous deux cités entre guillemets
+      expect(cited).toContain(`« ${u.exchange!.comments} »`);
+      expect(cited).toContain(`« ${u.provenance['exchange.comments']!.quote} »`);
+      const value = [...container.querySelectorAll('[data-cited-from]')].find(
+        (el) => el.textContent === `« ${u.exchange!.comments} »`,
+      )!;
+      expect(value.getAttribute('data-cited-from')).toBe(u.provenance['exchange.comments']!.url);
+      expect(() => expectNoForbiddenWords(container)).not.toThrow();
+      cleanup();
+    }
+  });
+
   it('les filtres de /universites acceptent un pays ajouté', () => {
     const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
     const { container } = show('/universites', {}, 'pays=FR');

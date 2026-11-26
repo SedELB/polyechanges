@@ -119,13 +119,14 @@ export interface DetailsMerge {
   unknown: string[];
   /** Champs non repris parce qu'ils contiennent une adresse courriel (« identifiant.champ »). */
   withheld: string[];
-  /** Champs non repris parce qu'ils emploient un mot que le site n'affiche jamais (`hasReservedWording`). */
+  /** Champs repris qui emploient un mot que le site n'écrit jamais (`hasReservedWording`) : affichés en citation. */
   reservedWording: string[];
 }
 
 /**
- * Mots que le site n'affiche jamais, même cités (règle de `site/src/test/forbiddenWords.ts`) : un champ de fiche qui
- * en contient un n'est pas repris en attendant une décision sur les citations.
+ * Mots que le site n'écrit jamais lui-même (règle de `site/src/test/forbiddenWords.ts`). Un champ de fiche qui en
+ * contient un est repris tel quel (décision du 26 nov. 2026, ~18 h UTC) : le site l'affiche seulement entre
+ * guillemets, comme citation du texte de Poly avec sa source (`QuotedText`). Il est signalé dans `reservedWording`.
  */
 export function hasReservedWording(text: string): boolean {
   return /approuv|équivalent officiel|equivalent officiel/i.test(text);
@@ -160,7 +161,7 @@ export function mergeDetails(registry: University[], details: DetailCopy[]): Det
       const published = d.partner.fields[key];
       const personal = published !== undefined && hasPersonalContact(published.value);
       const reserved = published !== undefined && !personal && hasReservedWording(published.value);
-      const field = personal || reserved ? undefined : published;
+      const field = personal ? undefined : published;
       if (personal) withheld.push(`${u.id}.${key}`);
       if (reserved) reservedWording.push(`${u.id}.${key}`);
       exchange[key] = field ? field.value : null;

@@ -226,10 +226,22 @@ const ntu = fixtureData.universities.find((u) => u.id === 'ntu-tw')!;
 const ncku = fixtureData.universities.find((u) => u.id === 'ncku-tw')!;
 const values = (u: University) => factRows(u).map((r) => [r.fact, r.value]);
 
-/** Échoue si un libellé ou une valeur contient un mot que le site ne doit jamais employer. */
+/**
+ * Échoue si un libellé ou une valeur contient un mot que le site ne doit jamais employer. Les commentaires de
+ * l'entente sont rendus comme sur la fiche : cités tels quels, entre guillemets, avec leur source (`QuotedText`).
+ */
 function expectNoForbiddenFacts(rows: FactRow[]): void {
   const el = document.createElement('div');
-  el.textContent = rows.map((r) => `${r.label} : ${r.value}`).join('\n');
+  for (const r of rows) {
+    el.append(`${r.label} : `);
+    if (r.fact === 'exchange.comments' && r.provenance) {
+      const q = document.createElement('span');
+      q.setAttribute('data-cited-from', r.provenance.url);
+      q.textContent = `« ${r.value} »`;
+      el.append(q);
+    } else el.append(r.value);
+    el.append('\n');
+  }
   expectNoForbiddenWords(el);
 }
 
