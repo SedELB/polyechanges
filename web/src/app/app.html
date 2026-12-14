@@ -1,0 +1,31 @@
+<header class="entete">
+  <p class="nom">Polyéchanges</p>
+  <button
+    type="button"
+    class="bascule-theme"
+    [attr.aria-pressed]="theme.theme() === 'sombre'"
+    (click)="theme.basculer()"
+  >
+    Thème sombre
+  </button>
+</header>
+
+<nav class="etapes" aria-label="Étapes">
+  <ol>
+    @for (etape of etapes; track etape.chemin; let i = $index) {
+      <li>
+        <a [routerLink]="etape.chemin" routerLinkActive="active" ariaCurrentWhenActive="step">
+          <span class="numero">{{ i + 1 }}</span> {{ etape.titre }}
+        </a>
+      </li>
+    }
+  </ol>
+</nav>
+
+<main class="contenu">
+  <router-outlet />
+</main>
+
+<footer class="pied">
+  <p>Projet étudiant non officiel</p>
+</footer>

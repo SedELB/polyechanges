@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest';
+import { CORRESPONDANCES, GRILLE } from '../../testing/donnees-exemple';
+import { recommandations, separerCorrespondances } from './correspondances';
+
+const paires = CORRESPONDANCES.correspondances;
+const cle = (c: { sigle: string; coursHote: string }) => `${c.sigle}/${c.coursHote}`;
+
+describe('separerCorrespondances', () => {
+  it('garde les sigles choisis et met à part 50 % et moins', () => {
+    const { auDessus, aPart } = separerCorrespondances(paires, ['EXM1000', 'EXM2000']);
+    expect(auDessus.map(cle)).toEqual(['EXM1000/h1', 'EXM2000/h2']);
+    expect(aPart.map(cle)).toEqual(['EXM1000/h2', 'EXM2000/h1']);
+  });
+
+  it('ne donne rien sans sigle choisi', () => {
+    expect(separerCorrespondances(paires, [])).toEqual({ auDessus: [], aPart: [] });
+  });
+});
+
+describe('recommandations', () => {
+  const sigles = GRILLE.cours.map((c) => c.sigle);
+
+  it('propose les paires à plus de 50 % des cours ni choisis ni déjà complétés', () => {
+    const r = recommandations(paires, sigles, { dejaCompletes: ['EXM1000'], aFaireEnEchange: ['EXM2000'] });
+    expect(r.map(cle)).toEqual(['EXM3000/h1']);
+  });
+
+  it('ne propose rien à 50 % ou moins', () => {
+    const r = recommandations(paires, sigles, { dejaCompletes: [], aFaireEnEchange: [] });
+    expect(r.every((c) => c.pourcentage > 50)).toBe(true);
+    expect(r.map(cle)).toEqual(['EXM1000/h1', 'EXM2000/h2', 'EXM3000/h1']);
+  });
+
+  it('ignore les cours hors de la grille', () => {
+    expect(recommandations(paires, ['EXM3000'], { dejaCompletes: [], aFaireEnEchange: [] }).map(cle)).toEqual(['EXM3000/h1']);
+  });
+});

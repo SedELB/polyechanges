@@ -1,0 +1,64 @@
+/* Thème « Graphite » (cahier des charges, section Interface). Police auto-hébergée par @fontsource. */
+@import '@fontsource/source-sans-3/400.css';
+@import '@fontsource/source-sans-3/600.css';
+
+:root {
+  color-scheme: light;
+  --fond: #fafaf9;
+  --surface: #ffffff;
+  --encre: #1c1917;
+  --secondaire: #57534e;
+  --ligne: #e7e5e4;
+  --accent: #4338ca;
+  --police: 'Source Sans 3', system-ui, sans-serif;
+}
+
+:root[data-theme='sombre'] {
+  color-scheme: dark;
+  --fond: #121212;
+  --surface: #1a1a1a;
+  --encre: #e7e5e4;
+  --secondaire: #a8a29e;
+  --ligne: #262626;
+  --accent: #a5b4fc;
+}
+
+/* Sans choix mémorisé, le thème suit le système. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='clair']) {
+    color-scheme: dark;
+    --fond: #121212;
+    --surface: #1a1a1a;
+    --encre: #e7e5e4;
+    --secondaire: #a8a29e;
+    --ligne: #262626;
+    --accent: #a5b4fc;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--police);
+  font-size: 100%;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
