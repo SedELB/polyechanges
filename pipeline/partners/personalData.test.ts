@@ -4,11 +4,11 @@ import type { University } from '../../shared/types.js';
 
 /**
  * Rien de nominatif n'est repris de MoveOn (décision du 26 nov. 2026) : ni le champ « Contact » des fiches, ni les
- * champs qui contiennent une adresse courriel. Vérifié sur le registre et sur les données publiées du site.
+ * champs qui contiennent une adresse courriel. Vérifié sur le registre.
  * Depuis la décision du 26 nov. 2026 (~18 h UTC), aucun `exchangeContact` n'est publié non plus : aucune donnée des
  * universités (valeurs, extraits, adresses) ne contient « @ » ni « mailto: ».
  */
-const FILES = ['data/universities.json', 'site/public/data/universities.json'];
+const FILES = ['data/universities.json'];
 
 /** Valeurs et extraits des faits MoveOn (`exchange.*`) qui contiennent « @ », sous la forme « identifiant.champ ». */
 function emailsInMoveOnFacts(universities: University[]): string[] {

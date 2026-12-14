@@ -50,8 +50,4 @@ describe('loadCriterion', () => {
     const dir = write('v1', { ...p, model: { ...p.model, pooling: 'sentence_embedding' } });
     expect(loadCriterion('v1', dir).params.model.pooling).toBe('sentence_embedding');
   });
-
-  it('v0 n’a pas de plafond', () => {
-    expect(loadCriterion('v0').params.titleOnlyMaxLevel).toBeUndefined();
-  });
 });

@@ -10,14 +10,6 @@ export default defineConfig({
           include: ['pipeline/**/*.test.ts', 'shared/**/*.test.ts'],
         },
       },
-      {
-        test: {
-          name: 'site',
-          environment: 'jsdom',
-          include: ['site/src/**/*.test.tsx', 'site/src/**/*.test.ts'],
-          setupFiles: ['site/src/test/setup.ts'],
-        },
-      },
     ],
   },
 });

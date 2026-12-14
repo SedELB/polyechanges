@@ -140,13 +140,14 @@ describe('mergeDashboard', () => {
   const dir = new URL('../../data/raw/moveon-tableau-de-bord/', import.meta.url);
   const realCopy = existsSync(dir) ? readdirSync(dir).find((f) => f.endsWith('.json')) : undefined;
   const registryFile = new URL('../../data/universities.json', import.meta.url);
-  it.skipIf(realCopy === undefined || !existsSync(registryFile))('copie réelle : les 15 du registre retrouvées, 121 ajoutées sans erreur', async () => {
+  it.skipIf(realCopy === undefined || !existsSync(registryFile))('copie réelle : les 4 universités coréennes du registre retrouvées, les autres partenaires ajoutés sans erreur', async () => {
     const body = readFileSync(new URL(realCopy!, dir));
     // Le registre d'avant la fusion : sans les universités que la fusion a déjà ajoutées (nom lu dans MoveOn).
     const registry = loadUniversities(registryFile.pathname.replace(/^\/([A-Za-z]:)/, '$1')).filter(
       (u) => u.provenance.name?.url !== MOVEON_DASHBOARD_URL,
     );
-    expect(registry).toHaveLength(15);
+    // Registre réduit aux 4 universités coréennes du MVP (ménage du 14 déc. 2026).
+    expect(registry).toHaveLength(4);
     const partners = parseMoveOnDashboard(body.toString('utf8'));
     const { universities, added, missing, invalidCoordinates } = mergeDashboard(registry, partners, await copyOf(body));
     expect(missing).toEqual([]);

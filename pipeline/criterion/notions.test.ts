@@ -1,6 +1,5 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { PolyCourse } from '../../shared/types.js';
 import { CRITERION_DIR, loadCriterion } from './loadCriterion.js';
 
 /** Les sous-dossiers de data/criterion/ qui contiennent un criterion.json. */
@@ -11,18 +10,18 @@ function criterionVersionsOnDisk(): string[] {
 }
 
 describe('grilles de notions', () => {
-  // lit les cours exportés (versionnés), pas la base locale : le test doit passer aussi dans GitHub Actions
+  // Lit les grilles versionnées (pas la base locale) : le test passe aussi dans GitHub Actions.
+  // L'ancien export du site (site/public/data/poly-courses.json), qui donnait la liste des cours comparés, a été retiré
+  // avec le site : chaque grille du critère est vérifiée.
   it.each(criterionVersionsOnDisk())(
-    'critère %s : chaque cours comparé a une grille de 5 à 10 notions bilingues aux id uniques',
+    'critère %s : chaque grille a de 5 à 10 notions bilingues aux id uniques',
     (version) => {
       const { notions } = loadCriterion(version);
-      const polyCourses: PolyCourse[] = JSON.parse(readFileSync('site/public/data/poly-courses.json', 'utf8'));
-      for (const c of polyCourses.filter((c) => c.compared)) {
-        const g = notions[c.sigle];
-        expect(g, c.sigle).toBeDefined();
-        expect(g.length).toBeGreaterThanOrEqual(5);
-        expect(g.length).toBeLessThanOrEqual(10);
-        expect(new Set(g.map((n) => n.id)).size).toBe(g.length);
+      expect(Object.keys(notions).length).toBeGreaterThan(0);
+      for (const [sigle, g] of Object.entries(notions)) {
+        expect(g.length, sigle).toBeGreaterThanOrEqual(5);
+        expect(g.length, sigle).toBeLessThanOrEqual(10);
+        expect(new Set(g.map((n) => n.id)).size, sigle).toBe(g.length);
         for (const n of g) {
           expect(n.fr.trim()).not.toBe('');
           expect(n.en.trim()).not.toBe('');
