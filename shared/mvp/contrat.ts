@@ -1,0 +1,222 @@
+/**
+ * Contrat des données du MVP « Corée du Sud » : la forme des fichiers JSON statiques que le pipeline écrit dans
+ * `web/public/data/` et que le site Angular charge. Types seulement (plus `SEUIL_CORRESPONDANCE`, tiré du cahier).
+ *
+ * Règles du cahier reprises ici :
+ * - aucune donnée inventée : une valeur inconnue vaut `null`, et l'interface affiche « Non disponible » ;
+ * - chaque donnée garde sa source (`Source` : adresse et date de consultation) ;
+ * - les textes MoveOn sont repris tels quels, sans interprétation ni conversion.
+ */
+
+/** Date ISO 8601 : `AAAA-MM-JJ` ou date-heure complète (`2026-12-14T15:04:05.000Z`). */
+export type DateIso = string;
+
+/** D'où vient une donnée : l'adresse lue et la date de consultation. */
+export interface Source {
+  url: string;
+  consulteLe: DateIso;
+}
+
+/** Un texte repris tel quel, avec sa source. */
+export interface TexteSource {
+  texte: string;
+  source: Source;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Profil : programmes, cohortes, concentrations
+// ---------------------------------------------------------------------------------------------------------------
+
+/** « actif » : le scénario est disponible ; « en-construction » : l'interface affiche « En construction ». */
+export type StatutProgramme = 'actif' | 'en-construction';
+
+/** Un programme de baccalauréat de Poly. Fichier : `programmes.json` (tableau). */
+export interface Programme {
+  /** Identifiant court, utilisé dans les noms de fichiers (ex. « LOG »). */
+  code: string;
+  /** Nom tel que publié par Poly (ex. « Génie logiciel »). */
+  nom: string;
+  statut: StatutProgramme;
+  source: Source;
+}
+
+/** Une concentration publiée par Poly pour une cohorte. */
+export interface Concentration {
+  /** Identifiant utilisé dans les noms de fichiers (lettres, chiffres, « - »). */
+  id: string;
+  /** Nom tel que publié (ex. « Classique », « I.A. et science des données »). */
+  nom: string;
+}
+
+/** Une année d'admission. Fichier : `cohortes/<programme>.json` (tableau). */
+export interface Cohorte {
+  /** Identifiant tel que publié, utilisé dans les noms de fichiers (ex. « A2026-H2027 »). */
+  id: string;
+  /** Libellé tel que publié. */
+  libelle: string;
+  concentrations: Concentration[];
+  source: Source;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Grille de cheminement
+// ---------------------------------------------------------------------------------------------------------------
+
+/** Trimestre d'une année du cheminement ; « ete » couvre le stage d'été. */
+export type Trimestre = 'automne' | 'hiver' | 'ete';
+
+/** Place d'un cours (ou d'une section) dans la grille officielle. */
+export interface PositionGrille {
+  /** Année du cheminement telle que la grille la donne (1 = première année). */
+  annee: number;
+  trimestre: Trimestre;
+  /** Intitulé de la colonne tel qu'il figure dans le PDF, s'il y en a un (`null` sinon). */
+  libelle: string | null;
+}
+
+/**
+ * Une exigence (préalable ou corequis). Toutes les exigences d'une liste doivent être respectées (« et ») ;
+ * une exigence `cours` l'est par n'importe lequel de ses sigles (« ou »).
+ * Ex. « INF1015 et (MTH1006 ou MTH1007) » : `[{ type: 'cours', sigles: ['INF1015'] },
+ * { type: 'cours', sigles: ['MTH1006', 'MTH1007'] }]`.
+ */
+export type Exigence =
+  | { type: 'cours'; sigles: string[] }
+  /** Préalable en crédits (« PRE : 55 crédits ») : total des crédits « Déjà complétés » requis. */
+  | { type: 'credits'; credits: number };
+
+/** Un cours de la grille. */
+export interface CoursGrille {
+  sigle: string;
+  titre: string;
+  credits: number;
+  /** Répartition des heures telle que publiée (ex. « 3-1.5-4.5 »), `null` si non publiée. */
+  heures: string | null;
+  position: PositionGrille;
+  /** Préalables (PRE). */
+  prealables: Exigence[];
+  /** Corequis (CO). */
+  corequis: Exigence[];
+  /** Document d'où viennent titre, crédits, heures, PRE et CO du cours. */
+  source: Source;
+}
+
+/** Sections que la grille laisse sans liste de cours pour l'instant (cahier : « vides pour l'instant »). */
+export type TypeSectionVide = 'choix' | 'specialises' | 'orientations' | 'projet-integrateur';
+
+/** Une section vide de la grille, avec le nombre de crédits que donne le PDF. */
+export interface SectionVide {
+  type: TypeSectionVide;
+  /** Intitulé tel qu'il figure dans le PDF (ex. « 3 crédits au choix »). */
+  libelle: string;
+  /** Crédits indiqués par le PDF ; `null` s'il n'en donne pas. */
+  credits: number | null;
+  /** Place dans la grille, si le PDF la place dans un trimestre. */
+  position: PositionGrille | null;
+}
+
+/** La grille d'une cohorte et d'une concentration. Fichier : `grilles/<programme>/<cohorte>/<concentration>.json`. */
+export interface Grille {
+  programme: string;
+  cohorte: string;
+  concentration: string;
+  /** Le PDF officiel de la grille (adresse sur share.polymtl.ca et date de consultation). */
+  pdf: Source;
+  cours: CoursGrille[];
+  sectionsVides: SectionVide[];
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Universités partenaires
+// ---------------------------------------------------------------------------------------------------------------
+
+/** Les textes de la fiche MoveOn, tels quels ; `null` = non publié. */
+export interface FicheMoveOn {
+  /** Nombre de places (ex. « Aucune place restante pour 2026-2027 »). */
+  places: TexteSource | null;
+  /** GPA minimum. */
+  gpa: TexteSource | null;
+  /** Tests préalables requis (exigences linguistiques). */
+  tests: TexteSource | null;
+  /** Nombre de candidats (ex. « 13 candidatures (2025-2026) ; 4 candidatures (2026-2027) »). */
+  candidats: TexteSource | null;
+}
+
+/** Une université partenaire. Fichier : `universites.json` (tableau, tous pays confondus). */
+export interface Universite {
+  /** Identifiant utilisé dans les noms de fichiers (ex. « kaist-kr »). */
+  id: string;
+  nom: string;
+  /** Code de pays ISO 3166-1 alpha-2 (ex. « KR »). */
+  pays: string;
+  /** Position sur le globe ; `null` si la source n'en publie pas. */
+  coordonnees: { lat: number; lng: number; source: Source } | null;
+  moveOn: FicheMoveOn;
+}
+
+/** Un cours publié par une université partenaire. */
+export interface CoursHote {
+  /** Identifiant unique dans l'université (référencé par `Correspondance.coursHote`). */
+  id: string;
+  code: string;
+  titre: string;
+  /** Crédits tels que publiés par l'université ; `null` si non publiés. */
+  credits: number | null;
+  /** Heures telles que publiées (texte), `null` si non publiées. */
+  heures: string | null;
+  /** Lien vers la description du cours ; `null` si aucune page ne la publie. */
+  lienDescription: string | null;
+  /** Document d'où vient le cours. */
+  source: Source;
+}
+
+/** Les cours d'une université. Fichier : `cours-hotes/<universite>.json`. */
+export interface FichierCoursHotes {
+  universite: string;
+  cours: CoursHote[];
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Correspondances (méthode M « notions couvertes », calculée à l'avance par le pipeline)
+// ---------------------------------------------------------------------------------------------------------------
+
+/** Les correspondances au-dessus de ce % sont affichées ; celles à ce % ou en dessous, à part (cahier). */
+export const SEUIL_CORRESPONDANCE = 50;
+
+/** Une notion d'un cours de Poly, tirée de sa description officielle. */
+export interface NotionCours {
+  id: string;
+  libelle: string;
+}
+
+/** Crédits et heures d'un cours, tels que publiés. */
+export interface ChargeCours {
+  credits: number | null;
+  heures: string | null;
+}
+
+/**
+ * La ressemblance estimée entre un cours de Poly et un cours de l'université. Une estimation calculée, jamais
+ * une équivalence officielle.
+ */
+export interface Correspondance {
+  /** Sigle du cours de Poly. */
+  sigle: string;
+  /** `CoursHote.id` du cours de l'université. */
+  coursHote: string;
+  /** Notions couvertes ÷ notions du cours de Poly, en % (0 à 100, non arrondi). */
+  pourcentage: number;
+  notionsCouvertes: NotionCours[];
+  notionsManquantes: NotionCours[];
+  poly: ChargeCours;
+  hote: ChargeCours;
+}
+
+/** Les correspondances calculées pour une université. Fichier : `correspondances/<universite>.json`. */
+export interface FichierCorrespondances {
+  universite: string;
+  /** Version du critère utilisée (ex. « v1 »). */
+  critere: string;
+  calculeLe: DateIso;
+  correspondances: Correspondance[];
+}
