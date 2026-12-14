@@ -1,0 +1,95 @@
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+import {
+  type Cohorte,
+  type Correspondance,
+  FICHIERS,
+  type FichierCorrespondances,
+  type FichierCoursHotes,
+  type Grille,
+  type Programme,
+  type Universite,
+} from '@shared/mvp';
+import { type CorrespondancesSeparees, recommandations, separerCorrespondances } from './correspondances';
+
+/**
+ * Résultat d'une lecture : les données, ou un fichier absent (l'interface affiche « Non disponible »), ou une
+ * erreur (fichier illisible, réseau).
+ */
+export type Resultat<T> = { etat: 'ok'; donnees: T } | { etat: 'absent' } | { etat: 'erreur'; message: string };
+
+/** Dossier des données, relatif au `base href` du site (`web/public/data/` dans le dépôt). */
+export const DOSSIER_DONNEES = 'data/';
+
+function transformer<T, U>(resultat: Resultat<T>, f: (donnees: T) => U): Resultat<U> {
+  return resultat.etat === 'ok' ? { etat: 'ok', donnees: f(resultat.donnees) } : resultat;
+}
+
+/**
+ * Accès aux fichiers JSON statiques écrits par le pipeline (contrat : `shared/mvp`). Lecture seule ; un fichier
+ * absent donne `{ etat: 'absent' }`, jamais une exception.
+ */
+@Injectable({ providedIn: 'root' })
+export class DonneesService {
+  private readonly http = inject(HttpClient);
+
+  programmes(): Promise<Resultat<Programme[]>> {
+    return this.lire(FICHIERS.programmes());
+  }
+
+  /** Cohortes d'un programme, chacune avec ses concentrations. */
+  cohortes(programme: string): Promise<Resultat<Cohorte[]>> {
+    return this.lire(FICHIERS.cohortes(programme));
+  }
+
+  grille(programme: string, cohorte: string, concentration: string): Promise<Resultat<Grille>> {
+    return this.lire(FICHIERS.grille(programme, cohorte, concentration));
+  }
+
+  /** Universités d'un pays (code ISO alpha-2). */
+  async universitesDuPays(pays: string): Promise<Resultat<Universite[]>> {
+    return transformer(await this.lire<Universite[]>(FICHIERS.universites()), (u) => u.filter((x) => x.pays === pays));
+  }
+
+  /** Fiche d'une université ; `absent` si le fichier ou l'université manque. */
+  async universite(id: string): Promise<Resultat<Universite>> {
+    const resultat = await this.lire<Universite[]>(FICHIERS.universites());
+    if (resultat.etat !== 'ok') return resultat;
+    const trouvee = resultat.donnees.find((u) => u.id === id);
+    return trouvee ? { etat: 'ok', donnees: trouvee } : { etat: 'absent' };
+  }
+
+  coursHotes(universite: string): Promise<Resultat<FichierCoursHotes>> {
+    return this.lire(FICHIERS.coursHotes(universite));
+  }
+
+  /** Correspondances d'une université pour les sigles « À faire en échange », séparées au seuil de 50 %. */
+  async correspondances(universite: string, sigles: readonly string[]): Promise<Resultat<CorrespondancesSeparees>> {
+    return transformer(await this.lireCorrespondances(universite), (c) => separerCorrespondances(c, sigles));
+  }
+
+  /** Cours de l'université à plus de 50 % pour les cours de la grille ni choisis ni déjà complétés. */
+  async recommandations(
+    universite: string,
+    grille: Grille,
+    choix: { dejaCompletes: readonly string[]; aFaireEnEchange: readonly string[] },
+  ): Promise<Resultat<Correspondance[]>> {
+    const sigles = grille.cours.map((c) => c.sigle);
+    return transformer(await this.lireCorrespondances(universite), (c) => recommandations(c, sigles, choix));
+  }
+
+  private async lireCorrespondances(universite: string): Promise<Resultat<Correspondance[]>> {
+    const fichier = await this.lire<FichierCorrespondances>(FICHIERS.correspondances(universite));
+    return transformer(fichier, (f) => f.correspondances);
+  }
+
+  private async lire<T>(chemin: string): Promise<Resultat<T>> {
+    try {
+      return { etat: 'ok', donnees: await firstValueFrom(this.http.get<T>(DOSSIER_DONNEES + chemin)) };
+    } catch (e) {
+      if (e instanceof HttpErrorResponse && e.status === 404) return { etat: 'absent' };
+      return { etat: 'erreur', message: e instanceof HttpErrorResponse ? `${chemin} : ${e.message}` : `${chemin} : ${String(e)}` };
+    }
+  }
+}

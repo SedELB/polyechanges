@@ -3,39 +3,29 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "workspaces": [
+    "pipeline",
+    "web"
+  ],
   "scripts": {
     "setup": "npm ci --ignore-scripts && npm rebuild esbuild onnxruntime-node",
-    "test": "vitest run",
-    "collect": "tsx pipeline/cli/collect.ts",
-    "partners:init": "tsx pipeline/cli/partners.ts init",
-    "partners:check": "tsx pipeline/cli/partners.ts check",
-    "partners:moveon": "tsx pipeline/cli/partners.ts moveon",
-    "source:add": "tsx pipeline/cli/sources.ts add",
-    "source:find": "tsx pipeline/cli/sources.ts find",
-    "verify-sources": "tsx pipeline/cli/sources.ts verify",
-    "refresh-sources": "tsx pipeline/cli/sources.ts refresh",
-    "refresh": "tsx pipeline/cli/refresh.ts",
-    "saved:xls-to-txt": "tsx pipeline/cli/xlsToTxt.ts",
-    "compare": "tsx pipeline/cli/compare.ts",
-    "export": "tsx pipeline/cli/export.ts",
-    "freeze": "tsx pipeline/cli/freeze.ts",
-    "test:model": "cross-env RUN_MODEL_TESTS=1 vitest run pipeline/compare/determinism.model.test.ts",
-    "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {
-    "@huggingface/transformers": "4.3.2",
-    "better-sqlite3": "^13.0.3",
-    "cheerio": "^1.2.0",
-    "robots-parser": "^3.0.1",
-    "unpdf": "^1.9.1",
-    "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "@types/better-sqlite3": "^9.6.0",
-    "@types/node": "^26.6.6",
-    "cross-env": "^10.1.0",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.0"
+    "dev": "npm run start -w web",
+    "build": "npm run typecheck -w pipeline && npm run build -w web",
+    "test": "npm run test -w pipeline && npm run test -w web",
+    "typecheck": "npm run typecheck -w pipeline",
+    "collect": "npm run collect -w pipeline --",
+    "partners:init": "npm run partners:init -w pipeline --",
+    "partners:check": "npm run partners:check -w pipeline --",
+    "partners:moveon": "npm run partners:moveon -w pipeline --",
+    "source:add": "npm run source:add -w pipeline --",
+    "source:find": "npm run source:find -w pipeline --",
+    "verify-sources": "npm run verify-sources -w pipeline --",
+    "refresh-sources": "npm run refresh-sources -w pipeline --",
+    "refresh": "npm run refresh -w pipeline --",
+    "saved:xls-to-txt": "npm run saved:xls-to-txt -w pipeline --",
+    "compare": "npm run compare -w pipeline --",
+    "export": "npm run export -w pipeline --",
+    "freeze": "npm run freeze -w pipeline --",
+    "test:model": "npm run test:model -w pipeline --"
   }
 }
