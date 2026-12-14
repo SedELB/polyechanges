@@ -1,0 +1,52 @@
+# Données du site (`web/public/data/`)
+
+Le site est **statique** : pas d'API. Le pipeline écrit ici des fichiers JSON, et le web les charge par HTTP
+(`data/<fichier>` relatif au `base href`) avec son service d'accès aux données (`web/src/app/donnees/`).
+
+- **Contrat** : les types sont dans `shared/mvp/contrat.ts`, les chemins dans `shared/mvp/fichiers.ts` (`FICHIERS`).
+  Le pipeline et le web utilisent les mêmes : ne pas écrire un chemin à la main.
+- **Aucune donnée inventée** : une valeur inconnue vaut `null`, et l'interface affiche « Non disponible ».
+- **Chaque donnée garde sa source** : `Source = { url, consulteLe }`, date ISO 8601.
+- **Fichier absent** : le web le signale proprement (état `absent`) au lieu de planter ; un fichier illisible donne
+  l'état `erreur`.
+- Les identifiants qui entrent dans un chemin (`programme`, `cohorte`, `concentration`, `universite`) ne contiennent
+  que lettres, chiffres, `.`, `_` et `-`.
+- Ce `README.md` n'est pas copié dans le site construit. Les données d'exemple des tests sont dans
+  `web/src/testing/` : elles ne sont jamais servies.
+
+## Fichiers attendus
+
+| Fichier | Type (`shared/mvp/contrat.ts`) | Contenu |
+| --- | --- | --- |
+| `programmes.json` | `Programme[]` | Les programmes de bac de Poly ; `statut` vaut `actif` (Génie logiciel) ou `en-construction`. |
+| `cohortes/<programme>.json` | `Cohorte[]` | Les cohortes d'un programme (les 5 dernières), chacune avec ses concentrations publiées. |
+| `grilles/<programme>/<cohorte>/<concentration>.json` | `Grille` | La grille : URL du PDF source, cours (année, trimestre, crédits, heures, PRE, CO), sections vides avec leurs crédits. |
+| `universites.json` | `Universite[]` | Toutes les universités partenaires retenues, tous pays confondus, avec les textes MoveOn tels quels. |
+| `cours-hotes/<universite>.json` | `FichierCoursHotes` | Les cours publiés par une université, chacun avec le lien vers sa description et sa source. |
+| `correspondances/<universite>.json` | `FichierCorrespondances` | Le % calculé à l'avance pour chaque paire (cours de Poly, cours de l'université), notions couvertes et manquantes, crédits et heures des deux cours. |
+
+## Ce que le web en tire
+
+Ce qui était prévu comme points d'accès d'une API devient la lecture d'un fichier, puis un filtre fait dans le
+navigateur :
+
+| Besoin | Fichier lu | Traitement |
+| --- | --- | --- |
+| Programmes | `programmes.json` | — |
+| Cohortes et concentrations d'un programme | `cohortes/<programme>.json` | — |
+| Grille d'une cohorte et d'une concentration | `grilles/<programme>/<cohorte>/<concentration>.json` | — |
+| Universités d'un pays | `universites.json` | filtre sur `pays` |
+| Fiche d'une université | `universites.json` | recherche par `id` |
+| Correspondances pour une université et des sigles « à faire en échange » | `correspondances/<universite>.json` | filtre sur `sigle` ; au-dessus de `SEUIL_CORRESPONDANCE` (50 %) d'un côté, à 50 % ou moins à part |
+| Recommandations | `correspondances/<universite>.json` + la grille | correspondances au-dessus de 50 % pour les cours de la grille ni « À faire en échange » ni « Déjà complétés » |
+
+## Règles par fichier
+
+- `Grille.cours[].prealables` et `corequis` : liste d'exigences toutes requises (« et ») ; une exigence
+  `{ type: 'cours', sigles }` est respectée par l'un de ses sigles (« ou ») ; `{ type: 'credits', credits }` est un
+  préalable en crédits (« PRE : 55 crédits »).
+- `Grille.sectionsVides[].credits` : le nombre que donne le PDF, `null` s'il n'en donne pas.
+- `Universite.moveOn` : `places`, `gpa`, `tests` (exigences linguistiques), `candidats`, chacun
+  `{ texte, source }` repris tel quel (avec ses années), ou `null` si MoveOn ne le publie pas. Rien de nominatif.
+- `Correspondance.pourcentage` = notions couvertes ÷ notions du cours de Poly × 100, non arrondi ; c'est une
+  estimation, jamais une équivalence officielle. `coursHote` renvoie à `CoursHote.id` du même établissement.

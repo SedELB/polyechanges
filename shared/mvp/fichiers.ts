@@ -1,0 +1,24 @@
+/**
+ * Chemins des fichiers JSON statiques, relatifs au dossier des données (`web/public/data/` dans le dépôt, `data/`
+ * sous l'adresse du site). Le pipeline les écrit et le web les lit avec ces mêmes fonctions.
+ */
+
+/** Un identifiant utilisé dans un chemin : lettres, chiffres, « . », « _ » et « - » seulement. */
+const SEGMENT = /^[A-Za-z0-9._-]+$/;
+
+function segment(valeur: string): string {
+  if (!SEGMENT.test(valeur) || valeur === '.' || valeur === '..') {
+    throw new Error(`Identifiant invalide dans un chemin de données : « ${valeur} »`);
+  }
+  return valeur;
+}
+
+export const FICHIERS = {
+  programmes: (): string => 'programmes.json',
+  cohortes: (programme: string): string => `cohortes/${segment(programme)}.json`,
+  grille: (programme: string, cohorte: string, concentration: string): string =>
+    `grilles/${segment(programme)}/${segment(cohorte)}/${segment(concentration)}.json`,
+  universites: (): string => 'universites.json',
+  coursHotes: (universite: string): string => `cours-hotes/${segment(universite)}.json`,
+  correspondances: (universite: string): string => `correspondances/${segment(universite)}.json`,
+} as const;
