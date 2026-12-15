@@ -1,0 +1,487 @@
+{
+  "universite": "korea-kr",
+  "critere": "v1",
+  "calculeLe": "2026-12-15",
+  "correspondances": [
+    {
+      "sigle": "INF1007",
+      "coursHote": "KECE208",
+      "pourcentage": 25,
+      "notionsCouvertes": [
+        {
+          "id": "problem-solving-algorithms",
+          "libelle": "résolution de problèmes et algorithmes"
+        },
+        {
+          "id": "python-data-structures-functions",
+          "libelle": "structures de données et fonctions en Python"
+        },
+        {
+          "id": "input-output-files",
+          "libelle": "entrées, sorties et fichiers"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "operating-system-files",
+          "libelle": "système d'exploitation et gestion de fichiers"
+        },
+        {
+          "id": "control-structures",
+          "libelle": "structures de contrôle"
+        },
+        {
+          "id": "internal-data-representation",
+          "libelle": "représentation interne des données"
+        },
+        {
+          "id": "number-bases",
+          "libelle": "bases de numération"
+        },
+        {
+          "id": "python-basics",
+          "libelle": "variables, types de données, expressions et opérateurs en Python"
+        },
+        {
+          "id": "classes-objects",
+          "libelle": "classes et objets"
+        },
+        {
+          "id": "inheritance-polymorphism",
+          "libelle": "héritage et polymorphisme"
+        },
+        {
+          "id": "structured-design",
+          "libelle": "conception structurée et raffinements successifs"
+        },
+        {
+          "id": "testing-debugging",
+          "libelle": "tests et outils de correction"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "4-4-4"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      }
+    },
+    {
+      "sigle": "INF1500",
+      "coursHote": "KECE207",
+      "pourcentage": 36.36363636363637,
+      "notionsCouvertes": [
+        {
+          "id": "digital-data-representation",
+          "libelle": "représentation interne des données dans les systèmes numériques"
+        },
+        {
+          "id": "boolean-algebra",
+          "libelle": "algèbre de Boole"
+        },
+        {
+          "id": "logic-gates",
+          "libelle": "portes logiques"
+        },
+        {
+          "id": "combinational-logic",
+          "libelle": "fonctions logiques combinatoires"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "error-detection-correction",
+          "libelle": "détection et correction d'erreurs"
+        },
+        {
+          "id": "karnaugh-maps",
+          "libelle": "simplification par tables de Karnaugh"
+        },
+        {
+          "id": "finite-state-machines",
+          "libelle": "machines à états finis"
+        },
+        {
+          "id": "flip-flops",
+          "libelle": "bascules et bistables"
+        },
+        {
+          "id": "sequential-systems",
+          "libelle": "systèmes séquentiels synchrones et asynchrones"
+        },
+        {
+          "id": "multiplexers-registers-counters",
+          "libelle": "multiplexeurs, codeurs, registres, compteurs"
+        },
+        {
+          "id": "alu",
+          "libelle": "unité arithmétique et logique"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      }
+    },
+    {
+      "sigle": "INF1600",
+      "coursHote": "KECE343",
+      "pourcentage": 90.9090909090909,
+      "notionsCouvertes": [
+        {
+          "id": "microcomputer-components",
+          "libelle": "composants d'un micro-ordinateur : microprocesseur, mémoires et bus"
+        },
+        {
+          "id": "peripherals",
+          "libelle": "périphériques"
+        },
+        {
+          "id": "memory-hierarchy",
+          "libelle": "hiérarchie de mémoire"
+        },
+        {
+          "id": "cache",
+          "libelle": "mémoire cache"
+        },
+        {
+          "id": "execution-cycle",
+          "libelle": "boucle d'exécution sur un processeur simple"
+        },
+        {
+          "id": "instruction-encoding",
+          "libelle": "représentation des instructions binaires et mnémoniques"
+        },
+        {
+          "id": "assembly-programming",
+          "libelle": "programmation en assembleur"
+        },
+        {
+          "id": "addressing-modes",
+          "libelle": "adressage, alignement et représentation des données"
+        },
+        {
+          "id": "assembly-high-level",
+          "libelle": "lien entre l'assembleur et un langage de haut niveau"
+        },
+        {
+          "id": "pipeline",
+          "libelle": "pipeline du microprocesseur"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "polling-interrupts",
+          "libelle": "scrutation et interruption"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      }
+    },
+    {
+      "sigle": "INF2010",
+      "coursHote": "KECE208",
+      "pourcentage": 80,
+      "notionsCouvertes": [
+        {
+          "id": "sequential-data-structures",
+          "libelle": "structures séquentielles : listes, piles, files, vecteurs"
+        },
+        {
+          "id": "binary-trees",
+          "libelle": "arbres binaires"
+        },
+        {
+          "id": "balanced-trees",
+          "libelle": "arbres équilibrés"
+        },
+        {
+          "id": "priority-queues",
+          "libelle": "files de priorité"
+        },
+        {
+          "id": "string-algorithms",
+          "libelle": "algorithmes sur chaînes de caractères"
+        },
+        {
+          "id": "graph-implementation",
+          "libelle": "implémentation de graphes"
+        },
+        {
+          "id": "graph-traversal",
+          "libelle": "parcours de graphes"
+        },
+        {
+          "id": "set-data-structures",
+          "libelle": "ensembles"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "element-insertion-search-and-removal",
+          "libelle": "insertion, recherche et retrait d'éléments"
+        },
+        {
+          "id": "sorting-algorithms",
+          "libelle": "algorithmes de tri"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      }
+    },
+    {
+      "sigle": "INF2610",
+      "coursHote": "KECE343",
+      "pourcentage": 25,
+      "notionsCouvertes": [
+        {
+          "id": "operating-system-structure",
+          "libelle": "structure des systèmes d'exploitation"
+        },
+        {
+          "id": "memory-management",
+          "libelle": "gestion de la mémoire"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "process-management",
+          "libelle": "gestion de processus"
+        },
+        {
+          "id": "process-synchronization",
+          "libelle": "synchronisation de processus"
+        },
+        {
+          "id": "process-scheduling",
+          "libelle": "ordonnancement de processus"
+        },
+        {
+          "id": "threads",
+          "libelle": "processus légers"
+        },
+        {
+          "id": "deadlocks",
+          "libelle": "interblocage"
+        },
+        {
+          "id": "real-time-operating-systems",
+          "libelle": "systèmes d'exploitation temps réel"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      }
+    },
+    {
+      "sigle": "LOG1810",
+      "coursHote": "KECE208",
+      "pourcentage": 25,
+      "notionsCouvertes": [
+        {
+          "id": "algorithms-recursion",
+          "libelle": "algorithmes : définition, analyse, récursivité"
+        },
+        {
+          "id": "graph-theory",
+          "libelle": "théorie des graphes"
+        },
+        {
+          "id": "trees",
+          "libelle": "arbres"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "sets-logic",
+          "libelle": "ensembles et logique de base"
+        },
+        {
+          "id": "proof-techniques",
+          "libelle": "techniques de preuves : règles d'inférence et de déduction"
+        },
+        {
+          "id": "relations-functions",
+          "libelle": "relations et fonctions"
+        },
+        {
+          "id": "number-theory",
+          "libelle": "théorie des nombres : arithmétique, congruences"
+        },
+        {
+          "id": "cryptography",
+          "libelle": "application à la cryptographie"
+        },
+        {
+          "id": "combinatorics",
+          "libelle": "combinatoire : énumération, permutations et combinaisons"
+        },
+        {
+          "id": "recurrence-relations",
+          "libelle": "relations de récurrence"
+        },
+        {
+          "id": "formal-languages",
+          "libelle": "langages et grammaires"
+        },
+        {
+          "id": "automata-turing",
+          "libelle": "automates finis, machines de Turing"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-3-3"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      }
+    },
+    {
+      "sigle": "MTH1008",
+      "coursHote": "KECE232",
+      "pourcentage": 25,
+      "notionsCouvertes": [
+        {
+          "id": "vector-spaces",
+          "libelle": "espaces de vecteurs et noyau"
+        },
+        {
+          "id": "orthogonality-projections",
+          "libelle": "orthogonalité et projections"
+        },
+        {
+          "id": "eigenvalues",
+          "libelle": "valeurs propres et vecteurs propres"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "gaussian-elimination",
+          "libelle": "élimination à l'aide de matrices"
+        },
+        {
+          "id": "matrix-operations-inverse",
+          "libelle": "opérations matricielles et inverses"
+        },
+        {
+          "id": "lu-factorization",
+          "libelle": "factorisations A=LU et A=LDU"
+        },
+        {
+          "id": "rank-basis-dimension",
+          "libelle": "rang, indépendance, base et dimension"
+        },
+        {
+          "id": "least-squares",
+          "libelle": "approximations par moindres carrés"
+        },
+        {
+          "id": "gram-schmidt",
+          "libelle": "bases orthogonales et procédé de Gram-Schmidt"
+        },
+        {
+          "id": "diagonalization",
+          "libelle": "diagonalisation"
+        },
+        {
+          "id": "positive-definite",
+          "libelle": "matrices symétriques et définies positives"
+        },
+        {
+          "id": "svd",
+          "libelle": "décomposition en valeurs singulières"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-2-4"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      }
+    },
+    {
+      "sigle": "MTH2304",
+      "coursHote": "KECE209",
+      "pourcentage": 40,
+      "notionsCouvertes": [
+        {
+          "id": "probability-theory",
+          "libelle": "probabilités"
+        },
+        {
+          "id": "random-variables",
+          "libelle": "variables aléatoires"
+        },
+        {
+          "id": "random-vectors",
+          "libelle": "vecteurs aléatoires"
+        },
+        {
+          "id": "convergence-of-random-variables",
+          "libelle": "convergence des variables aléatoires"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "conditional-probability-and-bayes-theorem",
+          "libelle": "probabilité conditionnelle et théorème de Bayes"
+        },
+        {
+          "id": "central-limit-theorem",
+          "libelle": "théorème limite central"
+        },
+        {
+          "id": "descriptive-statistics",
+          "libelle": "statistique descriptive"
+        },
+        {
+          "id": "point-and-interval-estimation",
+          "libelle": "estimation ponctuelle et par intervalle"
+        },
+        {
+          "id": "hypothesis-testing",
+          "libelle": "test d'hypothèses"
+        },
+        {
+          "id": "simple-linear-regression",
+          "libelle": "régression linéaire simple"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "4-2-6"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      }
+    }
+  ]
+}
