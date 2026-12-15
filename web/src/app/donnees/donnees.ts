@@ -64,7 +64,7 @@ export class DonneesService {
     return this.lire(FICHIERS.coursHotes(universite));
   }
 
-  /** Correspondances d'une université pour les sigles « À faire en échange », séparées au seuil de 50 %. */
+  /** Correspondances d’une université pour les sigles « À faire en échange » : au-dessus de 50 %, et de 25 à 50 % à part. */
   async correspondances(universite: string, sigles: readonly string[]): Promise<Resultat<CorrespondancesSeparees>> {
     return transformer(await this.lireCorrespondances(universite), (c) => separerCorrespondances(c, sigles));
   }
