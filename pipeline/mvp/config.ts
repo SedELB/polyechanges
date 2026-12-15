@@ -84,3 +84,12 @@ export const CYCLES_SUP_FERMES: Record<string, string> = {
 
 /** Résumé versionné du calcul des correspondances (répartition des % par université). */
 export const CORRESPONDANCES_RESUME = 'data/mvp/correspondances-LOG.md';
+
+/**
+ * Descriptions qui nomment une personne (auteur d'un manuel cité) : leur texte reste hors de git, dans
+ * TEXTES_HORS_GIT, comme les fiches de cours POSTECH (décision du 15 déc. 2026).
+ */
+export const DESCRIPTIONS_NOMINATIVES: Record<string, string[]> = { 'kaist-kr': ['EE.49904(071)'] };
+
+/** Texte des descriptions nominatives (fichier non versionné, écrit par `npm run cours-hotes`). */
+export const TEXTES_HORS_GIT = `${DOSSIER_COPIES_HOTES}/textes-hors-git.json`;

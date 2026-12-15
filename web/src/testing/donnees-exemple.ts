@@ -90,8 +90,8 @@ export const UNIVERSITES: Universite[] = [
 export const COURS_HOTES: FichierCoursHotes = {
   universite: 'exemple-aa',
   cours: [
-    { id: 'h1', code: 'H1', titre: 'Cours hôte d’exemple 1', credits: null, heures: null, lienDescription: null, niveau: null, source: SOURCE },
-    { id: 'h2', code: 'H2', titre: 'Cours hôte d’exemple 2', credits: null, heures: null, lienDescription: null, niveau: null, source: SOURCE },
+    { id: 'h1', code: 'H1', titre: 'Cours hôte d’exemple 1', credits: null, heures: null, lienDescription: null, niveau: null, comparaison: 'description-absente', descriptionGenerale: false, source: SOURCE },
+    { id: 'h2', code: 'H2', titre: 'Cours hôte d’exemple 2', credits: null, heures: null, lienDescription: null, niveau: null, comparaison: 'description-absente', descriptionGenerale: false, source: SOURCE },
   ],
 };
 

@@ -60,3 +60,10 @@ navigateur :
   premier cycle ne sont pas autorisés à prendre des cours de deuxième cycle. »).
 - `CoursHote.lienDescription` : la page officielle d'où vient la description (pour POSTECH, la fiche de cours de la
   section listée ; pour SNU, la page du département ou son catalogue PDF 2020), `null` si aucune page lue ne la publie.
+- `CoursHote.comparaison` : `'comparee'`, ou la raison pour laquelle le cours n'est pas comparé :
+  `'description-absente'`, `'description-coreen-seulement'` (le modèle du critère ne lit que l'anglais ; afficher
+  « Description en coréen seulement : non comparée »), `'cycles-superieurs-fermes'` (KAIST et Korea University).
+- `CoursHote.descriptionGenerale` : `true` quand la description est celle du cours-cadre d'un cours à sujet variable
+  (« 특강 », « Special Topics », « Topics in », séminaire, titre « Cours : sujet ») ; le cours reste comparé, afficher
+  « Description générale du cours : le sujet de cette session peut différer ». Les fiches de section POSTECH et les
+  descriptions KAIST données avec leur sujet « 〈…〉 » sont propres à la session.

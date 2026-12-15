@@ -18,6 +18,7 @@ import {
   CRITERE,
   CYCLES_SUP_FERMES,
   DOSSIER_COLLECTE_HOTES,
+  DOSSIER_COPIES_HOTES,
   DOSSIER_SORTIE,
   DOSSIER_TRANSCRIPTIONS,
   NOMBRE_COHORTES,
@@ -30,7 +31,7 @@ import {
   UNIVERSITES_RETENUES,
 } from '../config.js';
 import { calculerCorrespondances, coursComparables, fermeturesCyclesSup } from '../partenaires/correspondances.js';
-import { lireCollecte, versFichierCoursHotes } from '../partenaires/coursHotes.js';
+import { lireCollecte, relireCopiesBrutes, versFichierCoursHotes } from '../partenaires/coursHotes.js';
 import { rapportCorrespondances, type ResumeUniversite } from '../partenaires/rapportCorrespondances.js';
 import { lireUniversites } from '../partenaires/universites.js';
 import { dernieresCohortes, lireCheminements, versCohortes } from '../poly/cheminements.js';
@@ -65,8 +66,13 @@ async function main(): Promise<void> {
   ecrireJson(sortie(FICHIERS.universites()), universites);
   console.log(`universités : ${universites.map((u) => u.id).join(', ')}`);
 
-  const collectes = UNIVERSITES_RETENUES.map((u) => lireCollecte(join(DOSSIER_COLLECTE_HOTES, `${u}.json`)));
-  for (const c of collectes) ecrireJson(sortie(FICHIERS.coursHotes(c.universite)), versFichierCoursHotes(c));
+  // Cours des universités ; le texte des fiches POSTECH est relu dans data/raw (hors git).
+  const fermetures = fermeturesCyclesSup(JSON.parse(readFileSync(UNIVERSITES, 'utf8')), CYCLES_SUP_FERMES);
+  const ferme = (u: string): boolean => fermetures.some((f) => f.universite === u);
+  const collectes = await Promise.all(
+    UNIVERSITES_RETENUES.map((u) => relireCopiesBrutes(lireCollecte(join(DOSSIER_COLLECTE_HOTES, `${u}.json`)), DOSSIER_COPIES_HOTES)),
+  );
+  for (const c of collectes) ecrireJson(sortie(FICHIERS.coursHotes(c.universite)), versFichierCoursHotes(c, ferme(c.universite)));
   console.log(`cours des universités : ${collectes.map((c) => `${c.universite} ${c.cours.length}`).join(', ')}`);
 
   // Notions (méthode M) des cours de grille : critère v1 gelé, sinon data/mvp/notions-ajoutees.json.
@@ -78,12 +84,11 @@ async function main(): Promise<void> {
 
   // Correspondances (méthode M, critère v1 gelé) : chaque cours de grille qui a des notions, contre chaque cours
   // de l'université dont la description est publiée (sans les cycles supérieurs là où ils sont fermés au bac).
-  const fermetures = fermeturesCyclesSup(JSON.parse(readFileSync(UNIVERSITES, 'utf8')), CYCLES_SUP_FERMES);
   const embedder = await createLocalEmbedder(critere.params.model, modelsDir());
   const calculeLe = new Date().toISOString().slice(0, 10);
   const resumes: ResumeUniversite[] = [];
   for (const c of collectes) {
-    const comparables = coursComparables(c, fermetures.some((f) => f.universite === c.universite));
+    const comparables = coursComparables(c, ferme(c.universite));
     const correspondances = await calculerCorrespondances(poly, comparables.cours, embedder, critere.params.detectThreshold);
     const fichier: FichierCorrespondances = { universite: c.universite, critere: CRITERE, calculeLe, correspondances };
     ecrireJson(sortie(FICHIERS.correspondances(c.universite)), fichier);

@@ -10,7 +10,7 @@ import { scoreNotions } from '../../criterion/content.js';
 import type { Embedder } from '../../criterion/embedder.js';
 import { splitPassages } from '../../criterion/passages.js';
 import type { CoursPolyCompare, NotionPoly } from '../poly/notions.js';
-import type { CollecteHotes } from './coursHotes.js';
+import { comparaison, type CollecteHotes } from './coursHotes.js';
 
 /** Une université qui ferme ses cours de cycles supérieurs aux étudiants de bac, et le texte MoveOn qui le dit. */
 export interface FermetureCyclesSup {
@@ -54,6 +54,8 @@ export interface CoursHoteCompare {
 export interface Comparables {
   cours: CoursHoteCompare[];
   sansDescription: number;
+  /** Description en coréen seulement : non comparée (décision du 15 déc. 2026). */
+  coreenSeulement: number;
   cyclesSuperieursExclus: number;
 }
 
@@ -63,26 +65,25 @@ export interface Comparables {
  */
 export function coursComparables(collecte: CollecteHotes, cyclesSupFermes: boolean): Comparables {
   let sansDescription = 0;
+  let coreenSeulement = 0;
   let cyclesSuperieursExclus = 0;
   const cours: CoursHoteCompare[] = [];
   for (const c of collecte.cours) {
-    if (cyclesSupFermes && c.niveau === 'cycles-superieurs') {
-      cyclesSuperieursExclus++;
-      continue;
-    }
-    if (!c.description) {
-      sansDescription++;
-      continue;
-    }
+    const raison = comparaison(c, cyclesSupFermes);
+    if (raison === 'cycles-superieurs-fermes') cyclesSuperieursExclus++;
+    if (raison === 'description-absente') sansDescription++;
+    if (raison === 'description-coreen-seulement') coreenSeulement++;
+    if (raison !== 'comparee' || !c.description) continue;
+    if (c.description.texte === undefined) throw new Error(`${collecte.universite} ${c.code} : texte non relu (relireCopiesBrutes)`);
     cours.push({
       id: c.code,
       titre: c.titre,
       description: c.description.texte,
-      plan: c.description.plan,
+      plan: c.description.plan ?? null,
       charge: { credits: c.credits, heures: c.heures },
     });
   }
-  return { cours, sansDescription, cyclesSuperieursExclus };
+  return { cours, sansDescription, coreenSeulement, cyclesSuperieursExclus };
 }
 
 /** Vecteurs gardés en mémoire pour un calcul : une notion ou un passage n'est calculé qu'une fois. */

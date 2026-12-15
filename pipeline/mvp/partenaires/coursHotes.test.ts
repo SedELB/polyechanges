@@ -1,12 +1,22 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FICHIERS } from '../../../shared/mvp/index.js';
-import { DOSSIER_COLLECTE_HOTES, DOSSIER_SORTIE, UNIVERSITES_RETENUES } from '../config.js';
-import { lireCollecte, niveauPublie, versCoursHote, versFichierCoursHotes } from './coursHotes.js';
+import { CYCLES_SUP_FERMES, DOSSIER_COLLECTE_HOTES, DOSSIER_COPIES_HOTES, DOSSIER_SORTIE, UNIVERSITES_RETENUES } from '../config.js';
+import {
+  comparaison,
+  descriptionGenerale,
+  lireCollecte,
+  niveauPublie,
+  relireCopiesBrutes,
+  versCoursHote,
+  versFichierCoursHotes,
+} from './coursHotes.js';
 
 const collectes = UNIVERSITES_RETENUES.map((u) => lireCollecte(join(DOSSIER_COLLECTE_HOTES, `${u}.json`)));
 const de = (u: string) => collectes.find((c) => c.universite === u)!;
+const ferme = (u: string): boolean => u in CYCLES_SUP_FERMES;
+const copies = existsSync(join(DOSSIER_COPIES_HOTES, 'index.json'));
 
 describe('cours des universités (data/mvp/cours-hotes)', () => {
   it('reprend toutes les listes publiées', () => {
@@ -40,17 +50,70 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
 
   it('exporte le lien de la description, jamais son texte', () => {
     const kaist = de('kaist-kr').cours.find((x) => x.code === 'CS.10001')!;
-    const exporte = versCoursHote(kaist);
-    expect(exporte).toMatchObject({ id: 'CS.10001', code: 'CS.10001', lienDescription: 'https://cs.kaist.ac.kr/education/undergraduate', niveau: 'premier-cycle' });
-    expect(JSON.stringify(exporte)).not.toContain(kaist.description!.texte.slice(0, 30));
-    const sans = de('korea-kr').cours.find((x) => !x.description)!;
-    expect(versCoursHote(sans).lienDescription).toBeNull();
+    const exporte = versCoursHote(kaist, true);
+    expect(exporte).toMatchObject({
+      id: 'CS.10001',
+      code: 'CS.10001',
+      lienDescription: 'https://cs.kaist.ac.kr/education/undergraduate',
+      niveau: 'premier-cycle',
+      comparaison: 'comparee',
+      descriptionGenerale: false,
+    });
+    expect(JSON.stringify(exporte)).not.toContain(kaist.description!.texte!.slice(0, 30));
+    for (const c of collectes) expect(JSON.stringify(c), c.universite).not.toMatch(/Levy|교수님/);
+    const sans = de('korea-kr').cours.find((x) => !x.description && x.niveau === 'premier-cycle')!;
+    expect(versCoursHote(sans, true)).toMatchObject({ lienDescription: null, comparaison: 'description-absente' });
+  });
+
+  it('ne versionne ni le texte ni le plan des fiches POSTECH et des descriptions nominatives', () => {
+    const kaist = de('kaist-kr').cours.find((x) => x.code === 'EE.49904(071)')!;
+    expect(Object.keys(kaist.description!).sort()).toEqual(['langue', 'source']);
+    for (const x of de('postech-kr').cours) {
+      expect(x.description, x.code).not.toBeNull();
+      expect(Object.keys(x.description!).sort(), x.code).toEqual(['langue', 'source']);
+    }
+  });
+
+  it.skipIf(!copies)('relit le texte des fiches POSTECH dans les copies brutes de data/raw', async () => {
+    const relue = await relireCopiesBrutes(de('postech-kr'), DOSSIER_COPIES_HOTES);
+    expect(relue.cours.filter((x) => (x.description?.texte?.length ?? 0) >= 20)).toHaveLength(179);
+    expect(relue.cours.filter((x) => x.description?.plan)).toHaveLength(167);
+    const kaist = await relireCopiesBrutes(de('kaist-kr'), DOSSIER_COPIES_HOTES);
+    const nominative = kaist.cours.find((x) => x.code === 'EE.49904(071)')!;
+    expect(nominative.description?.texte?.length).toBeGreaterThan(20);
+    expect(kaist.cours.filter((x) => x.description?.texte === undefined && x.description)).toEqual([]);
+  });
+
+  it('dit pourquoi un cours n’est pas comparé : cycles supérieurs fermés, description absente ou en coréen seulement', () => {
+    const raisons = collectes.map((c) => {
+      const n: Record<string, number> = {};
+      for (const x of c.cours) n[comparaison(x, ferme(c.universite))] = (n[comparaison(x, ferme(c.universite))] ?? 0) + 1;
+      return [c.universite, n];
+    });
+    expect(raisons).toEqual([
+      ['kaist-kr', { comparee: 141, 'cycles-superieurs-fermes': 220, 'description-absente': 4, 'description-coreen-seulement': 1 }],
+      ['korea-kr', { comparee: 39, 'cycles-superieurs-fermes': 88, 'description-absente': 38 }],
+      ['postech-kr', { comparee: 138, 'description-coreen-seulement': 41 }],
+      ['snu-kr', { comparee: 71, 'description-absente': 22, 'description-coreen-seulement': 1 }],
+    ]);
+  });
+
+  it('signale les cours à sujet variable dont la description est celle du cours-cadre', () => {
+    const generales = (u: string) => de(u).cours.filter(descriptionGenerale).map((x) => x.code);
+    expect(generales('snu-kr')).toContain('M1522.004700');
+    expect(generales('snu-kr')).toHaveLength(16);
+    expect(generales('kaist-kr')).toHaveLength(37);
+    expect(generales('korea-kr')).toEqual(['MATH469', 'MATH487']);
+    // Fiche de la section (POSTECH) ou description du sujet « 〈…〉 » (KAIST) : propre à la session.
+    expect(generales('postech-kr')).toEqual([]);
+    expect(generales('kaist-kr').filter((c) => c.startsWith('EE.49904'))).toEqual([]);
+    expect(generales('kaist-kr')).toContain('EE.49901');
   });
 
   it('web/public/data/cours-hotes est la traduction exacte de la collecte', () => {
     for (const c of collectes) {
       const ecrit = JSON.parse(readFileSync(join(DOSSIER_SORTIE, FICHIERS.coursHotes(c.universite)), 'utf8'));
-      expect(ecrit).toEqual(versFichierCoursHotes(c));
+      expect(ecrit).toEqual(versFichierCoursHotes(c, ferme(c.universite)));
     }
   });
 });
