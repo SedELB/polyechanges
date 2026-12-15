@@ -51,3 +51,9 @@ export const NOTIONS_AJOUTEES = 'data/mvp/notions-ajoutees.json';
 
 /** Dossier des fichiers servis par le site. */
 export const DOSSIER_SORTIE = 'web/public/data';
+
+/** Faits déjà sourcés sur les universités partenaires (MoveOn, Wikipédia). */
+export const UNIVERSITES = 'data/universities.json';
+
+/** Universités retenues pour le MVP (cahier : les 4 universités coréennes). */
+export const UNIVERSITES_RETENUES = ['kaist-kr', 'korea-kr', 'postech-kr', 'snu-kr'] as const;
