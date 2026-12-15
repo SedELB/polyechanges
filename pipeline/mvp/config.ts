@@ -57,3 +57,30 @@ export const UNIVERSITES = 'data/universities.json';
 
 /** Universités retenues pour le MVP (cahier : les 4 universités coréennes). */
 export const UNIVERSITES_RETENUES = ['kaist-kr', 'korea-kr', 'postech-kr', 'snu-kr'] as const;
+
+/** Copies brutes des pages officielles lues pour les cours des universités (non versionnées, comme data/raw). */
+export const DOSSIER_COPIES_HOTES = 'data/raw/mvp-cours-hotes';
+
+/** Cours des universités tels que collectés, avec leurs descriptions (versionnés ; lus par `npm run donnees`). */
+export const DOSSIER_COLLECTE_HOTES = 'data/mvp/cours-hotes';
+
+/** Preuve des descriptions introuvables (pages lues, cours sans description). */
+export const PREUVE_DESCRIPTIONS = 'data/preuves/descriptions-cours-hotes.md';
+
+/** Version du critère de ressemblance (gelée, data/criterion/v1). */
+export const CRITERE = 'v1';
+
+/** Preuve des cours de grille sans notions (description absente de la page du programme). */
+export const PREUVE_NOTIONS = 'data/preuves/notions-cours-poly.md';
+
+/**
+ * Universités qui ferment leurs cours de cycles supérieurs aux étudiants de bac, et la phrase de leur fiche MoveOn qui
+ * le dit (vérifiée à chaque calcul dans data/universities.json) : ces cours ne sont pas comparés.
+ */
+export const CYCLES_SUP_FERMES: Record<string, string> = {
+  'kaist-kr': 'Students are not allowed to register for courses from different levels of degree program.',
+  'korea-kr': 'Les étudiants de premier cycle ne sont pas autorisés à prendre des cours de deuxième cycle.',
+};
+
+/** Résumé versionné du calcul des correspondances (répartition des % par université). */
+export const CORRESPONDANCES_RESUME = 'data/mvp/correspondances-LOG.md';

@@ -5,32 +5,45 @@
  *
  * Usage : npm run donnees
  */
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FICHIERS } from '../../../shared/mvp/index.js';
-import { writeFileSync } from 'node:fs';
+import { FICHIERS, type FichierCorrespondances } from '../../../shared/mvp/index.js';
+import { createLocalEmbedder } from '../../criterion/embedder.js';
+import { loadCriterion } from '../../criterion/loadCriterion.js';
+import { modelsDir } from '../../criterion/modelsDir.js';
 import { ecrireJson, lireCopieEnregistree } from '../commun.js';
 import {
   CONTROLE_GRILLES,
+  CORRESPONDANCES_RESUME,
+  CRITERE,
+  CYCLES_SUP_FERMES,
+  DOSSIER_COLLECTE_HOTES,
   DOSSIER_SORTIE,
   DOSSIER_TRANSCRIPTIONS,
   NOMBRE_COHORTES,
+  NOTIONS_AJOUTEES,
   PAGE_LOG,
+  PREUVE_NOTIONS,
   PROGRAMME_ACTIF,
   REGISTRE_GRILLES,
   UNIVERSITES,
   UNIVERSITES_RETENUES,
 } from '../config.js';
+import { calculerCorrespondances, coursComparables, fermeturesCyclesSup } from '../partenaires/correspondances.js';
+import { lireCollecte, versFichierCoursHotes } from '../partenaires/coursHotes.js';
+import { rapportCorrespondances, type ResumeUniversite } from '../partenaires/rapportCorrespondances.js';
 import { lireUniversites } from '../partenaires/universites.js';
 import { dernieresCohortes, lireCheminements, versCohortes } from '../poly/cheminements.js';
 import { rapportControle } from '../poly/controle.js';
 import { grillesTranscrites } from '../poly/grilles.js';
+import { coursDesGrilles, lireNotionsAjoutees, preuveNotions } from '../poly/notions.js';
 import { lirePageCours } from '../poly/pageCours.js';
 import { lireProgrammeActif } from '../poly/programmes.js';
 import { lireRegistre } from '../poly/registreGrilles.js';
 
 const sortie = (chemin: string): string => join(DOSSIER_SORTIE, chemin);
 
-function main(): void {
+async function main(): Promise<void> {
   const pageLog = lireCopieEnregistree(PAGE_LOG);
 
   const programmes = [lireProgrammeActif(pageLog, PAGE_LOG, PROGRAMME_ACTIF)];
@@ -51,11 +64,37 @@ function main(): void {
   const universites = lireUniversites(UNIVERSITES, UNIVERSITES_RETENUES);
   ecrireJson(sortie(FICHIERS.universites()), universites);
   console.log(`universités : ${universites.map((u) => u.id).join(', ')}`);
+
+  const collectes = UNIVERSITES_RETENUES.map((u) => lireCollecte(join(DOSSIER_COLLECTE_HOTES, `${u}.json`)));
+  for (const c of collectes) ecrireJson(sortie(FICHIERS.coursHotes(c.universite)), versFichierCoursHotes(c));
+  console.log(`cours des universités : ${collectes.map((c) => `${c.universite} ${c.cours.length}`).join(', ')}`);
+
+  // Notions (méthode M) des cours de grille : critère v1 gelé, sinon data/mvp/notions-ajoutees.json.
+  const critere = loadCriterion(CRITERE);
+  const ajoutees = lireNotionsAjoutees(NOTIONS_AJOUTEES);
+  const { poly, sansNotions } = coursDesGrilles(grilles, critere.notions, ajoutees, pageCours);
+  writeFileSync(PREUVE_NOTIONS, preuveNotions(sansNotions, pageCours, PAGE_LOG));
+  console.log(`notions : ${poly.length} cours de grille, ${sansNotions.length} sans notions (${PREUVE_NOTIONS})`);
+
+  // Correspondances (méthode M, critère v1 gelé) : chaque cours de grille qui a des notions, contre chaque cours
+  // de l'université dont la description est publiée (sans les cycles supérieurs là où ils sont fermés au bac).
+  const fermetures = fermeturesCyclesSup(JSON.parse(readFileSync(UNIVERSITES, 'utf8')), CYCLES_SUP_FERMES);
+  const embedder = await createLocalEmbedder(critere.params.model, modelsDir());
+  const calculeLe = new Date().toISOString().slice(0, 10);
+  const resumes: ResumeUniversite[] = [];
+  for (const c of collectes) {
+    const comparables = coursComparables(c, fermetures.some((f) => f.universite === c.universite));
+    const correspondances = await calculerCorrespondances(poly, comparables.cours, embedder, critere.params.detectThreshold);
+    const fichier: FichierCorrespondances = { universite: c.universite, critere: CRITERE, calculeLe, correspondances };
+    ecrireJson(sortie(FICHIERS.correspondances(c.universite)), fichier);
+    resumes.push({ universite: c.universite, total: c.cours.length, ...comparables, correspondances });
+    console.log(`correspondances ${c.universite} : ${correspondances.length} paires (${comparables.cours.length} cours comparés)`);
+  }
+  writeFileSync(CORRESPONDANCES_RESUME, rapportCorrespondances(resumes, poly, sansNotions, fermetures, critere.params.detectThreshold));
+  console.log(`résumé : ${CORRESPONDANCES_RESUME}`);
 }
 
-try {
-  main();
-} catch (err: unknown) {
+main().catch((err: unknown) => {
   console.error(err instanceof Error ? err.message : String(err));
   process.exitCode = 1;
-}
+});
