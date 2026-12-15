@@ -35,6 +35,7 @@ describe('DonneesService', () => {
       etat: 'ok',
       donnees: GRILLE,
     });
+    expect(await servir(service.universites(), 'data/universites.json', UNIVERSITES)).toEqual({ etat: 'ok', donnees: UNIVERSITES });
     expect(await servir(service.coursHotes('exemple-aa'), 'data/cours-hotes/exemple-aa.json', COURS_HOTES)).toEqual({
       etat: 'ok',
       donnees: COURS_HOTES,

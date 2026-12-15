@@ -1,0 +1,64 @@
+.choisie {
+  margin: 0 0 1rem;
+}
+
+.pays {
+  max-width: 20rem;
+  margin-bottom: 1rem;
+}
+
+.disposition {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 52rem) {
+  .disposition {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.fiche {
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+  border-radius: 0.5rem;
+}
+
+.fiche h2 {
+  margin: 0;
+}
+
+.fiche > .secondaire {
+  margin: 0 0 1rem;
+}
+
+dl {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0;
+}
+
+.texte-moveon {
+  white-space: pre-line;
+}
+
+.sans-position {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}

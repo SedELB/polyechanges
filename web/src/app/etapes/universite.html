@@ -1,0 +1,65 @@
+<h1>Université</h1>
+
+<app-etat-lecture [resultat]="lectureUniversites()" quoi="Universités" />
+
+@if (universites().length > 0) {
+  <p class="choisie" aria-live="polite">
+    Université choisie pour la correspondance :
+    <strong>{{ choisie()?.nom ?? 'aucune' }}</strong>
+  </p>
+
+  <div class="champ pays">
+    <label for="pays">Pays</label>
+    <select id="pays" #choixPays (change)="pays.set(choixPays.value || null)">
+      <option value="" [selected]="!pays()">Choisir un pays</option>
+      @for (p of lesPays(); track p.code) {
+        <option [value]="p.code" [selected]="p.code === pays()">{{ p.nom }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="disposition">
+    <app-globe [universites]="universites()" [ouverte]="ouverte()" [pays]="pays()" (choix)="ouverte.set($event)" />
+
+    <section class="fiche" aria-live="polite" [attr.aria-label]="fiche() ? 'Fiche : ' + fiche()!.nom : 'Fiche'">
+      @if (fiche(); as u) {
+        <h2>{{ u.nom }}</h2>
+        <p class="secondaire">{{ nomPays(u.pays) }}</p>
+        <dl>
+          @for (f of faits(u.moveOn); track f.titre) {
+            <div>
+              <dt>{{ f.titre }}</dt>
+              @if (f.valeur; as v) {
+                <dd>
+                  <span class="texte-moveon">{{ v.texte }}</span>
+                  <app-source [source]="v.source" />
+                </dd>
+              } @else {
+                <dd class="non-disponible">Non disponible</dd>
+              }
+            </div>
+          }
+        </dl>
+        <button
+          type="button"
+          class="bouton"
+          [attr.aria-pressed]="parcours.universite() === u.id"
+          (click)="basculerChoix(u.id)"
+        >
+          Sélectionner pour la correspondance
+        </button>
+      } @else {
+        <p class="secondaire">Clique sur une université du globe pour ouvrir sa fiche.</p>
+      }
+    </section>
+  </div>
+
+  @if (sansPosition().length > 0) {
+    <h2>Sans position sur le globe</h2>
+    <ul class="sans-position">
+      @for (u of sansPosition(); track u.id) {
+        <li><button type="button" class="bouton" (click)="ouverte.set(u.id)">{{ u.nom }}</button></li>
+      }
+    </ul>
+  }
+}

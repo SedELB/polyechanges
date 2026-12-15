@@ -1,0 +1,52 @@
+@let c = chemins();
+<svg
+  class="globe"
+  [attr.width]="taille()"
+  [attr.height]="taille()"
+  [attr.viewBox]="'0 0 ' + taille() + ' ' + taille()"
+  tabindex="0"
+  role="group"
+  aria-label="Globe des universités partenaires : flèches pour tourner, + et − pour zoomer"
+  (keydown)="clavier($event)"
+  (wheel)="molette($event)"
+  (pointerdown)="appui($event)"
+  (pointermove)="deplacement($event)"
+  (pointerup)="relache($event)"
+  (pointercancel)="relache($event)"
+>
+  <path class="sphere" [attr.d]="c.sphere" />
+  @for (p of c.pays; track $index) {
+    <path class="pays" [class.en-avant]="p.enAvant" [attr.d]="p.d" />
+  }
+  <path class="contour" [attr.d]="c.sphere" />
+  @for (g of groupes(); track g.ids.join()) {
+    <g
+      class="marqueur"
+      [class.ouvert]="g.ids.includes(ouverte() ?? '')"
+      [attr.transform]="'translate(' + g.x + ',' + g.y + ')'"
+      tabindex="0"
+      role="button"
+      [attr.aria-label]="g.libelle"
+      (click)="activer(g)"
+      (keydown.enter)="activer(g)"
+      (keydown.space)="$event.preventDefault(); activer(g)"
+    >
+      <title>{{ g.libelle }}</title>
+      <circle class="cible" r="16" />
+      @if (g.ids.length > 1) {
+        <circle class="pastille" r="12" />
+        <text class="nombre" dy="0.35em">{{ g.ids.length }}</text>
+      } @else {
+        <circle class="pastille" r="7" />
+      }
+    </g>
+  }
+</svg>
+
+<div class="zoom">
+  <button type="button" class="bouton" (click)="zoomer(1.5)" aria-label="Zoom avant">+</button>
+  <button type="button" class="bouton" (click)="zoomer(1 / 1.5)" aria-label="Zoom arrière">−</button>
+</div>
+@if (!fondCharge()) {
+  <p class="secondaire" role="status">Chargement du fond de carte…</p>
+}
