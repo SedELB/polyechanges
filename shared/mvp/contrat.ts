@@ -166,6 +166,12 @@ export interface CoursHote {
   heures: string | null;
   /** Lien vers la description du cours ; `null` si aucune page ne la publie. */
   lienDescription: string | null;
+  /**
+   * Cycle du cours tel que l'université le publie ; `null` si elle ne le dit pas. Les cours de cycles supérieurs
+   * ne sont pas proposés en correspondance quand l'université les ferme aux étudiants de bac (choix de
+   * l'utilisateur, 14 déc. 2026).
+   */
+  niveau: 'premier-cycle' | 'cycles-superieurs' | null;
   /** Document d'où vient le cours. */
   source: Source;
 }
@@ -180,8 +186,14 @@ export interface FichierCoursHotes {
 // Correspondances (méthode M « notions couvertes », calculée à l'avance par le pipeline)
 // ---------------------------------------------------------------------------------------------------------------
 
-/** Les correspondances au-dessus de ce % sont affichées ; celles à ce % ou en dessous, à part (cahier). */
+/** Les correspondances au-dessus de ce % sont affichées en premier (cahier). */
 export const SEUIL_CORRESPONDANCE = 50;
+
+/**
+ * Les correspondances de ce % (inclus) jusqu'à `SEUIL_CORRESPONDANCE` (inclus) sont affichées à part, triées par %
+ * décroissant ; en dessous, elles ne sont pas affichées (choix de l'utilisateur, 14 déc. 2026).
+ */
+export const SEUIL_A_PART = 25;
 
 /** Une notion d'un cours de Poly, tirée de sa description officielle. */
 export interface NotionCours {

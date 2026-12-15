@@ -37,7 +37,7 @@ navigateur :
 | Grille d'une cohorte et d'une concentration | `grilles/<programme>/<cohorte>/<concentration>.json` | — |
 | Universités d'un pays | `universites.json` | filtre sur `pays` |
 | Fiche d'une université | `universites.json` | recherche par `id` |
-| Correspondances pour une université et des sigles « à faire en échange » | `correspondances/<universite>.json` | filtre sur `sigle` ; au-dessus de `SEUIL_CORRESPONDANCE` (50 %) d'un côté, à 50 % ou moins à part |
+| Correspondances pour une université et des sigles « à faire en échange » | `correspondances/<universite>.json` | filtre sur `sigle` ; au-dessus de `SEUIL_CORRESPONDANCE` (50 %) d'un côté ; de `SEUIL_A_PART` (25 %) à 50 % à part, triées par % décroissant ; sous 25 % : non affichées |
 | Recommandations | `correspondances/<universite>.json` + la grille | correspondances au-dessus de 50 % pour les cours de la grille ni « À faire en échange » ni « Déjà complétés » |
 
 ## Règles par fichier
@@ -50,3 +50,8 @@ navigateur :
   `{ texte, source }` repris tel quel (avec ses années), ou `null` si MoveOn ne le publie pas. Rien de nominatif.
 - `Correspondance.pourcentage` = notions couvertes ÷ notions du cours de Poly × 100, non arrondi ; c'est une
   estimation, jamais une équivalence officielle. `coursHote` renvoie à `CoursHote.id` du même établissement.
+- `correspondances/<universite>.json` ne garde que les paires à 25 % ou plus. Le pipeline ne calcule pas de
+  correspondance pour un cours hôte sans description (il reste dans `cours-hotes/`, et l'interface affiche
+  « Description non disponible »), ni pour un cours de cycles supérieurs quand l'université, selon une source
+  citée, les ferme aux étudiants de bac.
+- `CoursHote.niveau` : `premier-cycle`, `cycles-superieurs`, ou `null` si l'université ne le publie pas.
