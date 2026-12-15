@@ -23,10 +23,10 @@ describe('EtapeUniversite', () => {
     http = TestBed.inject(HttpTestingController);
   });
 
-  async function rendre() {
+  async function rendre(liste: Universite[] = universites) {
     const fixture = TestBed.createComponent(EtapeUniversite);
     fixture.detectChanges();
-    http.expectOne('data/universites.json').flush(universites);
+    http.expectOne('data/universites.json').flush(liste);
     await stabiliser(fixture);
     return { fixture, element: fixture.nativeElement as HTMLElement };
   }
@@ -36,6 +36,12 @@ describe('EtapeUniversite', () => {
     const options = [...element.querySelectorAll<HTMLOptionElement>('#pays option')].map((o) => o.value);
     expect(options).toEqual(['', 'BB', 'KR']);
     expect(element.querySelector('#pays')?.textContent).toContain('Corée du Sud');
+  });
+
+  it('cache la liste « Sans position sur le globe » quand toutes les universités sont placées', async () => {
+    const { element } = await rendre([universites[0]]);
+    expect(element.querySelector('.sans-position')).toBeNull();
+    expect(element.textContent).not.toContain('Sans position sur le globe');
   });
 
   it('ouvre la fiche : textes MoveOn tels quels avec leur source, « Non disponible » sinon', async () => {
