@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import type { CoursHote } from '@shared/mvp';
 import { EtatLecture } from '../commun/etat-lecture';
 import { donneesDe, lecture } from '../commun/lecture';
+import { nonComparees } from '../correspondance/non-comparees';
 import { PaireCours } from '../correspondance/paire';
 import { parCours, recommandations, separerCorrespondances } from '../donnees/correspondances';
 import { DonneesService } from '../donnees/donnees';
@@ -50,6 +51,11 @@ export class EtapeCorrespondance {
   );
   private readonly coursHotes = computed(() => new Map((donneesDe(this.lectureCoursHotes())?.cours ?? []).map((c) => [c.id, c])));
   private readonly toutes = computed(() => donneesDe(this.lectureCorrespondances()));
+  /** Les cours de l'université qui n'ont pas été comparés (absents de toute paire), regroupés par raison. */
+  protected readonly nonComparees = computed(() => {
+    const fichier = donneesDe(this.lectureCoursHotes());
+    return fichier ? nonComparees(fichier.cours, this.nomUniversite()) : null;
+  });
 
   private readonly choix = computed(() => {
     const g = this.grille();

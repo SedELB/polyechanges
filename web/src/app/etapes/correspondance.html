@@ -15,6 +15,20 @@
   <app-etat-lecture [resultat]="lectureCorrespondances()" quoi="Correspondances" />
   <app-etat-lecture [resultat]="lectureCoursHotes()" quoi="Cours de l’université" />
 
+  @if (nonComparees(); as nc) {
+    <details class="non-comparees">
+      <summary>{{ nc.resume }}</summary>
+      @for (g of nc.groupes; track g.raison) {
+        <p class="raison">{{ g.libelle }} ({{ g.cours.length }})</p>
+        <ul>
+          @for (c of g.cours; track c.id) {
+            <li><strong>{{ c.code }}</strong> {{ c.titre }}</li>
+          }
+        </ul>
+      }
+    </details>
+  }
+
   @if (listes(); as l) {
     <h2>Plus de 50 %</h2>
     @if (enEchange().length === 0) {

@@ -12,6 +12,29 @@
   border-radius: 0.375rem;
 }
 
+.non-comparees {
+  max-width: 48rem;
+  margin: 0 0 1rem;
+  font-size: 0.9375rem;
+  color: var(--secondaire);
+}
+
+.non-comparees summary {
+  cursor: pointer;
+}
+
+.non-comparees .raison {
+  margin: 0.75rem 0 0.25rem;
+  font-weight: 600;
+  color: var(--encre);
+}
+
+.non-comparees ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--encre);
+}
+
 .groupe {
   display: grid;
   gap: 0.5rem;
