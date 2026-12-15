@@ -20,7 +20,9 @@
     "compare": "cd .. && tsx pipeline/cli/compare.ts",
     "export": "cd .. && tsx pipeline/cli/export.ts",
     "freeze": "cd .. && tsx pipeline/cli/freeze.ts",
-    "test:model": "cd .. && cross-env RUN_MODEL_TESTS=1 vitest run pipeline/compare/determinism.model.test.ts"
+    "test:model": "cd .. && cross-env RUN_MODEL_TESTS=1 vitest run pipeline/compare/determinism.model.test.ts",
+    "donnees:grilles": "cd .. && tsx pipeline/mvp/cli/telechargerGrilles.ts",
+    "donnees": "cd .. && tsx pipeline/mvp/cli/donnees.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",
