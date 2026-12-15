@@ -1,0 +1,61 @@
+<h1>Correspondance</h1>
+
+@if (!cle()) {
+  <p>Choisis d’abord ton programme, ta cohorte et ta concentration à l’étape <a routerLink="/profil">Profil</a>.</p>
+} @else if (!idUniversite()) {
+  <p>Choisis d’abord une université à l’étape <a routerLink="/universite">Université</a>.</p>
+} @else {
+  <p class="universite">Université : <strong>{{ nomUniversite() }}</strong></p>
+  <p class="avis">
+    Le % est une <strong>estimation calculée</strong> (notions du cours de Poly couvertes par la description du cours de
+    l’université ÷ notions du cours de Poly). Ce n’est jamais une équivalence officielle.
+  </p>
+
+  <app-etat-lecture [resultat]="lectureGrille()" quoi="Grille" />
+  <app-etat-lecture [resultat]="lectureCorrespondances()" quoi="Correspondances" />
+  <app-etat-lecture [resultat]="lectureCoursHotes()" quoi="Cours de l’université" />
+
+  @if (listes(); as l) {
+    <h2>Plus de 50 %</h2>
+    @if (enEchange().length === 0) {
+      <p class="secondaire">
+        Aucun cours « À faire en échange » : coche-les à l’étape <a routerLink="/grille">Grille</a>.
+      </p>
+    }
+    @for (groupe of l.auDessus; track groupe.sigle) {
+      <section class="groupe">
+        <h3>{{ groupe.sigle }} <span class="titre">{{ titre(groupe.sigle) }}</span></h3>
+        @for (p of groupe.paires; track p.coursHote) {
+          <app-paire [paire]="p" [hote]="hote(p.coursHote)" [universite]="nomUniversite()" />
+        } @empty {
+          <p class="secondaire">Aucun cours de l’université à plus de 50 %.</p>
+        }
+      </section>
+    }
+
+    <h2>Entre 25 % et 50 %</h2>
+    @for (groupe of l.aPart; track groupe.sigle) {
+      <section class="groupe">
+        <h3>{{ groupe.sigle }} <span class="titre">{{ titre(groupe.sigle) }}</span></h3>
+        @for (p of groupe.paires; track p.coursHote) {
+          <app-paire [paire]="p" [hote]="hote(p.coursHote)" [universite]="nomUniversite()" />
+        }
+      </section>
+    } @empty {
+      <p class="secondaire">Aucun.</p>
+    }
+
+    <h2>Recommandations</h2>
+    <p class="secondaire">Cours de l’université à plus de 50 % pour des cours de la grille ni cochés ni déjà complétés.</p>
+    @for (groupe of l.recommandations; track groupe.sigle) {
+      <section class="groupe">
+        <h3>{{ groupe.sigle }} <span class="titre">{{ titre(groupe.sigle) }}</span></h3>
+        @for (p of groupe.paires; track p.coursHote) {
+          <app-paire [paire]="p" [hote]="hote(p.coursHote)" [universite]="nomUniversite()" />
+        }
+      </section>
+    } @empty {
+      <p class="secondaire">Aucune.</p>
+    }
+  }
+}

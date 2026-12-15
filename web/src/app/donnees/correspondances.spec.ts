@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CORRESPONDANCES, GRILLE } from '../../testing/donnees-exemple';
-import { recommandations, separerCorrespondances } from './correspondances';
+import { parCours, recommandations, separerCorrespondances } from './correspondances';
 
 const paires = CORRESPONDANCES.correspondances;
 const cle = (c: { sigle: string; coursHote: string }) => `${c.sigle}/${c.coursHote}`;
@@ -41,5 +41,16 @@ describe('recommandations', () => {
 
   it('ignore les cours hors de la grille', () => {
     expect(recommandations(paires, ['EXM3000'], { dejaCompletes: [], aFaireEnEchange: [] }).map(cle)).toEqual(['EXM3000/h1']);
+  });
+});
+
+describe('parCours', () => {
+  it('regroupe par cours de Poly dans l’ordre donné, chaque groupe trié par % décroissant', () => {
+    const groupes = parCours(paires, ['EXM2000', 'EXM9999', 'EXM1000']);
+    expect(groupes.map((g) => [g.sigle, g.paires.map((p) => p.coursHote)])).toEqual([
+      ['EXM2000', ['h2', 'h1']],
+      ['EXM9999', []],
+      ['EXM1000', ['h1', 'h2']],
+    ]);
   });
 });
