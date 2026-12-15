@@ -17,7 +17,10 @@ import {
   PAGE_LOG,
   PROGRAMME_ACTIF,
   REGISTRE_GRILLES,
+  UNIVERSITES,
+  UNIVERSITES_RETENUES,
 } from '../config.js';
+import { lireUniversites } from '../partenaires/universites.js';
 import { dernieresCohortes, lireCheminements, versCohortes } from '../poly/cheminements.js';
 import { rapportControle } from '../poly/controle.js';
 import { grillesTranscrites } from '../poly/grilles.js';
@@ -44,6 +47,10 @@ function main(): void {
   for (const g of grilles) ecrireJson(sortie(FICHIERS.grille(g.programme, g.cohorte, g.concentration)), g);
   writeFileSync(CONTROLE_GRILLES, rapportControle(ecarts, resume, PAGE_LOG));
   console.log(`grilles ${PROGRAMME_ACTIF} : ${grilles.length} transcrites, ${ecarts.length} écarts notés dans ${CONTROLE_GRILLES}`);
+
+  const universites = lireUniversites(UNIVERSITES, UNIVERSITES_RETENUES);
+  ecrireJson(sortie(FICHIERS.universites()), universites);
+  console.log(`universités : ${universites.map((u) => u.id).join(', ')}`);
 }
 
 try {
