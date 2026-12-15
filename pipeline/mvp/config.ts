@@ -66,3 +66,9 @@ export const DOSSIER_COLLECTE_HOTES = 'data/mvp/cours-hotes';
 
 /** Preuve des descriptions introuvables (pages lues, cours sans description). */
 export const PREUVE_DESCRIPTIONS = 'data/preuves/descriptions-cours-hotes.md';
+
+/** Version du critère de ressemblance (gelée, data/criterion/v1). */
+export const CRITERE = 'v1';
+
+/** Preuve des cours de grille sans notions (description absente de la page du programme). */
+export const PREUVE_NOTIONS = 'data/preuves/notions-cours-poly.md';
