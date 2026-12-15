@@ -30,10 +30,16 @@
         <div>
           <dt>Déjà complété</dt>
           <dd>{{ totalComplete() }} crédits</dd>
+          @if (sansCredits().complete > 0) {
+            <dd class="mention">{{ sansCredits().complete }} cours sans crédits publiés</dd>
+          }
         </div>
         <div>
           <dt>À faire en échange</dt>
           <dd [class.alerte]="totalEchange() > plafond">{{ totalEchange() }} crédits</dd>
+          @if (sansCredits().echange > 0) {
+            <dd class="mention">{{ sansCredits().echange }} cours sans crédits publiés</dd>
+          }
         </div>
       </dl>
     </div>

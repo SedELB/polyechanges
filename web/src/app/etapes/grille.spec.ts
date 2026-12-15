@@ -78,6 +78,27 @@ describe('EtapeGrille', () => {
     });
   });
 
+  it('affiche « Non disponible » pour des crédits non publiés et ne les compte pas', async () => {
+    const sansCredits = { ...GRILLE, cours: GRILLE.cours.map((c) => (c.sigle === 'EXM3000' ? { ...c, credits: null } : c)) };
+    localStorage.setItem(CLE_PROFIL, JSON.stringify({ programme: 'EXA', cohorte: 'A2000-H2001', concentration: 'exemple' }));
+    localStorage.setItem(CLE_CHOIX, JSON.stringify({ 'EXA/A2000-H2001/exemple': { dejaCompletes: [], aFaireEnEchange: ['EXM1000', 'EXM3000'] } }));
+    const fixture = TestBed.createComponent(EtapeGrille);
+    fixture.detectChanges();
+    http.expectOne('data/grilles/EXA/A2000-H2001/exemple.json').flush(sansCredits);
+    http.expectOne('data/cohortes/EXA.json').flush(COHORTES);
+    await stabiliser(fixture);
+    const element = fixture.nativeElement as HTMLElement;
+    const carte = element.querySelector('button[aria-label^="EXM3000,"]');
+    expect(carte?.getAttribute('aria-label')).toContain('crédits Non disponible');
+    expect(carte?.querySelector('.hors')?.textContent).toContain('Crédits : Non disponible');
+    expect(carte?.querySelector('.credits')).toBeNull();
+    expect([...element.querySelectorAll('.totaux dd')].map((d) => d.textContent?.trim())).toEqual([
+      '0 crédits',
+      '3 crédits',
+      '1 cours sans crédits publiés',
+    ]);
+  });
+
   it('reprend les choix gardés et compte les crédits par mode', async () => {
     localStorage.setItem(
       CLE_CHOIX,

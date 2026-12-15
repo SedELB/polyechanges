@@ -41,11 +41,14 @@
         >
           <span class="ligne1">
             <span class="sigle">{{ n.cours.sigle }}</span>
-            <span class="credits">{{ n.cours.credits }} cr.</span>
+            @if (n.cours.credits !== null) {
+              <span class="credits">{{ n.cours.credits }} cr.</span>
+            }
           </span>
           <span class="titre">{{ n.cours.titre }}</span>
-          @if (n.texteHorsGraphe) {
-            <span class="hors" [attr.title]="n.texteHorsGraphe">{{ n.texteHorsGraphe }}</span>
+          @let bas = texteBas(n.cours, n.texteHorsGraphe);
+          @if (bas) {
+            <span class="hors" [attr.title]="bas">{{ bas }}</span>
           }
           @if (averti().has(n.cours.sigle)) {
             <span class="marque-alerte" aria-hidden="true">!</span>

@@ -5,7 +5,8 @@ import type { ChoixGrille, Mode } from '../parcours/parcours';
  * Règles de la grille (cahier, décisions du 14 déc. 2026) :
  * - un préalable bloque en « Déjà complété » et avertit en « À faire en échange » ; il n'est respecté que par un
  *   cours « Déjà complété » ;
- * - un préalable en crédits se vérifie avec le total des crédits « Déjà complétés » ;
+ * - un préalable en crédits se vérifie avec le total des crédits connus « Déjà complétés » (un cours aux crédits
+ *   `null` n'y compte pas) ;
  * - un corequis ne bloque jamais : il avertit tant que l'autre cours n'est pas coché aussi (« Déjà complété » pour un
  *   cours déjà complété ; « Déjà complété » ou « À faire en échange » pour un cours de l'échange) ;
  * - un préalable dont aucun sigle n'est dans la grille ne bloque pas : il s'affiche en texte.
@@ -29,10 +30,16 @@ export function modeDe(sigle: string, choix: ChoixGrille): Mode | null {
   return null;
 }
 
-/** Total des crédits des cours de la grille cochés dans `mode`. */
+/** Total des crédits connus des cours de la grille cochés dans `mode` (un cours aux crédits `null` ne compte pas). */
 export function totalCredits(grille: Grille, choix: ChoixGrille, mode: Mode): number {
   const coches = new Set(mode === 'complete' ? choix.dejaCompletes : choix.aFaireEnEchange);
-  return grille.cours.reduce((total, c) => (coches.has(c.sigle) ? total + c.credits : total), 0);
+  return grille.cours.reduce((total, c) => (coches.has(c.sigle) && c.credits !== null ? total + c.credits : total), 0);
+}
+
+/** Nombre de cours cochés dans `mode` dont la grille ne publie pas les crédits. */
+export function coursSansCredits(grille: Grille, choix: ChoixGrille, mode: Mode): number {
+  const coches = new Set(mode === 'complete' ? choix.dejaCompletes : choix.aFaireEnEchange);
+  return grille.cours.filter((c) => coches.has(c.sigle) && c.credits === null).length;
 }
 
 /** Une exigence « cours » dont aucun sigle n'est dans la grille : affichée en texte, jamais vérifiée. */
