@@ -1,0 +1,56 @@
+<h1>Profil</h1>
+
+<app-etat-lecture [resultat]="lectureProgrammes()" quoi="Programmes" />
+
+@if (programmes().length > 0) {
+  <form class="formulaire" (submit)="$event.preventDefault()">
+    <div class="champ">
+      <label for="programme">Programme</label>
+      <select id="programme" #choixProgramme (change)="choisirProgramme(choixProgramme.value)">
+        <option value="" [selected]="!programme()">Choisir un programme</option>
+        @for (p of programmes(); track p.code) {
+          <option [value]="p.code" [disabled]="p.statut !== 'actif'" [selected]="p.code === programme()?.code">
+            {{ p.nom }}{{ p.statut === 'actif' ? '' : ' — En construction' }}
+          </option>
+        }
+      </select>
+      @if (programme(); as p) {
+        <app-source [source]="p.source" />
+      }
+    </div>
+
+    @if (programme()) {
+      <app-etat-lecture [resultat]="lectureCohortes()" quoi="Cohortes" />
+      @if (cohortes().length > 0) {
+        <div class="champ">
+          <label for="cohorte">Année d’admission (cohorte)</label>
+          <select id="cohorte" #choixCohorte (change)="choisirCohorte(choixCohorte.value)">
+            <option value="" [selected]="!cohorte()">Choisir une cohorte</option>
+            @for (c of cohortes(); track c.id) {
+              <option [value]="c.id" [selected]="c.id === cohorte()?.id">{{ c.libelle }}</option>
+            }
+          </select>
+          @if (cohorte(); as c) {
+            <app-source [source]="c.source" />
+          }
+        </div>
+      }
+    }
+
+    @if (cohorte(); as c) {
+      <div class="champ">
+        <label for="concentration">Concentration</label>
+        @if (c.concentrations.length > 0) {
+          <select id="concentration" #choixConcentration (change)="choisirConcentration(choixConcentration.value)">
+            <option value="" [selected]="!concentration()">Choisir une concentration</option>
+            @for (k of c.concentrations; track k.id) {
+              <option [value]="k.id" [selected]="k.id === concentration()?.id">{{ k.nom }}</option>
+            }
+          </select>
+        } @else {
+          <p class="non-disponible">Non disponible</p>
+        }
+      </div>
+    }
+  </form>
+}
