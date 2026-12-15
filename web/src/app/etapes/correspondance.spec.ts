@@ -78,6 +78,20 @@ describe('EtapeCorrespondance', () => {
     expect(paire?.textContent).toContain('Description non disponible');
   });
 
+  it('résume les cours de l’université non comparés, avec la liste repliée', async () => {
+    const { element } = await rendre(['EXM1000']);
+    const details = element.querySelector('details.non-comparees');
+    expect(details?.hasAttribute('open')).toBe(false);
+    expect(details?.querySelector('summary')?.textContent?.trim()).toBe(
+      '2 cours de Université d’exemple AA non comparés : description non disponible',
+    );
+    expect(details?.querySelector('.raison')?.textContent).toBe('Description non disponible (2)');
+    expect([...(details?.querySelectorAll('li') ?? [])].map((li) => li.textContent?.trim())).toEqual([
+      'H1 Cours hôte d’exemple 1',
+      'H2 Cours hôte d’exemple 2',
+    ]);
+  });
+
   it('dit qu’aucun cours n’est à faire en échange', async () => {
     const { element } = await rendre([]);
     expect(element.textContent).toContain('Aucun cours « À faire en échange »');
