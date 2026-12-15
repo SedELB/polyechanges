@@ -6,10 +6,18 @@ const paires = CORRESPONDANCES.correspondances;
 const cle = (c: { sigle: string; coursHote: string }) => `${c.sigle}/${c.coursHote}`;
 
 describe('separerCorrespondances', () => {
-  it('garde les sigles choisis et met à part 50 % et moins', () => {
+  it('garde les sigles choisis et met à part de 25 à 50 %', () => {
     const { auDessus, aPart } = separerCorrespondances(paires, ['EXM1000', 'EXM2000']);
     expect(auDessus.map(cle)).toEqual(['EXM1000/h1', 'EXM2000/h2']);
     expect(aPart.map(cle)).toEqual(['EXM1000/h2', 'EXM2000/h1']);
+  });
+
+  it('retire les paires sous 25 % et trie celles de 25 à 50 % par % décroissant', () => {
+    const p = (sigle: string, coursHote: string, pourcentage: number) => ({ ...paires[0], sigle, coursHote, pourcentage });
+    const liste = [p('A', 'x', 24.9), p('A', 'y', 25), p('A', 'z', 40), p('A', 'w', 50), p('A', 'v', 50.1)];
+    const { auDessus, aPart } = separerCorrespondances(liste, ['A']);
+    expect(auDessus.map((c) => c.coursHote)).toEqual(['v']);
+    expect(aPart.map((c) => c.coursHote)).toEqual(['w', 'z', 'y']);
   });
 
   it('ne donne rien sans sigle choisi', () => {

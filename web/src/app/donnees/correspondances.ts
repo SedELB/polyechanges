@@ -1,11 +1,16 @@
-import { type Correspondance, SEUIL_CORRESPONDANCE } from '@shared/mvp';
+import { type Correspondance, SEUIL_A_PART, SEUIL_CORRESPONDANCE } from '@shared/mvp';
 
-/** Les correspondances de cours de Poly choisis, séparées au seuil du cahier (ordre du fichier conservé). */
+/** Les correspondances de cours de Poly choisis, séparées aux seuils du cahier. */
 export interface CorrespondancesSeparees {
-  /** Au-dessus de 50 % : affichées. */
+  /** Au-dessus de 50 % : affichées (ordre du fichier conservé). */
   auDessus: Correspondance[];
-  /** À 50 % ou moins : affichées à part. */
+  /** De 25 % à 50 % (inclus) : affichées à part, triées par % décroissant. Sous 25 % : retirées. */
   aPart: Correspondance[];
+}
+
+/** Tri par % décroissant ; à % égal, l'ordre du fichier est conservé (tri stable). */
+function parPourcentageDecroissant(a: Correspondance, b: Correspondance): number {
+  return b.pourcentage - a.pourcentage;
 }
 
 /** Les correspondances des cours de Poly `sigles` (« À faire en échange »). */
@@ -14,7 +19,9 @@ export function separerCorrespondances(correspondances: readonly Correspondance[
   const retenues = correspondances.filter((c) => choisis.has(c.sigle));
   return {
     auDessus: retenues.filter((c) => c.pourcentage > SEUIL_CORRESPONDANCE),
-    aPart: retenues.filter((c) => c.pourcentage <= SEUIL_CORRESPONDANCE),
+    aPart: retenues
+      .filter((c) => c.pourcentage >= SEUIL_A_PART && c.pourcentage <= SEUIL_CORRESPONDANCE)
+      .sort(parPourcentageDecroissant),
   };
 }
 
