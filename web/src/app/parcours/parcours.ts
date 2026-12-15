@@ -1,0 +1,140 @@
+import { DOCUMENT } from '@angular/common';
+import { computed, Injectable, inject, signal } from '@angular/core';
+
+/** Le profil choisi à l'étape 1 ; chaque champ vaut `null` tant qu'il n'est pas choisi. */
+export interface Profil {
+  programme: string | null;
+  cohorte: string | null;
+  concentration: string | null;
+}
+
+/** Les deux modes de la grille. */
+export type Mode = 'complete' | 'echange';
+
+/** Les cours cochés d'une grille, par mode (sigles). */
+export interface ChoixGrille {
+  dejaCompletes: string[];
+  aFaireEnEchange: string[];
+}
+
+/** Clés localStorage (cahier : profil, choix de la grille et université choisie gardés entre deux visites). */
+export const CLE_PROFIL = 'polyechanges.profil';
+export const CLE_CHOIX = 'polyechanges.choix';
+export const CLE_UNIVERSITE = 'polyechanges.universite';
+
+const PROFIL_VIDE: Profil = { programme: null, cohorte: null, concentration: null };
+export const CHOIX_VIDE: ChoixGrille = { dejaCompletes: [], aFaireEnEchange: [] };
+
+const texteOuNull = (v: unknown): string | null => (typeof v === 'string' && v !== '' ? v : null);
+const sigles = (v: unknown): string[] => (Array.isArray(v) ? v.filter((s): s is string => typeof s === 'string') : []);
+
+/**
+ * Le parcours de l'étudiant : profil, cours cochés (une liste par grille) et université choisie pour la
+ * correspondance. Chaque changement est gardé en localStorage ; une valeur illisible est ignorée.
+ */
+@Injectable({ providedIn: 'root' })
+export class ParcoursService {
+  private readonly stockage = inject(DOCUMENT).defaultView?.localStorage ?? null;
+
+  private readonly profilEtat = signal<Profil>(this.lireProfil());
+  private readonly choixEtat = signal<Record<string, ChoixGrille>>(this.lireChoix());
+  private readonly universiteEtat = signal<string | null>(texteOuNull(this.lire(CLE_UNIVERSITE)));
+
+  readonly profil = this.profilEtat.asReadonly();
+  readonly universite = this.universiteEtat.asReadonly();
+
+  /** Clé de la grille du profil (`programme/cohorte/concentration`), `null` si le profil est incomplet. */
+  readonly cleGrille = computed(() => {
+    const { programme, cohorte, concentration } = this.profilEtat();
+    return programme && cohorte && concentration ? `${programme}/${cohorte}/${concentration}` : null;
+  });
+
+  /** Les cours cochés dans la grille du profil. */
+  readonly choix = computed<ChoixGrille>(() => {
+    const cle = this.cleGrille();
+    return (cle && this.choixEtat()[cle]) || CHOIX_VIDE;
+  });
+
+  /** Change le programme ; la cohorte et la concentration repartent de zéro si le programme change. */
+  choisirProgramme(programme: string | null): void {
+    const p = this.profilEtat();
+    if (p.programme === programme) return;
+    this.majProfil({ programme, cohorte: null, concentration: null });
+  }
+
+  /** Change la cohorte ; la concentration repart de zéro si la cohorte change. */
+  choisirCohorte(cohorte: string | null): void {
+    const p = this.profilEtat();
+    if (p.cohorte === cohorte) return;
+    this.majProfil({ ...p, cohorte, concentration: null });
+  }
+
+  choisirConcentration(concentration: string | null): void {
+    this.majProfil({ ...this.profilEtat(), concentration });
+  }
+
+  /** Remplace les cours cochés de la grille du profil (sans effet si le profil est incomplet). */
+  majChoix(choix: ChoixGrille): void {
+    const cle = this.cleGrille();
+    if (!cle) return;
+    this.choixEtat.update((tous) => ({ ...tous, [cle]: choix }));
+    this.ecrire(CLE_CHOIX, JSON.stringify(this.choixEtat()));
+  }
+
+  /** Choisit l'université de la correspondance, ou aucune (`null`). */
+  choisirUniversite(id: string | null): void {
+    this.universiteEtat.set(id);
+    this.ecrire(CLE_UNIVERSITE, id);
+  }
+
+  private majProfil(profil: Profil): void {
+    this.profilEtat.set(profil);
+    this.ecrire(CLE_PROFIL, JSON.stringify(profil));
+  }
+
+  private lireProfil(): Profil {
+    const brut = this.lireJson(CLE_PROFIL);
+    if (!brut || typeof brut !== 'object') return PROFIL_VIDE;
+    const o = brut as Record<string, unknown>;
+    return { programme: texteOuNull(o['programme']), cohorte: texteOuNull(o['cohorte']), concentration: texteOuNull(o['concentration']) };
+  }
+
+  private lireChoix(): Record<string, ChoixGrille> {
+    const brut = this.lireJson(CLE_CHOIX);
+    if (!brut || typeof brut !== 'object' || Array.isArray(brut)) return {};
+    const resultat: Record<string, ChoixGrille> = {};
+    for (const [cle, valeur] of Object.entries(brut as Record<string, unknown>)) {
+      if (!valeur || typeof valeur !== 'object') continue;
+      const v = valeur as Record<string, unknown>;
+      resultat[cle] = { dejaCompletes: sigles(v['dejaCompletes']), aFaireEnEchange: sigles(v['aFaireEnEchange']) };
+    }
+    return resultat;
+  }
+
+  private lireJson(cle: string): unknown {
+    const texte = this.lire(cle);
+    if (texte === null) return null;
+    try {
+      return JSON.parse(texte);
+    } catch {
+      return null;
+    }
+  }
+
+  private lire(cle: string): string | null {
+    try {
+      return this.stockage?.getItem(cle) ?? null;
+    } catch {
+      return null;
+    }
+  }
+
+  private ecrire(cle: string, valeur: string | null): void {
+    try {
+      if (valeur === null) this.stockage?.removeItem(cle);
+      else this.stockage?.setItem(cle, valeur);
+    } catch {
+      // Stockage indisponible (navigation privée stricte) : le choix vaut pour cette visite seulement.
+    }
+  }
+}

@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router, withHashLocation } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -9,7 +11,7 @@ describe('App', () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes, withHashLocation())],
+      providers: [provideRouter(routes, withHashLocation()), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
   });
 

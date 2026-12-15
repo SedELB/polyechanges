@@ -1,0 +1,64 @@
+import { TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { CLE_CHOIX, CLE_PROFIL, CLE_UNIVERSITE, ParcoursService } from './parcours';
+
+describe('ParcoursService', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    TestBed.resetTestingModule();
+  });
+
+  it('remet la cohorte et la concentration à zéro quand le programme ou la cohorte change', () => {
+    const p = TestBed.inject(ParcoursService);
+    p.choisirProgramme('LOG');
+    p.choisirCohorte('A2026-H2027');
+    p.choisirConcentration('classique');
+    expect(p.cleGrille()).toBe('LOG/A2026-H2027/classique');
+    p.choisirCohorte('A2025-H2026');
+    expect(p.profil()).toEqual({ programme: 'LOG', cohorte: 'A2025-H2026', concentration: null });
+    expect(p.cleGrille()).toBeNull();
+    p.choisirProgramme('AUT');
+    expect(p.profil()).toEqual({ programme: 'AUT', cohorte: null, concentration: null });
+  });
+
+  it('garde les choix d’une grille séparés de ceux d’une autre', () => {
+    const p = TestBed.inject(ParcoursService);
+    p.choisirProgramme('LOG');
+    p.choisirCohorte('A');
+    p.choisirConcentration('x');
+    p.majChoix({ dejaCompletes: ['LOG1000'], aFaireEnEchange: [] });
+    p.choisirConcentration('y');
+    expect(p.choix()).toEqual({ dejaCompletes: [], aFaireEnEchange: [] });
+    p.choisirConcentration('x');
+    expect(p.choix()).toEqual({ dejaCompletes: ['LOG1000'], aFaireEnEchange: [] });
+  });
+
+  it('garde profil, choix et université entre deux visites', () => {
+    const p = TestBed.inject(ParcoursService);
+    p.choisirProgramme('LOG');
+    p.choisirCohorte('A');
+    p.choisirConcentration('x');
+    p.majChoix({ dejaCompletes: ['LOG1000'], aFaireEnEchange: ['LOG2000'] });
+    p.choisirUniversite('kaist-kr');
+
+    TestBed.resetTestingModule();
+    const q = TestBed.inject(ParcoursService);
+    expect(q.cleGrille()).toBe('LOG/A/x');
+    expect(q.choix()).toEqual({ dejaCompletes: ['LOG1000'], aFaireEnEchange: ['LOG2000'] });
+    expect(q.universite()).toBe('kaist-kr');
+
+    q.choisirUniversite(null);
+    expect(localStorage.getItem(CLE_UNIVERSITE)).toBeNull();
+  });
+
+  it('ignore des valeurs mémorisées illisibles', () => {
+    localStorage.setItem(CLE_PROFIL, '{pas du json');
+    localStorage.setItem(CLE_CHOIX, JSON.stringify({ 'LOG/A/x': { dejaCompletes: [1, 'LOG1000'], aFaireEnEchange: 'non' } }));
+    const p = TestBed.inject(ParcoursService);
+    expect(p.profil()).toEqual({ programme: null, cohorte: null, concentration: null });
+    p.choisirProgramme('LOG');
+    p.choisirCohorte('A');
+    p.choisirConcentration('x');
+    expect(p.choix()).toEqual({ dejaCompletes: ['LOG1000'], aFaireEnEchange: [] });
+  });
+});
