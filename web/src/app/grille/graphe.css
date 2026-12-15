@@ -85,7 +85,8 @@ marker path {
   color: var(--encre);
 }
 
-.cours:hover {
+/* Le survol ne touche pas le contour d'une carte cochée : il porte son état. */
+.cours:not(.complete, .echange):hover {
   border-color: var(--secondaire);
 }
 
