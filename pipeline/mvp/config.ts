@@ -1,0 +1,47 @@
+/**
+ * Sources locales du MVP « Corée du Sud » et dossiers de sortie. Chemins relatifs à la racine du dépôt (les commandes
+ * npm s'y placent). Une copie enregistrée est identifiée par son empreinte : si le fichier change, la date de
+ * consultation inscrite ici ne vaut plus et le pipeline s'arrête.
+ */
+
+/** Une page enregistrée par l'utilisateur (polymtl.ca bloque les robots) : copie locale, adresse et date. */
+export interface CopieEnregistree {
+  fichier: string;
+  url: string;
+  /** Date de l'enregistrement (date de modification du fichier téléchargé). */
+  consulteLe: string;
+  sha256: string;
+}
+
+/** Page du baccalauréat en génie logiciel, enregistrée le 26 nov. 2026 (cours, descriptions, liens des grilles). */
+export const PAGE_LOG: CopieEnregistree = {
+  fichier: 'data/manual/poly/programme-LOG.html',
+  // Adresse canonique déclarée par la page elle-même (<link rel="canonical">).
+  url: 'https://www.polymtl.ca/programmes/programmes/bc-logiciel',
+  consulteLe: '2026-11-26',
+  sha256: '5a0055712ce67a1f079caa254062ecbd917f5ed4c1935cdd8acec143b9ed062f',
+};
+
+/** Page « Programmes d'études offerts », enregistrée le 26 nov. 2026 (voir data/preuves/programmes-poly.md). */
+export const PAGE_PROGRAMMES: CopieEnregistree = {
+  fichier: "data/manual/poly/Programmes d'études offerts _ Programmes d'études.html",
+  url: 'https://www.polymtl.ca/programmes/programmes',
+  consulteLe: '2026-11-26',
+  sha256: '48b2426ec04c63a2d0ea7c47108cc79ff8b2b7b1fa8904871fc878a60140e47c',
+};
+
+/** Nombre de cohortes proposées (cahier : les 5 dernières). */
+export const NOMBRE_COHORTES = 5;
+
+/** Programme actif du MVP. */
+export const PROGRAMME_ACTIF = 'LOG';
+
+/** Copies brutes des grilles PDF (non versionnées) et leur registre (versionné). */
+export const DOSSIER_GRILLES_PDF = 'data/raw/poly-grilles';
+export const REGISTRE_GRILLES = 'data/mvp/grilles-LOG.json';
+
+/** Notions des cours de Poly absents du critère v1, extraites des descriptions officielles. */
+export const NOTIONS_AJOUTEES = 'data/mvp/notions-ajoutees.json';
+
+/** Dossier des fichiers servis par le site. */
+export const DOSSIER_SORTIE = 'web/public/data';

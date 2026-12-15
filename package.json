@@ -26,6 +26,8 @@
     "compare": "npm run compare -w pipeline --",
     "export": "npm run export -w pipeline --",
     "freeze": "npm run freeze -w pipeline --",
-    "test:model": "npm run test:model -w pipeline --"
+    "test:model": "npm run test:model -w pipeline --",
+    "donnees:grilles": "npm run donnees:grilles -w pipeline --",
+    "donnees": "npm run donnees -w pipeline --"
   }
 }
