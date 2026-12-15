@@ -1,9 +1,9 @@
 import type { CoursGrille, Exigence, Grille } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
 import { GRILLE } from '../../testing/donnees-exemple';
-import { avertissements, basculer, choixDansLaGrille, exigencesManquantes, modeDe, texteExigence, totalCredits } from './regles';
+import { avertissements, basculer, choixDansLaGrille, coursSansCredits, exigencesManquantes, modeDe, texteExigence, totalCredits } from './regles';
 
-const cours = (sigle: string, credits: number, prealables: Exigence[] = [], corequis: Exigence[] = []): CoursGrille => ({
+const cours = (sigle: string, credits: number | null, prealables: Exigence[] = [], corequis: Exigence[] = []): CoursGrille => ({
   ...GRILLE.cours[0],
   sigle,
   credits,
@@ -99,6 +99,25 @@ describe('exigencesManquantes et avertissements', () => {
   it('avertit un cours déjà complété dont le préalable a été décoché', () => {
     const a = avertissements(grille, { dejaCompletes: ['B'], aFaireEnEchange: [] });
     expect(a).toEqual([{ cours: grille.cours[1], mode: 'complete', manquantes: [{ genre: 'prealable', exigence: pre('A') }] }]);
+  });
+});
+
+describe('crédits non publiés (null)', () => {
+  /** S : stage sans crédits publiés ; T : PRE 6 crédits. */
+  const g: Grille = { ...grille, cours: [cours('A', 3), cours('S', null), cours('T', 3, [{ type: 'credits', credits: 6 }])] };
+
+  it('ne compte pas un cours sans crédits dans le total, mais le compte à part', () => {
+    const choix = { dejaCompletes: ['A', 'S'], aFaireEnEchange: ['S2'] };
+    expect(totalCredits(g, choix, 'complete')).toBe(3);
+    expect(coursSansCredits(g, choix, 'complete')).toBe(1);
+    expect(coursSansCredits(g, choix, 'echange')).toBe(0);
+  });
+
+  it('vérifie un préalable en crédits avec les crédits connus seulement', () => {
+    expect(basculer(g, { dejaCompletes: ['A', 'S'], aFaireEnEchange: [] }, 'T', 'complete')).toEqual({
+      accepte: false,
+      prealables: [{ type: 'credits', credits: 6 }],
+    });
   });
 });
 

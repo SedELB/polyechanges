@@ -66,6 +66,12 @@
   font-weight: 600;
 }
 
+.totaux dd.mention {
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--secondaire);
+}
+
 .messages p {
   margin: 0.75rem 0 0;
 }

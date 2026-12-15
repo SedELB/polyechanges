@@ -6,7 +6,16 @@ import { donneesDe, lecture } from '../commun/lecture';
 import { SourceLien } from '../commun/source';
 import { DonneesService } from '../donnees/donnees';
 import { GrapheGrille } from '../grille/graphe';
-import { avertissements, basculer, choixDansLaGrille, type ExigenceManquante, PLAFOND_ECHANGE, texteExigence, totalCredits } from '../grille/regles';
+import {
+  avertissements,
+  basculer,
+  choixDansLaGrille,
+  coursSansCredits,
+  type ExigenceManquante,
+  PLAFOND_ECHANGE,
+  texteExigence,
+  totalCredits,
+} from '../grille/regles';
 import { type Mode, ParcoursService } from '../parcours/parcours';
 
 /** Étape 2 : grille de cheminement interactive. */
@@ -61,6 +70,13 @@ export class EtapeGrille {
   protected readonly totalEchange = computed(() => {
     const g = this.grille();
     return g ? totalCredits(g, this.choix(), 'echange') : 0;
+  });
+  /** Cours cochés sans crédits publiés, par mode (non comptés dans les totaux). */
+  protected readonly sansCredits = computed(() => {
+    const g = this.grille();
+    return g
+      ? { complete: coursSansCredits(g, this.choix(), 'complete'), echange: coursSansCredits(g, this.choix(), 'echange') }
+      : { complete: 0, echange: 0 };
   });
 
   /** Dernier clic refusé en « Déjà complété » (message affiché jusqu'au clic suivant). */

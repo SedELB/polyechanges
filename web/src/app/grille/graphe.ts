@@ -35,7 +35,8 @@ export class GrapheGrille {
 
   protected libelle(cours: CoursGrille): string {
     const mode = this.modeDe(cours.sigle);
-    return `${cours.sigle}, ${cours.titre}, ${cours.credits} crédits, ${mode ? NOM_MODE[mode] : 'non coché'}`;
+    const credits = cours.credits === null ? 'crédits Non disponible' : `${cours.credits} crédits`;
+    return `${cours.sigle}, ${cours.titre}, ${credits}, ${mode ? NOM_MODE[mode] : 'non coché'}`;
   }
 
   /** Description lue après le libellé : PRE, CO et avertissement. */
@@ -45,6 +46,12 @@ export class GrapheGrille {
     const parties = [pre ? `Préalables : ${pre}.` : 'Aucun préalable.', co ? `Corequis : ${co}.` : ''];
     if (this.averti().has(cours.sigle)) parties.push('Avertissement : exigence non respectée.');
     return parties.filter(Boolean).join(' ');
+  }
+
+  /** Ligne du bas de la carte : crédits non publiés, puis ce que les flèches ne montrent pas. */
+  protected texteBas(cours: CoursGrille, horsGraphe: string | null): string | null {
+    const parties = [cours.credits === null ? 'Crédits : Non disponible' : null, horsGraphe].filter(Boolean);
+    return parties.length ? parties.join(' · ') : null;
   }
 
   protected relie(de: string, vers: string): boolean {
