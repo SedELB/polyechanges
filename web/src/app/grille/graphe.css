@@ -112,11 +112,14 @@ marker path {
   overflow: hidden;
 }
 
+/* Jusqu'à deux lignes (ex. « Crédits : Non disponible · PRE : 55 crédits ») : 18 + 2 + 36 + 2 + 26 = 84 px. */
 .hors {
   margin-top: auto;
+  line-height: 13px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
 /* « Déjà complété » : carte pleine ; « À faire en échange » : contour pointillé épais. */

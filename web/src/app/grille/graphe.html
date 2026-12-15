@@ -56,7 +56,7 @@
           <span class="visuellement-cache" [id]="'desc-' + n.cours.sigle">{{ description(n.cours) }}</span>
         </button>
       } @else {
-        <div class="carte section" [style.left.px]="n.x" [style.top.px]="n.y">
+        <div class="carte section" [style.left.px]="n.x" [style.top.px]="n.y" [attr.title]="n.section.libelle">
           <span class="titre">{{ n.section.libelle }}</span>
           <span class="hors">
             {{ n.section.credits === null ? 'Crédits : Non disponible' : n.section.credits + ' crédits' }} · À compléter
