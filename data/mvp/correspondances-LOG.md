@@ -9,12 +9,12 @@ premier au-dessus de 50 %. Une estimation calculée, jamais une équivalence off
 - kaist-kr : cours de cycles supérieurs non comparés — MoveOn : « Students are not allowed to register for courses from different levels of degree program. » (https://polymtl.adv-pub.moveonca.com/ap-dashboard/admin-ajax.php, 2026-11-25T23:52:31.150Z).
 - korea-kr : cours de cycles supérieurs non comparés — MoveOn : « Les étudiants de premier cycle ne sont pas autorisés à prendre des cours de deuxième cycle. » (https://polymtl.adv-pub.moveonca.com/ap-dashboard/admin-ajax.php, 2026-11-25T23:52:34.153Z).
 
-| Université | Cours publiés | Comparés | Sans description (non comparés) | Cycles sup. exclus | Paires > 50 % | Paires 25–50 % |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| kaist-kr | 366 | 142 | 4 | 220 | 4 | 26 |
-| korea-kr | 165 | 39 | 38 | 88 | 2 | 6 |
-| postech-kr | 179 | 179 | 0 | 0 | 8 | 52 |
-| snu-kr | 94 | 72 | 22 | 0 | 1 | 22 |
+| Université | Cours publiés | Comparés | Sans description (non comparés) | En coréen seulement (non comparés) | Cycles sup. exclus | Paires > 50 % | Paires 25–50 % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| kaist-kr | 366 | 141 | 4 | 1 | 220 | 4 | 26 |
+| korea-kr | 165 | 39 | 38 | 0 | 88 | 2 | 6 |
+| postech-kr | 179 | 138 | 0 | 41 | 0 | 8 | 45 |
+| snu-kr | 94 | 71 | 22 | 1 | 0 | 1 | 22 |
 
 ## Répartition des % (paires gardées)
 
@@ -22,7 +22,7 @@ premier au-dessus de 50 %. Une estimation calculée, jamais une équivalence off
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | kaist-kr | 6 | 10 | 8 | 2 | 1 | 1 | 2 | 0 |
 | korea-kr | 4 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| postech-kr | 17 | 22 | 10 | 3 | 3 | 3 | 0 | 2 |
+| postech-kr | 15 | 18 | 9 | 3 | 3 | 3 | 0 | 2 |
 | snu-kr | 7 | 6 | 5 | 5 | 0 | 0 | 0 | 0 |
 
 ## Meilleur % par cours de grille
@@ -49,7 +49,7 @@ premier au-dessus de 50 %. Une estimation calculée, jamais une équivalence off
 | LOG2420 | — | — | 30 | 40 |
 | LOG2440 | — | — | 30 | — |
 | LOG2990 | 25 | — | 33 | — |
-| LOG3000 | 40 | — | 40 | 40 |
+| LOG3000 | 40 | — | 30 | 40 |
 | LOG3005 | 38 | — | 38 | — |
 | LOG3005I | 38 | — | 38 | — |
 | LOG3210 | 30 | — | — | — |

@@ -29,11 +29,11 @@ export function rapportCorrespondances(
     l.push(`- ${f.universite} : cours de cycles supérieurs non comparés — MoveOn : « ${f.citation} » (${f.source.url}, ${f.source.consulteLe}).`);
   }
   l.push('');
-  l.push(`| Université | Cours publiés | Comparés | Sans description (non comparés) | Cycles sup. exclus | Paires > ${SEUIL_CORRESPONDANCE} % | Paires ${SEUIL_A_PART}–${SEUIL_CORRESPONDANCE} % |`);
-  l.push('| --- | ---: | ---: | ---: | ---: | ---: | ---: |');
+  l.push(`| Université | Cours publiés | Comparés | Sans description (non comparés) | En coréen seulement (non comparés) | Cycles sup. exclus | Paires > ${SEUIL_CORRESPONDANCE} % | Paires ${SEUIL_A_PART}–${SEUIL_CORRESPONDANCE} % |`);
+  l.push('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
   for (const r of resumes) {
     const hautes = r.correspondances.filter((c) => c.pourcentage > SEUIL_CORRESPONDANCE).length;
-    l.push(`| ${r.universite} | ${r.total} | ${r.cours.length} | ${r.sansDescription} | ${r.cyclesSuperieursExclus} | ${hautes} | ${r.correspondances.length - hautes} |`);
+    l.push(`| ${r.universite} | ${r.total} | ${r.cours.length} | ${r.sansDescription} | ${r.coreenSeulement} | ${r.cyclesSuperieursExclus} | ${hautes} | ${r.correspondances.length - hautes} |`);
   }
   l.push('');
   l.push('## Répartition des % (paires gardées)');

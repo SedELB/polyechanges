@@ -1,19 +1,26 @@
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { z } from 'zod';
-import type { CoursHote, FichierCoursHotes, Source } from '../../../shared/mvp/index.js';
+import type { ComparaisonCoursHote, CoursHote, FichierCoursHotes, Source } from '../../../shared/mvp/index.js';
+import { snapshotText } from '../../provenance/snapshotText.js';
+import { lireIndex } from './copies.js';
+import { langue, lireFichePostech } from './descriptions.js';
 
 /**
  * Cours des universités partenaires tels que collectés (fichier versionné `data/mvp/cours-hotes/<universite>.json`) :
  * la liste publiée (base locale, ou export « tel que publié » pour SNU), plus la description quand une page
- * officielle la publie, avec l'adresse, la date et le sha256 de la copie lue. `npm run donnees` n'a besoin que de
- * ces fichiers : ni réseau ni base.
+ * officielle la publie, avec l'adresse, la date et le sha256 de la copie lue. Les fiches de cours POSTECH, qui
+ * peuvent nommer des personnes, restent hors de git (décision du 15 déc. 2026) : seuls leur adresse, leur date et
+ * leur sha256 sont versionnés, et `npm run donnees` relit leur texte dans les copies brutes de data/raw.
  */
 const source = z.object({ url: z.string().url(), consulteLe: z.string().regex(/^\d{4}-\d{2}-\d{2}/) });
 
 const description = z.object({
-  texte: z.string().min(20),
+  /** Absent quand le texte n'est lu que dans la copie brute (fiches de cours POSTECH). */
+  texte: z.string().min(20).optional(),
   /** Programme des séances, s'il est publié à part (fiches de cours POSTECH). */
-  plan: z.string().nullable(),
+  plan: z.string().nullable().optional(),
   langue: z.enum(['en', 'ko']),
   source: source.extend({ sha256: z.string().regex(/^[0-9a-f]{64}$/).nullable() }),
 });
@@ -54,8 +61,65 @@ export function niveauPublie(level: string | null | undefined): CoursCollecte['n
   return null;
 }
 
+/**
+ * Relit dans data/raw le texte des descriptions qui n'est pas versionné : fiches de cours POSTECH (copie brute,
+ * sha256 vérifié) et descriptions nominatives (textes-hors-git.json). Sans eux, lancer `npm run cours-hotes`.
+ */
+export async function relireCopiesBrutes(collecte: CollecteHotes, dossier: string): Promise<CollecteHotes> {
+  const index = lireIndex(dossier);
+  const cours: CoursCollecte[] = [];
+  for (const c of collecte.cours) {
+    const d = c.description;
+    if (!d || d.texte !== undefined) {
+      cours.push(c);
+      continue;
+    }
+    const ici = `${collecte.universite} ${c.code}`;
+    if (!d.source.url.includes('/syllabusV.php')) {
+      // Description nominative : texte gardé dans textes-hors-git.json (écrit par npm run cours-hotes).
+      const chemin = join(dossier, 'textes-hors-git.json');
+      const textes = existsSync(chemin) ? (JSON.parse(readFileSync(chemin, 'utf8')) as Record<string, { texte: string; plan: string | null }>) : {};
+      const t = textes[ici];
+      if (!t || langue(t.texte) !== d.langue) throw new Error(`${ici} : texte absent de ${chemin} (npm run cours-hotes)`);
+      cours.push({ ...c, description: { ...d, texte: t.texte, plan: t.plan } });
+      continue;
+    }
+    const copie = index.find((x) => x.url === d.source.url && x.sha256 === d.source.sha256);
+    if (!copie) throw new Error(`${ici} : copie brute de ${d.source.url} absente de ${dossier} (npm run cours-hotes)`);
+    const corps = readFileSync(join(dossier, copie.fichier));
+    if (createHash('sha256').update(corps).digest('hex') !== copie.sha256) throw new Error(`${ici} : copie brute modifiée`);
+    const lue = lireFichePostech(c.code, (await snapshotText(corps, copie.contentType)).flat());
+    if (!lue || langue(lue.texte) !== d.langue) throw new Error(`${ici} : fiche illisible dans sa copie brute`);
+    cours.push({ ...c, description: { ...d, texte: lue.texte, plan: lue.plan } });
+  }
+  return { ...collecte, cours };
+}
+
+/** Le cours est-il comparé ? Sinon, pourquoi (contrat : `CoursHote.comparaison`). */
+export function comparaison(c: CoursCollecte, cyclesSupFermes: boolean): ComparaisonCoursHote {
+  if (cyclesSupFermes && c.niveau === 'cycles-superieurs') return 'cycles-superieurs-fermes';
+  if (!c.description) return 'description-absente';
+  if (c.description.langue === 'ko') return 'description-coreen-seulement';
+  return 'comparee';
+}
+
+/**
+ * Cours à sujet variable, d'après son titre publié : cours-cadre (« 특강 », « 특론 », « 특수 연구 », séminaire,
+ * « Special Topics », « Special Lecture », « Topics in/of ») ou titre « Cours-cadre : sujet de la session » (SNU).
+ */
+const SUJET_VARIABLE = /특강|특론|특수\s?연구|세미나|special\s+(topics|lecture)|topics\s+(in|of)\b|seminar|\S\s:\s\S/i;
+
+/**
+ * La description est-elle celle du cours-cadre d'un cours à sujet variable ? Non quand elle est propre à la
+ * session : fiche de cours de la section (POSTECH) ou description donnée avec le sujet du titre « … 〈sujet〉 » (KAIST).
+ */
+export function descriptionGenerale(c: CoursCollecte): boolean {
+  if (!c.description || !SUJET_VARIABLE.test(c.titre)) return false;
+  return !c.description.source.url.includes('/syllabusV.php') && !/〈.+〉/.test(c.titre);
+}
+
 /** Le cours tel que le site le lit : la description n'est pas exportée, seul son lien l'est. */
-export function versCoursHote(c: CoursCollecte): CoursHote {
+export function versCoursHote(c: CoursCollecte, cyclesSupFermes: boolean): CoursHote {
   return {
     id: c.code,
     code: c.code,
@@ -64,10 +128,12 @@ export function versCoursHote(c: CoursCollecte): CoursHote {
     heures: c.heures,
     lienDescription: c.description?.source.url ?? null,
     niveau: c.niveau,
+    comparaison: comparaison(c, cyclesSupFermes),
+    descriptionGenerale: descriptionGenerale(c),
     source: { url: c.source.url, consulteLe: c.source.consulteLe } satisfies Source,
   };
 }
 
-export function versFichierCoursHotes(collecte: CollecteHotes): FichierCoursHotes {
-  return { universite: collecte.universite, cours: collecte.cours.map(versCoursHote) };
+export function versFichierCoursHotes(collecte: CollecteHotes, cyclesSupFermes: boolean): FichierCoursHotes {
+  return { universite: collecte.universite, cours: collecte.cours.map((c) => versCoursHote(c, cyclesSupFermes)) };
 }

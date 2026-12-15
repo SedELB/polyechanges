@@ -159,6 +159,13 @@ export interface Universite {
   moveOn: FicheMoveOn;
 }
 
+/** Comparaison d'un cours hôte : `'comparee'` ou la raison pour laquelle il ne l'est pas. */
+export type ComparaisonCoursHote =
+  | 'comparee'
+  | 'description-absente'
+  | 'description-coreen-seulement'
+  | 'cycles-superieurs-fermes';
+
 /** Un cours publié par une université partenaire. */
 export interface CoursHote {
   /** Identifiant unique dans l'université (référencé par `Correspondance.coursHote`). */
@@ -177,6 +184,19 @@ export interface CoursHote {
    * l'utilisateur, 14 déc. 2026).
    */
   niveau: 'premier-cycle' | 'cycles-superieurs' | null;
+  /**
+   * Le cours a-t-il été comparé aux cours des grilles ? `'comparee'`, sinon la raison (décisions du 14 et du
+   * 15 déc. 2026) : `'description-absente'` (aucune page lue ne la publie), `'description-coreen-seulement'` (le
+   * modèle du critère ne lit que l'anglais ; à afficher « Description en coréen seulement : non comparée »),
+   * `'cycles-superieurs-fermes'` (cours de cycles supérieurs d'une université qui les ferme aux étudiants de bac).
+   */
+  comparaison: ComparaisonCoursHote;
+  /**
+   * `true` si la description publiée est celle du cours-cadre d'un cours à sujet variable (« 특강 », « Special
+   * Topics », « Cours : sujet de la session »…) : à afficher « Description générale du cours : le sujet de cette
+   * session peut différer ». Le cours reste comparé.
+   */
+  descriptionGenerale: boolean;
   /** Document d'où vient le cours. */
   source: Source;
 }

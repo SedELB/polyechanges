@@ -10,7 +10,14 @@ import { DatabaseSync } from 'node:sqlite';
 import { dirname } from 'node:path';
 import { createPoliteFetcher, type PoliteFetcher } from '../../fetch/politeFetch.js';
 import { snapshotText } from '../../provenance/snapshotText.js';
-import { DOSSIER_COLLECTE_HOTES, DOSSIER_COPIES_HOTES, PREUVE_DESCRIPTIONS, UNIVERSITES_RETENUES } from '../config.js';
+import {
+  DESCRIPTIONS_NOMINATIVES,
+  DOSSIER_COLLECTE_HOTES,
+  DOSSIER_COPIES_HOTES,
+  PREUVE_DESCRIPTIONS,
+  TEXTES_HORS_GIT,
+  UNIVERSITES_RETENUES,
+} from '../config.js';
 import { copieDe, type CopieBrute } from '../partenaires/copies.js';
 import {
   type CollecteHotes,
@@ -211,10 +218,15 @@ async function postech(db: DatabaseSync, lecteur: Lecteur): Promise<CoursCollect
       heures: heures(l.contact_hours),
       niveau: niveauPublie(l.level),
       source: { url: p.url, consulteLe: p.retrievedAt },
-      description: page && lue ? decrire(lue, page.copie) : null,
+      // Fiche de cours : texte et plan restent dans la copie brute (data/raw), relus par npm run donnees.
+      description: page && lue ? horsGit(decrire(lue, page.copie)) : null,
     });
   }
   return cours;
+}
+
+function horsGit({ texte: _texte, plan: _plan, ...reste }: DescriptionCollectee): DescriptionCollectee {
+  return reste;
 }
 
 interface CoursExport {
@@ -263,6 +275,17 @@ async function main(): Promise<void> {
     { universite: 'snu-kr', cours: await snu(lecteur) },
   ];
   if (collectes.map((c) => c.universite).join() !== UNIVERSITES_RETENUES.join()) throw new Error('Universités inattendues');
+  // Descriptions nominatives : texte écrit dans data/raw, seuls l'adresse, la date et le sha256 sont versionnés.
+  const textesHorsGit: Record<string, { texte: string; plan: string | null }> = {};
+  for (const c of collectes) {
+    for (const code of DESCRIPTIONS_NOMINATIVES[c.universite] ?? []) {
+      const x = c.cours.find((y) => y.code === code);
+      if (!x?.description?.texte) throw new Error(`${c.universite} ${code} : description nominative introuvable`);
+      textesHorsGit[`${c.universite} ${code}`] = { texte: x.description.texte, plan: x.description.plan ?? null };
+      x.description = horsGit(x.description);
+    }
+  }
+  writeFileSync(TEXTES_HORS_GIT, `${JSON.stringify(textesHorsGit, null, 2)}\n`);
   for (const c of collectes) {
     const chemin = `${DOSSIER_COLLECTE_HOTES}/${c.universite}.json`;
     mkdirSync(dirname(chemin), { recursive: true });
