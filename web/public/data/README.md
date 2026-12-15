@@ -22,7 +22,7 @@ Le site est **statique** : pas d'API. Le pipeline écrit ici des fichiers JSON, 
 | `cohortes/<programme>.json` | `Cohorte[]` | Les cohortes d'un programme (les 5 dernières), chacune avec ses concentrations publiées. |
 | `grilles/<programme>/<cohorte>/<concentration>.json` | `Grille` | La grille : URL du PDF source, cours (année, trimestre, crédits, heures, PRE, CO), sections vides avec leurs crédits. Les PDF n'ont pas de texte lisible : chaque grille est **transcrite de l'image du PDF** (`data/mvp/transcriptions/`, empreinte sha256 de la copie dans `data/mvp/grilles-LOG.json`), puis contrôlée avec la page officielle des cours (`data/mvp/controle-grilles-LOG.md`). Un cours qu'une grille reprend d'une autre (« consulter le cheminement de la filière classique ») garde la source de celle-ci. |
 | `universites.json` | `Universite[]` | Toutes les universités partenaires retenues, tous pays confondus, avec les textes MoveOn tels quels. |
-| `cours-hotes/<universite>.json` | `FichierCoursHotes` | Les cours publiés par une université, chacun avec le lien vers sa description et sa source. |
+| `cours-hotes/<universite>.json` | `FichierCoursHotes` | Les cours publiés par une université, chacun avec le lien vers sa description et sa source. Tirés de `data/mvp/cours-hotes/` (`npm run cours-hotes`) : listes de la base locale (KAIST, Korea University, POSTECH) ou, pour SNU, « telles que publiées le 2026-11-12 » (export de la branche `nuit/partenaires`, pages enregistrées absentes de ce poste) ; descriptions lues sur les pages officielles (copies brutes, sha256). Les descriptions introuvables : `data/preuves/descriptions-cours-hotes.md`. |
 | `correspondances/<universite>.json` | `FichierCorrespondances` | Le % calculé à l'avance pour chaque paire (cours de Poly, cours de l'université), notions couvertes et manquantes, crédits et heures des deux cours. |
 
 ## Ce que le web en tire
@@ -55,3 +55,5 @@ navigateur :
   « Description non disponible »), ni pour un cours de cycles supérieurs quand l'université, selon une source
   citée, les ferme aux étudiants de bac.
 - `CoursHote.niveau` : `premier-cycle`, `cycles-superieurs`, ou `null` si l'université ne le publie pas.
+- `CoursHote.lienDescription` : la page officielle d'où vient la description (pour POSTECH, la fiche de cours de la
+  section listée ; pour SNU, la page du département ou son catalogue PDF 2020), `null` si aucune page lue ne la publie.

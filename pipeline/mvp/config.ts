@@ -57,3 +57,12 @@ export const UNIVERSITES = 'data/universities.json';
 
 /** Universités retenues pour le MVP (cahier : les 4 universités coréennes). */
 export const UNIVERSITES_RETENUES = ['kaist-kr', 'korea-kr', 'postech-kr', 'snu-kr'] as const;
+
+/** Copies brutes des pages officielles lues pour les cours des universités (non versionnées, comme data/raw). */
+export const DOSSIER_COPIES_HOTES = 'data/raw/mvp-cours-hotes';
+
+/** Cours des universités tels que collectés, avec leurs descriptions (versionnés ; lus par `npm run donnees`). */
+export const DOSSIER_COLLECTE_HOTES = 'data/mvp/cours-hotes';
+
+/** Preuve des descriptions introuvables (pages lues, cours sans description). */
+export const PREUVE_DESCRIPTIONS = 'data/preuves/descriptions-cours-hotes.md';

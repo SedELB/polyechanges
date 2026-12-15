@@ -11,6 +11,7 @@ import { writeFileSync } from 'node:fs';
 import { ecrireJson, lireCopieEnregistree } from '../commun.js';
 import {
   CONTROLE_GRILLES,
+  DOSSIER_COLLECTE_HOTES,
   DOSSIER_SORTIE,
   DOSSIER_TRANSCRIPTIONS,
   NOMBRE_COHORTES,
@@ -20,6 +21,7 @@ import {
   UNIVERSITES,
   UNIVERSITES_RETENUES,
 } from '../config.js';
+import { lireCollecte, versFichierCoursHotes } from '../partenaires/coursHotes.js';
 import { lireUniversites } from '../partenaires/universites.js';
 import { dernieresCohortes, lireCheminements, versCohortes } from '../poly/cheminements.js';
 import { rapportControle } from '../poly/controle.js';
@@ -51,6 +53,10 @@ function main(): void {
   const universites = lireUniversites(UNIVERSITES, UNIVERSITES_RETENUES);
   ecrireJson(sortie(FICHIERS.universites()), universites);
   console.log(`universités : ${universites.map((u) => u.id).join(', ')}`);
+
+  const collectes = UNIVERSITES_RETENUES.map((u) => lireCollecte(join(DOSSIER_COLLECTE_HOTES, `${u}.json`)));
+  for (const c of collectes) ecrireJson(sortie(FICHIERS.coursHotes(c.universite)), versFichierCoursHotes(c));
+  console.log(`cours des universités : ${collectes.map((c) => `${c.universite} ${c.cours.length}`).join(', ')}`);
 }
 
 try {
