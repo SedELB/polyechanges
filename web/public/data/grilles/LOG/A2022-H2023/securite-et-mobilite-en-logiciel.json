@@ -1,0 +1,957 @@
+{
+  "programme": "LOG",
+  "cohorte": "A2022-H2023",
+  "concentration": "securite-et-mobilite-en-logiciel",
+  "pdf": {
+    "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/LOG22e_SECURITE_MOBILITE.pdf?guest=true",
+    "consulteLe": "2026-12-14T22:28:44.911Z"
+  },
+  "cours": [
+    {
+      "sigle": "LOG3005I",
+      "titre": "Épreuves initiales de comm. écrite et orale",
+      "credits": 0,
+      "heures": null,
+      "position": {
+        "annee": 1,
+        "trimestre": "automne",
+        "libelle": "Automne 1"
+      },
+      "prealables": [],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "INF1007",
+      "titre": "Intro. à la programmation",
+      "credits": 4,
+      "heures": "4-4-4",
+      "position": {
+        "annee": 1,
+        "trimestre": "automne",
+        "libelle": "Automne 1"
+      },
+      "prealables": [],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "INF1500",
+      "titre": "Logique des systèmes num.",
+      "credits": 3,
+      "heures": "3-1.5-4.5",
+      "position": {
+        "annee": 1,
+        "trimestre": "automne",
+        "libelle": "Automne 1"
+      },
+      "prealables": [],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "MTH1101",
+      "titre": "Calcul I",
+      "credits": 2,
+      "heures": "2-2-2",
+      "position": {
+        "annee": 1,
+        "trimestre": "automne",
+        "libelle": "Automne 1"
+      },
+      "prealables": [],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "MTH1007",
+      "titre": "Algèbre linéaire pour ing.",
+      "credits": 2,
+      "heures": "2-2-2",
+      "position": {
+        "annee": 1,
+        "trimestre": "automne",
+        "libelle": "Automne 1"
+      },
+      "prealables": [],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "INF1040",
+      "titre": "Intr. à l'ing. informatique",
+      "credits": 3,
+      "heures": "3-3-3",
+      "position": {
+        "annee": 1,
+        "trimestre": "automne",
+        "libelle": "Automne 1"
+      },
+      "prealables": [],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "LOG3005A",
+      "titre": "Ateliers de communication écrite et orale",
+      "credits": 0,
+      "heures": null,
+      "position": {
+        "annee": 1,
+        "trimestre": "hiver",
+        "libelle": "Hiver 2"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "LOG3005I"
+          ]
+        }
+      ],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "INF1015",
+      "titre": "Pr. orientée objet avancée",
+      "credits": 4,
+      "heures": "3-4-5",
+      "position": {
+        "annee": 1,
+        "trimestre": "hiver",
+        "libelle": "Hiver 2"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "INF1007"
+          ]
+        }
+      ],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "LOG1410",
+      "titre": "Analyse conception logiciels",
+      "credits": 3,
+      "heures": "3-1.5-4.5",
+      "position": {
+        "annee": 1,
+        "trimestre": "hiver",
+        "libelle": "Hiver 2"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "INF1007"
+          ]
+        }
+      ],
+      "corequis": [
+        {
+          "type": "cours",
+          "sigles": [
+            "INF1015"
+          ]
+        }
+      ],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "INF1600",
+      "titre": "Arch. des micro-ordinateurs",
+      "credits": 3,
+      "heures": "3-1.5-4.5",
+      "position": {
+        "annee": 1,
+        "trimestre": "hiver",
+        "libelle": "Hiver 2"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "INF1007"
+          ]
+        },
+        {
+          "type": "cours",
+          "sigles": [
+            "INF1500"
+          ]
+        }
+      ],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "INF2205",
+      "titre": "Hab. trav. équipe collaboratif",
+      "credits": 1,
+      "heures": "1.5-0-1.5",
+      "position": {
+        "annee": 1,
+        "trimestre": "hiver",
+        "libelle": "Hiver 2"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "INF1040"
+          ]
+        }
+      ],
+      "corequis": [
+        {
+          "type": "cours",
+          "sigles": [
+            "INF1900"
+          ]
+        }
+      ],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "INF1900",
+      "titre": "Proj. initial syst. embarqué",
+      "credits": 3,
+      "heures": "1.5-6-1.5",
+      "position": {
+        "annee": 1,
+        "trimestre": "hiver",
+        "libelle": "Hiver 2"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "INF1040"
+          ]
+        }
+      ],
+      "corequis": [
+        {
+          "type": "cours",
+          "sigles": [
+            "LOG1410"
+          ]
+        },
+        {
+          "type": "cours",
+          "sigles": [
+            "INF1600"
+          ]
+        },
+        {
+          "type": "cours",
+          "sigles": [
+            "INF2205"
+          ]
+        }
+      ],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "INF2010",
+      "titre": "Struct. de donn. et algorith.",
+      "credits": 3,
+      "heures": "3-1.5-4.5",
+      "position": {
+        "annee": 2,
+        "trimestre": "automne",
+        "libelle": "Automne 3"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "INF1015"
+          ]
+        }
+      ],
+      "corequis": [
+        {
+          "type": "cours",
+          "sigles": [
+            "LOG2810"
+          ]
+        }
+      ],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "LOG2440",
+      "titre": "Méth. développ. conception applications Web",
+      "credits": 3,
+      "heures": "3-1.5-4.5",
+      "position": {
+        "annee": 2,
+        "trimestre": "automne",
+        "libelle": "Automne 3"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "LOG1410"
+          ]
+        }
+      ],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "LOG2810",
+      "titre": "Structures discrètes",
+      "credits": 3,
+      "heures": "3-3-3",
+      "position": {
+        "annee": 2,
+        "trimestre": "automne",
+        "libelle": "Automne 3"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "INF1500"
+          ]
+        }
+      ],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "MTH2302D",
+      "titre": "Probabilités et statistique",
+      "credits": 3,
+      "heures": "4-2-3",
+      "position": {
+        "annee": 2,
+        "trimestre": "automne",
+        "libelle": "Automne 3"
+      },
+      "prealables": [],
+      "corequis": [
+        {
+          "type": "cours",
+          "sigles": [
+            "MTH1101"
+          ]
+        }
+      ],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "LOG2420",
+      "titre": "Conc. des interfaces utilisat.",
+      "credits": 3,
+      "heures": "3-1.5-4.5",
+      "position": {
+        "annee": 2,
+        "trimestre": "automne",
+        "libelle": "Automne 3"
+      },
+      "prealables": [],
+      "corequis": [
+        {
+          "type": "cours",
+          "sigles": [
+            "INF2010"
+          ]
+        }
+      ],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "INF3405",
+      "titre": "Réseaux informatiques",
+      "credits": 3,
+      "heures": "3-1.5-4.5",
+      "position": {
+        "annee": 2,
+        "trimestre": "hiver",
+        "libelle": "Hiver 4"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "INF1015"
+          ]
+        }
+      ],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "INF3710",
+      "titre": "Fichiers et bases de donn.",
+      "credits": 3,
+      "heures": "3-1.5-4.5",
+      "position": {
+        "annee": 2,
+        "trimestre": "hiver",
+        "libelle": "Hiver 4"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "INF2010"
+          ]
+        }
+      ],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "PHS1101",
+      "titre": "Mécanique pour ingénieurs",
+      "credits": 3,
+      "heures": "2-2-5",
+      "position": {
+        "annee": 2,
+        "trimestre": "hiver",
+        "libelle": "Hiver 4"
+      },
+      "prealables": [],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "SSH3201",
+      "titre": "Économique de l'ingénieur",
+      "credits": 3,
+      "heures": "3-1.5-4.5",
+      "position": {
+        "annee": 2,
+        "trimestre": "hiver",
+        "libelle": "Hiver 4"
+      },
+      "prealables": [
+        {
+          "type": "credits",
+          "credits": 27
+        }
+      ],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "LOG2990",
+      "titre": "Projet logiciel applic. web",
+      "credits": 4,
+      "heures": "1-6-5",
+      "position": {
+        "annee": 2,
+        "trimestre": "hiver",
+        "libelle": "Hiver 4"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "INF1900"
+          ]
+        },
+        {
+          "type": "cours",
+          "sigles": [
+            "INF2010"
+          ]
+        },
+        {
+          "type": "cours",
+          "sigles": [
+            "LOG2440"
+          ]
+        }
+      ],
+      "corequis": [
+        {
+          "type": "cours",
+          "sigles": [
+            "LOG2420"
+          ]
+        }
+      ],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "STG01-LOG",
+      "titre": "Stage",
+      "credits": null,
+      "heures": null,
+      "position": {
+        "annee": 2,
+        "trimestre": "ete",
+        "libelle": null
+      },
+      "prealables": [
+        {
+          "type": "credits",
+          "credits": 55
+        }
+      ],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "INF2610",
+      "titre": "Noyau d'un syst. d'exploit.",
+      "credits": 3,
+      "heures": "3-1.5-4.5",
+      "position": {
+        "annee": 3,
+        "trimestre": "automne",
+        "libelle": "Automne 5"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "INF1015"
+          ]
+        },
+        {
+          "type": "cours",
+          "sigles": [
+            "INF1600"
+          ]
+        }
+      ],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "GCH2730",
+      "titre": "Énergie et DD dans les systèmes informatiques",
+      "credits": 3,
+      "heures": "3-2-4",
+      "position": {
+        "annee": 3,
+        "trimestre": "automne",
+        "libelle": "Automne 5"
+      },
+      "prealables": [],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "LOG3430",
+      "titre": "Méth. test et validation",
+      "credits": 3,
+      "heures": "3-1.5-4.5",
+      "position": {
+        "annee": 3,
+        "trimestre": "automne",
+        "libelle": "Automne 5"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "LOG1410"
+          ]
+        },
+        {
+          "type": "cours",
+          "sigles": [
+            "MTH2302D"
+          ]
+        },
+        {
+          "type": "cours",
+          "sigles": [
+            "LOG2810"
+          ]
+        }
+      ],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "SSH3100",
+      "titre": "Sociologie de la technologie ( version A, B ou C)",
+      "credits": 3,
+      "heures": "3-0-6",
+      "position": {
+        "annee": 3,
+        "trimestre": "automne",
+        "libelle": "Automne 5"
+      },
+      "prealables": [
+        {
+          "type": "credits",
+          "credits": 30
+        }
+      ],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "SSH3501",
+      "titre": "Éthique appl. à l'ingénierie",
+      "credits": 2,
+      "heures": "3-0-3",
+      "position": {
+        "annee": 3,
+        "trimestre": "hiver",
+        "libelle": "Hiver 6"
+      },
+      "prealables": [
+        {
+          "type": "credits",
+          "credits": 40
+        }
+      ],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "LOG3210",
+      "titre": "Élém. langages et compil.",
+      "credits": 3,
+      "heures": "3-1.5-4.5",
+      "position": {
+        "annee": 3,
+        "trimestre": "hiver",
+        "libelle": "Hiver 6"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "INF2010"
+          ]
+        },
+        {
+          "type": "cours",
+          "sigles": [
+            "LOG1410"
+          ]
+        },
+        {
+          "type": "cours",
+          "sigles": [
+            "LOG2810"
+          ]
+        }
+      ],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "LOG3000",
+      "titre": "Processus du génie logiciel",
+      "credits": 3,
+      "heures": "3-1.5-4.5",
+      "position": {
+        "annee": 3,
+        "trimestre": "hiver",
+        "libelle": "Hiver 6"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "LOG2990"
+          ]
+        }
+      ],
+      "corequis": [
+        {
+          "type": "cours",
+          "sigles": [
+            "LOG3900"
+          ]
+        }
+      ],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "LOG3900",
+      "titre": "Projet d'évolution d'un logiciel",
+      "credits": 4,
+      "heures": "1-6-5",
+      "position": {
+        "annee": 3,
+        "trimestre": "hiver",
+        "libelle": "Hiver 6"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "LOG2990"
+          ]
+        }
+      ],
+      "corequis": [
+        {
+          "type": "cours",
+          "sigles": [
+            "LOG3000"
+          ]
+        },
+        {
+          "type": "cours",
+          "sigles": [
+            "LOG3005"
+          ]
+        }
+      ],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "LOG3005",
+      "titre": "Communic. écrite et orale",
+      "credits": 1,
+      "heures": "0.5-0-2.5",
+      "position": {
+        "annee": 3,
+        "trimestre": "hiver",
+        "libelle": "Hiver 6"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "LOG3005I"
+          ]
+        },
+        {
+          "type": "cours",
+          "sigles": [
+            "LOG3005A"
+          ]
+        }
+      ],
+      "corequis": [
+        {
+          "type": "cours",
+          "sigles": [
+            "LOG3900"
+          ]
+        }
+      ],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "INF4420A",
+      "titre": "Sécurité informatique",
+      "credits": 3,
+      "heures": "3-1.5-4.5",
+      "position": {
+        "annee": 3,
+        "trimestre": "hiver",
+        "libelle": "Hiver 6"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "INF2610"
+          ]
+        },
+        {
+          "type": "cours",
+          "sigles": [
+            "INF3405"
+          ]
+        }
+      ],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/LOG22e_SECURITE_MOBILITE.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:44.911Z"
+      }
+    },
+    {
+      "sigle": "INF8480",
+      "titre": "Syst. répartis et infonuagique",
+      "credits": 3,
+      "heures": "3-1.5-4.5",
+      "position": {
+        "annee": 4,
+        "trimestre": "automne",
+        "libelle": "Automne 7"
+      },
+      "prealables": [
+        {
+          "type": "cours",
+          "sigles": [
+            "INF3405"
+          ]
+        },
+        {
+          "type": "credits",
+          "credits": 70
+        }
+      ],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    },
+    {
+      "sigle": "LOG8371",
+      "titre": "Ingén. qualité en logiciel",
+      "credits": 3,
+      "heures": "3-1.5-4.5",
+      "position": {
+        "annee": 4,
+        "trimestre": "hiver",
+        "libelle": "Hiver 8"
+      },
+      "prealables": [
+        {
+          "type": "credits",
+          "credits": 70
+        }
+      ],
+      "corequis": [],
+      "source": {
+        "url": "https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/etudes-web/documentLibrary/cheminement/bac/logiciel/Log22a_CLASS.pdf?guest=true",
+        "consulteLe": "2026-12-14T22:28:36.286Z"
+      }
+    }
+  ],
+  "sectionsVides": [
+    {
+      "type": "choix",
+      "libelle": "3 cr. au choix",
+      "credits": 3,
+      "position": {
+        "annee": 3,
+        "trimestre": "automne",
+        "libelle": "Automne 5"
+      }
+    },
+    {
+      "type": "specialises",
+      "libelle": "Cours spécialisés de la concentration (27 cr.) — Cours au choix 12 cr.",
+      "credits": 12,
+      "position": null
+    },
+    {
+      "type": "choix",
+      "libelle": "6 cr. au choix",
+      "credits": 6,
+      "position": null
+    },
+    {
+      "type": "projet-integrateur",
+      "libelle": "6 cr. au choix",
+      "credits": 6,
+      "position": {
+        "annee": 4,
+        "trimestre": "hiver",
+        "libelle": "Hiver 8"
+      }
+    }
+  ]
+}
