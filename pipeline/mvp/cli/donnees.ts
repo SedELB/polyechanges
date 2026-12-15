@@ -5,14 +5,18 @@
  *
  * Usage : npm run donnees
  */
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FICHIERS } from '../../../shared/mvp/index.js';
+import { FICHIERS, type FichierCorrespondances } from '../../../shared/mvp/index.js';
+import { createLocalEmbedder } from '../../criterion/embedder.js';
 import { loadCriterion } from '../../criterion/loadCriterion.js';
-import { writeFileSync } from 'node:fs';
+import { modelsDir } from '../../criterion/modelsDir.js';
 import { ecrireJson, lireCopieEnregistree } from '../commun.js';
 import {
   CONTROLE_GRILLES,
+  CORRESPONDANCES_RESUME,
   CRITERE,
+  CYCLES_SUP_FERMES,
   DOSSIER_COLLECTE_HOTES,
   DOSSIER_SORTIE,
   DOSSIER_TRANSCRIPTIONS,
@@ -25,7 +29,9 @@ import {
   UNIVERSITES,
   UNIVERSITES_RETENUES,
 } from '../config.js';
+import { calculerCorrespondances, coursComparables, fermeturesCyclesSup } from '../partenaires/correspondances.js';
 import { lireCollecte, versFichierCoursHotes } from '../partenaires/coursHotes.js';
+import { rapportCorrespondances, type ResumeUniversite } from '../partenaires/rapportCorrespondances.js';
 import { lireUniversites } from '../partenaires/universites.js';
 import { dernieresCohortes, lireCheminements, versCohortes } from '../poly/cheminements.js';
 import { rapportControle } from '../poly/controle.js';
@@ -37,7 +43,7 @@ import { lireRegistre } from '../poly/registreGrilles.js';
 
 const sortie = (chemin: string): string => join(DOSSIER_SORTIE, chemin);
 
-function main(): void {
+async function main(): Promise<void> {
   const pageLog = lireCopieEnregistree(PAGE_LOG);
 
   const programmes = [lireProgrammeActif(pageLog, PAGE_LOG, PROGRAMME_ACTIF)];
@@ -69,11 +75,26 @@ function main(): void {
   const { poly, sansNotions } = coursDesGrilles(grilles, critere.notions, ajoutees, pageCours);
   writeFileSync(PREUVE_NOTIONS, preuveNotions(sansNotions, pageCours, PAGE_LOG));
   console.log(`notions : ${poly.length} cours de grille, ${sansNotions.length} sans notions (${PREUVE_NOTIONS})`);
+
+  // Correspondances (méthode M, critère v1 gelé) : chaque cours de grille qui a des notions, contre chaque cours
+  // de l'université dont la description est publiée (sans les cycles supérieurs là où ils sont fermés au bac).
+  const fermetures = fermeturesCyclesSup(JSON.parse(readFileSync(UNIVERSITES, 'utf8')), CYCLES_SUP_FERMES);
+  const embedder = await createLocalEmbedder(critere.params.model, modelsDir());
+  const calculeLe = new Date().toISOString().slice(0, 10);
+  const resumes: ResumeUniversite[] = [];
+  for (const c of collectes) {
+    const comparables = coursComparables(c, fermetures.some((f) => f.universite === c.universite));
+    const correspondances = await calculerCorrespondances(poly, comparables.cours, embedder, critere.params.detectThreshold);
+    const fichier: FichierCorrespondances = { universite: c.universite, critere: CRITERE, calculeLe, correspondances };
+    ecrireJson(sortie(FICHIERS.correspondances(c.universite)), fichier);
+    resumes.push({ universite: c.universite, total: c.cours.length, ...comparables, correspondances });
+    console.log(`correspondances ${c.universite} : ${correspondances.length} paires (${comparables.cours.length} cours comparés)`);
+  }
+  writeFileSync(CORRESPONDANCES_RESUME, rapportCorrespondances(resumes, poly, sansNotions, fermetures, critere.params.detectThreshold));
+  console.log(`résumé : ${CORRESPONDANCES_RESUME}`);
 }
 
-try {
-  main();
-} catch (err: unknown) {
+main().catch((err: unknown) => {
   console.error(err instanceof Error ? err.message : String(err));
   process.exitCode = 1;
-}
+});

@@ -23,7 +23,7 @@ Le site est **statique** : pas d'API. Le pipeline écrit ici des fichiers JSON, 
 | `grilles/<programme>/<cohorte>/<concentration>.json` | `Grille` | La grille : URL du PDF source, cours (année, trimestre, crédits, heures, PRE, CO), sections vides avec leurs crédits. Les PDF n'ont pas de texte lisible : chaque grille est **transcrite de l'image du PDF** (`data/mvp/transcriptions/`, empreinte sha256 de la copie dans `data/mvp/grilles-LOG.json`), puis contrôlée avec la page officielle des cours (`data/mvp/controle-grilles-LOG.md`). Un cours qu'une grille reprend d'une autre (« consulter le cheminement de la filière classique ») garde la source de celle-ci. |
 | `universites.json` | `Universite[]` | Toutes les universités partenaires retenues, tous pays confondus, avec les textes MoveOn tels quels. |
 | `cours-hotes/<universite>.json` | `FichierCoursHotes` | Les cours publiés par une université, chacun avec le lien vers sa description et sa source. Tirés de `data/mvp/cours-hotes/` (`npm run cours-hotes`) : listes de la base locale (KAIST, Korea University, POSTECH) ou, pour SNU, « telles que publiées le 2026-11-12 » (export de la branche `nuit/partenaires`, pages enregistrées absentes de ce poste) ; descriptions lues sur les pages officielles (copies brutes, sha256). Les descriptions introuvables : `data/preuves/descriptions-cours-hotes.md`. |
-| `correspondances/<universite>.json` | `FichierCorrespondances` | Le % calculé à l'avance pour chaque paire (cours de Poly, cours de l'université), notions couvertes et manquantes, crédits et heures des deux cours. |
+| `correspondances/<universite>.json` | `FichierCorrespondances` | Le % calculé à l'avance pour chaque paire (cours de Poly, cours de l'université), notions couvertes et manquantes, crédits et heures des deux cours. Notions : critère v1 gelé (`data/criterion/v1/notions.json`) ou, pour les cours de grille qui n'y sont pas, `data/mvp/notions-ajoutees.json` (tirées de la description officielle, citée) ; cours sans notions : `data/preuves/notions-cours-poly.md`. Répartition des % : `data/mvp/correspondances-LOG.md`. |
 
 ## Ce que le web en tire
 
@@ -55,5 +55,8 @@ navigateur :
   « Description non disponible »), ni pour un cours de cycles supérieurs quand l'université, selon une source
   citée, les ferme aux étudiants de bac.
 - `CoursHote.niveau` : `premier-cycle`, `cycles-superieurs`, ou `null` si l'université ne le publie pas.
+- Cycles supérieurs fermés au bac (fiche MoveOn, phrase vérifiée à chaque calcul) : KAIST (« Students are not
+  allowed to register for courses from different levels of degree program. ») et Korea University (« Les étudiants de
+  premier cycle ne sont pas autorisés à prendre des cours de deuxième cycle. »).
 - `CoursHote.lienDescription` : la page officielle d'où vient la description (pour POSTECH, la fiche de cours de la
   section listée ; pour SNU, la page du département ou son catalogue PDF 2020), `null` si aucune page lue ne la publie.
