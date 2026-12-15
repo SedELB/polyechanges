@@ -40,6 +40,12 @@ export const PROGRAMME_ACTIF = 'LOG';
 export const DOSSIER_GRILLES_PDF = 'data/raw/poly-grilles';
 export const REGISTRE_GRILLES = 'data/mvp/grilles-LOG.json';
 
+/** Transcriptions des grilles, une par cohorte et concentration : `<dossier>/<cohorte>/<concentration>.json`. */
+export const DOSSIER_TRANSCRIPTIONS = 'data/mvp/transcriptions/LOG';
+
+/** Rapport versionné du contrôle des grilles transcrites avec la page officielle des cours. */
+export const CONTROLE_GRILLES = 'data/mvp/controle-grilles-LOG.md';
+
 /** Notions des cours de Poly absents du critère v1, extraites des descriptions officielles. */
 export const NOTIONS_AJOUTEES = 'data/mvp/notions-ajoutees.json';
 
