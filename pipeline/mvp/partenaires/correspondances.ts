@@ -1,0 +1,150 @@
+import { z } from 'zod';
+import {
+  SEUIL_A_PART,
+  type ChargeCours,
+  type Correspondance,
+  type NotionCours,
+  type Source,
+} from '../../../shared/mvp/index.js';
+import { scoreNotions } from '../../criterion/content.js';
+import type { Embedder } from '../../criterion/embedder.js';
+import { splitPassages } from '../../criterion/passages.js';
+import type { CoursPolyCompare, NotionPoly } from '../poly/notions.js';
+import type { CollecteHotes } from './coursHotes.js';
+
+/** Une université qui ferme ses cours de cycles supérieurs aux étudiants de bac, et le texte MoveOn qui le dit. */
+export interface FermetureCyclesSup {
+  universite: string;
+  citation: string;
+  source: Source;
+}
+
+/**
+ * Lit, dans les commentaires MoveOn de data/universities.json, la phrase qui ferme les cours de cycles supérieurs aux
+ * étudiants de bac ; refuse si la phrase attendue n'y est plus (la source a changé : la règle doit être revue).
+ */
+export function fermeturesCyclesSup(json: unknown, attendues: Record<string, string>): FermetureCyclesSup[] {
+  const universites = z
+    .array(
+      z.object({
+        id: z.string(),
+        exchange: z.object({ comments: z.string().nullable() }).passthrough().nullable(),
+        provenance: z.record(z.string(), z.object({ url: z.string(), retrievedAt: z.string() }).passthrough()),
+      }).passthrough(),
+    )
+    .parse(json);
+  return Object.entries(attendues).map(([id, citation]) => {
+    const u = universites.find((x) => x.id === id);
+    const p = u?.provenance['exchange.comments'];
+    if (!u?.exchange?.comments?.includes(citation) || !p) {
+      throw new Error(`${id} : la phrase MoveOn sur les cours de cycles supérieurs est introuvable`);
+    }
+    return { universite: id, citation, source: { url: p.url, consulteLe: p.retrievedAt } };
+  });
+}
+
+export interface CoursHoteCompare {
+  id: string;
+  titre: string;
+  description: string;
+  plan: string | null;
+  charge: ChargeCours;
+}
+
+export interface Comparables {
+  cours: CoursHoteCompare[];
+  sansDescription: number;
+  cyclesSuperieursExclus: number;
+}
+
+/**
+ * Cours de l'université comparés : ceux dont une page officielle publie la description ; sans ceux de cycles
+ * supérieurs quand l'université les ferme aux étudiants de bac.
+ */
+export function coursComparables(collecte: CollecteHotes, cyclesSupFermes: boolean): Comparables {
+  let sansDescription = 0;
+  let cyclesSuperieursExclus = 0;
+  const cours: CoursHoteCompare[] = [];
+  for (const c of collecte.cours) {
+    if (cyclesSupFermes && c.niveau === 'cycles-superieurs') {
+      cyclesSuperieursExclus++;
+      continue;
+    }
+    if (!c.description) {
+      sansDescription++;
+      continue;
+    }
+    cours.push({
+      id: c.code,
+      titre: c.titre,
+      description: c.description.texte,
+      plan: c.description.plan,
+      charge: { credits: c.credits, heures: c.heures },
+    });
+  }
+  return { cours, sansDescription, cyclesSuperieursExclus };
+}
+
+/** Vecteurs gardés en mémoire pour un calcul : une notion ou un passage n'est calculé qu'une fois. */
+function memoire(embedder: Embedder): (textes: string[], genre: 'notion' | 'passage') => Promise<number[][]> {
+  const vus = new Map<string, number[]>();
+  return async (textes, genre) => {
+    const manquants = [...new Set(textes.filter((t) => !vus.has(`${genre}\u0000${t}`)))];
+    const vecteurs = manquants.length > 0 ? await embedder.embed(manquants, genre) : [];
+    manquants.forEach((t, i) => vus.set(`${genre}\u0000${t}`, vecteurs[i]));
+    return textes.map((t) => vus.get(`${genre}\u0000${t}`)!);
+  };
+}
+
+const libelle = (n: NotionPoly): NotionCours => ({ id: n.id, libelle: n.fr });
+
+/**
+ * Méthode M (critère v1) : une notion du cours de Poly est couverte quand un passage du cours de l'université lui
+ * ressemble assez (cosinus ≥ seuil). % = notions couvertes ÷ notions du cours de Poly. Seules les paires d'au moins
+ * `SEUIL_A_PART` % sont gardées.
+ */
+export async function calculerCorrespondances(
+  poly: readonly CoursPolyCompare[],
+  hotes: readonly CoursHoteCompare[],
+  embedder: Embedder,
+  seuil: number,
+): Promise<Correspondance[]> {
+  const vecteurs = memoire(embedder);
+  const passages = new Map<string, number[][]>();
+  for (const h of hotes) {
+    const textes = splitPassages({ title: h.titre, description: h.description, outline: h.plan });
+    passages.set(h.id, await vecteurs(textes, 'passage'));
+  }
+  const resultat: Correspondance[] = [];
+  for (const p of poly) {
+    const notionsVec = await vecteurs(p.notions.map((n) => n.en), 'notion');
+    const notions = p.notions.map((n) => ({ id: n.id, fr: n.fr, en: n.en }));
+    for (const h of hotes) {
+      const score = scoreNotions(notions, notionsVec, passages.get(h.id)!, seuil);
+      const pourcentage = (score.found.length / p.notions.length) * 100;
+      if (pourcentage < SEUIL_A_PART) continue;
+      const trouvees = new Set(score.found);
+      resultat.push({
+        sigle: p.sigle,
+        coursHote: h.id,
+        pourcentage,
+        notionsCouvertes: p.notions.filter((n) => trouvees.has(n.id)).map(libelle),
+        notionsManquantes: p.notions.filter((n) => !trouvees.has(n.id)).map(libelle),
+        poly: p.charge,
+        hote: h.charge,
+      });
+    }
+  }
+  return resultat.sort((a, b) => a.sigle.localeCompare(b.sigle) || b.pourcentage - a.pourcentage || a.coursHote.localeCompare(b.coursHote));
+}
+
+/** Répartition des % par tranches de 10 (25 à 100), pour le rapport. */
+export function repartition(correspondances: readonly Correspondance[]): Record<string, number> {
+  const tranches: Record<string, number> = {};
+  for (const debut of [20, 30, 40, 50, 60, 70, 80, 90]) tranches[`${Math.max(debut, SEUIL_A_PART)}-${debut + 10}`] = 0;
+  for (const c of correspondances) {
+    const debut = Math.min(90, Math.floor(c.pourcentage / 10) * 10);
+    tranches[`${Math.max(debut, SEUIL_A_PART)}-${debut + 10}`]++;
+  }
+  return tranches;
+}
