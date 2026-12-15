@@ -1,0 +1,65 @@
+@let d = disposition();
+<div class="defilement" role="region" aria-label="Graphe des préalables (défilement horizontal)">
+  <div class="toile" [style.width.px]="d.largeur" [style.height.px]="d.hauteur">
+    <svg class="fleches" [attr.width]="d.largeur" [attr.height]="d.hauteur" aria-hidden="true" [class.focalise]="actif() !== null">
+      <defs>
+        <marker id="pointe" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+          <path d="M0,0 L8,4 L0,8 z" />
+        </marker>
+      </defs>
+      @for (a of d.aretes; track a.de + a.vers + a.type) {
+        <path [attr.d]="a.chemin" [class]="a.type" [class.relie]="relie(a.de, a.vers)" marker-end="url(#pointe)" />
+      }
+    </svg>
+
+    @for (an of d.annees; track an.annee) {
+      <div class="annee" [style.left.px]="an.x" [style.width.px]="an.largeur">Année {{ an.annee }}</div>
+    }
+    @for (col of d.colonnes; track col.annee + col.trimestre) {
+      <div class="trimestre" [style.left.px]="col.x" [style.width.px]="carte.largeur">{{ col.titre }}</div>
+    }
+
+    @for (n of d.noeuds; track $index) {
+      @if (n.genre === 'cours') {
+        @let m = modeDe(n.cours.sigle);
+        <button
+          type="button"
+          class="carte cours"
+          [class.complete]="m === 'complete'"
+          [class.echange]="m === 'echange'"
+          [style.left.px]="n.x"
+          [style.top.px]="n.y"
+          [attr.aria-pressed]="m === mode()"
+          [attr.aria-label]="libelle(n.cours)"
+          [attr.aria-describedby]="'desc-' + n.cours.sigle"
+          [attr.title]="n.cours.titre"
+          (click)="clic.emit(n.cours.sigle)"
+          (mouseenter)="actif.set(n.cours.sigle)"
+          (mouseleave)="actif.set(null)"
+          (focus)="actif.set(n.cours.sigle)"
+          (blur)="actif.set(null)"
+        >
+          <span class="ligne1">
+            <span class="sigle">{{ n.cours.sigle }}</span>
+            <span class="credits">{{ n.cours.credits }} cr.</span>
+          </span>
+          <span class="titre">{{ n.cours.titre }}</span>
+          @if (n.texteHorsGraphe) {
+            <span class="hors" [attr.title]="n.texteHorsGraphe">{{ n.texteHorsGraphe }}</span>
+          }
+          @if (averti().has(n.cours.sigle)) {
+            <span class="marque-alerte" aria-hidden="true">!</span>
+          }
+          <span class="visuellement-cache" [id]="'desc-' + n.cours.sigle">{{ description(n.cours) }}</span>
+        </button>
+      } @else {
+        <div class="carte section" [style.left.px]="n.x" [style.top.px]="n.y">
+          <span class="titre">{{ n.section.libelle }}</span>
+          <span class="hors">
+            {{ n.section.credits === null ? 'Crédits : Non disponible' : n.section.credits + ' crédits' }} · À compléter
+          </span>
+        </div>
+      }
+    }
+  </div>
+</div>
