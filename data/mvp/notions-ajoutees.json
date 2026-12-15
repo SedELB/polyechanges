@@ -1,0 +1,1010 @@
+{
+  "methode": "M : notions tirées de la description officielle du cours (8 à 12, chacune reprend un passage de la description). Seul le libellé anglais (en) est comparé, comme dans le critère v1.",
+  "source": {
+    "url": "https://www.polymtl.ca/programmes/programmes/bc-logiciel",
+    "consulteLe": "2026-11-26",
+    "sha256": "5a0055712ce67a1f079caa254062ecbd917f5ed4c1935cdd8acec143b9ed062f"
+  },
+  "cours": {
+    "INF1007": {
+      "description": "Environnement informatique : l'ordinateur et ses périphériques, le système d'exploitation et la gestion de fichiers. Résolution de problèmes et algorithmes : stratégies de résolution des problèmes, rôle des algorithmes dans le processus de résolution des problèmes, concepts et propriétés des algorithmes, initiation aux structures de contrôles. Représentation interne des données : bit, octet et mot, représentation de données numériques et bases de numération, représentation des données-caractères. Éléments de base du langage Python : Variables, types de données, expressions et opérateurs, chaîne de caractères et fonctions de base de Python, structures de contrôle. Éléments avancés du langage Python : structures de données, fonctions, portée des variables, entrées et sorties, fichiers. Introduction à la programmation orientée objet : classes et objets, concepts d'attributs, de fonctions et d'instances des objets, héritage et polymorphisme. Bibliothèques scientifiques et graphiques. Méthodologie de programmation : concepts et principes fondamentaux de construction, conception structurée, raffinements successifs, analyse, environnement de programmation, tests et outils de correction, temps d'exécution.",
+      "notions": [
+        {
+          "id": "operating-system-files",
+          "fr": "système d'exploitation et gestion de fichiers",
+          "en": "operating system and file management"
+        },
+        {
+          "id": "problem-solving-algorithms",
+          "fr": "résolution de problèmes et algorithmes",
+          "en": "problem solving and algorithms"
+        },
+        {
+          "id": "control-structures",
+          "fr": "structures de contrôle",
+          "en": "control structures"
+        },
+        {
+          "id": "internal-data-representation",
+          "fr": "représentation interne des données",
+          "en": "internal data representation: bits, bytes and words"
+        },
+        {
+          "id": "number-bases",
+          "fr": "bases de numération",
+          "en": "number bases"
+        },
+        {
+          "id": "python-basics",
+          "fr": "variables, types de données, expressions et opérateurs en Python",
+          "en": "Python variables, data types, expressions and operators"
+        },
+        {
+          "id": "python-data-structures-functions",
+          "fr": "structures de données et fonctions en Python",
+          "en": "Python data structures and functions"
+        },
+        {
+          "id": "input-output-files",
+          "fr": "entrées, sorties et fichiers",
+          "en": "input, output and files"
+        },
+        {
+          "id": "classes-objects",
+          "fr": "classes et objets",
+          "en": "object-oriented programming: classes and objects"
+        },
+        {
+          "id": "inheritance-polymorphism",
+          "fr": "héritage et polymorphisme",
+          "en": "inheritance and polymorphism"
+        },
+        {
+          "id": "structured-design",
+          "fr": "conception structurée et raffinements successifs",
+          "en": "structured design by stepwise refinement"
+        },
+        {
+          "id": "testing-debugging",
+          "fr": "tests et outils de correction",
+          "en": "testing and debugging tools"
+        }
+      ]
+    },
+    "INF1015": {
+      "description": "Introduction au C++. Révision des classes et objets. Allocation dynamique. Conversions de types. Surcharge d'opérateur. Classes et méthodes génériques. Héritage simple et héritage multiple. Classes abstraites. Polymorphisme. Algorithmes fondamentaux : recherches linéaire et dichotomique, tri simple. Bibliothèque de structures de données et algorithmes. Variables statiques. Traitement des exceptions. Pointeurs intelligents. Programmation par événements. Notions élémentaires de conception d'interfaces graphiques.",
+      "notions": [
+        {
+          "id": "cpp",
+          "fr": "langage C++",
+          "en": "C++ programming language"
+        },
+        {
+          "id": "dynamic-allocation",
+          "fr": "allocation dynamique",
+          "en": "dynamic memory allocation"
+        },
+        {
+          "id": "operator-overloading",
+          "fr": "surcharge d'opérateur",
+          "en": "operator overloading"
+        },
+        {
+          "id": "generic-programming",
+          "fr": "classes et méthodes génériques",
+          "en": "generic classes and methods"
+        },
+        {
+          "id": "multiple-inheritance",
+          "fr": "héritage simple et héritage multiple",
+          "en": "single and multiple inheritance"
+        },
+        {
+          "id": "abstract-classes-polymorphism",
+          "fr": "classes abstraites et polymorphisme",
+          "en": "abstract classes and polymorphism"
+        },
+        {
+          "id": "linear-binary-search",
+          "fr": "recherches linéaire et dichotomique",
+          "en": "linear search and binary search"
+        },
+        {
+          "id": "simple-sorting",
+          "fr": "tri simple",
+          "en": "simple sorting algorithms"
+        },
+        {
+          "id": "data-structure-library",
+          "fr": "bibliothèque de structures de données et algorithmes",
+          "en": "library of data structures and algorithms"
+        },
+        {
+          "id": "exception-handling",
+          "fr": "traitement des exceptions",
+          "en": "exception handling"
+        },
+        {
+          "id": "smart-pointers",
+          "fr": "pointeurs intelligents",
+          "en": "smart pointers"
+        },
+        {
+          "id": "event-driven-gui",
+          "fr": "programmation par événements et interfaces graphiques",
+          "en": "event-driven programming and graphical user interfaces"
+        }
+      ]
+    },
+    "INF1040": {
+      "description": "La profession d'ingénieur : historique, nature du travail, types de réalisations, carrières, spécialités, nature de la formation universitaire, recherche de pointe. Rôle des associations et organismes professionnels. Communication orale, écrite et graphique pour l'ingénierie informatique. Planification, rédaction et présentation de rapports techniques : cueillette et validation d'informations, utilisation appropriée de tables, graphiques et références, exposés. Notions de base reliées à l'exercice professionnel en ingénierie informatique et à la propriété intellectuelle. Formation initiale aux relations interpersonnelles pour le travail en équipe. Identité, connaissance de soi et reconnaissance de la différence. Données socioculturelles, contraintes situationnelles et adaptation au changement. Connaissance, application et développement des habiletés de la communication interpersonnelle; processus inconscients, comportements verbaux et non verbaux, projection, mécanisme de défense, écoute active, questionnement, rétroaction et réflexivité. Gestion des conflits interpersonnels.",
+      "notions": [
+        {
+          "id": "engineering-profession",
+          "fr": "la profession d'ingénieur",
+          "en": "the engineering profession"
+        },
+        {
+          "id": "professional-associations",
+          "fr": "associations et organismes professionnels",
+          "en": "professional associations and organizations"
+        },
+        {
+          "id": "engineering-communication",
+          "fr": "communication orale, écrite et graphique",
+          "en": "oral, written and graphical communication"
+        },
+        {
+          "id": "technical-reports",
+          "fr": "rédaction et présentation de rapports techniques",
+          "en": "writing and presenting technical reports"
+        },
+        {
+          "id": "professional-practice",
+          "fr": "exercice professionnel en ingénierie informatique",
+          "en": "professional practice in computer engineering"
+        },
+        {
+          "id": "intellectual-property",
+          "fr": "propriété intellectuelle",
+          "en": "intellectual property"
+        },
+        {
+          "id": "teamwork",
+          "fr": "travail en équipe",
+          "en": "teamwork"
+        },
+        {
+          "id": "interpersonal-communication",
+          "fr": "communication interpersonnelle",
+          "en": "interpersonal communication"
+        },
+        {
+          "id": "active-listening-feedback",
+          "fr": "écoute active et rétroaction",
+          "en": "active listening and feedback"
+        },
+        {
+          "id": "conflict-management",
+          "fr": "gestion des conflits interpersonnels",
+          "en": "interpersonal conflict management"
+        }
+      ]
+    },
+    "INF1205": {
+      "description": "Développement des habiletés personnelles et relationnelles. Modèles et considérations de la communication interpersonnelle, perception, inférence et interprétation. Écoute active, intelligence relationnelle, conscience et affirmation de soi. Types de rétroaction; rétroaction positive, critique et constructive. Gestion des conflits interpersonnels. Connaissance et pratique de la dynamique et de l'organisation du travail en équipe collaboratif. Modèles de dynamique de groupe : conditions, développement et prise en charge de l'évolution de l'équipe. Types de réseaux de travail, organisation et prise de décisions en équipe. Normes, rôles, modes d'interaction, pouvoir et leadership, relations affectives et cohésion. Prise en charge et objectifs de changement personnels et relationnels.",
+      "notions": [
+        {
+          "id": "interpersonal-communication",
+          "fr": "communication interpersonnelle",
+          "en": "interpersonal communication"
+        },
+        {
+          "id": "perception-interpretation",
+          "fr": "perception, inférence et interprétation",
+          "en": "perception, inference and interpretation"
+        },
+        {
+          "id": "active-listening",
+          "fr": "écoute active",
+          "en": "active listening"
+        },
+        {
+          "id": "self-assertion",
+          "fr": "conscience et affirmation de soi",
+          "en": "self-awareness and assertiveness"
+        },
+        {
+          "id": "feedback",
+          "fr": "rétroaction positive, critique et constructive",
+          "en": "positive, critical and constructive feedback"
+        },
+        {
+          "id": "conflict-management",
+          "fr": "gestion des conflits interpersonnels",
+          "en": "interpersonal conflict management"
+        },
+        {
+          "id": "collaborative-teamwork",
+          "fr": "travail en équipe collaboratif",
+          "en": "collaborative teamwork"
+        },
+        {
+          "id": "group-dynamics",
+          "fr": "dynamique de groupe",
+          "en": "group dynamics"
+        },
+        {
+          "id": "team-decision-making",
+          "fr": "prise de décisions en équipe",
+          "en": "team decision making"
+        },
+        {
+          "id": "power-leadership",
+          "fr": "pouvoir et leadership",
+          "en": "power and leadership"
+        },
+        {
+          "id": "team-cohesion",
+          "fr": "relations affectives et cohésion",
+          "en": "team relationships and cohesion"
+        }
+      ]
+    },
+    "INF1500": {
+      "description": "Représentation interne des données dans les systèmes numériques. Détection et correction d'erreurs. Algèbre de Boole. Portes logiques. Représentation et réalisation de fonctions logiques combinatoires. Logique mixte. Simplification par tables de Karnaugh. Réseaux itératifs. Machines à états finis. Systèmes simples à mémoire: bascules et bistables. Méthodes d'analyse et de synthèse de systèmes séquentiels synchrones et asynchrones. Composants usuels: multiplexeurs, codeurs, registres, compteurs, unité arithmétique et logique, commande d'affichage, interface sérielle-parallèle.",
+      "notions": [
+        {
+          "id": "digital-data-representation",
+          "fr": "représentation interne des données dans les systèmes numériques",
+          "en": "data representation in digital systems"
+        },
+        {
+          "id": "error-detection-correction",
+          "fr": "détection et correction d'erreurs",
+          "en": "error detection and correction"
+        },
+        {
+          "id": "boolean-algebra",
+          "fr": "algèbre de Boole",
+          "en": "Boolean algebra"
+        },
+        {
+          "id": "logic-gates",
+          "fr": "portes logiques",
+          "en": "logic gates"
+        },
+        {
+          "id": "combinational-logic",
+          "fr": "fonctions logiques combinatoires",
+          "en": "combinational logic functions"
+        },
+        {
+          "id": "karnaugh-maps",
+          "fr": "simplification par tables de Karnaugh",
+          "en": "Karnaugh map simplification"
+        },
+        {
+          "id": "finite-state-machines",
+          "fr": "machines à états finis",
+          "en": "finite state machines"
+        },
+        {
+          "id": "flip-flops",
+          "fr": "bascules et bistables",
+          "en": "flip-flops and latches"
+        },
+        {
+          "id": "sequential-systems",
+          "fr": "systèmes séquentiels synchrones et asynchrones",
+          "en": "synchronous and asynchronous sequential circuits"
+        },
+        {
+          "id": "multiplexers-registers-counters",
+          "fr": "multiplexeurs, codeurs, registres, compteurs",
+          "en": "multiplexers, encoders, registers and counters"
+        },
+        {
+          "id": "alu",
+          "fr": "unité arithmétique et logique",
+          "en": "arithmetic logic unit"
+        }
+      ]
+    },
+    "INF1600": {
+      "description": "Composants d'un micro-ordinateur: microprocesseur, périphériques, mémoires et bus. Communication et synchronisation entre un microprocesseur et les autres composants: par scrutation et par interruption. Hiérarchie de mémoire: disque, mémoire vive, cache, registres. Boucle d'exécution sur un processeur simple. Représentation des instructions binaires et mnémoniques. Traduction d'expressions en assembleur. Adressage, alignement et représentation des données. Programmation en assembleur. Lien entre l'assembleur et un langage de haut niveau. Optimisation du microprocesseur: pipeline.",
+      "notions": [
+        {
+          "id": "microcomputer-components",
+          "fr": "composants d'un micro-ordinateur : microprocesseur, mémoires et bus",
+          "en": "microcomputer components: microprocessor, memory and buses"
+        },
+        {
+          "id": "peripherals",
+          "fr": "périphériques",
+          "en": "peripheral devices"
+        },
+        {
+          "id": "polling-interrupts",
+          "fr": "scrutation et interruption",
+          "en": "polling and interrupts"
+        },
+        {
+          "id": "memory-hierarchy",
+          "fr": "hiérarchie de mémoire",
+          "en": "memory hierarchy"
+        },
+        {
+          "id": "cache",
+          "fr": "mémoire cache",
+          "en": "cache memory"
+        },
+        {
+          "id": "execution-cycle",
+          "fr": "boucle d'exécution sur un processeur simple",
+          "en": "instruction execution cycle of a simple processor"
+        },
+        {
+          "id": "instruction-encoding",
+          "fr": "représentation des instructions binaires et mnémoniques",
+          "en": "binary and mnemonic instruction representation"
+        },
+        {
+          "id": "assembly-programming",
+          "fr": "programmation en assembleur",
+          "en": "assembly language programming"
+        },
+        {
+          "id": "addressing-modes",
+          "fr": "adressage, alignement et représentation des données",
+          "en": "addressing modes, alignment and data representation"
+        },
+        {
+          "id": "assembly-high-level",
+          "fr": "lien entre l'assembleur et un langage de haut niveau",
+          "en": "linking assembly with a high-level language"
+        },
+        {
+          "id": "pipeline",
+          "fr": "pipeline du microprocesseur",
+          "en": "processor pipelining"
+        }
+      ]
+    },
+    "INF1900": {
+      "description": "Construction en équipe d'un système matériel et logiciel basé sur une carte à microcontrôleur. Les concepts techniques abordés couvrent la familiarisation avec les éléments matériels et logiciels et les interactions requises pour la réalisation et la compréhension d'un système informatique simple mais complet avec ses entrées/sorties et périphériques. La programmation à différents niveaux, la gestion de configuration, les inspections de code et les tests et les pratiques de base en programmation sont introduits graduellement.",
+      "notions": [
+        {
+          "id": "embedded-system",
+          "fr": "système embarqué",
+          "en": "embedded system"
+        },
+        {
+          "id": "microcontroller-board",
+          "fr": "carte à microcontrôleur",
+          "en": "microcontroller board"
+        },
+        {
+          "id": "hardware-software-system",
+          "fr": "système matériel et logiciel",
+          "en": "hardware and software system"
+        },
+        {
+          "id": "inputs-outputs-peripherals",
+          "fr": "entrées/sorties et périphériques",
+          "en": "inputs, outputs and peripherals"
+        },
+        {
+          "id": "multi-level-programming",
+          "fr": "programmation à différents niveaux",
+          "en": "programming at different levels"
+        },
+        {
+          "id": "configuration-management",
+          "fr": "gestion de configuration",
+          "en": "configuration management"
+        },
+        {
+          "id": "code-inspection",
+          "fr": "inspections de code",
+          "en": "code inspections"
+        },
+        {
+          "id": "testing",
+          "fr": "tests",
+          "en": "software testing"
+        },
+        {
+          "id": "teamwork",
+          "fr": "construction en équipe",
+          "en": "team project"
+        }
+      ]
+    },
+    "LOG1810": {
+      "description": "Rôle des structures discrètes en génie informatique et en génie logiciel. Ensembles et logique de base. Techniques de preuves : règles d'inférence et de déduction. Relations et fonctions. Algorithmes : définition, analyse, récursivité. Théorie des nombres : arithmétique, congruences, application à la cryptographie. Éléments de combinatoire : énumération, permutations et combinaisons. Relations de récurrence. Théorie des graphes. Arbres. Langages et grammaires, automates finis, machines de Turing.",
+      "notions": [
+        {
+          "id": "sets-logic",
+          "fr": "ensembles et logique de base",
+          "en": "sets and basic logic"
+        },
+        {
+          "id": "proof-techniques",
+          "fr": "techniques de preuves : règles d'inférence et de déduction",
+          "en": "proof techniques: rules of inference and deduction"
+        },
+        {
+          "id": "relations-functions",
+          "fr": "relations et fonctions",
+          "en": "relations and functions"
+        },
+        {
+          "id": "algorithms-recursion",
+          "fr": "algorithmes : définition, analyse, récursivité",
+          "en": "algorithms: definition, analysis and recursion"
+        },
+        {
+          "id": "number-theory",
+          "fr": "théorie des nombres : arithmétique, congruences",
+          "en": "number theory: arithmetic and congruences"
+        },
+        {
+          "id": "cryptography",
+          "fr": "application à la cryptographie",
+          "en": "application to cryptography"
+        },
+        {
+          "id": "combinatorics",
+          "fr": "combinatoire : énumération, permutations et combinaisons",
+          "en": "combinatorics: counting, permutations and combinations"
+        },
+        {
+          "id": "recurrence-relations",
+          "fr": "relations de récurrence",
+          "en": "recurrence relations"
+        },
+        {
+          "id": "graph-theory",
+          "fr": "théorie des graphes",
+          "en": "graph theory"
+        },
+        {
+          "id": "trees",
+          "fr": "arbres",
+          "en": "trees"
+        },
+        {
+          "id": "formal-languages",
+          "fr": "langages et grammaires",
+          "en": "formal languages and grammars"
+        },
+        {
+          "id": "automata-turing",
+          "fr": "automates finis, machines de Turing",
+          "en": "finite automata and Turing machines"
+        }
+      ]
+    },
+    "LOG2990": {
+      "description": "Conception, réalisation, validation et test d'une application Web. Concepts techniques intégrés : notions de base en infographie, interfaces utilisateur, structures de données et algorithmes, programmation orientée objet, patrons de conception, révision de code, intégration continue, tests de logiciel. Concepts techniques enseignés: gestion de projet logiciel, services web, approche agile. Travaux en équipe.",
+      "notions": [
+        {
+          "id": "web-application",
+          "fr": "conception et réalisation d'une application Web",
+          "en": "design and development of a web application"
+        },
+        {
+          "id": "validation-testing",
+          "fr": "validation et test de logiciel",
+          "en": "software validation and testing"
+        },
+        {
+          "id": "computer-graphics",
+          "fr": "notions de base en infographie",
+          "en": "basics of computer graphics"
+        },
+        {
+          "id": "user-interfaces",
+          "fr": "interfaces utilisateur",
+          "en": "user interfaces"
+        },
+        {
+          "id": "data-structures-algorithms",
+          "fr": "structures de données et algorithmes",
+          "en": "data structures and algorithms"
+        },
+        {
+          "id": "oop",
+          "fr": "programmation orientée objet",
+          "en": "object-oriented programming"
+        },
+        {
+          "id": "design-patterns",
+          "fr": "patrons de conception",
+          "en": "design patterns"
+        },
+        {
+          "id": "code-review",
+          "fr": "révision de code",
+          "en": "code review"
+        },
+        {
+          "id": "continuous-integration",
+          "fr": "intégration continue",
+          "en": "continuous integration"
+        },
+        {
+          "id": "project-management",
+          "fr": "gestion de projet logiciel",
+          "en": "software project management"
+        },
+        {
+          "id": "web-services",
+          "fr": "services web",
+          "en": "web services"
+        },
+        {
+          "id": "agile",
+          "fr": "approche agile",
+          "en": "agile development"
+        }
+      ]
+    },
+    "LOG3005": {
+      "description": "Cette formation en communication écrite et orale s'étale de la première à la troisième année. Elle se présente en quatre étapes : une évaluation initiale d'une communication écrite et d'une communication orale en première année; une prescription personnalisée (s'il y a lieu) ; une évaluation finale d'une communication écrite et d'une communication orale en troisième année ; la réalisation d'un portfolio sur ces formes de communication. Cette formation vise à apprendre à rédiger des textes de façon efficace et productive ainsi qu'à préparer et présenter des exposés de façon efficace et productive, conformes aux conventions de communication en vigueur dans la discipline.",
+      "notions": [
+        {
+          "id": "written-communication",
+          "fr": "communication écrite",
+          "en": "written communication"
+        },
+        {
+          "id": "oral-communication",
+          "fr": "communication orale",
+          "en": "oral communication"
+        },
+        {
+          "id": "effective-writing",
+          "fr": "rédaction efficace de textes",
+          "en": "effective writing of texts"
+        },
+        {
+          "id": "presentation-preparation",
+          "fr": "préparation d'exposés",
+          "en": "preparing oral presentations"
+        },
+        {
+          "id": "presentation-delivery",
+          "fr": "présentation d'exposés",
+          "en": "delivering oral presentations"
+        },
+        {
+          "id": "communication-assessment",
+          "fr": "évaluation de la communication écrite et orale",
+          "en": "assessment of written and oral communication"
+        },
+        {
+          "id": "communication-portfolio",
+          "fr": "portfolio de communication",
+          "en": "communication portfolio"
+        },
+        {
+          "id": "disciplinary-conventions",
+          "fr": "conventions de communication de la discipline",
+          "en": "communication conventions of the discipline"
+        }
+      ]
+    },
+    "LOG3005I": {
+      "description": "Cette formation en communication écrite et orale s'étale de la première à la troisième année. Elle se présente en quatre étapes : une évaluation initiale d'une communication écrite et d'une communication orale en première année ; une prescription personnalisée (s'il y a lieu) ; une évaluation finale d'une communication écrite et d'une communication orale en troisième année ; la réalisation d'un portfolio sur ces formes de communication. Cette formation vise à apprendre à rédiger des textes de façon efficace et productive ainsi qu'à préparer et présenter des exposés de façon efficace et productive, conformes aux conventions de communication en vigueur dans la discipline.",
+      "notions": [
+        {
+          "id": "written-communication",
+          "fr": "communication écrite",
+          "en": "written communication"
+        },
+        {
+          "id": "oral-communication",
+          "fr": "communication orale",
+          "en": "oral communication"
+        },
+        {
+          "id": "effective-writing",
+          "fr": "rédaction efficace de textes",
+          "en": "effective writing of texts"
+        },
+        {
+          "id": "presentation-preparation",
+          "fr": "préparation d'exposés",
+          "en": "preparing oral presentations"
+        },
+        {
+          "id": "presentation-delivery",
+          "fr": "présentation d'exposés",
+          "en": "delivering oral presentations"
+        },
+        {
+          "id": "communication-assessment",
+          "fr": "évaluation de la communication écrite et orale",
+          "en": "assessment of written and oral communication"
+        },
+        {
+          "id": "communication-portfolio",
+          "fr": "portfolio de communication",
+          "en": "communication portfolio"
+        },
+        {
+          "id": "disciplinary-conventions",
+          "fr": "conventions de communication de la discipline",
+          "en": "communication conventions of the discipline"
+        }
+      ]
+    },
+    "LOG3900": {
+      "description": "Évolution et maintenance d'un système logiciel. Ce cours projet intègre les connaissances acquises en ingénierie des exigences, en analyse et conception, en réseaux informatiques et en validation et test de logiciel. Il met en pratique les notions acquises sur le processus de développement du logiciel. Tous les travaux sont réalisés en équipe.",
+      "notions": [
+        {
+          "id": "software-evolution",
+          "fr": "évolution d'un système logiciel",
+          "en": "software system evolution"
+        },
+        {
+          "id": "software-maintenance",
+          "fr": "maintenance du logiciel",
+          "en": "software maintenance"
+        },
+        {
+          "id": "requirements-engineering",
+          "fr": "ingénierie des exigences",
+          "en": "requirements engineering"
+        },
+        {
+          "id": "analysis-design",
+          "fr": "analyse et conception",
+          "en": "software analysis and design"
+        },
+        {
+          "id": "computer-networks",
+          "fr": "réseaux informatiques",
+          "en": "computer networks"
+        },
+        {
+          "id": "software-validation",
+          "fr": "validation de logiciel",
+          "en": "software validation"
+        },
+        {
+          "id": "software-testing",
+          "fr": "test de logiciel",
+          "en": "software testing"
+        },
+        {
+          "id": "development-process",
+          "fr": "processus de développement du logiciel",
+          "en": "software development process"
+        },
+        {
+          "id": "teamwork",
+          "fr": "travaux en équipe",
+          "en": "teamwork"
+        }
+      ]
+    },
+    "MTH1008": {
+      "description": "Élimination à l'aide de matrices. Opérations matricielles et inverses. Factorisations A=LU et A=LDU. Transposées et permutations. Espaces de vecteurs. Noyau. Rang et forme réduite en lignes. Indépendance, base et dimension. Les quatre sous-espaces fondamentaux. Orthogonalité et sous-espaces. Projections. Approximations par moindres carrés. Bases orthogonales et procédé de Gram-Schmidt. Matrices orthogonales. Valeurs propres. Vecteurs propres. Diagonalisation. Matrices symétriques. Matrices définies positives. Décomposition en valeurs singulières. Transformations linéaires. Choix de base. Nombres complexes. Matrices hermitiennes et unitaires. Applications.",
+      "notions": [
+        {
+          "id": "gaussian-elimination",
+          "fr": "élimination à l'aide de matrices",
+          "en": "Gaussian elimination with matrices"
+        },
+        {
+          "id": "matrix-operations-inverse",
+          "fr": "opérations matricielles et inverses",
+          "en": "matrix operations and inverses"
+        },
+        {
+          "id": "lu-factorization",
+          "fr": "factorisations A=LU et A=LDU",
+          "en": "LU and LDU factorization"
+        },
+        {
+          "id": "vector-spaces",
+          "fr": "espaces de vecteurs et noyau",
+          "en": "vector spaces and null space"
+        },
+        {
+          "id": "rank-basis-dimension",
+          "fr": "rang, indépendance, base et dimension",
+          "en": "rank, linear independence, basis and dimension"
+        },
+        {
+          "id": "orthogonality-projections",
+          "fr": "orthogonalité et projections",
+          "en": "orthogonality and projections"
+        },
+        {
+          "id": "least-squares",
+          "fr": "approximations par moindres carrés",
+          "en": "least squares approximation"
+        },
+        {
+          "id": "gram-schmidt",
+          "fr": "bases orthogonales et procédé de Gram-Schmidt",
+          "en": "orthogonal bases and the Gram-Schmidt process"
+        },
+        {
+          "id": "eigenvalues",
+          "fr": "valeurs propres et vecteurs propres",
+          "en": "eigenvalues and eigenvectors"
+        },
+        {
+          "id": "diagonalization",
+          "fr": "diagonalisation",
+          "en": "diagonalization"
+        },
+        {
+          "id": "positive-definite",
+          "fr": "matrices symétriques et définies positives",
+          "en": "symmetric and positive definite matrices"
+        },
+        {
+          "id": "svd",
+          "fr": "décomposition en valeurs singulières",
+          "en": "singular value decomposition"
+        }
+      ]
+    },
+    "PHS1101": {
+      "description": "Introduction à la mécanique analytique avec accent sur la résolution de problèmes en ingénierie. Concepts fondamentaux : lois de Newton et leur application en statique et en dynamique du point matériel et des corps rigides. Statique : force, moment de force et systèmes force-couple équivalents. Diagramme du corps libre. Structures simples en équilibre statique en deux et en trois dimensions. Frottement statique et cinétique entre solides. Centre de masse et moment d'inertie. Statique des fluides: principe de Pascal, principe d'Archimède, poussée sur une paroi. Dynamique : cinématique et dynamique du point matériel en coordonnées cartésiennes et normale/tangentielle. Principe travail-énergie, puissance mécanique et rendement. Impulsion, quantité de mouvement et moment cinétique. Systèmes de particules variables. Mouvement plan, dynamique et énergie cinétique de rotation des corps rigides en deux dimensions.",
+      "notions": [
+        {
+          "id": "newton-laws",
+          "fr": "lois de Newton",
+          "en": "Newton's laws of motion"
+        },
+        {
+          "id": "forces-moments",
+          "fr": "force, moment de force et systèmes force-couple",
+          "en": "forces, moments and force-couple systems"
+        },
+        {
+          "id": "free-body-diagram",
+          "fr": "diagramme du corps libre",
+          "en": "free body diagram"
+        },
+        {
+          "id": "static-equilibrium",
+          "fr": "équilibre statique en deux et en trois dimensions",
+          "en": "static equilibrium in two and three dimensions"
+        },
+        {
+          "id": "friction",
+          "fr": "frottement statique et cinétique",
+          "en": "static and kinetic friction"
+        },
+        {
+          "id": "center-of-mass-inertia",
+          "fr": "centre de masse et moment d'inertie",
+          "en": "center of mass and moment of inertia"
+        },
+        {
+          "id": "fluid-statics",
+          "fr": "statique des fluides",
+          "en": "fluid statics: Pascal and Archimedes principles"
+        },
+        {
+          "id": "particle-kinematics",
+          "fr": "cinématique et dynamique du point matériel",
+          "en": "kinematics and dynamics of a particle"
+        },
+        {
+          "id": "work-energy",
+          "fr": "principe travail-énergie, puissance et rendement",
+          "en": "work-energy principle, power and efficiency"
+        },
+        {
+          "id": "impulse-momentum",
+          "fr": "impulsion et quantité de mouvement",
+          "en": "impulse and linear momentum"
+        },
+        {
+          "id": "angular-momentum",
+          "fr": "moment cinétique",
+          "en": "angular momentum"
+        },
+        {
+          "id": "rigid-body-rotation",
+          "fr": "mouvement plan et rotation des corps rigides",
+          "en": "plane motion and rotation of rigid bodies"
+        }
+      ]
+    },
+    "SSH3101": {
+      "description": "Notions de base en sociologie de la technologie et historique des ingénieurs comme groupe social. Notion d'impact des technologies. Déterminisme technologique et évolution des relations technologies/société. Controverses, enjeux de pouvoir et production sociale des technologies. Diffusion et appropriation sociale des technologies incrémentales et de rupture. Prise de conscience environnementale, éléments d'économie de l'environnement et interventions de l'État. Développement durable, risque et incertitude des grands projets, et acceptabilité sociale. Simulation d'un forum de délibération par la participation citoyenne (Bureau d'audiences publiques sur l'environnement). Place de l'État dans l'innovation technologique et ses relations avec l'entreprise et l'université. Intelligence artificielle et thèmes technologiques : paradigmes et défis. Enjeux de désinformation, de protection de la vie privée et de sécurité. Capitalisme de plateforme, inégalités et impacts des technologies sur le travail, l'emploi et l'organisation du travail. Résistance et pouvoir dans la gestion du changement technologique en organisation.",
+      "notions": [
+        {
+          "id": "sociology-of-technology",
+          "fr": "sociologie de la technologie",
+          "en": "sociology of technology"
+        },
+        {
+          "id": "technology-impact",
+          "fr": "impact des technologies",
+          "en": "impact of technologies"
+        },
+        {
+          "id": "technological-determinism",
+          "fr": "déterminisme technologique",
+          "en": "technological determinism"
+        },
+        {
+          "id": "controversies-power",
+          "fr": "controverses et enjeux de pouvoir",
+          "en": "technological controversies and power issues"
+        },
+        {
+          "id": "diffusion-appropriation",
+          "fr": "diffusion et appropriation sociale des technologies",
+          "en": "diffusion and social appropriation of technologies"
+        },
+        {
+          "id": "environmental-economics",
+          "fr": "éléments d'économie de l'environnement",
+          "en": "environmental economics"
+        },
+        {
+          "id": "sustainable-development",
+          "fr": "développement durable",
+          "en": "sustainable development"
+        },
+        {
+          "id": "social-acceptability",
+          "fr": "acceptabilité sociale",
+          "en": "social acceptability of large projects"
+        },
+        {
+          "id": "state-innovation",
+          "fr": "place de l'État dans l'innovation technologique",
+          "en": "role of the state in technological innovation"
+        },
+        {
+          "id": "artificial-intelligence-issues",
+          "fr": "intelligence artificielle : paradigmes et défis",
+          "en": "artificial intelligence: paradigms and challenges"
+        },
+        {
+          "id": "privacy-security",
+          "fr": "protection de la vie privée et sécurité",
+          "en": "privacy protection and security"
+        },
+        {
+          "id": "technology-and-work",
+          "fr": "impacts des technologies sur le travail et l’emploi",
+          "en": "impacts of technology on work and employment"
+        }
+      ]
+    },
+    "SSH3201": {
+      "description": "Rôle des états financiers comme supports aux décideurs. Méthodes d'estimation et analyse des coûts. Analyse marginale et du point mort. Méthodes d'estimation des coûts. Sources et coûts de financement des projets. Liens entre les décisions de financement et d'investissement. Intérêt et valeur de l'argent dans le temps, formules d'actualisation. Méthodes d'évaluation des projets : valeur actuelle nette, taux de rendement interne, taux de rendement interne modifié, délai de recouvrement, coût annuel équivalent et ratio avantages-coûts. Choix parmi des projets indépendants en cas de restriction budgétaire. Impact de l'impôt sur la rentabilité des projets. Mesure et méthodes d'analyse du risque et de l'incertitude. Analyse de sensibilité. Analyse de probabilité. Prise de décision, critères et arbres de décision.",
+      "notions": [
+        {
+          "id": "financial-statements",
+          "fr": "états financiers",
+          "en": "financial statements"
+        },
+        {
+          "id": "cost-estimation",
+          "fr": "estimation et analyse des coûts",
+          "en": "cost estimation and analysis"
+        },
+        {
+          "id": "break-even",
+          "fr": "analyse marginale et du point mort",
+          "en": "marginal and break-even analysis"
+        },
+        {
+          "id": "project-financing",
+          "fr": "sources et coûts de financement des projets",
+          "en": "sources and cost of project financing"
+        },
+        {
+          "id": "time-value-of-money",
+          "fr": "valeur de l'argent dans le temps",
+          "en": "time value of money and discounting"
+        },
+        {
+          "id": "net-present-value",
+          "fr": "valeur actuelle nette",
+          "en": "net present value"
+        },
+        {
+          "id": "internal-rate-of-return",
+          "fr": "taux de rendement interne",
+          "en": "internal rate of return"
+        },
+        {
+          "id": "payback-period",
+          "fr": "délai de recouvrement",
+          "en": "payback period"
+        },
+        {
+          "id": "benefit-cost-ratio",
+          "fr": "coût annuel équivalent et ratio avantages-coûts",
+          "en": "equivalent annual cost and benefit-cost ratio"
+        },
+        {
+          "id": "taxes",
+          "fr": "impact de l'impôt sur la rentabilité",
+          "en": "impact of taxes on project profitability"
+        },
+        {
+          "id": "risk-sensitivity",
+          "fr": "risque, incertitude et analyse de sensibilité",
+          "en": "risk, uncertainty and sensitivity analysis"
+        },
+        {
+          "id": "decision-trees",
+          "fr": "prise de décision et arbres de décision",
+          "en": "decision making and decision trees"
+        }
+      ]
+    },
+    "SSH3501": {
+      "description": "Statut de l'ingénieur et valeurs de la profession d'ingénieur. Lois et règlements concernant la profession d'ingénieur. Éthique et déontologie. Spécificité de l'éthique. Courants théoriques en éthique appliquée. Éthiques classiques. Raisonnement et prise de décision éthiques. Justification et mise en application de la décision éthique. Études de cas (à titre d'exemples): conflit d'intérêt, tentative de corruption, manque d'équité, danger pour la santé et la sécurité des travailleurs ou du public, danger pour l'environnement. Avenir de l'éthique appliquée.",
+      "notions": [
+        {
+          "id": "professional-values",
+          "fr": "statut de l'ingénieur et valeurs de la profession",
+          "en": "status and values of the engineering profession"
+        },
+        {
+          "id": "professional-law",
+          "fr": "lois et règlements concernant la profession d'ingénieur",
+          "en": "laws and regulations of the engineering profession"
+        },
+        {
+          "id": "ethics-deontology",
+          "fr": "éthique et déontologie",
+          "en": "ethics and professional code of conduct"
+        },
+        {
+          "id": "applied-ethics-theories",
+          "fr": "courants théoriques en éthique appliquée",
+          "en": "theories of applied ethics"
+        },
+        {
+          "id": "ethical-decision",
+          "fr": "raisonnement et prise de décision éthiques",
+          "en": "ethical reasoning and decision making"
+        },
+        {
+          "id": "conflict-of-interest",
+          "fr": "conflit d'intérêt",
+          "en": "conflict of interest"
+        },
+        {
+          "id": "corruption",
+          "fr": "tentative de corruption",
+          "en": "corruption attempts"
+        },
+        {
+          "id": "equity",
+          "fr": "manque d'équité",
+          "en": "lack of fairness"
+        },
+        {
+          "id": "public-safety",
+          "fr": "santé et sécurité des travailleurs ou du public",
+          "en": "health and safety of workers and the public"
+        },
+        {
+          "id": "environment",
+          "fr": "danger pour l'environnement",
+          "en": "danger to the environment"
+        }
+      ]
+    }
+  }
+}

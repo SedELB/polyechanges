@@ -7,15 +7,19 @@
  */
 import { join } from 'node:path';
 import { FICHIERS } from '../../../shared/mvp/index.js';
+import { loadCriterion } from '../../criterion/loadCriterion.js';
 import { writeFileSync } from 'node:fs';
 import { ecrireJson, lireCopieEnregistree } from '../commun.js';
 import {
   CONTROLE_GRILLES,
+  CRITERE,
   DOSSIER_COLLECTE_HOTES,
   DOSSIER_SORTIE,
   DOSSIER_TRANSCRIPTIONS,
   NOMBRE_COHORTES,
+  NOTIONS_AJOUTEES,
   PAGE_LOG,
+  PREUVE_NOTIONS,
   PROGRAMME_ACTIF,
   REGISTRE_GRILLES,
   UNIVERSITES,
@@ -26,6 +30,7 @@ import { lireUniversites } from '../partenaires/universites.js';
 import { dernieresCohortes, lireCheminements, versCohortes } from '../poly/cheminements.js';
 import { rapportControle } from '../poly/controle.js';
 import { grillesTranscrites } from '../poly/grilles.js';
+import { coursDesGrilles, lireNotionsAjoutees, preuveNotions } from '../poly/notions.js';
 import { lirePageCours } from '../poly/pageCours.js';
 import { lireProgrammeActif } from '../poly/programmes.js';
 import { lireRegistre } from '../poly/registreGrilles.js';
@@ -57,6 +62,13 @@ function main(): void {
   const collectes = UNIVERSITES_RETENUES.map((u) => lireCollecte(join(DOSSIER_COLLECTE_HOTES, `${u}.json`)));
   for (const c of collectes) ecrireJson(sortie(FICHIERS.coursHotes(c.universite)), versFichierCoursHotes(c));
   console.log(`cours des universités : ${collectes.map((c) => `${c.universite} ${c.cours.length}`).join(', ')}`);
+
+  // Notions (méthode M) des cours de grille : critère v1 gelé, sinon data/mvp/notions-ajoutees.json.
+  const critere = loadCriterion(CRITERE);
+  const ajoutees = lireNotionsAjoutees(NOTIONS_AJOUTEES);
+  const { poly, sansNotions } = coursDesGrilles(grilles, critere.notions, ajoutees, pageCours);
+  writeFileSync(PREUVE_NOTIONS, preuveNotions(sansNotions, pageCours, PAGE_LOG));
+  console.log(`notions : ${poly.length} cours de grille, ${sansNotions.length} sans notions (${PREUVE_NOTIONS})`);
 }
 
 try {
