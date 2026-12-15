@@ -38,3 +38,18 @@ export function recommandations(
   const candidats = new Set(siglesDeLaGrille.filter((s) => !exclus.has(s)));
   return correspondances.filter((c) => candidats.has(c.sigle) && c.pourcentage > SEUIL_CORRESPONDANCE);
 }
+
+/** Les correspondances d'un cours de Poly. */
+export interface CorrespondancesDuCours {
+  sigle: string;
+  /** Triées par % décroissant. */
+  paires: Correspondance[];
+}
+
+/** Regroupe les correspondances par cours de Poly, dans l'ordre de `sigles` (les cours sans paire sont gardés, vides). */
+export function parCours(correspondances: readonly Correspondance[], sigles: readonly string[]): CorrespondancesDuCours[] {
+  return sigles.map((sigle) => ({
+    sigle,
+    paires: correspondances.filter((c) => c.sigle === sigle).sort(parPourcentageDecroissant),
+  }));
+}

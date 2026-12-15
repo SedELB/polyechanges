@@ -1,0 +1,39 @@
+@let p = paire();
+@let h = hote();
+<div class="tete">
+  <p class="cours">
+    <strong>{{ h?.code ?? p.coursHote }}</strong>
+    {{ h?.titre ?? '' }}
+    @if (niveau(); as n) {
+      <span class="niveau">{{ n }}</span>
+    }
+  </p>
+  <p class="pourcentage" [attr.aria-label]="'Ressemblance estimée : ' + pourcentage()">
+    {{ pourcentage() }} <span class="estimation">estimation</span>
+  </p>
+</div>
+
+<p class="ligne">
+  <span class="etiquette">Notions couvertes ({{ p.notionsCouvertes.length }} sur {{ total() }}) :</span>
+  {{ p.notionsCouvertes.length ? liste(p.notionsCouvertes) : 'aucune' }}
+</p>
+<p class="ligne">
+  <span class="etiquette">Notions manquantes :</span>
+  {{ p.notionsManquantes.length ? liste(p.notionsManquantes) : 'aucune' }}
+</p>
+<p class="ligne">
+  <span class="etiquette">Crédits :</span> Poly : {{ valeur(p.poly.credits) }} · {{ universite() }} : {{ valeur(p.hote.credits) }}
+</p>
+<p class="ligne">
+  <span class="etiquette">Heures :</span> Poly : {{ valeur(p.poly.heures) }} · {{ universite() }} : {{ valeur(p.hote.heures) }}
+</p>
+<p class="ligne liens">
+  @if (h?.lienDescription; as lien) {
+    <a [href]="lien" target="_blank" rel="noopener">Description du cours</a>
+  } @else {
+    <span class="non-disponible">Description non disponible</span>
+  }
+  @if (h) {
+    <app-source [source]="h.source" />
+  }
+</p>

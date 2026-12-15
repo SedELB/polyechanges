@@ -84,6 +84,11 @@ export class DonneesService {
     return transformer(await this.lireCorrespondances(universite), (c) => recommandations(c, sigles, choix));
   }
 
+  /** Toutes les correspondances calculées pour une université (à filtrer avec `correspondances.ts`). */
+  toutesCorrespondances(universite: string): Promise<Resultat<Correspondance[]>> {
+    return this.lireCorrespondances(universite);
+  }
+
   private async lireCorrespondances(universite: string): Promise<Resultat<Correspondance[]>> {
     const fichier = await this.lire<FichierCorrespondances>(FICHIERS.correspondances(universite));
     return transformer(fichier, (f) => f.correspondances);

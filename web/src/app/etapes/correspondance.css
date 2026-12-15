@@ -1,0 +1,30 @@
+.universite {
+  margin: 0 0 0.75rem;
+}
+
+.avis {
+  max-width: 48rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+  border-left: 3px solid var(--accent);
+  border-radius: 0.375rem;
+}
+
+.groupe {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+h3 {
+  margin: 0.5rem 0 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.titre {
+  font-weight: 400;
+  color: var(--secondaire);
+}
