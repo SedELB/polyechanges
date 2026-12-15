@@ -47,6 +47,11 @@ export class DonneesService {
     return this.lire(FICHIERS.grille(programme, cohorte, concentration));
   }
 
+  /** Toutes les universités partenaires, tous pays confondus. */
+  universites(): Promise<Resultat<Universite[]>> {
+    return this.lire(FICHIERS.universites());
+  }
+
   /** Universités d'un pays (code ISO alpha-2). */
   async universitesDuPays(pays: string): Promise<Resultat<Universite[]>> {
     return transformer(await this.lire<Universite[]>(FICHIERS.universites()), (u) => u.filter((x) => x.pays === pays));
