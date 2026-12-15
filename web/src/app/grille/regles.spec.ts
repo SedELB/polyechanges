@@ -1,0 +1,129 @@
+import type { CoursGrille, Exigence, Grille } from '@shared/mvp';
+import { describe, expect, it } from 'vitest';
+import { GRILLE } from '../../testing/donnees-exemple';
+import { avertissements, basculer, choixDansLaGrille, exigencesManquantes, modeDe, texteExigence, totalCredits } from './regles';
+
+const cours = (sigle: string, credits: number, prealables: Exigence[] = [], corequis: Exigence[] = []): CoursGrille => ({
+  ...GRILLE.cours[0],
+  sigle,
+  credits,
+  prealables,
+  corequis,
+});
+const pre = (...sigles: string[]): Exigence => ({ type: 'cours', sigles });
+
+/** A → B (PRE) ; C ↔ D (CO réciproques) ; E : PRE 6 crédits ; F : PRE hors grille (ZZZ9999) ou A. */
+const grille: Grille = {
+  ...GRILLE,
+  cours: [
+    cours('A', 3),
+    cours('B', 4, [pre('A')]),
+    cours('C', 3, [], [pre('D')]),
+    cours('D', 3, [], [pre('C')]),
+    cours('E', 3, [{ type: 'credits', credits: 6 }]),
+    cours('F', 3, [pre('ZZZ9999')]),
+  ],
+};
+const vide = { dejaCompletes: [], aFaireEnEchange: [] };
+
+describe('basculer', () => {
+  it('coche puis décoche dans le même mode', () => {
+    const r1 = basculer(grille, vide, 'A', 'complete');
+    expect(r1).toEqual({ accepte: true, choix: { dejaCompletes: ['A'], aFaireEnEchange: [] } });
+    if (!r1.accepte) return;
+    expect(basculer(grille, r1.choix, 'A', 'complete')).toEqual({ accepte: true, choix: vide });
+  });
+
+  it('bloque en « Déjà complété » tant qu’un préalable manque', () => {
+    expect(basculer(grille, vide, 'B', 'complete')).toEqual({ accepte: false, prealables: [pre('A')] });
+    expect(basculer(grille, { dejaCompletes: [], aFaireEnEchange: ['A'] }, 'B', 'complete')).toEqual({
+      accepte: false,
+      prealables: [pre('A')],
+    });
+    expect(basculer(grille, { dejaCompletes: ['A'], aFaireEnEchange: [] }, 'B', 'complete').accepte).toBe(true);
+  });
+
+  it('accepte en « À faire en échange » même si un préalable manque', () => {
+    expect(basculer(grille, vide, 'B', 'echange')).toEqual({ accepte: true, choix: { dejaCompletes: [], aFaireEnEchange: ['B'] } });
+  });
+
+  it('fait passer au mode courant un cours coché dans l’autre mode, en un clic', () => {
+    expect(basculer(grille, { dejaCompletes: ['A'], aFaireEnEchange: [] }, 'A', 'echange')).toEqual({
+      accepte: true,
+      choix: { dejaCompletes: [], aFaireEnEchange: ['A'] },
+    });
+    expect(basculer(grille, { dejaCompletes: [], aFaireEnEchange: ['A'] }, 'A', 'complete')).toEqual({
+      accepte: true,
+      choix: { dejaCompletes: ['A'], aFaireEnEchange: [] },
+    });
+  });
+
+  it('ne bloque jamais sur un corequis (corequis réciproques)', () => {
+    const r = basculer(grille, vide, 'C', 'complete');
+    expect(r.accepte).toBe(true);
+  });
+
+  it('vérifie un préalable en crédits avec les crédits « Déjà complétés » seulement', () => {
+    expect(basculer(grille, { dejaCompletes: ['A'], aFaireEnEchange: ['B'] }, 'E', 'complete').accepte).toBe(false);
+    expect(basculer(grille, { dejaCompletes: ['A', 'C'], aFaireEnEchange: [] }, 'E', 'complete').accepte).toBe(true);
+  });
+
+  it('ne bloque pas sur un préalable absent de la grille', () => {
+    expect(basculer(grille, vide, 'F', 'complete').accepte).toBe(true);
+  });
+
+  it('un clic décoche toujours, même si d’autres cours en dépendent', () => {
+    const r = basculer(grille, { dejaCompletes: ['A', 'B'], aFaireEnEchange: [] }, 'A', 'complete');
+    expect(r).toEqual({ accepte: true, choix: { dejaCompletes: ['B'], aFaireEnEchange: [] } });
+  });
+});
+
+describe('exigencesManquantes et avertissements', () => {
+  it('avertit en échange quand le préalable n’est pas « Déjà complété »', () => {
+    const choix = { dejaCompletes: [], aFaireEnEchange: ['A', 'B'] };
+    expect(exigencesManquantes(grille, grille.cours[1], 'echange', choix)).toEqual([{ genre: 'prealable', exigence: pre('A') }]);
+  });
+
+  it('un corequis coché en échange compte pour un cours de l’échange, pas pour un cours déjà complété', () => {
+    expect(exigencesManquantes(grille, grille.cours[2], 'echange', { dejaCompletes: [], aFaireEnEchange: ['C', 'D'] })).toEqual([]);
+    expect(exigencesManquantes(grille, grille.cours[2], 'complete', { dejaCompletes: ['C'], aFaireEnEchange: ['D'] })).toEqual([
+      { genre: 'corequis', exigence: pre('D') },
+    ]);
+  });
+
+  it('avertit pour un corequis tant que l’autre cours n’est pas coché aussi', () => {
+    expect(avertissements(grille, { dejaCompletes: ['C'], aFaireEnEchange: [] }).map((a) => a.cours.sigle)).toEqual(['C']);
+    expect(avertissements(grille, { dejaCompletes: ['C', 'D'], aFaireEnEchange: [] })).toEqual([]);
+  });
+
+  it('avertit un cours déjà complété dont le préalable a été décoché', () => {
+    const a = avertissements(grille, { dejaCompletes: ['B'], aFaireEnEchange: [] });
+    expect(a).toEqual([{ cours: grille.cours[1], mode: 'complete', manquantes: [{ genre: 'prealable', exigence: pre('A') }] }]);
+  });
+});
+
+describe('outils', () => {
+  it('totalise les crédits par mode', () => {
+    const choix = { dejaCompletes: ['A', 'B'], aFaireEnEchange: ['C'] };
+    expect(totalCredits(grille, choix, 'complete')).toBe(7);
+    expect(totalCredits(grille, choix, 'echange')).toBe(3);
+  });
+
+  it('dit le mode d’un cours', () => {
+    expect(modeDe('A', { dejaCompletes: ['A'], aFaireEnEchange: [] })).toBe('complete');
+    expect(modeDe('A', { dejaCompletes: [], aFaireEnEchange: ['A'] })).toBe('echange');
+    expect(modeDe('A', vide)).toBeNull();
+  });
+
+  it('écrit une exigence en texte', () => {
+    expect(texteExigence(pre('INF1005C', 'INF1007'))).toBe('INF1005C ou INF1007');
+    expect(texteExigence({ type: 'credits', credits: 55 })).toBe('55 crédits');
+  });
+
+  it('oublie les sigles qui ne sont plus dans la grille', () => {
+    expect(choixDansLaGrille(grille, { dejaCompletes: ['A', 'X'], aFaireEnEchange: ['Y', 'C'] })).toEqual({
+      dejaCompletes: ['A'],
+      aFaireEnEchange: ['C'],
+    });
+  });
+});

@@ -1,0 +1,157 @@
+.defilement {
+  overflow-x: auto;
+  border: 1px solid var(--ligne);
+  border-radius: 0.5rem;
+  background: var(--fond);
+}
+
+.toile {
+  position: relative;
+  margin-block: 0.5rem;
+}
+
+.fleches {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.fleches path.pre,
+.fleches path.co {
+  fill: none;
+  stroke: var(--secondaire);
+  stroke-width: 1.25;
+  opacity: 0.6;
+}
+
+.fleches path.co {
+  stroke-dasharray: 4 3;
+}
+
+.fleches.focalise path.pre,
+.fleches.focalise path.co {
+  opacity: 0.12;
+}
+
+.fleches path.relie,
+.fleches.focalise path.relie {
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 1;
+}
+
+marker path {
+  fill: var(--secondaire);
+}
+
+.annee,
+.trimestre {
+  position: absolute;
+  font-size: 13px;
+  line-height: 24px;
+  color: var(--secondaire);
+}
+
+.annee {
+  top: 0;
+  font-weight: 600;
+  color: var(--encre);
+  border-bottom: 1px solid var(--ligne);
+}
+
+.trimestre {
+  top: 26px;
+}
+
+.carte {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 168px;
+  height: 100px;
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 18px;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+  border-radius: 6px;
+}
+
+.cours {
+  cursor: pointer;
+  color: var(--encre);
+}
+
+.cours:hover {
+  border-color: var(--secondaire);
+}
+
+.ligne1 {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.sigle {
+  font-weight: 600;
+}
+
+.credits,
+.hors {
+  font-size: 12px;
+  color: var(--secondaire);
+}
+
+.titre {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.hors {
+  margin-top: auto;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* « Déjà complété » : carte pleine ; « À faire en échange » : contour pointillé épais. */
+.complete {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+}
+
+.complete .credits,
+.complete .hors {
+  color: inherit;
+}
+
+.echange {
+  border: 2px dashed var(--accent);
+  padding: 7px 9px;
+}
+
+.marque-alerte {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--alerte);
+  color: var(--surface);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.section {
+  border-style: dashed;
+  color: var(--secondaire);
+}

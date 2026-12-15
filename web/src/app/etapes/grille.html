@@ -1,0 +1,92 @@
+<h1>Grille</h1>
+
+@if (!cle()) {
+  <p>Choisis d’abord ton programme, ta cohorte et ta concentration à l’étape <a routerLink="/profil">Profil</a>.</p>
+} @else {
+  <app-etat-lecture [resultat]="lectureGrille()" quoi="Grille" />
+
+  @if (grille(); as g) {
+    <p class="entete-grille">
+      @if (nomProfil(); as nom) {
+        <span>{{ nom }}</span>
+      }
+      <app-source [source]="g.pdf" libelle="Grille officielle (PDF)" />
+    </p>
+
+    <div class="barre">
+      <fieldset class="modes">
+        <legend>Mode</legend>
+        <label [class.choisi]="mode() === 'complete'">
+          <input type="radio" name="mode" value="complete" [checked]="mode() === 'complete'" (change)="mode.set('complete')" />
+          Déjà complété
+        </label>
+        <label [class.choisi]="mode() === 'echange'">
+          <input type="radio" name="mode" value="echange" [checked]="mode() === 'echange'" (change)="mode.set('echange')" />
+          À faire en échange
+        </label>
+      </fieldset>
+
+      <dl class="totaux">
+        <div>
+          <dt>Déjà complété</dt>
+          <dd>{{ totalComplete() }} crédits</dd>
+        </div>
+        <div>
+          <dt>À faire en échange</dt>
+          <dd [class.alerte]="totalEchange() > plafond">{{ totalEchange() }} crédits</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="messages" aria-live="polite">
+      @if (totalEchange() > plafond) {
+        <p class="alerte">Plus de {{ plafond }} crédits en échange ({{ totalEchange() }} crédits).</p>
+      }
+      @if (refus(); as r) {
+        <p class="alerte" role="alert">
+          {{ r.sigle }} ne peut pas être coché « Déjà complété » : préalable manquant ({{ r.prealables }}).
+        </p>
+      }
+    </div>
+
+    <p class="legende secondaire">
+      Un clic coche le cours dans le mode choisi, un deuxième le décoche.
+      <span class="echantillon plein"></span> Déjà complété
+      <span class="echantillon pointille"></span> À faire en échange
+      <svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" class="trait" /></svg> Préalable (PRE)
+      <svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" class="trait pointille" /></svg> Corequis (CO)
+    </p>
+
+    <app-graphe-grille
+      [grille]="g"
+      [choix]="choix()"
+      [mode]="mode()"
+      [avertissements]="avertissements()"
+      (clic)="basculer($event)"
+    />
+
+    @if (avertissements().length > 0) {
+      <h2>Avertissements</h2>
+      <ul class="avertissements">
+        @for (a of avertissements(); track a.cours.sigle) {
+          <li>
+            <strong>{{ a.cours.sigle }}</strong>
+            ({{ a.mode === 'complete' ? 'Déjà complété' : 'À faire en échange' }}) :
+            @for (m of a.manquantes; track $index; let dernier = $last) {
+              {{ texteManquante(m, a.mode) }}{{ dernier ? '.' : ' ; ' }}
+            }
+          </li>
+        }
+      </ul>
+    }
+
+    @if (g.sectionsVides.length > 0) {
+      <h2>Sections à compléter</h2>
+      <ul class="sections">
+        @for (s of g.sectionsVides; track $index) {
+          <li>{{ s.libelle }} : {{ s.credits === null ? 'crédits Non disponible' : s.credits + ' crédits' }}</li>
+        }
+      </ul>
+    }
+  }
+}

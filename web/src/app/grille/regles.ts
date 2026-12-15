@@ -1,0 +1,124 @@
+import type { CoursGrille, Exigence, Grille } from '@shared/mvp';
+import type { ChoixGrille, Mode } from '../parcours/parcours';
+
+/**
+ * Règles de la grille (cahier, décisions du 14 déc. 2026) :
+ * - un préalable bloque en « Déjà complété » et avertit en « À faire en échange » ; il n'est respecté que par un
+ *   cours « Déjà complété » ;
+ * - un préalable en crédits se vérifie avec le total des crédits « Déjà complétés » ;
+ * - un corequis ne bloque jamais : il avertit tant que l'autre cours n'est pas coché aussi (« Déjà complété » pour un
+ *   cours déjà complété ; « Déjà complété » ou « À faire en échange » pour un cours de l'échange) ;
+ * - un préalable dont aucun sigle n'est dans la grille ne bloque pas : il s'affiche en texte.
+ */
+
+/** Plafond de crédits en échange au-delà duquel l'interface avertit (cahier). */
+export const PLAFOND_ECHANGE = 18;
+
+export type GenreExigence = 'prealable' | 'corequis';
+
+/** Une exigence non respectée d'un cours. */
+export interface ExigenceManquante {
+  genre: GenreExigence;
+  exigence: Exigence;
+}
+
+/** Le mode dans lequel un cours est coché, ou `null`. */
+export function modeDe(sigle: string, choix: ChoixGrille): Mode | null {
+  if (choix.dejaCompletes.includes(sigle)) return 'complete';
+  if (choix.aFaireEnEchange.includes(sigle)) return 'echange';
+  return null;
+}
+
+/** Total des crédits des cours de la grille cochés dans `mode`. */
+export function totalCredits(grille: Grille, choix: ChoixGrille, mode: Mode): number {
+  const coches = new Set(mode === 'complete' ? choix.dejaCompletes : choix.aFaireEnEchange);
+  return grille.cours.reduce((total, c) => (coches.has(c.sigle) ? total + c.credits : total), 0);
+}
+
+/** Une exigence « cours » dont aucun sigle n'est dans la grille : affichée en texte, jamais vérifiée. */
+export function estHorsGrille(exigence: Exigence, grille: Grille): boolean {
+  return exigence.type === 'cours' && !exigence.sigles.some((s) => grille.cours.some((c) => c.sigle === s));
+}
+
+/** Texte d'une exigence : « INF1005C ou INF1007 », « 55 crédits ». */
+export function texteExigence(exigence: Exigence): string {
+  return exigence.type === 'cours' ? exigence.sigles.join(' ou ') : `${exigence.credits} crédits`;
+}
+
+/**
+ * Les exigences non respectées de `cours` s'il était coché dans `mode`, avec les autres choix de `choix` (le cours
+ * lui-même n'y compte pas). Les exigences hors grille sont ignorées.
+ */
+export function exigencesManquantes(grille: Grille, cours: CoursGrille, mode: Mode, choix: ChoixGrille): ExigenceManquante[] {
+  const autres: ChoixGrille = {
+    dejaCompletes: choix.dejaCompletes.filter((s) => s !== cours.sigle),
+    aFaireEnEchange: choix.aFaireEnEchange.filter((s) => s !== cours.sigle),
+  };
+  const completes = new Set(autres.dejaCompletes);
+  const coches = new Set(mode === 'complete' ? autres.dejaCompletes : [...autres.dejaCompletes, ...autres.aFaireEnEchange]);
+  const creditsCompletes = totalCredits(grille, autres, 'complete');
+
+  const respectee = (exigence: Exigence, respectants: Set<string>): boolean => {
+    if (exigence.type === 'credits') return creditsCompletes >= exigence.credits;
+    return estHorsGrille(exigence, grille) || exigence.sigles.some((s) => respectants.has(s));
+  };
+
+  return [
+    ...cours.prealables.filter((e) => !respectee(e, completes)).map((exigence) => ({ genre: 'prealable' as const, exigence })),
+    ...cours.corequis.filter((e) => !respectee(e, coches)).map((exigence) => ({ genre: 'corequis' as const, exigence })),
+  ];
+}
+
+/** Résultat d'un clic sur un cours. */
+export type ResultatBascule =
+  | { accepte: true; choix: ChoixGrille }
+  /** Refusé en « Déjà complété » : les préalables manquants. */
+  | { accepte: false; prealables: Exigence[] };
+
+/**
+ * Un clic sur `sigle` dans `mode` : décoche s'il y est déjà coché ; sinon le coche dans `mode` (en le retirant de
+ * l'autre mode). En « Déjà complété », refusé tant qu'un préalable manque.
+ */
+export function basculer(grille: Grille, choix: ChoixGrille, sigle: string, mode: Mode): ResultatBascule {
+  const sans: ChoixGrille = {
+    dejaCompletes: choix.dejaCompletes.filter((s) => s !== sigle),
+    aFaireEnEchange: choix.aFaireEnEchange.filter((s) => s !== sigle),
+  };
+  if (modeDe(sigle, choix) === mode) return { accepte: true, choix: sans };
+
+  if (mode === 'complete') {
+    const cours = grille.cours.find((c) => c.sigle === sigle);
+    const manquants = cours ? exigencesManquantes(grille, cours, 'complete', sans).filter((m) => m.genre === 'prealable') : [];
+    if (manquants.length > 0) return { accepte: false, prealables: manquants.map((m) => m.exigence) };
+    return { accepte: true, choix: { ...sans, dejaCompletes: [...sans.dejaCompletes, sigle] } };
+  }
+  return { accepte: true, choix: { ...sans, aFaireEnEchange: [...sans.aFaireEnEchange, sigle] } };
+}
+
+/** Un cours coché dont des exigences ne sont pas respectées. */
+export interface Avertissement {
+  cours: CoursGrille;
+  mode: Mode;
+  manquantes: ExigenceManquante[];
+}
+
+/** Les avertissements de tous les cours cochés (recalculés à chaque changement), dans l'ordre de la grille. */
+export function avertissements(grille: Grille, choix: ChoixGrille): Avertissement[] {
+  const resultat: Avertissement[] = [];
+  for (const cours of grille.cours) {
+    const mode = modeDe(cours.sigle, choix);
+    if (!mode) continue;
+    const manquantes = exigencesManquantes(grille, cours, mode, choix);
+    if (manquantes.length > 0) resultat.push({ cours, mode, manquantes });
+  }
+  return resultat;
+}
+
+/** Les choix limités aux sigles de la grille (une grille mise à jour peut avoir perdu un cours). */
+export function choixDansLaGrille(grille: Grille, choix: ChoixGrille): ChoixGrille {
+  const sigles = new Set(grille.cours.map((c) => c.sigle));
+  return {
+    dejaCompletes: choix.dejaCompletes.filter((s) => sigles.has(s)),
+    aFaireEnEchange: choix.aFaireEnEchange.filter((s) => sigles.has(s)),
+  };
+}
