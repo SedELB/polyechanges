@@ -89,7 +89,12 @@ export type Exigence =
 export interface CoursGrille {
   sigle: string;
   titre: string;
-  credits: number;
+  /**
+   * Crédits indiqués par la grille de cette cohorte ; `null` si elle n'en donne pas (ex. STG01-LOG « (4 mois) » dans
+   * les grilles 2022-2024). Jamais repris d'une autre cohorte. L'interface affiche « Non disponible » et ne compte
+   * pas ce cours dans les totaux.
+   */
+  credits: number | null;
   /** Répartition des heures telle que publiée (ex. « 3-1.5-4.5 »), `null` si non publiée. */
   heures: string | null;
   position: PositionGrille;
