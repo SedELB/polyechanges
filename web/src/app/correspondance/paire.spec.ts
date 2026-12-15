@@ -19,6 +19,13 @@ describe('PaireCours', () => {
     expect(element.textContent).toContain('Description générale du cours : le sujet de cette session peut différer');
   });
 
+  it('affiche le niveau publié : « Cycles supérieurs », « Premier cycle », rien s’il est inconnu', () => {
+    const niveau = (n: CoursHote['niveau']) => rendre({ ...COURS_HOTES.cours[0], niveau: n }).querySelector('.niveau')?.textContent ?? null;
+    expect(niveau('cycles-superieurs')).toBe('Cycles supérieurs');
+    expect(niveau('premier-cycle')).toBe('Premier cycle');
+    expect(niveau(null)).toBeNull();
+  });
+
   it('ne dit rien quand la description est celle du cours', () => {
     const element = rendre(COURS_HOTES.cours[0]);
     expect(element.textContent).not.toContain('Description générale');
