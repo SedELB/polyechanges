@@ -27,6 +27,11 @@
 <p class="ligne">
   <span class="etiquette">Heures :</span> Poly : {{ valeur(p.poly.heures) }} · {{ universite() }} : {{ valeur(p.hote.heures) }}
 </p>
+@if (h?.descriptionGenerale) {
+  <p class="ligne">
+    <span class="etiquette">Description générale du cours :</span> le sujet de cette session peut différer
+  </p>
+}
 <p class="ligne liens">
   @if (h?.lienDescription; as lien) {
     <a [href]="lien" target="_blank" rel="noopener">Description du cours</a>
