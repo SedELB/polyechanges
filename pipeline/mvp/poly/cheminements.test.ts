@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { identifiant } from '../commun.js';
-import { dernieresCohortes, lireCheminements } from './cheminements.js';
+import { dernieresCohortes, lireCheminements, versCohortes } from './cheminements.js';
 
 const PAGE = 'https://www.polymtl.ca/programmes/programmes/bc-logiciel';
 const extrait = readFileSync('pipeline/mvp/poly/fixtures/cheminement-LOG.html', 'utf8');
@@ -58,5 +58,17 @@ describe('identifiant', () => {
   });
   it('refuse un nom vide', () => {
     expect(() => identifiant(' - ')).toThrow();
+  });
+});
+
+describe('versCohortes', () => {
+  it('donne les concentrations publiées de chaque cohorte, avec la page du programme comme source', () => {
+    const [derniere] = versCohortes(dernieresCohortes(lireCheminements(extrait, PAGE), 1), {
+      url: PAGE,
+      consulteLe: '2026-11-26',
+    });
+    expect(derniere.id).toBe('A2026-H2027');
+    expect(derniere.concentrations[2]).toEqual({ id: 'i-a-et-science-des-donnees', nom: 'I.A. et science des données' });
+    expect(derniere.source).toEqual({ url: PAGE, consulteLe: '2026-11-26' });
   });
 });

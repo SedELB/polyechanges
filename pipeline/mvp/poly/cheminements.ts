@@ -1,4 +1,5 @@
 import * as cheerio from 'cheerio';
+import type { Cohorte } from '../../../shared/mvp/index.js';
 import { identifiant, texte } from '../commun.js';
 
 /** Un lien de grille publié sur la page du programme : la concentration et l'adresse du PDF. */
@@ -62,4 +63,14 @@ export function lireCheminements(html: string, urlPage: string): CohortePubliee[
 /** Les `n` cohortes les plus récentes (premières lignes du tableau). */
 export function dernieresCohortes(cohortes: CohortePubliee[], n: number): CohortePubliee[] {
   return cohortes.slice(0, n);
+}
+
+/** Les cohortes au format du contrat : concentrations telles que publiées, source = la page du programme. */
+export function versCohortes(cohortes: CohortePubliee[], page: { url: string; consulteLe: string }): Cohorte[] {
+  return cohortes.map((c) => ({
+    id: c.id,
+    libelle: c.libelle,
+    concentrations: c.grilles.map((g) => ({ id: g.concentrationId, nom: g.nom })),
+    source: { url: page.url, consulteLe: page.consulteLe },
+  }));
 }
