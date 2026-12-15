@@ -7,10 +7,23 @@
  */
 import { join } from 'node:path';
 import { FICHIERS } from '../../../shared/mvp/index.js';
+import { writeFileSync } from 'node:fs';
 import { ecrireJson, lireCopieEnregistree } from '../commun.js';
-import { DOSSIER_SORTIE, NOMBRE_COHORTES, PAGE_LOG, PROGRAMME_ACTIF } from '../config.js';
+import {
+  CONTROLE_GRILLES,
+  DOSSIER_SORTIE,
+  DOSSIER_TRANSCRIPTIONS,
+  NOMBRE_COHORTES,
+  PAGE_LOG,
+  PROGRAMME_ACTIF,
+  REGISTRE_GRILLES,
+} from '../config.js';
 import { dernieresCohortes, lireCheminements, versCohortes } from '../poly/cheminements.js';
+import { rapportControle } from '../poly/controle.js';
+import { grillesTranscrites } from '../poly/grilles.js';
+import { lirePageCours } from '../poly/pageCours.js';
 import { lireProgrammeActif } from '../poly/programmes.js';
+import { lireRegistre } from '../poly/registreGrilles.js';
 
 const sortie = (chemin: string): string => join(DOSSIER_SORTIE, chemin);
 
@@ -24,6 +37,13 @@ function main(): void {
   const cohortes = versCohortes(dernieresCohortes(lireCheminements(pageLog, PAGE_LOG.url), NOMBRE_COHORTES), PAGE_LOG);
   ecrireJson(sortie(FICHIERS.cohortes(PROGRAMME_ACTIF)), cohortes);
   console.log(`cohortes ${PROGRAMME_ACTIF} : ${cohortes.map((c) => `${c.id} (${c.concentrations.length})`).join(', ')}`);
+
+  const registre = lireRegistre(REGISTRE_GRILLES);
+  const pageCours = lirePageCours(pageLog, PAGE_LOG.url);
+  const { grilles, ecarts, resume } = grillesTranscrites(registre.grilles, DOSSIER_TRANSCRIPTIONS, PROGRAMME_ACTIF, pageCours);
+  for (const g of grilles) ecrireJson(sortie(FICHIERS.grille(g.programme, g.cohorte, g.concentration)), g);
+  writeFileSync(CONTROLE_GRILLES, rapportControle(ecarts, resume, PAGE_LOG));
+  console.log(`grilles ${PROGRAMME_ACTIF} : ${grilles.length} transcrites, ${ecarts.length} écarts notés dans ${CONTROLE_GRILLES}`);
 }
 
 try {

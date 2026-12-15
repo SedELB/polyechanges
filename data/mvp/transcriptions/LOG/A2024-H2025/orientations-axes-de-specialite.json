@@ -1,0 +1,72 @@
+{
+  "cohorte": "A2024-H2025",
+  "concentration": "orientations-axes-de-specialite",
+  "sha256": "f5925b7d3f08282b858a35a038114ff738a530313aa4d7851d381833398a3fbd",
+  "methode": "transcrit de l'image du PDF",
+  "pages": [1],
+  "transcritLe": "2026-12-14",
+  "titre": "GÉNIE LOGICIEL — Cours à option et orientations (12 cr.)",
+  "colonnes": {
+    "A1": { "annee": 1, "trimestre": "automne", "libelle": "Automne 1", "credits": null },
+    "H2": { "annee": 1, "trimestre": "hiver", "libelle": "Hiver 2", "credits": null },
+    "A3": { "annee": 2, "trimestre": "automne", "libelle": "Automne 3", "credits": null },
+    "H4": { "annee": 2, "trimestre": "hiver", "libelle": "Hiver 4", "credits": null },
+    "ETE": { "annee": 2, "trimestre": "ete", "libelle": null, "credits": null },
+    "A5": { "annee": 3, "trimestre": "automne", "libelle": "Automne 5", "credits": null },
+    "H6": { "annee": 3, "trimestre": "hiver", "libelle": "Hiver 6", "credits": null },
+    "A7": { "annee": 4, "trimestre": "automne", "libelle": "Automne 7", "credits": null },
+    "H8": { "annee": 4, "trimestre": "hiver", "libelle": "Hiver 8", "credits": null }
+  },
+  "cours": [
+    { "colonne": "A1", "sigle": "LOG3005I", "titre": "Épreuves initiales de comm. écrite et orale", "credits": 0, "heures": null, "pre": null, "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "A1", "sigle": "INF1007", "titre": "Intro. à la programmation", "credits": 4, "heures": "4-4-4", "pre": null, "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "A1", "sigle": "INF1500", "titre": "Logique systèmes num.", "credits": 3, "heures": "3-1,5-4,5", "pre": null, "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "A1", "sigle": "MTH1008", "titre": "Algèbre linéaire appliquée", "credits": 3, "heures": "3-2-4", "pre": null, "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "A1", "sigle": "INF1205", "titre": "Hab. rel. et trav. équipe", "credits": 2, "heures": "3-0-3", "pre": null, "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "A1", "sigle": "INF1040", "titre": "Intr. à l'ing. informatique", "credits": 3, "heures": "3-3-3", "pre": null, "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "H2", "sigle": "LOG3005A", "titre": "Ateliers de communication écrite et orale", "credits": 0, "heures": null, "pre": "LOG3005I", "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "H2", "sigle": "INF1015", "titre": "Pr. orientée objet avancée", "credits": 4, "heures": "3-4-5", "pre": "INF1007", "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "H2", "sigle": "INF1600", "titre": "Arch. des micro-ordinateurs", "credits": 3, "heures": "3-1,5-4,5", "pre": "INF1007 et INF1500", "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "H2", "sigle": "LOG1810", "titre": "Structures discrètes", "credits": 3, "heures": "3-3-3", "pre": "INF1500", "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "H2", "sigle": "INF1900", "titre": "Proj. initial syst. embarqué", "credits": 3, "heures": "1,5-6-1,5", "pre": "INF1040", "co": "INF1600 et INF1205", "origine": "A2024-H2025/classique" },
+    { "colonne": "A3", "sigle": "INF2010", "titre": "Struct. de donn. et algorith.", "credits": 3, "heures": "3-1,5-4,5", "pre": "INF1015", "co": "LOG1810", "origine": "A2024-H2025/classique" },
+    { "colonne": "A3", "sigle": "LOG2440", "titre": "Méth. développ. conception applications Web", "credits": 3, "heures": "3-1,5-4,5", "pre": null, "co": "LOG2400", "origine": "A2024-H2025/classique" },
+    { "colonne": "A3", "sigle": "LOG2400", "titre": "Anal. conc. logiciels", "credits": 3, "heures": "3-1,5-4,5", "pre": "INF1015", "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "A3", "sigle": "GCH2730", "titre": "Énergie et DD dans les systèmes informatiques", "credits": 3, "heures": "3-2-4", "pre": null, "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "A3", "sigle": "LOG2420", "titre": "Conc. des interfaces utilisat.", "credits": 3, "heures": "3-1,5-4,5", "pre": null, "co": "LOG2440", "origine": "A2024-H2025/classique" },
+    { "colonne": "H4", "sigle": "INF3405", "titre": "Réseaux informatiques", "credits": 3, "heures": "3-1,5-4,5", "pre": "INF1015", "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "H4", "sigle": "MTH2304", "titre": "Probabilités et statistique", "credits": 4, "heures": "4-2-6", "pre": null, "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "H4", "sigle": "INF2610", "titre": "Noyau d'un syst. d'exploit.", "credits": 3, "heures": "3-1,5-4,5", "pre": "INF1015 et INF1600", "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "H4", "sigle": "SSH3201", "titre": "Économique de l'ingénieur", "credits": 3, "heures": "3-1,5-4,5", "pre": "27 crédits", "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "H4", "sigle": "LOG2995", "titre": "Projet logiciel applic. web", "credits": 3, "heures": "1,5-6-1,5", "pre": "INF1900 et INF2010 et LOG2440", "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "ETE", "sigle": "STG01-LOG", "titre": "Stage", "credits": null, "heures": null, "pre": "55 crédits", "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "A5", "sigle": "LOG3420", "titre": "Anal. spec. des exigences", "credits": 3, "heures": "3-1,5-4,5", "pre": "LOG2400", "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "A5", "sigle": "INF3710", "titre": "Fichiers et bases de donn.", "credits": 3, "heures": "3-1,5-4,5", "pre": "INF2010", "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "A5", "sigle": "LOG3430", "titre": "Méth. test et validation", "credits": 3, "heures": "3-1,5-4,5", "pre": "LOG2400 et MTH2304 et LOG1810", "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "A5", "sigle": "SSH3101", "titre": "Anal. socio. de la techno.", "credits": 3, "heures": "3-0-6", "pre": "30 crédits", "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "H6", "sigle": "SSH3501", "titre": "Éthique appl. à l'ingénierie", "credits": 2, "heures": "3-0-3", "pre": "40 crédits", "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "H6", "sigle": "LOG3210", "titre": "Élém. langages et compil.", "credits": 3, "heures": "3-1,5-4,5", "pre": "INF2010 et LOG2400 et LOG1810", "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "H6", "sigle": "LOG3000", "titre": "Processus du génie logiciel", "credits": 3, "heures": "3-1,5-4,5", "pre": "LOG2995", "co": "LOG3900", "origine": "A2024-H2025/classique" },
+    { "colonne": "H6", "sigle": "LOG3900", "titre": "Projet d'évolution d'un logiciel", "credits": 4, "heures": "1-6-5", "pre": "LOG2995", "co": "LOG3000 et LOG3005", "origine": "A2024-H2025/classique" },
+    { "colonne": "H6", "sigle": "LOG3005", "titre": "Communic. écrite et orale", "credits": 1, "heures": "0,5-0-2,5", "pre": "LOG3005I et LOG3005A", "co": "LOG3900", "origine": "A2024-H2025/classique" },
+    { "colonne": "A7", "sigle": "INF8480", "titre": "Syst. répartis et infonuagique", "credits": 3, "heures": "3-1,5-4,5", "pre": "INF3405 et 70 crédits", "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "A7", "sigle": "LOG8371E", "titre": "Soft. Quality Engineering", "credits": 3, "heures": "3-1,5-4,5", "pre": "70 crédits", "co": null, "origine": "A2024-H2025/classique" },
+    { "colonne": "H8", "sigle": "LOG8371", "titre": "Ingén. qualité en logiciel", "credits": 3, "heures": "3-1,5-4,5", "pre": "70 crédits", "co": null, "origine": "A2024-H2025/classique" }
+  ],
+  "sections": [
+    { "colonne": "A5", "type": "choix", "libelle": "3 cr. au choix", "credits": 3 },
+    { "colonne": null, "type": "specialises", "libelle": "Cours spécialisés de la filière classique (27 cr.) — 9 cr. au choix", "credits": 9 },
+    { "colonne": "H8", "type": "projet-integrateur", "libelle": "6 cr. au choix", "credits": 6 }
+  ],
+  "orientations": [
+    { "nom": "Orientation personnalisée", "page": 1, "sections": [
+      { "colonne": null, "type": "orientations", "libelle": "Orientation personnalisée (12 cr.)", "credits": 12 }
+    ] }
+  ],
+  "notes": [
+    "Ce PDF ne dessine pas de cheminement : il détaille la case « Orientation personnalisée ou thématique (12 cr.) » de la grille Classique 2024 (« GÉNIE LOGICIEL — Filière classique (avec orientations) »). Les cours et les autres sections sont donc repris de la grille Classique 2024 (transcription A2024-H2025/classique, sha256 6e715c054c423506e2fd3b9d5b3af83f5df625c03d9bf524ff42a71aa7451374) ; seule la case d'orientation change, une variante par orientation.",
+    "Case A — « ORIENTATION PERSONNALISÉE » : « composée de 12 crédits de cours au choix de l'étudiant » (cours du baccalauréat offerts à Polytechnique, cours d'études supérieures (modalité M12), cours hors établissement (modalité M8)) ; au moins 6 des 12 crédits devraient venir de cours reliés aux sciences naturelles et au génie ; aucune mention sur le relevé de notes.",
+    "Case B — « ORIENTATIONS THÉMATIQUES » : simple liste (Développement durable, Innovation technologique, Mathématiques de l'ingénieur, Outils de gestion, Projets internationaux), détaillée dans la grille « Orientations thématiques » de la même cohorte. Cases C et D vides.",
+    "Note 1 : « le registrariat ne peut assurer une compatibilité d'horaires entre les cours de cette page et les cours obligatoires de la filière classique ». Note 2 : « tous les cours de la série 8000 exigent un préalable de 70 crédits, sauf indication »."
+  ]
+}
