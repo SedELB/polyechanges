@@ -67,8 +67,11 @@ export const DOSSIER_COLLECTE_HOTES = 'data/mvp/cours-hotes';
 /** Preuve des descriptions introuvables (pages lues, cours sans description). */
 export const PREUVE_DESCRIPTIONS = 'data/preuves/descriptions-cours-hotes.md';
 
-/** Version du critère de ressemblance (gelée, data/criterion/v1). */
-export const CRITERE = 'v1';
+/** Version du critère de ressemblance (gelée, data/criterion/v2 ; comparaison avec v1 : data/criterion/v2/COMPARAISON.md). */
+export const CRITERE = 'v2';
+
+/** Relecture à l'aveugle des paires affichées (versionnée). */
+export const RELECTURE = 'data/mvp/relecture-LOG.json';
 
 /** Preuve des cours de grille sans notions (description absente de la page du programme). */
 export const PREUVE_NOTIONS = 'data/preuves/notions-cours-poly.md';

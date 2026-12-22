@@ -21,7 +21,7 @@ describe('separerCorrespondances', () => {
   });
 
   it('ne donne rien sans sigle choisi', () => {
-    expect(separerCorrespondances(paires, [])).toEqual({ auDessus: [], aPart: [] });
+    expect(separerCorrespondances(paires, [])).toEqual({ auDessus: [], aPart: [], ecartees: [] });
   });
 });
 
@@ -52,5 +52,17 @@ describe('parCours', () => {
       ['EXM9999', []],
       ['EXM1000', ['h1', 'h2']],
     ]);
+  });
+});
+
+describe('relecture', () => {
+  const relecture = { jugement: 'pas-equivalent' as const, raison: 'Raison d’exemple.', relueLe: '2000-01-01' };
+  const relues = paires.map((p) => (p.sigle === 'EXM2000' ? { ...p, relecture } : p));
+
+  it('une paire jugée non équivalente sort des listes et des recommandations, et va dans les écartées', () => {
+    const r = separerCorrespondances(relues, ['EXM1000', 'EXM2000']);
+    expect([...r.auDessus, ...r.aPart].some((p) => p.sigle === 'EXM2000')).toBe(false);
+    expect(r.ecartees.map(cle)).toEqual(['EXM2000/h2', 'EXM2000/h1']);
+    expect(recommandations(relues, ['EXM2000', 'EXM3000'], { dejaCompletes: [], aFaireEnEchange: [] }).map(cle)).toEqual(['EXM3000/h1']);
   });
 });

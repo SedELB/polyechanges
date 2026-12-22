@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Embedder } from '../../criterion/embedder.js';
-import { CYCLES_SUP_FERMES, UNIVERSITES } from '../config.js';
+import { CRITERE, CYCLES_SUP_FERMES, UNIVERSITES } from '../config.js';
 import {
   calculerCorrespondances,
   coursComparables,
@@ -72,7 +72,7 @@ describe('correspondances exportées (web/public/data/correspondances)', () => {
     for (const u of universites) {
       const f = lire(`correspondances/${u}.json`);
       const cours = new Map((lire(`cours-hotes/${u}.json`).cours as { id: string; lienDescription: string | null; niveau: string }[]).map((c) => [c.id, c]));
-      expect(f.critere).toBe('v1');
+      expect(f.critere).toBe(CRITERE);
       for (const c of f.correspondances as { coursHote: string; pourcentage: number; notionsCouvertes: unknown[]; notionsManquantes: unknown[] }[]) {
         const h = cours.get(c.coursHote);
         expect(h?.lienDescription, `${u} ${c.coursHote}`).not.toBeNull();

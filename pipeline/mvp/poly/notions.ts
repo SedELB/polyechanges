@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
-import type { ChargeCours, Grille } from '../../../shared/mvp/index.js';
+import { raisonNonCompare, type ChargeCours, type Grille, type RaisonNonCompare } from '../../../shared/mvp/index.js';
 import type { CopieEnregistree } from '../config.js';
 import type { CoursPage } from './pageCours.js';
 
@@ -40,15 +40,22 @@ export function lireNotionsAjoutees(chemin: string): NotionsAjoutees {
 
 /**
  * Cours des grilles (cases au choix exclues : ce sont des sections, pas des cours) avec leurs notions : celles du
- * critère v1 gelé, sinon celles ajoutées. Un cours sans notions, ou absent de la page du programme, n'est pas comparé.
+ * critère gelé, sinon celles ajoutées. Un cours sans notions, ou absent de la page du programme, n'est pas comparé ;
+ * ni un projet, un stage ou un cours exclu du contrat d'études (`raisonNonCompare`).
  */
 export function coursDesGrilles(
   grilles: readonly Grille[],
   v1: Record<string, NotionPoly[]>,
   ajoutees: NotionsAjoutees,
   page: ReadonlyMap<string, CoursPage>,
-): { poly: CoursPolyCompare[]; sansNotions: string[] } {
-  const sigles = [...new Set(grilles.flatMap((g) => g.cours.map((c) => c.sigle)))].sort();
+): { poly: CoursPolyCompare[]; sansNotions: string[]; nonCompares: { sigle: string; raison: RaisonNonCompare }[] } {
+  const cours = grilles.flatMap((g) => g.cours);
+  const nonCompares: { sigle: string; raison: RaisonNonCompare }[] = [];
+  const sigles = [...new Set(cours.map((c) => c.sigle))].sort().filter((sigle) => {
+    const raison = cours.filter((c) => c.sigle === sigle).map(raisonNonCompare).find((r) => r !== null);
+    if (raison) nonCompares.push({ sigle, raison });
+    return !raison;
+  });
   const poly: CoursPolyCompare[] = [];
   const sansNotions: string[] = [];
   for (const sigle of sigles) {
@@ -57,7 +64,7 @@ export function coursDesGrilles(
     if (!notions || !p) sansNotions.push(sigle);
     else poly.push({ sigle, notions, charge: { credits: p.credits, heures: p.heures } });
   }
-  return { poly, sansNotions };
+  return { poly, sansNotions, nonCompares };
 }
 
 /** Preuve (data/preuves/notions-cours-poly.md) : cours de grille sans notions, faute de description officielle. */

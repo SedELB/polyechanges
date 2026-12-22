@@ -108,6 +108,7 @@ describe('EtapeGrille', () => {
     expect(carte('EXM1000')?.classList).toContain('complete');
     expect(carte('EXM3000')?.classList).toContain('echange');
     expect([...element.querySelectorAll('.totaux dd')].map((d) => d.textContent?.trim())).toEqual(['3 crédits', '3 crédits']);
-    expect(element.textContent).not.toContain('Plus de 18 crédits');
+    expect(element.querySelector('.messages')?.textContent).toContain('Moins de 12 crédits en échange');
+    expect(element.querySelector('.messages a')?.getAttribute('href')).toContain('etudiant.polymtl.ca');
   });
 });

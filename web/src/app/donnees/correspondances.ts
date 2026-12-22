@@ -6,7 +6,11 @@ export interface CorrespondancesSeparees {
   auDessus: Correspondance[];
   /** De 25 % à 50 % (inclus) : affichées à part, triées par % décroissant. Sous 25 % : retirées. */
   aPart: Correspondance[];
+  /** Jugées non équivalentes par la relecture : hors des deux listes, triées par % décroissant. */
+  ecartees: Correspondance[];
 }
+
+const ecartee = (c: Correspondance): boolean => c.relecture?.jugement === 'pas-equivalent';
 
 /** Tri par % décroissant ; à % égal, l'ordre du fichier est conservé (tri stable). */
 function parPourcentageDecroissant(a: Correspondance, b: Correspondance): number {
@@ -16,18 +20,20 @@ function parPourcentageDecroissant(a: Correspondance, b: Correspondance): number
 /** Les correspondances des cours de Poly `sigles` (« À faire en échange »). */
 export function separerCorrespondances(correspondances: readonly Correspondance[], sigles: readonly string[]): CorrespondancesSeparees {
   const choisis = new Set(sigles);
-  const retenues = correspondances.filter((c) => choisis.has(c.sigle));
+  const toutes = correspondances.filter((c) => choisis.has(c.sigle) && c.pourcentage >= SEUIL_A_PART);
+  const retenues = toutes.filter((c) => !ecartee(c));
   return {
     auDessus: retenues.filter((c) => c.pourcentage > SEUIL_CORRESPONDANCE),
     aPart: retenues
-      .filter((c) => c.pourcentage >= SEUIL_A_PART && c.pourcentage <= SEUIL_CORRESPONDANCE)
+      .filter((c) => c.pourcentage <= SEUIL_CORRESPONDANCE)
       .sort(parPourcentageDecroissant),
+    ecartees: toutes.filter(ecartee).sort(parPourcentageDecroissant),
   };
 }
 
 /**
  * Recommandations : correspondances au-dessus de 50 % pour les cours de la grille qui ne sont ni « À faire en
- * échange » ni « Déjà complétés » (ordre du fichier conservé).
+ * échange » ni « Déjà complétés » (ordre du fichier conservé), sauf celles que la relecture écarte.
  */
 export function recommandations(
   correspondances: readonly Correspondance[],
@@ -36,7 +42,7 @@ export function recommandations(
 ): Correspondance[] {
   const exclus = new Set([...choix.dejaCompletes, ...choix.aFaireEnEchange]);
   const candidats = new Set(siglesDeLaGrille.filter((s) => !exclus.has(s)));
-  return correspondances.filter((c) => candidats.has(c.sigle) && c.pourcentage > SEUIL_CORRESPONDANCE);
+  return correspondances.filter((c) => candidats.has(c.sigle) && c.pourcentage > SEUIL_CORRESPONDANCE && !ecartee(c));
 }
 
 /** Les correspondances d'un cours de Poly. */

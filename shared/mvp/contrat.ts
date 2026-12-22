@@ -247,6 +247,22 @@ export interface Correspondance {
   notionsManquantes: NotionCours[];
   poly: ChargeCours;
   hote: ChargeCours;
+  /** Relecture des deux descriptions, sans voir le % ; `null` = non relue. */
+  relecture: Relecture | null;
+}
+
+/** Avis d'une relecture : même échelle que la calibration du critère. */
+export type JugementRelecture = 'elevee' | 'moyenne' | 'faible' | 'pas-equivalent';
+
+/**
+ * Relecture d'une paire par une intelligence artificielle qui a lu les deux descriptions sans voir le %. Ce n'est
+ * jamais un avis de Poly. Une paire `'pas-equivalent'` sort des listes et va sous « Écartées après relecture ».
+ */
+export interface Relecture {
+  jugement: JugementRelecture;
+  /** Une phrase : les sujets communs ou manquants. */
+  raison: string;
+  relueLe: DateIso;
 }
 
 /** Les correspondances calculées pour une université. Fichier : `correspondances/<universite>.json`. */

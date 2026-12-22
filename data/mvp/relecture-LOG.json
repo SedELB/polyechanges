@@ -1,0 +1,1946 @@
+{
+ "methode": "Relecture à l'aveugle par une intelligence artificielle (cinq juges séparés, Claude Opus 5.6) : chaque juge a lu les deux descriptions, les crédits et les heures, sans le pourcentage ni le critère. Paires : toutes celles que le critère v1 affichait (114) et 26 témoins tirés au hasard parmi les paires écartées, mélangés. Les 15 paires de plus de 50 % et 15 autres ont été lues par un second juge ; l'avis le plus sévère est retenu. Ces avis n'ont servi à régler aucun critère.",
+ "relueLe": "2026-12-22",
+ "paires": [
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF1007",
+   "coursHote": "CS.30600",
+   "empreinte": "819947a889151d03",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de bases de données (modèles, SQL, indexation) ; aucune initiation à la programmation, à Python, aux structures de contrôle ou à l'orienté objet."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF1015",
+   "coursHote": "CS.10009",
+   "empreinte": "42004608ce05a46d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Objets, allocation dynamique, interfaces graphiques, événements et bibliothèques en commun; manquent héritage, polymorphisme, généricité, surcharge d'opérateurs, exceptions et pointeurs intelligents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Allocation dynamique, objets, interfaces graphiques et événements en commun, à un niveau débutant ; manquent héritage, polymorphisme, généricité, surcharge d'opérateurs, exceptions et pointeurs intelligents."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF1015",
+   "coursHote": "EE.20005",
+   "empreinte": "f973517a0888a5d4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Utilise C++, la programmation objet et le tri, mais vise les structures de données; manquent héritage, polymorphisme, surcharge, généricité, exceptions, pointeurs intelligents et interfaces graphiques."
+    },
+    {
+     "jugement": "faible",
+     "raison": "C++, programmation orientée objet et tris en commun, mais le cours porte sur les structures de données ; héritage, polymorphisme, généricité, exceptions et interfaces graphiques ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF1040",
+   "coursHote": "EE.40024",
+   "empreinte": "9b4348fb21ab9588",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de techniques d'optimisation mathématique ; rien sur la profession d'ingénieur, la communication ou le travail en équipe."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF1500",
+   "coursHote": "CS.20101",
+   "empreinte": "6c439818b0aa1d70",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Algèbre de Boole, système binaire, logique combinatoire, circuits séquentiels et machines algorithmiques à états sont couverts avec laboratoire ; détection d'erreurs et composants usuels ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF1500",
+   "coursHote": "EE.49901",
+   "empreinte": "42050ec0b5a94443",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours à sujet variable d'un crédit, description trop générale pour vérifier; rien n'indique l'algèbre de Boole, les circuits combinatoires ou séquentiels."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF1600",
+   "coursHote": "CS.10009",
+   "empreinte": "b15ca1248c2367d1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours pratique de programmation (objets, interfaces graphiques, structures de base) ; seule la représentation binaire est commune, sans assembleur, mémoire cache, bus, interruptions ni pipeline."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF1600",
+   "coursHote": "EE.30012",
+   "empreinte": "1c8e71b33f3f5ad4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Représentation des données, processeur, instructions, assembleurs et compilateurs, pipeline, hiérarchie de mémoire, cache et périphériques sont couverts ; bus, interruptions et pratique de l'assembleur ne sont pas explicites."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Couvre représentation des données, organisation du processeur, instructions, assembleurs et compilateurs, pipeline, hiérarchie de mémoire, cache et périphériques ; la programmation en assembleur et les interruptions ne sont pas explicites."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF1600",
+   "coursHote": "EE.40014",
+   "empreinte": "c6d842ee6a27869e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Assembleur ARM, bus et interfaces périphériques sont communs, mais le but est le système embarqué sous Linux ; hiérarchie de mémoire, cache, représentation des données et pipeline manquent."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF1600",
+   "coursHote": "EE.40015",
+   "empreinte": "5ef32304ac3c7980",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de systèmes d'exploitation : processus, concurrence, fichiers ; ni assembleur, ni représentation des instructions, ni cache, ni pipeline."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF2010",
+   "coursHote": "CS.20004",
+   "empreinte": "936df65250def70c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Graphes, arbres et ensembles y sont des objets mathématiques ; implémentation de listes, piles, files, tris, arbres équilibrés et files de priorité absente."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF2010",
+   "coursHote": "EE.20005",
+   "empreinte": "baf5b7f08eefdc56",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Tableaux, listes, piles, files, arbres, graphes, tri, hachage et analyse d'algorithmes couverts ; seuls files de priorité, arbres équilibrés et traitement de texte ne sont pas mentionnés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Couvre tableaux, listes, piles, files, arbres, graphes, tris et hachage en C++ ; arbres équilibrés, files de priorité et algorithmes sur les chaînes ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF2610",
+   "coursHote": "CS.30300",
+   "empreinte": "04b75336c9fc8a74",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Même matière (multitâche, temps partagé, étude d'un système), mais description trop générale : synchronisation, interblocage, threads, mémoire et temps réel non vérifiables."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF2610",
+   "coursHote": "EE.40015",
+   "empreinte": "49dfa91f5833367d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Processus, concurrence, synchronisation et gestion de la mémoire sont couverts ; les systèmes et l'ordonnancement temps réel manquent, l'interblocage n'est pas mentionné."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Couvre composants d'un système d'exploitation, processus, concurrence, synchronisation et mémoire ; ordonnancement, interblocage et temps réel ne sont pas nommés dans une description brève."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF2610",
+   "coursHote": "EE.49904(068)",
+   "empreinte": "d731d013a93979e8",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours sur les écrans LCD, OLED et transistors en couches minces ; aucun lien avec les systèmes d'exploitation."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF3710",
+   "coursHote": "CS.20004",
+   "empreinte": "caa260c479eef2e8",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de mathématiques discrètes (logique, graphes, groupes) ; aucun contenu sur SQL, le modèle relationnel, les transactions, la normalisation ou l'indexation."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF3710",
+   "coursHote": "CS.30600",
+   "empreinte": "521ba73a85a52957",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Modèles entité-association et relationnel, SQL, dépendances fonctionnelles, fichiers et indexage couverts; transactions, accès concurrents et SQL enchâssé ne sont pas mentionnés."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Couvre modèle entité-association, modèle relationnel, SQL, dépendances fonctionnelles, fichiers, index et droits d'accès ; transactions, concurrence et SQL enchâssé ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8085",
+   "coursHote": "CS.30408",
+   "empreinte": "9bb2e9281505f6b8",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Cryptographie, sécurité des systèmes, des logiciels, du Web et des réseaux, attaques et défenses couvertes ; manquent gestion du risque, normalisation et cadre légal."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8085",
+   "coursHote": "EE.20013",
+   "empreinte": "0a4ed68d61680eaf",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de mathématiques discrètes et de preuves ; la cryptographie n'y est citée que comme application, sans sécurité logicielle, réseau ni contrôle d'accès."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8085",
+   "coursHote": "EE.30005",
+   "empreinte": "13a0bbc5625af979",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Laboratoire d'expériences en électronique, décrit très brièvement ; rien sur la cryptographie, la sécurité des logiciels, des réseaux ou la gestion du risque."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8085",
+   "coursHote": "EE.30081",
+   "empreinte": "b421dcd016104571",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'automatique : stabilité, lieu des racines, réponse en fréquence ; rien sur la cryptographie ou la sécurité informatique."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG1810",
+   "coursHote": "CS.20004",
+   "empreinte": "01355364472c14a2",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Ensembles, relations, logique, graphes, arbres, récurrences et récursivité sont couverts ; manquent combinatoire, théorie des nombres, langages, automates et machines de Turing."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG2400",
+   "coursHote": "EE.30091",
+   "empreinte": "3cc7f7c93c6f72b9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Électronique de puissance et circuits de conversion simulés avec Spice; aucun sujet d'analyse ou de conception de logiciels."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG2990",
+   "coursHote": "CS.40801",
+   "empreinte": "ce8e2cb8102befb9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Projet Web interactif avec prototypage et tests d'utilisabilité, mais axé sur la visualisation de données; manquent gestion agile, patrons de conception, intégration continue et tests logiciels."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG3000",
+   "coursHote": "EE.40015",
+   "empreinte": "5a97f9f8b5256450",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de systèmes d'exploitation (concurrence, mémoire, fichiers) ; rien sur le cycle de vie, la gestion de projet ou l'amélioration des processus logiciels."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG3005",
+   "coursHote": "EE.40024",
+   "empreinte": "99134350713d5afc",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de techniques d'optimisation mathématique (programmation linéaire, dynamique, commande optimale) ; rien sur la communication écrite ou orale."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG3005I",
+   "coursHote": "CS.20101",
+   "empreinte": "898c72699f8f7f98",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de logique numérique, VHDL et FPGA ; rien sur la communication écrite ou orale."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG3005I",
+   "coursHote": "EE.40024",
+   "empreinte": "c887d41d50a11282",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de techniques d'optimisation (programmation linéaire, non linéaire, dynamique) ; aucune formation à la communication écrite ou orale."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG3005I",
+   "coursHote": "EE.49904(031)",
+   "empreinte": "101bdfec4dbf2e2f",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'apprentissage profond pour la vision ; aucune formation à la rédaction de textes ni à la présentation d'exposés."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG3210",
+   "coursHote": "CS.40200",
+   "empreinte": "46d4578c7f93a49f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Grammaires et analyse syntaxique sont communes, mais la description, générale, vise l'implémentation d'un langage ; analyse statique de flux, alias, dépendances et analyse dynamique ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG3420",
+   "coursHote": "CS.40400",
+   "empreinte": "50f7b3ad4f0c2a0c",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de transmission de données et de réseaux (LAN, WAN, couches basses) ; rien sur l'élicitation, la spécification ou la validation des exigences."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG3420",
+   "coursHote": "CS.40507",
+   "empreinte": "d8142e5119b78712",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Même objet : élicitation, modélisation, analyse et gestion des exigences, appliquées au Web, à l'IoT et au mobile; revues, inspections et tests d'acceptation ne sont pas mentionnés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Couvre élicitation, modélisation, analyse et gestion des exigences ; validation, inspections, tests d'acceptation et spécification ne sont pas nommés, et une partie porte sur le web, l'IoT et le mobile."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG3430",
+   "coursHote": "CS.40204",
+   "empreinte": "dbaccb2c6c3faa81",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "But commun de fiabilité du logiciel, mais par la logique, la vérification formelle et la synthèse ; tests fonctionnels, structurels, d'intégration et planification absents."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG3430",
+   "coursHote": "EE.40005(B)",
+   "empreinte": "0dc44f6a547bb735",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Laboratoire de robotique et d'intelligence artificielle (ROS, SLAM, planification) ; rien sur les méthodes de test, la validation ou la fiabilité du logiciel."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG3900",
+   "coursHote": "CS.40507",
+   "empreinte": "b3e0f41dae9108d1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Seule l'ingénierie des exigences est commune ; ni projet d'évolution d'un logiciel existant, ni conception, réseaux, validation et tests."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG3900",
+   "coursHote": "EE.30041",
+   "empreinte": "44efa1bd42f479a7",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'ondes électromagnétiques et d'antennes ; aucun lien avec la maintenance ou le développement de logiciels."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG3900",
+   "coursHote": "EE.49904(065)",
+   "empreinte": "1b2c0e25167fa117",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Introduction à l'informatique quantique et au stockage sur ADN ; aucun projet d'équipe d'évolution et de maintenance d'un logiciel."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "MTH2304",
+   "coursHote": "CS.40703",
+   "empreinte": "fc53c41fd5c89d6d",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'informatique sociale (collaboration, conception, projet d'équipe) ; aucun contenu de probabilités, d'estimation, de tests d'hypothèses ou de régression."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "MTH2304",
+   "coursHote": "EE.20010",
+   "empreinte": "624739c687d9c6b9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Couvre probabilités, variables et vecteurs aléatoires et espérance, soit la partie probabiliste; manquent statistique descriptive, estimation, tests d'hypothèses et régression, remplacés par les processus aléatoires."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Couvre probabilités, variables et vecteurs aléatoires, puis les processus aléatoires ; toute la statistique manque : descriptive, estimation, tests d'hypothèses et régression linéaire."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "MTH3302",
+   "coursHote": "CS.40403",
+   "empreinte": "75af8e67787472f5",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'algorithmes distribués et d'infonuagique (MapReduce, programmation fonctionnelle) ; rien sur la régression, la statistique bayésienne ou la théorie de l'information."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "MTH3302",
+   "coursHote": "EE.30031",
+   "empreinte": "c7b9d53233554ea2",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Régression, classification, régularisation et modèles probabilistes communs ; modèles linéaires généralisés, composantes principales, inférence bayésienne, Monte-Carlo et théorie de l'information absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Régression, classification, régularisation et modèles probabilistes en commun ; manquent modèles linéaires généralisés, composantes principales, inférence bayésienne et théorie de l'information, au profit de l'apprentissage profond et par renforcement."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "MTH3302",
+   "coursHote": "EE.49904(072)",
+   "empreinte": "873a661c2092bf99",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Information quantique : algorithmes et distribution de clés quantiques; ni régression, ni statistique bayésienne, ni composantes principales."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "SSH3101",
+   "coursHote": "CS.40407",
+   "empreinte": "4bac7f1453a7c895",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Travaux pratiques d'attaques Web (injection SQL, scripts intersites) ; aucune analyse sociologique de la technologie, du développement durable ou du travail."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "SSH3101",
+   "coursHote": "CS.40710",
+   "empreinte": "3e75a51257939dd8",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Exclusion et inégalités liées à l'IA communes ; déterminisme, controverses, environnement, rôle de l'État, innovation et organisation du travail absents."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "INF1007",
+   "coursHote": "KECE208",
+   "empreinte": "dc3f12f21df46865",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Structures de données et algorithmes (listes chaînées, arbres, graphes) supposant la programmation acquise; les bases de Python, structures de contrôle, fonctions et objets ne sont pas enseignées."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "INF1500",
+   "coursHote": "KECE207",
+   "empreinte": "716c981d8f8c597a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Systèmes de nombres, algèbre de Boole, minimisation, logique combinatoire et séquentielle et unité de commande sont couverts ; détection d'erreurs et circuits asynchrones ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "INF1600",
+   "coursHote": "KECE343",
+   "empreinte": "30b12d9ff80fde99",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Représentation de l'information, jeu d'instructions, assembleur, compilation, processeur, pipeline, caches, bus et entrées-sorties sont couverts ; scrutation et interruptions ne sont pas nommées."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Couvre représentation de l'information, jeu d'instructions, assembleur, compilation, pipeline, caches, hiérarchie de mémoire, bus et E/S ; scrutation et interruptions ne sont pas nommées."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "INF2010",
+   "coursHote": "KECE208",
+   "empreinte": "fd088d78e14afc2a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Tableaux, piles, files, listes chaînées, arbres, graphes, tri et tables de symboles sont couverts ; arbres équilibrés, files de priorité et traitement de texte ne sont pas mentionnés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Couvre tableaux, piles, files, listes, arbres, graphes, tris et tables de symboles ; arbres équilibrés, files de priorité et algorithmes sur les chaînes ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "INF2610",
+   "coursHote": "KECE343",
+   "empreinte": "e9e526385a8575b3",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'architecture matérielle : jeu d'instructions, pipeline, caches, assembleur ; ni processus, ni synchronisation, ni ordonnancement, ni interblocage."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "LOG1810",
+   "coursHote": "KECE208",
+   "empreinte": "26e06d3279bb9d95",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Arbres, graphes et récursivité sont communs, mais logique, preuves, relations, théorie des nombres, combinatoire, langages et automates manquent."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "MTH1008",
+   "coursHote": "KECE232",
+   "empreinte": "da51526b57f1a46d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Espaces vectoriels, orthogonalité et valeurs propres en commun, mais une grande part porte sur l'analyse complexe et les séries; manquent factorisations, moindres carrés et valeurs singulières."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "MTH2304",
+   "coursHote": "KECE209",
+   "empreinte": "4b9c55181fea0906",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Probabilités, variables aléatoires simples et multiples et sommes de variables sont couvertes ; toute la statistique manque : estimation, tests d'hypothèses, régression linéaire."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF1007",
+   "coursHote": "CSED103",
+   "empreinte": "5193b6f1772d86c7",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Types, structures de contrôle, fonctions, fichiers, classes et héritage communs, mais en C/C++ ; Python, bibliothèques scientifiques, représentation des données et méthodologie de test absents."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF1015",
+   "coursHote": "CSED101",
+   "empreinte": "7f0e73956c4c1b96",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Initiation à Python touchant classes, héritage, tri, recherche, exceptions et interfaces; manquent C++, allocation dynamique, surcharge d'opérateurs, généricité, héritage multiple et pointeurs intelligents."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF1015",
+   "coursHote": "CSED233",
+   "empreinte": "5e9002b59a3dda77",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Tri, recherche et structures de données sont communs, mais le cœur du cours de Poly manque : C++, héritage, polymorphisme, généricité, exceptions, pointeurs intelligents et interfaces graphiques."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF1205",
+   "coursHote": "EECE480",
+   "empreinte": "154867bb3708d85a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de génie biomédical ; le travail en équipe n'y est qu'un objectif secondaire, sans dynamique de groupe, rétroaction ni gestion de conflits."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF1205",
+   "coursHote": "MATH519",
+   "empreinte": "b82a089565601974",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'analyse fonctionnelle (espaces de Hilbert et de Banach, équations aux dérivées partielles) ; aucun lien avec les habiletés relationnelles ou le travail en équipe."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF1600",
+   "coursHote": "CSED211",
+   "empreinte": "89a3b4f36e2458f7",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Représentation des données, assembleur, adressage, lien avec le langage de haut niveau, caches et exceptions sont couverts ; pipeline, bus et fonctionnement interne du processeur manquent."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Couvre bien représentation des données, assembleur, adressage, lien avec le langage de haut niveau et caches ; manquent pipeline, exécution sur un processeur simple et bus."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF1600",
+   "coursHote": "CSED311",
+   "empreinte": "441661e9ad74275e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Jeu d'instructions, pipeline, hiérarchie de mémoire, cache et entrées-sorties communs ; programmation en assembleur et lien avec un langage de haut niveau absents, au profit de Verilog."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF1600",
+   "coursHote": "CSED504",
+   "empreinte": "110baf7d1c0c1162",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Programmation du noyau Linux; seuls interruptions et pilotes de périphériques touchent au sujet, sans assembleur, représentation des instructions, cache ni pipeline."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF1900",
+   "coursHote": "CSED504",
+   "empreinte": "62b5387a28a4efc9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Programmation avancée du noyau Linux ; ni construction d'un système à microcontrôleur, ni initiation au travail d'équipe, aux tests et à la gestion de configuration."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF2010",
+   "coursHote": "CSED233",
+   "empreinte": "aeddb56cb55ed3cb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Listes, piles, files, tri, arbres équilibrés, files de priorité, graphes et recherche de motifs dans les chaînes : presque tout le contenu est couvert."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Couvre listes, piles, files, arbres binaires et équilibrés, files de priorité, tris, graphes, hachage et recherche de motifs dans les chaînes, soit presque tout le cours."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF2010",
+   "coursHote": "CSED331",
+   "empreinte": "35e3aa28b702f997",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Les algorithmes de graphes sont communs, mais le cours porte sur les techniques de conception et la complexité ; listes, piles, tris, arbres équilibrés, files de priorité et texte manquent."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF2010",
+   "coursHote": "CSED342",
+   "empreinte": "97b909c506a36539",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'intelligence artificielle ; seule la recherche dans les arbres et graphes recoupe, sans listes, tris, arbres équilibrés ni files de priorité."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF2010",
+   "coursHote": "CSED536",
+   "empreinte": "32f4c75640901864",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Seuls les parcours de graphes sont communs ; le reste est de la théorie avancée des graphes, sans listes, tris, arbres équilibrés, files de priorité ni texte."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF2010",
+   "coursHote": "MATH261",
+   "empreinte": "a602df7eccb568d5",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Graphes et arbres y sont des objets mathématiques à dénombrer ; aucune structure de données, aucun tri, aucune implémentation ni recherche."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de mathématiques (dénombrement, théorie des graphes, fonctions génératrices) ; arbres et graphes y sont étudiés sans implémentation, ni listes, tris, files de priorité ou recherche."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF2610",
+   "coursHote": "CSED211",
+   "empreinte": "f6e83fe41a87d30c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Processus, mémoire virtuelle et parallélisme par fils abordés brièvement; manquent ordonnancement, problèmes de synchronisation, interblocage et temps réel, le cours visant surtout le code machine et la mémoire."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF2610",
+   "coursHote": "CSED311",
+   "empreinte": "e58c6314d23c3935",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Conception matérielle d'un processeur RISC; seule la mémoire virtuelle recoupe, sans processus, synchronisation, ordonnancement, interblocage ni temps réel."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Conception matérielle d'un processeur RISC (pipeline, cache, Verilog) ; seule la mémoire virtuelle est commune, sans processus, synchronisation, ordonnancement ni interblocage."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF2610",
+   "coursHote": "CSED312",
+   "empreinte": "d483c0993338619f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Processus, ordonnancement, concurrence, verrous, sémaphores, interblocage et gestion de la mémoire sont couverts en détail ; seuls les systèmes temps réel manquent."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Couvre processus, ordonnancement, verrous, sémaphores, interblocage et gestion de la mémoire en détail, avec laboratoires ; seul le volet temps réel manque."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF2610",
+   "coursHote": "CSED504",
+   "empreinte": "f321c9207f5b7f48",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Processus, ordonnancement, synchronisation et gestion de la mémoire couverts à travers Linux; manquent temps réel et interblocage, avec beaucoup de pilotes, modules et systèmes de fichiers."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Processus, ordonnancement, synchronisation et mémoire sont vus dans le noyau Linux ; interblocage, problèmes classiques et temps réel manquent, avec une forte part de pilotes et modules."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF2610",
+   "coursHote": "MATH551",
+   "empreinte": "584e3adf50ce7277",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Résolution numérique d'équations différentielles et réseaux de neurones informés par la physique ; aucun lien avec les systèmes d'exploitation."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF2705",
+   "coursHote": "CSED451",
+   "empreinte": "f3f95a26302def6c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Transformations, visualisation, pipeline programmable, nuanceurs, illumination, courbes et surfaces sont couverts avec OpenGL ; sélection graphique, lutins et modèles de couleurs ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF3710",
+   "coursHote": "CSED357",
+   "empreinte": "e8300b1d3628216c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Algèbre relationnelle, stockage, fichiers et indexage communs ; modèle entité-association, SQL, formes normales et transactions non mentionnés, au profit de l'implémentation du SGBD."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Axé sur l'implémentation d'un SGBD : fichiers, index et algèbre relationnelle en commun ; modèle entité-association, SQL, normalisation et transactions n'apparaissent pas."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8085",
+   "coursHote": "CSED415",
+   "empreinte": "eab8c50a8faf3aac",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Cryptographie, hachage, vulnérabilités logicielles, maliciels, authentification, contrôle d'accès, protocoles sécurisés et détection d'intrusions sont couverts ; manquent la gestion du risque et le cadre légal."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Couvre cryptographie, hachage, vulnérabilités logicielles, maliciels, authentification, contrôle d'accès, protocoles sécurisés et détection d'intrusions ; manquent gestion du risque, sécurité web et cadre légal."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG1810",
+   "coursHote": "CSED233",
+   "empreinte": "cd0c19d356e020ac",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Analyse d'algorithmes, arbres et graphes communs ; logique, preuves, relations, théorie des nombres, combinatoire et automates absents."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG1810",
+   "coursHote": "CSED261",
+   "empreinte": "b77907c3d0d75559",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Logique, preuves, relations, algorithmes, récursivité, théorie des nombres, cryptographie, dénombrement et graphes couverts ; manquent surtout langages, automates et machines de Turing."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG1810",
+   "coursHote": "CSED321",
+   "empreinte": "1d68b31ef5b9997a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Théorie des langages de programmation (lambda-calcul, types) ; seules les règles d'inférence et l'induction se recoupent, sans ensembles, théorie des nombres, combinatoire, graphes ni automates."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG1810",
+   "coursHote": "CSED341",
+   "empreinte": "19b2ff23cee2c6be",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Langages, grammaires, automates finis et machines de Turing sont approfondis, mais logique, preuves, relations, théorie des nombres, combinatoire, récurrences et graphes manquent."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG1810",
+   "coursHote": "MATH261",
+   "empreinte": "e1050a5ff43a48f6",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Induction, relations d'ordre, combinatoire, fonctions génératrices, graphes et arbres communs ; logique, algorithmes, théorie des nombres, cryptographie, langages et automates absents."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG2400",
+   "coursHote": "CSED232",
+   "empreinte": "76f064edd8e10bf1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Principes de conception orientée objet et spécification sont communs ; manquent la notation de modélisation, l'analyse, l'architecture en couches, les patrons de conception et le cycle de vie."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG2400",
+   "coursHote": "CSED451",
+   "empreinte": "3e9fd27be8a1ce03",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'infographie (rendu, modélisation géométrique, animation) ; rien sur le cycle de vie du logiciel, la modélisation orientée objet, l'architecture ou les patrons de conception."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG2420",
+   "coursHote": "CSED232",
+   "empreinte": "4f8b6eb85c716de4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de construction de code (spécification, tests unitaires, réusinage) ; rien sur les besoins des utilisateurs, l'ergonomie, les tests utilisateurs ou l'évaluation d'interfaces."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG2420",
+   "coursHote": "CSED356",
+   "empreinte": "8b1428b0e71450b4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Principes de conception, recherche utilisateur, prototypage, inspection et tests d'utilisabilité sont couverts ; coûts-bénéfices, boîtes à outils, systèmes de fenêtrage, persuasion et personnalisation manquent."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG2440",
+   "coursHote": "CSED232",
+   "empreinte": "1b4fa332109b3b43",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Seuls les tests unitaires sont communs ; HTML, CSS, HTTP, programmation client et serveur, cœur du cours de Poly, sont absents d'un cours sur la qualité du code Java."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG2990",
+   "coursHote": "CSED232",
+   "empreinte": "256fd7f0463c5868",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Conception orientée objet et tests unitaires sont communs, mais il manque le projet Web en équipe, les services web, l'approche agile, les interfaces et l'infographie."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG3000",
+   "coursHote": "CSED312",
+   "empreinte": "0a2d4ce198911753",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de systèmes d'exploitation (ordonnancement, mémoire virtuelle, fichiers) ; le mot processus y désigne autre chose, rien sur le cycle de vie ou la gestion de projet logiciel."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de systèmes d'exploitation (processus, mémoire, fichiers) ; aucun lien avec le cycle de vie, la gestion de projet ou l'amélioration des processus de génie logiciel."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG3005",
+   "coursHote": "CSED356",
+   "empreinte": "71cb400666d84692",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours sur la conception et l'évaluation d'interfaces ; les présentations de projet ne remplacent pas une formation en communication écrite et orale."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG3005",
+   "coursHote": "CSED520",
+   "empreinte": "d2727f42a8692112",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'imagerie computationnelle (optique, capteurs, problèmes inverses) ; aucune formation à la rédaction ni à l'exposé oral, malgré des démonstrations de travaux."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG3005",
+   "coursHote": "CSED603",
+   "empreinte": "5c51e7af769ca8d4",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'apprentissage profond combinant vision et langage ; aucune formation à la rédaction ni à l'exposé oral, malgré des présentations de projet."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG3005",
+   "coursHote": "EECE480",
+   "empreinte": "278457af88e678e3",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Introduction au génie biomédical; rédaction et exposés ne sont qu'un objectif général, sans enseignement ni évaluation propre de la communication."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Introduction au génie biomédical (biomécanique, bioinstrumentation, imagerie) ; la communication n'y est qu'un objectif transversal, sans formation à la rédaction ni aux exposés."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG3005",
+   "coursHote": "EECE695P",
+   "empreinte": "e995d39239a56e7b",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Atelier de création d'entreprise en IA et de pensée design ; la présentation finale ne constitue pas une formation à la rédaction et à l'exposé."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG3005I",
+   "coursHote": "CSED520",
+   "empreinte": "9fb8ccbf67e4fda8",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'imagerie computationnelle (optique, capteurs, problèmes inverses) ; aucune évaluation ni formation en communication écrite et orale."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'imagerie computationnelle (optique, capteurs, problèmes inverses) ; aucun enseignement de la communication écrite ou orale, seulement des présentations de travaux."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG3005I",
+   "coursHote": "EECE480",
+   "empreinte": "80537c68e78819a4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Introduction au génie biomédical; la communication écrite et orale n'y est qu'un objectif secondaire, pas une matière enseignée."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG3005I",
+   "coursHote": "EECE695P",
+   "empreinte": "6c2ea4c1d05e7d92",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Atelier de conception de solutions d'IA et de modèles d'affaires ; aucune formation à la rédaction ni à l'exposé oral, malgré une présentation de projet."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG3420",
+   "coursHote": "CSED232",
+   "empreinte": "01b38aefb53ec21f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Porte sur la construction de code en Java : spécification de code, tests unitaires, réusinage; l'élicitation, l'analyse, la négociation et la gestion des exigences sont absentes."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Construction de code en Java (conception objet, tests unitaires, remaniement) ; la spécification y concerne le code, sans élicitation, analyse, validation ni gestion des exigences."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG3430",
+   "coursHote": "CSED232",
+   "empreinte": "1fed86a68a7ea62e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Seuls les tests unitaires, la couverture de code et la spécification recoupent; manquent test fonctionnel, automates, intégration, approches statistiques et planification des tests."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Seuls les tests unitaires et la couverture de code sont communs ; manquent tests fonctionnels, tests d'automates, intégration, approches statistiques et planification des tests."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG3430",
+   "coursHote": "CSED520",
+   "empreinte": "46ea08c4482a5f2e",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'imagerie computationnelle (lentilles, capteurs, reconstruction) ; rien sur les tests fonctionnels, structurels, d'intégration ou la fiabilité du logiciel."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG3900",
+   "coursHote": "CSED232",
+   "empreinte": "916db03d8527387c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Réusinage, tests unitaires, spécification et gestion de versions communs ; pas de projet d'équipe sur un système existant, ni exigences, ni réseaux."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Remaniement, tests unitaires et gestion de versions servent l'évolution d'un logiciel, mais manquent le projet d'équipe intégrateur, les exigences, les réseaux et la maintenance d'un système existant."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG3900",
+   "coursHote": "EECE490D",
+   "empreinte": "6c0c99c50115da11",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours sur les composants semi-conducteurs neuromorphiques ; aucun projet logiciel, ni maintenance, exigences, conception ou tests."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MTH1008",
+   "coursHote": "CSED500",
+   "empreinte": "e851b120b05d986a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Élimination, espaces vectoriels, orthogonalité, valeurs et vecteurs propres, matrices définies positives couverts ; décomposition en valeurs singulières et matrices complexes non mentionnées."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MTH1008",
+   "coursHote": "MATH203",
+   "empreinte": "cae6622f755ea258",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Quatre sous-espaces, projections, régression, valeurs propres, matrices hermitiennes et définies positives, valeurs singulières sont couverts ; les factorisations LU et LDU ne sont pas mentionnées."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MTH1008",
+   "coursHote": "MATH402",
+   "empreinte": "47119b6d78dee5d1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Sous-espaces fondamentaux, orthogonalité, LU, valeurs singulières, valeurs propres et moindres carrés sont vus sous l'angle numérique ; bases, dimension, transformations linéaires et matrices hermitiennes manquent, car supposées acquises."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MTH2304",
+   "coursHote": "EECE202",
+   "empreinte": "51c88e1dfcd15755",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Probabilités, variables et vecteurs aléatoires sont couverts ; toute la statistique manque : description, estimation, tests d'hypothèses et régression, remplacée par les processus aléatoires."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MTH2304",
+   "coursHote": "EECE574",
+   "empreinte": "19759ca6b7347bb4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Révise probabilités, variables et vecteurs aléatoires puis traite les suites aléatoires; aucune statistique : ni estimation, ni tests d'hypothèses, ni régression."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MTH2304",
+   "coursHote": "MATH230",
+   "empreinte": "e797673a3b69aeed",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Probabilités, variables aléatoires, espérance, lois classiques, distributions d'échantillonnage, estimation, tests d'hypothèses et régression linéaire simple sont tous au plan, au même niveau."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Couvre probabilités, variables aléatoires, lois classiques, espérance, distributions d'échantillonnage, estimation, tests d'hypothèses et régression linéaire simple ; seule la statistique descriptive est peu visible."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MTH2304",
+   "coursHote": "MATH442",
+   "empreinte": "1553fc287c17eafa",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Probabilité conditionnelle, vecteurs aléatoires et covariance sont communs, mais le cours vise l'optimisation et les modèles génératifs ; estimation, tests d'hypothèses et régression manquent."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MTH2304",
+   "coursHote": "MATH530",
+   "empreinte": "72f574165e69a5b1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Estimation ponctuelle et par intervalle, tests d'hypothèses et convergence couverts à un niveau plus théorique; probabilités seulement révisées, statistique descriptive et régression linéaire absentes."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MTH3302",
+   "coursHote": "CSED342",
+   "empreinte": "268b803c163f8ec0",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Modèles linéaires et réseaux bayésiens en commun, mais l'essentiel porte sur recherche, jeux, logique et réseaux de neurones; manquent modèles généralisés, composantes principales, Monte-Carlo et théorie de l'information."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MTH3302",
+   "coursHote": "CSED504",
+   "empreinte": "4c2fe42befc506ed",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours sur le noyau Linux (pilotes, mémoire, systèmes de fichiers) ; rien sur la régression, la statistique bayésienne ou la théorie de l'information."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MTH3302",
+   "coursHote": "CSED515",
+   "empreinte": "140a2d9f3cbc668a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Régression, réduction de dimension, variables latentes et classification sont communes ; modèles linéaires généralisés, inférence, statistique bayésienne, Monte-Carlo et théorie de l'information ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MTH3302",
+   "coursHote": "CSED700G",
+   "empreinte": "2ea43f3599a562de",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Méthodes de recherche en interaction humain-machine ; l'analyse statistique de sondages n'occupe qu'une semaine, sans modèles linéaires généralisés, statistique bayésienne ni théorie de l'information."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MTH3302",
+   "coursHote": "EECE575",
+   "empreinte": "c0b77eefdb6b78c3",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de systèmes de radiocommunication (modulation, chaîne RF, antennes) ; quelques variables aléatoires, mais ni régression, ni composantes principales, ni statistique bayésienne."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MTH3302",
+   "coursHote": "MATH301",
+   "empreinte": "9b858710deea98fe",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Algèbre abstraite sur les groupes et les anneaux; ni régression, ni statistique bayésienne, ni composantes principales, ni théorie de l'information."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MTH3302",
+   "coursHote": "MATH432",
+   "empreinte": "8b8ea72945665237",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Régression linéaire et logistique, régularisation et composantes principales sont survolées ; manquent statistique bayésienne, Monte-Carlo par chaîne de Markov, modèles linéaires généralisés et théorie de l'information."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "SSH3101",
+   "coursHote": "CSED401",
+   "empreinte": "c844e64d252f330d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Enjeux sociaux et éthiques de l'informatique communs, mais centrés sur les médias sociaux ; développement durable, rôle de l'État et travail absents, et description trop générale pour vérifier."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF1015",
+   "coursHote": "4190.428",
+   "empreinte": "ebe749d33afcc41d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'apprentissage automatique (supervisé, non supervisé, par renforcement) ; rien sur le C++, l'héritage, le polymorphisme, les exceptions ou les interfaces graphiques."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Apprentissage automatique supervisé, non supervisé et par renforcement ; rien sur le C++, l'héritage, le polymorphisme, la généricité ou les interfaces graphiques."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF1500",
+   "coursHote": "430.201A",
+   "empreinte": "a28de45c1a4ec72d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Portes logiques, optimisation combinatoire, systèmes de nombres, unités arithmétiques, bascules, compteurs et machines à états finis sont couverts ; détection d'erreurs et circuits asynchrones ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF1600",
+   "coursHote": "4190.308",
+   "empreinte": "f07043df6f4dcc88",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Jeu d'instructions, processeur, hiérarchie de mémoire, cache et pipeline sont couverts ; manquent la programmation en assembleur, les périphériques, les bus et les interruptions."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF1600",
+   "coursHote": "4190.428",
+   "empreinte": "d2506dab73de7718",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Apprentissage automatique supervisé, non supervisé et par renforcement; aucun contenu sur le microprocesseur, l'assembleur, la mémoire ou les interruptions."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF1600",
+   "coursHote": "4190.571",
+   "empreinte": "5eb3defff5c8526e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Pipeline, hiérarchie de mémoire et entrées-sorties sont communs, mais à un niveau avancé axé sur le parallélisme et les multiprocesseurs ; assembleur, représentation des données et interruptions manquent."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Cours avancé : pipeline, hiérarchie de mémoire et E/S en commun ; assembleur, représentation des données et des instructions manquent, au profit du parallélisme et des multiprocesseurs."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF1600",
+   "coursHote": "430.417",
+   "empreinte": "69f1f5551274663f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Architecture du microprocesseur, mémoires, périphériques et interruptions en commun; manquent la programmation en assembleur, la représentation des données et le pipeline, au profit du logiciel embarqué temps réel."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF2010",
+   "coursHote": "M1522.000900",
+   "empreinte": "edf698368df1f8fb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Tableaux, piles, files, listes chaînées, arbres de recherche et hachage communs ; tris, files de priorité, graphes et algorithmes sur le texte non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF2010",
+   "coursHote": "M1522.004700",
+   "empreinte": "ab1e82f28157e3a6",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Algorithmes avancés sur chaînes, arbres et graphes; les structures de base (listes, piles, files, tri, arbres équilibrés, files de priorité) ne sont pas enseignées, et le titre annonce la cryptographie."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF2610",
+   "coursHote": "4190.308",
+   "empreinte": "08404b2c99e6b365",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'architecture matérielle (processeur, pipeline, caches) ; seule la mémoire virtuelle touche au sujet, sans processus, synchronisation, ordonnancement, interblocage ni temps réel."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF2610",
+   "coursHote": "4190.428",
+   "empreinte": "d55d1d12516bc124",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Apprentissage automatique supervisé, non supervisé et par renforcement ; ni processus, ni synchronisation, ni gestion de la mémoire."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF2610",
+   "coursHote": "430.417",
+   "empreinte": "c5557f7c1fc8cd69",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Systèmes temps réel, interruptions et pilotes abordés, mais centré sur le matériel à microprocesseur ; synchronisation, interblocage, threads et ordonnancement non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF2610",
+   "coursHote": "M1522.000800",
+   "empreinte": "6dd55894d87559bf",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Description trop générale : logiciel système, entrées-sorties, fichiers, réseau et Web ; synchronisation, ordonnancement, interblocage, gestion de la mémoire et temps réel ne sont pas mentionnés."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Programmation système générale (E/S, fichiers, réseau, web) ; synchronisation, ordonnancement, interblocage, gestion de la mémoire et temps réel ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF2610",
+   "coursHote": "M1522.001000",
+   "empreinte": "b528927e11e9fb2f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de vision par ordinateur (segmentation, caméras, reconnaissance) ; rien sur les processus, l'ordonnancement, la synchronisation ou la gestion de la mémoire."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF2705",
+   "coursHote": "4190.762",
+   "empreinte": "c59a02f23a312e0f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Pipeline de rendu, modélisation d'objets et modèles de lumière communs ; transformations, nuanceurs programmables, couleurs et splines absents, remplacés par lancer de rayons et rendu volumique."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF2705",
+   "coursHote": "430.306",
+   "empreinte": "0a8369f87c8318b1",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Signaux et systèmes; aucun sujet d'infographie comme les transformations, le pipeline graphique, les nuanceurs, l'illumination ou les splines."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF3710",
+   "coursHote": "4190.101",
+   "empreinte": "1312b9e8ca918ede",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Mathématiques discrètes; les relations y sont un objet mathématique, sans SQL, modèle entité-association, normalisation, transactions ni indexage."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "LOG1810",
+   "coursHote": "4190.101",
+   "empreinte": "96ecd7ae7813bb79",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Logique, ensembles, relations, preuves, combinatoire, récurrences, graphes et théorie des nombres couverts; seuls langages, grammaires, automates et machines de Turing ne sont pas mentionnés."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Couvre logique, ensembles, relations, fonctions, preuves, récursivité, récurrences, combinatoire, graphes et théorie des nombres ; manquent surtout langages, grammaires et automates."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "LOG2400",
+   "coursHote": "4190.412",
+   "empreinte": "79ea98fb5926abc1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Modélisation stochastique et files d'attente pour évaluer les performances ; rien sur l'analyse orientée objet, la notation de modélisation ou les patrons de conception."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "LOG2420",
+   "coursHote": "M1522.005300",
+   "empreinte": "fc19f706f7e6a268",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Besoins des utilisateurs et interfaces utilisables communs, mais description générale axée sur la recherche ; ergonomie cognitive, évaluation heuristique, tests utilisateurs et boîtes à outils non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "LOG3000",
+   "coursHote": "M1522.001000",
+   "empreinte": "2ba324b94a1dcc25",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Vision par ordinateur : traitement d'images, segmentation, reconnaissance; aucun lien avec les processus du génie logiciel."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "LOG3420",
+   "coursHote": "M1522.001200",
+   "empreinte": "2df2c53b3aea76dd",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours à sujet variable sur les nouvelles technologies, description trop générale pour vérifier; aucun exemple cité ne porte sur les exigences du logiciel."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "MTH1008",
+   "coursHote": "4190.771",
+   "empreinte": "6b72a59cd8944319",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Algorithmes avancés de plus courts chemins, de flots et systèmes distribués; aucun sujet d'algèbre linéaire."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "MTH1008",
+   "coursHote": "430.216",
+   "empreinte": "eceb212781f64f96",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Systèmes linéaires, espaces associés aux matrices, orthogonalité, valeurs propres, matrices définies positives et moindres carrés couverts; factorisation LU, valeurs singulières et matrices hermitiennes ne sont pas mentionnées."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "MTH1008",
+   "coursHote": "881.007",
+   "empreinte": "0507b0fa37ebf654",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Espaces vectoriels, bases, transformations linéaires, valeurs propres, diagonalisation, Gram-Schmidt et moindres carrés sont couverts ; la factorisation LU et la décomposition en valeurs singulières ne sont pas mentionnées."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "MTH3302",
+   "coursHote": "430.457",
+   "empreinte": "639d1ef6d195c35f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Régression linéaire, classification et inférence probabiliste communes ; modèles linéaires généralisés, composantes principales, Monte-Carlo et théorie de l'information absents, au profit de la vision et de la robotique."
+    }
+   ]
+  }
+ ]
+}

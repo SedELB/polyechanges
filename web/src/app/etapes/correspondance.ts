@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import type { CoursHote } from '@shared/mvp';
+import { type CoursHote, LIBELLES_NON_COMPARE, raisonNonCompare } from '@shared/mvp';
 import { EtatLecture } from '../commun/etat-lecture';
 import { donneesDe, lecture } from '../commun/lecture';
 import { nonComparees } from '../correspondance/non-comparees';
@@ -75,17 +75,26 @@ export class EtapeCorrespondance {
     const toutes = this.toutes();
     if (!g || !choix || !toutes) return null;
     const sigles = this.enEchange().map((c) => c.sigle);
-    const { auDessus, aPart } = separerCorrespondances(toutes, sigles);
+    const { auDessus, aPart, ecartees } = separerCorrespondances(toutes, sigles);
     const recos = recommandations(toutes, g.cours.map((c) => c.sigle), choix);
     return {
       auDessus: parCours(auDessus, sigles),
       aPart: parCours(aPart, sigles).filter((x) => x.paires.length > 0),
+      ecartees: parCours(ecartees, sigles).filter((x) => x.paires.length > 0),
+      nombreEcartees: ecartees.length,
       recommandations: parCours(recos, g.cours.map((c) => c.sigle)).filter((x) => x.paires.length > 0),
     };
   });
 
   protected titre(sigle: string): string {
     return this.grille()?.cours.find((c) => c.sigle === sigle)?.titre ?? '';
+  }
+
+  /** Pourquoi le cours de Poly n'est comparé à rien (projet, stage…), ou `null`. */
+  protected raison(sigle: string): string | null {
+    const cours = this.grille()?.cours.find((c) => c.sigle === sigle);
+    const raison = cours ? raisonNonCompare(cours) : null;
+    return raison ? LIBELLES_NON_COMPARE[raison] : null;
   }
 
   protected hote(id: string): CoursHote | null {

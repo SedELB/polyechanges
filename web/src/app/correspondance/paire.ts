@@ -1,11 +1,18 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import type { Correspondance, CoursHote } from '@shared/mvp';
+import type { Correspondance, CoursHote, JugementRelecture } from '@shared/mvp';
 import { SourceLien } from '../commun/source';
 
 const POURCENT = new Intl.NumberFormat('fr-CA', { maximumFractionDigits: 0 });
 const NIVEAU: Record<NonNullable<CoursHote['niveau']>, string> = {
   'premier-cycle': 'Premier cycle',
   'cycles-superieurs': 'Cycles supérieurs',
+};
+
+const AVIS: Record<JugementRelecture, string> = {
+  elevee: 'équivalence élevée',
+  moyenne: 'équivalence moyenne',
+  faible: 'équivalence faible',
+  'pas-equivalent': 'pas équivalent',
 };
 
 /**
@@ -28,6 +35,11 @@ export class PaireCours {
 
   protected readonly pourcentage = computed(() => `${POURCENT.format(this.paire().pourcentage)} %`);
   protected readonly total = computed(() => this.paire().notionsCouvertes.length + this.paire().notionsManquantes.length);
+  /** Avis de la relecture (une intelligence artificielle, jamais Poly), ou « Non relu ». */
+  protected readonly avis = computed(() => {
+    const r = this.paire().relecture;
+    return r ? `Relu par une IA : ${AVIS[r.jugement]}` : 'Non relu';
+  });
   protected readonly niveau = computed(() => {
     const n = this.hote()?.niveau;
     return n ? NIVEAU[n] : null;

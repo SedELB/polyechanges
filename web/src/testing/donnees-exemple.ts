@@ -105,6 +105,7 @@ function paire(sigle: string, coursHote: string, couvertes: number, manquantes: 
     notionsManquantes: Array.from({ length: manquantes }, (_, i) => notion(couvertes + i)),
     poly: { credits: 3, heures: null },
     hote: { credits: null, heures: null },
+    relecture: null,
   };
 }
 
