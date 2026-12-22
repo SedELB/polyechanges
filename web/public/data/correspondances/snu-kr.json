@@ -732,6 +732,1042 @@
       }
     },
     {
+      "sigle": "INF8107",
+      "coursHote": "M1522.001400",
+      "pourcentage": 40,
+      "notionsCouvertes": [
+        {
+          "id": "intrusion-detection",
+          "libelle": "détection d'intrusion"
+        },
+        {
+          "id": "security-monitoring",
+          "libelle": "supervision de la sécurité"
+        },
+        {
+          "id": "security-operations-center",
+          "libelle": "centre d'opérations de sécurité"
+        },
+        {
+          "id": "cyber-incident-response",
+          "libelle": "réponse aux cyberincidents"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "defense-posture-assessment",
+          "libelle": "posture de défense"
+        },
+        {
+          "id": "threat-types",
+          "libelle": "types de menaces"
+        },
+        {
+          "id": "kill-chain-model",
+          "libelle": "chaîne de frappe"
+        },
+        {
+          "id": "mitre-att-ck-and-d3fend",
+          "libelle": "Mitre ATT&CK et D3FEND"
+        },
+        {
+          "id": "alert-analysis",
+          "libelle": "analyse des alertes"
+        },
+        {
+          "id": "attack-patterns",
+          "libelle": "schémas d'attaques"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "INF8111",
+      "coursHote": "M1522.001400",
+      "pourcentage": 88.88888888888889,
+      "notionsCouvertes": [
+        {
+          "id": "data-preparation-and-transformation",
+          "libelle": "préparation et transformation des données pour la fouille"
+        },
+        {
+          "id": "data-reduction",
+          "libelle": "réduction de données pour la fouille"
+        },
+        {
+          "id": "data-mining-tasks",
+          "libelle": "tâches de fouille de données"
+        },
+        {
+          "id": "graph-mining",
+          "libelle": "fouille de graphes"
+        },
+        {
+          "id": "web-mining",
+          "libelle": "fouille du web"
+        },
+        {
+          "id": "social-network-analysis",
+          "libelle": "analyse de réseaux sociaux"
+        },
+        {
+          "id": "big-data-mining",
+          "libelle": "fouille de mégadonnées"
+        },
+        {
+          "id": "data-stream-mining",
+          "libelle": "fouille de flots de données"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "outlier-detection",
+          "libelle": "détection de données aberrantes"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "INF8111",
+      "coursHote": "4190.428",
+      "pourcentage": 66.66666666666666,
+      "notionsCouvertes": [
+        {
+          "id": "data-reduction",
+          "libelle": "réduction de données pour la fouille"
+        },
+        {
+          "id": "data-mining-tasks",
+          "libelle": "tâches de fouille de données"
+        },
+        {
+          "id": "graph-mining",
+          "libelle": "fouille de graphes"
+        },
+        {
+          "id": "web-mining",
+          "libelle": "fouille du web"
+        },
+        {
+          "id": "big-data-mining",
+          "libelle": "fouille de mégadonnées"
+        },
+        {
+          "id": "data-stream-mining",
+          "libelle": "fouille de flots de données"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "data-preparation-and-transformation",
+          "libelle": "préparation et transformation des données pour la fouille"
+        },
+        {
+          "id": "outlier-detection",
+          "libelle": "détection de données aberrantes"
+        },
+        {
+          "id": "social-network-analysis",
+          "libelle": "analyse de réseaux sociaux"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "INF8175",
+      "coursHote": "4190.408",
+      "pourcentage": 60,
+      "notionsCouvertes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        },
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "INF8175",
+      "coursHote": "430.457",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "INF8215",
+      "coursHote": "4190.408",
+      "pourcentage": 60,
+      "notionsCouvertes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        },
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "INF8215",
+      "coursHote": "430.457",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "INF8225",
+      "coursHote": "430.457",
+      "pourcentage": 80,
+      "notionsCouvertes": [
+        {
+          "id": "bayesian-networks",
+          "libelle": "réseaux bayésiens"
+        },
+        {
+          "id": "hidden-markov-models",
+          "libelle": "modèles de Markov cachés"
+        },
+        {
+          "id": "markov-random-fields",
+          "libelle": "champs aléatoires de Markov"
+        },
+        {
+          "id": "inference-in-probabilistic-models",
+          "libelle": "inférence dans les modèles probabilistes"
+        },
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "structured-classifiers",
+          "libelle": "classificateurs structurés"
+        },
+        {
+          "id": "deep-learning",
+          "libelle": "apprentissage profond"
+        },
+        {
+          "id": "computer-vision",
+          "libelle": "vision par ordinateur"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "decision-networks",
+          "libelle": "réseaux de décision"
+        },
+        {
+          "id": "probabilistic-natural-language-processing",
+          "libelle": "traitement probabiliste de la langue naturelle"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "INF8225",
+      "coursHote": "430.604A",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "hidden-markov-models",
+          "libelle": "modèles de Markov cachés"
+        },
+        {
+          "id": "markov-random-fields",
+          "libelle": "champs aléatoires de Markov"
+        },
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "bayesian-networks",
+          "libelle": "réseaux bayésiens"
+        },
+        {
+          "id": "inference-in-probabilistic-models",
+          "libelle": "inférence dans les modèles probabilistes"
+        },
+        {
+          "id": "decision-networks",
+          "libelle": "réseaux de décision"
+        },
+        {
+          "id": "structured-classifiers",
+          "libelle": "classificateurs structurés"
+        },
+        {
+          "id": "deep-learning",
+          "libelle": "apprentissage profond"
+        },
+        {
+          "id": "probabilistic-natural-language-processing",
+          "libelle": "traitement probabiliste de la langue naturelle"
+        },
+        {
+          "id": "computer-vision",
+          "libelle": "vision par ordinateur"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "INF8245AE",
+      "coursHote": "430.457",
+      "pourcentage": 50,
+      "notionsCouvertes": [
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "linear-regression",
+          "libelle": "régression linéaire"
+        },
+        {
+          "id": "support-vector-machines",
+          "libelle": "machines à vecteurs de support"
+        },
+        {
+          "id": "ensemble-learning",
+          "libelle": "apprentissage d'ensemble"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "bias-variance-tradeoff",
+          "libelle": "compromis biais-variance"
+        },
+        {
+          "id": "logistic-regression",
+          "libelle": "régression logistique"
+        },
+        {
+          "id": "decision-trees",
+          "libelle": "arbres de décision"
+        },
+        {
+          "id": "maximum-likelihood-estimation",
+          "libelle": "estimation du maximum de vraisemblance"
+        },
+        {
+          "id": "kernel-methods",
+          "libelle": "méthodes à noyau"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "3-3-6"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "INF8250E",
+      "coursHote": "4190.428",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "markov-decision-processes",
+          "libelle": "processus de décision markoviens"
+        },
+        {
+          "id": "policy-gradient-methods",
+          "libelle": "méthodes de gradient de politique"
+        },
+        {
+          "id": "exploration-in-reinforcement-learning",
+          "libelle": "exploration en apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "multi-armed-bandits",
+          "libelle": "bandits manchots"
+        },
+        {
+          "id": "contextual-bandits",
+          "libelle": "bandits contextuels"
+        },
+        {
+          "id": "dynamic-programming",
+          "libelle": "programmation dynamique"
+        },
+        {
+          "id": "policy-and-value-iteration",
+          "libelle": "itération de politique et de valeur"
+        },
+        {
+          "id": "monte-carlo-methods",
+          "libelle": "méthodes de Monte-Carlo"
+        },
+        {
+          "id": "temporal-difference-learning",
+          "libelle": "apprentissage par différence temporelle"
+        },
+        {
+          "id": "function-approximation",
+          "libelle": "approximation de fonctions"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "INF8250E",
+      "coursHote": "430.604A",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "markov-decision-processes",
+          "libelle": "processus de décision markoviens"
+        },
+        {
+          "id": "dynamic-programming",
+          "libelle": "programmation dynamique"
+        },
+        {
+          "id": "policy-gradient-methods",
+          "libelle": "méthodes de gradient de politique"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "multi-armed-bandits",
+          "libelle": "bandits manchots"
+        },
+        {
+          "id": "contextual-bandits",
+          "libelle": "bandits contextuels"
+        },
+        {
+          "id": "policy-and-value-iteration",
+          "libelle": "itération de politique et de valeur"
+        },
+        {
+          "id": "monte-carlo-methods",
+          "libelle": "méthodes de Monte-Carlo"
+        },
+        {
+          "id": "temporal-difference-learning",
+          "libelle": "apprentissage par différence temporelle"
+        },
+        {
+          "id": "function-approximation",
+          "libelle": "approximation de fonctions"
+        },
+        {
+          "id": "exploration-in-reinforcement-learning",
+          "libelle": "exploration en apprentissage par renforcement"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "INF8250E",
+      "coursHote": "M1522.007400",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "policy-and-value-iteration",
+          "libelle": "itération de politique et de valeur"
+        },
+        {
+          "id": "policy-gradient-methods",
+          "libelle": "méthodes de gradient de politique"
+        },
+        {
+          "id": "exploration-in-reinforcement-learning",
+          "libelle": "exploration en apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "multi-armed-bandits",
+          "libelle": "bandits manchots"
+        },
+        {
+          "id": "contextual-bandits",
+          "libelle": "bandits contextuels"
+        },
+        {
+          "id": "markov-decision-processes",
+          "libelle": "processus de décision markoviens"
+        },
+        {
+          "id": "dynamic-programming",
+          "libelle": "programmation dynamique"
+        },
+        {
+          "id": "monte-carlo-methods",
+          "libelle": "méthodes de Monte-Carlo"
+        },
+        {
+          "id": "temporal-difference-learning",
+          "libelle": "apprentissage par différence temporelle"
+        },
+        {
+          "id": "function-approximation",
+          "libelle": "approximation de fonctions"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "INF8402",
+      "coursHote": "4190.411",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "ad-hoc-networks",
+          "libelle": "réseaux ad hoc"
+        },
+        {
+          "id": "sensor-networks",
+          "libelle": "réseaux de capteurs"
+        },
+        {
+          "id": "virtual-private-networks",
+          "libelle": "réseaux privés virtuels"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "network-security-standards",
+          "libelle": "normes de sécurité des réseaux"
+        },
+        {
+          "id": "ethernet-security",
+          "libelle": "sécurité des réseaux Ethernet"
+        },
+        {
+          "id": "tcp-ip-security",
+          "libelle": "sécurité TCP/IP"
+        },
+        {
+          "id": "mobile-network-security",
+          "libelle": "sécurité des réseaux mobiles"
+        },
+        {
+          "id": "ims-security",
+          "libelle": "sécurité du système IMS"
+        },
+        {
+          "id": "peer-to-peer-network-security",
+          "libelle": "sécurité des réseaux pair-à-pair"
+        },
+        {
+          "id": "virtual-lans",
+          "libelle": "réseaux locaux virtuels"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "INF8405",
+      "coursHote": "4190.406B",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "mobile-application-characterization",
+          "libelle": "caractérisation d'applications mobiles"
+        },
+        {
+          "id": "mobile-network-architectures",
+          "libelle": "architectures de réseaux mobiles"
+        },
+        {
+          "id": "mobile-operating-systems",
+          "libelle": "systèmes d'exploitation mobiles"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "wireless-networks",
+          "libelle": "réseaux sans fil"
+        },
+        {
+          "id": "mobility-and-location-management",
+          "libelle": "gestion de mobilité et de localisation"
+        },
+        {
+          "id": "cellular-systems",
+          "libelle": "systèmes cellulaires"
+        },
+        {
+          "id": "next-generation-networks",
+          "libelle": "réseaux de prochaines générations"
+        },
+        {
+          "id": "ad-hoc-network-deployment",
+          "libelle": "déploiement dans les réseaux ad hoc"
+        },
+        {
+          "id": "quality-of-service-and-routing",
+          "libelle": "qualité de service et routage"
+        },
+        {
+          "id": "internet-of-things",
+          "libelle": "Internet des objets"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "INF8405",
+      "coursHote": "4190.411",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "wireless-networks",
+          "libelle": "réseaux sans fil"
+        },
+        {
+          "id": "mobile-network-architectures",
+          "libelle": "architectures de réseaux mobiles"
+        },
+        {
+          "id": "next-generation-networks",
+          "libelle": "réseaux de prochaines générations"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "mobility-and-location-management",
+          "libelle": "gestion de mobilité et de localisation"
+        },
+        {
+          "id": "mobile-application-characterization",
+          "libelle": "caractérisation d'applications mobiles"
+        },
+        {
+          "id": "mobile-operating-systems",
+          "libelle": "systèmes d'exploitation mobiles"
+        },
+        {
+          "id": "cellular-systems",
+          "libelle": "systèmes cellulaires"
+        },
+        {
+          "id": "ad-hoc-network-deployment",
+          "libelle": "déploiement dans les réseaux ad hoc"
+        },
+        {
+          "id": "quality-of-service-and-routing",
+          "libelle": "qualité de service et routage"
+        },
+        {
+          "id": "internet-of-things",
+          "libelle": "Internet des objets"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "INF8460",
+      "coursHote": "M1522.005500",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "probabilistic-parsing",
+          "libelle": "analyse syntaxique probabiliste"
+        },
+        {
+          "id": "dependency-parsing",
+          "libelle": "analyse syntaxique en dépendances"
+        },
+        {
+          "id": "information-extraction",
+          "libelle": "extraction d'information"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "n-gram-language-models",
+          "libelle": "modèles n-grammes"
+        },
+        {
+          "id": "vector-semantics",
+          "libelle": "sémantique vectorielle"
+        },
+        {
+          "id": "similarity-measures",
+          "libelle": "mesures de similarité"
+        },
+        {
+          "id": "question-answering-systems",
+          "libelle": "systèmes de questions-réponses"
+        },
+        {
+          "id": "dialogue-systems",
+          "libelle": "systèmes de dialogue"
+        },
+        {
+          "id": "conversational-agents",
+          "libelle": "agents conversationnels"
+        },
+        {
+          "id": "neural-networks-for-language",
+          "libelle": "réseaux de neurones pour la langue"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "INF8808",
+      "coursHote": "M1522.005300",
+      "pourcentage": 50,
+      "notionsCouvertes": [
+        {
+          "id": "interaction-in-visualization",
+          "libelle": "interaction dans la visualisation"
+        },
+        {
+          "id": "animation-in-visualization",
+          "libelle": "animation dans la visualisation"
+        },
+        {
+          "id": "tree-and-network-visualization",
+          "libelle": "visualisation d'arbres et réseaux"
+        },
+        {
+          "id": "color-in-visualization",
+          "libelle": "couleur dans la visualisation"
+        },
+        {
+          "id": "multimedia-data-visualization",
+          "libelle": "visualisation de données multimédias"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "graphic-design-principles",
+          "libelle": "principes de design graphique"
+        },
+        {
+          "id": "visual-data-types",
+          "libelle": "types de données visuelles"
+        },
+        {
+          "id": "geovisualization",
+          "libelle": "géovisualisation"
+        },
+        {
+          "id": "multidimensional-data",
+          "libelle": "données multidimensionnelles"
+        },
+        {
+          "id": "perception-and-cognition",
+          "libelle": "perception et cognition"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
       "sigle": "LOG1810",
       "coursHote": "4190.101",
       "pourcentage": 58.333333333333336,
@@ -982,6 +2018,260 @@
         "raison": "Vision par ordinateur : traitement d'images, segmentation, reconnaissance; aucun lien avec les processus du génie logiciel.",
         "relueLe": "2026-12-22"
       }
+    },
+    {
+      "sigle": "LOG8415E",
+      "coursHote": "M1522.001200",
+      "pourcentage": 50,
+      "notionsCouvertes": [
+        {
+          "id": "cloud-computing-concepts",
+          "libelle": "concepts de l'infonuagique"
+        },
+        {
+          "id": "cloud-architectures",
+          "libelle": "architectures infonuagiques"
+        },
+        {
+          "id": "cloud-migration",
+          "libelle": "migration vers le nuage"
+        },
+        {
+          "id": "cloud-computing-patterns",
+          "libelle": "patrons infonuagiques"
+        },
+        {
+          "id": "mobile-cloud-computing",
+          "libelle": "infonuagique mobile"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "service-delivery-models",
+          "libelle": "modèles de prestation de services"
+        },
+        {
+          "id": "virtualization",
+          "libelle": "virtualisation"
+        },
+        {
+          "id": "mapreduce-and-nosql",
+          "libelle": "MapReduce et NoSQL"
+        },
+        {
+          "id": "cloud-interoperability-issues",
+          "libelle": "problèmes d'interopérabilité dans le nuage"
+        },
+        {
+          "id": "service-level-agreement",
+          "libelle": "accord de niveau de service"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "LOG8430",
+      "coursHote": "4190.308",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "architecture-selection",
+          "libelle": "choix d'architecture"
+        },
+        {
+          "id": "multi-tier-architecture",
+          "libelle": "architectures multi-niveaux"
+        },
+        {
+          "id": "component-based-architecture",
+          "libelle": "architecture par composantes"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "client-server-architecture",
+          "libelle": "architecture client-serveur"
+        },
+        {
+          "id": "dynamic-component-loading",
+          "libelle": "chargement de composantes dynamiques"
+        },
+        {
+          "id": "frameworks-and-plugins",
+          "libelle": "cadres de référence et plugiciels"
+        },
+        {
+          "id": "advanced-design-patterns",
+          "libelle": "patrons de conception avancés"
+        },
+        {
+          "id": "distributed-systems-patterns",
+          "libelle": "patrons pour systèmes distribués"
+        },
+        {
+          "id": "aspect-oriented-design",
+          "libelle": "conception orientée aspect"
+        },
+        {
+          "id": "service-oriented-architecture",
+          "libelle": "architecture orientée services"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "LOG8704",
+      "coursHote": "4190.428",
+      "pourcentage": 28.57142857142857,
+      "notionsCouvertes": [
+        {
+          "id": "virtual-reality",
+          "libelle": "réalité virtuelle : tendances et applications"
+        },
+        {
+          "id": "augmented-reality",
+          "libelle": "réalité augmentée : tendances et applications"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "mixed-reality",
+          "libelle": "réalité mixte"
+        },
+        {
+          "id": "extended-reality-development-cycle",
+          "libelle": "cycle de développement en réalité étendue"
+        },
+        {
+          "id": "extended-reality-design-techniques",
+          "libelle": "techniques de conception en réalité étendue"
+        },
+        {
+          "id": "camera-and-control",
+          "libelle": "caméra et contrôle"
+        },
+        {
+          "id": "extended-reality-use-cases",
+          "libelle": "usages de la réalité étendue"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "LOG8704",
+      "coursHote": "430.457",
+      "pourcentage": 28.57142857142857,
+      "notionsCouvertes": [
+        {
+          "id": "virtual-reality",
+          "libelle": "réalité virtuelle : tendances et applications"
+        },
+        {
+          "id": "augmented-reality",
+          "libelle": "réalité augmentée : tendances et applications"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "mixed-reality",
+          "libelle": "réalité mixte"
+        },
+        {
+          "id": "extended-reality-development-cycle",
+          "libelle": "cycle de développement en réalité étendue"
+        },
+        {
+          "id": "extended-reality-design-techniques",
+          "libelle": "techniques de conception en réalité étendue"
+        },
+        {
+          "id": "camera-and-control",
+          "libelle": "caméra et contrôle"
+        },
+        {
+          "id": "extended-reality-use-cases",
+          "libelle": "usages de la réalité étendue"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
+    },
+    {
+      "sigle": "LOG8704",
+      "coursHote": "M1522.005500",
+      "pourcentage": 28.57142857142857,
+      "notionsCouvertes": [
+        {
+          "id": "virtual-reality",
+          "libelle": "réalité virtuelle : tendances et applications"
+        },
+        {
+          "id": "augmented-reality",
+          "libelle": "réalité augmentée : tendances et applications"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "mixed-reality",
+          "libelle": "réalité mixte"
+        },
+        {
+          "id": "extended-reality-development-cycle",
+          "libelle": "cycle de développement en réalité étendue"
+        },
+        {
+          "id": "extended-reality-design-techniques",
+          "libelle": "techniques de conception en réalité étendue"
+        },
+        {
+          "id": "camera-and-control",
+          "libelle": "caméra et contrôle"
+        },
+        {
+          "id": "extended-reality-use-cases",
+          "libelle": "usages de la réalité étendue"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": null
     },
     {
       "sigle": "MTH1008",

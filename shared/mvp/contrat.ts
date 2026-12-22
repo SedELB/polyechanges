@@ -7,6 +7,7 @@
  * - chaque donnée garde sa source (`Source` : adresse et date de consultation) ;
  * - les textes MoveOn sont repris tels quels, sans interprétation ni conversion.
  */
+import type { RaisonNonCompare } from './regles.js';
 
 /** Date ISO 8601 : `AAAA-MM-JJ` ou date-heure complète (`2026-12-14T15:04:05.000Z`). */
 export type DateIso = string;
@@ -129,6 +130,54 @@ export interface Grille {
   pdf: Source;
   cours: CoursGrille[];
   sectionsVides: SectionVide[];
+}
+
+/** Une liste de cours publiée par la page du programme (ex. « Cours au choix (12 crédits) » de Multimédia). */
+export interface ListeCours {
+  id: string;
+  /** Titre du groupe, tel que publié (ex. « Multimédia (27 crédits) »). */
+  groupe: string;
+  /** Intitulé de la liste dans son groupe ; `null` si la page n'en donne pas. */
+  intitule: string | null;
+  sigles: string[];
+  /** Choix sans sigle de Poly, tels que publiés (ex. « Cours d'une autre université à faire approuver »). */
+  autres: string[];
+}
+
+/** Un cours qu'on peut choisir pour remplir une section vide. */
+export interface CoursOption {
+  sigle: string;
+  titre: string;
+  credits: number | null;
+  heures: string | null;
+  prealables: Exigence[];
+  corequis: Exigence[];
+  /** Morceaux des préalables et corequis publiés que le pipeline n'a pas su lire, tels quels. */
+  exigencesNonLues: string[];
+  /** Page officielle du cours. */
+  lien: string;
+  /** `'comparee'`, ou la raison de ne pas comparer. `'orientation'` : cours d'une orientation, sans notions écrites. */
+  comparaison: 'comparee' | RaisonNonCompare | 'orientation';
+}
+
+/** Ce qui remplit une section vide des grilles, reconnue par sa concentration, son type et son libellé. */
+export interface ListesDeSection {
+  concentration: string;
+  type: TypeSectionVide;
+  libelle: string;
+  /** `ListeCours.id` ; vide si la page ne publie aucune liste pour cette section. */
+  listes: string[];
+}
+
+/** Les cours au choix d'un programme. Fichier : `options/<programme>.json`. */
+export interface FichierOptions {
+  programme: string;
+  /** Année des listes publiées ; les cohortes plus anciennes peuvent avoir une liste différente. */
+  annee: string;
+  source: Source;
+  listes: ListeCours[];
+  cours: CoursOption[];
+  sections: ListesDeSection[];
 }
 
 // ---------------------------------------------------------------------------------------------------------------

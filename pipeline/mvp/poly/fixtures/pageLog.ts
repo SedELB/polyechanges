@@ -1,12 +1,12 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as cheerio from 'cheerio';
-import { DOSSIER_TRANSCRIPTIONS, PAGE_LOG } from '../../config.js';
+import { DOSSIER_TRANSCRIPTIONS, NOTIONS_AJOUTEES, PAGE_LOG } from '../../config.js';
 import { type CoursPage, lirePageCours } from '../pageCours.js';
 
 /**
  * Page du programme LOG pour les tests. La vraie page (`data/manual/poly/`, 680 Ko) n'est pas versionnée : les tests
- * lisent un extrait, les cours des grilles tels que publiés. Quand la vraie page est là, `pageCours.test.ts` vérifie que
+ * lisent un extrait, les cours des grilles et ceux dont les notions sont écrites ici, tels que publiés. Quand la vraie page est là, `pageCours.test.ts` vérifie que
  * l'extrait en est encore la copie ; `npx vitest run --project pipeline pageCours -u` le régénère.
  */
 export const EXTRAIT_PAGE_LOG = 'pipeline/mvp/poly/fixtures/programme-LOG-cours.html';
@@ -17,9 +17,9 @@ export const vraiePageLog = (): string | null => (existsSync(PAGE_LOG.fichier) ?
 /** Les cours de l'extrait versionné. */
 export const coursPageLog = (): Map<string, CoursPage> => lirePageCours(readFileSync(EXTRAIT_PAGE_LOG, 'utf8'), PAGE_LOG.url);
 
-/** Sigles de tous les cours des grilles transcrites. */
-function siglesDesGrilles(): Set<string> {
-  const sigles = new Set<string>();
+/** Sigles de tous les cours des grilles transcrites et des notions ajoutées. */
+function siglesUtiles(): Set<string> {
+  const sigles = new Set(Object.keys((JSON.parse(readFileSync(NOTIONS_AJOUTEES, 'utf8')) as { cours: object }).cours));
   for (const fichier of readdirSync(DOSSIER_TRANSCRIPTIONS, { recursive: true, encoding: 'utf8' })) {
     if (!fichier.endsWith('.json')) continue;
     const { cours } = JSON.parse(readFileSync(join(DOSSIER_TRANSCRIPTIONS, fichier), 'utf8')) as { cours: { sigle: string }[] };
@@ -29,7 +29,7 @@ function siglesDesGrilles(): Set<string> {
 }
 
 /**
- * Garde la ligne et la fiche de chaque cours des grilles, réduites à ce que `lirePageCours` lit : ni bulles d'aide, ni
+ * Garde la ligne et la fiche de chaque cours utile, réduites à ce que `lirePageCours` lit : ni bulles d'aide, ni
  * horaire, ni nom des responsables.
  */
 export function extrairePageLog(html: string): string {
@@ -39,7 +39,7 @@ export function extrairePageLog(html: string): string {
     const intitule = $(el).children('strong').first().text();
     if ($(el).find('.triplet').length === 0 && !/^\s*(Préalable|Corequis)/i.test(intitule)) $(el).remove();
   });
-  const attendus = siglesDesGrilles();
+  const attendus = siglesUtiles();
   const lignes: string[] = [];
   $('tr.titre').each((_, el) => {
     const ligne = $(el);

@@ -18,6 +18,7 @@ export const FICHIERS = {
   cohortes: (programme: string): string => `cohortes/${segment(programme)}.json`,
   grille: (programme: string, cohorte: string, concentration: string): string =>
     `grilles/${segment(programme)}/${segment(cohorte)}/${segment(concentration)}.json`,
+  options: (programme: string): string => `options/${segment(programme)}.json`,
   universites: (): string => 'universites.json',
   coursHotes: (universite: string): string => `cours-hotes/${segment(universite)}.json`,
   correspondances: (universite: string): string => `correspondances/${segment(universite)}.json`,
