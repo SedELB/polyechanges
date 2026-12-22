@@ -66,6 +66,8 @@ navigateur :
 - `Correspondance.horsListe` : présent quand le cours vient du catalogue de l'université sans être dans les listes de
   cours donnés en 2026. Afficher « vérifie qu'il se donne pendant ton échange ». Jamais pour KAIST, dont les listes n'ont pas
   de session.
+- `CoursHote.sourceHeures` : présent quand les heures par semaine ont été prises dans le catalogue de l'université, faute
+  d'être dans la liste de cours (KAIST, POSTECH). Afficher ce lien avec les heures.
 - `CoursHote.niveau` : `premier-cycle`, `cycles-superieurs`, ou `null` si l'université ne le publie pas.
 - Cycles supérieurs fermés au bac (fiche MoveOn, phrase vérifiée à chaque calcul) : KAIST (« Students are not
   allowed to register for courses from different levels of degree program. ») et Korea University (« Les étudiants de

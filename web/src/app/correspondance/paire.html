@@ -87,6 +87,9 @@
     }
     @if (h) {
       <app-source [source]="h.source" libelle="Source du cours d’accueil" />
+      @if (h.sourceHeures; as heures) {
+        <app-source [source]="heures" libelle="Source des heures" />
+      }
     }
   </details>
 </article>

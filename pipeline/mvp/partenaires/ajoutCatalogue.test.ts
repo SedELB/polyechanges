@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { CoursCatalogue } from '../../catalogue/modele.js';
-import { DESCRIPTION_D_UN_AUTRE_COURS } from '../config.js';
+import type { CoursHote } from '../../../shared/mvp/index.js';
+import { DESCRIPTION_D_UN_AUTRE_COURS, UNIVERSITES_RETENUES } from '../config.js';
 import { ajouterCatalogue } from './ajoutCatalogue.js';
 import { coursComparables } from './correspondances.js';
 import type { CollecteHotes } from './coursHotes.js';
@@ -43,11 +44,21 @@ describe('cours du catalogue ajoutés à la comparaison', () => {
     const de = (description: (typeof a1)['description'], lu: CoursCatalogue) =>
       ajouterCatalogue({ ...collecte, cours: [{ ...a1, description }] }, [lu], true).cours[0];
     const anglais = { texte: 'Processes, threads and memory.', plan: null, langue: 'en', source };
-    expect(de(ko, duCatalogue('A1'))).toEqual({ ...a1, description: anglais });
+    expect(de(ko, duCatalogue('A1', { heures: null }))).toEqual({ ...a1, description: anglais });
     expect(de(null, duCatalogue('A1')).description).toEqual(anglais);
     expect(de(en, duCatalogue('A1')).description).toEqual(en);
     const traduite = { original: ko.texte, langueOriginale: 'ko' as const, fr: 'x', en: 'Our translation.', enPublie: false };
     expect(de(ko, duCatalogue('A1', { description: traduite })).description).toEqual(ko);
+  });
+
+  it('donne à un cours sans heures celles du catalogue, avec leur source, et garde celles qu’il a', () => {
+    const [a1] = collecte.cours;
+    const de = (heures: string | null, lu: CoursCatalogue) => ajouterCatalogue({ ...collecte, cours: [{ ...a1, heures }] }, [lu], true).cours[0];
+    const { url, consulteLe } = source;
+    expect(de(null, duCatalogue('A1'))).toMatchObject({ heures: '3 h de cours par semaine', sourceHeures: { url, consulteLe }, source: a1.source });
+    expect(de('4', duCatalogue('A1')).heures).toBe('4');
+    expect(de('4', duCatalogue('A1'))).not.toHaveProperty('sourceHeures');
+    expect(de(null, duCatalogue('A1', { heures: null }))).toMatchObject({ heures: null });
   });
 
   it('écrit les heures de cours et de laboratoire, ou rien', () => {
@@ -69,6 +80,17 @@ describe('fichiers du site', () => {
       expect(texte(id)).toBe(texte(autre));
       const c = lire(`web/public/data/cours-hotes/${universite}.json`).cours.find((x: { code: string }) => x.code === code);
       expect(c).toMatchObject({ comparaison: 'description-absente', lienDescription: null });
+    }
+  });
+
+  it('ne disent pas « Non disponible » pour des heures que le catalogue publie', () => {
+    for (const universite of UNIVERSITES_RETENUES) {
+      const catalogue = new Map((lire(`data/catalogue/${universite}.json`) as CoursCatalogue[]).map((c) => [c.code, c.heures]));
+      const oublies = (lire(`web/public/data/cours-hotes/${universite}.json`).cours as CoursHote[]).filter((c) => {
+        const h = catalogue.get(c.code);
+        return c.heures === null && h && h.cours + h.laboratoire > 0;
+      });
+      expect(oublies.map((c) => c.code), universite).toEqual([]);
     }
   });
 

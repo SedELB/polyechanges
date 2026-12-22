@@ -36,6 +36,14 @@ describe('PaireCours', () => {
     expect(rendre(COURS_HOTES.cours[0]).textContent).not.toContain('Titre original');
   });
 
+  it('donne la source des heures quand elle n’est pas celle du cours, et se tait sinon', () => {
+    const sourceHeures = { url: 'https://exemple.test/guide.pdf', consulteLe: '2000-01-02' };
+    const element = rendre({ ...COURS_HOTES.cours[0], sourceHeures });
+    const lien = [...element.querySelectorAll('details a')].find((a) => a.textContent?.includes('Source des heures'));
+    expect(lien?.getAttribute('href')).toBe(sourceHeures.url);
+    expect(rendre(COURS_HOTES.cours[0]).textContent).not.toContain('Source des heures');
+  });
+
   it('prévient quand le cours est au catalogue sans être dans les listes de 2026, et se tait sinon', () => {
     const texte = (paire: Correspondance) => {
       const fixture = TestBed.createComponent(PaireCours);
