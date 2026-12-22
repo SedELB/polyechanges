@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
-import { CORRESPONDANCES } from '../../testing/donnees-exemple';
+import { CORRESPONDANCES, GRILLE } from '../../testing/donnees-exemple';
 import { type Depart, monter, texte } from '../../testing/monter';
 import { EN_PANNE, FICHIERS_EXEMPLE } from '../../testing/servir';
 import { MessagesService } from '../commun/messages';
@@ -33,19 +33,20 @@ describe('EtapeCorrespondance', () => {
     expect(element.querySelector('.vide a')?.getAttribute('href')).toContain('/universite');
   });
 
-  it('liste les cours en échange avec leur meilleur %, puis ceux à envisager', async () => {
+  it('liste les cours en échange avec leur meilleur avis, puis ceux à envisager', async () => {
     const { liste, element } = await rendre({ aFaireEnEchange: ['EXM1000', 'EXM2000'] });
     expect(liste()).toEqual([
-      ['Tes cours en échange', ['EXM1000 Cours d’exemple 1 75 %', 'EXM2000 Cours d’exemple 2 100 %']],
-      ['À envisager aussi', ['EXM3000 Cours d’exemple 3 67 %']],
+      ['Tes cours en échange', ['EXM1000 Cours d’exemple 1 équivalence élevée', 'EXM2000 Cours d’exemple 2 équivalence moyenne']],
+      ['À envisager aussi', ['EXM3000 Cours d’exemple 3 équivalence moyenne']],
     ]);
     expect(element.textContent).toContain('jamais une équivalence officielle');
   });
 
-  it('sépare plus de 50 % et de 25 à 50 % pour le cours ouvert', async () => {
-    const { premiere, groupes } = await rendre({ aFaireEnEchange: ['EXM1000'], adresse: 'cours=EXM1000' });
-    expect(texte(premiere()?.querySelector('.taux'))).toBe('75 % estimation, 3 notions sur 4');
-    expect(groupes()).toEqual([['Cours entre 25 et 50 % (1)', ['H2 Cours hôte d’exemple 2 50 %']]]);
+  it('propose d’abord l’équivalence, même à 25 %, et met à part ce qui est faible ou non relu', async () => {
+    const { premiere, groupes } = await rendre({ aFaireEnEchange: ['EXM2000'], adresse: 'cours=EXM2000' });
+    expect(texte(premiere()?.querySelector('.avis'))).toBe('Équivalence moyenne');
+    expect(texte(premiere()?.querySelector('.haut'))).toContain('Le calcul repère 1 notion sur 4 (25 %).');
+    expect(groupes()).toEqual([['Cours qui ressemblent un peu (1)', ['H2 Cours hôte d’exemple 2 non relu']]]);
   });
 
   it('dessine les notions couvertes et manquantes, et donne la justification', async () => {
@@ -54,7 +55,7 @@ describe('EtapeCorrespondance', () => {
       'Notion d’exemple 0',
       'Notion d’exemple 1',
       'Notion d’exemple 2',
-      'Notion d’exemple 3 (manque)',
+      'Notion d’exemple 3 (non repérée)',
     ]);
     expect(texte(premiere())).toContain('Description Non disponible');
     expect(texte(premiere()?.querySelector('dl'))).toContain('3 à Poly Non disponible à l’université d’accueil');
@@ -70,9 +71,23 @@ describe('EtapeCorrespondance', () => {
       aFaireEnEchange: ['EXM1000'],
       fichiers: { ...FICHIERS_EXEMPLE, 'data/correspondances/exemple-aa.json': { ...CORRESPONDANCES, correspondances } },
     });
-    expect(liste()[0]).toEqual(['Tes cours en échange', ['EXM1000 Cours d’exemple 1 aucun à plus de 50 %']]);
-    expect(groupes().at(-1)).toEqual(['Écartés après relecture (1)', ['H1 Cours hôte d’exemple 1 75 %']]);
+    expect(liste()[0]).toEqual(['Tes cours en échange', ['EXM1000 Cours d’exemple 1 aucun équivalent trouvé']]);
+    expect(groupes().at(-1)).toEqual(['Écartés après relecture (1)', ['H1 Cours hôte d’exemple 1 écarté']]);
     expect(element.textContent).toContain('Raison d’exemple.');
+  });
+
+  it('ne dit pas « aucun équivalent » d’un cours que Poly ne décrit pas : il n’est pas comparé', async () => {
+    const cours = GRILLE.cours.map((c) => (c.sigle === 'EXM1000' ? { ...c, sansDescription: true as const } : c));
+    const { liste, element } = await rendre({
+      aFaireEnEchange: ['EXM1000'],
+      fichiers: {
+        ...FICHIERS_EXEMPLE,
+        'data/grilles/EXA/A2000-H2001/exemple.json': { ...GRILLE, cours },
+        'data/correspondances/exemple-aa.json': { ...CORRESPONDANCES, correspondances: [] },
+      },
+    });
+    expect(liste()[0][1]).toEqual(['EXM1000 Cours d’exemple 1 non comparé']);
+    expect(texte(element.querySelector('.col-detail .vide'))).toContain('non comparé');
   });
 
   it('retient un cours, le montre dans la liste, et « Annuler » revient en arrière', async () => {

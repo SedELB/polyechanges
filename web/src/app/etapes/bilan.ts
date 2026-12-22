@@ -6,7 +6,7 @@ import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
 import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
-import { avisRelecture, pourcent } from '../correspondance/paire';
+import { avisRelecture } from '../correspondance/paire';
 import { ecartDeCharge } from '../grille/regles';
 import { DossierService, nomPays } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
@@ -61,7 +61,6 @@ export class EtapeBilan {
   });
 
   protected readonly nomPays = nomPays;
-  protected readonly pourcent = pourcent;
 
   protected imprimer(): void {
     this.fenetre?.print();

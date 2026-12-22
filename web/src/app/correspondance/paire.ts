@@ -11,25 +11,32 @@ const NIVEAU: Record<NonNullable<CoursHote['niveau']>, string> = {
   'cycles-superieurs': 'Cycles supérieurs',
 };
 
-const AVIS: Record<JugementRelecture, { texte: string; ton: string; icone: NomIcone }> = {
-  elevee: { texte: 'équivalence élevée', ton: 'succes', icone: 'valide' },
-  moyenne: { texte: 'équivalence moyenne', ton: 'succes', icone: 'valide' },
-  faible: { texte: 'équivalence faible', ton: 'alerte', icone: 'alerte' },
-  'pas-equivalent': { texte: 'pas équivalent', ton: 'erreur', icone: 'fermer' },
+interface Avis {
+  /** En tête d'une paire. */
+  texte: string;
+  /** Un mot, dans une liste. */
+  court: string;
+  ton: string;
+  icone: NomIcone;
+}
+
+const AVIS: Record<JugementRelecture, Avis> = {
+  elevee: { texte: 'Équivalence élevée', court: 'élevée', ton: 'succes', icone: 'valide' },
+  moyenne: { texte: 'Équivalence moyenne', court: 'moyenne', ton: 'succes', icone: 'valide' },
+  faible: { texte: 'Équivalence faible', court: 'faible', ton: 'alerte', icone: 'alerte' },
+  'pas-equivalent': { texte: 'Pas équivalent', court: 'écarté', ton: 'erreur', icone: 'fermer' },
 };
+const NON_RELU: Avis = { texte: 'Non relu', court: 'non relu', ton: 'secondaire', icone: 'aide' };
 
 /** Avis de la relecture (une intelligence artificielle, jamais Poly), ou « Non relu ». */
-export function avisRelecture(p: Correspondance): { texte: string; ton: string; icone: NomIcone } {
-  const r = p.relecture;
-  if (!r) return { texte: 'Non relu', ton: 'secondaire', icone: 'aide' };
-  return { ...AVIS[r.jugement], texte: `Relu par une IA, pas par Poly : ${AVIS[r.jugement].texte}` };
-}
+export const avisRelecture = (p: Correspondance): Avis => (p.relecture ? AVIS[p.relecture.jugement] : NON_RELU);
+export const avisCourt = (p: Correspondance): string => avisRelecture(p).court;
 
 const nonPublie = (v: number | string | null): string => (v === null ? 'Non disponible' : String(v));
 
 /**
  * Une correspondance, dessinée comme un trajet : du cours de Poly au cours d'accueil, un arrêt par notion ; les notions
- * qui manquent sont des arrêts non desservis. Le % est une estimation.
+ * que le calcul n'a pas repérées sont des arrêts non desservis. L'avis de la relecture est en tête, le % est un détail.
  */
 @Component({
   selector: 'app-paire',

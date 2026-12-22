@@ -9,6 +9,7 @@ import type {
   FichierCorrespondances,
   FichierCoursHotes,
   Grille,
+  JugementRelecture,
   Programme,
   Source,
   Universite,
@@ -95,7 +96,7 @@ export const COURS_HOTES: FichierCoursHotes = {
   ],
 };
 
-function paire(sigle: string, coursHote: string, couvertes: number, manquantes: number): Correspondance {
+function paire(sigle: string, coursHote: string, couvertes: number, manquantes: number, jugement: JugementRelecture | null): Correspondance {
   const notion = (i: number) => ({ id: `n${i}`, libelle: `Notion d’exemple ${i}` });
   return {
     sigle,
@@ -105,20 +106,20 @@ function paire(sigle: string, coursHote: string, couvertes: number, manquantes: 
     notionsManquantes: Array.from({ length: manquantes }, (_, i) => notion(couvertes + i)),
     poly: { credits: 3, heures: null },
     hote: { credits: null, heures: null },
-    relecture: null,
+    relecture: jugement && { jugement, raison: 'Raison d’exemple.', relueLe: '2000-01-01' },
   };
 }
 
-/** Une paire de chaque côté du seuil, et une exactement à 50 % (affichée à part). */
+/** L'avis décide, pas le % : une bonne paire à 25 %, et une paire à 100 % pas encore relue. */
 export const CORRESPONDANCES: FichierCorrespondances = {
   universite: 'exemple-aa',
   critere: 'exemple',
   calculeLe: '2000-01-01',
   correspondances: [
-    paire('EXM1000', 'h1', 3, 1), // 75 %
-    paire('EXM1000', 'h2', 1, 1), // 50 %
-    paire('EXM2000', 'h1', 1, 3), // 25 %
-    paire('EXM2000', 'h2', 4, 0), // 100 %
-    paire('EXM3000', 'h1', 2, 1), // 66,7 %
+    paire('EXM1000', 'h1', 3, 1, 'elevee'), // 75 %
+    paire('EXM1000', 'h2', 1, 1, 'faible'), // 50 %
+    paire('EXM2000', 'h1', 1, 3, 'moyenne'), // 25 %
+    paire('EXM2000', 'h2', 4, 0, null), // 100 %
+    paire('EXM3000', 'h1', 2, 1, 'moyenne'), // 66,7 %
   ],
 };

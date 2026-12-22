@@ -82,11 +82,11 @@ describe('DonneesService', () => {
     expect(await service.universite('inconnue')).toEqual({ etat: 'absent' });
   });
 
-  it('sépare les correspondances des sigles choisis au seuil de 50 %', async () => {
+  it('sépare les correspondances des sigles choisis selon l’avis', async () => {
     const r = await servir(service.correspondances('exemple-aa', ['EXM1000']), 'data/correspondances/exemple-aa.json', CORRESPONDANCES);
     expect(r.etat).toBe('ok');
     if (r.etat !== 'ok') return;
-    expect(r.donnees.auDessus.map((c) => c.coursHote)).toEqual(['h1']);
+    expect(r.donnees.equivalentes.map((c) => c.coursHote)).toEqual(['h1']);
     expect(r.donnees.aPart.map((c) => c.coursHote)).toEqual(['h2']);
   });
 

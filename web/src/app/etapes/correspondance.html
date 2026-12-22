@@ -2,18 +2,20 @@
   <div class="intro" [class.replie]="coursAdresse() && listes()">
     <div>
       <h1>Choisis tes cours d’accueil</h1>
-      <p class="secondaire">Le pourcentage est une estimation calculée, jamais une équivalence officielle.</p>
+      <p class="secondaire">L’avis affiché vient d’une intelligence artificielle : jamais une équivalence officielle.</p>
     </div>
-    <app-aide libelle="Comment est-ce calculé ?">
+    <app-aide libelle="Comment ces cours sont-ils choisis ?">
       <p>
-        <strong>Le %</strong> est le nombre de notions du cours de Poly retrouvées dans la description du cours d’accueil, divisé par
-        le nombre de notions du cours de Poly.
+        <strong>1. Un calcul</strong> compare les descriptions et repère les cours les plus proches de chacun des tiens.
       </p>
       <p>
-        <strong>La relecture</strong> : une intelligence artificielle a lu les deux descriptions sans voir le %. Son avis et sa raison
-        s’affichent à côté. Ce n’est pas un avis de Poly.
+        <strong>2. Une relecture</strong> : une intelligence artificielle lit les deux descriptions sans voir le résultat du calcul.
+        Son avis décide de l’ordre. Chaque équivalence proposée a été lue deux fois, et l’avis le plus sévère est gardé.
       </p>
-      <p>Les cours jugés non équivalents sont écartés des propositions, mais restent visibles.</p>
+      <p>
+        <strong>Le %</strong> est la part des notions du cours de Poly que le calcul a repérées. Il est souvent bas quand la
+        description du cours d’accueil est courte.
+      </p>
     </app-aide>
   </div>
 
@@ -73,7 +75,7 @@
               }
             } @else {
               <div class="vide">
-                <h3>{{ d.raison ?? 'Aucun cours à plus de 50 %' }}</h3>
+                <h3>{{ d.raison ?? 'Aucun équivalent trouvé ici' }}</h3>
                 @if (d.raison) {
                   <p>Aucune correspondance n’est calculée pour ce cours.</p>
                 } @else {
@@ -97,7 +99,7 @@
                           @if (estRetenu(p)) {
                             <span class="succes petit">Retenu</span>
                           }
-                          <span class="nombre">{{ pourcent(p.pourcentage) }}</span>
+                          <span class="avis">{{ avisCourt(p) }}</span>
                         </summary>
                         <ng-container [ngTemplateOutlet]="paire" [ngTemplateOutletContext]="{ $implicit: p, d }" />
                       </details>
@@ -148,6 +150,7 @@
     </span>
     <span class="resultat">
       @if (x.meilleur) {
+        <span class="petit secondaire">équivalence</span>
         <span class="valeur">{{ x.meilleur }}</span>
       } @else {
         <span class="valeur nulle">{{ x.sans }}</span>

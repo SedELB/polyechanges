@@ -2,18 +2,15 @@
 @let h = hote();
 <article class="carte" [attr.aria-label]="p.sigle + ' et ' + (h?.code ?? p.coursHote)">
   <div class="haut">
-    <p class="taux">
-      {{ pourcentage() }}
-      <span class="precision">estimation, {{ p.notionsCouvertes.length }} notions sur {{ total() }}</span>
-    </p>
-    <p class="relecture" [class]="avis().ton">
-      <app-icone [nom]="avis().icone" [taille]="20" />
-      <span>
-        <strong>{{ avis().texte }}.</strong>{{ ' ' }}
-        @if (p.relecture; as r) {
-          <span class="raison">{{ r.raison }}</span>
-        }
-      </span>
+    <p class="avis" [class]="avis().ton"><app-icone [nom]="avis().icone" />{{ avis().texte }}</p>
+    @if (p.relecture; as r) {
+      <p>{{ r.raison }}</p>
+    }
+    <p class="petit secondaire">
+      @if (p.relecture) {
+        Avis d’une IA, pas de Poly.
+      }
+      Le calcul repère {{ p.notionsCouvertes.length }} notion{{ p.notionsCouvertes.length > 1 ? 's' : '' }} sur {{ total() }} ({{ pourcentage() }}).
     </p>
   </div>
 
@@ -53,7 +50,7 @@
       <li>{{ n.libelle }}</li>
     }
     @for (n of p.notionsManquantes; track n.id) {
-      <li class="manque">{{ n.libelle }} (manque)</li>
+      <li class="manque">{{ n.libelle }} (non repérée)</li>
     }
     <li class="bout">
       <span class="code">{{ h?.code ?? p.coursHote }}</span>
