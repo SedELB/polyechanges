@@ -51,6 +51,45 @@ describe('ParcoursService', () => {
     expect(localStorage.getItem(CLE_UNIVERSITE)).toBeNull();
   });
 
+  it('retient un cours par cours de Poly, séparément par université, entre deux visites', () => {
+    const p = TestBed.inject(ParcoursService);
+    p.retenir('LOG1000', 'h1');
+    expect(p.retenus()).toEqual({});
+    p.choisirProgramme('LOG');
+    p.choisirCohorte('A');
+    p.choisirConcentration('x');
+    p.choisirUniversite('kaist-kr');
+    p.retenir('LOG1000', 'h1');
+    p.retenir('LOG1000', 'h2');
+    p.retenir('LOG2000', 'h3');
+    p.choisirUniversite('snu-kr');
+    expect(p.retenus()).toEqual({});
+
+    TestBed.resetTestingModule();
+    const q = TestBed.inject(ParcoursService);
+    q.choisirUniversite('kaist-kr');
+    expect(q.retenus()).toEqual({ LOG1000: 'h2', LOG2000: 'h3' });
+    q.retenir('LOG1000', null);
+    expect(q.retenus()).toEqual({ LOG2000: 'h3' });
+  });
+
+  it('revient à une photo des choix, même après avoir tout effacé', () => {
+    const p = TestBed.inject(ParcoursService);
+    p.choisirProgramme('LOG');
+    p.choisirCohorte('A');
+    p.choisirConcentration('x');
+    p.majChoix({ dejaCompletes: [], aFaireEnEchange: ['LOG1000'] });
+    p.choisirUniversite('kaist-kr');
+    p.retenir('LOG1000', 'h1');
+    const avant = p.photo();
+    p.recommencer();
+    expect(p.cleGrille()).toBeNull();
+    expect(p.universite()).toBeNull();
+    p.restaurer(avant);
+    expect(p.choix().aFaireEnEchange).toEqual(['LOG1000']);
+    expect(p.retenus()).toEqual({ LOG1000: 'h1' });
+  });
+
   it('ignore des valeurs mémorisées illisibles', () => {
     localStorage.setItem(CLE_PROFIL, '{pas du json');
     localStorage.setItem(CLE_CHOIX, JSON.stringify({ 'LOG/A/x': { dejaCompletes: [1, 'LOG1000'], aFaireEnEchange: 'non' } }));

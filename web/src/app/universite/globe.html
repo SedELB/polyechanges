@@ -32,12 +32,12 @@
       (keydown.space)="$event.preventDefault(); activer(g)"
     >
       <title>{{ g.libelle }}</title>
-      <circle class="cible" r="16" />
+      <circle class="cible" r="22" />
       @if (g.ids.length > 1) {
-        <circle class="pastille" r="12" />
+        <circle class="pastille" r="14" />
         <text class="nombre" dy="0.35em">{{ g.ids.length }}</text>
       } @else {
-        <circle class="pastille" r="7" />
+        <circle class="pastille" r="8" />
       }
     </g>
   }

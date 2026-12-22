@@ -71,7 +71,8 @@ describe('DonneesService', () => {
       etat: 'ok',
       donnees: UNIVERSITES[1],
     });
-    expect(await servir(service.universite('inconnue'), 'data/universites.json', UNIVERSITES)).toEqual({ etat: 'absent' });
+    // Le fichier déjà lu n'est pas demandé une deuxième fois.
+    expect(await service.universite('inconnue')).toEqual({ etat: 'absent' });
   });
 
   it('sépare les correspondances des sigles choisis au seuil de 50 %', async () => {

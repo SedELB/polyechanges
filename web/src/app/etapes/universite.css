@@ -1,64 +1,79 @@
+.liste {
+  margin-top: var(--e3);
+}
+
 .choisie {
-  margin: 0 0 1rem;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--e1);
+  font-size: var(--t-petit);
+  font-weight: 600;
 }
 
-.pays {
-  max-width: 20rem;
-  margin-bottom: 1rem;
-}
-
-.disposition {
-  display: grid;
-  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
-  gap: 1.5rem;
-  align-items: start;
-}
-
-@media (max-width: 52rem) {
-  .disposition {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.fiche {
-  padding: 1rem 1.25rem;
-  background: var(--surface);
-  border: 1px solid var(--ligne);
-  border-radius: 0.5rem;
-}
-
-.fiche h2 {
-  margin: 0;
-}
-
-.fiche > .secondaire {
-  margin: 0 0 1rem;
+h2:focus-visible {
+  outline-offset: var(--e1);
 }
 
 dl {
   display: grid;
-  gap: 0.75rem;
-  margin: 0 0 1.25rem;
+  gap: var(--e5);
 }
 
 dt {
-  font-weight: 600;
+  color: var(--secondaire);
+  font-size: var(--t-petit);
+  font-weight: 400;
 }
 
 dd {
   display: grid;
-  gap: 0.125rem;
-  margin: 0;
+  justify-items: start;
 }
 
 .texte-moveon {
+  max-width: 62ch;
+  font-size: var(--t-sous-titre);
+  line-height: 1.4;
   white-space: pre-line;
 }
 
-.sans-position {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 0;
-  list-style: none;
+@media (min-width: 768px) {
+  .col-detail {
+    position: sticky;
+    top: calc(var(--h-tete) + var(--e4));
+  }
+}
+
+@media (min-width: 1024px) {
+  .deux {
+    grid-template-columns: 24rem minmax(0, 1fr);
+  }
+
+  dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e6) var(--e5);
+  }
+}
+
+/* Liste, globe et fiche côte à côte dès qu'il y a la place. */
+@media (min-width: 1280px) {
+  .deux {
+    grid-template-columns: 44rem minmax(0, 1fr);
+  }
+
+  .col-liste {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--e6);
+  }
+
+  .col-liste app-globe {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+
+  dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e5);
+  }
 }

@@ -1,10 +1,10 @@
-import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import type { Universite } from '@shared/mvp';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { UNIVERSITES } from '../../testing/donnees-exemple';
-import { stabiliser } from '../../testing/stabiliser';
+import { type Depart, monter, texte } from '../../testing/monter';
+import { FICHIERS_EXEMPLE } from '../../testing/servir';
+import { MessagesService } from '../commun/messages';
 import { CLE_UNIVERSITE } from '../parcours/parcours';
 import { EtapeUniversite } from './universite';
 
@@ -15,56 +15,53 @@ const universites: Universite[] = [
 ];
 
 describe('EtapeUniversite', () => {
-  let http: HttpTestingController;
+  const rendre = (depart: Depart = {}) =>
+    monter(EtapeUniversite, { fichiers: { ...FICHIERS_EXEMPLE, 'data/universites.json': universites }, ...depart });
 
-  beforeEach(() => {
-    localStorage.clear();
-    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
-    http = TestBed.inject(HttpTestingController);
+  it('propose les pays des universités, avec leur nom en français, et filtre la liste', async () => {
+    const { element, attendre } = await rendre();
+    const pays = element.querySelector<HTMLSelectElement>('#pays');
+    expect([...(pays?.options ?? [])].map((o) => o.value)).toEqual(['', 'BB', 'KR']);
+    expect(pays?.textContent).toContain('Corée du Sud');
+    expect(element.querySelectorAll('.liste a')).toHaveLength(2);
+    if (pays) pays.value = 'KR';
+    pays?.dispatchEvent(new Event('change'));
+    await attendre();
+    expect(element.querySelectorAll('.liste a')).toHaveLength(1);
+    expect(texte(element.querySelector('#titre-liste'))).toBe('1 université partenaire');
   });
 
-  async function rendre(liste: Universite[] = universites) {
-    const fixture = TestBed.createComponent(EtapeUniversite);
-    fixture.detectChanges();
-    http.expectOne('data/universites.json').flush(liste);
-    await stabiliser(fixture);
-    return { fixture, element: fixture.nativeElement as HTMLElement };
-  }
-
-  it('propose les pays des universités, avec leur nom en français', async () => {
+  it('dit dans la liste quelle université n’est pas sur le globe', async () => {
     const { element } = await rendre();
-    const options = [...element.querySelectorAll<HTMLOptionElement>('#pays option')].map((o) => o.value);
-    expect(options).toEqual(['', 'BB', 'KR']);
-    expect(element.querySelector('#pays')?.textContent).toContain('Corée du Sud');
+    const lignes = [...element.querySelectorAll('.liste a')].map(texte);
+    expect(lignes.find((l) => l.includes('AA'))).not.toContain('sans position');
+    expect(lignes.find((l) => l.includes('BB'))).toContain('sans position sur le globe');
   });
 
-  it('cache la liste « Sans position sur le globe » quand toutes les universités sont placées', async () => {
-    const { element } = await rendre([universites[0]]);
-    expect(element.querySelector('.sans-position')).toBeNull();
-    expect(element.textContent).not.toContain('Sans position sur le globe');
-  });
-
-  it('ouvre la fiche : textes MoveOn tels quels avec leur source, « Non disponible » sinon', async () => {
-    const { fixture, element } = await rendre();
-    const bouton = [...element.querySelectorAll<HTMLButtonElement>('.sans-position button')].find((b) => b.textContent?.includes('BB'));
-    bouton?.click();
-    await stabiliser(fixture);
-    expect(element.querySelector('.fiche h2')?.textContent).toBe('Université d’exemple BB');
+  it('ouvre la fiche par l’adresse : textes MoveOn tels quels avec leur source, « Non disponible » sinon', async () => {
+    const { element } = await rendre({ adresse: 'fiche=exemple-bb' });
+    expect(texte(element.querySelector('.fiche h2'))).toBe('Université d’exemple BB');
     expect(element.querySelectorAll('.fiche dd.non-disponible')).toHaveLength(4);
+    expect(element.querySelector('.liste a[aria-current="true"]')?.textContent).toContain('BB');
   });
 
-  it('sélectionne puis désélectionne l’université pour la correspondance, et la garde', async () => {
-    localStorage.setItem(CLE_UNIVERSITE, 'exemple-aa');
-    const { fixture, element } = await rendre();
-    expect(element.querySelector('.fiche h2')?.textContent).toBe('Université d’exemple AA');
-    expect(element.querySelector('.fiche .texte-moveon')?.textContent).toBe('Texte d’exemple');
+  it('sans fiche ouverte, invite à en ouvrir une', async () => {
+    const { element } = await rendre();
+    expect(element.querySelector('.fiche')).toBeNull();
+    expect(texte(element.querySelector('.col-detail .vide'))).toContain('Aucune fiche ouverte');
+    expect(texte(element.querySelector('app-suite'))).toContain('Aucune université choisie');
+  });
+
+  it('choisit puis retire l’université, la garde, et « Annuler » la remet', async () => {
+    const { element, cliquer, attendre } = await rendre({ universite: 'exemple-aa' });
+    expect(texte(element.querySelector('.fiche h2'))).toBe('Université d’exemple AA');
+    expect(texte(element.querySelector('.fiche .texte-moveon'))).toBe('Texte d’exemple');
     expect(element.querySelector('.fiche a')?.getAttribute('href')).toBe('https://example.org/exemple');
-    const bouton = element.querySelector<HTMLButtonElement>('.fiche button');
-    expect(bouton?.getAttribute('aria-pressed')).toBe('true');
-    bouton?.click();
-    await stabiliser(fixture);
-    expect(bouton?.getAttribute('aria-pressed')).toBe('false');
+    expect(element.querySelector('app-suite a')?.getAttribute('href')).toContain('/correspondance');
+    await cliquer(element.querySelector<HTMLElement>('.fiche button'));
     expect(localStorage.getItem(CLE_UNIVERSITE)).toBeNull();
-    expect(element.querySelector('.choisie')?.textContent).toContain('aucune');
+    TestBed.inject(MessagesService).annuler();
+    await attendre();
+    expect(localStorage.getItem(CLE_UNIVERSITE)).toBe('exemple-aa');
   });
 });

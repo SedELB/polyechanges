@@ -1,0 +1,115 @@
+import { computed, Injectable, inject } from '@angular/core';
+import type { Correspondance, CoursGrille, CoursHote } from '@shared/mvp';
+import { donneesDe, lecture } from '../commun/lecture';
+import { DonneesService } from '../donnees/donnees';
+import { choixDansLaGrille, totalCredits } from '../grille/regles';
+import { CHOIX_VIDE, ParcoursService } from './parcours';
+
+/** Un cours « À faire en échange », avec le cours d'accueil retenu s'il y en a un. */
+export interface LigneBilan {
+  cours: CoursGrille;
+  retenu: { paire: Correspondance; hote: CoursHote | null } | null;
+}
+
+/** Nom français d'un pays (code ISO alpha-2), par le navigateur ; le code lui-même si le nom manque. */
+export function nomPays(code: string): string {
+  try {
+    return new Intl.DisplayNames(['fr'], { type: 'region' }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+/**
+ * Le dossier de l'étudiant : ses choix (`ParcoursService`) réunis aux données qu'ils désignent. Tous les écrans et le
+ * fil d'Ariane lisent ici, donc disent la même chose.
+ */
+@Injectable({ providedIn: 'root' })
+export class DossierService {
+  private readonly donnees = inject(DonneesService);
+  private readonly parcours = inject(ParcoursService);
+
+  readonly lectureProgrammes = lecture(
+    () => 'programmes',
+    () => this.donnees.programmes(),
+  );
+  readonly programmes = computed(() => donneesDe(this.lectureProgrammes()) ?? []);
+  /** Le programme choisi, s'il existe et qu'il est actif. */
+  readonly programme = computed(
+    () => this.programmes().find((p) => p.code === this.parcours.profil().programme && p.statut === 'actif') ?? null,
+  );
+
+  readonly lectureCohortes = lecture(
+    () => this.programme()?.code ?? null,
+    (code) => this.donnees.cohortes(code),
+  );
+  readonly cohortes = computed(() => donneesDe(this.lectureCohortes()) ?? []);
+  readonly cohorte = computed(() => this.cohortes().find((c) => c.id === this.parcours.profil().cohorte) ?? null);
+  readonly concentration = computed(
+    () => this.cohorte()?.concentrations.find((c) => c.id === this.parcours.profil().concentration) ?? null,
+  );
+
+  readonly lectureGrille = lecture(
+    () => this.parcours.cleGrille(),
+    () => {
+      const { programme, cohorte, concentration } = this.parcours.profil();
+      return this.donnees.grille(programme ?? '', cohorte ?? '', concentration ?? '');
+    },
+  );
+  readonly grille = computed(() => donneesDe(this.lectureGrille()));
+  readonly parSigle = computed(() => new Map((this.grille()?.cours ?? []).map((c) => [c.sigle, c])));
+  /** Les cours cochés, limités à ceux de la grille. */
+  readonly choix = computed(() => {
+    const g = this.grille();
+    return g ? choixDansLaGrille(g, this.parcours.choix()) : CHOIX_VIDE;
+  });
+  /** Les cours « À faire en échange », dans l'ordre de la grille. */
+  readonly enEchange = computed(() => (this.grille()?.cours ?? []).filter((c) => this.choix().aFaireEnEchange.includes(c.sigle)));
+  readonly creditsEchange = computed(() => {
+    const g = this.grille();
+    return g ? totalCredits(g, this.choix(), 'echange') : 0;
+  });
+  readonly creditsCompletes = computed(() => {
+    const g = this.grille();
+    return g ? totalCredits(g, this.choix(), 'complete') : 0;
+  });
+
+  readonly lectureUniversites = lecture(
+    () => 'universites',
+    () => this.donnees.universites(),
+  );
+  readonly universites = computed(() => donneesDe(this.lectureUniversites()) ?? []);
+  readonly universite = computed(() => this.universites().find((u) => u.id === this.parcours.universite()) ?? null);
+
+  readonly lectureCoursHotes = lecture(
+    () => this.parcours.universite(),
+    (id) => this.donnees.coursHotes(id),
+  );
+  readonly coursHotes = computed(() => new Map((donneesDe(this.lectureCoursHotes())?.cours ?? []).map((c) => [c.id, c])));
+  readonly lectureCorrespondances = lecture(
+    () => this.parcours.universite(),
+    (id) => this.donnees.toutesCorrespondances(id),
+  );
+  readonly correspondances = computed(() => donneesDe(this.lectureCorrespondances()));
+
+  /** Chaque cours en échange et ce qui est retenu pour lui. */
+  readonly lignes = computed<LigneBilan[]>(() => {
+    const retenus = this.parcours.retenus();
+    const paires = this.correspondances() ?? [];
+    return this.enEchange().map((cours) => {
+      const paire = paires.find((p) => p.sigle === cours.sigle && p.coursHote === retenus[cours.sigle]);
+      return { cours, retenu: paire ? { paire, hote: this.coursHotes().get(paire.coursHote) ?? null } : null };
+    });
+  });
+  readonly nombreRetenus = computed(() => this.lignes().filter((l) => l.retenu).length);
+
+  /** Les étapes déjà faites, par chemin. */
+  readonly faites = computed<ReadonlySet<string>>(() => {
+    const faites = new Set<string>();
+    if (this.parcours.cleGrille()) faites.add('profil');
+    if (this.parcours.choix().aFaireEnEchange.length > 0) faites.add('grille');
+    if (this.parcours.universite()) faites.add('universite');
+    if (Object.keys(this.parcours.retenus()).length > 0) faites.add('correspondance');
+    return faites;
+  });
+}

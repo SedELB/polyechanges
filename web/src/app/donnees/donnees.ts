@@ -33,6 +33,8 @@ function transformer<T, U>(resultat: Resultat<T>, f: (donnees: T) => U): Resulta
 @Injectable({ providedIn: 'root' })
 export class DonneesService {
   private readonly http = inject(HttpClient);
+  /** Fichiers déjà lus : ils ne changent pas pendant une visite. Une lecture en erreur n'est pas gardée. */
+  private readonly lus = new Map<string, Promise<Resultat<unknown>>>();
 
   programmes(): Promise<Resultat<Programme[]>> {
     return this.lire(FICHIERS.programmes());
@@ -94,7 +96,18 @@ export class DonneesService {
     return transformer(fichier, (f) => f.correspondances);
   }
 
-  private async lire<T>(chemin: string): Promise<Resultat<T>> {
+  private lire<T>(chemin: string): Promise<Resultat<T>> {
+    const deja = this.lus.get(chemin);
+    if (deja) return deja as Promise<Resultat<T>>;
+    const lecture = this.telecharger<T>(chemin);
+    this.lus.set(chemin, lecture);
+    void lecture.then((r) => {
+      if (r.etat === 'erreur') this.lus.delete(chemin);
+    });
+    return lecture;
+  }
+
+  private async telecharger<T>(chemin: string): Promise<Resultat<T>> {
     try {
       return { etat: 'ok', donnees: await firstValueFrom(this.http.get<T>(DOSSIER_DONNEES + chemin)) };
     } catch (e) {

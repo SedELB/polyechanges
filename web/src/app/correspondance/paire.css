@@ -1,55 +1,77 @@
-:host {
-  display: block;
-  padding: 0.75rem 1rem;
-  background: var(--surface);
-  border: 1px solid var(--ligne);
-  border-radius: 0.5rem;
+.haut {
+  display: grid;
+  gap: var(--e3);
 }
 
-p {
-  margin: 0;
+.taux {
+  font-size: var(--t-titre-2);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 
-.tete {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.5rem 1rem;
-  margin-bottom: 0.375rem;
-}
-
-.niveau {
-  margin-left: 0.25rem;
-  padding: 0 0.375rem;
-  font-size: 0.8125rem;
+.precision {
+  display: inline-block;
   color: var(--secondaire);
-  border: 1px solid var(--ligne);
-  border-radius: 0.25rem;
-  white-space: nowrap;
-}
-
-.pourcentage {
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.estimation {
+  font-size: var(--t-corps);
   font-weight: 400;
-  font-size: 0.8125rem;
-  color: var(--secondaire);
 }
 
-.ligne {
-  font-size: 0.9375rem;
-  margin-top: 0.25rem;
+.relecture {
+  display: flex;
+  align-items: start;
+  gap: var(--e2);
 }
 
-.etiquette {
-  color: var(--secondaire);
+.raison {
+  color: var(--encre);
 }
 
-.liens {
+.trajet .code {
+  display: block;
+  font-size: var(--t-titre-3);
+  font-weight: 700;
+  line-height: 2rem;
+}
+
+/* La ligne se trace du départ vers l'arrivée : le lien entre les deux cours est le résultat de l'étape. */
+.trajet > li {
+  animation: dessert var(--d-moyen) var(--entree) backwards;
+}
+
+.trajet > li::before {
+  transform-origin: top;
+  animation: trace var(--d-long) var(--entree);
+}
+
+.description {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e1);
+  min-height: var(--cible);
+}
+
+dl {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  gap: var(--e4) var(--e6);
+  padding-block: var(--e2) var(--e3);
+}
+
+@keyframes trace {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes dessert {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .taux {
+    font-size: var(--t-titre-1);
+  }
 }

@@ -1,15 +1,18 @@
 import type { CoursGrille, Grille, PositionGrille, SectionVide, Trimestre } from '@shared/mvp';
 import { estHorsGrille, texteExigence } from './regles';
 
-/** Géométrie du graphe, en px (les cartes ont une taille fixe pour que les flèches tombent juste). */
-export const CARTE = { largeur: 168, hauteur: 100 } as const;
-const ECART_X = 64;
+/** Géométrie du plan, en px : la place d'un cours, dont la station occupe le coin supérieur gauche. */
+export const CARTE = { largeur: 156, hauteur: 84 } as const;
+/** Centre de la station dans la place du cours, et son rayon. */
+export const STATION = { x: 14, y: 18, r: 14 } as const;
+const ECART_X = 44;
 const ECART_Y = 20;
-const MARGE = 8;
-/** Hauteur des deux lignes d'en-tête (année, puis trimestre). */
-export const ENTETE = 60;
-/** Écart des arcs entre deux cours d'une même colonne (corequis d'un même trimestre). */
-const BOUCLE = 30;
+const MARGE = 16;
+/** Hauteur des titres de colonne (trimestre, puis année). */
+export const ENTETE = 72;
+/** Rayon des virages, et décalage entre deux lignes parallèles dans le même couloir. */
+const VIRAGE = 8;
+const VOIE = 6;
 
 const ORDRE_TRIMESTRE: Record<Trimestre, number> = { automne: 0, hiver: 1, ete: 2 };
 export const NOM_TRIMESTRE: Record<Trimestre, string> = { automne: 'Automne', hiver: 'Hiver', ete: 'Été' };
@@ -36,7 +39,7 @@ export interface Arete {
   de: string;
   vers: string;
   type: 'pre' | 'co';
-  /** Chemin SVG (courbe de Bézier) du bord de `de` au bord de `vers`. */
+  /** Chemin SVG de la station de `de` à celle de `vers` : segments droits et virages arrondis, sans croiser un texte. */
   chemin: string;
 }
 
@@ -64,7 +67,7 @@ export function texteHorsGraphe(cours: CoursGrille, grille: Grille): string | nu
   return parties.length ? parties.join(' · ') : null;
 }
 
-/** Place chaque cours dans la colonne de son trimestre (ordre de la grille) et trace les flèches PRE et CO. */
+/** Place chaque cours dans la colonne de son trimestre (ordre de la grille) et trace les lignes PRE et CO. */
 export function disposer(grille: Grille): Disposition {
   const positions = [...grille.cours.map((c) => c.position), ...grille.sectionsVides.flatMap((s) => (s.position ? [s.position] : []))];
   const parCle = new Map<string, PositionGrille>();
@@ -81,6 +84,8 @@ export function disposer(grille: Grille): Disposition {
     titre: libelles.get(cleColonne(p)) ?? NOM_TRIMESTRE[p.trimestre],
     x: MARGE + i * pas,
   }));
+  /** Chaque cours a sa voie parmi trois, pour que deux lignes du même couloir ne se confondent pas. */
+  const voies = new Map<string, number>();
   const indice = new Map(triees.map((p, i) => [cleColonne(p), i]));
 
   const lignes = colonnes.map(() => 0);
@@ -104,6 +109,10 @@ export function disposer(grille: Grille): Disposition {
     noeuds.push({ genre: 'section', section, x: p.x, y: p.y });
   }
 
+  const voieDe = (sigle: string) => {
+    if (!voies.has(sigle)) voies.set(sigle, ((voies.size % 3) - 1) * VOIE);
+    return voies.get(sigle)!;
+  };
   const aretes: Arete[] = [];
   const vues = new Set<string>();
   for (const cours of grille.cours) {
@@ -120,7 +129,7 @@ export function disposer(grille: Grille): Disposition {
           const cle = `${sigle}>${cours.sigle}>${type}`;
           if (!de || sigle === cours.sigle || vues.has(cle)) continue;
           vues.add(cle);
-          aretes.push({ de: sigle, vers: cours.sigle, type, chemin: courbe(de, vers) });
+          aretes.push({ de: sigle, vers: cours.sigle, type, chemin: trace(de, vers, voieDe(sigle)) });
         }
       }
     }
@@ -135,7 +144,7 @@ export function disposer(grille: Grille): Disposition {
 
   const lignesMax = Math.max(0, ...lignes);
   return {
-    largeur: colonnes.length ? MARGE * 2 + colonnes.length * pas - ECART_X + BOUCLE : 0,
+    largeur: colonnes.length ? MARGE * 2 + colonnes.length * pas - ECART_X : 0,
     hauteur: ENTETE + lignesMax * (CARTE.hauteur + ECART_Y),
     annees,
     colonnes,
@@ -154,38 +163,36 @@ interface Place {
 }
 
 /**
- * Courbe du bord de la carte `a` au bord de la carte `b`. Vers la colonne suivante : une courbe directe. Plus loin :
- * la flèche passe dans l'espace entre deux rangées, pour ne pas glisser sous les cartes des trimestres sautés. Dans
- * la même colonne : un arc à droite. Vers l'arrière : une courbe directe.
+ * Ligne de la station `a` à la station `b`. Vers une autre colonne : elle descend sous le cours de départ, longe le
+ * couloir entre deux rangées, puis monte ou descend dans le couloir qui précède l'arrivée. Dans une même colonne : tout
+ * droit d'une station à la suivante, ou par la gauche s'il y en a d'autres entre les deux.
  */
-function courbe(a: Place, b: Place): string {
-  const ya = a.y + CARTE.hauteur / 2;
-  const yb = b.y + CARTE.hauteur / 2;
-  const n = (v: number) => Math.round(v * 10) / 10;
-  if (b.colonne === a.colonne + 1) {
-    const x1 = a.x + CARTE.largeur;
-    const x2 = b.x;
-    const d = (x2 - x1) / 2;
-    return `M${n(x1)},${n(ya)} C${n(x1 + d)},${n(ya)} ${n(x2 - d)},${n(yb)} ${n(x2)},${n(yb)}`;
-  }
-  if (b.colonne > a.colonne) {
-    const x1 = a.x + CARTE.largeur;
-    const x2 = b.x;
-    const h = ECART_X / 2;
-    // L'espace entre rangées du côté de la carte d'arrivée (au-dessus de la première rangée : sous l'en-tête).
-    const ligne = b.ligne > a.ligne ? a.ligne + 1 : a.ligne;
-    const yg = ENTETE + ligne * (CARTE.hauteur + ECART_Y) - ECART_Y / 2;
-    return (
-      `M${n(x1)},${n(ya)} C${n(x1 + h)},${n(ya)} ${n(x1)},${n(yg)} ${n(x1 + h)},${n(yg)} ` +
-      `L${n(x2 - h)},${n(yg)} C${n(x2)},${n(yg)} ${n(x2 - h)},${n(yb)} ${n(x2)},${n(yb)}`
-    );
-  }
+function trace(a: Place, b: Place, voie: number): string {
+  if (b.colonne < a.colonne) return trace(b, a, voie);
+  const ya = a.y + STATION.y;
+  const yb = b.y + STATION.y;
   if (a.colonne === b.colonne) {
-    const x = a.x + CARTE.largeur;
-    return `M${n(x)},${n(ya)} C${n(x + BOUCLE)},${n(ya)} ${n(x + BOUCLE)},${n(yb)} ${n(x)},${n(yb)}`;
+    const x = a.x + STATION.x;
+    if (Math.abs(a.ligne - b.ligne) === 1) {
+      const [haut, bas] = a.y < b.y ? [ya, yb] : [yb, ya];
+      return `M${x},${haut + STATION.r}V${bas - STATION.r}`;
+    }
+    const xg = a.x - VIRAGE;
+    const sens = Math.sign(yb - ya);
+    return `M${a.x},${ya}Q${xg},${ya} ${xg},${ya + sens * VIRAGE}V${yb - sens * VIRAGE}Q${xg},${yb} ${a.x},${yb}`;
   }
-  const x1 = a.x;
-  const x2 = b.x + CARTE.largeur;
-  const d = (x1 - x2) / 2;
-  return `M${n(x1)},${n(ya)} C${n(x1 - d)},${n(ya)} ${n(x2 + d)},${n(yb)} ${n(x2)},${n(yb)}`;
+  const xa = a.x + STATION.x;
+  const couloir = a.y + CARTE.hauteur + ECART_Y / 2 + voie;
+  const xm = b.x - ECART_X / 2 + voie;
+  const sens = yb > couloir ? 1 : -1;
+  return (
+    `M${xa},${ya + STATION.r}V${couloir - VIRAGE}Q${xa},${couloir} ${xa + VIRAGE},${couloir}H${xm - VIRAGE}` +
+    `Q${xm},${couloir} ${xm},${couloir + sens * VIRAGE}V${yb - sens * VIRAGE}Q${xm},${yb} ${xm + VIRAGE},${yb}H${b.x}`
+  );
+}
+
+/** Titre d'une section à compléter, sans les crédits (affichés à part) ni la mention « Suggestion » du PDF. */
+export function titreSection(s: SectionVide): string {
+  const titre = s.libelle.replace(/\s*—\s*Suggestion\s*:.*$/, '');
+  return titre.replace(/^\d+ (?:cr\.|crédits) (au choix|à option)$/, 'Cours $1');
 }

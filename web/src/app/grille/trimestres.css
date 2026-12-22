@@ -1,0 +1,126 @@
+.choix {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  margin-bottom: var(--e3);
+}
+
+.choix select {
+  min-width: 0;
+  font-weight: 600;
+}
+
+.fleche {
+  flex: none;
+  width: var(--e7);
+  height: var(--e7);
+  padding: 0;
+}
+
+.fleche:disabled {
+  border-style: dashed;
+  color: var(--secondaire);
+  cursor: default;
+}
+
+.fiches {
+  display: grid;
+  gap: var(--e2);
+  touch-action: pan-y;
+  animation: glisse var(--d-moyen) var(--entree);
+}
+
+.fiches li {
+  display: grid;
+  gap: var(--e2);
+}
+
+.fiche {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--e3);
+  width: 100%;
+  min-height: 4.5rem;
+  padding: var(--e3) var(--e4);
+  border: 1px solid var(--contour);
+  border-radius: var(--r-bloc);
+  background: var(--surface);
+  text-align: left;
+  transition:
+    background var(--d-court) var(--entree),
+    border-color var(--d-court) var(--entree);
+}
+
+button.fiche {
+  cursor: pointer;
+}
+
+.sigle {
+  font-size: var(--t-sous-titre);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.etat {
+  display: flex;
+  align-items: center;
+  gap: var(--e1);
+  font-size: var(--t-petit);
+  font-weight: 600;
+}
+
+.titre,
+.details {
+  grid-column: 1 / -1;
+}
+
+.details {
+  margin-top: var(--e1);
+  color: var(--secondaire);
+  font-size: var(--t-petit);
+}
+
+.complete {
+  border-color: var(--primaire);
+  background: var(--primaire);
+  color: var(--sur-primaire);
+}
+
+.echange {
+  border: 3px solid var(--echange);
+  background: var(--echange-fond);
+  color: var(--sur-echange);
+}
+
+.complete .details,
+.echange .details {
+  color: inherit;
+}
+
+.fiches .section {
+  align-content: center;
+  border-style: dashed;
+  background: none;
+  color: var(--secondaire);
+}
+
+.section .titre {
+  grid-column: 1;
+}
+
+.refus {
+  display: grid;
+  gap: var(--e3);
+  justify-items: start;
+  padding: var(--e4);
+  border: 2px solid var(--alerte);
+  border-radius: var(--r-bloc);
+  background: var(--surface);
+}
+
+@keyframes glisse {
+  from {
+    opacity: 0;
+    transform: translateX(var(--e5));
+  }
+}

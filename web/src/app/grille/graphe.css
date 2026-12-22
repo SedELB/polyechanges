@@ -1,161 +1,208 @@
 .defilement {
   overflow-x: auto;
   border: 1px solid var(--ligne);
-  border-radius: 0.5rem;
-  background: var(--fond);
+  border-radius: var(--r-bloc);
+  background: var(--surface);
 }
 
 .toile {
   position: relative;
-  margin-block: 0.5rem;
+  margin-inline: auto;
 }
 
-.fleches {
+.zone {
+  position: absolute;
+  inset-block: 0;
+  background: color-mix(in srgb, var(--primaire) 6%, transparent);
+}
+
+.colonne {
+  position: absolute;
+  top: var(--e4);
+  color: var(--secondaire);
+  font-size: var(--t-petit);
+  line-height: 1.3;
+}
+
+.colonne strong {
+  display: block;
+  color: var(--encre);
+  font-size: var(--t-corps);
+}
+
+.lignes {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  overflow: visible;
 }
 
-.fleches path.pre,
-.fleches path.co {
+.lignes path {
   fill: none;
-  stroke: var(--secondaire);
-  stroke-width: 1.25;
-  opacity: 0.6;
+  stroke: color-mix(in srgb, var(--contour) 45%, var(--surface));
+  stroke-width: 4;
+  transition:
+    stroke var(--d-court) var(--entree),
+    opacity var(--d-court) var(--entree);
 }
 
-.fleches path.co {
-  stroke-dasharray: 4 3;
+.lignes path.co {
+  stroke-width: 3;
+  stroke-dasharray: 1 7;
+  stroke-linecap: round;
 }
 
-.fleches.focalise path.pre,
-.fleches.focalise path.co {
-  opacity: 0.12;
+.lignes path.faite {
+  stroke: var(--primaire);
 }
 
-.fleches path.relie,
-.fleches.focalise path.relie {
-  stroke: var(--accent);
-  stroke-width: 2;
+.lignes path.echange {
+  stroke: var(--echange);
+}
+
+.focalise path {
+  opacity: 0.15;
+}
+
+.focalise path.relie {
+  stroke-width: 6;
   opacity: 1;
 }
 
-marker path {
-  fill: var(--secondaire);
-}
-
-.annee,
-.trimestre {
-  position: absolute;
-  font-size: 13px;
-  line-height: 24px;
-  color: var(--secondaire);
-}
-
-.annee {
-  top: 0;
-  font-weight: 600;
-  color: var(--encre);
-  border-bottom: 1px solid var(--ligne);
-}
-
-.trimestre {
-  top: 26px;
-}
-
-.carte {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  width: 168px;
-  height: 100px;
-  padding: 8px 10px;
-  text-align: left;
-  font-size: 14px;
-  line-height: 18px;
-  background: var(--surface);
-  border: 1px solid var(--ligne);
-  border-radius: 6px;
+.focalise path.relie.neutre {
+  stroke: var(--encre);
 }
 
 .cours {
+  position: absolute;
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-content: start;
+  column-gap: var(--e2);
+  padding: var(--e1) var(--e1) 0 0;
+  border: 0;
+  border-radius: var(--r-bloc);
+  background: none;
+  text-align: left;
+  font-size: var(--t-petit);
+  line-height: 1.25;
   cursor: pointer;
-  color: var(--encre);
+  transition: background var(--d-court) var(--entree);
 }
 
-/* Le survol ne touche pas le contour d'une carte cochée : il porte son état. */
-.cours:not(.complete, .echange):hover {
-  border-color: var(--secondaire);
+.cours:hover {
+  background: color-mix(in srgb, var(--encre) 7%, transparent);
 }
 
-.ligne1 {
+.station {
+  grid-row: 1 / 4;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 4px solid var(--contour);
+  border-radius: 50%;
+  background: var(--surface);
+  transition:
+    background var(--d-court) var(--entree),
+    border-color var(--d-court) var(--entree),
+    transform var(--d-court) var(--entree);
+}
+
+.cours:active .station {
+  transform: scale(0.88);
+}
+
+.complete .station {
+  border-color: var(--primaire);
+  background: var(--primaire);
+  color: var(--sur-primaire);
+}
+
+.echange .station {
+  border-color: var(--echange);
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 6px var(--echange);
+}
+
+.tete {
   display: flex;
-  justify-content: space-between;
-  gap: 4px;
+  align-items: center;
+  gap: var(--e1);
+  min-height: 1.75rem;
 }
 
 .sigle {
-  font-weight: 600;
+  font-size: var(--t-corps);
+  font-weight: 700;
+}
+
+.complete .sigle {
+  color: var(--primaire);
+}
+
+.echange .sigle {
+  color: var(--echange);
 }
 
 .credits,
 .hors {
-  font-size: 12px;
   color: var(--secondaire);
 }
 
-.titre {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
+.credits {
+  white-space: nowrap;
 }
 
-/* Jusqu'à deux lignes (ex. « Crédits : Non disponible · PRE : 55 crédits ») : 18 + 2 + 36 + 2 + 26 = 84 px. */
+.cours .titre,
 .hors {
-  margin-top: auto;
-  line-height: 13px;
+  grid-column: 2;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
-}
-
-/* « Déjà complété » : carte pleine ; « À faire en échange » : contour pointillé épais. */
-.complete {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--surface);
-}
-
-.complete .credits,
-.complete .hors {
-  color: inherit;
-}
-
-.echange {
-  border: 2px dashed var(--accent);
-  padding: 7px 9px;
-}
-
-.marque-alerte {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--alerte);
-  color: var(--surface);
-  font-weight: 600;
-  font-size: 13px;
 }
 
 .section {
-  border-style: dashed;
+  position: absolute;
+  display: grid;
+  align-content: space-between;
+  padding: var(--e2) var(--e3);
+  border: 1px dashed var(--contour);
+  border-radius: var(--r-bloc);
+  background: var(--surface);
   color: var(--secondaire);
+  font-size: var(--t-petit);
+  line-height: 1.25;
+}
+
+.section .titre {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  color: var(--encre);
+  font-weight: 600;
+}
+
+.refus {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  gap: var(--e3);
+  justify-items: start;
+  width: 18rem;
+  padding: var(--e4);
+  border: 2px solid var(--alerte);
+  border-radius: var(--r-bloc);
+  background: var(--surface);
+  box-shadow: var(--o-souleve);
+  animation: ouvre var(--d-court) var(--entree);
+}
+
+@keyframes ouvre {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
 }

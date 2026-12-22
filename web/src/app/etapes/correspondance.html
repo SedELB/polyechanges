@@ -1,93 +1,173 @@
-<h1>Correspondance</h1>
-
-@if (!cle()) {
-  <p>Choisis d’abord ton programme, ta cohorte et ta concentration à l’étape <a routerLink="/profil">Profil</a>.</p>
-} @else if (!idUniversite()) {
-  <p>Choisis d’abord une université à l’étape <a routerLink="/universite">Université</a>.</p>
-} @else {
-  <p class="universite">Université : <strong>{{ nomUniversite() }}</strong></p>
-  <p class="avis">
-    Le % est une <strong>estimation calculée</strong> (notions du cours de Poly couvertes par la description du cours de
-    l’université ÷ notions du cours de Poly). Ce n’est jamais une équivalence officielle.
-  </p>
-
-  <app-etat-lecture [resultat]="lectureGrille()" quoi="Grille" />
-  <app-etat-lecture [resultat]="lectureCorrespondances()" quoi="Correspondances" />
-  <app-etat-lecture [resultat]="lectureCoursHotes()" quoi="Cours de l’université" />
-
-  @if (nonComparees(); as nc) {
-    <details class="non-comparees">
-      <summary>{{ nc.resume }}</summary>
-      @for (g of nc.groupes; track g.raison) {
-        <p class="raison">{{ g.libelle }} ({{ g.cours.length }})</p>
-        <ul>
-          @for (c of g.cours; track c.id) {
-            <li><strong>{{ c.code }}</strong> {{ c.titre }}</li>
-          }
-        </ul>
-      }
-    </details>
-  }
-
-  @if (listes(); as l) {
-    <h2>Plus de 50 %</h2>
-    @if (enEchange().length === 0) {
-      <p class="secondaire">
-        Aucun cours « À faire en échange » : coche-les à l’étape <a routerLink="/grille">Grille</a>.
+<div class="page">
+  <div class="intro" [class.replie]="coursAdresse() && listes()">
+    <div>
+      <h1>Choisis tes cours d’accueil</h1>
+      <p class="secondaire">Le pourcentage est une estimation calculée, jamais une équivalence officielle.</p>
+    </div>
+    <app-aide libelle="Comment est-ce calculé ?">
+      <p>
+        <strong>Le %</strong> est le nombre de notions du cours de Poly retrouvées dans la description du cours d’accueil, divisé par
+        le nombre de notions du cours de Poly.
       </p>
-    }
-    @for (groupe of l.auDessus; track groupe.sigle) {
-      <section class="groupe">
-        <h3>{{ groupe.sigle }} <span class="titre">{{ titre(groupe.sigle) }}</span></h3>
-        @for (p of groupe.paires; track p.coursHote) {
-          <app-paire [paire]="p" [hote]="hote(p.coursHote)" [universite]="nomUniversite()" />
-        } @empty {
-          <p class="secondaire">{{ raison(groupe.sigle) ?? 'Aucun cours de l’université à plus de 50 %' }}.</p>
-        }
-      </section>
+      <p>
+        <strong>La relecture</strong> : une intelligence artificielle a lu les deux descriptions sans voir le %. Son avis et sa raison
+        s’affichent à côté. Ce n’est pas un avis de Poly.
+      </p>
+      <p>Les cours jugés non équivalents sont écartés des propositions, mais restent visibles.</p>
+    </app-aide>
+  </div>
+
+  @if (!cle()) {
+    <div class="vide">
+      <h2>Les correspondances partent de ta grille</h2>
+      <p>Choisis d’abord ton programme, ton année d’admission et ta concentration.</p>
+      <a class="bouton principal" routerLink="/profil">Compléter mon profil</a>
+    </div>
+  } @else if (!idUniversite()) {
+    <div class="vide">
+      <h2>Il manque une université</h2>
+      <p>Choisis où tu veux aller pour voir les cours qui ressemblent aux tiens.</p>
+      <a class="bouton principal" routerLink="/universite">Choisir une université</a>
+    </div>
+  } @else {
+    <app-etat-lecture [lecture]="dossier.lectureGrille" quoi="Grille" />
+    @if (dossier.grille()) {
+      <app-etat-lecture [lecture]="dossier.lectureCorrespondances" quoi="Correspondances" />
+      <app-etat-lecture [lecture]="dossier.lectureCoursHotes" quoi="Cours de l’université" />
     }
 
-    <h2>Entre 25 % et 50 %</h2>
-    @for (groupe of l.aPart; track groupe.sigle) {
-      <section class="groupe">
-        <h3>{{ groupe.sigle }} <span class="titre">{{ titre(groupe.sigle) }}</span></h3>
-        @for (p of groupe.paires; track p.coursHote) {
-          <app-paire [paire]="p" [hote]="hote(p.coursHote)" [universite]="nomUniversite()" />
-        }
-      </section>
-    } @empty {
-      <p class="secondaire">Aucun.</p>
-    }
-
-    @if (l.nombreEcartees > 0) {
-      <details class="non-comparees ecartees">
-        <summary>Écartées après relecture ({{ l.nombreEcartees }})</summary>
-        <p class="secondaire">
-          Une intelligence artificielle a lu les deux descriptions sans voir le % et juge ces cours non équivalents. Ce
-          n’est pas un avis de Poly.
-        </p>
-        @for (groupe of l.ecartees; track groupe.sigle) {
-          <section class="groupe">
-            <h3>{{ groupe.sigle }} <span class="titre">{{ titre(groupe.sigle) }}</span></h3>
-            @for (p of groupe.paires; track p.coursHote) {
-              <app-paire [paire]="p" [hote]="hote(p.coursHote)" [universite]="nomUniversite()" />
+    @if (listes(); as l) {
+      <div class="deux" [attr.data-vue]="coursAdresse() ? 'detail' : 'liste'">
+        <div class="col-liste">
+          <section aria-labelledby="mes-cours">
+            <h2 id="mes-cours">Tes cours en échange</h2>
+            @if (l.mesCours.length > 0) {
+              <ul class="liste">
+                @for (x of l.mesCours; track x.cours.sigle) {
+                  <li><ng-container [ngTemplateOutlet]="ligne" [ngTemplateOutletContext]="{ $implicit: x }" /></li>
+                }
+              </ul>
+            } @else {
+              <p class="aucun">Aucun pour l’instant. <a routerLink="/grille">Coche-les dans ta grille</a>, ou pars des cours ci-dessous.</p>
             }
           </section>
-        }
-      </details>
-    }
+          @if (l.aEnvisager.length > 0) {
+            <section aria-labelledby="a-envisager">
+              <h2 id="a-envisager">À envisager aussi</h2>
+              <p class="petit secondaire">D’autres cours de ta grille ont un cours proche ici.</p>
+              <ul class="liste">
+                @for (x of l.aEnvisager; track x.cours.sigle) {
+                  <li><ng-container [ngTemplateOutlet]="ligne" [ngTemplateOutletContext]="{ $implicit: x }" /></li>
+                }
+              </ul>
+            </section>
+          }
+        </div>
 
-    <h2>Recommandations</h2>
-    <p class="secondaire">Cours de l’université à plus de 50 % pour des cours de la grille ni cochés ni déjà complétés.</p>
-    @for (groupe of l.recommandations; track groupe.sigle) {
-      <section class="groupe">
-        <h3>{{ groupe.sigle }} <span class="titre">{{ titre(groupe.sigle) }}</span></h3>
-        @for (p of groupe.paires; track p.coursHote) {
-          <app-paire [paire]="p" [hote]="hote(p.coursHote)" [universite]="nomUniversite()" />
-        }
-      </section>
-    } @empty {
-      <p class="secondaire">Aucune.</p>
+        <div class="col-detail">
+          <a class="bouton retour" routerLink="."><app-icone nom="gauche" [taille]="20" />Tous tes cours</a>
+          @if (detail(); as d) {
+            <h2 #titreDetail tabindex="-1">Pour {{ d.cours.sigle }}, {{ d.cours.titre }}</h2>
+            @if (d.premiere; as p) {
+              @for (x of [p]; track x.sigle + x.coursHote) {
+                <ng-container [ngTemplateOutlet]="paire" [ngTemplateOutletContext]="{ $implicit: x, d }" />
+              }
+            } @else {
+              <div class="vide">
+                <h3>{{ d.raison ?? 'Aucun cours à plus de 50 %' }}</h3>
+                @if (d.raison) {
+                  <p>Aucune correspondance n’est calculée pour ce cours.</p>
+                } @else {
+                  <p>Tu peux garder ce cours pour Poly, ou regarder une autre université.</p>
+                  <a class="bouton" routerLink="/universite">Voir les universités</a>
+                }
+              </div>
+            }
+            @for (g of d.groupes; track g.cle) {
+              <details class="groupe" [open]="g.ouvert">
+                <summary>{{ g.titre }} ({{ g.paires.length }})</summary>
+                @if (g.explication) {
+                  <p class="secondaire">{{ g.explication }}</p>
+                }
+                <ul>
+                  @for (p of g.paires; track p.coursHote) {
+                    <li>
+                      <details class="autre">
+                        <summary>
+                          <span class="nom"><strong>{{ hote(p.coursHote)?.code ?? p.coursHote }}</strong> {{ hote(p.coursHote)?.titre }}</span>
+                          @if (estRetenu(p)) {
+                            <span class="succes petit">Retenu</span>
+                          }
+                          <span class="nombre">{{ pourcent(p.pourcentage) }}</span>
+                        </summary>
+                        <ng-container [ngTemplateOutlet]="paire" [ngTemplateOutletContext]="{ $implicit: p, d }" />
+                      </details>
+                    </li>
+                  }
+                </ul>
+              </details>
+            }
+          } @else {
+            <div class="vide">
+              <h2>Aucun cours à comparer</h2>
+              <p>Coche au moins un cours « À faire en échange » dans ta grille.</p>
+              <a class="bouton principal" routerLink="/grille">Ouvrir ma grille</a>
+            </div>
+          }
+        </div>
+      </div>
+
+      @if (nonComparees(); as nc) {
+        <details class="non-comparees">
+          <summary>{{ nc.resume }}</summary>
+          @for (g of nc.groupes; track g.raison) {
+            <h3>{{ g.libelle }} ({{ g.cours.length }})</h3>
+            <ul>
+              @for (c of g.cours; track c.id) {
+                <li><strong>{{ c.code }}</strong> {{ c.titre }}</li>
+              }
+            </ul>
+          }
+        </details>
+      }
     }
   }
+</div>
+
+@if (listes()) {
+  <app-suite vers="/bilan" libelle="Voir mon bilan">
+    <strong>{{ dossier.nombreRetenus() }}</strong> cours retenu{{ dossier.nombreRetenus() > 1 ? 's' : '' }} sur
+    {{ dossier.enEchange().length }}
+  </app-suite>
 }
+
+<ng-template #ligne let-x>
+  <a routerLink="." [queryParams]="{ cours: x.cours.sigle }" [attr.aria-current]="detail()?.cours?.sigle === x.cours.sigle ? 'true' : null">
+    <span>
+      <span class="nom">{{ x.cours.sigle }}</span>
+      <span class="detail">{{ x.cours.titre }}</span>
+    </span>
+    <span class="resultat">
+      @if (x.meilleur) {
+        <span class="valeur">{{ x.meilleur }}</span>
+      } @else {
+        <span class="valeur nulle">{{ x.sans }}</span>
+      }
+      @if (x.retenu) {
+        <span class="succes petit"><app-icone nom="valide" [taille]="16" />Retenu</span>
+      }
+    </span>
+  </a>
+</ng-template>
+
+<ng-template #paire let-p let-d="d">
+  <app-paire
+    [paire]="p"
+    [titre]="d.cours.titre"
+    [hote]="hote(p.coursHote)"
+    [universite]="nomUniversite()"
+    [retenu]="estRetenu(p)"
+    [note]="d.enEchange ? '' : d.cours.sigle + ' sera ajouté à tes cours en échange.'"
+    (retenir)="retenir(p)"
+  />
+</ng-template>

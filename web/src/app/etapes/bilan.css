@@ -1,0 +1,180 @@
+.totaux {
+  display: flex;
+  gap: var(--e6);
+}
+
+dt {
+  color: var(--secondaire);
+  font-size: var(--t-petit);
+  font-weight: 400;
+}
+
+.totaux .nombre {
+  font-size: var(--t-titre-3);
+  font-weight: 700;
+  line-height: var(--interligne-titre);
+}
+
+.colonnes,
+.principale,
+.cote {
+  display: grid;
+  gap: var(--e6);
+  align-content: start;
+  min-width: 0;
+}
+
+.colonnes {
+  gap: var(--e7);
+  padding-bottom: var(--e7);
+}
+
+section h2 {
+  margin-bottom: var(--e3);
+}
+
+/* Un cours retenu : une ligne directe, du cours de Poly au cours d'accueil. */
+.lignes {
+  display: grid;
+  gap: var(--e6);
+}
+
+.lignes li {
+  display: grid;
+  max-width: none;
+  break-inside: avoid;
+}
+
+.depart,
+.arrivee {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  padding-left: var(--e7);
+}
+
+.depart::before,
+.arrivee::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 2rem;
+  height: 2rem;
+  border: 8px solid var(--echange);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.entre {
+  position: relative;
+  padding: var(--e3) 0 var(--e3) var(--e7);
+}
+
+.entre::before {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  top: 0;
+  bottom: -1rem;
+  width: 0.5rem;
+  background: var(--echange);
+}
+
+.depart::after {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  top: 1rem;
+  bottom: 0;
+  width: 0.5rem;
+  background: var(--echange);
+}
+
+.entre .nombre {
+  font-size: var(--t-sous-titre);
+  font-weight: 700;
+}
+
+.code {
+  font-size: var(--t-sous-titre);
+  font-weight: 700;
+  line-height: 2rem;
+}
+
+.sans {
+  border-bottom: 1px solid var(--ligne);
+}
+
+.sans li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e4);
+  max-width: none;
+  padding-block: var(--e2);
+  border-top: 1px solid var(--ligne);
+}
+
+.sans .bouton {
+  flex: none;
+}
+
+.cote dl {
+  display: grid;
+  gap: var(--e4);
+}
+
+@media (min-width: 768px) {
+  .totaux .nombre {
+    font-size: var(--t-titre-2);
+  }
+
+  .lignes li {
+    grid-template-columns: minmax(0, 1fr) 7rem minmax(0, 1fr);
+  }
+
+  .depart,
+  .arrivee {
+    padding: var(--e7) var(--e4) 0 0;
+  }
+
+  .entre {
+    padding: 0;
+    text-align: center;
+  }
+
+  /* D'une station à l'autre d'un seul trait, sous le pourcentage. */
+  .depart::after {
+    inset: 0.75rem -8rem auto 1rem;
+    width: auto;
+    height: 0.5rem;
+  }
+
+  .entre::before {
+    display: none;
+  }
+
+  .entre .nombre {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    padding-inline: var(--e2);
+    background: var(--surface);
+    line-height: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .colonnes {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+}
+
+@media print {
+  .colonnes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

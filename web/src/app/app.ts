@@ -1,16 +1,57 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { DOCUMENT } from '@angular/common';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, inject, Injector, signal } from '@angular/core';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Fil } from './commun/fil';
+import { Icone } from './commun/icone';
+import { ZoneMessage } from './commun/messages';
 import { ETAPES } from './etapes/etapes';
+import { DossierService } from './parcours/dossier';
 import { ThemeService } from './theme/theme';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Fil, Icone, ZoneMessage],
   templateUrl: './app.html',
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
+  private readonly document = inject(DOCUMENT);
+  private readonly injecteur = inject(Injector);
   protected readonly etapes = ETAPES;
   protected readonly theme = inject(ThemeService);
+  protected readonly faites = inject(DossierService).faites;
+
+  private readonly chemin = signal<string | null>(null);
+  protected readonly accueil = computed(() => (this.chemin() ?? '/') === '/');
+
+  constructor() {
+    const abonnement = inject(Router).events.subscribe((e) => {
+      if (!(e instanceof NavigationEnd)) return;
+      const chemin = e.urlAfterRedirects.split('?')[0];
+      const avant = this.chemin();
+      this.chemin.set(chemin);
+      // Changement d'écran (pas la première page, ni un choix dans la même page) : haut de page et focus sur le titre.
+      if (avant !== null && avant !== chemin) this.annoncerEcran();
+    });
+    inject(DestroyRef).onDestroy(() => abonnement.unsubscribe());
+  }
+
+  /** Lien d'évitement : le hash de l'adresse sert au routage, donc le focus est déplacé ici. */
+  protected allerAuContenu(e: Event): void {
+    e.preventDefault();
+    this.document.getElementById('contenu')?.focus();
+  }
+
+  private annoncerEcran(): void {
+    afterNextRender(
+      () => {
+        this.document.defaultView?.scrollTo?.({ top: 0, behavior: 'instant' });
+        const titre = this.document.querySelector<HTMLElement>('main h1');
+        titre?.setAttribute('tabindex', '-1');
+        titre?.focus({ preventScroll: true });
+      },
+      { injector: this.injecteur },
+    );
+  }
 }

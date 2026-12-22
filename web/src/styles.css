@@ -1,42 +1,93 @@
-/* Thème « Graphite » (cahier des charges, section Interface). Police auto-hébergée par @fontsource. */
-@import '@fontsource/source-sans-3/400.css';
-@import '@fontsource/source-sans-3/600.css';
+/*
+ * Système visuel « Réseau » : le cheminement comme un plan de métro. Chaque cours est une station, chaque préalable une
+ * ligne, l'échange a sa propre ligne (magenta).
+ *
+ * Toutes les couleurs, tailles, espacements, rayons, ombres et durées sont des jetons définis ici ; les écrans n'en
+ * écrivent aucun en dur (vérifié par pipeline/interface/jetons.test.ts, avec les contrastes en clair et en sombre).
+ */
+@import '@fontsource/overpass/400.css';
+@import '@fontsource/overpass/600.css';
+@import '@fontsource/overpass/700.css';
 
 :root {
+  /* Sans choix mémorisé, le thème suit le système ; `light-dark()` prend la valeur du thème affiché. */
+  color-scheme: light dark;
+
+  /* Couleurs, selon leur rôle */
+  --fond: light-dark(#eef2f5, #0e1a26);
+  --surface: light-dark(#ffffff, #172635);
+  --encre: light-dark(#0f1f2e, #e8eff5);
+  --secondaire: light-dark(#475a6b, #a9bac9);
+  --ligne: light-dark(#d3dce4, #2a3d50);
+  --contour: light-dark(#738594, #7089a0);
+  --primaire: light-dark(#1151a3, #8cbbff);
+  --sur-primaire: light-dark(#ffffff, #0e1a26);
+  --echange: light-dark(#a3195b, #ff8fc0);
+  --echange-fond: light-dark(#fdeaf4, #3a2036);
+  --sur-echange: light-dark(#0f1f2e, #ffe6f2);
+  --succes: light-dark(#0b7347, #69d9a5);
+  --alerte: light-dark(#8f5400, #ffc168);
+  --erreur: light-dark(#b3202c, #ff9c9c);
+  --ombre: light-dark(#0f1f2e26, #00000080);
+  --voile: light-dark(#0f1f2e99, #000000a6);
+
+  /* Texte : rapport 1,25 (13, 16, 20, 25, 31, 39 px) */
+  --police: 'Overpass', system-ui, sans-serif;
+  --t-petit: 0.8125rem;
+  --t-corps: 1rem;
+  --t-sous-titre: 1.25rem;
+  --t-titre-3: 1.5625rem;
+  --t-titre-2: 1.9375rem;
+  --t-titre-1: 2.4375rem;
+  --interligne: 1.5;
+  --interligne-titre: 1.2;
+
+  /* Espacement : 4, 8, 12, 16, 24, 32, 48, 64 px */
+  --e1: 0.25rem;
+  --e2: 0.5rem;
+  --e3: 0.75rem;
+  --e4: 1rem;
+  --e5: 1.5rem;
+  --e6: 2rem;
+  --e7: 3rem;
+  --e8: 4rem;
+
+  /* Rayons : contrôle, bloc, carte. Ombres : posé, soulevé, au-dessus de tout. */
+  --r-controle: 1.5rem;
+  --r-bloc: 1rem;
+  --r-carte: 1.5rem;
+  --o-pose: 0 1px 3px var(--ombre);
+  --o-souleve: 0 4px 12px var(--ombre);
+  --o-dessus: 0 8px 32px var(--ombre);
+
+  /* Mouvement : court (survol), moyen (entrée), long (déplacement) ; ease-out à l'entrée, ease-in à la sortie */
+  --d-court: 150ms;
+  --d-moyen: 300ms;
+  --d-long: 400ms;
+  --d-attente: 1600ms;
+  --entree: cubic-bezier(0, 0, 0.2, 1);
+  --sortie: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Hauteurs de la coquille, pour que rien ne passe sous l'en-tête ni sous les barres du bas */
+  --cible: 2.75rem;
+  --h-tete: 0rem;
+  --h-barre: 4rem;
+  --marge: var(--e4);
+}
+
+:root[data-theme='clair'] {
   color-scheme: light;
-  --fond: #fafaf9;
-  --surface: #ffffff;
-  --encre: #1c1917;
-  --secondaire: #57534e;
-  --ligne: #e7e5e4;
-  --accent: #4338ca;
-  /* Avertissements (préalables, crédits) : ambre sobre, contraste AA sur le fond et les surfaces. */
-  --alerte: #b45309;
-  --police: 'Source Sans 3', system-ui, sans-serif;
 }
 
 :root[data-theme='sombre'] {
   color-scheme: dark;
-  --fond: #121212;
-  --surface: #1a1a1a;
-  --encre: #e7e5e4;
-  --secondaire: #a8a29e;
-  --ligne: #262626;
-  --accent: #a5b4fc;
-  --alerte: #fbbf24;
 }
 
-/* Sans choix mémorisé, le thème suit le système. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='clair']) {
-    color-scheme: dark;
-    --fond: #121212;
-    --surface: #1a1a1a;
-    --encre: #e7e5e4;
-    --secondaire: #a8a29e;
-    --ligne: #262626;
-    --accent: #a5b4fc;
-    --alerte: #fbbf24;
+@media (min-width: 768px) {
+  :root {
+    --h-tete: 4rem;
+    --h-barre: 0rem;
+    --marge: var(--e5);
   }
 }
 
@@ -51,45 +102,102 @@ html {
   color: var(--encre);
   font-family: var(--police);
   font-size: 100%;
-  line-height: 1.5;
+  line-height: var(--interligne);
+  scroll-padding-block: calc(var(--h-tete) + var(--e8)) calc(var(--h-barre) + var(--e8) + var(--e4));
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
 }
 
-a {
-  color: var(--accent);
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: var(--interligne-titre);
+  text-wrap: balance;
 }
 
 h1 {
-  margin: 0 0 1rem;
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1.2;
+  font-size: var(--t-titre-3);
+}
+
+h1:focus {
+  outline: none;
 }
 
 h2 {
-  margin: 2rem 0 0.75rem;
-  font-size: 1.25rem;
+  font-size: var(--t-sous-titre);
+}
+
+h3 {
+  font-size: var(--t-corps);
+}
+
+@media (min-width: 768px) {
+  h1 {
+    font-size: var(--t-titre-2);
+  }
+}
+
+p,
+li {
+  max-width: 75ch;
+}
+
+b,
+strong,
+dt {
   font-weight: 600;
 }
 
-button,
-select {
-  font: inherit;
-  color: var(--encre);
+a {
+  color: var(--primaire);
+  text-underline-offset: 3px;
 }
 
-/* Commun aux étapes ---------------------------------------------------------------------------------------- */
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primaire);
+  outline-offset: 2px;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+/* Texte ---------------------------------------------------------------------------------------------------- */
 
 .secondaire {
   color: var(--secondaire);
+}
+
+.petit {
+  font-size: var(--t-petit);
 }
 
 .non-disponible {
@@ -97,9 +205,20 @@ select {
   font-style: italic;
 }
 
-.erreur,
+.succes {
+  color: var(--succes);
+}
+
 .alerte {
   color: var(--alerte);
+}
+
+.erreur {
+  color: var(--erreur);
+}
+
+.nombre {
+  font-variant-numeric: tabular-nums;
 }
 
 .visuellement-cache {
@@ -111,15 +230,186 @@ select {
   white-space: nowrap;
 }
 
-.formulaire {
+.avec-icone {
+  display: flex;
+  align-items: start;
+  gap: var(--e2);
+}
+
+/* Mise en page --------------------------------------------------------------------------------------------- */
+
+.page {
+  display: block;
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--marge);
+}
+
+/* Chaque écran remplit la hauteur : la barre du bas reste en bas, même sur une page courte. */
+main,
+main > router-outlet + * {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+main app-suite {
+  margin-top: auto;
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e4) var(--e7);
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: var(--e5);
+}
+
+.intro > :first-child {
   display: grid;
-  gap: 1.25rem;
-  max-width: 32rem;
+  gap: var(--e2);
+  max-width: 62ch;
+}
+
+/* Sur téléphone, un détail ouvert prend la place de l'introduction (le titre reste lu). */
+@media (max-width: 767.98px) {
+  .intro.replie {
+    margin: 0;
+  }
+
+  .intro.replie > :not(:first-child),
+  .intro.replie p {
+    display: none;
+  }
+
+  .intro.replie h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Liste à gauche, détail à droite ; sur téléphone, l'un ou l'autre (`data-vue`). */
+.deux {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e5);
+  align-items: start;
+  padding-bottom: var(--e7);
+}
+
+.deux .retour {
+  justify-self: start;
+}
+
+@media (max-width: 767.98px) {
+  .deux[data-vue='detail'] > .col-liste,
+  .deux[data-vue='liste'] > .col-detail {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .deux {
+    grid-template-columns: 18rem minmax(0, 1fr);
+  }
+
+  .deux .retour {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .deux {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: var(--e6);
+  }
+}
+
+.col-liste,
+.col-detail {
+  display: grid;
+  gap: var(--e5);
+  align-content: start;
+  min-width: 0;
+}
+
+/* Boutons et champs ---------------------------------------------------------------------------------------- */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e2);
+  min-height: var(--cible);
+  padding: var(--e1) var(--e4);
+  border: 1px solid var(--contour);
+  border-radius: var(--r-controle);
+  background: var(--surface);
+  color: var(--encre);
+  line-height: var(--interligne-titre);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--d-court) var(--entree),
+    border-color var(--d-court) var(--entree),
+    transform var(--d-court) var(--entree);
+}
+
+.bouton:hover {
+  border-color: var(--encre);
+  background: color-mix(in srgb, var(--encre) 6%, var(--surface));
+}
+
+.bouton:active {
+  transform: scale(0.98);
+}
+
+.bouton.principal {
+  min-height: var(--e7);
+  padding-inline: var(--e5);
+  border-color: var(--primaire);
+  background: var(--primaire);
+  color: var(--sur-primaire);
+  font-weight: 600;
+}
+
+.bouton.principal:hover {
+  background: color-mix(in srgb, var(--primaire) 86%, var(--encre));
+}
+
+.bouton.icone {
+  flex: none;
+  width: var(--cible);
+  padding: 0;
+  border-color: transparent;
+  background: none;
+}
+
+.bouton.icone:hover {
+  background: color-mix(in srgb, var(--encre) 8%, transparent);
+}
+
+.bouton[aria-pressed='true'].retenu {
+  border-color: var(--succes);
+  color: var(--succes);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e3);
+  align-items: center;
 }
 
 .champ {
   display: grid;
-  gap: 0.375rem;
+  gap: var(--e2);
 }
 
 .champ label {
@@ -128,37 +418,239 @@ select {
 
 select {
   width: 100%;
-  min-height: 2.5rem;
-  padding: 0.375rem 0.5rem;
-  background: var(--surface);
-  border: 1px solid var(--ligne);
-  border-radius: 0.375rem;
-}
-
-.bouton {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.5rem;
-  padding: 0.375rem 0.875rem;
-  background: var(--surface);
-  border: 1px solid var(--ligne);
-  border-radius: 0.375rem;
+  min-height: var(--e7);
+  padding: var(--e1) var(--e4);
+  border: 1px solid var(--contour);
+  padding-right: var(--e7);
+  border-radius: var(--r-controle);
+  background:
+    linear-gradient(45deg, transparent 50%, var(--secondaire) 50%) right 1.34rem center / 0.375rem 0.375rem no-repeat,
+    linear-gradient(135deg, var(--secondaire) 50%, transparent 50%) right 1rem center / 0.375rem 0.375rem no-repeat,
+    var(--surface);
+  appearance: none;
+  text-overflow: ellipsis;
   cursor: pointer;
 }
 
-.bouton:hover {
-  border-color: var(--secondaire);
+select:hover {
+  border-color: var(--encre);
 }
 
-.bouton[aria-pressed='true'],
-.bouton.principal {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--surface);
+/* Blocs ---------------------------------------------------------------------------------------------------- */
+
+.carte {
+  display: grid;
+  gap: var(--e5);
+  padding: var(--e4);
+  border-radius: var(--r-carte);
+  background: var(--surface);
+}
+
+@media (min-width: 768px) {
+  .carte {
+    padding: var(--e6);
+  }
+}
+
+.vide {
+  display: grid;
+  gap: var(--e3);
+  justify-items: start;
+  padding: var(--e6) var(--e5);
+  border: 1px dashed var(--contour);
+  border-radius: var(--r-bloc);
+}
+
+/* Lignes d'une liste à choisir (cours, universités) */
+.liste {
+  display: grid;
+  gap: var(--e1);
+}
+
+.liste > li > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+  min-height: var(--e8);
+  padding: var(--e2) var(--e4);
+  border-radius: var(--r-bloc);
+  color: var(--encre);
+  text-decoration: none;
+  transition: background var(--d-court) var(--entree);
+}
+
+.liste > li > a:hover {
+  background: color-mix(in srgb, var(--encre) 6%, transparent);
+}
+
+.liste > li > a:hover .nom {
+  text-decoration: underline;
+}
+
+.liste > li > a[aria-current='true'] {
+  background: var(--surface);
+  box-shadow:
+    inset 4px 0 0 var(--echange),
+    var(--o-pose);
+}
+
+.liste .nom {
+  font-weight: 600;
+}
+
+.liste .detail {
+  display: block;
+  color: var(--secondaire);
+  font-size: var(--t-petit);
+  line-height: 1.3;
+}
+
+.liste .valeur {
+  flex: none;
+  font-size: var(--t-sous-titre);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.liste .valeur.nulle {
+  color: var(--secondaire);
+  font-size: var(--t-petit);
+  font-weight: 400;
+}
+
+/* Contenu ouvert à la demande */
+details > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: var(--cible);
+  border-radius: var(--r-bloc);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details > summary::before {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline: var(--e1);
+  border: solid var(--secondaire);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  transition: transform var(--d-court) var(--entree);
+}
+
+details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+details > summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/*
+ * Trajet : une ligne et ses arrêts. `bout` = terminus, `manque` = arrêt non desservi, `attente` = pas encore choisi.
+ */
+.trajet {
+  position: relative;
+}
+
+.trajet > li {
+  position: relative;
+  max-width: none;
+  min-height: 2.25rem;
+  padding: 0 0 var(--e3) 3.25rem;
+}
+
+.trajet > li::before {
+  content: '';
+  position: absolute;
+  left: 0.875rem;
+  top: 0.875rem;
+  bottom: -0.875rem;
+  width: 0.5rem;
+  background: var(--trait, var(--echange));
+}
+
+.trajet > li:last-child::before {
+  display: none;
+}
+
+.trajet > li::after {
+  content: '';
+  position: absolute;
+  left: 0.625rem;
+  top: var(--e1);
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--trait, var(--echange));
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.trajet > li.bout {
+  padding-bottom: var(--e5);
+}
+
+.trajet > li.bout::after {
+  left: 0.125rem;
+  top: 0;
+  width: 2rem;
+  height: 2rem;
+  border-width: 8px;
+}
+
+.trajet > li.manque {
+  color: var(--alerte);
+  font-weight: 600;
+}
+
+.trajet > li.manque::after {
+  border: 3px dashed var(--alerte);
 }
 
 /* Un état de lecture vide (données là) ne prend pas de place dans une grille. */
 app-etat-lecture:empty {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Impression (Bilan, ou PDF depuis le navigateur) : encre sur papier, sans la navigation. */
+@media print {
+  :root {
+    color-scheme: light !important;
+    --fond: #ffffff;
+    --h-tete: 0rem;
+    --h-barre: 0rem;
+  }
+
+  .ecran-seulement {
+    display: none !important;
+  }
+
+  .carte {
+    padding: 0;
+  }
+
+  * {
+    print-color-adjust: exact;
+  }
 }
