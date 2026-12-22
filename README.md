@@ -13,7 +13,9 @@ Montréal, tu vois où partir et quels cours y faire, et chaque chiffre mène à
    veux faire en échange ; les règles de Poly s'appliquent pendant que tu coches.
 3. **Université.** Un globe, puis une fiche : places, moyenne exigée, tests de langue, nombre de candidats.
 4. **Correspondance.** Pour chaque cours, les cours d'accueil qui lui ressemblent, les notions couvertes, celles qui
-   manquent, et le lien vers la description officielle.
+   manquent, et le lien vers la description officielle. Tu retiens celui que tu veux.
+5. **Bilan.** Ton plan d'échange : cours retenus, crédits, sources et prochaine démarche, à imprimer ou à enregistrer
+   en PDF.
 
 **Couvert aujourd'hui :** génie logiciel, 5 cohortes (28 grilles), 4 universités de Corée du Sud (KAIST, Korea
 University, POSTECH, Seoul National University), 804 cours d'accueil publiés, dont 389 comparés.
@@ -95,6 +97,7 @@ npm run dev        # http://localhost:4200
 | [`shared/mvp/`](shared/mvp) | Contrat de données et règles officielles de Poly, avec leur source |
 | [`data/`](data) | Critères gelés, paires jugées, transcriptions, preuves |
 | [`docs/decisions.md`](docs/decisions.md) | Les décisions et leurs raisons |
+| [`docs/interface.md`](docs/interface.md) | L'interface : 37 critères, leur preuve et ce qui n'est pas garanti |
 
 ## Qui a fait quoi
 
