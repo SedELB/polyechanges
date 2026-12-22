@@ -24,7 +24,8 @@
     "accord": "cd .. && tsx pipeline/cli/accord.ts",
     "donnees:grilles": "cd .. && tsx pipeline/mvp/cli/telechargerGrilles.ts",
     "cours-hotes": "cd .. && tsx pipeline/mvp/cli/cours-hotes.ts",
-    "donnees": "cd .. && tsx pipeline/mvp/cli/donnees.ts"
+    "donnees": "cd .. && tsx pipeline/mvp/cli/donnees.ts",
+    "catalogue:kaist": "cd .. && tsx pipeline/catalogue/cli/kaist.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

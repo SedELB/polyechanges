@@ -69,6 +69,18 @@ un cours est une station, un préalable est une ligne, l'échange a sa propre li
 La page du programme n'est pas versionnée, et trois fichiers de test la lisaient : ils auraient échoué partout ailleurs.
 Ils lisent un extrait versionné ; quand la vraie page est là, un test vérifie que l'extrait en est la copie.
 
+### Catalogue complet de KAIST
+Première étape d'une base de cours : tous les cours d'informatique et de génie électrique de KAIST dans un seul fichier
+(`data/catalogue/`), prêt pour MongoDB plus tard. Le site ne l'utilise pas encore.
+
+- Tout est gardé, recherche et séminaires compris : l'ancien lecteur en retirait 12.
+- Titres et descriptions en français et en anglais, texte original toujours à côté. KAIST n'a plus de version anglaise de
+  sa page d'informatique.
+- 16 catégories à nous. Écarté : les 8 domaines officiels de KAIST, qui ne couvrent que 59 des 154 cours d'informatique
+  et utilisent les anciens codes.
+- Traduction par une IA, enregistrée dans un fichier à part et liée au texte exact : si KAIST change un texte, la
+  traduction est à refaire. Écarté : un service de traduction payant.
+
 ## 15 décembre 2026 : données et écrans
 
 - **Orientations 2022-2024** : grille Classique, plus une section par orientation. Les coquilles du PDF sont gardées
