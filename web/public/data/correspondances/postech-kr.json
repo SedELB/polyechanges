@@ -687,6 +687,72 @@
     },
     {
       "sigle": "INF1600",
+      "coursHote": "EECE372",
+      "pourcentage": 63.63636363636363,
+      "notionsCouvertes": [
+        {
+          "id": "microcomputer-components",
+          "libelle": "composants d'un micro-ordinateur : microprocesseur, mémoires et bus"
+        },
+        {
+          "id": "polling-interrupts",
+          "libelle": "scrutation et interruption"
+        },
+        {
+          "id": "memory-hierarchy",
+          "libelle": "hiérarchie de mémoire"
+        },
+        {
+          "id": "cache",
+          "libelle": "mémoire cache"
+        },
+        {
+          "id": "execution-cycle",
+          "libelle": "boucle d'exécution sur un processeur simple"
+        },
+        {
+          "id": "instruction-encoding",
+          "libelle": "représentation des instructions binaires et mnémoniques"
+        },
+        {
+          "id": "addressing-modes",
+          "libelle": "adressage, alignement et représentation des données"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "peripherals",
+          "libelle": "périphériques"
+        },
+        {
+          "id": "assembly-programming",
+          "libelle": "programmation en assembleur"
+        },
+        {
+          "id": "assembly-high-level",
+          "libelle": "lien entre l'assembleur et un langage de haut niveau"
+        },
+        {
+          "id": "pipeline",
+          "libelle": "pipeline du microprocesseur"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Communs : microprocesseur, jeu d'instructions, modes d'adressage, périphériques, interruptions, gestion de mémoire. Non mentionnés : programmation en assembleur, caches, représentation des données, lien avec langage de haut niveau, pipeline.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF1600",
       "coursHote": "CSED241",
       "pourcentage": 54.54545454545454,
       "notionsCouvertes": [
@@ -2200,69 +2266,6 @@
       "relecture": {
         "jugement": "faible",
         "raison": "Vulnérabilités logicielles, exploitation et contre-mesures communes et approfondies ; manquent cryptographie, contrôle d'accès, sécurité web et réseau, gestion du risque et cadre légal.",
-        "relueLe": "2026-12-22"
-      }
-    },
-    {
-      "sigle": "INF8102",
-      "coursHote": "EECE472",
-      "pourcentage": 20,
-      "notionsCouvertes": [
-        {
-          "id": "identity-and-access-management",
-          "libelle": "gestion des identités et des accès"
-        },
-        {
-          "id": "data-protection",
-          "libelle": "protection des données"
-        }
-      ],
-      "notionsManquantes": [
-        {
-          "id": "cloud-computing-concepts",
-          "libelle": "concepts de l'infonuagique"
-        },
-        {
-          "id": "cloud-dependability-and-security",
-          "libelle": "sûreté de fonctionnement et sécurité dans le nuage"
-        },
-        {
-          "id": "secure-configuration-management",
-          "libelle": "gestion sécurisée des configurations"
-        },
-        {
-          "id": "cloud-networking",
-          "libelle": "mise en réseau"
-        },
-        {
-          "id": "logging",
-          "libelle": "journalisation"
-        },
-        {
-          "id": "regulatory-compliance",
-          "libelle": "conformité"
-        },
-        {
-          "id": "incident-response",
-          "libelle": "réponse aux incidents"
-        },
-        {
-          "id": "penetration-testing",
-          "libelle": "tests de pénétration"
-        }
-      ],
-      "poly": {
-        "credits": 3,
-        "heures": "3-1.5-4.5"
-      },
-      "hote": {
-        "credits": 3,
-        "heures": "3 h de cours par semaine"
-      },
-      "horsListe": true,
-      "relecture": {
-        "jugement": "faible",
-        "raison": "Commun : contrôle d'accès, chiffrement et protection des données ; manquent infonuagique, configurations sécurisées, journalisation, conformité, réponse aux incidents et tests de pénétration.",
         "relueLe": "2026-12-22"
       }
     },
@@ -6967,8 +6970,8 @@
       },
       "horsListe": true,
       "relecture": {
-        "jugement": "faible",
-        "raison": "Contrôle d'accès en commun, mais survol général de la sécurité de l'information; noyaux sécurisés, intégrité de flux de contrôle et isolation de processus absents.",
+        "jugement": "pas-equivalent",
+        "raison": "Seul le contrôle d'accès est commun; intégrité de flux de contrôle, noyaux de sécurité, sécurité de Windows, Unix ou Android et isolation par conteneurs sont absents.",
         "relueLe": "2026-12-22"
       }
     },
@@ -11327,6 +11330,56 @@
     },
     {
       "sigle": "LOG8704",
+      "coursHote": "EECE411",
+      "pourcentage": 28.57142857142857,
+      "notionsCouvertes": [
+        {
+          "id": "virtual-reality",
+          "libelle": "réalité virtuelle : tendances et applications"
+        },
+        {
+          "id": "augmented-reality",
+          "libelle": "réalité augmentée : tendances et applications"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "mixed-reality",
+          "libelle": "réalité mixte"
+        },
+        {
+          "id": "extended-reality-development-cycle",
+          "libelle": "cycle de développement en réalité étendue"
+        },
+        {
+          "id": "extended-reality-design-techniques",
+          "libelle": "techniques de conception en réalité étendue"
+        },
+        {
+          "id": "camera-and-control",
+          "libelle": "caméra et contrôle"
+        },
+        {
+          "id": "extended-reality-use-cases",
+          "libelle": "usages de la réalité étendue"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Technologies matérielles d'affichage (LCD, OLED) ; la réalité virtuelle et augmentée n'y est qu'un usage cité, sans développement logiciel ni conception d'interactions.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG8704",
       "coursHote": "EECE552",
       "pourcentage": 28.57142857142857,
       "notionsCouvertes": [
@@ -11576,6 +11629,76 @@
       "relecture": {
         "jugement": "faible",
         "raison": "Commun : concepts de réalité virtuelle et petits projets ; centré sur présence, rendu par images et systèmes distribués, sans réalité augmentée ni cycle de développement logiciel.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "MTH1008",
+      "coursHote": "EECE583",
+      "pourcentage": 75,
+      "notionsCouvertes": [
+        {
+          "id": "gaussian-elimination",
+          "libelle": "élimination à l'aide de matrices"
+        },
+        {
+          "id": "matrix-operations-inverse",
+          "libelle": "opérations matricielles et inverses"
+        },
+        {
+          "id": "vector-spaces",
+          "libelle": "espaces de vecteurs et noyau"
+        },
+        {
+          "id": "orthogonality-projections",
+          "libelle": "orthogonalité et projections"
+        },
+        {
+          "id": "least-squares",
+          "libelle": "approximations par moindres carrés"
+        },
+        {
+          "id": "gram-schmidt",
+          "libelle": "bases orthogonales et procédé de Gram-Schmidt"
+        },
+        {
+          "id": "eigenvalues",
+          "libelle": "valeurs propres et vecteurs propres"
+        },
+        {
+          "id": "positive-definite",
+          "libelle": "matrices symétriques et définies positives"
+        },
+        {
+          "id": "svd",
+          "libelle": "décomposition en valeurs singulières"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "lu-factorization",
+          "libelle": "factorisations A=LU et A=LDU"
+        },
+        {
+          "id": "rank-basis-dimension",
+          "libelle": "rang, indépendance, base et dimension"
+        },
+        {
+          "id": "diagonalization",
+          "libelle": "diagonalisation"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-2-4"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Couvre matrices, systèmes linéaires, espaces vectoriels, valeurs propres, matrices orthogonales et définies positives, moindres carrés et décompositions ; Gram-Schmidt, valeurs singulières et matrices hermitiennes ne sont pas nommés.",
         "relueLe": "2026-12-22"
       }
     },

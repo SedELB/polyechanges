@@ -1,5 +1,5 @@
 {
- "methode": "Relecture à l'aveugle par une intelligence artificielle (cinq juges séparés, Claude Opus 5.6) : chaque juge a lu les deux descriptions, les crédits et les heures, sans le pourcentage ni le critère. Paires : toutes celles que le critère v1 affichait (114) et 26 témoins tirés au hasard parmi les paires écartées, mélangés. Les 15 paires de plus de 50 % et 15 autres ont été lues par un second juge ; l'avis le plus sévère est retenu. Ces avis n'ont servi à régler aucun critère. Second tour, même jour et mêmes consignes, cinq autres juges : les 114 paires des cours au choix que le critère v2 affiche et 26 nouveaux témoins ; second avis pour les 16 paires de plus de 50 % et 15 autres. Troisième tour, même jour et mêmes consignes, douze autres juges : pour chaque cours de Poly et chaque université, les deux cours les plus proches selon les notions et les deux plus proches selon la description entière, même sous 25 % (603 paires jamais relues), et 21 nouveaux témoins. Puis trois autres juges : second avis pour les 51 paires jugées élevées ou moyennes qui n'en avaient qu'un, mélangées à 21 paires faibles. Quatrième tour, même jour et mêmes consignes, huit autres juges : les paires des cours ajoutés depuis les catalogues des universités, choisies par la même règle (399 paires), et 17 nouveaux témoins. Puis deux autres juges : second avis pour les 36 paires jugées élevées ou moyennes, mélangées à 14 paires faibles. Un cours de Seoul National University (4190.676), publié avec la description d'un autre cours, a ensuite été retiré de la comparaison ; un dernier juge a lu la paire qui prend sa place, mélangée à 14 nouveaux témoins.",
+ "methode": "Relecture à l'aveugle par une intelligence artificielle (cinq juges séparés, Claude Opus 5.6) : chaque juge a lu les deux descriptions, les crédits et les heures, sans le pourcentage ni le critère. Paires : toutes celles que le critère v1 affichait (114) et 26 témoins tirés au hasard parmi les paires écartées, mélangés. Les 15 paires de plus de 50 % et 15 autres ont été lues par un second juge ; l'avis le plus sévère est retenu. Ces avis n'ont servi à régler aucun critère. Second tour, même jour et mêmes consignes, cinq autres juges : les 114 paires des cours au choix que le critère v2 affiche et 26 nouveaux témoins ; second avis pour les 16 paires de plus de 50 % et 15 autres. Troisième tour, même jour et mêmes consignes, douze autres juges : pour chaque cours de Poly et chaque université, les deux cours les plus proches selon les notions et les deux plus proches selon la description entière, même sous 25 % (603 paires jamais relues), et 21 nouveaux témoins. Puis trois autres juges : second avis pour les 51 paires jugées élevées ou moyennes qui n'en avaient qu'un, mélangées à 21 paires faibles. Quatrième tour, même jour et mêmes consignes, huit autres juges : les paires des cours ajoutés depuis les catalogues des universités, choisies par la même règle (399 paires), et 17 nouveaux témoins. Puis deux autres juges : second avis pour les 36 paires jugées élevées ou moyennes, mélangées à 14 paires faibles. Un cours de Seoul National University (4190.676), publié avec la description d'un autre cours, a ensuite été retiré de la comparaison ; un dernier juge a lu la paire qui prend sa place, mélangée à 14 nouveaux témoins. Cinquième tour, mêmes consignes : 26 cours de POSTECH dont la fiche n'est qu'en coréen sont comparés avec la description anglaise du guide officiel de 2026. Un juge a lu leurs 6 paires choisies par la même règle, avec 14 nouveaux témoins ; un autre a donné un second avis pour les 2 jugées élevées ou moyennes, mélangées à 12 paires faibles des tours précédents.",
  "relueLe": "2026-12-22",
  "paires": [
   {
@@ -388,6 +388,19 @@
     {
      "jugement": "pas-equivalent",
      "raison": "Cours à sujet variable d'un crédit, description trop générale pour vérifier; rien n'indique l'algèbre de Boole, les circuits combinatoires ou séquentiels."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF1600",
+   "coursHote": "CS.10001",
+   "empreinte": "0262fd193b23e341",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Initiation à la programmation structurée ; la structure de l'ordinateur n'est qu'évoquée, sans assembleur, interruptions, hiérarchie de mémoire ni pipeline."
     }
    ]
   },
@@ -3778,6 +3791,10 @@
     {
      "jugement": "faible",
      "raison": "Portes logiques et circuits arithmétiques sont communs, mais le cours vise les circuits CMOS et VLSI; algèbre de Boole, Karnaugh, machines à états et synthèse séquentielle manquent."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Portes logiques et circuits arithmétiques en commun, mais au niveau transistor CMOS et VLSI; algèbre de Boole, Karnaugh, machines à états et synthèse séquentielle manquent."
     }
    ]
   },
@@ -3804,6 +3821,19 @@
     {
      "jugement": "pas-equivalent",
      "raison": "L'accueil couvre les structures de données et le tri ; aucun assembleur, processeur, bus, interruption, cache ni pipeline."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "INF1600",
+   "coursHote": "KECE323",
+   "empreinte": "edf9961b60b0609c",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Physique des semi-conducteurs et dispositifs nanoélectroniques ; rien sur l'assembleur, la hiérarchie de mémoire, les interruptions ou le pipeline."
     }
    ]
   },
@@ -6575,6 +6605,19 @@
   {
    "universite": "korea-kr",
    "sigle": "LOG8235",
+   "coursHote": "KECE399",
+   "empreinte": "5e137ee75bf9e61d",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Stage en industrie au contenu variable ; aucun sujet sur l'intelligence artificielle des personnages, la navigation, l'animation ou la génération procédurale."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "LOG8235",
    "coursHote": "KECE445",
    "empreinte": "6ffc2066f094e86e",
    "temoin": false,
@@ -7179,6 +7222,19 @@
     {
      "jugement": "moyenne",
      "raison": "Probabilités, variables aléatoires simples et multiples, sommes et moyennes à long terme communes ; toute la statistique manque : estimation, tests d'hypothèses, régression."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "MTH2304",
+   "coursHote": "KECE416",
+   "empreinte": "d64bce6ed7c6a34a",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Principes et fabrication des écrans d'affichage ; aucune notion de probabilités, d'estimation, de tests d'hypothèses ou de régression."
     }
    ]
   },
@@ -7885,6 +7941,19 @@
   },
   {
    "universite": "postech-kr",
+   "sigle": "INF1015",
+   "coursHote": "MATH472",
+   "empreinte": "f0f792cc35450d8a",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Ingénierie financière (produits dérivés, portefeuille, risque) ; aucune programmation orientée objet, ni C++, héritage, polymorphisme ou interfaces graphiques."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
    "sigle": "INF1040",
    "coursHote": "CSED353",
    "empreinte": "054d2637ff6d863a",
@@ -7906,6 +7975,19 @@
     {
      "jugement": "pas-equivalent",
      "raison": "Systèmes distribués et pair-à-pair contre profession d'ingénieur, rapports techniques et relations interpersonnelles: matières entièrement différentes."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF1040",
+   "coursHote": "EECE376",
+   "empreinte": "c31ef40399b0937f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Laboratoire d'électronique (communication ultrasonique, drones, apprentissage automatique) ; rien sur la profession d'ingénieur, la rédaction technique ou la communication interpersonnelle."
     }
    ]
   },
@@ -8010,6 +8092,19 @@
     {
      "jugement": "pas-equivalent",
      "raison": "Cours de génie biomédical ; le travail en équipe n'y est qu'un objectif secondaire, sans dynamique de groupe, rétroaction ni gestion de conflits."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF1205",
+   "coursHote": "EECE672",
+   "empreinte": "a0d28f6a8494af82",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Commande linéaire optimale, régulateurs et filtre de Kalman-Bucy ; rien sur la communication interpersonnelle, les conflits ou la dynamique d'équipe."
     }
    ]
   },
@@ -8178,6 +8273,23 @@
   },
   {
    "universite": "postech-kr",
+   "sigle": "INF1600",
+   "coursHote": "EECE372",
+   "empreinte": "39cf1df494e099bb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Communs : microprocesseur, jeu d'instructions, modes d'adressage, périphériques, interruptions, gestion de mémoire. Non mentionnés : programmation en assembleur, caches, représentation des données, lien avec langage de haut niveau, pipeline."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Jeu d'instructions, modes d'adressage, mémoire, entrées-sorties et interruptions sont couverts; pipeline, représentation des données, programmation en assembleur et lien avec un langage de haut niveau ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
    "sigle": "INF1900",
    "coursHote": "CSED504",
    "empreinte": "62b5387a28a4efc9",
@@ -8203,6 +8315,19 @@
     {
      "jugement": "elevee",
      "raison": "Couvre listes, piles, files, arbres binaires et équilibrés, files de priorité, tris, graphes, hachage et recherche de motifs dans les chaînes, soit presque tout le cours."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF2010",
+   "coursHote": "CSED321",
+   "empreinte": "f655d227838719a4",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Théorie des langages (lambda-calcul, systèmes de types, sémantique opérationnelle) ; aucune étude des listes, arbres, tris, files de priorité ou graphes."
     }
    ]
   },
@@ -8733,6 +8858,10 @@
     {
      "jugement": "faible",
      "raison": "Commun : contrôle d'accès, chiffrement et protection des données ; manquent infonuagique, configurations sécurisées, journalisation, conformité, réponse aux incidents et tests de pénétration."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Survol général de la sécurité de l'information; rien sur l'infonuagique, la gestion des configurations, la journalisation, la réponse aux incidents ou les tests de pénétration."
     }
    ]
   },
@@ -8772,6 +8901,19 @@
     {
      "jugement": "pas-equivalent",
      "raison": "Survol technique et sociétal (mots de passe, chiffrement, biométrie) ; gouvernance, modèles organisationnels, équipes de cybersécurité, gestion des risques et plan de recouvrement sont absents."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8103",
+   "coursHote": "EECE754A-Z",
+   "empreinte": "151cdf27287be32b",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Description très générale sur les tendances en communications et traitement du signal ; aucune mention de gouvernance, de gestion des risques ou d'équipes de cybersécurité."
     }
    ]
   },
@@ -8910,6 +9052,19 @@
     {
      "jugement": "faible",
      "raison": "Fouille de données citée comme simple application; cours centré sur les bases distribuées et l'indexation; données aberrantes, graphes, réseaux sociaux et flots absents."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8111",
+   "coursHote": "DISU402",
+   "empreinte": "52cc86d04690935a",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Circuits d'entrée-sortie à haute vitesse et lignes de transmission ; aucune fouille de données, détection d'aberrations, analyse de graphes ou mégadonnées."
     }
    ]
   },
@@ -9509,6 +9664,10 @@
     {
      "jugement": "faible",
      "raison": "Commun : maximum de vraisemblance, maximum a posteriori, estimation bayésienne ; manquent régression, classification linéaire, SVM, arbres, méthodes d'ensemble, réseaux de neurones et processus gaussiens."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Maximum de vraisemblance, maximum a posteriori et estimation bayésienne en commun; régression, classification linéaire, SVM, arbres, ensembles et réseaux de neurones profonds manquent."
     }
    ]
   },
@@ -9776,6 +9935,19 @@
     {
      "jugement": "pas-equivalent",
      "raison": "Cours d'ingénierie radar (équation radar, antennes, fouillis, compression d'impulsions) ; aucun contenu de sécurité ni de protocoles réseau."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8402",
+   "coursHote": "EECE442",
+   "empreinte": "ba6e2ee5af5c1c6a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Normes, modulation et structure des réseaux de communication seulement ; aucune mention de sécurité, d'attaques, de protocoles sécurisés ou de réseaux privés virtuels."
     }
    ]
   },
@@ -10185,6 +10357,23 @@
     {
      "jugement": "faible",
      "raison": "Contrôle d'accès en commun, mais survol général de la sécurité de l'information; noyaux sécurisés, intégrité de flux de contrôle et isolation de processus absents."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Seul le contrôle d'accès est commun; intégrité de flux de contrôle, noyaux de sécurité, sécurité de Windows, Unix ou Android et isolation par conteneurs sont absents."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8602",
+   "coursHote": "EECE591",
+   "empreinte": "5d1af6acecac2e30",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Gestion du développement de dispositifs médicaux ; aucun contenu sur le contrôle d'accès, l'intégrité de flux de contrôle ou l'isolation de processus."
     }
    ]
   },
@@ -10396,6 +10585,19 @@
     {
      "jugement": "pas-equivalent",
      "raison": "Modulation, démodulation et égalisation de canaux ; rien sur la compression audio, image et vidéo, le codage entropique, le tatouage ou l'indexation multimédia."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8770",
+   "coursHote": "EECE442",
+   "empreinte": "58e0b877f8a3c457",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Normes de réseaux et modulation ; rien sur la compression, le codage entropique, le tatouage numérique ou l'indexation d'images et de vidéos."
     }
    ]
   },
@@ -11928,6 +12130,10 @@
     {
      "jugement": "faible",
      "raison": "MapReduce et NoSQL en commun; manquent virtualisation, modèles de service, patrons infonuagiques, migration, ententes de service et sécurité, le but étant l'analyse de données."
+    },
+    {
+     "jugement": "faible",
+     "raison": "MapReduce et NoSQL en commun, mais le cours porte sur le traitement de données massives; virtualisation, modèles de service, migration, SLA et sécurité infonuagique manquent."
     }
    ]
   },
@@ -12133,6 +12339,19 @@
   {
    "universite": "postech-kr",
    "sigle": "LOG8704",
+   "coursHote": "EECE411",
+   "empreinte": "3e0443f09a62bdf1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Technologies matérielles d'affichage (LCD, OLED) ; la réalité virtuelle et augmentée n'y est qu'un usage cité, sans développement logiciel ni conception d'interactions."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG8704",
    "coursHote": "EECE490U",
    "empreinte": "e4a89e41ad3d9933",
    "temoin": false,
@@ -12315,6 +12534,19 @@
   {
    "universite": "postech-kr",
    "sigle": "MEC1210",
+   "coursHote": "EECE568",
+   "empreinte": "ff9979dab7fa81eb",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Théorie de la commande optimale ; aucun contenu sur l'énergie, l'entropie, les gaz, les cycles de puissance ou la réfrigération."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MEC1210",
    "coursHote": "MATH200",
    "empreinte": "da45fadac9b00b62",
    "temoin": false,
@@ -12378,6 +12610,36 @@
     {
      "jugement": "elevee",
      "raison": "Élimination, espaces vectoriels, orthogonalité, valeurs et vecteurs propres et matrices définies positives couverts; valeurs singulières, transformations linéaires et matrices complexes ne sont pas nommées."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MTH1008",
+   "coursHote": "CSED703M",
+   "empreinte": "be4cd86bbf842af0",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Traitement d'images médicales 3D et surfaces cérébrales ; transformations affines et fonctions propres y sont des outils, sans enseignement des factorisations, sous-espaces, projections ou diagonalisation."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MTH1008",
+   "coursHote": "EECE583",
+   "empreinte": "1ab99ad1dd702dd7",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Couvre matrices, systèmes linéaires, espaces vectoriels, valeurs propres, matrices orthogonales et définies positives, moindres carrés et décompositions ; Gram-Schmidt, valeurs singulières et matrices hermitiennes ne sont pas nommés."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Équations linéaires, espaces vectoriels, valeurs propres, matrices orthogonales et définies positives, moindres carrés et décompositions sont couverts; Gram-Schmidt et valeurs singulières ne sont pas nommés, niveau plus avancé."
     }
    ]
   },
@@ -12528,6 +12790,10 @@
     {
      "jugement": "faible",
      "raison": "Régression linéaire, régression logistique et composantes principales en commun, au niveau introductif; modèles linéaires généralisés, statistique bayésienne, inférence, diagnostic de modèles et théorie de l'information manquent."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Régression linéaire, régression logistique et composantes principales en commun; modèles linéaires généralisés, inférence bayésienne, Monte-Carlo par chaîne de Markov et théorie de l'information manquent."
     }
    ]
   },
@@ -13582,6 +13848,10 @@
     {
      "jugement": "faible",
      "raison": "Seul le système d'exploitation temps réel est commun; l'accueil vise le matériel ARM, les pilotes et l'optimisation, sans synchronisation, interblocage ni gestion de processus détaillés."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Systèmes temps réel et mémoire abordés, mais le cours vise le matériel ARM, les pilotes et l'optimisation; synchronisation, fils d'exécution, interblocage et ordonnancement ne sont pas mentionnés."
     }
    ]
   },
@@ -13625,6 +13895,10 @@
     {
      "jugement": "faible",
      "raison": "Commun : synchronisation, ordonnancement et systèmes multicœurs ; but différent, la programmation parallèle et les GPU, sans interblocage, gestion de mémoire du noyau ni temps réel."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Synchronisation et ordonnancement en commun, mais le cours vise la programmation parallèle et les GPU; interblocage, gestion de la mémoire par le système et temps réel manquent."
     }
    ]
   },
@@ -14069,6 +14343,10 @@
     {
      "jugement": "faible",
      "raison": "Chiffrement, authentification, sécurité Web et aspects légaux en commun, mais cours grand public; vulnérabilités logicielles, maliciels, systèmes d'exploitation, gestion du risque et protocoles sécurisés manquent."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Chiffrement, authentification, sécurité web et aspects légaux en commun, au niveau grand public; analyse de risque, vulnérabilités logicielles, logiciels malveillants, systèmes d'exploitation et contrôle d'accès manquent."
     }
    ]
   },
@@ -14539,6 +14817,10 @@
     {
      "jugement": "faible",
      "raison": "Apprentissage supervisé, non supervisé, par renforcement et réseaux de neurones en commun; manquent stratégies de recherche, heuristiques, contraintes, logique des propositions, inférence et éthique."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Apprentissage supervisé, non supervisé, par renforcement et réseaux de neurones en commun; recherche heuristique, jeux adverses, programmation par contraintes, logique et inférence manquent."
     }
    ]
   },
@@ -15051,6 +15333,10 @@
     {
      "jugement": "faible",
      "raison": "Sécurité des réseaux abordée comme un thème d'un survol général; protocoles TCP/IP, réseaux mobiles, ad hoc, capteurs, IMS et réseaux privés virtuels non mentionnés."
+    },
+    {
+     "jugement": "faible",
+     "raison": "La sécurité des réseaux n'est qu'un thème parmi d'autres; protocoles TCP/IP, réseaux mobiles, ad hoc, de capteurs, IMS et réseaux privés virtuels ne sont pas mentionnés."
     }
    ]
   },
@@ -16844,6 +17130,19 @@
   },
   {
    "universite": "snu-kr",
+   "sigle": "LOG4715",
+   "coursHote": "M1522.005700",
+   "empreinte": "682df721311d29d7",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Séminaire de recherche sur les architectures de processeurs et de mémoires ; aucun lien avec les mécaniques de jeu, les niveaux ou la production de jeux vidéo."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
    "sigle": "LOG8100",
    "coursHote": "4190.307",
    "empreinte": "092e694533873642",
@@ -17343,6 +17642,19 @@
   {
    "universite": "snu-kr",
    "sigle": "LOG8704",
+   "coursHote": "430.808",
+   "empreinte": "7992a3165e1bc134",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Capteurs, actionneurs, micro-usinage et microsystèmes ; aucun développement logiciel ni conception d'applications en réalité virtuelle ou augmentée."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "LOG8704",
    "coursHote": "M1522.001000",
    "empreinte": "b39e0639f8c26c84",
    "temoin": false,
@@ -17415,6 +17727,10 @@
     {
      "jugement": "faible",
      "raison": "Parallélisme, synchronisation, mémoire, analyse de performance et débogage en commun; tout le contenu propre aux jeux manque: moteur, entité-composante-système, boucle de jeu, réseau multijoueur."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Seuls parallélisme, synchronisation et profilage se recoupent; moteur de jeu, entité-composante-système, boucle de jeu et jeux multijoueurs en réseau sont absents."
     }
    ]
   },

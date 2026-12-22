@@ -29,6 +29,14 @@ catalogues en décrivent 361 de plus : ils sont ajoutés, et leurs paires relues
 - Résultat : 29 équivalences de plus (70 avant, 99 maintenant), et 31 cours de Poly sur 58 en ont au moins une (28 avant).
   Aucune ancienne paire n'a changé.
 
+### La description anglaise du guide quand la fiche est en coréen
+26 cours donnés à POSTECH en 2026 n'étaient pas comparés, car leur fiche n'est qu'en coréen. Le guide officiel de 2026 les
+décrit en anglais : c'est ce texte qui est comparé, et le lien mène au guide. Notre traduction d'un texte coréen ne sert
+jamais au calcul.
+
+- Le code, les crédits et le sujet ont été vérifiés un par un entre la fiche et le guide.
+- Résultat : 2 équivalences de plus (MTH1008 et INF1600), 101 en tout. 15 cours restent en coréen seulement.
+
 ### Critère v2 à la place du v1
 Le v1 donnait 90 % à une paire sans rapport, parce qu'une expression vague validait neuf notions presque synonymes. Le v2
 exige une ressemblance de 0,70 au lieu de 0,55 quand deux notions d'un même cours se ressemblent autant. Écartés : un
@@ -107,6 +115,7 @@ Choix faits d'abord pour KAIST, puis appliqués aux trois autres :
 - **Orientations 2022-2024** : grille Classique, plus une section par orientation. Les coquilles du PDF sont gardées
   (« ST01-LOG »).
 - **Descriptions en coréen seulement** : exclues du calcul, car le modèle ne lit que l'anglais. Le site le dit.
+  Depuis le 22 décembre, la description anglaise du guide officiel est prise quand elle existe.
 - **Plans de cours de POSTECH** : hors de git, car certains nomment des personnes. Le dépôt garde l'adresse, la date et
   l'empreinte de chacun.
 - **Cours à sujet variable** : comparés, avec la mention « le sujet de cette session peut différer ».

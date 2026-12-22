@@ -33,7 +33,21 @@ describe('cours du catalogue ajoutés à la comparaison', () => {
 
   it('laisse de côté un cours sans description, ou déjà sur le site, même sous un autre code', () => {
     const lus = [duCatalogue('B1', { description: null }), duCatalogue('A1'), duCatalogue('B2', { autresCodes: ['A1'] })];
-    expect(ajouterCatalogue(collecte, lus, true)).toEqual(collecte);
+    expect(ajouterCatalogue(collecte, lus, true).cours.map((c) => c.code)).toEqual(['A1']);
+  });
+
+  it('donne à un cours sans description anglaise celle du catalogue, seulement si l’université la publie en anglais', () => {
+    const [a1] = collecte.cours;
+    const ko = { texte: '운영체제의 기본 개념과 구조를 배운다.', plan: '1주 소개', langue: 'ko' as const, source };
+    const en = { texte: 'Processes and memory, from the course page.', plan: null, langue: 'en' as const, source };
+    const de = (description: (typeof a1)['description'], lu: CoursCatalogue) =>
+      ajouterCatalogue({ ...collecte, cours: [{ ...a1, description }] }, [lu], true).cours[0];
+    const anglais = { texte: 'Processes, threads and memory.', plan: null, langue: 'en', source };
+    expect(de(ko, duCatalogue('A1'))).toEqual({ ...a1, description: anglais });
+    expect(de(null, duCatalogue('A1')).description).toEqual(anglais);
+    expect(de(en, duCatalogue('A1')).description).toEqual(en);
+    const traduite = { original: ko.texte, langueOriginale: 'ko' as const, fr: 'x', en: 'Our translation.', enPublie: false };
+    expect(de(ko, duCatalogue('A1', { description: traduite })).description).toEqual(ko);
   });
 
   it('écrit les heures de cours et de laboratoire, ou rien', () => {

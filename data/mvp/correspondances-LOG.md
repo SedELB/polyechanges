@@ -16,8 +16,8 @@ l'ordre à l'écran, pas le %. Une estimation, jamais une équivalence officiell
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | kaist-kr | 378 | 144 | 4 | 1 | 229 | 19 | 93 |
 | korea-kr | 217 | 91 | 38 | 0 | 88 | 10 | 39 |
-| postech-kr | 321 | 280 | 0 | 41 | 0 | 41 | 165 |
-| snu-kr | 249 | 225 | 23 | 1 | 0 | 29 | 148 |
+| postech-kr | 321 | 306 | 0 | 15 | 0 | 43 | 165 |
+| snu-kr | 249 | 225 | 23 | 1 | 0 | 29 | 147 |
 
 ## Relecture à l’aveugle
 
@@ -25,8 +25,8 @@ l'ordre à l'écran, pas le %. Une estimation, jamais une équivalence officiell
 | --- | ---: | ---: | ---: | ---: | ---: |
 | kaist-kr | 4 | 15 | 77 | 16 | 0 |
 | korea-kr | 3 | 7 | 34 | 5 | 0 |
-| postech-kr | 14 | 27 | 117 | 48 | 0 |
-| snu-kr | 8 | 21 | 102 | 46 | 0 |
+| postech-kr | 15 | 28 | 115 | 50 | 0 |
+| snu-kr | 8 | 21 | 101 | 46 | 0 |
 
 ## Répartition des % (paires publiées)
 
@@ -34,8 +34,8 @@ l'ordre à l'écran, pas le %. Une estimation, jamais une équivalence officiell
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | kaist-kr | 62 | 5 | 22 | 11 | 8 | 4 | 0 | 0 | 0 |
 | korea-kr | 30 | 5 | 6 | 3 | 1 | 1 | 2 | 1 | 0 |
-| postech-kr | 57 | 16 | 67 | 32 | 17 | 9 | 7 | 1 | 0 |
-| snu-kr | 59 | 18 | 48 | 17 | 18 | 11 | 3 | 3 | 0 |
+| postech-kr | 56 | 17 | 67 | 32 | 17 | 10 | 8 | 1 | 0 |
+| snu-kr | 58 | 18 | 48 | 17 | 18 | 11 | 3 | 3 | 0 |
 
 ## Équivalences proposées par cours
 
@@ -49,7 +49,7 @@ Nombre de cours d’accueil jugés d’équivalence élevée ou moyenne.
 | INF1040 | — | — | — | — |
 | INF1205 | — | — | — | — |
 | INF1500 | 1 | 1 | 2 | 2 |
-| INF1600 | 1 | 1 | 3 | 2 |
+| INF1600 | 1 | 1 | 4 | 2 |
 | INF2010 | 1 | 1 | 1 | 1 |
 | INF2610 | 1 | 1 | 2 | — |
 | INF2705 | 1 | — | 1 | 1 |
@@ -66,7 +66,7 @@ Nombre de cours d’accueil jugés d’équivalence élevée ou moyenne.
 | LOG3420 | 1 | — | — | — |
 | LOG3430 | — | — | — | — |
 | LOG8371 | — | — | — | — |
-| MTH1008 | — | 1 | 2 | 2 |
+| MTH1008 | — | 1 | 3 | 2 |
 | MTH2304 | — | 1 | 3 | — |
 | MTH3302 | — | — | — | — |
 | PHS1101 | — | — | — | — |
