@@ -37,38 +37,38 @@ export class DonneesService {
   private readonly lus = new Map<string, Promise<Resultat<unknown>>>();
 
   programmes(): Promise<Resultat<Programme[]>> {
-    return this.lire(FICHIERS.programmes());
+    return this.lire(() => FICHIERS.programmes());
   }
 
   /** Cohortes d'un programme, chacune avec ses concentrations. */
   cohortes(programme: string): Promise<Resultat<Cohorte[]>> {
-    return this.lire(FICHIERS.cohortes(programme));
+    return this.lire(() => FICHIERS.cohortes(programme));
   }
 
   grille(programme: string, cohorte: string, concentration: string): Promise<Resultat<Grille>> {
-    return this.lire(FICHIERS.grille(programme, cohorte, concentration));
+    return this.lire(() => FICHIERS.grille(programme, cohorte, concentration));
   }
 
   /** Toutes les universités partenaires, tous pays confondus. */
   universites(): Promise<Resultat<Universite[]>> {
-    return this.lire(FICHIERS.universites());
+    return this.lire(() => FICHIERS.universites());
   }
 
   /** Universités d'un pays (code ISO alpha-2). */
   async universitesDuPays(pays: string): Promise<Resultat<Universite[]>> {
-    return transformer(await this.lire<Universite[]>(FICHIERS.universites()), (u) => u.filter((x) => x.pays === pays));
+    return transformer(await this.lire<Universite[]>(() => FICHIERS.universites()), (u) => u.filter((x) => x.pays === pays));
   }
 
   /** Fiche d'une université ; `absent` si le fichier ou l'université manque. */
   async universite(id: string): Promise<Resultat<Universite>> {
-    const resultat = await this.lire<Universite[]>(FICHIERS.universites());
+    const resultat = await this.lire<Universite[]>(() => FICHIERS.universites());
     if (resultat.etat !== 'ok') return resultat;
     const trouvee = resultat.donnees.find((u) => u.id === id);
     return trouvee ? { etat: 'ok', donnees: trouvee } : { etat: 'absent' };
   }
 
   coursHotes(universite: string): Promise<Resultat<FichierCoursHotes>> {
-    return this.lire(FICHIERS.coursHotes(universite));
+    return this.lire(() => FICHIERS.coursHotes(universite));
   }
 
   /** Correspondances d’une université pour les sigles « À faire en échange » : au-dessus de 50 %, et de 25 à 50 % à part. */
@@ -92,11 +92,18 @@ export class DonneesService {
   }
 
   private async lireCorrespondances(universite: string): Promise<Resultat<Correspondance[]>> {
-    const fichier = await this.lire<FichierCorrespondances>(FICHIERS.correspondances(universite));
+    const fichier = await this.lire<FichierCorrespondances>(() => FICHIERS.correspondances(universite));
     return transformer(fichier, (f) => f.correspondances);
   }
 
-  private lire<T>(chemin: string): Promise<Resultat<T>> {
+  private lire<T>(cheminDe: () => string): Promise<Resultat<T>> {
+    let chemin: string;
+    try {
+      chemin = cheminDe();
+    } catch {
+      // Un choix enregistré illisible donne un identifiant invalide : aucun fichier ne lui correspond.
+      return Promise.resolve({ etat: 'absent' });
+    }
     const deja = this.lus.get(chemin);
     if (deja) return deja as Promise<Resultat<T>>;
     const lecture = this.telecharger<T>(chemin);
