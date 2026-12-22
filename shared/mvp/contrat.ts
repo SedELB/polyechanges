@@ -223,6 +223,8 @@ export interface CoursHote {
   id: string;
   code: string;
   titre: string;
+  /** Titre tel que publié, présent seulement quand `titre` est notre traduction (faite par une IA). */
+  titreOriginal?: string;
   /** Crédits tels que publiés par l'université ; `null` si non publiés. */
   credits: number | null;
   /** Heures telles que publiées (texte), `null` si non publiées. */

@@ -28,6 +28,14 @@ describe('PaireCours', () => {
     expect(niveau(null)).toBe('Non disponible');
   });
 
+  it('garde le titre original à côté d’un titre traduit, et se tait sinon', () => {
+    const element = rendre({ ...COURS_HOTES.cours[0], titre: 'Réseaux', titreOriginal: '전산망 개론' });
+    expect(element.querySelector('.trajet .bout:last-child')?.textContent).toContain('Réseaux');
+    expect(element.querySelector('[lang="ko"]')?.textContent).toBe('전산망 개론');
+    expect(element.textContent).toContain('Titre français traduit par une IA');
+    expect(rendre(COURS_HOTES.cours[0]).textContent).not.toContain('Titre original');
+  });
+
   it('ne dit rien quand la description est celle du cours', () => {
     const element = rendre(COURS_HOTES.cours[0]);
     expect(element.textContent).not.toContain('Description générale');

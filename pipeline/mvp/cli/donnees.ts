@@ -31,6 +31,7 @@ import {
   UNIVERSITES,
   UNIVERSITES_RETENUES,
 } from '../config.js';
+import { lireTitresTraduits } from '../../catalogue/titres.js';
 import { calculerCorrespondances, coursComparables, fermeturesCyclesSup } from '../partenaires/correspondances.js';
 import { lireCollecte, relireCopiesBrutes, versFichierCoursHotes } from '../partenaires/coursHotes.js';
 import { rapportCorrespondances, type ResumeUniversite } from '../partenaires/rapportCorrespondances.js';
@@ -75,7 +76,11 @@ async function main(): Promise<void> {
   const collectes = await Promise.all(
     UNIVERSITES_RETENUES.map((u) => relireCopiesBrutes(lireCollecte(join(DOSSIER_COLLECTE_HOTES, `${u}.json`)), DOSSIER_COPIES_HOTES)),
   );
-  for (const c of collectes) ecrireJson(sortie(FICHIERS.coursHotes(c.universite)), versFichierCoursHotes(c, ferme(c.universite)));
+  for (const c of collectes) {
+    // Les titres traduits ne servent qu'à l'affichage : le calcul lit toujours les titres publiés.
+    const fichier = versFichierCoursHotes(c, ferme(c.universite), lireTitresTraduits(c.universite));
+    ecrireJson(sortie(FICHIERS.coursHotes(c.universite)), fichier);
+  }
   console.log(`cours des universités : ${collectes.map((c) => `${c.universite} ${c.cours.length}`).join(', ')}`);
 
   // Notions (méthode M) des cours de grille : critère gelé, sinon data/mvp/notions-ajoutees.json.

@@ -51,6 +51,9 @@
                     <div class="arrivee">
                       <span class="code">{{ r.hote?.code ?? r.paire.coursHote }}</span>
                       <span>{{ r.hote?.titre ?? 'Titre Non disponible' }}</span>
+                      @if (r.hote?.titreOriginal; as original) {
+                        <span class="petit secondaire">Titre original : <span lang="ko">{{ original }}</span></span>
+                      }
                       @if (r.paire.relecture) {
                         <span class="petit secondaire">Avis d’une IA, pas de Poly</span>
                       }
