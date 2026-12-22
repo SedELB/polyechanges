@@ -3,7 +3,7 @@ import { z } from 'zod';
 import type { FicheMoveOn, Source, TexteSource, Universite } from '../../../shared/mvp/index.js';
 
 /**
- * Universités partenaires retenues, depuis data/universities.json (faits déjà sourcés : MoveOn pour les textes de la
+ * Universités partenaires, depuis data/mvp/partenaires.json (faits déjà sourcés : MoveOn pour les textes de la
  * fiche, Wikipédia pour les coordonnées). Les textes MoveOn sont repris tels quels, chacun avec sa propre source.
  * Rien de nominatif : ni contact d'échange ni commentaires libres ne sont repris.
  */
@@ -40,23 +40,27 @@ function texte(u: Brute, champ: 'places' | 'applications' | 'gpa' | 'languageReq
   return { texte: valeur, source: source(p) };
 }
 
-export function versUniversites(json: unknown, ids: readonly string[]): Universite[] {
+/** MoveOn écrit « 0.0 / 0.0 » quand il n'a pas de position : ce n'est pas un lieu. */
+function coordonnees(u: Brute): Universite['coordonnees'] {
+  const p = u.provenance['coordinates'];
+  if (u.lat === null || u.lng === null || !p || (u.lat === 0 && u.lng === 0)) return null;
+  return { lat: u.lat, lng: u.lng, source: source(p) };
+}
+
+export function versUniversites(json: unknown): Universite[] {
   const toutes = schema.parse(json);
-  return ids.map((id) => {
-    const u = toutes.find((x) => x.id === id);
-    if (!u) throw new Error(`Université ${id} absente de data/universities.json`);
-    const p = u.provenance['coordinates'];
-    const coordonnees = u.lat !== null && u.lng !== null && p ? { lat: u.lat, lng: u.lng, source: source(p) } : null;
+  if (new Set(toutes.map((u) => u.id)).size !== toutes.length) throw new Error('Une université est présente deux fois');
+  return toutes.map((u) => {
     const moveOn: FicheMoveOn = {
       places: texte(u, 'places'),
       gpa: texte(u, 'gpa'),
       tests: texte(u, 'languageRequirements'),
       candidats: texte(u, 'applications'),
     };
-    return { id: u.id, nom: u.name, pays: u.countryCode, coordonnees, moveOn };
+    return { id: u.id, nom: u.name, pays: u.countryCode, coordonnees: coordonnees(u), moveOn };
   });
 }
 
-export function lireUniversites(chemin: string, ids: readonly string[]): Universite[] {
-  return versUniversites(JSON.parse(readFileSync(chemin, 'utf8')), ids);
+export function lireUniversites(chemin: string): Universite[] {
+  return versUniversites(JSON.parse(readFileSync(chemin, 'utf8')));
 }
