@@ -214,6 +214,207 @@
       }
     },
     {
+      "sigle": "INF1015",
+      "coursHote": "KECE443",
+      "pourcentage": 8.333333333333332,
+      "notionsCouvertes": [
+        {
+          "id": "cpp",
+          "libelle": "langage C++"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "dynamic-allocation",
+          "libelle": "allocation dynamique"
+        },
+        {
+          "id": "operator-overloading",
+          "libelle": "surcharge d'opérateur"
+        },
+        {
+          "id": "generic-programming",
+          "libelle": "classes et méthodes génériques"
+        },
+        {
+          "id": "multiple-inheritance",
+          "libelle": "héritage simple et héritage multiple"
+        },
+        {
+          "id": "abstract-classes-polymorphism",
+          "libelle": "classes abstraites et polymorphisme"
+        },
+        {
+          "id": "linear-binary-search",
+          "libelle": "recherches linéaire et dichotomique"
+        },
+        {
+          "id": "simple-sorting",
+          "libelle": "tri simple"
+        },
+        {
+          "id": "data-structure-library",
+          "libelle": "bibliothèque de structures de données et algorithmes"
+        },
+        {
+          "id": "exception-handling",
+          "libelle": "traitement des exceptions"
+        },
+        {
+          "id": "smart-pointers",
+          "libelle": "pointeurs intelligents"
+        },
+        {
+          "id": "event-driven-gui",
+          "libelle": "programmation par événements et interfaces graphiques"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "3-4-5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Le C++ est commun, mais la description trop générale ne permet pas de vérifier héritage, polymorphisme, généricité, exceptions, pointeurs intelligents ou interfaces graphiques.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF1040",
+      "coursHote": "KECE412",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "engineering-profession",
+          "libelle": "la profession d'ingénieur"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "professional-associations",
+          "libelle": "associations et organismes professionnels"
+        },
+        {
+          "id": "engineering-communication",
+          "libelle": "communication orale, écrite et graphique"
+        },
+        {
+          "id": "technical-reports",
+          "libelle": "rédaction et présentation de rapports techniques"
+        },
+        {
+          "id": "professional-practice",
+          "libelle": "exercice professionnel en ingénierie informatique"
+        },
+        {
+          "id": "intellectual-property",
+          "libelle": "propriété intellectuelle"
+        },
+        {
+          "id": "teamwork",
+          "libelle": "travail en équipe"
+        },
+        {
+          "id": "interpersonal-communication",
+          "libelle": "communication interpersonnelle"
+        },
+        {
+          "id": "active-listening-feedback",
+          "libelle": "écoute active et rétroaction"
+        },
+        {
+          "id": "conflict-management",
+          "libelle": "gestion des conflits interpersonnels"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-3-3"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Relations humaines et présentation de rapports sont communes, mais la description est générale; profession d'ingénieur, propriété intellectuelle, rédaction technique et gestion des conflits manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF1205",
+      "coursHote": "KECE412",
+      "pourcentage": 9.090909090909092,
+      "notionsCouvertes": [
+        {
+          "id": "power-leadership",
+          "libelle": "pouvoir et leadership"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "interpersonal-communication",
+          "libelle": "communication interpersonnelle"
+        },
+        {
+          "id": "perception-interpretation",
+          "libelle": "perception, inférence et interprétation"
+        },
+        {
+          "id": "active-listening",
+          "libelle": "écoute active"
+        },
+        {
+          "id": "self-assertion",
+          "libelle": "conscience et affirmation de soi"
+        },
+        {
+          "id": "feedback",
+          "libelle": "rétroaction positive, critique et constructive"
+        },
+        {
+          "id": "conflict-management",
+          "libelle": "gestion des conflits interpersonnels"
+        },
+        {
+          "id": "collaborative-teamwork",
+          "libelle": "travail en équipe collaboratif"
+        },
+        {
+          "id": "group-dynamics",
+          "libelle": "dynamique de groupe"
+        },
+        {
+          "id": "team-decision-making",
+          "libelle": "prise de décisions en équipe"
+        },
+        {
+          "id": "team-cohesion",
+          "libelle": "relations affectives et cohésion"
+        }
+      ],
+      "poly": {
+        "credits": 2,
+        "heures": "3-0-3"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Relations humaines et leadership en commun, mais description très générale; rien sur l'écoute active, la rétroaction, la gestion des conflits ou la dynamique d'équipe.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF1500",
       "coursHote": "KECE207",
       "pourcentage": 36.36363636363637,
@@ -342,6 +543,73 @@
       "relecture": {
         "jugement": "faible",
         "raison": "Représentation de l'information et arithmétique en commun ; algèbre de Boole, Karnaugh, bascules, machines à états et synthèse séquentielle manquent, le cours vise processeur, caches et assembleur.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF1500",
+      "coursHote": "KECE496",
+      "pourcentage": 18.181818181818183,
+      "notionsCouvertes": [
+        {
+          "id": "logic-gates",
+          "libelle": "portes logiques"
+        },
+        {
+          "id": "alu",
+          "libelle": "unité arithmétique et logique"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "digital-data-representation",
+          "libelle": "représentation interne des données dans les systèmes numériques"
+        },
+        {
+          "id": "error-detection-correction",
+          "libelle": "détection et correction d'erreurs"
+        },
+        {
+          "id": "boolean-algebra",
+          "libelle": "algèbre de Boole"
+        },
+        {
+          "id": "combinational-logic",
+          "libelle": "fonctions logiques combinatoires"
+        },
+        {
+          "id": "karnaugh-maps",
+          "libelle": "simplification par tables de Karnaugh"
+        },
+        {
+          "id": "finite-state-machines",
+          "libelle": "machines à états finis"
+        },
+        {
+          "id": "flip-flops",
+          "libelle": "bascules et bistables"
+        },
+        {
+          "id": "sequential-systems",
+          "libelle": "systèmes séquentiels synchrones et asynchrones"
+        },
+        {
+          "id": "multiplexers-registers-counters",
+          "libelle": "multiplexeurs, codeurs, registres, compteurs"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Portes logiques et circuits arithmétiques sont communs, mais le cours vise les circuits CMOS et VLSI; algèbre de Boole, Karnaugh, machines à états et synthèse séquentielle manquent.",
         "relueLe": "2026-12-22"
       }
     },
@@ -543,6 +811,73 @@
       }
     },
     {
+      "sigle": "INF1600",
+      "coursHote": "KECE456",
+      "pourcentage": 9.090909090909092,
+      "notionsCouvertes": [
+        {
+          "id": "execution-cycle",
+          "libelle": "boucle d'exécution sur un processeur simple"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "microcomputer-components",
+          "libelle": "composants d'un micro-ordinateur : microprocesseur, mémoires et bus"
+        },
+        {
+          "id": "peripherals",
+          "libelle": "périphériques"
+        },
+        {
+          "id": "polling-interrupts",
+          "libelle": "scrutation et interruption"
+        },
+        {
+          "id": "memory-hierarchy",
+          "libelle": "hiérarchie de mémoire"
+        },
+        {
+          "id": "cache",
+          "libelle": "mémoire cache"
+        },
+        {
+          "id": "instruction-encoding",
+          "libelle": "représentation des instructions binaires et mnémoniques"
+        },
+        {
+          "id": "assembly-programming",
+          "libelle": "programmation en assembleur"
+        },
+        {
+          "id": "addressing-modes",
+          "libelle": "adressage, alignement et représentation des données"
+        },
+        {
+          "id": "assembly-high-level",
+          "libelle": "lien entre l'assembleur et un langage de haut niveau"
+        },
+        {
+          "id": "pipeline",
+          "libelle": "pipeline du microprocesseur"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Traduction du haut niveau vers les instructions et optimisation selon processeur et mémoire en commun; l'accueil est un cours de compilation, sans périphériques, bus, interruptions ni programmation en assembleur.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF2010",
       "coursHote": "KECE208",
       "pourcentage": 70,
@@ -606,6 +941,61 @@
     },
     {
       "sigle": "INF2610",
+      "coursHote": "KECE340",
+      "pourcentage": 75,
+      "notionsCouvertes": [
+        {
+          "id": "operating-system-structure",
+          "libelle": "structure des systèmes d'exploitation"
+        },
+        {
+          "id": "process-management",
+          "libelle": "gestion de processus"
+        },
+        {
+          "id": "process-synchronization",
+          "libelle": "synchronisation de processus"
+        },
+        {
+          "id": "process-scheduling",
+          "libelle": "ordonnancement de processus"
+        },
+        {
+          "id": "memory-management",
+          "libelle": "gestion de la mémoire"
+        },
+        {
+          "id": "real-time-operating-systems",
+          "libelle": "systèmes d'exploitation temps réel"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "threads",
+          "libelle": "processus légers"
+        },
+        {
+          "id": "deadlocks",
+          "libelle": "interblocage"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Gestion des processus, communication, ordonnancement et mémoire en commun; manquent threads, interblocage, problèmes de synchronisation explicites et toute la partie temps réel.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF2610",
       "coursHote": "KECE343",
       "pourcentage": 25,
       "notionsCouvertes": [
@@ -655,6 +1045,194 @@
       "relecture": {
         "jugement": "pas-equivalent",
         "raison": "Cours d'architecture matérielle : jeu d'instructions, pipeline, caches, assembleur ; ni processus, ni synchronisation, ni ordonnancement, ni interblocage.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF3405",
+      "coursHote": "KECE449",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "network-classification",
+          "libelle": "classification des réseaux"
+        },
+        {
+          "id": "layered-network-architecture",
+          "libelle": "modèle de réseau en couches"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "switching-techniques",
+          "libelle": "techniques de commutation"
+        },
+        {
+          "id": "error-detection-and-control",
+          "libelle": "détection et contrôle d'erreurs"
+        },
+        {
+          "id": "ethernet-and-wireless-lans",
+          "libelle": "Ethernet et réseaux sans fil"
+        },
+        {
+          "id": "tcp-ip-addressing-and-routing",
+          "libelle": "adressage et routage TCP/IP"
+        },
+        {
+          "id": "quality-of-service",
+          "libelle": "qualité de service"
+        },
+        {
+          "id": "ipv6",
+          "libelle": "IP version 6"
+        },
+        {
+          "id": "tcp-congestion-control",
+          "libelle": "contrôle de la congestion TCP"
+        },
+        {
+          "id": "network-energy-efficiency",
+          "libelle": "efficacité énergétique des réseaux"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Modèle en couches, liaison, réseau, transport, applications et protocoles de chaque couche couverts, avec laboratoire; qualité de service, IPv6 et efficacité énergétique non mentionnés.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF3405",
+      "coursHote": "KECE492",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "ethernet-and-wireless-lans",
+          "libelle": "Ethernet et réseaux sans fil"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "network-classification",
+          "libelle": "classification des réseaux"
+        },
+        {
+          "id": "switching-techniques",
+          "libelle": "techniques de commutation"
+        },
+        {
+          "id": "error-detection-and-control",
+          "libelle": "détection et contrôle d'erreurs"
+        },
+        {
+          "id": "layered-network-architecture",
+          "libelle": "modèle de réseau en couches"
+        },
+        {
+          "id": "tcp-ip-addressing-and-routing",
+          "libelle": "adressage et routage TCP/IP"
+        },
+        {
+          "id": "quality-of-service",
+          "libelle": "qualité de service"
+        },
+        {
+          "id": "ipv6",
+          "libelle": "IP version 6"
+        },
+        {
+          "id": "tcp-congestion-control",
+          "libelle": "contrôle de la congestion TCP"
+        },
+        {
+          "id": "network-energy-efficiency",
+          "libelle": "efficacité énergétique des réseaux"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Architecture de réseau, performance et réseaux locaux sans fil en commun; TCP/IP, routage, contrôle d'erreurs, congestion et IPv6 absents, et description très générale.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF3710",
+      "coursHote": "KECE445",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "entity-relationship-model",
+          "libelle": "modèle entité-association"
+        },
+        {
+          "id": "relational-model",
+          "libelle": "modèle relationnel"
+        },
+        {
+          "id": "relational-algebra",
+          "libelle": "algèbre relationnelle"
+        },
+        {
+          "id": "sql-definition-manipulation-and-control",
+          "libelle": "langages SQL de définition, de manipulation et de contrôle"
+        },
+        {
+          "id": "embedded-sql",
+          "libelle": "SQL enchâssé"
+        },
+        {
+          "id": "transaction-management",
+          "libelle": "gestion de transactions"
+        },
+        {
+          "id": "concurrency-control",
+          "libelle": "contrôle de la concurrence"
+        },
+        {
+          "id": "normal-forms",
+          "libelle": "dépendances fonctionnelles et formes normales"
+        },
+        {
+          "id": "relation-and-file-storage-models",
+          "libelle": "modèles de stockage de relations et de fichiers"
+        },
+        {
+          "id": "indexing-hashing",
+          "libelle": "indexage et adressage dispersé"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Commun : base relationnelle et modèles de données ; description trop générale pour vérifier SQL, formes normales, transactions, indexage et adressage dispersé.",
         "relueLe": "2026-12-22"
       }
     },
@@ -779,6 +1357,69 @@
       }
     },
     {
+      "sigle": "INF8175",
+      "coursHote": "KECE486",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        },
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Commun : réseaux de neurones et raisonnement logique, ici flou ; manquent recherche, heuristiques, adversaires, contraintes, logique des propositions, apprentissage non supervisé et par renforcement.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF8215",
       "coursHote": "KECE470",
       "pourcentage": 20,
@@ -837,6 +1478,69 @@
       "relecture": {
         "jugement": "faible",
         "raison": "Apprentissage supervisé et non supervisé en commun ; il manque recherche heuristique, jeux adverses, programmation par contraintes, logique, représentation des connaissances et apprentissage par renforcement.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8215",
+      "coursHote": "KECE486",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        },
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Réseaux de neurones et apprentissage en commun; manquent recherche, heuristiques, contraintes, logique des propositions et renforcement, remplacés par logique floue et commande intelligente.",
         "relueLe": "2026-12-22"
       }
     },
@@ -965,6 +1669,315 @@
       }
     },
     {
+      "sigle": "INF8402",
+      "coursHote": "KECE449",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "ad-hoc-networks",
+          "libelle": "réseaux ad hoc"
+        },
+        {
+          "id": "sensor-networks",
+          "libelle": "réseaux de capteurs"
+        },
+        {
+          "id": "virtual-private-networks",
+          "libelle": "réseaux privés virtuels"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "network-security-standards",
+          "libelle": "normes de sécurité des réseaux"
+        },
+        {
+          "id": "ethernet-security",
+          "libelle": "sécurité des réseaux Ethernet"
+        },
+        {
+          "id": "tcp-ip-security",
+          "libelle": "sécurité TCP/IP"
+        },
+        {
+          "id": "mobile-network-security",
+          "libelle": "sécurité des réseaux mobiles"
+        },
+        {
+          "id": "ims-security",
+          "libelle": "sécurité du système IMS"
+        },
+        {
+          "id": "peer-to-peer-network-security",
+          "libelle": "sécurité des réseaux pair-à-pair"
+        },
+        {
+          "id": "virtual-lans",
+          "libelle": "réseaux locaux virtuels"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Cours de base sur les couches et protocoles de réseaux; aucun contenu de sécurité, ni réseaux mobiles, ad hoc, capteurs ou réseaux privés virtuels.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8405",
+      "coursHote": "KECE449",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "wireless-networks",
+          "libelle": "réseaux sans fil"
+        },
+        {
+          "id": "mobile-network-architectures",
+          "libelle": "architectures de réseaux mobiles"
+        },
+        {
+          "id": "next-generation-networks",
+          "libelle": "réseaux de prochaines générations"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "mobility-and-location-management",
+          "libelle": "gestion de mobilité et de localisation"
+        },
+        {
+          "id": "mobile-application-characterization",
+          "libelle": "caractérisation d'applications mobiles"
+        },
+        {
+          "id": "mobile-operating-systems",
+          "libelle": "systèmes d'exploitation mobiles"
+        },
+        {
+          "id": "cellular-systems",
+          "libelle": "systèmes cellulaires"
+        },
+        {
+          "id": "ad-hoc-network-deployment",
+          "libelle": "déploiement dans les réseaux ad hoc"
+        },
+        {
+          "id": "quality-of-service-and-routing",
+          "libelle": "qualité de service et routage"
+        },
+        {
+          "id": "internet-of-things",
+          "libelle": "Internet des objets"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Couches et protocoles de réseau sont une base commune; mobilité, localisation, réseaux cellulaires, ad hoc et de capteurs, systèmes mobiles et Internet des objets manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8405",
+      "coursHote": "KECE492",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "wireless-networks",
+          "libelle": "réseaux sans fil"
+        },
+        {
+          "id": "mobile-network-architectures",
+          "libelle": "architectures de réseaux mobiles"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "mobility-and-location-management",
+          "libelle": "gestion de mobilité et de localisation"
+        },
+        {
+          "id": "mobile-application-characterization",
+          "libelle": "caractérisation d'applications mobiles"
+        },
+        {
+          "id": "mobile-operating-systems",
+          "libelle": "systèmes d'exploitation mobiles"
+        },
+        {
+          "id": "cellular-systems",
+          "libelle": "systèmes cellulaires"
+        },
+        {
+          "id": "next-generation-networks",
+          "libelle": "réseaux de prochaines générations"
+        },
+        {
+          "id": "ad-hoc-network-deployment",
+          "libelle": "déploiement dans les réseaux ad hoc"
+        },
+        {
+          "id": "quality-of-service-and-routing",
+          "libelle": "qualité de service et routage"
+        },
+        {
+          "id": "internet-of-things",
+          "libelle": "Internet des objets"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Réseaux cellulaires et sans fil en commun; gestion de mobilité, systèmes d'exploitation mobiles, développement d'applications, réseaux ad hoc et Internet des objets absents.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8480",
+      "coursHote": "KECE494",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "distributed-systems",
+          "libelle": "systèmes répartis"
+        },
+        {
+          "id": "cloud-computing",
+          "libelle": "infonuagique"
+        },
+        {
+          "id": "client-server-architecture",
+          "libelle": "architecture client-serveur"
+        },
+        {
+          "id": "peer-to-peer-architecture",
+          "libelle": "architecture pair-à-pair"
+        },
+        {
+          "id": "service-oriented-architecture",
+          "libelle": "architecture orientée services"
+        },
+        {
+          "id": "cloud-service-models",
+          "libelle": "infrastructure, plateforme et applications en tant que services"
+        },
+        {
+          "id": "remote-objects-and-middleware",
+          "libelle": "objets distants et intergiciels"
+        },
+        {
+          "id": "virtualization",
+          "libelle": "virtualisation"
+        },
+        {
+          "id": "time-synchronization",
+          "libelle": "synchronisation du temps"
+        },
+        {
+          "id": "distributed-transactions",
+          "libelle": "transactions réparties"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Grappes et infonuagique ne sont qu'un thème parmi cinq; intergiciels, objets distants, synchronisation, transactions réparties, virtualisation et tolérance aux défaillances ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8602",
+      "coursHote": "KECE340",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "security-evaluation-methods",
+          "libelle": "méthodes d'évaluation de la sécurité"
+        },
+        {
+          "id": "discretionary-access-control",
+          "libelle": "contrôle d'accès discrétionnaire"
+        },
+        {
+          "id": "mandatory-access-control",
+          "libelle": "contrôle d'accès obligatoire"
+        },
+        {
+          "id": "control-flow-integrity-attacks-and-countermeasures",
+          "libelle": "intégrité de flux de contrôle : attaques et contremesures"
+        },
+        {
+          "id": "security-kernels",
+          "libelle": "noyaux de sécurité"
+        },
+        {
+          "id": "general-purpose-os-security",
+          "libelle": "sécurité des systèmes d'usage général"
+        },
+        {
+          "id": "software-containers",
+          "libelle": "conteneurs logiciels"
+        },
+        {
+          "id": "virtual-machines",
+          "libelle": "machines virtuelles"
+        },
+        {
+          "id": "sandboxing",
+          "libelle": "isolation en bac à sable"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Cours général de systèmes d'exploitation; seule la protection des fichiers touche la sécurité; contrôle d'accès obligatoire, intégrité de flux de contrôle et isolation manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF8725",
       "coursHote": "KECE370",
       "pourcentage": 40,
@@ -1089,6 +2102,195 @@
       }
     },
     {
+      "sigle": "INF8725",
+      "coursHote": "KECE499",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "image-filtering",
+          "libelle": "filtrage d'images"
+        },
+        {
+          "id": "image-restoration",
+          "libelle": "restauration d'images"
+        },
+        {
+          "id": "image-segmentation",
+          "libelle": "segmentation d'images"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "digital-signals",
+          "libelle": "signaux numériques"
+        },
+        {
+          "id": "signal-to-noise-ratio",
+          "libelle": "rapport signal sur bruit"
+        },
+        {
+          "id": "signal-convolution",
+          "libelle": "convolution de signaux"
+        },
+        {
+          "id": "spectral-analysis",
+          "libelle": "analyse spectrale"
+        },
+        {
+          "id": "fourier-transform",
+          "libelle": "transformée de Fourier"
+        },
+        {
+          "id": "sampling-theorem",
+          "libelle": "théorème d'échantillonnage"
+        },
+        {
+          "id": "digital-filters",
+          "libelle": "filtres numériques"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Transformées, rehaussement, restauration et segmentation d'images sont couverts ; analyse temporelle des signaux, échantillonnage, transformée en Z et filtres numériques à réponse finie ou infinie manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8770",
+      "coursHote": "KECE421",
+      "pourcentage": 40,
+      "notionsCouvertes": [
+        {
+          "id": "entropy-coding",
+          "libelle": "codage entropique"
+        },
+        {
+          "id": "lossless-compression",
+          "libelle": "compression sans perte"
+        },
+        {
+          "id": "lossy-compression",
+          "libelle": "compression avec perte"
+        },
+        {
+          "id": "compression-quality",
+          "libelle": "qualité de la compression"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "dictionary-coding",
+          "libelle": "codage par dictionnaire"
+        },
+        {
+          "id": "temporal-redundancy",
+          "libelle": "redondances temporelles"
+        },
+        {
+          "id": "multimedia-containers",
+          "libelle": "conteneurs multimédias"
+        },
+        {
+          "id": "digital-watermarking",
+          "libelle": "tatouage numérique"
+        },
+        {
+          "id": "multimedia-indexing",
+          "libelle": "indexation multimédia"
+        },
+        {
+          "id": "gesture-recognition",
+          "libelle": "reconnaissance de gestes"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Entropie, compression et codage audiovisuel en commun ; conteneurs, synchronisation, tatouage, indexation et interactions manquent, l'accueil visant capacité de canal et codes correcteurs.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8770",
+      "coursHote": "KECE499",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "lossless-compression",
+          "libelle": "compression sans perte"
+        },
+        {
+          "id": "compression-quality",
+          "libelle": "qualité de la compression"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "entropy-coding",
+          "libelle": "codage entropique"
+        },
+        {
+          "id": "dictionary-coding",
+          "libelle": "codage par dictionnaire"
+        },
+        {
+          "id": "lossy-compression",
+          "libelle": "compression avec perte"
+        },
+        {
+          "id": "temporal-redundancy",
+          "libelle": "redondances temporelles"
+        },
+        {
+          "id": "multimedia-containers",
+          "libelle": "conteneurs multimédias"
+        },
+        {
+          "id": "digital-watermarking",
+          "libelle": "tatouage numérique"
+        },
+        {
+          "id": "multimedia-indexing",
+          "libelle": "indexation multimédia"
+        },
+        {
+          "id": "gesture-recognition",
+          "libelle": "reconnaissance de gestes"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Compression et reconnaissance d'images communes; audio, vidéo, codage entropique, conteneurs, synchronisation, tatouage et indexation multimédia absents, accent sur rehaussement, restauration et segmentation.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF8775",
       "coursHote": "KECE208",
       "pourcentage": 0,
@@ -1146,6 +2348,69 @@
       "relecture": {
         "jugement": "faible",
         "raison": "Graphes, tris et récursivité communs ; manquent notation asymptotique, programmation dynamique, algorithmes voraces, approximation, classes P et NP et décidabilité.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8801A",
+      "coursHote": "KECE499",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "bilateral-image-filter",
+          "libelle": "filtre bilatéral d'image"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "content-based-multimedia-retrieval",
+          "libelle": "recherche par le contenu dans des bases multimédias"
+        },
+        {
+          "id": "query-by-example-and-sketch",
+          "libelle": "recherche par l'exemple et par croquis"
+        },
+        {
+          "id": "visual-big-data",
+          "libelle": "mégadonnées visuelles"
+        },
+        {
+          "id": "local-tone-mapping",
+          "libelle": "mappage de ton local"
+        },
+        {
+          "id": "color-transfer",
+          "libelle": "transfert de couleurs"
+        },
+        {
+          "id": "video-stylization",
+          "libelle": "stylisation de vidéos"
+        },
+        {
+          "id": "content-aware-retargeting",
+          "libelle": "recadrage basé sur le contenu"
+        },
+        {
+          "id": "texture-synthesis",
+          "libelle": "synthèse de textures"
+        },
+        {
+          "id": "search-criteria-taxonomy",
+          "libelle": "taxonomie des critères de recherche"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Traitement et rehaussement d'images en commun; manquent recherche par le contenu, objets 3D, filtre bilatéral, stylisation vidéo, recadrage et synthèse de textures.",
         "relueLe": "2026-12-22"
       }
     },
@@ -1290,6 +2555,193 @@
       }
     },
     {
+      "sigle": "LOG2440",
+      "coursHote": "KECE446",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "dynamic-content-generation",
+          "libelle": "génération dynamique de contenu"
+        },
+        {
+          "id": "client-server-architecture",
+          "libelle": "architecture client-serveur"
+        },
+        {
+          "id": "html-document-structure",
+          "libelle": "structure d'un document HTML"
+        },
+        {
+          "id": "css-styling",
+          "libelle": "mise en forme CSS"
+        },
+        {
+          "id": "client-side-and-server-side-programming",
+          "libelle": "programmation côté client et côté serveur"
+        },
+        {
+          "id": "http-protocol",
+          "libelle": "protocole HTTP"
+        },
+        {
+          "id": "test-strategy-and-planning",
+          "libelle": "stratégie et planification des tests"
+        },
+        {
+          "id": "unit-testing",
+          "libelle": "tests unitaires"
+        },
+        {
+          "id": "integration-testing",
+          "libelle": "tests d'intégration"
+        },
+        {
+          "id": "black-box-and-acceptance-testing",
+          "libelle": "tests à boîte noire et d'acceptation"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "HTML, programmation client en JavaScript et serveur en PHP, applications dynamiques en commun; manquent CSS, protocole HTTP et toute la partie sur les tests.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG3210",
+      "coursHote": "KECE456",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "syntax-analysis",
+          "libelle": "analyse syntaxique"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "grammars-and-languages",
+          "libelle": "grammaires et langages"
+        },
+        {
+          "id": "control-flow-graphs",
+          "libelle": "graphes de flux de contrôle"
+        },
+        {
+          "id": "static-flow-analysis",
+          "libelle": "analyse statique de flux"
+        },
+        {
+          "id": "lattices-and-partial-orders",
+          "libelle": "treillis et ordre partiel"
+        },
+        {
+          "id": "live-variable-analysis",
+          "libelle": "variables vives"
+        },
+        {
+          "id": "available-expressions",
+          "libelle": "expressions disponibles"
+        },
+        {
+          "id": "constant-propagation",
+          "libelle": "propagation des constantes"
+        },
+        {
+          "id": "pointer-and-alias-analysis",
+          "libelle": "analyse des pointeurs et alias"
+        },
+        {
+          "id": "dynamic-analysis",
+          "libelle": "analyse dynamique"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Analyse syntaxique et optimisation de code en commun, mais l'accueil vise la génération de code ; treillis, analyse statique de flux, alias, impact et analyse dynamique ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG8415E",
+      "coursHote": "KECE494",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "cloud-computing-concepts",
+          "libelle": "concepts de l'infonuagique"
+        },
+        {
+          "id": "cloud-architectures",
+          "libelle": "architectures infonuagiques"
+        },
+        {
+          "id": "service-delivery-models",
+          "libelle": "modèles de prestation de services"
+        },
+        {
+          "id": "virtualization",
+          "libelle": "virtualisation"
+        },
+        {
+          "id": "mapreduce-and-nosql",
+          "libelle": "MapReduce et NoSQL"
+        },
+        {
+          "id": "cloud-migration",
+          "libelle": "migration vers le nuage"
+        },
+        {
+          "id": "cloud-computing-patterns",
+          "libelle": "patrons infonuagiques"
+        },
+        {
+          "id": "cloud-interoperability-issues",
+          "libelle": "problèmes d'interopérabilité dans le nuage"
+        },
+        {
+          "id": "service-level-agreement",
+          "libelle": "accord de niveau de service"
+        },
+        {
+          "id": "mobile-cloud-computing",
+          "libelle": "infonuagique mobile"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "faible",
+        "raison": "L'infonuagique n'est qu'un thème parmi cinq dans une liste très générale; virtualisation, MapReduce, NoSQL, ententes de service, patrons et sécurité infonuagiques ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "LOG8430",
       "coursHote": "KECE343",
       "pourcentage": 30,
@@ -1348,6 +2800,57 @@
       "relecture": {
         "jugement": "pas-equivalent",
         "raison": "Traite de l'architecture matérielle des ordinateurs (jeu d'instructions, pipeline, caches), et non de l'architecture logicielle, des patrons de conception ou des services.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG8704",
+      "coursHote": "KECE471",
+      "pourcentage": 28.57142857142857,
+      "notionsCouvertes": [
+        {
+          "id": "virtual-reality",
+          "libelle": "réalité virtuelle : tendances et applications"
+        },
+        {
+          "id": "augmented-reality",
+          "libelle": "réalité augmentée : tendances et applications"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "mixed-reality",
+          "libelle": "réalité mixte"
+        },
+        {
+          "id": "extended-reality-development-cycle",
+          "libelle": "cycle de développement en réalité étendue"
+        },
+        {
+          "id": "extended-reality-design-techniques",
+          "libelle": "techniques de conception en réalité étendue"
+        },
+        {
+          "id": "camera-and-control",
+          "libelle": "caméra et contrôle"
+        },
+        {
+          "id": "extended-reality-use-cases",
+          "libelle": "usages de la réalité étendue"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": null,
+        "heures": null
+      },
+      "horsListe": true,
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Vision par ordinateur (contours, segmentation, suivi, stéréo); aucune conception ni développement d'applications de réalité virtuelle, augmentée ou mixte.",
         "relueLe": "2026-12-22"
       }
     },

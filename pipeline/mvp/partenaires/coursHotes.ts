@@ -42,8 +42,9 @@ export const schemaCollecte = z.object({
 });
 
 export type DescriptionCollectee = z.infer<typeof description>;
-export type CoursCollecte = z.infer<typeof cours>;
-export type CollecteHotes = z.infer<typeof schemaCollecte>;
+/** `horsListe` : ajouté depuis le catalogue (`ajouterCatalogue`), absent des listes de cours donnés que le site a lues. */
+export type CoursCollecte = z.infer<typeof cours> & { horsListe?: true };
+export type CollecteHotes = Omit<z.infer<typeof schemaCollecte>, 'cours'> & { cours: CoursCollecte[] };
 
 export function lireCollecte(chemin: string): CollecteHotes {
   const collecte = schemaCollecte.parse(JSON.parse(readFileSync(chemin, 'utf8')));

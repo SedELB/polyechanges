@@ -49,6 +49,7 @@ export interface CoursHoteCompare {
   description: string;
   plan: string | null;
   charge: ChargeCours;
+  horsListe?: true;
 }
 
 export interface Comparables {
@@ -81,6 +82,7 @@ export function coursComparables(collecte: CollecteHotes, cyclesSupFermes: boole
       description: c.description.texte,
       plan: c.description.plan ?? null,
       charge: { credits: c.credits, heures: c.heures },
+      ...(c.horsListe && { horsListe: c.horsListe }),
     });
   }
   return { cours, sansDescription, coreenSeulement, cyclesSuperieursExclus };
@@ -136,6 +138,7 @@ export async function calculerCorrespondances(
         notionsManquantes: p.notions.filter((n) => !trouvees.has(n.id)).map(libelle),
         poly: p.charge,
         hote: h.charge,
+        ...(h.horsListe && { horsListe: h.horsListe }),
       });
     }
   }

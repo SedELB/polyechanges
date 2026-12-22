@@ -953,6 +953,71 @@
     },
     {
       "sigle": "INF1600",
+      "coursHote": "CS.20300",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "microcomputer-components",
+          "libelle": "composants d'un micro-ordinateur : microprocesseur, mémoires et bus"
+        },
+        {
+          "id": "peripherals",
+          "libelle": "périphériques"
+        },
+        {
+          "id": "polling-interrupts",
+          "libelle": "scrutation et interruption"
+        },
+        {
+          "id": "memory-hierarchy",
+          "libelle": "hiérarchie de mémoire"
+        },
+        {
+          "id": "cache",
+          "libelle": "mémoire cache"
+        },
+        {
+          "id": "execution-cycle",
+          "libelle": "boucle d'exécution sur un processeur simple"
+        },
+        {
+          "id": "instruction-encoding",
+          "libelle": "représentation des instructions binaires et mnémoniques"
+        },
+        {
+          "id": "assembly-programming",
+          "libelle": "programmation en assembleur"
+        },
+        {
+          "id": "addressing-modes",
+          "libelle": "adressage, alignement et représentation des données"
+        },
+        {
+          "id": "assembly-high-level",
+          "libelle": "lien entre l'assembleur et un langage de haut niveau"
+        },
+        {
+          "id": "pipeline",
+          "libelle": "pipeline du microprocesseur"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Programmation bas niveau et contrôle de périphériques en commun; hiérarchie mémoire, pipeline, représentation des instructions et bus non mentionnés, description assez générale.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF1600",
       "coursHote": "CS.30100",
       "pourcentage": 0,
       "notionsCouvertes": [],

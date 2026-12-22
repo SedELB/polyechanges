@@ -18,7 +18,7 @@ Montréal, tu vois où partir et quels cours y faire, et chaque chiffre mène à
    en PDF.
 
 **Couvert aujourd'hui :** génie logiciel, 5 cohortes (28 grilles), 4 universités de Corée du Sud (KAIST, Korea
-University, POSTECH, Seoul National University), 804 cours d'accueil publiés, dont 389 comparés.
+University, POSTECH, Seoul National University), 1 165 cours d'accueil publiés, dont 740 comparés.
 
 ## Comment ça marche
 
@@ -70,9 +70,14 @@ descriptions, trop courtes ou trop générales, sortaient entre 10 et 40 %. Les 
 de Poly, les cours les plus proches de chaque université, même sous 25 %. Des 70 équivalences qu'ils confirment, 22
 seulement dépassaient 50 %.
 
+**Encore d'autres cours.** Les catalogues complets ont ajouté 351 cours à comparer. Sur ces cours, 9 des 21 paires de plus
+de 50 % seulement sont jugées équivalentes (43 %) : sans la relecture, le calcul se tromperait plus d'une fois sur deux. La
+relecture y trouve en tout 29 équivalences. Ces cours sont au catalogue, mais pas dans les listes de cours de 2026 : le site
+le dit.
+
 **Dans le site.** Le calcul trouve les candidats ; l'avis de la relecture décide de ce qui est proposé et dans quel ordre.
 Chaque équivalence proposée a été lue par deux juges, et l'avis le plus sévère est gardé. Des 58 cours de Poly comparés,
-28 en ont au moins une, contre 13 avec le seuil de 50 %.
+31 en ont au moins une, contre 13 avec le seuil de 50 %.
 
 **Ce qui peut encore manquer.** Les juges n'ont lu que les cours que le calcul trouve les plus proches. Un bon cours
 très mal décrit peut rester caché.

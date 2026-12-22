@@ -34,7 +34,8 @@ describe('recommandations', () => {
 
   it('ne propose ni une paire faible ni une paire non relue, et met la meilleure d’abord', () => {
     const r = recommandations(paires, sigles, { dejaCompletes: [], aFaireEnEchange: [] });
-    expect(r.map(cle)).toEqual(['EXM1000/h1', 'EXM3000/h1', 'EXM2000/h1']);
+    // EXM3000 a un % plus haut, mais son cours d'accueil est absent des listes de 2026 : à avis égal, il passe après.
+    expect(r.map(cle)).toEqual(['EXM1000/h1', 'EXM2000/h1', 'EXM3000/h1']);
   });
 
   it('ignore les cours hors de la grille', () => {

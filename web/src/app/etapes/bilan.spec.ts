@@ -37,6 +37,17 @@ describe('EtapeBilan', () => {
     expect(texte(element.querySelector('.alerte.avec-icone'))).toContain('H1 est retenu pour EXM1000 et EXM3000');
   });
 
+  it('rappelle qu’un cours retenu est seulement au catalogue', async () => {
+    const { element } = await monter(EtapeBilan, {
+      aFaireEnEchange: ['EXM1000', 'EXM3000'],
+      universite: 'exemple-aa',
+      retenus: { EXM1000: 'h1', EXM3000: 'h1' },
+    });
+    const [donne, catalogue] = [...element.querySelectorAll('.lignes li')].map(texte);
+    expect(donne).not.toContain('absent des listes');
+    expect(catalogue).toContain('absent des listes de cours de 2026');
+  });
+
   it('n’offre pas d’imprimer un bilan sans cours retenu', async () => {
     const { element } = await monter(EtapeBilan, { aFaireEnEchange: ['EXM1000'], universite: 'exemple-aa' });
     expect(texte(element.querySelector('#sans'))).toBe('Aucun cours retenu pour l’instant');

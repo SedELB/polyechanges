@@ -297,6 +297,11 @@ export interface Correspondance {
   notionsManquantes: NotionCours[];
   poly: ChargeCours;
   hote: ChargeCours;
+  /**
+   * Présent quand le cours d'accueil est au catalogue de l'université, mais pas dans les listes de cours donnés en 2026
+   * que le site a lues : à afficher « vérifie qu'il se donne pendant ton échange ».
+   */
+  horsListe?: true;
   /** Relecture des deux descriptions, sans voir le % ; `null` = non relue. */
   relecture: Relecture | null;
 }

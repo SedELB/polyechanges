@@ -12,6 +12,9 @@
       }
       Le calcul repère {{ p.notionsCouvertes.length }} notion{{ p.notionsCouvertes.length > 1 ? 's' : '' }} sur {{ total() }} ({{ pourcentage() }}).
     </p>
+    @if (p.horsListe) {
+      <p class="alerte avec-icone"><app-icone nom="alerte" />{{ horsListe }}</p>
+    }
   </div>
 
   <div class="actions">

@@ -57,6 +57,9 @@
                       @if (r.paire.relecture) {
                         <span class="petit secondaire">Avis d’une IA, pas de Poly</span>
                       }
+                      @if (r.paire.horsListe) {
+                        <span class="petit alerte">{{ horsListe }}</span>
+                      }
                       @if (r.hote; as h) {
                         <app-source [source]="h.source" libelle="Source du cours" />
                       }

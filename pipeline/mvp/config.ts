@@ -85,6 +85,22 @@ export const CYCLES_SUP_FERMES: Record<string, string> = {
   'korea-kr': 'Les étudiants de premier cycle ne sont pas autorisés à prendre des cours de deuxième cycle.',
 };
 
+/**
+ * Universités dont les cours collectés viennent des listes de cours donnés au printemps et à l'automne 2026 (pour Korea
+ * University, celles des étudiants en échange). Un cours ajouté du catalogue n'y est donc pas : le site le dit. Les
+ * listes de KAIST sont celles des départements, sans session : rien à dire.
+ */
+export const LISTES_DE_SESSION: ReadonlySet<string> = new Set(['korea-kr', 'postech-kr', 'snu-kr']);
+
+/**
+ * Cours du catalogue publiés avec la description d'un autre cours, et le code de cet autre cours (un test vérifie que les
+ * deux textes sont encore les mêmes). Ils sont listés sans description : les comparer donnerait l'avis d'un autre cours.
+ */
+export const DESCRIPTION_D_UN_AUTRE_COURS: Readonly<Record<string, string>> = {
+  // « 인공신경망 » (réseaux de neurones) porte le texte de « 자연언어처리 » (langage naturel).
+  'snu-kr:4190.676': 'snu-kr:4190.678',
+};
+
 /** Résumé versionné du calcul des correspondances (répartition des % par université). */
 export const CORRESPONDANCES_RESUME = 'data/mvp/correspondances-LOG.md';
 
