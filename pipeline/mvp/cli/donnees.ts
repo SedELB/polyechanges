@@ -28,6 +28,7 @@ import {
   PROGRAMME_ACTIF,
   REGISTRE_GRILLES,
   RELECTURE,
+  PARTENAIRES,
   UNIVERSITES,
   UNIVERSITES_RETENUES,
 } from '../config.js';
@@ -65,9 +66,9 @@ async function main(): Promise<void> {
   writeFileSync(CONTROLE_GRILLES, rapportControle(ecarts, resume, PAGE_LOG));
   console.log(`grilles ${PROGRAMME_ACTIF} : ${grilles.length} transcrites, ${ecarts.length} écarts notés dans ${CONTROLE_GRILLES}`);
 
-  const universites = lireUniversites(UNIVERSITES, UNIVERSITES_RETENUES);
+  const universites = lireUniversites(PARTENAIRES);
   ecrireJson(sortie(FICHIERS.universites()), universites);
-  console.log(`universités : ${universites.map((u) => u.id).join(', ')}`);
+  console.log(`universités : ${universites.length} dans ${new Set(universites.map((u) => u.pays)).size} pays`);
 
   // Cours des universités ; le texte des fiches POSTECH est relu dans data/raw (hors git).
   const fermetures = fermeturesCyclesSup(JSON.parse(readFileSync(UNIVERSITES, 'utf8')), CYCLES_SUP_FERMES);
