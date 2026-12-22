@@ -1,5 +1,5 @@
 .superpowers/
-docs/
+docs/*
 *.md
 !README.md
 node_modules/
@@ -14,3 +14,6 @@ data/saved/
 !data/preuves/*.md
 # Contrôle des grilles transcrites (versionné)
 !data/mvp/*.md
+# Documentation du projet (versionnée) ; le reste de docs/ demeure local
+!docs/interface.md
+!docs/decisions.md
