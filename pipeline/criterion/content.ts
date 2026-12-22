@@ -20,8 +20,35 @@ export interface NotionMatch {
   maxSim: Record<string, number>;
 }
 
+/**
+ * Règle des notions presque synonymes (critère v2). Deux notions d'un même cours dont le cosinus atteint `similarity` se
+ * confondent facilement : une seule expression vague (« software specification ») les couvrait toutes. Elles exigent
+ * alors `threshold` au lieu du seuil de base.
+ */
+export interface NearSynonyms {
+  similarity: number;
+  threshold: number;
+}
+
+/** Seuil de chaque notion : le seuil de base, ou celui des notions presque synonymes s'il est plus strict. */
+export function seuilsParNotion(notionVecs: number[][], threshold: number, nearSynonyms?: NearSynonyms): number[] {
+  return notionVecs.map((v, i) => {
+    const voisine =
+      nearSynonyms !== undefined &&
+      notionVecs.some((w, j) => j !== i && round3(cosine(v, w)) >= nearSynonyms.similarity);
+    return voisine ? Math.max(threshold, nearSynonyms.threshold) : threshold;
+  });
+}
+
 /** Règle de détection, à partir de vecteurs déjà calculés : cosinus maximal, arrondi à trois décimales, seuil inclus. */
-export function scoreNotions(notions: Notion[], notionVecs: number[][], passageVecs: number[][], threshold: number): NotionMatch {
+export function scoreNotions(
+  notions: Notion[],
+  notionVecs: number[][],
+  passageVecs: number[][],
+  threshold: number,
+  nearSynonyms?: NearSynonyms,
+): NotionMatch {
+  const seuils = seuilsParNotion(notionVecs, threshold, nearSynonyms);
   const found: string[] = [];
   const missing: string[] = [];
   const maxSim: Record<string, number> = {};
@@ -32,7 +59,7 @@ export function scoreNotions(notions: Notion[], notionVecs: number[][], passageV
       if (j === 0 || s > best) best = s;
     });
     maxSim[n.id] = round3(best);
-    (maxSim[n.id] >= threshold ? found : missing).push(n.id);
+    (maxSim[n.id] >= seuils[i] ? found : missing).push(n.id);
   });
   return { found, missing, maxSim };
 }
@@ -43,8 +70,9 @@ export async function detectNotions(
   passages: string[],
   embedder: Embedder,
   threshold: number,
+  nearSynonyms?: NearSynonyms,
 ): Promise<NotionMatch> {
   const notionVecs = await embedder.embed(notions.map((n) => n.en), 'notion');
   const passageVecs = passages.length > 0 ? await embedder.embed(passages, 'passage') : [];
-  return scoreNotions(notions, notionVecs, passageVecs, threshold);
+  return scoreNotions(notions, notionVecs, passageVecs, threshold, nearSynonyms);
 }
