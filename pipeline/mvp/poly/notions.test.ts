@@ -1,13 +1,12 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Grille } from '../../../shared/mvp/index.js';
 import { loadCriterion } from '../../criterion/loadCriterion.js';
 import { CRITERE, NOTIONS_AJOUTEES, PAGE_LOG } from '../config.js';
+import { coursPageLog } from './fixtures/pageLog.js';
 import { coursDesGrilles, lireNotionsAjoutees, preuveNotions } from './notions.js';
-import { lirePageCours } from './pageCours.js';
 
 const ajoutees = lireNotionsAjoutees(NOTIONS_AJOUTEES);
-const page = lirePageCours(readFileSync(PAGE_LOG.fichier, 'utf8'), PAGE_LOG.url);
+const page = coursPageLog();
 const v1 = loadCriterion(CRITERE).notions;
 
 describe('notions ajoutées (méthode M)', () => {
