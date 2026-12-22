@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import type { Exigence } from '@shared/mvp';
+import { CHARGE_ECHANGE, type Exigence, REGLE_JAMAIS_AU_CONTRAT, type Source } from '@shared/mvp';
 import { EtatLecture } from '../commun/etat-lecture';
 import { donneesDe, lecture } from '../commun/lecture';
 import { SourceLien } from '../commun/source';
@@ -11,8 +11,8 @@ import {
   basculer,
   choixDansLaGrille,
   coursSansCredits,
+  ecartDeCharge,
   type ExigenceManquante,
-  PLAFOND_ECHANGE,
   texteExigence,
   totalCredits,
 } from '../grille/regles';
@@ -30,7 +30,7 @@ export class EtapeGrille {
   private readonly donnees = inject(DonneesService);
   private readonly parcours = inject(ParcoursService);
 
-  protected readonly plafond = PLAFOND_ECHANGE;
+  protected readonly charge = CHARGE_ECHANGE;
   protected readonly cle = this.parcours.cleGrille;
   protected readonly lectureGrille = lecture(
     () => this.cle(),
@@ -71,6 +71,7 @@ export class EtapeGrille {
     const g = this.grille();
     return g ? totalCredits(g, this.choix(), 'echange') : 0;
   });
+  protected readonly ecart = computed(() => ecartDeCharge(this.totalEchange()));
   /** Cours cochés sans crédits publiés, par mode (non comptés dans les totaux). */
   protected readonly sansCredits = computed(() => {
     const g = this.grille();
@@ -79,8 +80,8 @@ export class EtapeGrille {
       : { complete: 0, echange: 0 };
   });
 
-  /** Dernier clic refusé en « Déjà complété » (message affiché jusqu'au clic suivant). */
-  protected readonly refus = signal<{ sigle: string; prealables: string } | null>(null);
+  /** Dernier clic refusé (message affiché jusqu'au clic suivant), avec la règle officielle s'il y en a une. */
+  protected readonly refus = signal<{ message: string; source: Source | null } | null>(null);
 
   protected basculer(sigle: string): void {
     const g = this.grille();
@@ -89,8 +90,14 @@ export class EtapeGrille {
     if (r.accepte) {
       this.refus.set(null);
       this.parcours.majChoix(r.choix);
+    } else if (r.raison === 'prealables') {
+      const manquants = r.prealables.map(texteExigence).join(' ; ');
+      this.refus.set({ message: `${sigle} ne peut pas être coché « Déjà complété » : préalable manquant (${manquants}).`, source: null });
     } else {
-      this.refus.set({ sigle, prealables: r.prealables.map(texteExigence).join(' ; ') });
+      this.refus.set({
+        message: `${sigle} ne peut jamais faire partie d’un contrat d’études hors Québec.`,
+        source: REGLE_JAMAIS_AU_CONTRAT.source,
+      });
     }
   }
 

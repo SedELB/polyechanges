@@ -1,7 +1,7 @@
 {
   "universite": "korea-kr",
-  "critere": "v1",
-  "calculeLe": "2026-12-15",
+  "critere": "v2",
+  "calculeLe": "2026-12-22",
   "correspondances": [
     {
       "sigle": "INF1007",
@@ -66,6 +66,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Structures de données et algorithmes (listes chaînées, arbres, graphes) supposant la programmation acquise; les bases de Python, structures de contrôle, fonctions et objets ne sont pas enseignées.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -127,12 +132,17 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Systèmes de nombres, algèbre de Boole, minimisation, logique combinatoire et séquentielle et unité de commande sont couverts ; détection d'erreurs et circuits asynchrones ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
       }
     },
     {
       "sigle": "INF1600",
       "coursHote": "KECE343",
-      "pourcentage": 90.9090909090909,
+      "pourcentage": 81.81818181818183,
       "notionsCouvertes": [
         {
           "id": "microcomputer-components",
@@ -167,10 +177,6 @@
           "libelle": "adressage, alignement et représentation des données"
         },
         {
-          "id": "assembly-high-level",
-          "libelle": "lien entre l'assembleur et un langage de haut niveau"
-        },
-        {
           "id": "pipeline",
           "libelle": "pipeline du microprocesseur"
         }
@@ -179,6 +185,10 @@
         {
           "id": "polling-interrupts",
           "libelle": "scrutation et interruption"
+        },
+        {
+          "id": "assembly-high-level",
+          "libelle": "lien entre l'assembleur et un langage de haut niveau"
         }
       ],
       "poly": {
@@ -188,12 +198,17 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Représentation de l'information, jeu d'instructions, assembleur, compilation, processeur, pipeline, caches, bus et entrées-sorties sont couverts ; scrutation et interruptions ne sont pas nommées.",
+        "relueLe": "2026-12-22"
       }
     },
     {
       "sigle": "INF2010",
       "coursHote": "KECE208",
-      "pourcentage": 80,
+      "pourcentage": 70,
       "notionsCouvertes": [
         {
           "id": "sequential-data-structures",
@@ -220,10 +235,6 @@
           "libelle": "implémentation de graphes"
         },
         {
-          "id": "graph-traversal",
-          "libelle": "parcours de graphes"
-        },
-        {
           "id": "set-data-structures",
           "libelle": "ensembles"
         }
@@ -236,6 +247,10 @@
         {
           "id": "sorting-algorithms",
           "libelle": "algorithmes de tri"
+        },
+        {
+          "id": "graph-traversal",
+          "libelle": "parcours de graphes"
         }
       ],
       "poly": {
@@ -245,6 +260,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Couvre tableaux, piles, files, listes, arbres, graphes, tris et tables de symboles ; arbres équilibrés, files de priorité et algorithmes sur les chaînes ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -294,6 +314,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Cours d'architecture matérielle : jeu d'instructions, pipeline, caches, assembleur ; ni processus, ni synchronisation, ni ordonnancement, ni interblocage.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -359,6 +384,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Arbres, graphes et récursivité sont communs, mais logique, preuves, relations, théorie des nombres, combinatoire, langages et automates manquent.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -424,6 +454,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Espaces vectoriels, orthogonalité et valeurs propres en commun, mais une grande part porte sur l'analyse complexe et les séries; manquent factorisations, moindres carrés et valeurs singulières.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -481,6 +516,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Probabilités, variables aléatoires simples et multiples et sommes de variables sont couvertes ; toute la statistique manque : estimation, tests d'hypothèses, régression linéaire.",
+        "relueLe": "2026-12-22"
       }
     }
   ]

@@ -1,7 +1,7 @@
 {
   "universite": "snu-kr",
-  "critere": "v1",
-  "calculeLe": "2026-12-15",
+  "critere": "v2",
+  "calculeLe": "2026-12-22",
   "correspondances": [
     {
       "sigle": "INF1015",
@@ -66,6 +66,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Cours d'apprentissage automatique (supervisé, non supervisé, par renforcement) ; rien sur le C++, l'héritage, le polymorphisme, les exceptions ou les interfaces graphiques.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -127,6 +132,11 @@
       "hote": {
         "credits": 4,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Portes logiques, optimisation combinatoire, systèmes de nombres, unités arithmétiques, bascules, compteurs et machines à états finis sont couverts ; détection d'erreurs et circuits asynchrones ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -188,6 +198,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Pipeline, hiérarchie de mémoire et entrées-sorties sont communs, mais à un niveau avancé axé sur le parallélisme et les multiprocesseurs ; assembleur, représentation des données et interruptions manquent.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -249,67 +264,11 @@
       "hote": {
         "credits": 3,
         "heures": null
-      }
-    },
-    {
-      "sigle": "INF1600",
-      "coursHote": "4190.428",
-      "pourcentage": 27.27272727272727,
-      "notionsCouvertes": [
-        {
-          "id": "microcomputer-components",
-          "libelle": "composants d'un micro-ordinateur : microprocesseur, mémoires et bus"
-        },
-        {
-          "id": "memory-hierarchy",
-          "libelle": "hiérarchie de mémoire"
-        },
-        {
-          "id": "assembly-programming",
-          "libelle": "programmation en assembleur"
-        }
-      ],
-      "notionsManquantes": [
-        {
-          "id": "peripherals",
-          "libelle": "périphériques"
-        },
-        {
-          "id": "polling-interrupts",
-          "libelle": "scrutation et interruption"
-        },
-        {
-          "id": "cache",
-          "libelle": "mémoire cache"
-        },
-        {
-          "id": "execution-cycle",
-          "libelle": "boucle d'exécution sur un processeur simple"
-        },
-        {
-          "id": "instruction-encoding",
-          "libelle": "représentation des instructions binaires et mnémoniques"
-        },
-        {
-          "id": "addressing-modes",
-          "libelle": "adressage, alignement et représentation des données"
-        },
-        {
-          "id": "assembly-high-level",
-          "libelle": "lien entre l'assembleur et un langage de haut niveau"
-        },
-        {
-          "id": "pipeline",
-          "libelle": "pipeline du microprocesseur"
-        }
-      ],
-      "poly": {
-        "credits": 3,
-        "heures": "3-1.5-4.5"
       },
-      "hote": {
-        "credits": 3,
-        "heures": null
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Jeu d'instructions, processeur, hiérarchie de mémoire, cache et pipeline sont couverts ; manquent la programmation en assembleur, les périphériques, les bus et les interruptions.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -371,24 +330,21 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Architecture du microprocesseur, mémoires, périphériques et interruptions en commun; manquent la programmation en assembleur, la représentation des données et le pipeline, au profit du logiciel embarqué temps réel.",
+        "relueLe": "2026-12-22"
       }
     },
     {
       "sigle": "INF2010",
       "coursHote": "M1522.000900",
-      "pourcentage": 50,
+      "pourcentage": 30,
       "notionsCouvertes": [
         {
           "id": "sequential-data-structures",
           "libelle": "structures séquentielles : listes, piles, files, vecteurs"
-        },
-        {
-          "id": "binary-trees",
-          "libelle": "arbres binaires"
-        },
-        {
-          "id": "balanced-trees",
-          "libelle": "arbres équilibrés"
         },
         {
           "id": "priority-queues",
@@ -407,6 +363,14 @@
         {
           "id": "sorting-algorithms",
           "libelle": "algorithmes de tri"
+        },
+        {
+          "id": "binary-trees",
+          "libelle": "arbres binaires"
+        },
+        {
+          "id": "balanced-trees",
+          "libelle": "arbres équilibrés"
         },
         {
           "id": "string-algorithms",
@@ -428,112 +392,11 @@
       "hote": {
         "credits": 3,
         "heures": null
-      }
-    },
-    {
-      "sigle": "INF2010",
-      "coursHote": "M1522.004700",
-      "pourcentage": 50,
-      "notionsCouvertes": [
-        {
-          "id": "binary-trees",
-          "libelle": "arbres binaires"
-        },
-        {
-          "id": "string-algorithms",
-          "libelle": "algorithmes sur chaînes de caractères"
-        },
-        {
-          "id": "graph-implementation",
-          "libelle": "implémentation de graphes"
-        },
-        {
-          "id": "graph-traversal",
-          "libelle": "parcours de graphes"
-        },
-        {
-          "id": "set-data-structures",
-          "libelle": "ensembles"
-        }
-      ],
-      "notionsManquantes": [
-        {
-          "id": "sequential-data-structures",
-          "libelle": "structures séquentielles : listes, piles, files, vecteurs"
-        },
-        {
-          "id": "element-insertion-search-and-removal",
-          "libelle": "insertion, recherche et retrait d'éléments"
-        },
-        {
-          "id": "sorting-algorithms",
-          "libelle": "algorithmes de tri"
-        },
-        {
-          "id": "balanced-trees",
-          "libelle": "arbres équilibrés"
-        },
-        {
-          "id": "priority-queues",
-          "libelle": "files de priorité"
-        }
-      ],
-      "poly": {
-        "credits": 3,
-        "heures": "3-1.5-4.5"
       },
-      "hote": {
-        "credits": 3,
-        "heures": null
-      }
-    },
-    {
-      "sigle": "INF2610",
-      "coursHote": "M1522.001000",
-      "pourcentage": 37.5,
-      "notionsCouvertes": [
-        {
-          "id": "process-management",
-          "libelle": "gestion de processus"
-        },
-        {
-          "id": "process-synchronization",
-          "libelle": "synchronisation de processus"
-        },
-        {
-          "id": "process-scheduling",
-          "libelle": "ordonnancement de processus"
-        }
-      ],
-      "notionsManquantes": [
-        {
-          "id": "operating-system-structure",
-          "libelle": "structure des systèmes d'exploitation"
-        },
-        {
-          "id": "threads",
-          "libelle": "processus légers"
-        },
-        {
-          "id": "deadlocks",
-          "libelle": "interblocage"
-        },
-        {
-          "id": "memory-management",
-          "libelle": "gestion de la mémoire"
-        },
-        {
-          "id": "real-time-operating-systems",
-          "libelle": "systèmes d'exploitation temps réel"
-        }
-      ],
-      "poly": {
-        "credits": 3,
-        "heures": "3-1.5-4.5"
-      },
-      "hote": {
-        "credits": 3,
-        "heures": null
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Tableaux, piles, files, listes chaînées, arbres de recherche et hachage communs ; tris, files de priorité, graphes et algorithmes sur le texte non mentionnés.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -583,6 +446,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Cours d'architecture matérielle (processeur, pipeline, caches) ; seule la mémoire virtuelle touche au sujet, sans processus, synchronisation, ordonnancement, interblocage ni temps réel.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -632,6 +500,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Apprentissage automatique supervisé, non supervisé et par renforcement ; ni processus, ni synchronisation, ni gestion de la mémoire.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -681,6 +554,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Systèmes temps réel, interruptions et pilotes abordés, mais centré sur le matériel à microprocesseur ; synchronisation, interblocage, threads et ordonnancement non mentionnés.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -730,6 +608,65 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Description trop générale : logiciel système, entrées-sorties, fichiers, réseau et Web ; synchronisation, ordonnancement, interblocage, gestion de la mémoire et temps réel ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF2610",
+      "coursHote": "M1522.001000",
+      "pourcentage": 25,
+      "notionsCouvertes": [
+        {
+          "id": "process-management",
+          "libelle": "gestion de processus"
+        },
+        {
+          "id": "process-synchronization",
+          "libelle": "synchronisation de processus"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "operating-system-structure",
+          "libelle": "structure des systèmes d'exploitation"
+        },
+        {
+          "id": "process-scheduling",
+          "libelle": "ordonnancement de processus"
+        },
+        {
+          "id": "threads",
+          "libelle": "processus légers"
+        },
+        {
+          "id": "deadlocks",
+          "libelle": "interblocage"
+        },
+        {
+          "id": "memory-management",
+          "libelle": "gestion de la mémoire"
+        },
+        {
+          "id": "real-time-operating-systems",
+          "libelle": "systèmes d'exploitation temps réel"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Cours de vision par ordinateur (segmentation, caméras, reconnaissance) ; rien sur les processus, l'ordonnancement, la synchronisation ou la gestion de la mémoire.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -787,63 +724,11 @@
       "hote": {
         "credits": 3,
         "heures": null
-      }
-    },
-    {
-      "sigle": "INF3710",
-      "coursHote": "4190.101",
-      "pourcentage": 30,
-      "notionsCouvertes": [
-        {
-          "id": "entity-relationship-model",
-          "libelle": "modèle entité-association"
-        },
-        {
-          "id": "relational-model",
-          "libelle": "modèle relationnel"
-        },
-        {
-          "id": "relational-algebra",
-          "libelle": "algèbre relationnelle"
-        }
-      ],
-      "notionsManquantes": [
-        {
-          "id": "sql-definition-manipulation-and-control",
-          "libelle": "langages SQL de définition, de manipulation et de contrôle"
-        },
-        {
-          "id": "embedded-sql",
-          "libelle": "SQL enchâssé"
-        },
-        {
-          "id": "transaction-management",
-          "libelle": "gestion de transactions"
-        },
-        {
-          "id": "concurrency-control",
-          "libelle": "contrôle de la concurrence"
-        },
-        {
-          "id": "normal-forms",
-          "libelle": "dépendances fonctionnelles et formes normales"
-        },
-        {
-          "id": "relation-and-file-storage-models",
-          "libelle": "modèles de stockage de relations et de fichiers"
-        },
-        {
-          "id": "indexing-hashing",
-          "libelle": "indexage et adressage dispersé"
-        }
-      ],
-      "poly": {
-        "credits": 3,
-        "heures": "3-1.5-4.5"
       },
-      "hote": {
-        "credits": 3,
-        "heures": null
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Pipeline de rendu, modélisation d'objets et modèles de lumière communs ; transformations, nuanceurs programmables, couleurs et splines absents, remplacés par lancer de rayons et rendu volumique.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -909,6 +794,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Logique, ensembles, relations, preuves, combinatoire, récurrences, graphes et théorie des nombres couverts; seuls langages, grammaires, automates et machines de Turing ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -962,6 +852,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Modélisation stochastique et files d'attente pour évaluer les performances ; rien sur l'analyse orientée objet, la notation de modélisation ou les patrons de conception.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -1019,6 +914,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Besoins des utilisateurs et interfaces utilisables communs, mais description générale axée sur la recherche ; ergonomie cognitive, évaluation heuristique, tests utilisateurs et boîtes à outils non mentionnés.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -1076,63 +976,11 @@
       "hote": {
         "credits": 3,
         "heures": null
-      }
-    },
-    {
-      "sigle": "LOG3420",
-      "coursHote": "M1522.001200",
-      "pourcentage": 30,
-      "notionsCouvertes": [
-        {
-          "id": "requirements-analysis",
-          "libelle": "analyse des exigences du logiciel"
-        },
-        {
-          "id": "requirements-validation",
-          "libelle": "validation des exigences du logiciel"
-        },
-        {
-          "id": "software-prototyping",
-          "libelle": "prototypage"
-        }
-      ],
-      "notionsManquantes": [
-        {
-          "id": "requirements-classification",
-          "libelle": "typologie des exigences du logiciel"
-        },
-        {
-          "id": "requirements-elicitation",
-          "libelle": "élicitation des exigences du logiciel"
-        },
-        {
-          "id": "requirements-specification",
-          "libelle": "spécification des exigences du logiciel"
-        },
-        {
-          "id": "requirements-negotiation",
-          "libelle": "négociation des exigences du logiciel"
-        },
-        {
-          "id": "risk-assessment",
-          "libelle": "évaluation du risque"
-        },
-        {
-          "id": "requirements-and-agile-methods",
-          "libelle": "exigences du logiciel et méthodes agiles"
-        },
-        {
-          "id": "requirements-management",
-          "libelle": "gestion des exigences du logiciel"
-        }
-      ],
-      "poly": {
-        "credits": 3,
-        "heures": "3-1.5-4.5"
       },
-      "hote": {
-        "credits": 3,
-        "heures": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Vision par ordinateur : traitement d'images, segmentation, reconnaissance; aucun lien avec les processus du génie logiciel.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -1198,6 +1046,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Systèmes linéaires, espaces associés aux matrices, orthogonalité, valeurs propres, matrices définies positives et moindres carrés couverts; factorisation LU, valeurs singulières et matrices hermitiennes ne sont pas mentionnées.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -1263,6 +1116,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Espaces vectoriels, bases, transformations linéaires, valeurs propres, diagonalisation, Gram-Schmidt et moindres carrés sont couverts ; la factorisation LU et la décomposition en valeurs singulières ne sont pas mentionnées.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -1320,6 +1178,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Régression linéaire, classification et inférence probabiliste communes ; modèles linéaires généralisés, composantes principales, Monte-Carlo et théorie de l'information absents, au profit de la vision et de la robotique.",
+        "relueLe": "2026-12-22"
       }
     }
   ]

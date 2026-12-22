@@ -6,7 +6,7 @@ import {
   type NotionCours,
   type Source,
 } from '../../../shared/mvp/index.js';
-import { scoreNotions } from '../../criterion/content.js';
+import { scoreNotions, type NearSynonyms } from '../../criterion/content.js';
 import type { Embedder } from '../../criterion/embedder.js';
 import { splitPassages } from '../../criterion/passages.js';
 import type { CoursPolyCompare, NotionPoly } from '../poly/notions.js';
@@ -86,6 +86,9 @@ export function coursComparables(collecte: CollecteHotes, cyclesSupFermes: boole
   return { cours, sansDescription, coreenSeulement, cyclesSuperieursExclus };
 }
 
+/** Une correspondance calculée, avant d'y joindre sa relecture. */
+export type CorrespondanceCalculee = Omit<Correspondance, 'relecture'>;
+
 /** Vecteurs gardés en mémoire pour un calcul : une notion ou un passage n'est calculé qu'une fois. */
 function memoire(embedder: Embedder): (textes: string[], genre: 'notion' | 'passage') => Promise<number[][]> {
   const vus = new Map<string, number[]>();
@@ -100,28 +103,29 @@ function memoire(embedder: Embedder): (textes: string[], genre: 'notion' | 'pass
 const libelle = (n: NotionPoly): NotionCours => ({ id: n.id, libelle: n.fr });
 
 /**
- * Méthode M (critère v1) : une notion du cours de Poly est couverte quand un passage du cours de l'université lui
+ * Méthode M (critère gelé) : une notion du cours de Poly est couverte quand un passage du cours de l'université lui
  * ressemble assez (cosinus ≥ seuil). % = notions couvertes ÷ notions du cours de Poly. Seules les paires d'au moins
- * `SEUIL_A_PART` % sont gardées.
+ * `SEUIL_A_PART` % sont gardées. `presqueSynonymes` : règle du critère v2.
  */
 export async function calculerCorrespondances(
   poly: readonly CoursPolyCompare[],
   hotes: readonly CoursHoteCompare[],
   embedder: Embedder,
   seuil: number,
-): Promise<Correspondance[]> {
+  presqueSynonymes?: NearSynonyms,
+): Promise<CorrespondanceCalculee[]> {
   const vecteurs = memoire(embedder);
   const passages = new Map<string, number[][]>();
   for (const h of hotes) {
     const textes = splitPassages({ title: h.titre, description: h.description, outline: h.plan });
     passages.set(h.id, await vecteurs(textes, 'passage'));
   }
-  const resultat: Correspondance[] = [];
+  const resultat: CorrespondanceCalculee[] = [];
   for (const p of poly) {
     const notionsVec = await vecteurs(p.notions.map((n) => n.en), 'notion');
     const notions = p.notions.map((n) => ({ id: n.id, fr: n.fr, en: n.en }));
     for (const h of hotes) {
-      const score = scoreNotions(notions, notionsVec, passages.get(h.id)!, seuil);
+      const score = scoreNotions(notions, notionsVec, passages.get(h.id)!, seuil, presqueSynonymes);
       const pourcentage = (score.found.length / p.notions.length) * 100;
       if (pourcentage < SEUIL_A_PART) continue;
       const trouvees = new Set(score.found);
@@ -140,7 +144,7 @@ export async function calculerCorrespondances(
 }
 
 /** Répartition des % par tranches de 10 (25 à 100), pour le rapport. */
-export function repartition(correspondances: readonly Correspondance[]): Record<string, number> {
+export function repartition(correspondances: readonly CorrespondanceCalculee[]): Record<string, number> {
   const tranches: Record<string, number> = {};
   for (const debut of [20, 30, 40, 50, 60, 70, 80, 90]) tranches[`${Math.max(debut, SEUIL_A_PART)}-${debut + 10}`] = 0;
   for (const c of correspondances) {

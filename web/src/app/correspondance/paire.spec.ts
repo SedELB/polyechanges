@@ -30,4 +30,19 @@ describe('PaireCours', () => {
     const element = rendre(COURS_HOTES.cours[0]);
     expect(element.textContent).not.toContain('Description générale');
   });
+
+  it('donne l’avis de la relecture, ou « Non relu »', () => {
+    expect(rendre(COURS_HOTES.cours[0]).querySelector('.relecture')?.textContent?.trim()).toBe('Non relu');
+    const fixture = TestBed.createComponent(PaireCours);
+    fixture.componentRef.setInput('paire', {
+      ...CORRESPONDANCES.correspondances[0],
+      relecture: { jugement: 'moyenne', raison: 'Raison d’exemple.', relueLe: '2000-01-01' },
+    });
+    fixture.componentRef.setInput('hote', COURS_HOTES.cours[0]);
+    fixture.componentRef.setInput('universite', 'U');
+    fixture.detectChanges();
+    const texte = (fixture.nativeElement as HTMLElement).querySelector('.relecture')?.textContent;
+    expect(texte).toContain('Relu par une IA : équivalence moyenne');
+    expect(texte).toContain('Raison d’exemple.');
+  });
 });

@@ -36,7 +36,7 @@
         </div>
         <div>
           <dt>À faire en échange</dt>
-          <dd [class.alerte]="totalEchange() > plafond">{{ totalEchange() }} crédits</dd>
+          <dd [class.alerte]="ecart() !== null">{{ totalEchange() }} crédits</dd>
           @if (sansCredits().echange > 0) {
             <dd class="mention">{{ sansCredits().echange }} cours sans crédits publiés</dd>
           }
@@ -45,12 +45,19 @@
     </div>
 
     <div class="messages" aria-live="polite">
-      @if (totalEchange() > plafond) {
-        <p class="alerte">Plus de {{ plafond }} crédits en échange ({{ totalEchange() }} crédits).</p>
+      @if (ecart(); as e) {
+        <p class="alerte">
+          {{ e === 'sous' ? 'Moins de ' + charge.min : 'Plus de ' + charge.max }} crédits en échange ({{ totalEchange() }}
+          crédits). Poly demande de {{ charge.min }} à {{ charge.max }} crédits.
+          <app-source [source]="charge.source" />
+        </p>
       }
       @if (refus(); as r) {
         <p class="alerte" role="alert">
-          {{ r.sigle }} ne peut pas être coché « Déjà complété » : préalable manquant ({{ r.prealables }}).
+          {{ r.message }}
+          @if (r.source; as s) {
+            <app-source [source]="s" libelle="Règle du Registrariat" />
+          }
         </p>
       }
     </div>

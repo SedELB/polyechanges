@@ -1,7 +1,7 @@
 import type { CoursGrille, Exigence, Grille } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
 import { GRILLE } from '../../testing/donnees-exemple';
-import { avertissements, basculer, choixDansLaGrille, coursSansCredits, exigencesManquantes, modeDe, texteExigence, totalCredits } from './regles';
+import { avertissements, basculer, choixDansLaGrille, coursSansCredits, ecartDeCharge, exigencesManquantes, modeDe, texteExigence, totalCredits } from './regles';
 
 const cours = (sigle: string, credits: number | null, prealables: Exigence[] = [], corequis: Exigence[] = []): CoursGrille => ({
   ...GRILLE.cours[0],
@@ -35,9 +35,10 @@ describe('basculer', () => {
   });
 
   it('bloque en « Déjà complété » tant qu’un préalable manque', () => {
-    expect(basculer(grille, vide, 'B', 'complete')).toEqual({ accepte: false, prealables: [pre('A')] });
+    expect(basculer(grille, vide, 'B', 'complete')).toEqual({ accepte: false, raison: 'prealables', prealables: [pre('A')] });
     expect(basculer(grille, { dejaCompletes: [], aFaireEnEchange: ['A'] }, 'B', 'complete')).toEqual({
       accepte: false,
+      raison: 'prealables',
       prealables: [pre('A')],
     });
     expect(basculer(grille, { dejaCompletes: ['A'], aFaireEnEchange: [] }, 'B', 'complete').accepte).toBe(true);
@@ -116,6 +117,7 @@ describe('crédits non publiés (null)', () => {
   it('vérifie un préalable en crédits avec les crédits connus seulement', () => {
     expect(basculer(g, { dejaCompletes: ['A', 'S'], aFaireEnEchange: [] }, 'T', 'complete')).toEqual({
       accepte: false,
+      raison: 'prealables',
       prealables: [{ type: 'credits', credits: 6 }],
     });
   });
@@ -144,5 +146,29 @@ describe('outils', () => {
       dejaCompletes: ['A'],
       aFaireEnEchange: ['C'],
     });
+  });
+});
+
+describe('règles officielles de l’échange', () => {
+  const avecExclus: Grille = {
+    ...GRILLE,
+    cours: [cours('A', 3), { ...cours('SSH3501', 2), titre: 'Éthique' }, { ...cours('LOG3005', 1), titre: 'Communic. écrite et orale' }],
+  };
+
+  it('refuse SSH3501 et la communication de 1 crédit en échange, pas en « Déjà complété »', () => {
+    expect(basculer(avecExclus, vide, 'SSH3501', 'echange')).toEqual({ accepte: false, raison: 'jamais-au-contrat' });
+    expect(basculer(avecExclus, vide, 'LOG3005', 'echange')).toEqual({ accepte: false, raison: 'jamais-au-contrat' });
+    expect(basculer(avecExclus, vide, 'SSH3501', 'complete').accepte).toBe(true);
+  });
+
+  it('oublie un cours exclu coché en échange avant cette règle', () => {
+    expect(choixDansLaGrille(avecExclus, { dejaCompletes: ['LOG3005'], aFaireEnEchange: ['A', 'SSH3501'] })).toEqual({
+      dejaCompletes: ['LOG3005'],
+      aFaireEnEchange: ['A'],
+    });
+  });
+
+  it('signale moins de 12 et plus de 15 crédits, rien tant qu’aucun cours n’est coché', () => {
+    expect([0, 3, 11, 12, 15, 16].map(ecartDeCharge)).toEqual([null, 'sous', 'sous', null, null, 'au-dessus']);
   });
 });

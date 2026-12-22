@@ -1,7 +1,7 @@
 {
   "universite": "kaist-kr",
-  "critere": "v1",
-  "calculeLe": "2026-12-15",
+  "critere": "v2",
+  "calculeLe": "2026-12-22",
   "correspondances": [
     {
       "sigle": "INF1007",
@@ -66,6 +66,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Cours de bases de données (modèles, SQL, indexation) ; aucune initiation à la programmation, à Python, aux structures de contrôle ou à l'orienté objet.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -131,6 +136,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Objets, allocation dynamique, interfaces graphiques, événements et bibliothèques en commun; manquent héritage, polymorphisme, généricité, surcharge d'opérateurs, exceptions et pointeurs intelligents.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -196,6 +206,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Utilise C++, la programmation objet et le tri, mais vise les structures de données; manquent héritage, polymorphisme, surcharge, généricité, exceptions, pointeurs intelligents et interfaces graphiques.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -253,6 +268,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Cours de techniques d'optimisation mathématique ; rien sur la profession d'ingénieur, la communication ou le travail en équipe.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -314,12 +334,17 @@
       "hote": {
         "credits": 4,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Algèbre de Boole, système binaire, logique combinatoire, circuits séquentiels et machines algorithmiques à états sont couverts avec laboratoire ; détection d'erreurs et composants usuels ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
       }
     },
     {
       "sigle": "INF1600",
       "coursHote": "EE.30012",
-      "pourcentage": 63.63636363636363,
+      "pourcentage": 54.54545454545454,
       "notionsCouvertes": [
         {
           "id": "peripherals",
@@ -342,10 +367,6 @@
           "libelle": "programmation en assembleur"
         },
         {
-          "id": "assembly-high-level",
-          "libelle": "lien entre l'assembleur et un langage de haut niveau"
-        },
-        {
           "id": "pipeline",
           "libelle": "pipeline du microprocesseur"
         }
@@ -366,6 +387,10 @@
         {
           "id": "addressing-modes",
           "libelle": "adressage, alignement et représentation des données"
+        },
+        {
+          "id": "assembly-high-level",
+          "libelle": "lien entre l'assembleur et un langage de haut niveau"
         }
       ],
       "poly": {
@@ -375,6 +400,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Représentation des données, processeur, instructions, assembleurs et compilateurs, pipeline, hiérarchie de mémoire, cache et périphériques sont couverts ; bus, interruptions et pratique de l'assembleur ne sont pas explicites.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -436,6 +466,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Assembleur ARM, bus et interfaces périphériques sont communs, mais le but est le système embarqué sous Linux ; hiérarchie de mémoire, cache, représentation des données et pipeline manquent.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -497,6 +532,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Cours de systèmes d'exploitation : processus, concurrence, fichiers ; ni assembleur, ni représentation des instructions, ni cache, ni pipeline.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -558,12 +598,17 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Cours pratique de programmation (objets, interfaces graphiques, structures de base) ; seule la représentation binaire est commune, sans assembleur, mémoire cache, bus, interruptions ni pipeline.",
+        "relueLe": "2026-12-22"
       }
     },
     {
       "sigle": "INF2010",
       "coursHote": "EE.20005",
-      "pourcentage": 80,
+      "pourcentage": 60,
       "notionsCouvertes": [
         {
           "id": "sequential-data-structures",
@@ -578,20 +623,12 @@
           "libelle": "arbres binaires"
         },
         {
-          "id": "balanced-trees",
-          "libelle": "arbres équilibrés"
-        },
-        {
           "id": "priority-queues",
           "libelle": "files de priorité"
         },
         {
           "id": "graph-implementation",
           "libelle": "implémentation de graphes"
-        },
-        {
-          "id": "graph-traversal",
-          "libelle": "parcours de graphes"
         },
         {
           "id": "set-data-structures",
@@ -604,8 +641,16 @@
           "libelle": "insertion, recherche et retrait d'éléments"
         },
         {
+          "id": "balanced-trees",
+          "libelle": "arbres équilibrés"
+        },
+        {
           "id": "string-algorithms",
           "libelle": "algorithmes sur chaînes de caractères"
+        },
+        {
+          "id": "graph-traversal",
+          "libelle": "parcours de graphes"
         }
       ],
       "poly": {
@@ -615,12 +660,17 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Couvre tableaux, listes, piles, files, arbres, graphes, tris et hachage en C++ ; arbres équilibrés, files de priorité et algorithmes sur les chaînes ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
       }
     },
     {
       "sigle": "INF2010",
       "coursHote": "CS.20004",
-      "pourcentage": 40,
+      "pourcentage": 30,
       "notionsCouvertes": [
         {
           "id": "binary-trees",
@@ -633,10 +683,6 @@
         {
           "id": "graph-implementation",
           "libelle": "implémentation de graphes"
-        },
-        {
-          "id": "graph-traversal",
-          "libelle": "parcours de graphes"
         }
       ],
       "notionsManquantes": [
@@ -661,6 +707,10 @@
           "libelle": "algorithmes sur chaînes de caractères"
         },
         {
+          "id": "graph-traversal",
+          "libelle": "parcours de graphes"
+        },
+        {
           "id": "set-data-structures",
           "libelle": "ensembles"
         }
@@ -672,12 +722,17 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Graphes, arbres et ensembles y sont des objets mathématiques ; implémentation de listes, piles, files, tris, arbres équilibrés et files de priorité absente.",
+        "relueLe": "2026-12-22"
       }
     },
     {
       "sigle": "INF2610",
       "coursHote": "EE.40015",
-      "pourcentage": 75,
+      "pourcentage": 62.5,
       "notionsCouvertes": [
         {
           "id": "operating-system-structure",
@@ -692,10 +747,6 @@
           "libelle": "synchronisation de processus"
         },
         {
-          "id": "process-scheduling",
-          "libelle": "ordonnancement de processus"
-        },
-        {
           "id": "memory-management",
           "libelle": "gestion de la mémoire"
         },
@@ -705,6 +756,10 @@
         }
       ],
       "notionsManquantes": [
+        {
+          "id": "process-scheduling",
+          "libelle": "ordonnancement de processus"
+        },
         {
           "id": "threads",
           "libelle": "processus légers"
@@ -721,6 +776,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Processus, concurrence, synchronisation et gestion de la mémoire sont couverts ; les systèmes et l'ordonnancement temps réel manquent, l'interblocage n'est pas mentionné.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -770,6 +830,11 @@
       "hote": {
         "credits": 4,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Même matière (multitâche, temps partagé, étude d'un système), mais description trop générale : synchronisation, interblocage, threads, mémoire et temps réel non vérifiables.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -827,63 +892,11 @@
       "hote": {
         "credits": 3,
         "heures": null
-      }
-    },
-    {
-      "sigle": "INF3710",
-      "coursHote": "CS.20004",
-      "pourcentage": 30,
-      "notionsCouvertes": [
-        {
-          "id": "entity-relationship-model",
-          "libelle": "modèle entité-association"
-        },
-        {
-          "id": "relational-model",
-          "libelle": "modèle relationnel"
-        },
-        {
-          "id": "relational-algebra",
-          "libelle": "algèbre relationnelle"
-        }
-      ],
-      "notionsManquantes": [
-        {
-          "id": "sql-definition-manipulation-and-control",
-          "libelle": "langages SQL de définition, de manipulation et de contrôle"
-        },
-        {
-          "id": "embedded-sql",
-          "libelle": "SQL enchâssé"
-        },
-        {
-          "id": "transaction-management",
-          "libelle": "gestion de transactions"
-        },
-        {
-          "id": "concurrency-control",
-          "libelle": "contrôle de la concurrence"
-        },
-        {
-          "id": "normal-forms",
-          "libelle": "dépendances fonctionnelles et formes normales"
-        },
-        {
-          "id": "relation-and-file-storage-models",
-          "libelle": "modèles de stockage de relations et de fichiers"
-        },
-        {
-          "id": "indexing-hashing",
-          "libelle": "indexage et adressage dispersé"
-        }
-      ],
-      "poly": {
-        "credits": 3,
-        "heures": "3-1.5-4.5"
       },
-      "hote": {
-        "credits": 3,
-        "heures": null
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Modèles entité-association et relationnel, SQL, dépendances fonctionnelles, fichiers et indexage couverts; transactions, accès concurrents et SQL enchâssé ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -941,6 +954,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Cryptographie, sécurité des systèmes, des logiciels, du Web et des réseaux, attaques et défenses couvertes ; manquent gestion du risque, normalisation et cadre légal.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -998,6 +1016,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Cours de mathématiques discrètes et de preuves ; la cryptographie n'y est citée que comme application, sans sécurité logicielle, réseau ni contrôle d'accès.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -1063,6 +1086,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Ensembles, relations, logique, graphes, arbres, récurrences et récursivité sont couverts ; manquent combinatoire, théorie des nombres, langages, automates et machines de Turing.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -1116,226 +1144,11 @@
       "hote": {
         "credits": 3,
         "heures": null
-      }
-    },
-    {
-      "sigle": "LOG2990",
-      "coursHote": "CS.40801",
-      "pourcentage": 25,
-      "notionsCouvertes": [
-        {
-          "id": "web-application",
-          "libelle": "conception et réalisation d'une application Web"
-        },
-        {
-          "id": "design-patterns",
-          "libelle": "patrons de conception"
-        },
-        {
-          "id": "web-services",
-          "libelle": "services web"
-        }
-      ],
-      "notionsManquantes": [
-        {
-          "id": "validation-testing",
-          "libelle": "validation et test de logiciel"
-        },
-        {
-          "id": "computer-graphics",
-          "libelle": "notions de base en infographie"
-        },
-        {
-          "id": "user-interfaces",
-          "libelle": "interfaces utilisateur"
-        },
-        {
-          "id": "data-structures-algorithms",
-          "libelle": "structures de données et algorithmes"
-        },
-        {
-          "id": "oop",
-          "libelle": "programmation orientée objet"
-        },
-        {
-          "id": "code-review",
-          "libelle": "révision de code"
-        },
-        {
-          "id": "continuous-integration",
-          "libelle": "intégration continue"
-        },
-        {
-          "id": "project-management",
-          "libelle": "gestion de projet logiciel"
-        },
-        {
-          "id": "agile",
-          "libelle": "approche agile"
-        }
-      ],
-      "poly": {
-        "credits": 4,
-        "heures": "1.5-6-4.5"
       },
-      "hote": {
-        "credits": 3,
-        "heures": null
-      }
-    },
-    {
-      "sigle": "LOG3000",
-      "coursHote": "EE.40015",
-      "pourcentage": 40,
-      "notionsCouvertes": [
-        {
-          "id": "software-process-activities",
-          "libelle": "activités d'un processus de génie logiciel"
-        },
-        {
-          "id": "process-assessment",
-          "libelle": "évaluation des processus"
-        },
-        {
-          "id": "process-improvement",
-          "libelle": "amélioration des processus"
-        },
-        {
-          "id": "empirical-process-analysis",
-          "libelle": "analyse empirique des processus"
-        }
-      ],
-      "notionsManquantes": [
-        {
-          "id": "software-life-cycle",
-          "libelle": "cycle de vie du logiciel"
-        },
-        {
-          "id": "development-process-philosophies",
-          "libelle": "philosophies de processus de développement"
-        },
-        {
-          "id": "configuration-management",
-          "libelle": "gestion des configurations"
-        },
-        {
-          "id": "change-request-management",
-          "libelle": "gestion des requêtes de changement"
-        },
-        {
-          "id": "project-management",
-          "libelle": "gestion de projets"
-        },
-        {
-          "id": "team-management",
-          "libelle": "gestion des équipes"
-        }
-      ],
-      "poly": {
-        "credits": 3,
-        "heures": "3-1.5-4.5"
-      },
-      "hote": {
-        "credits": 3,
-        "heures": null
-      }
-    },
-    {
-      "sigle": "LOG3005",
-      "coursHote": "EE.40024",
-      "pourcentage": 37.5,
-      "notionsCouvertes": [
-        {
-          "id": "written-communication",
-          "libelle": "communication écrite"
-        },
-        {
-          "id": "oral-communication",
-          "libelle": "communication orale"
-        },
-        {
-          "id": "communication-portfolio",
-          "libelle": "portfolio de communication"
-        }
-      ],
-      "notionsManquantes": [
-        {
-          "id": "effective-writing",
-          "libelle": "rédaction efficace de textes"
-        },
-        {
-          "id": "presentation-preparation",
-          "libelle": "préparation d'exposés"
-        },
-        {
-          "id": "presentation-delivery",
-          "libelle": "présentation d'exposés"
-        },
-        {
-          "id": "communication-assessment",
-          "libelle": "évaluation de la communication écrite et orale"
-        },
-        {
-          "id": "disciplinary-conventions",
-          "libelle": "conventions de communication de la discipline"
-        }
-      ],
-      "poly": {
-        "credits": 1,
-        "heures": ".5-0-2.5"
-      },
-      "hote": {
-        "credits": 3,
-        "heures": null
-      }
-    },
-    {
-      "sigle": "LOG3005I",
-      "coursHote": "EE.40024",
-      "pourcentage": 37.5,
-      "notionsCouvertes": [
-        {
-          "id": "written-communication",
-          "libelle": "communication écrite"
-        },
-        {
-          "id": "oral-communication",
-          "libelle": "communication orale"
-        },
-        {
-          "id": "communication-portfolio",
-          "libelle": "portfolio de communication"
-        }
-      ],
-      "notionsManquantes": [
-        {
-          "id": "effective-writing",
-          "libelle": "rédaction efficace de textes"
-        },
-        {
-          "id": "presentation-preparation",
-          "libelle": "préparation d'exposés"
-        },
-        {
-          "id": "presentation-delivery",
-          "libelle": "présentation d'exposés"
-        },
-        {
-          "id": "communication-assessment",
-          "libelle": "évaluation de la communication écrite et orale"
-        },
-        {
-          "id": "disciplinary-conventions",
-          "libelle": "conventions de communication de la discipline"
-        }
-      ],
-      "poly": {
-        "credits": null,
-        "heures": "0-0-0"
-      },
-      "hote": {
-        "credits": 3,
-        "heures": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Électronique de puissance et circuits de conversion simulés avec Spice; aucun sujet d'analyse ou de conception de logiciels.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -1393,13 +1206,32 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Grammaires et analyse syntaxique sont communes, mais la description, générale, vise l'implémentation d'un langage ; analyse statique de flux, alias, dépendances et analyse dynamique ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
       }
     },
     {
       "sigle": "LOG3420",
       "coursHote": "CS.40507",
-      "pourcentage": 80,
+      "pourcentage": 30,
       "notionsCouvertes": [
+        {
+          "id": "requirements-analysis",
+          "libelle": "analyse des exigences du logiciel"
+        },
+        {
+          "id": "requirements-specification",
+          "libelle": "spécification des exigences du logiciel"
+        },
+        {
+          "id": "requirements-management",
+          "libelle": "gestion des exigences du logiciel"
+        }
+      ],
+      "notionsManquantes": [
         {
           "id": "requirements-classification",
           "libelle": "typologie des exigences du logiciel"
@@ -1409,38 +1241,24 @@
           "libelle": "élicitation des exigences du logiciel"
         },
         {
-          "id": "requirements-analysis",
-          "libelle": "analyse des exigences du logiciel"
-        },
-        {
           "id": "requirements-validation",
           "libelle": "validation des exigences du logiciel"
         },
         {
-          "id": "requirements-specification",
-          "libelle": "spécification des exigences du logiciel"
+          "id": "software-prototyping",
+          "libelle": "prototypage"
         },
         {
           "id": "requirements-negotiation",
           "libelle": "négociation des exigences du logiciel"
         },
         {
-          "id": "requirements-and-agile-methods",
-          "libelle": "exigences du logiciel et méthodes agiles"
-        },
-        {
-          "id": "requirements-management",
-          "libelle": "gestion des exigences du logiciel"
-        }
-      ],
-      "notionsManquantes": [
-        {
-          "id": "software-prototyping",
-          "libelle": "prototypage"
-        },
-        {
           "id": "risk-assessment",
           "libelle": "évaluation du risque"
+        },
+        {
+          "id": "requirements-and-agile-methods",
+          "libelle": "exigences du logiciel et méthodes agiles"
         }
       ],
       "poly": {
@@ -1450,112 +1268,11 @@
       "hote": {
         "credits": 3,
         "heures": null
-      }
-    },
-    {
-      "sigle": "LOG3430",
-      "coursHote": "CS.40204",
-      "pourcentage": 33.33333333333333,
-      "notionsCouvertes": [
-        {
-          "id": "software-verification-validation",
-          "libelle": "vérification et validation du logiciel"
-        },
-        {
-          "id": "statistical-validation",
-          "libelle": "approches statistiques en validation et vérification du logiciel"
-        },
-        {
-          "id": "software-reliability",
-          "libelle": "méthodes de développement pour assurer la fiabilité du logiciel"
-        }
-      ],
-      "notionsManquantes": [
-        {
-          "id": "testing-method-classification",
-          "libelle": "classification des méthodes de test du logiciel"
-        },
-        {
-          "id": "structural-testing",
-          "libelle": "test structurel"
-        },
-        {
-          "id": "functional-testing",
-          "libelle": "test fonctionnel"
-        },
-        {
-          "id": "finite-state-machine-testing",
-          "libelle": "tests pour automates finis"
-        },
-        {
-          "id": "integration-and-installation-testing-strategies",
-          "libelle": "stratégies de tests d'intégration et d'installation"
-        },
-        {
-          "id": "test-planning",
-          "libelle": "planification des tests"
-        }
-      ],
-      "poly": {
-        "credits": 3,
-        "heures": "3-1.5-4.5"
       },
-      "hote": {
-        "credits": 3,
-        "heures": null
-      }
-    },
-    {
-      "sigle": "LOG3900",
-      "coursHote": "CS.40507",
-      "pourcentage": 33.33333333333333,
-      "notionsCouvertes": [
-        {
-          "id": "software-evolution",
-          "libelle": "évolution d'un système logiciel"
-        },
-        {
-          "id": "requirements-engineering",
-          "libelle": "ingénierie des exigences"
-        },
-        {
-          "id": "development-process",
-          "libelle": "processus de développement du logiciel"
-        }
-      ],
-      "notionsManquantes": [
-        {
-          "id": "software-maintenance",
-          "libelle": "maintenance du logiciel"
-        },
-        {
-          "id": "analysis-design",
-          "libelle": "analyse et conception"
-        },
-        {
-          "id": "computer-networks",
-          "libelle": "réseaux informatiques"
-        },
-        {
-          "id": "software-validation",
-          "libelle": "validation de logiciel"
-        },
-        {
-          "id": "software-testing",
-          "libelle": "test de logiciel"
-        },
-        {
-          "id": "teamwork",
-          "libelle": "travaux en équipe"
-        }
-      ],
-      "poly": {
-        "credits": 4,
-        "heures": "1.5-6-4.5"
-      },
-      "hote": {
-        "credits": 3,
-        "heures": null
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Couvre élicitation, modélisation, analyse et gestion des exigences ; validation, inspections, tests d'acceptation et spécification ne sont pas nommés, et une partie porte sur le web, l'IoT et le mobile.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -1613,6 +1330,11 @@
       "hote": {
         "credits": 3,
         "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Couvre probabilités, variables et vecteurs aléatoires, puis les processus aléatoires ; toute la statistique manque : descriptive, estimation, tests d'hypothèses et régression linéaire.",
+        "relueLe": "2026-12-22"
       }
     },
     {
@@ -1670,71 +1392,11 @@
       "hote": {
         "credits": 3,
         "heures": null
-      }
-    },
-    {
-      "sigle": "SSH3101",
-      "coursHote": "CS.40710",
-      "pourcentage": 25,
-      "notionsCouvertes": [
-        {
-          "id": "sociology-of-technology",
-          "libelle": "sociologie de la technologie"
-        },
-        {
-          "id": "technology-impact",
-          "libelle": "impact des technologies"
-        },
-        {
-          "id": "technology-and-work",
-          "libelle": "impacts des technologies sur le travail et l’emploi"
-        }
-      ],
-      "notionsManquantes": [
-        {
-          "id": "technological-determinism",
-          "libelle": "déterminisme technologique"
-        },
-        {
-          "id": "controversies-power",
-          "libelle": "controverses et enjeux de pouvoir"
-        },
-        {
-          "id": "diffusion-appropriation",
-          "libelle": "diffusion et appropriation sociale des technologies"
-        },
-        {
-          "id": "environmental-economics",
-          "libelle": "éléments d'économie de l'environnement"
-        },
-        {
-          "id": "sustainable-development",
-          "libelle": "développement durable"
-        },
-        {
-          "id": "social-acceptability",
-          "libelle": "acceptabilité sociale"
-        },
-        {
-          "id": "state-innovation",
-          "libelle": "place de l'État dans l'innovation technologique"
-        },
-        {
-          "id": "artificial-intelligence-issues",
-          "libelle": "intelligence artificielle : paradigmes et défis"
-        },
-        {
-          "id": "privacy-security",
-          "libelle": "protection de la vie privée et sécurité"
-        }
-      ],
-      "poly": {
-        "credits": 3,
-        "heures": "3-0-6"
       },
-      "hote": {
-        "credits": 3,
-        "heures": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Régression, classification, régularisation et modèles probabilistes communs ; modèles linéaires généralisés, composantes principales, inférence bayésienne, Monte-Carlo et théorie de l'information absents.",
+        "relueLe": "2026-12-22"
       }
     }
   ]

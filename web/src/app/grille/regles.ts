@@ -1,4 +1,4 @@
-import type { CoursGrille, Exigence, Grille } from '@shared/mvp';
+import { CHARGE_ECHANGE, type CoursGrille, type Exigence, type Grille, jamaisAuContrat } from '@shared/mvp';
 import type { ChoixGrille, Mode } from '../parcours/parcours';
 
 /**
@@ -9,11 +9,19 @@ import type { ChoixGrille, Mode } from '../parcours/parcours';
  *   `null` n'y compte pas) ;
  * - un corequis ne bloque jamais : il avertit tant que l'autre cours n'est pas coché aussi (« Déjà complété » pour un
  *   cours déjà complété ; « Déjà complété » ou « À faire en échange » pour un cours de l'échange) ;
+ * - SSH3501 et la communication de 1 crédit ne se cochent jamais « À faire en échange » (règle du Registrariat,
+ *   `REGLE_JAMAIS_AU_CONTRAT`) ;
  * - un préalable dont aucun sigle n'est dans la grille ne bloque pas : il s'affiche en texte.
  */
 
-/** Plafond de crédits en échange au-delà duquel l'interface avertit (cahier). */
-export const PLAFOND_ECHANGE = 18;
+/**
+ * Écart à la charge que Poly demande pour un trimestre d'échange (12 à 15 crédits, `CHARGE_ECHANGE`) ; `null` si elle
+ * est respectée, ou si aucun cours n'est encore coché.
+ */
+export function ecartDeCharge(credits: number): 'sous' | 'au-dessus' | null {
+  if (credits > CHARGE_ECHANGE.max) return 'au-dessus';
+  return credits > 0 && credits < CHARGE_ECHANGE.min ? 'sous' : null;
+}
 
 export type GenreExigence = 'prealable' | 'corequis';
 
@@ -80,11 +88,14 @@ export function exigencesManquantes(grille: Grille, cours: CoursGrille, mode: Mo
 export type ResultatBascule =
   | { accepte: true; choix: ChoixGrille }
   /** Refusé en « Déjà complété » : les préalables manquants. */
-  | { accepte: false; prealables: Exigence[] };
+  | { accepte: false; raison: 'prealables'; prealables: Exigence[] }
+  /** Refusé en « À faire en échange » : jamais admissible au contrat d'études. */
+  | { accepte: false; raison: 'jamais-au-contrat' };
 
 /**
  * Un clic sur `sigle` dans `mode` : décoche s'il y est déjà coché ; sinon le coche dans `mode` (en le retirant de
- * l'autre mode). En « Déjà complété », refusé tant qu'un préalable manque.
+ * l'autre mode). En « Déjà complété », refusé tant qu'un préalable manque ; en « À faire en échange », refusé pour un
+ * cours exclu du contrat d'études.
  */
 export function basculer(grille: Grille, choix: ChoixGrille, sigle: string, mode: Mode): ResultatBascule {
   const sans: ChoixGrille = {
@@ -93,12 +104,13 @@ export function basculer(grille: Grille, choix: ChoixGrille, sigle: string, mode
   };
   if (modeDe(sigle, choix) === mode) return { accepte: true, choix: sans };
 
+  const cours = grille.cours.find((c) => c.sigle === sigle);
   if (mode === 'complete') {
-    const cours = grille.cours.find((c) => c.sigle === sigle);
     const manquants = cours ? exigencesManquantes(grille, cours, 'complete', sans).filter((m) => m.genre === 'prealable') : [];
-    if (manquants.length > 0) return { accepte: false, prealables: manquants.map((m) => m.exigence) };
+    if (manquants.length > 0) return { accepte: false, raison: 'prealables', prealables: manquants.map((m) => m.exigence) };
     return { accepte: true, choix: { ...sans, dejaCompletes: [...sans.dejaCompletes, sigle] } };
   }
+  if (cours && jamaisAuContrat(cours)) return { accepte: false, raison: 'jamais-au-contrat' };
   return { accepte: true, choix: { ...sans, aFaireEnEchange: [...sans.aFaireEnEchange, sigle] } };
 }
 
@@ -121,11 +133,15 @@ export function avertissements(grille: Grille, choix: ChoixGrille): Avertissemen
   return resultat;
 }
 
-/** Les choix limités aux sigles de la grille (une grille mise à jour peut avoir perdu un cours). */
+/**
+ * Les choix limités aux sigles de la grille (une grille mise à jour peut avoir perdu un cours), sans les cours exclus du
+ * contrat d'études en échange (un choix gardé d'avant cette règle).
+ */
 export function choixDansLaGrille(grille: Grille, choix: ChoixGrille): ChoixGrille {
   const sigles = new Set(grille.cours.map((c) => c.sigle));
+  const exclus = new Set(grille.cours.filter(jamaisAuContrat).map((c) => c.sigle));
   return {
     dejaCompletes: choix.dejaCompletes.filter((s) => sigles.has(s)),
-    aFaireEnEchange: choix.aFaireEnEchange.filter((s) => sigles.has(s)),
+    aFaireEnEchange: choix.aFaireEnEchange.filter((s) => sigles.has(s) && !exclus.has(s)),
   };
 }

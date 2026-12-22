@@ -12,12 +12,8 @@ robots : leurs fiches ne peuvent être lues que si l’utilisateur les enregistr
 | INF4420A | non (cours retiré ou sigle propre aux grilles 2022-2024) |
 | LOG1410 | non (cours retiré ou sigle propre aux grilles 2022-2024) |
 | LOG2810 | non (cours retiré ou sigle propre aux grilles 2022-2024) |
-| LOG2995 | non (cours retiré ou sigle propre aux grilles 2022-2024) |
-| LOG3005A | oui, description vide (« Ateliers en CÉO ») |
 | LOG8371E | non (cours retiré ou sigle propre aux grilles 2022-2024) |
 | MTH1007 | non (cours retiré ou sigle propre aux grilles 2022-2024) |
 | MTH1101 | non (cours retiré ou sigle propre aux grilles 2022-2024) |
 | MTH2302D | non (cours retiré ou sigle propre aux grilles 2022-2024) |
 | SSH3100 | non (cours retiré ou sigle propre aux grilles 2022-2024) |
-| ST01-LOG | non (cours retiré ou sigle propre aux grilles 2022-2024) |
-| STG01-LOG | non (cours retiré ou sigle propre aux grilles 2022-2024) |

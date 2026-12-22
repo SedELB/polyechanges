@@ -42,7 +42,7 @@
         @for (p of groupe.paires; track p.coursHote) {
           <app-paire [paire]="p" [hote]="hote(p.coursHote)" [universite]="nomUniversite()" />
         } @empty {
-          <p class="secondaire">Aucun cours de l’université à plus de 50 %.</p>
+          <p class="secondaire">{{ raison(groupe.sigle) ?? 'Aucun cours de l’université à plus de 50 %' }}.</p>
         }
       </section>
     }
@@ -57,6 +57,24 @@
       </section>
     } @empty {
       <p class="secondaire">Aucun.</p>
+    }
+
+    @if (l.nombreEcartees > 0) {
+      <details class="non-comparees ecartees">
+        <summary>Écartées après relecture ({{ l.nombreEcartees }})</summary>
+        <p class="secondaire">
+          Une intelligence artificielle a lu les deux descriptions sans voir le % et juge ces cours non équivalents. Ce
+          n’est pas un avis de Poly.
+        </p>
+        @for (groupe of l.ecartees; track groupe.sigle) {
+          <section class="groupe">
+            <h3>{{ groupe.sigle }} <span class="titre">{{ titre(groupe.sigle) }}</span></h3>
+            @for (p of groupe.paires; track p.coursHote) {
+              <app-paire [paire]="p" [hote]="hote(p.coursHote)" [universite]="nomUniversite()" />
+            }
+          </section>
+        }
+      </details>
     }
 
     <h2>Recommandations</h2>

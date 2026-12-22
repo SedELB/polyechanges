@@ -13,6 +13,12 @@
   </p>
 </div>
 
+<p class="ligne relecture">
+  <span class="etiquette">{{ avis() }}</span>
+  @if (p.relecture; as r) {
+    . {{ r.raison }}
+  }
+</p>
 <p class="ligne">
   <span class="etiquette">Notions couvertes ({{ p.notionsCouvertes.length }} sur {{ total() }}) :</span>
   {{ p.notionsCouvertes.length ? liste(p.notionsCouvertes) : 'aucune' }}
