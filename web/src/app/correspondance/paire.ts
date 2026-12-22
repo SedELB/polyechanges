@@ -1,55 +1,62 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import type { Correspondance, CoursHote, JugementRelecture } from '@shared/mvp';
+import { Icone, type NomIcone } from '../commun/icone';
 import { SourceLien } from '../commun/source';
 
 const POURCENT = new Intl.NumberFormat('fr-CA', { maximumFractionDigits: 0 });
+export const pourcent = (n: number): string => `${POURCENT.format(n)}\u00a0%`;
+
 const NIVEAU: Record<NonNullable<CoursHote['niveau']>, string> = {
   'premier-cycle': 'Premier cycle',
   'cycles-superieurs': 'Cycles supérieurs',
 };
 
-const AVIS: Record<JugementRelecture, string> = {
-  elevee: 'équivalence élevée',
-  moyenne: 'équivalence moyenne',
-  faible: 'équivalence faible',
-  'pas-equivalent': 'pas équivalent',
+const AVIS: Record<JugementRelecture, { texte: string; ton: string; icone: NomIcone }> = {
+  elevee: { texte: 'équivalence élevée', ton: 'succes', icone: 'valide' },
+  moyenne: { texte: 'équivalence moyenne', ton: 'succes', icone: 'valide' },
+  faible: { texte: 'équivalence faible', ton: 'alerte', icone: 'alerte' },
+  'pas-equivalent': { texte: 'pas équivalent', ton: 'erreur', icone: 'fermer' },
 };
 
+/** Avis de la relecture (une intelligence artificielle, jamais Poly), ou « Non relu ». */
+export function avisRelecture(p: Correspondance): { texte: string; ton: string; icone: NomIcone } {
+  const r = p.relecture;
+  if (!r) return { texte: 'Non relu', ton: 'secondaire', icone: 'aide' };
+  return { ...AVIS[r.jugement], texte: `Relu par une IA, pas par Poly : ${AVIS[r.jugement].texte}` };
+}
+
+const nonPublie = (v: number | string | null): string => (v === null ? 'Non disponible' : String(v));
+
 /**
- * Une correspondance : le cours de l'université, le % (une estimation), la justification courte (notions couvertes
- * et manquantes, crédits et heures des deux cours) et le lien vers la description.
+ * Une correspondance, dessinée comme un trajet : du cours de Poly au cours d'accueil, un arrêt par notion ; les notions
+ * qui manquent sont des arrêts non desservis. Le % est une estimation.
  */
 @Component({
   selector: 'app-paire',
-  imports: [SourceLien],
+  imports: [Icone, SourceLien],
   templateUrl: './paire.html',
   styleUrl: './paire.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PaireCours {
   readonly paire = input.required<Correspondance>();
+  /** Titre du cours de Poly. */
+  readonly titre = input.required<string>();
   /** Le cours de l'université (`null` s'il manque dans `cours-hotes/`). */
   readonly hote = input.required<CoursHote | null>();
-  /** Nom court de l'université, pour la ligne crédits et heures. */
+  /** Nom de l'université. */
   readonly universite = input.required<string>();
+  readonly retenu = input(false);
+  /** Précision sous le bouton « Retenir » (ex. le cours sera ajouté à l'échange). */
+  readonly note = input('');
+  readonly retenir = output<void>();
 
-  protected readonly pourcentage = computed(() => `${POURCENT.format(this.paire().pourcentage)} %`);
+  protected readonly pourcentage = computed(() => pourcent(this.paire().pourcentage));
   protected readonly total = computed(() => this.paire().notionsCouvertes.length + this.paire().notionsManquantes.length);
-  /** Avis de la relecture (une intelligence artificielle, jamais Poly), ou « Non relu ». */
-  protected readonly avis = computed(() => {
-    const r = this.paire().relecture;
-    return r ? `Relu par une IA : ${AVIS[r.jugement]}` : 'Non relu';
-  });
+  protected readonly avis = computed(() => avisRelecture(this.paire()));
   protected readonly niveau = computed(() => {
     const n = this.hote()?.niveau;
-    return n ? NIVEAU[n] : null;
+    return n ? NIVEAU[n] : 'Non disponible';
   });
-
-  protected valeur(v: number | string | null): string {
-    return v === null ? 'Non disponible' : String(v);
-  }
-
-  protected liste(notions: { libelle: string }[]): string {
-    return notions.map((n) => n.libelle).join(' ; ');
-  }
+  protected readonly valeur = nonPublie;
 }

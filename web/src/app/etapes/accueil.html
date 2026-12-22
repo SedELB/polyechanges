@@ -1,0 +1,62 @@
+<div class="page">
+  <section class="presentation">
+    <h1>Trouve quels cours faire en échange</h1>
+    <p class="chapeau">
+      Pars de ta grille de Polytechnique, choisis une université et vois quels cours ressemblent aux tiens. Chaque chiffre mène à sa
+      source.
+    </p>
+    <div class="actions">
+      <a class="bouton principal" [routerLink]="'/' + prochaine().chemin">{{ entame() ? 'Reprendre' : 'Commencer' }}</a>
+      @if (entame()) {
+        <button type="button" class="bouton" (click)="demander()">Recommencer</button>
+        <span class="secondaire">Prochaine étape : {{ prochaine().titre }}</span>
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="etapes">
+    <h2 id="etapes">Le trajet, en cinq arrêts</h2>
+    <ol class="plan">
+      @for (e of etapes; track e.chemin; let i = $index) {
+        <li [class.fait]="dossier.faites().has(e.chemin)" [class.arrivee]="$last">
+          <a [routerLink]="'/' + e.chemin">{{ e.titre }}</a>
+          <span class="secondaire">{{ e.but }}</span>
+          @if (dossier.faites().has(e.chemin)) {
+            <span class="petit succes">Fait</span>
+          }
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section aria-labelledby="limites">
+    <h2 id="limites">À savoir</h2>
+    <ul class="limites">
+      <li>
+        <h3>Poly a le dernier mot</h3>
+        <p>
+          Les pourcentages sont des estimations. « {{ quiDecide.texte }} ». <app-source [source]="quiDecide.source" />
+        </p>
+      </li>
+      <li>
+        <h3>Ce qui est couvert aujourd’hui</h3>
+        <p>{{ programmes() || 'Programmes : Non disponible' }}. {{ etendue() ?? 'Universités : Non disponible' }}.</p>
+      </li>
+      <li>
+        <h3>Tes choix restent chez toi</h3>
+        <p>Pas de compte : ils sont gardés dans ce navigateur seulement.</p>
+      </li>
+    </ul>
+  </section>
+</div>
+
+<dialog #dialogue class="confirmation" aria-labelledby="titre-dialogue" closedby="any">
+  <form method="dialog">
+    <h2 id="titre-dialogue">Effacer tous tes choix ?</h2>
+    <p>Ton profil, tes cours cochés, ton université et tes cours retenus seront effacés de ce navigateur.</p>
+    <div class="actions">
+      <button class="bouton" autofocus>Garder mes choix</button>
+      <button class="bouton danger" (click)="recommencer()">Tout effacer</button>
+    </div>
+  </form>
+</dialog>

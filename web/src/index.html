@@ -6,6 +6,7 @@
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Trouve quels cours faire en échange : ta grille de Polytechnique, les universités partenaires et les cours qui ressemblent aux tiens, sources à l'appui." />
     <link rel="icon" href="data:," />
     <script>
       // Applique le thème mémorisé avant le premier affichage ; sans choix mémorisé, le thème suit le système.
@@ -16,8 +17,23 @@
         } catch (e) {}
       })();
     </script>
+    <style>
+      .demarrage {
+        display: flex;
+        align-items: center;
+        min-height: 3.5rem;
+        padding-inline: 1.5rem;
+        border-bottom: 1px solid var(--ligne);
+        background: var(--surface);
+        font-size: 1.25rem;
+      }
+    </style>
   </head>
   <body>
-    <app-root></app-root>
+    <app-root>
+      <!-- Structure visible avant Angular ; remplacée dès que l'application démarre. -->
+      <div class="demarrage" aria-hidden="true"><strong>Polyéchanges</strong></div>
+    </app-root>
+    <noscript>Polyéchanges a besoin de JavaScript pour afficher ta grille et les cours.</noscript>
   </body>
 </html>

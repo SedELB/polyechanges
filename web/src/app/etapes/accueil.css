@@ -1,0 +1,167 @@
+.page {
+  display: grid;
+  gap: var(--e8);
+  padding-block: var(--e6) var(--e7);
+}
+
+.presentation {
+  display: grid;
+  gap: var(--e4);
+}
+
+.presentation h1 {
+  max-width: 16ch;
+  font-size: var(--t-titre-2);
+}
+
+.chapeau {
+  max-width: 48ch;
+  font-size: var(--t-sous-titre);
+}
+
+.presentation .actions {
+  margin-top: var(--e2);
+}
+
+section > h2 {
+  margin-bottom: var(--e5);
+}
+
+/* Le plan : vertical sur téléphone, horizontal dès qu'il y a la place. Un arrêt fait est plein. */
+.plan {
+  --trait: var(--primaire);
+  display: grid;
+}
+
+.plan li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  min-height: 5rem;
+  padding: 0 0 var(--e4) var(--e7);
+}
+
+.plan li::before {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  top: 1rem;
+  bottom: -1rem;
+  width: 0.5rem;
+  background: var(--trait);
+}
+
+.plan li:last-child::before {
+  display: none;
+}
+
+.plan li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2rem;
+  height: 2rem;
+  border: 6px solid var(--trait);
+  border-radius: 50%;
+  background: var(--fond);
+}
+
+.plan li.fait::after {
+  background: var(--trait);
+}
+
+.plan li.arrivee {
+  --trait: var(--echange);
+}
+
+.plan a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--cible);
+  margin-top: calc(-1 * var(--e2));
+  color: var(--encre);
+  font-size: var(--t-sous-titre);
+  font-weight: 700;
+}
+
+.limites {
+  display: grid;
+  gap: var(--e5);
+}
+
+.limites li {
+  display: grid;
+  align-content: start;
+  gap: var(--e1);
+}
+
+.confirmation {
+  max-width: min(30rem, calc(100vw - 2 * var(--e4)));
+  padding: var(--e5);
+  border: 0;
+  border-radius: var(--r-carte);
+  background: var(--surface);
+  color: var(--encre);
+  box-shadow: var(--o-dessus);
+}
+
+.confirmation::backdrop {
+  background: var(--voile);
+}
+
+.confirmation form {
+  display: grid;
+  gap: var(--e4);
+}
+
+.confirmation[open] {
+  animation: ouvre var(--d-moyen) var(--entree);
+}
+
+.danger {
+  border-color: var(--erreur);
+  color: var(--erreur);
+}
+
+@keyframes ouvre {
+  from {
+    opacity: 0;
+    transform: translateY(var(--e4));
+  }
+}
+
+@media (min-width: 768px) {
+  .presentation h1 {
+    max-width: 20ch;
+    font-size: var(--t-titre-1);
+  }
+
+  .limites {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding-top: var(--e8);
+  }
+
+  .plan {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .plan li {
+    padding: var(--e7) var(--e4) 0 0;
+  }
+
+  .plan li::before {
+    left: 1rem;
+    right: -1rem;
+    top: 0.75rem;
+    bottom: auto;
+    width: auto;
+    height: 0.5rem;
+  }
+}

@@ -1,31 +1,53 @@
-<header class="entete">
-  <p class="nom">Polyéchanges</p>
-  <button
-    type="button"
-    class="bascule-theme"
-    [attr.aria-pressed]="theme.theme() === 'sombre'"
-    (click)="theme.basculer()"
-  >
-    Thème sombre
-  </button>
+<a class="evitement" href="#contenu" (click)="allerAuContenu($event)">Aller au contenu</a>
+
+<header class="tete ecran-seulement">
+  <div class="page">
+    <a class="marque" routerLink="/">Polyéchanges</a>
+    <nav class="etapes" aria-label="Étapes">
+      <ol>
+        @for (etape of etapes; track etape.chemin; let i = $index) {
+          <li [class.fait]="faites().has(etape.chemin)">
+            <a [routerLink]="'/' + etape.chemin" routerLinkActive="active" ariaCurrentWhenActive="step">
+              <span class="numero">{{ i + 1 }}</span>
+              {{ etape.titre }}
+              @if (faites().has(etape.chemin)) {
+                <span class="visuellement-cache">(fait)</span>
+              }
+            </a>
+          </li>
+        }
+      </ol>
+    </nav>
+    <button
+      type="button"
+      class="bouton icone bascule-theme"
+      aria-label="Thème sombre"
+      [attr.aria-pressed]="theme.theme() === 'sombre'"
+      (click)="theme.basculer()"
+    >
+      <app-icone [nom]="theme.theme() === 'sombre' ? 'soleil' : 'lune'" />
+    </button>
+  </div>
 </header>
 
-<nav class="etapes" aria-label="Étapes">
-  <ol>
-    @for (etape of etapes; track etape.chemin; let i = $index) {
-      <li>
-        <a [routerLink]="etape.chemin" routerLinkActive="active" ariaCurrentWhenActive="step">
-          <span class="numero">{{ i + 1 }}</span> {{ etape.titre }}
-        </a>
-      </li>
-    }
-  </ol>
-</nav>
-
-<main class="contenu">
+<main id="contenu" tabindex="-1">
+  @if (!accueil()) {
+    <div class="page"><app-fil /></div>
+  }
   <router-outlet />
 </main>
 
-<footer class="pied">
+<app-message />
+
+<footer class="page">
   <p>Projet étudiant non officiel</p>
 </footer>
+
+<nav class="barre ecran-seulement" aria-label="Étapes, en bas de l’écran">
+  @for (etape of etapes; track etape.chemin) {
+    <a [routerLink]="'/' + etape.chemin" routerLinkActive="active" ariaCurrentWhenActive="step">
+      <app-icone [nom]="etape.icone" />
+      {{ etape.court }}
+    </a>
+  }
+</nav>

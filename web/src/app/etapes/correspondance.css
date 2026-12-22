@@ -1,53 +1,82 @@
-.universite {
-  margin: 0 0 0.75rem;
+.liste {
+  margin-top: var(--e3);
 }
 
-.avis {
-  max-width: 48rem;
-  margin: 0 0 1rem;
-  padding: 0.75rem 1rem;
-  background: var(--surface);
-  border: 1px solid var(--ligne);
-  border-left: 3px solid var(--accent);
-  border-radius: 0.375rem;
+.aucun {
+  margin-top: var(--e3);
+}
+
+.resultat {
+  display: grid;
+  flex: none;
+  justify-items: end;
+  max-width: 7rem;
+  text-align: right;
+}
+
+.valeur.nulle {
+  white-space: normal;
+}
+
+.resultat .succes {
+  display: flex;
+  align-items: center;
+  gap: var(--e1);
+  font-weight: 600;
+}
+
+h2:focus {
+  outline: none;
+}
+
+.groupe > ul {
+  display: grid;
+  border-bottom: 1px solid var(--ligne);
+}
+
+.groupe > ul > li {
+  max-width: none;
+  border-top: 1px solid var(--ligne);
+}
+
+.groupe > p {
+  padding-bottom: var(--e3);
+}
+
+.autre > summary {
+  min-height: var(--e7);
+  border-radius: 0;
+  font-weight: 400;
+}
+
+.autre .nom {
+  flex: 1;
+  min-width: 0;
+}
+
+.autre .nombre {
+  font-weight: 700;
+}
+
+.autre app-paire {
+  display: block;
+  padding-bottom: var(--e4);
 }
 
 .non-comparees {
-  max-width: 48rem;
-  margin: 0 0 1rem;
-  font-size: 0.9375rem;
-  color: var(--secondaire);
+  margin-bottom: var(--e7);
 }
 
-.non-comparees summary {
-  cursor: pointer;
-}
-
-.non-comparees .raison {
-  margin: 0.75rem 0 0.25rem;
-  font-weight: 600;
-  color: var(--encre);
+.non-comparees h3 {
+  margin-block: var(--e4) var(--e2);
 }
 
 .non-comparees ul {
-  margin: 0;
-  padding-left: 1.25rem;
-  color: var(--encre);
+  columns: 20rem;
+  column-gap: var(--e6);
 }
 
-.groupe {
-  display: grid;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
-}
-
-h3 {
-  margin: 0.5rem 0 0;
-  font-size: 1.0625rem;
-  font-weight: 600;
-}
-
-.titre {
-  font-weight: 400;
-  color: var(--secondaire);
+.non-comparees li {
+  break-inside: avoid;
+  padding-bottom: var(--e1);
 }

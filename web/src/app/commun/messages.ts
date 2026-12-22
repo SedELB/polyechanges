@@ -1,0 +1,127 @@
+import { ChangeDetectionStrategy, Component, Injectable, inject, signal } from '@angular/core';
+
+export interface Message {
+  texte: string;
+  /** Remet l'état d'avant ; absent si rien n'a changé. */
+  annuler: (() => void) | null;
+}
+
+/** Durée d'affichage d'un message. Le survol et le focus l'arrêtent, pour laisser le temps d'annuler. */
+export const DUREE_MESSAGE = 8000;
+
+/** Le message du bas d'écran : ce qui vient de changer, et « Annuler ». Un seul à la fois. */
+@Injectable({ providedIn: 'root' })
+export class MessagesService {
+  private readonly etat = signal<Message | null>(null);
+  readonly courant = this.etat.asReadonly();
+  private minuterie: ReturnType<typeof setTimeout> | undefined;
+
+  dire(texte: string, annuler: (() => void) | null = null): void {
+    this.etat.set({ texte, annuler });
+    this.reprendre();
+  }
+
+  annuler(): void {
+    const annuler = this.etat()?.annuler;
+    this.fermer();
+    annuler?.();
+  }
+
+  fermer(): void {
+    this.suspendre();
+    this.etat.set(null);
+  }
+
+  suspendre(): void {
+    clearTimeout(this.minuterie);
+  }
+
+  reprendre(): void {
+    this.suspendre();
+    if (this.etat()) this.minuterie = setTimeout(() => this.etat.set(null), DUREE_MESSAGE);
+  }
+}
+
+/** Affiche le message courant ; la zone `role="status"` reste dans la page pour que chaque message soit annoncé. */
+@Component({
+  selector: 'app-message',
+  template: `
+    <div
+      class="zone"
+      role="status"
+      (mouseenter)="messages.suspendre()"
+      (mouseleave)="messages.reprendre()"
+      (focusin)="messages.suspendre()"
+      (focusout)="messages.reprendre()"
+    >
+      @if (messages.courant(); as m) {
+        <div class="message">
+          <span>{{ m.texte }}</span>
+          @if (m.annuler) {
+            <button type="button" (click)="messages.annuler()">Annuler</button>
+          } @else {
+            <button type="button" (click)="messages.fermer()">Fermer</button>
+          }
+        </div>
+      }
+    </div>
+  `,
+  styles: `
+    .zone {
+      position: fixed;
+      inset-inline: var(--e4);
+      bottom: calc(var(--h-barre) + var(--e8) + var(--e4) + env(safe-area-inset-bottom));
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .message {
+      display: flex;
+      align-items: center;
+      gap: var(--e4);
+      padding: var(--e1) var(--e1) var(--e1) var(--e4);
+      border-radius: var(--r-controle);
+      background: var(--encre);
+      color: var(--fond);
+      box-shadow: var(--o-dessus);
+      pointer-events: auto;
+      animation: monte var(--d-moyen) var(--entree);
+    }
+
+    button {
+      flex: none;
+      min-height: var(--cible);
+      padding: 0 var(--e4);
+      border: 0;
+      border-radius: var(--r-controle);
+      background: none;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: color-mix(in srgb, var(--fond) 16%, transparent);
+    }
+
+    button:focus-visible {
+      outline-color: var(--fond);
+      outline-offset: -4px;
+    }
+
+    @keyframes monte {
+      from {
+        opacity: 0;
+        transform: translateY(1rem);
+      }
+    }
+  `,
+  host: { class: 'ecran-seulement' },
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ZoneMessage {
+  protected readonly messages = inject(MessagesService);
+}

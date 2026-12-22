@@ -1,0 +1,140 @@
+<div class="page">
+  <div class="intro">
+    <div>
+      <h1>Ton plan d’échange</h1>
+      <p class="secondaire">Une estimation à faire valider par Poly, pas une équivalence officielle.</p>
+    </div>
+    @if (!manque() && dossier.correspondances()) {
+      <dl class="totaux">
+        <div>
+          <dt>Cours retenus</dt>
+          <dd class="nombre">{{ retenus().length }} sur {{ dossier.enEchange().length }}</dd>
+        </div>
+        <div>
+          <dt>Crédits retenus</dt>
+          <dd class="nombre">{{ creditsRetenus() }} cr.</dd>
+        </div>
+      </dl>
+    }
+  </div>
+
+  @if (manque(); as m) {
+    <div class="vide">
+      <h2>Ton bilan est encore vide</h2>
+      <p>{{ m.phrase }}</p>
+      <a class="bouton principal" [routerLink]="m.vers">{{ m.libelle }}</a>
+    </div>
+  } @else {
+    <app-etat-lecture [lecture]="dossier.lectureGrille" quoi="Grille" />
+    @if (dossier.grille()) {
+      <app-etat-lecture [lecture]="dossier.lectureCorrespondances" quoi="Correspondances" />
+    }
+
+    @if (dossier.grille() && dossier.correspondances()) {
+      <div class="colonnes">
+        <div class="principale">
+          @if (retenus().length > 0) {
+            <section class="carte" aria-labelledby="retenus">
+              <h2 id="retenus">Cours retenus</h2>
+              <ul class="lignes">
+                @for (r of retenus(); track r.cours.sigle) {
+                  <li>
+                    <div class="depart">
+                      <span class="code">{{ r.cours.sigle }}</span>
+                      <span>{{ r.cours.titre }}</span>
+                      <span class="petit secondaire">{{ r.cours.credits ?? 'Non disponible' }} cr. à Poly</span>
+                    </div>
+                    <div class="entre">
+                      <span class="visuellement-cache">vers</span>
+                      <span class="nombre">{{ pourcent(r.paire.pourcentage) }}</span>
+                    </div>
+                    <div class="arrivee">
+                      <span class="code">{{ r.hote?.code ?? r.paire.coursHote }}</span>
+                      <span>{{ r.hote?.titre ?? 'Titre Non disponible' }}</span>
+                      <span class="petit" [class]="r.avis.ton">{{ r.avis.texte }}</span>
+                      @if (r.hote; as h) {
+                        <app-source [source]="h.source" libelle="Source du cours" />
+                      }
+                    </div>
+                  </li>
+                }
+              </ul>
+              @for (d of doublons(); track d.code) {
+                <p class="alerte avec-icone">
+                  <app-icone nom="alerte" />{{ d.code }} est retenu pour {{ d.sigles }}. Vérifie avec Poly s’il peut compter pour les deux.
+                </p>
+              }
+            </section>
+          }
+
+          @if (sans().length > 0) {
+            <section aria-labelledby="sans">
+              <h2 id="sans">{{ retenus().length > 0 ? 'Sans cours retenu' : 'Aucun cours retenu pour l’instant' }}</h2>
+              <ul class="sans">
+                @for (l of sans(); track l.cours.sigle) {
+                  <li>
+                    <span><strong>{{ l.cours.sigle }}</strong> {{ l.cours.titre }}</span>
+                    <a class="bouton ecran-seulement" routerLink="/correspondance" [queryParams]="{ cours: l.cours.sigle }"
+                      >Choisir<span class="visuellement-cache"> un cours pour {{ l.cours.sigle }}</span></a
+                    >
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+        </div>
+
+        <div class="cote">
+          <section aria-labelledby="dossier">
+            <h2 id="dossier">Ton dossier</h2>
+            <dl>
+              <div>
+                <dt>Grille</dt>
+                <dd>{{ dossier.programme()?.nom }}, {{ dossier.cohorte()?.id }}, {{ dossier.concentration()?.nom }}</dd>
+                <dd>
+                  @if (dossier.grille(); as g) {
+                    <app-source [source]="g.pdf" libelle="Grille officielle (PDF)" />
+                  }
+                </dd>
+              </div>
+              @if (dossier.universite(); as u) {
+                <div>
+                  <dt>Université</dt>
+                  <dd>{{ u.nom }}, {{ nomPays(u.pays) }}</dd>
+                  <dd>Places : {{ u.moveOn.places?.texte ?? 'Non disponible' }}</dd>
+                  <dd>GPA minimum : {{ u.moveOn.gpa?.texte ?? 'Non disponible' }}</dd>
+                  @if (sourceMoveOn(); as s) {
+                    <dd><app-source [source]="s" libelle="Répertoire MoveOn" /></dd>
+                  }
+                </div>
+              }
+              <div>
+                <dt>Charge en échange</dt>
+                <dd [class.alerte]="ecart()">
+                  {{ dossier.creditsEchange() }} crédits{{
+                    ecart() === 'sous' ? ', moins que demandé' : ecart() === 'au-dessus' ? ', plus que demandé' : ''
+                  }}
+                </dd>
+                <dd>Poly demande « {{ charge.texte }} ». <app-source [source]="charge.source" /></dd>
+              </div>
+            </dl>
+          </section>
+
+          <section aria-labelledby="demarche">
+            <h2 id="demarche">Ta prochaine démarche</h2>
+            <p>« {{ demarche.texte }} »</p>
+            <app-source [source]="demarche.source" libelle="Préparer la demande de participation" />
+            <p>« {{ quiDecide.texte }} »</p>
+            <app-source [source]="quiDecide.source" libelle="Revenir d’échange" />
+          </section>
+        </div>
+      </div>
+    }
+  }
+</div>
+
+@if (!manque() && dossier.correspondances() && retenus().length > 0) {
+  <app-suite [agit]="true" libelle="Imprimer ou garder en PDF" (action)="imprimer()">
+    <strong>{{ retenus().length }}</strong> cours retenu{{ retenus().length > 1 ? 's' : '' }}
+  </app-suite>
+}

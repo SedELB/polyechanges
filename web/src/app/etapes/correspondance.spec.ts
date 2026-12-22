@@ -1,99 +1,119 @@
-import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
-import { beforeEach, describe, expect, it } from 'vitest';
-import { CORRESPONDANCES, COURS_HOTES, GRILLE, UNIVERSITES } from '../../testing/donnees-exemple';
-import { stabiliser } from '../../testing/stabiliser';
-import { CLE_CHOIX, CLE_PROFIL, CLE_UNIVERSITE } from '../parcours/parcours';
+import { describe, expect, it } from 'vitest';
+import { CORRESPONDANCES } from '../../testing/donnees-exemple';
+import { type Depart, monter, texte } from '../../testing/monter';
+import { EN_PANNE, FICHIERS_EXEMPLE } from '../../testing/servir';
+import { MessagesService } from '../commun/messages';
+import { ParcoursService } from '../parcours/parcours';
 import { EtapeCorrespondance } from './correspondance';
 
 describe('EtapeCorrespondance', () => {
-  let http: HttpTestingController;
-
-  beforeEach(() => {
-    localStorage.clear();
-    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])] });
-    http = TestBed.inject(HttpTestingController);
-  });
-
-  async function rendre(aFaireEnEchange: string[]) {
-    localStorage.setItem(CLE_PROFIL, JSON.stringify({ programme: 'EXA', cohorte: 'A2000-H2001', concentration: 'exemple' }));
-    localStorage.setItem(CLE_CHOIX, JSON.stringify({ 'EXA/A2000-H2001/exemple': { dejaCompletes: [], aFaireEnEchange } }));
-    localStorage.setItem(CLE_UNIVERSITE, 'exemple-aa');
-    const fixture = TestBed.createComponent(EtapeCorrespondance);
-    fixture.detectChanges();
-    http.expectOne('data/grilles/EXA/A2000-H2001/exemple.json').flush(GRILLE);
-    http.expectOne('data/universites.json').flush(UNIVERSITES);
-    http.expectOne('data/cours-hotes/exemple-aa.json').flush(COURS_HOTES);
-    http.expectOne('data/correspondances/exemple-aa.json').flush(CORRESPONDANCES);
-    await stabiliser(fixture);
-    const element = fixture.nativeElement as HTMLElement;
-    /** Pour chaque section (h2), les « sigle : codes hôtes (%) » de ses groupes. */
-    const sections = () =>
-      [...element.querySelectorAll('h2')].map((h2) => {
-        const groupes: string[] = [];
-        let n = h2.nextElementSibling;
-        while (n && n.tagName !== 'H2') {
-          if (n.classList.contains('groupe')) {
-            const sigle = n.querySelector('h3')?.firstChild?.textContent?.trim();
-            const paires = [...n.querySelectorAll('app-paire')].map(
-              (p) => `${p.querySelector('.cours strong')?.textContent} ${p.querySelector('.pourcentage')?.firstChild?.textContent?.trim()}`,
-            );
-            groupes.push(`${sigle} : ${paires.join(', ')}`);
-          }
-          n = n.nextElementSibling;
-        }
-        return [h2.textContent?.trim(), groupes];
-      });
-    return { element, sections };
+  async function rendre(depart: Depart = {}) {
+    const m = await monter(EtapeCorrespondance, { universite: 'exemple-aa', ...depart });
+    return {
+      ...m,
+      /** Les lignes de la liste de gauche, par section. */
+      liste: () => [...m.element.querySelectorAll('.col-liste section')].map((s) => [texte(s.querySelector('h2')), [...s.querySelectorAll('li a')].map(texte)]),
+      /** Les groupes de droite : titre, puis codes. */
+      groupes: () =>
+        [...m.element.querySelectorAll('details.groupe')].map((g) => [
+          texte(g.querySelector('summary')),
+          [...g.querySelectorAll('details.autre > summary')].map(texte),
+        ]),
+      premiere: () => m.element.querySelector('.col-detail > app-paire'),
+    };
   }
 
-  it('demande une université si aucune n’est choisie', async () => {
-    localStorage.setItem(CLE_PROFIL, JSON.stringify({ programme: 'EXA', cohorte: 'A2000-H2001', concentration: 'exemple' }));
-    const fixture = TestBed.createComponent(EtapeCorrespondance);
-    fixture.detectChanges();
-    http.expectOne('data/grilles/EXA/A2000-H2001/exemple.json').flush(GRILLE);
-    await stabiliser(fixture);
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Choisis d’abord une université');
+  it('demande ce qui manque, avec le lien qui débloque', async () => {
+    const sansProfil = await rendre({ profil: false });
+    expect(sansProfil.element.querySelector('.vide a')?.getAttribute('href')).toContain('/profil');
+    TestBed.resetTestingModule();
+    const { element } = await monter(EtapeCorrespondance);
+    expect(texte(element.querySelector('.vide'))).toContain('Il manque une université');
+    expect(element.querySelector('.vide a')?.getAttribute('href')).toContain('/universite');
   });
 
-  it('sépare plus de 50 %, de 25 à 50 % (triées) et recommande les cours ni cochés ni complétés', async () => {
-    const { element, sections } = await rendre(['EXM1000', 'EXM2000']);
-    expect(sections()).toEqual([
-      ['Plus de 50 %', ['EXM1000 : H1 75 %', 'EXM2000 : H2 100 %']],
-      ['Entre 25 % et 50 %', ['EXM1000 : H2 50 %', 'EXM2000 : H1 25 %']],
-      ['Recommandations', ['EXM3000 : H1 67 %']],
+  it('liste les cours en échange avec leur meilleur %, puis ceux à envisager', async () => {
+    const { liste, element } = await rendre({ aFaireEnEchange: ['EXM1000', 'EXM2000'] });
+    expect(liste()).toEqual([
+      ['Tes cours en échange', ['EXM1000 Cours d’exemple 1 75 %', 'EXM2000 Cours d’exemple 2 100 %']],
+      ['À envisager aussi', ['EXM3000 Cours d’exemple 3 67 %']],
     ]);
-    expect(element.textContent).toContain('Université : Université d’exemple AA');
     expect(element.textContent).toContain('jamais une équivalence officielle');
   });
 
-  it('donne la justification : notions, crédits et heures, description', async () => {
-    const { element } = await rendre(['EXM1000']);
-    const paire = element.querySelector('app-paire');
-    expect(paire?.textContent).toContain('Notions couvertes (3 sur 4) : Notion d’exemple 0 ; Notion d’exemple 1 ; Notion d’exemple 2');
-    expect(paire?.textContent).toContain('Notions manquantes : Notion d’exemple 3');
-    expect(paire?.textContent).toContain('Crédits : Poly : 3 · Université d’exemple AA : Non disponible');
-    expect(paire?.textContent).toContain('Description non disponible');
+  it('sépare plus de 50 % et de 25 à 50 % pour le cours ouvert', async () => {
+    const { premiere, groupes } = await rendre({ aFaireEnEchange: ['EXM1000'], adresse: 'cours=EXM1000' });
+    expect(texte(premiere()?.querySelector('.taux'))).toBe('75 % estimation, 3 notions sur 4');
+    expect(groupes()).toEqual([['Cours entre 25 et 50 % (1)', ['H2 Cours hôte d’exemple 2 50 %']]]);
+  });
+
+  it('dessine les notions couvertes et manquantes, et donne la justification', async () => {
+    const { premiere } = await rendre({ aFaireEnEchange: ['EXM1000'] });
+    expect([...(premiere()?.querySelectorAll('.trajet li:not(.bout)') ?? [])].map(texte)).toEqual([
+      'Notion d’exemple 0',
+      'Notion d’exemple 1',
+      'Notion d’exemple 2',
+      'Notion d’exemple 3 (manque)',
+    ]);
+    expect(texte(premiere())).toContain('Description Non disponible');
+    expect(texte(premiere()?.querySelector('dl'))).toContain('3 à Poly Non disponible à l’université d’accueil');
+  });
+
+  it('écarte un cours jugé non équivalent, mais le laisse visible avec sa raison', async () => {
+    const correspondances = CORRESPONDANCES.correspondances.map((p) =>
+      p.sigle === 'EXM1000' && p.coursHote === 'h1'
+        ? { ...p, relecture: { jugement: 'pas-equivalent' as const, raison: 'Raison d’exemple.', relueLe: '2000-01-01' } }
+        : p,
+    );
+    const { liste, groupes, element } = await rendre({
+      aFaireEnEchange: ['EXM1000'],
+      fichiers: { ...FICHIERS_EXEMPLE, 'data/correspondances/exemple-aa.json': { ...CORRESPONDANCES, correspondances } },
+    });
+    expect(liste()[0]).toEqual(['Tes cours en échange', ['EXM1000 Cours d’exemple 1 aucun à plus de 50 %']]);
+    expect(groupes().at(-1)).toEqual(['Écartés après relecture (1)', ['H1 Cours hôte d’exemple 1 75 %']]);
+    expect(element.textContent).toContain('Raison d’exemple.');
+  });
+
+  it('retient un cours, le montre dans la liste, et « Annuler » revient en arrière', async () => {
+    const { cliquer, premiere, liste, attendre } = await rendre({ aFaireEnEchange: ['EXM1000'] });
+    await cliquer(premiere()?.querySelector<HTMLElement>('.actions button'));
+    const parcours = TestBed.inject(ParcoursService);
+    expect(parcours.retenus()).toEqual({ EXM1000: 'h1' });
+    expect(liste()[0][1][0]).toContain('Retenu');
+    TestBed.inject(MessagesService).annuler();
+    await attendre();
+    expect(parcours.retenus()).toEqual({});
+  });
+
+  it('ajoute à l’échange un cours seulement « à envisager » quand on retient son cours d’accueil, et le dit avant', async () => {
+    const { cliquer, premiere } = await rendre({ aFaireEnEchange: ['EXM1000'], adresse: 'cours=EXM3000' });
+    expect(texte(premiere())).toContain('EXM3000 sera ajouté à tes cours en échange.');
+    await cliquer(premiere()?.querySelector<HTMLElement>('.actions button'));
+    expect(TestBed.inject(ParcoursService).choix().aFaireEnEchange).toEqual(['EXM1000', 'EXM3000']);
   });
 
   it('résume les cours de l’université non comparés, avec la liste repliée', async () => {
-    const { element } = await rendre(['EXM1000']);
+    const { element } = await rendre({ aFaireEnEchange: ['EXM1000'] });
     const details = element.querySelector('details.non-comparees');
     expect(details?.hasAttribute('open')).toBe(false);
-    expect(details?.querySelector('summary')?.textContent?.trim()).toBe(
-      '2 cours de Université d’exemple AA non comparés : description non disponible',
-    );
-    expect(details?.querySelector('.raison')?.textContent).toBe('Description non disponible (2)');
-    expect([...(details?.querySelectorAll('li') ?? [])].map((li) => li.textContent?.trim())).toEqual([
-      'H1 Cours hôte d’exemple 1',
-      'H2 Cours hôte d’exemple 2',
-    ]);
+    expect(texte(details?.querySelector('summary'))).toBe('2 cours de Université d’exemple AA non comparés : description non disponible');
+    expect([...(details?.querySelectorAll('li') ?? [])].map(texte)).toEqual(['H1 Cours hôte d’exemple 1', 'H2 Cours hôte d’exemple 2']);
   });
 
-  it('dit qu’aucun cours n’est à faire en échange', async () => {
-    const { element } = await rendre([]);
-    expect(element.textContent).toContain('Aucun cours « À faire en échange »');
+  it('sans cours en échange, le dit et garde les cours à envisager', async () => {
+    const { element, liste } = await rendre();
+    expect(texte(element.querySelector('.aucun'))).toContain('Aucun pour l’instant');
+    expect(liste()[1][1]).toHaveLength(3);
+  });
+
+  it('offre « Réessayer » après une erreur, et relit vraiment le fichier', async () => {
+    const fichiers: Record<string, unknown> = { ...FICHIERS_EXEMPLE, 'data/correspondances/exemple-aa.json': EN_PANNE };
+    const { element, cliquer, bouton } = await rendre({ aFaireEnEchange: ['EXM1000'], fichiers });
+    expect(texte(element.querySelector('[role="alert"]'))).toContain('Correspondances : le chargement a échoué');
+    fichiers['data/correspondances/exemple-aa.json'] = CORRESPONDANCES;
+    await cliquer(bouton('Réessayer'));
+    expect(element.querySelector('[role="alert"]')).toBeNull();
+    expect(element.querySelector('app-paire')).not.toBeNull();
   });
 });

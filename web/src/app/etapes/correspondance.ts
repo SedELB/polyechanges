@@ -1,103 +1,159 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { type CoursHote, LIBELLES_NON_COMPARE, raisonNonCompare } from '@shared/mvp';
+import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, untracked, viewChild } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { type Correspondance, type CoursGrille, type CoursHote, LIBELLES_NON_COMPARE, raisonNonCompare } from '@shared/mvp';
+import { map } from 'rxjs';
+import { Aide } from '../commun/aide';
 import { EtatLecture } from '../commun/etat-lecture';
-import { donneesDe, lecture } from '../commun/lecture';
+import { Icone } from '../commun/icone';
+import { donneesDe } from '../commun/lecture';
+import { MessagesService } from '../commun/messages';
+import { Suite } from '../commun/suite';
 import { nonComparees } from '../correspondance/non-comparees';
-import { PaireCours } from '../correspondance/paire';
-import { parCours, recommandations, separerCorrespondances } from '../donnees/correspondances';
-import { DonneesService } from '../donnees/donnees';
-import { choixDansLaGrille } from '../grille/regles';
+import { PaireCours, pourcent } from '../correspondance/paire';
+import { recommandations, separerCorrespondances } from '../donnees/correspondances';
+import { basculer } from '../grille/regles';
+import { DossierService } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
 
-/** Étape 4 : correspondance de cours pour l'université choisie et les cours « À faire en échange ». */
+/** Un cours de Poly dans la liste de gauche. */
+interface Ligne {
+  cours: CoursGrille;
+  /** Le meilleur % au-dessus de 50, ou `null`. */
+  meilleur: string | null;
+  /** Ce qu'on lit à la place du %. */
+  sans: string;
+  retenu: boolean;
+}
+
+/** Étape 4 : à gauche, les cours de Poly et leur meilleur résultat ; à droite, les cours d'accueil proposés. */
 @Component({
   selector: 'app-correspondance',
-  imports: [RouterLink, EtatLecture, PaireCours],
+  imports: [NgTemplateOutlet, RouterLink, Aide, EtatLecture, Icone, Suite, PaireCours],
   templateUrl: './correspondance.html',
   styleUrl: './correspondance.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EtapeCorrespondance {
-  private readonly donnees = inject(DonneesService);
   private readonly parcours = inject(ParcoursService);
+  private readonly messages = inject(MessagesService);
+  protected readonly dossier = inject(DossierService);
 
   protected readonly cle = this.parcours.cleGrille;
   protected readonly idUniversite = this.parcours.universite;
+  protected readonly nomUniversite = computed(() => this.dossier.universite()?.nom ?? this.idUniversite() ?? '');
 
-  protected readonly lectureGrille = lecture(
-    () => this.cle(),
-    () => {
-      const { programme, cohorte, concentration } = this.parcours.profil();
-      return this.donnees.grille(programme ?? '', cohorte ?? '', concentration ?? '');
-    },
-  );
-  private readonly lectureUniversites = lecture(
-    () => (this.idUniversite() ? 'universites' : null),
-    () => this.donnees.universites(),
-  );
-  protected readonly lectureCoursHotes = lecture(
-    () => this.idUniversite(),
-    (id) => this.donnees.coursHotes(id),
-  );
-  protected readonly lectureCorrespondances = lecture(
-    () => this.idUniversite(),
-    (id) => this.donnees.toutesCorrespondances(id),
-  );
-
-  protected readonly grille = computed(() => donneesDe(this.lectureGrille()));
-  protected readonly nomUniversite = computed(
-    () => donneesDe(this.lectureUniversites())?.find((u) => u.id === this.idUniversite())?.nom ?? this.idUniversite() ?? '',
-  );
-  private readonly coursHotes = computed(() => new Map((donneesDe(this.lectureCoursHotes())?.cours ?? []).map((c) => [c.id, c])));
-  private readonly toutes = computed(() => donneesDe(this.lectureCorrespondances()));
   /** Les cours de l'université qui n'ont pas été comparés (absents de toute paire), regroupés par raison. */
   protected readonly nonComparees = computed(() => {
-    const fichier = donneesDe(this.lectureCoursHotes());
+    const fichier = donneesDe(this.dossier.lectureCoursHotes());
     return fichier ? nonComparees(fichier.cours, this.nomUniversite()) : null;
   });
 
-  private readonly choix = computed(() => {
-    const g = this.grille();
-    return g ? choixDansLaGrille(g, this.parcours.choix()) : null;
-  });
-  /** Les cours « À faire en échange », dans l'ordre de la grille. */
-  protected readonly enEchange = computed(() => {
-    const g = this.grille();
-    const choix = this.choix();
-    return g && choix ? g.cours.filter((c) => choix.aFaireEnEchange.includes(c.sigle)) : [];
-  });
-
-  /** Les trois listes, prêtes ou `null` tant que la grille ou les correspondances manquent. */
+  /** Les deux listes de gauche, ou `null` tant que la grille ou les correspondances manquent. */
   protected readonly listes = computed(() => {
-    const g = this.grille();
-    const choix = this.choix();
-    const toutes = this.toutes();
-    if (!g || !choix || !toutes) return null;
-    const sigles = this.enEchange().map((c) => c.sigle);
-    const { auDessus, aPart, ecartees } = separerCorrespondances(toutes, sigles);
-    const recos = recommandations(toutes, g.cours.map((c) => c.sigle), choix);
+    const g = this.dossier.grille();
+    const toutes = this.dossier.correspondances();
+    if (!g || !toutes) return null;
+    const { auDessus } = separerCorrespondances(toutes, this.dossier.enEchange().map((c) => c.sigle));
+    const recos = recommandations(toutes, g.cours.map((c) => c.sigle), this.dossier.choix());
+    const ligne = (cours: CoursGrille, paires: readonly Correspondance[]): Ligne => {
+      const siennes = paires.filter((p) => p.sigle === cours.sigle).map((p) => p.pourcentage);
+      return {
+        cours,
+        meilleur: siennes.length > 0 ? pourcent(Math.max(...siennes)) : null,
+        sans: raisonNonCompare(cours) ? 'non comparé' : 'aucun à plus de 50 %',
+        retenu: this.dossier.lignes().some((l) => l.cours.sigle === cours.sigle && l.retenu),
+      };
+    };
     return {
-      auDessus: parCours(auDessus, sigles),
-      aPart: parCours(aPart, sigles).filter((x) => x.paires.length > 0),
-      ecartees: parCours(ecartees, sigles).filter((x) => x.paires.length > 0),
-      nombreEcartees: ecartees.length,
-      recommandations: parCours(recos, g.cours.map((c) => c.sigle)).filter((x) => x.paires.length > 0),
+      mesCours: this.dossier.enEchange().map((c) => ligne(c, auDessus)),
+      aEnvisager: g.cours.filter((c) => recos.some((p) => p.sigle === c.sigle)).map((c) => ligne(c, recos)),
     };
   });
 
-  protected titre(sigle: string): string {
-    return this.grille()?.cours.find((c) => c.sigle === sigle)?.titre ?? '';
-  }
+  /** Le cours ouvert est dans l'adresse (`?cours=`) : le bouton Retour du navigateur revient à la liste. */
+  protected readonly coursAdresse = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((q) => q.get('cours'))), {
+    initialValue: null,
+  });
 
-  /** Pourquoi le cours de Poly n'est comparé à rien (projet, stage…), ou `null`. */
-  protected raison(sigle: string): string | null {
-    const cours = this.grille()?.cours.find((c) => c.sigle === sigle);
-    const raison = cours ? raisonNonCompare(cours) : null;
-    return raison ? LIBELLES_NON_COMPARE[raison] : null;
+  /** Le cours ouvert et ses paires ; sans adresse, le premier de la liste. */
+  protected readonly detail = computed(() => {
+    const l = this.listes();
+    const toutes = this.dossier.correspondances();
+    if (!l || !toutes) return null;
+    const lignes = [...l.mesCours, ...l.aEnvisager];
+    const ligne = lignes.find((x) => x.cours.sigle === this.coursAdresse()) ?? lignes[0];
+    if (!ligne) return null;
+    const { cours } = ligne;
+    const { auDessus, aPart, ecartees } = separerCorrespondances(toutes, [cours.sigle]);
+    const raison = raisonNonCompare(cours);
+    return {
+      cours,
+      enEchange: l.mesCours.includes(ligne),
+      raison: raison ? LIBELLES_NON_COMPARE[raison] : null,
+      premiere: auDessus[0] ?? null,
+      groupes: [
+        { titre: 'Autres cours à plus de 50 %', explication: '', paires: auDessus.slice(1), ouvert: true },
+        { titre: 'Cours entre 25 et 50 %', explication: '', paires: aPart, ouvert: auDessus.length === 0 },
+        {
+          titre: 'Écartés après relecture',
+          explication:
+            'Une intelligence artificielle a lu les deux descriptions sans voir le % et juge ces cours non équivalents. Ce n’est pas un avis de Poly.',
+          paires: ecartees,
+          ouvert: false,
+        },
+      ]
+        .filter((x) => x.paires.length > 0)
+        // Un autre cours refait les blocs : ce qui était ouvert pour l'un ne le reste pas pour l'autre.
+        .map((x) => ({ ...x, cle: `${cours.sigle}/${x.titre}` })),
+    };
+  });
+
+  protected readonly pourcent = pourcent;
+  private readonly titreDetail = viewChild<ElementRef<HTMLElement>>('titreDetail');
+  private dernier: string | null = null;
+
+  constructor() {
+    // Le cours ouvert par l'utilisateur reçoit le focus : il est lu, et visible sur téléphone.
+    effect(() => {
+      const sigle = this.coursAdresse();
+      const titre = this.titreDetail();
+      untracked(() => {
+        if (!titre) return;
+        if (sigle && sigle !== this.dernier) titre.nativeElement.focus();
+        this.dernier = sigle;
+      });
+    });
   }
 
   protected hote(id: string): CoursHote | null {
-    return this.coursHotes().get(id) ?? null;
+    return this.dossier.coursHotes().get(id) ?? null;
+  }
+
+  protected estRetenu(p: Correspondance): boolean {
+    return this.dossier.lignes().some((l) => l.retenu?.paire.sigle === p.sigle && l.retenu.paire.coursHote === p.coursHote);
+  }
+
+  /** Retient le cours d'accueil (ou l'enlève) ; un cours seulement « à envisager » entre d'abord dans l'échange. */
+  protected retenir(p: Correspondance): void {
+    const g = this.dossier.grille();
+    if (!g) return;
+    const avant = this.parcours.photo();
+    const code = this.hote(p.coursHote)?.code ?? p.coursHote;
+    const annuler = () => this.parcours.restaurer(avant);
+    if (this.estRetenu(p)) {
+      this.parcours.retenir(p.sigle, null);
+      this.messages.dire(`${code} n’est plus retenu`, annuler);
+      return;
+    }
+    const choix = this.dossier.choix();
+    if (!choix.aFaireEnEchange.includes(p.sigle)) {
+      const r = basculer(g, choix, p.sigle, 'echange');
+      if (!r.accepte) return;
+      this.parcours.majChoix(r.choix);
+    }
+    this.parcours.retenir(p.sigle, p.coursHote);
+    this.messages.dire(`${code} retenu pour ${p.sigle}`, annuler);
   }
 }

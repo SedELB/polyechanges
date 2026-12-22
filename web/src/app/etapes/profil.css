@@ -1,0 +1,36 @@
+.carte {
+  max-width: 44rem;
+  margin-bottom: var(--e7);
+}
+
+.trajet {
+  --trait: var(--primaire);
+}
+
+.trajet > .bout:last-child {
+  padding-bottom: 0;
+}
+
+/* Un arrêt atteint est plein ; celui qui attend un choix reste ouvert. */
+.trajet > .bout:not(.attente)::after {
+  background: var(--primaire);
+}
+
+.champ label {
+  line-height: 2rem;
+}
+
+.champ {
+  gap: var(--e1);
+}
+
+.trajet > li {
+  animation: parait var(--d-moyen) var(--entree);
+}
+
+@keyframes parait {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}

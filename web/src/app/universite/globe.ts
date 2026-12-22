@@ -22,8 +22,8 @@ import { cadrePays, centre, estVisible, etendue, type Groupe, paysContenant, reg
 const ZOOM_MIN = 1;
 const ZOOM_MAX = 120;
 /** Distance (px) sous laquelle deux universités forment un seul marqueur. */
-const RAYON_GROUPE = 26;
-const DUREE_ANIMATION = 700;
+const RAYON_GROUPE = 44;
+const DUREE_ANIMATION = 400;
 
 type Point = [number, number];
 

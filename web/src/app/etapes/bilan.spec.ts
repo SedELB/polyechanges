@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import { monter, texte } from '../../testing/monter';
+import { EtapeBilan } from './bilan';
+
+describe('EtapeBilan', () => {
+  it('dit ce qui manque, dans l’ordre du parcours', async () => {
+    const { element } = await monter(EtapeBilan, { aFaireEnEchange: ['EXM1000'] });
+    expect(texte(element.querySelector('.vide'))).toContain('Il manque l’université où tu veux aller.');
+    expect(element.querySelector('.vide a')?.getAttribute('href')).toContain('/universite');
+  });
+
+  it('réunit cours retenus, cours sans choix, crédits, sources et prochaine démarche', async () => {
+    const { element } = await monter(EtapeBilan, {
+      aFaireEnEchange: ['EXM1000', 'EXM2000'],
+      universite: 'exemple-aa',
+      retenus: { EXM1000: 'h1' },
+    });
+    expect([...element.querySelectorAll('.totaux dd')].map(texte)).toEqual(['1 sur 2', '3 cr.']);
+    const ligne = texte(element.querySelector('.lignes li'));
+    expect(ligne).toContain('EXM1000');
+    expect(ligne).toContain('75 %');
+    expect(ligne).toContain('H1');
+    expect(ligne).toContain('Non relu');
+    expect([...element.querySelectorAll('.sans li strong')].map(texte)).toEqual(['EXM2000']);
+    expect(texte(element.querySelector('.cote'))).toContain('6 crédits, moins que demandé');
+    expect(texte(element.querySelector('.cote'))).toContain('contrat d’études');
+    expect(element.textContent).toContain('pas une équivalence officielle');
+    expect(texte(element.querySelector('app-suite button'))).toBe('Imprimer ou garder en PDF');
+  });
+
+  it('signale un cours d’accueil retenu pour deux cours de Poly', async () => {
+    const { element } = await monter(EtapeBilan, {
+      aFaireEnEchange: ['EXM1000', 'EXM3000'],
+      universite: 'exemple-aa',
+      retenus: { EXM1000: 'h1', EXM3000: 'h1' },
+    });
+    expect(texte(element.querySelector('.alerte.avec-icone'))).toContain('H1 est retenu pour EXM1000 et EXM3000');
+  });
+
+  it('n’offre pas d’imprimer un bilan sans cours retenu', async () => {
+    const { element } = await monter(EtapeBilan, { aFaireEnEchange: ['EXM1000'], universite: 'exemple-aa' });
+    expect(texte(element.querySelector('#sans'))).toBe('Aucun cours retenu pour l’instant');
+    expect(element.querySelector('app-suite')).toBeNull();
+  });
+});

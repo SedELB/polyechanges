@@ -17,20 +17,33 @@ export interface ChoixGrille {
   aFaireEnEchange: string[];
 }
 
+/** Cours d'accueil retenu pour chaque cours de Poly (sigle → `CoursHote.id`), pour une grille et une université. */
+export type Retenus = Record<string, string>;
+
+/** Tout ce que l'étudiant a choisi : de quoi revenir en arrière après un changement. */
+export interface EtatParcours {
+  profil: Profil;
+  choix: Record<string, ChoixGrille>;
+  universite: string | null;
+  retenus: Record<string, Retenus>;
+}
+
 /** Clés localStorage (cahier : profil, choix de la grille et université choisie gardés entre deux visites). */
 export const CLE_PROFIL = 'polyechanges.profil';
 export const CLE_CHOIX = 'polyechanges.choix';
 export const CLE_UNIVERSITE = 'polyechanges.universite';
+export const CLE_RETENUS = 'polyechanges.retenus';
 
 const PROFIL_VIDE: Profil = { programme: null, cohorte: null, concentration: null };
 export const CHOIX_VIDE: ChoixGrille = { dejaCompletes: [], aFaireEnEchange: [] };
+const RETENUS_VIDES: Retenus = {};
 
 const texteOuNull = (v: unknown): string | null => (typeof v === 'string' && v !== '' ? v : null);
 const sigles = (v: unknown): string[] => (Array.isArray(v) ? v.filter((s): s is string => typeof s === 'string') : []);
 
 /**
- * Le parcours de l'étudiant : profil, cours cochés (une liste par grille) et université choisie pour la
- * correspondance. Chaque changement est gardé en localStorage ; une valeur illisible est ignorée.
+ * Le parcours de l'étudiant : profil, cours cochés (une liste par grille), université choisie pour la correspondance et
+ * cours retenus (par grille et par université). Chaque changement est gardé en localStorage ; une valeur illisible est ignorée.
  */
 @Injectable({ providedIn: 'root' })
 export class ParcoursService {
@@ -39,6 +52,8 @@ export class ParcoursService {
   private readonly profilEtat = signal<Profil>(this.lireProfil());
   private readonly choixEtat = signal<Record<string, ChoixGrille>>(this.lireChoix());
   private readonly universiteEtat = signal<string | null>(texteOuNull(this.lire(CLE_UNIVERSITE)));
+
+  private readonly retenusEtat = signal<Record<string, Retenus>>(this.lireRetenus());
 
   readonly profil = this.profilEtat.asReadonly();
   readonly universite = this.universiteEtat.asReadonly();
@@ -54,6 +69,48 @@ export class ParcoursService {
     const cle = this.cleGrille();
     return (cle && this.choixEtat()[cle]) || CHOIX_VIDE;
   });
+
+  private readonly cleRetenus = computed(() => {
+    const grille = this.cleGrille();
+    const universite = this.universiteEtat();
+    return grille && universite ? `${grille}/${universite}` : null;
+  });
+
+  /** Les cours retenus pour la grille et l'université choisies. */
+  readonly retenus = computed<Retenus>(() => {
+    const cle = this.cleRetenus();
+    return (cle && this.retenusEtat()[cle]) || RETENUS_VIDES;
+  });
+
+  /** Photo des choix, à redonner à `restaurer` pour annuler ce qui a suivi. */
+  photo(): EtatParcours {
+    return { profil: this.profilEtat(), choix: this.choixEtat(), universite: this.universiteEtat(), retenus: this.retenusEtat() };
+  }
+
+  restaurer(e: EtatParcours): void {
+    this.majProfil(e.profil);
+    this.choixEtat.set(e.choix);
+    this.ecrire(CLE_CHOIX, JSON.stringify(e.choix));
+    this.choisirUniversite(e.universite);
+    this.retenusEtat.set(e.retenus);
+    this.ecrire(CLE_RETENUS, JSON.stringify(e.retenus));
+  }
+
+  /** Efface tous les choix gardés. */
+  recommencer(): void {
+    this.restaurer({ profil: PROFIL_VIDE, choix: {}, universite: null, retenus: {} });
+  }
+
+  /** Retient un cours d'accueil pour un cours de Poly (un seul par cours), ou aucun (`null`). */
+  retenir(sigle: string, coursHote: string | null): void {
+    const cle = this.cleRetenus();
+    if (!cle) return;
+    this.retenusEtat.update((tous) => {
+      const { [sigle]: _avant, ...autres } = tous[cle] ?? {};
+      return { ...tous, [cle]: coursHote === null ? autres : { ...autres, [sigle]: coursHote } };
+    });
+    this.ecrire(CLE_RETENUS, JSON.stringify(this.retenusEtat()));
+  }
 
   /** Change le programme ; la cohorte et la concentration repartent de zéro si le programme change. */
   choisirProgramme(programme: string | null): void {
@@ -107,6 +164,17 @@ export class ParcoursService {
       if (!valeur || typeof valeur !== 'object') continue;
       const v = valeur as Record<string, unknown>;
       resultat[cle] = { dejaCompletes: sigles(v['dejaCompletes']), aFaireEnEchange: sigles(v['aFaireEnEchange']) };
+    }
+    return resultat;
+  }
+
+  private lireRetenus(): Record<string, Retenus> {
+    const brut = this.lireJson(CLE_RETENUS);
+    if (!brut || typeof brut !== 'object' || Array.isArray(brut)) return {};
+    const resultat: Record<string, Retenus> = {};
+    for (const [cle, valeur] of Object.entries(brut as Record<string, unknown>)) {
+      if (!valeur || typeof valeur !== 'object') continue;
+      resultat[cle] = Object.fromEntries(Object.entries(valeur).filter((e): e is [string, string] => typeof e[1] === 'string'));
     }
     return resultat;
   }
