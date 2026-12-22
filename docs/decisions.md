@@ -1,0 +1,95 @@
+# Décisions
+
+Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent au plus ancien.
+
+## Principes
+
+- **Ne jamais inventer une donnée.** Si elle manque, le site affiche « Non disponible ».
+- **Garder la source de chaque donnée** : adresse et date de consultation. Une donnée introuvable a sa preuve dans
+  `data/preuves/` : adresses essayées et réponses obtenues.
+- **Télécharger poliment** : `robots.txt`, délai par hôte, aucun contournement de captcha ou de mur anti-robot.
+  `polymtl.ca` bloque les robots : ses pages sont enregistrées à la main depuis un navigateur.
+- **Technologies gratuites**, site statique, sans compte.
+- **Rien de nominatif** : ni contact, ni courriel.
+- **Rien qui imite Polytechnique** : ni logo, ni rouge de Poly ; mention « Projet étudiant non officiel ».
+
+## 22 décembre 2026 : fiabilité et interface
+
+### Critère v2 à la place du v1
+Le v1 donnait 90 % à une paire sans rapport, parce qu'une expression vague validait neuf notions presque synonymes. Le v2
+exige une ressemblance de 0,70 au lieu de 0,55 quand deux notions d'un même cours se ressemblent autant. Écartés : un
+plafond de notions par passage (perd 2 bonnes paires sur 5) et une marge par rapport au vocabulaire du cours (laisse la
+paire à 80 %). Mesures et pertes : `data/criterion/v2/COMPARAISON.md`. Le v1 reste gelé dans `data/criterion/v1/`.
+
+### Relecture à l'aveugle de chaque paire affichée
+Les juges lisent les deux descriptions sans voir le pourcentage. L'avis s'affiche avec sa raison, et le site précise
+qu'il vient d'une IA, pas de Poly. Une paire jugée non équivalente quitte les listes, mais reste visible dans un bloc
+replié. Ces avis n'ont pas servi à régler le critère : ils donnent une mesure indépendante.
+
+### Règles officielles de l'échange
+- LOG3005 et SSH3501 ne peuvent pas être cochés en échange : le guide du Registrariat les exclut du contrat d'études.
+- L'avertissement de charge suit Poly, « entre 12 et 15 crédits au baccalauréat ». Il remplace un seuil de 18 crédits
+  qui n'avait pas de source.
+- Les projets, les stages et les cours sans crédit ne sont pas comparés.
+
+Textes et sources : `shared/mvp/regles.ts`.
+
+### Direction visuelle « Réseau »
+Trois maquettes ont été comparées avec de vraies données : Graphite abouti, Réseau, Embarquement. Réseau a été retenue :
+un cours est une station, un préalable est une ligne, l'échange a sa propre ligne magenta.
+
+### Tests sans la page enregistrée
+La page du programme n'est pas versionnée, et trois fichiers de test la lisaient : ils auraient échoué partout ailleurs.
+Ils lisent un extrait versionné ; quand la vraie page est là, un test vérifie que l'extrait en est la copie.
+
+## 15 décembre 2026 : données et écrans
+
+- **Orientations 2022-2024** : grille Classique, plus une section par orientation. Les coquilles du PDF sont gardées
+  (« ST01-LOG »).
+- **Descriptions en coréen seulement** : exclues du calcul, car le modèle ne lit que l'anglais. Le site le dit.
+- **Plans de cours de POSTECH** : hors de git, car certains nomment des personnes. Le dépôt garde l'adresse, la date et
+  l'empreinte de chacun.
+- **Cours à sujet variable** : comparés, avec la mention « le sujet de cette session peut différer ».
+- **Déjà complété, avec un corequis seulement en échange** : avertissement, sans blocage.
+
+## 14 décembre 2026 : le MVP
+
+### Site statique plutôt qu'un serveur
+Un serveur NestJS était prévu. GitHub Pages ne peut pas l'exécuter : le pipeline écrit donc des fichiers JSON, et le site
+les lit. Le pourcentage est calculé à l'avance.
+
+### Angular 21.2
+Dernière version à support long compatible avec Node 22.19 ; Angular 22 demande une version plus récente. Routage par
+ancre, pour qu'un rechargement marche sur GitHub Pages.
+
+### Méthode des notions couvertes
+Chaque cours de Poly a une liste d'environ 8 à 12 notions tirées de sa description officielle. Le pourcentage est la part
+de ces notions que traite la description du cours d'accueil. Écarté : comparer sur le titre seul, qui ne permet pas de
+vérifier le contenu.
+
+- Plus de 50 % : affiché. De 25 à 50 % : affiché à part. Moins de 25 % : non affiché.
+- Recommandations : les paires de plus de 50 % pour des cours de la grille qui ne sont pas cochés.
+
+### Grilles transcrites de l'image
+Les PDF n'ont pas de texte lisible. Chaque grille est transcrite en regardant l'image, puis chaque préalable est
+contrôlé avec la page officielle des cours. Les écarts sont notés dans `data/mvp/controle-grilles-LOG.md`, sans corriger
+la grille. Écarté : la reconnaissance automatique de caractères.
+
+### Préalables et corequis
+- Un préalable non respecté bloque « Déjà complété » et avertit en « À faire en échange ».
+- Un corequis ne bloque jamais ; il avertit.
+- Un préalable absent de la grille ne bloque pas : il s'affiche en texte.
+- Un cours coché dans l'autre mode passe au mode actuel en un clic.
+
+### Périmètre
+- Génie logiciel seulement ; les 5 dernières cohortes ; Corée du Sud (4 universités).
+- Les autres programmes s'afficheront « En construction » quand leur liste officielle sera obtenue
+  (`data/preuves/programmes-poly.md`).
+- Cours de cycles supérieurs : exclus quand l'université les ferme aux étudiants de bac (KAIST, Korea University), avec
+  la phrase qui le dit.
+- Textes de MoveOn affichés tels quels, avec leurs années.
+
+## Avant le MVP
+
+La première version comparait plusieurs pays d'Asie avec un autre site, en React. Le choix du modèle et la calibration
+sur 120 paires jugées viennent de là : `data/criterion/CHANGELOG.txt` et `data/calibration/report.txt`.
