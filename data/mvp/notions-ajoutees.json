@@ -6,6 +6,61 @@
     "sha256": "5a0055712ce67a1f079caa254062ecbd917f5ed4c1935cdd8acec143b9ed062f"
   },
   "cours": {
+    "GBM1611": {
+      "description": "Relations entre structure, interaction et fonction des molécules fondamentales de la cellule (protéines, glucides, lipides, acides nucléiques). Mécanismes et cinétiques enzymatiques, introduction au métabolisme et au génie génétique. Application de logiciels et de bases de données pour l'analyse des séquences, des structures macromoléculaires et des interactions. Techniques biochimiques utiles à l'ingénieur.e : détection et quantification des macromolécules de la cellule et de leurs interactions.",
+      "notions": [
+        {
+          "id": "biomolecule-structure-function",
+          "fr": "structure et fonction des molécules de la cellule",
+          "en": "structure and function of biomolecules"
+        },
+        {
+          "id": "proteins-carbohydrates-lipids",
+          "fr": "protéines, glucides et lipides",
+          "en": "proteins, carbohydrates and lipids"
+        },
+        {
+          "id": "nucleic-acids",
+          "fr": "acides nucléiques",
+          "en": "nucleic acids"
+        },
+        {
+          "id": "enzyme-kinetics",
+          "fr": "mécanismes et cinétiques enzymatiques",
+          "en": "enzyme mechanisms and kinetics"
+        },
+        {
+          "id": "metabolism",
+          "fr": "métabolisme",
+          "en": "metabolism"
+        },
+        {
+          "id": "genetic-engineering",
+          "fr": "génie génétique",
+          "en": "genetic engineering"
+        },
+        {
+          "id": "sequence-analysis",
+          "fr": "analyse des séquences avec des logiciels et des bases de données",
+          "en": "biological sequence analysis with software and databases"
+        },
+        {
+          "id": "macromolecular-structures",
+          "fr": "analyse des structures macromoléculaires",
+          "en": "analysis of macromolecular structures"
+        },
+        {
+          "id": "molecular-interactions",
+          "fr": "interactions entre macromolécules",
+          "en": "molecular interactions"
+        },
+        {
+          "id": "biochemical-techniques",
+          "fr": "détection et quantification des macromolécules",
+          "en": "biochemical techniques to detect and quantify macromolecules"
+        }
+      ]
+    },
     "INF1007": {
       "description": "Environnement informatique : l'ordinateur et ses périphériques, le système d'exploitation et la gestion de fichiers. Résolution de problèmes et algorithmes : stratégies de résolution des problèmes, rôle des algorithmes dans le processus de résolution des problèmes, concepts et propriétés des algorithmes, initiation aux structures de contrôles. Représentation interne des données : bit, octet et mot, représentation de données numériques et bases de numération, représentation des données-caractères. Éléments de base du langage Python : Variables, types de données, expressions et opérateurs, chaîne de caractères et fonctions de base de Python, structures de contrôle. Éléments avancés du langage Python : structures de données, fonctions, portée des variables, entrées et sorties, fichiers. Introduction à la programmation orientée objet : classes et objets, concepts d'attributs, de fonctions et d'instances des objets, héritage et polymorphisme. Bibliothèques scientifiques et graphiques. Méthodologie de programmation : concepts et principes fondamentaux de construction, conception structurée, raffinements successifs, analyse, environnement de programmation, tests et outils de correction, temps d'exécution.",
       "notions": [
@@ -688,6 +743,71 @@
           "id": "teamwork",
           "fr": "travaux en équipe",
           "en": "teamwork"
+        }
+      ]
+    },
+    "MEC1210": {
+      "description": "Définitions et unités : milieu continu, système, substance pure, état, paramètres, évolution, cycles. Formes d'énergie. Principe de conservation de masse et d'énergie. Réversibilité et irréversibilité. Chaleur massique. Entropie. Gaz parfait et réel. Évolutions utilisant un gaz parfait. Propriétés des substances pures : tables, diagrammes et logiciel de calcul. Analyse d'un cycle. Cycle de Carnot. Inégalité de Clausius. Second principe et production d'entropie. Cycles classiques de Rankine, Otto, Diesel et Brayton, cycles de réfrigération. Mélanges non réactifs, propriétés thermodynamiques des mélanges, psychrométrie. Introduction à la méthode de résolution des problèmes et aux outils de l'ingénieur.",
+      "notions": [
+        {
+          "id": "systems-states-processes",
+          "fr": "systèmes, états et évolutions thermodynamiques",
+          "en": "thermodynamic systems, states and processes"
+        },
+        {
+          "id": "energy-forms",
+          "fr": "formes d'énergie",
+          "en": "forms of energy"
+        },
+        {
+          "id": "mass-energy-conservation",
+          "fr": "conservation de la masse et de l'énergie",
+          "en": "conservation of mass and energy"
+        },
+        {
+          "id": "reversibility",
+          "fr": "réversibilité et irréversibilité",
+          "en": "reversible and irreversible processes"
+        },
+        {
+          "id": "specific-heat",
+          "fr": "chaleur massique",
+          "en": "specific heat"
+        },
+        {
+          "id": "ideal-real-gases",
+          "fr": "gaz parfait et réel",
+          "en": "ideal and real gases"
+        },
+        {
+          "id": "pure-substance-properties",
+          "fr": "propriétés des substances pures",
+          "en": "properties of pure substances"
+        },
+        {
+          "id": "carnot-cycle",
+          "fr": "cycle de Carnot",
+          "en": "Carnot cycle"
+        },
+        {
+          "id": "entropy-second-law",
+          "fr": "entropie et second principe",
+          "en": "entropy and the second law of thermodynamics"
+        },
+        {
+          "id": "power-cycles",
+          "fr": "cycles de Rankine, Otto, Diesel et Brayton",
+          "en": "Rankine, Otto, Diesel and Brayton cycles"
+        },
+        {
+          "id": "refrigeration-cycles",
+          "fr": "cycles de réfrigération",
+          "en": "refrigeration cycles"
+        },
+        {
+          "id": "gas-mixtures-psychrometrics",
+          "fr": "mélanges non réactifs et psychrométrie",
+          "en": "gas mixtures and psychrometrics"
         }
       ]
     },

@@ -6,6 +6,7 @@ describe('FICHIERS', () => {
     expect(FICHIERS.programmes()).toBe('programmes.json');
     expect(FICHIERS.cohortes('LOG')).toBe('cohortes/LOG.json');
     expect(FICHIERS.grille('LOG', 'A2026-H2027', 'classique')).toBe('grilles/LOG/A2026-H2027/classique.json');
+    expect(FICHIERS.options('LOG')).toBe('options/LOG.json');
     expect(FICHIERS.universites()).toBe('universites.json');
     expect(FICHIERS.coursHotes('kaist-kr')).toBe('cours-hotes/kaist-kr.json');
     expect(FICHIERS.correspondances('kaist-kr')).toBe('correspondances/kaist-kr.json');

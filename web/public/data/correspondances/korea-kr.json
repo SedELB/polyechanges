@@ -322,6 +322,254 @@
       }
     },
     {
+      "sigle": "INF8225",
+      "coursHote": "KECE470",
+      "pourcentage": 60,
+      "notionsCouvertes": [
+        {
+          "id": "bayesian-networks",
+          "libelle": "réseaux bayésiens"
+        },
+        {
+          "id": "inference-in-probabilistic-models",
+          "libelle": "inférence dans les modèles probabilistes"
+        },
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "decision-networks",
+          "libelle": "réseaux de décision"
+        },
+        {
+          "id": "structured-classifiers",
+          "libelle": "classificateurs structurés"
+        },
+        {
+          "id": "computer-vision",
+          "libelle": "vision par ordinateur"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "hidden-markov-models",
+          "libelle": "modèles de Markov cachés"
+        },
+        {
+          "id": "markov-random-fields",
+          "libelle": "champs aléatoires de Markov"
+        },
+        {
+          "id": "deep-learning",
+          "libelle": "apprentissage profond"
+        },
+        {
+          "id": "probabilistic-natural-language-processing",
+          "libelle": "traitement probabiliste de la langue naturelle"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Décision bayésienne et classification en commun, mais rien sur les réseaux bayésiens, modèles de Markov, champs aléatoires, inférence, apprentissage profond ou langue naturelle.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8245AE",
+      "coursHote": "KECE470",
+      "pourcentage": 50,
+      "notionsCouvertes": [
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "support-vector-machines",
+          "libelle": "machines à vecteurs de support"
+        },
+        {
+          "id": "decision-trees",
+          "libelle": "arbres de décision"
+        },
+        {
+          "id": "ensemble-learning",
+          "libelle": "apprentissage d'ensemble"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "linear-regression",
+          "libelle": "régression linéaire"
+        },
+        {
+          "id": "bias-variance-tradeoff",
+          "libelle": "compromis biais-variance"
+        },
+        {
+          "id": "logistic-regression",
+          "libelle": "régression logistique"
+        },
+        {
+          "id": "maximum-likelihood-estimation",
+          "libelle": "estimation du maximum de vraisemblance"
+        },
+        {
+          "id": "kernel-methods",
+          "libelle": "méthodes à noyau"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "3-3-6"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Décision bayésienne, classification et extraction de caractéristiques en commun, mais régression, SVM, arbres, méthodes d'ensemble, réseaux de neurones profonds et processus gaussiens ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8725",
+      "coursHote": "KECE370",
+      "pourcentage": 40,
+      "notionsCouvertes": [
+        {
+          "id": "digital-signals",
+          "libelle": "signaux numériques"
+        },
+        {
+          "id": "sampling-theorem",
+          "libelle": "théorème d'échantillonnage"
+        },
+        {
+          "id": "digital-filters",
+          "libelle": "filtres numériques"
+        },
+        {
+          "id": "image-filtering",
+          "libelle": "filtrage d'images"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "signal-to-noise-ratio",
+          "libelle": "rapport signal sur bruit"
+        },
+        {
+          "id": "signal-convolution",
+          "libelle": "convolution de signaux"
+        },
+        {
+          "id": "spectral-analysis",
+          "libelle": "analyse spectrale"
+        },
+        {
+          "id": "fourier-transform",
+          "libelle": "transformée de Fourier"
+        },
+        {
+          "id": "image-restoration",
+          "libelle": "restauration d'images"
+        },
+        {
+          "id": "image-segmentation",
+          "libelle": "segmentation d'images"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Couvre la moitié signaux (échantillonnage, transformée en Z, conception de filtres, Fourier discrète), mais rien sur le filtrage, la restauration et la segmentation d'images.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8725",
+      "coursHote": "KECE313",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "digital-signals",
+          "libelle": "signaux numériques"
+        },
+        {
+          "id": "signal-convolution",
+          "libelle": "convolution de signaux"
+        },
+        {
+          "id": "fourier-transform",
+          "libelle": "transformée de Fourier"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "signal-to-noise-ratio",
+          "libelle": "rapport signal sur bruit"
+        },
+        {
+          "id": "spectral-analysis",
+          "libelle": "analyse spectrale"
+        },
+        {
+          "id": "sampling-theorem",
+          "libelle": "théorème d'échantillonnage"
+        },
+        {
+          "id": "digital-filters",
+          "libelle": "filtres numériques"
+        },
+        {
+          "id": "image-filtering",
+          "libelle": "filtrage d'images"
+        },
+        {
+          "id": "image-restoration",
+          "libelle": "restauration d'images"
+        },
+        {
+          "id": "image-segmentation",
+          "libelle": "segmentation d'images"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Analyse spectrale et systèmes discrets en commun ; conception de filtres numériques, bruit, et tout le traitement d'images (filtrage, restauration, segmentation) manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "LOG1810",
       "coursHote": "KECE208",
       "pourcentage": 25,
@@ -388,6 +636,68 @@
       "relecture": {
         "jugement": "faible",
         "raison": "Arbres, graphes et récursivité sont communs, mais logique, preuves, relations, théorie des nombres, combinatoire, langages et automates manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG8430",
+      "coursHote": "KECE343",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "architecture-selection",
+          "libelle": "choix d'architecture"
+        },
+        {
+          "id": "multi-tier-architecture",
+          "libelle": "architectures multi-niveaux"
+        },
+        {
+          "id": "component-based-architecture",
+          "libelle": "architecture par composantes"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "client-server-architecture",
+          "libelle": "architecture client-serveur"
+        },
+        {
+          "id": "dynamic-component-loading",
+          "libelle": "chargement de composantes dynamiques"
+        },
+        {
+          "id": "frameworks-and-plugins",
+          "libelle": "cadres de référence et plugiciels"
+        },
+        {
+          "id": "advanced-design-patterns",
+          "libelle": "patrons de conception avancés"
+        },
+        {
+          "id": "distributed-systems-patterns",
+          "libelle": "patrons pour systèmes distribués"
+        },
+        {
+          "id": "aspect-oriented-design",
+          "libelle": "conception orientée aspect"
+        },
+        {
+          "id": "service-oriented-architecture",
+          "libelle": "architecture orientée services"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Traite de l'architecture matérielle des ordinateurs (jeu d'instructions, pipeline, caches), et non de l'architecture logicielle, des patrons de conception ou des services.",
         "relueLe": "2026-12-22"
       }
     },
