@@ -95,14 +95,20 @@ export function coursComparables(collecte: CollecteHotes, cyclesSupFermes: boole
 /** Une correspondance calculée, avant d'y joindre sa relecture. */
 export type CorrespondanceCalculee = Omit<Correspondance, 'relecture'>;
 
-/** Vecteurs gardés en mémoire pour un calcul : une notion ou un passage n'est calculé qu'une fois. */
-function memoire(embedder: Embedder): (textes: string[], genre: 'notion' | 'passage') => Promise<number[][]> {
+/**
+ * Vecteurs gardés en mémoire : une notion ou un passage n'est calculé qu'une fois, même d'une université à l'autre.
+ * Le modèle lit un texte à la fois : garder un vecteur ou le recalculer donne le même résultat.
+ */
+export function avecMemoire(embedder: Embedder): Embedder {
   const vus = new Map<string, number[]>();
-  return async (textes, genre) => {
-    const manquants = [...new Set(textes.filter((t) => !vus.has(`${genre}\u0000${t}`)))];
-    const vecteurs = manquants.length > 0 ? await embedder.embed(manquants, genre) : [];
-    manquants.forEach((t, i) => vus.set(`${genre}\u0000${t}`, vecteurs[i]));
-    return textes.map((t) => vus.get(`${genre}\u0000${t}`)!);
+  return {
+    key: embedder.key,
+    async embed(textes, genre) {
+      const manquants = [...new Set(textes.filter((t) => !vus.has(`${genre}\u0000${t}`)))];
+      const vecteurs = manquants.length > 0 ? await embedder.embed(manquants, genre) : [];
+      manquants.forEach((t, i) => vus.set(`${genre}\u0000${t}`, vecteurs[i]));
+      return textes.map((t) => vus.get(`${genre}\u0000${t}`)!);
+    },
   };
 }
 
@@ -120,15 +126,15 @@ export async function calculerCorrespondances(
   seuil: number,
   presqueSynonymes?: NearSynonyms,
 ): Promise<CorrespondanceCalculee[]> {
-  const vecteurs = memoire(embedder);
+  const { embed } = avecMemoire(embedder);
   const passages = new Map<string, number[][]>();
   for (const h of hotes) {
     const textes = splitPassages({ title: h.titre, description: h.description, outline: h.plan });
-    passages.set(h.id, await vecteurs(textes, 'passage'));
+    passages.set(h.id, await embed(textes, 'passage'));
   }
   const resultat: CorrespondanceCalculee[] = [];
   for (const p of poly) {
-    const notionsVec = await vecteurs(p.notions.map((n) => n.en), 'notion');
+    const notionsVec = await embed(p.notions.map((n) => n.en), 'notion');
     const notions = p.notions.map((n) => ({ id: n.id, fr: n.fr, en: n.en }));
     for (const h of hotes) {
       const score = scoreNotions(notions, notionsVec, passages.get(h.id)!, seuil, presqueSynonymes);

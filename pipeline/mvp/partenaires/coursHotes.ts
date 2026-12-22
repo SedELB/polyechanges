@@ -34,6 +34,10 @@ const cours = z.object({
   niveau: z.enum(['premier-cycle', 'cycles-superieurs']).nullable(),
   source,
   description: description.nullable(),
+  /** Au catalogue de l'université, mais absent des listes de cours donnés que le site a lues. */
+  horsListe: z.literal(true).optional(),
+  /** Fermé aux étudiants de bac par une règle officielle sur le code du cours (IIT Delhi, cours 5000 et 6000). */
+  fermeAuBac: z.literal(true).optional(),
 });
 
 export const schemaCollecte = z.object({
@@ -43,10 +47,10 @@ export const schemaCollecte = z.object({
 
 export type DescriptionCollectee = z.infer<typeof description>;
 /**
- * `horsListe` : ajouté depuis le catalogue (`ajouterCatalogue`), absent des listes de cours donnés que le site a lues.
+ * `horsListe` peut aussi venir du catalogue (`ajouterCatalogue`).
  * `sourceHeures` : d'où viennent les heures quand elles sont prises au catalogue.
  */
-export type CoursCollecte = z.infer<typeof cours> & { horsListe?: true; sourceHeures?: Source };
+export type CoursCollecte = z.infer<typeof cours> & { sourceHeures?: Source };
 export type CollecteHotes = Omit<z.infer<typeof schemaCollecte>, 'cours'> & { cours: CoursCollecte[] };
 
 export function lireCollecte(chemin: string): CollecteHotes {
@@ -102,7 +106,7 @@ export async function relireCopiesBrutes(collecte: CollecteHotes, dossier: strin
 
 /** Le cours est-il comparé ? Sinon, pourquoi (contrat : `CoursHote.comparaison`). */
 export function comparaison(c: CoursCollecte, cyclesSupFermes: boolean): ComparaisonCoursHote {
-  if (cyclesSupFermes && c.niveau === 'cycles-superieurs') return 'cycles-superieurs-fermes';
+  if (c.fermeAuBac || (cyclesSupFermes && c.niveau === 'cycles-superieurs')) return 'cycles-superieurs-fermes';
   if (!c.description) return 'description-absente';
   if (c.description.langue === 'ko') return 'description-coreen-seulement';
   if (c.description.langue === 'zh') return 'description-chinois-seulement';

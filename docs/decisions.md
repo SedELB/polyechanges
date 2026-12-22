@@ -15,6 +15,23 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
 
 ## 22 décembre 2026 : fiabilité et interface
 
+### L'Asie, avec les cours donnés en anglais seulement
+Vingt universités d'Asie s'ajoutent aux quatre de Corée du Sud, qui ne changent pas. Seuls les cours donnés en anglais
+entrent, et le globe montre maintenant les 136 partenaires.
+
+- **Deux sources.** Onze listes venaient du premier site (`npm run cours-asie`). Neuf catalogues officiels ont été lus le
+  22 décembre (`npm run lire-asie`) : Singapour, Inde, Malaisie, Thaïlande et Vietnam.
+- **La langue est prouvée** université par université dans `data/preuves/langue-asie.md`, avec les deux preuves moins sûres
+  (CityU et SJTU) et ce qui n'a pas pu être lu : HCMUT, dont le site ne répond pas, et les descriptions de Tongji.
+- **Les heures** ne sont reprises que si l'université les publie. Celles d'IIT Bombay se contredisent : écartées.
+- **Les paires à relire.** Toutes celles à 25 % ou plus, et pour chaque cours de Poly les deux plus proches de chaque
+  université, si les deux descriptions entières se ressemblent à 0,40 ou plus. Ce dernier seuil est nouveau : il aurait gardé
+  181 des 183 équivalences trouvées avant, et les 2 autres étaient déjà hors de la règle.
+- **Cours fermés.** Le règlement d'IIT Delhi ferme les cours 5000 et 6000 au bac : listés, pas comparés.
+- **Résultat.** 1 865 cours de plus, dont 1 684 comparés ; 382 équivalences de plus (101 avant, 483 maintenant) ; 46 cours de
+  Poly sur 58 en ont au moins une (31 avant). Des 237 paires de plus de 50 % en Asie hors Corée, 152 sont jugées
+  équivalentes (64 %). Aucune ancienne paire n'a changé.
+
 ### Les cours des catalogues entrent dans la comparaison
 Le site comparait les cours des listes de session (printemps et automne 2026 à POSTECH, SNU et Korea University). Les
 catalogues en décrivent 361 de plus : ils sont ajoutés, et leurs paires relues à l'aveugle comme les autres.

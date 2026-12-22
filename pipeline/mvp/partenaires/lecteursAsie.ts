@@ -16,6 +16,8 @@ export interface CoursLuAsie {
   description: string | null;
   /** Sujets ou objectifs publiés à part de la description. */
   plan: string | null;
+  fermeAuBac?: true;
+  horsListe?: true;
 }
 
 /** Informatique, génie électrique et mathématiques, comme pour la Corée. */
@@ -94,13 +96,18 @@ export function lireSutd(html: string): CoursLuAsie | null {
   };
 }
 
-/** IIT Delhi, page d'un département : code et titre, crédits (cours-travaux dirigés-laboratoire), contenu, objectifs. */
+/**
+ * IIT Delhi, page d'un département : code et titre, crédits (cours-travaux dirigés-laboratoire), contenu.
+ * Le premier chiffre du code donne le cycle (« Courses of Study 2025-2026 », 2.1) : 1000 à 4000 au bac, 5000 et plus aux
+ * cycles supérieurs. Les 5000 « are not open to other students », les 6000 « are normally not open to UG students ».
+ */
 export function lireIitDelhi(html: string): CoursLuAsie[] {
   const $ = cheerio.load(html);
   return $('h4.ct').toArray().flatMap((h) => {
     const m = /^([A-Z]{3}\d{4}):\s*(.+)$/.exec(normalizeText($(h).text()));
     if (!m) return [];
     const suite = $(h).nextUntil('h4.ct');
+    const milliers = Number(m[1]![3]);
     const charge = /([\d.]+)\s*credits?\s*\(([\d.]+)-([\d.]+)-([\d.]+)\)/.exec(normalizeText(suite.filter('.csub').text()));
     return [
       {
@@ -108,9 +115,10 @@ export function lireIitDelhi(html: string): CoursLuAsie[] {
         titre: m[2]!,
         credits: nombreOuNul(charge?.[1]),
         heures: charge ? heuresParSemaine(Number(charge[2]), Number(charge[3]), Number(charge[4])) : null,
-        niveau: null,
+        niveau: milliers <= 4 ? ('premier-cycle' as const) : ('cycles-superieurs' as const),
         description: texteOuNul(suite.filter('.cct').text()),
         plan: null,
+        ...((milliers === 5 || milliers === 6) && { fermeAuBac: true as const }),
       },
     ];
   });

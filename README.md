@@ -17,8 +17,9 @@ Montréal, tu vois où partir et quels cours y faire, et chaque chiffre mène à
 5. **Bilan.** Ton plan d'échange : cours retenus, crédits, sources et prochaine démarche, à imprimer ou à enregistrer
    en PDF.
 
-**Couvert aujourd'hui :** génie logiciel, 5 cohortes (28 grilles), 4 universités de Corée du Sud (KAIST, Korea
-University, POSTECH, Seoul National University), 1 165 cours d'accueil publiés, dont 766 comparés.
+**Couvert aujourd'hui :** génie logiciel, 5 cohortes (28 grilles), 136 universités partenaires sur le globe, dont 24 en
+Asie avec leurs cours : 3 030 cours d'accueil publiés, 2 450 comparés. En Asie hors Corée du Sud, seuls les cours donnés en
+anglais sont repris ([preuves de la langue](data/preuves/langue-asie.md)).
 
 ## Comment ça marche
 
@@ -75,18 +76,22 @@ de 50 % seulement sont jugées équivalentes (43 %) : sans la relecture, le calc
 relecture y trouve en tout 29 équivalences. Ces cours sont au catalogue, mais pas dans les listes de cours de 2026 : le site
 le dit.
 
+**Puis vingt autres universités.** En Asie hors Corée, 152 des 237 paires de plus de 50 % sont jugées équivalentes (64 %). Les
+juges y trouvent en tout 382 équivalences.
+
 **Dans le site.** Le calcul trouve les candidats ; l'avis de la relecture décide de ce qui est proposé et dans quel ordre.
 Chaque équivalence proposée a été lue par deux juges, et l'avis le plus sévère est gardé. Des 58 cours de Poly comparés,
-31 en ont au moins une, contre 13 avec le seuil de 50 %.
+46 en ont au moins une dans les 24 universités. Dans les quatre de Corée du Sud, c'est 31, contre 13 avec le seuil de 50 %.
 
 **Ce qui peut encore manquer.** Les juges n'ont lu que les cours que le calcul trouve les plus proches. Un bon cours
 très mal décrit peut rester caché.
 
 ## Limites
 
-- Un seul programme et un seul pays.
+- Un seul programme. Les cours d'accueil ne couvrent que l'Asie ; les 112 autres partenaires n'ont que leur fiche.
+- Les catalogues officiels d'Universiti Malaya, d'UTM et de Chulalongkorn datent de 2020 à 2024 : un cours peut avoir changé.
 - Les cours au choix et les cours spécialisés des grilles ne sont pas encore proposés.
-- Les cours d'accueil décrits seulement en coréen, ou sans description, ne sont pas comparés.
+- Les cours d'accueil décrits seulement en coréen ou en chinois, ou sans description, ne sont pas comparés.
 - Les grilles PDF n'ont pas de texte lisible : elles ont été transcrites de l'image, puis contrôlées avec la page
   officielle des cours ([écarts relevés](data/mvp/controle-grilles-LOG.md)).
 - Les places et les exigences datent de leur consultation, affichée à côté de chacune.

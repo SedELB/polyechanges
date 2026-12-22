@@ -83,7 +83,9 @@ const COLLECTES: Record<Universite, (lire: Lire) => Promise<Lu[]>> = {
   },
   'indian-institute-of-technology-bombay-iit-bombay-in': async (lire) => {
     const lus = await deChaquePage(['all', 'autumn', 'spring'].map((s) => `https://www.cse.iitb.ac.in/~internal-live/api/courses/${s}_courses/`), lire, (p) => lecteurs.lireIitBombay(JSON.parse(p.corps.toString())));
-    return lus.map((c) => ({ ...c, url: IITB }));
+    // La liste « all » est le catalogue ; seules celles de l'automne et du printemps sont les cours donnés cette année.
+    const donnes = new Set(lus.filter((c) => !c.url.includes('/all_courses/')).map((c) => c.code));
+    return lus.map((c) => ({ ...c, url: IITB, ...(!donnes.has(c.code) && { horsListe: true as const }) }));
   },
   'universiti-malaya-um-my': async (lire) => {
     const [recent, ancien] = [`${UM}undergraduate/Handbook/UG%20Handbook%20S2324.pdf`, `${UM}postgraduate/FSKTM%20UM%20-%20Undergraduate%20Degree%20Programme%20Handbook%202020-2021.pdf`];
