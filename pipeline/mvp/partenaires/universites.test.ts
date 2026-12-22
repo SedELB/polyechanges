@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { PARTENAIRES, UNIVERSITES, UNIVERSITES_RETENUES } from '../config.js';
+import { PARTENAIRES, UNIVERSITES, UNIVERSITES_COREE } from '../config.js';
 import { lireUniversites, versUniversites } from './universites.js';
 
 describe('universités partenaires (data/mvp/partenaires.json)', () => {
@@ -20,7 +20,7 @@ describe('universités partenaires (data/mvp/partenaires.json)', () => {
 
   it('garde les 4 universités coréennes, identiques à data/universities.json', () => {
     const coree = universites.filter((u) => u.pays === 'KR');
-    expect(coree.map((u) => u.id)).toEqual([...UNIVERSITES_RETENUES]);
+    expect(coree.map((u) => u.id)).toEqual([...UNIVERSITES_COREE]);
     expect(coree).toEqual(versUniversites(JSON.parse(readFileSync(UNIVERSITES, 'utf8'))));
   });
 

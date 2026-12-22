@@ -73,10 +73,26 @@ export const UNIVERSITES_REPRISES = [
 ] as const;
 
 /**
- * Universités dont les cours sont comparés et affichés. Celles de UNIVERSITES_REPRISES s'y ajoutent une fois leurs paires
- * relues à l'aveugle ; hors de Corée, seulement les cours donnés en anglais (22 déc. 2026).
+ * Universités d'Asie lues pour la première fois le 22 déc. 2026 dans leurs catalogues officiels : `npm run lire-asie`.
+ * HCMUT (Vietnam) n'y est pas : son site n'a pas répondu (preuve dans data/preuves/langue-asie.md).
  */
-export const UNIVERSITES_RETENUES = UNIVERSITES_COREE;
+export const UNIVERSITES_LUES = [
+  'nanyang-technological-university-sg',
+  'singapore-university-of-technology-and-design-sg',
+  'indian-institute-of-technology-delhi-iit-delhi-in',
+  'indian-institute-of-technology-guwahati-iit-guwahati-in',
+  'indian-institute-of-technology-bombay-iit-bombay-in',
+  'universiti-malaya-um-my',
+  'universiti-teknologi-malaysia-utm-my',
+  'chulalongkorn-university-th',
+  'vinuniversity-vn',
+] as const;
+
+/**
+ * Universités dont les cours sont comparés et affichés, une fois leurs paires relues à l'aveugle. Hors de Corée,
+ * seulement les cours donnés en anglais (22 déc. 2026) ; preuves dans data/preuves/langue-asie.md.
+ */
+export const UNIVERSITES_RETENUES = [...UNIVERSITES_COREE, ...UNIVERSITES_REPRISES] as const;
 
 
 /** Copies brutes des pages officielles lues pour les cours des universités (non versionnées, comme data/raw). */

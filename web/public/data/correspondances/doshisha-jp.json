@@ -1,0 +1,806 @@
+{
+  "universite": "doshisha-jp",
+  "critere": "v2",
+  "calculeLe": "2026-12-22",
+  "correspondances": [
+    {
+      "sigle": "INF8111",
+      "coursHote": "31691015",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "data-preparation-and-transformation",
+          "libelle": "préparation et transformation des données pour la fouille"
+        },
+        {
+          "id": "data-reduction",
+          "libelle": "réduction de données pour la fouille"
+        },
+        {
+          "id": "data-mining-tasks",
+          "libelle": "tâches de fouille de données"
+        },
+        {
+          "id": "outlier-detection",
+          "libelle": "détection de données aberrantes"
+        },
+        {
+          "id": "graph-mining",
+          "libelle": "fouille de graphes"
+        },
+        {
+          "id": "web-mining",
+          "libelle": "fouille du web"
+        },
+        {
+          "id": "social-network-analysis",
+          "libelle": "analyse de réseaux sociaux"
+        },
+        {
+          "id": "big-data-mining",
+          "libelle": "fouille de mégadonnées"
+        },
+        {
+          "id": "data-stream-mining",
+          "libelle": "fouille de flots de données"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 2,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Classification et regroupement communs; données aberrantes, fouille de graphes et du web, réseaux sociaux, mégadonnées et flots manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8175",
+      "coursHote": "31691005",
+      "pourcentage": 40,
+      "notionsCouvertes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 2,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Algorithmes génétiques, agents et réseaux de neurones communs; recherche adverse, contraintes, logique, inférence et apprentissage supervisé manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8215",
+      "coursHote": "31691005",
+      "pourcentage": 40,
+      "notionsCouvertes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 2,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Métaheuristiques évolutionnaires, agents et réseaux de neurones communs; recherche adverse, programmation par contraintes et agents logiques absents.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8225",
+      "coursHote": "31691005",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "bayesian-networks",
+          "libelle": "réseaux bayésiens"
+        },
+        {
+          "id": "decision-networks",
+          "libelle": "réseaux de décision"
+        },
+        {
+          "id": "deep-learning",
+          "libelle": "apprentissage profond"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "hidden-markov-models",
+          "libelle": "modèles de Markov cachés"
+        },
+        {
+          "id": "markov-random-fields",
+          "libelle": "champs aléatoires de Markov"
+        },
+        {
+          "id": "inference-in-probabilistic-models",
+          "libelle": "inférence dans les modèles probabilistes"
+        },
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "structured-classifiers",
+          "libelle": "classificateurs structurés"
+        },
+        {
+          "id": "probabilistic-natural-language-processing",
+          "libelle": "traitement probabiliste de la langue naturelle"
+        },
+        {
+          "id": "computer-vision",
+          "libelle": "vision par ordinateur"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 2,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Calcul évolutionnaire et automates cellulaires; seuls les réseaux de neurones se recoupent, aucun modèle probabiliste.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8225",
+      "coursHote": "31691012",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "decision-networks",
+          "libelle": "réseaux de décision"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "bayesian-networks",
+          "libelle": "réseaux bayésiens"
+        },
+        {
+          "id": "hidden-markov-models",
+          "libelle": "modèles de Markov cachés"
+        },
+        {
+          "id": "markov-random-fields",
+          "libelle": "champs aléatoires de Markov"
+        },
+        {
+          "id": "inference-in-probabilistic-models",
+          "libelle": "inférence dans les modèles probabilistes"
+        },
+        {
+          "id": "structured-classifiers",
+          "libelle": "classificateurs structurés"
+        },
+        {
+          "id": "deep-learning",
+          "libelle": "apprentissage profond"
+        },
+        {
+          "id": "probabilistic-natural-language-processing",
+          "libelle": "traitement probabiliste de la langue naturelle"
+        },
+        {
+          "id": "computer-vision",
+          "libelle": "vision par ordinateur"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 2,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Décision statistique, classificateurs et apprentissage profond communs; réseaux bayésiens, modèles de Markov, inférence, langue naturelle et vision manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8245AE",
+      "coursHote": "31691012",
+      "pourcentage": 70,
+      "notionsCouvertes": [
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "linear-regression",
+          "libelle": "régression linéaire"
+        },
+        {
+          "id": "logistic-regression",
+          "libelle": "régression logistique"
+        },
+        {
+          "id": "support-vector-machines",
+          "libelle": "machines à vecteurs de support"
+        },
+        {
+          "id": "decision-trees",
+          "libelle": "arbres de décision"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "kernel-methods",
+          "libelle": "méthodes à noyau"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "bias-variance-tradeoff",
+          "libelle": "compromis biais-variance"
+        },
+        {
+          "id": "ensemble-learning",
+          "libelle": "apprentissage d'ensemble"
+        },
+        {
+          "id": "maximum-likelihood-estimation",
+          "libelle": "estimation du maximum de vraisemblance"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "3-3-6"
+      },
+      "hote": {
+        "credits": 2,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Régression, classification, décision statistique, biais-variance, noyaux, machines à vecteurs et réseaux profonds couverts; arbres, ensembles et méthodes bayésiennes manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8245AE",
+      "coursHote": "31691015",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "linear-regression",
+          "libelle": "régression linéaire"
+        },
+        {
+          "id": "bias-variance-tradeoff",
+          "libelle": "compromis biais-variance"
+        },
+        {
+          "id": "logistic-regression",
+          "libelle": "régression logistique"
+        },
+        {
+          "id": "support-vector-machines",
+          "libelle": "machines à vecteurs de support"
+        },
+        {
+          "id": "decision-trees",
+          "libelle": "arbres de décision"
+        },
+        {
+          "id": "ensemble-learning",
+          "libelle": "apprentissage d'ensemble"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "maximum-likelihood-estimation",
+          "libelle": "estimation du maximum de vraisemblance"
+        },
+        {
+          "id": "kernel-methods",
+          "libelle": "méthodes à noyau"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "3-3-6"
+      },
+      "hote": {
+        "credits": 2,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Classification, régression et évaluation communes, description trop générale; machines à vecteurs, réseaux profonds, méthodes bayésiennes et noyaux non vérifiables.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8460",
+      "coursHote": "31691010",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "probabilistic-parsing",
+          "libelle": "analyse syntaxique probabiliste"
+        },
+        {
+          "id": "dependency-parsing",
+          "libelle": "analyse syntaxique en dépendances"
+        },
+        {
+          "id": "information-extraction",
+          "libelle": "extraction d'information"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "n-gram-language-models",
+          "libelle": "modèles n-grammes"
+        },
+        {
+          "id": "vector-semantics",
+          "libelle": "sémantique vectorielle"
+        },
+        {
+          "id": "similarity-measures",
+          "libelle": "mesures de similarité"
+        },
+        {
+          "id": "question-answering-systems",
+          "libelle": "systèmes de questions-réponses"
+        },
+        {
+          "id": "dialogue-systems",
+          "libelle": "systèmes de dialogue"
+        },
+        {
+          "id": "conversational-agents",
+          "libelle": "agents conversationnels"
+        },
+        {
+          "id": "neural-networks-for-language",
+          "libelle": "réseaux de neurones pour la langue"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 2,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Méthodes statistiques et neuronales, analyse syntaxique et entités nommées en commun; manquent réponse aux questions, systèmes de dialogue et sémantique vectorielle explicite.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8480",
+      "coursHote": "31696512",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "distributed-systems",
+          "libelle": "systèmes répartis"
+        },
+        {
+          "id": "cloud-computing",
+          "libelle": "infonuagique"
+        },
+        {
+          "id": "distributed-transactions",
+          "libelle": "transactions réparties"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "client-server-architecture",
+          "libelle": "architecture client-serveur"
+        },
+        {
+          "id": "peer-to-peer-architecture",
+          "libelle": "architecture pair-à-pair"
+        },
+        {
+          "id": "service-oriented-architecture",
+          "libelle": "architecture orientée services"
+        },
+        {
+          "id": "cloud-service-models",
+          "libelle": "infrastructure, plateforme et applications en tant que services"
+        },
+        {
+          "id": "remote-objects-and-middleware",
+          "libelle": "objets distants et intergiciels"
+        },
+        {
+          "id": "virtualization",
+          "libelle": "virtualisation"
+        },
+        {
+          "id": "time-synchronization",
+          "libelle": "synchronisation du temps"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 2,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Architecture des systèmes répartis en commun, mais cours centré sur la grille de calcul scientifique; manquent infonuagique, virtualisation, transactions et tolérance aux défaillances.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8725",
+      "coursHote": "31691014",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "digital-signals",
+          "libelle": "signaux numériques"
+        },
+        {
+          "id": "digital-filters",
+          "libelle": "filtres numériques"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "signal-to-noise-ratio",
+          "libelle": "rapport signal sur bruit"
+        },
+        {
+          "id": "signal-convolution",
+          "libelle": "convolution de signaux"
+        },
+        {
+          "id": "spectral-analysis",
+          "libelle": "analyse spectrale"
+        },
+        {
+          "id": "fourier-transform",
+          "libelle": "transformée de Fourier"
+        },
+        {
+          "id": "sampling-theorem",
+          "libelle": "théorème d'échantillonnage"
+        },
+        {
+          "id": "image-filtering",
+          "libelle": "filtrage d'images"
+        },
+        {
+          "id": "image-restoration",
+          "libelle": "restauration d'images"
+        },
+        {
+          "id": "image-segmentation",
+          "libelle": "segmentation d'images"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 2,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Bases du traitement du signal et spectre en commun; manquent filtrage, restauration et segmentation d'images, au profit du cepstre et de la prédiction linéaire.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "MTH2304",
+      "coursHote": "99200024",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "descriptive-statistics",
+          "libelle": "statistique descriptive"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "probability-theory",
+          "libelle": "probabilités"
+        },
+        {
+          "id": "conditional-probability-and-bayes-theorem",
+          "libelle": "probabilité conditionnelle et théorème de Bayes"
+        },
+        {
+          "id": "random-variables",
+          "libelle": "variables aléatoires"
+        },
+        {
+          "id": "random-vectors",
+          "libelle": "vecteurs aléatoires"
+        },
+        {
+          "id": "convergence-of-random-variables",
+          "libelle": "convergence des variables aléatoires"
+        },
+        {
+          "id": "central-limit-theorem",
+          "libelle": "théorème limite central"
+        },
+        {
+          "id": "point-and-interval-estimation",
+          "libelle": "estimation ponctuelle et par intervalle"
+        },
+        {
+          "id": "hypothesis-testing",
+          "libelle": "test d'hypothèses"
+        },
+        {
+          "id": "simple-linear-regression",
+          "libelle": "régression linéaire simple"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "4-2-6"
+      },
+      "hote": {
+        "credits": 2,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Statistique descriptive et inférentielle en commun, avec peu de mathématiques; probabilités, variables aléatoires, vecteurs et théorèmes de convergence manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "MTH3302",
+      "coursHote": "31691012",
+      "pourcentage": 50,
+      "notionsCouvertes": [
+        {
+          "id": "linear-regression",
+          "libelle": "régression linéaire"
+        },
+        {
+          "id": "logistic-regression",
+          "libelle": "régression logistique"
+        },
+        {
+          "id": "principal-component-analysis",
+          "libelle": "analyse en composantes principales"
+        },
+        {
+          "id": "penalized-regression",
+          "libelle": "régression pénalisée"
+        },
+        {
+          "id": "information-theory",
+          "libelle": "théorie de l'information"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "multicollinearity",
+          "libelle": "multicolinéarité"
+        },
+        {
+          "id": "generalized-linear-models",
+          "libelle": "modèles linéaires généralisés"
+        },
+        {
+          "id": "poisson-regression",
+          "libelle": "régression de Poisson"
+        },
+        {
+          "id": "bayesian-statistics",
+          "libelle": "statistique bayésienne"
+        },
+        {
+          "id": "markov-chain-monte-carlo",
+          "libelle": "méthodes Monte-Carlo par chaîne de Markov"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "4-2-3"
+      },
+      "hote": {
+        "credits": 2,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Régressions linéaire, pénalisée et logistique, composantes principales et sélection de modèles en commun; manquent inférence bayésienne, Monte-Carlo, régression de Poisson et théorie de l'information.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "MTH3302",
+      "coursHote": "31691015",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "linear-regression",
+          "libelle": "régression linéaire"
+        },
+        {
+          "id": "multicollinearity",
+          "libelle": "multicolinéarité"
+        },
+        {
+          "id": "generalized-linear-models",
+          "libelle": "modèles linéaires généralisés"
+        },
+        {
+          "id": "logistic-regression",
+          "libelle": "régression logistique"
+        },
+        {
+          "id": "poisson-regression",
+          "libelle": "régression de Poisson"
+        },
+        {
+          "id": "principal-component-analysis",
+          "libelle": "analyse en composantes principales"
+        },
+        {
+          "id": "bayesian-statistics",
+          "libelle": "statistique bayésienne"
+        },
+        {
+          "id": "markov-chain-monte-carlo",
+          "libelle": "méthodes Monte-Carlo par chaîne de Markov"
+        },
+        {
+          "id": "penalized-regression",
+          "libelle": "régression pénalisée"
+        },
+        {
+          "id": "information-theory",
+          "libelle": "théorie de l'information"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "4-2-3"
+      },
+      "hote": {
+        "credits": 2,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Régression et classification en commun, mais approche pratique et description générale; manquent modèles linéaires généralisés, statistique bayésienne, composantes principales et théorie de l'information.",
+        "relueLe": "2026-12-22"
+      }
+    }
+  ]
+}

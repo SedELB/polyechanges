@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FICHIERS } from '../../../shared/mvp/index.js';
 import { lireCatalogue, titresTraduits } from '../../catalogue/titres.js';
-import { CYCLES_SUP_FERMES, DOSSIER_COLLECTE_HOTES, DOSSIER_COPIES_HOTES, DOSSIER_SORTIE, LISTES_DE_SESSION, UNIVERSITES_RETENUES } from '../config.js';
+import { CYCLES_SUP_FERMES, DOSSIER_COLLECTE_HOTES, DOSSIER_COPIES_HOTES, DOSSIER_SORTIE, LISTES_DE_SESSION, UNIVERSITES_COREE, UNIVERSITES_RETENUES } from '../config.js';
 import { ajouterCatalogue } from './ajoutCatalogue.js';
 import {
   comparaison,
@@ -16,6 +16,7 @@ import {
 } from './coursHotes.js';
 
 const collectes = UNIVERSITES_RETENUES.map((u) => lireCollecte(join(DOSSIER_COLLECTE_HOTES, `${u}.json`)));
+const coree = collectes.filter((c) => (UNIVERSITES_COREE as readonly string[]).includes(c.universite));
 const de = (u: string) => collectes.find((c) => c.universite === u)!;
 const ferme = (u: string): boolean => u in CYCLES_SUP_FERMES;
 const copies = existsSync(join(DOSSIER_COPIES_HOTES, 'index.json'));
@@ -27,6 +28,17 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
       ['korea-kr', 165],
       ['postech-kr', 179],
       ['snu-kr', 94],
+      ['cityu-hk', 14],
+      ['doshisha-jp', 23],
+      ['nagoya-jp', 36],
+      ['ncku-tw', 16],
+      ['ntu-tw', 96],
+      ['ntust-tw', 129],
+      ['nycu-tw', 130],
+      ['sciencetokyo-jp', 53],
+      ['sjtu-cn', 121],
+      ['tohoku-jp', 5],
+      ['tongji-cn', 65],
     ]);
   });
 
@@ -34,13 +46,21 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
     expect(niveauPublie('undergrad')).toBe('premier-cycle');
     expect(niveauPublie('grad')).toBe('cycles-superieurs');
     expect(niveauPublie(undefined)).toBeNull();
-    for (const c of collectes) for (const x of c.cours) expect(x.niveau, `${c.universite} ${x.code}`).not.toBeNull();
+    for (const c of coree) for (const x of c.cours) expect(x.niveau, `${c.universite} ${x.code}`).not.toBeNull();
     for (const x of de('snu-kr').cours) expect(x.source.consulteLe).toBe('2026-11-12');
     expect(de('kaist-kr').cours.find((x) => x.code === 'CS.10001')?.source.url).toBe('https://cs.kaist.ac.kr/education/undergraduate');
   });
 
   it('rattache chaque description à la copie brute lue (adresse, date, sha256)', () => {
     for (const c of collectes) {
+      // Une liste reprise du premier site n'a pas toujours gardé son empreinte : l'adresse et la date y sont.
+      for (const x of c.cours) {
+        if (!x.description) continue;
+        expect(x.description.source.url, `${c.universite} ${x.code}`).toMatch(/^https?:\/\//);
+        expect(x.description.source.consulteLe, `${c.universite} ${x.code}`).toMatch(/^2026-\d{2}-\d{2}/);
+      }
+    }
+    for (const c of coree) {
       for (const x of c.cours) {
         if (!x.description) continue;
         expect(x.description.source.sha256, `${c.universite} ${x.code}`).toMatch(/^[0-9a-f]{64}$/);
@@ -86,7 +106,7 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
     expect(kaist.cours.filter((x) => x.description?.texte === undefined && x.description)).toEqual([]);
   });
 
-  it('dit pourquoi un cours n’est pas comparé : cycles supérieurs fermés, description absente ou en coréen seulement', () => {
+  it('dit pourquoi un cours n’est pas comparé : cycles supérieurs fermés, description absente ou dans une autre langue', () => {
     const raisons = collectes.map((c) => {
       const n: Record<string, number> = {};
       for (const x of c.cours) n[comparaison(x, ferme(c.universite))] = (n[comparaison(x, ferme(c.universite))] ?? 0) + 1;
@@ -97,6 +117,17 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
       ['korea-kr', { comparee: 39, 'cycles-superieurs-fermes': 88, 'description-absente': 38 }],
       ['postech-kr', { comparee: 138, 'description-coreen-seulement': 41 }],
       ['snu-kr', { comparee: 71, 'description-absente': 22, 'description-coreen-seulement': 1 }],
+      ['cityu-hk', { comparee: 6, 'description-absente': 8 }],
+      ['doshisha-jp', { comparee: 23 }],
+      ['nagoya-jp', { comparee: 36 }],
+      ['ncku-tw', { comparee: 16 }],
+      ['ntu-tw', { comparee: 79, 'description-absente': 14, 'description-chinois-seulement': 3 }],
+      ['ntust-tw', { comparee: 113, 'description-chinois-seulement': 16 }],
+      ['nycu-tw', { comparee: 109, 'description-absente': 14, 'description-chinois-seulement': 7 }],
+      ['sciencetokyo-jp', { comparee: 45, 'description-absente': 8 }],
+      ['sjtu-cn', { comparee: 117, 'description-absente': 4 }],
+      ['tohoku-jp', { comparee: 5 }],
+      ['tongji-cn', { 'description-absente': 65 }],
     ]);
   });
 

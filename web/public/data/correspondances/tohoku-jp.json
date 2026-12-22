@@ -1,0 +1,324 @@
+{
+  "universite": "tohoku-jp",
+  "critere": "v2",
+  "calculeLe": "2026-12-22",
+  "correspondances": [
+    {
+      "sigle": "INF1007",
+      "coursHote": "TB15212",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "operating-system-files",
+          "libelle": "système d'exploitation et gestion de fichiers"
+        },
+        {
+          "id": "problem-solving-algorithms",
+          "libelle": "résolution de problèmes et algorithmes"
+        },
+        {
+          "id": "control-structures",
+          "libelle": "structures de contrôle"
+        },
+        {
+          "id": "internal-data-representation",
+          "libelle": "représentation interne des données"
+        },
+        {
+          "id": "number-bases",
+          "libelle": "bases de numération"
+        },
+        {
+          "id": "python-basics",
+          "libelle": "variables, types de données, expressions et opérateurs en Python"
+        },
+        {
+          "id": "python-data-structures-functions",
+          "libelle": "structures de données et fonctions en Python"
+        },
+        {
+          "id": "input-output-files",
+          "libelle": "entrées, sorties et fichiers"
+        },
+        {
+          "id": "classes-objects",
+          "libelle": "classes et objets"
+        },
+        {
+          "id": "inheritance-polymorphism",
+          "libelle": "héritage et polymorphisme"
+        },
+        {
+          "id": "structured-design",
+          "libelle": "conception structurée et raffinements successifs"
+        },
+        {
+          "id": "testing-debugging",
+          "libelle": "tests et outils de correction"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "4-4-4"
+      },
+      "hote": {
+        "credits": 2,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Algorithmes et techniques de programmation évoqués, mais description trop générale; bases du langage, objets et fichiers non vérifiables.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF1600",
+      "coursHote": "TB15204",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "microcomputer-components",
+          "libelle": "composants d'un micro-ordinateur : microprocesseur, mémoires et bus"
+        },
+        {
+          "id": "peripherals",
+          "libelle": "périphériques"
+        },
+        {
+          "id": "polling-interrupts",
+          "libelle": "scrutation et interruption"
+        },
+        {
+          "id": "memory-hierarchy",
+          "libelle": "hiérarchie de mémoire"
+        },
+        {
+          "id": "cache",
+          "libelle": "mémoire cache"
+        },
+        {
+          "id": "execution-cycle",
+          "libelle": "boucle d'exécution sur un processeur simple"
+        },
+        {
+          "id": "instruction-encoding",
+          "libelle": "représentation des instructions binaires et mnémoniques"
+        },
+        {
+          "id": "assembly-programming",
+          "libelle": "programmation en assembleur"
+        },
+        {
+          "id": "addressing-modes",
+          "libelle": "adressage, alignement et représentation des données"
+        },
+        {
+          "id": "assembly-high-level",
+          "libelle": "lien entre l'assembleur et un langage de haut niveau"
+        },
+        {
+          "id": "pipeline",
+          "libelle": "pipeline du microprocesseur"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 2,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Structure et fonctionnement de l'ordinateur communs, mais description trop générale; assembleur, interruptions, cache et pipeline non vérifiables.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF2010",
+      "coursHote": "TB15212",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "sequential-data-structures",
+          "libelle": "structures séquentielles : listes, piles, files, vecteurs"
+        },
+        {
+          "id": "element-insertion-search-and-removal",
+          "libelle": "insertion, recherche et retrait d'éléments"
+        },
+        {
+          "id": "sorting-algorithms",
+          "libelle": "algorithmes de tri"
+        },
+        {
+          "id": "binary-trees",
+          "libelle": "arbres binaires"
+        },
+        {
+          "id": "balanced-trees",
+          "libelle": "arbres équilibrés"
+        },
+        {
+          "id": "priority-queues",
+          "libelle": "files de priorité"
+        },
+        {
+          "id": "string-algorithms",
+          "libelle": "algorithmes sur chaînes de caractères"
+        },
+        {
+          "id": "graph-implementation",
+          "libelle": "implémentation de graphes"
+        },
+        {
+          "id": "graph-traversal",
+          "libelle": "parcours de graphes"
+        },
+        {
+          "id": "set-data-structures",
+          "libelle": "ensembles"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 2,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Même domaine, algorithmes et structures de données, mais description trop générale pour vérifier arbres, tris, graphes ou files de priorité.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF2010",
+      "coursHote": "VJ254F83",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "sequential-data-structures",
+          "libelle": "structures séquentielles : listes, piles, files, vecteurs"
+        },
+        {
+          "id": "element-insertion-search-and-removal",
+          "libelle": "insertion, recherche et retrait d'éléments"
+        },
+        {
+          "id": "sorting-algorithms",
+          "libelle": "algorithmes de tri"
+        },
+        {
+          "id": "binary-trees",
+          "libelle": "arbres binaires"
+        },
+        {
+          "id": "balanced-trees",
+          "libelle": "arbres équilibrés"
+        },
+        {
+          "id": "priority-queues",
+          "libelle": "files de priorité"
+        },
+        {
+          "id": "string-algorithms",
+          "libelle": "algorithmes sur chaînes de caractères"
+        },
+        {
+          "id": "graph-implementation",
+          "libelle": "implémentation de graphes"
+        },
+        {
+          "id": "graph-traversal",
+          "libelle": "parcours de graphes"
+        },
+        {
+          "id": "set-data-structures",
+          "libelle": "ensembles"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 2,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Théorie des algorithmes abordée dans un survol de recherche, description trop générale; réseaux et calcul parallèle occupent le reste.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8775",
+      "coursHote": "TB15212",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "asymptotic-notation",
+          "libelle": "notation asymptotique"
+        },
+        {
+          "id": "resource-consumption-analysis",
+          "libelle": "analyse des ressources consommées"
+        },
+        {
+          "id": "empirical-and-theoretical-analysis",
+          "libelle": "analyse empirique et théorique"
+        },
+        {
+          "id": "worst-case-and-amortized-analysis",
+          "libelle": "analyse en pire cas et amortie"
+        },
+        {
+          "id": "greedy-algorithms",
+          "libelle": "algorithmes voraces"
+        },
+        {
+          "id": "divide-and-conquer",
+          "libelle": "diviser pour régner"
+        },
+        {
+          "id": "dynamic-programming",
+          "libelle": "programmation dynamique"
+        },
+        {
+          "id": "metaheuristics",
+          "libelle": "métaheuristiques"
+        },
+        {
+          "id": "complexity-classes-p-and-np",
+          "libelle": "classes de complexité P et NP"
+        },
+        {
+          "id": "decidability",
+          "libelle": "décidabilité"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 2,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Algorithmes et leur évaluation au niveau introductif; description trop générale pour vérifier programmation dynamique, heuristiques, analyse amortie ou NP.",
+        "relueLe": "2026-12-22"
+      }
+    }
+  ]
+}

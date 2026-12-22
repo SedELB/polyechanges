@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { CoursCatalogue } from '../../catalogue/modele.js';
 import type { CoursHote } from '../../../shared/mvp/index.js';
-import { DESCRIPTION_D_UN_AUTRE_COURS, UNIVERSITES_RETENUES } from '../config.js';
+import { DESCRIPTION_D_UN_AUTRE_COURS, UNIVERSITES_COREE } from '../config.js';
 import { ajouterCatalogue } from './ajoutCatalogue.js';
 import { coursComparables } from './correspondances.js';
 import type { CollecteHotes } from './coursHotes.js';
@@ -84,7 +84,7 @@ describe('fichiers du site', () => {
   });
 
   it('ne disent pas « Non disponible » pour des heures que le catalogue publie', () => {
-    for (const universite of UNIVERSITES_RETENUES) {
+    for (const universite of UNIVERSITES_COREE) {
       const catalogue = new Map((lire(`data/catalogue/${universite}.json`) as CoursCatalogue[]).map((c) => [c.code, c.heures]));
       const oublies = (lire(`web/public/data/cours-hotes/${universite}.json`).cours as CoursHote[]).filter((c) => {
         const h = catalogue.get(c.code);
