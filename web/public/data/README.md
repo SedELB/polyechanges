@@ -38,8 +38,8 @@ navigateur :
 | Grille d'une cohorte et d'une concentration | `grilles/<programme>/<cohorte>/<concentration>.json` | — |
 | Universités d'un pays | `universites.json` | filtre sur `pays` |
 | Fiche d'une université | `universites.json` | recherche par `id` |
-| Correspondances pour une université et des sigles « à faire en échange » | `correspondances/<universite>.json` | filtre sur `sigle` ; au-dessus de `SEUIL_CORRESPONDANCE` (50 %) d'un côté ; de `SEUIL_A_PART` (25 %) à 50 % à part, triées par % décroissant ; sous 25 % : non affichées |
-| Recommandations | `correspondances/<universite>.json` + la grille | correspondances au-dessus de 50 % pour les cours de la grille ni « À faire en échange » ni « Déjà complétés » |
+| Correspondances pour une université et des sigles « à faire en échange » | `correspondances/<universite>.json` | filtre sur `sigle` ; `placeDe` les sépare selon l'avis de la relecture (équivalentes, à part, écartées) ; `comparerPaires` les trie : meilleur avis, puis % |
+| Recommandations | `correspondances/<universite>.json` + la grille | équivalences élevées ou moyennes pour les cours de la grille ni « À faire en échange » ni « Déjà complétés » |
 
 ## Règles par fichier
 
@@ -54,7 +54,10 @@ navigateur :
 - `Correspondance.relecture` : l'avis rendu à l'aveugle sur la paire et sa raison (`data/mvp/relecture-LOG.json`), ou
   `null` si elle n'est pas relue. Les juges sont une IA, pas Poly. Une paire jugée non équivalente sort des listes et
   des recommandations ; elle reste dans le fichier, affichée à part.
-- `correspondances/<universite>.json` ne garde que les paires à 25 % ou plus. Le pipeline ne calcule pas de
+- `Grille.cours[].sansDescription` : présent quand la page du programme ne publie plus la description du cours. Il n'est
+  alors comparé à rien, et l'interface l'écrit.
+- `correspondances/<universite>.json` ne garde que les paires à 25 % ou plus, et celles que la relecture juge élevées ou
+  moyennes (`estPubliee`). Le pipeline ne calcule pas de
   correspondance pour un cours hôte sans description (il reste dans `cours-hotes/`, et l'interface affiche
   « Description non disponible »), ni pour un cours de cycles supérieurs quand l'université, selon une source
   citée, les ferme aux étudiants de bac.

@@ -1,0 +1,33 @@
+/**
+ * Où va une correspondance : publiée ou non (pipeline), puis en premier, à part ou écartée (site). L'avis de la relecture
+ * décide, pas le % (choix de l'utilisateur, 22 déc. 2026).
+ */
+import { SEUIL_PUBLICATION, type Correspondance, type JugementRelecture } from './contrat.js';
+
+/** `'equivalente'` : proposée en premier ; `'a-part'` : faible ou pas encore relue ; `'ecartee'` : jugée non équivalente. */
+export type Place = 'equivalente' | 'a-part' | 'ecartee';
+
+const PLACE: Record<JugementRelecture, Place> = {
+  elevee: 'equivalente',
+  moyenne: 'equivalente',
+  faible: 'a-part',
+  'pas-equivalent': 'ecartee',
+};
+
+const RANG: Record<JugementRelecture, number> = { elevee: 0, moyenne: 1, faible: 2, 'pas-equivalent': 4 };
+const RANG_NON_RELUE = 3;
+
+export function placeDe(c: Pick<Correspondance, 'relecture'>): Place {
+  return c.relecture ? PLACE[c.relecture.jugement] : 'a-part';
+}
+
+/** La paire est-elle publiée ? Sous `SEUIL_PUBLICATION`, il faut un avis élevé ou moyen. */
+export function estPubliee(c: Pick<Correspondance, 'relecture' | 'pourcentage'>): boolean {
+  return c.pourcentage >= SEUIL_PUBLICATION || placeDe(c) === 'equivalente';
+}
+
+/** Ordre d'affichage : le meilleur avis d'abord ; à avis égal, le % le plus haut. */
+export function comparerPaires(a: Correspondance, b: Correspondance): number {
+  const rang = (c: Correspondance): number => (c.relecture ? RANG[c.relecture.jugement] : RANG_NON_RELUE);
+  return rang(a) - rang(b) || b.pourcentage - a.pourcentage;
+}

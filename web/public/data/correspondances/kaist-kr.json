@@ -838,6 +838,130 @@
       }
     },
     {
+      "sigle": "INF2705",
+      "coursHote": "CS.30800",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "geometric-models",
+          "libelle": "modèles géométriques"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "affine-transformations",
+          "libelle": "transformations affines"
+        },
+        {
+          "id": "parallel-and-perspective-projections",
+          "libelle": "projections parallèles et perspective"
+        },
+        {
+          "id": "transformation-pipeline",
+          "libelle": "pipeline des transformations"
+        },
+        {
+          "id": "programmable-pipeline-and-shaders",
+          "libelle": "pipeline graphique programmable et nuanceurs"
+        },
+        {
+          "id": "illumination-models",
+          "libelle": "modèles d'illumination"
+        },
+        {
+          "id": "color-models",
+          "libelle": "modèles de couleurs"
+        },
+        {
+          "id": "graphical-picking",
+          "libelle": "sélection graphique"
+        },
+        {
+          "id": "bezier-curves",
+          "libelle": "courbes de Bézier"
+        },
+        {
+          "id": "b-splines",
+          "libelle": "B-splines"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-3-3"
+      },
+      "hote": {
+        "credits": 4,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Communs : modèles géométriques, transformations 2D et 3D, matériel graphique, modèles de couleurs, surfaces cachées. Non mentionnés : nuanceurs programmables, illumination, textures ou panneaux, splines.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF3405",
+      "coursHote": "CS.30401",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "layered-network-architecture",
+          "libelle": "modèle de réseau en couches"
+        },
+        {
+          "id": "tcp-congestion-control",
+          "libelle": "contrôle de la congestion TCP"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "network-classification",
+          "libelle": "classification des réseaux"
+        },
+        {
+          "id": "switching-techniques",
+          "libelle": "techniques de commutation"
+        },
+        {
+          "id": "error-detection-and-control",
+          "libelle": "détection et contrôle d'erreurs"
+        },
+        {
+          "id": "ethernet-and-wireless-lans",
+          "libelle": "Ethernet et réseaux sans fil"
+        },
+        {
+          "id": "tcp-ip-addressing-and-routing",
+          "libelle": "adressage et routage TCP/IP"
+        },
+        {
+          "id": "quality-of-service",
+          "libelle": "qualité de service"
+        },
+        {
+          "id": "ipv6",
+          "libelle": "IP version 6"
+        },
+        {
+          "id": "network-energy-efficiency",
+          "libelle": "efficacité énergétique des réseaux"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 4,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Transfert fiable, TCP, congestion, couche IP, applications et réseautique multimédia couverts; manquent explicitement commutation, tramage, Ethernet et sans-fil, IPv6, analyse de la qualité de service et efficacité énergétique.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF3710",
       "coursHote": "CS.30600",
       "pourcentage": 50,
@@ -2074,6 +2198,68 @@
       }
     },
     {
+      "sigle": "INF8405",
+      "coursHote": "CS.40402",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "wireless-networks",
+          "libelle": "réseaux sans fil"
+        },
+        {
+          "id": "mobile-operating-systems",
+          "libelle": "systèmes d'exploitation mobiles"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "mobility-and-location-management",
+          "libelle": "gestion de mobilité et de localisation"
+        },
+        {
+          "id": "mobile-application-characterization",
+          "libelle": "caractérisation d'applications mobiles"
+        },
+        {
+          "id": "mobile-network-architectures",
+          "libelle": "architectures de réseaux mobiles"
+        },
+        {
+          "id": "cellular-systems",
+          "libelle": "systèmes cellulaires"
+        },
+        {
+          "id": "next-generation-networks",
+          "libelle": "réseaux de prochaines générations"
+        },
+        {
+          "id": "ad-hoc-network-deployment",
+          "libelle": "déploiement dans les réseaux ad hoc"
+        },
+        {
+          "id": "quality-of-service-and-routing",
+          "libelle": "qualité de service et routage"
+        },
+        {
+          "id": "internet-of-things",
+          "libelle": "Internet des objets"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Réseaux cellulaires et sans fil, plateformes mobiles, réseaux de capteurs et projet d'application communs ; localisation, gestion de mobilité, qualité de service, routage et Internet des objets non annoncés.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF8460",
       "coursHote": "CS.30706",
       "pourcentage": 30,
@@ -2314,6 +2500,67 @@
       "relecture": {
         "jugement": "faible",
         "raison": "Filtrage et analyse temps-fréquence en commun, mais le cours vise l'audio 3D et la localisation sonore ; transformée en Z et traitement d'images absents.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8775",
+      "coursHote": "CS.30000",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "asymptotic-notation",
+          "libelle": "notation asymptotique"
+        },
+        {
+          "id": "resource-consumption-analysis",
+          "libelle": "analyse des ressources consommées"
+        },
+        {
+          "id": "empirical-and-theoretical-analysis",
+          "libelle": "analyse empirique et théorique"
+        },
+        {
+          "id": "worst-case-and-amortized-analysis",
+          "libelle": "analyse en pire cas et amortie"
+        },
+        {
+          "id": "greedy-algorithms",
+          "libelle": "algorithmes voraces"
+        },
+        {
+          "id": "divide-and-conquer",
+          "libelle": "diviser pour régner"
+        },
+        {
+          "id": "dynamic-programming",
+          "libelle": "programmation dynamique"
+        },
+        {
+          "id": "metaheuristics",
+          "libelle": "métaheuristiques"
+        },
+        {
+          "id": "complexity-classes-p-and-np",
+          "libelle": "classes de complexité P et NP"
+        },
+        {
+          "id": "decidability",
+          "libelle": "décidabilité"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Conception, analyse en pire cas et en moyenne, espace et NP-complétude communs; patrons de conception non précisés, analyse amortie, métaheuristiques, approximation et décidabilité absentes.",
         "relueLe": "2026-12-22"
       }
     },
@@ -2566,6 +2813,130 @@
       "relecture": {
         "jugement": "pas-equivalent",
         "raison": "Électronique de puissance et circuits de conversion simulés avec Spice; aucun sujet d'analyse ou de conception de logiciels.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG2420",
+      "coursHote": "CS.30704",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "interface-design-principles",
+          "libelle": "principes de conception d'interface"
+        },
+        {
+          "id": "user-interface-toolkits",
+          "libelle": "boîtes à outils d'interface"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "user-requirements-analysis",
+          "libelle": "analyse des besoins des utilisateurs"
+        },
+        {
+          "id": "user-centered-design",
+          "libelle": "conception centrée sur l'utilisateur"
+        },
+        {
+          "id": "cost-benefit-analysis",
+          "libelle": "analyse coûts-bénéfices"
+        },
+        {
+          "id": "cognitive-ergonomics",
+          "libelle": "ergonomie cognitive"
+        },
+        {
+          "id": "user-testing",
+          "libelle": "tests utilisateurs"
+        },
+        {
+          "id": "heuristic-evaluation",
+          "libelle": "évaluation heuristique"
+        },
+        {
+          "id": "windowing-systems",
+          "libelle": "systèmes de fenêtrage"
+        },
+        {
+          "id": "personalization-and-user-assistance",
+          "libelle": "personnalisation et assistance"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Conception centrée utilisateur, prototypage, réalisation et évaluation d'interfaces en commun ; analyses coûts-bénéfices, ergonomie cognitive, architecture de fenêtrage, persuasion et personnalisation ne sont pas mentionnées.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG3000",
+      "coursHote": "CS.30500",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "development-process-philosophies",
+          "libelle": "philosophies de processus de développement"
+        },
+        {
+          "id": "project-management",
+          "libelle": "gestion de projets"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "software-process-activities",
+          "libelle": "activités d'un processus de génie logiciel"
+        },
+        {
+          "id": "software-life-cycle",
+          "libelle": "cycle de vie du logiciel"
+        },
+        {
+          "id": "configuration-management",
+          "libelle": "gestion des configurations"
+        },
+        {
+          "id": "change-request-management",
+          "libelle": "gestion des requêtes de changement"
+        },
+        {
+          "id": "team-management",
+          "libelle": "gestion des équipes"
+        },
+        {
+          "id": "process-assessment",
+          "libelle": "évaluation des processus"
+        },
+        {
+          "id": "process-improvement",
+          "libelle": "amélioration des processus"
+        },
+        {
+          "id": "empirical-process-analysis",
+          "libelle": "analyse empirique des processus"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Cycles de vie, techniques de développement, outils et gestion de projet en commun; manquent évaluation, amélioration et représentation des processus, métamodèle et gestion des configurations.",
         "relueLe": "2026-12-22"
       }
     },
