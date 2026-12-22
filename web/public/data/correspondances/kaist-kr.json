@@ -1075,7 +1075,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "La fouille de graphes, le partitionnement et la détection d'anomalies sur graphes sont communs, mais préparation des données, tâches générales de fouille, mégadonnées et flots manquent.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8175",
@@ -1133,7 +1137,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Seul le volet apprentissage (supervisé, non supervisé, renforcement, réseaux de neurones) est commun ; recherche, jeux, contraintes, logique, connaissances et métaheuristiques manquent.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8175",
@@ -1191,7 +1199,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Apprentissage supervisé et non supervisé en commun, mais description très générale ; recherche, heuristiques, contraintes, logique et représentation des connaissances absentes.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8175",
@@ -1249,7 +1261,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Cours d'optimisation mathématique et de commande optimale ; programmation génétique et réseaux de neurones ne recoupent que superficiellement recherche, logique, contraintes et apprentissage.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8215",
@@ -1307,7 +1323,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Couvre seulement le volet apprentissage (supervisé, regroupement, renforcement, réseaux profonds) ; manquent recherche, heuristiques, jeux, métaheuristiques, contraintes, logique et représentation des connaissances.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8215",
@@ -1365,7 +1385,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Apprentissage supervisé et non supervisé en commun, mais description très générale ; recherche, heuristiques, contraintes, logique et représentation des connaissances absentes.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8215",
@@ -1423,7 +1447,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Cours d'optimisation mathématique et de commande optimale ; seuls les réseaux de neurones et la programmation génétique se recoupent, sans recherche, logique, contraintes ni apprentissage.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8225",
@@ -1481,7 +1509,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Apprentissage supervisé et non supervisé seulement, dans une description trop générale ; réseaux bayésiens, modèles de Markov, inférence et théorie de la décision ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8225",
@@ -1539,7 +1571,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Classification, modélisation probabiliste et apprentissage profond en commun, mais réseaux bayésiens, modèles et champs de Markov, théorie de la décision et langue naturelle n'apparaissent pas.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8245AE",
@@ -1597,7 +1633,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Régression, classification, surapprentissage, régularisation, SVM et apprentissage profond couverts ; arbres, méthodes d'ensemble, processus gaussiens, estimation bayésienne et théorie de l'apprentissage non mentionnés.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8245AE",
@@ -1655,7 +1695,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Même domaine, mais la description, trop générale, ne cite que des algorithmes supervisés et non supervisés ; SVM, méthodes d'ensemble, réseaux de neurones et approche bayésienne invérifiables.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8250E",
@@ -1713,7 +1757,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Le renforcement n'est qu'un thème parmi d'autres d'une introduction à l'apprentissage automatique ; programmation dynamique, différences temporelles, gradient de politique et planification ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8250E",
@@ -1771,7 +1819,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Bases du renforcement, Q-learning, gradient de politique et acteur-critique en commun ; bandits, traces d'éligibilité, POMDP, renforcement hiérarchique, inverse et hors ligne ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8250E",
@@ -1829,7 +1881,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Processus de Markov, programmation dynamique, différences temporelles, Q-learning et renforcement profond sont couverts ; bandits, traces d'éligibilité, POMDP, renforcement hiérarchique, inverse et hors ligne manquent, à un niveau plus introductif.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8250E",
@@ -1887,7 +1943,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "La description couvre processus de décision, programmation dynamique, différences temporelles et Q-learning, mais le titre annonce la photonique intégrée : contenu réel invérifiable ; bandits, planification et POMDP non mentionnés.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8402",
@@ -1945,7 +2005,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Cours de mathématiques discrètes et de preuves ; réseaux et cryptographie n'y sont que des domaines d'application, sans protocoles ni sécurité des réseaux.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8405",
@@ -2003,7 +2067,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Cours de mathématiques discrètes et de preuves ; réseaux sans fil, mobilité, systèmes d'exploitation mobiles et Internet des objets sont absents.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8460",
@@ -2061,7 +2129,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Introduction générale à l'apprentissage automatique ; la langue naturelle n'est citée que comme application, sans n-grammes, analyse syntaxique, sémantique, extraction ou dialogue.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8602",
@@ -2115,7 +2187,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Sécurité système et logicielle abordée dans un survol général ; contrôle d'accès, noyaux de sécurité, Windows, Unix, Android, conteneurs et bac à sable ne sont pas nommés.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8725",
@@ -2173,7 +2249,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Couvre la moitié signaux (transformée en Z, Fourier, filtres numériques, échantillonnage), mais rien sur le filtrage, la restauration et la segmentation d'images.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8725",
@@ -2231,7 +2311,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Filtrage et analyse temps-fréquence en commun, mais le cours vise l'audio 3D et la localisation sonore ; transformée en Z et traitement d'images absents.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8808",
@@ -2289,7 +2373,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Principes de design, perception, couleur, représentation, interactivité et programmation web sont couverts; arbres et réseaux, géovisualisation, données multimédias et multidimensionnelles ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8808",
@@ -2347,7 +2435,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "La visualisation n'est qu'une application citée d'un cours d'analyse de mégadonnées ; design graphique, perception, interaction, géovisualisation et réseaux ne sont pas traités.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "LOG1810",
@@ -2657,7 +2749,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Cryptographie, sécurité logicielle et web en commun, mais rien sur DevOps, déploiement continu, conteneurs, microservices, monitorage, exigences ou réponse automatisée aux menaces.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "LOG8100",
@@ -2715,7 +2811,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Introduction aux bases de données ; la sécurité et les droits d'accès y sont marginaux, sans DevOps, codage sécuritaire, conteneurs ni analyse de vulnérabilités.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "LOG8415E",
@@ -2773,7 +2873,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Principes des systèmes distribués et cadres de calcul appliqués à l'infonuagique, mais virtualisation, modèles de service, patrons, migration, ententes de service, sécurité et aspects légaux non mentionnés.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "LOG8430",
@@ -2831,7 +2935,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Le cours d'accueil porte sur les mathématiques discrètes et les preuves ; aucun patron de conception, architecture logicielle, composante ou service.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "LOG8704",
@@ -2877,7 +2985,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Le cours d'accueil traite des mathématiques de la modélisation géométrique 3D ; la réalité virtuelle n'y est qu'un exemple d'application, sans conception ni développement d'applications.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "MTH2304",

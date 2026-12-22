@@ -1,5 +1,8 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { RELECTURE } from '../config.js';
+import { FICHIERS, SEUIL_CORRESPONDANCE, type FichierCorrespondances } from '../../../shared/mvp/index.js';
+import { DOSSIER_SORTIE, RELECTURE, UNIVERSITES_RETENUES } from '../config.js';
 import { ajouterRelectures, avisRetenu, empreintePaire, lireRelecture, type FichierRelecture, type PaireRelue } from './relecture.js';
 
 const textes = { poly: 'a', hote: { titre: 't', description: 'd', plan: null } };
@@ -28,6 +31,14 @@ describe('relecture', () => {
     const autre = empreintePaire({ ...textes, poly: 'b' });
     expect(ajouterRelectures('u', [c], fichier(paire()), () => autre)[0].relecture).toBeNull();
     expect(ajouterRelectures('v', [c], fichier(paire()), () => empreintePaire(textes))[0].relecture).toBeNull();
+  });
+
+  it('aucune paire publiée de plus de 50 % n’est restée sans relecture', () => {
+    for (const u of UNIVERSITES_RETENUES) {
+      const { correspondances } = JSON.parse(readFileSync(join(DOSSIER_SORTIE, FICHIERS.correspondances(u)), 'utf8')) as FichierCorrespondances;
+      const nonRelues = correspondances.filter((x) => x.pourcentage > SEUIL_CORRESPONDANCE && x.relecture === null);
+      expect(nonRelues.map((x) => `${x.sigle} ${x.coursHote}`), u).toEqual([]);
+    }
   });
 
   it('le fichier du dépôt se lit, et tous les témoins sont jugés non équivalents', () => {

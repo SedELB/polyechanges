@@ -22,10 +22,10 @@ premier au-dessus de 50 %. Une estimation calculée, jamais une équivalence off
 
 | Université | Équivalence élevée | Moyenne | Faible | Écartées | Non relues |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| kaist-kr | 4 | 4 | 7 | 7 | 28 |
-| korea-kr | 2 | 2 | 2 | 2 | 5 |
-| postech-kr | 8 | 8 | 12 | 8 | 58 |
-| snu-kr | 4 | 4 | 5 | 6 | 23 |
+| kaist-kr | 4 | 9 | 21 | 16 | 0 |
+| korea-kr | 2 | 3 | 5 | 3 | 0 |
+| postech-kr | 12 | 14 | 37 | 31 | 0 |
+| snu-kr | 5 | 8 | 12 | 17 | 0 |
 
 ## Répartition des % (paires gardées)
 

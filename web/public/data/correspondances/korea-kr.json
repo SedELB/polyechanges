@@ -377,7 +377,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Décision bayésienne et classification en commun, mais rien sur les réseaux bayésiens, modèles de Markov, champs aléatoires, inférence, apprentissage profond ou langue naturelle.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8245AE",
@@ -435,7 +439,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Décision bayésienne, classification et extraction de caractéristiques en commun, mais régression, SVM, arbres, méthodes d'ensemble, réseaux de neurones profonds et processus gaussiens ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8725",
@@ -493,7 +501,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Couvre la moitié signaux (échantillonnage, transformée en Z, conception de filtres, Fourier discrète), mais rien sur le filtrage, la restauration et la segmentation d'images.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8725",
@@ -551,7 +563,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Analyse spectrale et systèmes discrets en commun ; conception de filtres numériques, bruit, et tout le traitement d'images (filtrage, restauration, segmentation) manquent.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "LOG1810",
@@ -679,7 +695,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Traite de l'architecture matérielle des ordinateurs (jeu d'instructions, pipeline, caches), et non de l'architecture logicielle, des patrons de conception ou des services.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "MTH1008",
