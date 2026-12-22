@@ -1,5 +1,5 @@
 {
- "methode": "Relecture à l'aveugle par une intelligence artificielle (cinq juges séparés, Claude Opus 5.6) : chaque juge a lu les deux descriptions, les crédits et les heures, sans le pourcentage ni le critère. Paires : toutes celles que le critère v1 affichait (114) et 26 témoins tirés au hasard parmi les paires écartées, mélangés. Les 15 paires de plus de 50 % et 15 autres ont été lues par un second juge ; l'avis le plus sévère est retenu. Ces avis n'ont servi à régler aucun critère.",
+ "methode": "Relecture à l'aveugle par une intelligence artificielle (cinq juges séparés, Claude Opus 5.6) : chaque juge a lu les deux descriptions, les crédits et les heures, sans le pourcentage ni le critère. Paires : toutes celles que le critère v1 affichait (114) et 26 témoins tirés au hasard parmi les paires écartées, mélangés. Les 15 paires de plus de 50 % et 15 autres ont été lues par un second juge ; l'avis le plus sévère est retenu. Ces avis n'ont servi à régler aucun critère. Second tour, même jour et mêmes consignes, cinq autres juges : les 114 paires des cours au choix que le critère v2 affiche et 26 nouveaux témoins ; second avis pour les 16 paires de plus de 50 % et 15 autres.",
  "relueLe": "2026-12-22",
  "paires": [
   {
@@ -301,6 +301,395 @@
   },
   {
    "universite": "kaist-kr",
+   "sigle": "INF8111",
+   "coursHote": "CS.40701",
+   "empreinte": "e5ac7d0f29466d23",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "La fouille de graphes, le partitionnement et la détection d'anomalies sur graphes sont communs, mais préparation des données, tâches générales de fouille, mégadonnées et flots manquent."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8175",
+   "coursHote": "CS.30706",
+   "empreinte": "76c08a79be6486ee",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Apprentissage supervisé et non supervisé en commun, mais description très générale ; recherche, heuristiques, contraintes, logique et représentation des connaissances absentes."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8175",
+   "coursHote": "EE.30031",
+   "empreinte": "c05fbaaa9afaf070",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Seul le volet apprentissage (supervisé, non supervisé, renforcement, réseaux de neurones) est commun ; recherche, jeux, contraintes, logique, connaissances et métaheuristiques manquent."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8175",
+   "coursHote": "EE.40024",
+   "empreinte": "ad627ec0f4a4e6c3",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'optimisation mathématique et de commande optimale ; programmation génétique et réseaux de neurones ne recoupent que superficiellement recherche, logique, contraintes et apprentissage."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8175",
+   "coursHote": "EE.49904(058)",
+   "empreinte": "ed7b6adb10276895",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Le cours d'accueil porte sur la physique des semi-conducteurs et le transport quantique ; aucun sujet d'intelligence artificielle."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8215",
+   "coursHote": "CS.20101",
+   "empreinte": "f15523c99526bcd3",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Le cours d'accueil porte sur les circuits logiques, VHDL et FPGA ; l'algèbre booléenne y sert au matériel, sans aucun sujet d'intelligence artificielle."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8215",
+   "coursHote": "CS.30706",
+   "empreinte": "4f738a8962460cf1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Apprentissage supervisé et non supervisé en commun, mais description très générale ; recherche, heuristiques, contraintes, logique et représentation des connaissances absentes."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8215",
+   "coursHote": "EE.30031",
+   "empreinte": "d3bc8c97bf1bd02f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Couvre seulement le volet apprentissage (supervisé, regroupement, renforcement, réseaux profonds) ; manquent recherche, heuristiques, jeux, métaheuristiques, contraintes, logique et représentation des connaissances."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8215",
+   "coursHote": "EE.40024",
+   "empreinte": "078f52edad093191",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'optimisation mathématique et de commande optimale ; seuls les réseaux de neurones et la programmation génétique se recoupent, sans recherche, logique, contraintes ni apprentissage."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8225",
+   "coursHote": "CS.30706",
+   "empreinte": "86f180abcd753874",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Apprentissage supervisé et non supervisé seulement, dans une description trop générale ; réseaux bayésiens, modèles de Markov, inférence et théorie de la décision ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8225",
+   "coursHote": "EE.30031",
+   "empreinte": "a7dd2f949b35bfe0",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Classification, modélisation probabiliste et apprentissage profond en commun, mais réseaux bayésiens, modèles et champs de Markov, théorie de la décision et langue naturelle n'apparaissent pas."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8245AE",
+   "coursHote": "CS.30706",
+   "empreinte": "9def7e4724e07dbb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Même domaine, mais la description, trop générale, ne cite que des algorithmes supervisés et non supervisés ; SVM, méthodes d'ensemble, réseaux de neurones et approche bayésienne invérifiables."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8245AE",
+   "coursHote": "EE.30031",
+   "empreinte": "e9f31e73dd25a71a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Régression, classification, surapprentissage, régularisation, SVM et apprentissage profond couverts ; arbres, méthodes d'ensemble, processus gaussiens, estimation bayésienne et théorie de l'apprentissage non mentionnés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Régression, classification, surapprentissage, modèles probabilistes, SVM et apprentissage profond en commun, à un niveau d'introduction; manquent arbres, méthodes d'ensemble, LDA, ACP, processus gaussiens et théorie de l'apprentissage."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8250E",
+   "coursHote": "CS.30707",
+   "empreinte": "fd057c8fd983427e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Bases du renforcement, Q-learning, gradient de politique et acteur-critique en commun ; bandits, traces d'éligibilité, POMDP, renforcement hiérarchique, inverse et hors ligne ne sont pas mentionnés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Bases du renforcement, Q-learning, gradient de politique, acteur-critique et approximation par réseaux profonds en commun; manquent bandits, Monte Carlo, traces d'éligibilité, modèles, POMDP, renforcement hiérarchique, inverse et hors ligne."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8250E",
+   "coursHote": "EE.30031",
+   "empreinte": "32221559662a84ca",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Le renforcement n'est qu'un thème parmi d'autres d'une introduction à l'apprentissage automatique ; programmation dynamique, différences temporelles, gradient de politique et planification ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8250E",
+   "coursHote": "EE.49904(001)",
+   "empreinte": "4c83256b3389fa43",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Le cours porte sur les matériaux ferroélectriques et les mémoires, sans aucun contenu d'apprentissage par renforcement."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8250E",
+   "coursHote": "EE.49904(006)",
+   "empreinte": "e8194321ca128256",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Processus de Markov, programmation dynamique, différences temporelles, Q-learning et renforcement profond sont couverts ; bandits, traces d'éligibilité, POMDP, renforcement hiérarchique, inverse et hors ligne manquent, à un niveau plus introductif."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8250E",
+   "coursHote": "EE.49904(053)",
+   "empreinte": "1c6a0f8d15d7c551",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "La description couvre processus de décision, programmation dynamique, différences temporelles et Q-learning, mais le titre annonce la photonique intégrée : contenu réel invérifiable ; bandits, planification et POMDP non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8402",
+   "coursHote": "EE.20013",
+   "empreinte": "f1c829870a35d657",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de mathématiques discrètes et de preuves ; réseaux et cryptographie n'y sont que des domaines d'application, sans protocoles ni sécurité des réseaux."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8402",
+   "coursHote": "EE.30042",
+   "empreinte": "ab9197658302b575",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Conception d'étages et de circuits radiofréquences ; rien sur la sécurité, les protocoles TCP/IP, les réseaux privés virtuels ou les normes de sécurité."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8402",
+   "coursHote": "EE.40024",
+   "empreinte": "50ef4d3285c216f8",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de techniques d'optimisation mathématique ; aucun contenu sur la sécurité, les protocoles ou les réseaux mobiles."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8405",
+   "coursHote": "EE.20013",
+   "empreinte": "cff40d45756722a0",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de mathématiques discrètes et de preuves ; réseaux sans fil, mobilité, systèmes d'exploitation mobiles et Internet des objets sont absents."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8460",
+   "coursHote": "CS.30706",
+   "empreinte": "bf078273cd50570e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Introduction générale à l'apprentissage automatique ; la langue naturelle n'est citée que comme application, sans n-grammes, analyse syntaxique, sémantique, extraction ou dialogue."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8460",
+   "coursHote": "EE.40005(B)",
+   "empreinte": "29a592e4cda91f03",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Laboratoire de robotique (ROS, SLAM, manipulation, planification) ; les grands modèles de langue y sont un outil, sans analyse syntaxique, sémantique, extraction ou questions-réponses."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8602",
+   "coursHote": "CS.30408",
+   "empreinte": "f59b73cf7370f7d8",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Sécurité système et logicielle abordée dans un survol général ; contrôle d'accès, noyaux de sécurité, Windows, Unix, Android, conteneurs et bac à sable ne sont pas nommés."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8725",
+   "coursHote": "EE.40032",
+   "empreinte": "096cbb7669150b86",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Couvre la moitié signaux (transformée en Z, Fourier, filtres numériques, échantillonnage), mais rien sur le filtrage, la restauration et la segmentation d'images."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8725",
+   "coursHote": "EE.49904(036)",
+   "empreinte": "39ae159d2fdd8760",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Filtrage et analyse temps-fréquence en commun, mais le cours vise l'audio 3D et la localisation sonore ; transformée en Z et traitement d'images absents."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8808",
+   "coursHote": "CS.40801",
+   "empreinte": "7419c443b718d5ef",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Principes de design, représentation, perception, couleur, interactivité et programmation web en commun ; géovisualisation, arbres et réseaux, données multidimensionnelles ne sont pas nommés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Principes de design, perception, couleur, représentation, interactivité et programmation web sont couverts; arbres et réseaux, géovisualisation, données multimédias et multidimensionnelles ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF8808",
+   "coursHote": "EE.40012",
+   "empreinte": "26b43b37777169c1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "La visualisation n'est qu'une application citée d'un cours d'analyse de mégadonnées ; design graphique, perception, interaction, géovisualisation et réseaux ne sont pas traités."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
    "sigle": "LOG1810",
    "coursHote": "CS.20004",
    "empreinte": "01355364472c14a2",
@@ -513,6 +902,101 @@
   },
   {
    "universite": "kaist-kr",
+   "sigle": "LOG8100",
+   "coursHote": "CS.30408",
+   "empreinte": "07ffff7f9825c5a5",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Cryptographie, sécurité logicielle et web en commun, mais rien sur DevOps, déploiement continu, conteneurs, microservices, monitorage, exigences ou réponse automatisée aux menaces."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Sécurité logicielle, cryptographie et vulnérabilités en commun; manquent DevOps, intégration et déploiement continus, conteneurs, microservices, monitorage, exigences de sécurité et systèmes auto-protecteurs."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG8100",
+   "coursHote": "CS.30600",
+   "empreinte": "9e4bc3944b0e3425",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Introduction aux bases de données ; la sécurité et les droits d'accès y sont marginaux, sans DevOps, codage sécuritaire, conteneurs ni analyse de vulnérabilités."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG8100",
+   "coursHote": "EE.40005",
+   "empreinte": "097da15ee693de49",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Laboratoire de conception électronique (radio AM, enregistreur vocal embarqué), sans sécurité logicielle, DevOps ni gestion des vulnérabilités."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG8415E",
+   "coursHote": "EE.30024",
+   "empreinte": "b7225fd622e43709",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Principes des systèmes distribués et cadres de calcul appliqués à l'infonuagique, mais virtualisation, modèles de service, patrons, migration, ententes de service, sécurité et aspects légaux non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG8430",
+   "coursHote": "EE.20013",
+   "empreinte": "dd9e429eec98f518",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Le cours d'accueil porte sur les mathématiques discrètes et les preuves ; aucun patron de conception, architecture logicielle, composante ou service."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG8704",
+   "coursHote": "CS.40803",
+   "empreinte": "8105cdeb0cc47cb3",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Le cours d'accueil traite des mathématiques de la modélisation géométrique 3D ; la réalité virtuelle n'y est qu'un exemple d'application, sans conception ni développement d'applications."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "LOG8704",
+   "coursHote": "EE.20013",
+   "empreinte": "3a2b758a816dab05",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Mathématiques discrètes et preuves pour le génie électrique ; aucun rapport avec le développement en réalité virtuelle, augmentée ou mixte."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
    "sigle": "MTH2304",
    "coursHote": "CS.40703",
    "empreinte": "fc53c41fd5c89d6d",
@@ -685,6 +1169,88 @@
   },
   {
    "universite": "korea-kr",
+   "sigle": "INF8225",
+   "coursHote": "KECE470",
+   "empreinte": "ab69c56e6504ee62",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Décision bayésienne et classification en commun, mais rien sur les réseaux bayésiens, modèles de Markov, champs aléatoires, inférence, apprentissage profond ou langue naturelle."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Décision bayésienne, classification et applications à la parole et à l'image en commun; réseaux bayésiens, modèles et champs de Markov, inférence, apprentissage profond et langue naturelle ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "INF8245AE",
+   "coursHote": "KECE470",
+   "empreinte": "9725934145cca94a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Décision bayésienne, classification et extraction de caractéristiques en commun, mais régression, SVM, arbres, méthodes d'ensemble, réseaux de neurones profonds et processus gaussiens ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "INF8245AE",
+   "coursHote": "MATH221",
+   "empreinte": "b0f7df4134f0dc77",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Le cours d'accueil est un cours de base d'algèbre linéaire (espaces vectoriels, matrices, déterminants), un préalable ; aucun sujet d'apprentissage automatique."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "INF8725",
+   "coursHote": "KECE313",
+   "empreinte": "cea05adb32a0e300",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Analyse spectrale et systèmes discrets en commun ; conception de filtres numériques, bruit, et tout le traitement d'images (filtrage, restauration, segmentation) manquent."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "INF8725",
+   "coursHote": "KECE370",
+   "empreinte": "6e68e0fee463e259",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Couvre la moitié signaux (échantillonnage, transformée en Z, conception de filtres, Fourier discrète), mais rien sur le filtrage, la restauration et la segmentation d'images."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "INF8725",
+   "coursHote": "MATH222",
+   "empreinte": "b637c3c6caec5cea",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Algèbre linéaire théorique (espaces duaux, transformations unitaires) ; rien sur Fourier, l'échantillonnage, les filtres numériques, la restauration ou la segmentation d'images."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
    "sigle": "LOG1810",
    "coursHote": "KECE208",
    "empreinte": "26e06d3279bb9d95",
@@ -693,6 +1259,19 @@
     {
      "jugement": "faible",
      "raison": "Arbres, graphes et récursivité sont communs, mais logique, preuves, relations, théorie des nombres, combinatoire, langages et automates manquent."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "LOG8430",
+   "coursHote": "KECE343",
+   "empreinte": "fdf9cb98bb90c75b",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Traite de l'architecture matérielle des ordinateurs (jeu d'instructions, pipeline, caches), et non de l'architecture logicielle, des patrons de conception ou des services."
     }
    ]
   },
@@ -1037,6 +1616,815 @@
     {
      "jugement": "elevee",
      "raison": "Couvre cryptographie, hachage, vulnérabilités logicielles, maliciels, authentification, contrôle d'accès, protocoles sécurisés et détection d'intrusions ; manquent gestion du risque, sécurité web et cadre légal."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8107",
+   "coursHote": "CSED415",
+   "empreinte": "7f036b4eaef6e264",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Systèmes de détection d'intrusion et maliciels n'occupent qu'environ deux semaines ; centre d'opérations, cadres Mitre, analyse d'alertes, réponse aux incidents et livres de jeu manquent."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8107",
+   "coursHote": "MATH524",
+   "empreinte": "208c3a6a5a6a1005",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Topologie algébrique (homologie, cohomologie, dualité) ; aucun rapport avec la détection d'intrusion ou les centres d'opérations de sécurité."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8111",
+   "coursHote": "MATH402",
+   "empreinte": "eea17cba8a1b7e76",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Algèbre linéaire numérique ; seuls ACP et PageRank touchent la fouille, sans motifs, regroupement, données aberrantes, flots, réseaux sociaux ni outils de mégadonnées."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'algèbre linéaire numérique (QR, SVD, valeurs propres, méthodes itératives); fouille de données et PageRank n'y sont que des exemples d'application, l'ACP étant le seul outil commun."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8111",
+   "coursHote": "MATH432",
+   "empreinte": "c167afdf8545bd76",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Prétraitement, réduction de dimension et classification sont communs, mais données aberrantes, fouille du web et de réseaux sociaux, flots et outils de mégadonnées manquent ; orientation surtout mathématique."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8175",
+   "coursHote": "CSED342",
+   "empreinte": "cd74019fb689bd33",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Recherche, A*, jeux adverses, logique, apprentissage supervisé, réseaux de neurones et renforcement en commun ; recherche locale, métaheuristiques, programmation par contraintes, non supervisé et éthique manquent."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Recherche, A*, jeux, logique, apprentissage supervisé, réseaux de neurones et renforcement sont couverts; manquent recherche locale, métaheuristiques, programmation par contraintes, apprentissage non supervisé et éthique."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8175",
+   "coursHote": "CSED490H",
+   "empreinte": "93500f0f97499952",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Le cours porte sur les attaques contre des modèles d'IA ; recherche, contraintes, logique et représentation des connaissances sont absentes, les réseaux de neurones n'étant qu'un préalable."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours sur les attaques contre les modèles d'IA (exemples adverses, jailbreaking); ni recherche, ni logique, ni programmation par contraintes; réseaux de neurones seulement en préalable."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8175",
+   "coursHote": "CSED515",
+   "empreinte": "63086fc67825bacd",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Couvre seulement l'apprentissage supervisé, non supervisé et les réseaux de neurones ; manquent recherche, heuristiques, jeux, métaheuristiques, contraintes, logique et apprentissage par renforcement."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8175",
+   "coursHote": "CSED538",
+   "empreinte": "02ceffa67f8f4d80",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Seuls l'apprentissage automatique et les réseaux de neurones sont communs ; recherche, heuristiques, jeux adverses, contraintes, logique et renforcement manquent."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8175",
+   "coursHote": "CSED702A",
+   "empreinte": "28177cf638197a58",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Systèmes de stockage à mémoire flash NAND (traduction d'adresses, ramasse-miettes, usure) ; aucun sujet commun avec l'intelligence artificielle."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours sur la mémoire flash NAND et les systèmes de stockage; aucun contenu sur la recherche, la logique, les agents ou l'apprentissage."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8175",
+   "coursHote": "MATH402",
+   "empreinte": "29b27e102a7dc2e2",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Algèbre linéaire numérique (factorisations, valeurs propres, méthodes itératives) ; l'apprentissage n'y est qu'une application, sans recherche, logique, contraintes ni agents."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8175",
+   "coursHote": "MATH532",
+   "empreinte": "2e8ca65aff860535",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Apprentissage supervisé, non supervisé, par renforcement et réseaux de neurones en commun, mais recherche, heuristiques, jeux adverses, programmation par contraintes et logique manquent entièrement."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8215",
+   "coursHote": "CSED342",
+   "empreinte": "af23d296c77c9683",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Recherche, A*, jeux adverses, logique, apprentissage supervisé, réseaux de neurones et renforcement en commun ; recherche locale, métaheuristiques, programmation par contraintes, non supervisé et éthique manquent."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Recherche, A*, jeux, logique, apprentissage supervisé, réseaux de neurones et renforcement sont couverts; manquent recherche locale, métaheuristiques, programmation par contraintes, apprentissage non supervisé et éthique."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8215",
+   "coursHote": "CSED490H",
+   "empreinte": "92f5eae310beaeac",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Le cours vise les attaques contre des modèles d'IA (exemples adverses, jailbreaking, empoisonnement) ; recherche, contraintes, logique et métaheuristiques n'y sont pas traitées."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8215",
+   "coursHote": "CSED515",
+   "empreinte": "18ad062c5f448d68",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Apprentissage supervisé, non supervisé et réseaux de neurones en commun ; recherche, heuristiques, jeux adverses, métaheuristiques, contraintes, logique et renforcement manquent."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8215",
+   "coursHote": "CSED538",
+   "empreinte": "c065592ef372ead1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Seuls l'apprentissage automatique et les réseaux de neurones sont communs ; recherche, heuristiques, métaheuristiques, contraintes, logique et renforcement manquent."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8215",
+   "coursHote": "CSED702A",
+   "empreinte": "8b6536895999af02",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Systèmes de stockage à mémoire flash NAND ; aucun sujet commun avec la recherche, la logique, les contraintes ou l'apprentissage automatique."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8215",
+   "coursHote": "MATH402",
+   "empreinte": "98b45d6eb57f1a4c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Algèbre linéaire numérique (factorisations, valeurs propres, méthodes itératives) ; l'apprentissage n'est qu'une application, sans recherche, logique, contraintes ni agents."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8215",
+   "coursHote": "MATH532",
+   "empreinte": "e53cd8b1c1cfbd5d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Apprentissage supervisé, non supervisé, renforcement et réseaux de neurones en commun ; manquent recherche, heuristiques, jeux, métaheuristiques, contraintes, logique et représentation des connaissances."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8225",
+   "coursHote": "CSED342",
+   "empreinte": "64d903cccb1aaebd",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Réseaux bayésiens, classificateurs, réseaux de neurones, Transformers et modèles de langue sont communs ; modèles de Markov cachés, champs de Markov, réseaux de décision et vision manquent."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Réseaux bayésiens, décision markovienne, classificateurs linéaires, réseaux de neurones et Transformers sont vus; manquent modèles de Markov cachés, champs de Markov et vision; recherche et logique occupent une bonne part."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8225",
+   "coursHote": "CSED515",
+   "empreinte": "ffd13d7af8980938",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Classificateurs, modèles de mélange, variables latentes et apprentissage profond en commun ; manquent réseaux bayésiens, modèles et champs de Markov, réseaux de décision, langue naturelle et vision."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Classification, modèles à variables latentes et apprentissage profond en commun; réseaux bayésiens, modèles et champs de Markov, théorie de la décision, langue naturelle et vision ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8225",
+   "coursHote": "CSED538",
+   "empreinte": "7f903772934c1f41",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "L'apprentissage profond est bien couvert, mais réseaux bayésiens, modèles de Markov cachés, champs de Markov, inférence et théorie de la décision, au cœur du cours, sont absents."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8225",
+   "coursHote": "CSED702A",
+   "empreinte": "3efe0ae43eb62ba7",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Porte sur la mémoire flash NAND et les systèmes de stockage, sans modèles probabilistes, inférence ni algorithmes d'apprentissage."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8225",
+   "coursHote": "MATH402",
+   "empreinte": "814fe66b4c29c6d0",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Algèbre linéaire numérique (QR, SVD, valeurs propres, méthodes itératives) ; l'apprentissage n'y est qu'une application, sans modèles probabilistes, inférence ni théorie de la décision."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8225",
+   "coursHote": "MATH532",
+   "empreinte": "7910c64bfee423d0",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Modèles de Markov cachés, classification et réseaux de neurones sont communs, mais réseaux bayésiens, champs de Markov, théorie de la décision, apprentissage profond, langue et vision manquent."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8245AE",
+   "coursHote": "CSED342",
+   "empreinte": "945aa48806ec5fed",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Modèles linéaires, perceptron multicouche, rétropropagation et réseaux récurrents en commun ; SVM, arbres, ensembles, estimation, régression bayésienne et noyaux manquent, le reste portant sur recherche, logique et jeux."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8245AE",
+   "coursHote": "CSED515",
+   "empreinte": "e7b88fd401f2c1d6",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Régression, classification, réduction de dimension, estimation de densité, SVM, noyaux, perceptrons et apprentissage profond couverts ; arbres, méthodes d'ensemble et théorie de l'apprentissage non mentionnés."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Régression, classification, réduction de dimension, SVM, noyaux, estimation de densité, perceptrons et apprentissage profond couvrent le cœur; arbres, méthodes d'ensemble, processus gaussiens et théorie de l'apprentissage ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8245AE",
+   "coursHote": "CSED538",
+   "empreinte": "440956f8d57aeeb2",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Réseaux profonds, optimisation, convolution et récurrence sont communs, mais tout l'apprentissage classique manque : SVM, arbres, ensembles, analyse discriminante, méthodes à noyau, bayésien et théorie."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8245AE",
+   "coursHote": "CSED702A",
+   "empreinte": "a5a449458b3a5405",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Porte sur la mémoire flash NAND et les systèmes de stockage ; l'apprentissage automatique n'y est cité que comme exemple d'application."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours sur la mémoire flash NAND et les systèmes de stockage; l'apprentissage automatique n'y est cité que comme application gourmande en données."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8245AE",
+   "coursHote": "MATH402",
+   "empreinte": "23071fab07f65e2a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Algèbre linéaire numérique (factorisations, valeurs propres, méthodes itératives) ; seuls l'ACP et les moindres carrés se recoupent, sans classification, réseaux de neurones détaillés, estimation ni méthodes bayésiennes."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8245AE",
+   "coursHote": "MATH432",
+   "empreinte": "0a577ce0ac91e5ac",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Régressions linéaire et logistique, SVM, ACP et réseaux convolutifs en commun ; estimation, méthodes bayésiennes, arbres, ensembles, noyaux et théorie manquent, large part consacrée à la modélisation et au chaos."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Régression, SVM, ACP, perceptron et réseaux convolutifs en commun, mais modélisation dynamique, chaos et interpolation occupent beaucoup; manquent arbres, ensembles, approche bayésienne, processus gaussiens et théorie de l'apprentissage."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8245AE",
+   "coursHote": "MATH442",
+   "empreinte": "52362840f0f40740",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Descente de gradient, vraisemblance et probabilités sont communes, mais le cours reste mathématique : régression, SVM, arbres, ensembles, réseaux convolutifs et processus gaussiens ne sont pas enseignés."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8250E",
+   "coursHote": "CSED342",
+   "empreinte": "7ea032d99493398a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Introduction générale à l'IA avec environ deux semaines sur les processus de Markov et le renforcement ; manquent bandits, gradient de politique, approximation de fonctions, hors ligne, exploration."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Environ deux semaines seulement sur les processus de Markov et l'apprentissage par renforcement; manquent bandits, approximation de fonctions, gradient de politique, planification, POMDP et renforcement hors ligne."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8250E",
+   "coursHote": "CSED490H",
+   "empreinte": "2b5029313e354a6f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Porte sur les attaques contre les modèles d'IA ; l'optimisation de politique n'y est qu'un outil d'une séance, sans processus de Markov, Monte-Carlo ni différences temporelles."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8250E",
+   "coursHote": "MATH442",
+   "empreinte": "41f5fe21978493e9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Mathématiques pour l'IA (algèbre linéaire, optimisation, probabilités, chaînes de Markov, modèles génératifs) ; aucune décision séquentielle, fonction de valeur, politique ni apprentissage par renforcement."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8402",
+   "coursHote": "CSED211",
+   "empreinte": "f5fe64e7fe42a707",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Introduction aux systèmes informatiques (langage machine, mémoire, caches) ; une seule séance de réseautique et rien sur la sécurité des réseaux fixes ou mobiles."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8402",
+   "coursHote": "CSED353",
+   "empreinte": "300c6e6e45af9bf7",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Couches réseau, TCP/IP et liaison en commun, mais la sécurité, objet principal du cours, est absente : ni attaques, normes, réseaux privés virtuels, ni réseaux mobiles."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8402",
+   "coursHote": "CSED415",
+   "empreinte": "320be6b7ec78cc71",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Cryptographie et protocoles Internet sécurisés touchent un peu au sujet ; réseaux mobiles, ad hoc, de capteurs, téléphoniques, IMS et réseaux privés virtuels manquent, l'accent étant mis sur le logiciel."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Seuls les protocoles Internet sécurisés, la cryptographie et la détection d'intrusion touchent aux réseaux; manquent sécurité mobile, ad hoc, capteurs, IMS, pair-à-pair, réseaux privés virtuels et locaux virtuels."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8402",
+   "coursHote": "EECE306",
+   "empreinte": "c37a3b6d4610152e",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'ingénierie radar (équation radar, antennes, fouillis, compression d'impulsions) ; aucun contenu de sécurité ni de protocoles réseau."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8405",
+   "coursHote": "CSED103",
+   "empreinte": "62efd6584d361e3d",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Introduction à la programmation en C et C++, sans applications mobiles, réseaux sans fil, mobilité ni Internet des objets."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8405",
+   "coursHote": "CSED211",
+   "empreinte": "01f1b10213156fbc",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Représentation des données, langage machine, cache et mémoire virtuelle ; le réseautage y est minime, sans mobilité, réseaux sans fil, systèmes mobiles ni Internet des objets."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours sur le fonctionnement interne des ordinateurs (code machine, caches, mémoire virtuelle); rien sur la mobilité, les réseaux sans fil, les systèmes mobiles ou l'Internet des objets."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8405",
+   "coursHote": "EECE695P",
+   "empreinte": "61bac9beacbc10c7",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Atelier d'entrepreneuriat en IA, pensée design et modèles d'affaires ; aucun contenu sur réseaux sans fil, mobilité, systèmes mobiles ou Internet des objets."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8460",
+   "coursHote": "CSED490E",
+   "empreinte": "33eca5a73fe19ca2",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "N-grammes, sémantique vectorielle et réseaux de neurones pour la langue sont couverts, mais analyse syntaxique probabiliste, dépendances et extraction d'information manquent ; questions-réponses et dialogue ne sont pas explicites."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "N-grammes, sémantique vectorielle et réseaux de neurones pour la langue sont bien couverts; analyse syntaxique probabiliste et par dépendances, extraction d'information, questions-réponses et dialogue ne figurent pas au plan."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8460",
+   "coursHote": "CSED554",
+   "empreinte": "dcb3c339ce0e76df",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Couvre plongements de mots, analyse de dépendances, modèles de langue, questions-réponses, dialogue et réseaux de neurones ; n-grammes, analyse probabiliste et extraction d'information ne sont pas nommés."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Plongements de mots, analyse syntaxique par dépendances, modèles de langue, questions-réponses, dialogue et réseaux de neurones sont couverts; n-grammes, analyse probabiliste classique et extraction d'information ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8602",
+   "coursHote": "CSED415",
+   "empreinte": "add374b4e99a2ffd",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Contrôle d'accès et détournement de flux de contrôle en commun ; noyaux de sécurité, sécurité de Windows, Unix et Android, conteneurs, machines virtuelles et bac à sable manquent."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Détournement de flux de contrôle et contrôle d'accès en commun; manquent noyaux de sécurité, Multics, sécurité de Windows, Unix, iOS et Android, conteneurs, machines virtuelles et bacs à sable."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8602",
+   "coursHote": "CSED451",
+   "empreinte": "0953f556466c8d44",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'infographie (OpenGL, rendu, modélisation, animation), sans contenu sur les systèmes d'exploitation ni leur sécurité."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8725",
+   "coursHote": "CSED355",
+   "empreinte": "872019c53a2e6ac5",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Convolution et transformée de Fourier en commun, mais ni transformée en Z, ni filtres numériques, ni aucun traitement d'images (filtrage, restauration, segmentation)."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8725",
+   "coursHote": "CSED510",
+   "empreinte": "e211ab038b50a594",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Porte sur l'accélération matérielle et l'optimisation de réseaux de neurones (quantification, élagage, GPU), sans analyse de signaux ni traitement d'images."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8725",
+   "coursHote": "CSED520",
+   "empreinte": "9585992afafe3aa2",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Les problèmes inverses rejoignent la restauration d'images ; analyse spectrale, filtres numériques, contours et segmentation manquent, l'accent étant mis sur optique, capteurs et imagerie avancée."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8725",
+   "coursHote": "CSED703M",
+   "empreinte": "cdeef2791cf96849",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Convolution, analyse spectrale, filtrage et segmentation simple n'occupent qu'une semaine ; le reste porte sur les surfaces cérébrales 3D, sans filtres numériques, échantillonnage ni restauration."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8725",
+   "coursHote": "EECE233",
+   "empreinte": "b88d23b3dc9aee93",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Convolution, Fourier, échantillonnage et transformée en Z sont couverts, mais rien sur le bruit, les filtres RIF/RII, ni le filtrage, la restauration et la segmentation d'images."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8725",
+   "coursHote": "EECE482",
+   "empreinte": "22f4b9d860076a7c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Tout le volet signal est couvert (convolution, bruit, Fourier, échantillonnage, transformée en Z, filtres numériques), mais filtrage, restauration et segmentation d'images manquent, malgré une mention d'imagerie médicale."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8725",
+   "coursHote": "EECE575",
+   "empreinte": "e5870d5f1824af90",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Le cours modélise des chaînes radio (modulation, mélangeurs, antennes) ; seules l'analyse de Fourier et les signaux aléatoires se recoupent, sans aucun traitement d'images."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8725",
+   "coursHote": "MATH432",
+   "empreinte": "ec79318444489e90",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Seules la détection de contours et la convolution sont effleurées ; le cours porte sur la modélisation et la classification de données, sans analyse spectrale, filtres, restauration ni segmentation."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8775",
+   "coursHote": "CSED331",
+   "empreinte": "42e5dc1b9860764c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Couvre efficacité, diviser-pour-régner, graphes, algorithmes voraces, programmation dynamique, NP-difficulté et approximation ; manquent analyse amortie, algorithmes probabilistes, métaheuristiques et décidabilité."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Analyse d'efficacité, diviser-pour-régner, graphes, algorithmes voraces, programmation dynamique, NP-difficulté et approximation sont couverts; analyse amortie, algorithmes probabilistes, métaheuristiques et décidabilité ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8775",
+   "coursHote": "CSED342",
+   "empreinte": "8faa0780b7e0e1eb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Parcours de graphes, A* et programmation dynamique en commun, mais le but est l'IA ; manquent notation asymptotique, analyse de complexité, algorithmes voraces, approximation, P et NP."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8808",
+   "coursHote": "CSED490D",
+   "empreinte": "6197acf9b7f1140a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Couvre perception et couleur, données multidimensionnelles et spatiales, arbres et réseaux, interaction, animation et programmation avec D3 ; seule la visualisation de données multimédias manque."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF8808",
+   "coursHote": "MATH432",
+   "empreinte": "e7e24175d3000fd4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Mathématiques des données et apprentissage automatique ; la visualisation n'est qu'un sous-point, sans design graphique, perception, interaction, réseaux visuels ni géovisualisation."
     }
    ]
   },
@@ -1391,6 +2779,136 @@
   },
   {
    "universite": "postech-kr",
+   "sigle": "LOG4715",
+   "coursHote": "CSED342",
+   "empreinte": "ab6b7346a53fd80a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Les jeux n'y sont qu'un problème de recherche adverse en intelligence artificielle ; mécaniques de jeu, niveaux, interface, monétisation et production sont absents."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG4715",
+   "coursHote": "EECE695J",
+   "empreinte": "457eb80712043571",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours avancé d'apprentissage automatique (processus gaussiens, noyaux, optimisation), sans aucun contenu sur la conception de jeux vidéo."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG8100",
+   "coursHote": "CSED415",
+   "empreinte": "78aadf7fb0c6fa3c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Codage sécuritaire, vulnérabilités, tests à données aléatoires, cryptographie, authentification et contrôle d'accès couverts ; DevOps, intégration continue, conteneurs, automatisation des réponses et systèmes auto-protecteurs manquent."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG8100",
+   "coursHote": "CSED702A",
+   "empreinte": "3f0bf22662597519",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Porte sur les systèmes de stockage à mémoire flash ; deux séances de sécurité du stockage, rien sur le développement sécuritaire, DevOps ou l'intégration continue."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG8235",
+   "coursHote": "CSED342",
+   "empreinte": "c067b9973da6b22c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Recherche A* et prise de décision touchent à la navigation et au comportement des agents, mais physique de jeu, animation, génération procédurale et réalisme des personnages manquent."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG8235",
+   "coursHote": "CSED415",
+   "empreinte": "d460b2ef78893cbc",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Le cours d'accueil porte sur la sécurité informatique (cryptographie, attaques mémoire, maliciels) ; aucun sujet d'agents, d'animation ou de jeu vidéo."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG8235",
+   "coursHote": "DISU361",
+   "empreinte": "6a8b569366a3f28f",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Le cours d'accueil porte sur les ondes électromagnétiques, guides d'ondes et antennes ; rien sur les agents, la navigation, l'animation ou le contenu procédural des jeux."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG8430",
+   "coursHote": "CSED311",
+   "empreinte": "f0357eff18e7435c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Conception de processeurs RISC, pipeline, cache et Verilog contre architecture logicielle, composantes, patrons distribués et services : matières différentes."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG8430",
+   "coursHote": "MATH400",
+   "empreinte": "539e5d7bb06cad06",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'algèbre linéaire avancée (déterminants, formes de Jordan, espaces à produit scalaire), sans aucun contenu d'architecture logicielle."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "LOG8704",
+   "coursHote": "MATH402",
+   "empreinte": "24a4e0156bf38631",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Le cours d'accueil porte sur l'algèbre linéaire numérique (QR, SVD, valeurs propres) ; rien sur la réalité virtuelle ou augmentée ni sur le développement logiciel."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
    "sigle": "MTH1008",
    "coursHote": "CSED500",
    "empreinte": "e851b120b05d986a",
@@ -1585,6 +3103,32 @@
     {
      "jugement": "faible",
      "raison": "Régression linéaire et logistique, régularisation et composantes principales sont survolées ; manquent statistique bayésienne, Monte-Carlo par chaîne de Markov, modèles linéaires généralisés et théorie de l'information."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "PHS4700",
+   "coursHote": "DISU431",
+   "empreinte": "54f1911ca714c2c1",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Le cours étudie les dispositifs semi-conducteurs neuromorphiques ; dynamique, fluides, acoustique et optique pour le multimédia n'y figurent pas."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "PHS4700",
+   "coursHote": "MATH517",
+   "empreinte": "18cb96c30058c618",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Le cours d'accueil est une théorie abstraite des équations aux dérivées partielles (distributions, espaces fonctionnels) ; corps rigides, collisions, acoustique et optique appliqués au multimédia sont absents."
     }
    ]
   },
@@ -1823,6 +3367,337 @@
   },
   {
    "universite": "snu-kr",
+   "sigle": "INF8107",
+   "coursHote": "3341.753",
+   "empreinte": "95d23fc390a8c4e9",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de théorie mathématique des probabilités (martingales, mouvement brownien, calcul stochastique), sans lien avec la détection d'intrusion ou la cyberdéfense."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8107",
+   "coursHote": "M1522.001400",
+   "empreinte": "7b6ee91fe37835ea",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Fouille de données (motifs fréquents, liens, flux, regroupement) où la cybersécurité n'est qu'un exemple ; détection d'intrusion, centre d'opérations et réponse aux incidents absents."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8111",
+   "coursHote": "4190.428",
+   "empreinte": "d963031a31df017e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Apprentissage supervisé et non supervisé en commun, mais préparation des données, données aberrantes, graphes et web, mégadonnées et flots de données manquent."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Classification et apprentissage non supervisé en commun; manquent préparation des données, détection d'aberrations, graphes et web, réseaux sociaux, mégadonnées et flots de données."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8111",
+   "coursHote": "M1522.001400",
+   "empreinte": "9bffe33b0799df9b",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Motifs fréquents, regroupement, graphes, analyse de liens web, flots de données et MapReduce couvrent l'essentiel ; préparation des données et détection d'aberrations ne sont pas nommées."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "MapReduce, motifs fréquents, regroupement, analyse de liens, graphes, flots et mégadonnées couvrent le cœur du cours; préparation des données et détection d'aberrations ne sont pas mentionnées."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8175",
+   "coursHote": "4190.309A",
+   "empreinte": "9c332520ef56c385",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Conception de circuits numériques, intégrité du signal et interfaces matérielles ; aucun sujet d'intelligence artificielle, de recherche, de logique ou d'apprentissage."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8175",
+   "coursHote": "4190.408",
+   "empreinte": "3be57ad1bd5c1d8f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Agents, recherche heuristique, jeux, logique, connaissances et réseaux de neurones sont couverts ; métaheuristiques, programmation par contraintes, renforcement, apprentissage non supervisé et éthique ne sont pas mentionnés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Recherche heuristique, jeux, agents, logique, représentation des connaissances et réseaux de neurones sont couverts; recherche locale, métaheuristiques, programmation par contraintes, renforcement et éthique ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8175",
+   "coursHote": "430.457",
+   "empreinte": "84ae0d1d787caff3",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Apprentissage statistique et inférence probabiliste touchent un volet du cours ; manquent recherche, heuristiques, jeux, métaheuristiques, contraintes, logique et renforcement, au profit de vision et robotique."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Apprentissage supervisé et processus de décision markoviens en commun; manquent stratégies de recherche, jeux, métaheuristiques, programmation par contraintes, logique et représentation des connaissances."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8215",
+   "coursHote": "4190.408",
+   "empreinte": "e4852d2660aaa015",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Agents, recherche heuristique, jeux, logique, connaissances et réseaux de neurones sont couverts ; métaheuristiques, programmation par contraintes, renforcement, apprentissage non supervisé et éthique ne sont pas mentionnés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Recherche heuristique, jeux, agents, logique, représentation des connaissances et réseaux de neurones sont couverts; recherche locale, métaheuristiques, programmation par contraintes, renforcement et éthique ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8215",
+   "coursHote": "430.457",
+   "empreinte": "910d2bb1abac239d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Régression, classification et processus de Markov se recoupent un peu, mais recherche heuristique, jeux, contraintes, logique et métaheuristiques manquent au profit de Kalman et de la robotique."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8225",
+   "coursHote": "3341.608",
+   "empreinte": "e1765f2a2f7d5197",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de topologie algébrique (cohomologie, dualité de Poincaré), sans aucun lien avec l'intelligence artificielle probabiliste."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8225",
+   "coursHote": "430.457",
+   "empreinte": "ab9d052439bdcf7f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Réseaux bayésiens, modèles de Markov cachés, inférence, décision markovienne, classification et vision sont couverts ; manquent champs de Markov, apprentissage profond et langue naturelle."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Réseaux bayésiens, modèles de Markov cachés, inférence, décision markovienne, classification linéaire et vision en commun; manquent apprentissage profond, champs aléatoires de Markov et langue naturelle."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8225",
+   "coursHote": "430.604A",
+   "empreinte": "3397c411aea5a83c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Le cours porte sur l'optimisation convexe et la commande optimale des réseaux électriques ; réseaux bayésiens, modèles de Markov cachés et apprentissage profond sont absents."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8245AE",
+   "coursHote": "430.457",
+   "empreinte": "bf23e33ee6095dd5",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Régression et classification linéaires et modèles non paramétriques sont communs, mais SVM, arbres, ensembles, réseaux de neurones et théorie manquent au profit de Kalman, Markov et robotique."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8250E",
+   "coursHote": "4190.428",
+   "empreinte": "fc27b1b02ab6dc60",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "L'apprentissage par renforcement n'est qu'un volet d'une introduction générale à l'apprentissage automatique ; bandits, différences temporelles, gradient de politique et POMDP ne sont pas mentionnés."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Le renforcement n'est qu'une des trois parties d'une introduction à l'apprentissage automatique; manquent bandits, approximation de fonctions, gradient de politique, planification, POMDP et renforcement hors ligne."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8250E",
+   "coursHote": "430.604A",
+   "empreinte": "393f5499713c1b2d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Seuls processus de Markov et programmation dynamique sont communs ; le cours vise l'optimisation des réseaux électriques, sans différences temporelles, Monte Carlo, gradient de politique ni exploration."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8250E",
+   "coursHote": "M1522.006000",
+   "empreinte": "45c9e282a0ee498e",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Le cours traite de théorie des langages de programmation, d'analyse statique et de modèles mémoire, sans aucun lien avec l'apprentissage par renforcement."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8250E",
+   "coursHote": "M1522.007400",
+   "empreinte": "819e2368a184edc6",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Processus de décision, fonctions de valeur, gradient de politique, exploration et approximation par réseaux en commun ; planification, traces d'éligibilité, POMDP et hors ligne absents, large part consacrée aux réseaux profonds."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8402",
+   "coursHote": "4190.411",
+   "empreinte": "a8e9d484b85b2cca",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Description très générale sur l'architecture et les protocoles d'Internet ; la sécurité, les réseaux mobiles, les VPN et l'IMS, cœur du cours, ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8405",
+   "coursHote": "4190.406B",
+   "empreinte": "a2af3f7773951c2a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Terminaux, réseaux, systèmes d'exploitation, intergiciels et développement d'applications mobiles en commun ; réseaux ad hoc et de capteurs, gestion de mobilité, qualité de service et Internet des objets non mentionnés."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Même thème (terminaux, réseaux, systèmes mobiles, développement d'applications), mais description trop générale pour vérifier réseaux cellulaires, ad hoc, gestion de mobilité, routage et Internet des objets."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8405",
+   "coursHote": "4190.411",
+   "empreinte": "9688038f01736dc9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Description très générale sur l'architecture et les protocoles d'Internet ; rien n'indique mobilité, réseaux sans fil ou cellulaires, systèmes mobiles, applications mobiles ou Internet des objets."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8460",
+   "coursHote": "M1522.005500",
+   "empreinte": "cc13a6f2fb91dca1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Séminaire général de recherche en intelligence artificielle : la langue naturelle n'y est qu'un thème parmi cinq, sans n-grammes, analyse syntaxique, extraction d'information ni systèmes de dialogue."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8808",
+   "coursHote": "4190.411",
+   "empreinte": "d580ee91fd4d4284",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Architecture et protocoles d'Internet ; rien sur le design graphique, la perception, la couleur ou la visualisation de données."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF8808",
+   "coursHote": "M1522.005300",
+   "empreinte": "80d702ffa7d27cee",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Interaction humain-machine et informatique ubiquitaire et collaborative ; la visualisation n'y est qu'un mot de la liste, sans design graphique, couleur, géovisualisation ou données multidimensionnelles."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
    "sigle": "LOG1810",
    "coursHote": "4190.101",
    "empreinte": "96ecd7ae7813bb79",
@@ -1887,6 +3762,75 @@
     {
      "jugement": "pas-equivalent",
      "raison": "Cours à sujet variable sur les nouvelles technologies, description trop générale pour vérifier; aucun exemple cité ne porte sur les exigences du logiciel."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "LOG8415E",
+   "coursHote": "M1522.001200",
+   "empreinte": "8dd905f9abc1935c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours à sujet variable dont la description est trop générale : l'infonuagique n'y est qu'un exemple possible parmi d'autres, sans contenu vérifiable sur virtualisation, MapReduce ou SLA."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "LOG8430",
+   "coursHote": "4190.308",
+   "empreinte": "f9c9ee2fc0f7dc06",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Architecture matérielle (jeu d'instructions, pipeline, cache, mémoire virtuelle) contre architecture logicielle, patrons de conception et services : seul le mot architecture est commun."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "LOG8704",
+   "coursHote": "4190.428",
+   "empreinte": "fe7e5395e46cbf92",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "L'apprentissage automatique n'a aucun sujet commun avec le développement d'applications de réalité virtuelle et augmentée."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "LOG8704",
+   "coursHote": "430.457",
+   "empreinte": "5e66cb3c1945f5cd",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Porte sur la modélisation probabiliste, l'apprentissage statistique et la robotique, sans réalité virtuelle ou augmentée ni développement d'applications immersives."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de modélisation probabiliste, d'apprentissage et de robotique; rien sur la réalité virtuelle, augmentée ou mixte ni sur le développement d'applications immersives."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "LOG8704",
+   "coursHote": "M1522.005500",
+   "empreinte": "a0d02a0407893fc7",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Séminaire d'articles de recherche en intelligence artificielle, sans réalité virtuelle, augmentée ou mixte ni développement logiciel."
     }
    ]
   },

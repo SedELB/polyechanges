@@ -60,6 +60,10 @@ notions presque synonymes d'un même cours exigent une ressemblance plus forte. 
 corrige un défaut précis, il n'est pas plus juste partout. Il fait aussi descendre une bonne paire de 80 à 30 %. Les
 juges sont une IA, pas Poly. Le détail, pertes comprises : [`data/criterion/v2/COMPARAISON.md`](data/criterion/v2/COMPARAISON.md).
 
+**Le même critère sur d'autres cours.** Sur les 29 cours au choix ajoutés ensuite, 11 des 16 paires de plus de 50 % sont
+jugées au moins moyennement équivalentes (69 %). C'est moins bon que pour les cours obligatoires. La pire erreur donne
+78 % à un cours d'algèbre linéaire face à un cours de fouille de données : la relecture l'écarte.
+
 **Dans le site.** L'avis de la relecture s'affiche à côté du pourcentage, et une paire jugée fausse quitte les listes.
 
 ## Limites

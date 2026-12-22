@@ -814,6 +814,3156 @@
       }
     },
     {
+      "sigle": "INF8107",
+      "coursHote": "CSED415",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "intrusion-detection",
+          "libelle": "détection d'intrusion"
+        },
+        {
+          "id": "attack-patterns",
+          "libelle": "schémas d'attaques"
+        },
+        {
+          "id": "security-monitoring",
+          "libelle": "supervision de la sécurité"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "defense-posture-assessment",
+          "libelle": "posture de défense"
+        },
+        {
+          "id": "threat-types",
+          "libelle": "types de menaces"
+        },
+        {
+          "id": "kill-chain-model",
+          "libelle": "chaîne de frappe"
+        },
+        {
+          "id": "mitre-att-ck-and-d3fend",
+          "libelle": "Mitre ATT&CK et D3FEND"
+        },
+        {
+          "id": "alert-analysis",
+          "libelle": "analyse des alertes"
+        },
+        {
+          "id": "security-operations-center",
+          "libelle": "centre d'opérations de sécurité"
+        },
+        {
+          "id": "cyber-incident-response",
+          "libelle": "réponse aux cyberincidents"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Systèmes de détection d'intrusion et maliciels n'occupent qu'environ deux semaines ; centre d'opérations, cadres Mitre, analyse d'alertes, réponse aux incidents et livres de jeu manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8111",
+      "coursHote": "MATH402",
+      "pourcentage": 77.77777777777779,
+      "notionsCouvertes": [
+        {
+          "id": "data-preparation-and-transformation",
+          "libelle": "préparation et transformation des données pour la fouille"
+        },
+        {
+          "id": "data-reduction",
+          "libelle": "réduction de données pour la fouille"
+        },
+        {
+          "id": "data-mining-tasks",
+          "libelle": "tâches de fouille de données"
+        },
+        {
+          "id": "graph-mining",
+          "libelle": "fouille de graphes"
+        },
+        {
+          "id": "web-mining",
+          "libelle": "fouille du web"
+        },
+        {
+          "id": "big-data-mining",
+          "libelle": "fouille de mégadonnées"
+        },
+        {
+          "id": "data-stream-mining",
+          "libelle": "fouille de flots de données"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "outlier-detection",
+          "libelle": "détection de données aberrantes"
+        },
+        {
+          "id": "social-network-analysis",
+          "libelle": "analyse de réseaux sociaux"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Algèbre linéaire numérique ; seuls ACP et PageRank touchent la fouille, sans motifs, regroupement, données aberrantes, flots, réseaux sociaux ni outils de mégadonnées.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8111",
+      "coursHote": "MATH432",
+      "pourcentage": 33.33333333333333,
+      "notionsCouvertes": [
+        {
+          "id": "data-preparation-and-transformation",
+          "libelle": "préparation et transformation des données pour la fouille"
+        },
+        {
+          "id": "data-reduction",
+          "libelle": "réduction de données pour la fouille"
+        },
+        {
+          "id": "data-mining-tasks",
+          "libelle": "tâches de fouille de données"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "outlier-detection",
+          "libelle": "détection de données aberrantes"
+        },
+        {
+          "id": "graph-mining",
+          "libelle": "fouille de graphes"
+        },
+        {
+          "id": "web-mining",
+          "libelle": "fouille du web"
+        },
+        {
+          "id": "social-network-analysis",
+          "libelle": "analyse de réseaux sociaux"
+        },
+        {
+          "id": "big-data-mining",
+          "libelle": "fouille de mégadonnées"
+        },
+        {
+          "id": "data-stream-mining",
+          "libelle": "fouille de flots de données"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Prétraitement, réduction de dimension et classification sont communs, mais données aberrantes, fouille du web et de réseaux sociaux, flots et outils de mégadonnées manquent ; orientation surtout mathématique.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8175",
+      "coursHote": "CSED342",
+      "pourcentage": 60,
+      "notionsCouvertes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        },
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Recherche, A*, jeux adverses, logique, apprentissage supervisé, réseaux de neurones et renforcement en commun ; recherche locale, métaheuristiques, programmation par contraintes, non supervisé et éthique manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8175",
+      "coursHote": "CSED490H",
+      "pourcentage": 40,
+      "notionsCouvertes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        },
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Le cours porte sur les attaques contre des modèles d'IA ; recherche, contraintes, logique et représentation des connaissances sont absentes, les réseaux de neurones n'étant qu'un préalable.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8175",
+      "coursHote": "CSED538",
+      "pourcentage": 40,
+      "notionsCouvertes": [
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Seuls l'apprentissage automatique et les réseaux de neurones sont communs ; recherche, heuristiques, jeux adverses, contraintes, logique et renforcement manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8175",
+      "coursHote": "CSED515",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Couvre seulement l'apprentissage supervisé, non supervisé et les réseaux de neurones ; manquent recherche, heuristiques, jeux, métaheuristiques, contraintes, logique et apprentissage par renforcement.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8175",
+      "coursHote": "CSED702A",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Systèmes de stockage à mémoire flash NAND (traduction d'adresses, ramasse-miettes, usure) ; aucun sujet commun avec l'intelligence artificielle.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8175",
+      "coursHote": "MATH402",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Algèbre linéaire numérique (factorisations, valeurs propres, méthodes itératives) ; l'apprentissage n'y est qu'une application, sans recherche, logique, contraintes ni agents.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8175",
+      "coursHote": "MATH532",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Apprentissage supervisé, non supervisé, par renforcement et réseaux de neurones en commun, mais recherche, heuristiques, jeux adverses, programmation par contraintes et logique manquent entièrement.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8215",
+      "coursHote": "CSED342",
+      "pourcentage": 60,
+      "notionsCouvertes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        },
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Recherche, A*, jeux adverses, logique, apprentissage supervisé, réseaux de neurones et renforcement en commun ; recherche locale, métaheuristiques, programmation par contraintes, non supervisé et éthique manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8215",
+      "coursHote": "CSED490H",
+      "pourcentage": 40,
+      "notionsCouvertes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        },
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Le cours vise les attaques contre des modèles d'IA (exemples adverses, jailbreaking, empoisonnement) ; recherche, contraintes, logique et métaheuristiques n'y sont pas traitées.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8215",
+      "coursHote": "CSED538",
+      "pourcentage": 40,
+      "notionsCouvertes": [
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Seuls l'apprentissage automatique et les réseaux de neurones sont communs ; recherche, heuristiques, métaheuristiques, contraintes, logique et renforcement manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8215",
+      "coursHote": "CSED515",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Apprentissage supervisé, non supervisé et réseaux de neurones en commun ; recherche, heuristiques, jeux adverses, métaheuristiques, contraintes, logique et renforcement manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8215",
+      "coursHote": "CSED702A",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Systèmes de stockage à mémoire flash NAND ; aucun sujet commun avec la recherche, la logique, les contraintes ou l'apprentissage automatique.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8215",
+      "coursHote": "MATH402",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Algèbre linéaire numérique (factorisations, valeurs propres, méthodes itératives) ; l'apprentissage n'est qu'une application, sans recherche, logique, contraintes ni agents.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8215",
+      "coursHote": "MATH532",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Apprentissage supervisé, non supervisé, renforcement et réseaux de neurones en commun ; manquent recherche, heuristiques, jeux, métaheuristiques, contraintes, logique et représentation des connaissances.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8225",
+      "coursHote": "CSED342",
+      "pourcentage": 70,
+      "notionsCouvertes": [
+        {
+          "id": "bayesian-networks",
+          "libelle": "réseaux bayésiens"
+        },
+        {
+          "id": "hidden-markov-models",
+          "libelle": "modèles de Markov cachés"
+        },
+        {
+          "id": "markov-random-fields",
+          "libelle": "champs aléatoires de Markov"
+        },
+        {
+          "id": "inference-in-probabilistic-models",
+          "libelle": "inférence dans les modèles probabilistes"
+        },
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "decision-networks",
+          "libelle": "réseaux de décision"
+        },
+        {
+          "id": "deep-learning",
+          "libelle": "apprentissage profond"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "structured-classifiers",
+          "libelle": "classificateurs structurés"
+        },
+        {
+          "id": "probabilistic-natural-language-processing",
+          "libelle": "traitement probabiliste de la langue naturelle"
+        },
+        {
+          "id": "computer-vision",
+          "libelle": "vision par ordinateur"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Réseaux bayésiens, classificateurs, réseaux de neurones, Transformers et modèles de langue sont communs ; modèles de Markov cachés, champs de Markov, réseaux de décision et vision manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8225",
+      "coursHote": "MATH402",
+      "pourcentage": 50,
+      "notionsCouvertes": [
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "decision-networks",
+          "libelle": "réseaux de décision"
+        },
+        {
+          "id": "structured-classifiers",
+          "libelle": "classificateurs structurés"
+        },
+        {
+          "id": "deep-learning",
+          "libelle": "apprentissage profond"
+        },
+        {
+          "id": "computer-vision",
+          "libelle": "vision par ordinateur"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "bayesian-networks",
+          "libelle": "réseaux bayésiens"
+        },
+        {
+          "id": "hidden-markov-models",
+          "libelle": "modèles de Markov cachés"
+        },
+        {
+          "id": "markov-random-fields",
+          "libelle": "champs aléatoires de Markov"
+        },
+        {
+          "id": "inference-in-probabilistic-models",
+          "libelle": "inférence dans les modèles probabilistes"
+        },
+        {
+          "id": "probabilistic-natural-language-processing",
+          "libelle": "traitement probabiliste de la langue naturelle"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Algèbre linéaire numérique (QR, SVD, valeurs propres, méthodes itératives) ; l'apprentissage n'y est qu'une application, sans modèles probabilistes, inférence ni théorie de la décision.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8225",
+      "coursHote": "CSED515",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "decision-networks",
+          "libelle": "réseaux de décision"
+        },
+        {
+          "id": "structured-classifiers",
+          "libelle": "classificateurs structurés"
+        },
+        {
+          "id": "deep-learning",
+          "libelle": "apprentissage profond"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "bayesian-networks",
+          "libelle": "réseaux bayésiens"
+        },
+        {
+          "id": "hidden-markov-models",
+          "libelle": "modèles de Markov cachés"
+        },
+        {
+          "id": "markov-random-fields",
+          "libelle": "champs aléatoires de Markov"
+        },
+        {
+          "id": "inference-in-probabilistic-models",
+          "libelle": "inférence dans les modèles probabilistes"
+        },
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "probabilistic-natural-language-processing",
+          "libelle": "traitement probabiliste de la langue naturelle"
+        },
+        {
+          "id": "computer-vision",
+          "libelle": "vision par ordinateur"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Classification, modèles à variables latentes et apprentissage profond en commun; réseaux bayésiens, modèles et champs de Markov, théorie de la décision, langue naturelle et vision ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8225",
+      "coursHote": "CSED538",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "decision-networks",
+          "libelle": "réseaux de décision"
+        },
+        {
+          "id": "structured-classifiers",
+          "libelle": "classificateurs structurés"
+        },
+        {
+          "id": "deep-learning",
+          "libelle": "apprentissage profond"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "bayesian-networks",
+          "libelle": "réseaux bayésiens"
+        },
+        {
+          "id": "hidden-markov-models",
+          "libelle": "modèles de Markov cachés"
+        },
+        {
+          "id": "markov-random-fields",
+          "libelle": "champs aléatoires de Markov"
+        },
+        {
+          "id": "inference-in-probabilistic-models",
+          "libelle": "inférence dans les modèles probabilistes"
+        },
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "probabilistic-natural-language-processing",
+          "libelle": "traitement probabiliste de la langue naturelle"
+        },
+        {
+          "id": "computer-vision",
+          "libelle": "vision par ordinateur"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "L'apprentissage profond est bien couvert, mais réseaux bayésiens, modèles de Markov cachés, champs de Markov, inférence et théorie de la décision, au cœur du cours, sont absents.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8225",
+      "coursHote": "CSED702A",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "decision-networks",
+          "libelle": "réseaux de décision"
+        },
+        {
+          "id": "structured-classifiers",
+          "libelle": "classificateurs structurés"
+        },
+        {
+          "id": "deep-learning",
+          "libelle": "apprentissage profond"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "bayesian-networks",
+          "libelle": "réseaux bayésiens"
+        },
+        {
+          "id": "hidden-markov-models",
+          "libelle": "modèles de Markov cachés"
+        },
+        {
+          "id": "markov-random-fields",
+          "libelle": "champs aléatoires de Markov"
+        },
+        {
+          "id": "inference-in-probabilistic-models",
+          "libelle": "inférence dans les modèles probabilistes"
+        },
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "probabilistic-natural-language-processing",
+          "libelle": "traitement probabiliste de la langue naturelle"
+        },
+        {
+          "id": "computer-vision",
+          "libelle": "vision par ordinateur"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Porte sur la mémoire flash NAND et les systèmes de stockage, sans modèles probabilistes, inférence ni algorithmes d'apprentissage.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8225",
+      "coursHote": "MATH532",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "bayesian-networks",
+          "libelle": "réseaux bayésiens"
+        },
+        {
+          "id": "decision-networks",
+          "libelle": "réseaux de décision"
+        },
+        {
+          "id": "deep-learning",
+          "libelle": "apprentissage profond"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "hidden-markov-models",
+          "libelle": "modèles de Markov cachés"
+        },
+        {
+          "id": "markov-random-fields",
+          "libelle": "champs aléatoires de Markov"
+        },
+        {
+          "id": "inference-in-probabilistic-models",
+          "libelle": "inférence dans les modèles probabilistes"
+        },
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "structured-classifiers",
+          "libelle": "classificateurs structurés"
+        },
+        {
+          "id": "probabilistic-natural-language-processing",
+          "libelle": "traitement probabiliste de la langue naturelle"
+        },
+        {
+          "id": "computer-vision",
+          "libelle": "vision par ordinateur"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Modèles de Markov cachés, classification et réseaux de neurones sont communs, mais réseaux bayésiens, champs de Markov, théorie de la décision, apprentissage profond, langue et vision manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8245AE",
+      "coursHote": "CSED515",
+      "pourcentage": 70,
+      "notionsCouvertes": [
+        {
+          "id": "linear-regression",
+          "libelle": "régression linéaire"
+        },
+        {
+          "id": "logistic-regression",
+          "libelle": "régression logistique"
+        },
+        {
+          "id": "support-vector-machines",
+          "libelle": "machines à vecteurs de support"
+        },
+        {
+          "id": "decision-trees",
+          "libelle": "arbres de décision"
+        },
+        {
+          "id": "ensemble-learning",
+          "libelle": "apprentissage d'ensemble"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "kernel-methods",
+          "libelle": "méthodes à noyau"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "bias-variance-tradeoff",
+          "libelle": "compromis biais-variance"
+        },
+        {
+          "id": "maximum-likelihood-estimation",
+          "libelle": "estimation du maximum de vraisemblance"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "3-3-6"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Régression, classification, réduction de dimension, estimation de densité, SVM, noyaux, perceptrons et apprentissage profond couverts ; arbres, méthodes d'ensemble et théorie de l'apprentissage non mentionnés.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8245AE",
+      "coursHote": "MATH402",
+      "pourcentage": 50,
+      "notionsCouvertes": [
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "support-vector-machines",
+          "libelle": "machines à vecteurs de support"
+        },
+        {
+          "id": "decision-trees",
+          "libelle": "arbres de décision"
+        },
+        {
+          "id": "ensemble-learning",
+          "libelle": "apprentissage d'ensemble"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "linear-regression",
+          "libelle": "régression linéaire"
+        },
+        {
+          "id": "bias-variance-tradeoff",
+          "libelle": "compromis biais-variance"
+        },
+        {
+          "id": "logistic-regression",
+          "libelle": "régression logistique"
+        },
+        {
+          "id": "maximum-likelihood-estimation",
+          "libelle": "estimation du maximum de vraisemblance"
+        },
+        {
+          "id": "kernel-methods",
+          "libelle": "méthodes à noyau"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "3-3-6"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Algèbre linéaire numérique (factorisations, valeurs propres, méthodes itératives) ; seuls l'ACP et les moindres carrés se recoupent, sans classification, réseaux de neurones détaillés, estimation ni méthodes bayésiennes.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8245AE",
+      "coursHote": "MATH432",
+      "pourcentage": 50,
+      "notionsCouvertes": [
+        {
+          "id": "linear-regression",
+          "libelle": "régression linéaire"
+        },
+        {
+          "id": "logistic-regression",
+          "libelle": "régression logistique"
+        },
+        {
+          "id": "support-vector-machines",
+          "libelle": "machines à vecteurs de support"
+        },
+        {
+          "id": "decision-trees",
+          "libelle": "arbres de décision"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "bias-variance-tradeoff",
+          "libelle": "compromis biais-variance"
+        },
+        {
+          "id": "ensemble-learning",
+          "libelle": "apprentissage d'ensemble"
+        },
+        {
+          "id": "maximum-likelihood-estimation",
+          "libelle": "estimation du maximum de vraisemblance"
+        },
+        {
+          "id": "kernel-methods",
+          "libelle": "méthodes à noyau"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "3-3-6"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Régressions linéaire et logistique, SVM, ACP et réseaux convolutifs en commun ; estimation, méthodes bayésiennes, arbres, ensembles, noyaux et théorie manquent, large part consacrée à la modélisation et au chaos.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8245AE",
+      "coursHote": "CSED538",
+      "pourcentage": 40,
+      "notionsCouvertes": [
+        {
+          "id": "support-vector-machines",
+          "libelle": "machines à vecteurs de support"
+        },
+        {
+          "id": "decision-trees",
+          "libelle": "arbres de décision"
+        },
+        {
+          "id": "ensemble-learning",
+          "libelle": "apprentissage d'ensemble"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "linear-regression",
+          "libelle": "régression linéaire"
+        },
+        {
+          "id": "bias-variance-tradeoff",
+          "libelle": "compromis biais-variance"
+        },
+        {
+          "id": "logistic-regression",
+          "libelle": "régression logistique"
+        },
+        {
+          "id": "maximum-likelihood-estimation",
+          "libelle": "estimation du maximum de vraisemblance"
+        },
+        {
+          "id": "kernel-methods",
+          "libelle": "méthodes à noyau"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "3-3-6"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Réseaux profonds, optimisation, convolution et récurrence sont communs, mais tout l'apprentissage classique manque : SVM, arbres, ensembles, analyse discriminante, méthodes à noyau, bayésien et théorie.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8245AE",
+      "coursHote": "CSED702A",
+      "pourcentage": 40,
+      "notionsCouvertes": [
+        {
+          "id": "support-vector-machines",
+          "libelle": "machines à vecteurs de support"
+        },
+        {
+          "id": "decision-trees",
+          "libelle": "arbres de décision"
+        },
+        {
+          "id": "ensemble-learning",
+          "libelle": "apprentissage d'ensemble"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "linear-regression",
+          "libelle": "régression linéaire"
+        },
+        {
+          "id": "bias-variance-tradeoff",
+          "libelle": "compromis biais-variance"
+        },
+        {
+          "id": "logistic-regression",
+          "libelle": "régression logistique"
+        },
+        {
+          "id": "maximum-likelihood-estimation",
+          "libelle": "estimation du maximum de vraisemblance"
+        },
+        {
+          "id": "kernel-methods",
+          "libelle": "méthodes à noyau"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "3-3-6"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Porte sur la mémoire flash NAND et les systèmes de stockage ; l'apprentissage automatique n'y est cité que comme exemple d'application.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8245AE",
+      "coursHote": "CSED342",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "linear-regression",
+          "libelle": "régression linéaire"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "bias-variance-tradeoff",
+          "libelle": "compromis biais-variance"
+        },
+        {
+          "id": "logistic-regression",
+          "libelle": "régression logistique"
+        },
+        {
+          "id": "support-vector-machines",
+          "libelle": "machines à vecteurs de support"
+        },
+        {
+          "id": "decision-trees",
+          "libelle": "arbres de décision"
+        },
+        {
+          "id": "ensemble-learning",
+          "libelle": "apprentissage d'ensemble"
+        },
+        {
+          "id": "maximum-likelihood-estimation",
+          "libelle": "estimation du maximum de vraisemblance"
+        },
+        {
+          "id": "kernel-methods",
+          "libelle": "méthodes à noyau"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "3-3-6"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Modèles linéaires, perceptron multicouche, rétropropagation et réseaux récurrents en commun ; SVM, arbres, ensembles, estimation, régression bayésienne et noyaux manquent, le reste portant sur recherche, logique et jeux.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8245AE",
+      "coursHote": "MATH442",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "maximum-likelihood-estimation",
+          "libelle": "estimation du maximum de vraisemblance"
+        },
+        {
+          "id": "kernel-methods",
+          "libelle": "méthodes à noyau"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "linear-regression",
+          "libelle": "régression linéaire"
+        },
+        {
+          "id": "bias-variance-tradeoff",
+          "libelle": "compromis biais-variance"
+        },
+        {
+          "id": "logistic-regression",
+          "libelle": "régression logistique"
+        },
+        {
+          "id": "support-vector-machines",
+          "libelle": "machines à vecteurs de support"
+        },
+        {
+          "id": "decision-trees",
+          "libelle": "arbres de décision"
+        },
+        {
+          "id": "ensemble-learning",
+          "libelle": "apprentissage d'ensemble"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "3-3-6"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Descente de gradient, vraisemblance et probabilités sont communes, mais le cours reste mathématique : régression, SVM, arbres, ensembles, réseaux convolutifs et processus gaussiens ne sont pas enseignés.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8250E",
+      "coursHote": "CSED342",
+      "pourcentage": 60,
+      "notionsCouvertes": [
+        {
+          "id": "markov-decision-processes",
+          "libelle": "processus de décision markoviens"
+        },
+        {
+          "id": "dynamic-programming",
+          "libelle": "programmation dynamique"
+        },
+        {
+          "id": "policy-and-value-iteration",
+          "libelle": "itération de politique et de valeur"
+        },
+        {
+          "id": "temporal-difference-learning",
+          "libelle": "apprentissage par différence temporelle"
+        },
+        {
+          "id": "policy-gradient-methods",
+          "libelle": "méthodes de gradient de politique"
+        },
+        {
+          "id": "exploration-in-reinforcement-learning",
+          "libelle": "exploration en apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "multi-armed-bandits",
+          "libelle": "bandits manchots"
+        },
+        {
+          "id": "contextual-bandits",
+          "libelle": "bandits contextuels"
+        },
+        {
+          "id": "monte-carlo-methods",
+          "libelle": "méthodes de Monte-Carlo"
+        },
+        {
+          "id": "function-approximation",
+          "libelle": "approximation de fonctions"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Introduction générale à l'IA avec environ deux semaines sur les processus de Markov et le renforcement ; manquent bandits, gradient de politique, approximation de fonctions, hors ligne, exploration.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8250E",
+      "coursHote": "CSED490H",
+      "pourcentage": 40,
+      "notionsCouvertes": [
+        {
+          "id": "dynamic-programming",
+          "libelle": "programmation dynamique"
+        },
+        {
+          "id": "policy-and-value-iteration",
+          "libelle": "itération de politique et de valeur"
+        },
+        {
+          "id": "policy-gradient-methods",
+          "libelle": "méthodes de gradient de politique"
+        },
+        {
+          "id": "exploration-in-reinforcement-learning",
+          "libelle": "exploration en apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "multi-armed-bandits",
+          "libelle": "bandits manchots"
+        },
+        {
+          "id": "contextual-bandits",
+          "libelle": "bandits contextuels"
+        },
+        {
+          "id": "markov-decision-processes",
+          "libelle": "processus de décision markoviens"
+        },
+        {
+          "id": "monte-carlo-methods",
+          "libelle": "méthodes de Monte-Carlo"
+        },
+        {
+          "id": "temporal-difference-learning",
+          "libelle": "apprentissage par différence temporelle"
+        },
+        {
+          "id": "function-approximation",
+          "libelle": "approximation de fonctions"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Porte sur les attaques contre les modèles d'IA ; l'optimisation de politique n'y est qu'un outil d'une séance, sans processus de Markov, Monte-Carlo ni différences temporelles.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8250E",
+      "coursHote": "MATH442",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "markov-decision-processes",
+          "libelle": "processus de décision markoviens"
+        },
+        {
+          "id": "monte-carlo-methods",
+          "libelle": "méthodes de Monte-Carlo"
+        },
+        {
+          "id": "policy-gradient-methods",
+          "libelle": "méthodes de gradient de politique"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "multi-armed-bandits",
+          "libelle": "bandits manchots"
+        },
+        {
+          "id": "contextual-bandits",
+          "libelle": "bandits contextuels"
+        },
+        {
+          "id": "dynamic-programming",
+          "libelle": "programmation dynamique"
+        },
+        {
+          "id": "policy-and-value-iteration",
+          "libelle": "itération de politique et de valeur"
+        },
+        {
+          "id": "temporal-difference-learning",
+          "libelle": "apprentissage par différence temporelle"
+        },
+        {
+          "id": "function-approximation",
+          "libelle": "approximation de fonctions"
+        },
+        {
+          "id": "exploration-in-reinforcement-learning",
+          "libelle": "exploration en apprentissage par renforcement"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Mathématiques pour l'IA (algèbre linéaire, optimisation, probabilités, chaînes de Markov, modèles génératifs) ; aucune décision séquentielle, fonction de valeur, politique ni apprentissage par renforcement.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8402",
+      "coursHote": "CSED415",
+      "pourcentage": 60,
+      "notionsCouvertes": [
+        {
+          "id": "network-security-standards",
+          "libelle": "normes de sécurité des réseaux"
+        },
+        {
+          "id": "ethernet-security",
+          "libelle": "sécurité des réseaux Ethernet"
+        },
+        {
+          "id": "tcp-ip-security",
+          "libelle": "sécurité TCP/IP"
+        },
+        {
+          "id": "mobile-network-security",
+          "libelle": "sécurité des réseaux mobiles"
+        },
+        {
+          "id": "ims-security",
+          "libelle": "sécurité du système IMS"
+        },
+        {
+          "id": "peer-to-peer-network-security",
+          "libelle": "sécurité des réseaux pair-à-pair"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "ad-hoc-networks",
+          "libelle": "réseaux ad hoc"
+        },
+        {
+          "id": "sensor-networks",
+          "libelle": "réseaux de capteurs"
+        },
+        {
+          "id": "virtual-private-networks",
+          "libelle": "réseaux privés virtuels"
+        },
+        {
+          "id": "virtual-lans",
+          "libelle": "réseaux locaux virtuels"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Cryptographie et protocoles Internet sécurisés touchent un peu au sujet ; réseaux mobiles, ad hoc, de capteurs, téléphoniques, IMS et réseaux privés virtuels manquent, l'accent étant mis sur le logiciel.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8402",
+      "coursHote": "CSED211",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "ad-hoc-networks",
+          "libelle": "réseaux ad hoc"
+        },
+        {
+          "id": "sensor-networks",
+          "libelle": "réseaux de capteurs"
+        },
+        {
+          "id": "virtual-private-networks",
+          "libelle": "réseaux privés virtuels"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "network-security-standards",
+          "libelle": "normes de sécurité des réseaux"
+        },
+        {
+          "id": "ethernet-security",
+          "libelle": "sécurité des réseaux Ethernet"
+        },
+        {
+          "id": "tcp-ip-security",
+          "libelle": "sécurité TCP/IP"
+        },
+        {
+          "id": "mobile-network-security",
+          "libelle": "sécurité des réseaux mobiles"
+        },
+        {
+          "id": "ims-security",
+          "libelle": "sécurité du système IMS"
+        },
+        {
+          "id": "peer-to-peer-network-security",
+          "libelle": "sécurité des réseaux pair-à-pair"
+        },
+        {
+          "id": "virtual-lans",
+          "libelle": "réseaux locaux virtuels"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Introduction aux systèmes informatiques (langage machine, mémoire, caches) ; une seule séance de réseautique et rien sur la sécurité des réseaux fixes ou mobiles.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8402",
+      "coursHote": "CSED353",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "ad-hoc-networks",
+          "libelle": "réseaux ad hoc"
+        },
+        {
+          "id": "sensor-networks",
+          "libelle": "réseaux de capteurs"
+        },
+        {
+          "id": "virtual-private-networks",
+          "libelle": "réseaux privés virtuels"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "network-security-standards",
+          "libelle": "normes de sécurité des réseaux"
+        },
+        {
+          "id": "ethernet-security",
+          "libelle": "sécurité des réseaux Ethernet"
+        },
+        {
+          "id": "tcp-ip-security",
+          "libelle": "sécurité TCP/IP"
+        },
+        {
+          "id": "mobile-network-security",
+          "libelle": "sécurité des réseaux mobiles"
+        },
+        {
+          "id": "ims-security",
+          "libelle": "sécurité du système IMS"
+        },
+        {
+          "id": "peer-to-peer-network-security",
+          "libelle": "sécurité des réseaux pair-à-pair"
+        },
+        {
+          "id": "virtual-lans",
+          "libelle": "réseaux locaux virtuels"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Couches réseau, TCP/IP et liaison en commun, mais la sécurité, objet principal du cours, est absente : ni attaques, normes, réseaux privés virtuels, ni réseaux mobiles.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8405",
+      "coursHote": "CSED211",
+      "pourcentage": 40,
+      "notionsCouvertes": [
+        {
+          "id": "wireless-networks",
+          "libelle": "réseaux sans fil"
+        },
+        {
+          "id": "mobile-network-architectures",
+          "libelle": "architectures de réseaux mobiles"
+        },
+        {
+          "id": "mobile-operating-systems",
+          "libelle": "systèmes d'exploitation mobiles"
+        },
+        {
+          "id": "next-generation-networks",
+          "libelle": "réseaux de prochaines générations"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "mobility-and-location-management",
+          "libelle": "gestion de mobilité et de localisation"
+        },
+        {
+          "id": "mobile-application-characterization",
+          "libelle": "caractérisation d'applications mobiles"
+        },
+        {
+          "id": "cellular-systems",
+          "libelle": "systèmes cellulaires"
+        },
+        {
+          "id": "ad-hoc-network-deployment",
+          "libelle": "déploiement dans les réseaux ad hoc"
+        },
+        {
+          "id": "quality-of-service-and-routing",
+          "libelle": "qualité de service et routage"
+        },
+        {
+          "id": "internet-of-things",
+          "libelle": "Internet des objets"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Représentation des données, langage machine, cache et mémoire virtuelle ; le réseautage y est minime, sans mobilité, réseaux sans fil, systèmes mobiles ni Internet des objets.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8460",
+      "coursHote": "CSED554",
+      "pourcentage": 60,
+      "notionsCouvertes": [
+        {
+          "id": "n-gram-language-models",
+          "libelle": "modèles n-grammes"
+        },
+        {
+          "id": "probabilistic-parsing",
+          "libelle": "analyse syntaxique probabiliste"
+        },
+        {
+          "id": "dependency-parsing",
+          "libelle": "analyse syntaxique en dépendances"
+        },
+        {
+          "id": "question-answering-systems",
+          "libelle": "systèmes de questions-réponses"
+        },
+        {
+          "id": "dialogue-systems",
+          "libelle": "systèmes de dialogue"
+        },
+        {
+          "id": "neural-networks-for-language",
+          "libelle": "réseaux de neurones pour la langue"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "vector-semantics",
+          "libelle": "sémantique vectorielle"
+        },
+        {
+          "id": "similarity-measures",
+          "libelle": "mesures de similarité"
+        },
+        {
+          "id": "information-extraction",
+          "libelle": "extraction d'information"
+        },
+        {
+          "id": "conversational-agents",
+          "libelle": "agents conversationnels"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Couvre plongements de mots, analyse de dépendances, modèles de langue, questions-réponses, dialogue et réseaux de neurones ; n-grammes, analyse probabiliste et extraction d'information ne sont pas nommés.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8460",
+      "coursHote": "CSED490E",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "n-gram-language-models",
+          "libelle": "modèles n-grammes"
+        },
+        {
+          "id": "vector-semantics",
+          "libelle": "sémantique vectorielle"
+        },
+        {
+          "id": "neural-networks-for-language",
+          "libelle": "réseaux de neurones pour la langue"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "probabilistic-parsing",
+          "libelle": "analyse syntaxique probabiliste"
+        },
+        {
+          "id": "dependency-parsing",
+          "libelle": "analyse syntaxique en dépendances"
+        },
+        {
+          "id": "similarity-measures",
+          "libelle": "mesures de similarité"
+        },
+        {
+          "id": "information-extraction",
+          "libelle": "extraction d'information"
+        },
+        {
+          "id": "question-answering-systems",
+          "libelle": "systèmes de questions-réponses"
+        },
+        {
+          "id": "dialogue-systems",
+          "libelle": "systèmes de dialogue"
+        },
+        {
+          "id": "conversational-agents",
+          "libelle": "agents conversationnels"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "N-grammes, sémantique vectorielle et réseaux de neurones pour la langue sont couverts, mais analyse syntaxique probabiliste, dépendances et extraction d'information manquent ; questions-réponses et dialogue ne sont pas explicites.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8602",
+      "coursHote": "CSED415",
+      "pourcentage": 33.33333333333333,
+      "notionsCouvertes": [
+        {
+          "id": "security-evaluation-methods",
+          "libelle": "méthodes d'évaluation de la sécurité"
+        },
+        {
+          "id": "security-kernels",
+          "libelle": "noyaux de sécurité"
+        },
+        {
+          "id": "general-purpose-os-security",
+          "libelle": "sécurité des systèmes d'usage général"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "discretionary-access-control",
+          "libelle": "contrôle d'accès discrétionnaire"
+        },
+        {
+          "id": "mandatory-access-control",
+          "libelle": "contrôle d'accès obligatoire"
+        },
+        {
+          "id": "control-flow-integrity-attacks-and-countermeasures",
+          "libelle": "intégrité de flux de contrôle : attaques et contremesures"
+        },
+        {
+          "id": "software-containers",
+          "libelle": "conteneurs logiciels"
+        },
+        {
+          "id": "virtual-machines",
+          "libelle": "machines virtuelles"
+        },
+        {
+          "id": "sandboxing",
+          "libelle": "isolation en bac à sable"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Contrôle d'accès et détournement de flux de contrôle en commun ; noyaux de sécurité, sécurité de Windows, Unix et Android, conteneurs, machines virtuelles et bac à sable manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8725",
+      "coursHote": "EECE482",
+      "pourcentage": 50,
+      "notionsCouvertes": [
+        {
+          "id": "digital-signals",
+          "libelle": "signaux numériques"
+        },
+        {
+          "id": "signal-convolution",
+          "libelle": "convolution de signaux"
+        },
+        {
+          "id": "fourier-transform",
+          "libelle": "transformée de Fourier"
+        },
+        {
+          "id": "digital-filters",
+          "libelle": "filtres numériques"
+        },
+        {
+          "id": "image-filtering",
+          "libelle": "filtrage d'images"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "signal-to-noise-ratio",
+          "libelle": "rapport signal sur bruit"
+        },
+        {
+          "id": "spectral-analysis",
+          "libelle": "analyse spectrale"
+        },
+        {
+          "id": "sampling-theorem",
+          "libelle": "théorème d'échantillonnage"
+        },
+        {
+          "id": "image-restoration",
+          "libelle": "restauration d'images"
+        },
+        {
+          "id": "image-segmentation",
+          "libelle": "segmentation d'images"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Tout le volet signal est couvert (convolution, bruit, Fourier, échantillonnage, transformée en Z, filtres numériques), mais filtrage, restauration et segmentation d'images manquent, malgré une mention d'imagerie médicale.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8725",
+      "coursHote": "CSED703M",
+      "pourcentage": 40,
+      "notionsCouvertes": [
+        {
+          "id": "fourier-transform",
+          "libelle": "transformée de Fourier"
+        },
+        {
+          "id": "image-filtering",
+          "libelle": "filtrage d'images"
+        },
+        {
+          "id": "image-restoration",
+          "libelle": "restauration d'images"
+        },
+        {
+          "id": "image-segmentation",
+          "libelle": "segmentation d'images"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "digital-signals",
+          "libelle": "signaux numériques"
+        },
+        {
+          "id": "signal-to-noise-ratio",
+          "libelle": "rapport signal sur bruit"
+        },
+        {
+          "id": "signal-convolution",
+          "libelle": "convolution de signaux"
+        },
+        {
+          "id": "spectral-analysis",
+          "libelle": "analyse spectrale"
+        },
+        {
+          "id": "sampling-theorem",
+          "libelle": "théorème d'échantillonnage"
+        },
+        {
+          "id": "digital-filters",
+          "libelle": "filtres numériques"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Convolution, analyse spectrale, filtrage et segmentation simple n'occupent qu'une semaine ; le reste porte sur les surfaces cérébrales 3D, sans filtres numériques, échantillonnage ni restauration.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8725",
+      "coursHote": "CSED355",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "digital-signals",
+          "libelle": "signaux numériques"
+        },
+        {
+          "id": "signal-convolution",
+          "libelle": "convolution de signaux"
+        },
+        {
+          "id": "fourier-transform",
+          "libelle": "transformée de Fourier"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "signal-to-noise-ratio",
+          "libelle": "rapport signal sur bruit"
+        },
+        {
+          "id": "spectral-analysis",
+          "libelle": "analyse spectrale"
+        },
+        {
+          "id": "sampling-theorem",
+          "libelle": "théorème d'échantillonnage"
+        },
+        {
+          "id": "digital-filters",
+          "libelle": "filtres numériques"
+        },
+        {
+          "id": "image-filtering",
+          "libelle": "filtrage d'images"
+        },
+        {
+          "id": "image-restoration",
+          "libelle": "restauration d'images"
+        },
+        {
+          "id": "image-segmentation",
+          "libelle": "segmentation d'images"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Convolution et transformée de Fourier en commun, mais ni transformée en Z, ni filtres numériques, ni aucun traitement d'images (filtrage, restauration, segmentation).",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8725",
+      "coursHote": "CSED520",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "spectral-analysis",
+          "libelle": "analyse spectrale"
+        },
+        {
+          "id": "image-filtering",
+          "libelle": "filtrage d'images"
+        },
+        {
+          "id": "image-segmentation",
+          "libelle": "segmentation d'images"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "digital-signals",
+          "libelle": "signaux numériques"
+        },
+        {
+          "id": "signal-to-noise-ratio",
+          "libelle": "rapport signal sur bruit"
+        },
+        {
+          "id": "signal-convolution",
+          "libelle": "convolution de signaux"
+        },
+        {
+          "id": "fourier-transform",
+          "libelle": "transformée de Fourier"
+        },
+        {
+          "id": "sampling-theorem",
+          "libelle": "théorème d'échantillonnage"
+        },
+        {
+          "id": "digital-filters",
+          "libelle": "filtres numériques"
+        },
+        {
+          "id": "image-restoration",
+          "libelle": "restauration d'images"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Les problèmes inverses rejoignent la restauration d'images ; analyse spectrale, filtres numériques, contours et segmentation manquent, l'accent étant mis sur optique, capteurs et imagerie avancée.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8725",
+      "coursHote": "EECE233",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "digital-signals",
+          "libelle": "signaux numériques"
+        },
+        {
+          "id": "fourier-transform",
+          "libelle": "transformée de Fourier"
+        },
+        {
+          "id": "sampling-theorem",
+          "libelle": "théorème d'échantillonnage"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "signal-to-noise-ratio",
+          "libelle": "rapport signal sur bruit"
+        },
+        {
+          "id": "signal-convolution",
+          "libelle": "convolution de signaux"
+        },
+        {
+          "id": "spectral-analysis",
+          "libelle": "analyse spectrale"
+        },
+        {
+          "id": "digital-filters",
+          "libelle": "filtres numériques"
+        },
+        {
+          "id": "image-filtering",
+          "libelle": "filtrage d'images"
+        },
+        {
+          "id": "image-restoration",
+          "libelle": "restauration d'images"
+        },
+        {
+          "id": "image-segmentation",
+          "libelle": "segmentation d'images"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Convolution, Fourier, échantillonnage et transformée en Z sont couverts, mais rien sur le bruit, les filtres RIF/RII, ni le filtrage, la restauration et la segmentation d'images.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8725",
+      "coursHote": "EECE575",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "digital-signals",
+          "libelle": "signaux numériques"
+        },
+        {
+          "id": "digital-filters",
+          "libelle": "filtres numériques"
+        },
+        {
+          "id": "image-filtering",
+          "libelle": "filtrage d'images"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "signal-to-noise-ratio",
+          "libelle": "rapport signal sur bruit"
+        },
+        {
+          "id": "signal-convolution",
+          "libelle": "convolution de signaux"
+        },
+        {
+          "id": "spectral-analysis",
+          "libelle": "analyse spectrale"
+        },
+        {
+          "id": "fourier-transform",
+          "libelle": "transformée de Fourier"
+        },
+        {
+          "id": "sampling-theorem",
+          "libelle": "théorème d'échantillonnage"
+        },
+        {
+          "id": "image-restoration",
+          "libelle": "restauration d'images"
+        },
+        {
+          "id": "image-segmentation",
+          "libelle": "segmentation d'images"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Le cours modélise des chaînes radio (modulation, mélangeurs, antennes) ; seules l'analyse de Fourier et les signaux aléatoires se recoupent, sans aucun traitement d'images.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8725",
+      "coursHote": "MATH432",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "signal-convolution",
+          "libelle": "convolution de signaux"
+        },
+        {
+          "id": "image-filtering",
+          "libelle": "filtrage d'images"
+        },
+        {
+          "id": "image-segmentation",
+          "libelle": "segmentation d'images"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "digital-signals",
+          "libelle": "signaux numériques"
+        },
+        {
+          "id": "signal-to-noise-ratio",
+          "libelle": "rapport signal sur bruit"
+        },
+        {
+          "id": "spectral-analysis",
+          "libelle": "analyse spectrale"
+        },
+        {
+          "id": "fourier-transform",
+          "libelle": "transformée de Fourier"
+        },
+        {
+          "id": "sampling-theorem",
+          "libelle": "théorème d'échantillonnage"
+        },
+        {
+          "id": "digital-filters",
+          "libelle": "filtres numériques"
+        },
+        {
+          "id": "image-restoration",
+          "libelle": "restauration d'images"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Seules la détection de contours et la convolution sont effleurées ; le cours porte sur la modélisation et la classification de données, sans analyse spectrale, filtres, restauration ni segmentation.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8775",
+      "coursHote": "CSED331",
+      "pourcentage": 40,
+      "notionsCouvertes": [
+        {
+          "id": "greedy-algorithms",
+          "libelle": "algorithmes voraces"
+        },
+        {
+          "id": "divide-and-conquer",
+          "libelle": "diviser pour régner"
+        },
+        {
+          "id": "dynamic-programming",
+          "libelle": "programmation dynamique"
+        },
+        {
+          "id": "metaheuristics",
+          "libelle": "métaheuristiques"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "asymptotic-notation",
+          "libelle": "notation asymptotique"
+        },
+        {
+          "id": "resource-consumption-analysis",
+          "libelle": "analyse des ressources consommées"
+        },
+        {
+          "id": "empirical-and-theoretical-analysis",
+          "libelle": "analyse empirique et théorique"
+        },
+        {
+          "id": "worst-case-and-amortized-analysis",
+          "libelle": "analyse en pire cas et amortie"
+        },
+        {
+          "id": "complexity-classes-p-and-np",
+          "libelle": "classes de complexité P et NP"
+        },
+        {
+          "id": "decidability",
+          "libelle": "décidabilité"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Couvre efficacité, diviser-pour-régner, graphes, algorithmes voraces, programmation dynamique, NP-difficulté et approximation ; manquent analyse amortie, algorithmes probabilistes, métaheuristiques et décidabilité.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8775",
+      "coursHote": "CSED342",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "greedy-algorithms",
+          "libelle": "algorithmes voraces"
+        },
+        {
+          "id": "dynamic-programming",
+          "libelle": "programmation dynamique"
+        },
+        {
+          "id": "metaheuristics",
+          "libelle": "métaheuristiques"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "asymptotic-notation",
+          "libelle": "notation asymptotique"
+        },
+        {
+          "id": "resource-consumption-analysis",
+          "libelle": "analyse des ressources consommées"
+        },
+        {
+          "id": "empirical-and-theoretical-analysis",
+          "libelle": "analyse empirique et théorique"
+        },
+        {
+          "id": "worst-case-and-amortized-analysis",
+          "libelle": "analyse en pire cas et amortie"
+        },
+        {
+          "id": "divide-and-conquer",
+          "libelle": "diviser pour régner"
+        },
+        {
+          "id": "complexity-classes-p-and-np",
+          "libelle": "classes de complexité P et NP"
+        },
+        {
+          "id": "decidability",
+          "libelle": "décidabilité"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Parcours de graphes, A* et programmation dynamique en commun, mais le but est l'IA ; manquent notation asymptotique, analyse de complexité, algorithmes voraces, approximation, P et NP.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8808",
+      "coursHote": "CSED490D",
+      "pourcentage": 50,
+      "notionsCouvertes": [
+        {
+          "id": "visual-data-types",
+          "libelle": "types de données visuelles"
+        },
+        {
+          "id": "tree-and-network-visualization",
+          "libelle": "visualisation d'arbres et réseaux"
+        },
+        {
+          "id": "color-in-visualization",
+          "libelle": "couleur dans la visualisation"
+        },
+        {
+          "id": "perception-and-cognition",
+          "libelle": "perception et cognition"
+        },
+        {
+          "id": "multimedia-data-visualization",
+          "libelle": "visualisation de données multimédias"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "graphic-design-principles",
+          "libelle": "principes de design graphique"
+        },
+        {
+          "id": "interaction-in-visualization",
+          "libelle": "interaction dans la visualisation"
+        },
+        {
+          "id": "animation-in-visualization",
+          "libelle": "animation dans la visualisation"
+        },
+        {
+          "id": "geovisualization",
+          "libelle": "géovisualisation"
+        },
+        {
+          "id": "multidimensional-data",
+          "libelle": "données multidimensionnelles"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Couvre perception et couleur, données multidimensionnelles et spatiales, arbres et réseaux, interaction, animation et programmation avec D3 ; seule la visualisation de données multimédias manque.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8808",
+      "coursHote": "MATH432",
+      "pourcentage": 50,
+      "notionsCouvertes": [
+        {
+          "id": "visual-data-types",
+          "libelle": "types de données visuelles"
+        },
+        {
+          "id": "tree-and-network-visualization",
+          "libelle": "visualisation d'arbres et réseaux"
+        },
+        {
+          "id": "multidimensional-data",
+          "libelle": "données multidimensionnelles"
+        },
+        {
+          "id": "color-in-visualization",
+          "libelle": "couleur dans la visualisation"
+        },
+        {
+          "id": "multimedia-data-visualization",
+          "libelle": "visualisation de données multimédias"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "graphic-design-principles",
+          "libelle": "principes de design graphique"
+        },
+        {
+          "id": "interaction-in-visualization",
+          "libelle": "interaction dans la visualisation"
+        },
+        {
+          "id": "animation-in-visualization",
+          "libelle": "animation dans la visualisation"
+        },
+        {
+          "id": "geovisualization",
+          "libelle": "géovisualisation"
+        },
+        {
+          "id": "perception-and-cognition",
+          "libelle": "perception et cognition"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Mathématiques des données et apprentissage automatique ; la visualisation n'est qu'un sous-point, sans design graphique, perception, interaction, réseaux visuels ni géovisualisation.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "LOG1810",
       "coursHote": "CSED321",
       "pourcentage": 33.33333333333333,
@@ -1586,6 +4736,366 @@
       }
     },
     {
+      "sigle": "LOG4715",
+      "coursHote": "CSED342",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "video-game-history",
+          "libelle": "historique des jeux vidéo"
+        },
+        {
+          "id": "video-game-genres",
+          "libelle": "types de jeux vidéo"
+        },
+        {
+          "id": "multiplayer-games",
+          "libelle": "jeux multijoueurs"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "game-development-roles",
+          "libelle": "rôles dans la création de jeux vidéo"
+        },
+        {
+          "id": "game-design-document",
+          "libelle": "document de conception de jeu"
+        },
+        {
+          "id": "character-camera-and-control",
+          "libelle": "personnage, caméra et contrôle"
+        },
+        {
+          "id": "game-rules-and-mechanics",
+          "libelle": "règles et mécaniques de jeu"
+        },
+        {
+          "id": "in-game-economy",
+          "libelle": "économie interne"
+        },
+        {
+          "id": "monetization",
+          "libelle": "monétisation"
+        },
+        {
+          "id": "level-design",
+          "libelle": "conception de niveaux"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Les jeux n'y sont qu'un problème de recherche adverse en intelligence artificielle ; mécaniques de jeu, niveaux, interface, monétisation et production sont absents.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG8100",
+      "coursHote": "CSED415",
+      "pourcentage": 50,
+      "notionsCouvertes": [
+        {
+          "id": "security-testing",
+          "libelle": "testing de sécurité"
+        },
+        {
+          "id": "multi-level-security",
+          "libelle": "sécurité multi-niveau"
+        },
+        {
+          "id": "access-control-and-authentication",
+          "libelle": "contrôle d'accès et authentification"
+        },
+        {
+          "id": "security-requirements",
+          "libelle": "exigences de sécurité"
+        },
+        {
+          "id": "security-by-design",
+          "libelle": "sécurité par conception"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "vulnerability-analysis",
+          "libelle": "analyse des vulnérabilités"
+        },
+        {
+          "id": "data-encryption",
+          "libelle": "chiffrement des données"
+        },
+        {
+          "id": "devops-and-continuous-deployment",
+          "libelle": "DevOps et déploiement continu"
+        },
+        {
+          "id": "containers",
+          "libelle": "conteneurs"
+        },
+        {
+          "id": "microservices",
+          "libelle": "microservices"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Codage sécuritaire, vulnérabilités, tests à données aléatoires, cryptographie, authentification et contrôle d'accès couverts ; DevOps, intégration continue, conteneurs, automatisation des réponses et systèmes auto-protecteurs manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG8100",
+      "coursHote": "CSED702A",
+      "pourcentage": 40,
+      "notionsCouvertes": [
+        {
+          "id": "multi-level-security",
+          "libelle": "sécurité multi-niveau"
+        },
+        {
+          "id": "security-requirements",
+          "libelle": "exigences de sécurité"
+        },
+        {
+          "id": "security-by-design",
+          "libelle": "sécurité par conception"
+        },
+        {
+          "id": "microservices",
+          "libelle": "microservices"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "vulnerability-analysis",
+          "libelle": "analyse des vulnérabilités"
+        },
+        {
+          "id": "security-testing",
+          "libelle": "testing de sécurité"
+        },
+        {
+          "id": "data-encryption",
+          "libelle": "chiffrement des données"
+        },
+        {
+          "id": "access-control-and-authentication",
+          "libelle": "contrôle d'accès et authentification"
+        },
+        {
+          "id": "devops-and-continuous-deployment",
+          "libelle": "DevOps et déploiement continu"
+        },
+        {
+          "id": "containers",
+          "libelle": "conteneurs"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Porte sur les systèmes de stockage à mémoire flash ; deux séances de sécurité du stockage, rien sur le développement sécuritaire, DevOps ou l'intégration continue.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG8235",
+      "coursHote": "CSED342",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "character-artificial-intelligence",
+          "libelle": "intelligence artificielle des personnages"
+        },
+        {
+          "id": "game-navigation",
+          "libelle": "navigation dans le jeu"
+        },
+        {
+          "id": "perception-decision-action-loop",
+          "libelle": "boucle perception-décision-action"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "game-rule-design",
+          "libelle": "conception de règles de jeu"
+        },
+        {
+          "id": "game-physics",
+          "libelle": "physique dans un jeu"
+        },
+        {
+          "id": "ray-casting",
+          "libelle": "lancer de rayon"
+        },
+        {
+          "id": "inverse-kinematics",
+          "libelle": "cinématique inverse"
+        },
+        {
+          "id": "facial-animation",
+          "libelle": "animation faciale"
+        },
+        {
+          "id": "procedural-content-generation",
+          "libelle": "génération procédurale de contenu"
+        },
+        {
+          "id": "dynamic-difficulty-adjustment",
+          "libelle": "contrôle dynamique de la difficulté"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Recherche A* et prise de décision touchent à la navigation et au comportement des agents, mais physique de jeu, animation, génération procédurale et réalisme des personnages manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG8430",
+      "coursHote": "CSED311",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "architecture-selection",
+          "libelle": "choix d'architecture"
+        },
+        {
+          "id": "multi-tier-architecture",
+          "libelle": "architectures multi-niveaux"
+        },
+        {
+          "id": "component-based-architecture",
+          "libelle": "architecture par composantes"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "client-server-architecture",
+          "libelle": "architecture client-serveur"
+        },
+        {
+          "id": "dynamic-component-loading",
+          "libelle": "chargement de composantes dynamiques"
+        },
+        {
+          "id": "frameworks-and-plugins",
+          "libelle": "cadres de référence et plugiciels"
+        },
+        {
+          "id": "advanced-design-patterns",
+          "libelle": "patrons de conception avancés"
+        },
+        {
+          "id": "distributed-systems-patterns",
+          "libelle": "patrons pour systèmes distribués"
+        },
+        {
+          "id": "aspect-oriented-design",
+          "libelle": "conception orientée aspect"
+        },
+        {
+          "id": "service-oriented-architecture",
+          "libelle": "architecture orientée services"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 4,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Conception de processeurs RISC, pipeline, cache et Verilog contre architecture logicielle, composantes, patrons distribués et services : matières différentes.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG8704",
+      "coursHote": "MATH402",
+      "pourcentage": 28.57142857142857,
+      "notionsCouvertes": [
+        {
+          "id": "virtual-reality",
+          "libelle": "réalité virtuelle : tendances et applications"
+        },
+        {
+          "id": "augmented-reality",
+          "libelle": "réalité augmentée : tendances et applications"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "mixed-reality",
+          "libelle": "réalité mixte"
+        },
+        {
+          "id": "extended-reality-development-cycle",
+          "libelle": "cycle de développement en réalité étendue"
+        },
+        {
+          "id": "extended-reality-design-techniques",
+          "libelle": "techniques de conception en réalité étendue"
+        },
+        {
+          "id": "camera-and-control",
+          "libelle": "caméra et contrôle"
+        },
+        {
+          "id": "extended-reality-use-cases",
+          "libelle": "usages de la réalité étendue"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Le cours d'accueil porte sur l'algèbre linéaire numérique (QR, SVD, valeurs propres) ; rien sur la réalité virtuelle ou augmentée ni sur le développement logiciel.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "MTH1008",
       "coursHote": "CSED500",
       "pourcentage": 50,
@@ -2288,6 +5798,68 @@
       "relecture": {
         "jugement": "faible",
         "raison": "Régression linéaire et logistique, régularisation et composantes principales sont survolées ; manquent statistique bayésienne, Monte-Carlo par chaîne de Markov, modèles linéaires généralisés et théorie de l'information.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "PHS4700",
+      "coursHote": "MATH517",
+      "pourcentage": 30,
+      "notionsCouvertes": [
+        {
+          "id": "conservation-laws",
+          "libelle": "lois de conservation"
+        },
+        {
+          "id": "wave-propagation",
+          "libelle": "propagation des ondes"
+        },
+        {
+          "id": "wave-interference",
+          "libelle": "interférence des ondes"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "rigid-body-dynamics",
+          "libelle": "dynamique des corps rigides"
+        },
+        {
+          "id": "particle-collisions",
+          "libelle": "collisions de particules"
+        },
+        {
+          "id": "statistical-physics",
+          "libelle": "physique statistique"
+        },
+        {
+          "id": "particle-diffusion",
+          "libelle": "diffusion de particules"
+        },
+        {
+          "id": "fluid-dynamics",
+          "libelle": "mécanique des fluides"
+        },
+        {
+          "id": "acoustics",
+          "libelle": "acoustique"
+        },
+        {
+          "id": "geometric-optics",
+          "libelle": "optique géométrique"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-0-6"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Le cours d'accueil est une théorie abstraite des équations aux dérivées partielles (distributions, espaces fonctionnels) ; corps rigides, collisions, acoustique et optique appliqués au multimédia sont absents.",
         "relueLe": "2026-12-22"
       }
     }

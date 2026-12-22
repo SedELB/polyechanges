@@ -15,8 +15,8 @@ describe('notions ajoutées (méthode M)', () => {
     for (const [sigle, c] of Object.entries(ajoutees.cours)) expect(c.description, sigle).toBe(page.get(sigle)?.description);
   });
 
-  it('donne 8 à 12 notions aux 17 cours de grille absents du critère v1, sans toucher au v1', () => {
-    expect(Object.keys(ajoutees.cours)).toHaveLength(17);
+  it('donne 8 à 12 notions aux 19 cours absents du critère v1 (17 de grille, 2 au choix), sans toucher au v1', () => {
+    expect(Object.keys(ajoutees.cours)).toHaveLength(19);
     for (const [sigle, c] of Object.entries(ajoutees.cours)) {
       expect(v1[sigle], sigle).toBeUndefined();
       expect(c.notions.length, sigle).toBeGreaterThanOrEqual(8);

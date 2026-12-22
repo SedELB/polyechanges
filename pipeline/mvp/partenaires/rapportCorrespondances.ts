@@ -19,6 +19,7 @@ export interface ResumeUniversite extends Comparables {
 export function rapportCorrespondances(
   resumes: readonly ResumeUniversite[],
   poly: readonly CoursPolyCompare[],
+  auChoix: readonly CoursPolyCompare[],
   sansNotions: readonly string[],
   nonCompares: readonly { sigle: string; raison: RaisonNonCompare }[],
   fermetures: readonly FermetureCyclesSup[],
@@ -33,6 +34,7 @@ export function rapportCorrespondances(
   l.push(`premier au-dessus de ${SEUIL_CORRESPONDANCE} %. Une estimation calculée, jamais une équivalence officielle.`);
   l.push('');
   l.push(`- Cours de grille comparés : ${poly.length} (${poly.map((p) => p.sigle).join(', ')}).`);
+  l.push(`- Cours au choix comparés en plus (listes de la page du programme) : ${auChoix.length} (${auChoix.map((p) => p.sigle).join(', ')}).`);
   l.push(`- Cours de grille sans notions (non comparés) : ${sansNotions.length} — voir data/preuves/notions-cours-poly.md.`);
   if (nonCompares.length > 0) {
     l.push(`- Cours de grille jamais comparés : ${nonCompares.map((n) => `${n.sigle} (${LIBELLES_NON_COMPARE[n.raison].toLowerCase()})`).join(', ')}.`);
@@ -67,11 +69,11 @@ export function rapportCorrespondances(
     l.push(`| ${r.universite} | ${tranches.map((k) => t[k]).join(' | ')} |`);
   }
   l.push('');
-  l.push('## Meilleur % par cours de grille');
+  l.push('## Meilleur % par cours');
   l.push('');
   l.push(`| Sigle | ${resumes.map((r) => r.universite).join(' | ')} |`);
   l.push(`| --- | ${resumes.map(() => '---:').join(' | ')} |`);
-  for (const p of poly) {
+  for (const p of [...poly, ...auChoix]) {
     const meilleurs = resumes.map((r) => {
       const m = Math.max(0, ...r.correspondances.filter((c) => c.sigle === p.sigle).map((c) => c.pourcentage));
       return m === 0 ? '—' : `${Math.round(m)}`;

@@ -7,7 +7,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FICHIERS, type FichierCorrespondances } from '../../../shared/mvp/index.js';
+import { FICHIERS, type FichierCorrespondances, type FichierOptions } from '../../../shared/mvp/index.js';
 import { createLocalEmbedder } from '../../criterion/embedder.js';
 import { loadCriterion } from '../../criterion/loadCriterion.js';
 import { modelsDir } from '../../criterion/modelsDir.js';
@@ -40,6 +40,7 @@ import { dernieresCohortes, lireCheminements, versCohortes } from '../poly/chemi
 import { rapportControle } from '../poly/controle.js';
 import { grillesTranscrites } from '../poly/grilles.js';
 import { coursDesGrilles, lireNotionsAjoutees, preuveNotions } from '../poly/notions.js';
+import { anneeDesListes, coursDesListes, lireListes, listesDesSections } from '../poly/options.js';
 import { lirePageCours } from '../poly/pageCours.js';
 import { lireProgrammeActif } from '../poly/programmes.js';
 import { lireRegistre } from '../poly/registreGrilles.js';
@@ -84,7 +85,23 @@ async function main(): Promise<void> {
   writeFileSync(PREUVE_NOTIONS, preuveNotions(sansNotions, pageCours, PAGE_LOG));
   console.log(`notions : ${poly.length} cours de grille, ${sansNotions.length} sans notions (${PREUVE_NOTIONS})`);
 
-  // Correspondances (méthode M, critère gelé) : chaque cours de grille qui a des notions, contre chaque cours
+  // Cours au choix : les listes officielles qui remplissent les sections vides des grilles.
+  const listes = lireListes(pageLog);
+  const options = coursDesListes(listes, pageCours, critere.notions, ajoutees);
+  const fichierOptions: FichierOptions = {
+    programme: PROGRAMME_ACTIF,
+    annee: anneeDesListes(pageLog),
+    source: { url: PAGE_LOG.url, consulteLe: PAGE_LOG.consulteLe },
+    listes,
+    cours: options.cours,
+    sections: listesDesSections(grilles, listes),
+  };
+  ecrireJson(sortie(FICHIERS.options(PROGRAMME_ACTIF)), fichierOptions);
+  const deGrille = new Set(poly.map((p) => p.sigle));
+  const auChoix = options.compares.filter((p) => !deGrille.has(p.sigle));
+  console.log(`cours au choix : ${options.cours.length} dans ${listes.length} listes, ${auChoix.length} comparés en plus des cours de grille`);
+
+  // Correspondances (méthode M, critère gelé) : chaque cours de grille ou au choix qui a des notions, contre chaque cours
   // de l'université dont la description est publiée (sans les cycles supérieurs là où ils sont fermés au bac).
   const embedder = await createLocalEmbedder(critere.params.model, modelsDir());
   const relecture = lireRelecture(RELECTURE);
@@ -93,7 +110,7 @@ async function main(): Promise<void> {
   for (const c of collectes) {
     const comparables = coursComparables(c, ferme(c.universite));
     const calculees = await calculerCorrespondances(
-      poly,
+      [...poly, ...auChoix],
       comparables.cours,
       embedder,
       critere.params.detectThreshold,
@@ -108,7 +125,7 @@ async function main(): Promise<void> {
     resumes.push({ universite: c.universite, total: c.cours.length, ...comparables, correspondances });
     console.log(`correspondances ${c.universite} : ${correspondances.length} paires (${comparables.cours.length} cours comparés)`);
   }
-  writeFileSync(CORRESPONDANCES_RESUME, rapportCorrespondances(resumes, poly, sansNotions, nonCompares, fermetures, critere.params));
+  writeFileSync(CORRESPONDANCES_RESUME, rapportCorrespondances(resumes, poly, auChoix, sansNotions, nonCompares, fermetures, critere.params));
   console.log(`résumé : ${CORRESPONDANCES_RESUME}`);
 }
 
