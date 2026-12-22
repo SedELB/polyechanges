@@ -1,0 +1,2123 @@
+{
+  "universite": "indian-institute-of-technology-guwahati-iit-guwahati-in",
+  "cours": [
+    {
+      "code": "CS1001",
+      "titre": "Introduction to Programming",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS1001",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Lexical Elements; Basics, data types, operators and expressions; Data type Conversions; Control Flow: Statements and Blocks, If-Else, Else-if, nested if . else, Switch, ?: operator; Loops: While, for, Do-While, Break, Continue, goto and labels; Managing standard Input and standard output; Arrays; Character arrays and String; Functions; Structures and Unions; Pointers: Dynamic memory allocation, Pointes and Arrays, Pointers and Strings Pointers and Structures, Pointers and Functions; Linked Lists; Pre-processors; File management; Standard libraries; Introduction to Problem Solving and Flowchart.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS1001",
+          "consulteLe": "2026-12-22",
+          "sha256": "d86321c8b8570933a53f254cdbaa8a8e721ec1cf7d9c5d4dda887debae1199a0"
+        }
+      }
+    },
+    {
+      "code": "CS1001H",
+      "titre": "Introduction to Prbability*",
+      "credits": null,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS1001H",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Foundations of Probability: Sample space, Events, Axioms of probability; Conditional probability and independence, Bayes` theorem and applications; Random Variables: Discrete random variables, Probability mass function (PMF), Cumulative distribution function (CDF), Examples of discrete distributions; Continuous random variables, Probability density function (PDF), Examples of continuous distributions; Expectation, Variance, Conditional expectation; Jointly Distributed Random Variables: Joint distributions, Marginal distributions, Covariance and correlation coefficient; Limit Theorems and Inequalities: Markov `s inequality, Chebyshev `s inequality; Law of large numbers, Central limit theorem; Markov Chains: Transition matrices, Steady-state probabilities",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS1001H",
+          "consulteLe": "2026-12-22",
+          "sha256": "720fbc0253cd29c56df88f2e2cb40b25e02ef05e033d4b5dd643221d015501d1"
+        }
+      }
+    },
+    {
+      "code": "CS1002H",
+      "titre": "Introduction to Statistical Analysis*",
+      "credits": null,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS1002H",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Descriptive Statistics: Types of data, Sampling method, Frequency distributions, Measures of central tendency and dispersion; Parameter Estimation: Point estimation, Maximum Likelihood estimation (MLE), Confidence intervals; Hypothesis Testing: null and alternative hypotheses, p-values, Type I/II errors, Student `s t-test; Non-parametric tests: Statistical bootstrap methods, Chi-square tests for goodness of fit and independence, Kolmogorov-Smirnov (K-S) test; Simulation Techniques: Random number generation, Monte Carlo methods.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS1002H",
+          "consulteLe": "2026-12-22",
+          "sha256": "d289c12ac15e10c68d16cf67c439a36d61184cf5717b4450b4e6819293c46185"
+        }
+      }
+    },
+    {
+      "code": "CS1002L",
+      "titre": "Programming Lab",
+      "credits": 5,
+      "heures": "1 h de travaux dirigés et 3 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS1002L",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Lab Orientation and Linux Basics: Introduction to shell, file operations, using editors like nano, vim, gedit; C Development Environment Setup: Writing, compiling (gcc), debugging, executing C programs; IDE and CLI workflows; Data Types, Variables, Operators, Expressions: Declarations, data types, constants, operators (arithmetic, relational, logical, bitwise), precedence; Conditional Statements and Control Flow: if, else-if, nested if, switch, ?:, blocks and statements; Loops and Jump Statements: for, while, do-while, break, continue, goto, labels;, Input/Output Operations: Reading and printing different data types, formatted input/output using scanf/printf; Arrays (1D, 2D, Multidimensional): Declaration, initialization, access, iteration of arrays; Strings and Character Arrays: String declaration, input/output, standard string functions, command-line arguments; Functions and Recursion: Function declarations, return types, scope rules, recursion, function prototypes; Structures and Unions: Creating structures, nested structures, structure functions, unions, bit fields; Pointers and Memory Access: Pointer variables, pointer arithmetic, arrays and pointers, functions with pointers; Dynamic Memory & Linked Lists: malloc, calloc, free, singly linked list: creation, insertion, deletion, traversal; Preprocessors, File Handling, Standard Libraries: Macros, header files, file I/O (fopen, fread, etc.), math.h, stdlib.h, va_arg functions; Debugging, Compilation Warnings, and Runtime Errors.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS1002L",
+          "consulteLe": "2026-12-22",
+          "sha256": "ca0cfa17b5674467cada30f3400c4b1782d334a6b5a769455a8d277074a4b279"
+        }
+      }
+    },
+    {
+      "code": "CS101",
+      "titre": "Introduction to computing",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS101",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction: The von Neumann architecture, machine language, assembly language, high level programming languages, compiler, interpreter, loader, linker, text editors, operating systems, flowchart; Basic features of programming (Using C):data types, variables, operators, expressions, statements, control structures, functions; Advanced programming features: arrays and pointers, recursion, records (structures), memory management, files, input/output, standard library functions, programming tools, testing and debugging; Fundamental operations on data: insert, delete, search, traverse and modify; Fundamental data structures: arrays, stacks, queues, linked lists; Searching and sorting: linear search, binary search, insertion-sort,bubble-sort, selection-sort, radix-sort, counting-sort; Introduction to object-oriented programming",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS101",
+          "consulteLe": "2026-12-22",
+          "sha256": "093d8435fc8ff45f26a58e8b79375a6c05f6e8f88f43a77431fef4f8a6a3f236"
+        }
+      }
+    },
+    {
+      "code": "CS110",
+      "titre": "Computing Lab.",
+      "credits": 3,
+      "heures": "3 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS110",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Laboratory experiments will be set in consonance with the material covered in CS 101. This will include assignments in a programming language like C.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS110",
+          "consulteLe": "2026-12-22",
+          "sha256": "9afdf5804904aee417c57c5058e171b02cf11d36c69ff27cc20eb6342bbf6539"
+        }
+      }
+    },
+    {
+      "code": "CS1115",
+      "titre": "Discrete Mathematics",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS1115",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Set theory: sets, relations, functions, equivalence relations, partial orders, Hasse diagrams; Logic: propositional and predicate logic, truth tables, logical equivalence, inference rules, proof techniques, satisfiability; Combinatorics: counting, permutations, combinations, inclusion-exclusion, pigeonhole principle, recurrence relations, generating functions;Elementary number theory: divisibility, primes, GCD, Euclidean algorithm, modular arithmetic, Fermat`s Little Theorem, Eule`s theorem, Chinese Remainder Theorem, RSA cryptography; Algebra: Definitions and examples of groups, rings, fields, coding theory applications.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS1115",
+          "consulteLe": "2026-12-22",
+          "sha256": "a535b6b1dcad674748378e4304e608a65e6bca63ca2edd70d17ebee683671c5a"
+        }
+      }
+    },
+    {
+      "code": "CS1116H",
+      "titre": "Introduction to Computer Systems",
+      "credits": null,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS1116H",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction: The von Neumann architecture, data types and basic operations on bits, integer representation (signed, unsigned, 1`s complement and 2`s complement), floating-point number representation, basic arithmetic operations on integers and floating point numbers; Processor architecture: registers, ALU, instructions; Memory- hierarchy and address space, organization and allocation of memory, Interaction of processor and memory; Program execution on a system: Introduction to machine language and assembly language, Basic operational concepts of compiler, interpreter, loader, linker, and operating system. Basic structure of file system, working principles of an I/O device and its structure. Basic concepts of digital data transmission: Signal, encoding of data, modulation and demodulation, noise, Nyquist rate, Shannon capacity, Error detection and correction.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS1116H",
+          "consulteLe": "2026-12-22",
+          "sha256": "839dc9e4dfd1906791bd2e804b53d27c007311e105e94e3c691556bd16fc9269"
+        }
+      }
+    },
+    {
+      "code": "CS1213",
+      "titre": "Data Structures",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS1213",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction: Concept of abstract data type, Data structure as Representation and Behavior, Asymptotic analysis, Sorting and Searching algorithms; Linear Data Structures: Array, Linked list, Stack, Queue and variants of these linear data structures; Tree based data structures: Binary tree, Binary search tree, Tree traversals, Height balanced binary search tree (AVL and Red Black), Heap, Multi-branch tree, B tree, B+ tree; Graph based data structures: Adjacency matrix, Adjacency list, Edge list, Choosing between dense vs sparse representation, Basic graph traversals; Other Data Structures: Hash tables, Set and disjoint set data structures, Multidimensional trees, String data structures.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS1213",
+          "consulteLe": "2026-12-22",
+          "sha256": "992ea6811d777bfb41677b3a2c119e1fe02a3eebc8c0957b72d0e674e385207e"
+        }
+      }
+    },
+    {
+      "code": "CS1214",
+      "titre": "Object Oriented Programming & Data Structure Lab",
+      "credits": 7,
+      "heures": "2 h de cours et 3 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS1214",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "C++ Expressions, Statements, Arrays, Pointers; C++ Structures, File I/O; Classes, Objects, Arrays of Objects, Pointers to objects; Operator overloading, function overloading; Inheritance; Virtual Functions, Templates; Linked Lists; Stacks, Queues; Binary Search Trees; Heaps; Sorting; Graphs.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS1214",
+          "consulteLe": "2026-12-22",
+          "sha256": "a4111a50dc5bdbb27483790ed99391ca8fa0faf538ef462529e934c2a8d1138f"
+        }
+      }
+    },
+    {
+      "code": "CS1215",
+      "titre": "Digital Design",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS1215",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Review of Boolean algebra and logic minimization; Design of combinational logic blocks: Multiplexers, Demultiplexers, Encoder, Decoder, Adders, Multipliers, etc., Design using combinational datapath blocks; Reduced Ordered Binary Decision diagram (ROBDD): Effect of variable ordering, canonicity, ROBDD construction from Boolean function;And-Inverter Graphs (AIGs): Definition, properties, non-canonicity, Boolean operations on AIGs, Rewrites, strash and fraig in AIGs; Sequential circuit design: flip-flops, FSM, registers, counters, state tables and diagrams, state minimization, excitation functions of memory elements, synthesis of synchronous sequential circuits; Register transfer level (RTL) Design: Datapath and Controller design from high-level behaviour, Representation and synthesis using ASM charts; Designing using hardware description languages (HDLs); Basics of FPGA architecture;",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS1215",
+          "consulteLe": "2026-12-22",
+          "sha256": "99fba35eaa05c1bead123c3ded3bbe8057369b5cc5df82a5a37587db5ee56af1"
+        }
+      }
+    },
+    {
+      "code": "CS1216H",
+      "titre": "Elementary Graph Theory",
+      "credits": null,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS1216H",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Graphs: definitions, types (simple, multigraphs, pseudographs, directed graphs), degree, adjacency, incidence, subgraphs, complements, walks, trails, paths, cycles, connected components, cut-vertices, bridges, blocks; Special graphs: complete, bipartite, regular, cycles, wheels, Petersen graph, hypercube; Trees: definitions, properties, unique path characterization, rooted trees, binary trees, spanning trees, Cayley`s formula (statement), block decomposition; Eulerian and Hamiltonian graphs: Euler`s theorem, necessary and sufficient conditions, Hamiltonian cycles, Dirac`s and Ore`s theorems (statements); Graph colouring: vertex colouring, chromatic number, chromatic polynomial (simple examples), Brooks` theorem, edge colouring, chromatic index; Matchings: matchings in bipartite graphs, Hall`s Marriage Theorem, perfect matchings, Tutte`s theorem (statement); Planarity: planar graphs, Euler`s formula, Kuratowski`s theorem (statement), non-planar graphs (K5, K3,3), Five Colour Theorem, Four Colour Theorem (statement); Extremal graph theory: Turan`s theorem (statement and bipartite case proof), forbidden subgraphs; Graph invariants: diameter, girth, radius, isomorphism.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS1216H",
+          "consulteLe": "2026-12-22",
+          "sha256": "f97b5c74ca7957b2e1df1f3d737a6912a761ccc9e491ac3dfb7e52ad3840dc9e"
+        }
+      }
+    },
+    {
+      "code": "CS2001",
+      "titre": "Optimization Methods",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS2001",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Mathematical background: Convex sets and convex functions; Gradients and Hessians; Linear Programming (LP): Theory of LP - geometric interpretation of LP; basic feasible solution; feasible region of LP, convex polyhedra; vertices of the convex polyhedron, linear independence, and basic feasible solution; Simplex; Duality - duality of LP, weak duality and strong duality theorems; Applications of LP- applications from graph theory, LP relaxation; Discrete & Combinatorial Optimization: Integer and mixed integer programming problems, cutting planes, branch and bound algorithms. NP-completeness of integer programming and ILP, travelling salesman, and other related problems. Network flow; Unconstrained Optimization: First-order optimality conditions; Gradient Descent, Convergence analysis; Second-order Methods: Newton `s method, Quasi-Newton methods (BFGS); Nonlinear Programming: Equality constraints, Lagrange multipliers, KKT conditions, Duality, Convex optimization basics; Advanced Topics: Optimization in machine learning.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS2001",
+          "consulteLe": "2026-12-22",
+          "sha256": "e95d352262217d86570f43fe01e05e09d7d8e8573de9dd9b96ab5e5605b707a7"
+        }
+      }
+    },
+    {
+      "code": "CS2002",
+      "titre": "Design and Analysis of Algorithms",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS2002",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Algorithm design techniques : the greedy method, divide-and-conquer, dynamic programming, backtracking, branch and bound, local search; Priority Queues : binomial heaps, Fibonacci heaps; Amortized analysis : techniques, some examples like Fibonacci heaps, Soft heap of Kaplan and Zwick, or the disjoint-set union-find data structure; Graph Algorithms : strong connectivity, biconnectivity, topological sort, minimum spanning trees, single pair shortest paths, all pair shortest paths, network flow; String matching algorithms; Introduction to a selection from the following topics : randomized algorithms, approximation algorithms, algebraic and number theoretic algorithms, parallel/distributed algorithms, parameterized algorithms; Complexity classes : P, NP, PSPACE; reducibility, NP-hard and NP-complete problems;",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS2002",
+          "consulteLe": "2026-12-22",
+          "sha256": "5bb0a016cfcf4d32be14422eb031dcce713dc4107fdb1b73affb0be271ebcfa8"
+        }
+      }
+    },
+    {
+      "code": "CS2003",
+      "titre": "Formal Language and Automata Theory",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS2003",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction: Alphabets, strings, languages, and operations on languages. Grammars and their classification; Regular languages: regular expressions, finite automata (DFA, NFA, ?-NFA), equivalence and minimization, closure properties, pumping lemma, Myhill-Nerode theorem, Algebraic perspective of regular languages: syntactic congruence and introduction to syntactic monoids, Introduction to automata learning via queries - the basic idea of Angluin `s L* algorithm; Logical characterization of regular languages: strings as logical structures, introduction to first-order logic on words, and equivalence between automata and logical definability (MSO); Context-free languages: context-free grammars, pushdown automata, normal forms (CNF), closure properties, pumping lemma for CFLs, Parikh image and Parikh `s theorem; Computability and complexity: recursive and recursively enumerable languages, Turing machines and unrestricted grammars, operations on languages and their properties, Chomsky hierarchy, decision problems on languages, reductions, Church-Turing thesis, undecidability. Introduction to complexity theory: classes P and NP, NP-completeness, and the Cook-Levin theorem.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS2003",
+          "consulteLe": "2026-12-22",
+          "sha256": "6d3503546edb30d87351fc5e213d80e1f8927fd2b0d7cb6176be6ceb830935f6"
+        }
+      }
+    },
+    {
+      "code": "CS201",
+      "titre": "Discrete Mathematics",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS201",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Set theory - sets, relations, partially ordered sets, functions, countability. Logic: formulae, interpretations, methods of proof, soundness and completeness in propositional and predicate logic. Combinatorics: permutations, combinations, partitions, recurrences, generating functions. Catalan, Fibonacci, harmonic and Stirling numbers. Graph Theory: paths, connectivity, subgraphs, isomorphism, trees, complete graphs, bipartite graphs, matchings, colourability, planarity, digraphs. Lattices and Boolean algebras.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS201",
+          "consulteLe": "2026-12-22",
+          "sha256": "b8c57f5a0868a60a97a75bdc6927d6e26b90040e501ceb7f867c47bb5a769488"
+        }
+      }
+    },
+    {
+      "code": "CS203",
+      "titre": "Algorithms & Data Structures",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS203",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Models of Computation; representations of algorithms; the concept of problem size; performance of algorithms: space and time complexity measures, asymptotics, worst case and average case analyses, lower and upper bounds. Operations on data; elementary Data structures: linked lists, arrays, matrices, stacks, queues, binary trees, trees, heaps; tree traversals; linear search and binary search; priority queues: lists and heaps. Sorting algorithms: insertion-sort, bubble-sort, selection sort, shellsort, quicksort, mergesort, heapsort; Analysis of sorting algorithms; lower bound for sorting; selection. Search Trees: binary search trees, (a,b)-trees, red-black trees, AVL trees, splay trees, B-trees. Graphs: representations, depth first search, breadth first search, connectivity. Hashing: separate chaining, linear probing, quadratic probing. The disjoint-set union-find data structure (without the amortized analysis). Strings, suffix arrays, tries.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS203",
+          "consulteLe": "2026-12-22",
+          "sha256": "deaf47a5592ce4c76706cdac6acdaabda77bcef4dca3c6785e8ca9ec81f8a77f"
+        }
+      }
+    },
+    {
+      "code": "CS204",
+      "titre": "Algorithms & Data Structures Lab",
+      "credits": 5,
+      "heures": "1 h de travaux dirigés et 3 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS204",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Programming Laboratory will be set in consonance with the material covered in CS203. The programming assignments could be in object oriented programming languages like C++ or Java or Python.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS204",
+          "consulteLe": "2026-12-22",
+          "sha256": "618bc850b1979184919a0497a4f962e6d1cbabf7a1b24f1991294b30dbae8bb8"
+        }
+      }
+    },
+    {
+      "code": "CS205",
+      "titre": "Formal Languages, Automata Theory & Computation",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS205",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Alphabets, languages, grammars. Regular languages: regular expressions, finite automata, linear grammars. Context-free languages: pushdown automata, context-free grammars. Recursive languages. Recursively enumerable languages: Turing machines, unrestricted grammars. Operations on formal languages and their properties. Chomsky hierarchy. Decision questions on languages. Church's thesis. Undecidability. NP completeness. Cook-Levin Theorem.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS205",
+          "consulteLe": "2026-12-22",
+          "sha256": "58c916cc7a375ebbd08f886695a8d46a4d439cf505fd2900b22e645dc395617f"
+        }
+      }
+    },
+    {
+      "code": "CS207",
+      "titre": "Design & Analysis of Algorithms",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS207",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Algorithm design techniques: the greedy method, divide-and-conquer, dynamic programming, backtracking, branch and bound, local search. Priority Queues: binomial heaps, Fibonacci heaps. Amortized analysis: techniques, some examples like Fibonacci heaps, Soft heap of Kaplan and Zwick, or the disjoint-set union-find data structure. Graph Algorithms: strong connectivity, biconnectivity, topological sort, minimum spanning trees, single pair shortest paths, all pair shortest paths, network flow. String matching algorithms. Introduction to a selection from the following topics: randomized algorithms, approximation algorithms, algebraic and number theoretic algorithms, parallel/distributed algorithms, parameterized algorithms. Complexity classes P, NP, PSPACE; reducibility, NP-hard and NP-complete problems.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS207",
+          "consulteLe": "2026-12-22",
+          "sha256": "3a203bee473fc5f413b9fbd808e7dcf2e877af8b7544adbe776fa46ba1f7ea89"
+        }
+      }
+    },
+    {
+      "code": "CS2101L",
+      "titre": "System Sofware Lab.",
+      "credits": 3,
+      "heures": "3 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS2101L",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Overview of Unix system: commands and utilities; Basic Linux administration and installation: grub, dpkg/rpm, apt-get/yum, disk partitioning; Basic Linux utilities: logging, backup, authentication; System monitoring tools: top, htop, iotop, df, du, iostat, vmstat Program maintenance: make, sccs, git, debugging with gdb and ddd; Advanced debugging and profiling: strace, ltrace, perf, valgrind; Archiving: gz, tar; shell use: redirection, bashrc, cshrc, environment variables; Regular expression parsing: grep, egrep, sed, awk; Shell programming: bash; Process and resource management: fork, exec, wait, signal handling, proc filesystem exploration, file structure and devices and inter-process communication; Containers and virtualization: basics of docker, concept of containers vs VMs",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS2101L",
+          "consulteLe": "2026-12-22",
+          "sha256": "bcef1a0a135cfb456d187754daf68b9a627977a51d6a327bd5041b03dd6e9ae2"
+        }
+      }
+    },
+    {
+      "code": "CS2102",
+      "titre": "Compiler Design",
+      "credits": 6,
+      "heures": "2 h de cours et 2 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS2102",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Foundations of modern compilers: Lexical analysis and DFA-based scanners; Fast parsing techniques; Syntax-Directed Translation (SDT); Context-sensitive analysis; Abstract Syntax Trees (AST) for modern languages; Intermediate Code Generation: Linear vs. Graph-based IR; Three-address code; Static Single Assignment (SSA) form; Introduction to Multi-Level IR (MLIR);Static Analysis & Optimization: Local optimization and Basic Block analysis; Dataflow analysis frameworks (Constant propagation, Liveness analysis, Common Sub-expression Elimination); Control Flow Graph (CFG) optimizations; Loop transformations; Inter-procedural analysis; The Backend: Instruction selection (Maximal Munch, DAG-based); Register allocation (Graph coloring, Linear scan); Instruction scheduling for ILP; Run-time Environments: Just-In-Time (JIT) compilation; Garbage collection algorithms; Virtual Machines and Managed Runtimes; Memory Hierarchy Optimizations: Cache-locality transformations; Data layout optimizations for many-core systems; Programming exercises will be given on implementing key compiler modules, including lexer/parser construction, AST and IR generation, semantic analysis, and basic optimization passes.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS2102",
+          "consulteLe": "2026-12-22",
+          "sha256": "e74b5e23bdbd3beca8d5f7133ffc65ada9facb0be50c65db4c1cbbc23a823066"
+        }
+      }
+    },
+    {
+      "code": "CS2103",
+      "titre": "Operating Systems",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS2103",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction to Operating Systems, OS structure and components, Introduction to Process concept- states, PCB, context switching, process creation and termination, threads, inter-process communication using pipes, shared memory, message queues, sockets. CPU scheduling algorithms, scheduling criteria, multi-core scheduling considerations, and real-time scheduling concepts; Introduction to critical section, mutual exclusion, semaphores, monitors and condition variables. Classical synchronization problems. Introduction to Deadlocks-resource allocation graph, detection, prevention, avoidance, Banker `s algorithm, recovery mechanism; Contiguous memory allocation, fixed and variable partitioning, fitting strategies, memory fragmentation and compaction, non-contiguous memory allocation, segmentation, paging, virtual memory page tables, and buddy system allocation. Demand paging, page fault, page replacement algorithms, frame allocation strategies, thrashing and working set model, swap space management, and memory-mapped files; Secondary storage structure, disk scheduling algorithms, disk management. RAID levels. File and directory structures, file system implementation, file allocation methods, free space management, directory implementation, file system mounting and journaling, and log-structured file systems. Device drivers, interrupt handlers, buffering, caching and spooling strategies; Protection domains and access control, authentication mechanisms, security threats overview, encryption and firewall; Introduction to virtualization, Type 1 and Type 2 hypervisors, containers and OS-level virtualization concepts, and introduction to distributed OS concepts.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS2103",
+          "consulteLe": "2026-12-22",
+          "sha256": "2bd5f9f01fb46776ebd02957977e275b129bf14212272c35c2670b431d5506e2"
+        }
+      }
+    },
+    {
+      "code": "CS2104L",
+      "titre": "Operating Systems Lab",
+      "credits": 4,
+      "heures": "4 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS2104L",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Linux system programming assignments covering process management, threads, IPC, and synchronization using POSIX APIs; Kernel-level programming assignments to understand and build parts of an OS kernel using any Toy OS such as xv6, including adding system calls, modifying the process scheduler, synchronization features, implementing virtual memory policies, and extending the file system.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS2104L",
+          "consulteLe": "2026-12-22",
+          "sha256": "10afbc8724ce7871e481bfb03d871f755944af56809b09822eeabab320ce5d31"
+        }
+      }
+    },
+    {
+      "code": "CS2201",
+      "titre": "Computer Organization and Architecture",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS2201",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction to arithmetic circuits: Review of Fixed-point representation, Booth's multiplication, restoring and non-restoring division circuits, character encoding basics, IEEE 754 floating-point arithmetic circuits. Instruction Set Architecture: Principles of ISA design, instruction formats and encoding, addressing modes, Introduction to assembly language programming using a modern RISC ISA; Processor Design: Single-cycle data path design and control unit, Introduction to 5-stage RISC instruction pipeline, pipeline hazards, hazard mitigation techniques, branch prediction. Introduction to static and dynamic scheduling, out-of-order execution and speculative execution; Memory System: Cache memory - mapping, cache replacement policies and write strategies, cache performance analysis, cache optimization techniques, Introduction to DRAM organization, Introduction to Non-Volatile Memory organization. High Bandwidth Memory; Input-Output Systems: Introduction to hard disk organization, SSDs. Introduction to I/O transfer mechanisms, DMA, interrupt handling, I/O interfaces and buses, PCIe, PCIx, USB and CXL standards; Introduction to Multicore architectures: Superscalar processor and Multi-core designs, Introduction to GPU architecture and heterogeneous computing. Introduction to domain specific accelerator.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS2201",
+          "consulteLe": "2026-12-22",
+          "sha256": "43f385dbda56ca0c425956943198364a354e035f8f717f0b81b8d67133392d66"
+        }
+      }
+    },
+    {
+      "code": "CS2202L",
+      "titre": "Hardware Lab",
+      "credits": 5,
+      "heures": "1 h de travaux dirigés et 3 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS2202L",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "For topics covered in courses CS1215: Breadboard based design; FPGA based design; HDL based Synthesis; RTL Design; Processor Design; AIG based optimizations; ROBDD based optimizations; Tutorial: FPGA; Verilog HDL; System Verilog Assertions;",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS2202L",
+          "consulteLe": "2026-12-22",
+          "sha256": "8080fe9ae787310f5ae6291f6470d9ec903ce0d480d29f3c7f2bf53db6d1cbb1"
+        }
+      }
+    },
+    {
+      "code": "CS221",
+      "titre": "Digital Design",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS221",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Review of Boolean algebra and logic minimisation; design of combinational logic blocks (MUX, DeMUX, encoder, decoder, adders, multipliers, etc.); design using combinational logic blocks; sequential circuit design: flip-flops, FSM, registers, counters, state tables and diagrams, state minimization, excitation functions of memory elements, synthesis of synchronous sequential circuits; representation and synthesis using ASM charts; specification and synthesis of asynchronous sequential machines; basics of FPGA architecture; progamming using HDLs.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS221",
+          "consulteLe": "2026-12-22",
+          "sha256": "1245016a0c2dc2da9cdaa8613292bfde3845ca5d03869687cf82f7b37a59c992"
+        }
+      }
+    },
+    {
+      "code": "CS223",
+      "titre": "Computer Architecture & Organization",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS223",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Functional units of a computer: CPU, memory, I/O; instruction set architecture: instruction format, addressing modes, ISAs for common CPUs and assembly languages; data representation: signed number representation, fixed and floating point representations; processor design: datapath components, control unit, pipelining and hazards; memory: concept of hierarchical memory organization, cache memory, mapping functions and replacement algorithms, main memory organisation, virtual memory; Input-Output: I/O transfers - program controlled, interrupt driven and DMA, I/O devices - secondary storage; Introduction to multi-core architectures.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS223",
+          "consulteLe": "2026-12-22",
+          "sha256": "2d976b3ccb032b76abd6dfee26be277bff746a8645f28e8a3a8f61acae680da5"
+        }
+      }
+    },
+    {
+      "code": "CS224",
+      "titre": "Hardware Lab",
+      "credits": 6,
+      "heures": "1 h de travaux dirigés et 4 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS224",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "For topics covered in courses CS221 and CS223: Breadboard based design; FPGA based design; HDL based synthesis.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS224",
+          "consulteLe": "2026-12-22",
+          "sha256": "19b2f8b6bfb1a09de3155e5522563e11f7c37a6aab9d8798033ac8ff927b07cd"
+        }
+      }
+    },
+    {
+      "code": "CS2301",
+      "titre": "Machine Learning",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS2301",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction to machine learning: Learning paradigms and applications, supervised vs unsupervised learning, training and test data, generalization and overfitting, model evaluation metrics; Models for Regression: Linear regression, least squares estimation, basis function expansion, bias-variance trade-off, regularization methods including ridge regression; Models for Classification: Classification framework, decision boundaries, logistic regression, multiclass softmax regression, discriminative vs generative classification, perceptron learning algorithm, regularization and model selection, KNN classification, Decision trees; Neural Networks: Multilayer perceptrons, network architectures, activation functions, forward propagation, backpropagation learning algorithm, gradient descent optimization, regularization and generalization in neural networks; Kernel Methods: Kernel functions, kernel trick, feature space transformations, support vector machines, margin maximization, kernel regression, kernel classification, sparse kernel machines and relevance vector machines; Unsupervised Learning and Dimensionality Reduction: Clustering methods including k-means, vector quantization, principal component analysis (PCA), probabilistic PCA; Introduction to Reinforcement Learning;",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS2301",
+          "consulteLe": "2026-12-22",
+          "sha256": "f1dc8983e1c8c7a4db75ac34fece2f42a2ede823965967d69de7e370c79487cf"
+        }
+      }
+    },
+    {
+      "code": "CS2302L",
+      "titre": "Data Visualization Lab",
+      "credits": 5,
+      "heures": "1 h de travaux dirigés et 3 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS2302L",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Foundations of Data Visualization: Importance of visual perception, Data-ink ratio and cognitive load; Different stages of visualization; Data types and preprocessing; Families of Chart Types and Applications: Comparison charts, Distribution charts, Relationship & Correlation charts, Trend and Time-series charts, Part-to-whole and Hierarchical charts; Geospatial and specialized charts; Grammar of Graphics: Building blocks of a graphic, Practical application; Data Storytelling and Dashboards: Interactive visualizations, Dashboards and Infographics.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS2302L",
+          "consulteLe": "2026-12-22",
+          "sha256": "acf70104acd54916862f427d522322a2c999026641bfa5d169c279b450058715"
+        }
+      }
+    },
+    {
+      "code": "CS242",
+      "titre": "System Sofware Lab.",
+      "credits": 5,
+      "heures": "1 h de travaux dirigés et 3 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS242",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Overview of Unix system, commands and utilities; basic Linux administration and installation: grub, rpm, yum, disk partitioning; basic Linux utilities, logging, backup, authentication; internet mail system: send mail, elm, mail administration; program maintenance: make, sccs, debugging with gdb and ddd; archiving: shar, tar; shell use: redirection, .cshrc, environment variables; regular expression parsing: grep, egrep, sed, awk; Unix system calls related to processes, the file structure & devices and inter-process communication; shell programming: bash; scripting Languages like Perl, Python, Java Script; documentation and presentation: document writing and slides using LaTex.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS242",
+          "consulteLe": "2026-12-22",
+          "sha256": "287deb35cee89b89f8d40c26df9224ecc0ca341dd2b1722027db9800e9603874"
+        }
+      }
+    },
+    {
+      "code": "CS245",
+      "titre": "Database Management Systems",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS245",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Using DBMS as a black box: ER Model, relational model and algebras, SQL, normalization. Internals of relational DBMS: file organizations, indexing (tree, hash, and bitmap), implementation of relational operators. Transaction management: ACID properties, concurrency control, crash recovery. Non-relational DBMS: consistency and availability trade-offs, NoSQL DBMS (key-value, document, and graph).",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS245",
+          "consulteLe": "2026-12-22",
+          "sha256": "e7555d146d87c514ee2cd27269ed13abc3fce602ecf5e40567c9d2e11ea74e36"
+        }
+      }
+    },
+    {
+      "code": "CS246",
+      "titre": "Database Management Systems Lab",
+      "credits": 4,
+      "heures": "4 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS246",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Using a relational DBMS: Writing SQL queries, accessing a DBMS from an external application. Implementing of parts of DBMS such as various file organizations, indexing methods (Tree/ Hash/ Bitmap), external sorting algorithms, concurrency control schemes, and crash recovery schemes. Non-relational DBMS; performance comparison of a non-relational DBMS with a relational DBMS for an application.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS246",
+          "consulteLe": "2026-12-22",
+          "sha256": "7b66715db0f97f9119408476d45fb67b6408b2b8cdabaacc211e355bc7b99765"
+        }
+      }
+    },
+    {
+      "code": "CS3101",
+      "titre": "Computer Networks",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS3101",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Structure of Internet: Applications (HTTP, Multimedia, P2P), DNS, Overlays, CDN, TCP/IP Layered Architecture, Performance Metrics, Switching and Multiplexing; Link Layer: Encoding, Framing, Error Detection, Reliable transmission, Multi-access networks (Ethernet, WiFi), medium access control, switching in Ethernet; Network Layer: Centralized vs Distributed Control, Control plane and Data plane, Principles of SDN, IP forwarding and routing, router architecture, queueing disciplines, CIDR Addressing, Intra-domain routing, Inter-domain routing, MPLS. Transport Layer: Flow control, Congestion Control, UDP, TCP. Network Security: Attacks in networks, Basic Principles of Ciphers, Authentication protocols, Secure communication protocols (TLS, QUIC, IPSec, VPN).",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS3101",
+          "consulteLe": "2026-12-22",
+          "sha256": "f99376d8094d859f220b7932315f3ba324319d01daa2fc3461c760b12e725d43"
+        }
+      }
+    },
+    {
+      "code": "CS3102L",
+      "titre": "Networks Lab",
+      "credits": 4,
+      "heures": "4 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS3102L",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Assignments using Unix network measurement and analysis tools, Wireshark, Socket interface and programming, Network Simulators (ns3, Mininet).",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS3102L",
+          "consulteLe": "2026-12-22",
+          "sha256": "53173b64b56a26547ff6b291e10b7f0832fe45835688f53deb3dfb7d0c29469a"
+        }
+      }
+    },
+    {
+      "code": "CS3103",
+      "titre": "Database Management Systems",
+      "credits": 7,
+      "heures": "2 h de cours et 3 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS3103",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction: Purpose of Database and DBMS, Components of DBMS; Relational Languages: Introduction to relational model, Relational Algebra; SQL: Introduction to SQL, Integrity Constraints; Database Design: ER Model, relational model and algebras, Functional Dependencies, Normalization. Transaction Management: Transactions, ACID properties, concurrency control, recovery system; Storage Management System: Physical storage systems, File Organization, Indexing;",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS3103",
+          "consulteLe": "2026-12-22",
+          "sha256": "fda95f4c1353410f53b5da263f8836277d73a7cc8dd6bdb06cb777fdf7d387e5"
+        }
+      }
+    },
+    {
+      "code": "CS3104",
+      "titre": "Security in Computing",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS3104",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Foundational Concepts: Fundamental Goals of Security, CIA Triad, Threat Modeling Security Attacks; Encryption and Decryption (symmetric key and public key), cryptographic hashing, digital signatures, trust architecture, message authentication; User authentication schemes (password, biometric, OTP, Captcha etc); Entity authentication and key establishment, Key sharing mechanisms (e.g. DH), password-authenticated key exchange (e.g. EKE, SPEKE); OS Security: Memory Protection, unauthorized memory access, security measures in memory and file access, object permissions, access control models - ACL, file-based and role-based, kernel security, protection rings, system call filtering, Secure boot and hardware-based root of trust; Software Security: Data type vulnerabilities, unintentional program oversights, buffer overflow (stack and heap), malware (viruses, worms, Trojans, rootkit), ransomware and botnets, countermeasures, sandboxing. Database Security: SQL Injection Attacks, Database Access Control, Inference, Data Masking and Encryption; Web and Internet Security: Certificates, CA/PKI architecture, public key distribution, Cookies and DOM, Malicious scripts, XSS, Man-in-the middle attacks, DDOS attacks, Privacy concepts, Anonymous browsing, Sniffers and Scanners, Intrusion detection.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS3104",
+          "consulteLe": "2026-12-22",
+          "sha256": "5fa1af2c97c117b10477d4c216342bf3784d0dd61cb362a93f20cd60cb0c3511"
+        }
+      }
+    },
+    {
+      "code": "CS3105H",
+      "titre": "Software Engineering",
+      "credits": 3,
+      "heures": "2 h de cours et 2 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS3105H",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction to Software Engineering: Software crisis and evolution, Software engineering principles, Software process models: Waterfall Model, Incremental Model, Spiral Model, Agile Methodologies, Unified Process; Requirements Engineering: Requirements elicitation techniques, Functional and non-functional requirements, Software Requirements Specification (SRS), Use Case Modeling, Requirements validation and management; Software Design: Design principles (modularity, abstraction), Architectural design; UML diagrams: Class diagram, Sequence diagram, Activity diagram, Design patterns; Software Development & Implementation: Coding standards and best practices, Version control systems Code review and refactoring; Software Testing: Testing fundamentals, Development testing, Release testing, User testing, Levels development testing: Unit testing, Integration testing, System testing; Testing techniques: Black-box testing, White-box testing, Test case design, Automation testing, Real-time testing; Software Project Management: Project planning and scheduling, Cost estimation models, Risk management, Software quality assurance, Configuration management, DevOps.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS3105H",
+          "consulteLe": "2026-12-22",
+          "sha256": "a44318c946904cb6ddf55de88d4a1f1eb6b471aaa8c9117884401a99362f54bf"
+        }
+      }
+    },
+    {
+      "code": "CS3106H",
+      "titre": "Introduction to NoSQL",
+      "credits": null,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS3106H",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Overview of NoSQL Databases: Motivation for NoSQL databases, limitations of relational databases, characteristics of modern data-intensive applications, overview of NoSQL database categories; Aggregate Data Models: Concept of aggregates, differences between relational and aggregate-oriented data models, implications for scalability and distribution; Key-Value and Document Databases: Key-value data model, document data representation, schema flexibility, indexing and query mechanisms, typical application scenarios; Column-Family Databases: Wide-column data model, column families, sparse storage, row keys, distributed storage and retrieval mechanisms; Graph Databases: Graph data model with nodes, edges and properties, graph traversal and query operations, applications involving highly connected data; Distribution Models: Replication, sharding, partitioning strategies and fault tolerance in distributed NoSQL systems;",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS3106H",
+          "consulteLe": "2026-12-22",
+          "sha256": "88612646f173230e008d47e6b5f14df9c4345a1a78d7bdd50bb0758e6db0ad2e"
+        }
+      }
+    },
+    {
+      "code": "CS3201",
+      "titre": "High Performance Computer Architecture",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS3201",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Parallel Processing Concepts; Levels and model of parallelism: instruction, transaction, task, thread, memory, function, data flow models, demand-driven computation; Pipeline processor; Parallel architectures: superscalar architectures, multi-core, multi-threaded; Memory System design: Cache, Cache Coherence, NVM, 3D stacked memory; NOC Design; Domain-Specific Architectures for AI and ML: architecture, programming and typical accelerated system with GPU, NPU and TPU; Power-aware and energy aware HPC Design; Warehouse scale computers: server and cloud; design issues in HPC: Load balancing, scheduling, synchronization and resource management; Performance analysis of parallel programs; HPC based on cluster, cloud and Grid computing: economic model, infrastructure, platform, computation as service;",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS3201",
+          "consulteLe": "2026-12-22",
+          "sha256": "984b367ba0fe1831c97d276d79a1ff4b988495404faac4043785ea121a0ecda3"
+        }
+      }
+    },
+    {
+      "code": "CS3301",
+      "titre": "Deep Learning",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS3301",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Model Architectures: Recurrent, Attention, Convolution, Transformers, Implementation in Python; Hardware for Deep Learning: Graphics Processing Unit, Tensor Processing Unit; Large Language Models: Pretraining, Finetuning, Reinforcement Learning, Knowledge Distillation; Emerging Concepts: Model Compression, Bias and Ethics, Model security;",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS3301",
+          "consulteLe": "2026-12-22",
+          "sha256": "2073ea9251b3368611408aabe4e18582e276e1bb123b92bafaea8019a92396ba"
+        }
+      }
+    },
+    {
+      "code": "CS341",
+      "titre": "Computer Networks",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS341",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Evolution of computer networks Data link layer: Framing, HDLC, PPP, sliding window protocols, medium access control, Token Ring, Wireless LAN Virtual circuit switching: Frame relay, ATM Network Layer: Internet addressing, IP, ARP, ICMP, CIDR, routing algorithms (RIP, OSPF, BGP) Transport Layer: UDP, TCP, flow control, congestion control Introduction to quality of service Application Layer: DNS, Web, email, authentication, encryption.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS341",
+          "consulteLe": "2026-12-22",
+          "sha256": "7a03fee2faf19c1d5fbcce2f01b4a7b42f2b550e7540de1f9cca434768b96641"
+        }
+      }
+    },
+    {
+      "code": "CS342",
+      "titre": "Computer Networks Lab",
+      "credits": 4,
+      "heures": "4 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS342",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Unix network measurement and analysis tools, Wireshark, Socket interface and programming, RPC, RMI, HTML, HTTP, CGI, XML, Assignments using Network Simulators.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS342",
+          "consulteLe": "2026-12-22",
+          "sha256": "2a88276731c733016850fca83c9b56ad75c1c8406bcf1ef3662f4992c6ba32b5"
+        }
+      }
+    },
+    {
+      "code": "CS343",
+      "titre": "Operating Systems",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS343",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Process Management: process, thread, scheduling Concurrency: mutual exclusion,synchronization, semaphores, deadlocks Memory Management: allocation, protection, hardware support, paging, segmentation Virtual Memory: demand paging, allocation, replacement, swapping, segmentation, TLBs File Management: naming, file operations and their implementation File Systems: allocation, free space management, directory management, mounting I/O Management: device drivers, disk scheduling.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS343",
+          "consulteLe": "2026-12-22",
+          "sha256": "b3e62fc9e692e2a8b64e69614f86ec6e66bfe51630c259ae5edcddebebbbe6ba"
+        }
+      }
+    },
+    {
+      "code": "CS344",
+      "titre": "Operating Systems Lab",
+      "credits": 4,
+      "heures": "4 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS344",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Programming assignments to build parts of an OS kernel. Use of a teachingpackage such as Nachos, Pintos.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS344",
+          "consulteLe": "2026-12-22",
+          "sha256": "8ca2929792cbebf0a6fffbf702a947d5ad37e747256a2ca191897d9287fb64b6"
+        }
+      }
+    },
+    {
+      "code": "CS345",
+      "titre": "Software Engineering",
+      "credits": 4,
+      "heures": "2 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS345",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction: software engineering principles, life cycle Requirement specification: styles, operational and descriptive Design: a brief concept on objects, data abstraction,inheritance, polymorphism, data encapsulation, software design using functional andobject oriented approaches, architectural, component-level and user interface design Brief introduction on database system (specially SQL, MySQL) Verification: testing, validation Software reuse: design patterns Software management Software Modeling: UML.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS345",
+          "consulteLe": "2026-12-22",
+          "sha256": "4fcee5dab0ef04aed278decc8a1846acb0fd014eb05f64ff8dc47a2e1093b2ef"
+        }
+      }
+    },
+    {
+      "code": "CS346",
+      "titre": "Software Engineering Lab",
+      "credits": 3,
+      "heures": "3 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS346",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Laboratory will be set in consonance with the material covered in CS242.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS346",
+          "consulteLe": "2026-12-22",
+          "sha256": "48d7017c4d9c5f58c3f263d3ac50635401fec3546815d0ba4eedb8aa28a058ff"
+        }
+      }
+    },
+    {
+      "code": "CS348",
+      "titre": "Implementation of Programming Language Lab",
+      "credits": 7,
+      "heures": "2 h de travaux dirigés et 3 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS348",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Assembly language programming: basic concepts of computer organization, instruction and data representation; Linux Assembly language; assembly language programming and simulation using X86; C-macro linker and loader; design of linkers and loaders in C: compile and go loader, absolute loaders, relocating loaders, direct linking loaders; programming assignments to build a compiler for a subset of a C-like programming language, using tools such as Lex / Flex / JLex and Yacc / Bison / CUP etc.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS348",
+          "consulteLe": "2026-12-22",
+          "sha256": "6e67db5af93c4823314c54a2f2a0611e70fc573b57ca591424eca67819849bae"
+        }
+      }
+    },
+    {
+      "code": "CS361",
+      "titre": "Machine Learning",
+      "credits": 6,
+      "heures": "3 h de cours par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS361",
+        "consulteLe": "2026-12-22"
+      },
+      "description": null
+    },
+    {
+      "code": "CS498",
+      "titre": "B.Tech. Project-I$",
+      "credits": 12,
+      "heures": "12 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS498",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Each student will undertake a sizeable project involving survey of literature, development of new techniques and/or implementation of systems, writing of reports etc. under the guidance of one or more faculty members.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS498",
+          "consulteLe": "2026-12-22",
+          "sha256": "68bb1c9a6fcda2ed518f461340cf2a52d06d26e43eb0a37af83e306dbbddc91b"
+        }
+      }
+    },
+    {
+      "code": "CS499",
+      "titre": "B.Tech. Project-II#",
+      "credits": 12,
+      "heures": "12 h de laboratoire par semaine",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS499",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Each student will undertake a sizeable project involving survey of literature, development of new techniques and/or implementation of systems, writing of reports etc. under the guidance of one or more faculty members.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS499",
+          "consulteLe": "2026-12-22",
+          "sha256": "a2958b6bc7ae75fe6512139a574d44fdb08cd2095d0338bf89b872a70745c02d"
+        }
+      }
+    },
+    {
+      "code": "CS5084",
+      "titre": "Parameterized algorithms",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5084",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction to Parameterized Algorithms, Kernelization: Formal definitions; kernels for vertex cover, edge clique cover; crown decomposition: vertex cover, maximum satisfiability; expansion lemma; kernels based on Linear programming; sunflower lemma: d-hitting set. Bounded Search trees: illustration of technique; vertex cover; feedback vertex set; vertex cover above LP; closest string. Iterative compression: illustration of technique; feedback vertex set in tournaments; feedback vertex set (FVS); odd cycle transversal. Randomization methods in parameterized algorithms: randomized algorithm for FVS; color coding technique: longest path; random separation; chromatic coding. Tree-width: Formal definition of path-width, path-decomposition, tree-width, tree-decomposition; dynamic programming on graphs of bounded tree-width; weighted independent set; dominating set; graph coloring. Advanced Kernelization algorithms: connected vertex cover on planar graphs; a quadratic kernel for FVS. Parameterized Intractability: Formal definition of parameterized reductions; examples of parameterized reductions; W-hierarchy. Lower bounds based on ETH and Kernelization: ETH: motivation and basic results; consequences of ETH for parameterized complexity.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5084",
+          "consulteLe": "2026-12-22",
+          "sha256": "5f42b6429631c38aeee42d085c14d8bc9cee4687b35bb17e69c9d5be543c1a8e"
+        }
+      }
+    },
+    {
+      "code": "CS5085",
+      "titre": "Formal Modelling and Analysis of Cyber-Physical Systems",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5085",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Modelling Discrete Systems: Finite state machines, automata, discrete-time, synchronous and asynchronous models of computation, invariants, safety and liveness requirements, deductive verification with theorem provers, satisfiability modulo theories;Temporal Logic and Model Checking: Kripke structures, branching time and linear-time temporal logics, model checking;Dynamical and hybrid system models: Continuous-time models, linear systems, feedback-control, stability, safety and reachability, hybrid dynamical models, timed automata, linear hybrid automata;Analysis techniques: Safety, reachability and stability verification, barrier certificates and Lyapunov functions, compositional techniques, abstraction and refinement, simulation and bisimulation;Advanced Topics: Verification of autonomous systems and systems with machine learning components;Case Studies: Examples of models from automotive, avionics, robotics, medical devices, etc., and their verification.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5085",
+          "consulteLe": "2026-12-22",
+          "sha256": "54e3d638862b33d58b419b9882a9ce46c2e0ddce0b2d0f3976917257df913497"
+        }
+      }
+    },
+    {
+      "code": "CS5086",
+      "titre": "Blockchain science and technology",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5086",
+        "consulteLe": "2026-12-22"
+      },
+      "description": null
+    },
+    {
+      "code": "CS5087",
+      "titre": "Automata, Logic and Games",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5087",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Preamble / Objectives: The objective of this course is to introduce the mathematical theory underlying the formal verification and automated synthesis of reactive systems. The main components of the course are (1) automata on infinite objects (words and trees) as a computational model, (2) various kinds of logic for specifying the behaviour of systems and (3) infinite games on finite graphs for modelling the interaction between a system and its environment.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5087",
+          "consulteLe": "2026-12-22",
+          "sha256": "4172861ad47872f8f0141e1d7ea29a615f8694b5723d653642e7bbf0596a1bf4"
+        }
+      }
+    },
+    {
+      "code": "CS5088",
+      "titre": "Computational Complexity",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5088",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Turing machines: determinism and non-determinism, time and space hierarchy theorems; Time complexity: P, NP, co-NP, EXP, NEXP, hierarchy theorems, PH; Space complexity: PSPACE, NPSPACE, L, NL, hierarchy theorems; Boolean Circuits: P/poly, NC, AC; Probabilistic complexity: RP, coRP, ZPP, BPP, PP; Interactive Proofs: IP=PSPACE.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5088",
+          "consulteLe": "2026-12-22",
+          "sha256": "f70135e993261c59fe5532bd734e00557f8ee579e85fe3975747438c3be4682a"
+        }
+      }
+    },
+    {
+      "code": "CS5089",
+      "titre": "Formal Methods For System Verification",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5089",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction to formal methods and hardware verification. Review of logics: Propositional Calculus and Predicate Calculus. Axioms and rules of Floyd-Hoare Logic. Application of Floyd-Hoare logic to verify hardware circuits. Describing hardware directly in higher order logic. Combinational and sequential behaviour of circuits. Specification of hardware systems. Introduction to Binary Decision Diagram (BDD) and modelling hardware with BDDs. Algorithms for BDD operations. Concept of OBDDs and ROBDDs and operation on ROBDDs. Introduction to Temporal Logic. Linear and Branching time temporal logic. Expressing properties in CTL and CTL*. CTL model checking algorithm. State space explosion problem: Symbolic data structure and symbolic model checking algorithms. Concept of on-the-fly model checking and automata-theoretic model checking. Study of verification tools: SMV and PVS.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5089",
+          "consulteLe": "2026-12-22",
+          "sha256": "db78dad689e1d6c825d89a01012261db0f21af9840b85adb07679228d0054599"
+        }
+      }
+    },
+    {
+      "code": "CS5090",
+      "titre": "Approximation Algorithms",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5090",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Approximation algorithms: Set cover, max-SAT, knapsack, bin packing, scheduling, spanners, Steiner trees, cuts, clustering, facility location, traveling salesman tour, network design, metric embeddings. Design techniques: greedy, local search, dynamic programming, linear program formulations, dual fitting, primal-dual method, rounding of linear/semidefinite programs, random sampling, derandomization, power of two solutions. Lower bounds on approximations and the relevant complexity classes.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5090",
+          "consulteLe": "2026-12-22",
+          "sha256": "cb0e56b9e027fa460b079efdae411bcb27151ca36cba75c352ea8e688a8b0a88"
+        }
+      }
+    },
+    {
+      "code": "CS5091",
+      "titre": "Computational Finance",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5091",
+        "consulteLe": "2026-12-22"
+      },
+      "description": null
+    },
+    {
+      "code": "CS5092",
+      "titre": "Information And Randomness",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5092",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Definitions of randomness: statistical (Martin-Loef, Solovay), based on program size complexity (Chaitin). Equivalence of the definitions. Random numbers: Properties of random and pseudo-random sequences. Provably secure pseudo-random generators. Examples of pseudo-random generators: Fake One-Time Pads, Period of a pRNG, Congruential Generators, Feedback Shift Generators, Blum-Blum-Shub Generator, Naor-Reingold Generator. Statistical tests for random numbers: Chi-square test, Kolmogorov-Smirnov test, empirical / theoretical / spectral tests. Non-uniform random sequences. Randomized algorithms. Derandomization techniques. Pseudo-random functions and permutations. Sequences of families of PSFs and PSPs. Applications: cryptographically strong hashing, prediction, learning, identify friend or foe, private-key encryption.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5092",
+          "consulteLe": "2026-12-22",
+          "sha256": "e0c13ff861ba292429bb6356aadda833315366d41b6b95f8365b708bc578218c"
+        }
+      }
+    },
+    {
+      "code": "CS5093",
+      "titre": "Computational Number Theory and Cryptography",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5093",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Modular Arithmetic: Solving Modular Linear Equations, the Chinese Remainder Theorem, Modular Exponentiation, and Discrete Logarithm Problem GCD Computation: Euclid's Algorithm, Extended Euclid's Algorithm Key Exchange: Diffie Hellman, ElGamal, Massey-Omura, Computation of Generators of Primes Public Key Cryptosystem: RSA, Different Attacks & Remedies Primality Testing: Pseudoprimality Testing, Quadratic Residues, Randomized Primality Test & Deterministic Polynomial Time Algorithm Factorization: Quadratic-Sieve Factoring Algorithm, Pollard-Rho Method Elliptic Curve Cryptosystem: Theory of Elliptic Curves, Elliptic Curve Encryption & Decryption Algorithms, Security of Elliptic Curves Cryptography, Elliptic Curve Factorization Cryptographic Hash Functions: MD5 Message Digest Algorithm, Secure Hash Algorithm (SHA-1), Security of Hash Functions & Birthday Attack Digital Signatures: Authentication Protocols, Digital Signature Standards (DSS).",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5093",
+          "consulteLe": "2026-12-22",
+          "sha256": "066fd52ce55f15682f043976a0bcccadf3d603ff9a07b2c8600fae9f4ff4f26f"
+        }
+      }
+    },
+    {
+      "code": "CS5094",
+      "titre": "Optimization Methods",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5094",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction to Linear Programming: Connections with Geometry. Simplex Method: Duality Theorem. Complementary Slackness. Farkes' Lemma. Revised Simplex Method.General LP Problems: Infeasibility. Sensitivity Analysis. Primal-Dual Algorithm: Applications to Network Flow and Matching. Efficient Algorithm: Linear Programming in fixed dimensions. Randomized Linear Programming. Integer Linear Programming: Total Unimodularity. Semidefinite Programming: Application to MAXSAT problems.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5094",
+          "consulteLe": "2026-12-22",
+          "sha256": "cf98bc68d48524574ea6d993c392a6a35e4ba1258bc24be5eca699c8fb04ef77"
+        }
+      }
+    },
+    {
+      "code": "CS5095",
+      "titre": "Logic In Computer Science",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5095",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Propositional Logic: Syntax, Proof System, Semantics, Soundness and completeness, Compactness, Normal Forms, Resolution, Horn Clauses, propositional satisfiability solvers, Complexity. First Order Logic: Syntax, Proof System, Semantics, Soundness and Completeness, Compactness, Herbrand Models, Unification and Resolution, Logic Programming and SLD Resolution, Decidability and Undecidability, Expressiveness, Ehrenfeucht-Fraisse Games, Applications. Modal Logic: Possibility and Necessity, Knowledge or Belief, Frames and Forcing, Modal Tableaux, Soundness and Completeness, Modal Axioms and Special Accessibility Relations, Logics of knowledge. Applications.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5095",
+          "consulteLe": "2026-12-22",
+          "sha256": "3e28494086011c246ca62a53c84cfd2cb6f6343daac405a184d22b36474b2422"
+        }
+      }
+    },
+    {
+      "code": "CS5096",
+      "titre": "Hierarchical Memory Algorithms",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5096",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Hierarchical memory levels performance characteristics Parallel disk model. Fundamental I/O operations. Design and analysis of efficient external memory algorithms for some representative problems. Sorting, permutation, searching. Depth first search, breadth first search, Minimum spanning forest, connected components, single source shortest path, transitive closure. hashing, string matching. External Memory Data Structures. Cache efficient algorithms. Applications in various areas, for example, Computational geometry.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5096",
+          "consulteLe": "2026-12-22",
+          "sha256": "3f4c664f4c4ea1b75c893afca53fe45e647a01c9d68a258705b96b5736ec5031"
+        }
+      }
+    },
+    {
+      "code": "CS5097",
+      "titre": "Randomized Algorithms",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5097",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Random numbers: Properties of a random sequence. Generating uniform random numbers: the linear congruential method and others. Statistical tests for random numbers: Chi-square test, Kolmogorov-Smirnov test, empirical / theoretical / spectral tests. Non-uniform random sequences. Tools and techniques of randomized algorithmics: game theoretic techniques, moments and deviations, tail inequalities, the probabilistic method: Lovasz Local Lemma, Markov chains and random walks, algebraic techniques. Applications: Data structures, hashing, linear programming, computational geometry problems, graph problems, approximate algorithms, parallel and distributed algorithms, cryptography, online algorithms. Derandomization techniques.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5097",
+          "consulteLe": "2026-12-22",
+          "sha256": "efe4c76c2ec1523631434b20ae8faf9fb3242e61a3fa4aeb717aa25ecf5a8ab8"
+        }
+      }
+    },
+    {
+      "code": "CS5098",
+      "titre": "Computational Geometry",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5098",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Algorithmic design paradigms (divide and conquer, incremental, sweep line, and prune and search) and basic data structures (segment and interval trees). Geometricsearching: point locations (slab and chain methods) and range searching (kD and range trees) Convex hull: Graham's scan, gift wrapping, quick hull, divide-and-conquer Voronoi diagram and Delaunay triangulation: properties and construction algorithms (sweep line and divide-and-conquer algorithms). Visibility and Art gallery problems, motion planning and shortest paths. Arrangements and duality Line segments intersection problem closest pair computation.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5098",
+          "consulteLe": "2026-12-22",
+          "sha256": "9a8dc7a87387ab7b3367365917ea446339157ce9e7ed9b7d1623cb174ca84ae5"
+        }
+      }
+    },
+    {
+      "code": "CS5099",
+      "titre": "Parallel Algorithm",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5099",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Theoretical models of parallel computation: variants of the PRAM model, interconnection networks, synchronous and asynchronous models. Performance of parallel algorithms. Basic techniques: balanced trees, recursive doubling, divide and conquer, partitioning, pipelining, accelerated cascading, symmetry breaking.List ranking, the Euler tour technique, tree contraction. Algorithms for searching, merging and sorting. Graph algorithms: Connected Components, Colouring. Parallel algorithms on interconnection networks and other architectures. Algorithms on asynchronous models. Limits to parallelizability. NC-reductions, P-completeness.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5099",
+          "consulteLe": "2026-12-22",
+          "sha256": "846706850e4245022ccfc817e9e882bad0d7286cdee50f3a5cfb1dd31990e5bf"
+        }
+      }
+    },
+    {
+      "code": "CS5187",
+      "titre": "Software Analysis",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5187",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Software Analysis: static, dynamic, and hybrid analysis; program invariants; soundness, completeness, undecidability; precision, recall, F-measure. Program Representation: abstract syntax trees, control flow graphs, intermediate representations, LLVM IR. Software Specifications: safety and liveness properties; pre-conditions, post-conditions, loop invariants, class invariants;code coverage, mutation analysis. Random Testing: fuzz testing, grammar-based fuzzing, coverage-guided fuzzing, concurrency testing. Dataflow Analysis: lattices, fixed-point computation, worklist algorithms; reaching definitions, available expressions, very busy expressions, live variables; interval analysis, widening. Pointer and Alias Analysis: may-alias and must-alias analysis, points-to graphs; Andersen's and Steensgaard's algorithms; flow-sensitivity, context-sensitivity, heap abstraction; control flow integrity. Constraint-Based Analysis: Datalog, intra-procedural and inter-procedural analysis, context sensitivity; SAT and SMT solvers. Automated Test Generation: specification-guided generation, random and systematic approaches. Type Systems: type rules, type checking, type soundness; type inference; flow-insensitive, flow-sensitive, path-sensitive analyses. Symbolic Execution: symbolic values, path conditions, computation trees, constraint solving; dynamic symbolic execution, comparison with random testing; applications in vulnerability detection. LLM-Assisted Software Analysis: LLM-guided test generation, LLM-based vulnerability discovery",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5187",
+          "consulteLe": "2026-12-22",
+          "sha256": "ab35d4355fac53f6f2268f927d4c33cf9108bea7c2baa4b872b068a8bc024611"
+        }
+      }
+    },
+    {
+      "code": "CS5188",
+      "titre": "Internet of Things",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5188",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction to IoT: What is IoT, Impact of IoT, IoT Challenges. IoT network architecture & design: oneM2M, IoTWF, Core functional stack, Data management stack. 'Things' in IoT: Sensors, Actuators, Smart objects, Basics of Sensor Networks. Communicating smart objects: Communication criteria, IoT access technologies- IEEE 802.15.4, IEEE 802.15.4e, IEEE 802.11ah, IEEE 1901.2a, NB-IoT. IoT Network Layer: IP as IoT network layer, 6LoWPAN, 6Lo, 6TiSCH, RPL. IoT Application Layer: IoT application transport methods, CoAP, MQTT. Data and Analytics for IoT: IoT Middleware, Data analytics for IoT, Big Data analytics tools and technology. IoT application case study: Smart City, Smart Grid, Smart Transportation, Smart Manufacturing, Smart Healthcare.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5188",
+          "consulteLe": "2026-12-22",
+          "sha256": "879fcafd5c46d46bce196c767db4de64d929d1f7fe595b24d66c7f0c35d5c516"
+        }
+      }
+    },
+    {
+      "code": "CS5189",
+      "titre": "Human Computer Interaction",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5189",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "HCI foundation: history, human abilities, state of the art in computing technology, interaction styles and paradigms; Design process: interaction design basics, HCI in software process, design rules and guidelines, implementation support (UI software), universal design; Interaction styles: direct manipulation, WIMP, web interface, natural language interaction; Evaluation techniques; Models in HCI: formal models, linguistic models, cognitive models (KLM/GOMS), cognitive architectures, hybrid models; Task analysis; Dialogue design; Advanced topics (overview) pervasive computing, CSCW, virtual reality, tangible user interface, multimedia.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5189",
+          "consulteLe": "2026-12-22",
+          "sha256": "4c6c89ca425f008a6c8d3630ea232439733757032b37672452b599a1600834fb"
+        }
+      }
+    },
+    {
+      "code": "CS5190",
+      "titre": "Intelligent Systems And Interfaces",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5190",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Language Processing: Computational Phonology: Issues, Phonological rules, Mapping text to phones, Prosody in TTS, Probabilistic models of pronunciation and Spelling, N-Grams. Syntax: Word classes and POS tagging, CFG for English, Lexicalized and Probabilistic Parsing. Semantics: Semantic representation, Semantic and Lexical analysis and Word sense disambiguation, IR. Pragmatics: Discourse, Dialogue agents, Natural Language Generation and Machine translation. Machine Learning: Data Mining: Association rules, Clustering, Decision Trees. Text Mining. Synergetic techniques: Genetic algorithms and ANN techniques for machine learning. Applications to bioinformatics. Intelligent Interfaces: Incorporating Intelligence: Requirements, design issues. Applications: Development of Intelligent interfaces for systems - Stand-alone systems like OS, Databases, Physical machines including robots. Web based applications like Tutoring systems, Web Mining, e-shopping.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5190",
+          "consulteLe": "2026-12-22",
+          "sha256": "2943154abf9afcb2f52784a1fb7377deb744ccedc7387eed59ad33923643dcc7"
+        }
+      }
+    },
+    {
+      "code": "CS5191",
+      "titre": "Virtual and Augment Reality Systems",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5191",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction: VR/AR experience; role of human sensory organs; hardware; software; interaction; Overview of interactive software development life cycle; Computer graphics: 3D pipeline; overview of pipeline stages; Computer vision: basic representation techniques; overview of object detection and recognition; introduction to SLAM; Immersive content delivery: Representation and projection techniques for 360 video, stereoscopic multimedia content; Basic HTTP-based adaptive streaming architectures (DASH,HLS); adaptive FoV-based streaming; 360 video delivery over CDNs; Edge-Cloud support for VR/AR applications; Future AR/VR applications (holoteleportation, telepresence etc); System design and implementation: Unity; VR and AR SDKs; case studies on VR and AR systems.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5191",
+          "consulteLe": "2026-12-22",
+          "sha256": "04b7dfc822e9aacf563f3241e07f15a315a31e2937f2b94c84cd08ebb66fe1e6"
+        }
+      }
+    },
+    {
+      "code": "CS5192",
+      "titre": "Performances Modelling Of Communication And Computer Systems",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5192",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Modelling philosophy and Principles: Discussion of several techniques of modelling; Introduction to Queuing theory and Markov chains: Queuing theory applied to study single and multiple server systems, statistical equilibrium, stationary processes, and ergodic processes; Monte Carlo simulation: Build simulation models from first principles, Discussion of the technique and theory of simulation, Start the simulation model as lab work; Mean Value analysis applied to multiprocessor systems; Workload Characterization: System dependent characterization, System independent characterization; Lagrangian and Eulerian views of job flow in systems; Communication Networks: Relation between bandwidth and latency; Sizing of Systems; Capacity Planning of systems; Software performance and Tuning; Software and Hardware monitors; Controlled experiments: Benchmarking and extrapolation of results to uncontrolled environment; Cloud Computing systems: performance framework.Laboratory Work: Simulation models will be explored using simulation tools.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5192",
+          "consulteLe": "2026-12-22",
+          "sha256": "f9de4e809f6d6a26fb32256b1339bba01b0b24406c2f4ce034756880defc52e4"
+        }
+      }
+    },
+    {
+      "code": "CS5193",
+      "titre": "Computer and Network Security",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5193",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Overview, vulnerabilities, risk assessment, incidents. Cryptography: Classical Cryptography, Symmetric Cryptography, Public Key (Asymmetric cryptography), Modern Cryptography, Hash Functions, Key Exchange. Review: Installing Unix and common service daemons (Unix Security, Windows NT Security, Ping, traceroute, TCP Dump, sniffer etc.), Networking. Security issues: Terminology (Integrity, Availability, Confidentiality, Non-repudiation, Authentication, Authorization/Access Control, accounting, auditing, Passive and Active Attacker, Interruption, Interception, Modification, Fabrication, Social Engineering), Vulnerabilities and Counter Measures (Viruses, worms, Trojan horses, backdoors, unused services, buffer overflows, RPC), Exploits (Buffer overflow, Port Scanning etc). Applications Security (System Security, Audit Logs Intrusion Detection, Wrappers, Password and remote authorization tools e.g. PGP, S/MIME, SSH, Netscape/SSL, SET, IPsec, Kerberos, Firewalls, VPN etc, Secure (commerce) Transaction over a network, Network Anonymity.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5193",
+          "consulteLe": "2026-12-22",
+          "sha256": "1a5ee99af7e78cf00bffeed0cd6182cd323fab9612a05773670b1602bd021139"
+        }
+      }
+    },
+    {
+      "code": "CS5194",
+      "titre": "Topics In Database Systems",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5194",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Mutual Consistency in Distributed Systems: Master-Slave systems, Voting algorithms, Ticketing algorithms. Concurrency Control Principles: Serializability, two phase commit, timestamps. Concurrency Control algorithms for Distributed Systems. Fault tolerance in Distributed Database Systems.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5194",
+          "consulteLe": "2026-12-22",
+          "sha256": "1999542a29ddd1989eb98ab6b1c1ac7290363fc2009d7ea6798acc892c7bdd6e"
+        }
+      }
+    },
+    {
+      "code": "CS5195",
+      "titre": "Distributed Systems",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5195",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction to distributed computing models. Issues in distribution of data and control: Clock synchronization, agreement, deadlock detection, termination detection etc. Distributed file servers: Concurrency control and recovery, resiliency etc. Distributed programming environments: Communication primitives, selected case studies. (Note: Some topics may be added/deleted to suit specific offerings of the course)",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5195",
+          "consulteLe": "2026-12-22",
+          "sha256": "ed991bcc8d8167a05e582d5379acb10d3edc4861e7362c5e9424a35154f980d8"
+        }
+      }
+    },
+    {
+      "code": "CS5196",
+      "titre": "Distributed Systems",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5196",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction to distributed computing models. Issues in distribution of data and control: Clock synchronization, agreement, deadlock detection, termination detection etc. Distributed file servers: Concurrency control and recovery, resiliency etc. Distributed programming environments: Communication primitives, selected case studies. (Note: Some topics may be added/deleted to suit specific offerings of the course)",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5196",
+          "consulteLe": "2026-12-22",
+          "sha256": "6f3511107309a69dff8e84569b53f88a064bfef523c58b0a0a7884d2513b4528"
+        }
+      }
+    },
+    {
+      "code": "CS5197",
+      "titre": "Advanced Compilers",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5197",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction to code optimization, efficient code generation and parallelizing compilers. Data-flow analysis : Classical theory, bi-directional flows, unified algorithms etc. Efficient code generation: Algorithms, register allocation heuristics and automated tools. Parallelism detection : Data dependence, control dependence, various restructuring transformations on loops. Inter-procedural analysis : Constant propagation, data dependence etc. Selected case studies.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5197",
+          "consulteLe": "2026-12-22",
+          "sha256": "57800aa5adafda2e2dfdd965a8b52516f0e46fb9cea16b5e5cc12fffe6d1bc66"
+        }
+      }
+    },
+    {
+      "code": "CS5198",
+      "titre": "Semantics Of Programming Languages",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5198",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Overview of programming language constructs like procedures, jumps, non-determinism, continuations. Introduction to semantic systems. Operational semantics: Labelled transition systems, semantics of a simple language. Denotational semantics: lambda-calculus, semantics of a simple language with loops. Axiomatic semantics: Hoare logic, semantics of a subset of Pascal. Reasoning about concurrent features in programming languages using modal logic.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5198",
+          "consulteLe": "2026-12-22",
+          "sha256": "1185a0aaf2d8cf8c261c3f1d6448b375c82f1c7b5e6a2e40ceb66049963de9cf"
+        }
+      }
+    },
+    {
+      "code": "CS5199",
+      "titre": "Wireless Networks",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5199",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction to wireless communication systems and networks; Wireless technologies: Cellular wireless networks and systems principles. Antennas and radio propagation. Signal encoding and modulation techniques. Spread spectrum. Coding and error control. Wireless Networking: Multiple access techniques. Mobile IP and WAP. Wireless systems and standards. Wireless LANs: Wireless LAN technology. Wireless standard (IEEE 802.11 etc.). Ad-hoc Networks. Bluetooth.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5199",
+          "consulteLe": "2026-12-22",
+          "sha256": "70adad0d8163451a00c370649a4f111ca1e35e3da3cd64de89fcddef46d30c63"
+        }
+      }
+    },
+    {
+      "code": "CS5289",
+      "titre": "Advanced Memory Systems",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5289",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Modern computing systems are often limited by memory performance, energy consumption, and data movement. Emerging technologies such as 3D-stacked memories and non-volatile memories are changing the design of memory systems. This course introduces modern memory architectures including DRAM systems, 3D-stacked memories, and emerging non-volatile memories. It also discusses performance, energy, and thermal challenges, and system-level techniques for efficient memory usage in workloads such as machine learning and data-intensive applications. Content: Memory System Fundamentals: Memory hierarchy, locality, latency, bandwidth, energy, memory wall; DRAM Architecture and Operation: DRAM organization, banks, rows, timing parameters, refresh mechanisms, memory controllers; Memory System Optimization: Row buffer management, memory scheduling policies, memory-level parallelism, address mapping techniques; Advanced DRAM Systems: Multi-channel memories, high-bandwidth memory systems, memory scalability issues; 3D-Stacked Memories: TSV-based integration, architectures such as HBM and HMC, architectural benefits and design challenges; Thermal Challenges in 3D Systems: Power density, thermal hotspots, thermal modeling, dynamic thermal management techniques; Emerging Non-Volatile Memories: PCM, STT-MRAM, ReRAM, device characteristics, latency, endurance and retention trade-offs; Hybrid Memory Systems: DRAM?NVM integration, data placement policies, write reduction techniques, endurance management; Memory Systems for Modern Workloads: Memory challenges in machine learning and data-intensive applications; Research Trends: Case studies from recent architecture research on 3D memory systems and NVM-based computing.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5289",
+          "consulteLe": "2026-12-22",
+          "sha256": "145c7713585c22eee5f9c341750740147629b54d793959065c738e00c3b75b6c"
+        }
+      }
+    },
+    {
+      "code": "CS5290",
+      "titre": "Memory-Centric Computing Architectures",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5290",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "This course introduces architectural approaches that reduce data movement by bringing computation closer to memory. It begins with a brief review of the memory hierarchy and the memory wall problem, followed by an overview of computation patterns in AI workloads. The course then covers near-memory and in-memory computing architectures. In-memory computing is discussed using ReRAM crossbar arrays as a case study for logic operations and neural network inference. The course also examines reliability issues, fault models, and possible security vulnerabilities in such systems. It concludes with an introduction to neuromorphic computing architectures inspired by biological neural systems. Content: Computer Architecture Foundations: Processor performance metrics, instruction-level parallelism, pipelining, memory hierarchy organization, cache design principles, memory latency and bandwidth. Memory Wall and Data Movement: Processor?memory performance gap, bandwidth and energy bottlenecks, roofline performance model, workload characterization for data-intensive applications. AI Workloads and Accelerator Architectures: Neural network computation patterns, matrix multiplication and convolution dataflows, data reuse strategies, memory traffic analysis, design principles of neural network accelerators. Near-Memory Architectures: Data-centric computing paradigms, processing-in-memory concepts, 3D-stacked memory integration, high-bandwidth memory architectures, near-memory accelerator design, system-level composition. In-Memory Computing Architectures: Analog and digital compute-in-memory models, crossbar array organization, in-memory matrix?vector multiplication, precision and scalability constraints; Case study-ReRAM crossbar arrays for logic operations and neural network inference. Reliability, Faults and Security: Fault models in memory-centric systems, process variability and noise effects, fault propagation in neural computations, redundancy techniques, reliability-aware design, fault injection attacks and data integrity vulnerabilities. Neuromorphic Computing Architectures: Biological foundations of neural computation, spiking neuron models, spiking neural network architectures, event-driven processing, neuromorphic processor design.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5290",
+          "consulteLe": "2026-12-22",
+          "sha256": "e8cdfba8b8fb0e6d9aadc93b3b0c326637787c840baacd43c47f9a5e57542adf"
+        }
+      }
+    },
+    {
+      "code": "CS5291",
+      "titre": "C-Based VLSI Design: Synthesis, Optimization and Verification",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5291",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Overview:The C-Based design has many advantages compared to traditional RTL design. First, it increases the design productivity, which allows design teams to meet the increasingly stringent time-to-market requirements. Second, the ability to create smaller designs compared to hand-coded RTL due to its ability to maximize resource sharing. Lastly the possibility of generating a set of micro-architectures with different area vs. performance trade-offs without having to modify the original behavioral description, also called Design Space Exploration (DSE) are some of them. This course focuses on all aspects of automatic hardware synthesis from C-code using high-level synthesis. Course Syllabus:Electronic Design Automation flow: Overview of high-level synthesis, logic synthesis and physical synthesis;High-level Synthesis (HLS) Fundamentals: Overview HLS flow, Scheduling Techniques, Resource sharing and Binding Techniques, Data-path and Controller Generation Techniques;Impact of C-coding style on Hardware: Data types, Synthesis of Loops, Functions, RAM, ROM, Shift register inference from arrays;Impact of Compiler Optimization in HLS results: Impact of Compiler optimizations like copy propagation, constant propagation, common sub-expression elimination, loop transformations, code motions, etc., in HLS results;Advanced Topics: Relative Scheduling, IO scheduling modes - cycle fixed scheduling modes, super-fixed scheduling modes, free-floating scheduling mode, Pipelining, Handshaking, System Design, High-Level Synthesis for FPGA;RTL Optimizations Techniques: Various optimization techniques to improve latency, area and power in C-based VLSI designs;High-level Synthesis Verification: Simulation based verification, Translation validation. Equivalence Checking between C and RTL;",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5291",
+          "consulteLe": "2026-12-22",
+          "sha256": "750f9e61fdb1e2e89480698afd73ef5b8d8277700d3fce6150178d17d206ba1f"
+        }
+      }
+    },
+    {
+      "code": "CS5292",
+      "titre": "High Performance Computing",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5292",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Parallel Processing Concepts; Levels and model of parallelism: instruction, transaction, task, thread, memory, function, data flow models, demand-driven computation; Parallel architectures: superscalar architectures, multi-core, multi-threaded, server and cloud; Fundamental design issues in HPC: Load balancing, scheduling, synchronization and resource management; Operating systems for scalable HPC; Parallel languages and programming environments; OpenMP, Pthread, MPI, java, Cilk; Performance analysis of parallel algorithms; Fundamental limitations in HPC: bandwidth, latency and latency hiding techniques; Benchmarking HPC: scientific, engineering, commercial applications and workloads; Scalable storage systems: RAID, SSD cache, SAS, SAN; HPC based on cluster, cloud, and grid computing: economic model, infrastructure, platform, computation as service; Accelerated HPC: architecture, programming and typical accelerated system with GPU, FPGA, Xeon Phi, Cell BE; Power-aware HPC Design: computing and communication, processing, memory design, interconnect design, power management; Advanced topics: peta scale computing; big data processing, optics in HPC, quantum computers.HPC programming assignments: Hands on experiment and programming on parallel machine and HPC cluster using Pthread, OpenMP, MPI, Nvidia Cuda and Cilk. Also there will be some hands on experiments on standard multiprocessor simulator or cloud simulator.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5292",
+          "consulteLe": "2026-12-22",
+          "sha256": "5ca1dccabcf29fb1408aff24307c669a4c545f26ec65ea6415cb29a0408ef9d2"
+        }
+      }
+    },
+    {
+      "code": "CS5293",
+      "titre": "Parallel Computer Architecture",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5293",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Why Parallel Computer Architecture Fundamental Design Issues Perspectives on Parallel Programming Shared Memory Multiprocessors, Protocol Design Space, Evaluating Protocol Design Trade-Off Snoop-Based Multiprocessor Design Scalable Multiprocessors Directory Based Cache Coherence Hardware-Software Trade-offs Latency Tolerance Interconnection Networks, Design, Routing protocols Superscalar organisation and techiniques Tiled manycore processors Simultaneous multithreading Memory consistency models Data races Scheduling Synchronisation Transactional memory.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5293",
+          "consulteLe": "2026-12-22",
+          "sha256": "a216a844adf84d7859f32ab8874e94ae82bba18b42520bb9f6b2991126ca8b50"
+        }
+      }
+    },
+    {
+      "code": "CS5294",
+      "titre": "Embedded Systems",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5294",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction: Importance and examples of embedded systems. Specification and Modelling: Models of computation, Finite State Machines, Data Flow, Petri Nets, Statecharts, Synchronous Languages (Esterel, Scade), UML. Architecture and Performance Analysis: Architecture, Coordination, Communication, Prediction of execution times, Scheduling in real-time systems, Real-time operating systems, Middleware. Implementation: Task level concurrency management, Hardware/software partitioning, Compilers for embedded systems, Design flows and tools. Validation: Simulation, Testing and Formal Verification.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5294",
+          "consulteLe": "2026-12-22",
+          "sha256": "8a9d47149d8e1d938116197f6493061743cb9f6846a21a177598651bd7e1e4b6"
+        }
+      }
+    },
+    {
+      "code": "CS5295",
+      "titre": "Hardware Security",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5295",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Mathematical foundations for cryptography: public and private key cryptography, elliptic curve cryptography; introduction to embedded systems security. Hardware Security Primitives: cryptographic hardware and their implementation; Physically Unclonable Functions, implementations, quality evaluation. Side-channel Attacks: side channel attacks on control units, functional units, caches and interconnects; design techniques to prevent side-channel attacks. Hardware trojans: nomenclature and operating modes, behavioral aspects, performance issues; countermeasures; design and manufacturing techniques to prevent and detect hardware trojans. Secure digital design and manufacturing practices: Hardware Intellectual Property (IP) piracy and IC Piracy, design techniques to prevent IP and IC piracy. Micro-architectural and SoC level attacks and countermeasures: Secure design of multicore processors, caches, Network-on-Chip, I/O ports and interfaces. Case studies: analysis and implementation of recent hardware security papers from top conferences and journals.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5295",
+          "consulteLe": "2026-12-22",
+          "sha256": "8bf17ae26abb22f3fdc1d42646f48c0be72e2341114cf2c2edee87a91c81ecc6"
+        }
+      }
+    },
+    {
+      "code": "CS5296",
+      "titre": "ML for Electronic Design Automation",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5296",
+        "consulteLe": "2026-12-22"
+      },
+      "description": null
+    },
+    {
+      "code": "CS5297",
+      "titre": "Cad For Vlsi",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5297",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction: Problem specifications for IC design, IC design flow, High level design, HDL design Synthesis - Full-custom, standard-cell, gate-array and FGPA Timing analysis, Backend, Verification and Test IC description at RTL in HDL(Verilog) Review of key algorithmic concepts in CAD: Paths and circuits, Cut sets and cut vertices, connectivity and separability, isomorphism, binary trees, spanning trees, fundamental circuits, coloring graphs Basic concepts of high-level synthesis: Partitioning, scheduling, allocation and binding Introduction to Combinational Logic Optimization: Review canonical form, PLA format, Elements of Espresso Sequential Circuit Design: approaches to state assignment Physical design automation algorithms: Floor-planning, Partitioning & Placement, partitioning-based techniques (K-L, F-M), Quality metrics & constraints, Routing, Constraint representation, 1-D approaches, 2-D compaction, Global routing, Detailed routing layers, vias, etc. , Generalized routing (Maze), Channel routing.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5297",
+          "consulteLe": "2026-12-22",
+          "sha256": "3a5da84071da1a020dff11b7a56a8b2a7789565e2116b7f984c9fa9f2a99ee9e"
+        }
+      }
+    },
+    {
+      "code": "CS5298",
+      "titre": "Vlsi Design, Test And Verification",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5298",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "VLSI Design: Combinational logic Synchronous sequential logic Asynchronous sequential logic Topics in SoC Interconnect Topics in Network on Chip. VLSI Testing: Introduction Fault models: Stuck-at faults, Advanced Fault Models Fault Simulation: Serial, Parallel, Deductive, Concurrent Test generation for combinational circuits D algorithm Test generation algorithms for sequential circuits Scan and partial scan design Built in self-test (BIST) Memory testing. Verification Techniques: Introduction to Hardware Verification and methodologies Binary Decision Diagrams(BDDs) and algorithms over BDDs Combinational equivalence checking Temporal Logics modeling sequential systems and model checking Symbolic model checking.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5298",
+          "consulteLe": "2026-12-22",
+          "sha256": "b357a134f70815fe96a6e1b6669b9a623957b2abd8e9c79fbf195ea650976f56"
+        }
+      }
+    },
+    {
+      "code": "CS5299",
+      "titre": "Advanced Computer Architecture",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5299",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Pipeline processor principles and design, Instruction set architecture Memory addressing Instruction composition Instruction-level parallelism Hazards: dynamic scheduling, branch prediction Memory hierarchy Processor case studies Multiprocessor introduction: Shared-memory architectures and their synchronisation and consistency issues, Advanced multi-core topics Transactional Memory Interconnection networks.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5299",
+          "consulteLe": "2026-12-22",
+          "sha256": "1c31e25ce8c3b5a7d2477965bcbb656fad0e2c38b204b06a0b74a62186749132"
+        }
+      }
+    },
+    {
+      "code": "CS5393",
+      "titre": "GenAI for Computer Vision",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5393",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "This course explores how Generative AI is applied to modern computer vision tasks. Unlike existing domain elective courses, it specifically emphasized on vision-based generative AI models. It begins with mathematical foundations and classical vision techniques, followed by deep learning architectures. The course then introduces generative learning paradigms including GANs, VAEs, diffusion models, and transformers with a discussion regarding evaluation metrics and training challenges like mode collapse, diffusion noise scheduling, etc. Moreover, it includes LLM models for vision applications like GPT-4V, LLaMA, PaLM-E, Flamingo, etc. This course is primarily focusing on deep generative learning for computer vision tasks like Image Captioning, VQA, Scene Understanding etc. It further discusses multimodal generative models and agentic AI systems for automatic image synthesis and reasoning. Content: Mathematical Preliminaries: Statistics, basic optimization. Computer Vision Basics: Image representation, filtering, edge detection, transformations; Interest Point detection, Scale-Invariant Feature Transform (SIFT), Histogram of Oriented Gradients (HoG). Deep Learning fundamentals: Convolutional Neural Network (CNN), Basic Architecture, Popular CNN Architectures: Visual Geometry Group (VGG), Google Net, Inception Net, ResNet. Sequential Modelling: Recurrent Neural Network (RNN), Long Short-Term Memory (LSTM), Context Vector and Attention. Introduction to Generative AI: Generative and Discriminative Learning; Generative Models: Auto-regressive Models, Generative Adversarial Network, Variational Auto-Encoder, Diffusion Models, Stable Diffusion, Transformers, Evaluation and Training of Generative Models; Large Language Model for Vision: Vision Transformer, Generative Pre-trained Transformer (GPT)-4V, Flamingo, LLaVA, PaLM-E; Vision Applications: Image Captioning, VQA, Scene Understanding. Multimodal Generative Models: Multimodal Fusion, Multimodal Transformers, Contrastive Language-Image Pre-training (CLIP). Agentic AI: AI Agent based generative workflows for computer vision tasks.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5393",
+          "consulteLe": "2026-12-22",
+          "sha256": "01cd85a3a7d7522a82d92a408de7dccc617375ac9aa7b66938764118572de24d"
+        }
+      }
+    },
+    {
+      "code": "CS5394",
+      "titre": "Deep Learning",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5394",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Machine Learning: Fundamentals; Neural Network: Perceptrons, Back Propagation, Over-fitting, Regularization. Deep Networks: Definition, Motivation, Applications; Principal Component Analysis; Restricted Boltzmann Machine; Sparse Auto-encoder; Deep Belief Net; Hidden Markov Model. Convolution Neural Network (CNN): Basic architecture, Activation functions, Pooling, Handling vanishing gradient problem, Dropout, Greedy Layer-wise Pre-training, Weight initialization methods, Batch Normalization; Different CNN Models: Alex Net, VGG Net, Google Net, Res Net, Dense Net, MIL, Highway Network, Fractal Network, Siamese Net; Graphical Model: Bayes Net, Variational Auto-encoders. Sequence Learning: 1D CNN, Recurrent Neural Network (RNN), Gated RNN, Long short-term memory (LSTM). Generative Modeling: Generative adversarial network. Zero Shot Learning. Applications.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5394",
+          "consulteLe": "2026-12-22",
+          "sha256": "c2ef45b0f2cb55f71a1f9fa8117bd95d7c7633c247c3189a8a6acdd2ffca4918"
+        }
+      }
+    },
+    {
+      "code": "CS5395",
+      "titre": "Fundamentals Of Information Retrieval",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5395",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "This course is intended for both undergraduate and postgraduate students. The domain of Information Retrieval (IR) is concerned with the extraction of relevant information from large collections of documents. It has applications to proprietary retrieval systems as well as the WWW, Digital Libraries and commercial recommendation systems. The objective of the course is to introduce students to the theoretical underpinnings of IR and practical experience in the construction of IR systems through a series of programming assignments.Introduction: concepts and terminology of information retrieval systems, Information Retrieval Vs Information Extraction; Indexing: inverted files, encoding, Zipf's Law, compression, boolean queries; Fundamental IR models: Boolean, Vector Space, probabilistic, TFIDF, Okapi, language modeling, latent semantic indexing, query processing and refinement techniques; Performance Evaluation: precision, recall, F-measure; Classification: Rocchio, Naive Bayes, k-nearest neighbors, support vector machine; Clustering: partitioning methods, k-means clustering, hierarchical; Introduction to advanced topics: search, relevance feedback, ranking, query expansion.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5395",
+          "consulteLe": "2026-12-22",
+          "sha256": "f0f12185986a80f587eacd5a34b41ec51ca623d17e4973b6ea66498f2fa07d5d"
+        }
+      }
+    },
+    {
+      "code": "CS5396",
+      "titre": "Speech Processing",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5396",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction to Speech Processing, human and machine speech production:Models for speech production. Various types of speech sounds and their characteristics, Speech hearing: Mechanism for human hearing: Learning to recognize human sounds, acquired knowledge vs vocabulary - based methods. Analysis of speech: Frequency and time domain based methods: FFT, computation of pitch, spectrograms, LPC, cepstrum, ZCR, etc. Representation of acoustic events. Components of a Speech recognition system: Input, feature analysis, modelling and decision rule, vocabulary. Data compression: Vector Quantization, codebook design, Lloyd's quantizer design, K-means algorithm, LBG algorithm for speech. Speech modelling: Stochastic processes: Markov processes, Hidden Markov modelling. Components of an HMM, training and building of HMMs: Viterbi algorithm, Baum-Welch algorithm, etc. Implementation of a speech recognition system: Time/space consideration, designing the interface, self-learning mechanism.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5396",
+          "consulteLe": "2026-12-22",
+          "sha256": "42086ad314d6e5380d0f0e386a26a343f4fb9d25668860479dd887b337af52e1"
+        }
+      }
+    },
+    {
+      "code": "CS5397",
+      "titre": "Neural Networks for NLP",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5397",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction: Different levels of NLP; Text Normalization: sub-word tokenization; Recap of Neural Network Fundamentals: Feed Forward network, Computational Graph, Backpropagation, Convolutional Neural Network, Recurrent Neural Networks and variants; Neural models for NLP Tasks: Vector Semantics, Neural Language Models, Sequence Labeling Tasks, Sequence to sequence learning tasks, Encode-Decoder Models, Attention models and Transformers, Contextualized word embedding; Large-scale Neural Models: Transformer and variants based large language models; Multi-lingual Learning: Cross-Lingual Embedding, Transfer Learning; Applications: Machine Translation, Conversational Agents etc.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5397",
+          "consulteLe": "2026-12-22",
+          "sha256": "14ec7cd729667dcb699080cf1b272eb57bb7bf627214b441e2ae71d98799bdac"
+        }
+      }
+    },
+    {
+      "code": "CS5398",
+      "titre": "Artificial Intelligence",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5398",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction to intelligent agents. Problem Solving: Searching, Intelligent search methods, Game Playing. Knowledge and Reasoning: Building a Knowledge Base. Inference in First Order Logic, Logical reasoning systems. Planning. Uncertain Knowledge and Reasoning, Probabilistic Reasoning Systems. Learning from Observations: Inductive Learning, Learning Decision Trees, Computational Learning Theory, Explanation Based Learning. Genetic algorithms, Artificial Neural Networks and Fuzzy Approaches. Introduction to Natural Language Processing. The course will include programming projects involving programming in Lisp, Prolog and C++.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5398",
+          "consulteLe": "2026-12-22",
+          "sha256": "189c83574bf2d09aa06e22b6aaa8dbe7b13f53c8b4831926b87d74878ea263f6"
+        }
+      }
+    },
+    {
+      "code": "CS5399",
+      "titre": "Topics and Tools in Social Media Data Mining",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS5399",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Preamble: Social media have transformed the way people interact, influence, and perform business. This course aims to introduce research topics in social media mining and discuss relevant theoretical foundations, methods, and tools. The Lab component of the couse will engage students with various state-of-the-art big data analytical framework for mining social media content. The class will involve reading papers, presentations, and team projects/assignments. Course contents: Content mining: Topics on social media content mining including retrieval, ranking, trends detection, event detection, event forecasting, opinion mining, and any other relevant topics. Link mining: Topics on social media link analysis including centrality, community, link prediction, influence analysis and any other relevant topics. Log analysis: Topics related to user's behavioral analysis, personlization, recommendation, and any other relevant topics. Lab Component: Various state-of-the-art big data analytics tools for mining social media data.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS5399",
+          "consulteLe": "2026-12-22",
+          "sha256": "5f944c63f8b83237c8ef4498e002aa9e3de4d8faca31a6b057933420e19b5973"
+        }
+      }
+    },
+    {
+      "code": "CS6198",
+      "titre": "Internet Engineering and Operations",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS6198",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "This course provides a comprehensive understanding of how the Internet is designed, standardized, operated, secured, and evaluated using a measurement-oriented approach. It introduces the Internet?s engineering philosophy, protocol ecosystem, and standards processes, followed by a deep dive into active and passive Internet measurements. The course integrates contemporary and emerging topics such as routing and DNS security, operational best practices, future Internet architectures, edge computing, and the role of in-network telemetry. Through extensive demonstrations and measurement-driven analysis using the AIORI platform and public datasets, the course prepares learners for advanced research and professional careers in Internet engineering and operations. Content: Internet architecture: Design philosophy of Internet Protocols, Structure of Internet, Modern Network Architecture (Datacenters, CDNs, Overlays), Standardization bodies and Internet governance. Internet Protocols and Operations: TCP/IP Architecture, IPv6, Cloud DNS, Anycast; Routing operations, BGP; Software-defined networking, Edge evolution, Internet operations in edge-cloud environment. Internet Measurement: Passive and Active Internet Measurement; Measurement Platforms for Routing, RIPE Atlas, CAIDA, Routeviews, AIORI Platform; Availability, Performance Metrics for Internet; Measurement Tools (Ping, traceroute, DNS probes); Measurement from edge and CDN. In-network Telemetry: Programmable Data Plane, P4 Switches; Control Plane Architectures; Case studies of SDN in WAN and Telemetry; Modern Internet Telemetry; Distributed tracing, Observability. Encryption and Internet Operations: TLS 1.3, QUIC, Encrypted DNS, DoH, DoT, Impact on measurement and transparency; Encrypted Traffic Analysis. Internet Resilience and Future Architectures: Internet Resilience, Case Studies of Large-scale Outages, Failure Models, Path-aware networking and trust domains, SCION Architecture, DNSSec and RPKI, MANRS, KINDNS",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS6198",
+          "consulteLe": "2026-12-22",
+          "sha256": "5529a7659fd9145134da5b28f7606642a01377aba3b2d5fcae5ba8e7b126426e"
+        }
+      }
+    },
+    {
+      "code": "CS6199",
+      "titre": "Mobile Robotics",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS6199",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Introduction to Mobile robot architectures, Control Paradigms, Sensors and actuators. Learning Approaches for robots. Navigation Strategies, Detecting and handling Novelty. Behavior-based robotics, AlE and their application to robots. Case studies of learning robots, Laboratory sessions will include study and implementations of the above methodologies using real robots.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS6199",
+          "consulteLe": "2026-12-22",
+          "sha256": "2d3fe6c44d30894fa063fc04512b7248668e608c145dd24b7e9ced7d08a4e0a3"
+        }
+      }
+    },
+    {
+      "code": "CS6398",
+      "titre": "Nature-Inspired Computing",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS6398",
+        "consulteLe": "2026-12-22"
+      },
+      "description": {
+        "texte": "Nature-Inspired Computing encompasses computational paradigms that draw inspiration from biological, ecological, and physical processes observed in nature. Such methods have found their way into a plethora of application areas including optimization, machine learning, decentralized and distributed control, robotics and the modelling of complex systems. While many contemporary Artificial Intelligence (AI) techniques rely heavily on large datasets and models based on variants of Artificial Neural Networks, it is increasingly important to explore alternative and complementary paradigms that can augment, enrich and refine these approaches. In natural systems, many processes - despite their inherent complexity - are carried out through population-based interactions, where individual entities perform sensorimotor toil and continuously exchange information with one another, collectively giving rise to emergent intelligence and adaptive behavior. This course aims to encourage students to think out-of-the-box, beyond conventional computational frameworks, fostering an appreciation of the subtle yet sophisticated mechanisms through which nature tackles and solves complex problems. The course is intended to motivate students to think unconventionally, analyze, adapt, and innovate upon these natural principles and design novel computational solutions. Content: Introduction to Nature-Inspired Computing: Limitations of classical optimization techniques, Motivation for nature-inspired algorithms, Biological inspirations in computation, Populationbased vs trajectory-based methods, Exploration vs exploitation, Fitness landscapes, Applications in engineering, AI, robotics and networks. Evolutionary Computation: Genetic Algorithms (GA): Biological foundations of evolution, Representation and encoding, Fitness evaluation, Selection methods, Crossover and Mutation operators, Elitism and Replacement strategies, Convergence analysis, Genetic programming basics, Applications of GA to optimization, learning, Schema theorem. Swarm Intelligence: Collective behaviors in biological systems, Social behaviors in shoals and flocks; Particle Swarm Optimization (PSO): Velocity and position updates, Local/global bests, Convergence, Parameter selection and Applications; Ant Colony Optimization (ACO): Foraging behavior in ants, Pheromone trails, Probabilistic path selection, Ant system and variants, Applications to Routing problems, Mobile robotics. Artificial Immune Systems (AIS): Biological Immune System (BIS) overview, Self vs Non-self discrimination, Theories - Clonal selection, Negative selection algorithm, Immune/Idiotypic network theory, Danger theory, Applications to Robotics and Pattern recognition. Other Nature-inspired Algorithms and Learning Systems: Bacterial foraging optimization, Cuckoo search; Multi-Agent Systems, Mobile Agents for decentralized and distributed applications, Reinforcement Learning and Federation, Applications to Swarm robotics. Laboratory Component: Students will be guided in applying these algorithms to emulate and solve real-world problems in both centralized and decentralized settings, and be made to systematically evaluate their performances. The assignments will involve the use of mobile agents and will also aim to connect and/or augment these agents and algorithms with state-of the-art AI techniques.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.iitg.ac.in/cse/CS?id=CS6398",
+          "consulteLe": "2026-12-22",
+          "sha256": "f5a30f5b8101bf14c533dc99a37488c44317c5c39e26c7ac0307af3db6012a60"
+        }
+      }
+    },
+    {
+      "code": "CS6399",
+      "titre": "Mathematics for ML",
+      "credits": null,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.iitg.ac.in/cse/CS?id=CS6399",
+        "consulteLe": "2026-12-22"
+      },
+      "description": null
+    }
+  ]
+}
