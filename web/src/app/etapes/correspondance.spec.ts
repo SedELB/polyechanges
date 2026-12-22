@@ -110,7 +110,7 @@ describe('EtapeCorrespondance', () => {
   it('offre « Réessayer » après une erreur, et relit vraiment le fichier', async () => {
     const fichiers: Record<string, unknown> = { ...FICHIERS_EXEMPLE, 'data/correspondances/exemple-aa.json': EN_PANNE };
     const { element, cliquer, bouton } = await rendre({ aFaireEnEchange: ['EXM1000'], fichiers });
-    expect(texte(element.querySelector('[role="alert"]'))).toContain('Correspondances : le chargement a échoué');
+    expect(texte(element.querySelector('[role="alert"]'))).toContain('Cours de l’université : le chargement a échoué');
     fichiers['data/correspondances/exemple-aa.json'] = CORRESPONDANCES;
     await cliquer(bouton('Réessayer'));
     expect(element.querySelector('[role="alert"]')).toBeNull();

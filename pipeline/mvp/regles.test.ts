@@ -15,6 +15,8 @@ describe('règles officielles', () => {
   it('un projet, un stage ou un cours sans crédit n’est pas comparé', () => {
     expect(raisonNonCompare(cours('LOG3900', "Projet d'évolution d'un logiciel", 4))).toBe('projet-ou-stage');
     expect(raisonNonCompare(cours('STG01-LOG', 'Stage I en génie logiciel', 9))).toBe('projet-ou-stage');
+    // Titre abrégé dans les grilles de 2022 à 2024.
+    expect(raisonNonCompare(cours('INF1900', 'Proj. initial syst. embarqué', 3))).toBe('projet-ou-stage');
     expect(raisonNonCompare(cours('LOG3005A', 'Ateliers en CÉO', 0))).toBe('sans-credit');
     expect(raisonNonCompare(cours('LOG3005', 'Communication écrite et orale', 1))).toBe('jamais-au-contrat');
     expect(raisonNonCompare(cours('INF2010', 'Structures de données et algorithmes', 3))).toBeNull();

@@ -1,4 +1,4 @@
-import { effect, type Signal, signal, untracked } from '@angular/core';
+import { computed, effect, type Signal, signal, untracked } from '@angular/core';
 import type { Resultat } from '../donnees/donnees';
 
 /** Le résultat d'une lecture (`null` pendant le chargement), et de quoi la relancer après une erreur. */
@@ -23,6 +23,25 @@ export function lecture<T>(cle: () => string | null, lire: (cle: string) => Prom
     });
   });
   return Object.assign(resultat.asReadonly(), { recharger: () => essai.update((n) => n + 1) });
+}
+
+/**
+ * Plusieurs lectures affichées comme une seule : une erreur l'emporte, puis un chargement en cours, puis un fichier
+ * absent. `recharger` ne relance que les lectures en erreur.
+ */
+export function ensemble(...lectures: Lecture<unknown>[]): Lecture<unknown> {
+  const resultat = computed(() => {
+    const tous = lectures.map((l) => l());
+    const erreur = tous.find((r) => r?.etat === 'erreur');
+    if (erreur) return erreur;
+    if (tous.includes(null)) return null;
+    return tous.find((r) => r?.etat === 'absent') ?? tous[0] ?? null;
+  });
+  return Object.assign(resultat, {
+    recharger: () => {
+      for (const l of lectures) if (untracked(l)?.etat === 'erreur') l.recharger();
+    },
+  });
 }
 
 /** Les données d'un résultat, ou `null`. */

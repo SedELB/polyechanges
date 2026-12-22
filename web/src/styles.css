@@ -3,7 +3,9 @@
  * ligne, l'échange a sa propre ligne (magenta).
  *
  * Toutes les couleurs, tailles, espacements, rayons, ombres et durées sont des jetons définis ici ; les écrans n'en
- * écrivent aucun en dur (vérifié par pipeline/interface/jetons.test.ts, avec les contrastes en clair et en sombre).
+ * écrivent aucun en dur. Les seuils d'écran sont en em (48, 64, 80 : 768, 1024 et 1280 px) : un texte agrandi dans le
+ * navigateur fait passer à la mise en page plus étroite au lieu de déborder. Vérifié, avec les contrastes en clair et
+ * en sombre, par pipeline/interface/jetons.test.ts.
  */
 @import '@fontsource/overpass/400.css';
 @import '@fontsource/overpass/600.css';
@@ -83,7 +85,7 @@
   color-scheme: dark;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   :root {
     --h-tete: 4rem;
     --h-barre: 0rem;
@@ -152,7 +154,7 @@ h3 {
   font-size: var(--t-corps);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   h1 {
     font-size: var(--t-titre-2);
   }
@@ -274,7 +276,7 @@ main app-suite {
 }
 
 /* Sur téléphone, un détail ouvert prend la place de l'introduction (le titre reste lu). */
-@media (max-width: 767.98px) {
+@media (max-width: 47.99em) {
   .intro.replie {
     margin: 0;
   }
@@ -306,14 +308,14 @@ main app-suite {
   justify-self: start;
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 47.99em) {
   .deux[data-vue='detail'] > .col-liste,
   .deux[data-vue='liste'] > .col-detail {
     display: none;
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   .deux {
     grid-template-columns: 18rem minmax(0, 1fr);
   }
@@ -323,7 +325,7 @@ main app-suite {
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .deux {
     grid-template-columns: 20rem minmax(0, 1fr);
     gap: var(--e6);
@@ -333,6 +335,7 @@ main app-suite {
 .col-liste,
 .col-detail {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--e5);
   align-content: start;
   min-width: 0;
@@ -394,6 +397,21 @@ main app-suite {
   background: color-mix(in srgb, var(--encre) 8%, transparent);
 }
 
+/* Précédent et suivant */
+.bouton.fleche {
+  flex: none;
+  width: var(--e7);
+  height: var(--e7);
+  padding: 0;
+}
+
+.bouton.fleche:disabled {
+  border-style: dashed;
+  background: none;
+  color: var(--secondaire);
+  cursor: default;
+}
+
 .bouton[aria-pressed='true'].retenu {
   border-color: var(--succes);
   color: var(--succes);
@@ -446,7 +464,7 @@ select:hover {
   background: var(--surface);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   .carte {
     padding: var(--e6);
   }

@@ -132,7 +132,7 @@ section > h2 {
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   .presentation h1 {
     max-width: 20ch;
     font-size: var(--t-titre-1);
@@ -143,7 +143,7 @@ section > h2 {
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .page {
     padding-top: var(--e8);
   }

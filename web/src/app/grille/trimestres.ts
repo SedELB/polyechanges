@@ -1,4 +1,16 @@
-import { ChangeDetectionStrategy, Component, computed, input, type OnInit, output, signal } from '@angular/core';
+import {
+  afterRenderEffect,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  input,
+  type OnInit,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { type CoursGrille, type Grille, jamaisAuContrat, type SectionVide } from '@shared/mvp';
 import { Icone } from '../commun/icone';
 import { SourceLien } from '../commun/source';
@@ -47,8 +59,24 @@ export class Trimestres implements OnInit {
   protected readonly trimestre = computed(() => this.trimestres()[Math.min(this.indice(), this.trimestres().length - 1)]);
   private readonly parAverti = computed(() => new Map(this.avertissements().map((a) => [a.cours.sigle, texteAvertissement(a)])));
 
+  private readonly hote = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly boiteRefus = viewChild<ElementRef<HTMLElement>>('boiteRefus');
+
   protected readonly titreSection = titreSection;
   private depart: { x: number; y: number } | null = null;
+
+  constructor() {
+    // Un refus sous le dernier cours visible ne reste pas caché par les barres du bas.
+    afterRenderEffect(() => {
+      this.boiteRefus()?.nativeElement.scrollIntoView?.({ block: 'nearest' });
+    });
+  }
+
+  /** Ferme le refus et rend le focus au cours touché. */
+  protected compris(sigle: string): void {
+    this.fermerRefus.emit();
+    this.hote.nativeElement.querySelector<HTMLElement>(`[data-sigle="${sigle}"]`)?.focus({ preventScroll: true });
+  }
 
   /** S'ouvre sur le premier trimestre qui n'est pas entièrement complété. */
   ngOnInit(): void {

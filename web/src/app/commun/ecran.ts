@@ -2,7 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { Injectable, inject, signal } from '@angular/core';
 
 /** Largeur en dessous de laquelle la grille s'affiche un trimestre à la fois (même seuil que les feuilles de style). */
-export const SEUIL_TELEPHONE = '(max-width: 767.98px)';
+export const SEUIL_TELEPHONE = '(max-width: 47.99em)';
 
 /** La taille de l'écran, pour ne construire que la vue affichée. */
 @Injectable({ providedIn: 'root' })

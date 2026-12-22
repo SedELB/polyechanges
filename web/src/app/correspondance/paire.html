@@ -17,23 +17,6 @@
     </p>
   </div>
 
-  <ol class="trajet">
-    <li class="bout">
-      <span class="code">{{ p.sigle }}</span>
-      <span class="secondaire">{{ titre() }}, Polytechnique</span>
-    </li>
-    @for (n of p.notionsCouvertes; track n.id) {
-      <li>{{ n.libelle }}</li>
-    }
-    @for (n of p.notionsManquantes; track n.id) {
-      <li class="manque">{{ n.libelle }} (manque)</li>
-    }
-    <li class="bout">
-      <span class="code">{{ h?.code ?? p.coursHote }}</span>
-      <span class="secondaire">{{ h?.titre ?? 'Titre Non disponible' }}, {{ universite() }}</span>
-    </li>
-  </ol>
-
   <div class="actions">
     <button
       type="button"
@@ -60,6 +43,23 @@
       <span class="petit secondaire">{{ note() }}</span>
     }
   </div>
+
+  <ol class="trajet">
+    <li class="bout">
+      <span class="code">{{ p.sigle }}</span>
+      <span class="secondaire">{{ titre() }}, Polytechnique</span>
+    </li>
+    @for (n of p.notionsCouvertes; track n.id) {
+      <li>{{ n.libelle }}</li>
+    }
+    @for (n of p.notionsManquantes; track n.id) {
+      <li class="manque">{{ n.libelle }} (manque)</li>
+    }
+    <li class="bout">
+      <span class="code">{{ h?.code ?? p.coursHote }}</span>
+      <span class="secondaire">{{ h?.titre ?? 'Titre Non disponible' }}, {{ universite() }}</span>
+    </li>
+  </ol>
 
   <details>
     <summary>Crédits, heures et source</summary>

@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CHARGE_ECHANGE, REGLE_JAMAIS_AU_CONTRAT } from '@shared/mvp';
 import { Aide } from '../commun/aide';
@@ -30,6 +30,9 @@ export class EtapeGrille {
   private readonly messages = inject(MessagesService);
   protected readonly dossier = inject(DossierService);
   protected readonly telephone = inject(EcranService).telephone;
+
+  /** Le plan (absent sur téléphone), pour le faire défiler depuis la barre. */
+  protected readonly graphe = viewChild(GrapheGrille);
 
   protected readonly charge = CHARGE_ECHANGE;
   protected readonly cle = this.parcours.cleGrille;

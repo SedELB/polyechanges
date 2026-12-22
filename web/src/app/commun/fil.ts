@@ -30,7 +30,6 @@ import { DossierService, nomPays } from '../parcours/dossier';
       display: flex;
       align-items: center;
       gap: var(--e2);
-      min-width: 0;
     }
 
     li + li::before {
@@ -50,12 +49,17 @@ import { DossierService, nomPays } from '../parcours/dossier';
       white-space: nowrap;
     }
 
-    /* Sur téléphone, une seule ligne : le dernier choix se raccourcit. */
-    li:not(:last-child) {
-      flex: none;
+    /* Sur téléphone, une seule ligne : le dernier choix se raccourcit d'abord, sans devenir impossible à toucher. */
+    li {
+      min-width: calc(var(--cible) + var(--e4));
     }
 
-    @media (min-width: 768px) {
+    li:last-child {
+      flex-shrink: 100;
+      min-width: 4.5rem;
+    }
+
+    @media (min-width: 48em) {
       ol {
         flex-wrap: wrap;
         font-size: var(--t-corps);

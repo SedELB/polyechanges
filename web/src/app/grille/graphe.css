@@ -1,5 +1,7 @@
 .defilement {
   overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-padding-inline: var(--e2);
   border: 1px solid var(--ligne);
   border-radius: var(--r-bloc);
   background: var(--surface);
@@ -161,6 +163,12 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
+}
+
+/* Une donnée manquante et un préalable s'écrivent toujours en entier. */
+.cours .hors {
+  min-height: min-content;
+  -webkit-line-clamp: 3;
 }
 
 .section {

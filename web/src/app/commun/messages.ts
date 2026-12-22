@@ -58,7 +58,7 @@ export class MessagesService {
         <div class="message">
           <span>{{ m.texte }}</span>
           @if (m.annuler) {
-            <button type="button" (click)="messages.annuler()">Annuler</button>
+            <button type="button" aria-keyshortcuts="Control+Z" title="Ctrl+Z" (click)="messages.annuler()">Annuler</button>
           } @else {
             <button type="button" (click)="messages.fermer()">Fermer</button>
           }
@@ -119,9 +119,17 @@ export class MessagesService {
       }
     }
   `,
-  host: { class: 'ecran-seulement' },
+  host: { class: 'ecran-seulement', '(document:keydown)': 'touche($event)' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ZoneMessage {
   protected readonly messages = inject(MessagesService);
+
+  /** Ctrl+Z (ou ⌘Z) annule tant que le message est affiché, sans devoir s'y rendre au clavier. */
+  protected touche(e: KeyboardEvent): void {
+    if (e.key.toLowerCase() !== 'z' || !(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) return;
+    if (!this.messages.courant()?.annuler) return;
+    e.preventDefault();
+    this.messages.annuler();
+  }
 }

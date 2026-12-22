@@ -7,7 +7,7 @@ import { map } from 'rxjs';
 import { Aide } from '../commun/aide';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
-import { donneesDe } from '../commun/lecture';
+import { donneesDe, ensemble } from '../commun/lecture';
 import { MessagesService } from '../commun/messages';
 import { Suite } from '../commun/suite';
 import { nonComparees } from '../correspondance/non-comparees';
@@ -44,6 +44,9 @@ export class EtapeCorrespondance {
   protected readonly idUniversite = this.parcours.universite;
   protected readonly nomUniversite = computed(() => this.dossier.universite()?.nom ?? this.idUniversite() ?? '');
 
+  /** Les correspondances et les cours d'accueil : un seul squelette, une seule erreur. */
+  protected readonly lectureCours = ensemble(this.dossier.lectureCorrespondances, this.dossier.lectureCoursHotes);
+
   /** Les cours de l'université qui n'ont pas été comparés (absents de toute paire), regroupés par raison. */
   protected readonly nonComparees = computed(() => {
     const fichier = donneesDe(this.dossier.lectureCoursHotes());
@@ -54,7 +57,7 @@ export class EtapeCorrespondance {
   protected readonly listes = computed(() => {
     const g = this.dossier.grille();
     const toutes = this.dossier.correspondances();
-    if (!g || !toutes) return null;
+    if (!g || !toutes || this.dossier.lectureCoursHotes() === null) return null;
     const { auDessus } = separerCorrespondances(toutes, this.dossier.enEchange().map((c) => c.sigle));
     const recos = recommandations(toutes, g.cours.map((c) => c.sigle), this.dossier.choix());
     const ligne = (cours: CoursGrille, paires: readonly Correspondance[]): Ligne => {

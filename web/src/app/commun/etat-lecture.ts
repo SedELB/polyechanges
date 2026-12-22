@@ -3,9 +3,9 @@ import type { Resultat } from '../donnees/donnees';
 import type { Lecture } from './lecture';
 
 /** Forme du squelette, proche du contenu attendu. */
-export type FormeSquelette = 'champs' | 'liste' | 'graphe' | 'carte';
+export type FormeSquelette = 'champs' | 'liste' | 'graphe' | 'carte' | 'deux';
 
-const BLOCS: Record<FormeSquelette, number[]> = { champs: [1, 2], liste: [1, 2, 3, 4], graphe: [1], carte: [1] };
+const BLOCS: Record<FormeSquelette, number[]> = { champs: [1, 2], liste: [1, 2, 3, 4], graphe: [1], carte: [1], deux: [1, 2, 3, 4, 5] };
 
 /**
  * Ce qu'on affiche quand une lecture n'a pas donné de données : un squelette pendant le chargement, « Non disponible »
@@ -74,6 +74,33 @@ const BLOCS: Record<FormeSquelette, number[]> = { champs: [1, 2], liste: [1, 2, 
     .carte span {
       height: 20rem;
       border-radius: var(--r-carte);
+    }
+
+    /* Liste et détail */
+    .deux {
+      gap: var(--e2) var(--e6);
+      padding: 0;
+    }
+
+    .deux span {
+      height: var(--e8);
+    }
+
+    .deux span:last-child {
+      display: none;
+    }
+
+    @media (min-width: 48em) {
+      .deux span {
+        grid-column: 1;
+      }
+
+      .deux span:last-child {
+        display: block;
+        grid-area: 1 / 2 / 8 / 3;
+        height: 28rem;
+        border-radius: var(--r-carte);
+      }
     }
 
     @keyframes parait {

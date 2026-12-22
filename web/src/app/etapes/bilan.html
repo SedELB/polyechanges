@@ -25,9 +25,9 @@
       <a class="bouton principal" [routerLink]="m.vers">{{ m.libelle }}</a>
     </div>
   } @else {
-    <app-etat-lecture [lecture]="dossier.lectureGrille" quoi="Grille" />
+    <app-etat-lecture [lecture]="dossier.lectureGrille" quoi="Grille" forme="carte" />
     @if (dossier.grille()) {
-      <app-etat-lecture [lecture]="dossier.lectureCorrespondances" quoi="Correspondances" />
+      <app-etat-lecture [lecture]="dossier.lectureCorrespondances" quoi="Correspondances" forme="carte" />
     }
 
     @if (dossier.grille() && dossier.correspondances()) {

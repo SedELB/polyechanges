@@ -30,10 +30,9 @@
       <a class="bouton principal" routerLink="/universite">Choisir une université</a>
     </div>
   } @else {
-    <app-etat-lecture [lecture]="dossier.lectureGrille" quoi="Grille" />
+    <app-etat-lecture [lecture]="dossier.lectureGrille" quoi="Grille" forme="deux" />
     @if (dossier.grille()) {
-      <app-etat-lecture [lecture]="dossier.lectureCorrespondances" quoi="Correspondances" />
-      <app-etat-lecture [lecture]="dossier.lectureCoursHotes" quoi="Cours de l’université" />
+      <app-etat-lecture [lecture]="lectureCours" quoi="Cours de l’université" forme="deux" />
     }
 
     @if (listes(); as l) {

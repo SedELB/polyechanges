@@ -1,5 +1,5 @@
 @let d = disposition();
-<div class="defilement" role="region" aria-label="Plan des cours et de leurs préalables, défilement horizontal" tabindex="0">
+<div class="defilement" #cadre (scroll)="mesurer()" role="region" aria-label="Plan des cours et de leurs préalables, défilement horizontal" tabindex="0">
   <div class="toile" [style.width.px]="d.largeur" [style.height.px]="d.hauteur">
     @for (z of zones(); track $index) {
       @if (z.teintee) {
@@ -25,6 +25,7 @@
         <button
           type="button"
           class="cours"
+          [attr.data-sigle]="n.cours.sigle"
           [class.complete]="m === 'complete'"
           [class.echange]="m === 'echange'"
           [style.left.px]="n.x"
@@ -32,7 +33,6 @@
           [style.width.px]="carte.largeur"
           [style.height.px]="carte.hauteur"
           [attr.aria-pressed]="m === mode()"
-          [attr.aria-label]="libelle(n.cours)"
           [attr.aria-describedby]="'desc-' + n.cours.sigle"
           [attr.title]="n.cours.titre + '. ' + description(n.cours)"
           (click)="clic.emit(n.cours.sigle)"
@@ -61,7 +61,8 @@
           @if (texteBas(n.cours, n.texteHorsGraphe); as bas) {
             <span class="hors">{{ bas }}</span>
           }
-          <span class="visuellement-cache" [id]="'desc-' + n.cours.sigle">{{ description(n.cours) }}</span>
+          <span class="visuellement-cache">, {{ m ? nomMode[m] : 'non coché' }}</span>
+          <span class="visuellement-cache" aria-hidden="true" [id]="'desc-' + n.cours.sigle">{{ description(n.cours) }}</span>
         </button>
       } @else {
         <div
@@ -79,12 +80,12 @@
     }
 
     @if (bulle(); as b) {
-      <div class="refus" role="alert" [style.left.px]="b.x" [style.top.px]="b.y">
+      <div #boiteRefus class="refus" role="alert" [style.left.px]="b.x" [style.top.px]="b.y">
         <p>{{ b.message }}</p>
         @if (b.source; as s) {
           <app-source [source]="s" libelle="Règle du Registrariat" />
         }
-        <button type="button" class="bouton" (click)="fermerRefus.emit()">Compris</button>
+        <button type="button" class="bouton" (click)="compris(b.sigle)">Compris</button>
       </div>
     }
   </div>

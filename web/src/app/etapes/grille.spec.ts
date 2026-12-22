@@ -12,7 +12,7 @@ const FICHIER_GRILLE = 'data/grilles/EXA/A2000-H2001/exemple.json';
 describe('EtapeGrille', () => {
   async function rendre(depart: Depart = {}) {
     const m = await monter(EtapeGrille, depart);
-    const carte = (sigle: string) => m.element.querySelector<HTMLButtonElement>(`button[aria-label^="${sigle},"]`);
+    const carte = (sigle: string) => [...m.element.querySelectorAll<HTMLButtonElement>('button.cours')].find((b) => texte(b.querySelector('.sigle')) === sigle);
     return {
       ...m,
       carte,
@@ -84,7 +84,6 @@ describe('EtapeGrille', () => {
       aFaireEnEchange: ['EXM1000', 'EXM3000'],
       fichiers: { ...FICHIERS_EXEMPLE, [FICHIER_GRILLE]: sansCredits },
     });
-    expect(carte('EXM3000')?.getAttribute('aria-label')).toContain('crédits Non disponible');
     expect(carte('EXM3000')?.querySelector('.hors')?.textContent).toContain('Crédits : Non disponible');
     expect(carte('EXM3000')?.querySelector('.credits')).toBeNull();
     expect(totaux()).toEqual(['0 cr.', '3 cr.', 'Moins de 12 crédits : Poly demande de 12 à 15', '1 cours sans crédits publiés']);
