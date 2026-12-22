@@ -1,16 +1,31 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { UNIVERSITES, UNIVERSITES_RETENUES } from '../config.js';
+import { PARTENAIRES, UNIVERSITES, UNIVERSITES_RETENUES } from '../config.js';
 import { lireUniversites, versUniversites } from './universites.js';
 
-describe('universités retenues (data/universities.json)', () => {
-  const universites = lireUniversites(UNIVERSITES, UNIVERSITES_RETENUES);
+describe('universités partenaires (data/mvp/partenaires.json)', () => {
+  const universites = lireUniversites(PARTENAIRES);
 
-  it('donne les 4 universités coréennes, avec coordonnées sourcées', () => {
-    expect(universites.map((u) => u.id)).toEqual(['kaist-kr', 'korea-kr', 'postech-kr', 'snu-kr']);
-    for (const u of universites) {
-      expect(u.pays).toBe('KR');
-      expect(u.coordonnees?.source.url).toMatch(/wikipedia\.org/);
+  it('donne les 136 partenaires de 36 pays, chaque position avec sa source', () => {
+    expect(universites).toHaveLength(136);
+    expect(new Set(universites.map((u) => u.pays)).size).toBe(36);
+    const placees = universites.filter((u) => u.coordonnees !== null);
+    expect(placees).toHaveLength(122);
+    for (const u of placees) {
+      expect(Math.abs(u.coordonnees!.lat), u.id).toBeLessThanOrEqual(90);
+      expect(Math.abs(u.coordonnees!.lng), u.id).toBeLessThanOrEqual(180);
+      expect(u.coordonnees!.source.url, u.id).toMatch(/^https:\/\//);
     }
+  });
+
+  it('garde les 4 universités coréennes, identiques à data/universities.json', () => {
+    const coree = universites.filter((u) => u.pays === 'KR');
+    expect(coree.map((u) => u.id)).toEqual([...UNIVERSITES_RETENUES]);
+    expect(coree).toEqual(versUniversites(JSON.parse(readFileSync(UNIVERSITES, 'utf8'))));
+  });
+
+  it('« 0.0 / 0.0 » dans MoveOn n’est pas une position', () => {
+    expect(universites.find((u) => u.id === 'telecom-sudparis-fr')?.coordonnees).toBeNull();
   });
 
   it('reprend les textes MoveOn tels quels, coquille comprise, chacun avec sa source', () => {
@@ -24,11 +39,12 @@ describe('universités retenues (data/universities.json)', () => {
 
   it('ne reprend rien de nominatif (ni contact ni commentaires)', () => {
     const texte = JSON.stringify(universites);
-    expect(texte).not.toMatch(/exchangeContact|Contact|comments|Dernière mise à jour/);
+    expect(texte).not.toMatch(/exchangeContact|Contact|comments|Dernière mise à jour|@|mailto/);
+    expect(readFileSync(PARTENAIRES, 'utf8')).not.toMatch(/exchangeContact|comments|@|mailto/);
   });
 
   it('refuse un texte MoveOn sans source', () => {
     const brut = [{ id: 'x-kr', name: 'X', countryCode: 'KR', lat: null, lng: null, exchange: { places: '1 place', applications: null, gpa: null, languageRequirements: null }, provenance: {} }];
-    expect(() => versUniversites(brut, ['x-kr'])).toThrow(/sans source/);
+    expect(() => versUniversites(brut)).toThrow(/sans source/);
   });
 });

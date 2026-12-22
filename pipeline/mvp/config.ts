@@ -55,7 +55,13 @@ export const DOSSIER_SORTIE = 'web/public/data';
 /** Faits déjà sourcés sur les universités partenaires (MoveOn, Wikipédia). */
 export const UNIVERSITES = 'data/universities.json';
 
-/** Universités retenues pour le MVP (cahier : les 4 universités coréennes). */
+/**
+ * Les 136 partenaires de Poly, réduits aux champs du contrat et à leurs preuves (repris de la branche
+ * `nuit/partenaires`, sans contact ni commentaire). Les 4 universités coréennes y sont aussi.
+ */
+export const PARTENAIRES = 'data/mvp/partenaires.json';
+
+/** Universités dont les cours sont lus et comparés (cahier : les 4 universités coréennes). */
 export const UNIVERSITES_RETENUES = ['kaist-kr', 'korea-kr', 'postech-kr', 'snu-kr'] as const;
 
 /** Copies brutes des pages officielles lues pour les cours des universités (non versionnées, comme data/raw). */
