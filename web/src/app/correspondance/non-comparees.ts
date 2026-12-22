@@ -9,6 +9,11 @@ const RAISONS: { raison: Raison; libelle: string; court: string }[] = [
     libelle: 'Description en coréen seulement : non comparée',
     court: 'description en coréen seulement',
   },
+  {
+    raison: 'description-chinois-seulement',
+    libelle: 'Description en chinois seulement : non comparée',
+    court: 'description en chinois seulement',
+  },
   { raison: 'description-absente', libelle: 'Description non disponible', court: 'description non disponible' },
   {
     raison: 'cycles-superieurs-fermes',

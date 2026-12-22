@@ -61,8 +61,23 @@ export const UNIVERSITES = 'data/universities.json';
  */
 export const PARTENAIRES = 'data/mvp/partenaires.json';
 
-/** Universités dont les cours sont lus et comparés (cahier : les 4 universités coréennes). */
-export const UNIVERSITES_RETENUES = ['kaist-kr', 'korea-kr', 'postech-kr', 'snu-kr'] as const;
+/** Les 4 universités coréennes du cahier : `npm run cours-hotes`, complétées par leurs catalogues. */
+export const UNIVERSITES_COREE = ['kaist-kr', 'korea-kr', 'postech-kr', 'snu-kr'] as const;
+
+/**
+ * Universités d'Asie dont les listes de cours donnés en anglais (informatique, génie électrique, mathématiques) étaient
+ * déjà lues par le premier site : reprises de la branche `nuit/partenaires` par `npm run cours-asie`.
+ */
+export const UNIVERSITES_REPRISES = [
+  'cityu-hk', 'doshisha-jp', 'nagoya-jp', 'ncku-tw', 'ntu-tw', 'ntust-tw', 'nycu-tw', 'sciencetokyo-jp', 'sjtu-cn', 'tohoku-jp', 'tongji-cn',
+] as const;
+
+/**
+ * Universités dont les cours sont comparés et affichés. Celles de UNIVERSITES_REPRISES s'y ajoutent une fois leurs paires
+ * relues à l'aveugle ; hors de Corée, seulement les cours donnés en anglais (22 déc. 2026).
+ */
+export const UNIVERSITES_RETENUES = UNIVERSITES_COREE;
+
 
 /** Copies brutes des pages officielles lues pour les cours des universités (non versionnées, comme data/raw). */
 export const DOSSIER_COPIES_HOTES = 'data/raw/mvp-cours-hotes';
@@ -114,7 +129,12 @@ export const CORRESPONDANCES_RESUME = 'data/mvp/correspondances-LOG.md';
  * Descriptions qui nomment une personne (auteur d'un manuel cité) : leur texte reste hors de git, dans
  * TEXTES_HORS_GIT, comme les fiches de cours POSTECH (décision du 15 déc. 2026).
  */
-export const DESCRIPTIONS_NOMINATIVES: Record<string, string[]> = { 'kaist-kr': ['EE.49904(071)'] };
+export const DESCRIPTIONS_NOMINATIVES: Record<string, string[]> = {
+  'kaist-kr': ['EE.49904(071)'],
+  'ntu-tw': ['CSIE5648', 'EE2011', 'EE5055', 'MATH5383'],
+  'nycu-tw': ['EEIE30010', 'EEIE30089', 'IIAI30013'],
+  'sciencetokyo-jp': ['EEE.D431'],
+};
 
-/** Texte des descriptions nominatives (fichier non versionné, écrit par `npm run cours-hotes`). */
+/** Texte des descriptions nominatives (non versionné, écrit par `npm run cours-hotes` et `npm run cours-asie`). */
 export const TEXTES_HORS_GIT = `${DOSSIER_COPIES_HOTES}/textes-hors-git.json`;
