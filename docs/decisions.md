@@ -69,17 +69,24 @@ un cours est une station, un préalable est une ligne, l'échange a sa propre li
 La page du programme n'est pas versionnée, et trois fichiers de test la lisaient : ils auraient échoué partout ailleurs.
 Ils lisent un extrait versionné ; quand la vraie page est là, un test vérifie que l'extrait en est la copie.
 
-### Catalogue complet de KAIST
-Première étape d'une base de cours : tous les cours d'informatique et de génie électrique de KAIST dans un seul fichier
-(`data/catalogue/`), prêt pour MongoDB plus tard. Le site ne l'utilise pas encore.
+### Catalogues complets des quatre universités coréennes
+Première étape d'une base de cours : tous les cours d'informatique et de génie électrique de KAIST, de Korea University,
+de POSTECH et de SNU, un fichier par université (`data/catalogue/`), prêts pour MongoDB plus tard.
+
+- Le site en tire les titres français des cours dont le titre publié est en coréen (KAIST, SNU). Le titre original reste
+  dans les détails. Un titre anglais officiel n'est pas traduit à l'écran. Le calcul lit toujours les titres publiés.
+- POSTECH : les guides officiels 2026, pas les fiches d'enseignants, dont le texte reste hors du dépôt.
+- Maths : hors catalogue, sauf à SNU, dont le site affiche des titres coréens de maths.
+
+Choix faits d'abord pour KAIST, puis appliqués aux trois autres :
 
 - Tout est gardé, recherche et séminaires compris : l'ancien lecteur en retirait 12.
 - Titres et descriptions en français et en anglais, texte original toujours à côté. KAIST n'a plus de version anglaise de
-  sa page d'informatique.
+  sa page d'informatique. Quand l'université publie l'anglais, c'est lui qui est gardé.
 - 16 catégories à nous. Écarté : les 8 domaines officiels de KAIST, qui ne couvrent que 59 des 154 cours d'informatique
   et utilisent les anciens codes.
-- Traduction par une IA, enregistrée dans un fichier à part et liée au texte exact : si KAIST change un texte, la
-  traduction est à refaire. Écarté : un service de traduction payant.
+- Traduction par une IA, enregistrée dans un fichier à part et liée au texte exact : si l'université change un
+  texte, la traduction est à refaire. Écarté : un service de traduction payant.
 
 ## 15 décembre 2026 : données et écrans
 

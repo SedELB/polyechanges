@@ -61,6 +61,8 @@ navigateur :
   correspondance pour un cours hôte sans description (il reste dans `cours-hotes/`, et l'interface affiche
   « Description non disponible »), ni pour un cours de cycles supérieurs quand l'université, selon une source
   citée, les ferme aux étudiants de bac.
+- `CoursHote.titre` : le titre publié, ou sa traduction française quand il est publié en coréen. Dans ce cas,
+  `CoursHote.titreOriginal` garde le titre coréen. Traductions : `data/catalogue/` (faites par une IA).
 - `CoursHote.niveau` : `premier-cycle`, `cycles-superieurs`, ou `null` si l'université ne le publie pas.
 - Cycles supérieurs fermés au bac (fiche MoveOn, phrase vérifiée à chaque calcul) : KAIST (« Students are not
   allowed to register for courses from different levels of degree program. ») et Korea University (« Les étudiants de

@@ -1,17 +1,11 @@
 import * as cheerio from 'cheerio';
+import { COMPUTING_URLS, ELECTRICAL_LISTS, electricalUrls, listPageUrl } from '../readers/kaist-kr.discover.js';
+import { electricalPageCount } from '../readers/kaist-kr.js';
+import { chargeDe, type Collecteur, coursLu, net, type Page, sourceDe } from './commun.js';
 import type { CoursLu } from './modele.js';
 
 export const UNIVERSITE = 'kaist-kr';
 
-export interface PageKaist {
-  url: string;
-  corps: Buffer;
-  consulteLe: string;
-  sha256: string;
-}
-
-const net = (t: string) => t.replace(/\s+/g, ' ').trim();
-const ouNul = (t: string | undefined) => (t ? t : null);
 /** Comparaison de titres : « AI ConvergenceCapston » et « AI Convergence Capston » sont le même cours. */
 const cle = (t: string) => t.toLowerCase().replace(/\s+/g, '');
 
@@ -46,14 +40,7 @@ export function sessionsDe(t: string): CoursLu['sessions'] {
   return null;
 }
 
-/** « 강:실:학 » : heures de cours, heures de laboratoire, crédits. « :: » : rien de publié. */
-export function chargeDe(t: string): Pick<CoursLu, 'heures' | 'credits'> {
-  const m = /^(\d+(?:\.\d+)?):(\d+(?:\.\d+)?):(\d+(?:\.\d+)?)/.exec(t.replace(/\s/g, ''));
-  if (!m) return { heures: null, credits: null };
-  return { heures: { cours: Number(m[1]), laboratoire: Number(m[2]) }, credits: Number(m[3]) || null };
-}
-
-function lireInformatique(page: PageKaist): CoursLu[] {
+function lireInformatique(page: Page): CoursLu[] {
   const $ = cheerio.load(page.corps.toString('utf8'));
   return $('tr.inTable')
     .map((_, tr) => {
@@ -70,28 +57,24 @@ function lireInformatique(page: PageKaist): CoursLu[] {
       const code = lire('과목코드');
       const niveau = { 학부과정: 'premier-cycle', 대학원과정: 'cycles-superieurs' }[lire('과정')] as CoursLu['niveau'] | undefined;
       if (!code || !lire('과목명') || !niveau) throw new Error(`Cours illisible dans ${page.url} : ${code || lire('과목명')}`);
-      const cours: CoursLu = {
-        _id: `${UNIVERSITE}:${code}`,
+      return coursLu({
         universite: UNIVERSITE,
         departement: 'informatique',
         code,
         niveau,
         titre: lire('과목명'),
-        description: ouNul(lire('과목설명')),
+        description: lire('과목설명') || null,
         ...chargeDe(lire('강:실:학(숙)')),
         type: typeDe(lire('과목분류'), TYPES_KO, code),
         sessions: sessionsDe(lire('개설학기')),
-        domainesPublies: [],
         prealables: lire('선수과목') ? [{ code: null, titre: lire('선수과목') }] : [],
-        recommandes: [],
-        source: { url: page.url, consulteLe: page.consulteLe, sha256: page.sha256 },
-      };
-      return cours;
+        source: sourceDe(page),
+      });
     })
     .get();
 }
 
-function lireElectrique(page: PageKaist): CoursLu[] {
+function lireElectrique(page: Page): CoursLu[] {
   const $ = cheerio.load(page.corps.toString('utf8'));
   return $('article.ecs-post-loop')
     .map((_, article) => {
@@ -117,24 +100,20 @@ function lireElectrique(page: PageKaist): CoursLu[] {
           })
           .get();
       };
-      const cours: CoursLu = {
-        _id: `${UNIVERSITE}:${code}`,
+      return coursLu({
         universite: UNIVERSITE,
         departement: 'genie-electrique',
         code,
         niveau: page.url.includes('/graduate-curr-list') ? 'cycles-superieurs' : 'premier-cycle',
         titre,
-        description: ouNul(net(a.find('.under-curr-list-video').first().text())),
-        heures: null,
+        description: net(a.find('.under-curr-list-video').first().text()) || null,
         credits: Number(/^(\d+(?:\.\d+)?)\s*credits?$/i.exec(credits)?.[1]) || null,
         type: typeDe(type, TYPES_EN, code),
-        sessions: null,
         domainesPublies: domaines === '–' ? [] : domaines.split('∣').map(net).filter(Boolean),
         prealables: liste('Prerequisite'),
         recommandes: liste('Recommend'),
-        source: { url: page.url, consulteLe: page.consulteLe, sha256: page.sha256 },
-      };
-      return cours;
+        source: sourceDe(page),
+      });
     })
     .get();
 }
@@ -146,7 +125,7 @@ const identifiant = (t: string) =>
  * Tous les cours des pages, recherche et séminaires compris. Un cours répété n'est gardé qu'une fois. Deux cours
  * différents sous le même code (EE.89907) sont gardés tous les deux : le deuxième a son sujet dans son `_id`.
  */
-export function lireKaist(pages: PageKaist[]): CoursLu[] {
+export function lireKaist(pages: Page[]): CoursLu[] {
   const parId = new Map<string, CoursLu>();
   for (const page of pages) {
     const lus = new URL(page.url).hostname === 'cs.kaist.ac.kr' ? lireInformatique(page) : lireElectrique(page);
@@ -160,3 +139,16 @@ export function lireKaist(pages: PageKaist[]): CoursLu[] {
   }
   return [...parId.values()].sort((a, b) => (a._id < b._id ? -1 : 1));
 }
+
+/** Les deux pages d'informatique et toutes les pages des deux listes de génie électrique. */
+export const collecterKaist: Collecteur = async (lire) => {
+  const pages: Page[] = [];
+  for (const url of COMPUTING_URLS) pages.push(await lire(url));
+  for (const liste of ELECTRICAL_LISTS) {
+    const premiere = await lire(listPageUrl(liste, 1));
+    pages.push(premiere);
+    const total = electricalPageCount(premiere.corps.toString('utf8'));
+    for (const url of electricalUrls(liste, total).slice(1)) pages.push(await lire(url));
+  }
+  return lireKaist(pages);
+};
