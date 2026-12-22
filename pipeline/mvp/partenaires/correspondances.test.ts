@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { estPubliee, type FichierCorrespondances } from '../../../shared/mvp/index.js';
 import type { Embedder } from '../../criterion/embedder.js';
 import { CRITERE, CYCLES_SUP_FERMES, UNIVERSITES } from '../config.js';
 import {
@@ -49,17 +50,17 @@ const embedder: Embedder = {
 };
 
 describe('calcul des correspondances (méthode M)', () => {
-  it('% = notions couvertes ÷ notions du cours de Poly, paires sous 25 % écartées', async () => {
+  it('% = notions couvertes ÷ notions du cours de Poly, pour toutes les paires', async () => {
     const poly = [
       { sigle: 'LOG1810', notions: [{ id: 'graphs', fr: 'graphes', en: 'graph theory' }, { id: 'trees', fr: 'arbres', en: 'trees' }, { id: 'automata', fr: 'automates', en: 'finite automata' }, { id: 'x', fr: 'x', en: 'automata x' }], charge: { credits: 3, heures: '3-3-3' } },
       { sigle: 'SSH1', notions: [{ id: 'a', fr: 'a', en: 'automata a' }, { id: 'b', fr: 'b', en: 'automata b' }, { id: 'c', fr: 'c', en: 'automata c' }, { id: 'd', fr: 'd', en: 'graph d' }, { id: 'e', fr: 'e', en: 'automata e' }], charge: { credits: 3, heures: null } },
     ];
     const r = await calculerCorrespondances(poly, coursComparables(collecte, true).cours, embedder, 0.55);
-    expect(r).toHaveLength(1);
+    expect(r.map((c) => [c.sigle, c.pourcentage])).toEqual([['LOG1810', 50], ['SSH1', 20]]);
     expect(r[0]).toMatchObject({ sigle: 'LOG1810', coursHote: 'A1', pourcentage: 50, hote: { credits: 3, heures: null } });
     expect(r[0].notionsCouvertes.map((n) => n.libelle)).toEqual(['graphes', 'arbres']);
     expect(r[0].notionsManquantes.map((n) => n.id)).toEqual(['automata', 'x']);
-    expect(repartition(r)['50-60']).toBe(1);
+    expect(repartition(r)).toMatchObject({ '0-25': 1, '25-30': 0, '50-60': 1 });
   });
 });
 
@@ -68,15 +69,15 @@ describe('correspondances exportées (web/public/data/correspondances)', () => {
   const lire = (chemin: string) => JSON.parse(readFileSync(`${dossier}/${chemin}`, 'utf8'));
   const universites = ['kaist-kr', 'korea-kr', 'postech-kr', 'snu-kr'];
 
-  it('ne garde que des paires ≥ 25 % vers des cours décrits, et aucun cours de cycles supérieurs fermé', () => {
+  it('ne garde que des paires publiables vers des cours décrits, et aucun cours de cycles supérieurs fermé', () => {
     for (const u of universites) {
       const f = lire(`correspondances/${u}.json`);
       const cours = new Map((lire(`cours-hotes/${u}.json`).cours as { id: string; lienDescription: string | null; niveau: string }[]).map((c) => [c.id, c]));
       expect(f.critere).toBe(CRITERE);
-      for (const c of f.correspondances as { coursHote: string; pourcentage: number; notionsCouvertes: unknown[]; notionsManquantes: unknown[] }[]) {
+      for (const c of (f as FichierCorrespondances).correspondances) {
         const h = cours.get(c.coursHote);
         expect(h?.lienDescription, `${u} ${c.coursHote}`).not.toBeNull();
-        expect(c.pourcentage).toBeGreaterThanOrEqual(25);
+        expect(estPubliee(c), `${u} ${c.sigle} ${c.coursHote}`).toBe(true);
         expect(c.pourcentage).toBeCloseTo((c.notionsCouvertes.length / (c.notionsCouvertes.length + c.notionsManquantes.length)) * 100, 6);
         if (u === 'kaist-kr' || u === 'korea-kr') expect(h?.niveau).toBe('premier-cycle');
       }

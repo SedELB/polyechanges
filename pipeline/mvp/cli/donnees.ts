@@ -7,7 +7,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FICHIERS, type FichierCorrespondances, type FichierOptions } from '../../../shared/mvp/index.js';
+import { estPubliee, FICHIERS, type FichierCorrespondances, type FichierOptions } from '../../../shared/mvp/index.js';
 import { createLocalEmbedder } from '../../criterion/embedder.js';
 import { loadCriterion } from '../../criterion/loadCriterion.js';
 import { modelsDir } from '../../criterion/modelsDir.js';
@@ -117,9 +117,10 @@ async function main(): Promise<void> {
       critere.params.nearSynonyms,
     );
     const hotes = new Map(comparables.cours.map((h) => [h.id, h]));
-    const correspondances = ajouterRelectures(c.universite, calculees, relecture, (sigle, id) =>
+    const relues = ajouterRelectures(c.universite, calculees, relecture, (sigle, id) =>
       empreintePaire({ poly: pageCours.get(sigle)!.description ?? '', hote: hotes.get(id)! }),
     );
+    const correspondances = relues.filter(estPubliee);
     const fichier: FichierCorrespondances = { universite: c.universite, critere: CRITERE, calculeLe, correspondances };
     ecrireJson(sortie(FICHIERS.correspondances(c.universite)), fichier);
     resumes.push({ universite: c.universite, total: c.cours.length, ...comparables, correspondances });

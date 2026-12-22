@@ -772,6 +772,76 @@
       }
     },
     {
+      "sigle": "MTH1008",
+      "coursHote": "MATH221",
+      "pourcentage": 16.666666666666664,
+      "notionsCouvertes": [
+        {
+          "id": "matrix-operations-inverse",
+          "libelle": "opérations matricielles et inverses"
+        },
+        {
+          "id": "vector-spaces",
+          "libelle": "espaces de vecteurs et noyau"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "gaussian-elimination",
+          "libelle": "élimination à l'aide de matrices"
+        },
+        {
+          "id": "lu-factorization",
+          "libelle": "factorisations A=LU et A=LDU"
+        },
+        {
+          "id": "rank-basis-dimension",
+          "libelle": "rang, indépendance, base et dimension"
+        },
+        {
+          "id": "orthogonality-projections",
+          "libelle": "orthogonalité et projections"
+        },
+        {
+          "id": "least-squares",
+          "libelle": "approximations par moindres carrés"
+        },
+        {
+          "id": "gram-schmidt",
+          "libelle": "bases orthogonales et procédé de Gram-Schmidt"
+        },
+        {
+          "id": "eigenvalues",
+          "libelle": "valeurs propres et vecteurs propres"
+        },
+        {
+          "id": "diagonalization",
+          "libelle": "diagonalisation"
+        },
+        {
+          "id": "positive-definite",
+          "libelle": "matrices symétriques et définies positives"
+        },
+        {
+          "id": "svd",
+          "libelle": "décomposition en valeurs singulières"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-2-4"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Systèmes linéaires, espaces vectoriels, transformations, matrices et produit scalaire couverts; valeurs propres, diagonalisation, matrices définies positives, valeurs singulières et matrices hermitiennes ne sont pas mentionnées.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "MTH2304",
       "coursHote": "KECE209",
       "pourcentage": 40,

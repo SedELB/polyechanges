@@ -29,7 +29,10 @@ export function grillesTranscrites(
     if (t.cohorte !== g.cohorte || t.concentration !== g.concentration) {
       throw new Error(`Transcription ${g.cohorte}/${g.concentration} : cohorte ou concentration différente dans le fichier`);
     }
-    sortie.grilles.push(versGrille(t, registre, programme));
+    const grille = versGrille(t, registre, programme);
+    // Un cours retiré de la page du programme n'a plus de description publiée : le site doit pouvoir le dire.
+    const cours = grille.cours.map((c) => (page.has(c.sigle) ? c : { ...c, sansDescription: true as const }));
+    sortie.grilles.push({ ...grille, cours });
     sortie.ecarts.push(...controlerGrille(t, page));
     sortie.resume.push({ cohorte: t.cohorte, concentration: t.concentration, cours: t.cours.length });
   }

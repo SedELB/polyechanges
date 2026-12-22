@@ -140,6 +140,71 @@
       }
     },
     {
+      "sigle": "INF1500",
+      "coursHote": "M1522.000700",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "digital-data-representation",
+          "libelle": "représentation interne des données dans les systèmes numériques"
+        },
+        {
+          "id": "error-detection-correction",
+          "libelle": "détection et correction d'erreurs"
+        },
+        {
+          "id": "boolean-algebra",
+          "libelle": "algèbre de Boole"
+        },
+        {
+          "id": "logic-gates",
+          "libelle": "portes logiques"
+        },
+        {
+          "id": "combinational-logic",
+          "libelle": "fonctions logiques combinatoires"
+        },
+        {
+          "id": "karnaugh-maps",
+          "libelle": "simplification par tables de Karnaugh"
+        },
+        {
+          "id": "finite-state-machines",
+          "libelle": "machines à états finis"
+        },
+        {
+          "id": "flip-flops",
+          "libelle": "bascules et bistables"
+        },
+        {
+          "id": "sequential-systems",
+          "libelle": "systèmes séquentiels synchrones et asynchrones"
+        },
+        {
+          "id": "multiplexers-registers-counters",
+          "libelle": "multiplexeurs, codeurs, registres, compteurs"
+        },
+        {
+          "id": "alu",
+          "libelle": "unité arithmétique et logique"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Éléments de base, conception de circuits combinatoires et séquentiels avec expériences communs ; description brève sans représentation des données, Karnaugh, machines à états ni composants usuels.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF1600",
       "coursHote": "4190.571",
       "pourcentage": 45.45454545454545,
@@ -2500,8 +2565,8 @@
         "heures": null
       },
       "relecture": {
-        "jugement": "elevee",
-        "raison": "Espaces vectoriels, bases, transformations linéaires, valeurs propres, diagonalisation, Gram-Schmidt et moindres carrés sont couverts ; la factorisation LU et la décomposition en valeurs singulières ne sont pas mentionnées.",
+        "jugement": "moyenne",
+        "raison": "Espaces vectoriels, bases, valeurs propres, diagonalisation, Gram-Schmidt et moindres carrés communs ; factorisations LU, matrices définies positives, hermitiennes et SVD non mentionnées.",
         "relueLe": "2026-12-22"
       }
     },

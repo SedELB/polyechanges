@@ -1,7 +1,7 @@
 import {
   LIBELLES_NON_COMPARE,
-  SEUIL_A_PART,
-  SEUIL_CORRESPONDANCE,
+  placeDe,
+  SEUIL_PUBLICATION,
   type Correspondance,
   type RaisonNonCompare,
 } from '../../../shared/mvp/index.js';
@@ -30,8 +30,9 @@ export function rapportCorrespondances(
   l.push('');
   const strict = critere.nearSynonyms;
   l.push(`Produit par \`npm run donnees\`. Méthode M, critère ${critere.version} gelé (modèle local all-MiniLM-L6-v2, notion couverte si`);
-  l.push(`cosinus ≥ ${critere.detectThreshold}${strict ? `, ou ≥ ${strict.threshold} si une autre notion du cours lui ressemble à ${strict.similarity} ou plus` : ''}). % = notions couvertes ÷ notions du cours de Poly. Paires gardées : ≥ ${SEUIL_A_PART} % ; affichées en`);
-  l.push(`premier au-dessus de ${SEUIL_CORRESPONDANCE} %. Une estimation calculée, jamais une équivalence officielle.`);
+  l.push(`cosinus ≥ ${critere.detectThreshold}${strict ? `, ou ≥ ${strict.threshold} si une autre notion du cours lui ressemble à ${strict.similarity} ou plus` : ''}). % = notions couvertes ÷ notions du cours de Poly.`);
+  l.push(`Paires publiées : ≥ ${SEUIL_PUBLICATION} %, ou jugées équivalentes (élevée ou moyenne) par la relecture. L'avis de la relecture décide de`);
+  l.push(`l'ordre à l'écran, pas le %. Une estimation, jamais une équivalence officielle.`);
   l.push('');
   l.push(`- Cours de grille comparés : ${poly.length} (${poly.map((p) => p.sigle).join(', ')}).`);
   l.push(`- Cours au choix comparés en plus (listes de la page du programme) : ${auChoix.length} (${auChoix.map((p) => p.sigle).join(', ')}).`);
@@ -43,11 +44,11 @@ export function rapportCorrespondances(
     l.push(`- ${f.universite} : cours de cycles supérieurs non comparés — MoveOn : « ${f.citation} » (${f.source.url}, ${f.source.consulteLe}).`);
   }
   l.push('');
-  l.push(`| Université | Cours publiés | Comparés | Sans description (non comparés) | En coréen seulement (non comparés) | Cycles sup. exclus | Paires > ${SEUIL_CORRESPONDANCE} % | Paires ${SEUIL_A_PART}–${SEUIL_CORRESPONDANCE} % |`);
+  l.push(`| Université | Cours publiés | Comparés | Sans description (non comparés) | En coréen seulement (non comparés) | Cycles sup. exclus | Équivalences proposées | Autres paires publiées |`);
   l.push('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
   for (const r of resumes) {
-    const hautes = r.correspondances.filter((c) => c.pourcentage > SEUIL_CORRESPONDANCE).length;
-    l.push(`| ${r.universite} | ${r.total} | ${r.cours.length} | ${r.sansDescription} | ${r.coreenSeulement} | ${r.cyclesSuperieursExclus} | ${hautes} | ${r.correspondances.length - hautes} |`);
+    const proposees = r.correspondances.filter((c) => placeDe(c) === 'equivalente').length;
+    l.push(`| ${r.universite} | ${r.total} | ${r.cours.length} | ${r.sansDescription} | ${r.coreenSeulement} | ${r.cyclesSuperieursExclus} | ${proposees} | ${r.correspondances.length - proposees} |`);
   }
   l.push('');
   l.push('## Relecture à l’aveugle');
@@ -59,7 +60,7 @@ export function rapportCorrespondances(
     l.push(`| ${r.universite} | ${n('elevee')} | ${n('moyenne')} | ${n('faible')} | ${n('pas-equivalent')} | ${n(null)} |`);
   }
   l.push('');
-  l.push('## Répartition des % (paires gardées)');
+  l.push('## Répartition des % (paires publiées)');
   l.push('');
   const tranches = Object.keys(repartition([]));
   l.push(`| Université | ${tranches.map((t) => `${t} %`).join(' | ')} |`);
@@ -69,16 +70,15 @@ export function rapportCorrespondances(
     l.push(`| ${r.universite} | ${tranches.map((k) => t[k]).join(' | ')} |`);
   }
   l.push('');
-  l.push('## Meilleur % par cours');
+  l.push('## Équivalences proposées par cours');
+  l.push('');
+  l.push('Nombre de cours d’accueil jugés d’équivalence élevée ou moyenne.');
   l.push('');
   l.push(`| Sigle | ${resumes.map((r) => r.universite).join(' | ')} |`);
   l.push(`| --- | ${resumes.map(() => '---:').join(' | ')} |`);
   for (const p of [...poly, ...auChoix]) {
-    const meilleurs = resumes.map((r) => {
-      const m = Math.max(0, ...r.correspondances.filter((c) => c.sigle === p.sigle).map((c) => c.pourcentage));
-      return m === 0 ? '—' : `${Math.round(m)}`;
-    });
-    l.push(`| ${p.sigle} | ${meilleurs.join(' | ')} |`);
+    const nombres = resumes.map((r) => r.correspondances.filter((c) => c.sigle === p.sigle && placeDe(c) === 'equivalente').length || '—');
+    l.push(`| ${p.sigle} | ${nombres.join(' | ')} |`);
   }
   l.push('');
   return l.join('\n');

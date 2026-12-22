@@ -74,6 +74,76 @@
       }
     },
     {
+      "sigle": "INF1007",
+      "coursHote": "CSED101",
+      "pourcentage": 16.666666666666664,
+      "notionsCouvertes": [
+        {
+          "id": "problem-solving-algorithms",
+          "libelle": "résolution de problèmes et algorithmes"
+        },
+        {
+          "id": "classes-objects",
+          "libelle": "classes et objets"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "operating-system-files",
+          "libelle": "système d'exploitation et gestion de fichiers"
+        },
+        {
+          "id": "control-structures",
+          "libelle": "structures de contrôle"
+        },
+        {
+          "id": "internal-data-representation",
+          "libelle": "représentation interne des données"
+        },
+        {
+          "id": "number-bases",
+          "libelle": "bases de numération"
+        },
+        {
+          "id": "python-basics",
+          "libelle": "variables, types de données, expressions et opérateurs en Python"
+        },
+        {
+          "id": "python-data-structures-functions",
+          "libelle": "structures de données et fonctions en Python"
+        },
+        {
+          "id": "input-output-files",
+          "libelle": "entrées, sorties et fichiers"
+        },
+        {
+          "id": "inheritance-polymorphism",
+          "libelle": "héritage et polymorphisme"
+        },
+        {
+          "id": "structured-design",
+          "libelle": "conception structurée et raffinements successifs"
+        },
+        {
+          "id": "testing-debugging",
+          "libelle": "tests et outils de correction"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "4-4-4"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Communs : Python, variables, structures de contrôle, fonctions, fichiers, structures de données, classes et héritage, bibliothèques scientifiques. Manque surtout la représentation binaire des données.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF1015",
       "coursHote": "CSED101",
       "pourcentage": 25,
@@ -214,6 +284,76 @@
       }
     },
     {
+      "sigle": "INF1015",
+      "coursHote": "CSED103",
+      "pourcentage": 16.666666666666664,
+      "notionsCouvertes": [
+        {
+          "id": "cpp",
+          "libelle": "langage C++"
+        },
+        {
+          "id": "exception-handling",
+          "libelle": "traitement des exceptions"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "dynamic-allocation",
+          "libelle": "allocation dynamique"
+        },
+        {
+          "id": "operator-overloading",
+          "libelle": "surcharge d'opérateur"
+        },
+        {
+          "id": "generic-programming",
+          "libelle": "classes et méthodes génériques"
+        },
+        {
+          "id": "multiple-inheritance",
+          "libelle": "héritage simple et héritage multiple"
+        },
+        {
+          "id": "abstract-classes-polymorphism",
+          "libelle": "classes abstraites et polymorphisme"
+        },
+        {
+          "id": "linear-binary-search",
+          "libelle": "recherches linéaire et dichotomique"
+        },
+        {
+          "id": "simple-sorting",
+          "libelle": "tri simple"
+        },
+        {
+          "id": "data-structure-library",
+          "libelle": "bibliothèque de structures de données et algorithmes"
+        },
+        {
+          "id": "smart-pointers",
+          "libelle": "pointeurs intelligents"
+        },
+        {
+          "id": "event-driven-gui",
+          "libelle": "programmation par événements et interfaces graphiques"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "3-4-5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "C++, classes, héritage, allocation dynamique, exceptions, gabarits et bibliothèque standard communs ; manquent héritage multiple, programmation par événements et interfaces graphiques ; une bonne part reste l'initiation au C.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF1205",
       "coursHote": "EECE480",
       "pourcentage": 27.27272727272727,
@@ -276,6 +416,72 @@
       "relecture": {
         "jugement": "pas-equivalent",
         "raison": "Cours de génie biomédical ; le travail en équipe n'y est qu'un objectif secondaire, sans dynamique de groupe, rétroaction ni gestion de conflits.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF1500",
+      "coursHote": "EECE274",
+      "pourcentage": 18.181818181818183,
+      "notionsCouvertes": [
+        {
+          "id": "digital-data-representation",
+          "libelle": "représentation interne des données dans les systèmes numériques"
+        },
+        {
+          "id": "combinational-logic",
+          "libelle": "fonctions logiques combinatoires"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "error-detection-correction",
+          "libelle": "détection et correction d'erreurs"
+        },
+        {
+          "id": "boolean-algebra",
+          "libelle": "algèbre de Boole"
+        },
+        {
+          "id": "logic-gates",
+          "libelle": "portes logiques"
+        },
+        {
+          "id": "karnaugh-maps",
+          "libelle": "simplification par tables de Karnaugh"
+        },
+        {
+          "id": "finite-state-machines",
+          "libelle": "machines à états finis"
+        },
+        {
+          "id": "flip-flops",
+          "libelle": "bascules et bistables"
+        },
+        {
+          "id": "sequential-systems",
+          "libelle": "systèmes séquentiels synchrones et asynchrones"
+        },
+        {
+          "id": "multiplexers-registers-counters",
+          "libelle": "multiplexeurs, codeurs, registres, compteurs"
+        },
+        {
+          "id": "alu",
+          "libelle": "unité arithmétique et logique"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Algèbre de Boole, Karnaugh, circuits combinatoires, bascules, registres, compteurs, machines à états et arithmétique couverts ; manquent surtout séquentiel asynchrone et correction d'erreurs.",
         "relueLe": "2026-12-22"
       }
     },
@@ -408,6 +614,72 @@
       "relecture": {
         "jugement": "pas-equivalent",
         "raison": "Programmation du noyau Linux; seuls interruptions et pilotes de périphériques touchent au sujet, sans assembleur, représentation des instructions, cache ni pipeline.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF1600",
+      "coursHote": "CSED211",
+      "pourcentage": 18.181818181818183,
+      "notionsCouvertes": [
+        {
+          "id": "memory-hierarchy",
+          "libelle": "hiérarchie de mémoire"
+        },
+        {
+          "id": "cache",
+          "libelle": "mémoire cache"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "microcomputer-components",
+          "libelle": "composants d'un micro-ordinateur : microprocesseur, mémoires et bus"
+        },
+        {
+          "id": "peripherals",
+          "libelle": "périphériques"
+        },
+        {
+          "id": "polling-interrupts",
+          "libelle": "scrutation et interruption"
+        },
+        {
+          "id": "execution-cycle",
+          "libelle": "boucle d'exécution sur un processeur simple"
+        },
+        {
+          "id": "instruction-encoding",
+          "libelle": "représentation des instructions binaires et mnémoniques"
+        },
+        {
+          "id": "assembly-programming",
+          "libelle": "programmation en assembleur"
+        },
+        {
+          "id": "addressing-modes",
+          "libelle": "adressage, alignement et représentation des données"
+        },
+        {
+          "id": "assembly-high-level",
+          "libelle": "lien entre l'assembleur et un langage de haut niveau"
+        },
+        {
+          "id": "pipeline",
+          "libelle": "pipeline du microprocesseur"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Représentation des données, assembleur, adressage, lien avec le langage de haut niveau, caches et exceptions sont couverts ; pipeline, bus et fonctionnement interne du processeur manquent.",
         "relueLe": "2026-12-22"
       }
     },
@@ -748,6 +1020,68 @@
       "relecture": {
         "jugement": "elevee",
         "raison": "Transformations, visualisation, pipeline programmable, nuanceurs, illumination, courbes et surfaces sont couverts avec OpenGL ; sélection graphique, lutins et modèles de couleurs ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF3405",
+      "coursHote": "CSED353",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "layered-network-architecture",
+          "libelle": "modèle de réseau en couches"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "network-classification",
+          "libelle": "classification des réseaux"
+        },
+        {
+          "id": "switching-techniques",
+          "libelle": "techniques de commutation"
+        },
+        {
+          "id": "error-detection-and-control",
+          "libelle": "détection et contrôle d'erreurs"
+        },
+        {
+          "id": "ethernet-and-wireless-lans",
+          "libelle": "Ethernet et réseaux sans fil"
+        },
+        {
+          "id": "tcp-ip-addressing-and-routing",
+          "libelle": "adressage et routage TCP/IP"
+        },
+        {
+          "id": "quality-of-service",
+          "libelle": "qualité de service"
+        },
+        {
+          "id": "ipv6",
+          "libelle": "IP version 6"
+        },
+        {
+          "id": "tcp-congestion-control",
+          "libelle": "contrôle de la congestion TCP"
+        },
+        {
+          "id": "network-energy-efficiency",
+          "libelle": "efficacité énergétique des réseaux"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Couches application, transport, réseau et liaison, IP et TCP/UDP communs ; qualité de service, IPv6, réseaux sans fil et contrôle d'erreurs ne sont pas mentionnés.",
         "relueLe": "2026-12-22"
       }
     },
@@ -2662,6 +2996,68 @@
       "relecture": {
         "jugement": "faible",
         "raison": "Descente de gradient, vraisemblance et probabilités sont communes, mais le cours reste mathématique : régression, SVM, arbres, ensembles, réseaux convolutifs et processus gaussiens ne sont pas enseignés.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8245AE",
+      "coursHote": "MATH532",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "linear-regression",
+          "libelle": "régression linéaire"
+        },
+        {
+          "id": "bias-variance-tradeoff",
+          "libelle": "compromis biais-variance"
+        },
+        {
+          "id": "logistic-regression",
+          "libelle": "régression logistique"
+        },
+        {
+          "id": "support-vector-machines",
+          "libelle": "machines à vecteurs de support"
+        },
+        {
+          "id": "decision-trees",
+          "libelle": "arbres de décision"
+        },
+        {
+          "id": "ensemble-learning",
+          "libelle": "apprentissage d'ensemble"
+        },
+        {
+          "id": "maximum-likelihood-estimation",
+          "libelle": "estimation du maximum de vraisemblance"
+        },
+        {
+          "id": "kernel-methods",
+          "libelle": "méthodes à noyau"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "3-3-6"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Régression et classification linéaires, évaluation de modèles, arbres, bagging et réseaux de neurones sont communs ; manquent SVM, noyaux, processus gaussiens, réseaux convolutifs et théorie de l'apprentissage.",
         "relueLe": "2026-12-22"
       }
     },
@@ -4616,6 +5012,68 @@
       }
     },
     {
+      "sigle": "LOG3210",
+      "coursHote": "CSED423",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "syntax-analysis",
+          "libelle": "analyse syntaxique"
+        },
+        {
+          "id": "static-flow-analysis",
+          "libelle": "analyse statique de flux"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "grammars-and-languages",
+          "libelle": "grammaires et langages"
+        },
+        {
+          "id": "control-flow-graphs",
+          "libelle": "graphes de flux de contrôle"
+        },
+        {
+          "id": "lattices-and-partial-orders",
+          "libelle": "treillis et ordre partiel"
+        },
+        {
+          "id": "live-variable-analysis",
+          "libelle": "variables vives"
+        },
+        {
+          "id": "available-expressions",
+          "libelle": "expressions disponibles"
+        },
+        {
+          "id": "constant-propagation",
+          "libelle": "propagation des constantes"
+        },
+        {
+          "id": "pointer-and-alias-analysis",
+          "libelle": "analyse des pointeurs et alias"
+        },
+        {
+          "id": "dynamic-analysis",
+          "libelle": "analyse dynamique"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Analyse syntaxique, représentations intermédiaires, analyse de flux et optimisations scalaires communes ; manquent alias, analyse d'impact, instrumentation, tests à boîte blanche ; beaucoup de génération de code en plus.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "LOG3420",
       "coursHote": "CSED232",
       "pourcentage": 30,
@@ -4854,8 +5312,8 @@
         "heures": null
       },
       "relecture": {
-        "jugement": "moyenne",
-        "raison": "Codage sécuritaire, vulnérabilités, tests à données aléatoires, cryptographie, authentification et contrôle d'accès couverts ; DevOps, intégration continue, conteneurs, automatisation des réponses et systèmes auto-protecteurs manquent.",
+        "jugement": "faible",
+        "raison": "Codage sécuritaire, cryptographie, authentification et contrôle d'accès communs, mais manquent DevOps, intégration continue, conteneurs, microservices, conformité et systèmes auto-protecteurs, au cœur du cours.",
         "relueLe": "2026-12-22"
       }
     },
@@ -5300,8 +5758,8 @@
         "heures": null
       },
       "relecture": {
-        "jugement": "moyenne",
-        "raison": "Sous-espaces fondamentaux, orthogonalité, LU, valeurs singulières, valeurs propres et moindres carrés sont vus sous l'angle numérique ; bases, dimension, transformations linéaires et matrices hermitiennes manquent, car supposées acquises.",
+        "jugement": "faible",
+        "raison": "LU, valeurs propres, SVD et moindres carrés en commun, mais c'est une suite axée sur les algorithmes numériques; bases, dimension, diagonalisation et transformations linéaires sont supposées acquises.",
         "relueLe": "2026-12-22"
       }
     },

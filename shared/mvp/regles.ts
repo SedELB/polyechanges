@@ -44,6 +44,7 @@ interface CoursAVerifier {
   sigle: string;
   titre: string;
   credits: number | null;
+  sansDescription?: true;
 }
 
 /** Cours que le Registrariat exclut de tout contrat d'études hors Québec (`REGLE_JAMAIS_AU_CONTRAT`). */
@@ -52,12 +53,13 @@ export function jamaisAuContrat(c: CoursAVerifier): boolean {
 }
 
 /** Pourquoi un cours de Poly n'est comparé à aucun cours d'accueil. */
-export type RaisonNonCompare = 'jamais-au-contrat' | 'projet-ou-stage' | 'sans-credit';
+export type RaisonNonCompare = 'jamais-au-contrat' | 'projet-ou-stage' | 'sans-credit' | 'sans-description';
 
 export const LIBELLES_NON_COMPARE: Record<RaisonNonCompare, string> = {
   'jamais-au-contrat': 'Jamais admissible au contrat d’études',
   'projet-ou-stage': 'Projet ou stage : non comparé',
   'sans-credit': 'Aucun crédit : non comparé',
+  'sans-description': 'Description Non disponible sur la page du programme : non comparé',
 };
 
 /** Raison de ne pas comparer un cours de Poly, ou `null` s'il se compare. */
@@ -65,5 +67,6 @@ export function raisonNonCompare(c: CoursAVerifier): RaisonNonCompare | null {
   if (jamaisAuContrat(c)) return 'jamais-au-contrat';
   if (/\b(projet\b|proj\.|stage\b)/i.test(c.titre)) return 'projet-ou-stage';
   if (c.credits === 0) return 'sans-credit';
+  if (c.sansDescription) return 'sans-description';
   return null;
 }

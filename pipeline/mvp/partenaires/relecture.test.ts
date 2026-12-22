@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { FICHIERS, SEUIL_CORRESPONDANCE, type FichierCorrespondances } from '../../../shared/mvp/index.js';
+import { FICHIERS, placeDe, type FichierCorrespondances } from '../../../shared/mvp/index.js';
 import { DOSSIER_SORTIE, RELECTURE, UNIVERSITES_RETENUES } from '../config.js';
 import { ajouterRelectures, avisRetenu, empreintePaire, lireRelecture, type FichierRelecture, type PaireRelue } from './relecture.js';
 
@@ -33,11 +33,14 @@ describe('relecture', () => {
     expect(ajouterRelectures('v', [c], fichier(paire()), () => empreintePaire(textes))[0].relecture).toBeNull();
   });
 
-  it('aucune paire publiée de plus de 50 % n’est restée sans relecture', () => {
+  it('aucune paire publiée n’est restée sans relecture, et chaque équivalence proposée a deux avis', () => {
+    const avis = new Map(lireRelecture(RELECTURE).paires.map((p) => [`${p.universite}|${p.sigle}|${p.coursHote}`, p.avis.length]));
     for (const u of UNIVERSITES_RETENUES) {
       const { correspondances } = JSON.parse(readFileSync(join(DOSSIER_SORTIE, FICHIERS.correspondances(u)), 'utf8')) as FichierCorrespondances;
-      const nonRelues = correspondances.filter((x) => x.pourcentage > SEUIL_CORRESPONDANCE && x.relecture === null);
-      expect(nonRelues.map((x) => `${x.sigle} ${x.coursHote}`), u).toEqual([]);
+      const insuffisantes = correspondances.filter(
+        (x) => (avis.get(`${u}|${x.sigle}|${x.coursHote}`) ?? 0) < (placeDe(x) === 'equivalente' ? 2 : 1) || x.relecture === null,
+      );
+      expect(insuffisantes.map((x) => `${x.sigle} ${x.coursHote}`), u).toEqual([]);
     }
   });
 

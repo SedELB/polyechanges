@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import {
-  SEUIL_A_PART,
+  SEUIL_PUBLICATION,
   type ChargeCours,
   type Correspondance,
   type NotionCours,
@@ -104,8 +104,8 @@ const libelle = (n: NotionPoly): NotionCours => ({ id: n.id, libelle: n.fr });
 
 /**
  * Méthode M (critère gelé) : une notion du cours de Poly est couverte quand un passage du cours de l'université lui
- * ressemble assez (cosinus ≥ seuil). % = notions couvertes ÷ notions du cours de Poly. Seules les paires d'au moins
- * `SEUIL_A_PART` % sont gardées. `presqueSynonymes` : règle du critère v2.
+ * ressemble assez (cosinus ≥ seuil). % = notions couvertes ÷ notions du cours de Poly. Toutes les paires sont rendues :
+ * `estPubliee` choisit ensuite, avec la relecture, celles du site. `presqueSynonymes` : règle du critère v2.
  */
 export async function calculerCorrespondances(
   poly: readonly CoursPolyCompare[],
@@ -127,7 +127,6 @@ export async function calculerCorrespondances(
     for (const h of hotes) {
       const score = scoreNotions(notions, notionsVec, passages.get(h.id)!, seuil, presqueSynonymes);
       const pourcentage = (score.found.length / p.notions.length) * 100;
-      if (pourcentage < SEUIL_A_PART) continue;
       const trouvees = new Set(score.found);
       resultat.push({
         sigle: p.sigle,
@@ -143,13 +142,14 @@ export async function calculerCorrespondances(
   return resultat.sort((a, b) => a.sigle.localeCompare(b.sigle) || b.pourcentage - a.pourcentage || a.coursHote.localeCompare(b.coursHote));
 }
 
-/** Répartition des % par tranches de 10 (25 à 100), pour le rapport. */
+/** Répartition des % par tranches de 10, pour le rapport ; tout ce qui est sous `SEUIL_PUBLICATION` va ensemble. */
 export function repartition(correspondances: readonly CorrespondanceCalculee[]): Record<string, number> {
-  const tranches: Record<string, number> = {};
-  for (const debut of [20, 30, 40, 50, 60, 70, 80, 90]) tranches[`${Math.max(debut, SEUIL_A_PART)}-${debut + 10}`] = 0;
-  for (const c of correspondances) {
-    const debut = Math.min(90, Math.floor(c.pourcentage / 10) * 10);
-    tranches[`${Math.max(debut, SEUIL_A_PART)}-${debut + 10}`]++;
-  }
+  const tranche = (pourcentage: number): string => {
+    if (pourcentage < SEUIL_PUBLICATION) return `0-${SEUIL_PUBLICATION}`;
+    const debut = Math.min(90, Math.floor(pourcentage / 10) * 10);
+    return `${Math.max(debut, SEUIL_PUBLICATION)}-${debut + 10}`;
+  };
+  const tranches: Record<string, number> = Object.fromEntries([0, 25, 30, 40, 50, 60, 70, 80, 90].map((p) => [tranche(p), 0]));
+  for (const c of correspondances) tranches[tranche(c.pourcentage)]++;
   return tranches;
 }

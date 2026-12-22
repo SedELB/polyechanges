@@ -1,6 +1,6 @@
 /**
  * Contrat des données du MVP « Corée du Sud » : la forme des fichiers JSON statiques que le pipeline écrit dans
- * `web/public/data/` et que le site Angular charge. Types seulement (plus `SEUIL_CORRESPONDANCE`, tiré du cahier).
+ * `web/public/data/` et que le site Angular charge. Types seulement (plus `SEUIL_PUBLICATION`).
  *
  * Règles du cahier reprises ici :
  * - aucune donnée inventée : une valeur inconnue vaut `null`, et l'interface affiche « Non disponible » ;
@@ -105,6 +105,8 @@ export interface CoursGrille {
   corequis: Exigence[];
   /** Document d'où viennent titre, crédits, heures, PRE et CO du cours. */
   source: Source;
+  /** Présent quand la page du programme ne publie pas la description du cours : il ne peut être comparé à rien. */
+  sansDescription?: true;
 }
 
 /** Sections que la grille laisse sans liste de cours pour l'instant (cahier : « vides pour l'instant »). */
@@ -260,14 +262,11 @@ export interface FichierCoursHotes {
 // Correspondances (méthode M « notions couvertes », calculée à l'avance par le pipeline)
 // ---------------------------------------------------------------------------------------------------------------
 
-/** Les correspondances au-dessus de ce % sont affichées en premier (cahier). */
-export const SEUIL_CORRESPONDANCE = 50;
-
 /**
- * Les correspondances de ce % (inclus) jusqu'à `SEUIL_CORRESPONDANCE` (inclus) sont affichées à part, triées par %
- * décroissant ; en dessous, elles ne sont pas affichées (choix de l'utilisateur, 14 déc. 2026).
+ * À partir de ce % (inclus), une paire est publiée quel que soit l'avis de la relecture ; en dessous, elle ne l'est que
+ * si la relecture la juge élevée ou moyenne (`estPubliee`).
  */
-export const SEUIL_A_PART = 25;
+export const SEUIL_PUBLICATION = 25;
 
 /** Une notion d'un cours de Poly, tirée de sa description officielle. */
 export interface NotionCours {
@@ -305,7 +304,7 @@ export type JugementRelecture = 'elevee' | 'moyenne' | 'faible' | 'pas-equivalen
 
 /**
  * Relecture d'une paire par une intelligence artificielle qui a lu les deux descriptions sans voir le %. Ce n'est
- * jamais un avis de Poly. Une paire `'pas-equivalent'` sort des listes et va sous « Écartées après relecture ».
+ * jamais un avis de Poly. C'est elle qui décide de la place d'une paire à l'écran (`placeDe`), pas le %.
  */
 export interface Relecture {
   jugement: JugementRelecture;

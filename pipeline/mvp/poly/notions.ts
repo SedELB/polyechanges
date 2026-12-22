@@ -53,6 +53,8 @@ export function coursDesGrilles(
   const nonCompares: { sigle: string; raison: RaisonNonCompare }[] = [];
   const sigles = [...new Set(cours.map((c) => c.sigle))].sort().filter((sigle) => {
     const raison = cours.filter((c) => c.sigle === sigle).map(raisonNonCompare).find((r) => r !== null);
+    // Sans description, un cours est aussi sans notions : il est listé là, avec sa preuve.
+    if (raison === 'sans-description') return true;
     if (raison) nonCompares.push({ sigle, raison });
     return !raison;
   });
