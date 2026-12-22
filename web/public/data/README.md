@@ -71,7 +71,8 @@ navigateur :
   allowed to register for courses from different levels of degree program. ») et Korea University (« Les étudiants de
   premier cycle ne sont pas autorisés à prendre des cours de deuxième cycle. »).
 - `CoursHote.lienDescription` : la page officielle d'où vient la description (pour POSTECH, la fiche de cours de la
-  section listée ; pour SNU, la page du département ou son catalogue PDF 2020), `null` si aucune page lue ne la publie.
+  section listée, ou le guide officiel 2026 quand cette fiche n'est qu'en coréen ; pour SNU, la page du département ou son
+  catalogue PDF 2020), `null` si aucune page lue ne la publie.
 - `CoursHote.comparaison` : `'comparee'`, ou la raison pour laquelle le cours n'est pas comparé :
   `'description-absente'`, `'description-coreen-seulement'` (le modèle du critère ne lit que l'anglais ; afficher
   « Description en coréen seulement : non comparée »), `'cycles-superieurs-fermes'` (KAIST et Korea University).

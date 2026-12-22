@@ -18,7 +18,7 @@ Montréal, tu vois où partir et quels cours y faire, et chaque chiffre mène à
    en PDF.
 
 **Couvert aujourd'hui :** génie logiciel, 5 cohortes (28 grilles), 4 universités de Corée du Sud (KAIST, Korea
-University, POSTECH, Seoul National University), 1 165 cours d'accueil publiés, dont 740 comparés.
+University, POSTECH, Seoul National University), 1 165 cours d'accueil publiés, dont 766 comparés.
 
 ## Comment ça marche
 

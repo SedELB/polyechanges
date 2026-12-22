@@ -10476,69 +10476,6 @@
       }
     },
     {
-      "sigle": "LOG8715",
-      "coursHote": "4190.414A",
-      "pourcentage": 20,
-      "notionsCouvertes": [
-        {
-          "id": "profiling-and-debugging",
-          "libelle": "profilage et débogage des jeux"
-        },
-        {
-          "id": "parallelism-models",
-          "libelle": "modèles de parallélisme"
-        }
-      ],
-      "notionsManquantes": [
-        {
-          "id": "game-engine-components",
-          "libelle": "moteur de jeu"
-        },
-        {
-          "id": "entity-component-system",
-          "libelle": "modèle entité-composante-système"
-        },
-        {
-          "id": "data-oriented-design-patterns",
-          "libelle": "patrons orientés données"
-        },
-        {
-          "id": "game-loop",
-          "libelle": "boucle de jeu"
-        },
-        {
-          "id": "memory-management",
-          "libelle": "performance et gestion de la mémoire des jeux"
-        },
-        {
-          "id": "continuous-integration",
-          "libelle": "intégration continue"
-        },
-        {
-          "id": "object-replication",
-          "libelle": "réplication d'objets"
-        },
-        {
-          "id": "latency-management",
-          "libelle": "gestion de la latence"
-        }
-      ],
-      "poly": {
-        "credits": 3,
-        "heures": "3-1.5-4.5"
-      },
-      "hote": {
-        "credits": 3,
-        "heures": null
-      },
-      "horsListe": true,
-      "relecture": {
-        "jugement": "faible",
-        "raison": "Parallélisme, synchronisation, mémoire, analyse de performance et débogage en commun; tout le contenu propre aux jeux manque: moteur, entité-composante-système, boucle de jeu, réseau multijoueur.",
-        "relueLe": "2026-12-22"
-      }
-    },
-    {
       "sigle": "MTH1008",
       "coursHote": "430.216",
       "pourcentage": 50,
