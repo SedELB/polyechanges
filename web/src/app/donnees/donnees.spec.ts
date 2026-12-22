@@ -54,6 +54,13 @@ describe('DonneesService', () => {
     });
   });
 
+  it('traite un identifiant invalide (choix enregistré abîmé) comme un fichier absent, sans rien demander', async () => {
+    expect(await service.coursHotes('"exemple-aa"')).toEqual({ etat: 'absent' });
+    expect(await service.toutesCorrespondances('../exemple-aa')).toEqual({ etat: 'absent' });
+    expect(await service.grille('EXA', '', 'exemple')).toEqual({ etat: 'absent' });
+    http.expectNone(() => true);
+  });
+
   it('signale un fichier illisible comme une erreur', async () => {
     const promesse = service.programmes();
     http.expectOne('data/programmes.json').flush('', { status: 500, statusText: 'Erreur' });
