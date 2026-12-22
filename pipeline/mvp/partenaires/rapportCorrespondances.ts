@@ -44,11 +44,11 @@ export function rapportCorrespondances(
     l.push(`- ${f.universite} : cours de cycles supérieurs non comparés — MoveOn : « ${f.citation} » (${f.source.url}, ${f.source.consulteLe}).`);
   }
   l.push('');
-  l.push(`| Université | Cours publiés | Comparés | Sans description (non comparés) | En coréen seulement (non comparés) | Cycles sup. exclus | Équivalences proposées | Autres paires publiées |`);
-  l.push('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
+  l.push(`| Université | Cours publiés | Comparés | Sans description (non comparés) | En coréen seulement (non comparés) | En chinois seulement (non comparés) | Cycles sup. exclus | Équivalences proposées | Autres paires publiées |`);
+  l.push('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
   for (const r of resumes) {
     const proposees = r.correspondances.filter((c) => placeDe(c) === 'equivalente').length;
-    l.push(`| ${r.universite} | ${r.total} | ${r.cours.length} | ${r.sansDescription} | ${r.coreenSeulement} | ${r.cyclesSuperieursExclus} | ${proposees} | ${r.correspondances.length - proposees} |`);
+    l.push(`| ${r.universite} | ${r.total} | ${r.cours.length} | ${r.sansDescription} | ${r.coreenSeulement} | ${r.chinoisSeulement} | ${r.cyclesSuperieursExclus} | ${proposees} | ${r.correspondances.length - proposees} |`);
   }
   l.push('');
   l.push('## Relecture à l’aveugle');

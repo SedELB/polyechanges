@@ -57,6 +57,8 @@ export interface Comparables {
   sansDescription: number;
   /** Description en coréen seulement : non comparée (décision du 15 déc. 2026). */
   coreenSeulement: number;
+  /** Description en chinois seulement : non comparée. */
+  chinoisSeulement: number;
   cyclesSuperieursExclus: number;
 }
 
@@ -67,6 +69,7 @@ export interface Comparables {
 export function coursComparables(collecte: CollecteHotes, cyclesSupFermes: boolean): Comparables {
   let sansDescription = 0;
   let coreenSeulement = 0;
+  let chinoisSeulement = 0;
   let cyclesSuperieursExclus = 0;
   const cours: CoursHoteCompare[] = [];
   for (const c of collecte.cours) {
@@ -74,6 +77,7 @@ export function coursComparables(collecte: CollecteHotes, cyclesSupFermes: boole
     if (raison === 'cycles-superieurs-fermes') cyclesSuperieursExclus++;
     if (raison === 'description-absente') sansDescription++;
     if (raison === 'description-coreen-seulement') coreenSeulement++;
+    if (raison === 'description-chinois-seulement') chinoisSeulement++;
     if (raison !== 'comparee' || !c.description) continue;
     if (c.description.texte === undefined) throw new Error(`${collecte.universite} ${c.code} : texte non relu (relireCopiesBrutes)`);
     cours.push({
@@ -85,7 +89,7 @@ export function coursComparables(collecte: CollecteHotes, cyclesSupFermes: boole
       ...(c.horsListe && { horsListe: c.horsListe }),
     });
   }
-  return { cours, sansDescription, coreenSeulement, cyclesSuperieursExclus };
+  return { cours, sansDescription, coreenSeulement, chinoisSeulement, cyclesSuperieursExclus };
 }
 
 /** Une correspondance calculée, avant d'y joindre sa relecture. */

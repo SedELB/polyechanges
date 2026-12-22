@@ -16,9 +16,9 @@ import {
   DOSSIER_COPIES_HOTES,
   PREUVE_DESCRIPTIONS,
   TEXTES_HORS_GIT,
-  UNIVERSITES_RETENUES,
+  UNIVERSITES_COREE,
 } from '../config.js';
-import { copieDe, type CopieBrute } from '../partenaires/copies.js';
+import { ajouterTextesHorsGit, copieDe, type CopieBrute } from '../partenaires/copies.js';
 import {
   type CollecteHotes,
   type CoursCollecte,
@@ -274,7 +274,7 @@ async function main(): Promise<void> {
     { universite: 'postech-kr', cours: await postech(db, lecteur) },
     { universite: 'snu-kr', cours: await snu(lecteur) },
   ];
-  if (collectes.map((c) => c.universite).join() !== UNIVERSITES_RETENUES.join()) throw new Error('Universités inattendues');
+  if (collectes.map((c) => c.universite).join() !== UNIVERSITES_COREE.join()) throw new Error('Universités inattendues');
   // Descriptions nominatives : texte écrit dans data/raw, seuls l'adresse, la date et le sha256 sont versionnés.
   const textesHorsGit: Record<string, { texte: string; plan: string | null }> = {};
   for (const c of collectes) {
@@ -285,7 +285,7 @@ async function main(): Promise<void> {
       x.description = horsGit(x.description);
     }
   }
-  writeFileSync(TEXTES_HORS_GIT, `${JSON.stringify(textesHorsGit, null, 2)}\n`);
+  ajouterTextesHorsGit(TEXTES_HORS_GIT, textesHorsGit);
   for (const c of collectes) {
     const chemin = `${DOSSIER_COLLECTE_HOTES}/${c.universite}.json`;
     mkdirSync(dirname(chemin), { recursive: true });

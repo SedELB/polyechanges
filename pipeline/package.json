@@ -24,6 +24,7 @@
     "accord": "cd .. && tsx pipeline/cli/accord.ts",
     "donnees:grilles": "cd .. && tsx pipeline/mvp/cli/telechargerGrilles.ts",
     "cours-hotes": "cd .. && tsx pipeline/mvp/cli/cours-hotes.ts",
+    "cours-asie": "cd .. && tsx pipeline/mvp/cli/cours-asie.ts",
     "donnees": "cd .. && tsx pipeline/mvp/cli/donnees.ts",
     "catalogue": "cd .. && tsx pipeline/catalogue/cli/catalogue.ts"
   },

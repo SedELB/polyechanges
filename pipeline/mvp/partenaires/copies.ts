@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import type { PoliteFetcher } from '../../fetch/politeFetch.js';
 
 /** Une page officielle téléchargée poliment et rangée telle que reçue (copie brute). */
@@ -42,4 +42,13 @@ export async function copieDe(
   const copie: CopieBrute = { url, consulteLe: maintenant().toISOString(), sha256, contentType: r.contentType, fichier };
   writeFileSync(join(dossier, INDEX), `${JSON.stringify([...index, copie], null, 2)}\n`);
   return { copie, corps: r.body };
+}
+
+export type TextesHorsGit = Record<string, { texte: string; plan: string | null }>;
+
+/** Range les textes gardés hors de git, sans perdre ceux qu'une autre commande y a mis. */
+export function ajouterTextesHorsGit(chemin: string, textes: TextesHorsGit): void {
+  const deja = existsSync(chemin) ? (JSON.parse(readFileSync(chemin, 'utf8')) as TextesHorsGit) : {};
+  mkdirSync(dirname(chemin), { recursive: true });
+  writeFileSync(chemin, `${JSON.stringify({ ...deja, ...textes }, null, 2)}\n`);
 }

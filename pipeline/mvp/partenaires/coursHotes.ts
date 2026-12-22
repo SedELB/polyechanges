@@ -6,7 +6,7 @@ import type { ComparaisonCoursHote, CoursHote, FichierCoursHotes, Source } from 
 import type { TitresTraduits } from '../../catalogue/titres.js';
 import { snapshotText } from '../../provenance/snapshotText.js';
 import { lireIndex } from './copies.js';
-import { langue, lireFichePostech } from './descriptions.js';
+import { langue, langueDe, lireFichePostech } from './descriptions.js';
 
 /**
  * Cours des universités partenaires tels que collectés (fichier versionné `data/mvp/cours-hotes/<universite>.json`) :
@@ -22,7 +22,7 @@ const description = z.object({
   texte: z.string().min(20).optional(),
   /** Programme des séances, s'il est publié à part (fiches de cours POSTECH). */
   plan: z.string().nullable().optional(),
-  langue: z.enum(['en', 'ko']),
+  langue: z.enum(['en', 'ko', 'zh']),
   source: source.extend({ sha256: z.string().regex(/^[0-9a-f]{64}$/).nullable() }),
 });
 
@@ -85,7 +85,7 @@ export async function relireCopiesBrutes(collecte: CollecteHotes, dossier: strin
       const chemin = join(dossier, 'textes-hors-git.json');
       const textes = existsSync(chemin) ? (JSON.parse(readFileSync(chemin, 'utf8')) as Record<string, { texte: string; plan: string | null }>) : {};
       const t = textes[ici];
-      if (!t || langue(t.texte) !== d.langue) throw new Error(`${ici} : texte absent de ${chemin} (npm run cours-hotes)`);
+      if (!t || langueDe(t.texte) !== d.langue) throw new Error(`${ici} : texte absent de ${chemin} (npm run cours-hotes)`);
       cours.push({ ...c, description: { ...d, texte: t.texte, plan: t.plan } });
       continue;
     }
@@ -105,6 +105,7 @@ export function comparaison(c: CoursCollecte, cyclesSupFermes: boolean): Compara
   if (cyclesSupFermes && c.niveau === 'cycles-superieurs') return 'cycles-superieurs-fermes';
   if (!c.description) return 'description-absente';
   if (c.description.langue === 'ko') return 'description-coreen-seulement';
+  if (c.description.langue === 'zh') return 'description-chinois-seulement';
   return 'comparee';
 }
 

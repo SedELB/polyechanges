@@ -126,3 +126,28 @@ export function lireCatalogueSnu(pages: string[][]): DescriptionLue[] {
 
 /** Langue d'une description : « ko » dès qu'elle contient du hangul, « en » sinon. */
 export const langue = (texte: string): 'ko' | 'en' => (HANGUL.test(texte) ? 'ko' : 'en');
+
+const SINOGRAMMES = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+/** Avec la ponctuation chinoise qui les entoure. */
+const SUITE_CHINOISE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303f\uff00-\uffef]+/gu;
+const latines = (t: string): number => t.match(/[A-Za-z]/g)?.length ?? 0;
+
+/** Langue d'un texte : l'anglais, sauf s'il reste du coréen ou du chinois. */
+export const langueDe = (texte: string): 'ko' | 'zh' | 'en' => (SINOGRAMMES.test(texte) ? 'zh' : langue(texte));
+
+/**
+ * Texte publié en chinois et en anglais (Taïwan) : garde l'anglais, seul lu par le critère. Une ligne surtout chinoise
+ * part ; dans les autres, seuls les mots chinois partent. `null` : pas assez d'anglais pour décrire le cours.
+ */
+export function partieAnglaise(texte: string): string | null {
+  if (!SINOGRAMMES.test(texte)) return texte.trim();
+  const lignes = texte.split(/\r?\n/).flatMap((l) => {
+    const chinois = l.match(new RegExp(SINOGRAMMES, 'gu'))?.length ?? 0;
+    // Un sinogramme vaut environ un mot, donc plusieurs lettres.
+    if (chinois * 3 > latines(l)) return [];
+    const net = l.replace(SUITE_CHINOISE, ' ').replace(/\(\s*\)|\[\s*\]/g, '').replace(/[ \t]+/g, ' ').trim();
+    return latines(net) > 0 ? [net] : [];
+  });
+  const anglais = lignes.join('\n');
+  return latines(anglais) >= 80 ? anglais : null;
+}

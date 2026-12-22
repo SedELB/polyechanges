@@ -215,6 +215,7 @@ export type ComparaisonCoursHote =
   | 'comparee'
   | 'description-absente'
   | 'description-coreen-seulement'
+  | 'description-chinois-seulement'
   | 'cycles-superieurs-fermes';
 
 /** Un cours publié par une université partenaire. */
@@ -243,6 +244,7 @@ export interface CoursHote {
    * Le cours a-t-il été comparé aux cours des grilles ? `'comparee'`, sinon la raison (décisions du 14 et du
    * 15 déc. 2026) : `'description-absente'` (aucune page lue ne la publie), `'description-coreen-seulement'` (le
    * modèle du critère ne lit que l'anglais ; à afficher « Description en coréen seulement : non comparée »),
+   * `'description-chinois-seulement'` (même raison, universités de Taïwan),
    * `'cycles-superieurs-fermes'` (cours de cycles supérieurs d'une université qui les ferme aux étudiants de bac).
    */
   comparaison: ComparaisonCoursHote;
