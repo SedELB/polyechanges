@@ -56,8 +56,8 @@ navigateur :
   des recommandations ; elle reste dans le fichier, affichée à part.
 - `Grille.cours[].sansDescription` : présent quand la page du programme ne publie plus la description du cours. Il n'est
   alors comparé à rien, et l'interface l'écrit.
-- `correspondances/<universite>.json` ne garde que les paires à 25 % ou plus, et celles que la relecture juge élevées ou
-  moyennes (`estPubliee`). Le pipeline ne calcule pas de
+- `correspondances/<universite>.json` ne garde que les paires à 25 % ou plus, et celles à qui la relecture trouve une
+  équivalence, même faible (`estPubliee`). Le pipeline ne calcule pas de
   correspondance pour un cours hôte sans description (il reste dans `cours-hotes/`, et l'interface affiche
   « Description non disponible »), ni pour un cours de cycles supérieurs quand l'université, selon une source
   citée, les ferme aux étudiants de bac.

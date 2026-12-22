@@ -2,7 +2,7 @@
 
 Produit par `npm run donnees`. Méthode M, critère v2 gelé (modèle local all-MiniLM-L6-v2, notion couverte si
 cosinus ≥ 0.55, ou ≥ 0.7 si une autre notion du cours lui ressemble à 0.7 ou plus). % = notions couvertes ÷ notions du cours de Poly.
-Paires publiées : ≥ 25 %, ou jugées équivalentes (élevée ou moyenne) par la relecture. L'avis de la relecture décide de
+Paires publiées : ≥ 25 %, ou jugées d'équivalence élevée, moyenne ou faible par la relecture. L'avis de la relecture décide de
 l'ordre à l'écran, pas le %. Une estimation, jamais une équivalence officielle.
 
 - Cours de grille comparés : 29 (GCH2730, INF1007, INF1015, INF1040, INF1205, INF1500, INF1600, INF2010, INF2610, INF2705, INF3405, INF3710, INF8085, INF8480, LOG1810, LOG2400, LOG2420, LOG2440, LOG3000, LOG3210, LOG3420, LOG3430, LOG8371, MTH1008, MTH2304, MTH3302, PHS1101, SSH3101, SSH3201).
@@ -14,28 +14,28 @@ l'ordre à l'écran, pas le %. Une estimation, jamais une équivalence officiell
 
 | Université | Cours publiés | Comparés | Sans description (non comparés) | En coréen seulement (non comparés) | Cycles sup. exclus | Équivalences proposées | Autres paires publiées |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| kaist-kr | 366 | 141 | 4 | 1 | 220 | 19 | 37 |
-| korea-kr | 165 | 39 | 38 | 0 | 88 | 6 | 8 |
-| postech-kr | 179 | 138 | 0 | 41 | 0 | 31 | 70 |
-| snu-kr | 94 | 71 | 22 | 1 | 0 | 14 | 29 |
+| kaist-kr | 366 | 141 | 4 | 1 | 220 | 19 | 92 |
+| korea-kr | 165 | 39 | 38 | 0 | 88 | 6 | 19 |
+| postech-kr | 179 | 138 | 0 | 41 | 0 | 31 | 97 |
+| snu-kr | 94 | 71 | 22 | 1 | 0 | 14 | 60 |
 
 ## Relecture à l’aveugle
 
 | Université | Équivalence élevée | Moyenne | Faible | Écartées | Non relues |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| kaist-kr | 4 | 15 | 21 | 16 | 0 |
-| korea-kr | 2 | 4 | 5 | 3 | 0 |
-| postech-kr | 14 | 17 | 39 | 31 | 0 |
-| snu-kr | 4 | 10 | 12 | 17 | 0 |
+| kaist-kr | 4 | 15 | 76 | 16 | 0 |
+| korea-kr | 2 | 4 | 16 | 3 | 0 |
+| postech-kr | 14 | 17 | 66 | 31 | 0 |
+| snu-kr | 4 | 10 | 43 | 17 | 0 |
 
 ## Répartition des % (paires publiées)
 
 | Université | 0-25 % | 25-30 % | 30-40 % | 40-50 % | 50-60 % | 60-70 % | 70-80 % | 80-90 % | 90-100 % |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| kaist-kr | 6 | 5 | 22 | 11 | 8 | 4 | 0 | 0 | 0 |
-| korea-kr | 1 | 4 | 3 | 2 | 1 | 1 | 1 | 1 | 0 |
-| postech-kr | 7 | 11 | 42 | 18 | 10 | 8 | 4 | 1 | 0 |
-| snu-kr | 1 | 10 | 15 | 6 | 6 | 3 | 0 | 2 | 0 |
+| kaist-kr | 61 | 5 | 22 | 11 | 8 | 4 | 0 | 0 | 0 |
+| korea-kr | 12 | 4 | 3 | 2 | 1 | 1 | 1 | 1 | 0 |
+| postech-kr | 34 | 11 | 42 | 18 | 10 | 8 | 4 | 1 | 0 |
+| snu-kr | 32 | 10 | 15 | 6 | 6 | 3 | 0 | 2 | 0 |
 
 ## Équivalences proposées par cours
 

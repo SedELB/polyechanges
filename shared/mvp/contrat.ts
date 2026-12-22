@@ -264,7 +264,7 @@ export interface FichierCoursHotes {
 
 /**
  * À partir de ce % (inclus), une paire est publiée quel que soit l'avis de la relecture ; en dessous, elle ne l'est que
- * si la relecture la juge élevée ou moyenne (`estPubliee`).
+ * si la relecture lui trouve une équivalence, même faible (`estPubliee`).
  */
 export const SEUIL_PUBLICATION = 25;
 

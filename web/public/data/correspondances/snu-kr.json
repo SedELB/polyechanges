@@ -4,6 +4,145 @@
   "calculeLe": "2026-12-22",
   "correspondances": [
     {
+      "sigle": "INF1007",
+      "coursHote": "M1522.000900",
+      "pourcentage": 8.333333333333332,
+      "notionsCouvertes": [
+        {
+          "id": "python-data-structures-functions",
+          "libelle": "structures de données et fonctions en Python"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "operating-system-files",
+          "libelle": "système d'exploitation et gestion de fichiers"
+        },
+        {
+          "id": "problem-solving-algorithms",
+          "libelle": "résolution de problèmes et algorithmes"
+        },
+        {
+          "id": "control-structures",
+          "libelle": "structures de contrôle"
+        },
+        {
+          "id": "internal-data-representation",
+          "libelle": "représentation interne des données"
+        },
+        {
+          "id": "number-bases",
+          "libelle": "bases de numération"
+        },
+        {
+          "id": "python-basics",
+          "libelle": "variables, types de données, expressions et opérateurs en Python"
+        },
+        {
+          "id": "input-output-files",
+          "libelle": "entrées, sorties et fichiers"
+        },
+        {
+          "id": "classes-objects",
+          "libelle": "classes et objets"
+        },
+        {
+          "id": "inheritance-polymorphism",
+          "libelle": "héritage et polymorphisme"
+        },
+        {
+          "id": "structured-design",
+          "libelle": "conception structurée et raffinements successifs"
+        },
+        {
+          "id": "testing-debugging",
+          "libelle": "tests et outils de correction"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "4-4-4"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Résolution de problèmes et structures de données en commun, mais l'accueil suppose la programmation acquise : bases de Python, fichiers, objets et représentation des données manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF1007",
+      "coursHote": "F37.202",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "operating-system-files",
+          "libelle": "système d'exploitation et gestion de fichiers"
+        },
+        {
+          "id": "problem-solving-algorithms",
+          "libelle": "résolution de problèmes et algorithmes"
+        },
+        {
+          "id": "control-structures",
+          "libelle": "structures de contrôle"
+        },
+        {
+          "id": "internal-data-representation",
+          "libelle": "représentation interne des données"
+        },
+        {
+          "id": "number-bases",
+          "libelle": "bases de numération"
+        },
+        {
+          "id": "python-basics",
+          "libelle": "variables, types de données, expressions et opérateurs en Python"
+        },
+        {
+          "id": "python-data-structures-functions",
+          "libelle": "structures de données et fonctions en Python"
+        },
+        {
+          "id": "input-output-files",
+          "libelle": "entrées, sorties et fichiers"
+        },
+        {
+          "id": "classes-objects",
+          "libelle": "classes et objets"
+        },
+        {
+          "id": "inheritance-polymorphism",
+          "libelle": "héritage et polymorphisme"
+        },
+        {
+          "id": "structured-design",
+          "libelle": "conception structurée et raffinements successifs"
+        },
+        {
+          "id": "testing-debugging",
+          "libelle": "tests et outils de correction"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "4-4-4"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Programmation en Python et exécution des programmes communes, mais description trop générale pour vérifier représentation des données, structures de données, fichiers et programmation orientée objet.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF1015",
       "coursHote": "4190.428",
       "pourcentage": 25,
@@ -70,6 +209,146 @@
       "relecture": {
         "jugement": "pas-equivalent",
         "raison": "Cours d'apprentissage automatique (supervisé, non supervisé, par renforcement) ; rien sur le C++, l'héritage, le polymorphisme, les exceptions ou les interfaces graphiques.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF1015",
+      "coursHote": "M1522.000600",
+      "pourcentage": 8.333333333333332,
+      "notionsCouvertes": [
+        {
+          "id": "cpp",
+          "libelle": "langage C++"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "dynamic-allocation",
+          "libelle": "allocation dynamique"
+        },
+        {
+          "id": "operator-overloading",
+          "libelle": "surcharge d'opérateur"
+        },
+        {
+          "id": "generic-programming",
+          "libelle": "classes et méthodes génériques"
+        },
+        {
+          "id": "multiple-inheritance",
+          "libelle": "héritage simple et héritage multiple"
+        },
+        {
+          "id": "abstract-classes-polymorphism",
+          "libelle": "classes abstraites et polymorphisme"
+        },
+        {
+          "id": "linear-binary-search",
+          "libelle": "recherches linéaire et dichotomique"
+        },
+        {
+          "id": "simple-sorting",
+          "libelle": "tri simple"
+        },
+        {
+          "id": "data-structure-library",
+          "libelle": "bibliothèque de structures de données et algorithmes"
+        },
+        {
+          "id": "exception-handling",
+          "libelle": "traitement des exceptions"
+        },
+        {
+          "id": "smart-pointers",
+          "libelle": "pointeurs intelligents"
+        },
+        {
+          "id": "event-driven-gui",
+          "libelle": "programmation par événements et interfaces graphiques"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "3-4-5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Programmation orientée objet en C++ commune, partagée avec Java, mais description trop générale pour vérifier généricité, surcharge, pointeurs intelligents, exceptions et interfaces graphiques.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF1015",
+      "coursHote": "M1522.000900",
+      "pourcentage": 8.333333333333332,
+      "notionsCouvertes": [
+        {
+          "id": "data-structure-library",
+          "libelle": "bibliothèque de structures de données et algorithmes"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "cpp",
+          "libelle": "langage C++"
+        },
+        {
+          "id": "dynamic-allocation",
+          "libelle": "allocation dynamique"
+        },
+        {
+          "id": "operator-overloading",
+          "libelle": "surcharge d'opérateur"
+        },
+        {
+          "id": "generic-programming",
+          "libelle": "classes et méthodes génériques"
+        },
+        {
+          "id": "multiple-inheritance",
+          "libelle": "héritage simple et héritage multiple"
+        },
+        {
+          "id": "abstract-classes-polymorphism",
+          "libelle": "classes abstraites et polymorphisme"
+        },
+        {
+          "id": "linear-binary-search",
+          "libelle": "recherches linéaire et dichotomique"
+        },
+        {
+          "id": "simple-sorting",
+          "libelle": "tri simple"
+        },
+        {
+          "id": "exception-handling",
+          "libelle": "traitement des exceptions"
+        },
+        {
+          "id": "smart-pointers",
+          "libelle": "pointeurs intelligents"
+        },
+        {
+          "id": "event-driven-gui",
+          "libelle": "programmation par événements et interfaces graphiques"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "3-4-5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Structures de données et recherche sont communes, mais C++, héritage, polymorphisme, surcharge, généricité, exceptions et programmation par événements manquent à l'accueil.",
         "relueLe": "2026-12-22"
       }
     },
@@ -465,6 +744,68 @@
       }
     },
     {
+      "sigle": "INF2010",
+      "coursHote": "M1522.004700",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "string-algorithms",
+          "libelle": "algorithmes sur chaînes de caractères"
+        },
+        {
+          "id": "set-data-structures",
+          "libelle": "ensembles"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "sequential-data-structures",
+          "libelle": "structures séquentielles : listes, piles, files, vecteurs"
+        },
+        {
+          "id": "element-insertion-search-and-removal",
+          "libelle": "insertion, recherche et retrait d'éléments"
+        },
+        {
+          "id": "sorting-algorithms",
+          "libelle": "algorithmes de tri"
+        },
+        {
+          "id": "binary-trees",
+          "libelle": "arbres binaires"
+        },
+        {
+          "id": "balanced-trees",
+          "libelle": "arbres équilibrés"
+        },
+        {
+          "id": "priority-queues",
+          "libelle": "files de priorité"
+        },
+        {
+          "id": "graph-implementation",
+          "libelle": "implémentation de graphes"
+        },
+        {
+          "id": "graph-traversal",
+          "libelle": "parcours de graphes"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Algorithmes avancés sur chaînes, arbres et graphes; les structures de base (listes, piles, files, tri, arbres équilibrés, files de priorité) ne sont pas enseignées, et le titre annonce la cryptographie.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF2610",
       "coursHote": "4190.308",
       "pourcentage": 25,
@@ -735,6 +1076,60 @@
       }
     },
     {
+      "sigle": "INF2610",
+      "coursHote": "4190.672",
+      "pourcentage": 12.5,
+      "notionsCouvertes": [
+        {
+          "id": "real-time-operating-systems",
+          "libelle": "systèmes d'exploitation temps réel"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "operating-system-structure",
+          "libelle": "structure des systèmes d'exploitation"
+        },
+        {
+          "id": "process-management",
+          "libelle": "gestion de processus"
+        },
+        {
+          "id": "process-synchronization",
+          "libelle": "synchronisation de processus"
+        },
+        {
+          "id": "process-scheduling",
+          "libelle": "ordonnancement de processus"
+        },
+        {
+          "id": "threads",
+          "libelle": "processus légers"
+        },
+        {
+          "id": "deadlocks",
+          "libelle": "interblocage"
+        },
+        {
+          "id": "memory-management",
+          "libelle": "gestion de la mémoire"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Ordonnancement temps réel en commun; manquent processus, threads, synchronisation classique, interblocage et gestion de la mémoire, remplacés par langages, communication et bases de données temps réel.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF2705",
       "coursHote": "4190.762",
       "pourcentage": 40,
@@ -793,6 +1188,68 @@
       "relecture": {
         "jugement": "moyenne",
         "raison": "Pipeline de rendu, modélisation d'objets et modèles de lumière communs ; transformations, nuanceurs programmables, couleurs et splines absents, remplacés par lancer de rayons et rendu volumique.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF3405",
+      "coursHote": "4190.411",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "network-classification",
+          "libelle": "classification des réseaux"
+        },
+        {
+          "id": "layered-network-architecture",
+          "libelle": "modèle de réseau en couches"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "switching-techniques",
+          "libelle": "techniques de commutation"
+        },
+        {
+          "id": "error-detection-and-control",
+          "libelle": "détection et contrôle d'erreurs"
+        },
+        {
+          "id": "ethernet-and-wireless-lans",
+          "libelle": "Ethernet et réseaux sans fil"
+        },
+        {
+          "id": "tcp-ip-addressing-and-routing",
+          "libelle": "adressage et routage TCP/IP"
+        },
+        {
+          "id": "quality-of-service",
+          "libelle": "qualité de service"
+        },
+        {
+          "id": "ipv6",
+          "libelle": "IP version 6"
+        },
+        {
+          "id": "tcp-congestion-control",
+          "libelle": "contrôle de la congestion TCP"
+        },
+        {
+          "id": "network-energy-efficiency",
+          "libelle": "efficacité énergétique des réseaux"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Architecture et protocoles d'Internet en commun, mais description trop générale : commutation, tramage, réseaux locaux, qualité de service, IPv6 et congestion non vérifiables.",
         "relueLe": "2026-12-22"
       }
     },
@@ -1099,6 +1556,130 @@
       }
     },
     {
+      "sigle": "INF8175",
+      "coursHote": "4190.428",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Apprentissage supervisé, non supervisé et par renforcement communs; manquent recherche, heuristiques, jeux avec adversaires, métaheuristiques, contraintes, logique et inférence, cœur du cours.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8175",
+      "coursHote": "M1522.007400",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        },
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Apprentissage par renforcement et réseaux de neurones communs ; recherche, heuristiques, jeux adverses, contraintes, logique et représentation des connaissances sont absents.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF8215",
       "coursHote": "4190.408",
       "pourcentage": 60,
@@ -1219,6 +1800,130 @@
       "relecture": {
         "jugement": "faible",
         "raison": "Régression, classification et processus de Markov se recoupent un peu, mais recherche heuristique, jeux, contraintes, logique et métaheuristiques manquent au profit de Kalman et de la robotique.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8215",
+      "coursHote": "4190.428",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Apprentissage supervisé, non supervisé et par renforcement communs ; manquent recherche, heuristiques, jeux adverses, métaheuristiques, programmation par contraintes, logique et représentation des connaissances.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8215",
+      "coursHote": "M1522.007400",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        },
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Apprentissage par renforcement et réseaux de neurones sont communs; recherche, heuristiques, jeux à adversaires, contraintes, logique et représentation des connaissances manquent.",
         "relueLe": "2026-12-22"
       }
     },
@@ -1347,6 +2052,130 @@
       }
     },
     {
+      "sigle": "INF8225",
+      "coursHote": "4190.428",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "computer-vision",
+          "libelle": "vision par ordinateur"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "bayesian-networks",
+          "libelle": "réseaux bayésiens"
+        },
+        {
+          "id": "hidden-markov-models",
+          "libelle": "modèles de Markov cachés"
+        },
+        {
+          "id": "markov-random-fields",
+          "libelle": "champs aléatoires de Markov"
+        },
+        {
+          "id": "inference-in-probabilistic-models",
+          "libelle": "inférence dans les modèles probabilistes"
+        },
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "decision-networks",
+          "libelle": "réseaux de décision"
+        },
+        {
+          "id": "structured-classifiers",
+          "libelle": "classificateurs structurés"
+        },
+        {
+          "id": "deep-learning",
+          "libelle": "apprentissage profond"
+        },
+        {
+          "id": "probabilistic-natural-language-processing",
+          "libelle": "traitement probabiliste de la langue naturelle"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Apprentissage supervisé, classification et modélisation probabiliste communs ; réseaux bayésiens, modèles de Markov, inférence, apprentissage profond et langue naturelle non mentionnés, renforcement ajouté.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8225",
+      "coursHote": "M1522.003600",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "hidden-markov-models",
+          "libelle": "modèles de Markov cachés"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "bayesian-networks",
+          "libelle": "réseaux bayésiens"
+        },
+        {
+          "id": "markov-random-fields",
+          "libelle": "champs aléatoires de Markov"
+        },
+        {
+          "id": "inference-in-probabilistic-models",
+          "libelle": "inférence dans les modèles probabilistes"
+        },
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        },
+        {
+          "id": "decision-networks",
+          "libelle": "réseaux de décision"
+        },
+        {
+          "id": "structured-classifiers",
+          "libelle": "classificateurs structurés"
+        },
+        {
+          "id": "deep-learning",
+          "libelle": "apprentissage profond"
+        },
+        {
+          "id": "probabilistic-natural-language-processing",
+          "libelle": "traitement probabiliste de la langue naturelle"
+        },
+        {
+          "id": "computer-vision",
+          "libelle": "vision par ordinateur"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Modèles de Markov cachés, inférence et réseaux profonds communs, mais orientés bio-informatique ; réseaux bayésiens, champs de Markov, théorie de la décision, langue et vision absents.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF8245AE",
       "coursHote": "430.457",
       "pourcentage": 50,
@@ -1405,6 +2234,68 @@
       "relecture": {
         "jugement": "faible",
         "raison": "Régression et classification linéaires et modèles non paramétriques sont communs, mais SVM, arbres, ensembles, réseaux de neurones et théorie manquent au profit de Kalman, Markov et robotique.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8245AE",
+      "coursHote": "326.521",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "statistical-decision-theory",
+          "libelle": "théorie de la décision statistique"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "linear-regression",
+          "libelle": "régression linéaire"
+        },
+        {
+          "id": "bias-variance-tradeoff",
+          "libelle": "compromis biais-variance"
+        },
+        {
+          "id": "logistic-regression",
+          "libelle": "régression logistique"
+        },
+        {
+          "id": "support-vector-machines",
+          "libelle": "machines à vecteurs de support"
+        },
+        {
+          "id": "decision-trees",
+          "libelle": "arbres de décision"
+        },
+        {
+          "id": "ensemble-learning",
+          "libelle": "apprentissage d'ensemble"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        },
+        {
+          "id": "maximum-likelihood-estimation",
+          "libelle": "estimation du maximum de vraisemblance"
+        },
+        {
+          "id": "kernel-methods",
+          "libelle": "méthodes à noyau"
+        }
+      ],
+      "poly": {
+        "credits": 4,
+        "heures": "3-3-6"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Régression non paramétrique et classification en commun, mais accent sur simulation, statistique spatiale et robuste; manquent SVM, arbres, ensembles, réseaux de neurones, noyaux et théorie de l'apprentissage.",
         "relueLe": "2026-12-22"
       }
     },
@@ -1843,6 +2734,500 @@
       }
     },
     {
+      "sigle": "INF8480",
+      "coursHote": "M1522.001200",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "cloud-computing",
+          "libelle": "infonuagique"
+        },
+        {
+          "id": "cloud-service-models",
+          "libelle": "infrastructure, plateforme et applications en tant que services"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "distributed-systems",
+          "libelle": "systèmes répartis"
+        },
+        {
+          "id": "client-server-architecture",
+          "libelle": "architecture client-serveur"
+        },
+        {
+          "id": "peer-to-peer-architecture",
+          "libelle": "architecture pair-à-pair"
+        },
+        {
+          "id": "service-oriented-architecture",
+          "libelle": "architecture orientée services"
+        },
+        {
+          "id": "remote-objects-and-middleware",
+          "libelle": "objets distants et intergiciels"
+        },
+        {
+          "id": "virtualization",
+          "libelle": "virtualisation"
+        },
+        {
+          "id": "time-synchronization",
+          "libelle": "synchronisation du temps"
+        },
+        {
+          "id": "distributed-transactions",
+          "libelle": "transactions réparties"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Cours à sujet variable, trop général pour vérifier; l'infonuagique n'est qu'un thème possible, sans mention des architectures réparties, intergiciels, synchronisation ou transactions.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8480",
+      "coursHote": "4190.771",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "distributed-systems",
+          "libelle": "systèmes répartis"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "cloud-computing",
+          "libelle": "infonuagique"
+        },
+        {
+          "id": "client-server-architecture",
+          "libelle": "architecture client-serveur"
+        },
+        {
+          "id": "peer-to-peer-architecture",
+          "libelle": "architecture pair-à-pair"
+        },
+        {
+          "id": "service-oriented-architecture",
+          "libelle": "architecture orientée services"
+        },
+        {
+          "id": "cloud-service-models",
+          "libelle": "infrastructure, plateforme et applications en tant que services"
+        },
+        {
+          "id": "remote-objects-and-middleware",
+          "libelle": "objets distants et intergiciels"
+        },
+        {
+          "id": "virtualization",
+          "libelle": "virtualisation"
+        },
+        {
+          "id": "time-synchronization",
+          "libelle": "synchronisation du temps"
+        },
+        {
+          "id": "distributed-transactions",
+          "libelle": "transactions réparties"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Modèles et enjeux des systèmes répartis en commun, sans détail vérifiable; l'essentiel porte sur plus courts chemins et flots, sans infonuagique, virtualisation, intergiciels ni transactions.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8725",
+      "coursHote": "M1522.001000",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "image-restoration",
+          "libelle": "restauration d'images"
+        },
+        {
+          "id": "image-segmentation",
+          "libelle": "segmentation d'images"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "digital-signals",
+          "libelle": "signaux numériques"
+        },
+        {
+          "id": "signal-to-noise-ratio",
+          "libelle": "rapport signal sur bruit"
+        },
+        {
+          "id": "signal-convolution",
+          "libelle": "convolution de signaux"
+        },
+        {
+          "id": "spectral-analysis",
+          "libelle": "analyse spectrale"
+        },
+        {
+          "id": "fourier-transform",
+          "libelle": "transformée de Fourier"
+        },
+        {
+          "id": "sampling-theorem",
+          "libelle": "théorème d'échantillonnage"
+        },
+        {
+          "id": "digital-filters",
+          "libelle": "filtres numériques"
+        },
+        {
+          "id": "image-filtering",
+          "libelle": "filtrage d'images"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Traitement d'images, segmentation et extraction de caractéristiques en commun; analyse spectrale, échantillonnage, filtres numériques et restauration manquent, l'accueil visant la vision 3D et la reconnaissance.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8725",
+      "coursHote": "430.306",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "digital-signals",
+          "libelle": "signaux numériques"
+        },
+        {
+          "id": "signal-to-noise-ratio",
+          "libelle": "rapport signal sur bruit"
+        },
+        {
+          "id": "signal-convolution",
+          "libelle": "convolution de signaux"
+        },
+        {
+          "id": "spectral-analysis",
+          "libelle": "analyse spectrale"
+        },
+        {
+          "id": "fourier-transform",
+          "libelle": "transformée de Fourier"
+        },
+        {
+          "id": "sampling-theorem",
+          "libelle": "théorème d'échantillonnage"
+        },
+        {
+          "id": "digital-filters",
+          "libelle": "filtres numériques"
+        },
+        {
+          "id": "image-filtering",
+          "libelle": "filtrage d'images"
+        },
+        {
+          "id": "image-restoration",
+          "libelle": "restauration d'images"
+        },
+        {
+          "id": "image-segmentation",
+          "libelle": "segmentation d'images"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Le traitement de signaux est commun, mais la description est trop générale pour vérifier Fourier ou les filtres; filtrage, restauration et segmentation d'images n'y figurent pas.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8770",
+      "coursHote": "M1522.001000",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "entropy-coding",
+          "libelle": "codage entropique"
+        },
+        {
+          "id": "dictionary-coding",
+          "libelle": "codage par dictionnaire"
+        },
+        {
+          "id": "lossless-compression",
+          "libelle": "compression sans perte"
+        },
+        {
+          "id": "lossy-compression",
+          "libelle": "compression avec perte"
+        },
+        {
+          "id": "temporal-redundancy",
+          "libelle": "redondances temporelles"
+        },
+        {
+          "id": "compression-quality",
+          "libelle": "qualité de la compression"
+        },
+        {
+          "id": "multimedia-containers",
+          "libelle": "conteneurs multimédias"
+        },
+        {
+          "id": "digital-watermarking",
+          "libelle": "tatouage numérique"
+        },
+        {
+          "id": "multimedia-indexing",
+          "libelle": "indexation multimédia"
+        },
+        {
+          "id": "gesture-recognition",
+          "libelle": "reconnaissance de gestes"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Suivi de mouvement, reconnaissance et caractéristiques d'images en commun, mais le cœur du cours, codage et compression audio, image et vidéo, tatouage et conteneurs, est absent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8775",
+      "coursHote": "4190.407",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "greedy-algorithms",
+          "libelle": "algorithmes voraces"
+        },
+        {
+          "id": "metaheuristics",
+          "libelle": "métaheuristiques"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "asymptotic-notation",
+          "libelle": "notation asymptotique"
+        },
+        {
+          "id": "resource-consumption-analysis",
+          "libelle": "analyse des ressources consommées"
+        },
+        {
+          "id": "empirical-and-theoretical-analysis",
+          "libelle": "analyse empirique et théorique"
+        },
+        {
+          "id": "worst-case-and-amortized-analysis",
+          "libelle": "analyse en pire cas et amortie"
+        },
+        {
+          "id": "divide-and-conquer",
+          "libelle": "diviser pour régner"
+        },
+        {
+          "id": "dynamic-programming",
+          "libelle": "programmation dynamique"
+        },
+        {
+          "id": "complexity-classes-p-and-np",
+          "libelle": "classes de complexité P et NP"
+        },
+        {
+          "id": "decidability",
+          "libelle": "décidabilité"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Même objet, techniques de conception et d'analyse d'algorithmes, mais description trop générale : programmation dynamique, analyse amortie, heuristiques, classes P et NP et décidabilité non vérifiables.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8775",
+      "coursHote": "M1522.004700",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "metaheuristics",
+          "libelle": "métaheuristiques"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "asymptotic-notation",
+          "libelle": "notation asymptotique"
+        },
+        {
+          "id": "resource-consumption-analysis",
+          "libelle": "analyse des ressources consommées"
+        },
+        {
+          "id": "empirical-and-theoretical-analysis",
+          "libelle": "analyse empirique et théorique"
+        },
+        {
+          "id": "worst-case-and-amortized-analysis",
+          "libelle": "analyse en pire cas et amortie"
+        },
+        {
+          "id": "greedy-algorithms",
+          "libelle": "algorithmes voraces"
+        },
+        {
+          "id": "divide-and-conquer",
+          "libelle": "diviser pour régner"
+        },
+        {
+          "id": "dynamic-programming",
+          "libelle": "programmation dynamique"
+        },
+        {
+          "id": "complexity-classes-p-and-np",
+          "libelle": "classes de complexité P et NP"
+        },
+        {
+          "id": "decidability",
+          "libelle": "décidabilité"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Algorithmes de graphes, génétiques et problèmes NP-difficiles en commun, mais cours de recherche sans notation asymptotique, patrons vorace, diviser-pour-régner, programmation dynamique ni analyse amortie.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8801A",
+      "coursHote": "M1522.001000",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "bilateral-image-filter",
+          "libelle": "filtre bilatéral d'image"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "content-based-multimedia-retrieval",
+          "libelle": "recherche par le contenu dans des bases multimédias"
+        },
+        {
+          "id": "query-by-example-and-sketch",
+          "libelle": "recherche par l'exemple et par croquis"
+        },
+        {
+          "id": "visual-big-data",
+          "libelle": "mégadonnées visuelles"
+        },
+        {
+          "id": "local-tone-mapping",
+          "libelle": "mappage de ton local"
+        },
+        {
+          "id": "color-transfer",
+          "libelle": "transfert de couleurs"
+        },
+        {
+          "id": "video-stylization",
+          "libelle": "stylisation de vidéos"
+        },
+        {
+          "id": "content-aware-retargeting",
+          "libelle": "recadrage basé sur le contenu"
+        },
+        {
+          "id": "texture-synthesis",
+          "libelle": "synthèse de textures"
+        },
+        {
+          "id": "search-criteria-taxonomy",
+          "libelle": "taxonomie des critères de recherche"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Traitement d'images et extraction de caractéristiques communs; manquent recherche par le contenu, filtre bilatéral, stylisation, recadrage et synthèse de textures, au profit de la reconnaissance et reconstruction.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF8808",
       "coursHote": "M1522.005300",
       "pourcentage": 50,
@@ -2033,6 +3418,63 @@
       }
     },
     {
+      "sigle": "LOG2400",
+      "coursHote": "M1522.002400",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "software-process-and-life-cycle",
+          "libelle": "processus et cycle de vie du génie logiciel"
+        },
+        {
+          "id": "standard-modeling-notation",
+          "libelle": "langages et notation standards"
+        },
+        {
+          "id": "software-analysis-and-design",
+          "libelle": "analyse et conception"
+        },
+        {
+          "id": "object-oriented-design",
+          "libelle": "conception orientée objet"
+        },
+        {
+          "id": "structural-modeling",
+          "libelle": "modélisation structurelle"
+        },
+        {
+          "id": "behavioral-modeling",
+          "libelle": "modélisation du comportement"
+        },
+        {
+          "id": "architectural-modeling",
+          "libelle": "modélisation architecturale"
+        },
+        {
+          "id": "layered-architecture",
+          "libelle": "architecture en couches"
+        },
+        {
+          "id": "design-patterns",
+          "libelle": "patrons de conception"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-2.5-3.5"
+      },
+      "hote": {
+        "credits": 4,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Conception et réalisation de logiciels en projet d'équipe, mais description trop générale : modélisation orientée objet, notation, architecture en couches et patrons de conception non vérifiables.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "LOG2420",
       "coursHote": "M1522.005300",
       "pourcentage": 40,
@@ -2153,6 +3595,433 @@
       "relecture": {
         "jugement": "pas-equivalent",
         "raison": "Vision par ordinateur : traitement d'images, segmentation, reconnaissance; aucun lien avec les processus du génie logiciel.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG3000",
+      "coursHote": "M1522.002400",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "software-process-activities",
+          "libelle": "activités d'un processus de génie logiciel"
+        },
+        {
+          "id": "software-life-cycle",
+          "libelle": "cycle de vie du logiciel"
+        },
+        {
+          "id": "development-process-philosophies",
+          "libelle": "philosophies de processus de développement"
+        },
+        {
+          "id": "configuration-management",
+          "libelle": "gestion des configurations"
+        },
+        {
+          "id": "change-request-management",
+          "libelle": "gestion des requêtes de changement"
+        },
+        {
+          "id": "project-management",
+          "libelle": "gestion de projets"
+        },
+        {
+          "id": "team-management",
+          "libelle": "gestion des équipes"
+        },
+        {
+          "id": "process-assessment",
+          "libelle": "évaluation des processus"
+        },
+        {
+          "id": "process-improvement",
+          "libelle": "amélioration des processus"
+        },
+        {
+          "id": "empirical-process-analysis",
+          "libelle": "analyse empirique des processus"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 4,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Conception, implémentation et projet d'équipe sont communs, mais la description est trop générale; philosophies de processus, gestion des configurations, évaluation et amélioration ne sont pas vérifiables.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG3210",
+      "coursHote": "4190.409",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "syntax-analysis",
+          "libelle": "analyse syntaxique"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "grammars-and-languages",
+          "libelle": "grammaires et langages"
+        },
+        {
+          "id": "control-flow-graphs",
+          "libelle": "graphes de flux de contrôle"
+        },
+        {
+          "id": "static-flow-analysis",
+          "libelle": "analyse statique de flux"
+        },
+        {
+          "id": "lattices-and-partial-orders",
+          "libelle": "treillis et ordre partiel"
+        },
+        {
+          "id": "live-variable-analysis",
+          "libelle": "variables vives"
+        },
+        {
+          "id": "available-expressions",
+          "libelle": "expressions disponibles"
+        },
+        {
+          "id": "constant-propagation",
+          "libelle": "propagation des constantes"
+        },
+        {
+          "id": "pointer-and-alias-analysis",
+          "libelle": "analyse des pointeurs et alias"
+        },
+        {
+          "id": "dynamic-analysis",
+          "libelle": "analyse dynamique"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Analyse syntaxique et optimisation en commun, mais l'accueil vise la génération de code; manquent analyse statique de flux détaillée, alias, analyse d'impact et analyse dynamique.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG3210",
+      "coursHote": "M1522.006000",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "static-flow-analysis",
+          "libelle": "analyse statique de flux"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "grammars-and-languages",
+          "libelle": "grammaires et langages"
+        },
+        {
+          "id": "syntax-analysis",
+          "libelle": "analyse syntaxique"
+        },
+        {
+          "id": "control-flow-graphs",
+          "libelle": "graphes de flux de contrôle"
+        },
+        {
+          "id": "lattices-and-partial-orders",
+          "libelle": "treillis et ordre partiel"
+        },
+        {
+          "id": "live-variable-analysis",
+          "libelle": "variables vives"
+        },
+        {
+          "id": "available-expressions",
+          "libelle": "expressions disponibles"
+        },
+        {
+          "id": "constant-propagation",
+          "libelle": "propagation des constantes"
+        },
+        {
+          "id": "pointer-and-alias-analysis",
+          "libelle": "analyse des pointeurs et alias"
+        },
+        {
+          "id": "dynamic-analysis",
+          "libelle": "analyse dynamique"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "L'analyse statique est commune, mais l'accueil vise sémantique, vérification et synthèse de programmes ; analyse syntaxique, analyses de flux élémentaires et analyse dynamique n'y figurent pas.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG3430",
+      "coursHote": "M1522.006000",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "software-verification-validation",
+          "libelle": "vérification et validation du logiciel"
+        },
+        {
+          "id": "testing-method-classification",
+          "libelle": "classification des méthodes de test du logiciel"
+        },
+        {
+          "id": "structural-testing",
+          "libelle": "test structurel"
+        },
+        {
+          "id": "functional-testing",
+          "libelle": "test fonctionnel"
+        },
+        {
+          "id": "finite-state-machine-testing",
+          "libelle": "tests pour automates finis"
+        },
+        {
+          "id": "integration-and-installation-testing-strategies",
+          "libelle": "stratégies de tests d'intégration et d'installation"
+        },
+        {
+          "id": "statistical-validation",
+          "libelle": "approches statistiques en validation et vérification du logiciel"
+        },
+        {
+          "id": "software-reliability",
+          "libelle": "méthodes de développement pour assurer la fiabilité du logiciel"
+        },
+        {
+          "id": "test-planning",
+          "libelle": "planification des tests"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Vérification et analyse statique de programmes en commun, mais par la théorie des langages ; il manque tests fonctionnels, structurels, d'intégration, automates et planification des tests.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG8235",
+      "coursHote": "4190.408",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "character-artificial-intelligence",
+          "libelle": "intelligence artificielle des personnages"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "game-rule-design",
+          "libelle": "conception de règles de jeu"
+        },
+        {
+          "id": "game-physics",
+          "libelle": "physique dans un jeu"
+        },
+        {
+          "id": "ray-casting",
+          "libelle": "lancer de rayon"
+        },
+        {
+          "id": "inverse-kinematics",
+          "libelle": "cinématique inverse"
+        },
+        {
+          "id": "facial-animation",
+          "libelle": "animation faciale"
+        },
+        {
+          "id": "procedural-content-generation",
+          "libelle": "génération procédurale de contenu"
+        },
+        {
+          "id": "dynamic-difficulty-adjustment",
+          "libelle": "contrôle dynamique de la difficulté"
+        },
+        {
+          "id": "game-navigation",
+          "libelle": "navigation dans le jeu"
+        },
+        {
+          "id": "perception-decision-action-loop",
+          "libelle": "boucle perception-décision-action"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Agents intelligents, recherche heuristique et jeux communs ; manquent navigation de personnages, physique de jeu, animation, perception et génération procédurale de contenu.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG8371",
+      "coursHote": "M1522.001200",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "software-measurement",
+          "libelle": "mesure du logiciel"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "quality-assurance",
+          "libelle": "assurance qualité"
+        },
+        {
+          "id": "quality-planning",
+          "libelle": "planification de la qualité"
+        },
+        {
+          "id": "defect-prevention",
+          "libelle": "prévention des anomalies"
+        },
+        {
+          "id": "defect-classification",
+          "libelle": "classification des défauts"
+        },
+        {
+          "id": "fault-tolerance",
+          "libelle": "tolérance aux fautes"
+        },
+        {
+          "id": "software-reliability-engineering",
+          "libelle": "fiabilité logicielle"
+        },
+        {
+          "id": "quality-models",
+          "libelle": "modèles de la qualité"
+        },
+        {
+          "id": "software-process-improvement",
+          "libelle": "amélioration du processus"
+        },
+        {
+          "id": "risk-identification",
+          "libelle": "identification des risques"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Cours à sujet variable, trop général pour vérifier; la vérification logicielle n'est qu'un thème possible, sans modèles de qualité, fiabilité ni mesure du processus.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG8371",
+      "coursHote": "M1522.002400",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "quality-assurance",
+          "libelle": "assurance qualité"
+        },
+        {
+          "id": "quality-planning",
+          "libelle": "planification de la qualité"
+        },
+        {
+          "id": "defect-prevention",
+          "libelle": "prévention des anomalies"
+        },
+        {
+          "id": "defect-classification",
+          "libelle": "classification des défauts"
+        },
+        {
+          "id": "fault-tolerance",
+          "libelle": "tolérance aux fautes"
+        },
+        {
+          "id": "software-reliability-engineering",
+          "libelle": "fiabilité logicielle"
+        },
+        {
+          "id": "quality-models",
+          "libelle": "modèles de la qualité"
+        },
+        {
+          "id": "software-process-improvement",
+          "libelle": "amélioration du processus"
+        },
+        {
+          "id": "software-measurement",
+          "libelle": "mesure du logiciel"
+        },
+        {
+          "id": "risk-identification",
+          "libelle": "identification des risques"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 4,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Développement de logiciels corrects par projet d'équipe ; description trop générale, sans modèles de qualité, fiabilité, mesure, classification des défauts ni amélioration du processus.",
         "relueLe": "2026-12-22"
       }
     },
@@ -2629,6 +4498,67 @@
       "relecture": {
         "jugement": "faible",
         "raison": "Régression linéaire, classification et inférence probabiliste communes ; modèles linéaires généralisés, composantes principales, Monte-Carlo et théorie de l'information absents, au profit de la vision et de la robotique.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "MTH3302",
+      "coursHote": "326.521",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "linear-regression",
+          "libelle": "régression linéaire"
+        },
+        {
+          "id": "multicollinearity",
+          "libelle": "multicolinéarité"
+        },
+        {
+          "id": "generalized-linear-models",
+          "libelle": "modèles linéaires généralisés"
+        },
+        {
+          "id": "logistic-regression",
+          "libelle": "régression logistique"
+        },
+        {
+          "id": "poisson-regression",
+          "libelle": "régression de Poisson"
+        },
+        {
+          "id": "principal-component-analysis",
+          "libelle": "analyse en composantes principales"
+        },
+        {
+          "id": "bayesian-statistics",
+          "libelle": "statistique bayésienne"
+        },
+        {
+          "id": "markov-chain-monte-carlo",
+          "libelle": "méthodes Monte-Carlo par chaîne de Markov"
+        },
+        {
+          "id": "penalized-regression",
+          "libelle": "régression pénalisée"
+        },
+        {
+          "id": "information-theory",
+          "libelle": "théorie de l'information"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "4-2-3"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Régression, simulation et classification en commun, mais orientation non paramétrique, spatiale et robuste ; manquent modèles linéaires généralisés, composantes principales, inférence bayésienne et théorie de l'information.",
         "relueLe": "2026-12-22"
       }
     }
