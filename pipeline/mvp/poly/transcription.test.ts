@@ -1,16 +1,15 @@
-import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { DOSSIER_TRANSCRIPTIONS, PAGE_LOG, PROGRAMME_ACTIF, REGISTRE_GRILLES } from '../config.js';
+import { DOSSIER_TRANSCRIPTIONS, PROGRAMME_ACTIF, REGISTRE_GRILLES } from '../config.js';
 import { controlerGrille } from './controle.js';
+import { coursPageLog } from './fixtures/pageLog.js';
 import { grillesTranscrites } from './grilles.js';
-import { lirePageCours } from './pageCours.js';
 import { lireRegistre } from './registreGrilles.js';
 import { ecartsDeTotaux, heuresContrat, lireTranscription, METHODE, versGrille } from './transcription.js';
 
-// Les vraies transcriptions (data/mvp/transcriptions/LOG) et la vraie page des cours enregistrée.
+// Les vraies transcriptions (data/mvp/transcriptions/LOG) et les cours de la page officielle (extrait versionné).
 const registre = lireRegistre(REGISTRE_GRILLES).grilles;
-const page = lirePageCours(readFileSync(PAGE_LOG.fichier, 'utf8'), PAGE_LOG.url);
+const page = coursPageLog();
 const transcription = (cohorte: string, concentration: string) =>
   lireTranscription(join(DOSSIER_TRANSCRIPTIONS, cohorte, `${concentration}.json`));
 const pdf = (cohorte: string, concentration: string) =>
