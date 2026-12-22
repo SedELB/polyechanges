@@ -56,6 +56,7 @@ export async function runCompare(db: Db, criterion: LoadedCriterion, embedder: E
         notionVecs.get(poly.sigle) as number[][],
         passageVecs,
         params.detectThreshold,
+        params.nearSynonyms,
       );
       const score = contentScore(found.length, notions.length);
       const band = contentBand(score, params.bandHigh, params.bandLow);

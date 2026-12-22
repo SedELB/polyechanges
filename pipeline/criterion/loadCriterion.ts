@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
 import type { Level, Notion } from '../../shared/types.js';
+import type { NearSynonyms } from './content.js';
 import type { ModelConfig } from './embedder.js';
 import { assertFrozenIntact, readFrozenMark, type FrozenMark } from './frozen.js';
 
@@ -19,6 +20,8 @@ export interface CriterionParams {
   polyWeeks: number;
   /** Niveau maximal d'une paire comparée sur le titre seul (absent : aucun plafond). */
   titleOnlyMaxLevel?: Level;
+  /** Seuil plus strict pour les notions presque synonymes d'un même cours (absent : même seuil partout, comme en v1). */
+  nearSynonyms?: NearSynonyms;
 }
 
 export interface LoadedCriterion {
@@ -47,6 +50,7 @@ const paramsSchema = z.strictObject({
   workloadTolerance: z.literal(0.15),
   polyWeeks: z.number().positive(),
   titleOnlyMaxLevel: z.enum(['elevee', 'moyenne', 'faible']).optional(),
+  nearSynonyms: z.strictObject({ similarity: z.number().min(0).max(1), threshold: z.number().min(0).max(1) }).optional(),
 });
 
 const notionsSchema = z.record(
