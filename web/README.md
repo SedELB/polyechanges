@@ -8,7 +8,7 @@ Site **statique**, sans serveur ni API : il charge les fichiers JSON que le pipe
 - **Angular 21.2** (dernière LTS compatible avec Node 22.19.0, décision du 14 déc. 2026) : `@angular/core` 21.2.27,
   `@angular/cli` et `@angular/build` 21.2.33. Angular 22 demande Node 22.22.3 ou plus récent.
 - TypeScript 5.9.3, Vitest 4.1.12 et jsdom 28.1.0 pour les tests (versions installées par `package-lock.json`).
-- Police Source Sans 3 auto-hébergée (`@fontsource/source-sans-3`).
+- Police Overpass auto-hébergée (`@fontsource/overpass`).
 
 ## Commandes (depuis la racine du dépôt)
 
@@ -25,8 +25,13 @@ Site **statique**, sans serveur ni API : il charge les fichiers JSON que le pipe
 
 ## Organisation
 
-- `src/app/etapes/` : les quatre étapes du scénario (Profil, Grille, Université, Correspondance), vides pour l'instant.
+- `src/styles.css` : le système « Réseau ». Couleurs, tailles, espacements, rayons, ombres et durées y sont des jetons ;
+  les écrans n'écrivent aucune de ces valeurs en dur (vérifié par `pipeline/interface/jetons.test.ts`).
+- `src/app/etapes/` : les six écrans (Accueil, Profil, Grille, Université, Correspondance, Bilan).
+- `src/app/commun/` : coquille partagée (fil d'Ariane, bouton de suite, messages et « Annuler », chargement et erreurs).
+- `src/app/grille/` : plan des préalables sur ordinateur, un trimestre par écran sur téléphone, règles de Poly.
+- `src/app/parcours/` : choix gardés dans le navigateur.
 - `src/app/donnees/` : service d'accès aux données (`absent` si un fichier manque, `erreur` s'il est illisible) et
   filtres des correspondances (seuil de 50 %, recommandations).
-- `src/app/theme/` : thème « Graphite » clair ou sombre ; suit le système par défaut, choix mémorisé.
+- `src/app/theme/` : thème clair ou sombre ; suit le système par défaut, choix mémorisé.
 - `src/testing/` : données d'exemple réservées aux tests, jamais servies.
