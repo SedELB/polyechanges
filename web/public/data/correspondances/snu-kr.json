@@ -787,7 +787,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Fouille de données (motifs fréquents, liens, flux, regroupement) où la cybersécurité n'est qu'un exemple ; détection d'intrusion, centre d'opérations et réponse aux incidents absents.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8111",
@@ -841,7 +845,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "elevee",
+        "raison": "Motifs fréquents, regroupement, graphes, analyse de liens web, flots de données et MapReduce couvrent l'essentiel ; préparation des données et détection d'aberrations ne sont pas nommées.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8111",
@@ -895,7 +903,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Apprentissage supervisé et non supervisé en commun, mais préparation des données, données aberrantes, graphes et web, mégadonnées et flots de données manquent.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8175",
@@ -953,7 +965,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Agents, recherche heuristique, jeux, logique, connaissances et réseaux de neurones sont couverts ; métaheuristiques, programmation par contraintes, renforcement, apprentissage non supervisé et éthique ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8175",
@@ -1011,7 +1027,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Apprentissage statistique et inférence probabiliste touchent un volet du cours ; manquent recherche, heuristiques, jeux, métaheuristiques, contraintes, logique et renforcement, au profit de vision et robotique.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8215",
@@ -1069,7 +1089,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Agents, recherche heuristique, jeux, logique, connaissances et réseaux de neurones sont couverts ; métaheuristiques, programmation par contraintes, renforcement, apprentissage non supervisé et éthique ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8215",
@@ -1127,7 +1151,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Régression, classification et processus de Markov se recoupent un peu, mais recherche heuristique, jeux, contraintes, logique et métaheuristiques manquent au profit de Kalman et de la robotique.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8225",
@@ -1185,7 +1213,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Réseaux bayésiens, modèles de Markov cachés, inférence, décision markovienne, classification et vision sont couverts ; manquent champs de Markov, apprentissage profond et langue naturelle.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8225",
@@ -1243,7 +1275,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Le cours porte sur l'optimisation convexe et la commande optimale des réseaux électriques ; réseaux bayésiens, modèles de Markov cachés et apprentissage profond sont absents.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8245AE",
@@ -1301,7 +1337,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Régression et classification linéaires et modèles non paramétriques sont communs, mais SVM, arbres, ensembles, réseaux de neurones et théorie manquent au profit de Kalman, Markov et robotique.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8250E",
@@ -1359,7 +1399,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "L'apprentissage par renforcement n'est qu'un volet d'une introduction générale à l'apprentissage automatique ; bandits, différences temporelles, gradient de politique et POMDP ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8250E",
@@ -1417,7 +1461,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Seuls processus de Markov et programmation dynamique sont communs ; le cours vise l'optimisation des réseaux électriques, sans différences temporelles, Monte Carlo, gradient de politique ni exploration.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8250E",
@@ -1475,7 +1523,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "moyenne",
+        "raison": "Processus de décision, fonctions de valeur, gradient de politique, exploration et approximation par réseaux en commun ; planification, traces d'éligibilité, POMDP et hors ligne absents, large part consacrée aux réseaux profonds.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8402",
@@ -1533,7 +1585,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Description très générale sur l'architecture et les protocoles d'Internet ; la sécurité, les réseaux mobiles, les VPN et l'IMS, cœur du cours, ne sont pas mentionnés.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8405",
@@ -1591,7 +1647,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Même thème (terminaux, réseaux, systèmes mobiles, développement d'applications), mais description trop générale pour vérifier réseaux cellulaires, ad hoc, gestion de mobilité, routage et Internet des objets.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8405",
@@ -1649,7 +1709,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Description très générale sur l'architecture et les protocoles d'Internet ; rien n'indique mobilité, réseaux sans fil ou cellulaires, systèmes mobiles, applications mobiles ou Internet des objets.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8460",
@@ -1707,7 +1771,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Séminaire général de recherche en intelligence artificielle : la langue naturelle n'y est qu'un thème parmi cinq, sans n-grammes, analyse syntaxique, extraction d'information ni systèmes de dialogue.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "INF8808",
@@ -1765,7 +1833,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Interaction humain-machine et informatique ubiquitaire et collaborative ; la visualisation n'y est qu'un mot de la liste, sans design graphique, couleur, géovisualisation ou données multidimensionnelles.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "LOG1810",
@@ -2075,7 +2147,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Cours à sujet variable dont la description est trop générale : l'infonuagique n'y est qu'un exemple possible parmi d'autres, sans contenu vérifiable sur virtualisation, MapReduce ou SLA.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "LOG8430",
@@ -2133,7 +2209,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Architecture matérielle (jeu d'instructions, pipeline, cache, mémoire virtuelle) contre architecture logicielle, patrons de conception et services : seul le mot architecture est commun.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "LOG8704",
@@ -2179,7 +2259,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "L'apprentissage automatique n'a aucun sujet commun avec le développement d'applications de réalité virtuelle et augmentée.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "LOG8704",
@@ -2225,7 +2309,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Porte sur la modélisation probabiliste, l'apprentissage statistique et la robotique, sans réalité virtuelle ou augmentée ni développement d'applications immersives.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "LOG8704",
@@ -2271,7 +2359,11 @@
         "credits": 3,
         "heures": null
       },
-      "relecture": null
+      "relecture": {
+        "jugement": "pas-equivalent",
+        "raison": "Séminaire d'articles de recherche en intelligence artificielle, sans réalité virtuelle, augmentée ou mixte ni développement logiciel.",
+        "relueLe": "2026-12-22"
+      }
     },
     {
       "sigle": "MTH1008",
