@@ -14,6 +14,7 @@ export interface CopieBrute {
 }
 
 const INDEX = 'index.json';
+const EXTENSIONS = [['pdf', 'pdf'], ['json', 'json'], ['spreadsheet', 'xlsx']] as const;
 
 export function lireIndex(dossier: string): CopieBrute[] {
   const chemin = join(dossier, INDEX);
@@ -36,7 +37,7 @@ export async function copieDe(
   if (!fetcher) throw new Error(`Aucune copie brute de ${url} dans ${dossier}`);
   const r = await fetcher.get(url);
   const sha256 = createHash('sha256').update(r.body).digest('hex');
-  const fichier = `${sha256}.${r.contentType.includes('pdf') ? 'pdf' : 'html'}`;
+  const fichier = `${sha256}.${EXTENSIONS.find(([type]) => r.contentType.includes(type))?.[1] ?? 'html'}`;
   mkdirSync(dossier, { recursive: true });
   writeFileSync(join(dossier, fichier), r.body);
   const copie: CopieBrute = { url, consulteLe: maintenant().toISOString(), sha256, contentType: r.contentType, fichier };
