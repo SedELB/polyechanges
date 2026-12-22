@@ -60,3 +60,8 @@ dl {
     font-size: var(--t-titre-2);
   }
 }
+
+/* Une source par ligne. */
+app-source {
+  display: block;
+}

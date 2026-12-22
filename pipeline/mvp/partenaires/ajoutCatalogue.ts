@@ -15,19 +15,26 @@ const descriptionDe = (c: CoursCatalogue): CoursCollecte['description'] =>
     : null;
 
 /**
- * Un cours de la collecte sans description en anglais prend celle du catalogue, si l'université l'y publie en anglais :
- * le modèle du critère ne lit que l'anglais. Notre traduction d'un texte coréen ne compte pas.
+ * Ce qui manque à un cours de la collecte et que le catalogue publie :
+ * - sa description en anglais, car le modèle du critère ne lit que l'anglais (notre traduction d'un texte coréen ne
+ *   compte pas) ;
+ * - ses heures par semaine, avec leur source.
  */
-function avecAnglais(c: CoursCollecte, parCode: ReadonlyMap<string, CoursCatalogue>): CoursCollecte {
-  if (c.description?.langue === 'en') return c;
-  const lu = parCode.get(c.code);
-  const description = lu ? descriptionDe(lu) : null;
-  return description?.langue === 'en' ? { ...c, description } : c;
+function completer(c: CoursCollecte, lu: CoursCatalogue | undefined): CoursCollecte {
+  if (!lu) return c;
+  const description = descriptionDe(lu);
+  const h = heures(lu.heures);
+  const { url, consulteLe } = lu.source;
+  return {
+    ...c,
+    ...(c.description?.langue !== 'en' && description?.langue === 'en' && { description }),
+    ...(c.heures === null && h !== null && { heures: h, sourceHeures: { url, consulteLe } }),
+  };
 }
 
 /**
- * Complète la collecte par le catalogue : description anglaise des cours qui n'en ont pas (`avecAnglais`), puis cours que
- * le catalogue décrit et que la collecte n'a pas (choix de l'utilisateur, 22 déc. 2026). `listesDeSession` : la collecte
+ * Complète la collecte par le catalogue : ce qui manque à ses cours (`completer`), puis les cours que le catalogue décrit
+ * et qu'elle n'a pas (choix de l'utilisateur, 22 déc. 2026). `listesDeSession` : la collecte
  * vient des listes de cours donnés, donc un cours ajouté est au catalogue sans être dans ces listes (`horsListe`).
  */
 export function ajouterCatalogue(collecte: CollecteHotes, catalogue: readonly CoursCatalogue[], listesDeSession: boolean): CollecteHotes {
@@ -49,5 +56,5 @@ export function ajouterCatalogue(collecte: CollecteHotes, catalogue: readonly Co
     ];
   });
   const parCode = new Map(catalogue.map((c) => [c.code, c]));
-  return { ...collecte, cours: [...collecte.cours.map((c) => avecAnglais(c, parCode)), ...ajoutes] };
+  return { ...collecte, cours: [...collecte.cours.map((c) => completer(c, parCode.get(c.code))), ...ajoutes] };
 }

@@ -42,8 +42,11 @@ export const schemaCollecte = z.object({
 });
 
 export type DescriptionCollectee = z.infer<typeof description>;
-/** `horsListe` : ajouté depuis le catalogue (`ajouterCatalogue`), absent des listes de cours donnés que le site a lues. */
-export type CoursCollecte = z.infer<typeof cours> & { horsListe?: true };
+/**
+ * `horsListe` : ajouté depuis le catalogue (`ajouterCatalogue`), absent des listes de cours donnés que le site a lues.
+ * `sourceHeures` : d'où viennent les heures quand elles sont prises au catalogue.
+ */
+export type CoursCollecte = z.infer<typeof cours> & { horsListe?: true; sourceHeures?: Source };
 export type CollecteHotes = Omit<z.infer<typeof schemaCollecte>, 'cours'> & { cours: CoursCollecte[] };
 
 export function lireCollecte(chemin: string): CollecteHotes {
@@ -132,6 +135,7 @@ export function versCoursHote(c: CoursCollecte, cyclesSupFermes: boolean, titres
     ...(traduit && { titreOriginal: traduit.original }),
     credits: c.credits,
     heures: c.heures,
+    ...(c.sourceHeures && { sourceHeures: c.sourceHeures }),
     lienDescription: c.description?.source.url ?? null,
     niveau: c.niveau,
     comparaison: comparaison(c, cyclesSupFermes),

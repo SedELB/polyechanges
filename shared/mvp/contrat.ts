@@ -229,6 +229,8 @@ export interface CoursHote {
   credits: number | null;
   /** Heures telles que publiées (texte), `null` si non publiées. */
   heures: string | null;
+  /** Document d'où viennent les heures, présent seulement quand elles ne viennent pas de la lecture de `source`. */
+  sourceHeures?: Source;
   /** Lien vers la description du cours ; `null` si aucune page ne la publie. */
   lienDescription: string | null;
   /**

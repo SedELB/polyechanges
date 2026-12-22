@@ -37,6 +37,11 @@ jamais au calcul.
 - Le code, les crédits et le sujet ont été vérifiés un par un entre la fiche et le guide.
 - Résultat : 2 équivalences de plus (MTH1008 et INF1600), 101 en tout. 15 cours restent en coréen seulement.
 
+### Les heures par semaine viennent du catalogue quand la liste ne les donne pas
+242 cours (151 à KAIST, 91 à POSTECH) affichaient « Non disponible » alors que le catalogue officiel publie leurs heures.
+Elles sont reprises, avec un lien « Source des heures » et sa date. Des heures déjà connues ne sont jamais remplacées. Aucun
+avis, pourcentage ni crédit n'a changé.
+
 ### Critère v2 à la place du v1
 Le v1 donnait 90 % à une paire sans rapport, parce qu'une expression vague validait neuf notions presque synonymes. Le v2
 exige une ressemblance de 0,70 au lieu de 0,55 quand deux notions d'un même cours se ressemblent autant. Écartés : un
