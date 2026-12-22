@@ -21,9 +21,9 @@ export function placeDe(c: Pick<Correspondance, 'relecture'>): Place {
   return c.relecture ? PLACE[c.relecture.jugement] : 'a-part';
 }
 
-/** La paire est-elle publiée ? Sous `SEUIL_PUBLICATION`, il faut un avis élevé ou moyen. */
+/** La paire est-elle publiée ? Sous `SEUIL_PUBLICATION`, il faut qu'elle soit relue et pas jugée non équivalente. */
 export function estPubliee(c: Pick<Correspondance, 'relecture' | 'pourcentage'>): boolean {
-  return c.pourcentage >= SEUIL_PUBLICATION || placeDe(c) === 'equivalente';
+  return c.pourcentage >= SEUIL_PUBLICATION || (c.relecture !== null && placeDe(c) !== 'ecartee');
 }
 
 /** Ordre d'affichage : le meilleur avis d'abord ; à avis égal, le % le plus haut. */

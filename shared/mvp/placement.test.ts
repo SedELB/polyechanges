@@ -28,9 +28,9 @@ describe('publication d’une paire', () => {
     expect([null, 'pas-equivalent', 'faible', 'elevee'].map((j) => estPubliee(paire(25, j as JugementRelecture | null)))).toEqual([true, true, true, true]);
   });
 
-  it('sous 25 %, seulement si la relecture la juge élevée ou moyenne', () => {
+  it('sous 25 %, seulement si la relecture lui trouve une équivalence, même faible', () => {
     expect(['elevee', 'moyenne', 'faible', 'pas-equivalent', null].map((j) => estPubliee(paire(24.9, j as JugementRelecture | null)))).toEqual([
-      true, true, false, false, false,
+      true, true, true, false, false,
     ]);
   });
 });

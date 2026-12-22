@@ -31,7 +31,7 @@ export function rapportCorrespondances(
   const strict = critere.nearSynonyms;
   l.push(`Produit par \`npm run donnees\`. Méthode M, critère ${critere.version} gelé (modèle local all-MiniLM-L6-v2, notion couverte si`);
   l.push(`cosinus ≥ ${critere.detectThreshold}${strict ? `, ou ≥ ${strict.threshold} si une autre notion du cours lui ressemble à ${strict.similarity} ou plus` : ''}). % = notions couvertes ÷ notions du cours de Poly.`);
-  l.push(`Paires publiées : ≥ ${SEUIL_PUBLICATION} %, ou jugées équivalentes (élevée ou moyenne) par la relecture. L'avis de la relecture décide de`);
+  l.push(`Paires publiées : ≥ ${SEUIL_PUBLICATION} %, ou jugées d'équivalence élevée, moyenne ou faible par la relecture. L'avis de la relecture décide de`);
   l.push(`l'ordre à l'écran, pas le %. Une estimation, jamais une équivalence officielle.`);
   l.push('');
   l.push(`- Cours de grille comparés : ${poly.length} (${poly.map((p) => p.sigle).join(', ')}).`);

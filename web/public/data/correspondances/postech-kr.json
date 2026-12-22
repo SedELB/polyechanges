@@ -486,6 +486,72 @@
       }
     },
     {
+      "sigle": "INF1500",
+      "coursHote": "EECE375",
+      "pourcentage": 9.090909090909092,
+      "notionsCouvertes": [
+        {
+          "id": "alu",
+          "libelle": "unité arithmétique et logique"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "digital-data-representation",
+          "libelle": "représentation interne des données dans les systèmes numériques"
+        },
+        {
+          "id": "error-detection-correction",
+          "libelle": "détection et correction d'erreurs"
+        },
+        {
+          "id": "boolean-algebra",
+          "libelle": "algèbre de Boole"
+        },
+        {
+          "id": "logic-gates",
+          "libelle": "portes logiques"
+        },
+        {
+          "id": "combinational-logic",
+          "libelle": "fonctions logiques combinatoires"
+        },
+        {
+          "id": "karnaugh-maps",
+          "libelle": "simplification par tables de Karnaugh"
+        },
+        {
+          "id": "finite-state-machines",
+          "libelle": "machines à états finis"
+        },
+        {
+          "id": "flip-flops",
+          "libelle": "bascules et bistables"
+        },
+        {
+          "id": "sequential-systems",
+          "libelle": "systèmes séquentiels synchrones et asynchrones"
+        },
+        {
+          "id": "multiplexers-registers-counters",
+          "libelle": "multiplexeurs, codeurs, registres, compteurs"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Révision de logique numérique et unités arithmétiques communes ; le cours vise surtout l'architecture de processeur en Verilog, sans simplification logique, machines à états ni synthèse séquentielle détaillées.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF1600",
       "coursHote": "CSED311",
       "pourcentage": 45.45454545454545,
@@ -742,6 +808,130 @@
       "relecture": {
         "jugement": "elevee",
         "raison": "Listes, piles, files, tri, arbres équilibrés, files de priorité, graphes et recherche de motifs dans les chaînes : presque tout le contenu est couvert.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF2010",
+      "coursHote": "CSED331",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "sorting-algorithms",
+          "libelle": "algorithmes de tri"
+        },
+        {
+          "id": "string-algorithms",
+          "libelle": "algorithmes sur chaînes de caractères"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "sequential-data-structures",
+          "libelle": "structures séquentielles : listes, piles, files, vecteurs"
+        },
+        {
+          "id": "element-insertion-search-and-removal",
+          "libelle": "insertion, recherche et retrait d'éléments"
+        },
+        {
+          "id": "binary-trees",
+          "libelle": "arbres binaires"
+        },
+        {
+          "id": "balanced-trees",
+          "libelle": "arbres équilibrés"
+        },
+        {
+          "id": "priority-queues",
+          "libelle": "files de priorité"
+        },
+        {
+          "id": "graph-implementation",
+          "libelle": "implémentation de graphes"
+        },
+        {
+          "id": "graph-traversal",
+          "libelle": "parcours de graphes"
+        },
+        {
+          "id": "set-data-structures",
+          "libelle": "ensembles"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Les algorithmes de graphes sont communs, mais le cours porte sur les techniques de conception et la complexité ; listes, piles, tris, arbres équilibrés, files de priorité et texte manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF2010",
+      "coursHote": "CSED536",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "sorting-algorithms",
+          "libelle": "algorithmes de tri"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "sequential-data-structures",
+          "libelle": "structures séquentielles : listes, piles, files, vecteurs"
+        },
+        {
+          "id": "element-insertion-search-and-removal",
+          "libelle": "insertion, recherche et retrait d'éléments"
+        },
+        {
+          "id": "binary-trees",
+          "libelle": "arbres binaires"
+        },
+        {
+          "id": "balanced-trees",
+          "libelle": "arbres équilibrés"
+        },
+        {
+          "id": "priority-queues",
+          "libelle": "files de priorité"
+        },
+        {
+          "id": "string-algorithms",
+          "libelle": "algorithmes sur chaînes de caractères"
+        },
+        {
+          "id": "graph-implementation",
+          "libelle": "implémentation de graphes"
+        },
+        {
+          "id": "graph-traversal",
+          "libelle": "parcours de graphes"
+        },
+        {
+          "id": "set-data-structures",
+          "libelle": "ensembles"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Seuls les parcours de graphes sont communs ; le reste est de la théorie avancée des graphes, sans listes, tris, arbres équilibrés, files de priorité ni texte.",
         "relueLe": "2026-12-22"
       }
     },
@@ -1024,6 +1214,68 @@
       }
     },
     {
+      "sigle": "INF2705",
+      "coursHote": "CSED520",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "illumination-models",
+          "libelle": "modèles d'illumination"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "geometric-models",
+          "libelle": "modèles géométriques"
+        },
+        {
+          "id": "affine-transformations",
+          "libelle": "transformations affines"
+        },
+        {
+          "id": "parallel-and-perspective-projections",
+          "libelle": "projections parallèles et perspective"
+        },
+        {
+          "id": "transformation-pipeline",
+          "libelle": "pipeline des transformations"
+        },
+        {
+          "id": "programmable-pipeline-and-shaders",
+          "libelle": "pipeline graphique programmable et nuanceurs"
+        },
+        {
+          "id": "color-models",
+          "libelle": "modèles de couleurs"
+        },
+        {
+          "id": "graphical-picking",
+          "libelle": "sélection graphique"
+        },
+        {
+          "id": "bezier-curves",
+          "libelle": "courbes de Bézier"
+        },
+        {
+          "id": "b-splines",
+          "libelle": "B-splines"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-3-3"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Le rendu, l'apparence et le transport de la lumière se recoupent, mais transformations, pipeline graphique, nuanceurs et splines manquent; le but est la capture et la reconstruction d'images.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF3405",
       "coursHote": "CSED353",
       "pourcentage": 10,
@@ -1086,6 +1338,68 @@
       }
     },
     {
+      "sigle": "INF3710",
+      "coursHote": "CSED357",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "relational-algebra",
+          "libelle": "algèbre relationnelle"
+        },
+        {
+          "id": "indexing-hashing",
+          "libelle": "indexage et adressage dispersé"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "entity-relationship-model",
+          "libelle": "modèle entité-association"
+        },
+        {
+          "id": "relational-model",
+          "libelle": "modèle relationnel"
+        },
+        {
+          "id": "sql-definition-manipulation-and-control",
+          "libelle": "langages SQL de définition, de manipulation et de contrôle"
+        },
+        {
+          "id": "embedded-sql",
+          "libelle": "SQL enchâssé"
+        },
+        {
+          "id": "transaction-management",
+          "libelle": "gestion de transactions"
+        },
+        {
+          "id": "concurrency-control",
+          "libelle": "contrôle de la concurrence"
+        },
+        {
+          "id": "normal-forms",
+          "libelle": "dépendances fonctionnelles et formes normales"
+        },
+        {
+          "id": "relation-and-file-storage-models",
+          "libelle": "modèles de stockage de relations et de fichiers"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 4,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Axé sur l'implémentation d'un SGBD : fichiers, index et algèbre relationnelle en commun ; modèle entité-association, SQL, normalisation et transactions n'apparaissent pas.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF8085",
       "coursHote": "CSED415",
       "pourcentage": 60,
@@ -1144,6 +1458,130 @@
       "relecture": {
         "jugement": "elevee",
         "raison": "Cryptographie, hachage, vulnérabilités logicielles, maliciels, authentification, contrôle d'accès, protocoles sécurisés et détection d'intrusions sont couverts ; manquent la gestion du risque et le cadre légal.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8085",
+      "coursHote": "CSED559",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "software-vulnerabilities",
+          "libelle": "vulnérabilités logicielles"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "risk-management",
+          "libelle": "gestion du risque"
+        },
+        {
+          "id": "cryptography",
+          "libelle": "cryptographie"
+        },
+        {
+          "id": "public-key-encryption",
+          "libelle": "chiffrement à clé publique"
+        },
+        {
+          "id": "cryptographic-hash-functions",
+          "libelle": "fonctions de hachage"
+        },
+        {
+          "id": "digital-signatures",
+          "libelle": "signatures numériques"
+        },
+        {
+          "id": "public-key-infrastructure",
+          "libelle": "infrastructures à clés publiques"
+        },
+        {
+          "id": "malware",
+          "libelle": "logiciels malveillants"
+        },
+        {
+          "id": "access-control-and-authentication",
+          "libelle": "contrôle d'accès et authentification"
+        },
+        {
+          "id": "firewalls-and-intrusion-detection",
+          "libelle": "pare-feu et détection d'intrusions"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Vulnérabilités logicielles, exploitation et contre-mesures communes et approfondies ; manquent cryptographie, contrôle d'accès, sécurité web et réseau, gestion du risque et cadre légal.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8102",
+      "coursHote": "CSED415",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "data-protection",
+          "libelle": "protection des données"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "cloud-computing-concepts",
+          "libelle": "concepts de l'infonuagique"
+        },
+        {
+          "id": "cloud-dependability-and-security",
+          "libelle": "sûreté de fonctionnement et sécurité dans le nuage"
+        },
+        {
+          "id": "identity-and-access-management",
+          "libelle": "gestion des identités et des accès"
+        },
+        {
+          "id": "secure-configuration-management",
+          "libelle": "gestion sécurisée des configurations"
+        },
+        {
+          "id": "cloud-networking",
+          "libelle": "mise en réseau"
+        },
+        {
+          "id": "logging",
+          "libelle": "journalisation"
+        },
+        {
+          "id": "regulatory-compliance",
+          "libelle": "conformité"
+        },
+        {
+          "id": "incident-response",
+          "libelle": "réponse aux incidents"
+        },
+        {
+          "id": "penetration-testing",
+          "libelle": "tests de pénétration"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Authentification, contrôle d'accès et sécurité générale communs; manquent concepts infonuagiques, gestion des configurations, journalisation, conformité, réponse aux incidents et environnements mobiles.",
         "relueLe": "2026-12-22"
       }
     },
@@ -1760,6 +2198,68 @@
       }
     },
     {
+      "sigle": "INF8175",
+      "coursHote": "EECE490G",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        },
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Bases de l'apprentissage, processus de décision et planification communs ; centré sur la robotique, sans recherche adversariale, programmation par contraintes, logique ni représentation des connaissances.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF8215",
       "coursHote": "CSED342",
       "pourcentage": 60,
@@ -2190,6 +2690,68 @@
       "relecture": {
         "jugement": "faible",
         "raison": "Apprentissage supervisé, non supervisé, renforcement et réseaux de neurones en commun ; manquent recherche, heuristiques, jeux, métaheuristiques, contraintes, logique et représentation des connaissances.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8215",
+      "coursHote": "EECE490G",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "reinforcement-learning",
+          "libelle": "apprentissage par renforcement"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "intelligent-agents",
+          "libelle": "agents intelligents"
+        },
+        {
+          "id": "search-strategies",
+          "libelle": "stratégies de recherche"
+        },
+        {
+          "id": "adversarial-search",
+          "libelle": "recherche en présence d'adversaires"
+        },
+        {
+          "id": "local-search",
+          "libelle": "recherche locale"
+        },
+        {
+          "id": "constraint-programming",
+          "libelle": "programmation par contraintes"
+        },
+        {
+          "id": "propositional-logic",
+          "libelle": "logique des propositions"
+        },
+        {
+          "id": "knowledge-representation",
+          "libelle": "représentation des connaissances"
+        },
+        {
+          "id": "supervised-learning",
+          "libelle": "apprentissage supervisé"
+        },
+        {
+          "id": "neural-networks",
+          "libelle": "réseaux de neurones"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Bases de l'apprentissage automatique et processus de décision en commun, mais l'accueil vise la robotique ; heuristiques, jeux adverses, contraintes et logique manquent.",
         "relueLe": "2026-12-22"
       }
     },
@@ -3496,6 +4058,130 @@
       }
     },
     {
+      "sigle": "INF8405",
+      "coursHote": "CSED404",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "mobile-operating-systems",
+          "libelle": "systèmes d'exploitation mobiles"
+        },
+        {
+          "id": "internet-of-things",
+          "libelle": "Internet des objets"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "wireless-networks",
+          "libelle": "réseaux sans fil"
+        },
+        {
+          "id": "mobility-and-location-management",
+          "libelle": "gestion de mobilité et de localisation"
+        },
+        {
+          "id": "mobile-application-characterization",
+          "libelle": "caractérisation d'applications mobiles"
+        },
+        {
+          "id": "mobile-network-architectures",
+          "libelle": "architectures de réseaux mobiles"
+        },
+        {
+          "id": "cellular-systems",
+          "libelle": "systèmes cellulaires"
+        },
+        {
+          "id": "next-generation-networks",
+          "libelle": "réseaux de prochaines générations"
+        },
+        {
+          "id": "ad-hoc-network-deployment",
+          "libelle": "déploiement dans les réseaux ad hoc"
+        },
+        {
+          "id": "quality-of-service-and-routing",
+          "libelle": "qualité de service et routage"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Localisation, applications Android et objets connectés sont communs, mais réseaux cellulaires et sans fil, protocoles de mobilité, réseaux ad hoc, routage et qualité de service manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8405",
+      "coursHote": "EECE576",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "wireless-networks",
+          "libelle": "réseaux sans fil"
+        },
+        {
+          "id": "cellular-systems",
+          "libelle": "systèmes cellulaires"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "mobility-and-location-management",
+          "libelle": "gestion de mobilité et de localisation"
+        },
+        {
+          "id": "mobile-application-characterization",
+          "libelle": "caractérisation d'applications mobiles"
+        },
+        {
+          "id": "mobile-network-architectures",
+          "libelle": "architectures de réseaux mobiles"
+        },
+        {
+          "id": "mobile-operating-systems",
+          "libelle": "systèmes d'exploitation mobiles"
+        },
+        {
+          "id": "next-generation-networks",
+          "libelle": "réseaux de prochaines générations"
+        },
+        {
+          "id": "ad-hoc-network-deployment",
+          "libelle": "déploiement dans les réseaux ad hoc"
+        },
+        {
+          "id": "quality-of-service-and-routing",
+          "libelle": "qualité de service et routage"
+        },
+        {
+          "id": "internet-of-things",
+          "libelle": "Internet des objets"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Canal sans fil et systèmes cellulaires en commun, mais approche de couche physique (capacité, MIMO); manquent applications et systèmes d'exploitation mobiles, protocoles de mobilité, routage et Internet des objets.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF8460",
       "coursHote": "CSED554",
       "pourcentage": 60,
@@ -3620,6 +4306,129 @@
       }
     },
     {
+      "sigle": "INF8480",
+      "coursHote": "CSED490K",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "distributed-systems",
+          "libelle": "systèmes répartis"
+        },
+        {
+          "id": "time-synchronization",
+          "libelle": "synchronisation du temps"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "cloud-computing",
+          "libelle": "infonuagique"
+        },
+        {
+          "id": "client-server-architecture",
+          "libelle": "architecture client-serveur"
+        },
+        {
+          "id": "peer-to-peer-architecture",
+          "libelle": "architecture pair-à-pair"
+        },
+        {
+          "id": "service-oriented-architecture",
+          "libelle": "architecture orientée services"
+        },
+        {
+          "id": "cloud-service-models",
+          "libelle": "infrastructure, plateforme et applications en tant que services"
+        },
+        {
+          "id": "remote-objects-and-middleware",
+          "libelle": "objets distants et intergiciels"
+        },
+        {
+          "id": "virtualization",
+          "libelle": "virtualisation"
+        },
+        {
+          "id": "distributed-transactions",
+          "libelle": "transactions réparties"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Synchronisation, infonuagique, serverless et tolérance aux pannes sont communs, mais l'accueil vise la programmation parallèle; intergiciels, objets distants, virtualisation, transactions et architectures de services manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8480",
+      "coursHote": "CSED353",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "distributed-systems",
+          "libelle": "systèmes répartis"
+        },
+        {
+          "id": "cloud-computing",
+          "libelle": "infonuagique"
+        },
+        {
+          "id": "client-server-architecture",
+          "libelle": "architecture client-serveur"
+        },
+        {
+          "id": "peer-to-peer-architecture",
+          "libelle": "architecture pair-à-pair"
+        },
+        {
+          "id": "service-oriented-architecture",
+          "libelle": "architecture orientée services"
+        },
+        {
+          "id": "cloud-service-models",
+          "libelle": "infrastructure, plateforme et applications en tant que services"
+        },
+        {
+          "id": "remote-objects-and-middleware",
+          "libelle": "objets distants et intergiciels"
+        },
+        {
+          "id": "virtualization",
+          "libelle": "virtualisation"
+        },
+        {
+          "id": "time-synchronization",
+          "libelle": "synchronisation du temps"
+        },
+        {
+          "id": "distributed-transactions",
+          "libelle": "transactions réparties"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Base réseau commune (applications Internet, TCP/IP), mais il manque infonuagique, virtualisation, intergiciels, synchronisation du temps, transactions réparties et tolérance aux défaillances.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF8602",
       "coursHote": "CSED415",
       "pourcentage": 33.33333333333333,
@@ -3674,6 +4483,64 @@
       "relecture": {
         "jugement": "faible",
         "raison": "Contrôle d'accès et détournement de flux de contrôle en commun ; noyaux de sécurité, sécurité de Windows, Unix et Android, conteneurs, machines virtuelles et bac à sable manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8602",
+      "coursHote": "CSED559",
+      "pourcentage": 11.11111111111111,
+      "notionsCouvertes": [
+        {
+          "id": "general-purpose-os-security",
+          "libelle": "sécurité des systèmes d'usage général"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "security-evaluation-methods",
+          "libelle": "méthodes d'évaluation de la sécurité"
+        },
+        {
+          "id": "discretionary-access-control",
+          "libelle": "contrôle d'accès discrétionnaire"
+        },
+        {
+          "id": "mandatory-access-control",
+          "libelle": "contrôle d'accès obligatoire"
+        },
+        {
+          "id": "control-flow-integrity-attacks-and-countermeasures",
+          "libelle": "intégrité de flux de contrôle : attaques et contremesures"
+        },
+        {
+          "id": "security-kernels",
+          "libelle": "noyaux de sécurité"
+        },
+        {
+          "id": "software-containers",
+          "libelle": "conteneurs logiciels"
+        },
+        {
+          "id": "virtual-machines",
+          "libelle": "machines virtuelles"
+        },
+        {
+          "id": "sandboxing",
+          "libelle": "isolation en bac à sable"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Attaques du flux de contrôle et contremesures (ROP, ASLR, NX) sont communes; contrôle d'accès, noyaux de sécurité, sécurité Windows/Android et isolation par conteneurs manquent.",
         "relueLe": "2026-12-22"
       }
     },
@@ -4112,6 +4979,68 @@
       }
     },
     {
+      "sigle": "INF8770",
+      "coursHote": "EECE577",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "entropy-coding",
+          "libelle": "codage entropique"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "dictionary-coding",
+          "libelle": "codage par dictionnaire"
+        },
+        {
+          "id": "lossless-compression",
+          "libelle": "compression sans perte"
+        },
+        {
+          "id": "lossy-compression",
+          "libelle": "compression avec perte"
+        },
+        {
+          "id": "temporal-redundancy",
+          "libelle": "redondances temporelles"
+        },
+        {
+          "id": "compression-quality",
+          "libelle": "qualité de la compression"
+        },
+        {
+          "id": "multimedia-containers",
+          "libelle": "conteneurs multimédias"
+        },
+        {
+          "id": "digital-watermarking",
+          "libelle": "tatouage numérique"
+        },
+        {
+          "id": "multimedia-indexing",
+          "libelle": "indexation multimédia"
+        },
+        {
+          "id": "gesture-recognition",
+          "libelle": "reconnaissance de gestes"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Codage de source, compression sans perte et débit-distorsion communs en théorie ; manquent codage d'images et vidéo, conteneurs, tatouage, indexation et interactions multimédias.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "INF8775",
       "coursHote": "CSED331",
       "pourcentage": 40,
@@ -4232,6 +5161,191 @@
       "relecture": {
         "jugement": "faible",
         "raison": "Parcours de graphes, A* et programmation dynamique en commun, mais le but est l'IA ; manquent notation asymptotique, analyse de complexité, algorithmes voraces, approximation, P et NP.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8775",
+      "coursHote": "CSED341",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "decidability",
+          "libelle": "décidabilité"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "asymptotic-notation",
+          "libelle": "notation asymptotique"
+        },
+        {
+          "id": "resource-consumption-analysis",
+          "libelle": "analyse des ressources consommées"
+        },
+        {
+          "id": "empirical-and-theoretical-analysis",
+          "libelle": "analyse empirique et théorique"
+        },
+        {
+          "id": "worst-case-and-amortized-analysis",
+          "libelle": "analyse en pire cas et amortie"
+        },
+        {
+          "id": "greedy-algorithms",
+          "libelle": "algorithmes voraces"
+        },
+        {
+          "id": "divide-and-conquer",
+          "libelle": "diviser pour régner"
+        },
+        {
+          "id": "dynamic-programming",
+          "libelle": "programmation dynamique"
+        },
+        {
+          "id": "metaheuristics",
+          "libelle": "métaheuristiques"
+        },
+        {
+          "id": "complexity-classes-p-and-np",
+          "libelle": "classes de complexité P et NP"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Décidabilité et problèmes intraitables communs ; le cours porte sur les automates et langages formels, sans diviser-pour-régner, programmation dynamique, algorithmes voraces ni analyse asymptotique.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8775",
+      "coursHote": "CSED536",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "greedy-algorithms",
+          "libelle": "algorithmes voraces"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "asymptotic-notation",
+          "libelle": "notation asymptotique"
+        },
+        {
+          "id": "resource-consumption-analysis",
+          "libelle": "analyse des ressources consommées"
+        },
+        {
+          "id": "empirical-and-theoretical-analysis",
+          "libelle": "analyse empirique et théorique"
+        },
+        {
+          "id": "worst-case-and-amortized-analysis",
+          "libelle": "analyse en pire cas et amortie"
+        },
+        {
+          "id": "divide-and-conquer",
+          "libelle": "diviser pour régner"
+        },
+        {
+          "id": "dynamic-programming",
+          "libelle": "programmation dynamique"
+        },
+        {
+          "id": "metaheuristics",
+          "libelle": "métaheuristiques"
+        },
+        {
+          "id": "complexity-classes-p-and-np",
+          "libelle": "classes de complexité P et NP"
+        },
+        {
+          "id": "decidability",
+          "libelle": "décidabilité"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Parcours de graphes, approximation, algorithmes probabilistes et NP-difficulté communs; plan centré sur les graphes, sans notation asymptotique, analyse amortie, programmation dynamique, métaheuristiques ni décidabilité.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "INF8801A",
+      "coursHote": "CSED441",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "content-based-multimedia-retrieval",
+          "libelle": "recherche par le contenu dans des bases multimédias"
+        },
+        {
+          "id": "query-by-example-and-sketch",
+          "libelle": "recherche par l'exemple et par croquis"
+        },
+        {
+          "id": "visual-big-data",
+          "libelle": "mégadonnées visuelles"
+        },
+        {
+          "id": "bilateral-image-filter",
+          "libelle": "filtre bilatéral d'image"
+        },
+        {
+          "id": "local-tone-mapping",
+          "libelle": "mappage de ton local"
+        },
+        {
+          "id": "color-transfer",
+          "libelle": "transfert de couleurs"
+        },
+        {
+          "id": "video-stylization",
+          "libelle": "stylisation de vidéos"
+        },
+        {
+          "id": "content-aware-retargeting",
+          "libelle": "recadrage basé sur le contenu"
+        },
+        {
+          "id": "texture-synthesis",
+          "libelle": "synthèse de textures"
+        },
+        {
+          "id": "search-criteria-taxonomy",
+          "libelle": "taxonomie des critères de recherche"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Traitement d'images et caractéristiques visuelles en commun, mais recherche par le contenu, filtre bilatéral, stylisation, recadrage et synthèse de textures manquent; l'accueil vise la reconnaissance.",
         "relueLe": "2026-12-22"
       }
     },
@@ -4950,6 +6064,67 @@
       }
     },
     {
+      "sigle": "LOG2420",
+      "coursHote": "CSED700G",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "user-requirements-analysis",
+          "libelle": "analyse des besoins des utilisateurs"
+        },
+        {
+          "id": "user-centered-design",
+          "libelle": "conception centrée sur l'utilisateur"
+        },
+        {
+          "id": "cost-benefit-analysis",
+          "libelle": "analyse coûts-bénéfices"
+        },
+        {
+          "id": "cognitive-ergonomics",
+          "libelle": "ergonomie cognitive"
+        },
+        {
+          "id": "interface-design-principles",
+          "libelle": "principes de conception d'interface"
+        },
+        {
+          "id": "user-testing",
+          "libelle": "tests utilisateurs"
+        },
+        {
+          "id": "heuristic-evaluation",
+          "libelle": "évaluation heuristique"
+        },
+        {
+          "id": "user-interface-toolkits",
+          "libelle": "boîtes à outils d'interface"
+        },
+        {
+          "id": "windowing-systems",
+          "libelle": "systèmes de fenêtrage"
+        },
+        {
+          "id": "personalization-and-user-assistance",
+          "libelle": "personnalisation et assistance"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Communs : tests d'utilisabilité, sondages, entrevues. Mais le but est la recherche ; manquent les règles de conception d'interface, l'ergonomie cognitive, l'évaluation heuristique et les boîtes à outils.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "LOG2440",
       "coursHote": "CSED232",
       "pourcentage": 30,
@@ -5008,6 +6183,67 @@
       "relecture": {
         "jugement": "pas-equivalent",
         "raison": "Seuls les tests unitaires sont communs ; HTML, CSS, HTTP, programmation client et serveur, cœur du cours de Poly, sont absents d'un cours sur la qualité du code Java.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG3000",
+      "coursHote": "CSED232",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "software-process-activities",
+          "libelle": "activités d'un processus de génie logiciel"
+        },
+        {
+          "id": "software-life-cycle",
+          "libelle": "cycle de vie du logiciel"
+        },
+        {
+          "id": "development-process-philosophies",
+          "libelle": "philosophies de processus de développement"
+        },
+        {
+          "id": "configuration-management",
+          "libelle": "gestion des configurations"
+        },
+        {
+          "id": "change-request-management",
+          "libelle": "gestion des requêtes de changement"
+        },
+        {
+          "id": "project-management",
+          "libelle": "gestion de projets"
+        },
+        {
+          "id": "team-management",
+          "libelle": "gestion des équipes"
+        },
+        {
+          "id": "process-assessment",
+          "libelle": "évaluation des processus"
+        },
+        {
+          "id": "process-improvement",
+          "libelle": "amélioration des processus"
+        },
+        {
+          "id": "empirical-process-analysis",
+          "libelle": "analyse empirique des processus"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Spécification, conception, tests unitaires et gestion de versions sont communs, mais l'accueil vise la qualité du code Java; cycles de vie, gestion, évaluation et amélioration des processus manquent.",
         "relueLe": "2026-12-22"
       }
     },
@@ -5380,6 +6616,68 @@
       }
     },
     {
+      "sigle": "LOG8100",
+      "coursHote": "CSED559",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "vulnerability-analysis",
+          "libelle": "analyse des vulnérabilités"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "security-testing",
+          "libelle": "testing de sécurité"
+        },
+        {
+          "id": "multi-level-security",
+          "libelle": "sécurité multi-niveau"
+        },
+        {
+          "id": "data-encryption",
+          "libelle": "chiffrement des données"
+        },
+        {
+          "id": "access-control-and-authentication",
+          "libelle": "contrôle d'accès et authentification"
+        },
+        {
+          "id": "security-requirements",
+          "libelle": "exigences de sécurité"
+        },
+        {
+          "id": "security-by-design",
+          "libelle": "sécurité par conception"
+        },
+        {
+          "id": "devops-and-continuous-deployment",
+          "libelle": "DevOps et déploiement continu"
+        },
+        {
+          "id": "containers",
+          "libelle": "conteneurs"
+        },
+        {
+          "id": "microservices",
+          "libelle": "microservices"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Vulnérabilités et mitigations en commun, mais l'accueil vise l'exploitation binaire (débordements, ROP, tas); manquent DevOps, intégration continue, conteneurs, exigences, chiffrement, contrôle d'accès et monitorage.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "LOG8235",
       "coursHote": "CSED342",
       "pourcentage": 30,
@@ -5438,6 +6736,129 @@
       "relecture": {
         "jugement": "faible",
         "raison": "Recherche A* et prise de décision touchent à la navigation et au comportement des agents, mais physique de jeu, animation, génération procédurale et réalisme des personnages manquent.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG8371",
+      "coursHote": "CSED232",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "software-reliability-engineering",
+          "libelle": "fiabilité logicielle"
+        },
+        {
+          "id": "software-measurement",
+          "libelle": "mesure du logiciel"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "quality-assurance",
+          "libelle": "assurance qualité"
+        },
+        {
+          "id": "quality-planning",
+          "libelle": "planification de la qualité"
+        },
+        {
+          "id": "defect-prevention",
+          "libelle": "prévention des anomalies"
+        },
+        {
+          "id": "defect-classification",
+          "libelle": "classification des défauts"
+        },
+        {
+          "id": "fault-tolerance",
+          "libelle": "tolérance aux fautes"
+        },
+        {
+          "id": "quality-models",
+          "libelle": "modèles de la qualité"
+        },
+        {
+          "id": "software-process-improvement",
+          "libelle": "amélioration du processus"
+        },
+        {
+          "id": "risk-identification",
+          "libelle": "identification des risques"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Tests unitaires et qualité du code communs ; manquent modèles de qualité, fiabilité, tolérance aux fautes, mesure, classification des défauts et planification de la qualité.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "LOG8415E",
+      "coursHote": "CSED490K",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "cloud-computing-concepts",
+          "libelle": "concepts de l'infonuagique"
+        },
+        {
+          "id": "cloud-architectures",
+          "libelle": "architectures infonuagiques"
+        },
+        {
+          "id": "service-delivery-models",
+          "libelle": "modèles de prestation de services"
+        },
+        {
+          "id": "virtualization",
+          "libelle": "virtualisation"
+        },
+        {
+          "id": "mapreduce-and-nosql",
+          "libelle": "MapReduce et NoSQL"
+        },
+        {
+          "id": "cloud-migration",
+          "libelle": "migration vers le nuage"
+        },
+        {
+          "id": "cloud-computing-patterns",
+          "libelle": "patrons infonuagiques"
+        },
+        {
+          "id": "cloud-interoperability-issues",
+          "libelle": "problèmes d'interopérabilité dans le nuage"
+        },
+        {
+          "id": "service-level-agreement",
+          "libelle": "accord de niveau de service"
+        },
+        {
+          "id": "mobile-cloud-computing",
+          "libelle": "infonuagique mobile"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Grappes, nuage, tolérance aux pannes et traitement massif de données communs ; centré sur la programmation parallèle, sans virtualisation, modèles de service, migration, NoSQL, SLA, sécurité ni aspects légaux.",
         "relueLe": "2026-12-22"
       }
     },
@@ -6260,6 +7681,130 @@
       }
     },
     {
+      "sigle": "MTH3302",
+      "coursHote": "MATH230",
+      "pourcentage": 20,
+      "notionsCouvertes": [
+        {
+          "id": "linear-regression",
+          "libelle": "régression linéaire"
+        },
+        {
+          "id": "bayesian-statistics",
+          "libelle": "statistique bayésienne"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "multicollinearity",
+          "libelle": "multicolinéarité"
+        },
+        {
+          "id": "generalized-linear-models",
+          "libelle": "modèles linéaires généralisés"
+        },
+        {
+          "id": "logistic-regression",
+          "libelle": "régression logistique"
+        },
+        {
+          "id": "poisson-regression",
+          "libelle": "régression de Poisson"
+        },
+        {
+          "id": "principal-component-analysis",
+          "libelle": "analyse en composantes principales"
+        },
+        {
+          "id": "markov-chain-monte-carlo",
+          "libelle": "méthodes Monte-Carlo par chaîne de Markov"
+        },
+        {
+          "id": "penalized-regression",
+          "libelle": "régression pénalisée"
+        },
+        {
+          "id": "information-theory",
+          "libelle": "théorie de l'information"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "4-2-3"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Seules la régression linéaire simple et l'inférence de base sont communes; manquent régression multiple, modèles généralisés, composantes principales, statistique bayésienne et théorie de l'information.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "MTH3302",
+      "coursHote": "MATH530",
+      "pourcentage": 10,
+      "notionsCouvertes": [
+        {
+          "id": "bayesian-statistics",
+          "libelle": "statistique bayésienne"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "linear-regression",
+          "libelle": "régression linéaire"
+        },
+        {
+          "id": "multicollinearity",
+          "libelle": "multicolinéarité"
+        },
+        {
+          "id": "generalized-linear-models",
+          "libelle": "modèles linéaires généralisés"
+        },
+        {
+          "id": "logistic-regression",
+          "libelle": "régression logistique"
+        },
+        {
+          "id": "poisson-regression",
+          "libelle": "régression de Poisson"
+        },
+        {
+          "id": "principal-component-analysis",
+          "libelle": "analyse en composantes principales"
+        },
+        {
+          "id": "markov-chain-monte-carlo",
+          "libelle": "méthodes Monte-Carlo par chaîne de Markov"
+        },
+        {
+          "id": "penalized-regression",
+          "libelle": "régression pénalisée"
+        },
+        {
+          "id": "information-theory",
+          "libelle": "théorie de l'information"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "4-2-3"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Estimation, tests et inférence en commun; manquent régression linéaire et généralisée, analyse en composantes principales, régression bayésienne, Monte-Carlo par chaînes de Markov et théorie de l'information.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
       "sigle": "PHS4700",
       "coursHote": "MATH517",
       "pourcentage": 30,
@@ -6318,6 +7863,145 @@
       "relecture": {
         "jugement": "pas-equivalent",
         "raison": "Le cours d'accueil est une théorie abstraite des équations aux dérivées partielles (distributions, espaces fonctionnels) ; corps rigides, collisions, acoustique et optique appliqués au multimédia sont absents.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "SSH3101",
+      "coursHote": "CSED401",
+      "pourcentage": 16.666666666666664,
+      "notionsCouvertes": [
+        {
+          "id": "sociology-of-technology",
+          "libelle": "sociologie de la technologie"
+        },
+        {
+          "id": "diffusion-appropriation",
+          "libelle": "diffusion et appropriation sociale des technologies"
+        }
+      ],
+      "notionsManquantes": [
+        {
+          "id": "technology-impact",
+          "libelle": "impact des technologies"
+        },
+        {
+          "id": "technological-determinism",
+          "libelle": "déterminisme technologique"
+        },
+        {
+          "id": "controversies-power",
+          "libelle": "controverses et enjeux de pouvoir"
+        },
+        {
+          "id": "environmental-economics",
+          "libelle": "éléments d'économie de l'environnement"
+        },
+        {
+          "id": "sustainable-development",
+          "libelle": "développement durable"
+        },
+        {
+          "id": "social-acceptability",
+          "libelle": "acceptabilité sociale"
+        },
+        {
+          "id": "state-innovation",
+          "libelle": "place de l'État dans l'innovation technologique"
+        },
+        {
+          "id": "artificial-intelligence-issues",
+          "libelle": "intelligence artificielle : paradigmes et défis"
+        },
+        {
+          "id": "privacy-security",
+          "libelle": "protection de la vie privée et sécurité"
+        },
+        {
+          "id": "technology-and-work",
+          "libelle": "impacts des technologies sur le travail et l’emploi"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-0-6"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Enjeux sociaux et éthiques de l'informatique communs, mais centrés sur les médias sociaux ; développement durable, rôle de l'État et travail absents, et description trop générale pour vérifier.",
+        "relueLe": "2026-12-22"
+      }
+    },
+    {
+      "sigle": "SSH3201",
+      "coursHote": "MATH472",
+      "pourcentage": 0,
+      "notionsCouvertes": [],
+      "notionsManquantes": [
+        {
+          "id": "financial-statements",
+          "libelle": "états financiers"
+        },
+        {
+          "id": "cost-estimation",
+          "libelle": "estimation et analyse des coûts"
+        },
+        {
+          "id": "break-even",
+          "libelle": "analyse marginale et du point mort"
+        },
+        {
+          "id": "project-financing",
+          "libelle": "sources et coûts de financement des projets"
+        },
+        {
+          "id": "time-value-of-money",
+          "libelle": "valeur de l'argent dans le temps"
+        },
+        {
+          "id": "net-present-value",
+          "libelle": "valeur actuelle nette"
+        },
+        {
+          "id": "internal-rate-of-return",
+          "libelle": "taux de rendement interne"
+        },
+        {
+          "id": "payback-period",
+          "libelle": "délai de recouvrement"
+        },
+        {
+          "id": "benefit-cost-ratio",
+          "libelle": "coût annuel équivalent et ratio avantages-coûts"
+        },
+        {
+          "id": "taxes",
+          "libelle": "impact de l'impôt sur la rentabilité"
+        },
+        {
+          "id": "risk-sensitivity",
+          "libelle": "risque, incertitude et analyse de sensibilité"
+        },
+        {
+          "id": "decision-trees",
+          "libelle": "prise de décision et arbres de décision"
+        }
+      ],
+      "poly": {
+        "credits": 3,
+        "heures": "3-1.5-4.5"
+      },
+      "hote": {
+        "credits": 3,
+        "heures": null
+      },
+      "relecture": {
+        "jugement": "faible",
+        "raison": "Taux d'intérêt, risque et évaluation d'actifs réels en commun; états financiers, estimation des coûts, valeur actuelle nette, rendement interne et impôt manquent, l'accueil visant les produits dérivés.",
         "relueLe": "2026-12-22"
       }
     }

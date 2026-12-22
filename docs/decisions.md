@@ -28,7 +28,8 @@ remplacée :
 
 - équivalence élevée ou moyenne : proposée en premier, quel que soit le pourcentage ;
 - faible, ou pas encore relue : à part ; non équivalente : écartée, dans un bloc replié ;
-- sous 25 %, une paire n'est publiée que si elle est jugée élevée ou moyenne.
+- sous 25 %, une paire n'est publiée que si les juges lui trouvent une équivalence, même faible : l'étudiant voit que le
+  cours existe, et pourquoi il ne suffit pas.
 
 Pour chaque cours de Poly et chaque université, les juges lisent les deux cours les plus proches selon les notions et les
 deux plus proches selon la description entière, et tous ceux à 25 % ou plus. Toute équivalence proposée a deux avis ; le
