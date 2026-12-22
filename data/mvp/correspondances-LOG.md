@@ -14,28 +14,28 @@ l'ordre à l'écran, pas le %. Une estimation, jamais une équivalence officiell
 
 | Université | Cours publiés | Comparés | Sans description (non comparés) | En coréen seulement (non comparés) | Cycles sup. exclus | Équivalences proposées | Autres paires publiées |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| kaist-kr | 366 | 141 | 4 | 1 | 220 | 19 | 92 |
-| korea-kr | 165 | 39 | 38 | 0 | 88 | 6 | 19 |
-| postech-kr | 179 | 138 | 0 | 41 | 0 | 31 | 97 |
-| snu-kr | 94 | 71 | 22 | 1 | 0 | 14 | 60 |
+| kaist-kr | 378 | 144 | 4 | 1 | 229 | 19 | 93 |
+| korea-kr | 217 | 91 | 38 | 0 | 88 | 10 | 39 |
+| postech-kr | 321 | 280 | 0 | 41 | 0 | 41 | 165 |
+| snu-kr | 249 | 225 | 23 | 1 | 0 | 29 | 148 |
 
 ## Relecture à l’aveugle
 
 | Université | Équivalence élevée | Moyenne | Faible | Écartées | Non relues |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| kaist-kr | 4 | 15 | 76 | 16 | 0 |
-| korea-kr | 2 | 4 | 16 | 3 | 0 |
-| postech-kr | 14 | 17 | 66 | 31 | 0 |
-| snu-kr | 4 | 10 | 43 | 17 | 0 |
+| kaist-kr | 4 | 15 | 77 | 16 | 0 |
+| korea-kr | 3 | 7 | 34 | 5 | 0 |
+| postech-kr | 14 | 27 | 117 | 48 | 0 |
+| snu-kr | 8 | 21 | 102 | 46 | 0 |
 
 ## Répartition des % (paires publiées)
 
 | Université | 0-25 % | 25-30 % | 30-40 % | 40-50 % | 50-60 % | 60-70 % | 70-80 % | 80-90 % | 90-100 % |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| kaist-kr | 61 | 5 | 22 | 11 | 8 | 4 | 0 | 0 | 0 |
-| korea-kr | 12 | 4 | 3 | 2 | 1 | 1 | 1 | 1 | 0 |
-| postech-kr | 34 | 11 | 42 | 18 | 10 | 8 | 4 | 1 | 0 |
-| snu-kr | 32 | 10 | 15 | 6 | 6 | 3 | 0 | 2 | 0 |
+| kaist-kr | 62 | 5 | 22 | 11 | 8 | 4 | 0 | 0 | 0 |
+| korea-kr | 30 | 5 | 6 | 3 | 1 | 1 | 2 | 1 | 0 |
+| postech-kr | 57 | 16 | 67 | 32 | 17 | 9 | 7 | 1 | 0 |
+| snu-kr | 59 | 18 | 48 | 17 | 18 | 11 | 3 | 3 | 0 |
 
 ## Équivalences proposées par cours
 
@@ -48,21 +48,21 @@ Nombre de cours d’accueil jugés d’équivalence élevée ou moyenne.
 | INF1015 | — | — | 1 | — |
 | INF1040 | — | — | — | — |
 | INF1205 | — | — | — | — |
-| INF1500 | 1 | 1 | 1 | 2 |
-| INF1600 | 1 | 1 | 2 | 2 |
+| INF1500 | 1 | 1 | 2 | 2 |
+| INF1600 | 1 | 1 | 3 | 2 |
 | INF2010 | 1 | 1 | 1 | 1 |
-| INF2610 | 1 | — | 2 | — |
+| INF2610 | 1 | 1 | 2 | — |
 | INF2705 | 1 | — | 1 | 1 |
-| INF3405 | 1 | — | 1 | — |
-| INF3710 | 1 | — | — | — |
-| INF8085 | 1 | — | 1 | — |
-| INF8480 | — | — | — | — |
+| INF3405 | 1 | 1 | 2 | 1 |
+| INF3710 | 1 | — | — | 1 |
+| INF8085 | 1 | — | 1 | 1 |
+| INF8480 | — | — | 1 | — |
 | LOG1810 | 1 | — | 2 | 1 |
 | LOG2400 | — | — | — | — |
-| LOG2420 | 1 | — | 1 | — |
-| LOG2440 | — | — | — | — |
-| LOG3000 | 1 | — | — | — |
-| LOG3210 | — | — | 1 | — |
+| LOG2420 | 1 | — | 2 | — |
+| LOG2440 | — | 1 | — | — |
+| LOG3000 | 1 | — | 1 | — |
+| LOG3210 | — | — | 1 | 1 |
 | LOG3420 | 1 | — | — | — |
 | LOG3430 | — | — | — | — |
 | LOG8371 | — | — | — | — |
@@ -76,22 +76,22 @@ Nombre de cours d’accueil jugés d’équivalence élevée ou moyenne.
 | INF8102 | — | — | — | — |
 | INF8103 | — | — | — | — |
 | INF8107 | — | — | — | — |
-| INF8111 | — | — | — | 1 |
-| INF8175 | — | — | 1 | 1 |
-| INF8215 | — | — | 1 | 1 |
-| INF8225 | — | — | 1 | 1 |
-| INF8245AE | 1 | — | 2 | — |
+| INF8111 | — | — | 2 | 2 |
+| INF8175 | — | — | 1 | 2 |
+| INF8215 | — | — | 1 | 2 |
+| INF8225 | — | — | 2 | 3 |
+| INF8245AE | 1 | — | 2 | 1 |
 | INF8250E | 2 | — | — | 1 |
-| INF8402 | — | — | — | — |
+| INF8402 | — | — | — | 1 |
 | INF8405 | 1 | — | — | — |
 | INF8430 | — | — | — | — |
-| INF8460 | — | — | 2 | — |
+| INF8460 | — | — | 2 | 1 |
 | INF8602 | — | — | — | — |
-| INF8725 | 1 | 1 | 1 | — |
+| INF8725 | 1 | 2 | 2 | 1 |
 | INF8770 | — | — | — | — |
-| INF8775 | 1 | — | 1 | — |
+| INF8775 | 1 | — | 1 | 1 |
 | INF8801A | — | — | — | — |
-| INF8808 | 1 | — | 1 | — |
+| INF8808 | 1 | — | 1 | 1 |
 | LOG4715 | — | — | — | — |
 | LOG8100 | — | — | — | — |
 | LOG8235 | — | — | — | — |

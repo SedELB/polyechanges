@@ -1,0 +1,77 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import type { CoursCatalogue } from '../../catalogue/modele.js';
+import { DESCRIPTION_D_UN_AUTRE_COURS } from '../config.js';
+import { ajouterCatalogue } from './ajoutCatalogue.js';
+import { coursComparables } from './correspondances.js';
+import type { CollecteHotes } from './coursHotes.js';
+
+const source = { url: 'https://x.test/catalogue', consulteLe: '2026-12-22', sha256: 'a'.repeat(64) };
+const duCatalogue = (code: string, plus: Partial<CoursCatalogue> = {}): CoursCatalogue => ({
+  _id: `x-kr:${code}`, universite: 'x-kr', departement: 'informatique', code, autresCodes: [], niveau: 'premier-cycle',
+  titre: { original: '운영체제', langueOriginale: 'ko', fr: 'Systèmes d’exploitation', en: 'Operating Systems', enPublie: true },
+  description: { original: 'Processes, threads and memory.', langueOriginale: 'en', fr: 'Processus.', en: 'Processes, threads and memory.', enPublie: true },
+  categories: ['systemes'], credits: 3, heures: { cours: 3, laboratoire: 0 }, type: null, sessions: null, domainesPublies: [],
+  prealables: [], recommandes: [], source, sourceDescription: null, traitement: null, ...plus,
+});
+const collecte: CollecteHotes = {
+  universite: 'x-kr',
+  cours: [{ code: 'A1', titre: 'Graphs', credits: 3, heures: null, niveau: 'premier-cycle', source: { url: 'https://x.test/2026', consulteLe: '2026-11-10' }, description: null }],
+};
+
+describe('cours du catalogue ajoutés à la comparaison', () => {
+  it('ajoute les cours décrits, avec leur source, et signale qu’ils ne sont pas dans les listes de session', () => {
+    const r = ajouterCatalogue(collecte, [duCatalogue('B1')], true);
+    expect(r.cours.map((c) => c.code)).toEqual(['A1', 'B1']);
+    expect(r.cours[1]).toMatchObject({ titre: '운영체제', heures: '3 h de cours par semaine', horsListe: true, description: { langue: 'en', source } });
+    expect(coursComparables(r, false).cours).toMatchObject([{ id: 'B1', horsListe: true }]);
+  });
+
+  it('ne marque rien quand la liste du site est déjà un catalogue', () => {
+    expect(ajouterCatalogue(collecte, [duCatalogue('B1')], false).cours[1]).not.toHaveProperty('horsListe');
+  });
+
+  it('laisse de côté un cours sans description, ou déjà sur le site, même sous un autre code', () => {
+    const lus = [duCatalogue('B1', { description: null }), duCatalogue('A1'), duCatalogue('B2', { autresCodes: ['A1'] })];
+    expect(ajouterCatalogue(collecte, lus, true)).toEqual(collecte);
+  });
+
+  it('écrit les heures de cours et de laboratoire, ou rien', () => {
+    const h = (cours: number, laboratoire: number) => ajouterCatalogue(collecte, [duCatalogue('B1', { heures: { cours, laboratoire } })], true).cours[1]?.heures;
+    expect([h(2, 2), h(0, 2), h(0, 0)]).toEqual(['2 h de cours et 2 h de laboratoire par semaine', '2 h de laboratoire par semaine', null]);
+  });
+});
+
+describe('fichiers du site', () => {
+  const lire = (chemin: string) => JSON.parse(readFileSync(chemin, 'utf8'));
+
+  it('ne comparent pas un cours publié avec la description d’un autre', () => {
+    const lettres = (t: string) => t.toLowerCase().replace(/[^a-z]/g, '');
+    for (const [id, autre] of Object.entries(DESCRIPTION_D_UN_AUTRE_COURS)) {
+      const [universite, code] = id.split(':');
+      const catalogue = lire(`data/catalogue/${universite}.json`) as CoursCatalogue[];
+      const texte = (x: string) => lettres(catalogue.find((c) => c._id === x)?.description?.original ?? '');
+      // Si l'université corrige sa page, ce test échoue : retirer l'exception.
+      expect(texte(id)).toBe(texte(autre));
+      const c = lire(`web/public/data/cours-hotes/${universite}.json`).cours.find((x: { code: string }) => x.code === code);
+      expect(c).toMatchObject({ comparaison: 'description-absente', lienDescription: null });
+    }
+  });
+
+  it('contiennent tous les cours décrits des catalogues, une seule fois', () => {
+    for (const u of ['kaist-kr', 'korea-kr', 'postech-kr', 'snu-kr']) {
+      const codes: string[] = lire(`web/public/data/cours-hotes/${u}.json`).cours.map((c: { code: string }) => c.code);
+      expect(new Set(codes).size, u).toBe(codes.length);
+      const catalogue = lire(`data/catalogue/${u}.json`) as CoursCatalogue[];
+      expect(catalogue.filter((c) => c.description && ![c.code, ...c.autresCodes].some((x) => codes.includes(x))).map((c) => c._id)).toEqual([]);
+    }
+  });
+
+  it('marquent « hors liste » exactement les paires dont le cours manque aux listes de session', () => {
+    for (const u of ['kaist-kr', 'korea-kr', 'postech-kr', 'snu-kr']) {
+      const collectes = new Set(lire(`data/mvp/cours-hotes/${u}.json`).cours.map((c: { code: string }) => c.code));
+      const paires = lire(`web/public/data/correspondances/${u}.json`).correspondances as { coursHote: string; horsListe?: true }[];
+      expect(paires.filter((p) => (p.horsListe ?? false) !== (u !== 'kaist-kr' && !collectes.has(p.coursHote)))).toEqual([]);
+    }
+  });
+});

@@ -120,6 +120,6 @@ export const CORRESPONDANCES: FichierCorrespondances = {
     paire('EXM1000', 'h2', 1, 1, 'faible'), // 50 %
     paire('EXM2000', 'h1', 1, 3, 'moyenne'), // 25 %
     paire('EXM2000', 'h2', 4, 0, null), // 100 %
-    paire('EXM3000', 'h1', 2, 1, 'moyenne'), // 66,7 %
+    { ...paire('EXM3000', 'h1', 2, 1, 'moyenne'), horsListe: true }, // 66,7 %
   ],
 };

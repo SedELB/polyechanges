@@ -15,6 +15,20 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
 
 ## 22 décembre 2026 : fiabilité et interface
 
+### Les cours des catalogues entrent dans la comparaison
+Le site comparait les cours des listes de session (printemps et automne 2026 à POSTECH, SNU et Korea University). Les
+catalogues en décrivent 361 de plus : ils sont ajoutés, et leurs paires relues à l'aveugle comme les autres.
+
+- `npm run donnees` lit `data/catalogue/` ; rien n'est recopié dans `data/mvp/cours-hotes/`.
+- Un cours du catalogue ne se donne pas forcément à chaque session. Le site le dit sur la paire et dans le bilan, et à avis
+  égal, un cours vu dans les listes de 2026 passe devant.
+- KAIST n'a pas cette mention : ses listes sont celles des départements, sans session.
+- Neuf des 361 cours, aux cycles supérieurs de KAIST, sont fermés aux étudiants de bac : listés, pas comparés.
+- SNU 4190.676 (réseaux de neurones) est publié avec la description du cours de langage naturel : listé, pas comparé. Un
+  test échouera si SNU corrige sa page.
+- Résultat : 29 équivalences de plus (70 avant, 99 maintenant), et 31 cours de Poly sur 58 en ont au moins une (28 avant).
+  Aucune ancienne paire n'a changé.
+
 ### Critère v2 à la place du v1
 Le v1 donnait 90 % à une paire sans rapport, parce qu'une expression vague validait neuf notions presque synonymes. Le v2
 exige une ressemblance de 0,70 au lieu de 0,55 quand deux notions d'un même cours se ressemblent autant. Écartés : un

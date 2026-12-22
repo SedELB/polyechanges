@@ -2,8 +2,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FICHIERS } from '../../../shared/mvp/index.js';
-import { lireTitresTraduits } from '../../catalogue/titres.js';
-import { CYCLES_SUP_FERMES, DOSSIER_COLLECTE_HOTES, DOSSIER_COPIES_HOTES, DOSSIER_SORTIE, UNIVERSITES_RETENUES } from '../config.js';
+import { lireCatalogue, titresTraduits } from '../../catalogue/titres.js';
+import { CYCLES_SUP_FERMES, DOSSIER_COLLECTE_HOTES, DOSSIER_COPIES_HOTES, DOSSIER_SORTIE, LISTES_DE_SESSION, UNIVERSITES_RETENUES } from '../config.js';
+import { ajouterCatalogue } from './ajoutCatalogue.js';
 import {
   comparaison,
   descriptionGenerale,
@@ -111,15 +112,17 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
     expect(generales('kaist-kr')).toContain('EE.49901');
   });
 
-  it('web/public/data/cours-hotes est la traduction exacte de la collecte', () => {
+  it('web/public/data/cours-hotes est la traduction exacte de la collecte et des catalogues', () => {
     for (const c of collectes) {
       const ecrit = JSON.parse(readFileSync(join(DOSSIER_SORTIE, FICHIERS.coursHotes(c.universite)), 'utf8'));
-      expect(ecrit).toEqual(versFichierCoursHotes(c, ferme(c.universite), lireTitresTraduits(c.universite)));
+      const catalogue = lireCatalogue(c.universite);
+      const complete = ajouterCatalogue(c, catalogue, LISTES_DE_SESSION.has(c.universite));
+      expect(ecrit).toEqual(versFichierCoursHotes(complete, ferme(c.universite), titresTraduits(catalogue)));
     }
   });
 
   it('affiche les titres coréens de KAIST en français, avec le titre publié à côté', () => {
-    const titres = lireTitresTraduits('kaist-kr');
+    const titres = titresTraduits(lireCatalogue('kaist-kr'));
     const { cours } = versFichierCoursHotes(de('kaist-kr'), true, titres);
     expect(cours.filter((c) => /\p{Script=Hangul}/u.test(c.titre))).toEqual([]);
     const algo = de('kaist-kr').cours.find((c) => c.code === 'CS.30000')!;

@@ -16,8 +16,8 @@ export function titresTraduits(catalogue: readonly CoursCatalogue[]): TitresTrad
   );
 }
 
-/** Vide pour une université sans catalogue traduit. */
-export function lireTitresTraduits(universite: string): TitresTraduits {
+/** Vide pour une université sans catalogue. */
+export function lireCatalogue(universite: string): CoursCatalogue[] {
   const chemin = join(DOSSIER_CATALOGUES, `${universite}.json`);
-  return existsSync(chemin) ? titresTraduits(JSON.parse(readFileSync(chemin, 'utf8')) as CoursCatalogue[]) : new Map();
+  return existsSync(chemin) ? (JSON.parse(readFileSync(chemin, 'utf8')) as CoursCatalogue[]) : [];
 }

@@ -6,7 +6,7 @@ import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
 import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
-import { avisRelecture } from '../correspondance/paire';
+import { avisRelecture, HORS_LISTE } from '../correspondance/paire';
 import { ecartDeCharge } from '../grille/regles';
 import { DossierService, nomPays } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
@@ -27,6 +27,7 @@ export class EtapeBilan {
   protected readonly charge = CHARGE_ECHANGE;
   protected readonly demarche = PROCHAINE_DEMARCHE;
   protected readonly quiDecide = QUI_DECIDE;
+  protected readonly horsListe = HORS_LISTE;
   protected readonly ecart = computed(() => ecartDeCharge(this.dossier.creditsEchange()));
 
   /** Ce qui manque avant de pouvoir faire un bilan, ou `null`. */

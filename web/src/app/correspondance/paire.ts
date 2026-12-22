@@ -32,6 +32,10 @@ const NON_RELU: Avis = { texte: 'Non relu', court: 'non relu', ton: 'secondaire'
 export const avisRelecture = (p: Correspondance): Avis => (p.relecture ? AVIS[p.relecture.jugement] : NON_RELU);
 export const avisCourt = (p: Correspondance): string => avisRelecture(p).court;
 
+/** Un cours du catalogue que les listes de cours donnés en 2026 ne nomment pas. */
+export const HORS_LISTE =
+  'Au catalogue, mais absent des listes de cours de 2026. Vérifie qu’il se donne pendant ton échange.';
+
 const nonPublie = (v: number | string | null): string => (v === null ? 'Non disponible' : String(v));
 
 /**
@@ -66,4 +70,5 @@ export class PaireCours {
     return n ? NIVEAU[n] : 'Non disponible';
   });
   protected readonly valeur = nonPublie;
+  protected readonly horsListe = HORS_LISTE;
 }

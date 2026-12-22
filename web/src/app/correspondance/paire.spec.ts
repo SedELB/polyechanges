@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import type { CoursHote } from '@shared/mvp';
+import type { Correspondance, CoursHote } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
 import { CORRESPONDANCES, COURS_HOTES } from '../../testing/donnees-exemple';
 import { PaireCours } from './paire';
@@ -34,6 +34,20 @@ describe('PaireCours', () => {
     expect(element.querySelector('[lang="ko"]')?.textContent).toBe('전산망 개론');
     expect(element.textContent).toContain('Titre français traduit par une IA');
     expect(rendre(COURS_HOTES.cours[0]).textContent).not.toContain('Titre original');
+  });
+
+  it('prévient quand le cours est au catalogue sans être dans les listes de 2026, et se tait sinon', () => {
+    const texte = (paire: Correspondance) => {
+      const fixture = TestBed.createComponent(PaireCours);
+      fixture.componentRef.setInput('paire', paire);
+      fixture.componentRef.setInput('titre', 'Cours d’exemple 1');
+      fixture.componentRef.setInput('hote', COURS_HOTES.cours[0]);
+      fixture.componentRef.setInput('universite', 'U');
+      fixture.detectChanges();
+      return (fixture.nativeElement as HTMLElement).querySelector('.haut')?.textContent;
+    };
+    expect(texte({ ...CORRESPONDANCES.correspondances[0], horsListe: true })).toContain('absent des listes de cours de 2026');
+    expect(texte(CORRESPONDANCES.correspondances[0])).not.toContain('2026');
   });
 
   it('ne dit rien quand la description est celle du cours', () => {

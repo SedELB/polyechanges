@@ -21,6 +21,11 @@ describe('place d’une paire', () => {
     const liste = [paire(80, null, 'e'), paire(90, 'faible', 'd'), paire(30, 'moyenne', 'c'), paire(60, 'moyenne', 'b'), paire(10, 'elevee', 'a')];
     expect(liste.sort(comparerPaires).map((p) => p.coursHote)).toEqual(['a', 'b', 'c', 'd', 'e']);
   });
+
+  it('à avis égal, met d’abord le cours vu dans une liste de cours donnés', () => {
+    const liste = [{ ...paire(90, 'moyenne', 'catalogue'), horsListe: true as const }, paire(30, 'moyenne', 'donne'), { ...paire(20, 'elevee', 'mieux'), horsListe: true as const }];
+    expect(liste.sort(comparerPaires).map((p) => p.coursHote)).toEqual(['mieux', 'donne', 'catalogue']);
+  });
 });
 
 describe('publication d’une paire', () => {

@@ -21,6 +21,7 @@ import {
   DOSSIER_COPIES_HOTES,
   DOSSIER_SORTIE,
   DOSSIER_TRANSCRIPTIONS,
+  LISTES_DE_SESSION,
   NOMBRE_COHORTES,
   NOTIONS_AJOUTEES,
   PAGE_LOG,
@@ -31,7 +32,8 @@ import {
   UNIVERSITES,
   UNIVERSITES_RETENUES,
 } from '../config.js';
-import { lireTitresTraduits } from '../../catalogue/titres.js';
+import { lireCatalogue, titresTraduits } from '../../catalogue/titres.js';
+import { ajouterCatalogue } from '../partenaires/ajoutCatalogue.js';
 import { calculerCorrespondances, coursComparables, fermeturesCyclesSup } from '../partenaires/correspondances.js';
 import { lireCollecte, relireCopiesBrutes, versFichierCoursHotes } from '../partenaires/coursHotes.js';
 import { rapportCorrespondances, type ResumeUniversite } from '../partenaires/rapportCorrespondances.js';
@@ -74,11 +76,14 @@ async function main(): Promise<void> {
   const fermetures = fermeturesCyclesSup(JSON.parse(readFileSync(UNIVERSITES, 'utf8')), CYCLES_SUP_FERMES);
   const ferme = (u: string): boolean => fermetures.some((f) => f.universite === u);
   const collectes = await Promise.all(
-    UNIVERSITES_RETENUES.map((u) => relireCopiesBrutes(lireCollecte(join(DOSSIER_COLLECTE_HOTES, `${u}.json`)), DOSSIER_COPIES_HOTES)),
+    UNIVERSITES_RETENUES.map(async (u) => {
+      const collecte = await relireCopiesBrutes(lireCollecte(join(DOSSIER_COLLECTE_HOTES, `${u}.json`)), DOSSIER_COPIES_HOTES);
+      return ajouterCatalogue(collecte, lireCatalogue(u), LISTES_DE_SESSION.has(u));
+    }),
   );
   for (const c of collectes) {
     // Les titres traduits ne servent qu'à l'affichage : le calcul lit toujours les titres publiés.
-    const fichier = versFichierCoursHotes(c, ferme(c.universite), lireTitresTraduits(c.universite));
+    const fichier = versFichierCoursHotes(c, ferme(c.universite), titresTraduits(lireCatalogue(c.universite)));
     ecrireJson(sortie(FICHIERS.coursHotes(c.universite)), fichier);
   }
   console.log(`cours des universités : ${collectes.map((c) => `${c.universite} ${c.cours.length}`).join(', ')}`);
