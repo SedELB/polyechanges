@@ -63,13 +63,14 @@ export function lireFichePostech(code: string, lignes: readonly string[]): Descr
 
 export interface FicheSnuCse {
   code: string;
-  ko: { name: string; description: string };
+  credits: number;
+  ko: { name: string; description: string; classification: string };
   en: { name: string; description: string };
 }
 
 const CHAINE = '"((?:[^"\\\\]|\\\\.)*)"';
 const BLOC = `(?:\\$R\\[\\d+\\]=)?\\{name:${CHAINE},description:${CHAINE},classification:${CHAINE}\\}`;
-const FICHE_SNU_CSE = new RegExp(`code:${CHAINE},credit:\\d+,grade:\\d+,studentType:"\\w+",ko:${BLOC},en:${BLOC}`, 'g');
+const FICHE_SNU_CSE = new RegExp(`code:${CHAINE},credit:(\\d+),grade:\\d+,studentType:"\\w+",ko:${BLOC},en:${BLOC}`, 'g');
 const chaine = (s: string): string => JSON.parse(`"${s}"`) as string;
 
 /** Données des pages « Courses » du département d'informatique de SNU (incluses dans la page, en coréen et en anglais). */
@@ -78,8 +79,9 @@ export function lireFichesSnuCse(html: string): FicheSnuCse[] {
   for (const m of html.matchAll(FICHE_SNU_CSE)) {
     fiches.push({
       code: chaine(m[1]),
-      ko: { name: chaine(m[2]), description: chaine(m[3]) },
-      en: { name: chaine(m[5]), description: chaine(m[6]) },
+      credits: Number(m[2]),
+      ko: { name: chaine(m[3]), description: chaine(m[4]), classification: chaine(m[5]) },
+      en: { name: chaine(m[6]), description: chaine(m[7]) },
     });
   }
   return fiches;

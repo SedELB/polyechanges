@@ -1,12 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { assembler, comparer, empreinteDe } from './assembler.js';
-import { chargeDe, lireKaist, sessionsDe, type PageKaist } from './kaist.js';
+import { chargeDe, type Page } from './commun.js';
+import { lireKaist, sessionsDe } from './kaist.js';
 import { coursCatalogue, type FichierTraductions } from './modele.js';
 
-const page = (nom: string, url: string): PageKaist => ({
+const page = (nom: string, url: string): Page => ({
   url,
   corps: readFileSync(new URL(`../readers/fixtures/kaist-kr-${nom}.html`, import.meta.url)),
+  contentType: 'text/html',
   consulteLe: '2026-12-22T12:00:00.000Z',
   sha256: 'a'.repeat(64),
 });
@@ -30,7 +32,7 @@ const fiche = (code: string, titre: string, description: string) => `<article cl
   <div class="elementor-widget"><div>${code}</div></div>
   <div class="elementor-widget"><h2 class="elementor-heading-title"><a href="#">${titre}</a></h2></div>
   <div class="elementor-widget under-curr-list-video"><div>${description}</div></div></article>`;
-const pageElectrique = (...fiches: string[]): PageKaist => ({ ...PAGES[4]!, corps: Buffer.from(fiches.join('')) });
+const pageElectrique = (...fiches: string[]): Page => ({ ...PAGES[4]!, corps: Buffer.from(fiches.join('')) });
 
 describe('lecture des pages de KAIST', () => {
   it('lit les champs publiés par le département d’informatique', () => {
@@ -97,7 +99,7 @@ describe('assemblage avec les traductions', () => {
 
   it('garde l’original anglais comme version anglaise', () => {
     const [c] = assembler([lu], traduit);
-    expect(c!.titre).toEqual({ original: lu.titre, langueOriginale: 'en', fr: 'Architecture', en: lu.titre });
+    expect(c!.titre).toEqual({ original: lu.titre, langueOriginale: 'en', fr: 'Architecture', en: lu.titre, enPublie: true });
     expect(c!.traitement).toEqual({ par: 'IA', le: '2026-12-22' });
     expect(coursCatalogue.parse(c)).toEqual(c);
   });

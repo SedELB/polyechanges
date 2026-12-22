@@ -43,7 +43,8 @@ describe('lecteurs des pages de descriptions', () => {
     expect(lireFichesSnuCse(html)).toEqual([
       {
         code: 'M1522.000800',
-        ko: { name: '시스템프로그래밍', description: '운영 체제' },
+        credits: 3,
+        ko: { name: '시스템프로그래밍', description: '운영 체제', classification: '전공필수' },
         en: { name: 'Systems Programming', description: 'This course gives a "practical" introduction.' },
       },
     ]);
