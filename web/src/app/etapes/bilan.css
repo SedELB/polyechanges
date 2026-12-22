@@ -93,7 +93,7 @@ section h2 {
   background: var(--echange);
 }
 
-.entre .nombre {
+.entre .avis {
   font-size: var(--t-sous-titre);
   font-weight: 700;
 }
@@ -133,7 +133,7 @@ section h2 {
   }
 
   .lignes li {
-    grid-template-columns: minmax(0, 1fr) 7rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 11rem minmax(0, 1fr);
   }
 
   .depart,
@@ -146,9 +146,9 @@ section h2 {
     text-align: center;
   }
 
-  /* D'une station à l'autre d'un seul trait, sous le pourcentage. */
+  /* D'une station à l'autre d'un seul trait, sous l'avis. */
   .depart::after {
-    inset: 0.75rem -8rem auto 1rem;
+    inset: 0.75rem -12rem auto 1rem;
     width: auto;
     height: 0.5rem;
   }
@@ -157,13 +157,15 @@ section h2 {
     display: none;
   }
 
-  .entre .nombre {
+  .entre .avis {
     position: relative;
     z-index: 1;
     display: inline-block;
     padding-inline: var(--e2);
     background: var(--surface);
+    font-size: var(--t-corps);
     line-height: 2rem;
+    white-space: nowrap;
   }
 }
 

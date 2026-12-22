@@ -46,12 +46,14 @@
                     </div>
                     <div class="entre">
                       <span class="visuellement-cache">vers</span>
-                      <span class="nombre">{{ pourcent(r.paire.pourcentage) }}</span>
+                      <span class="avis" [class]="r.avis.ton">{{ r.avis.texte }}</span>
                     </div>
                     <div class="arrivee">
                       <span class="code">{{ r.hote?.code ?? r.paire.coursHote }}</span>
                       <span>{{ r.hote?.titre ?? 'Titre Non disponible' }}</span>
-                      <span class="petit" [class]="r.avis.ton">{{ r.avis.texte }}</span>
+                      @if (r.paire.relecture) {
+                        <span class="petit secondaire">Avis d’une IA, pas de Poly</span>
+                      }
                       @if (r.hote; as h) {
                         <app-source [source]="h.source" libelle="Source du cours" />
                       }

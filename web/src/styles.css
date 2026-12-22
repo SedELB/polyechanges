@@ -627,12 +627,11 @@ details > summary:hover {
 }
 
 .trajet > li.manque {
-  color: var(--alerte);
-  font-weight: 600;
+  color: var(--secondaire);
 }
 
 .trajet > li.manque::after {
-  border: 3px dashed var(--alerte);
+  border: 3px dashed var(--secondaire);
 }
 
 /* Un état de lecture vide (données là) ne prend pas de place dans une grille. */

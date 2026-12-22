@@ -21,6 +21,25 @@ exige une ressemblance de 0,70 au lieu de 0,55 quand deux notions d'un même cou
 plafond de notions par passage (perd 2 bonnes paires sur 5) et une marge par rapport au vocabulaire du cours (laisse la
 paire à 80 %). Mesures et pertes : `data/criterion/v2/COMPARAISON.md`. Le v1 reste gelé dans `data/criterion/v1/`.
 
+### L'avis de la relecture décide, pas le pourcentage
+Le pourcentage cachait de bons cours : INF2705 (infographie) n'avait rien au-dessus de 50 %, alors que KAIST, POSTECH et
+Seoul National University donnent un cours d'infographie. La règle « plus de 50 % d'abord, 25 à 50 % à part » est donc
+remplacée :
+
+- équivalence élevée ou moyenne : proposée en premier, quel que soit le pourcentage ;
+- faible, ou pas encore relue : à part ; non équivalente : écartée, dans un bloc replié ;
+- sous 25 %, une paire n'est publiée que si elle est jugée élevée ou moyenne.
+
+Pour chaque cours de Poly et chaque université, les juges lisent les deux cours les plus proches selon les notions et les
+deux plus proches selon la description entière, et tous ceux à 25 % ou plus. Toute équivalence proposée a deux avis ; le
+plus sévère est gardé (neuf équivalences « moyennes » sont devenues « faibles » au second avis). Écartés : baisser le
+seuil de 50 %, qui ferait entrer surtout des paires fausses, et régler le critère sur ces avis, qui ne seraient alors plus
+une mesure indépendante.
+
+### Un cours sans description n'est pas « sans équivalent »
+Neuf cours des grilles de 2022 à 2024 ne sont plus sur la page du programme. Sans description, ils ne sont comparés à
+rien : le site affiche « non comparé » au lieu de laisser croire qu'on a cherché.
+
 ### Relecture à l'aveugle de chaque paire affichée
 Les juges lisent les deux descriptions sans voir le pourcentage. L'avis s'affiche avec sa raison, et le site précise
 qu'il vient d'une IA, pas de Poly. Une paire jugée non équivalente quitte les listes, mais reste visible dans un bloc
@@ -76,6 +95,8 @@ vérifier le contenu.
 
 - Plus de 50 % : affiché. De 25 à 50 % : affiché à part. Moins de 25 % : non affiché.
 - Recommandations : les paires de plus de 50 % pour des cours de la grille qui ne sont pas cochés.
+
+Ces deux règles sont remplacées depuis le 22 décembre : l'avis de la relecture décide.
 
 ### Grilles transcrites de l'image
 Les PDF n'ont pas de texte lisible. Chaque grille est transcrite en regardant l'image, puis chaque préalable est

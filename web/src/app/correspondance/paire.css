@@ -3,28 +3,13 @@
   gap: var(--e3);
 }
 
-.taux {
-  font-size: var(--t-titre-2);
-  font-weight: 700;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-.precision {
-  display: inline-block;
-  color: var(--secondaire);
-  font-size: var(--t-corps);
-  font-weight: 400;
-}
-
-.relecture {
+.avis {
   display: flex;
-  align-items: start;
+  align-items: center;
   gap: var(--e2);
-}
-
-.raison {
-  color: var(--encre);
+  font-size: var(--t-titre-3);
+  font-weight: 700;
+  line-height: var(--interligne-titre);
 }
 
 .trajet .code {
@@ -71,7 +56,7 @@ dl {
 }
 
 @media (min-width: 48em) {
-  .taux {
-    font-size: var(--t-titre-1);
+  .avis {
+    font-size: var(--t-titre-2);
   }
 }

@@ -64,7 +64,18 @@ juges sont une IA, pas Poly. Le détail, pertes comprises : [`data/criterion/v2/
 jugées au moins moyennement équivalentes (69 %). C'est moins bon que pour les cours obligatoires. La pire erreur donne
 78 % à un cours d'algèbre linéaire face à un cours de fouille de données : la relecture l'écarte.
 
-**Dans le site.** L'avis de la relecture s'affiche à côté du pourcentage, et une paire jugée fausse quitte les listes.
+**L'autre erreur : les bons cours cachés.** Mesurer les paires affichées ne dit rien de celles qui manquent. INF2705
+(infographie) n'avait rien de proposé, alors que trois des quatre universités donnent un cours d'infographie : leurs
+descriptions, trop courtes ou trop générales, sortaient entre 10 et 40 %. Les juges ont donc aussi lu, pour chaque cours
+de Poly, les cours les plus proches de chaque université, même sous 25 %. Des 70 équivalences qu'ils confirment, 22
+seulement dépassaient 50 %.
+
+**Dans le site.** Le calcul trouve les candidats ; l'avis de la relecture décide de ce qui est proposé et dans quel ordre.
+Chaque équivalence proposée a été lue par deux juges, et l'avis le plus sévère est gardé. Des 58 cours de Poly comparés,
+28 en ont au moins une, contre 13 avec le seuil de 50 %.
+
+**Ce qui peut encore manquer.** Les juges n'ont lu que les cours que le calcul trouve les plus proches. Un bon cours
+très mal décrit peut rester caché.
 
 ## Limites
 

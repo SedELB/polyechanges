@@ -18,9 +18,9 @@ describe('EtapeBilan', () => {
     expect([...element.querySelectorAll('.totaux dd')].map(texte)).toEqual(['1 sur 2', '3 cr.']);
     const ligne = texte(element.querySelector('.lignes li'));
     expect(ligne).toContain('EXM1000');
-    expect(ligne).toContain('75 %');
+    expect(ligne).toContain('Équivalence élevée');
     expect(ligne).toContain('H1');
-    expect(ligne).toContain('Non relu');
+    expect(ligne).toContain('Avis d’une IA, pas de Poly');
     expect([...element.querySelectorAll('.sans li strong')].map(texte)).toEqual(['EXM2000']);
     expect(texte(element.querySelector('.cote'))).toContain('6 crédits, moins que demandé');
     expect(texte(element.querySelector('.cote'))).toContain('contrat d’études');

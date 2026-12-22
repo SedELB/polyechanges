@@ -71,12 +71,12 @@ export class DonneesService {
     return this.lire(() => FICHIERS.coursHotes(universite));
   }
 
-  /** Correspondances d’une université pour les sigles « À faire en échange » : au-dessus de 50 %, et de 25 à 50 % à part. */
+  /** Correspondances d’une université pour les sigles « À faire en échange », séparées selon l’avis de la relecture. */
   async correspondances(universite: string, sigles: readonly string[]): Promise<Resultat<CorrespondancesSeparees>> {
     return transformer(await this.lireCorrespondances(universite), (c) => separerCorrespondances(c, sigles));
   }
 
-  /** Cours de l'université à plus de 50 % pour les cours de la grille ni choisis ni déjà complétés. */
+  /** Équivalences proposées pour les cours de la grille ni choisis ni déjà complétés. */
   async recommandations(
     universite: string,
     grille: Grille,

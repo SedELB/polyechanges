@@ -34,18 +34,21 @@ describe('PaireCours', () => {
   });
 
   it('donne l’avis de la relecture, ou « Non relu »', () => {
-    expect(rendre(COURS_HOTES.cours[0]).querySelector('.relecture')?.textContent).toContain('Non relu');
     const fixture = TestBed.createComponent(PaireCours);
     fixture.componentRef.setInput('paire', {
       ...CORRESPONDANCES.correspondances[0],
-      relecture: { jugement: 'moyenne', raison: 'Raison d’exemple.', relueLe: '2000-01-01' },
+      relecture: null,
     });
     fixture.componentRef.setInput('titre', 'Cours d’exemple 1');
     fixture.componentRef.setInput('hote', COURS_HOTES.cours[0]);
     fixture.componentRef.setInput('universite', 'U');
     fixture.detectChanges();
-    const texte = (fixture.nativeElement as HTMLElement).querySelector('.relecture')?.textContent;
-    expect(texte).toContain('Relu par une IA, pas par Poly : équivalence moyenne');
-    expect(texte).toContain('Raison d’exemple.');
+    const nonRelue = (fixture.nativeElement as HTMLElement).querySelector('.haut')?.textContent;
+    expect(nonRelue).toContain('Non relu');
+    expect(nonRelue).not.toContain('Avis d’une IA');
+    const relue = rendre(COURS_HOTES.cours[0]).querySelector('.haut')?.textContent;
+    expect(relue).toContain('Équivalence élevée');
+    expect(relue).toContain('Raison d’exemple.');
+    expect(relue).toContain('Avis d’une IA, pas de Poly.');
   });
 });

@@ -11,7 +11,7 @@ import { donneesDe, ensemble } from '../commun/lecture';
 import { MessagesService } from '../commun/messages';
 import { Suite } from '../commun/suite';
 import { nonComparees } from '../correspondance/non-comparees';
-import { PaireCours, pourcent } from '../correspondance/paire';
+import { avisCourt, PaireCours } from '../correspondance/paire';
 import { recommandations, separerCorrespondances } from '../donnees/correspondances';
 import { basculer } from '../grille/regles';
 import { DossierService } from '../parcours/dossier';
@@ -20,9 +20,9 @@ import { ParcoursService } from '../parcours/parcours';
 /** Un cours de Poly dans la liste de gauche. */
 interface Ligne {
   cours: CoursGrille;
-  /** Le meilleur % au-dessus de 50, ou `null`. */
+  /** Le meilleur avis (« élevée » ou « moyenne »), ou `null`. */
   meilleur: string | null;
-  /** Ce qu'on lit à la place du %. */
+  /** Ce qu'on lit quand rien n'est proposé. */
   sans: string;
   retenu: boolean;
 }
@@ -58,19 +58,20 @@ export class EtapeCorrespondance {
     const g = this.dossier.grille();
     const toutes = this.dossier.correspondances();
     if (!g || !toutes || this.dossier.lectureCoursHotes() === null) return null;
-    const { auDessus } = separerCorrespondances(toutes, this.dossier.enEchange().map((c) => c.sigle));
+    const { equivalentes } = separerCorrespondances(toutes, this.dossier.enEchange().map((c) => c.sigle));
     const recos = recommandations(toutes, g.cours.map((c) => c.sigle), this.dossier.choix());
     const ligne = (cours: CoursGrille, paires: readonly Correspondance[]): Ligne => {
-      const siennes = paires.filter((p) => p.sigle === cours.sigle).map((p) => p.pourcentage);
+      // Les paires sont triées : la première est la meilleure.
+      const meilleure = paires.find((p) => p.sigle === cours.sigle);
       return {
         cours,
-        meilleur: siennes.length > 0 ? pourcent(Math.max(...siennes)) : null,
-        sans: raisonNonCompare(cours) ? 'non comparé' : 'aucun à plus de 50 %',
+        meilleur: meilleure ? avisCourt(meilleure) : null,
+        sans: raisonNonCompare(cours) ? 'non comparé' : 'aucun équivalent trouvé',
         retenu: this.dossier.lignes().some((l) => l.cours.sigle === cours.sigle && l.retenu),
       };
     };
     return {
-      mesCours: this.dossier.enEchange().map((c) => ligne(c, auDessus)),
+      mesCours: this.dossier.enEchange().map((c) => ligne(c, equivalentes)),
       aEnvisager: g.cours.filter((c) => recos.some((p) => p.sigle === c.sigle)).map((c) => ligne(c, recos)),
     };
   });
@@ -89,20 +90,25 @@ export class EtapeCorrespondance {
     const ligne = lignes.find((x) => x.cours.sigle === this.coursAdresse()) ?? lignes[0];
     if (!ligne) return null;
     const { cours } = ligne;
-    const { auDessus, aPart, ecartees } = separerCorrespondances(toutes, [cours.sigle]);
+    const { equivalentes, aPart, ecartees } = separerCorrespondances(toutes, [cours.sigle]);
     const raison = raisonNonCompare(cours);
     return {
       cours,
       enEchange: l.mesCours.includes(ligne),
       raison: raison ? LIBELLES_NON_COMPARE[raison] : null,
-      premiere: auDessus[0] ?? null,
+      premiere: equivalentes[0] ?? null,
       groupes: [
-        { titre: 'Autres cours à plus de 50 %', explication: '', paires: auDessus.slice(1), ouvert: true },
-        { titre: 'Cours entre 25 et 50 %', explication: '', paires: aPart, ouvert: auDessus.length === 0 },
+        { titre: 'Autres équivalences possibles', explication: '', paires: equivalentes.slice(1), ouvert: true },
+        {
+          titre: 'Cours qui ressemblent un peu',
+          explication: 'Même domaine, mais le contenu principal diffère.',
+          paires: aPart,
+          ouvert: equivalentes.length === 0,
+        },
         {
           titre: 'Écartés après relecture',
           explication:
-            'Une intelligence artificielle a lu les deux descriptions sans voir le % et juge ces cours non équivalents. Ce n’est pas un avis de Poly.',
+            'Le calcul leur trouvait des notions communes, mais la relecture les juge non équivalents. Ce n’est pas un avis de Poly.',
           paires: ecartees,
           ouvert: false,
         },
@@ -113,7 +119,7 @@ export class EtapeCorrespondance {
     };
   });
 
-  protected readonly pourcent = pourcent;
+  protected readonly avisCourt = avisCourt;
   private readonly titreDetail = viewChild<ElementRef<HTMLElement>>('titreDetail');
   private dernier: string | null = null;
 
