@@ -127,7 +127,7 @@ section h2 {
   gap: var(--e4);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   .totaux .nombre {
     font-size: var(--t-titre-2);
   }
@@ -167,7 +167,7 @@ section h2 {
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .colonnes {
     grid-template-columns: minmax(0, 1fr) 20rem;
   }

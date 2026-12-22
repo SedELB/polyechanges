@@ -64,6 +64,18 @@
           <span class="jeton echange"></span>À faire en échange
         </label>
       </fieldset>
+      @if (graphe(); as plan) {
+        @if (!plan.auDebut() || !plan.aLaFin()) {
+          <div class="fleches">
+            <button type="button" class="bouton fleche" aria-label="Trimestres précédents" [disabled]="plan.auDebut()" (click)="plan.defiler(-1)">
+              <app-icone nom="gauche" />
+            </button>
+            <button type="button" class="bouton fleche" aria-label="Trimestres suivants" [disabled]="plan.aLaFin()" (click)="plan.defiler(1)">
+              <app-icone nom="droite" />
+            </button>
+          </div>
+        }
+      }
       @if (!telephone()) {
         <ng-container [ngTemplateOutlet]="aide" />
       }

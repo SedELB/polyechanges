@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DUREE_MESSAGE, MessagesService } from './messages';
+import { DUREE_MESSAGE, MessagesService, ZoneMessage } from './messages';
 
 describe('MessagesService', () => {
   beforeEach(() => vi.useFakeTimers());
@@ -30,5 +30,21 @@ describe('MessagesService', () => {
     expect(premier).not.toHaveBeenCalled();
     expect(second).toHaveBeenCalledTimes(1);
     expect(m.courant()).toBeNull();
+  });
+
+  it('annule avec Ctrl+Z, seulement quand il y a quelque chose à annuler', () => {
+    TestBed.createComponent(ZoneMessage).detectChanges();
+    const m = TestBed.inject(MessagesService);
+    const ctrlZ = () => {
+      const e = new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, cancelable: true });
+      document.dispatchEvent(e);
+      return e.defaultPrevented;
+    };
+    expect(ctrlZ()).toBe(false);
+    const annuler = vi.fn();
+    m.dire('Fait', annuler);
+    expect(ctrlZ()).toBe(true);
+    expect(annuler).toHaveBeenCalledTimes(1);
+    expect(ctrlZ()).toBe(false);
   });
 });

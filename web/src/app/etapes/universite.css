@@ -38,14 +38,14 @@ dd {
   white-space: pre-line;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   .col-detail {
     position: sticky;
     top: calc(var(--h-tete) + var(--e4));
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .deux {
     grid-template-columns: 24rem minmax(0, 1fr);
   }
@@ -57,7 +57,7 @@ dd {
 }
 
 /* Liste, globe et fiche côte à côte dès qu'il y a la place. */
-@media (min-width: 1280px) {
+@media (min-width: 80em) {
   .deux {
     grid-template-columns: 44rem minmax(0, 1fr);
   }

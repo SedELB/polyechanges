@@ -6,7 +6,7 @@
     </div>
   </div>
 
-  <app-etat-lecture [lecture]="dossier.lectureUniversites" quoi="Universités" />
+  <app-etat-lecture [lecture]="dossier.lectureUniversites" quoi="Universités" forme="deux" />
 
   @if (dossier.universites().length > 0) {
     <div class="deux" [attr.data-vue]="ouverteAdresse() ? 'detail' : 'liste'">

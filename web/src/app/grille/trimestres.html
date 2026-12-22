@@ -26,6 +26,7 @@
         <button
           type="button"
           class="fiche"
+          [attr.data-sigle]="c.sigle"
           [class.complete]="m === 'complete'"
           [class.echange]="m === 'echange'"
           [attr.aria-pressed]="m === mode()"
@@ -48,12 +49,12 @@
         }
         @if (refus(); as r) {
           @if (r.sigle === c.sigle) {
-            <div class="refus" role="alert">
+            <div class="refus" role="alert" #boiteRefus>
               <p>{{ r.message }}</p>
               @if (r.source; as s) {
                 <app-source [source]="s" libelle="Règle du Registrariat" />
               }
-              <button type="button" class="bouton" (click)="fermerRefus.emit()">Compris</button>
+              <button type="button" class="bouton" (click)="compris(c.sigle)">Compris</button>
             </div>
           }
         }

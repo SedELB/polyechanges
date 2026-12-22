@@ -14,8 +14,16 @@ import type { Source } from '@shared/mvp';
     }
 
     a {
+      position: relative;
       display: inline-block;
       padding-block: var(--e1);
+    }
+
+    /* Zone à toucher de 44 px, sans écarter les lignes. */
+    a::after {
+      content: '';
+      position: absolute;
+      inset: calc(-1 * var(--e2)) calc(-1 * var(--e1));
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

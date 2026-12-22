@@ -10,19 +10,6 @@
   font-weight: 600;
 }
 
-.fleche {
-  flex: none;
-  width: var(--e7);
-  height: var(--e7);
-  padding: 0;
-}
-
-.fleche:disabled {
-  border-style: dashed;
-  color: var(--secondaire);
-  cursor: default;
-}
-
 .fiches {
   display: grid;
   gap: var(--e2);

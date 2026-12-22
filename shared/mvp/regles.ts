@@ -63,7 +63,7 @@ export const LIBELLES_NON_COMPARE: Record<RaisonNonCompare, string> = {
 /** Raison de ne pas comparer un cours de Poly, ou `null` s'il se compare. */
 export function raisonNonCompare(c: CoursAVerifier): RaisonNonCompare | null {
   if (jamaisAuContrat(c)) return 'jamais-au-contrat';
-  if (/\b(projet|stage)\b/i.test(c.titre)) return 'projet-ou-stage';
+  if (/\b(projet\b|proj\.|stage\b)/i.test(c.titre)) return 'projet-ou-stage';
   if (c.credits === 0) return 'sans-credit';
   return null;
 }

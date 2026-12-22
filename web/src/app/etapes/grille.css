@@ -128,7 +128,7 @@ section ul {
   gap: var(--e2);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   .totaux .nombre {
     font-size: var(--t-titre-2);
   }
@@ -137,4 +137,10 @@ section ul {
     flex: none;
     white-space: nowrap;
   }
+}
+
+.fleches {
+  display: flex;
+  gap: var(--e2);
+  margin-left: auto;
 }

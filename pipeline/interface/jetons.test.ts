@@ -72,6 +72,11 @@ describe('aucune valeur en dur dans les écrans', () => {
     expect(enDur(/^(transition|animation).*$/, /\b[\d.]+m?s\b|ease|cubic-bezier/)).toEqual([]);
   });
 
+  it('seuils d’écran en em, pour suivre la taille de texte choisie dans le navigateur', () => {
+    const seuils = [SYSTEME, ...ecrans.map((e) => e.css)].flatMap((css) => [...css.matchAll(/\((?:min|max)-width: ([^)]+)\)/g)].map((m) => m[1]));
+    expect([...new Set(seuils)].sort()).toEqual(['47.99em', '48em', '64em', '80em']);
+  });
+
   it('n’emploie que des jetons qui existent', () => {
     const locaux = new Set(ecrans.flatMap(({ css }) => [...css.matchAll(/(--[\w-]+):/g)].map((m) => m[1])));
     const employes = ecrans.flatMap(({ css }) => [...css.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]));

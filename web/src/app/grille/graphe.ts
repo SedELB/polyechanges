@@ -1,4 +1,18 @@
-import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import {
+  afterNextRender,
+  afterRenderEffect,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  ElementRef,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { type CoursGrille, type Grille, jamaisAuContrat, type Source } from '@shared/mvp';
 import { Icone } from '../commun/icone';
 import { SourceLien } from '../commun/source';
@@ -36,6 +50,12 @@ export class GrapheGrille {
   readonly clic = output<string>();
   readonly fermerRefus = output<void>();
 
+  private readonly cadre = viewChild.required<ElementRef<HTMLElement>>('cadre');
+  private readonly boiteRefus = viewChild<ElementRef<HTMLElement>>('boiteRefus');
+  /** Vrai quand la grille est défilée jusqu'à ce bout (ou tient toute dans l'écran). */
+  readonly auDebut = signal(true);
+  readonly aLaFin = signal(true);
+
   protected readonly carte = CARTE;
   protected readonly disposition = computed(() => disposer(this.grille()));
   /** Cours survolé ou au focus : ses lignes sont mises en avant. */
@@ -71,18 +91,47 @@ export class GrapheGrille {
 
   protected readonly titreSection = titreSection;
   protected readonly jamais = jamaisAuContrat;
+  protected readonly nomMode = NOM_MODE;
+
+  constructor() {
+    const fenetre = inject(DOCUMENT).defaultView;
+    const destruction = inject(DestroyRef);
+    afterNextRender(() => {
+      this.mesurer();
+      if (!fenetre?.ResizeObserver) return;
+      const observateur = new fenetre.ResizeObserver(() => this.mesurer());
+      observateur.observe(this.cadre().nativeElement);
+      destruction.onDestroy(() => observateur.disconnect());
+    });
+    // Un refus au bord du plan se montre en entier.
+    afterRenderEffect(() => {
+      if (this.bulle()) this.boiteRefus()?.nativeElement.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+    });
+  }
+
+  /** Fait défiler presque un écran de trimestres, vers la fin (1) ou vers le début (-1). */
+  defiler(sens: 1 | -1): void {
+    const e = this.cadre().nativeElement;
+    e.scrollBy({ left: sens * e.clientWidth * 0.8 });
+  }
+
+  protected mesurer(): void {
+    const e = this.cadre().nativeElement;
+    this.auDebut.set(e.scrollLeft <= 1);
+    this.aLaFin.set(e.scrollLeft + e.clientWidth >= e.scrollWidth - 1);
+  }
+
+  /** Ferme le refus et rend le focus au cours cliqué. */
+  protected compris(sigle: string): void {
+    this.fermerRefus.emit();
+    this.cadre().nativeElement.querySelector<HTMLElement>(`[data-sigle="${sigle}"]`)?.focus({ preventScroll: true });
+  }
 
   protected modeDe(sigle: string): Mode | null {
     return modeDe(sigle, this.choix());
   }
 
-  protected libelle(cours: CoursGrille): string {
-    const mode = this.modeDe(cours.sigle);
-    const credits = cours.credits === null ? 'crédits Non disponible' : `${cours.credits} crédits`;
-    return `${cours.sigle}, ${cours.titre}, ${credits}, ${mode ? NOM_MODE[mode] : 'non coché'}`;
-  }
-
-  /** Lue après le libellé, et affichée au survol : exigences, avertissement, règle de l'échange. */
+  /** Lue après le nom du bouton (son texte visible, puis son état), et affichée au survol : exigences, avertissement, règle de l'échange. */
   protected description(cours: CoursGrille): string {
     return [
       phraseExigences(cours) || 'Aucun préalable',

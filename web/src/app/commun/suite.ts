@@ -51,7 +51,7 @@ import { RouterLink } from '@angular/router';
       flex: none;
     }
 
-    @media (max-width: 767.98px) {
+    @media (max-width: 47.99em) {
       .bouton {
         padding-inline: var(--e4);
       }
