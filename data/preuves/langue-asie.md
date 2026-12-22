@@ -39,9 +39,14 @@ site contre les robots, ce qui n'a pas été contourné) : la phrase vient du r�
 ## Ce qui n'a pas pu être lu
 
 - **HCMUT (Vietnam)** : https://cse.hcmut.edu.vn a refusé la connexion ou dépassé le délai (3 essais) et
-  https://oisp.hcmut.edu.vn n'existe pas pour notre lecteur. L'université reste sur le globe, « Catalogue non lu ».
+  https://oisp.hcmut.edu.vn n'existe pas pour notre lecteur. L’université reste sur le globe, « Cours de l’université : Non disponible ».
 - **Tongji** : ses listes ne donnent aucune description. Les cours sont affichés, mais pas comparés.
 - **Heures par semaine** : publiées par IIT Delhi, IIT Guwahati et Chulalongkorn seulement. Ailleurs, « Non disponible ».
+- **Taiwan Tech** : le lien « Description officielle » ouvre la fiche brute (JSON) que publie leur recherche de cours.
+- **IIT Delhi** : le règlement (même adresse que ci-dessus, 2.1) dit que les cours 5000 « are not open to other students » et
+  que les cours 5000 et 6000 « are normally not open to UG students ». Ces 20 cours sont affichés, mais pas comparés. Les cours
+  7000 et 8000 sont ceux des cycles supérieurs : le règlement ne les ferme pas au bac, le site affiche leur niveau.
+- **IIT Bombay** : 58 cours sont au catalogue sans être dans les listes de l'automne et du printemps : le site le dit.
 - **IIT Bombay** : les heures de sa liste sont incohérentes (8 h de cours pour CS 213) ; elles ne sont pas reprises.
 - **Universiti Malaya** : dans le guide 2023-2024, le titre de 35 cours est une image. Leur fiche vient du guide 2020-2021,
   si le cours figure encore dans les programmes de 2023-2024.

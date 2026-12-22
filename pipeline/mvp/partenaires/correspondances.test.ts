@@ -2,8 +2,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { estPubliee, type FichierCorrespondances } from '../../../shared/mvp/index.js';
 import type { Embedder } from '../../criterion/embedder.js';
-import { CRITERE, CYCLES_SUP_FERMES, UNIVERSITES } from '../config.js';
+import { CRITERE, CYCLES_SUP_FERMES, UNIVERSITES, UNIVERSITES_RETENUES } from '../config.js';
 import {
+  avecMemoire,
   calculerCorrespondances,
   coursComparables,
   fermeturesCyclesSup,
@@ -50,6 +51,14 @@ const embedder: Embedder = {
 };
 
 describe('calcul des correspondances (méthode M)', () => {
+  it('ne calcule un vecteur qu’une fois, même d’une université à l’autre', async () => {
+    const demandes: string[][] = [];
+    const memoire = avecMemoire({ key: 'test', embed: (textes, genre) => (demandes.push(textes), embedder.embed(textes, genre)) });
+    const premiers = await memoire.embed(['graph', 'tree', 'graph'], 'notion');
+    expect(await memoire.embed(['tree', 'graph', 'cook'], 'notion')).toEqual([premiers[1], premiers[0], [0, 0, 0, 1]]);
+    expect(demandes).toEqual([['graph', 'tree'], ['cook']]);
+  });
+
   it('% = notions couvertes ÷ notions du cours de Poly, pour toutes les paires', async () => {
     const poly = [
       { sigle: 'LOG1810', notions: [{ id: 'graphs', fr: 'graphes', en: 'graph theory' }, { id: 'trees', fr: 'arbres', en: 'trees' }, { id: 'automata', fr: 'automates', en: 'finite automata' }, { id: 'x', fr: 'x', en: 'automata x' }], charge: { credits: 3, heures: '3-3-3' } },
@@ -67,15 +76,15 @@ describe('calcul des correspondances (méthode M)', () => {
 describe('correspondances exportées (web/public/data/correspondances)', () => {
   const dossier = 'web/public/data';
   const lire = (chemin: string) => JSON.parse(readFileSync(`${dossier}/${chemin}`, 'utf8'));
-  const universites = ['kaist-kr', 'korea-kr', 'postech-kr', 'snu-kr'];
 
   it('ne garde que des paires publiables vers des cours décrits, et aucun cours de cycles supérieurs fermé', () => {
-    for (const u of universites) {
+    for (const u of UNIVERSITES_RETENUES) {
       const f = lire(`correspondances/${u}.json`);
-      const cours = new Map((lire(`cours-hotes/${u}.json`).cours as { id: string; lienDescription: string | null; niveau: string }[]).map((c) => [c.id, c]));
+      const cours = new Map((lire(`cours-hotes/${u}.json`).cours as { id: string; lienDescription: string | null; niveau: string; comparaison: string }[]).map((c) => [c.id, c]));
       expect(f.critere).toBe(CRITERE);
       for (const c of (f as FichierCorrespondances).correspondances) {
         const h = cours.get(c.coursHote);
+        expect(h?.comparaison, `${u} ${c.coursHote}`).toBe('comparee');
         expect(h?.lienDescription, `${u} ${c.coursHote}`).not.toBeNull();
         expect(estPubliee(c), `${u} ${c.sigle} ${c.coursHote}`).toBe(true);
         expect(c.pourcentage).toBeCloseTo((c.notionsCouvertes.length / (c.notionsCouvertes.length + c.notionsManquantes.length)) * 100, 6);

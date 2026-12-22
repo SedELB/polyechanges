@@ -68,6 +68,9 @@ navigateur :
   de session.
 - `CoursHote.sourceHeures` : présent quand les heures par semaine ont été prises dans le catalogue de l'université, faute
   d'être dans la liste de cours (KAIST, POSTECH). Afficher ce lien avec les heures.
+- Asie hors Corée : seulement les cours donnés en anglais (`npm run cours-asie` pour les listes du premier site,
+  `npm run lire-asie` pour les catalogues lus le 22 déc. 2026). Preuve de la langue, université par université, et ce qui n'a
+  pas pu être lu : `data/preuves/langue-asie.md`.
 - `CoursHote.niveau` : `premier-cycle`, `cycles-superieurs`, ou `null` si l'université ne le publie pas.
 - Cycles supérieurs fermés au bac (fiche MoveOn, phrase vérifiée à chaque calcul) : KAIST (« Students are not
   allowed to register for courses from different levels of degree program. ») et Korea University (« Les étudiants de
@@ -77,7 +80,9 @@ navigateur :
   catalogue PDF 2020), `null` si aucune page lue ne la publie.
 - `CoursHote.comparaison` : `'comparee'`, ou la raison pour laquelle le cours n'est pas comparé :
   `'description-absente'`, `'description-coreen-seulement'` (le modèle du critère ne lit que l'anglais ; afficher
-  « Description en coréen seulement : non comparée »), `'cycles-superieurs-fermes'` (KAIST et Korea University).
+  « Description en coréen seulement : non comparée »), `'description-chinois-seulement'` (de même),
+  `'cycles-superieurs-fermes'` (KAIST, Korea University et les cours
+  5000 et 6000 d'IIT Delhi, selon son règlement).
 - `CoursHote.descriptionGenerale` : `true` quand la description est celle du cours-cadre d'un cours à sujet variable
   (« 특강 », « Special Topics », « Topics in », séminaire, titre « Cours : sujet ») ; le cours reste comparé, afficher
   « Description générale du cours : le sujet de cette session peut différer ». Les fiches de section POSTECH et les

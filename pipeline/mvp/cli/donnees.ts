@@ -35,7 +35,7 @@ import {
 } from '../config.js';
 import { lireCatalogue, titresTraduits } from '../../catalogue/titres.js';
 import { ajouterCatalogue } from '../partenaires/ajoutCatalogue.js';
-import { calculerCorrespondances, coursComparables, fermeturesCyclesSup } from '../partenaires/correspondances.js';
+import { avecMemoire, calculerCorrespondances, coursComparables, fermeturesCyclesSup } from '../partenaires/correspondances.js';
 import { lireCollecte, relireCopiesBrutes, versFichierCoursHotes } from '../partenaires/coursHotes.js';
 import { rapportCorrespondances, type ResumeUniversite } from '../partenaires/rapportCorrespondances.js';
 import { ajouterRelectures, empreintePaire, lireRelecture } from '../partenaires/relecture.js';
@@ -114,7 +114,7 @@ async function main(): Promise<void> {
 
   // Correspondances (méthode M, critère gelé) : chaque cours de grille ou au choix qui a des notions, contre chaque cours
   // de l'université dont la description est publiée (sans les cycles supérieurs là où ils sont fermés au bac).
-  const embedder = await createLocalEmbedder(critere.params.model, modelsDir());
+  const embedder = avecMemoire(await createLocalEmbedder(critere.params.model, modelsDir()));
   const relecture = lireRelecture(RELECTURE);
   const calculeLe = new Date().toISOString().slice(0, 10);
   const resumes: ResumeUniversite[] = [];

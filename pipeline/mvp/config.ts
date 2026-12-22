@@ -92,7 +92,7 @@ export const UNIVERSITES_LUES = [
  * Universités dont les cours sont comparés et affichés, une fois leurs paires relues à l'aveugle. Hors de Corée,
  * seulement les cours donnés en anglais (22 déc. 2026) ; preuves dans data/preuves/langue-asie.md.
  */
-export const UNIVERSITES_RETENUES = [...UNIVERSITES_COREE, ...UNIVERSITES_REPRISES] as const;
+export const UNIVERSITES_RETENUES = [...UNIVERSITES_COREE, ...UNIVERSITES_REPRISES, ...UNIVERSITES_LUES] as const;
 
 
 /** Copies brutes des pages officielles lues pour les cours des universités (non versionnées, comme data/raw). */

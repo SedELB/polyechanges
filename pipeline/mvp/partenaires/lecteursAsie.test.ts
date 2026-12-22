@@ -37,10 +37,17 @@ describe('lecteurs des catalogues d’Asie', () => {
     expect(l.lireSutd('<h1>Page not found</h1>')).toBeNull();
   });
 
-  it('IIT Delhi : crédits et heures (cours-travaux dirigés-laboratoire)', () => {
+  it('IIT Delhi : crédits, heures et cycle ; les cours 5000 et 6000 sont fermés au bac', () => {
+    const cours = (code: string): string => `<h4 class="ct">${code}: Topic</h4><div class="cct">${TEXTE}</div>`;
+    expect(l.lireIitDelhi(['COL4010', 'MTL5010', 'COL6010', 'COL7010'].map(cours).join('')).map((c) => [c.niveau, c.fermeAuBac])).toEqual([
+      ['premier-cycle', undefined],
+      ['cycles-superieurs', true],
+      ['cycles-superieurs', true],
+      ['cycles-superieurs', undefined],
+    ]);
     const html = `<h4 class="ct" id="COL1000">COL1000: Introduction to Programming</h4><div class="csub">4.00 credits (3.0-0.0-2.0)</div><div class="cct">${TEXTE}</div>`;
     expect(l.lireIitDelhi(html)).toEqual([
-      { code: 'COL1000', titre: 'Introduction to Programming', credits: 4, heures: '3 h de cours et 2 h de laboratoire par semaine', niveau: null, description: TEXTE, plan: null },
+      { code: 'COL1000', titre: 'Introduction to Programming', credits: 4, heures: '3 h de cours et 2 h de laboratoire par semaine', niveau: 'premier-cycle', description: TEXTE, plan: null },
     ]);
   });
 

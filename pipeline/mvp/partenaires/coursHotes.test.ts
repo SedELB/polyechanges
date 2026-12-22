@@ -39,6 +39,15 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
       ['sjtu-cn', 121],
       ['tohoku-jp', 5],
       ['tongji-cn', 65],
+      ['nanyang-technological-university-sg', 220],
+      ['singapore-university-of-technology-and-design-sg', 57],
+      ['indian-institute-of-technology-delhi-iit-delhi-in', 323],
+      ['indian-institute-of-technology-guwahati-iit-guwahati-in', 103],
+      ['indian-institute-of-technology-bombay-iit-bombay-in', 158],
+      ['universiti-malaya-um-my', 91],
+      ['universiti-teknologi-malaysia-utm-my', 120],
+      ['chulalongkorn-university-th', 63],
+      ['vinuniversity-vn', 42],
     ]);
   });
 
@@ -128,6 +137,15 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
       ['sjtu-cn', { comparee: 117, 'description-absente': 4 }],
       ['tohoku-jp', { comparee: 5 }],
       ['tongji-cn', { 'description-absente': 65 }],
+      ['nanyang-technological-university-sg', { comparee: 220 }],
+      ['singapore-university-of-technology-and-design-sg', { comparee: 57 }],
+      ['indian-institute-of-technology-delhi-iit-delhi-in', { comparee: 303, 'cycles-superieurs-fermes': 20 }],
+      ['indian-institute-of-technology-guwahati-iit-guwahati-in', { comparee: 98, 'description-absente': 5 }],
+      ['indian-institute-of-technology-bombay-iit-bombay-in', { comparee: 141, 'description-absente': 17 }],
+      ['universiti-malaya-um-my', { comparee: 91 }],
+      ['universiti-teknologi-malaysia-utm-my', { comparee: 120 }],
+      ['chulalongkorn-university-th', { comparee: 63 }],
+      ['vinuniversity-vn', { comparee: 42 }],
     ]);
   });
 
