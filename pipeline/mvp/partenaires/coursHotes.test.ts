@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FICHIERS } from '../../../shared/mvp/index.js';
+import { lireTitresTraduits } from '../../catalogue/titres.js';
 import { CYCLES_SUP_FERMES, DOSSIER_COLLECTE_HOTES, DOSSIER_COPIES_HOTES, DOSSIER_SORTIE, UNIVERSITES_RETENUES } from '../config.js';
 import {
   comparaison,
@@ -113,7 +114,21 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
   it('web/public/data/cours-hotes est la traduction exacte de la collecte', () => {
     for (const c of collectes) {
       const ecrit = JSON.parse(readFileSync(join(DOSSIER_SORTIE, FICHIERS.coursHotes(c.universite)), 'utf8'));
-      expect(ecrit).toEqual(versFichierCoursHotes(c, ferme(c.universite)));
+      expect(ecrit).toEqual(versFichierCoursHotes(c, ferme(c.universite), lireTitresTraduits(c.universite)));
     }
+  });
+
+  it('affiche les titres coréens de KAIST en français, avec le titre publié à côté', () => {
+    const titres = lireTitresTraduits('kaist-kr');
+    const { cours } = versFichierCoursHotes(de('kaist-kr'), true, titres);
+    expect(cours.filter((c) => /\p{Script=Hangul}/u.test(c.titre))).toEqual([]);
+    const algo = de('kaist-kr').cours.find((c) => c.code === 'CS.30000')!;
+    expect(versCoursHote(algo, true, titres)).toMatchObject({ titre: 'Introduction aux algorithmes', titreOriginal: '알고리즘 개론' });
+    // Titre changé chez KAIST depuis la traduction : le titre publié reste.
+    expect(versCoursHote({ ...algo, titre: '새 제목' }, true, titres)).toMatchObject({ titre: '새 제목' });
+    // Un titre publié en anglais est le titre officiel : il ne change pas.
+    const infonuagique = cours.find((c) => c.code === 'EE.30024')!;
+    expect(infonuagique.titre).toBe('Introduction to Cloud Computing');
+    expect(infonuagique).not.toHaveProperty('titreOriginal');
   });
 });

@@ -76,6 +76,9 @@
         <dd>{{ niveau() }}</dd>
       </div>
     </dl>
+    @if (h?.titreOriginal; as original) {
+      <p>Titre original : <span lang="ko">{{ original }}</span>. Titre français traduit par une IA.</p>
+    }
     @if (h?.descriptionGenerale) {
       <p>Description générale du cours : le sujet de cette session peut différer.</p>
     }

@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
 import type { ComparaisonCoursHote, CoursHote, FichierCoursHotes, Source } from '../../../shared/mvp/index.js';
+import type { TitresTraduits } from '../../catalogue/titres.js';
 import { snapshotText } from '../../provenance/snapshotText.js';
 import { lireIndex } from './copies.js';
 import { langue, lireFichePostech } from './descriptions.js';
@@ -119,11 +120,15 @@ export function descriptionGenerale(c: CoursCollecte): boolean {
 }
 
 /** Le cours tel que le site le lit : la description n'est pas exportée, seul son lien l'est. */
-export function versCoursHote(c: CoursCollecte, cyclesSupFermes: boolean): CoursHote {
+export function versCoursHote(c: CoursCollecte, cyclesSupFermes: boolean, titres: TitresTraduits = new Map()): CoursHote {
+  const t = titres.get(c.code);
+  // Un titre publié qui a changé depuis la traduction reste affiché tel quel.
+  const traduit = t?.original === c.titre ? t : null;
   return {
     id: c.code,
     code: c.code,
-    titre: c.titre,
+    titre: traduit?.fr ?? c.titre,
+    ...(traduit && { titreOriginal: traduit.original }),
     credits: c.credits,
     heures: c.heures,
     lienDescription: c.description?.source.url ?? null,
@@ -134,6 +139,10 @@ export function versCoursHote(c: CoursCollecte, cyclesSupFermes: boolean): Cours
   };
 }
 
-export function versFichierCoursHotes(collecte: CollecteHotes, cyclesSupFermes: boolean): FichierCoursHotes {
-  return { universite: collecte.universite, cours: collecte.cours.map((c) => versCoursHote(c, cyclesSupFermes)) };
+export function versFichierCoursHotes(
+  collecte: CollecteHotes,
+  cyclesSupFermes: boolean,
+  titres: TitresTraduits = new Map(),
+): FichierCoursHotes {
+  return { universite: collecte.universite, cours: collecte.cours.map((c) => versCoursHote(c, cyclesSupFermes, titres)) };
 }
