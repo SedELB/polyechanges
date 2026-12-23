@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FICHIERS, type FichierCoursHotes } from '../../../shared/mvp/index.js';
 import { lireCatalogue, titresTraduits } from '../../catalogue/titres.js';
+import { lireOffre } from '../../offre/modele.js';
 import { CYCLES_SUP_FERMES, DOSSIER_COLLECTE_HOTES, DOSSIER_COPIES_HOTES, DOSSIER_SORTIE, LISTES_DE_SESSION, UNIVERSITES_COREE, UNIVERSITES_LUES_EUROPE, UNIVERSITES_REPRISES_EUROPE, UNIVERSITES_RETENUES, TRADUCTIONS, TRADUCTIONS_HORS_GIT } from '../config.js';
 import { ajouterCatalogue } from './ajoutCatalogue.js';
 import {
@@ -479,7 +480,7 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
       const complete = ajouterTraductions(sansCyclesSupAsie(ajouterCatalogue(c, catalogue, LISTES_DE_SESSION.has(c.universite))), traductions);
       const refait = versFichierCoursHotes(complete, ferme(c.universite), titresTraduits(catalogue));
       const garder = (f: FichierCoursHotes): FichierCoursHotes => ({ ...f, cours: f.cours.filter((x) => !horsGit.has(x.id)) });
-      expect(garder(ecrit)).toEqual(garder(refait));
+      expect(garder(ecrit)).toEqual(garder(lireOffre(c.universite) ? { ...refait, coursLibres: true } : refait));
     }
   });
 

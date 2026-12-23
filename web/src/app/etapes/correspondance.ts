@@ -106,7 +106,7 @@ export class EtapeCorrespondance {
 
   /**
    * Pour un cours libre : les cours d'ici, sans ceux qui valent déjà un cours de la grille ni ceux déjà retenus. Ceux qui
-   * partagent seulement le domaine d'un cours de la grille viennent en dernier, et le disent.
+   * sont annoncés en anglais viennent d'abord ; ceux qui partagent le domaine d'un cours de la grille, en dernier.
    */
   protected readonly coursLibres = computed(() => {
     const paires = (this.dossier.correspondances() ?? []).filter((p) => this.dossier.parSigle().has(p.sigle));
@@ -115,10 +115,23 @@ export class EtapeCorrespondance {
       ...this.dossier.lignes().flatMap((l) => (l.retenu ? [l.retenu.coursHote] : [])),
     ]);
     const proches = new Map(paires.filter((p) => p.relecture?.jugement === 'faible').map((p) => [p.coursHote, p.sigle]));
+    const offerts = new Map(this.dossier.offre()?.departements.flatMap((d) => d.cours.map((offert) => [offert.id, { offert, departement: d.nom }])));
+    // Un cours que la liste officielle n'a plus garde le département de ses voisins : « CS. » pour l'informatique.
+    const prefixes = new Map([...offerts].map(([id, o]) => [id.split('.')[0], o.departement]));
+    const rang = (c: CoursLibre): number => (c.proche ? 3 : !offerts.size || c.offert?.anglais ? 0 : c.offert ? 1 : 2);
     return [...this.dossier.coursHotes().values()]
       .filter((h) => h.comparaison !== 'cycles-superieurs-fermes' && !pris.has(h.id))
-      .map((hote): CoursLibre => ({ hote, proche: proches.get(hote.id) ?? null }))
-      .sort((a, b) => Number(!!a.proche) - Number(!!b.proche));
+      .map((hote): CoursLibre => {
+        const o = offerts.get(hote.id);
+        const semblable = o?.offert.semblables?.find((s) => this.dossier.parSigle().has(s));
+        return {
+          hote,
+          proche: proches.get(hote.id) ?? semblable ?? null,
+          offert: o?.offert ?? null,
+          departement: o?.departement ?? prefixes.get(hote.id.split('.')[0]) ?? null,
+        };
+      })
+      .sort((a, b) => rang(a) - rang(b));
   });
 
   /** Le cours ouvert est dans l'adresse (`?cours=`) : le bouton Retour du navigateur revient à la liste. */

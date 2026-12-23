@@ -14,6 +14,21 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
 - **Rien qui imite Polytechnique** : ni logo, ni rouge de Poly. La mention « Projet étudiant non officiel » est dans le README ;
   elle a quitté le site le 23 décembre 2026, à la demande de l'utilisateur.
 
+## 23 décembre 2026 : tous les cours de KAIST
+
+Un cours libre se prend « dans n'importe quel domaine », mais le site ne connaissait que l'informatique et le génie électrique.
+KAIST publie toute son offre : elle est maintenant dans la base (2 240 cours) et, pour les 1 279 qu'un étudiant de bac en échange
+peut suivre, sur le site. KAIST seulement, pour commencer : ailleurs, la liste reste celle des cours lus, et l'écran le dit.
+- **Ordre** : les cours annoncés en anglais, puis les autres, puis ceux que la liste officielle n'a plus. En dernier, ceux du même
+  sujet qu'un cours de la grille.
+- **Même sujet, d'après le titre seulement** : cela range un cours en dernier, mais ne crée jamais une équivalence.
+- Les titres restent en anglais, tels que publiés. Écarté : traduire 1 200 titres pour un écran où l'on cherche par mot ou par
+  département.
+- Écarté : copier les plans de cours, écrits par les professeurs.
+- Ce fichier (23 ko une fois compressé) n'est lu qu'avec un cours libre dans l'échange.
+
+Détail et règles : `data/offre/README.md`.
+
 ## 23 décembre 2026 : deuxième essai du site
 
 ### LOG8371E est LOG8371

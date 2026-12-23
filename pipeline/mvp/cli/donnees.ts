@@ -42,6 +42,8 @@ import { lireCatalogue, titresTraduits } from '../../catalogue/titres.js';
 import { ajouterCatalogue } from '../partenaires/ajoutCatalogue.js';
 import { calculerCorrespondances, coursComparables, fermeturesCyclesSup } from '../partenaires/correspondances.js';
 import { lireCollecte, relireCopiesBrutes, sansCyclesSupAsie, versFichierCoursHotes } from '../partenaires/coursHotes.js';
+import { lireOffre, lireSemblables } from '../../offre/modele.js';
+import { versCoursLibres } from '../../offre/publier.js';
 import { rapportCorrespondances, type ResumeUniversite } from '../partenaires/rapportCorrespondances.js';
 import { marquerPlusProches, proximites } from '../partenaires/plusProche.js';
 import { ajouterRelectures, empreintePaire, lireRelecture } from '../partenaires/relecture.js';
@@ -94,7 +96,9 @@ async function main(): Promise<void> {
   for (const c of collectes) {
     // Les titres traduits ne servent qu'à l'affichage : le calcul lit toujours les titres publiés.
     const fichier = versFichierCoursHotes(c, ferme(c.universite), titresTraduits(lireCatalogue(c.universite)));
-    ecrireJsonCompact(sortie(FICHIERS.coursHotes(c.universite)), fichier);
+    const offre = lireOffre(c.universite);
+    ecrireJsonCompact(sortie(FICHIERS.coursHotes(c.universite)), offre ? { ...fichier, coursLibres: true } : fichier);
+    if (offre) ecrireJsonCompact(sortie(FICHIERS.coursLibres(c.universite)), versCoursLibres(offre, fichier.cours, lireSemblables(c.universite)));
   }
   console.log(`cours des universités : ${collectes.map((c) => `${c.universite} ${c.cours.length}`).join(', ')}`);
 

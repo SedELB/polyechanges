@@ -11,6 +11,7 @@ import {
   FICHIERS,
   type FichierCorrespondancesAbrege,
   type FichierCoursHotes,
+  type FichierCoursLibres,
   type FichierEquivalences,
   type FichierOptions,
   type Grille,
@@ -80,6 +81,11 @@ export class DonneesService {
 
   coursHotes(universite: string): Promise<Resultat<FichierCoursHotes>> {
     return this.lire(() => FICHIERS.coursHotes(universite));
+  }
+
+  /** Toute l'offre d'une université qui la publie, pour les cours libres. */
+  coursLibres(universite: string): Promise<Resultat<FichierCoursLibres>> {
+    return this.lire(() => FICHIERS.coursLibres(universite));
   }
 
   /** Correspondances d’une université pour les sigles « À faire en échange », séparées selon l’avis de la relecture. */

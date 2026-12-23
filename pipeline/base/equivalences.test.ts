@@ -1,8 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { type CoursPolyResume, FICHIERS, type FichierCoursHotes, type FichierEquivalences, type Universite } from '../../shared/mvp/index.js';
+import { type CoursPolyResume, FICHIERS, type FichierCoursHotes, type FichierCoursLibres, type FichierEquivalences, type Universite } from '../../shared/mvp/index.js';
 import { DOSSIER_SORTIE, UNIVERSITES_NON_LUES } from '../mvp/config.js';
+import { lireOffre } from '../offre/modele.js';
 import { construireBase } from './construire.js';
 import { apercu, couvertureUniversites, fichiersEquivalences, resumeEquivalences } from './equivalences.js';
 
@@ -70,5 +71,21 @@ describe('base des équivalences', () => {
     const partenaires = new Set(lire<Universite[]>(FICHIERS.universites()).map((u) => u.id));
     for (const id of Object.keys(raisons)) expect(partenaires.has(id), id).toBe(true);
     for (const [id, c] of Object.entries(couverture)) expect(c.cours > 0, id).toBe(c.raison === undefined);
+  });
+});
+
+describe('offre complète de KAIST dans la base', () => {
+  const db = construireBase(':memory:');
+  afterAll(() => void db.close());
+  const n = (sql: string): number => db.prepare(sql).pluck().get() as number;
+
+  it('contient chaque cours de la liste officielle, et propose ceux que publie le site', () => {
+    const libres = lire<FichierCoursLibres>(FICHIERS.coursLibres('kaist-kr'));
+    expect(n('SELECT count(*) FROM offre')).toBe(lireOffre('kaist-kr')!.cours.length);
+    expect(n('SELECT count(*) FROM offre WHERE ouvert_echange = 1')).toBe(libres.departements.flatMap((d) => d.cours).length);
+  });
+
+  it('ne donne aucun lien aux cours qui ne viennent que de cette liste', () => {
+    expect(n(`SELECT count(*) FROM liens l JOIN cours c ON c.id = l.cours WHERE c.non_compare = 'hors-du-site'`)).toBe(0);
   });
 });

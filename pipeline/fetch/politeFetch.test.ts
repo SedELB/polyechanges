@@ -51,6 +51,15 @@ describe('createPoliteFetcher', () => {
     }
   });
 
+  it('garde la session d’un site et envoie les en-têtes demandés, seulement si on le demande', async () => {
+    const fetcher = createPoliteFetcher({ minDelayMs: 0, temoins: true, entetes: { accept: 'application/json' } });
+    expect((await fetcher.get(`${server.base}/session`)).body.toString()).toBe('aucun témoin | application/json');
+    expect((await fetcher.post(`${server.base}/session`, {})).body.toString()).toBe('JSESSIONID=abc; route=n1 | application/json');
+    const ordinaire = createPoliteFetcher({ minDelayMs: 0 });
+    await ordinaire.get(`${server.base}/session?a`);
+    expect((await ordinaire.get(`${server.base}/session?a`)).body.toString()).toBe('aucun témoin | */*');
+  });
+
   it('réessaie sur 5xx puis réussit', async () => {
     const fetcher = createPoliteFetcher({ minDelayMs: 0, retries: 2 });
     const r = await fetcher.get(`${server.base}/panne?k=a`);
