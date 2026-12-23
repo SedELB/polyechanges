@@ -136,6 +136,10 @@ export function descriptionGenerale(c: CoursCollecte): boolean {
   return !c.description.source.url.includes('/syllabusV.php') && !/〈.+〉/.test(c.titre);
 }
 
+/** Un cours publié sans code est gardé sous la fin de son adresse (« apprentissage-machine ») : ce n'est pas un code. */
+const FIN_D_ADRESSE = /^(?=.*[a-z]{4})[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const codeAffiche = (code: string): string => (FIN_D_ADRESSE.test(code) ? 'Sans code' : code);
+
 /** Le cours tel que le site le lit : la description n'est pas exportée, seul son lien l'est. */
 export function versCoursHote(c: CoursCollecte, cyclesSupFermes: boolean, titres: TitresTraduits = new Map()): CoursHote {
   const t = titres.get(c.code);
@@ -143,7 +147,7 @@ export function versCoursHote(c: CoursCollecte, cyclesSupFermes: boolean, titres
   const traduit = t?.original === c.titre ? t : null;
   return {
     id: c.code,
-    code: c.code,
+    code: codeAffiche(c.code),
     titre: traduit?.fr ?? c.titre,
     ...(traduit && { titreOriginal: traduit.original }),
     credits: c.credits,

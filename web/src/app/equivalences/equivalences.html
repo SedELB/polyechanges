@@ -28,6 +28,7 @@
               }
             </select>
           </div>
+          <label class="case"><input type="checkbox" #f [checked]="enFrancais()" (change)="enFrancais.set(f.checked)" />Donnés en français</label>
           @if (dossier.grille()) {
             <label class="case"><input type="checkbox" #g [checked]="maGrille()" (change)="maGrille.set(g.checked)" />Seulement ma grille</label>
           }
@@ -95,7 +96,7 @@
                     </button>
                   </div>
                   <ul>
-                    @for (e of g.cours; track e.code) {
+                    @for (e of g.cours; track $index) {
                       <li>
                         <details>
                           <summary>
@@ -123,10 +124,10 @@
               }
             } @else {
               <div class="vide">
-                <h3>{{ d.total > 0 ? 'Aucun équivalent dans ce pays' : 'Aucun équivalent trouvé' }}</h3>
+                <h3>{{ d.total > 0 ? 'Aucun équivalent avec ces filtres' : 'Aucun équivalent trouvé' }}</h3>
                 @if (d.total > 0) {
                   <p>Il y en a {{ d.total }} ailleurs.</p>
-                  <button type="button" class="bouton" (click)="pays.set(null)">Voir tous les pays</button>
+                  <button type="button" class="bouton" (click)="sansFiltre()">Voir tous les équivalents</button>
                 } @else {
                   <p>Aucune université lue n’offre un cours assez proche. C’est un cours à garder pour Poly.</p>
                 }
@@ -137,7 +138,7 @@
                 <h3 id="pistes">Les plus proches, jugés faibles</h3>
                 <ul class="pistes">
                   @for (g of d.pistes; track g.id) {
-                    @for (e of g.cours; track e.code) {
+                    @for (e of g.cours; track $index) {
                       <li>
                         <p><strong>{{ e.code }}</strong> {{ e.titre }}, {{ g.nom }}</p>
                         <p class="petit secondaire">{{ e.raison }}</p>

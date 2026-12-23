@@ -1,0 +1,1292 @@
+{
+  "universite": "imt-mines-ales-fr",
+  "cours": [
+    {
+      "code": "2IA_8_1",
+      "titre": "Collecte, préparation et visualisation de données",
+      "credits": 4,
+      "heures": "59 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IA_8_1_Collecte%2C%20pr%C3%A9paration%20et%20visualisation%20de%20donn%C3%A9es.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module se focalise sur les données au sein d’un projet et plus particulièrement des étapes amont et aval d’un traitement informatique : leur acquisition (plan d'expérience, collecte) et leur visualisation (la partie gestion de base de données est, quant à elle, abordée dans le module 8.5). L'objectif est de sensibiliser les étudiants à l'importance de l’organisation de la collecte des données afin d’anticiper au maximum certains risques (échantillons trop petits, données imprécises, manquantes ou biaisées, informations redondantes, etc.).",
+        "plan": "Collecte de données : Plan d’expérience Questionnaires Web scraping et services REST Collecte à partir de capteurs Qualité statistique des données Qualité des formats de données (Pandas) Projet Validation, Visualisation, Restitution : Introduction à la visualisation de données (3h cours, 3h TP) ggplot2 R Markdown Graphiques interactifs Cartographie Flexdashboard Applications Shiny Projet (6h TP).",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IA_8_1_Collecte%2C%20pr%C3%A9paration%20et%20visualisation%20de%20donn%C3%A9es.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "998ccc508a9c8e25db9804d74375317c1eeafb9f93fa9f72f7e7efc07c9839b9"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IA_8_2",
+      "titre": "Algorithmique et complexité",
+      "credits": 4,
+      "heures": "50 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IA_8_2_Algorithmique%20et%20complexit%C3%A9.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Les traitements informatiques, pour être performants, impliquent que les structures de données employées soient adaptées à l'application visée et à son contexte. La complexité des algorithmes doit être optimisée et les langages de programmation adaptés au contexte d'usage. Des outils peuvent être utilisés pour assurer une bonne qualité du code. Après avoir posé les bases de l’informatique théorique, ce module aborde ces différents aspects.Les applications, dans le cadre de cet enseignement, reposant principalement sur le langage C, une introduction à ce langage est également proposée.",
+        "plan": "Introduction à l'informatique théorique : - Historique rapide. - Structures mathématiques discrètes (ensembles, mots, graphes). - Premiers modèles de calculs : automates finis et machine de Turing. Formalisation du calcul de fonctions. Problèmes de décision. - Limites du calcul : indécidabilité. Problème de l’arrêt. Thèse de Church. - Second modèle de calcul : fonctions récursives. - Grands problèmes ouverts en informatique théorique. Programmation C : Compilation séparée, édition des liens, et utilisation de librairies. Implémentation d’un algorithme de calcul et d’une interface graphique. Programmation en environnement Arduino. Complexité des algorithmes et récursivité : Complexité des algorithmes. Exploration arborescente.",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IA_8_2_Algorithmique%20et%20complexit%C3%A9.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "26ae66e73549dc8be5c9030dd7aef8565387e53a5f0419a713a80c433209628e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IA_8_3",
+      "titre": "Introduction à l'Intelligence Artificielle",
+      "credits": 4,
+      "heures": "54 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IA_8_3_Introduction%20%C3%A0%20l%27Intelligence%20Artificielle.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "L’Intelligence Artificielle (IA) vise à développer des approches pour automatiser la résolution de tâches complexes. Elle s’impose aujourd’hui comme un pilier incontournable de l’ingénierie moderne, et transforme en profondeur de nombreux secteurs. Pour les futurs ingénieurs, l’IA n’est pas seulement un outil à maîtriser : elle constitue un levier stratégique pour innover et répondre aux défis sociétaux. Sa mise en œuvre requiert une rigueur scientifique, une compréhension fine des algorithmes et une réflexion éthique sur ses usages. L'UE « Introduction à l’Intelligence Artificielle » offre une initiation avancée à l’IA, couvrant, ses applications, ses méthodes et ses principaux enjeux.",
+        "plan": "Panorama de l'IA : définition, enjeux et challenges : Parmi les différentes notions traitées, seront en particulier présentés : - les fondements de l’IA et le lien avec les différentes disciplines intéressées par des sujets connexes, - des éléments d’information permettant d’apprécier les grandes phases de développement de l’IA, - de multiples illustrations pratiques, - les grandes approches du domaine : symbolique et connexionniste, - les challenges et perspectives sur les plans industriels et sociétaux. Introduction à l’IA symbolique : Le contenu de ce cours porte sur : - les différents types de raisonnements (déductif, inductif…), - la Représentation des Connaissances via l’utilisation de différents cadres logiques : logique propositionnelle et des prédicats. Introduction à l'apprentissage automatique : Ce cours propose une introduction générale au domaine en présentant : - les différents problèmes qu’il étudie, - des exemples concrets d’applications, et de solutions déployées dans l’Industrie, - plusieurs techniques d’apprentissage automatique utilisées pour traiter des problèmes dits supervisés - des considérations théoriques et pratiques seront traitées, - les approches à adopter pour entraîner, critiquer et sélectionner un modèle d’apprentissage automatique supervisé. Les contenus théoriques seront accompagnés de nombreuses sessions pratiques en langage Python pendant lesquelles l’étudiant pourra résoudre des problèmes concrets en mettant en œuvre les techniques introduites.",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IA_8_3_Introduction%20%C3%A0%20l%27Intelligence%20Artificielle.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "9c5d3d90b0d03651a41fc0e27d327f8b13d175bd91fba488153ee927ae1aff33"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IA_8_4",
+      "titre": "Ingénierie logicielle",
+      "credits": 4,
+      "heures": "53 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IA_8_4_Ing%C3%A9nierie%20logicielle.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Quel que soit le profil visé par les étudiants du département IIA (IASD ou IAIL), il est nécessaire de connaître les différentes étapes du cycle de vie des projets logiciels, incluant l'ingénierie des exigences, l'utilisation de langages de modélisation et outils associés, de maîtriser les techniques de gestion de projet informatique ainsi que de connaître les bonnes pratiques de la conception de logiciels. Ce module est dédié à ces thématiques et détaillera à la fois les fondements théoriques de la spécification de logiciels, les méthodes de conception et les appliquera sur un cas d'étude.",
+        "plan": "Ingénierie des exigences : 1. Introduction générale : constat, définitions, objectifs. 2. Notions d'exigences, besoins et hypothèses. 3. Exercice. 4. Exemple et déroulement de la méthode. Conception des logiciels : Les notions d’analyse et de conception d’un système informatique sont introduites, à travers le langage UML. Les diagrammes UML présentés sont : - Les diagrammes de classes - Les diagrammes d’activité - Les diagrammes de cas d’utilisation - Les diagrammes de package - Les diagrammes de séquence - Les diagrammes d’états. Plusieurs exemples sont donnés et la méthode associée est présentée (modèle de domaine, modèle des usages, architecture globale, architecture détaillée). Spécification formelle : Ce cours donne une introduction au langage de spécification formelle Alloy défini au MIT. Le premier objectif est de comprendre l’intérêt et le positionnement d’un langage de spécification, qui vise à énoncer un problème de façon rigoureuse, mais sans chercher à le résoudre. Le second objectif est de comprendre l’utilité d’un langage de spécification formelle. Alloy est un langage de spécification formelle, de type déclaratif. Alloy est défini sur des bases théoriques solides (théorie des ensembles, logique du premier ordre) et utilise un moteur de vérification automatique permettant d’étudier la cohérence (satisfiabilité) des modèles et la validité des assertions. De nombreux exemples et exercices sont étudiés : paradoxe du Barbier, affirmation de Peterson, Système de gestion de fichiers. Sur chacun de ces exemples, plusieurs propriétés sont formellement étudiées. Cas d'étude : Traiter un projet informatique dans sa globalité́ : suivre un cycle de développement depuis la conception jusqu’à la réalisation ; mise en œuvre de méthodes et d’outils de génie logiciel Démarche : ingénierie du besoin : modèle de domaine, modèle des usages ; conception : architectures (diagrammes de package, diagrammes de classes), comportement (diagrammes de séquence, diagrammes étatstransitions), modèle conceptuel de données ; implantation : applications et bases de données ; test et qualité́. Nous essayons de proposer des sujets basés sur des cas d'études réels, avec participation des parties prenantes lors des phases d'ingénierie du besoin et de recette.",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IA_8_4_Ing%C3%A9nierie%20logicielle.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "1dd3927719b2dcd500061f0137278086832e580640d7741e5e9c38af887bbdd0"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IA_8_5",
+      "titre": "Services de la donnée",
+      "credits": 4,
+      "heures": "27 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IA_8_5_Services%20de%20la%20donn%C3%A9e.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Alors que les applications informatiques s'immiscent dans nos vies quotidiennes, il devient indispensable pour un ingénieur en informatique de disposer de compétences en programmation web et mobile. Les techniques de développement Web s'appuient sur un ensemble de technologies dont l'assemblage est la clef de la réussite de ce type de projet. La programmation mobile, quant à elle, concerne toutes les applications que nous utilisons au quotidien sur nos smartphones ou nos tablettes. Ce module aborde les technologies de programmation Web et mobile.",
+        "plan": "Technologies Web : - Cour d'introduction pour indiquer les éléments importants du développement web et les étapes prévues de la formation - TP initial: installation des outils de développement, prise en main du débogage dans une page générant du HTML, prise de contact avec les technologies vues en cours - TP1 : conception MVC, en commençant par la partie Métier en introduction et créant des premiers contenus généré en HTML - TP2 : Ajout de la conception en front avec CSS et un framework CSS (exemple: Boostrap CSS). Ajout des loggers pour instrumenter le code et de la couche de persistance. - TP3 : Javascript, jQuery, React, URL Rewrite - TP4 : Optionnel, Outil de tests unitaire en frontend (exemple: Selenium) et couche de persistance objet de type ORM (exemple: Hibernate)",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IA_8_5_Services%20de%20la%20donn%C3%A9e.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "73848dc73a409a9f33664af9a0b2bf5092dabddcb96fd7f8b7547bcdfadfe045"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IA_9_2",
+      "titre": "Apprentissage automatique avancé",
+      "credits": 4,
+      "heures": "50 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IA_9_2_Apprentissage%20automatique%20avanc%C3%A9.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Les techniques d'Apprentissage Automatique (Machine Learning) sont au cœur de nombreuses applications informatiques et industrielles actuelles liées à l’I.A. Il est donc crucial que l'ensemble des étudiants du département « Informatique et Intelligence Artificielle » (2IA), c’est-à-dire les options « Intelligence Artificielle et Science des Données » (IASD) et « Ingénierie Logicielle » (IL) maitrisent ces techniques. Cet enseignement vient compléter et étendre les méthodes vues au module 8.3. Il nécessite donc que celles-ci soient acquises.",
+        "plan": "Apprentissage automatique avancé : Les chapitres structurant ce cours sont les suivants : 1. Apprentissage supervisé 1) Ensemble Learning (stacking, bagging : forêts aléatoires et boosting: AdaBoost) 2) Approches graphiques (réseaux bayésiens, champs aléatoires de Markov) 3) Classification hiérarchique 4) Réseaux de neurones 2. Systèmes de recommandation 1) Filtrages collaboratifs 2) Approches basées sur le contenu 3) Approches hybrides 3. Autres approches (semi-supervisées, par transfert et par renforcement) Projet sous forme de hackathon",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IA_9_2_Apprentissage%20automatique%20avanc%C3%A9.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "6b5809bbaa43a08b8502cc403d962464c97da890d69c8bdc0d2ddf56e6e621f7"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IAcognit_10_1",
+      "titre": "Comportement et interaction",
+      "credits": 4,
+      "heures": "65 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAcognit_10_1_Comportement%20et%20interaction.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "L’ingénieur cogniticien est un spécialiste de l’intelligence artificielle qui conçoit des solutions facilitant le travail ou la vie quotidienne des utilisateurs. Sa formation couvre les facteurs humains, les usages cognitifs des technologies et l’interaction hommemachine, sous ses aspects psychologiques, éthiques et juridiques. Il intervient dans les secteurs où cette interaction est forte — industrie, santé, éducation, mobilité — en adaptant les interfaces (visuelles, tactiles, sonores, mentales, etc.) au contexte. Cette spécialisation, proposée en fin du parcours 2IA ou en formation continue, s’adresse à des étudiants maîtrisant déjà l’IA et la programmation.",
+        "plan": "Psychologie cognitive : Perception visuelle, mémoire, handicap. Eléments d'instrumentation biomédicale, systèmes d'acquisition permettant d'acquérir et de mesurer des signaux vitaux. Interaction Homme-Machine : 1 Neurofeedback 2 Capture de Mouvement 1 3 Capture de Mouvement 2 4 Son ambisonique 5 Perception visuelle 6 Acquisition vidéo d'un objet en mouvement 7 Projet Design, UX design, ergonomie : Séance 1 * L'UX Design ou l'analyse des interactions \"environnement, utilisateur, système\" dans le processus de conception. * Atelier scénario d'usage (pratiques actuelles et identification des irritants/contraintes/frustrations/besoins exprimés ou constatés, Scénario projeté (macro) et définition des fonctionnalités, Scénarii micro : des fonctionnalités aux use case et ergonomie de navigation) Séance 2 Co-conception et intelligence collective au cœur de la démarche UX Séance 3 Tests utilisateurs et recettes Atelier protocole test utilisateur Séance 4 Atelier évaluation : à partir d'un scénario utilisateur, conception et production d'une solution et analyse du résultat par retour d'expérience utilisateur avec les élèves de la classe. Collaboration Homme-Machine : IHM et sensori-motricité (humains et robots, ryhthmes biologiques et rythmes digitaux, interactions avec les mondes virtuels). Interaction sociale, physique et sans contact.",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAcognit_10_1_Comportement%20et%20interaction.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "7fca7863f8b23d5c9ac6dbb6258e7e3d2bcad42d276c876684b721fbec2f31fe"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IAcognit_10_2",
+      "titre": "Humanités numériques, Ethique et Droit du numérique",
+      "credits": 2,
+      "heures": "35 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAcognit_10_2_Humanit%C3%A9s%20num%C3%A9riques%2C%20Ethique%20et%20Droit%20du%20num%C3%A9rique.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Placer l’humain au centre du système d’information implique forcément de capter certaines données qui le concernent et de traiter des informations personnelles. Le respect de règles éthiques lors de ces développements est donc indispensable. Par ailleurs les aspects environnementaux seront intégrés dans la conception ou la mise en œuvre des solutions imaginées, pour favoriser le développement de modèles d'IA responsable.",
+        "plan": "Développement éco et socio-responsable : Sont envisagées différentes thématiques qui donneront lieu à une prise de connaissance en amont de la littérature sur le sujet, puis restitution dans le cadre d’une table ronde. Seront abordés en priorité : • Ethique • Biais et hallucinations • Numérique Responsable • Eco-conception d’un service numérique basé sur l’IA Mais d’autres pourront être ajoutés en fonction de l’actualité Droits de la donnée, droit logiciel, droit d'auteur face à l'IA : Deprecated: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\\Developpement\\syllabus\\public_html\\views\\syllabus_template.php on line 292 Création assistée par l'IA : Deprecated: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\\Developpement\\syllabus\\public_html\\views\\syllabus_template.php on line 292",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAcognit_10_2_Humanit%C3%A9s%20num%C3%A9riques%2C%20Ethique%20et%20Droit%20du%20num%C3%A9rique.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "5642a31c9f9131156f07d4f94acefd4adf409101e21beb975826793ba2b6b8a9"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IAiail_10_2",
+      "titre": "Systèmes d'Information",
+      "credits": 3,
+      "heures": "50 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiail_10_2_Syst%C3%A8mes%20d%27Information.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Au cours des dernières années, le Cloud Computing s'est imposé comme un modèle innovant qui a bouleversé les technologies de l'information (TI) et les organisations pour les rendre plus réactives et agiles. Ce modèle représente un changement en profondeur de la façon dont le matériel et les logiciels informatiques sont développés, déployés, mis à l'échelle, mis à jour, maintenus et rémunérés. Cette UE pose les bases du cloud computing, puis initie les étudiants à l'urbanisation des systèmes d'information et à la sécurité des SI.",
+        "plan": "Cloud computing : - Concepts du Cloud Computing, - Types de services (XAAS) : Software As A Service, Plateforme As A Service, Infrastructure As A Service, … - Architectures du cloud : privé, public, hybride - Acteurs industriels et les APIs de référence (Amazon, Google, Microsoft, Openstack, …) - Architectures logicielles à micro-services - Conteneurisation et déploiement de micro-services Urbanisation des SI : - Concepts, principes et règles d’urbanisation des SI d’entreprise - Modélisation et plans d’urbanisme d’un SI - Urbanisation agile des SI : DevOps, SecDevOps, Intégration continue - Implémentation d’une urbanisation : virtualisation, contenerisation (Docker…), orchestration (Kubernates…), automatisation (Jenkins…), … Sécurité des SI : - Attaques et vulnérabilités des SI - Mesures organisationnelles SSI - Mesures techniques SSI - Cadre législatif et réglementaire – Contexte juridique sur la protection des informations et traitement de données. - Missions du responsable SSI dans l’entreprise – Positionnement des acteurs de l’entreprise face à la SSI",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiail_10_2_Syst%C3%A8mes%20d%27Information.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "cf37bc149040dd09d82be230452c9544a7146ecbf802acd5d9d7bf6d66196d78"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IAiail_9_3",
+      "titre": "Modélisation et vérification de systèmes réactifs critiques",
+      "credits": 4,
+      "heures": "70 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiail_9_3_Mod%C3%A9lisation%20et%20v%C3%A9rification%20de%20syst%C3%A8mes%20r%C3%A9actifs%20critiques.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Quel que soit le profil professionnel visé par les étudiants de l’option Intelligence Artificielle et Ingénierie Logicielle du département 2IA, leur métier les conduira à concevoir, réaliser ou plus simplement étudier la performance de systèmes réactifs. Ce module constitue une introduction à la conception d’ingénierie des systèmes réactifs par une approche dirigée par les modèles en montrant la complémentarité d’une approche formelle où architectures, composants et communications sont modélisés et analysés en vue de vérifier les propriétés de vivacité et de sûreté du système durant sa conception.",
+        "plan": "Architectures de système réactifs : 1. Conception d’architectures: - Définitions et standards - Propriétés attendues - Techniques de communication de systèmes répartis - Principes fondamentaux de conception (couplage faible, cohésion forte, abstraction et approche incrémentale) - Les Patterns & Styles Architecturaux 2. Ingénierie des Systèmes Réactifs par une approche MDA (Model Driven Architecture) - Modélisation des éléments du système - Formalisation de comportement par machines à états - Modélisation de l’architecture du système 3. Projet de réalisation d’une architecture à partir d’une spécification informelle d’un système réactif (projet en commun avec les autres cours du module) Spécification formelle et vérification de systèmes réactifs : 1. Présentation du formalisme Alloy/Electrum utilisé pour décrire le comportement des systèmes réactifs et les propriétés attendues 2. Projet de spécification et de vérification d’un système à l’aide de l’outil Electrum (projet commun avec les autres cours du module) Spécification et vérification en algèbres de processus : 1. Présentation des formalismes utilisés pour décrire le comportement des systèmes réactifs : - CCS (Calculus of Communicating Systems) avec l’outil CAAL, ou LOTOS avec l’outil CADP. - LTS (Labelled Transition Systems), systèmes de transition, - traces d’exécution, - relations de comparaison : bisimulations, conformité, ,.. 2. Présentation du langage formel HML (Henessy Milner Logics) permettant de décrire des propriétés 3. Expérimentations à l’aide de l’approche outillée Validation des logiciels : Cycle de vie du logiciel Méthodologie de conduite des tests Démarche de test: organiser, spécifier, concevoir, exécuter, analyser Techniques de tests: fonctionnels, techniques, structurels Test de composants, d'intégration, système, acceptation, validation et non régression. Cas pratiques",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiail_9_3_Mod%C3%A9lisation%20et%20v%C3%A9rification%20de%20syst%C3%A8mes%20r%C3%A9actifs%20critiques.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "abfb15ba7a16e9a690072621b5c1ae785a9589d8e6cf977d3667deef0da2b584"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IAiail_9_4",
+      "titre": "Ingénierie dirigée par les modèles et qualité logicielle",
+      "credits": 4,
+      "heures": "50 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiail_9_4_Ing%C3%A9nierie%20dirig%C3%A9e%20par%20les%20mod%C3%A8les%20et%20qualit%C3%A9%20logicielle.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "L’ingénierie dirigée par les modèles (IDM) regroupe un ensemble de techniques avancées de développement logiciel qui remplace, autant que possible, l’écriture de code par l’écriture de modèles. Ce module pose les fondements de l’ingénierie dirigée par les modèles. Y sont présentés la métamodélisation et la transformation de modèles. Les bonnes pratiques d’ingénierie et de développement centré architectures y sont aussi abordés. Enfin, le module comprend un cours inversé qui étend la culture des étudiants sur les sujets et paradigmes actuels de l’ingénierie du logiciel.",
+        "plan": "Méta-modélisation et transformation de modèles : Méta-modélisation Exemple du méta-modèle d’UML Transformation de modèles Définition de langages spécifiques Programmation et extension d’outils de développement par utilisation de méta-modèles standard : MOF, Ecore Bonnes pratiques et développement centré-architecture : Partie 1 : Bonnes pratiques de développement Qualité et test de logiciel Sujets et paradigmes actuels en ingénierie du logiciel : Cours inversé, sujets et paradigmes actuels : fouille de dépôts de code et génie logiciel empirique, Apports de l’intelligence artificielle au génie logiciel, architectures logicielles vertes, conteneurisation d’applications, ingénierie des systèmes d’intelligence artificielle, architectures à micro-services, ingénierie d’applications pour l’internet des objets ou les systèmes cyber-physiques, déploiement de logiciels, …",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiail_9_4_Ing%C3%A9nierie%20dirig%C3%A9e%20par%20les%20mod%C3%A8les%20et%20qualit%C3%A9%20logicielle.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "2bdda59451eaa9f3aef7cc5d4f6a1c921cce08c17d37a3c47c0614f1a534713d"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IAiail_9_5",
+      "titre": "Intelligence ambiante",
+      "credits": 4,
+      "heures": "40 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiail_9_5_Intelligence%20ambiante.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Les logiciels sont désormais présents dans nombre de nos objets du quotidien, formant les composants d’environnements intelligents fournissant des services orientés utilisateurs, souvent basés sur la collecte et le traitement de données. Ce module présente les fondements théoriques et pratiques du développement d’architectures logicielles mettant en œuvre les principes de l’Internet des Objets. La programmation mobile, quant à elle, concerne toutes les applications que nous utilisons au quotidien sur nos smartphones ou nos tablettes.",
+        "plan": "Internet des objets : - Architectures pour l’IoT : capteurs, passerelles, serveurs réseau, serveurs applicatifs, … - Protocoles réseaux pour l’IoT : Lora, Sigfox, GSM, Wifi, … - Middlewares pour l’IoT : Rest, MQTT, oneM2M, … - l’écosystème Eclipse IoT - Cas d’étude (projet) Le projet consiste à développer une architecture logicielle pour collecter au travers d’une infrastructure réseau réelle (par exemple Sigfox) les données générées par des objets connectés (capteurs). Developpement mobile : - Installation de l'environnement de développement - Les gestes - Présentation du framework Android - Persistence des informations (Preferences, SQLite, ...) - Les interfaces graphiques - L'utilisation de fragments - Les activités - L'utilisation de services en tâche de fond - L'utilisation de la Caméra et des Sensors",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiail_9_5_Intelligence%20ambiante.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "7533e9c74415fe16e4cfccc43580a3de9fef6968c0b03b5cea11b1986560e4b0"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IAiail_9_6",
+      "titre": "Programmation distribuée",
+      "credits": 4,
+      "heures": "62 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiail_9_6_Programmation%20distribu%C3%A9e.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Les techniques de développement d'applications ont évolué pour répondre à des exigences de qualité et de productivité toujours plus importantes. La réutilisation est une solution concrète à cette problématique. Ce cours présente un ensemble de concepts et technologies permettant de réaliser des interactions client-serveur entre applications distribuées, depuis les échanges de données (sockets) jusqu’aux composants et services métier (serveurs applicatifs et architectures n-tiers) en passant par les appels distants de fonctionnalités (middlewares). Il aborde également la déclinaisons de ces notions dans le cadre de développements Web avancés.",
+        "plan": "Client-serveur : - Principes des architectures C/S - Communication sous IP (sockets) - Serveurs multi-tâches - Remote Procedure Call - Formes d'architecture C/S - Réutilisation et composants logiciels - Bus logiciel et composants distribués - Mise en place d'une application serveur RMI - Mise en place d'une application cliente RMI Architectures n-tiers : - Infrastructures n-tiers (Java Enterprise Edition) - Tiers présentation : technologies Java (JSP, Servlet, serveur web Tomcat pour le développement de clients légers et RMI/JNDI pour les clients lourds) - Tiers métier : composants EJB et serveurs applicatifs Java Enterprise - Tiers-système d’information : gestion du mapping objet-relationnel (JPA, Hibernate) Développement Web avancé : Le cours propose de s’initier aux concepts proposés par le framework JEE pour développer des applications WEB n-tiers respectant le patron de conception MVC (modèle-vue-contrôleur). La couche de présentation de cette architecture n-tiers est réalisée par une combinaison de technologies reconnues de la pile HTML/CSS/Javascript. La partie Javascript sera ensuite étendue en exploitant des frameworks récents tel que Jquery/Angular/ReactJs. De la même façon, la couche CSS sera exploitée au travers de Bootstrap CSS dans l’esprit du design « CSS Zen Garden ». Pour la couche backend, on exploitera les tests unitaires Junit et les logger log4j pour garantir la non régression de notre application. Une couche de persistance de type Dao-JDBC sera implantée pour démontrer la pertinence de la séparation avec les classes POJO définies. L’apprentissage se fait au travers d’une application Web créée par ajouts successifs à chaque Cours/TP. Les outils open source utilisés sont installés et paramétrés sur l’ordinateur personnel des étudiants au cours de la première séance de TP.",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiail_9_6_Programmation%20distribu%C3%A9e.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "55f47b49018725c80cb64035f993f983bbcde25b0db4ab2bcff6966bf9c9bc6c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IAiail_iasd_10_1con",
+      "titre": "Ingénierie des Connaissances",
+      "credits": 3,
+      "heures": "50 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiail_iasd_10_1con_Ing%C3%A9nierie%20des%20Connaissances.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "La connaissance désigne le savoir et le savoir-faire acquis par l’étude ou l’expérience, et qui peuvent être mobilisés pour agir efficacement dans un contexte donné. La capacité à capturer, structurer, partager et valoriser les connaissances constitue un enjeu stratégique pour les organisations et la société. L’ingénierie des connaissances (IC) répond à ces défis, en proposant des méthodes, outils et technologies permettant de recueillir, modéliser (via des ontologies, par exemple) et gérer efficacement ces connaissances. Ce module fournit les bases théoriques de l’IC et propose une mise en application par projet ; il est accessible aux étudiants des options IAIL et IASD/Connaissance-Texte.",
+        "plan": "Gestion des Connaissances : - Origine et terminologie de la gestion des connaissances et de l'ingénierie des connaissances - Ingénierie de la connaissance et sa filiation de discipline de l’intelligence artificielle - L'ingénierie de la connaissance o Cartographie o Méthodes de modélisation : ontologies et modèles o Recueillir de l’expertise humaine o Outils informatiques - La conduite d’une opération de gestion des connaissances Modélisation des connaissances et Web sémantique : - Contexte et concepts fondamentaux : ingénierie des connaissances et ontologies, un bref historique. - Définitions : l'ontologie, un modèle de connaissance actionnable, différents modèles, différents types d’ontologies (thesaurus, ontologies descriptives, …) et introduction à l'ingénierie ontologique. - Cycle de vie et conception des ontologies. - Raisonnement et inférence - Langages et technologies : les standards du Web Sémantique (XML, RDF(S), OWL et le langage de requêtage SPARQL). - Intégration des données (Linked Data) - Mise en œuvre dans le cadre d'un projet utilisant les outils logiciels et les langages du domaine.",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiail_iasd_10_1con_Ing%C3%A9nierie%20des%20Connaissances.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "3c06e66ad62b51d66feeaad5211a82ea27e641848a464f65ae9f2059a676b93a"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IAiasd_10_1deep",
+      "titre": "Apprentissage profond avancé",
+      "credits": 3,
+      "heures": "50 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiasd_10_1deep_Apprentissage%20profond%20avanc%C3%A9.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Les algorithmes d’apprentissage profond sont au cœur des systèmes intelligents modernes. Pour répondre aux exigences de l’IA industrielle, il est essentiel de maîtriser les architectures avancées et les modèles foundation. Cela inclut la capacité à entraîner des modèles efficaces avec peu de données, en combinant fine-tuning, augmentation, régularisation et intégration de connaissances a priori. L’interprétabilité est également cruciale pour expliquer les prédictions et renforcer la confiance. Ces compétences permettent de concevoir des systèmes robustes, fiables et adaptés au réel.",
+        "plan": "Architectures modernes et paradigmes avancés d’entraînement : - Mechanism d'attention, Apprentissage auto-supervisé et modèles foundation (ViT, CLIP, SAM, DINO). - Adaptation de domaine, multitâches et distillation - Données limitées et IA frugale : supervision faible, transfer, compression de modèles. - Deep learning et physique : PINNs (Physics-Informed Neural Networks), intégration de contraintes physiques dans les modèles. - Interprétabilité et analyse : visualisation des activations et embeddings, interprétation des décisions, détection de biais dans les données ou les modèles. LLMs avancés : fine-tuning, adaptation et ingéniérie du prompt : Séance 1 (CM) – Panorama des techniques d’adaptation des LLMs - Limites des modèles généralistes - Fine-tuning complet vs. LoRA, adapters, prompt tuning - Coût, efficacité, risques (biais, hallucinations) Séance 2 (CM + TD) – Stratégies de prompt engineering avancées - Prompt direct, instruction-based, zero-shot, few-shot - Chaînage de prompts (chain-of-thought) - Optimisation manuelle et automatique (prompt injection, templates dynamiques) - TD : analyse comparative de prompts sur différentes tâches Séance 3 (TP) – Pratique du prompt engineering et fine-tuning léger - Utilisation de modèles open source via Hugging Face - Comparaison entre résultats obtenus par prompt tuning et LoRA - Mini-projet: Spécialisation d'un LLM par fine-tuning et adaptation efficace sur un cas d'étude (en autonomie) Apprentissage profond pour données séquentielles, audio et neuromorphiques : - Présentation des SNN (Context, LIF, encoding, decoding) -SNN for image classification -Advanced features of SNN (adaptative neurons, delays, oscillatory neurons) -SNN for temporal data",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiasd_10_1deep_Apprentissage%20profond%20avanc%C3%A9.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "d6edbb49898ea2f0b8999bffe40a717370c2f080ae4d8a9fe9b2c98c02cc40a7"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IAiasd_10_1img",
+      "titre": "Traitement d'Images et de Vidéos : Du Processus Visuel Humain à la Machine",
+      "credits": 3,
+      "heures": "40 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiasd_10_1img_Traitement%20d%27Images%20et%20de%20Vid%C3%A9os%20-%20Du%20Processus%20Visuel%20Humain%20%C3%A0%20la%20Machine.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "L'acquisition d'images marque le début, où la lumière est convertie en données numériques qui subissent diverses transformations, comme la convolution pour filtrer les caractéristiques, et la morphologie mathématique pour analyser les structures. La segmentation divise les images en régions significatives, tandis que le filtrage anisotrope affine l'analyse en s'adaptant aux structures locales. Les descripteurs d'image caractérisent et des objets, et la compression réduit la taille des fichiers. Ce module est indispensable pour manipuler les images avant d'aborder des techniques d’apprentissage machine (machine learning) pour la détection d'objets ou la classification par exemple.",
+        "plan": "Traitement d'Images et de Vidéos : Du Processus Visuel Humain à la Machine : - Outils mathématiques pour le traitement d'images (Géométrie différentielle, algorithmique, projective) (3h de cours). - Acquisition d’images (3h de cours). - Codage : les espaces colorimétriques et perceptifs (3h de cours). - Filtrage et segmentation : Filtrage linéaire, détection de contours, de régions de lignes, de points d'intérêt, espaces échelles, restauration d'images, filtrage non linéaire; méthodes actives et paramétriques, level sets... (9h de cours + 9h de TP). - Segmentation régions (3h de cours). - Structuration d’informations visuelles et mise en correspondance (9h de cours, 9h de TP) : o Structuration d’informations visuelles : Hough Transform, descriptions perceptuelles, descriptions locales / globales, invariants, descriptions pour la RDF. o Mise en correspondance : méthodes structurelles, méthodes iconiques, mise en correspondance sparse / dense, contraintes stéréo, contraintes mouvement, tracking.",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiasd_10_1img_Traitement%20d%27Images%20et%20de%20Vid%C3%A9os%20-%20Du%20Processus%20Visuel%20Humain%20%C3%A0%20la%20Machine.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "8c2f5295d96a886c363087d10f0d21e4be7aee1fd45246dca5079850d49afdf1"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IAiasd_10_2con",
+      "titre": "Traitement Automatique du Langage Naturel et de la Parole",
+      "credits": 3,
+      "heures": "50 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiasd_10_2con_Traitement%20Automatique%20du%20Langage%20Naturel%20et%20de%20la%20Parole.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Les langues naturelles sont omniprésentes dans notre quotidien, mais leur manipulation automatique (analyse, compréhension, génération, traduction) est un défi de recherche complexe depuis plus de 70 ans, à l’intersection de la linguistique, de l’informatique et des sciences cognitives : c’est le Traitement Automatique des Langues Naturelles(TALN). Avec l’essor de l’apprentissage profond et d’applications comme les assistants vocaux, chatbots ou résumés automatiques, le TALN suscite un intérêt croissant en recherche et en industrie. Ce module offre aux étudiants de l’option IASD, spécialité « Connaissance et Texte », des bases solides pour appliquer ces modèles théoriques à divers cas réels.",
+        "plan": "Traitement Automatique du Langage Naturel et de la Parole: Introduction Générale, Contôle, Projet : - Séance 1: CM Introduction Générale (Ressources, Tâches, Problèmes) (4h) - Séance 2: CMTP Modélisation du langage et Vecteurs de Mots (2h) - Projet (16h) - Examen (2h) Apprentissage profond pour données séquentielles, audio et neuromorphiques : Deprecated: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\\Developpement\\syllabus\\public_html\\views\\syllabus_template.php on line 292 LLMs avancés : fine-tuning, adaptation et agents orchestrés : Séance 1 (CM) – Panorama des techniques d’adaptation des LLMs - Limites des modèles généralistes - Fine-tuning complet vs. LoRA, Adapters, Prompt tuning - Coût, efficacité, contraintes techniques Séance 2 (CM + TD) – Stratégies de prompt engineering avancées -Prompt direct, instruction-based, zero/few-shot -Chain-of-thought, prompting incrémental, prompt injection -TD : étude comparative de prompts sur tâches variées Séance 3 (TP) – Pratique du prompt engineering et fine-tuning léger - Utilisation de modèles Hugging Face (PEFT, LoRA) - Conception de prompts métier - Évaluation qualitative/quantitative des réponses Séance 4 (CM + TD) – RAG : LLMs augmentés par la recherche documentaire - Introduction à la RAG : motivation, architecture (Retriever + Generator) - Bases vectorielles, embeddings, chunking - TD : design d’un pipeline RAG pour un assistant métier Séance 5 (TP) – Mise en œuvre d’un pipeline RAG - Création d’un index vectoriel à partir de documents - Intégration avec un LLM via LangChain ou equivalent - Tests sur des requêtes métiers réelles Séance 6 (CM + TP) – Agents LLM : conception et orchestration - Définition de l’IA agentique : réflexion, planification, exécution - Outils : LangChain agents, OpenAI Functions, Tool use - TP : création d’un agent capable d’exploiter une API ou une base documentaire pour résoudre un problème métier - Mini-projet : présentation et feedback final",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiasd_10_2con_Traitement%20Automatique%20du%20Langage%20Naturel%20et%20de%20la%20Parole.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "0147a66bd8cd2ac0fd089fcd9bb46e80c9c94d307a2360ca36253dd1eeb896ea"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IAiasd_10_2deep",
+      "titre": "Apprentissage par renforcement",
+      "credits": 3,
+      "heures": "50 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiasd_10_2deep_Apprentissage%20par%20renforcement.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "L’apprentissage par renforcement constitue l’un des trois grands paradigmes de l’apprentissage machine, aux côtés de l’apprentissage supervisé et non supervisé. Il s’en distingue par sa capacité à modéliser des processus de décision séquentiels dans des environnements dynamiques, partiellement connus, et potentiellement incertains. Il est par ailleurs notamment à la base des succès d’algorithmes comme AlphaGo, des modèles de navigation autonome de drones ou de véhicules, ou encore de systèmes de gestion énergétique intelligents. Cette UE propose une introduction technique à ce domaine de l'apprentissage automatique utile pour la résolution de nombreux problèmes concrets.",
+        "plan": "Apprentissage par renforcement : - Introduction générale à l’apprentissage par renforcement - Processus de décision markoviens et programmation dynamique - Temporal difference learning (Q-learning, SARSA) - Méthodes policy-gradient et actor-critic - Introduction à l’apprentissage par renforcement profond (DQN, DDPG, PPO) - Présentation des derniers avancements en apprentissage par renforcement",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiasd_10_2deep_Apprentissage%20par%20renforcement.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "804ad4f3c88b84db22bf54b590df387780f26525284e4154e311a0f786973414"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IAiasd_10_2img",
+      "titre": "Interprétation d’image par IA",
+      "credits": 3,
+      "heures": "60 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiasd_10_2img_Interpr%C3%A9tation%20d%E2%80%99image%20par%20IA.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "L’interprétation d’images par intelligence artificielle occupe une place centrale dans de nombreux domaines stratégiques tels que la télédétection, la médecine, l’agriculture de précision, la mobilité autonome, la défense ou la sécurité. La quantité d’images produites par les capteurs (satellites, IRM, caméras, drones, etc.) dépasse largement les capacités d’analyse humaine. Il devient donc crucial de développer des méthodes automatisées capables de comprendre, détecter, segmenter et classifier les contenus visuels. Ces compétences sont aujourd’hui essentielles pour répondre aux défis scientifiques, industriels et sociétaux.",
+        "plan": "Interprétation d’image par IA : - Théorie des tâches de segmentation, détection, et de classification - Métriques d’évaluation : IoU, Dice, précision, rappel, mAP pour la détection et la segmentation - Architectures avancées pour les tâches visuelles -Modèles de fondation pour la vision : introduction à SAM, SAM2, DINO, CLIP, avec un focus sur le zero-shot et fine-tuning - Enjeux techniques du traitement d’images médicales : prétraitement, entraînement de réseaux de neurones, post-traitement",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiasd_10_2img_Interpr%C3%A9tation%20d%E2%80%99image%20par%20IA.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "f21a5f4289b9f7b1c347d5a7b478f808b1101e660ed70728ec8e59407ded842e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IAiasd_9_3",
+      "titre": "Statistiques et probabilités avancées",
+      "credits": 4,
+      "heures": "40 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiasd_9_3_Statistiques%20et%20probabilit%C3%A9s%20avanc%C3%A9es.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Cet enseignement a pour objectif de renforcer les compétences théoriques avec un approfondissement des statistiques et de la théorie des probabilités. Les paradigmes bayésiens et de séries temporelles, tout comme le lien entre Statistique et Apprentissage automatique sont ici étudiés. Une initiation à R est proposé en amont du module dont tous les TP de Statistique sont en R.",
+        "plan": "Statistiques et probabilités avancées : Statistiques classiques - Estimation - Apprentissage statistique - Mélange de lois - Algorithme EM - Tests Statistiques bayésiennes - Principes des statistiques bayésiennes - Choix de la distribution 'a priori' - Distribution 'a posteriori' - Estimation (Gibbs sampling, etc.) - Région de confiance - Tests d'hypothèse Séries temporelles",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiasd_9_3_Statistiques%20et%20probabilit%C3%A9s%20avanc%C3%A9es.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "2a3ce4412be7ba4e97f10f5b73eebb4c137b46f46bab1224d6914b7d356e3d70"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IAiasd_9_4",
+      "titre": "Mathématiques pour l'apprentissage automatique et l'optimisation",
+      "credits": 4,
+      "heures": "70 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiasd_9_4_Math%C3%A9matiques%20pour%20l%27apprentissage%20automatique%20et%20l%27optimisation.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Au-delà de l’importance indéniable des techniques d’optimisation pour la résolution de nombreux problèmes, un grand nombre de problématiques liées à l’Intelligence Artificielle et en particulier à l’apprentissage machine sont aussi formulées comme des problèmes d’optimisation. Ce module propose de traiter différentes notions mathématiques importantes pour l’optimisation et l’Apprentissage machine. Il introduit plusieurs méthodes et notions importantes en Apprentissage machine. Il présente différentes approches heuristiques utiles pour la résolution de problèmes d’optimisation combinatoires NP-difficiles qui ne peuvent être résolus de manière exacte.",
+        "plan": "Approches heuristiques pour l’optimisation combinatoire : 1. Recherche locale : concepts principaux et application. 2. Algorithmes évolutionnaires et bio-inspirés: concepts principaux et application. Mathématiques avancées pour l'apprentissage automatique : - Convex Optimization; - Duality, Support Vector Machines and important samples; - Regularization, Big dimension problems and important features; Sparse Learning. - Generative methods, parametric probability estimation",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiasd_9_4_Math%C3%A9matiques%20pour%20l%27apprentissage%20automatique%20et%20l%27optimisation.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "8d920d8032da3c5068f72ed08bc2abd6d5381996ae001ed677d46de459146329"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IAiasd_9_5",
+      "titre": "Aide à la décision",
+      "credits": 4,
+      "heures": "50 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiasd_9_5_Aide%20%C3%A0%20la%20d%C3%A9cision.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module aborde deux problématiques qui surviennent lors de la prise de décisions complexes : la décision sous incertitude et la décision en présence de plusieurs critères. Il présente le traitement de ces deux problématiques avec des approches linéaires (ou additive) puis il introduit des approches non-linéaires basées sur les intégrales floues. Une large place est donnée à l’apprentissage automatique dans ce module. Soit par l’application de la théorie de la décision pour le traitement des incertitudes en IA, soit pour l’apprentissage automatique des préférences des utilisateurs/décideur pour la résolution de problèmes de décision multi-objectifs.",
+        "plan": "Traitement des incertitudes en IA : Parmi les différentes notions traitées, seront en particulier présentées : - Théorie de la décision - Probabilités objectives et subjectives - Probabilités imprécises (représentation, fusion, décision, classification/régression) - Théorie des possibilités (représentation, fusion, décision, classification/régression) - Fonctions de croyance (représentation, fusion, décision, classification/régression) - Logique floue (représentation, fusion, décision, classification/régression) Analyse multicritère : Parmi les différentes notions traitées, seront en particulier présentées : - Les méthodes additives de l’analyse multicritère - Les méthodes non-additives de l’analyse multicritère - Les procédures d’identification des paramètres des méthodes d’analyse multicritère",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiasd_9_5_Aide%20%C3%A0%20la%20d%C3%A9cision.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "23377d3d4cd7ece2462ae0eb308e554b813e58bfcaed4dfe314af0838a16e323"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "2IAiasd_9_6",
+      "titre": "Apprentissage Profond",
+      "credits": 4,
+      "heures": "50 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiasd_9_6_Apprentissage%20Profond.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "L'apprentissage profond (Deep Learning) est un des domaines les plus dynamiques de l’IA. Il regroupe différents développements en lien avec les réseaux de neurones artificiels, des modèles particulièrement performants - voire inégalés - pour de nombreuses tâches complexes. De la vision par ordinateur à la robotique, en passant par le traitement du langage naturel, la détection d’anomalies, l’optimisation industrielle, les systèmes embarqués intelligents ou encore la santé, les applications du Deep Learning se multiplient à grande vitesse. Comprendre et maîtriser l'apprentissage profond est donc aujourd'hui un véritable atout stratégique.",
+        "plan": "Apprentissage profond : Introduction générale à l’apprentissage profond - Historique et évolutions récentes. - Positionnement du Deep Learning dans le champ de l’IA et par rapport au Machine Learning \"classique\". Rappels sur les réseaux de neurones multicouches (MLP) - Neurone artificiel. - Architecture des perceptrons multicouches. - Modélisation de problèmes de régression et classification. - Entraînement (fonction de perte, retropropagation, descente de gradient stochastique, mini-batchs). - techniques de régularisation : dropout, batch normalization. - Implémentation Pytorch. Architectures spécialisées : CNN, RNN et Transformers - Réseaux convolutifs (CNN) - Réseaux récurrents (RNN, LSTM, GRU) - Modèles à base de transformeurs (Transformers) Exemples de modélisation pour différents domaines. Projet",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/2IAiasd_9_6_Apprentissage%20Profond.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "c098e4210e1ae85cb29a9e34e9c3c00ae451121d750d15776291e64993e897ac"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_5_1",
+      "titre": "Mathématiques Outils et Concepts",
+      "credits": 4,
+      "heures": "74 h d’enseignement encadré au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_5_1_Math%C3%A9matiques%20Outils%20et%20Concepts.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module associe mathématiques pour l’ingénieur et structures de données et algorithmique afin de fournir à l’élève des bases solides en modélisation, analyse et résolution de problèmes. Les mathématiques développent rigueur et capacité à formaliser des situations complexes, tandis que l’algorithmique et les structures de données apportent des méthodes concrètes pour concevoir et optimiser des solutions. Leur complémentarité prépare l’élève à aborder efficacement les défis scientifiques et technologiques de l’ingénierie.",
+        "plan": "Mathématiques pour l'ingénieur : - Ensembles. Logique. Algèbre de Boole. - Arithmétique. - Calcul matriciel et applications. Probabilités et statistiques : - Analyse combinatoire (Combinaison, arrangement, permutation) ; - Probabilités (Expériences aléatoires, fréquence, probabilité conditionnelle) ; - Variables aléatoires (Espérance, variance, VA discrète et continue) ; - Lois usuelles (Loi binomiale, loi de poisson, loi normale, loi géométrique, etc…) ; - Statistique descriptive (Séries statistiques, mesures de dispersion, mesures de tendance) ; - Inférences statistiques (Echantillon aléatoire, estimateur) ; - Test d’hypothèse (Test de Khi-deux, test unilatéral et bilatéral). Structures de données et Algorithmique : - Introduction aux TAD (Type Abstrait de Données) – étude des TAD séquentiels (liste, pile, file) et de leurs implantations (statique ou dynamique). - Etude des TAD arborescents (arbre binaire et arbre Naire) et de leurs implantations (statique ou dynamique).",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_5_1_Math%C3%A9matiques%20Outils%20et%20Concepts.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "381aa066783c9980b6290d447c9e8faa7440d6e6808c0e72950fb7419920f224"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_5_2",
+      "titre": "Bases Scientifiques ou Technologiques",
+      "credits": 4,
+      "heures": "84 h d’enseignement encadré au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_5_2_Bases%20Scientifiques%20ou%20Technologiques.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module associe DevOps, langage C et réseaux informatiques pour offrir une formation cohérente autour des fondamentaux du développement et de l’exploitation des systèmes. Le cours de C permet de comprendre la programmation bas niveau et les mécanismes proches de la machine ; le cours de réseaux apporte les bases de la communication entre systèmes ; le DevOps relie ces savoirs aux pratiques modernes d’intégration, d’automatisation et de déploiement. Leur complémentarité prépare l’élève à concevoir, gérer et optimiser des environnements informatiques complets.",
+        "plan": "DevOps : fondamentaux : - Pourquoi fait-on de la qualité logicielle avec quelques cas emblématiques - Quelles sont les différentes manières de faire du développement - Qu'est ce qu'un build manager - Le test - L'automatisation et les plateformes de CI/CD - Reporting et feedback Langage de développement fonctionnel : Le cours est divisé en 2 parties. La première partie consiste a aborder les notions de base de la programmation procédurale et des structures de données de type simple, tableaux et enregistrement indépendamment d’un langage : - Chapitre 1 : Structure d'un programme - les types de données (entier, réel, caractère, booléen) et les structures de contrôle (séquentielle, sélective, répétitive). - Chapitre 2 : Les tableaux statiques – méthodes de tri. La deuxième partie de ce cours permet à des étudiants ne possédant aucune notion dans un langage informatique d’apprendre à développer des petits programmes en langage C. - Chapitre 3 : Présentation de l’histoire de l’informatique, des origines à nos jours. - Chapitre 4 : Les bases de l’informatique, notamment les différents types de données utilisées ainsi que la notion d’algorithme. - Chapitre 5 : Les différentes instructions du langage C. - Chapitre 6 : Les structures de contrôles. - Chapitre 7 : Les fonctions. Réseaux et protocoles - 1 - SR : - Installation et configuration de GNS3 - Création et modification de modèle de nœuds (VyOS, Alpine Linux, OpenvSwitch) - Principes de base d'IPv6 et du multicast - Mise en place d'un réseau avec VLAN, et d'un réseau multicast Réseaux et protocoles - 1 - DL : • Définition d'un réseau de communication, des services réseaux, des usagers et des informations ; • Le réseau en mode paquet, et le modèle TCP/IP ; • Les équipements réseaux (routeur, commutateur, serveur DNS...), les protocoles (commutation, VLAN...) et l'architecture réseau ; • L’adressage et le routage IPv4 ; • Les services réseaux essentiels (DHCP, DNS, NAT) • Mise en place d'un petit réseau informatique",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_5_2_Bases%20Scientifiques%20ou%20Technologiques.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "8b373bba35b739ed1cef04d784220a988c55510fa2e709c9befe1cd55bcf94a8"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_5_3",
+      "titre": "Bases Scientifiques ou Technologiques",
+      "credits": 3,
+      "heures": "51 h d’enseignement encadré au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_5_3_Bases%20Scientifiques%20ou%20Technologiques.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "L’enjeu de ce module est d’assurer que chaque élève maîtrise l’usage de Linux et des outils informatiques de base, compétences devenues indispensables dans tout parcours scientifique et technique. Le cours fournit les repères essentiels pour utiliser efficacement un système Linux, tandis que le projet met les élèves en situation réelle d’exploitation : gestion de fichiers, scripts simples, communication, travail collaboratif. L’objectif est de garantir une autonomie minimale et une aisance pratique, sans lesquelles il serait difficile d’aborder des enseignements plus avancés ou des contextes professionnels exigeants.",
+        "plan": "Projets intégrateurs : - Présentation des mini-projets, des consignes et des enjeux - Encadrement des apprentis tout le long des projets - Validation des mini-projets au fil de l'eau Unix utilisateurs : - Introduction aux Logiciels Libres o Bref historique o Avantages et inconvénients o Organisation du travail en communauté - Introduction aux distributions GNU/Linux o Panorama des grandes distributions o Principe d'organisation et de structuration o Bonnes pratiques pour découvrir un nouveau système - Installation d'une distribution GNU/Linux o Rappel sur la structuration d'un volume de donnée o Installation d'Ubuntu LTS o Configuration d'un environnement graphique au choix - Hiérarchie des systèmes Unix/Linux o FHS - Standard d'organisation des systèmes de fichiers o Tout est fichier o Espace noyau & utilisateur o Interface graphique et ligne de commande - Gestion des services sous Linux o System V, Upstart, SystemD o Démarrage et arrêt manuel ou automatique o Installation d'un serveur LAMP (Linux, Apache, MySQL, PHP) ou LNSR (Linux, Nginx, Sqlite3, Ruby) - La ligne de commande o Avantages et inconvénients o Le shell o Les commandes de survies Les scripts shell (et perl, python, ruby, ...)",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_5_3_Bases%20Scientifiques%20ou%20Technologiques.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "095fc49aed44823adeed214aba67d4eb7b0314cda6e4cdb9eb3cd5a49203a167"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_5_4",
+      "titre": "Bases Scientifiques ou Technologiques",
+      "credits": 2,
+      "heures": "39 h d’enseignement encadré au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_5_4_Bases%20Scientifiques%20ou%20Technologiques.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Un module combinant un cours de frontend et un cours de programmation orientée objet permet de relier conception d’interfaces et développement structuré. Le frontend initie l’élève à la création d’interfaces claires et ergonomiques, directement perçues par l’utilisateur. Le langage orienté objet apporte une organisation du code favorisant modularité, réutilisation et maintenance. Leur complémentarité prépare l’élève à concevoir des applications complètes, à la fois fonctionnelles, robustes et adaptées aux besoins des utilisateurs.",
+        "plan": "Frontend : 1. Introduction 1. JavaScript, c'est quoi ? 2. Principe client/serveur 2. Les bases du langage JavaScript 1. Hello World 2. Les variables 3. Les nombres 4. Les chaînes de caractères 5. Les fonctions 6. La manipulation de tableaux 7. Les Map 8. Les conditions 9. Les boucles 3. Les objets JavaScript 1. La création d'un objet 2. L'héritage et la chaîne de prototypage 3. La copie d'un objet 4. Le mot-clé this 4. L'intéractivité 1. La programmation événementielle 2. La détection dans le code HTML 3. La détection par gestionnaire d'événements 4. La manipulation du document 5. Les appels AJAX 6. Le dessin et les canvas 5. Références Langage de développement orienté objet : - Type de base - Structure de contrôle - fonction - type composé - structure, méthode et interface - serveur web.",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_5_4_Bases%20Scientifiques%20ou%20Technologiques.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "8b686d2ff742ded78b83f61927d8adbb492c62ec623087ed8f9cae5ff61db596"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_5_5",
+      "titre": "Architecture et Sécurité du Système d'information",
+      "credits": 3,
+      "heures": "54 h d’enseignement encadré au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_5_5_Architecture%20et%20S%C3%A9curit%C3%A9%20du%20Syst%C3%A8me%20d%27information.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module répond au besoin d’associer deux bases complémentaires : l’ethical hacking, pour comprendre les menaces et développer une approche proactive de la sécurité, et la virtualisation avec la conteneurisation, au cœur des infrastructures modernes et du cloud. Ensemble, ils offrent aux élèves une vision concrète des environnements numériques actuels et des risques associés, tout en posant les fondations nécessaires aux cours avancés en cybersécurité et en ingénierie logicielle.",
+        "plan": "Ethical hacking : • Le Hacking et la sécurité ◦ Formes d'attaques, modes opératoires, acteurs, enjeux. ◦ Audits et tests d'intrusion, place dans un SMSI. • Sniffing, interception, analyse, injection réseau ◦ Anatomie d'un paquet, tcpdump, Wireshark, tshark. ◦ Détournement et interception de communications (Man-in-the-Middle, ◦ attaques de VLAN, les pots de miel). ◦ Paquets : Sniffing, lecture/analyse à partir d'un pcap, extraction des donnés ◦ utiles, représentations graphiques. ◦ Scapy : architecture, capacités, utilisation. ◦ Travaux pratiques (Ecouter le réseau avec des sniffers. Utiliser scapy (ligne de commande, script python) : injections, interception, lecture de pcap, scan, DoS, MitM). • La reconnaissance, le scanning et l'énumération ◦ L'intelligence gathering, le hot reading, l'exploitation du darknet, l'Ingénierie Sociale. ◦ Reconnaissance de service, de système, de topologie et d'architectures. ◦ Types de scans, détection du filtrage, firewalking, fuzzing. ◦ Le camouflage par usurpation et par rebond, l'identification de chemins avec traceroute, le source routing. ◦ L'évasion d'IDS et d'IPS : fragmentations, covert channels. Nmap : scan et d'exportation des résultats, les options. ◦ Les autres scanners : Nessus, OpenVAS. ◦ Travaux pratiques (Utilisation de l'outil nmap, écriture d'un script NSE en LUA. Détection du filtrage) • Les attaques Web ◦ OWASP : organisation, chapitres, Top10, manuels, outils. ◦ Découverte de l'infrastructure et des technologies associées, forces et ◦ faiblesses. ◦ Côté client : clickjacking, CSRF, vol de cookies, XSS, composants (flash, java). Nouveaux vecteurs. ◦ Côté serveur : authentification, vol de sessions, injections (SQL, LDAP, fichiers, commandes). ◦ Inclusion de fichiers locaux et distants, attaques et vecteurs cryptographiques. ◦ Évasion Virtualisation et conteneurisation : fondamentaux : - Présentation de Docker & Installation sous Rocky Linux 8 - Les commandes de base - Gérer les images des conteneurs - Exécuter un conteneur - Exposer un conteneur - Se connecter à un conteneur - Gérer les logs de Docker - Utiliser les registres - Construire une image - Gérer les volumes - Conteneurs et réseaux - Combiner les conteneurs - Docker Compose",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_5_5_Architecture%20et%20S%C3%A9curit%C3%A9%20du%20Syst%C3%A8me%20d%27information.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "ddf7989a47fdab1a9991d9756403ab7af1436cbf10ec9b0881a3edac8f6d4770"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_6_3",
+      "titre": "Architecture et Sécurité du Système d'information",
+      "credits": 3,
+      "heures": "78 h d’enseignement encadré au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_6_3_Architecture%20et%20S%C3%A9curit%C3%A9%20du%20Syst%C3%A8me%20d%27information.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Un système informatique communique avec le monde extérieur. Il est ainsi nécessaire d’acquérir les compétences et connaissances pour sécuriser des serveurs et vérifier l'application des mesures de protection.",
+        "plan": "Réseaux et protocoles - 2 - SR : - Briques constitutives d’un réseau datagramme IP : Adressage, Acheminement et Routage - Un peu de virtualisation réseaux : VLAN, VRF, VBF - Adressage IP privé et public : le NAT (Network Address Translation) et ses utilisations - Qu’est-ce qu’un « bon » protocole de routage dynamique ? - Notion de système autonome, mécanismes de routage à états de liaison, distance vecteur (et vecteurs de chemin) - Exemple de protocole IGP : OSPF - Qu’attend-on d’un routage inter système autonome - Internet et la loi d’échelle - Exemple de protocole EGBàBGP - Métriques BGP et mise en œuvre - Policy Routing BGP - Cas des AS de transit de grandes tailles : Confédération BGP, Route Reflector - Etude de cas : réurbanisation d’un LAN DC orienté application - Etude de cas : urbanisation d’une Landing Zone Azure - Technologies de tunnels réseaux : GRE, IPSEC, LSP MPLS, VxLAN Réseaux et protocoles - 2 - DL : - Présentation du protocole de routage dynamique OSPF - Présentation du projet de développement d'un protocole de routage dynamique en remplacement d'OSPF - Encadrement des projets - Validation des projets Cryptographie : - Fondements mathématiques : rappels sur les structures algébriques (groupes, anneaux, corps), complexité calculatoire, fonctions à sens unique, et hypothèses de sécurité. - Primitives cryptographiques : chiffrement symétrique (AES, modes opératoires), chiffrement asymétrique (RSA, Diffie-Hellman, courbes elliptiques), fonctions de hachage, MAC, signatures numériques. - Modèles et preuves de sécurité : définition de la sécurité (IND-CPA, IND-CCA, EUF-CMA…), modèles d’attaques, cadres formels pour prouver la robustesse des constructions cryptographiques. - Protocoles cryptographiques : protocoles d’authentification, échanges de clés, canaux chiffrés, signatures aveugles, preuves à divulgation nulle de connaissance. - Implémentation sécurisée et cas d’usage : bonnes pratiques de développement, contre-mesures aux attaques par canaux auxiliaires, étude de cas (TLS, chiffrement disque, messageries sécurisées, blockchain, etc.). Gestion du cycle de vie des certificats : - Écosystème PKI et architecture d’une autorité de certification - Modèles hiérarchiques et distribués - Fonctionnement d’une CA racine et intermédiaire - Infrastructure matérielle et logicielle associée - Cycle de vie d’un certificat - Génération de clés, demandes de certificats (CSR) - Délivrance, publication, renouvellement et révocation - Listes de révocation (CRL), OCSP, durée de vie et rotation - Automatisation et intégration dans les systèmes d’information - Protocoles ACME, SCEP, EST - Intégration avec les serveurs web, systèmes internes, IoT - Sécurité des processus automatisés - Surveillance, gestion des incidents et conformité - Détection des pannes liées aux certificats - Bonnes pratiques de surveillance et d’alerte - Audits, conformité réglementaire (eIDAS, RGPD, etc.)",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_6_3_Architecture%20et%20S%C3%A9curit%C3%A9%20du%20Syst%C3%A8me%20d%27information.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "46626e4949e2c15a941e37caf3a71cb7fd7004e2f838d5aade8d3fb1e5ae5236"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_7_1",
+      "titre": "Bases Scientifiques ou Technologiques",
+      "credits": 3,
+      "heures": "52 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_7_1_Bases%20Scientifiques%20ou%20Technologiques.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module sensibilise les élèves aux enjeux de sécurité numérique et à la compréhension critique des technologies médiatiques. L’analyse des risques permet d’identifier les vulnérabilités des systèmes et d’y répondre de manière structurée, tandis que la technologie des médias offre une maîtrise des outils de diffusion, de traitement de l’information et de gestion des contenus numériques. Ce module renforce ainsi la capacité des élèves à concevoir des systèmes sûrs et maîtriser les flux d’information dans des environnements interconnectés.",
+        "plan": "Analyse des risques numériques : - Les bases de l'analyse de risque - Cadrage et socle de sécurité - Sources de risque - Scénarios stratégiques - Scénarios opérationnelles Traitement du risque - Avantage de la méthode - Étude de cas Technologie des médias : • Technologies pour la parole numérique ; techniques de codage de la parole ; l’approche analyse-synthèse ; • Technologies pour le son numérique ; les mécanismes de l’audition ; le codage en sous-bandes ; analyse du codeur MP3 ; • Technologies pour la vidéo ; aspects dynamiques de l’image ; codage des images ; codage du mouvement ; analyse du codage MPEG ; • Les protocoles réseau pour le multimédia ; les contraintes temps différé et temps réel ; le protocole RTP ; le streaming vidéo sur Internet.",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_7_1_Bases%20Scientifiques%20ou%20Technologiques.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "6ceca0ef6a81361d8586e559c1461d3b31be02f320d9a4863c22741badb3ec94"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_7_2_DL",
+      "titre": "Architecture et Sécurité du Système d'information",
+      "credits": 3,
+      "heures": "49 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_7_2_DL_Architecture%20et%20S%C3%A9curit%C3%A9%20du%20Syst%C3%A8me%20d%27information.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module forme les élèves aux fondements de la sécurité des systèmes informatiques, en lien direct avec les pratiques DevOps. La cryptographie leur permet de comprendre les mécanismes de confidentialité et d’intégrité. La gestion des certificats leur donne les compétences pour sécuriser les communications et les accès. L’infrastructure as code complète l’approche en automatisant le déploiement d’environnements sécurisés, traçables et reproductibles. Ce module renforce l’autonomie et la rigueur des élèves face aux exigences de la production.",
+        "plan": "Sécurité applicative : - Introduction - Définitions importantes - Études de cas - Quelques types d’attaques et défaillances connues - Contres mesures | Mitigations et Techniques de programmation Infrastructure as code : Deprecated: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\\Developpement\\syllabus\\public_html\\views\\syllabus_template.php on line 292",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_7_2_DL_Architecture%20et%20S%C3%A9curit%C3%A9%20du%20Syst%C3%A8me%20d%27information.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "8285e5ca375fe46a42ab299e462bb1d8074531cbf133d0476ea6acc4da3abf7e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_7_2_SR",
+      "titre": "Architecture et Sécurité du Système d'information",
+      "credits": 4,
+      "heures": "57 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_7_2_SR_Architecture%20et%20S%C3%A9curit%C3%A9%20du%20Syst%C3%A8me%20d%27information.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module permet à l’élève de maîtriser les bases de la cryptographie et la gestion des certificats, essentielles à la sécurisation des communications et des infrastructures. Il met un accent particulier sur la mise en œuvre de ces mécanismes dans un environnement cloud privé basé sur OpenStack. L’élève apprend à déployer, configurer et sécuriser une plateforme OpenStack, compétence stratégique pour la gestion d’infrastructures virtualisées, souveraines et évolutives, en réponse aux besoins actuels des organisations.",
+        "plan": "Sécurité des réseaux et systèmes : - Iptables : Firewalling sous Linux ◦ Bref historique des technologie de filtrage ◦ Présentation de la solution Netfilter/IPtables ◦ Mise en place d'un firewall stateless ◦ Mise en place d'un firewall statefull - Mitm (l'homme du milieu) : Détournement de trafic réseau ◦ Découverte du fonctionnement de la technique ◦ Présentation du cas ARP-Poisonning ◦ Mise en place d'un détournement de traffic par ARP-Poisonning Infrastructure: open stack : ntroduction au cloud computing et à OpenStack Présentation des paradigmes IaaS, PaaS, SaaS. Architecture modulaire d’OpenStack. Cas d’usage industriels et publics. Comparaison avec les offres cloud propriétaires. - Installation et configuration de base d’OpenStack Prise en main des outils de déploiement (DevStack, Packstack, kolla-ansible). Configuration réseau, stockage et compute. Mise en place d’un environnement de test sur machines virtuelles ou cluster réel. - Administration des services OpenStack Gestion des projets, utilisateurs et droits. Création et gestion d’instances virtuelles. Configuration des réseaux virtuels (Neutron), des volumes (Cinder), et des images (Glance). Monitoring et journalisation. - Sécurité, haute disponibilité et performances Principes de sécurité dans OpenStack. Isolation des tenants, gestion des accès. Approches de redondance, tolérance aux pannes et mise à l’échelle. Optimisation des ressources. - Automatisation, intégration et supervision Automatisation des déploiements avec Ansible. Intégration CI/CD dans un environnement OpenStack. Supervision avancée avec Prometheus, Grafana, ou Stacklight. Perspectives d’évolution du cloud souverain.",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_7_2_SR_Architecture%20et%20S%C3%A9curit%C3%A9%20du%20Syst%C3%A8me%20d%27information.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "d9425a2c24a7b93a9313c2f19c8eff815d1441374f5cf281a582e45e3c5936a7"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_7_3_DL",
+      "titre": "Génie Logiciel",
+      "credits": 4,
+      "heures": "64 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_7_3_DL_G%C3%A9nie%20Logiciel.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module associe validation logicielle et bonnes pratiques de code pour relier qualité de conception et fiabilité du produit final. Les bonnes pratiques favorisent un code clair, maintenable et sécurisé, facilitant la collaboration et l’évolution des projets. La validation logicielle vérifie que ce code répond bien aux besoins, fonctionne correctement et respecte les contraintes de performance et de sécurité. En combinant ces deux approches, le module donne aux élèves une vision complète du cycle de développement et les prépare à produire des logiciels robustes, durables et conformes aux standards professionnels.",
+        "plan": "Validation des logiciels : • Méthodologie des tests • Introduction • Cycle de vie du logiciel • Démarche de test ◦ Organiser, Spécifier, Concevoir, Exécuter, Analyser • Techniques de test ◦ Tests fonctionnels, Tests techniques, Tests structurels, Types de test • Test de Composant • Test d'Intégration • Test système • Test d’Acceptation • Test de Validation Technique • Test de non-régression ◦ Les outils de test • Cas pratiques : mise en œuvre d’un référentiel de test, mise en œuvre de l’automatisation des tests. Bonnes pratiques de production de code : • Bonnes pratiques de développement : • Introduction – Enjeux et définition de la qualité – Mesurer la qualité en langage orienté objet - Qualité continue - Bonnes pratiques essentielles - Comment utiliser les bonnes pratiques ? - Tests et intégration • Design Patterns : • Genèse des Design Patterns - Principaux patterns – Création – Structure – Comportement -Utiliser les Design Patterns - Anti-Patterns",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_7_3_DL_G%C3%A9nie%20Logiciel.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "2392d4db50a979cd10d22ebaa2096efbdd3f897bef3e027bd47ee4c1f98396d9"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_7_3_SR",
+      "titre": "Systèmes informatiques",
+      "credits": 3,
+      "heures": "38 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_7_3_SR_Syst%C3%A8mes%20informatiques.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module articule les bases solides de l’administration système Linux et les pratiques modernes d’intégration et de déploiement continu d'un système Linux. Il permet à l’élève de comprendre les mécanismes internes des systèmes d’exploitation tout en maîtrisant l’automatisation du cycle de vie des systèmes. Cette double compétence est essentielle pour intervenir efficacement dans des environnements DevOps, où stabilité, rapidité de livraison et sécurité doivent coexister au sein d’une infrastructure maîtrisée.",
+        "plan": "Intégration et déploiement continus : - Introduction à l’intégration et au déploiement continu - Historique et principes du CI/CD - Avantages, limites et retours d’expérience industriels - Panorama des outils du marché - Automatisation des tests et gestion des versions Tests unitaires, d’intégration et de non-régression Couverture de code et gestion des dépendances Intégration continue via Git, hooks et outils associés - Mise en œuvre d’une chaîne CI/CD complète Création de pipelines avec GitLab CI ou Jenkins Déploiement automatique sur un environnement de test Gestion des secrets, des variables d’environnement et de la sécurité Service d'annuaire Windows : - Introduction à l'administration Windows : principes fondamentaux, rôles et services de Windows Server, gestion des utilisateurs, droits et stratégies locales. - Active Directory et gestion des ressources : création et administration de domaines, unités d’organisation, utilisateurs, groupes, et ordinateurs. Configuration des GPO pour le contrôle centralisé des postes. - Services réseau sous Windows : DNS, DHCP, partage de fichiers/imprimantes, gestion des accès, journalisation et surveillance des services critiques. - Introduction à Microsoft Azure : création et gestion de machines virtuelles, réseau virtuel, stockage cloud, accès sécurisé et identité. - Intégration hybride et supervision : synchronisation AD locale avec Azure AD, mise en place d’un SSO, gestion de la sécurité et des accès conditionnels, introduction à la supervision et à l’automatisation avec Azure Monitor et PowerShell.",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_7_3_SR_Syst%C3%A8mes%20informatiques.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "e2ae5296be06e7feb31217d7d0bef049cbff79007d568263f2ad9211e8231cd2"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_7_4_DL",
+      "titre": "Génie Logiciel",
+      "credits": 4,
+      "heures": "50 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_7_4_DL_G%C3%A9nie%20Logiciel.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module est conçue pour répondre à plusieurs enjeux importants dans le développement logiciel moderne. Face à la complexité croissante des applications, les architectures traditionnelles monolithiques évolue vers une application composé de petits services indépendants, plus faciles à gérer, à développer et à déployer (microservice). L'intégration et le déploiement continus (CI/CD) permettent d'automatiser le processus de construction, de test et de déploiement de ces applications, ce qui accélère le cycle de développement et réduit les erreurs.",
+        "plan": "Architecture logicielle: Microservices - 1 : Deprecated: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\\Developpement\\syllabus\\public_html\\views\\syllabus_template.php on line 292 Intégration et déploiement continus : - Introduction à l’intégration et au déploiement continu - Historique et principes du CI/CD - Avantages, limites et retours d’expérience industriels - Panorama des outils du marché - Automatisation des tests et gestion des versions Tests unitaires, d’intégration et de non-régression Couverture de code et gestion des dépendances Intégration continue via Git, hooks et outils associés - Mise en œuvre d’une chaîne CI/CD complète Création de pipelines avec GitLab CI ou Jenkins Déploiement automatique sur un environnement de test Gestion des secrets, des variables d’environnement et de la sécurité",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_7_4_DL_G%C3%A9nie%20Logiciel.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "ed1dbb80057e15afa4b00708b396af4d6586b1a5d80384b18795d6d590184c3a"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_7_4_SR",
+      "titre": "Réseaux informatiques",
+      "credits": 4,
+      "heures": "68 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_7_4_SR_R%C3%A9seaux%20informatiques.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Un système informatique est l’ensemble des composants matériels et logiciels permettant d’automatiser le traitement de l’information. Le système informatique est complexe, et ne se résume pas à l’ordinateur qui n’est qu’un exemple de composant matériel. Dans le système informatique il faut inclure aussi les capteurs, les bases de données, les serveurs, les logiciels de supervision, les logiciels d’administration, le cloud, etc… L’objectif de l’UE est de présenter les principaux composants d’un système informatique, les différentes méthodes et outils permettant de les configurer et de les gérer efficacement. Ce module se focalise sur la gestion des services réseaux et des bases de données.",
+        "plan": "Réseaux avancés : - Architecture de réseau hiérarchique à 3 niveaux (Accès, Agrégation, Fédération) - Cadre général de la qualité de service - Les outils de la qualité de service - Traitement de la qualité de service sur IP - Principes de fonctionnement MPLS - Réseaux privés virtuels MPLS - Ingénierie de trafic MPLS - Segment Routing - Architecture des LAN : Access/Aggregation/Core vs Leaf/Spine - MLAG : comment optimiser la connectivité Ethernet du DC et fiabiliser le LAN - VxLAN : Fabric Ethernet/IP intégrée - Réseau Overlay/Réseau Underlay - SDN, OpenFlow, et Contrôleurs centralisés - SDN et concept de Network Policy - Exemple de la μsegmentation Administration des services réseaux : - Système d’activation des services - Niveaux de démarrage, Activation / désactivation - Accès console SSH - Serveur DNS DNS racine, Configuration, Gestion des zones, Gestion des zones reverse, Transfert de zone - Adressage dynamique DHCP, DHCP statique et déclaration d’adresses MAC, définition des configurations réseau, Gestion des zones DHCP - Serveur WEB NGINX Configuration de base, distribution de contenu statique (distribution de contenu dynamique, mise en place de balance de charge, gestion manuelle et automatique de la charge, Traitement et examen des logs) - Serveur de fichiers Samba et NFS, Gestion des utilisateurs et des groupes, Gestion des partages, Serveur d’impression, Sécurité Messagerie Electronique Serveur SMTP (configuration de base, configuration avancée, filtrage de SPAM, filtrage viral), Serveur POP et IMAP - Transfert de fichier Mise en place d’un serveur FTP, Différentes configurations, Mise en place du chiffrement SSL, Gérer ses utilisateurs avec une base de comptes MySQL - Serveur d’annuaire LDAP, les Identifiants uniques, Recherche dans l’annuaire, Mise à jour, utiliser LDAP avec d’autres services.",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_7_4_SR_R%C3%A9seaux%20informatiques.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "2a0330f68d5fccd53021586ee28e0b3c2ff3105d452f0eba3aed3716a1fcf24b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_8_1_SR",
+      "titre": "Systèmes informatiques",
+      "credits": 4,
+      "heures": "87 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_8_1_SR_Syst%C3%A8mes%20informatiques.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module forme les étudiants aux fondements techniques indispensables en environnement DevOps. Il combine la maîtrise du langage de script Python, essentiel pour l'automatisation et les outils d'intégration, avec les compétences en administration système Linux, socle de la majorité des infrastructures actuelles. Le cours d’Infrastructure as Code complète l’ensemble en introduisant les bonnes pratiques de gestion déclarative et reproductible des systèmes. Ce module développe ainsi l’autonomie, la rigueur et la maîtrise des environnements modernes d’exploitation.",
+        "plan": "Langage de script : • Présentation du langage (syntaxe, types), • Présentation des particularités du haut niveau, • Présentation des trois paradigmes essentiels (procédural, objet et fonctionnel), • Programmation système (entrées, sorties, appels de programmes externes, écriture d'un parseur d'arguments), • Programmation réseau (interfaces de bas niveau et de haut niveau à la fois pour UDP et TCP, création d'un serveur et client HTML). Administration système Linux : - Maîtrise de l’environnement système : gestion avancée des utilisateurs et permissions, processus, services (systemd), configuration du noyau, gestion des journaux (journald, rsyslog). - Automatisation et scripting : écriture de scripts shell robustes, utilisation d’outils d’automatisation (cron, systemd timers, Ansible), gestion des tâches planifiées et centralisation de la configuration. - Réseau et sécurité : configuration réseau avancée, firewall (iptables/nftables), VPN, gestion des accès SSH, sécurisation des services, contrôle d'intégrité (auditd, SELinux/AppArmor). - Supervision et diagnostic : outils de supervision (top, htop, iostat, netstat, nmap, Prometheus, Grafana), analyse de logs, gestion des alertes et dépannage système. - Services et déploiement : mise en place de services (DNS, DHCP, HTTP, SMTP, NFS), virtualisation (KVM, containers LXC/LXD), sauvegarde/restauration, haute disponibilité et bonnes pratiques de maintenance. Infrastructure as code : Présentation d’Ansible Installer Ansible sur le Control Host Configuration de base Les commandes Ad-hoc C’est quoi l’idempotence ? Facts et variables implicites Cibles hétérogènes Jinja & Templates",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_8_1_SR_Syst%C3%A8mes%20informatiques.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "d36c63d6691b0a8af8d325cc14fc4d89095f180d6775ae29ac0d78bc7386e800"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_8_1a_DL",
+      "titre": "Développement",
+      "credits": 3,
+      "heures": "65 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_8_1a_DL_D%C3%A9veloppement.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Le développement logiciel (ou développement informatique) regroupe essentiellement la composante programmation du génie logiciel. Il est lié à un langage de programmation (Java, C, Android…) ou à un contexte de programmation (ordinateur, système embarqué, parallélisme…). Le développement logiciel est le cœur de tous projets informatiques. Ce module présente le développement logiciel dans le cadre de l’environnement de systéme embarqué, comme l'IOT ou bien android.",
+        "plan": "Systèmes embarqués et I.O.T : • Approche conceptuelle à scrutation/Interruption / OS temps réel • Contraintes « temps réel » • Appel Système, accès concurrentiel, atomicité, ordonnancement, notion de tâches temps réel • Notion de priorité, file d’attente • Calcul et validation d’ordonnancibilité, • Algorithme d’ordonnanceur (RM, DM,ED, …) • Résolution des problèmes d’interblocage, invention de priorité,.. • Algorithme d’allocation de ressources • Mise en œuvre sur micro-controleur implémentation sur système nu et système RTOS • Intégration des contraintes de temps sur Entrée/sortie, CNA, PWM, serial, … analyse de code et mesure de performances Informatique mobile: Androïd : • Introduction à Android • Configuration d’environnement : - Installation - Émulateur et débuggeur • Structure d’un projet • Ressources et Internationalisation • Activités • Tâches asynchrones • Liste de Vues • Persistance des informations • Vues personnalisées • Détection des gestes • Senseurs • Notifications • Services en arrière-plan",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_8_1a_DL_D%C3%A9veloppement.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4e537ba65350f593c4833a5bc4843b616c3542fe9385de180482116c3a518529"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_8_1b_DL",
+      "titre": "Développement",
+      "credits": 3,
+      "heures": "54 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_8_1b_DL_D%C3%A9veloppement.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_8_2_SR",
+      "titre": "Réseaux informatiques",
+      "credits": 3,
+      "heures": "66 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_8_2_SR_R%C3%A9seaux%20informatiques.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module permet aux élèves d’acquérir les compétences essentielles pour sécuriser, surveiller et mesurer l’état d’un système d’information. La sécurité réseau leur donne les bases pour protéger les infrastructures. La supervision leur apprend à détecter et anticiper les incidents. La métrologie complète l’ensemble en apportant une vision quantitative pour l’analyse et l’optimisation. Dans une démarche DevOps la fiabilité, la sécurité et la performance des systèmes sont primordiales.",
+        "plan": "Sécurité des réseaux: outils et équipements dédiés : - Introduction à la sécurité réseau et aux pare-feux Présentation des enjeux de la sécurité périmétrique, typologies d’attaques, rôle des pare-feux dans une architecture réseau, spécificités des solutions Stormshield. - Installation et prise en main du pare-feu Stormshield Démarrage initial, interfaces Web et CLI, paramétrage réseau, mise à jour du firmware, configuration de base. - Filtrage, objets et politiques de sécurité Création et gestion des objets, configuration des règles de filtrage, inspection des protocoles, gestion des services et des plages d’adresses. - Fonctionnalités avancées et supervision VPN site-à-site et mobile, authentification des utilisateurs, journalisation, alertes, supervision en temps réel, outils de diagnostic. - Mise en pratique et préparation à la certification CSNA Études de cas, résolution de scénarios techniques, configuration d’un pare-feu en conditions réalistes, conseils pour l'examen CSNA. Supervision et gestion des réseaux : - Introduction à la supervision et à la métrologie réseau : définitions, enjeux, panorama des besoins en supervision dans différents contextes (entreprise, opérateur, cloud). - Protocoles et standards de supervision : SNMP, NetFlow/sFlow/IPFIX, ICMP, syslog, ainsi que les principes d’interrogation active et passive. - Architecture des systèmes de supervision : agents, collecteurs, bases de données temporelles, interfaces de visualisation, corrélation d’événements. - Outils et pratiques de supervision : mise en œuvre de solutions open-source (ex. : Zabbix, Prometheus, Grafana, Wireshark), étude de cas et travaux dirigés. - Analyse de trafic et métrologie avancée : traitement de données de supervision, détection d’anomalies, métrologie appliquée à la sécurité et à l’optimisation du réseau.",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_8_2_SR_R%C3%A9seaux%20informatiques.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "50e8b28a74c1f329e73785e5098031cd4fa3d69441229433f1bc21c19ecc6743"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_9_1",
+      "titre": "Bases scientifiques ou technologiques",
+      "credits": 2,
+      "heures": "38 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_9_1_Bases%20scientifiques%20ou%20technologiques.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module associe sobriété numérique, open source et veille technologique dans un contexte où le numérique doit être à la fois responsable, ouvert et innovant. La sobriété numérique sensibilise à la réduction de l’empreinte écologique des systèmes d’information. L’open source met en avant la collaboration, la mutualisation et l’indépendance technologique. La veille technologique apprend à anticiper les évolutions et à prévenir l’obsolescence. Les enjeux sont de former des élèves capables d’innover durablement, de maîtriser leurs choix technologiques et de s’adapter à un secteur en constante évolution.",
+        "plan": "Sobriété numérique : Green IT : - Expliquer les impacts environnementaux du numérique. - Identifier les principaux postes de consommation énergétique du secteur. - Adopter des pratiques numériques responsables au quotidien. - Analyser l’empreinte carbone d’un service ou d’un équipement numérique. - Concevoir des solutions numériques plus sobres et durables. - Sensibiliser à la sobriété numérique dans un cadre professionnel. Open source : • Connaître les risques et avantages liés à l’open source. • Choisir et respecter une licence logicielle. • Positionner un projet dans la galaxie open source. • Intervenir et influer sur un projet open source. Veille technologique : - Introduction à la veille technologique Définitions, enjeux et domaines d'application Typologies de veille : technologique, concurrentielle, stratégique - Méthodologie de la veille technologique Les étapes d’un processus de veille : cadrage, recherche, analyse, diffusion Définition des objectifs et périmètre de veille Choix des sources et des outils - Sources d'information et outils de veille Typologie des sources : scientifiques, techniques, brevets, médias spécialisés, réseaux sociaux Outils de collecte : agrégateurs RSS, alertes Google, plateformes spécialisées Outils de traitement : tableaux de bord, cartes heuristiques, plateformes collaboratives - Analyse et synthèse de l'information Techniques de validation et de tri de l’information",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_9_1_Bases%20scientifiques%20ou%20technologiques.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "c1e8f918c9836a0aa5503efc99e2560affe3d3ace75247ff1989a7369434f92a"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_9_2_DL",
+      "titre": "Développement",
+      "credits": 5,
+      "heures": "101 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_9_2_DL_D%C3%A9veloppement.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "En fonction du secteur d’activité, des projets confiés et de la nature des missions, l’ensemble des compétences du référentiel de formation pourra potentiellement être mobilisé au cours de la formation en entreprise. Le contexte de chaque structure d’accueil permettra ainsi une mise en œuvre différenciée mais complémentaire des apprentissages.",
+        "plan": "Machine Learning Operations: MLOps : - Introduction au MLOps - Définition, enjeux et comparaison avec DevOps - Problématiques liées à l’industrialisation du machine learning - Cycle de vie d’un modèle IA - De l’expérimentation à la mise en production - Gestion des datasets, entraînement, évaluation et réentraînement - Gestion des versions et des artefacts - Suivi des données, modèles et configurations - Outils de versionning adaptés (Git, DVC, MLflow) - Automatisation et CI/CD pour le machine learning - Pipelines d’entraînement et de déploiement - Tests, intégration continue et validation des modèles - Déploiement des modèles en production - Stratégies de déploiement (API, conteneurs, microservices) - Orchestration avec Kubernetes et intégration cloud - Supervision et monitoring - Suivi des performances des modèles et dérive des données - Détection des anomalies et alertes - Sécurité et conformité - Gestion des accès et protection des données - Respect des normes et aspects éthiques - Cas pratiques et mise en situation - Construction d’un pipeline complet - Déploiement d’un modèle simple et suivi en production - Perspectives et bonnes pratiques - Évolution du MLOps dans les infrastructures modernes - Intégration avec les architectures orientées microservices et cloud Environnement ASP .Net Microsoft : - La programmation orientée objet en c# - Découverte d’ASP.NET - Architecture MVC - Découverte XAML avec windows phone + Architecture MVVM Intelligence artificielle : apprentissage profond : - Introduction aux concepts de base en deep learning: Descente de gradient, fonction de perte, Graphes computationnels - Réseau de neurones artificiels: Neurone formel et architecture du perceptron multicouche (MLP), Fonctions d’activation , algorithme de rétropropagation - Entraînement des réseaux: Régularisation (dropout, weight decay), Optimisation (SGD, Adam...), Recherche d’hyperparamètres, Techniques de normalisation (batch/layer norm) - Implémentation avec PyTorch: Création, entraînement et évaluation de modèles, Gestion des données et du cycle d’entraînement - Architectures spécialisées: Réseaux convolutifs (CNN), Réseaux récurrents (RNN, LSTM, GRU), Modèles basés sur les transformeurs (Transformers) - Projet final",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_9_2_DL_D%C3%A9veloppement.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "ff196f5d56fd011eda9b45a15c285e0fa416280412dc9e370a5c76e37ccaef32"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_9_2_SR",
+      "titre": "Systèmes informatiques",
+      "credits": 2,
+      "heures": "38 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_9_2_SR_Syst%C3%A8mes%20informatiques.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module associe gestion de parc informatique et microservices pour offrir aux administrateurs systèmes une vision complète des environnements modernes. La gestion de parc leur apprend à maîtriser et sécuriser l’ensemble des équipements et ressources, tandis que les microservices introduisent des architectures distribuées et scalables, désormais courantes en production. Ensemble, ces cours préparent à administrer efficacement des infrastructures hybrides, mêlant postes de travail, serveurs et applications cloud.",
+        "plan": "Gestion de parc : - Introduction à la gestion de parc informatique : typologie des équipements, enjeux métiers, cycle de vie d’un poste de travail, outils d’inventaire, normalisation des configurations. - Déploiement automatisé de systèmes et logiciels : gestion d’images système, serveurs de déploiement, scripts d’automatisation, gestion de licences et mises à jour logicielles. - Supervision et maintenance : outils de monitoring (Zabbix, GLPI, etc.), gestion des incidents, tableaux de bord, processus ITIL liés à la gestion d’un parc. - Sécurité et conformité : politiques de sécurité des postes clients, contrôle des accès, chiffrement, protection contre les malwares, RGPD et traçabilité. - Évolutivité, rationalisation et budget : gestion des cycles de renouvellement, intégration au système d’information, analyse de coûts, green IT et choix technologiques durables. Microservices : - Introduction : rôle du microservice dans l’administration système Cas d’usage : sonde personnalisée, interface d’administration, proxy local, gestionnaire d’état - Notions de service stateless, résilience, redémarrage automatique Avantages du développement ciblé par rapport à l’utilisation exclusive d’outils externes - Bases du développement de microservices Choix du langage (Go, Python, Bash avancé) adapté à l’environnement système - Structure d’un microservice : points d’entrée, interfaces simples (REST, gRPC, CLI) Gestion des erreurs, logs, métriques, configuration externe - Conteneurisation et intégration dans l’environnement système Création d’images minimales et sûres (Docker, Podman) - Intégration avec systemd, cron, sockets Unix, volumes partagés Communication inter-service (localhost, DNS interne, service discovery)",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_9_2_SR_Syst%C3%A8mes%20informatiques.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "b8838ff8f1fda43f1469a7cc00892500df08da5b315c7f002da467ec1eeac6c7"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_9_3_DL",
+      "titre": "Génie Logiciel",
+      "credits": 1,
+      "heures": "34 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_9_3_DL_G%C3%A9nie%20Logiciel.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module combinant gestion des dépendances logicielles et UX/UI design permet d’aborder à la fois la robustesse technique et la qualité de l’expérience utilisateur. La gestion des dépendances forme les élèves à développer des applications fiables, sécurisées et maintenables, en maîtrisant bibliothèques et mises à jour. L’UX/UI design complète cette approche en garantissant des interfaces intuitives, accessibles et attractives. Ensemble, ces cours préparent à créer des solutions à la fois solides et centrées sur l’utilisateur.",
+        "plan": "Cours gestion des dépendances, risques et maintenabilité : - Gestion des dépendances - Gestion des risques - Maintenabilité - Automatisation et bonnes pratiques Expérience utilisateur : UX et UI design : - Introduction à l'UX et au UI design - Recherche utilisateur et analyse - Conception de l'expérience utilisateur - Design de l'interface utilisateur - Évaluation et amélioration continue",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_9_3_DL_G%C3%A9nie%20Logiciel.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "498e4ff13b62f04f5a99fb995dc17fadc393af2d5d85a9dd63aa8d4d5f405ba9"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_9_3_SR",
+      "titre": "Systèmes informatiques",
+      "credits": 2,
+      "heures": "52 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_9_3_SR_Syst%C3%A8mes%20informatiques.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module combine gestion des traitements de données et virtualisation du stockage. Il répond au besoin de maîtriser à la fois le flux d’information et l’infrastructure qui le supporte. La gestion des traitements permet d’optimiser la collecte, la transformation et l’exploitation des données, tandis que la virtualisation du stockage offre flexibilité, mutualisation et résilience. Ensemble, ces cours donnent aux élèves les compétences nécessaires pour manipuler efficacement des volumes croissants de données dans des environnements distribués.",
+        "plan": "Virtualisation de stockage : • Virtualisation du Stockage SAN et NAS : Concepts de base de la virtualisation de stockage en mode Bloc (SAN), Fonctions avancées apportées par la virtualisation (déplacement dynamique de disques virtuels, Thin Provisioning, Compression, Flash-Copy, Réplication à distance…), Concepts de base de la Virtualisation de stockage en mode Fichier (NAS), Stockage Unifié (SAN et NAS), Démonstration : Gestion d’une baie de stockage virtualisée et Unifiée SAN et NAS • Présentation de la gamme de baies de disques IBM : Baies SAN et Baies NAS, Baies Unifiées (SAN et NAS), Solutions de Virtualisation • Travaux Pratiques : Gestion des ressources de la baie de stockage (configuration RAID, …), Création de Volumes logiques (SAN) et mapping au serveur Windows en iSCSI, Création d’un File System (NAS) et montage depuis le serveur Windows, Utilisation des fonctions avancées de la baie en SAN et en NAS (déplacement dynamique des volumes, Thin Provisioning, la compression, Data protection, Snapshots, gestions des Quotas, …), Simulation d’activité sur le serveur en mode SAN et NAS et monitoring des performances sur la baie Gestion et traitement des données informatiques : ◦ Infrastructure de stockage des données ▪ Besoins exponentiels de stockage sauvegarde et conservations des données ▪ Anatomie d’un disque dur ▪ Les bus de disques durs ▪ Fonctionnement d’un serveur informatique ▪ Mécanismes RAID ▪ Baies de stockage : cache, tiering, thin provisionning, déduplication, compression ◦ Technologies de stockage ▪ DAS et SAN : stockage en mode bloc ▪ iSCSI, FCIP, FCoE, RDMA et RoCE ▪ NAS : stockage en mode fichiers ▪ CAS : stockage en mode objet ◦ Des VM au HCI avec SDS (Software Defined Storage) ▪ OpenStack (Cinder, Swift) ▪ CEPH ▪ SDS ▪ HCI (Hyper Converged Infrastructure) ◦ Moyens de reprise d’activité ▪ Plan de reprise d’activité ▪ Haute disponibilité dans le SAN ▪ Sauvegarde ▪ Techniques de réplication de données ▪ Exemple de mise en œuvre ◦ Systèmes décisionnels ▪ Bases OLTP et bases OLAP ▪ DataWarehouse et ETL ▪ Modèle de données relationnel versus dimensionnel ▪ Datamart et Cubes OLAP ▪ Data Mining avant le Machine Learning ◦ Le Big Data ▪ Les 3 V (Volume, Variété, Vélocité) ▪ Big Data, Fast Data et Architectures BDD associées ▪ Cycle de traitement de la données (Acquisition, stockage et préparation, analyse et exploitation) ▪ BI vs Big Data ▪ Ecosystème Hadoop ▪ Quelques patterns d’utilisation de Hadoop ▪ Systèmes d’information DataBackbone (Data Layering et API), architecture DataMeshed",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_9_3_SR_Syst%C3%A8mes%20informatiques.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "76426b8cb44227ee8a8f7286e01a15c9dce3340c0cf6d0729aca6d9255f2b798"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_9_4_DL",
+      "titre": "Génie Logiciel",
+      "credits": 2,
+      "heures": "50 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_9_4_DL_G%C3%A9nie%20Logiciel.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module répond au besoin de former les élèves aux environnements de données massives et hétérogènes. Le Big Data introduit les concepts, architectures et outils pour traiter de grands volumes distribués, tandis que NoSQL apporte des solutions de stockage flexibles et adaptées aux données non structurées. Ensemble, ces cours offrent une vision cohérente des technologies modernes de gestion des données et préparent à concevoir des systèmes performants et évolutifs.",
+        "plan": "Base de données NoSQL : Le cours est divisé en 2 parties : • Présentation théorique des bases NoSQL o Limites des SGBDR, modèle relationnel vs agrégat, théorème de Brewer (CAP) o Fondements des systèmes NoSQL : shardind, hashing, Map Reduce, MVCC, … o Modèles NoSQL : Clé-Valeur, Colonne, Document, Graphe • Application et étude pratique de la base « Graphe » Neo4j : o Concepts des bases « Graphe » (propriétés, nœuds, relations) o Installation / configuration Neo4j o Langage CYPHER Le TP est constitué d’une étude de cas où les apprentis devront implémenter la problématique avec un SGBDR et une base NoSQL pour comparer les performances, avantages et inconvénients de chacune des solutions. Big data et modélisation : Présentation générale des notions et introduction des différentes dimensions des données massives sous la forme d’outils théoriques permettant de caractériser une problématique de ce type. Présentation des difficultés théoriques et pratiques induites par les Big Data. Nombreux exemples d’application et illustrations d’outils permettant l’analyse de ce type de données. Introduction au paradigme MapReduce et à l’outil Hadoop pour le traitement de données volumineuses.",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_9_4_DL_G%C3%A9nie%20Logiciel.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "5d074e801eabda1950f28216ba640d0c330dfc8fb10f47cd65dde268058d04b3"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_9_4_SR",
+      "titre": "Réseaux informatiques",
+      "credits": 3,
+      "heures": "69 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_9_4_SR_R%C3%A9seaux%20informatiques.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module combine réseau mobile & IoT et réseau Wi-Fi. Il répond à la convergence des technologies de connectivité. Les réseaux mobiles (4G/5G) et l’IoT permettent la communication massive d’objets connectés, tandis que le Wi-Fi reste central pour les usages locaux, la haute capacité et l’accès aux services numériques. Leur association offre aux élèves une vision complète des environnements sans fil du point de vue des performances, de la sécurité et de l’interopérabilité.",
+        "plan": "Réseaux mobiles et IoT : - Introduction aux réseaux mobiles et à l’IoT : panorama des technologies (4G/5G, LoRa, Zigbee, NB-IoT), topologies réseau, contraintes spécifiques des objets connectés (bande passante, autonomie, latence). - Rôles et outils de l’administrateur système et réseau : introduction aux services réseau (DHCP, DNS, VPN, pare-feu), supervision, gestion des équipements IoT et mobile, introduction aux outils d'automatisation (Ansible, scripts). - Configuration et déploiement d’un réseau IoT : mise en œuvre de passerelles, interconnexion avec le cloud, configuration d’un réseau sécurisé de capteurs, intégration de protocoles comme MQTT ou CoAP. - Sécurité et résilience dans les réseaux IoT et mobiles : authentification, chiffrement, segmentation, détection d’intrusion, bonnes pratiques de sécurité dans les environnements contraints. - Études de cas et travaux pratiques : mise en situation sur un cas concret de déploiement IoT (usine connectée, smart building, environnement rural), analyse des performances et diagnostic réseau. Réseaux wifi : - Wireless Standards et Organizations : les différents amendements et standard 802.11 , l’IEEE, Wi-Fi Alliance, Régulateurs Régionaux… - Radio Fréquence (RF) : propagation, modulation, atténuation,… - Maths et unités : dBm, SNR, calcul de propagation, atténuation , budget radio… - Antennes : conception, modèles, utilisation - 802.11 Technologie : Accès au média et Trames - 802.11 Architecture : Cloud vs Contrôleur - WLAN Sécurité : PSK, 802.1X, WPA3 - Design, Installation, Configuration et Management - Diagnostic",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_9_4_SR_R%C3%A9seaux%20informatiques.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "712806119320a192b9b796e1ed6b648dc2b522bc82e6fe6f2eb5a99285083745"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_9_5_DL",
+      "titre": "Architecture et Sécurité du Système d'information",
+      "credits": 2,
+      "heures": "40 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_9_5_DL_Architecture%20et%20S%C3%A9curit%C3%A9%20du%20Syst%C3%A8me%20d%27information.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module associe les solutions cloud et les approches FaaS/BaaS afin de préparer les élèves aux modèles dominants des systèmes actuels. Le cloud apporte la compréhension des environnements distribués, de la gestion flexible des ressources et des architectures hybrides. FaaS et BaaS illustrent l’évolution vers des services managés et sans serveur, optimisant rapidité de déploiement et réduction de la complexité. Ensemble, ces cours offrent une vision claire des fondements et des usages avancés du cloud.",
+        "plan": "Solutions Clouds : - Introduction aux solutions cloud publiques : définitions, modèles de services (IaaS, PaaS, SaaS), modèles de déploiement (public, privé, hybride), évolutions du cloud computing, positionnement des grands acteurs (AWS, Azure, GCP). - Fondamentaux techniques et architecture : virtualisation, conteneurisation, orchestration, stockage distribué, réseaux virtuels, scalabilité automatique, résilience. - Mise en œuvre d’une infrastructure cloud : déploiement de machines virtuelles, configuration réseau, stockage persistant, supervision, introduction à l’infrastructure as code (Terraform, CloudFormation). - Sécurité, conformité et gouvernance : gestion des identités et des accès (IAM), chiffrement, journalisation, politiques de sécurité, certifications, conformité réglementaire (RGPD, ISO 27001). - Optimisation, coûts et perspectives : modèles de tarification, gestion budgétaire, outils de surveillance des coûts, éco-conception numérique, perspectives d’évolution (serverless, edge computing, IA dans le cloud). Function & Back-end as a service: Fass & Bass : - Introduction aux architectures serverless - Function as a Service (FaaS) - Back-end as a Service (BaaS - Conception et déploiement d'applications serverless .",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_9_5_DL_Architecture%20et%20S%C3%A9curit%C3%A9%20du%20Syst%C3%A8me%20d%27information.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a8116586cf7c28534933c1b35c11abea26a1a700c4b51d6902bc850e34995e26"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFRES_9_5_SR",
+      "titre": "Architecture et Sécurité du Système d'information",
+      "credits": 3,
+      "heures": "66 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_9_5_SR_Architecture%20et%20S%C3%A9curit%C3%A9%20du%20Syst%C3%A8me%20d%27information.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module combine trois dimensions clés des systèmes actuels : le cloud, pour comprendre les nouveaux modèles de déploiement et de gestion des ressources ; l’automatisation réseau, pour assurer agilité et fiabilité ; et le forensics, pour analyser et répondre aux incidents. Ensemble, ils donnent aux élèves une vision complète : concevoir, administrer et sécuriser des infrastructures modernes tout en sachant investiguer en cas d’attaque.",
+        "plan": "Solutions Clouds : - Introduction aux solutions cloud publiques : définitions, modèles de services (IaaS, PaaS, SaaS), modèles de déploiement (public, privé, hybride), évolutions du cloud computing, positionnement des grands acteurs (AWS, Azure, GCP). - Fondamentaux techniques et architecture : virtualisation, conteneurisation, orchestration, stockage distribué, réseaux virtuels, scalabilité automatique, résilience. - Mise en œuvre d’une infrastructure cloud : déploiement de machines virtuelles, configuration réseau, stockage persistant, supervision, introduction à l’infrastructure as code (Terraform, CloudFormation). - Sécurité, conformité et gouvernance : gestion des identités et des accès (IAM), chiffrement, journalisation, politiques de sécurité, certifications, conformité réglementaire (RGPD, ISO 27001). - Optimisation, coûts et perspectives : modèles de tarification, gestion budgétaire, outils de surveillance des coûts, éco-conception numérique, perspectives d’évolution (serverless, edge computing, IA dans le cloud). Automatisation systèmes et réseaux : - Introduction à l’automatisation des réseaux : Définitions, enjeux économiques et techniques, limites de la gestion manuelle. Panorama des cas d’usage et évolution du rôle des ingénieurs réseau dans les architectures modernes. - Outils et langages de l’automatisation : Présentation de Python pour le scripting réseau, utilisation de Netmiko, NAPALM, Ansible, YANG, JSON, RESTCONF. Construction d’un environnement de test reproductible. - Modélisation et interfaces programmables : Structures de données pour la description des configurations (YAML, JSON), API REST, gRPC, interfaces SDN. Méthodes pour l’interrogation et la modification dynamique des équipements. - Automatisation du cycle de vie des infrastructures : Provisioning, déploiement, supervision, reconfiguration automatique, gestion des erreurs. Scénarios d’automatisation avec Ansible et Terraform. - Atelier projet et études de cas : Mise en œuvre complète d’une infrastructure automatisée sur simulateur ou équipement réel. Analyse de scénarios de défaillance, résilience, sécurité, auditabilité des configurations. Forensics et preuves numériques : - Introduction au forensics et à la preuve numérique - Définitions, enjeux et domaines d’application - Typologie des incidents et rôle des enquêtes numériques - Cadre légal et éthique - Principes juridiques encadrant la collecte de preuves - Règles d’admissibilité et respect de la vie privée - Responsabilités de l’enquêteur numérique - Méthodologie d’investigation - Chaîne de conservation (chain of custody) - Processus : identification, collecte, préservation, analyse, présentation - Acquisition et préservation des preuves - Outils et techniques de copie forensique (imagerie disque, mémoire, réseaux) - Gestion des supports physiques et virtuels - Documentation et traçabilité des opérations - Analyse des systèmes et des données - Analyse des systèmes de fichiers, logs et métadonnées - Investigation mémoire et réseau - Détection de traces de compromission et de malwares - Rédaction et présentation des résultats - Structurer un rapport clair, précis et exploitable juridiquement - Présentation orale des conclusions dans un contexte d’enquête - Études de cas et mises en pratique",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/INFRES_9_5_SR_Architecture%20et%20S%C3%A9curit%C3%A9%20du%20Syst%C3%A8me%20d%27information.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "3af5eb57e20a13b1264beef640b08ef83cb0110d48c67fabed613a199ed62853"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TC_5_1",
+      "titre": "Concepts et outils mathématiques",
+      "credits": 5,
+      "heures": "43.08 h d’enseignement encadré au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/TC_5_1_Concepts%20et%20outils%20math%C3%A9matiques.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module regroupe des concepts et outils mathématiques utiles pour les enseignements scientifiques et technologiques de la formation d’ingénieur.",
+        "plan": "Probabilités : Espaces probabilisés Probabilités conditionnelles Variables aléatoires, couple de VARD Structure des lois de probabilités Fonctions génératrices, produit de convolution Lois discrètes : Bernoulli, alternative simple géométrique, Pascal binomiale négative, binomiale, Poisson, hypergéométrique Lois continues ; uniforme sur [0,1], rectangle sur [a, b], exponentielle négative, normale, log normale. Notions de convergences Statistiques : 1 - Construction théorique des lois statistiques et lecture des tables statistiques 2 - Échantillonnage 3 - Estimation ponctuelle 4 - Estimation par intervalles de confiance 5 - Tests non paramétriques (test d'adéquation d’une distribution empirique à une loi théorique et test d'indépendance) et paramétriques (tests de signification d'un paramètre et tests de comparaison de paramètres)",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/TC_5_1_Concepts%20et%20outils%20math%C3%A9matiques.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "5ec7c8ac942e2eddf67c643351a224e43a731b5fb3bb3ed1600745e54e6a15ed"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TC_5_2",
+      "titre": "Informatique",
+      "credits": 6,
+      "heures": "59.04 h d’enseignement encadré au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/TC_5_2_Informatique.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Cette UE forme aux bases de l’informatique. Elle aborde la gestion des données via les bases de données et les outils d'analyse, le fonctionnement des réseaux informatiques, ainsi que l’algorithmique et la programmation objet. Ces compétences s’appliquent à des domaines variés : Conception d'outils informatiques, objets communicants, gestion de données, intelligence artificielle, mobilité ou pilotage de systèmes mécatroniques. En fin de l'UE, l’étudiant saura concevoir des dispositifs utilisant ces technologies ou collaborer avec des experts pour définir des solutions adaptées.",
+        "plan": "Algorithmique et Programmation Objet : • Mise en place de l'environnement de développement JAVA, premiers éléments du langage • Découverte de l'environnement Objet : Classes, objets, constructeurs et méthodes, éléments du langage. • Utilisation des tableaux, boucles et structures de contrôle • Utilisation des tableaux dynamiques (ArrayList, LinkedList, HashTable) • Relation entre classes, caractérisation et intérêt. Notions d'association, délégation traduction en diagramme de classes • héritage entre classes, classes abstraites, interfaces et contrat de programmation • algorithme classiques : tris, recherche d'information, hashage • approche des fonctions et structures récursives : listes, arbres • exceptions et entrées-sorties, liens avec les bases de données et la gestion du réseau • Principe et utilisation des interfaces graphiques • Sujets d'ouverture : impact environnemental et sociétal de l'informatique • Mise en œuvre des capacités acquises pour la conception et la réalisation d'un projet. Réseau : • Réseaux numériques : échange d'information et technologies de transmission topologie et organisation des réseaux : aspects matériels modèle en couche : ISO et TCP/IP • Principe de routage • autres protocoles courants (NAT, DNS, DHCP) Bases de données relationnelles : 1 - Présentation de la notion de base de données. 2- modélisation d'une base de données avec UML - Merise, 3- Le modèle relationnel, 4- Le langage standard SQL, 5- Conception et implémentation d'une base de données avec UML puis SQL. Outils d'analyse : Environnement de travail et navigation Utilisation de l'aide Utilisation de variables - Références Relatives, - Références Absolues, - Les Noms et l'utilisation des Tables structurées. Les Formules - Fonctions Textes, - Fonctions Logiques, - Fonctions Recherches et Matrices, - Fonctions Mathématiques, - Fonctions Statistiques, - Formules 3D. Statistiques à l'aide des Tableaux Croisés Dynamiques et des fonctions évoluées Tris et filtrages Éléments de mise en forme et d’interactivités Les graphiques",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/TC_5_2_Informatique.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "377b9c91725ead1ec41a72c5e46ccf41fb0403bd0c2d695611333e4938a94d84"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TC_6_1",
+      "titre": "Mathématiques appliquées",
+      "credits": 4,
+      "heures": "64.17 h d’enseignement encadré au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/TC_6_1_Math%C3%A9matiques%20appliqu%C3%A9es.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "L'Unité d'Enseignement (UE) \"Mathématiques appliquées\" vise à : Renforcer les compétences des étudiants en analyse numérique, traitement du signal et automatique, des domaines fondamentaux pour les ingénieurs. Appliquer des méthodes mathématiques avancées à des problématiques concrètes en ingénierie. Développer une compréhension approfondie des outils théoriques et numériques pour analyser, modéliser et résoudre des systèmes complexes.",
+        "plan": "Traitement du signal : Introduction aux signaux et systèmes (définitions, classification). Analyse spectrale et transformation de Fourier. Filtrage et traitement numérique du signal. Applications pratiques : capteurs et acquisition de données. Calcul & Analyse numérique : Résolution d’équations différentielles par des méthodes numériques. Techniques d’intégration et d’approximation. Optimisation numérique. Applications : simulation et modélisation de systèmes complexes. Automatique : 1/ Modélisation des systèmes linéaires: Représentation d’état 2/ Modélisation d’un système échantillonné: Cas général 3/ Modélisation d’un SLCI échantillonné monovariable par sa fonction de transfert 4/ Asservissement d’un SLCI échantillonné monovariable : Point de vue analogique et Point de vue numérique.",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/TC_6_1_Math%C3%A9matiques%20appliqu%C3%A9es.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "190f53015e696267cb04a6f05cc5e6922b1fe6bf3f8d0d40be1b37f1724173dc"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TC_6_3",
+      "titre": "Impact de l'IA et la cybersécurité sur le métier d'ingénieur",
+      "credits": 2,
+      "heures": "36.67 h d’enseignement encadré au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/TC_6_3_Impact%20de%20l%27IA%20et%20la%20cybers%C3%A9curit%C3%A9%20sur%20le%20m%C3%A9tier%20d%27ing%C3%A9nieur.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Cet enseignement est à destination d’un public généraliste. Il vise à sensibiliser l'ensemble des futurs ingénieurs de l'école, aux enjeux liés à l'utilisation de l'intelligence artificielle dans différents contexte métier, ainsi qu'à la cybersécurité. Au delà des aspects techniques liés à ces domaines, l'UE traitera des enjeux socio et écoresponsables ainsi que des aspects éthiques liés à leur utilisation.",
+        "plan": "Intelligence Artificielle : Historique / panorama IA symbolique Apprentissage automatique à l'aide de réseaux de neurones Usages de l'IA Générative IA responsable : réglementation / éthique / impact environnemental Usages : retours d'expérience Cybersécurité : - Introduction et failles humaines, généralités (Cours de 0.917h) - Atelier familiarisation avec linux, failles humaines, prise de contrôle réseau et crackage mot de passe ( 5h de TP) - Failles techniques (cours de 1.83h) - Malware et techniques avancées (Cours de 3.67h) - La cyber en entreprise (cours de 1.83h) - Mesures de prévention et de protection (TP de 3h)",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/TC_6_3_Impact%20de%20l%27IA%20et%20la%20cybers%C3%A9curit%C3%A9%20sur%20le%20m%C3%A9tier%20d%27ing%C3%A9nieur.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a6f22c892aab2b395a020dc619d9e18aa8420ae8c12cb62bcf6eec2f91dcec49"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TC_7_1",
+      "titre": "Modélisation",
+      "credits": 4,
+      "heures": "56.85 h d’enseignement encadré au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/TC_7_1_Mod%C3%A9lisation.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Pour aborder des problèmes complexes sur le plan calculatoire, il est nécessaire de disposer d’outils de modélisation Dans un premier temps, les élèves sont initiés à la recherche opérationnelle et au éléments finis puis, en fonction de leur choix de département, ils approfondissent l’une des deux méthodes.",
+        "plan": "Recherche opérationnelle : 1. Introduction à la Recherche Opérationnelle 2. Introduction à la Programmation Linéaire 3. Introduction à la Théorie des Graphes Eléments finis : 1. Principes généraux de la méthode 2. Les piliers de la méthode des éléments finis 2.1. Le maillage : mailles et noeuds de calcul 2.2. L’interpolation nodale 2.3. Éléments finis 2.4. La formulation faible et la relation matricielle élémentaire 2.5. Assemblage et prise en compte des conditions aux limites et résolution 3. Convergence et qualité de la solution approchée 4. Exemples de calculs par éléments finis 5. Bibliothèque non exhaustive de quelques éléments finis de structure Module 4 5.1. Les éléments finis linéiques (1D) 5.2. Les éléments finis surfaciques (2D) 5.3. Les éléments finis volumiques (3D) 6. Application des conditions aux limites 6.1. Conditions aux limites réelles et artificielles 6.2. Avec Ansys Approfondissement ROP : - Flots dans les graphes (cours 1) - Application à l’ordonnancement (cours 1) - Introduction à la Programmation Linéaire en Nombres Entiers (cours 2) - Multiple Criteria Decision Analysis: Outranking methods (cours 3) Approfondissement EFI : 1. Exemple de discrétisation en 2D 1.1. Calcul d’une matrice de rigidité 1.2. Résolution d’un problème en 2D 2. Le principe des travaux virtuels en mécanique 2.1. Le principe 2.2. Application : discrétisation d’une barre 2.3. Application : discrétisation d’une poutre 3. Techniques de simplification 3.1. Généralités 3.2. A quelles conditions peut-on envisager de simplifier un modèle ? 3.3. Quelles sont les conséquences des simplifications ? 3.4. Quelles sont les restrictions 3.5. Symétrie plane 3.6. Symétrie axiale aussi appelée axisymétrie Module 7 3.7. Hypothèses des déformations planes 3.8. Hypothèses des contraintes planes 3.9. Simplification d’une partie indéformable : Les éléments finis « ponctuels » (0D) 4. La méthode des éléments finis pour les problèmes dynamiques 4.1. La formulation faible d’un problème dynamique 4.2. La discrétisation par interpolation de degré 1 4.3. Application au calcul des pulsations propres 5. Étude de cas",
+        "langue": "fr",
+        "source": {
+          "url": "https://www.imt-mines-ales.fr/sites/default/files/media/2026-01/TC_7_1_Mod%C3%A9lisation.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "2ae363d1dd1e308ed8b065d5c76f899d1e91767237778e57ed08e9a22bd47118"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@
  */
 import * as cheerio from 'cheerio';
 import { html, lireOuRien, normalizeText, pagesPdf, type CoursEurope, type LecteurEurope } from './modele.js';
-import { lireGuideUpm } from './upm.js';
+import { langueGuide, lireGuideUpm } from './upm.js';
 
 const PLAN = 'https://emse.fi.upm.es/master-oficial-en-ingenieria-del-software-emse-plan-de-estudios/';
 
@@ -32,7 +32,7 @@ const lecteur: LecteurEurope = {
       if (!page || page.corps.subarray(0, 4).toString() !== '%PDF') continue;
       const { anglais, ...lu } = lireGuideUpm(await pagesPdf(page));
       if (!anglais) continue;
-      cours.push({ ...l, ...lu, heures: null, niveau: 'cycles-superieurs', langues: ['en'], langueDescription: 'en', url: guide, page });
+      cours.push({ ...l, ...lu, heures: null, niveau: 'cycles-superieurs', langues: ['en'], langueDescription: langueGuide(lu.description), url: guide, page });
     }
     return cours;
   },

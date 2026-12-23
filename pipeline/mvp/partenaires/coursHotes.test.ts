@@ -6,6 +6,7 @@ import { lireCatalogue, titresTraduits } from '../../catalogue/titres.js';
 import { CYCLES_SUP_FERMES, DOSSIER_COLLECTE_HOTES, DOSSIER_COPIES_HOTES, DOSSIER_SORTIE, LISTES_DE_SESSION, UNIVERSITES_COREE, UNIVERSITES_LUES_EUROPE, UNIVERSITES_REPRISES_EUROPE, UNIVERSITES_RETENUES, TRADUCTIONS } from '../config.js';
 import { ajouterCatalogue } from './ajoutCatalogue.js';
 import {
+  codeAffiche,
   comparaison,
   descriptionGenerale,
   lireCollecte,
@@ -231,6 +232,16 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           53,
         ],
         [
+          "imt-mines-ales-fr",
+          54,
+          0,
+        ],
+        [
+          "institut-national-des-sciences-appliquees-de-toulouse-groupe-des-insa-fr",
+          91,
+          6,
+        ],
+        [
           "johannes-kepler-universitat-linz-at",
           170,
           168,
@@ -252,13 +263,18 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
         ],
         [
           "lut-university-fi",
-          112,
-          112,
+          156,
+          156,
+        ],
+        [
+          "mines-saint-etienne-fr",
+          129,
+          116,
         ],
         [
           "norges-teknisk-naturvitenskapelige-universitet-no",
-          105,
-          105,
+          140,
+          140,
         ],
         [
           "politecnico-di-torino-it",
@@ -311,14 +327,29 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           61,
         ],
         [
+          "universidad-de-malaga-es",
+          26,
+          25,
+        ],
+        [
+          "universidad-de-sevilla-es",
+          20,
+          20,
+        ],
+        [
           "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-de-telecomunicacion-etsit-es",
           63,
-          59,
+          56,
         ],
         [
           "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-informaticos-etsiinf-es",
           20,
           20,
+        ],
+        [
+          "universidad-pontificia-comillas-madrid-icai-school-of-engineering-es",
+          42,
+          15,
         ],
         [
           "universita-di-bologna-it",
@@ -351,14 +382,19 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           85,
         ],
         [
+          "universite-de-technologie-de-compiegne-fr",
+          83,
+          0,
+        ],
+        [
           "universite-libre-de-bruxelles-ecole-polytechnique-de-bruxelles-be",
           144,
           76,
         ],
         [
           "vilnius-gediminas-technical-university-lt",
-          178,
-          176,
+          211,
+          209,
         ],
         [
           "wroclaw-university-of-science-and-technology-pl",
@@ -394,6 +430,18 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
       const complete = ajouterTraductions(ajouterCatalogue(c, catalogue, LISTES_DE_SESSION.has(c.universite)), traductions);
       expect(ecrit).toEqual(versFichierCoursHotes(complete, ferme(c.universite), titresTraduits(catalogue)));
     }
+  });
+
+  it('écrit « Sans code » pour un cours publié sans code', () => {
+    expect(['apprentissage-machine', 'algebre', 'CS.30000', 'INFRES_9_5_DL', '103000489', 'S 1639', 'v2a'].map(codeAffiche)).toEqual([
+      'Sans code',
+      'Sans code',
+      'CS.30000',
+      'INFRES_9_5_DL',
+      '103000489',
+      'S 1639',
+      'v2a',
+    ]);
   });
 
   it('affiche les titres coréens de KAIST en français, avec le titre publié à côté', () => {

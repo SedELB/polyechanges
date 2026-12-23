@@ -6,7 +6,7 @@ import { CLE_UNIVERSITE } from '../parcours/parcours';
 import { Equivalences } from './equivalences';
 
 const cours = (sigle: string, titre: string, reste: Partial<CoursPolyResume> = {}): CoursPolyResume => ({
-  sigle, titre, credits: 3, origine: 'grille', raison: null, equivalents: 0, elevees: 0, universites: 0, pays: [], ...reste,
+  sigle, titre, credits: 3, origine: 'grille', raison: null, equivalents: 0, elevees: 0, universites: 0, pays: [], enFrancais: 0, ...reste,
 });
 const equivalent = (universite: string, code: string, reste: Partial<Equivalent> = {}): Equivalent => ({
   universite, code, titre: `Cours ${code}`, credits: 7.5, heures: null, niveau: 'premier-cycle', lien: 'https://exemple.test/c', avis: 'elevee', raison: `Raison ${code}.`, pourcentage: 75, ...reste,
@@ -17,7 +17,7 @@ const fichiers = {
   ...FICHIERS_EXEMPLE,
   'data/equivalences.json': [
     cours('EXM0500', 'Cours sans équivalent'),
-    cours('EXM1000', 'Sécurité d’exemple', { equivalents: 3, elevees: 2, universites: 2, pays: ['AA', 'BB'] }),
+    cours('EXM1000', 'Sécurité d’exemple', { equivalents: 3, elevees: 2, universites: 2, pays: ['AA', 'BB'], enFrancais: 1 }),
     cours('EXM9000', 'Projet d’exemple', { raison: 'projet-ou-stage' }),
   ],
   'data/equivalences/EXM1000.json': fichier('EXM1000', [equivalent('exemple-bb', 'B1', { langues: ['fr'] }), equivalent('exemple-aa', 'A1'), equivalent('exemple-bb', 'B2', { avis: 'moyenne', horsListe: true })]),
@@ -50,6 +50,20 @@ describe('Équivalences par cours', () => {
     expect(cartes[0].querySelectorAll('li')).toHaveLength(2);
     expect(texte(cartes[0])).toContain('7,5 crédits là-bas · Premier cycle · Donné en français');
     expect(texte(cartes[0])).toContain('Vérifie qu’il se donne pendant ton échange');
+  });
+
+  it('ne garde que les cours donnés en français, dans la liste et dans le détail', async () => {
+    const { liste, element, attendre, cliquer, bouton } = await rendre({ adresse: 'cours=EXM0500' });
+    const cocher = async () => {
+      element.querySelector<HTMLInputElement>('.case input')!.click();
+      await attendre();
+    };
+    await cocher();
+    expect(liste()).toEqual(['EXM1000 Sécurité d’exemple 3 2 univ.']);
+    await cliquer(element.querySelector<HTMLElement>('.liste a'));
+    expect([...element.querySelectorAll('.col-detail .bloc')].map((c) => c.getAttribute('aria-label'))).toEqual(['Université d’exemple BB']);
+    expect(element.querySelectorAll('.col-detail .bloc li')).toHaveLength(1);
+    expect(bouton('Voir tous les équivalents')).toBeNull();
   });
 
   it('trouve un cours sans les accents, et le dit quand rien ne répond', async () => {

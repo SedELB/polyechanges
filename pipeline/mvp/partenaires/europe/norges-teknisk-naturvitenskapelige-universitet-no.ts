@@ -18,6 +18,15 @@ const CANDIDATS = [
   ...serie('TTK', '4101 4105 4115 4130 4135 4147 4155 4160 4175 4190 4195 4200 4205 4210 4215 4225 4230 4235 4240 4250 4255 4260 4265 4270 4275 4550'),
   ...serie('TMA', '4100 4105 4110 4115 4120 4130 4135 4140 4145 4150 4155 4160 4165 4170 4180 4185 4190 4195 4205 4212 4215 4220 4225 4230 4240 4245 4250 4255 4265 4267 4268 4275 4285 4295 4300 4305 4315 4320'),
 ];
+/** Autres sujets cherchés (énergie, transport, gestion, innovation), retenus cours par cours. */
+const SUJETS = new Set([
+  ...serie('TEP', '4130 4170 4185 4215 4220 4222 4223 4235 4240 4245 4255 4260 4270 4290'),
+  ...serie('TIØ', '4145 4146 4180 4195 4235 4251 4285 5201'),
+  ...serie('TPK', '4120 4135 4140 4160 5100 5115'),
+  ...serie('TMM', '4220 4245'),
+  ...serie('TBA', '4225 4315'),
+  'TBM4345', 'AAR4225', 'TMR4280',
+]);
 const CODES = /\b(?:TDT|TTM|TMA|TTK|IT|IMT|MA)\d{4}\b/g;
 /** Mémoires, projets de spécialisation, stages et matières hors du domaine. */
 const HORS_DOMAINE = /thesis|internship|seminar|specialization project|specialisation project|master's project|physic|chemi|biolog|mechanic|thermo|power|energy/i;
@@ -42,7 +51,7 @@ export function lireFiche(source: string): FicheLue | null {
     );
   const titre = normalizeText($('h1').map((_, e) => $(e).text()).toArray().find((t) => t.startsWith('Course - ')) ?? '')
     .replace(/^Course - /, '')
-    .replace(/ - [A-Z]+\d+[A-Z]*$/, '');
+    .replace(/ - [A-ZØ]+\d+[A-Z]*$/, '');
   const langue = fait('Language of instruction');
   const niveau = fait('Level');
   // Les cours de doctorat et ceux dont la langue ne comprend pas l'anglais sont écartés.
@@ -70,19 +79,19 @@ const lecteur: LecteurEurope = {
   universite: 'norges-teknisk-naturvitenskapelige-universitet-no',
   preuveLangue: { texte: 'Rubrique « Language of instruction » de chaque fiche de cours.', url: `${BASE}courses/TDT4173` },
   portee:
-    'Cours TDT, TTM, TTK, TMA, IT, IMT et MA en anglais, à partir de pages de programme et d’une liste de codes. La recherche du catalogue est refusée par robots.txt : des cours peuvent manquer. Les heures ne sont pas publiées.',
+    'Cours TDT, TTM, TTK, TMA, IT, IMT et MA en anglais, à partir de pages de programme et d’une liste de codes, plus un choix de cours d’énergie, de transport et de gestion. La recherche du catalogue est refusée par robots.txt : des cours peuvent manquer. Les heures ne sont pas publiées.',
   async collecter(lire) {
-    const codes = new Set(CANDIDATS);
+    const codes = new Set([...CANDIDATS, ...SUJETS]);
     for (const liste of LISTES) {
       const page = await lireOuRien(lire, liste);
       for (const code of (page && html(page).match(CODES)) || []) codes.add(code);
     }
     const cours: CoursEurope[] = [];
     for (const code of [...codes].sort()) {
-      const url = `${BASE}courses/${code}`;
+      const url = `${BASE}courses/${encodeURIComponent(code)}`;
       const page = await lireOuRien(lire, url);
       const fiche = page && lireFiche(html(page));
-      if (!page || !fiche || HORS_DOMAINE.test(fiche.titre)) continue;
+      if (!page || !fiche || (!SUJETS.has(code) && HORS_DOMAINE.test(fiche.titre))) continue;
       cours.push({ code, ...fiche, url, page });
     }
     return cours;

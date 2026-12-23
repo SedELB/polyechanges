@@ -9,6 +9,16 @@ const UNIV = 'lut-university-root-id';
 const PERIODE = 'lut-curriculum-period-2026-2027';
 /** Logiciel, calcul scientifique, vision et analyse de données, électrotechnique. */
 const PREFIXES = ['CT', 'BM20A', 'BM40A', 'BL40A', 'BL50A'];
+/** Autres sujets cherchés (énergie, génie industriel, gestion), retenus cours par cours sous les préfixes BH, CS et A. */
+const PREFIXES_SUJETS = ['BH', 'CS', 'A'];
+const SUJETS = new Set(
+  [
+    'BH20A0720 BH20A0310 BH40A0521 BH50A2301 BH61A0600 BH40A1900 BH20A2000 BH40A0211 BH50A1200 BH70A0200 BH61A0201 BH61A0700 BH20A0901',
+    'BH80A0010 BH60A6300 BH60A6400 BH60A0451 BH60A7410 BH60A5901 BH50A1400 BH50A1701 BH60L5001 BH60A6101',
+    'CS40A0040 CS39A0180 CS30A1373 CS30A1641 CS30A0010 CS40A0010 CS30A0850 CS40A0130 CS40A0060 CS39A0040 CS30A1671 CS39A0030 CS34A0780 CS34A0060 CS20A0121',
+    'A350A0560 A330A0201 A250A1052 A330A0252 A380A7001 A360A0400',
+  ].join(' ').split(' '),
+);
 const HORS =
   /thesis|internship|work experience|work practi[sc]e|literature study|research project|seminar|hackathon|grant writing|scientific writing|introduction to .*stud(ies|ying)|atmospher|wind |electrochem|spectroscopy|photonics/i;
 
@@ -51,18 +61,23 @@ const lecteur: LecteurEurope = {
   universite: 'lut-university-fi',
   preuveLangue: { texte: 'Champ « possibleAttainmentLanguages » de chaque fiche Sisu : anglais seulement.', url: `${BASE}/student/search` },
   portee:
-    'Cours de 2026-2027 dont le code commence par CT, BM20A, BM40A, BL40A ou BL50A et qui se donnent en anglais seulement ; heures non publiées. ' +
+    'Cours de 2026-2027 dont le code commence par CT, BM20A, BM40A, BL40A ou BL50A, plus un choix de cours BH (énergie, environnement), CS (génie industriel) et A (gestion), donnés en anglais seulement ; heures non publiées. ' +
     'Sans les mémoires, stages et séminaires.',
   delaiMs: 1000,
   async collecter(lire) {
     const ids = new Map<string, string>();
-    for (const q of PREFIXES) {
+    for (const q of [...PREFIXES, ...PREFIXES_SUJETS]) {
       const url = `${API}/course-unit-search?universityOrgId=${UNIV}&curriculumPeriodId=${PERIODE}&uiLang=en&fullTextQuery=${q}&start=0&limit=1000`;
       const r = JSON.parse((await lire(url)).corps.toString('utf8')) as {
         searchResults: { id: string; code: string; name: string; attainmentLanguageUrns: string[] }[];
       };
       for (const c of r.searchResults)
-        if (c.code.startsWith(q) && !HORS.test(c.name) && c.attainmentLanguageUrns.join() === 'urn:code:language:en') ids.set(c.code, c.id);
+        if (
+          c.code.startsWith(q) &&
+          (SUJETS.has(c.code) || (PREFIXES.includes(q) && !HORS.test(c.name))) &&
+          c.attainmentLanguageUrns.join() === 'urn:code:language:en'
+        )
+          ids.set(c.code, c.id);
     }
     const cours: CoursEurope[] = [];
     for (const [, id] of [...ids].sort(([a], [b]) => a.localeCompare(b))) {
