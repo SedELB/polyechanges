@@ -142,6 +142,7 @@
 }
 
 .station {
+  position: relative;
   grid-row: 1 / 4;
   display: grid;
   place-items: center;
@@ -173,16 +174,30 @@
     inset 0 0 0 9px var(--echange);
 }
 
+/* Avertissement ou cadenas : sur la station, pour que rien ne déborde à droite du sigle, là où passent les lignes. */
+.pastille {
+  position: absolute;
+  top: calc(-1 * var(--e2));
+  left: var(--e3);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+/* Trop étroit pour le sigle et ses crédits : les crédits s'effacent en entier (ils restent au survol). */
 .tete {
   display: flex;
-  align-items: center;
-  gap: var(--e1);
+  flex-wrap: wrap;
+  column-gap: var(--e1);
   height: var(--e5);
+  overflow: hidden;
+  line-height: var(--e5);
 }
 
 .sigle {
+  overflow: hidden;
   font-size: var(--t-corps);
   font-weight: 700;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -203,51 +218,74 @@
   white-space: nowrap;
 }
 
-.cours .titre,
-.hors {
+.cours .titre {
   grid-column: 2;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
   overflow: hidden;
 }
 
-/* Un écran bas : une ligne par texte, le reste au survol. */
-.serre .cours .titre {
+/* Une seule ligne : elle se coupe à la lettre près, le reste est au survol. */
+.cours.une .titre,
+.hors {
+  grid-column: 2;
   display: block;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.cours .hors {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--e2);
-  white-space: nowrap;
-}
-
-.hors > :first-child {
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-/* Un cours choisi garde le cadre de sa case : il se change, les autres non. */
+/* Un cours choisi garde le cadre de sa case, avec de l'air autour du texte. Un clic le retire, « Changer » le remplace. */
 .pose {
+  --air: var(--e1);
+
+  grid-template-rows: auto 1fr auto;
+  align-content: stretch;
+  background: var(--surface);
   box-shadow:
-    0 0 0 4px var(--surface),
-    0 0 0 5px var(--contour);
+    0 0 0 var(--air) var(--surface),
+    0 0 0 calc(var(--air) + 1px) var(--contour);
+}
+
+.serre .pose {
+  --air: 2px;
+}
+
+.pose .tete,
+.pose .titre {
+  margin-right: var(--e1);
+}
+
+.pose .hors,
+.pose.basse .titre {
+  margin-right: calc(var(--e7) + var(--e2));
+}
+
+.pose.basse .hors {
+  display: none;
 }
 
 .pose:hover,
 .pose.ouverte {
+  background: var(--surface);
   box-shadow:
-    0 0 0 4px var(--surface),
-    0 0 0 6px var(--primaire);
+    0 0 0 var(--air) var(--surface),
+    0 0 0 calc(var(--air) + 2px) var(--primaire);
 }
 
-.action {
+/* Posé sur le coin du cours, sur sa dernière ligne de texte. */
+.changer {
+  position: absolute;
+  height: var(--e5);
+  padding: 0 var(--e1);
+  border: 0;
+  background: none;
+  transform: translate(-100%, calc(-100% + var(--e1)));
   color: var(--primaire);
+  font-size: var(--t-petit);
   font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
 }

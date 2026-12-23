@@ -3,7 +3,7 @@
 <div
   class="defilement"
   #cadre
-  [class.serre]="carte.hauteur < 70"
+  [class.serre]="carte.lignes === 1"
   (scroll)="mesurerDefilement()"
   role="region"
   aria-label="Plan des cours et de leurs préalables"
@@ -49,24 +49,27 @@
       @if (n.cours) {
         @let m = modeDe(n.cours.sigle);
         @let place = n.emplacement;
+        @let bas = texteBas(n.cours, n.texteHorsGraphe);
+        @let titre = n.lignes - (bas ? 1 : 0);
         <button
           type="button"
           class="cours"
           [class.pose]="place"
           [class.ouverte]="place && caseOuverte() === place.id"
+          [class.une]="titre <= 1"
+          [class.basse]="titre === 0"
           [attr.data-sigle]="n.cours.sigle"
           [attr.data-case]="place?.id"
-          [attr.aria-expanded]="place ? caseOuverte() === place.id : null"
           [class.complete]="m === 'complete'"
           [class.echange]="m === 'echange'"
           [style.left.px]="n.x"
           [style.top.px]="n.y"
           [style.width.px]="carte.largeur"
-          [style.height.px]="carte.hauteur"
-          [attr.aria-pressed]="place ? null : m === mode()"
+          [style.height.px]="n.hauteur"
+          [attr.aria-pressed]="place ? true : m === mode()"
           [attr.aria-describedby]="'desc-' + n.cours.sigle"
-          [attr.title]="n.cours.titre + '. ' + description(n.cours)"
-          (click)="place ? ouvrirCase.emit(place.id) : clic.emit(n.cours.sigle)"
+          [attr.title]="n.cours.titre + (n.cours.credits === null ? '' : ', ' + n.cours.credits + ' cr') + '. ' + description(n.cours)"
+          (click)="clic.emit(n.cours.sigle)"
           (mouseenter)="actif.set(n.cours.sigle)"
           (mouseleave)="actif.set(null)"
           (focus)="actif.set(n.cours.sigle)"
@@ -76,39 +79,46 @@
             @if (m === 'complete') {
               <app-icone nom="valide" [taille]="16" />
             }
+            @if (averti().has(n.cours.sigle)) {
+              <app-icone class="alerte pastille" nom="alerte" [taille]="16" />
+            } @else if (jamais(n.cours)) {
+              <app-icone class="secondaire pastille" nom="cadenas" [taille]="16" />
+            }
           </span>
           <span class="tete">
             <span class="sigle">{{ n.cours.sigle }}</span>
-            @if (n.cours.credits !== null && !n.cours.libre) {
+            @if (n.cours.credits !== null && !place) {
               <span class="credits">{{ n.cours.credits }} cr.</span>
             }
-            @if (averti().has(n.cours.sigle)) {
-              <app-icone class="alerte marque-alerte" nom="alerte" [taille]="16" />
-            } @else if (jamais(n.cours)) {
-              <app-icone class="secondaire" nom="cadenas" [taille]="16" />
-            }
           </span>
-          <span class="titre">
+          <span class="titre" [style.-webkit-line-clamp]="titre">
             @if (stage(n.cours)) {
               <b>Été&nbsp;:</b>
             }
             {{ n.cours.titre }}
           </span>
-          @let bas = texteBas(n.cours, n.texteHorsGraphe);
-          @if (bas || place) {
-            <span class="hors">
-              <span>{{ bas }}</span>
-              @if (place) {
-                <span class="action">Changer</span>
-              }
-            </span>
+          @if (bas) {
+            <span class="hors">{{ bas }}</span>
           }
           <span class="visuellement-cache">, {{ m ? nomMode[m] : 'non coché' }}</span>
           <span class="visuellement-cache" aria-hidden="true" [id]="'desc-' + n.cours.sigle">{{ description(n.cours) }}</span>
         </button>
+        @if (place) {
+          <button
+            type="button"
+            class="changer"
+            [style.left.px]="n.x + carte.largeur"
+            [style.top.px]="n.y + n.hauteur"
+            [attr.aria-expanded]="caseOuverte() === place.id"
+            (click)="ouvrirCase.emit(place.id)"
+          >
+            Changer<span class="visuellement-cache"> {{ n.cours.sigle }}</span>
+          </button>
+        }
       } @else {
         <app-case
           class="section"
+          [class.une]="n.lignes === 1"
           [place]="n.emplacement!"
           [ouverte]="caseOuverte() === n.emplacement!.id"
           [autre]="casesAutres().has(n.emplacement!.cle)"
@@ -116,7 +126,7 @@
           [style.left.px]="n.x"
           [style.top.px]="n.y"
           [style.width.px]="carte.largeur"
-          [style.height.px]="carte.hauteur"
+          [style.height.px]="n.hauteur"
           (ouvrir)="ouvrirCase.emit($event)"
         />
       }

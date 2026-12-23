@@ -36,7 +36,11 @@ describe('remplir une case de la grille', () => {
       panneau,
       cours: () => cours().map((l) => texte(l.querySelector('strong'))),
       ligne: (sigle: string) => texte(ligne(sigle)),
-      ouvrir: (debut: string, rang = 0) => m.cliquer(laCase(debut, rang)),
+      /** Une case vide s'ouvre d'un clic ; remplie, c'est « Changer » qui l'ouvre. */
+      ouvrir: (debut: string, rang = 0) => {
+        const c = laCase(debut, rang);
+        return m.cliquer(c.dataset['sigle'] ? (c.nextElementSibling as HTMLElement) : c);
+      },
       agir: (sigle: string) => m.cliquer(ligne(sigle)?.querySelector('button')),
       dansLePanneau: (libelle: string) => m.cliquer([...panneau()!.querySelectorAll('button')].find((b) => texte(b).startsWith(libelle))),
       garde: () => JSON.parse(localStorage.getItem(CLE_CHOIX)!)[CLE_EXEMPLE],
@@ -73,7 +77,7 @@ describe('remplir une case de la grille', () => {
     expect(cours.dataset['case']).toBe(id);
     expect(cours.classList).toContain('echange');
     expect(cours.classList).toContain('pose');
-    expect(texte(cours.querySelector('.action'))).toBe('Changer');
+    expect(texte(cours.nextElementSibling)).toBe('Changer OPT1');
     expect(ou()).toEqual(avant);
     expect(element.querySelectorAll(`[data-case="${id}"]`)).toHaveLength(1);
     expect(texte(laCase(SPE, 1))).toContain('Choisir');
@@ -87,7 +91,31 @@ describe('remplir une case de la grille', () => {
     expect(echange()).toContain('0 cr.');
   });
 
-  it('un clic sur le cours choisi permet de le remplacer, sans toucher aux autres places', async () => {
+  it('un deuxième clic sur un cours choisi le retire, dans les deux modes ; la case et les autres cours restent', async () => {
+    const { ouvrir, agir, laCase, cliquer, garde, panneau, element, attendre } = await rendre();
+    await ouvrir(SPE);
+    await agir('OPT1');
+    await ouvrir(SPE, 1);
+    await agir('OPT2');
+    // Le mode est resté « Déjà complété » alors que le cours est en échange.
+    document.body.append(element);
+    await cliquer(laCase(SPE));
+    expect(document.activeElement).toBe(laCase(SPE));
+    element.remove();
+    expect(texte(laCase(SPE))).toContain('Choisir');
+    expect(laCase(SPE, 1).dataset['sigle']).toBe('OPT2');
+    expect(panneau()).toBeNull();
+    expect(garde()).toMatchObject({ aFaireEnEchange: ['OPT2'], dejaCompletes: [] });
+    expect(TestBed.inject(MessagesService).courant()?.texte).toBe('OPT1 retiré');
+    TestBed.inject(MessagesService).annuler();
+    await attendre();
+    expect(laCase(SPE).dataset['sigle']).toBe('OPT1');
+    await cliquer(element.querySelector<HTMLElement>('input[value="echange"]'));
+    await cliquer(laCase(SPE));
+    expect(texte(laCase(SPE))).toContain('Choisir');
+  });
+
+  it('« Changer » permet de le remplacer, sans toucher aux autres places', async () => {
     const { ouvrir, agir, panneau, ligne, garde, laCase } = await rendre();
     await ouvrir(SPE);
     await agir('OPT1');
@@ -162,7 +190,7 @@ describe('remplir une case de la grille', () => {
     expect(laCase(LIBRE).dataset['sigle']).toBe('MAT1');
   });
 
-  it('en mode échange, un clic coche une case libre ; un autre clic permet d’en changer ou de l’enlever', async () => {
+  it('en mode échange, un clic coche une case libre, un deuxième la décoche ; « Changer » ouvre ses cours', async () => {
     const { laCase, cliquer, ouvrir, panneau, garde, echange, dansLePanneau, element } = await rendre({ adresse: 'mode=echange' });
     expect(element.querySelector<HTMLInputElement>('input[value="echange"]')?.checked).toBe(true);
     expect(texte(laCase(LIBRE))).toContain('Cocher');
@@ -181,6 +209,11 @@ describe('remplir une case de la grille', () => {
     await dansLePanneau('Retirer');
     expect(garde().aFaireEnEchange).toEqual([]);
     expect(texte(laCase(LIBRE))).toContain('Cours au choix');
+    await dansLePanneau('Fermer');
+    await cliquer(laCase(LIBRE));
+    expect(garde().aFaireEnEchange).toEqual(['Cours libre 1']);
+    await cliquer(laCase(LIBRE));
+    expect(garde().aFaireEnEchange).toEqual([]);
   });
 
   it('en mode « Déjà complété », le panneau propose d’abord le cours libre', async () => {

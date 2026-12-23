@@ -50,10 +50,16 @@ curseur. Les concentrations « Orientations thématiques », « Axes de spécial
 proposées ; leurs données restent publiées.
 
 ### La grille tient sur un écran
-- Les mesures du plan suivent la place disponible : tout se voit sans défiler à 1920 × 945 et à 1536 × 730. Seuls des
-  avertissements « À vérifier » peuvent s'ajouter en dessous.
+- Les mesures du plan suivent la place disponible : tout se voit sans défiler dès 1280 px de large et 690 px de haut, panneau
+  ouvert compris. Les avertissements « À vérifier » s'ouvrent depuis la barre du bas, au lieu d'allonger la page.
+- **Les lignes ne touchent aucun texte.** Une rangée n'a que la hauteur de son texte ; tout ce qui reste va aux espaces entre les
+  rangées, où passent les lignes. Un test le vérifie sur une grille très chargée, à quatre tailles. L'avertissement et le cadenas
+  se posent sur la station, parce qu'à droite du sigle ils débordaient sur les lignes.
+- Écran bas : les titres passent sur une ligne pour garder cet espace. Le titre complet est au survol.
 - **Un cours choisi prend la place de sa case**, au même endroit, avec un cadre et « Changer ». Rien d'autre ne bouge (testé sur
   les 28 grilles).
+- **Recliquer un cours choisi le retire**, dans les deux modes ; « Annuler » le remet. « Changer » ouvre ses cours pour le
+  remplacer, ou pour dire qu'il est déjà complété.
 - Le stage d'été se met au bas de l'hiver qui le précède, au lieu de prendre une colonne.
 - Les grilles de 2022 à 2024 ne disent pas dans quel trimestre va chaque case. Elles suivent la répartition que Poly publie en
   2025 et 2026 pour les mêmes crédits.
