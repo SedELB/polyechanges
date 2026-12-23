@@ -2,14 +2,14 @@
   <div class="intro" [class.replie]="coursAdresse() && listes()">
     <div>
       <h1>Choisis tes cours d’accueil</h1>
-      <p class="secondaire">L’avis affiché vient d’une intelligence artificielle : jamais une équivalence officielle.</p>
+      <p class="secondaire">L’avis affiché vient d’une intelligence artificielle&nbsp;: jamais une équivalence officielle.</p>
     </div>
     <app-aide libelle="Comment ces cours sont-ils choisis ?">
       <p>
         <strong>1. Un calcul</strong> compare les descriptions et repère les cours les plus proches de chacun des tiens.
       </p>
       <p>
-        <strong>2. Une relecture</strong> : une intelligence artificielle lit les deux descriptions sans voir le résultat du calcul.
+        <strong>2. Une relecture</strong>&nbsp;: une intelligence artificielle lit les deux descriptions sans voir le résultat du calcul.
         Son avis décide de l’ordre. Chaque équivalence proposée a été lue deux fois, et l’avis le plus sévère est gardé. À avis égal, un cours donné en 2026
         passe avant un cours qui est seulement au catalogue.
       </p>
@@ -49,6 +49,9 @@
                   <li><ng-container [ngTemplateOutlet]="ligne" [ngTemplateOutletContext]="{ $implicit: x }" /></li>
                 }
               </ul>
+              @if (meilleurs().length > 1) {
+                <button type="button" class="bouton" (click)="retenirMeilleurs()">Retenir les {{ meilleurs().length }} meilleurs équivalents</button>
+              }
             } @else {
               <p class="aucun">Aucun pour l’instant. <a routerLink="/grille">Coche-les dans ta grille</a>, ou pars des cours ci-dessous.</p>
             }

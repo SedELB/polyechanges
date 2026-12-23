@@ -42,6 +42,29 @@ describe('EtapeCorrespondance', () => {
     expect(element.textContent).toContain('jamais une équivalence officielle');
   });
 
+  it('retient d’un coup le meilleur équivalent de chaque cours, et l’annule d’un coup', async () => {
+    const correspondances = CORRESPONDANCES.correspondances.map((p) =>
+      p.sigle === 'EXM2000' && p.coursHote === 'h2'
+        ? { ...p, relecture: { jugement: 'moyenne' as const, raison: 'Raison d’exemple.', relueLe: '2000-01-01' } }
+        : p,
+    );
+    const { cliquer, bouton, element } = await rendre({
+      aFaireEnEchange: ['EXM1000', 'EXM2000'],
+      fichiers: { ...FICHIERS_EXEMPLE, 'data/correspondances/exemple-aa.json': abrege({ ...CORRESPONDANCES, correspondances }) },
+    });
+    const parcours = TestBed.inject(ParcoursService);
+    await cliquer(bouton('Retenir les 2 meilleurs équivalents'));
+    expect(parcours.retenus()).toEqual({ EXM1000: 'h1', EXM2000: 'h2' });
+    expect(element.textContent).not.toContain('meilleurs équivalents');
+    TestBed.inject(MessagesService).annuler();
+    expect(parcours.retenus()).toEqual({});
+  });
+
+  it('ne propose pas deux fois le même cours d’accueil', async () => {
+    const { element } = await rendre({ aFaireEnEchange: ['EXM1000', 'EXM2000'] });
+    expect(element.textContent).not.toContain('meilleurs équivalents');
+  });
+
   it('propose d’abord l’équivalence, même à 25 %, et met à part ce qui est faible ou non relu', async () => {
     const { premiere, groupes } = await rendre({ aFaireEnEchange: ['EXM2000'], adresse: 'cours=EXM2000' });
     expect(texte(premiere()?.querySelector('.avis'))).toBe('Équivalence moyenne');

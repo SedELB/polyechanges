@@ -80,3 +80,7 @@ h2:focus {
   break-inside: avoid;
   padding-bottom: var(--e1);
 }
+
+.liste + .bouton {
+  margin-top: var(--e3);
+}
