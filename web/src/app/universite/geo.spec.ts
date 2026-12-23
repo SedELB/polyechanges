@@ -36,6 +36,12 @@ describe('regrouper', () => {
     ]);
   });
 
+  it('réunit deux groupes dont les centres se rapprochent : aucun marqueur n’en cache un autre', () => {
+    // « c » forme son propre groupe, puis « d » tire le premier groupe vers lui.
+    const g = regrouper([{ id: 'a', x: 0, y: 0 }, { id: 'c', x: 25, y: 0 }, { id: 'd', x: 20, y: 0 }], 24);
+    expect(g).toEqual([{ ids: ['a', 'd', 'c'], x: 15, y: 0 }]);
+  });
+
   it('sépare les points quand le zoom les éloigne', () => {
     expect(regrouper([{ id: 'a', x: 0, y: 0 }, { id: 'b', x: 30, y: 0 }], 24)).toHaveLength(2);
   });

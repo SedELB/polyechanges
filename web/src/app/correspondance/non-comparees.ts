@@ -14,6 +14,16 @@ const RAISONS: { raison: Raison; libelle: string; court: string }[] = [
     libelle: 'Description en chinois seulement : non comparée',
     court: 'description en chinois seulement',
   },
+  {
+    raison: 'description-francais-seulement',
+    libelle: 'Description en français seulement : non comparée',
+    court: 'description en français seulement',
+  },
+  {
+    raison: 'description-autre-langue',
+    libelle: 'Description dans une autre langue : non comparée',
+    court: 'description dans une autre langue',
+  },
   { raison: 'description-absente', libelle: 'Description non disponible', court: 'description non disponible' },
   {
     raison: 'cycles-superieurs-fermes',

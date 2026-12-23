@@ -53,6 +53,20 @@ main:focus {
   text-decoration: none;
 }
 
+.equivalences {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  margin-left: auto;
+  color: var(--encre);
+}
+
+.equivalences.active {
+  font-weight: 700;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--echange);
+}
+
 .marque:hover {
   text-decoration: underline;
 }

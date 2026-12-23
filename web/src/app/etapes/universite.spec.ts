@@ -38,6 +38,34 @@ describe('EtapeUniversite', () => {
     expect(lignes.find((l) => l.includes('BB'))).toContain('sans position sur le globe');
   });
 
+  const fichiers = {
+    ...FICHIERS_EXEMPLE,
+    'data/universites.json': universites,
+    'data/couverture.json': {
+      'exemple-aa': { cours: 0, sigles: [], raison: 'Raison d’exemple.' },
+      'exemple-bb': { cours: 9, sigles: ['EXM1000', 'EXM2000', 'HORS9999'] },
+    },
+  };
+
+  it('classe les universités par nombre de cours équivalents de la grille', async () => {
+    const { element, attendre } = await rendre({ fichiers, aFaireEnEchange: ['EXM1000'], adresse: 'fiche=exemple-bb' });
+    const lignes = () => [...element.querySelectorAll('.liste a')].map(texte);
+    expect(lignes()[0]).toContain('BB');
+    expect(lignes()[0]).toContain('2 cours équiv.');
+    expect(lignes()[1]).toContain('cours non lus');
+    expect(texte(element.querySelector('.fiche section'))).toContain('2 cours de ta grille ont un équivalent ici, dont 1 sur 1 à faire en échange.');
+    const tri = element.querySelector<HTMLSelectElement>('#tri')!;
+    tri.value = 'nom';
+    tri.dispatchEvent(new Event('change'));
+    await attendre();
+    expect(lignes()[0]).toContain('AA');
+  });
+
+  it('dit pourquoi les cours d’une université manquent', async () => {
+    const { element } = await rendre({ fichiers, adresse: 'fiche=exemple-aa' });
+    expect(texte(element.querySelector('.fiche section'))).toContain('Raison d’exemple.');
+  });
+
   it('ouvre la fiche par l’adresse : textes MoveOn tels quels avec leur source, « Non disponible » sinon', async () => {
     const { element } = await rendre({ adresse: 'fiche=exemple-bb' });
     expect(texte(element.querySelector('.fiche h2'))).toBe('Université d’exemple BB');
