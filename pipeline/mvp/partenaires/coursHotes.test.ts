@@ -207,6 +207,11 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           104,
         ],
         [
+          "ecole-nationale-superieure-de-techniques-avancees-fr",
+          68,
+          1,
+        ],
+        [
           "ecole-polytechnique-fr",
           145,
           40,
@@ -230,6 +235,11 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr",
           107,
           53,
+        ],
+        [
+          "imt-mines-albi-fr",
+          37,
+          1,
         ],
         [
           "imt-mines-ales-fr",
@@ -342,6 +352,11 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           56,
         ],
         [
+          "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-industriales-etsii-es",
+          29,
+          8,
+        ],
+        [
           "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-informaticos-etsiinf-es",
           20,
           20,
@@ -357,6 +372,11 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           109,
         ],
         [
+          "universitat-politecnica-de-catalunya-escola-d-enginyeria-de-barcelona-est-eebe-es",
+          18,
+          0,
+        ],
+        [
           "universitat-politecnica-de-catalunya-escola-d-enginyeria-de-telecomunicacio-i-aeroespacial-de-castelldefels-eetac-es",
           61,
           0,
@@ -370,6 +390,11 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           "universitat-politecnica-de-catalunya-facultat-d-informatica-de-barcelona-fib-es",
           108,
           101,
+        ],
+        [
+          "universitat-politecnica-de-valencia-es",
+          68,
+          0,
         ],
         [
           "universite-catholique-de-louvain-be",

@@ -5,6 +5,7 @@ import { type CoursPolyResume, type Equivalent, LIBELLES_NON_COMPARE } from '@sh
 import { map } from 'rxjs';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
+import { filtresAdresse } from '../commun/filtres-adresse';
 import { donneesDe, lecture } from '../commun/lecture';
 import { MessagesService } from '../commun/messages';
 import { AVIS, HORS_LISTE, langueDuCours, NIVEAU, pourcent } from '../correspondance/paire';
@@ -54,18 +55,23 @@ export class Equivalences {
   private readonly tous = computed(() => donneesDe(this.lectureCours()) ?? []);
 
   protected readonly recherche = signal('');
-  protected readonly maGrille = signal(false);
-  protected readonly enFrancais = signal(false);
-  protected readonly pays = signal<string | null>(null);
+  protected readonly filtres = filtresAdresse();
+  protected readonly maGrille = computed(() => this.filtres.lire('grille') === '1');
+  protected readonly enFrancais = computed(() => this.filtres.lire('fr') === '1');
+  /** Le pays de l'adresse, s'il est dans la liste. */
+  protected readonly pays = computed(() => this.lesPays().find((p) => p.code === this.filtres.lire('pays'))?.code ?? null);
+
+  /** Un filtre sur les équivalents eux-mêmes : les nombres de la liste le suivent. */
+  protected readonly filtre = computed(() => this.pays() !== null || this.enFrancais());
 
   /** Les cours comparés qui répondent à la recherche : avec un équivalent d'abord, et les cours de grille avant ceux au choix. */
   protected readonly liste = computed(() => {
     const mots = plat(this.recherche()).split(/\s+/).filter(Boolean);
     const grille = this.maGrille() ? this.dossier.parSigle() : null;
-    const pays = this.pays();
+    const filtre = this.filtre();
     return this.tous()
       .filter((c) => c.raison === null && (!grille || grille.has(c.sigle)) && mots.every((m) => plat(`${c.sigle} ${c.titre}`).includes(m)))
-      .filter((c) => (!pays || c.pays.includes(pays)) && (!this.enFrancais() || c.enFrancais > 0))
+      .filter((c) => !filtre || this.nombre(c) > 0)
       .sort(
         (a, b) =>
           Number(a.equivalents === 0) - Number(b.equivalents === 0) ||
@@ -76,7 +82,7 @@ export class Equivalences {
   protected readonly charge = computed(() => this.tous().length > 0);
   protected readonly couverts = computed(() => this.tous().filter((c) => c.equivalents > 0).length);
   protected readonly lesPays = computed(() =>
-    [...new Set(this.tous().flatMap((c) => c.pays))].map((code) => ({ code, nom: nomPays(code) })).sort((a, b) => a.nom.localeCompare(b.nom, 'fr')),
+    [...new Set(this.tous().flatMap((c) => Object.keys(c.pays)))].map((code) => ({ code, nom: nomPays(code) })).sort((a, b) => a.nom.localeCompare(b.nom, 'fr')),
   );
   /** Les cours que le site ne compare pas, regroupés par raison. */
   protected readonly nonCompares = computed(() => {
@@ -164,9 +170,14 @@ export class Equivalences {
       .join(' · ');
   }
 
+  /** Les équivalents d'un cours dans le pays choisi, ou donnés en français. */
+  protected nombre(c: CoursPolyResume): number {
+    const pays = this.pays();
+    return Object.entries(c.pays).reduce((n, [code, compte]) => n + (!pays || code === pays ? compte[this.enFrancais() ? 1 : 0] : 0), 0);
+  }
+
   protected sansFiltre(): void {
-    this.pays.set(null);
-    this.enFrancais.set(false);
+    this.filtres.ecrire({ pays: null, fr: null });
   }
 
   protected choisie(id: string): boolean {

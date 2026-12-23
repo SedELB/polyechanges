@@ -1,0 +1,770 @@
+{
+  "universite": "universidad-pontificia-comillas-madrid-icai-school-of-engineering-es",
+  "cours": [
+    {
+      "code": "DCIA-MUIINT-111",
+      "titre": "Database Design",
+      "credits": 4.5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000015552&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Software has two dimensions: logic, which computes and is then gone, and data, which remembers and must stay right for years. This course owns the data dimension. It teaches students to design a relational database that says what the business means, to build it so that the database itself guarantees what has to stay true, and to question it: to ask a precise question of data, and to tell a right answer from a merely plausible one. Data outlives the programs that produce it, and its quality decides what an organization is able to know about itself. The age of AI raises that stake rather than lowering it: analytics, automation and language models are worth what the data underneath them is worth, and a schema that does not say what it means yields confident answers that are quietly wrong. The engine used is PostgreSQL, but the subject is databases: standard SQL and relational reasoning transfer to any engine, and what is specific to one product is flagged as such. Graduates of this master build for organizations that need agility rather than hyperscale infrastructure, and most “the database is the problem” stories turn out to be “we did not know the tool”. The syllabus is therefore built to close the usual wrong reasons for abandoning a relational database — slow queries, connected data, semi-structured data, text search, history, dates and time zones, growth past one machine — each paired with the capability that removes it. It closes on the honest opposite question: when leaving genuinely is the right decision, and how to tell that case from a campaign.",
+        "plan": "Theory\nBlock A — Foundations and core operations (Units 1–4)\nUnit 1. Foundations and the meaning of NULL — software’s two dimensions, logic and data · what a\ndatabase solves over a spreadsheet, and what does not belong in one · SQL as a declarative ISO standard\n· the relational model, primary and alternate keys, and reasoning about identity · the types the course uses,\nexact numerics against floating point, and timestamptz as an instant · NULL, three-valued logic and the\nempty string · reading a crow’s-foot ER model · running SQL from Python with parameterized queries, and\nthe transaction a connection opens\nUnit 2. Asking questions with SELECT — projection and computed expressions · text functions · WHERE\npredicates, and the traps a nullable column sets · ordering, and why text does not sort the human way ·\npaging with LIMIT and OFFSET · the logical order of execution\nUnit 3. Combining data: joins, set operations, CTEs, views and recursion — why join, and the fan-out\neffect · inner and outer joins, and the anti-join · how the shape of a relationship decides the join · set\noperations · CTEs and views, and what a view does not buy · recursive queries over a hierarchy of unknown\ndepth\nUnit 4. Creating tables and changing data — CREATE TABLE, types, defaults and the four kinds of\nconstraint · ALTER TABLE on a table that already holds data · set-based INSERT, UPDATE and DELETE,\nand the N+1 problem · RETURNING and upsert · the missing-WHERE danger, and the transaction that\ncatches it · referential integrity felt from the DELETE a foreign key refuses\nBlock B — Database design (Units 5–6)\nUnit 5. Database design I: modeling by meaning — the conceptual, logical and physical levels of a model\n· identify the concept each table is about, and that time is part of it · the three data natures — current state,\nevents and analytical — and the rule that one table holds one nature · the Draft, Request and Historical\npatterns, and why a soft-delete flag is a trap · the three degrees of a relationship — optional, mandatory and\nexistential — and weak entities · cardinality and the junction table · building a crow’s-foot ER model and\nclassifying every table of it\nUnit 6. Database design II: normalization — redundancy, and the update, insert and delete anomalies ·\nfunctional dependencies and lossless decomposition · the normal forms from 1NF to 5NF, used as a check\nrather than as a recipe · what the ladder cannot see: time, and a weak entity’s key · the pairing with the\ndesign method of Unit 5, and the order in which the check is run\nBlock C — Constraints, integrity and aggregation (Units 7–8)\nUnit 7. Constraints, audit columns and aggregation — CHECK in its three shapes · multi-column\nUNIQUE · weak entities in DDL, and the two-column foreign key that follows · which UNIQUE a foreign key\nmay aim at · naming constraints, and adding one to a table that already holds rows · structural integrity\nagainst a business rule, and validation as defence in depth · control and audit columns, which of them a\ntable earns, and why the decision has a deadline · aggregates, GROUP BY, NULL in aggregates, HAVING,\nand the two join traps\nUnit 8. Transactions and concurrency — what a transaction is, and atomicity · snapshots, and what an\nisolation level is · the three anomalies, met as events before they are named · delimiting a transaction from\nPython · the lost update and its three cures · row locks and deadlocks · ACID as a name for guarantees\nalready understood, and how big one job should be\nBlock D — Scale, and the system around it (Units 9–10)\nUnit 9. Indexing, subqueries and searching text — what an index is, and the ones a schema already has\n· why a foreign key has none · composite indexes, where the column order is the design · when to create\none, and reading EXPLAIN and EXPLAIN ANALYZE · subqueries in their four shapes, and NOT IN against\nNOT EXISTS · searching text by word — full-text search, stemming and ranking — and by meaning, with\nembeddings and vector distance · what the pair is for: answering a question with AI over your own rows\nUnit 10. Beyond one database — returning a parent with its children as JSON · a JSON document in a\ncolumn, and what the database stops promising · rows against columns, and the second copy a system that\nneeds both answers keeps · transactions across a boundary: the dual-write problem and the transactional\noutbox · where a database may be cut in two · a system that owns rows your schema names · growing up\nbefore out, read replicas, CQRS and replication lag · source of truth against system of record, and the\nmaturity of an organization\nBlock E — Beyond the relational database (Unit 11)\nUnit 11. Beyond the relational database — what this database is genuinely bad at, and the crafts that\nbelong to somebody else · what document stores, key-value stores, graph databases and search engines\nactually are · what lies outside, and what the database already gives you · where you are standing: a size\narrived at by arithmetic, and which kind of system · five tests for what you are offered · failures worth being\nable to name · why the pressure exists · and where leaving genuinely is the right answer\nLaboratory\nLab 1. Setting up the environment — the tools; PostgreSQL in a single Docker container; a database of\nthe student’s own with its encoding, its sorting rule and its time zone stated rather than inherited; the Python\nenvironment; and a first parameterized query. Worked individually before the first laboratory session, and\nnot marked.\nLab 2. A plant’s questions, answered from Python — filtering, sorting and paging, every value bound as\na parameter, and the column the user sorts by taken from an allow-list.\nLab 3. Multi-table questions — deciding what each answer is about; the gaps only an outer join shows; set\noperations and a CTE; changing a view the whole shop floor reads; and walking a parts explosion of unknown\ndepth.\nLab 4. A distribution center’s day — building a small register; loading delivery notes and resolving the\nsupplier’s codes against our own tables; a load that is safe to run twice; and changing and removing data\nset-based, timed against one call per row.\nLab 5. Design: a clinic that has run out of paper — turning what somebody says into a schema. What is\nhanded in is the SQL that creates it, with the comments that justify the design.\nLab 6. Design: a festival that ran on somebody’s memory — the same exercise in a world of its own,\nwhere the weight is in the keys and the requirements arrive being corrected.\nLab 7. A hotel group whose database is not keeping its design — putting the rules in, including onto\ntables that already hold rows; deciding what each row records about itself; and answering the group’s\nquestions about groups of rows.\nLab 8. A theatre box office, two connections at once — an atomic sale; the anomalies a snapshot is\nsubject to; and the lost update, produced and then cured three ways.\nLab 9. A parcel courier with a stopwatch — measure, index, measure again; the subquery whose cost\nwas never the subquery; and searching free text by word instead of by letters.\nFinal project\nWorking in small teams, students will design a database for a case of their own — a longer case than those\nof Units 5 and 6 — implement it in PostgreSQL, load data into it from files, and produce a set of reports,\neach one an SQL query and its result. The design and the reasoning behind it are what is assessed. The\nbrief is issued during the course.",
+        "langue": "en",
+        "source": {
+          "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000015552&c=2027&i=en-GB",
+          "consulteLe": "2026-12-23",
+          "sha256": "7bd5675644e50a65a31982b2ef5fcfadad6fd2f83dedbcf5adbda668fdeb3cfe"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DCIA-MUIINT-121",
+      "titre": "LLM and AI Agents",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000015208&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DCIA-MUIINT-122",
+      "titre": "MLOps",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000015209&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DEA-OPT-431",
+      "titre": "Automotive Electronics",
+      "credits": 3,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000003558&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of this course is to introduce the modern electronic devices and systems with applications in automotive electronics industry. The underlying physics of devices, their functional characteristics, fabrication technologies, design of the electronic devices and systems will be covered. This course provides an overview of the electronic systems found in automotive designs including critical systems, navigation, sensoring, interfacing, safety systems and communication systems. The course also reviews trends in automotive electronics as well as issues (such asproduction techniques, cost, reliability and systems integration) that are driving the industry with a couple of visits to the Bosch industrial plant and laboratories included. As a result, they will be able to develop electronic systems for the car industry or third party industries in which a solid background in the topic is often requested.",
+        "plan": "SECTION 1: Automotive Electronics Fundamentals\nThis section aims to fundamentals to electronics in vehicles.\nSECTION 2: Electronic Systems\nThis section introduces specific and basic electronics on board vehicles.\nSECTION 3: Safety and Security Systems\nThis section addresses safety and security systems electronics.\nSECTION 1: Automotive Electronics Fundamentals\nThis section aims to fundamentals to electronics in vehicles.\nT1: Introduction to Automotive Engineering\n1.1 Overview of vehicle electronic systems\n1.2 Review the trends in automotive electronics as well as issues that are driving the automotive industry.\nT2: Fundamentals of Automotive Electronics\n2.1 Integration of electronic components and systems in vehicles.\n2.2 Embedded processors and microcontrollers.\n2.3 Interfaces to peripherals and to sensors\nSECTION 2: Electronic Systems\nThis section introduces specific and basic electronics on board vehicles.\nT3: Automotive Communications Systems\n3.1 Introduction to communications standards.3.2 Introduction to networks, safety critical issues and reliability.\n3.3 Communication protocols for automotive application. CAN, LIN Bus and others.\n3.4 Telematics for automotive applications.\n3.5 GPRS, GPS for use in and automotive environment.\nT4: Automotive Control and Power Systems\n4.1 Electronic control methods (analogue and digital).\n4.2 Stability algorithms for control (cruise control, traction control).\n4.3 Actuator limiting, wind-up, gain scheduling and others.\n4.4 Energy management strategies: regenerative breaking, start-stop, torque boost.\n4.5 Sensing and control systems. Interfacing using power devices.\nT5: Sensors and Interfacing\n5.1 Introduction to electronic instrumentation for sensors: temperature, distance, velocity, speedometer, anti-collision and others.\n5.2 Interfacing electronics with Operational Amplifiers.\n5.3 DA/AD converters, limitations, topologies and processing for sensors.\nSECTION 3: Safety and Security Systems\nThis section addresses safety and security systems electronics\nT6: Automotive Security: Active and Passive Systems\n6.1 Introduction to security systems, from passive to active.\n6.2 Passive system electronics: Airbag and sensors\n6.3 Active systems electronics: Antilock-breaking system (ABS), Electronic Stability Program (ESP), Anti-slip regulation (ASR) and others\nT7: Driver Assistance Systems\n7.1 Advanced active systems electronics: ACC\n7.2 Active safety system applications: lane detection, blind spot, crash avoidance control electronics.\nT8: Production Techniques\n8.1 Overview of the Manufacturing process for ultrasound and airbag sensors.\n8.2 Quality managementT9: Automotive Diagnostics Techniques.\n9.1 Diagnosis evolution\n9.2 Parameter monitoring\n9.3 Functional test\n9.4 Central unit programming\n9.5 Diagnosis SW and HW\nT10: Visit (2) to Bosch Industrial Automotive Factory and Laboratories",
+        "langue": "en",
+        "source": {
+          "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000003558&c=2027&i=en-GB",
+          "consulteLe": "2026-12-23",
+          "sha256": "2a27da8c024e519081c80fda0b1232e9aca6ed55596c14ab866b7c865d4cedba"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DEA-OPT-438",
+      "titre": "Aerospace Electronics",
+      "credits": 3,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000005356&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Contextualization of the Course Contribution to the Professional Profile of the Degree The aim of this course is twofold: 1. Understanding the Space Market: Students will gain insights into the space market, its constraints, the main actors, and the primary products: the spacecraft and the science obtained. 2. Development Process of Space Electronics: Students will go through the complete development process of a space electronics product, typically an equipment (hardware/software). Course Coverage Technologies, Tools, and Methods:Designing electronic equipment. Overview of electronic systems and equipment found in spacecraft developments such as power, data handling, and instrumentation. Cost Impact Overview: Understanding the cost impacts derived from design and development activities. Practical Exposure: Includes a visit to a top engineering facility (2 or 3 sessions) to provide an overview of development facilities (assembly/testing/software) and to experience a working day in a real environment with dedicated engineering support from experts in the area.",
+        "plan": "SECTION 1: Introduction to Space Market\nThis section aims to understand the specific constraints, needs, and context of the space market.\nChapter 1: Introduction to space market\n1.1 Overview of S/C types\n1.2 Main actors and normative in space product development: constraints and context of space products\nChapter 2: Constraints and context of space products\n2.1 Main factors constraining the development of an electronic component in a space application\n2.2 Comparison between on-ground equipment and on-board equipment: Figures and size of space electronics in comparison to\non-ground equipment\nSECTION 2: Introduction to main electrical S/C subsystems and\nequipment\nThis section introduces the power and data handling subsystems, providing an overview of typical units both on platform and payload\n(optical instruments).\nChapter 3: Power subsystem\n3.1 Power subsystem architecture: main elements\n3.2 Power subsystem elements sizing: solar panel, batteries, power distribution\nChapter 4: Data handling subsystem and equipment\n4.1 Data handling subsystem architecture: main elements (antennas, processor...)4.2 Typical space application equipment\nSECTION 3: Designing electronic equipment for space\napplications\nThis section deals with the process, methods, and tools to design electronic equipment for space application.\nChapter 5: Specification preparation\n5.1 How to prepare a specification – contents – requirements flow down (trace and applicability)\n5.2 Requirement classification\n5.3 Sizing requirements vs. non-sizing requirements\nChapter 6: Parts selection\n6.1 EEE engineering\n6.2 EEE parts – how are these selected?\nChapter 7: Design and dependability analysis: introduction\nThis section deals with the analysis to be carried out to assess a design and its performance.\n7.1 Worst Case Analysis: concepts and purpose\n7.2 Parts Stress Analysis: concept and purpose\nSECTION 4: Introduction to electronics equipment development\nThis section introduces the phases, methods, and tools, and the product generated when designing electronic equipment for space\napplications.\nChapter 8: Development process\n8.1 Development vs. design\n8.2 Phases and life-cycles. Reviews\n8.3 Main elements for the development of equipment\n8.4 Design documentation\nChapter 9: Visit to a top engineering facility or equivalent activity (Gaming Activity): Space Electronics Design & Development",
+        "langue": "en",
+        "source": {
+          "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000005356&c=2027&i=en-GB",
+          "consulteLe": "2026-12-23",
+          "sha256": "2f1c478a1cf27d4fbe9857759ff17512f3b18b39228fb2cc5c8935636685c8c7"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DEA-SAP-235",
+      "titre": "Introduction to Electric and Electronic Circuits",
+      "credits": 7.5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000004191&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DEAC-MIINT-521oc",
+      "titre": "Autonomous Mobile Robots",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000013443&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Industry 4.0 is fostering collaboration between humans and robots, which must be able to safely share the same workspace. Autonomous mobile robots can operate in an intelligent and orchestrated manner with minimal human intervention to optimize processes, improve flexibility, and enable mass customization. For example, replacing conveyor belts to transport materials around the factory floor while avoiding obstacles, coordinating with their fleet mates, and identifying in real-time where they need to pick up and drop off. This course is designed as an introductory walk through all the modules that allow a mobile robot to behave autonomously. By the end of the course, students will have well-formed criteria to choose the most appropriate sensors and kinematic configuration for a given application, understand the most common localization and planning algorithms, and have hands-on experience with ROS 2, the de facto standard open- source framework used by researchers and developers around the world to build robotics applications.",
+        "plan": "Theory\nUnit 1. Introduction to robotics\n1.1 The history of robotics\n1.2 Types of robots (industrial manipulators, collaborative robots, wheeled, legged, flying…)\n1.3 The see-think-act cycle\nUnit 2. Perception\n2.1 Robot sensors (encoders, range sensors, radar, LiDAR, cameras…)\n2.2 Fundamentals of computer vision\nUnit 3. Wheeled kinematics\n3.1 Types of wheels\n3.2 Holonomic vs. non-holonomic systems\n3.3 Forward and inverse kinematics of a differential drive robot\n3.4 Other kinematic configurations (tricycle, Ackermann, robots with omni and Mecanum wheels…)\nUnit 4. Robot Operating System (ROS 2)\n4.1 What is ROS?\n4.2 File system\n4.3 Computational graph (nodes, parameters, messages, topics, services, actions…)\n4.4 ROS 2 in Python\n4.5 Launch files\n4.6 Visualization and debugging tools\nUnit 5. Localization\n5.1 Histogram filters (Markov localization)\n5.2 Kalman filters\n5.3 Particle filters (Monte Carlo localization)\n5.4 Introduction to SLAM (Simultaneous Localization and Mapping)\nUnit 6. Path planning\n6.1 Grid methods: A*\n6.2 Roadmap methods: Visibility graphs and generalized Voronoi diagrams (GVD)\n6.3 Sampling methods: Probabilistic roadmaps (PRM) and rapidly exploring random trees (RRT, RRT*)\n6.4 Virtual potential fields\nUnit 7. Path tracking\n7.1 Follow-the-carrot\n7.2 Pure pursuit\n7.3 Other path-tracking techniques (Stanley, LQR, MPC…)\nLaboratory\nLab 1. Wall following\nIn the first lab session, students will become familiar with ROS 2 and CoppeliaSim, the robot simulator used\nthroughout the course. They will build a Python application (ROS 2 node) to command a simulated differential\ndrive robot to follow a wall. The goal is to understand the publisher/subscriber mechanism and allow the\nrobot to explore an unknown environment without crashing.\nLab 2. Particle filter localization\nThe aim of this session is that students improve their understanding of the particle filter algorithm. Building\non the previous lab assignment, they will implement a basic particle filter from scratch on a new node that\nwill make the robot localize itself as it safely moves following the walls.\nLab 3. Path planning with A*\nIn the third lab session, students will implement an A* node to plan the path from a known initial pose to a\ngiven destination. The path will be smoothed to make it easier to follow regardless of the robot’s kinematics.\nLab 4. Pure pursuit tracking\nFinally, students will program a tracking node to follow the smoothed path from the previous session.\nFinal project\nThe final project is an integration activity in which every team will bring together and refine all the modules\ndeveloped during the lab assignments. The simulated robot will start at a random position in a new larger\nenvironment, will have to first localize itself within a known map, and then race to reach a given destination.\nThere will be a competition in which extra credit will be awarded.",
+        "langue": "en",
+        "source": {
+          "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000013443&c=2027&i=en-GB",
+          "consulteLe": "2026-12-23",
+          "sha256": "0e8f9fce4756ee21b1e424ab7dd92944b84f188cc338607cd520a4b097163afa"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DEAC-MIINT-527oc",
+      "titre": "Internet of Things",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000013458&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "With economies of scale for sensors and other devices and the steady improvement in communication infrastructure, in the new industrial operation practice many connected devices (IoT) report information from ubiquitous locations. The collected data are stored in databases and data warehouses which are increasingly more commonly hosted in the Cloud, where the information they contain is extracted and used to improve companies’ efficiency. This new context requires a fast, reliable, and secure communication concept. In this course, we will thoroughly review the most important concepts, protocols, and technologies so that students are able to understand and implement the IoT technology that supports the operation of a growing number of companies today. By the end of the course, students will: § Understand how industrial systems based on IoT work. § Know the most important communication technologies, protocols and frameworks. § Know today’s IoT trends.",
+        "plan": "Theory\nUnit 1. Introduction\n1.1 Motivation. Overview of the current impact of IoT in industry\n1.2 Overview of the protocol stack\n1.3 Communications paradigms: Client-Server vs Publish-Subscribe\nUnit 2. Hardware platforms for IoT\n2.1 Raspberry Pi\n2.2 Arduino\n2.3 Other available solutions (ESP32, PIC, Particle)\n2.4 Hardware platform comparison. Use cases and design exercises\nUnit 3. Communication technologies\n3.1 IEEE 802.15.4/Zigbee\n3.2 Bluetooth\n3.3 Wi-Fi (IEEE 802.11)\n3.4 Ethernet (IEEE 802.3)\n3.5 PLC (Power Line Communications)\n3.6 LPWAN Technologies (LoRa, NB-IoT, LTE-M)\n3.7 Location technologies\n3.8 Comparison of communication technologies. Use cases and design exercises\nUnit 4. Communication protocols\n4.1 MQTT\n4.2 COAP\n4.3 HTTP RESTful API\n4.4 DLMS/COSEM\n4.5 OPC UA\n4.6 Comparison of communication protocols. Use cases and design exercises\nUnit 5. Outlook and industry trends\n6.1 SDN\n6.2 NFV\n6.3 5G\n6.4 Edge/Fog computing\nLaboratory\nLab assignments. IoT connectivity\nIn this block of laboratories, the students will gain hands-on experience with common IoT hardware platforms,\nsuch as Raspberry Pi, Arduino, or SONOFF, communications technologies, such as Wi-Fi or LPWAN, and\ncommunications protocols, such as MQTT or RESTful API, as well as with widely used networking tools,\nsuch as Wireshark.\nFinal project\nThis block aims to promote and foster students’ initiative, autonomy, and creativity. Students will devise,\ndesign, and develop their own IoT project shared with the Cloud Computing course, putting together the\nknowledge and skills acquired in both subjects. This project will have to meet technical requirements (e.g.,\ninvolve sensors and actuators, basic local data processing, and connection to the Cloud for control and data\nprocessing). In addition, the project will also address service and business perspectives.",
+        "langue": "en",
+        "source": {
+          "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000013458&c=2027&i=en-GB",
+          "consulteLe": "2026-12-23",
+          "sha256": "4a68007f65348166be68f4f00ff01d0c10cce9d14c5f6e3e56daf62b132cede5"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DEAC-MSG-512",
+      "titre": "Fundamentals of Telecommunications",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000008147&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Theory\nBLOCK 1: FUNDAMENTALS OF INFORMATION\nTRANMISSION\nUnit 1. Introduction\n1.1 Introduction to the transmission of information\n1.2 Divide et impera: OSI Layer stack\n1.3 Packet Vs. Circuit switching\nUnit 2. Application Layer’s Functions2.1 Main functions for the Application Layer\n2.2 HTTP and FTP examples\nUnit 3. Transport Layer’s Functions\n3.1 Connection-Oriented Vs. Non-Connection-Oriented transmissions\n3.2 Segmentation and Reassembly\n3.3 Flow control: Sliding Window\n3.4 Error Control: ARQ, go-back-N, Stop and Wait, and Selective Retransmission\n3.5 TCP Vs. UDP\nUnit 4. Network Layer’s Functions\n4.1 Fundamental Routing Functions\n4.2 Network Resolution\n4.3 IPv4 Vs. IPv6\nUnit 5. Medium Access Functions\n5.1 ALOHA\n5.2 CSMA / CD / CA\nUnit 6. Internet Stack\n6.1 TCP/IP\n6.2 ARP\n6.3 Examples for common applications\nBLOCK 2: FUNDAMENTALS OF SIGNAL TRANMISSION\nUnit 7. Signals and Linear Systems\n7.1 Analog Vs. Digital Signals\n7.2 Linear Systems\n7.3 Fourier Series and Fourier Transform for analog signals\nUnit 8. Sampling and Digitalization\n8.1 Sampling\n8.2 Quantization and Quantization Noise\n8.3 Fourier Transform for digital signals\nUnit 9. Fundamental Modulation Techniques\n9.1 Modulation for analog signals: AM / FM\n9.2 Electronic Noise\n9.3 Modulation for digital signals: Base-Band and Pass-Band modulations\n9.4 Signal-to-Noise Ratio and Bit-Error Rate\nUnit 10. Multiplexing Systems\n10.1 FDM\n10.2 TDM\n10.3 CDM\nLaboratory\nLab 1. TCP/IP\nIn this first session, students will user a common software tool when trying to sniff the traffic in a communication network: Wireshark. This\ntool will be used to analyze the traffic generated in a laboratory LAN.Lab 2. Matlab for Signal Processing\nThe aim of this session is that students become familiar with one of the tools that they will be using throughout the course: Matlab. Even if\nthey are already familiar in general with the tool, this session will focus on how it can be used for signal processing thanks to the built-in\nlibraries.\nLab 3. Sampling and Quantization\nIn the third lab session, students will use the previously acquire skills with Matlab to implement an ideal sampler. They will become familiar\nwith concepts studied in theory such as the aliasing effect and the quantization noise.\nLab 4. Analog Modulation and Spectral Analysis\nIn the final session, students will leave the abstraction of software tools to perform some electrical\nexperiments on modulation. During this session, the use of the Spectrum Analyzer will be introduced.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000008147&c=2027&i=en-GB",
+          "consulteLe": "2026-12-23",
+          "sha256": "41786acd07c63149887f0e6c5b8819e6a019196df57ec7f499242ec708f3e3a5"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DEAC-MSG-515",
+      "titre": "Telecommunications for Smart Grids",
+      "credits": 7.5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000008150&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of this course is to provide the student with knowledge about the main technologies and standards used for digital communications. More precisely, the course is focused in technologies that are or could be useful in present and future Smart Grids, respectively. Contents will vary from a mathematical model of the signal transmission to a higher-level view of the network architecture for Smart Grid Networks. This course assumes certain knowledge in communications, therefore, the students with no basic knowledge is highly encouraged to take the subject “Fundamentals of Telecommunications” prior enrolling this course. By the end of this course, the student will know a variety of digital transmission techniques and will be able to assess their suitability depending on the application, requirements and scenarios. Moreover, students will have a general knowledge of the network topology of Smart Grids’ communication networks.",
+        "plan": "Theory\nUnit 1. Introduction\n1.1 Telecommunication Challenges in Smart Grids\n1.2 Smart Grids’ main services: AMI, Distributed Automation, Distributed Generation, Demand Response,\nSecurity\nUnit 2. Digital Transmission Technologies\n2.1 Digital Modulation: M-PSK, M-QAM, Coherent-Incoherent transmissions, Charrier-Phase Estimation\n2.2 Orthogonal Frequency Division Multiplexing: OFDM’s Principle, Effective Implementation, FFT Vs.\nWavelet OFDM, PAPR, Common Applications\n2.3 Channel Coding: Linear Codes, Convolutional Codes, Interleaving, Trellis Code Modulation\n2.4 Multiple Access Techniques: CDMA, Spread Spectrum\n2.5 Fundamentals of Digital Optical Communications: Light Propagation, Digital Transmission using Light,\nLimitations of Optical Communication Systems.\nUnit 3. Transport Technologies\n3.1 TDM: PDH, SDH, SONET\n3.2 WDM Systems\n3.3 Radio-frequency technologies: Physics for Radio Transmissions, Antenna’s Parameters, Wireless\nPropagation\nUnit 4. Switching Technologies\n4.1 Routing Basics\n4.2 Legacy example: Distance Vector\n4.3 MPLS: MPLS – TP, Carrier Ethernet.\nUnit 5. Distribution Technologies\n5.1 Wired: PLC (NB and BB), xDSL, FTTx, GPON\n5.2 Wireless: WiMAX, Bluetooth, Zigbee, Cellular Communications\nUnit 6. Application-layer Technologies\n6.1 DLMS/COSEM\n6.2 OpenADR\n6.3 CIM\n6.4 IEC61850\nUnit 7. Telecommunication Architecture for the Smart Grid\n7.1 Network Architecture\n7.2 Access Network\n7.3 Core Network\n7.4 Reliability and Security\nUnit 8. Technologies Enabling the Smart Grid\n8.1 PRIME: PHY, MAC and LLC\n8.2 Analysis of other standards: G3-PLC, IEEE1901, M&M, G.hnem.\nUnit 9. Practical examples\n9.1 Telecommunication design case.\n9.2 Testbed Practical sessions\nLaboratory\nLab 1. Phase Shift Keying and Phase Carrier Estimation\nThis first session will deal with a common digital modulation technique: Phase Shift Keying. Students will\nimplement a modulator and demodulator for the coherent (PSK) and incoherent version (PSK). Additionally,\nthey will implement a simple Phase Carrier Estimation algorithm to deal with unknown phase in\ntransmissions.\nLab 2. OFDM-based transmission systems\nIn this laboratory students will simulate the transmission of a signal using an efficient implementation of\nOFDM based on FFT.\nLab 3. Channel coding\nIn this laboratory students will experience with the codification and decodification of both linear block codes\nand convolutional codes.\nLab 4. Code Division Multiple Access\nIn this laboratory students will evaluate how Code Division Multiple Access is able to extract all the individual\nmessages that are transmitted together in the multiplex thanks to orthogonal codes.\nLab 5. Digital transmission using Plastic Optic Fibers\nIn this session students will have a hands-on experience on how digital signals can be transmitted using\nPlastic Optic Fibers and visible light.\nLab 6. Multipath propagation\nIn this session, students will build a model for the transfer function of a multipath scenario. They will also\napply this channel’s transfer function to the previously built model for OFDM transmission and will try to build\na simple equalizer.\nLab 7. Prime Transceiver Modeling\nUsing most of the concepts developed in previous laboratory sessions, students will build a model for the\ntransceiver of one popular NB-PLC technologies: PRIME.\nLab 8. PLC Transceiver Modeling\nBased on previous experience, students will make groups and choose a different NB-PLC standard and will\nbuild a model for the transceiver. Results will be presented to the classroom to see how different standards\naddress the difficult task of transmitting through the power lines.\nLab 9. AMI Test bed\nStudents will have the opportunity to see in detail how an AMI system based on PRIME and DLMS/COSEM\ntechnology works.\nCompetences and learning outcomes\nCompetences\nC1. Have acquired demonstrated knowledge on the mathematical model, and simulations of the\nperformance in advanced communication techniques.\nC2. Have the capacity to apply information theory, modulation and channel coding methods to\ntelecommunication systems.\nC3. Have the capacity to design a telecommunication solution based on a set of requirements.\nAdditionally, have the capacity to assess if a design would meet the required specifications.\nLearning outcomes\nBy the end of the course students should:\nLO1. Demonstrate advance knowledge of signal processing for digital communications.\nLO2. Demonstrate advance knowledge of how optical communication networks works.\nLO3. Be able to design and evaluate a telecommunication infrastructure given a set of requirements.\nLO4. Have acquire a wide spectrum of the telecommunications alternatives suitable to be used in the\nSmart Grids.",
+        "langue": "en",
+        "source": {
+          "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000008150&c=2027&i=en-GB",
+          "consulteLe": "2026-12-23",
+          "sha256": "168d27466a07acd4d49ef275c09dc42a9e84e1cb24040bd37ebdf57c9ebd5c78"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DEAC-MUIINT-112",
+      "titre": "Internet of Things",
+      "credits": 4.5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000015556&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "With economies of scale for sensors and other devices and the steady improvement in communication infrastructure, in the new industrial operation practice many connected devices (IoT) report information from ubiquitous locations. The collected data are stored in databases and data warehouses which are more and more commonly hosted in the Cloud, where the information they contain is extracted and used to improve companies’ efficiency. This new context requires a fast, reliable, and secure communication concept. In this course, we will thoroughly review the most important concepts, protocols, and technologies so that students are able to understand and implement the IoT technology that supports the operation of a growing number of companies today. By the end of the course, students will: § Understand how industrial systems based on IoT work. § Know the most important communication technologies, protocols and frameworks. § Know today’s IoT trends.",
+        "plan": "Theory\nUnit 1. Introduction\n1.1 Motivation. Overview of the current impact of IoT in industry\n1.2 The protocol stack\n1.3 Introduction to networking\n1.4 Communications paradigms: Client-server vs publish-subscribe\nUnit 2. Hardware platforms for IoT\n2.1 Raspberry Pi\n2.2 Arduino\n2.3 Other available solutions (ESP32, PIC, Particle)\n2.4 Hardware platform comparison. Use cases and design exercises\nUnit 3. Communication technologies\n3.1 IEEE 802.15.4/Zigbee\n3.2 Bluetooth\n3.3 Wi-Fi (IEEE 802.11)\n3.4 Ethernet (IEEE 802.3)\n3.5 PLC (Power Line Communications)\n3.6 LPWAN Technologies (LoRa, NB-IoT, LTE-M)\n3.7 Comparison of communication technologies. Use cases and design exercises\nUnit 4. Communication protocols\n4.1 MQTT\n4.2 CoAP\n4.3 HTTP RESTful API\n4.4 DLMS/COSEM\n4.5 OPC UA\n4.6 Comparison of communication protocols. Use cases and design exercises\nUnit 5. Outlook and industry trends\n5.1 Edge computing\n5.2 Positioning technologies\n5.3 Ambient IoT\nLaboratory\nBlock I: IIoT connectivity\nIn this block of laboratories, the students will gain hands-on experience with common IoT hardware platforms,\nsuch as Raspberry Pi, Arduino, or SONOFF, communications technologies, such as Wi-Fi or LPWAN, and\ncommunications protocols, such as MQTT or RESTful API, as well as with widely used networking tools,\nsuch as Wireshark.\nBlock II: Final project\nThis block aims to promote and foster students’ initiative, autonomy, and creativity. The students will devise,\ndesign, and develop their own IIoT project. In this project, the students will have to put together the\nknowledge and skills acquired in this course (Block I of laboratory). This project will have to meet technical\nrequirements (e.g., involve sensors and actuators, basic local data processing, some data visualization). In\naddition, the project will also have to address service and business perspectives.",
+        "langue": "en",
+        "source": {
+          "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000015556&c=2027&i=en-GB",
+          "consulteLe": "2026-12-23",
+          "sha256": "9d711ff1b0b73748de35fcb2c509ba69b2614ec89ca11325d27618e107a787c8"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DEAC-MUIINT-113",
+      "titre": "Reinforcement Learning",
+      "credits": 4.5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000015213&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Reinforcement Learning (RL) is a form of machine learning based on the principle of trial and error. Unlike traditional supervised and unsupervised learning methods, in which algorithms rely on labelled data or the identification of underlying patterns within the data, reinforcement learning focuses on how agents can learn optimal behaviors through direct interaction with their environment. This technique has proven to be highly effective both independently and in combination with other machine learning techniques, offering a level of versatility that enables its application in various fields, such as robotics, systems control, video games, and real-time decision-making optimization. Upon completion of this course, students will be familiar with fundamental reinforcement learning concepts, such as rewards, returns, value functions, policies, states, and state approximation. This knowledge will enable students to understand how to design and develop artificial agents capable of exhibiting intelligent behavior in non-stationary (changing) environments. Furthermore, the course offers a balance between theory and practice, providing students with the opportunity to apply these concepts to real-world problems, thereby preparing future professionals to address complex challenges in dynamic and constantly evolving environments.",
+        "plan": "Theory\nUnit 1. Introduction\n1.1 Origins and evolution of reinforcement learning (RL)\n1.2 RL vs. other machine learning approaches\n1.3 General framework and key concepts in RL\n1.4 Introduction to the k-armed bandit problem\n1.5 Exploration vs. exploitation\n1.6 Gradient bandits and contextual bandits\nUnit 2. Markov decision processes (MDP)\n2.1 General reinforcement learning framework\n2.2 Markov decision process (MDP) model\n2.3 Reward and return\n2.4 Policy\n2.5 State-value and action-value functions\n2.6 Backup diagrams\n2.7 Bellman optimality equations and optimality conditions\nUnit 3. Dynamic programming\n3.1 Introduction to dynamic programming (DP)\n3.2 Prediction: Policy evaluation\n3.3 Policy improvement theorem\n3.4 Control: Policy iteration\n3.5 Control: Value iteration\n3.6 Generalized policy iteration\nUnit 4.1. Model-free RL Monte Carlo methods\n4.1.1 Introduction to Monte Carlo (MC) methods\n4.1.2 Prediction with MC\n4.1.3 Control with MC\n4.1.4 On-policy Monte Carlo and ε-soft policies\n4.1.5 Off-policy Monte Carlo and importance sampling\nUnit 4.2. Model-free RL temporal-difference learning\n4.2.1 Introduction to temporal-difference (TD) learning\n4.2.2 Prediction with TD\n4.2.3 TD error\n4.2.4 MC vs. TD\n4.2.5 SARSA: On-policy TD control\n4.2.6 Q-learning: Off-policy TD control\n4.2.7 Expected SARSA\nUnit 4.3. Formulation between MC and TD(0)\n4.3.1 Prediction: One-step MC and TD\n4.3.2 N-steps SARSA\n4.3.3 N-steps return\n4.3.4 TD(λ)\nUnit 5.1. Value function approximation: Prediction and state representation\n5.1.1 Value function approximation\n5.1.2 Prediction target (VE)\n5.1.3 Stochastic gradient and semi-gradient methods\n5.1.4 Linear methods\n5.1.5 State representation for linear methods\nUnit 5.2. Value function approximation: Control\n5.2.1 Control with approximation\n5.2.2 From 𝑣(𝑠,𝑤) to 𝑞(𝑠,𝑎,𝑤)\n5.2.3 SARSA with approximation\n5.2.4 Q-learning with approximation\n5.2.5 BacthRL\n5.2.6 DQN\nUnit 6. Policy gradient methods\n6.1 Fundamentals\n6.2 Policy approximation and its advantages\n6.3 Policy gradient theorem\n6.4 REINFORCE\n6.5 REINFORCE with baseline\n6.6 Actor-critic methods\n6.7 Conclusions\nLaboratory\nLab 1. Dynamic Programming\nTrajectory optimization in a tabular problem using dynamic programming techniques.\nLab 2. Tabular RL\nTrajectory optimization in a tabular problem using model-free reinforcement learning techniques.\nLab 3. Final project\nDesign of an artificial agent to optimize a logistics operation in a warehouse.",
+        "langue": "en",
+        "source": {
+          "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000015213&c=2027&i=en-GB",
+          "consulteLe": "2026-12-23",
+          "sha256": "eaa8177f016e43a38c0516d1e8ed94decca9b301a1a29657b36dc028e208cfe3"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DEAC-MUIINT-121",
+      "titre": "Deep Reinforcement Learning",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000015215&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Deep reinforcement learning (DRL) combines the principles of traditional reinforcement learning with the representational power of deep neural networks, enabling sequential decision-making problems to be addressed in complex, high-dimensional and partially observable environments. This course provides students with an advanced understanding of how to design and train intelligent agents capable of learning directly from raw sensory data through interaction with their environment. The integration of deep learning techniques with exploration strategies, stochastic policies and offline learning provides a solid foundation for developing solutions in areas such as autonomous robotics, adaptive recommendation systems, video games, industrial automation and strategic decision-making. Upon completion of the course, through a combination of theoretical classes and practical sessions, students will have developed key competencies in the use of state-of-the-art tools to implement DRL algorithms, analyzing their behavior and suitability for different practical scenarios. This directly contributes to their professional development as artificial intelligence experts, equipping them to address real-world challenges that require intelligent systems capable of autonomous and adaptive learning in dynamic environments.",
+        "plan": "Theory\nUnit 1. Review of reinforcement learning\n1.1 Markov decision processes: Bellman equations.\n1.2 Dynamic programming: Bellman optimality equations and generalized policy iteration\n1.3 Model-free methods: Monte Carlo and temporal-difference learning\n1.4 Approximate representation of the environment: non-linear methods, direct policy approximation and\nactor-critic methods\nUnit 2. Representation learning\n2.1 Motivation and fundamentals of representation learning\n2.2 Objectives of representation learning\n2.3 Properties of a good representation\n2.4 Types of representations\n2.5 Representation learning methods\n2.6 Case studies and applications\nUnit 3. Value and action-value function approximation\n3.1 Review of linear approximation methods\n3.2 Value function approximation using neural networks\n3.3 The deadly triad and learning stabilization\n3.4 Deep Q-Network (DQN).\n3.5 Double DQN, prioritized experience replay, dueling DQN and multi-step bootstrapping\n3.6 Case studies and applications\nUnit 4. Policy approximation\n4.1 Introduction to policy approximation methods\n4.2 Basic policy gradient algorithms: REINFORCE\n4.3 Variance reduction strategies\n4.4 Actor-critic methods\n4.5 Optimization and performance improvement strategies\n4.6 Case studies and applications\nUnit 5. Imitation learning and inverse reinforcement learning\n5.1 Motivation and fundamentals of imitation learning\n5.2 Behavioral cloning and its variants\n5.3 Inverse reinforcement learning: objectives, assumptions, classical algorithms and extensions\n5.4 Adversarial imitation learning and its variants\n5.5 Imitation from observation\n5.6 Case studies and applications\nUnit 6. Transfer learning\n6.1 Introduction to the challenges of transfer learning\n6.2 Transfer learning methods\n6.3 Domain randomization\n6.4 Domain adaptation\n6.5 Progressive neural networks\n6.6 Case studies and applications\nUnit 7. Application to real-world industrial cases\n7.1 Critical evaluation and systematic comparison of DRL algorithms\n7.2 Constraints in real-world problems\n7.3 Industrial use cases\nLaboratory\nLab 1. State representation learning\nIn this lab session, students will carry out various tasks related to state representation learning, implementing\ndifferent environments and algorithms in order to compare the methods introduced during the theoretical\nsessions.\nLab 2. Value and action-value function approximation\nIn this lab session, students will implement several of the algorithms introduced during the theoretical\nsessions to estimate value and action-value functions in environments where the state representation must\nbe learned, with the aim of training different agents and comparing their performance.\nLab 3. Policy approximation\nIn this lab session, students will implement several of the algorithms introduced during the theoretical\nsessions to directly approximate the policy in environments where the state representation must be learned,\nwith the aim of training different agents and comparing their performance.",
+        "langue": "en",
+        "source": {
+          "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000015215&c=2027&i=en-GB",
+          "consulteLe": "2026-12-23",
+          "sha256": "8efd48d0c8b742e3b8415aea6e433db03eabed78ae6460fd79d470c29e829a23"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DEAC-OPT-421",
+      "titre": "Introduction to Biomedical Signals Processing",
+      "credits": 3,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000014367&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DIE-MII-525",
+      "titre": "Operation and Planning of Future Distribution Networks",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000009254&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DIE-MSG-517",
+      "titre": "Operation and Planning of Future Distribution Networks",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000009565&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DIE-MSG-518",
+      "titre": "Operation and Planning of Future Distribution Networks Laboratory",
+      "credits": 1.5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000009529&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DIE-OPT-613",
+      "titre": "Optimization Techniques for Electrical Engineering",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000015561&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DMA-SAP-230",
+      "titre": "Introduction to Differential Equations",
+      "credits": 6,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000003565&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DMA-SAP-241",
+      "titre": "Multivariable Calculus",
+      "credits": 6,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000009500&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DMA-SAP-431",
+      "titre": "Applied Linear Algebra",
+      "credits": 6,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000003566&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DMA-SAP-437",
+      "titre": "Numerical Analysis",
+      "credits": 6,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000008422&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DOI-DHPCP-201",
+      "titre": "Engineering and Communication",
+      "credits": 3,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000011519&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DOI-GITI-412",
+      "titre": "Operations Research",
+      "credits": 6,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000007917&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DOI-GITT-412",
+      "titre": "Operations Research",
+      "credits": 6,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000007940&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DOI-IMAT-314",
+      "titre": "Optimization and Simulation",
+      "credits": 6,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000012726&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DOI-MII-616",
+      "titre": "Machine Learning",
+      "credits": 3,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000014117&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DOI-MIINT-516",
+      "titre": "Machine Learning",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000013448&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The purpose of this course is to provide students with a fundamental understanding and an extensive practical experience of how to extract knowledge from an apparently unstructured set of data. By the end of the course, students will: § Understand the basic principles behind machine learning. § Have practical experience with the most relevant machine learning algorithms. § Have well-form criteria to choose the most appropriate techniques for a given application.",
+        "plan": "Theory and laboratory\nUnit 1. Introduction\n1.1 Machine learning\n1.2 The learning process\n1.3 Types of machine learning\n1.4 Resources\nUnit 2. Classification methods\n2.1 The classification problem\n2.2 Logistic regression\n2.3 Discriminant analysis\n2.4 K-nearest neighbors\n2.5 Decision trees\n2.6 Support vector machines\n2.7 Multilayer perceptrons for classification\nUnit 3. Regression methods\n3.1 The regression problem\n3.2 Linear regression. Model selection and regularization\n3.3 Polynomial regression\n3.4 Splines\n3.5 Generalized additive models\n3.6 Multilayer perceptrons for regression\nUnit 4. Time series forecasting\n4.1 Introduction\n4.2 Decomposition methods\n4.3 Stochastic processes\n4.4 ARIMA models\n4.5 Dynamic regression models\nUnit 5. Unsupervised learning\n5.1 Probability density estimation\n5.2 Dimensionality reduction methods\n5.3 Clustering and vector quantization",
+        "langue": "en",
+        "source": {
+          "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000013448&c=2027&i=en-GB",
+          "consulteLe": "2026-12-23",
+          "sha256": "6bba8cecf5917994bbb829fa493771ec2611bf5aa5139a1ecf2500bf99d0f3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DOI-OPT-614",
+      "titre": "Machine Learning for Engineers",
+      "credits": 6,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000010637&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DOI-OPT-622",
+      "titre": "Digital Product Management",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000012903&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DOI-SAP-303",
+      "titre": "Engineering Statistics",
+      "credits": 6,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000009502&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DTC-GITT-422",
+      "titre": "Network Integration",
+      "credits": 4.5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000007933&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1. Introduction\n1. Multimedia communications_ state-of-the-art. Network convergence\n1. VoIP networks evolution. Soft-switch concept\n2. All-IP convergent networks\n2. Quality of service in IP networks (reliability, latency, jitter). Voice quality.\n3. Advantages of integrated voice and data networks\n2. Protocols for transport of multimedia information\n1. Protocols in WAN networks\n2. Functions required for multimedia informatio transport over IP networks. Synchronization sources. Streams and sessions.\n3. Receivers and transmitters in VoIP networks\n4. Voice and video synchronization\n5. Quality of service measurement and reporting\n3. VoIP signaling protocols. Multimedia session description .1. Offer/Answer model\n2. Parameter negotiation. Codecs and transport\n4. All-IP architectures for multimedia communications .\n1. Session establishment protocol\n2. User mobility\n3. Proxy and registrar concept\n4. VoIP services",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000007933&c=2027&i=en-GB",
+          "consulteLe": "2026-12-23",
+          "sha256": "48f232286af4e66c5d49efdf0829588e9c1d5c09dbdd843fc8ebfaee92e708ad"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DTC-MIINT-512",
+      "titre": "Deep Learning",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000013445&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Currently, artificial intelligence (AI) techniques are found in all types of applications, among which those related to industry stand out. Their implementation and development involve a relatively low cost and minimum time provided that you have the appropriate knowledge and, therefore, the demand for professionals with this profile is growing at a rate that cannot be satisfied today. This subject prepares the student to develop, implement, and analyze some of the most advanced AI systems currently available, including image classifiers, as well as forecasting models based on time series. This knowledge is presented in three major blocks: learning with shallow and deep neural networks, convolutional neural networks, and recurrent neural networks. Python is the vehicular programming language and is mainly supported by PyTorch.",
+        "plan": "Theory\nUnit 1. Deep learning frameworks\n1.1 Introduction to PyTorch\n1.2 Introduction to vectorized computing\n1.3 Python ecosystem and Autograd\nUnit 2. Foundations of neural networks\n2.1 Types of neural networks\n2.2 General problem statement\n2.3 Forward propagation\n2.4 Classification and regression (linear and logistic models)\n2.5 Loss functions (MSE, cross entropy)\n2.6 Backpropagation\nUnit 3. Training a neural network\n3.1 Neural network training fundamentals\n3.2 Optimization and learning rate\n3.3 Training workflow\n3.4 Efficient and structured training\nUnit 4. Convolutional neural networks (CNN)\n4.1 Introduction\n4.2 Image ingestion\n4.3 Convolution\n4.4 Data augmentation\n4.5 Transfer learning\nUnit 5. Optimization and regularization\n5.1 Introduction to optimization algorithms\n5.2 Regularization\n5.3 Dropout\n5.4 Normalization\nUnit 6. Recurrent neural networks (RNN)\n6.1 Introduction\n6.2 Basic concepts\n6.3 Core architectures (RNN)\n6.4 Long short-term memory (LSTM)\n6.5 Gated recurrent unit (GRU)\n6.6 Applications: Time series forecasting (LSTM, GRU)\n6.7 Applications: Natural language processing (LSTM, GRU)\nUnit 7. Advanced deep learning\n7.1 Introduction\n7.2 Basic concepts\n7.3 Variational deep learning\n7.4 Generative adversarial networks (GAN)\n7.5 Attention\n7.6 Current trends in natural language processing\n7.7 Current trends in computer vision\nLaboratory\nLab 1. Introduction to deep learning\nIn this first lab assignment, the student will learn the fundamentals of PyTorch and deep learning. They will\naddress a basic problem with deep learning, having an overview of the different parts of a project.\nLab 2. Convolutional neural networks (CNN)\nIn this assignment, students will learn about CNNs, how to use them, and how to address an image project,\nexploring the processing of the data and how we can tune and optimize a model.\nLab 3. Optimization and regularization\nIn this lab students will learn about optimization and regularization techniques. They will have a complete\nset of tools that they can use to enhance the performance of the models.\nLab 4. Recurrent neural networks (RNN)\nIn this lab students will dive into recurrent neural networks (RNNs) addressing a forecasting problem.\nMoreover, the difference in dataset processing, optimization and regularization with these models will be\nstudied.\nLab 5. Natural language processing (NLP)\nIn this final lab assignment, students will be able to combine the knowledge they have gained in deep learning\nand apply it in the natural language processing (NLP) domain, in a real application.",
+        "langue": "en",
+        "source": {
+          "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000013445&c=2027&i=en-GB",
+          "consulteLe": "2026-12-23",
+          "sha256": "0ae19fadccff713b5f88832afed815a200aafdea07cd87f25120678331e41e50"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DTC-MIINT-522",
+      "titre": "Cloud Computing",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000013447&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Cloud computing has revolutionized the way businesses operate by offering scalable, on-demand computing resources. This transformation allows companies to leverage advanced technologies without the need for extensive on-premises infrastructure, which reduces operational overhead and allows them to focus on driving efficiency and innovation. This course will allow students to understand traditional IT systems and their limitations, and how cloud computing helps solve these problems by accessing the latest technologies on demand through a network connection. The course will take a hands-on approach, delivery several laboratories to allow students to grasp the knowledge needed to deploy proof of concepts or simple applications in the cloud to bring their ideas to reality.",
+        "plan": "Theory\nUnit 1. Introduction to cloud computing\n1.1 The evolution of IT systems\n1.2 What has changed with the Cloud\n1.3 SaaS, PaaS and IaaS\n1.4 Understanding the shared responsibility model\n1.5 Basic cloud concepts: Virtual Private Clouds, Identity Management\n1.6 The basic three-tier application and distributed systems\nUnit 2. Computing in the cloud\n2.1 Virtual machines, containers and serverless architectures\n2.2 Scaling in the cloud\n2.3 Networking\nUnit 3. Infrastructure as code (IaC)\n3.1 Console actions vs. configuration\n3.2 Terraform, CloudFormation and CDK\n3.3 DevOps and GitOps\nUnit 4. Storage and database services\n4.1 Databases: SQL, NoSQL, distributed SQL and caches\n4.2 Object and file storage\nUnit 5. Data analytics\n5.1 Big Data: Processing millions of data points\n5.2 Data Lakes: Govern your data\n5.3 Business Intelligence: Show your data\nUnit 6. Generative AI\n6.1 Accessing and fine-tuning Large Language Models\n6.2 Retrieval augmented generation\n6.3 Agents\nLaboratory\nLab 1. Virtual Machine in a Virtual Private Cloud\nStudents will become familiar AWS by deploying a simple Virtual Private Cloud (VPC) to contain a virtual\nmachine which they will be able to SSH to and set up a basic web server. Once this is setup, they will repeat\nthe process using infrastructure as code.\nLab 2. Complete REST API\nStudents will already understand infrastructure as code, computation, and databases within the cloud and\nwill be able to deploy a complete REST API. They will add basic monitoring functionality to this application\nto track its usage and status.\nFinal project\nIn the final lab, students will build on their final project in the Internet of Things course. They will build a cloud-\nbased solution that ingests IoT device data, stores it in the cloud, and exposes it through a REST API in near\nreal time. They will also explore a batch processing job for data post-processing and create a text-to-SQL\nengine powered by an LLM, accessible via an API.",
+        "langue": "en",
+        "source": {
+          "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000013447&c=2027&i=en-GB",
+          "consulteLe": "2026-12-23",
+          "sha256": "13f809ae1aed2284c9ea8d0c11c960bfc396c228a1c261d231ef6b8cbe5625c8"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DTC-MIINT-523",
+      "titre": "Cybersecurity",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000013444&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The purpose of this course is to provide students with an overview of Cybersecurity, and specifically, Cybersecurity applied to Industrial Systems, the so-called Operation Technology (OT). The main methodologies, standards, legislation, threats, and vulnerabilities will be studied. Further emphasis will be placed on technologies that help to prevent, detect, and respond to cybersecurity incidents.",
+        "plan": "Theory\nUnit 1. Introduction to cybersecurity\n1.1 Definitions and basic cybersecurity concepts\n1.2 History of cybersecurity in IT environments\n1.3 Real industrial cases (OT) and special considerations of industrial cybersecurity - IT vs OT vs IoT vs IIoT\n1.4 Current trends in cyberattacks\nUnit 2. Cybercrime\n2.1 Cybercrime organization\n2.2 Main attack vectors\n2.3 Classification of cyberthreats, Cyber Kill Chain and MITRE ATT&CK\n2.4 Agencies for the fight against cybercrime\n2.5 SOC/CERT/CSIRT concept and major agencies\n2.6 OSINT repositories and ISACs\nUnit 3. Industrial cybersecurity lifecycle\n3.1 Special considerations of industrial systems (C-I-A) and end-to-end cybersecurity\n3.2 Cybersecurity by design\n3.3 The four Ps of cybersecurity: people, products, processes, and property\n3.4 Cybersecurity lifecycle and supply chain cybersecurity\nUnit 4. Cybersecurity framework\n4.1 Good practices and standards in cybersecurity\n4.2 COBIT, ISO, ISA and NIST CSF models\n4.3 NIST CSF cybersecurity framework\n4.4 Identification, prevention, detection, response, and recovery functions\n4.5 Categories and implementation models, risk assessment, and maturity models\n4.6 Industrial cybersecurity management system – Sistema de gestión de la ciberseguridad industrial (SGCI)\n4.7 Implementation of a cybersecurity plan following CSF. Reference to NIST 800-82 / ISA / IEC 62443\nUnit 5. Communications and network security\n5.1 Industrial communications, insecure by inheritance\n5.2 OT/IoT protocol evolution ad cybersecurity (Modbus, PROFINET, MQTT, OPC-UA, Zigbee)\n5.3 Practice: PLC attack (S7 commands compromise), DoS attack…\n5.4 Network security, segmentation, and monitoring\nUnit 6. Cybersecurity architecture in industrial systems\n6.1 Defense in Depth (DiD) concept and the Purdue model\n6.2 Industrial security standards. ISA 62443\n6.3 OT cybersecurity technologies\n6.4 The challenge of virtualization and the cloud\nUnit 7. Critical infrastructures and essential services\n7.1 Law and regulation. Sectors concerned. Requisites and certification in essential and important\nentities/operators\n7.2 The European directive on security of network and information systems (NIS2) and the European\ndirective for the resilience of critical entities\nUnit 8. Mitigation measures\n8.1 Asset management\n8.2 Access control. Physical, logical, and remote access to industrial systems\n8.3 Communications and network security. Zones and conduits according to IEC 62443\n8.4 Device security\n8.5 Software protection\n8.6 Cloud protection\nUnit 9. Fundamentals of cryptography and electronic signature\n9.1 Electronic signature as a tool for digital transformation\n9.2 Fundamentals of symmetric and asymmetric cryptography and hash functions\n9.3 Digital certificates and electronic signature\n9.4 Understanding HTTPS (SSL/TLS)\n9.5 Virtual Private Networks (VPN)\nMaster classes\nMC1. Ethical hacking\nEthical hacking tests will be conducted following the “Cyber Kill Chain” framework. Basic knowledge of\nexisting ethical hacking tools will be provided. Special emphasis will be put on the fundamentals for industrial\nand IIoT systems.",
+        "langue": "en",
+        "source": {
+          "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000013444&c=2027&i=en-GB",
+          "consulteLe": "2026-12-23",
+          "sha256": "fc2144c1dd2ec6f756730b8ee8e5ae60c85762b54902a38a7eab7333baf91f6c"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DTC-OPT-621",
+      "titre": "Big Data for Engineers",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000010640&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DTC-OPT-622",
+      "titre": "New Trends in Information Technology",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000010641&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DTC-SAP-234",
+      "titre": "Introduction to Python Programming",
+      "credits": 6,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000013942&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DTC-SAP-333",
+      "titre": "Machine Learning and Artificial Intelligence with Python",
+      "credits": 6,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000013944&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DTC-SAP-374",
+      "titre": "Introduction to Algorithms and Models of Computation",
+      "credits": 6,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000013943&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "FCEE-BA23-121",
+      "titre": "Business Challenges in the Digital Age",
+      "credits": 6,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000012780&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "FCEE-BA23-221",
+      "titre": "Financial Accounting and Data Analytics",
+      "credits": 6,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://intranet.comillas.edu/GuiasDocentes/publico/repositorio/?a=E000013557&c=2027&i=en-GB",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    }
+  ]
+}

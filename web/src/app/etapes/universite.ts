@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import type { FicheMoveOn, Universite } from '@shared/mvp';
 import { map } from 'rxjs';
 import { EtatLecture } from '../commun/etat-lecture';
+import { filtresAdresse } from '../commun/filtres-adresse';
 import { Icone } from '../commun/icone';
 import { MessagesService } from '../commun/messages';
 import { SourceLien } from '../commun/source';
@@ -13,7 +14,8 @@ import { ParcoursService } from '../parcours/parcours';
 import { Globe } from '../universite/globe';
 
 /** Ordre de la liste : les cours cochés « à faire en échange », tous les cours, ou le nom. */
-type Tri = 'voulus' | 'equivalents' | 'nom';
+const TRIS = ['voulus', 'equivalents', 'nom'] as const;
+type Tri = (typeof TRIS)[number];
 
 /** Universités affichées avant « Voir les autres ». */
 const PREMIERES = 20;
@@ -33,16 +35,20 @@ export class EtapeUniversite {
   private readonly route = inject(ActivatedRoute);
   protected readonly dossier = inject(DossierService);
 
-  protected readonly pays = signal<string | null>(null);
+  protected readonly filtres = filtresAdresse();
+  /** Le pays de l'adresse, s'il est dans la liste. */
+  protected readonly pays = computed(() => this.lesPays().find((p) => p.code === this.filtres.lire('pays'))?.code ?? null);
   protected readonly lesPays = computed(() =>
     [...new Set(this.dossier.universites().map((u) => u.pays))]
       .map((code) => ({ code, nom: nomPays(code) }))
       .sort((a, b) => a.nom.localeCompare(b.nom, 'fr')),
   );
   protected readonly voulus = computed(() => this.dossier.enEchange().length);
-  protected readonly triChoisi = signal<Tri | null>(null);
   /** Sans choix : les cours que l'étudiant veut faire en échange, s'il en a coché ; sinon tous ses équivalents. */
-  protected readonly tri = computed<Tri>(() => this.triChoisi() ?? (this.voulus() > 0 ? 'voulus' : 'equivalents'));
+  protected readonly tri = computed<Tri>(() => {
+    const choisi = TRIS.find((t) => t === this.filtres.lire('tri') && (t !== 'voulus' || this.voulus() > 0));
+    return choisi ?? (this.voulus() > 0 ? 'voulus' : 'equivalents');
+  });
   /** Les universités du pays choisi (toutes sans pays), dans l'ordre demandé. */
   protected readonly liste = computed(() =>
     this.dossier
@@ -110,10 +116,6 @@ export class EtapeUniversite {
     return voulus || this.nombre(b.id) - this.nombre(a.id);
   }
 
-  protected trier(valeur: string): void {
-    this.triChoisi.set(valeur as Tri);
-  }
-
   /** La source des faits de la fiche, quand c'est la même pour tous : elle n'est alors écrite qu'une fois. */
   protected readonly sourceCommune = computed(() => {
     const u = this.fiche();
@@ -133,7 +135,7 @@ export class EtapeUniversite {
   }
 
   protected ouvrir(id: string): void {
-    void this.routeur.navigate([], { relativeTo: this.route, queryParams: { fiche: id } });
+    void this.routeur.navigate([], { relativeTo: this.route, queryParams: { fiche: id }, queryParamsHandling: 'merge' });
   }
 
   /** L'université choisie (si c'en est une autre), puis celle de la fiche : de quoi ouvrir la comparaison. */

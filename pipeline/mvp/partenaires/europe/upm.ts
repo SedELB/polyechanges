@@ -5,7 +5,9 @@ import { normalizeText } from './modele.js';
 const ENTETES = [
   /GA_[0-9A-Z]{4}_\d+\n[^]*?(?:Page|Página) \d+ (?:of|de) \d+\n?/g,
   /PR\/CL\/001\n(?:COORDINATION PROCESS OF\nLEARNING ACTIVITIES|PROCESO DE COORDINACI[OÓ]N DE\s+LAS\s+ENSEÑANZAS(?: PR\/CL\/001)?)\n?/g,
-  /ANX-PR\/CL\/001-01\n(?:LEARNING GUIDE|GUÍA DE APRENDIZAJE)\nE\.T\.S\. d[^\n]*\n(?:Telecomunicaci[oó]n|Inform[aá]ticos)?/g,
+  /ANX-PR\/CL\/001-01\n(?:LEARNING GUIDE|GUÍA DE APRENDIZAJE)\nE\.T\.S\. d[^\n]*\n(?:Telecomunicaci[oó]n|Inform[aá]ticos|Industriales)?/g,
+  // Certaines polices rendent ce même en-tête illisible (lettres décalées).
+  /[^\n]*(?:\$&7,9,7,|\/\(\$51,1\*|\$1;3|\(76GH|7HOHFRPXQLFDFLRQ)[^\n]*\n?/g,
 ];
 
 export interface GuideUpm {
@@ -52,7 +54,7 @@ export function lireGuideUpm(pages: string[][]): GuideUpm {
     const corps = morceaux.length > 1 ? morceaux.at(-1)!.split(fin)[0]! : '';
     return paragraphes(corps).replace(/\S+@\S+/g, '') || null;
   };
-  const credits = /(?:No of credits|No\. de cr[eé]ditos) (\d+(?:[.,]\d+)?)/i.exec(t)?.[1];
+  const credits = /N(?:o|º)\.? (?:of credits|de cr[eé]ditos) (\d+(?:[.,]\d+)?)/i.exec(t)?.[1];
   const resume = /\n[^\n]*?[45]\.1\.? (?:Brief description of the subject|Descripci[oó]n (?:breve )?de la asignatura)\n/i;
   const temario = /[45]\.2\.? (?:Syllabus|Temario de la asignatura)\n/i;
   const abet = entre(/Description of course content\n/, /\nList of topics to be covered/);
@@ -64,4 +66,10 @@ export function lireGuideUpm(pages: string[][]): GuideUpm {
     description: abet ?? (courte ? paragraphes(t.slice(courte[0].length)).replace(/\s*\(assessed[^)]*\)/g, '') || null : entre(resume, /\n[^\n]*?[45]\.2\.? /)),
     plan: abet ? entre(/List of topics to be covered\n/, /\nPrerequisites/) : entre(temario, /\n[^\n]*?[56]\.? (?:Schedule|Cronograma)/),
   };
+}
+
+/** Certains guides ne sont rédigés qu'en espagnol : `autre` quand ses mots outils l'emportent. */
+export function langueGuide(t: string | null): 'en' | 'autre' {
+  const compte = (r: RegExp): number => t?.match(r)?.length ?? 0;
+  return compte(/\b(the|and|of|to|with|for)\b/gi) >= compte(/(?<![\p{L}])(de|la|el|en|y|los|las|para|con)(?![\p{L}])/giu) ? 'en' : 'autre';
 }

@@ -6,7 +6,7 @@ import { CLE_UNIVERSITE } from '../parcours/parcours';
 import { Equivalences } from './equivalences';
 
 const cours = (sigle: string, titre: string, reste: Partial<CoursPolyResume> = {}): CoursPolyResume => ({
-  sigle, titre, credits: 3, origine: 'grille', raison: null, equivalents: 0, elevees: 0, universites: 0, pays: [], enFrancais: 0, ...reste,
+  sigle, titre, credits: 3, origine: 'grille', raison: null, equivalents: 0, elevees: 0, universites: 0, pays: {}, ...reste,
 });
 const equivalent = (universite: string, code: string, reste: Partial<Equivalent> = {}): Equivalent => ({
   universite, code, titre: `Cours ${code}`, credits: 7.5, heures: null, niveau: 'premier-cycle', lien: 'https://exemple.test/c', avis: 'elevee', raison: `Raison ${code}.`, pourcentage: 75, ...reste,
@@ -17,7 +17,7 @@ const fichiers = {
   ...FICHIERS_EXEMPLE,
   'data/equivalences.json': [
     cours('EXM0500', 'Cours sans équivalent'),
-    cours('EXM1000', 'Sécurité d’exemple', { equivalents: 3, elevees: 2, universites: 2, pays: ['AA', 'BB'], enFrancais: 1 }),
+    cours('EXM1000', 'Sécurité d’exemple', { equivalents: 3, elevees: 2, universites: 2, pays: { AA: [1, 0], BB: [2, 1] } }),
     cours('EXM9000', 'Projet d’exemple', { raison: 'projet-ou-stage' }),
   ],
   'data/equivalences/EXM1000.json': fichier('EXM1000', [equivalent('exemple-bb', 'B1', { langues: ['fr'] }), equivalent('exemple-aa', 'A1'), equivalent('exemple-bb', 'B2', { avis: 'moyenne', horsListe: true })]),
@@ -59,7 +59,7 @@ describe('Équivalences par cours', () => {
       await attendre();
     };
     await cocher();
-    expect(liste()).toEqual(['EXM1000 Sécurité d’exemple 3 2 univ.']);
+    expect(liste()).toEqual(['EXM1000 Sécurité d’exemple 1 sur 3']);
     await cliquer(element.querySelector<HTMLElement>('.liste a'));
     expect([...element.querySelectorAll('.col-detail .bloc')].map((c) => c.getAttribute('aria-label'))).toEqual(['Université d’exemple BB']);
     expect(element.querySelectorAll('.col-detail .bloc li')).toHaveLength(1);

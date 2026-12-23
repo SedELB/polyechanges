@@ -21,17 +21,19 @@
           </div>
           <div class="champ">
             <label for="pays-equivalences">Pays</label>
-            <select id="pays-equivalences" #p (change)="pays.set(p.value || null)">
+            <select id="pays-equivalences" #p (change)="filtres.ecrire({ pays: p.value || null })">
               <option value="" [selected]="!pays()">Tous les pays</option>
               @for (x of lesPays(); track x.code) {
                 <option [value]="x.code" [selected]="x.code === pays()">{{ x.nom }}</option>
               }
             </select>
           </div>
-          <label class="case"><input type="checkbox" #f [checked]="enFrancais()" (change)="enFrancais.set(f.checked)" />Donnés en français</label>
-          @if (dossier.grille()) {
-            <label class="case"><input type="checkbox" #g [checked]="maGrille()" (change)="maGrille.set(g.checked)" />Seulement ma grille</label>
-          }
+          <div class="cases">
+            <label class="case"><input type="checkbox" #f [checked]="enFrancais()" (change)="filtres.ecrire({ fr: f.checked ? '1' : null })" />Donnés en français</label>
+            @if (dossier.grille()) {
+              <label class="case"><input type="checkbox" #g [checked]="maGrille()" (change)="filtres.ecrire({ grille: g.checked ? '1' : null })" />Seulement ma grille</label>
+            }
+          </div>
         </div>
 
         <section aria-labelledby="titre-cours">
@@ -40,15 +42,15 @@
             <ul class="liste">
               @for (c of liste(); track c.sigle) {
                 <li>
-                  <a routerLink="." [queryParams]="{ cours: c.sigle }" [attr.aria-current]="ouvert()?.sigle === c.sigle ? 'true' : null">
+                  <a routerLink="." [queryParams]="{ cours: c.sigle }" queryParamsHandling="merge" [attr.aria-current]="ouvert()?.sigle === c.sigle ? 'true' : null">
                     <span>
                       <span class="nom">{{ c.sigle }}</span>
                       <span class="detail">{{ c.titre }}</span>
                     </span>
                     @if (c.equivalents > 0) {
                       <span class="compte"
-                        ><span class="valeur">{{ c.equivalents }}</span
-                        ><span class="detail">{{ c.universites }} univ.</span></span
+                        ><span class="valeur">{{ nombre(c) }}</span
+                        ><span class="detail">{{ filtre() ? 'sur ' + c.equivalents : c.universites + ' univ.' }}</span></span
                       >
                     } @else {
                       <span class="valeur nulle">aucun trouvé</span>
@@ -78,7 +80,7 @@
       </div>
 
       <div class="col-detail">
-        <a class="bouton retour" routerLink="."><app-icone nom="gauche" [taille]="20" />Tous les cours</a>
+        <a class="bouton retour" routerLink="." [queryParams]="{ cours: null }" queryParamsHandling="merge"><app-icone nom="gauche" [taille]="20" />Tous les cours</a>
         @if (ouvert(); as c) {
           <h2 #titreDetail tabindex="-1">{{ c.sigle }}, {{ c.titre }}</h2>
           <app-etat-lecture [lecture]="lectureDetail" quoi="Équivalents" />

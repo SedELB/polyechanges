@@ -3,7 +3,7 @@
  */
 import * as cheerio from 'cheerio';
 import { html, lireOuRien, normalizeText, pagesPdf, type CoursEurope, type LecteurEurope } from './modele.js';
-import { lireGuideUpm } from './upm.js';
+import { langueGuide, lireGuideUpm } from './upm.js';
 
 const BASE = 'https://www.etsit.upm.es/internacional/estudiantes-extranjeros/que-asignaturas-puedo-cursar/courses-given-in-english-at-etsit-upm';
 const DIPLOMES = {
@@ -63,7 +63,7 @@ const lecteur: LecteurEurope = {
           description: lu?.description ?? null,
           plan: lu?.plan ?? null,
           langues: ['en'],
-          langueDescription: 'en',
+          langueDescription: langueGuide(lu?.description ?? null),
           url: lu ? guide! : url,
           page: lu ? page! : liste,
         });

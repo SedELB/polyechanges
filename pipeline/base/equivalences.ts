@@ -6,9 +6,6 @@ import type { Base } from './construire.js';
 /** Pistes montrées quand un cours n'a aucun équivalent. */
 const NOMBRE_DE_PISTES = 5;
 
-interface LigneResume extends Omit<CoursPolyResume, 'pays'> {
-  pays: string | null;
-}
 interface LigneEquivalent extends Omit<Equivalent, 'langues' | 'horsListe'> {
   langues: string | null;
   horsListe: number;
@@ -16,15 +13,16 @@ interface LigneEquivalent extends Omit<Equivalent, 'langues' | 'horsListe'> {
 
 export function resumeEquivalences(db: Base): CoursPolyResume[] {
   const lignes = db
-    .prepare(
-      `SELECT c.sigle, c.titre, c.credits, c.origine, c.non_compare AS raison, c.equivalents, c.elevees, c.universites,
-              (SELECT group_concat(DISTINCT e.pays) FROM equivalents e WHERE e.sigle = c.sigle) AS pays,
-              (SELECT count(*) FROM liens l JOIN cours h ON h.id = l.cours
-               WHERE l.sigle = c.sigle AND l.avis IN ('elevee', 'moyenne') AND h.langues LIKE '%fr%') AS enFrancais
-       FROM couverture c ORDER BY c.sigle`,
-    )
-    .all() as LigneResume[];
-  return lignes.map((l) => ({ ...l, pays: l.pays?.split(',').sort() ?? [] }));
+    .prepare('SELECT sigle, titre, credits, origine, non_compare AS raison, equivalents, elevees, universites FROM couverture ORDER BY sigle')
+    .all() as Omit<CoursPolyResume, 'pays'>[];
+  const parPays = db.prepare(
+    `SELECT pays, count(*) AS tous, count(CASE WHEN langues LIKE '%fr%' THEN 1 END) AS enFrancais
+     FROM equivalents WHERE sigle = ? GROUP BY pays ORDER BY pays`,
+  );
+  return lignes.map((l) => ({
+    ...l,
+    pays: Object.fromEntries((parPays.all(l.sigle) as { pays: string; tous: number; enFrancais: number }[]).map((p) => [p.pays, [p.tous, p.enFrancais]])),
+  }));
 }
 
 const COLONNES = `u.id AS universite, c.code, c.titre, c.credits, c.heures, c.niveau, c.langues, c.lien, l.avis, l.raison,
