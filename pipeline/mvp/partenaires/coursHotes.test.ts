@@ -185,9 +185,19 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           78,
         ],
         [
+          "centrale-mediterranee-ex-ecole-centrale-marseille-fr",
+          53,
+          32,
+        ],
+        [
           "ceske-vysoke-uceni-technicke-v-praze-cz",
           183,
           171,
+        ],
+        [
+          "ecole-centrale-nantes-fr",
+          104,
+          104,
         ],
         [
           "eurecom-fr",
@@ -195,9 +205,44 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           68,
         ],
         [
+          "ghent-university-be",
+          69,
+          69,
+        ],
+        [
+          "grenoble-inp-ecole-d-ingenieurs-des-systemes-avances-et-des-reseaux-esisar-fr",
+          88,
+          87,
+        ],
+        [
+          "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr",
+          107,
+          53,
+        ],
+        [
+          "johannes-kepler-universitat-linz-at",
+          170,
+          168,
+        ],
+        [
           "karlsruher-institut-fur-technologie-de",
           86,
           86,
+        ],
+        [
+          "katholieke-universiteit-leuven-ku-leuven-be",
+          52,
+          52,
+        ],
+        [
+          "lulea-tekniska-universitet-se",
+          49,
+          49,
+        ],
+        [
+          "lut-university-fi",
+          112,
+          112,
         ],
         [
           "politecnico-di-torino-it",
@@ -210,9 +255,29 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           180,
         ],
         [
+          "tecnico-lisboa-ist-pt",
+          164,
+          1,
+        ],
+        [
           "trinity-college-dublin-ie",
           61,
           61,
+        ],
+        [
+          "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-de-telecomunicacion-etsit-es",
+          63,
+          59,
+        ],
+        [
+          "universita-di-bologna-it",
+          109,
+          109,
+        ],
+        [
+          "universitat-politecnica-de-catalunya-facultat-d-informatica-de-barcelona-fib-es",
+          108,
+          101,
         ],
         [
           "universite-catholique-de-louvain-be",
