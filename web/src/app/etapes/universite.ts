@@ -88,6 +88,7 @@ export class EtapeUniversite {
   private derniere: string | null = null;
 
   constructor() {
+    this.dossier.demanderUniversites();
     // Une fiche ouverte par l'utilisateur reçoit le focus : elle est lue, et visible sur téléphone.
     effect(() => {
       const id = this.ouverteAdresse();

@@ -4,11 +4,11 @@
  */
 import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { FICHIERS } from '../../../shared/mvp/index.js';
+import { FICHIERS, type Universite } from '../../../shared/mvp/index.js';
 import { ecrireJsonCompact } from '../../mvp/commun.js';
 import { DOSSIER_SORTIE, UNIVERSITES_NON_LUES } from '../../mvp/config.js';
 import { construireBase } from '../construire.js';
-import { couvertureUniversites, fichiersEquivalences, resumeEquivalences } from '../equivalences.js';
+import { apercu, couvertureUniversites, fichiersEquivalences, resumeEquivalences } from '../equivalences.js';
 
 export const FICHIER_BASE = 'data/base/polyechanges.sqlite';
 
@@ -18,7 +18,10 @@ const db = construireBase(FICHIER_BASE);
 const resume = resumeEquivalences(db);
 ecrireJsonCompact(join(DOSSIER_SORTIE, FICHIERS.equivalences()), resume);
 const { raisons } = JSON.parse(readFileSync(UNIVERSITES_NON_LUES, 'utf8')) as { raisons: Record<string, string> };
-ecrireJsonCompact(join(DOSSIER_SORTIE, FICHIERS.couverture()), couvertureUniversites(db, raisons));
+const couverture = couvertureUniversites(db, raisons);
+ecrireJsonCompact(join(DOSSIER_SORTIE, FICHIERS.couverture()), couverture);
+const universites = JSON.parse(readFileSync(join(DOSSIER_SORTIE, FICHIERS.universites()), 'utf8')) as Universite[];
+ecrireJsonCompact(join(DOSSIER_SORTIE, FICHIERS.apercu()), apercu(universites, couverture));
 rmSync(join(DOSSIER_SORTIE, 'equivalences'), { recursive: true, force: true });
 for (const f of fichiersEquivalences(db)) ecrireJsonCompact(join(DOSSIER_SORTIE, FICHIERS.equivalencesDe(f.sigle)), f);
 

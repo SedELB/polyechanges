@@ -134,6 +134,7 @@ export class Equivalences {
   private dernier: string | null = null;
 
   constructor() {
+    this.dossier.demanderUniversites();
     // Le cours ouvert par l'utilisateur reçoit le focus : il est lu, et visible sur téléphone.
     effect(() => {
       const sigle = this.coursAdresse();

@@ -1,5 +1,5 @@
 /** Tire de la base SQL ce que lit la page « Équivalences » : tous les cours de Poly, et les équivalents de chacun. */
-import type { CouvertureUniversite, CoursPolyResume, Equivalent, FichierEquivalences } from '../../shared/mvp/index.js';
+import type { Apercu, CouvertureUniversite, CoursPolyResume, Equivalent, FichierEquivalences, Universite } from '../../shared/mvp/index.js';
 import { codeAffiche } from '../mvp/partenaires/coursHotes.js';
 import type { Base } from './construire.js';
 
@@ -64,4 +64,13 @@ export function couvertureUniversites(db: Base, raisons: Record<string, string>)
       .filter((l) => l.cours > 0 || raisons[l.id])
       .map(({ id, cours, sigles }) => [id, { cours, sigles: sigles?.split(',').sort() ?? [], ...(cours === 0 && { raison: raisons[id] }) }]),
   );
+}
+
+/** Les nombres de l'accueil. */
+export function apercu(universites: readonly Universite[], couverture: Record<string, CouvertureUniversite>): Apercu {
+  return {
+    universites: universites.length,
+    pays: new Set(universites.map((u) => u.pays)).size,
+    comparees: Object.values(couverture).filter((c) => c.cours > 0).length,
+  };
 }

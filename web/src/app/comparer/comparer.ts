@@ -36,6 +36,10 @@ export class Comparer {
   protected readonly nomPays = nomPays;
   protected readonly max = MAX_COMPAREES;
 
+  constructor() {
+    this.dossier.demanderUniversites();
+  }
+
   private readonly adresse = toSignal(this.route.queryParamMap.pipe(map((q) => q.get('u') ?? '')), { initialValue: '' });
   protected readonly comparees = computed<Universite[]>(() => {
     const parId = new Map(this.dossier.universites().map((u) => [u.id, u]));

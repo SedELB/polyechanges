@@ -9,6 +9,7 @@ export const FICHIERS_EXEMPLE: Record<string, unknown> = {
   'data/cohortes/EXA.json': COHORTES,
   'data/grilles/EXA/A2000-H2001/exemple.json': GRILLE,
   'data/universites.json': UNIVERSITES,
+  'data/apercu.json': { universites: 2, pays: 2, comparees: 1 },
   'data/cours-hotes/exemple-aa.json': COURS_HOTES,
   'data/correspondances/exemple-aa.json': abrege(CORRESPONDANCES),
 };

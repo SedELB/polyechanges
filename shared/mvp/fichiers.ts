@@ -26,4 +26,6 @@ export const FICHIERS = {
   equivalencesDe: (sigle: string): string => `equivalences/${segment(sigle)}.json`,
   /** Par université : cours lus, et cours de Poly qui y ont un équivalent. */
   couverture: (): string => 'couverture.json',
+  /** Les trois nombres de l'accueil, qui n'a donc pas à lire toutes les fiches. */
+  apercu: (): string => 'apercu.json',
 } as const;

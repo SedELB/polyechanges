@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import {
+  type Apercu,
   developper,
   type Cohorte,
   type Correspondance,
@@ -108,6 +109,11 @@ export class DonneesService {
   /** Par université : cours lus, et cours de Poly qui y ont un équivalent. */
   couverture(): Promise<Resultat<Record<string, CouvertureUniversite>>> {
     return this.lire(() => FICHIERS.couverture());
+  }
+
+  /** Combien d'universités, de pays et d'universités comparées. */
+  apercu(): Promise<Resultat<Apercu>> {
+    return this.lire(() => FICHIERS.apercu());
   }
 
   private async lireCorrespondances(universite: string): Promise<Resultat<Correspondance[]>> {

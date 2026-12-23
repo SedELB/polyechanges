@@ -396,3 +396,11 @@ export interface CouvertureUniversite {
   /** Pourquoi aucun de ses cours n'est comparé. */
   raison?: string;
 }
+
+/** Ce que l'accueil dit des partenaires. Fichier : `apercu.json`. */
+export interface Apercu {
+  universites: number;
+  pays: number;
+  /** Universités dont au moins un cours est comparé à ceux de Poly. */
+  comparees: number;
+}
