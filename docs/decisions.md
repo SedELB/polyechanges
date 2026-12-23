@@ -11,7 +11,73 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
   `polymtl.ca` bloque les robots : ses pages sont enregistrées à la main depuis un navigateur.
 - **Technologies gratuites**, site statique, sans compte.
 - **Rien de nominatif** : ni contact, ni courriel.
-- **Rien qui imite Polytechnique** : ni logo, ni rouge de Poly ; mention « Projet étudiant non officiel ».
+- **Rien qui imite Polytechnique** : ni logo, ni rouge de Poly. La mention « Projet étudiant non officiel » est dans le README ;
+  elle a quitté le site le 23 décembre 2026, à la demande de l'utilisateur.
+
+## 23 décembre 2026 : après l'essai du site
+
+L'utilisateur a essayé le site en local, écran par écran. Ces choix viennent de ses remarques et remplacent, quand ils les
+contredisent, ceux des sections plus bas.
+
+### Le profil dessine la grille
+À gauche les choix, à droite la grille qui se dessine avec eux. Le bouton « Voir ma grille » suit le dernier choix, sous le
+curseur. Les concentrations « Orientations thématiques », « Axes de spécialité » et « Orientations de spécialité » ne sont plus
+proposées ; leurs données restent publiées.
+
+### La grille tient sur un écran
+- Les mesures du plan suivent la place disponible : tout se voit sans défiler à 1920 × 945 et à 1536 × 730. Seuls des
+  avertissements « À vérifier » peuvent s'ajouter en dessous.
+- **Un cours choisi prend la place de sa case**, au même endroit, avec un cadre et « Changer ». Rien d'autre ne bouge (testé sur
+  les 28 grilles).
+- Le stage d'été se met au bas de l'hiver qui le précède, au lieu de prendre une colonne.
+- Les grilles de 2022 à 2024 ne disent pas dans quel trimestre va chaque case. Elles suivent la répartition que Poly publie en
+  2025 et 2026 pour les mêmes crédits.
+- Avant 2025, le PDF d'une concentration n'en montre qu'une partie et renvoie à la filière classique : les deux PDF sont liés.
+- Le titre d'un trimestre coche tous ses cours.
+- Une case « Cours au choix » ne propose plus les cours de la concentration.
+
+### Pas d'université avant 12 crédits en échange
+C'est le minimum que Poly demande. L'étape reste visible, avec un cadenas ; elle dit combien il manque. La page Équivalences
+reste ouverte à tous, mais n'y laisse pas choisir une université.
+
+### Un globe dessiné sur un canevas
+Le globe en SVG ne suivait pas : les nombres bougeaient avant les pays. Il est dessiné sur un `canvas`, tout dans la même image.
+- Les universités sont regroupées sur la sphère, et non à l'écran : tourner ne change plus les groupes, seul le zoom les sépare.
+- De près, le nom remplace le point quand il y a la place. Un nom ne cache jamais un repère ni un autre nom.
+- De près, un traceur maison (`contours.ts`) remplace d3 et saute ce qui est hors de l'écran ; un test vérifie qu'il place chaque
+  point au même endroit que d3.
+
+### Une équivalence faible est une équivalence
+« Aucun équivalent » n'existe plus : les cours faibles sont dans la liste des équivalences, et ce qui était « Le plus proche, pas
+un équivalent » s'appelle « Équivalence très faible ». Le nom change, pas l'avis des juges : les nombres affichés pour une
+université ne comptent toujours que les équivalences élevées et moyennes, sinon elles auraient toutes le même score.
+
+### Sans description, le titre seul
+Quand une des deux descriptions n'est pas publiée, les titres ont été lus un à un (`data/mvp/titres-semblables.json`). Les cours du
+même sujet sont donnés comme « Équivalence faible », jamais plus : 980 paires. Le site n'affiche alors ni notions ni pourcentage,
+et écrit « Description non disponible ». Huit cours de Poly de 2022 à 2024 que la page du programme ne décrit plus reprennent les
+paires du cours décrit de même titre, ramenées à « faible ».
+
+### Les cours de cycles supérieurs d'Asie sortent du site
+Un étudiant de bac n'y a pas droit : 1 230 cours retirés. L'Europe garde les siens (choix de l'utilisateur). INF8801A y perd son
+seul équivalent : 95 cours de Poly sur 116 en ont un, élevé ou moyen.
+
+### Les descriptions en coréen, en chinois et en allemand, traduites
+Comme celles en français, elles sont traduites pour le calcul et comparées. Les 38 bonnes équivalences nouvelles ont eu un second
+juge : 34 confirmées, 4 ramenées à « faible ». Les traductions des fiches de POSTECH restent hors de git, comme les fiches.
+
+### Moins de textes, moins d'écrans
+- Ne sont plus affichés : « Avis d'une IA », les dates de consultation (gardées dans les données), « Retenir les 2 meilleurs », la
+  liste des cours non comparés. La méthode, elle, reste expliquée dans l'aide « Comment ces cours sont-ils choisis ? ».
+- La page des cours au choix faisables à une université est retirée avec son code (voir le commit `aeb1f03`).
+- Un cours se retire de l'échange avec une croix, dans Correspondance.
+- Le Bilan ne compte que les cours retenus.
+- Les pays, les cours et les universités se cherchent en écrivant (`commun/combo.ts`).
+- Le lien MoveOn des données ouvrait une page « 0 » : le site mène au répertoire public.
+- La notification est petite, en haut à droite, pendant 3 secondes.
+
+### Laissé pour plus tard
+Les cours des autres départements (physique, mécanique…) : PHS1101 n'a donc presque rien dans la plupart des universités.
 
 ## 23 décembre 2026 : l'Europe et les liens entre les cours
 
