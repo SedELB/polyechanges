@@ -1,3 +1,5 @@
+import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import type { CoursPolyResume, Equivalent, FichierEquivalences } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
 import { type Depart, monter, texte } from '../../testing/monter';
@@ -110,6 +112,30 @@ describe('Équivalences par cours', () => {
     const { cliquer, bouton } = await rendre({ adresse: 'cours=EXM1000' });
     await cliquer(bouton('Choisir : Université d’exemple BB'));
     expect(localStorage.getItem(CLE_UNIVERSITE)).toBe('exemple-bb');
+    expect(TestBed.inject(Router).url).toBe('/correspondance?cours=EXM1000');
+  });
+
+  it('un cours hors de la grille : choisit l’université et reste ici, sans ouvrir un autre cours', async () => {
+    const auChoix = {
+      ...fichiers,
+      'data/equivalences.json': [cours('EXM8000', 'Cours au choix d’exemple', { origine: 'choix', equivalents: 1, universites: 1, pays: { AA: [1, 0] } })],
+      'data/equivalences/EXM8000.json': fichier('EXM8000', [equivalent('exemple-aa', 'A8')]),
+    };
+    for (const profil of [true, false]) {
+      const { cliquer, bouton } = await rendre({ adresse: 'cours=EXM8000', fichiers: auChoix, profil });
+      await cliquer(bouton('Choisir : Université d’exemple AA'));
+      expect(localStorage.getItem(CLE_UNIVERSITE)).toBe('exemple-aa');
+      expect(TestBed.inject(Router).url).toBe('/?cours=EXM8000');
+      await cliquer(bouton('Voir l’université : Université d’exemple AA'));
+      expect(TestBed.inject(Router).url).toBe('/universite?fiche=exemple-aa');
+      TestBed.resetTestingModule();
+    }
+  });
+
+  it('un cours déjà fait ne s’ouvre pas non plus dans l’étape Correspondance', async () => {
+    const { cliquer, bouton } = await rendre({ adresse: 'cours=EXM1000', dejaCompletes: ['EXM1000'] });
+    await cliquer(bouton('Choisir : Université d’exemple BB'));
+    expect(TestBed.inject(Router).url).toBe('/?cours=EXM1000');
   });
 
   it('montre d’abord quelques universités, puis toutes à la demande', async () => {

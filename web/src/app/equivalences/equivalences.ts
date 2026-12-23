@@ -197,13 +197,24 @@ export class Equivalences {
     return this.parcours.universite() === id;
   }
 
-  /** Choisit l'université, puis ouvre ce cours dans l'étape Correspondance. */
-  protected choisir(g: GroupeUniversite, sigle: string): void {
-    if (!this.choisie(g.id)) {
+  /** L'étape Correspondance ne montre que les cours de la grille qui ne sont pas faits ; sans grille, elle la demande. */
+  private readonly dansLeParcours = (c: CoursPolyResume): boolean =>
+    this.dossier.grille() ? this.dossier.parSigle().has(c.sigle) && !this.dossier.choix().dejaCompletes.includes(c.sigle) : c.origine === 'grille';
+
+  protected libelleChoisir(g: GroupeUniversite, c: CoursPolyResume): string {
+    if (!this.choisie(g.id)) return 'Choisir';
+    return this.dansLeParcours(c) ? 'Voir le détail' : 'Voir l’université';
+  }
+
+  /** Choisit l'université, puis ouvre ce cours dans l'étape Correspondance si elle le montre. */
+  protected choisir(g: GroupeUniversite, c: CoursPolyResume): void {
+    const deja = this.choisie(g.id);
+    if (!deja) {
       const avant = this.parcours.photo();
       this.parcours.choisirUniversite(g.id);
       this.messages.dire(`${g.nom} choisie`, () => this.parcours.restaurer(avant));
     }
-    void this.routeur.navigate(['/correspondance'], { queryParams: { cours: sigle } });
+    if (this.dansLeParcours(c)) void this.routeur.navigate(['/correspondance'], { queryParams: { cours: c.sigle } });
+    else if (deja) void this.routeur.navigate(['/universite'], { queryParams: { fiche: g.id } });
   }
 }
