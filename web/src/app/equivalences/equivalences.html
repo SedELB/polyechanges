@@ -93,8 +93,8 @@
                       <h3>{{ g.nom }}</h3>
                       <p class="petit secondaire">{{ nomPays(g.pays) }}</p>
                     </div>
-                    <button type="button" class="bouton" (click)="choisir(g, d.cours.sigle)">
-                      {{ choisie(g.id) ? 'Voir le détail' : 'Choisir' }}<span class="visuellement-cache"> : {{ g.nom }}</span>
+                    <button type="button" class="bouton" (click)="choisir(g, d.cours)">
+                      {{ libelleChoisir(g, d.cours) }}<span class="visuellement-cache"> : {{ g.nom }}</span>
                     </button>
                   </div>
                   <ul>

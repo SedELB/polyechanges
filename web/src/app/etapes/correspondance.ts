@@ -94,11 +94,19 @@ export class EtapeCorrespondance {
     initialValue: null,
   });
 
+  /** Le cours de l'adresse, quand aucune des deux listes ne l'a : un autre ne prend pas sa place. */
+  protected readonly absent = computed(() => {
+    const l = this.listes();
+    const sigle = this.coursAdresse();
+    if (!l || !sigle || [...l.mesCours, ...l.aEnvisager].some((x) => x.cours.sigle === sigle)) return null;
+    return { sigle, dansLaGrille: this.dossier.parSigle().has(sigle) };
+  });
+
   /** Le cours ouvert et ses paires ; sans adresse, le premier de la liste. */
   protected readonly detail = computed(() => {
     const l = this.listes();
     const toutes = this.dossier.correspondances();
-    if (!l || !toutes) return null;
+    if (!l || !toutes || this.absent()) return null;
     const lignes = [...l.mesCours, ...l.aEnvisager];
     const ligne = lignes.find((x) => x.cours.sigle === this.coursAdresse()) ?? lignes[0];
     if (!ligne) return null;
@@ -137,6 +145,7 @@ export class EtapeCorrespondance {
   protected readonly avisCourt = avisCourt;
   private readonly titreDetail = viewChild<ElementRef<HTMLElement>>('titreDetail');
   private dernier: string | null = null;
+  private dernierTitre: HTMLElement | null = null;
 
   constructor() {
     this.dossier.demanderUniversites();
@@ -146,8 +155,10 @@ export class EtapeCorrespondance {
       const titre = this.titreDetail();
       untracked(() => {
         if (!titre) return;
-        if (sigle && sigle !== this.dernier) titre.nativeElement.focus();
+        // Le titre change d'élément entre « pas dans ta grille » et un cours : le nouveau reprend le focus.
+        if (sigle && (sigle !== this.dernier || titre.nativeElement !== this.dernierTitre)) titre.nativeElement.focus();
         this.dernier = sigle;
+        this.dernierTitre = titre.nativeElement;
       });
     });
   }

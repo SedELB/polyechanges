@@ -125,6 +125,14 @@
                 </ul>
               </details>
             }
+          } @else if (absent(); as a) {
+            <div class="vide">
+              <h2 #titreDetail tabindex="-1">{{ a.sigle }} n’est pas dans {{ a.dansLaGrille ? 'tes cours en échange' : 'ta grille' }}</h2>
+              <p>
+                {{ a.dansLaGrille ? 'Coche-le « À faire en échange » dans ta grille pour choisir un cours d’accueil.' : 'Cette étape ne montre que les cours de ta grille.' }}
+              </p>
+              <a class="bouton" routerLink="/equivalences" [queryParams]="{ cours: a.sigle }">Voir ses équivalents</a>
+            </div>
           } @else {
             <div class="vide">
               <h2>Aucun cours à comparer</h2>

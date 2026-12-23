@@ -171,6 +171,21 @@ describe('EtapeCorrespondance', () => {
     expect([...(details?.querySelectorAll('li') ?? [])].map(texte)).toEqual(['H1 Cours hôte d’exemple 1', 'H2 Cours hôte d’exemple 2']);
   });
 
+  it('ne remplace pas par un autre un cours de l’adresse qui n’est pas dans les listes : il le dit', async () => {
+    const horsGrille = await rendre({ aFaireEnEchange: ['EXM1000'], adresse: 'cours=EXM8000' });
+    const detail = horsGrille.element.querySelector('.col-detail');
+    expect(texte(detail)).toContain('EXM8000 n’est pas dans ta grille');
+    expect(texte(detail)).not.toContain('EXM1000');
+    expect(horsGrille.bouton('Voir ses équivalents')?.getAttribute('href')).toContain('/equivalences?cours=EXM8000');
+    document.body.append(horsGrille.element);
+    await horsGrille.cliquer(horsGrille.element.querySelector<HTMLElement>('.col-liste li a'));
+    expect(texte(document.activeElement)).toBe('Pour EXM1000, Cours d’exemple 1');
+    horsGrille.element.remove();
+    TestBed.resetTestingModule();
+    const dejaFait = await rendre({ dejaCompletes: ['EXM1000'], adresse: 'cours=EXM1000' });
+    expect(texte(dejaFait.element.querySelector('.col-detail'))).toContain('EXM1000 n’est pas dans tes cours en échange');
+  });
+
   it('sans cours en échange, le dit et garde les cours à envisager', async () => {
     const { element, liste } = await rendre();
     expect(texte(element.querySelector('.aucun'))).toContain('Aucun pour l’instant');
