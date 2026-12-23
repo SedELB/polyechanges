@@ -169,6 +169,7 @@
 /* Trois lignes tiennent dans la carte sans toucher aux liens qui passent dessous. */
 .cours .hors {
   min-height: min-content;
+  white-space: pre-line;
   line-height: 1.1;
   -webkit-line-clamp: 3;
 }

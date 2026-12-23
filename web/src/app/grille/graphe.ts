@@ -144,8 +144,9 @@ export class GrapheGrille {
 
   /** Sous le titre : crédits non publiés, puis ce que les lignes ne montrent pas. */
   protected texteBas(cours: CoursGrille, horsGraphe: string | null): string | null {
-    const parties = [cours.credits === null ? 'Crédits : Non disponible' : null, horsGraphe].filter(Boolean);
-    return parties.length ? parties.join(', ') : null;
+    // Une ligne chacun, en abrégé : la carte n'a pas la place pour plus.
+    const parties = [cours.credits === null ? 'Cr. : Non disponible' : null, horsGraphe?.replace(/ crédits/g, ' cr.')].filter(Boolean);
+    return parties.length ? parties.join('\n') : null;
   }
 
   protected relie(de: string, vers: string): boolean {
