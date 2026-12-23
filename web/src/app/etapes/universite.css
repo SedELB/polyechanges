@@ -52,6 +52,7 @@ dt {
 
 dd {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
 }
 
@@ -60,6 +61,17 @@ dd {
   font-size: var(--t-sous-titre);
   line-height: 1.4;
   white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Un long texte prend toute la largeur, à la taille du texte courant. */
+.long {
+  grid-column: 1 / -1;
+}
+
+.long .texte-moveon {
+  font-size: inherit;
+  line-height: inherit;
 }
 
 @media (min-width: 48em) {
@@ -98,6 +110,9 @@ dd {
 
   .col-liste app-globe {
     grid-area: 1 / 2 / 3 / 3;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--h-tete) + var(--e4));
   }
 
   dl {

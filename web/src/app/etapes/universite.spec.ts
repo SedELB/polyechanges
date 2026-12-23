@@ -51,14 +51,29 @@ describe('EtapeUniversite', () => {
     const { element, attendre } = await rendre({ fichiers, aFaireEnEchange: ['EXM1000'], adresse: 'fiche=exemple-bb' });
     const lignes = () => [...element.querySelectorAll('.liste a')].map(texte);
     expect(lignes()[0]).toContain('BB');
-    expect(lignes()[0]).toContain('2 cours équiv.');
+    expect(lignes()[0]).toContain('1 sur 1 cours à faire');
     expect(lignes()[1]).toContain('cours non lus');
     expect(texte(element.querySelector('.fiche section'))).toContain('2 cours de ta grille ont un équivalent ici, dont 1 sur 1 à faire en échange.');
     const tri = element.querySelector<HTMLSelectElement>('#tri')!;
-    tri.value = 'nom';
-    tri.dispatchEvent(new Event('change'));
-    await attendre();
+    const trier = async (valeur: string) => {
+      tri.value = valeur;
+      tri.dispatchEvent(new Event('change'));
+      await attendre();
+    };
+    await trier('equivalents');
+    expect(lignes()[0]).toContain('2 cours équiv.');
+    await trier('nom');
     expect(lignes()[0]).toContain('AA');
+  });
+
+  it('montre les 20 premières universités et celle qui est ouverte, puis toutes à la demande', async () => {
+    const beaucoup = Array.from({ length: 30 }, (_, i) => ({ ...UNIVERSITES[0], id: `u${i}`, nom: `Université ${String(i).padStart(2, '0')}` }));
+    const { element, bouton, cliquer } = await rendre({ fichiers: { ...FICHIERS_EXEMPLE, 'data/universites.json': beaucoup }, adresse: 'fiche=u25' });
+    const lignes = () => [...element.querySelectorAll('.col-liste .liste a')].map(texte);
+    expect(lignes()).toHaveLength(21);
+    expect(lignes().at(-1)).toContain('Université 25');
+    await cliquer(bouton('Voir les 9 autres universités'));
+    expect(lignes()).toHaveLength(30);
   });
 
   it('dit pourquoi les cours d’une université manquent', async () => {

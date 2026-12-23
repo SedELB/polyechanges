@@ -332,6 +332,10 @@ main app-suite {
   }
 }
 
+.liste + .bouton {
+  margin-top: var(--e3);
+}
+
 .col-liste,
 .col-detail {
   display: grid;
