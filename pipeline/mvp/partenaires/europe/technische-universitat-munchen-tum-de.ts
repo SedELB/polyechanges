@@ -17,6 +17,9 @@ const OUI = /software|program|algorithm|data|learning|intelligen|vision|network|
 /** Ordre de lecture : informatique d'abord, puis génie électrique, puis mathématiques. */
 const PRIORITE = [/^IN[012]/, /^CIT[345]/, /^(EI[017]|IN[89])/, /^CIT/, /^EI/, /^MA/];
 
+/** Ajoutés un à un, après la sélection : physique des jeux, systèmes énergétiques, économie du développement. */
+const AJOUTS = ['IN0037', 'EI8029', 'CS0111'];
+
 const liste = z.object({
   next_offset: z.number().nullish(),
   hits: z.array(z.object({ module_code: z.string(), module_title_en: z.string().nullish(), language_tags: z.array(z.string()).nullish() })),
@@ -105,7 +108,7 @@ const lecteur: LecteurEurope = {
     url: 'https://api.srv.nat.tum.de/api/v1/mhb/module/IN2064',
   },
   portee:
-    'Modules en anglais (IN, CIT, EI, MA) d’informatique, de génie électrique et de mathématiques, offerts en 2025-2026 ou 2026-2027 selon le guide des modules ; sans les séminaires, laboratoires et projets, et pas tous les modules spécialisés.',
+    'Modules en anglais (IN, CIT, EI, MA) d’informatique, de génie électrique et de mathématiques, offerts en 2025-2026 ou 2026-2027 selon le guide des modules ; sans les séminaires, laboratoires et projets, et pas tous les modules spécialisés ; trois modules hors de ces domaines ou filtres ajoutés un à un.',
   async collecter(lire) {
     const codes: string[] = [];
     for (let debut: number | null | undefined = 0; debut !== null && debut !== undefined; ) {
@@ -121,6 +124,10 @@ const lecteur: LecteurEurope = {
     const cours: CoursEurope[] = [];
     for (const code of choisis.slice(0, FICHES_AU_PLUS)) {
       if (cours.length >= MAXIMUM) break;
+      const lu = lireFiche(await lire(`${API}/${code}`));
+      if (lu) cours.push(lu);
+    }
+    for (const code of AJOUTS) {
       const lu = lireFiche(await lire(`${API}/${code}`));
       if (lu) cours.push(lu);
     }

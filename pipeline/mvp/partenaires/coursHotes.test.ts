@@ -173,8 +173,8 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
         ],
         [
           "kungliga-tekniska-hogskolan-kth-se",
-          300,
-          300,
+          311,
+          311,
         ],
         [
           "lunds-universitet-se",
@@ -288,8 +288,8 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
         ],
         [
           "lulea-tekniska-universitet-se",
-          49,
-          49,
+          53,
+          53,
         ],
         [
           "lut-university-fi",
@@ -328,13 +328,13 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
         ],
         [
           "technische-universitat-munchen-tum-de",
-          190,
-          180,
+          193,
+          183,
         ],
         [
           "technische-universiteit-eindhoven-nl",
-          78,
-          76,
+          82,
+          80,
         ],
         [
           "tecnico-lisboa-ist-pt",

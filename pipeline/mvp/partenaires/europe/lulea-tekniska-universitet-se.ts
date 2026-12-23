@@ -12,6 +12,14 @@ const PLAN = `${BASE}/appresource/4.7db5fec418c808c2ff6492c/12.da5e5f018bfadade6
 const CODES = /\/en\/education\/course\/[^/]+\/((?:d[07]\d{3}[edn]|a70\d{2}[ne]|e[07]\d{3}e|r[07]\d{3}e|m[07]\d{3}m)-[^/]*)$/;
 const HORS = /thesis|project|special-stud|seminar|degree|trainees|research-design|research-stud|winter-school|for-employees|for-students|battery|musical|brain|neurochem/;
 
+/** Ajoutés un à un (hors du domaine ci-dessus) : exploitation et maintenance, systèmes énergétiques. */
+const AJOUTS = [
+  'd70/d7012b-advanced-reliability-engineering',
+  'd70/d7018b-industrial-ai-for-operation-and-maintenance',
+  'd70/d7021b-reliability-and-maintenance-engineering',
+  'f00/f0040t-sustainable-energy-systems',
+];
+
 export function lireListe(xml: string): string[] {
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]!).filter((u) => CODES.test(u) && !HORS.test(u));
 }
@@ -78,7 +86,7 @@ const lecteur: LecteurEurope = {
   universite: 'lulea-tekniska-universitet-se',
   preuveLangue: { texte: 'Champ « Language: English » de l’occasion de cours, sur chaque page de cours.', url: `${BASE}/en/education/course/d70/d7032e-software-engineering` },
   portee:
-    'Cours D, A70, E, R et M (mathématiques) offerts en anglais en 2026-2027 ou à l’automne 2027, sans projets, mémoires ni cours spéciaux. ' +
+    'Cours D, A70, E, R et M (mathématiques) offerts en anglais en 2026-2027 ou à l’automne 2027, sans projets, mémoires ni cours spéciaux ; quelques cours de maintenance et d’énergie ajoutés un à un. ' +
     'Les cours dont la page n’affiche aucune occasion (donc aucune langue) manquent ; heures non publiées.',
   delaiMs: 1000,
   async collecter(lire) {
@@ -89,7 +97,7 @@ const lecteur: LecteurEurope = {
       for (const u of lireListe(corps.toString('utf8'))) urls.add(u);
     }
     const cours: CoursEurope[] = [];
-    for (const url of [...urls].sort()) {
+    for (const url of [...urls, ...AJOUTS.map((a) => `${BASE}/en/education/course/${a}`)].sort()) {
       const fiche = await lireOuRien(lire, url).then((p) => p && lireFiche(html(p)));
       if (!fiche) continue;
       const { semestre, periode, ...champs } = fiche;
