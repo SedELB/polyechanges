@@ -227,6 +227,16 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           69,
         ],
         [
+          "grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr",
+          14,
+          12,
+        ],
+        [
+          "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+          129,
+          116,
+        ],
+        [
           "grenoble-inp-ecole-d-ingenieurs-des-systemes-avances-et-des-reseaux-esisar-fr",
           88,
           87,
@@ -237,6 +247,11 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           53,
         ],
         [
+          "grenoble-inp-polytech-grenoble-fr",
+          66,
+          59,
+        ],
+        [
           "imt-mines-albi-fr",
           37,
           1,
@@ -245,6 +260,11 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           "imt-mines-ales-fr",
           54,
           0,
+        ],
+        [
+          "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+          50,
+          47,
         ],
         [
           "institut-national-des-sciences-appliquees-de-toulouse-groupe-des-insa-fr",

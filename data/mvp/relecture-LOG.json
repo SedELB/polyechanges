@@ -1,5 +1,5 @@
 {
- "methode": "Relecture à l'aveugle par une intelligence artificielle (cinq juges séparés, Claude Opus 5.6) : chaque juge a lu les deux descriptions, les crédits et les heures, sans le pourcentage ni le critère. Paires : toutes celles que le critère v1 affichait (114) et 26 témoins tirés au hasard parmi les paires écartées, mélangés. Les 15 paires de plus de 50 % et 15 autres ont été lues par un second juge ; l'avis le plus sévère est retenu. Ces avis n'ont servi à régler aucun critère. Second tour, même jour et mêmes consignes, cinq autres juges : les 114 paires des cours au choix que le critère v2 affiche et 26 nouveaux témoins ; second avis pour les 16 paires de plus de 50 % et 15 autres. Troisième tour, même jour et mêmes consignes, douze autres juges : pour chaque cours de Poly et chaque université, les deux cours les plus proches selon les notions et les deux plus proches selon la description entière, même sous 25 % (603 paires jamais relues), et 21 nouveaux témoins. Puis trois autres juges : second avis pour les 51 paires jugées élevées ou moyennes qui n'en avaient qu'un, mélangées à 21 paires faibles. Quatrième tour, même jour et mêmes consignes, huit autres juges : les paires des cours ajoutés depuis les catalogues des universités, choisies par la même règle (399 paires), et 17 nouveaux témoins. Puis deux autres juges : second avis pour les 36 paires jugées élevées ou moyennes, mélangées à 14 paires faibles. Un cours de Seoul National University (4190.676), publié avec la description d'un autre cours, a ensuite été retiré de la comparaison ; un dernier juge a lu la paire qui prend sa place, mélangée à 14 nouveaux témoins. Cinquième tour, mêmes consignes : 26 cours de POSTECH dont la fiche n'est qu'en coréen sont comparés avec la description anglaise du guide officiel de 2026. Un juge a lu leurs 6 paires choisies par la même règle, avec 14 nouveaux témoins ; un autre a donné un second avis pour les 2 jugées élevées ou moyennes, mélangées à 12 paires faibles des tours précédents. Sixième tour (Taïwan, Japon, Chine et Hong Kong, cours donnés en anglais) : même consigne, mais chaque description n'est écrite qu'une fois par dossier. Les paires choisies par la même règle ne sont lues que si les deux descriptions entières se ressemblent à 0,40 ou plus : dans les tours précédents, aucune équivalence n'était sous 0,43. Dix juges ont lu 709 paires et 50 témoins, tous écartés ; deux autres ont donné un second avis pour les 92 jugées élevées ou moyennes, mélangées à 37 paires faibles. Septième tour (Singapour, Inde, Malaisie, Thaïlande et Vietnam) : même consigne, même règle de choix. Dix-huit juges ont lu 1 676 paires et 90 témoins (89 écartés, 1 jugé faible) ; cinq autres ont donné un second avis pour les 341 jugées élevées ou moyennes, mélangées à 136 paires faibles. Huitième tour (six universités d'Europe : Aalto, Chalmers, EPFL, KTH, Lund et Uppsala ; et 49 cours d'orientation de Poly face aux universités d'Asie) : même consigne, autres juges (Claude Sonnet). Avant ce tour, un de ces juges a relu à l'aveugle 90 paires déjà jugées : même décision « équivalent ou non » pour 87 paires, et le même avis exact pour 80. À partir de ce tour, une paire n'est lue que si les deux descriptions entières se ressemblent à 0,50 ou plus : sur les 491 équivalences des tours précédents, 441 respectent cette règle, qui divise la lecture par plus de deux ; quelques équivalences peuvent donc manquer. Une paire à 25 % ou plus qui n'a pas été lue n'est pas publiée. Huit juges ont lu 705 paires et 40 témoins, tous écartés ; quatre autres ont donné un second avis pour les 218 jugées élevées ou moyennes, mélangées à 87 paires faibles. Neuvième tour (neuf universités d'Europe : EURECOM, Louvain, Liège, Bruxelles, Karlsruhe, Munich, Prague, Dublin et Turin) : même consigne et même règle qu'au huitième. Six juges ont lu 662 paires et 30 témoins, tous écartés ; trois autres ont donné un second avis pour les 249 jugées élevées ou moyennes, mélangées à 100 paires faibles : même avis exact pour 296 des 349, jamais plus d'un cran d'écart, et 19 ne sont plus proposées. Dixième tour (douze universités d'Europe : Marseille, Nantes, Gand, KU Leuven, LUT, UPC Barcelone (FIB), Ensimag, Esisar, Bologne, UPM Madrid (ETSIT), Luleå et Linz) : même consigne et même règle. Cinq juges ont lu 534 paires et 25 témoins, tous écartés ; trois autres ont donné un second avis pour les 208 jugées élevées ou moyennes, mélangées à 83 paires faibles. Onzième tour (quatre universités d'Europe : Eindhoven, Vilnius, Wroclaw et NTNU) : même consigne et même règle. Trois juges ont lu 301 paires et 15 témoins, tous écartés ; deux autres ont donné un second avis pour les 124 jugées élevées ou moyennes, mélangées à 50 paires faibles. Douzième tour (trois universités d'Europe : CentraleSupélec, Darmstadt et UPM Madrid (ETSIINF)) : même consigne et même règle. Un juge a lu 96 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 33 jugées élevées ou moyennes, mélangées à 13 paires faibles. Treizième tour (cours décrits en français ou en portugais : Lisbonne, Marseille et CentraleSupélec) : même consigne et même règle. Le calcul des notions lit une traduction en anglais faite par une IA (data/mvp/traductions-descriptions.json) ; les juges lisent le texte publié. Un juge a lu 120 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 39 jugées élevées ou moyennes, mélangées à 16 paires faibles. Quatorzième tour (Télécom Paris, École polytechnique, Dresde et Clausthal) : même consigne et même règle, avec la même traduction pour le calcul des cours décrits en français. Trois juges ont lu 153 paires et 15 témoins, tous écartés ; un autre a donné un second avis pour les 45 jugées élevées ou moyennes, mélangées à 18 paires faibles. Quinzième tour (Mines Saint-Étienne, Málaga, Séville et Comillas) : même consigne et même règle. Un juge a lu 68 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 22 jugées élevées ou moyennes, mélangées à 12 paires faibles. Seizième tour (INSA Toulouse, Compiègne et IMT Mines Alès, décrits en français) : même consigne et même règle. Deux juges ont lu 135 paires et 10 témoins, tous écartés ; un autre a donné un second avis pour les 48 jugées élevées ou moyennes, mélangées à 19 paires faibles. Dix-septième tour (cours ajoutés de LUT, NTNU et Vilnius : gestion, énergie, transport) : même consigne et même règle. Deux juges ont lu 137 paires et 10 témoins, tous écartés ; un autre a donné un second avis pour les 33 jugées élevées ou moyennes, mélangées à 13 paires faibles. Dix-huitième tour (ENSTA, IMT Mines Albi, UPM ETSII, et les cours ajoutés d'ETSIT et de Comillas) : même consigne et même règle. Un juge a lu 89 paires et 5 témoins, quatre écartés et un jugé faible (donc non proposé) ; un autre a donné un second avis pour les 27 jugées élevées ou moyennes, mélangées à 12 paires faibles.",
+ "methode": "Relecture à l'aveugle par une intelligence artificielle (cinq juges séparés, Claude Opus 5.6) : chaque juge a lu les deux descriptions, les crédits et les heures, sans le pourcentage ni le critère. Paires : toutes celles que le critère v1 affichait (114) et 26 témoins tirés au hasard parmi les paires écartées, mélangés. Les 15 paires de plus de 50 % et 15 autres ont été lues par un second juge ; l'avis le plus sévère est retenu. Ces avis n'ont servi à régler aucun critère. Second tour, même jour et mêmes consignes, cinq autres juges : les 114 paires des cours au choix que le critère v2 affiche et 26 nouveaux témoins ; second avis pour les 16 paires de plus de 50 % et 15 autres. Troisième tour, même jour et mêmes consignes, douze autres juges : pour chaque cours de Poly et chaque université, les deux cours les plus proches selon les notions et les deux plus proches selon la description entière, même sous 25 % (603 paires jamais relues), et 21 nouveaux témoins. Puis trois autres juges : second avis pour les 51 paires jugées élevées ou moyennes qui n'en avaient qu'un, mélangées à 21 paires faibles. Quatrième tour, même jour et mêmes consignes, huit autres juges : les paires des cours ajoutés depuis les catalogues des universités, choisies par la même règle (399 paires), et 17 nouveaux témoins. Puis deux autres juges : second avis pour les 36 paires jugées élevées ou moyennes, mélangées à 14 paires faibles. Un cours de Seoul National University (4190.676), publié avec la description d'un autre cours, a ensuite été retiré de la comparaison ; un dernier juge a lu la paire qui prend sa place, mélangée à 14 nouveaux témoins. Cinquième tour, mêmes consignes : 26 cours de POSTECH dont la fiche n'est qu'en coréen sont comparés avec la description anglaise du guide officiel de 2026. Un juge a lu leurs 6 paires choisies par la même règle, avec 14 nouveaux témoins ; un autre a donné un second avis pour les 2 jugées élevées ou moyennes, mélangées à 12 paires faibles des tours précédents. Sixième tour (Taïwan, Japon, Chine et Hong Kong, cours donnés en anglais) : même consigne, mais chaque description n'est écrite qu'une fois par dossier. Les paires choisies par la même règle ne sont lues que si les deux descriptions entières se ressemblent à 0,40 ou plus : dans les tours précédents, aucune équivalence n'était sous 0,43. Dix juges ont lu 709 paires et 50 témoins, tous écartés ; deux autres ont donné un second avis pour les 92 jugées élevées ou moyennes, mélangées à 37 paires faibles. Septième tour (Singapour, Inde, Malaisie, Thaïlande et Vietnam) : même consigne, même règle de choix. Dix-huit juges ont lu 1 676 paires et 90 témoins (89 écartés, 1 jugé faible) ; cinq autres ont donné un second avis pour les 341 jugées élevées ou moyennes, mélangées à 136 paires faibles. Huitième tour (six universités d'Europe : Aalto, Chalmers, EPFL, KTH, Lund et Uppsala ; et 49 cours d'orientation de Poly face aux universités d'Asie) : même consigne, autres juges (Claude Sonnet). Avant ce tour, un de ces juges a relu à l'aveugle 90 paires déjà jugées : même décision « équivalent ou non » pour 87 paires, et le même avis exact pour 80. À partir de ce tour, une paire n'est lue que si les deux descriptions entières se ressemblent à 0,50 ou plus : sur les 491 équivalences des tours précédents, 441 respectent cette règle, qui divise la lecture par plus de deux ; quelques équivalences peuvent donc manquer. Une paire à 25 % ou plus qui n'a pas été lue n'est pas publiée. Huit juges ont lu 705 paires et 40 témoins, tous écartés ; quatre autres ont donné un second avis pour les 218 jugées élevées ou moyennes, mélangées à 87 paires faibles. Neuvième tour (neuf universités d'Europe : EURECOM, Louvain, Liège, Bruxelles, Karlsruhe, Munich, Prague, Dublin et Turin) : même consigne et même règle qu'au huitième. Six juges ont lu 662 paires et 30 témoins, tous écartés ; trois autres ont donné un second avis pour les 249 jugées élevées ou moyennes, mélangées à 100 paires faibles : même avis exact pour 296 des 349, jamais plus d'un cran d'écart, et 19 ne sont plus proposées. Dixième tour (douze universités d'Europe : Marseille, Nantes, Gand, KU Leuven, LUT, UPC Barcelone (FIB), Ensimag, Esisar, Bologne, UPM Madrid (ETSIT), Luleå et Linz) : même consigne et même règle. Cinq juges ont lu 534 paires et 25 témoins, tous écartés ; trois autres ont donné un second avis pour les 208 jugées élevées ou moyennes, mélangées à 83 paires faibles. Onzième tour (quatre universités d'Europe : Eindhoven, Vilnius, Wroclaw et NTNU) : même consigne et même règle. Trois juges ont lu 301 paires et 15 témoins, tous écartés ; deux autres ont donné un second avis pour les 124 jugées élevées ou moyennes, mélangées à 50 paires faibles. Douzième tour (trois universités d'Europe : CentraleSupélec, Darmstadt et UPM Madrid (ETSIINF)) : même consigne et même règle. Un juge a lu 96 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 33 jugées élevées ou moyennes, mélangées à 13 paires faibles. Treizième tour (cours décrits en français ou en portugais : Lisbonne, Marseille et CentraleSupélec) : même consigne et même règle. Le calcul des notions lit une traduction en anglais faite par une IA (data/mvp/traductions-descriptions.json) ; les juges lisent le texte publié. Un juge a lu 120 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 39 jugées élevées ou moyennes, mélangées à 16 paires faibles. Quatorzième tour (Télécom Paris, École polytechnique, Dresde et Clausthal) : même consigne et même règle, avec la même traduction pour le calcul des cours décrits en français. Trois juges ont lu 153 paires et 15 témoins, tous écartés ; un autre a donné un second avis pour les 45 jugées élevées ou moyennes, mélangées à 18 paires faibles. Quinzième tour (Mines Saint-Étienne, Málaga, Séville et Comillas) : même consigne et même règle. Un juge a lu 68 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 22 jugées élevées ou moyennes, mélangées à 12 paires faibles. Seizième tour (INSA Toulouse, Compiègne et IMT Mines Alès, décrits en français) : même consigne et même règle. Deux juges ont lu 135 paires et 10 témoins, tous écartés ; un autre a donné un second avis pour les 48 jugées élevées ou moyennes, mélangées à 19 paires faibles. Dix-septième tour (cours ajoutés de LUT, NTNU et Vilnius : gestion, énergie, transport) : même consigne et même règle. Deux juges ont lu 137 paires et 10 témoins, tous écartés ; un autre a donné un second avis pour les 33 jugées élevées ou moyennes, mélangées à 13 paires faibles. Dix-huitième tour (ENSTA, IMT Mines Albi, UPM ETSII, et les cours ajoutés d'ETSIT et de Comillas) : même consigne et même règle. Un juge a lu 89 paires et 5 témoins, quatre écartés et un jugé faible (donc non proposé) ; un autre a donné un second avis pour les 27 jugées élevées ou moyennes, mélangées à 12 paires faibles. Dix-neuvième tour (Polytech Grenoble, Phelma, Génie industriel et ENSEEIHT) : même consigne et même règle. Deux juges ont lu 176 paires et 10 témoins, neuf écartés et un jugé faible (donc non proposé) ; un autre a donné un second avis pour les 51 jugées élevées ou moyennes, mélangées à 20 paires faibles.",
  "relueLe": "2026-12-22",
  "paires": [
   {
@@ -13131,6 +13131,1269 @@
    ]
   },
   {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr",
+   "sigle": "IND8211",
+   "coursHote": "4GUL1301",
+   "empreinte": "9a60f9536c81b395",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "UML, bases relationnelles, passage conceptuel-logique et implantation communs; manquent processus d'affaires, architecture d'entreprise, technologies web et progiciels intégrés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "UML, modèle relationnel et implantation d'un système d'information communs ; manquent processus d'affaires, architecture d'entreprise, application web, progiciels intégrés."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr",
+   "sigle": "INF1007",
+   "coursHote": "3GUC0205",
+   "empreinte": "85617a7269917c25",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Algorithmique, structures de données, orienté objet et complexité communs, mais en Java, mêlés à analyse numérique et probabilités."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Algorithmique, structures de contrôle, structures de données et objet communs, mais en Java, mêlés d'analyse numérique et probabilités ; manquent représentation des données, Python."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr",
+   "sigle": "INF1015",
+   "coursHote": "3GUC0205",
+   "empreinte": "00289b03f1d1ee2f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Notions objet de base et structures en Java; manquent héritage, polymorphisme, généricité, C++ et interfaces graphiques."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr",
+   "sigle": "INF2010",
+   "coursHote": "3GUC0205",
+   "empreinte": "945d2c37cbfef236",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Tables, listes, récursivité et complexité abordées brièvement; arbres, graphes et files de priorité absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr",
+   "sigle": "INF3710",
+   "coursHote": "3GUC0205",
+   "empreinte": "5ed5b9ba6cd9c563",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Analyse numérique, probabilités et programmation, sans bases de données."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr",
+   "sigle": "INF3710",
+   "coursHote": "4GUL1301",
+   "empreinte": "541739d6563532bc",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Modélisation, modèle relationnel, algèbre et SQL communs; formes normales, transactions, stockage et indexation absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Modélisation, algèbre relationnelle et SQL communs, mais visée système d'information ; manquent normalisation, transactions, stockage, indexation."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr",
+   "sigle": "INF8245AE",
+   "coursHote": "3GUC0205",
+   "empreinte": "d76a31df4c00d7a9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Analyse numérique, probabilités et programmation, sans algorithmes d'apprentissage automatique."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr",
+   "sigle": "INF8775",
+   "coursHote": "3GUC0205",
+   "empreinte": "c07cf0967e8f79a0",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Récursivité, diviser-pour-régner et complexité simple seulement ; l'essentiel porte sur analyse numérique, probabilités et programmation objet."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Récursivité, diviser-pour-régner et complexité simple seulement ; manquent programmation dynamique, graphes, métaheuristiques, classes de complexité et décidabilité."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr",
+   "sigle": "LOG1810",
+   "coursHote": "3GUC0205",
+   "empreinte": "f89300d7dc087a71",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Analyse numérique, probabilités et programmation objet ; seule la récursivité recoupe les structures discrètes."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr",
+   "sigle": "LOG3210",
+   "coursHote": "3GUC0205",
+   "empreinte": "16b447dcd18915a9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Analyse numérique, probabilités et programmation, sans grammaires ni analyse de programmes."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr",
+   "sigle": "LOG3420",
+   "coursHote": "3GUC0205",
+   "empreinte": "e30685710ab6574e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Modélisation mathématique et programmation, sans ingénierie des exigences."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr",
+   "sigle": "MTH8207",
+   "coursHote": "3GUC0205",
+   "empreinte": "46cb9d093dd92bca",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Analyse numérique élémentaire et programmation, sans espaces fonctionnels ni éléments finis."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr",
+   "sigle": "MTH8414",
+   "coursHote": "3GUC0205",
+   "empreinte": "43f3a910138a30aa",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Analyse numérique et optimisation continue élémentaire ; programmation linéaire, réseaux, entiers et métaheuristiques absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr",
+   "sigle": "MTH8414",
+   "coursHote": "4GUL0204",
+   "empreinte": "1b631c5bb1ea1b92",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Mise à niveau courte en programmation linéaire et entière ; non linéaire, réseaux, métaheuristiques et contraintes absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr",
+   "sigle": "MTH8415",
+   "coursHote": "4GUL0204",
+   "empreinte": "820498b30378a4c9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Programmation linéaire et entière communes ; jeux matriciels, non linéaire, graphes, ordonnancement et flots absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr",
+   "sigle": "MTH8415",
+   "coursHote": "4GUL12B1",
+   "empreinte": "c691548e87f134ad",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Programmation entière avancée et problèmes classiques, avec réflexion critique ; non linéaire, flots, graphes et jeux absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr",
+   "sigle": "SSH3201",
+   "coursHote": "3GMC0525",
+   "empreinte": "bb688c83b73aee39",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Techniques de planification de projet ; actualisation, valeur actuelle nette, financement et impôt absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "DDI8002",
+   "coursHote": "4PMKACV8",
+   "empreinte": "8d5943f684733494",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "L'ACV selon ISO 14040 est commune; développement durable intégré, rapport de durabilité, écoconception et rôle social de l'ingénieur manquent."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "DDI8002",
+   "coursHote": "5PMCCSOU",
+   "empreinte": "1eb56782967d8749",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Soutenabilité et écoconception communes, mais manquent rapport de durabilité, méthodologie ACV normalisée et analyse sociale sur le cycle de vie."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "DDI8003",
+   "coursHote": "4PMKACV8",
+   "empreinte": "70e4346465b29e38",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Normes ISO 14040-44, unité fonctionnelle, impacts et analyse critique communs; inventaire mathématique, incertitude, logiciels et projet réel absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Méthodologie ISO 14040-44, champ, impacts et critique d'ACV communs ; manquent inventaire approfondi, incertitude, sensibilité, bases de données, projet réel."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "IND8119",
+   "coursHote": "5PMCMRT2",
+   "empreinte": "9ce517d7cec6e91a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Styles de gestion, communication, motivation, conflits et organisation communs; manquent équipes internationales, créativité, négociation, recrutement, carrière et mentorat."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Styles de gestion, communication, motivation, conflits et organisation d'équipe communs ; manquent équipes internationales, recrutement, créativité, négociation, carrière, mentorat."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "IND8211",
+   "coursHote": "4PUIARTW",
+   "empreinte": "c496deb8ad7bb271",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Applications web et bases de données communes, mais axé développement full-stack; manquent modélisation d'entreprise, processus d'affaires et progiciels."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF1007",
+   "coursHote": "3PMKSDAL",
+   "empreinte": "05e2021a57fe08ae",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Structures de données et algorithmes avancés en C, supposant déjà les bases d'introduction à la programmation."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF1007",
+   "coursHote": "3PUKINFO",
+   "empreinte": "fa3f3e8fa843b906",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Introduction avec variables, contrôle, fonctions, fichiers, algorithmique et tests communs, mais en C, sans Python ni orienté objet."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Résolution de problèmes, structures de contrôle, fonctions, fichiers et tests communs ; langage C, sans programmation orientée objet, Python ni représentation des données."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF1007",
+   "coursHote": "4PMIGL11",
+   "empreinte": "e92621d326d8f403",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Bibliothèque générique avancée de structures de données en C, loin d'une initiation à la programmation."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF1015",
+   "coursHote": "3PMKSDAL",
+   "empreinte": "a90ae570becd718f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Structures de données et récursivité en C, sans concepts orientés objet ni C++."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF1015",
+   "coursHote": "4PMIGL11",
+   "empreinte": "c2b6fc018beeb899",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Généricité, structures et pointeurs en C; manquent classes, héritage, polymorphisme, exceptions C++ et interfaces graphiques."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Généricité, pointeurs et structures de données en C ; aucun objet en C++, classes, héritage, exceptions ni interfaces graphiques."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF1015",
+   "coursHote": "4PUELSO1",
+   "empreinte": "2d50f47e6fb5e136",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Orienté objet en C++ et STL communs, mais niveau introductif; événements, interfaces graphiques et notions avancées non décrits."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Principes objet en C++ et bibliothèque standard communs, mais niveau introductif ; allocation dynamique, exceptions, pointeurs intelligents, événements et interfaces non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF1015",
+   "coursHote": "4PUIGLO1",
+   "empreinte": "dd0cc321ad18fdac",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Orienté objet et algorithmes mentionnés, mais description trop générale pour vérifier C++, généricité, exceptions ou interfaces graphiques."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF1205",
+   "coursHote": "5PMCMRT2",
+   "empreinte": "29c703c5d4cdcc61",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Communication, connaissance de soi, conflits et conduite d'équipe communs, mais angle managérial; dynamique de groupe et rétroaction peu couvertes."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Communication, connaissance de soi et conflits communs, mais axé sur la gestion d'équipe par un gestionnaire plutôt que les habiletés relationnelles."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF1500",
+   "coursHote": "3PUEELNU",
+   "empreinte": "8a8858ea0fb26178",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Représentation des données, algèbre de Boole, circuits combinatoires et séquentiels, machines à états communs; détection d'erreurs et asynchrone absents."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Représentation de l'information, Boole, circuits combinatoires et séquentiels, machines à états et composants usuels couverts ; détection d'erreurs et asynchrone peu présents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF1500",
+   "coursHote": "4PUECINU",
+   "empreinte": "307c05d88d3827c5",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Fonctions combinatoires, bascules et automates communs, mais axé conception CMOS transistor et optimisation électrique."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Fonctions combinatoires, bascules et machines à états communes, mais axé sur la conception CMOS au niveau transistor ; manquent Karnaugh, codes, analyse séquentielle."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF1600",
+   "coursHote": "3PMEMICR",
+   "empreinte": "2b3431d8153f287d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Microprocesseur, périphériques, bus, scrutation, interruptions, jeu d'instructions, adressage et assembleur communs; cache et pipeline absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Composants, bus, scrutation, interruptions, instructions, adressage et pile communs ; manquent hiérarchie mémoire, cache et pipeline, assembleur peu pratiqué."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF1600",
+   "coursHote": "4PUIAPMC",
+   "empreinte": "4b06877c24444dbd",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Pipeline, hiérarchie mémoire, interruptions, périphériques et assembleur communs; programmation assembleur, adressage et représentation des instructions peu développés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Hiérarchie mémoire, pipeline, interruptions, périphériques et lien C-assembleur communs ; programmation assembleur, représentation des instructions et adressage peu traités."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF1600",
+   "coursHote": "5PMESEN7",
+   "empreinte": "45b4b0330efa8cdd",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Caches, interruptions et interface logiciel-matériel communs, mais projet de conception SoC; assembleur et représentation des instructions absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF1600",
+   "coursHote": "5PMICEA1",
+   "empreinte": "07223761a7fe61a0",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Bus et hiérarchie mémoire communs, mais architectures multicœurs et réseaux sur puce; assembleur absent."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Conception de multiprocesseurs embarqués et réseaux sur puce ; ni assembleur, ni représentation des instructions, ni interruptions."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF2010",
+   "coursHote": "3PMKSDAL",
+   "empreinte": "d5696ef83e615a79",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Listes, piles, files, hachage, arbres, tas, graphes et complexité communs; filtrage de chaînes et arbres équilibrés non mentionnés."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Listes, piles, files, hachage, arbres, tas, graphes et plus courts chemins couverts ; seuls les algorithmes de texte et l'équilibrage manquent."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF2010",
+   "coursHote": "3PUKINFO",
+   "empreinte": "8ab0a95dda49484e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Initiation à la programmation structurée en C, sans structures de données avancées."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF2610",
+   "coursHote": "4PMELSYR1",
+   "empreinte": "f72c56ab305e83a0",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Travaux pratiques de mesures radiofréquences, sans lien avec les systèmes d'exploitation."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF2610",
+   "coursHote": "4PMIMCS1",
+   "empreinte": "e94a161e73b69d13",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Primitives et programmation temps réel communes; processus, synchronisation classique, interblocage et mémoire non décrits."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Seul le temps réel est commun ; gestion des processus, synchronisation, interblocage et mémoire ne sont pas décrits."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF2610",
+   "coursHote": "4PUESETR",
+   "empreinte": "483e2645a94a0fef",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Processus, threads, synchronisation, communication, interblocage et ordonnancement temps réel communs; gestion de la mémoire non mentionnée."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Processus, fils d'exécution, synchronisation, interblocage, temps réel et ordonnancement couverts ; gestion de la mémoire non mentionnée."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF2610",
+   "coursHote": "5PMEM9S0",
+   "empreinte": "f8a60566d2c6f461",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Ordonnancement, synchronisation et communication temps réel communs; concepts généraux du système, mémoire et interblocage absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF2610",
+   "coursHote": "5PMSTST5",
+   "empreinte": "dad4fbf8036c2da6",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Temps réel, ordonnancement et préemption communs, mais axé traitement de signal; processus, interblocage et mémoire absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF3405",
+   "coursHote": "3PMERES1",
+   "empreinte": "6efc4e67fc121e66",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Couches, contrôle de flot, accès multiple, IP, TCP et UDP communs; qualité de service, congestion, routage détaillé et IPv6 absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Couches, adressage, contrôle de flot, accès multiple et TCP/UDP communs ; manquent routage détaillé, qualité de service, congestion, IPv6."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF3405",
+   "coursHote": "4PUIISEC",
+   "empreinte": "7c9bdcdd3891778a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "TCP/IP, Ethernet, routage et couches communs avec sécurité; qualité de service, congestion, IPv6 et commutation absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "TCP/IP, Ethernet, adressage et routage communs, avec volet sécurité ; manquent qualité de service, congestion, IPv6, contrôle d'erreurs, sans fil."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF8085",
+   "coursHote": "3PMERES1",
+   "empreinte": "8acf1488c5426a53",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de réseaux et communications numériques où la sécurité n'est qu'un sujet mentionné."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF8085",
+   "coursHote": "5PMISSI1",
+   "empreinte": "3008a2e553714e75",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Cryptographie, authentification, PKI, vulnérabilités, web et réseaux communs; gestion du risque, maliciels et cadre légal peu couverts."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Cryptographie, PKI, authentification, accès, vulnérabilités, web, réseau et politique communs ; logiciels malveillants, gestion du risque formelle et cadre légal peu traités."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF8225",
+   "coursHote": "5PMSAST6",
+   "empreinte": "da8a04576f7bcabb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Classificateurs et approches génératives communs; modèles graphiques, inférence, décision et apprentissage profond absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF8245AE",
+   "coursHote": "3PMEIMLE",
+   "empreinte": "b00135300ffa4680",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Régression et réseaux de neurones introductifs communs; SVM, arbres, ensembles, estimation et théorie absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF8245AE",
+   "coursHote": "5PMSAST6",
+   "empreinte": "dd18431b1d6f6afc",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Prédiction, analyse discriminante, Bayes naïf, modèles linéaires, SVM et arbres communs; réseaux de neurones, bayésien et théorie avancée absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Régression, classification générative et discriminative, SVM, arbres et forêts communs ; manquent réseaux de neurones profonds, estimation bayésienne, processus gaussiens."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF8402",
+   "coursHote": "3PMERES1",
+   "empreinte": "92fc6da1a4ba63d9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Introduction aux réseaux et communications avec sécurité mentionnée, sans sécurité des réseaux fixes et mobiles."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF8402",
+   "coursHote": "4PUIISEC",
+   "empreinte": "4bb5eb6269bda6ed",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Sécurité Ethernet et TCP/IP, attaques et pare-feu communs; réseaux mobiles, capteurs, IMS, pair-à-pair et VPN absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Sécurité Ethernet et TCP/IP et pare-feu communs ; manquent réseaux mobiles, ad hoc, capteurs, IMS, pair-à-pair et réseaux privés virtuels."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF8405",
+   "coursHote": "5PMIWIO1",
+   "empreinte": "a17a26cf4f19a327",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Réseaux sans fil, objets connectés et capteurs communs; mobilité, systèmes d'exploitation mobiles et développement de services absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Réseaux sans fil, internet des objets et capteurs communs ; manquent mobilité, systèmes d'exploitation mobiles, développement d'applications, routage et cellulaire."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF8480",
+   "coursHote": "5PMICEA1",
+   "empreinte": "23fac552d1d9054d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Architectures matérielles embarquées multicœurs et réseaux sur puce, sans systèmes répartis ni infonuagique."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF8602",
+   "coursHote": "5PMISSI1",
+   "empreinte": "c161ebab42edff45",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Sécurité générale (cryptographie, authentification, réseau, Web) ; seuls droits d'accès, débordement de tampon et conteneurs touchent les systèmes d'exploitation."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF8602",
+   "coursHote": "5PMISSM1",
+   "empreinte": "8e849125f59444eb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Sûreté de fonctionnement et attaques matérielles, sans sécurité des systèmes d'exploitation ni contrôle d'accès."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF8602",
+   "coursHote": "5PMIVIRT",
+   "empreinte": "db8fc5aa2d41378f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Isolation, machines virtuelles et conteneurs communs ; contrôle d'accès, intégrité du flux de contrôle et analyse de sécurité absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF8725",
+   "coursHote": "3PUETRSI",
+   "empreinte": "88a176ccaf5df9cb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Filtrage linéaire, échantillonnage et spectre communs, mais signal analogique avec modulation ; aucun traitement d'images ni filtres numériques."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF8725",
+   "coursHote": "4PUBSPRO",
+   "empreinte": "7ee53693eb433560",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Échantillonnage, Fourier, convolution, filtres RIF et RII et bruit couverts ; tout le traitement d'images manque."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Échantillonnage, Fourier, convolution, filtres FIR et IIR et bruit communs ; tout le traitement d'images manque."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF8725",
+   "coursHote": "5PMSAIS1",
+   "empreinte": "d2b75bcb79d0f9bf",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Filtrage d'images, contours et segmentation bien couverts ; signaux numériques, Fourier, transformée en Z et restauration absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Filtrage d'images, contours et segmentation communs ; manquent signaux, Fourier, échantillonnage, filtres numériques et restauration."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF8775",
+   "coursHote": "3PMKSDAL",
+   "empreinte": "4080129a7f82a461",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Structures de données en C avec complexité et graphes ; patrons de conception d'algorithmes, classes P et NP absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Récursivité, complexité et parcours de graphes communs, mais cours de structures de données ; manquent patrons de conception, optimisation, classes de complexité."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF8775",
+   "coursHote": "5PMEMXR0",
+   "empreinte": "e9a877e692b4357a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Conception de systèmes sur puce à partir d'algorithmes, sans analyse asymptotique ni patrons algorithmiques."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF8801A",
+   "coursHote": "5PMSMMM3",
+   "empreinte": "ab67d44bb31d3fe5",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Indexation et recherche d'information multimédia communes ; filtre bilatéral, stylisation vidéo, recadrage et synthèse de textures absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "LOG1810",
+   "coursHote": "3PMKSDAL",
+   "empreinte": "1e8a3213d0da1e06",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Récursivité, arbres, graphes et complexité communs ; logique, preuves, théorie des nombres, combinatoire et automates absents."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Structures de données et programmation en C ; seuls arbres et graphes effleurent les mathématiques discrètes, sans logique, preuves ni combinatoire."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "LOG2400",
+   "coursHote": "5PMEMVM0",
+   "empreinte": "1c261d5cdfbf6238",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Méthodologie de conception de systèmes sur puce, sans analyse ni conception logicielle orientée objet."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "LOG2400",
+   "coursHote": "5PMICEA1",
+   "empreinte": "cd6ee10963f5a54e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Architectures matérielles multicœurs et réseaux sur puce, matière différente de la conception logicielle."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "LOG2440",
+   "coursHote": "5PMITSL1",
+   "empreinte": "fe8d8b94b58039ae",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Tests et tolérance aux fautes, sans aucun développement d'applications Web."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "LOG3210",
+   "coursHote": "3PMKSDAL",
+   "empreinte": "4c6f353d50664767",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Structures de données et algorithmes, sans grammaires ni analyse de programmes."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "LOG3210",
+   "coursHote": "3PUKINFO",
+   "empreinte": "3dbfd1860733162d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Initiation à la programmation en C, sans grammaires, analyse de flux ni compilation."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "LOG3420",
+   "coursHote": "5PMITSL1",
+   "empreinte": "4e129d23ef274ee3",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Tests et tolérance aux fautes, sans élicitation, spécification ni gestion des exigences."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "LOG3430",
+   "coursHote": "5PMEMVE0",
+   "empreinte": "a06c722a2c920333",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Vérification de circuits matériels avec couverture et assertions ; méthodes de test logiciel et intégration objet absentes."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Vérification, couverture et génération aléatoire communes, mais appliquées aux circuits matériels avec SystemVerilog plutôt qu'au logiciel."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "LOG3430",
+   "coursHote": "5PMITSL1",
+   "empreinte": "e7e4e2ded45a6ac3",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Objectifs et conception de cas de test, puis tolérance aux fautes ; méthodes structurelles, fonctionnelles et d'intégration non détaillées."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Vérification, validation et conception de cas de test communes mais brèves ; moitié consacrée à la tolérance aux fautes, sans intégration ni automates."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "LOG8100",
+   "coursHote": "5PMIVIRT",
+   "empreinte": "6d13513ff0ff325d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Conteneurs et isolation communs ; sécurité logicielle, codage sécuritaire, DevSecOps et intégration continue absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "LOG8371",
+   "coursHote": "5PMITSL1",
+   "empreinte": "22fecdaedf397437",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Tests et tolérance aux fautes communs ; modèles de qualité, mesures, amélioration du processus et classification des défauts absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "LOG8430",
+   "coursHote": "5PMESEN7",
+   "empreinte": "6771b245e30e3de1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Conception matériel-logiciel de systèmes sur puce, sans architecture logicielle."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "LOG8430",
+   "coursHote": "5PMICEA1",
+   "empreinte": "1a85071aa0baeb37",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Architectures matérielles embarquées et réseaux sur puce, pas d'architecture logicielle."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "MEC8780",
+   "coursHote": "5PMEPOO8",
+   "empreinte": "2f2debd64b483272",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Programmation orientée objet en C++, sans rapport avec le matériel roulant ferroviaire."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "MTH1008",
+   "coursHote": "3PUKMAT1",
+   "empreinte": "9b4266fcd1b8ed4d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Séries de Fourier, transformées et polynômes orthogonaux, pas d'algèbre matricielle."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "MTH2304",
+   "coursHote": "3PMKMPS6",
+   "empreinte": "eb37efc3054fccbd",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Probabilités, lois des grands nombres, statistique descriptive, estimation et tests couverts ; seule la régression linéaire manque."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Probabilités, variables aléatoires, convergence, estimation et tests d'hypothèses communs ; manque la régression linéaire simple, approche plus théorique."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "MTH3400",
+   "coursHote": "3PUKMAT1",
+   "empreinte": "884af55b7fbefe2e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Intégration complexe, résidus et Fourier communs ; topologie, Lebesgue, espaces de Banach, calcul multivariable et algèbre abstraite absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Séries, analyse complexe et résidus communs, mais axé Fourier et Laplace ; manquent topologie, Lebesgue, espaces de Banach, calcul différentiel, algèbre."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "MTH8207",
+   "coursHote": "3PUKMAT2",
+   "empreinte": "00b01949abf60f36",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Fourier, Laplace et mesures physiques, sans formulations variationnelles ni éléments finis."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "MTH8207",
+   "coursHote": "3PUKMATH",
+   "empreinte": "136619d622400974",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Représentation de fonctions et méthodes expérimentales, sans éléments finis."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "MTH8302",
+   "coursHote": "3PMEIMLE",
+   "empreinte": "6df129704d109625",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Introduction à l'apprentissage automatique ; analyse de variance, inférence et diagnostic de régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "MTH8408",
+   "coursHote": "5PMEMXR0",
+   "empreinte": "59942d5aadd6b86b",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Passage d'algorithmes à l'architecture matérielle, sans optimisation mathématique ni contrôle."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "MTH8408",
+   "coursHote": "5PMSTST5",
+   "empreinte": "cdbe528459b989d5",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Traitement de signal en temps réel, sans optimisation ni contrôle optimal."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "MTH8414",
+   "coursHote": "3PMKSDAL",
+   "empreinte": "11c154d9ec625288",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Structures de données en C ; seuls les plus courts chemins touchent la recherche opérationnelle."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "SSH3201",
+   "coursHote": "4PMCGFI9",
+   "empreinte": "e35ca662ef6d02b9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "États financiers, coûts et point mort communs ; valeur temporelle, évaluation de projets, impôt et risque absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "États financiers, coûts et point mort communs ; manquent actualisation, évaluation de projets, impôt, risque et arbres de décision."
+    }
+   ]
+  },
+  {
    "universite": "grenoble-inp-ecole-d-ingenieurs-des-systemes-avances-et-des-reseaux-esisar-fr",
    "sigle": "DDI8003",
    "coursHote": "5AMSE503",
@@ -14665,6 +15928,842 @@
     {
      "jugement": "faible",
      "raison": "Optimisation convexe conique avancée ; algorithmes non linéaires généraux et contrôle optimal absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "DDI8002",
+   "coursHote": "KAIN6M17",
+   "empreinte": "94453572502f1482",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Sensibilisation aux impacts, ACV et énergie, centrée sur le numérique; manquent méthodologie de développement durable, ISO 14040, rapport de durabilité, écoconception."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Analyse du cycle de vie et impacts environnementaux, mais centré sur le numérique ; manquent écoconception, rapport de durabilité, études de cas industrielles."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "IND8121",
+   "coursHote": "KAIN8M15",
+   "empreinte": "776f25dbedc7e16c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Gestion de projet et éthique générale, sans coopération internationale, acteurs du développement ni contextes culturels."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "IND8138A",
+   "coursHote": "KAIN8M15",
+   "empreinte": "2574ad9ceab5291c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Méthodes génériques de gestion de projet communes, mais aucun contexte international, pays en développement, ententes ni évaluation de projets internationaux."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "IND8211",
+   "coursHote": "KAIN9M06",
+   "empreinte": "6ed7ef56c5fefe7e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Interaction humain-machine et conception centrée utilisateur, sans systèmes d'information d'entreprise, bases de données ni progiciels."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "IND8711",
+   "coursHote": "KAIN9M13",
+   "empreinte": "68076b66f68362c3",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Conception de collecticiels, sans innovation, entrepreneuriat, propriété intellectuelle ni financement."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF1007",
+   "coursHote": "KAIN5M12",
+   "empreinte": "5a885d33ca8d69a1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Bases de programmation et débogage communes, mais en C bas niveau; Python, orienté objet, fichiers et bibliothèques scientifiques absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF1007",
+   "coursHote": "KAIN5M13",
+   "empreinte": "db61de9e1d5ef650",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Notions de base communes, mais C orienté systèmes embarqués; manquent Python, orienté objet, représentation des problèmes et bibliothèques scientifiques."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF1015",
+   "coursHote": "KAIN5M12",
+   "empreinte": "6c7cec36a4765e49",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Initiation au C procédural, sans orienté objet ni C++."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF1015",
+   "coursHote": "KAIN5M13",
+   "empreinte": "b841dd0e0f350055",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "C bas niveau pour l'embarqué, sans classes, héritage, polymorphisme ni C++."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF1015",
+   "coursHote": "KAIN6M09",
+   "empreinte": "8b243718d8e68dc3",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Héritage, polymorphisme, encapsulation et programmation événementielle communs; C++, généricité, surcharge, pointeurs intelligents et exceptions absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Héritage, polymorphisme et événements communs ; manquent C++, allocation dynamique, généricité, surcharge, exceptions et bibliothèque standard."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF1040",
+   "coursHote": "KAX6ERTC",
+   "empreinte": "f85b94d8eb55ef36",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Exposition aux métiers de la recherche, sans communication technique, travail en équipe ni pratique professionnelle informatique."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF1205",
+   "coursHote": "KAX5COTC",
+   "empreinte": "676ef83b3e50fa32",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Communication relationnelle, non-verbal et esprit d'équipe communs; manquent rétroaction, conflits, dynamique de groupe, rôles et décisions."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Communication relationnelle et esprit d'équipe communs, mais axé sur la prise de parole ; manquent conflits, rétroaction, dynamique de groupe."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF1500",
+   "coursHote": "KAIN5M13",
+   "empreinte": "b474b91e11a91fde",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Programmation en C; seuls les opérateurs binaires et encodages touchent superficiellement la logique numérique."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF1500",
+   "coursHote": "KAIN5M16",
+   "empreinte": "0f6cfa93a205638f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Représentation des nombres et circuits arithmétiques communs, mais surtout assembleur; logique combinatoire et séquentielle absentes."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF1500",
+   "coursHote": "KAIN6M16",
+   "empreinte": "2121d2f4804b250e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Bascules, registres et automates communs; algèbre de Boole, Karnaugh, combinatoire et codage peu ou pas traités."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Bascules, registres et automates communs, mais orienté architecture de processeur ; manquent algèbre de Boole, simplification, logique combinatoire et codes."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF1600",
+   "coursHote": "KAIN6M16",
+   "empreinte": "624ebd6ccf61f939",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Fonctionnement du processeur et mémoire communs, mais par circuits en Lustre; assembleur, adressage, interruptions, cache et pipeline absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF1600",
+   "coursHote": "KAX5MATC",
+   "empreinte": "b4afceef7bd91c09",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Mathématiques générales, sans lien avec l'architecture des micro-ordinateurs."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF2010",
+   "coursHote": "KAIN5M07",
+   "empreinte": "b36ca160eb552bb0",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Complexité, tris, tables de hachage, arbres et structures dynamiques communs; graphes, files de priorité et filtrage de chaînes absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Complexité, tri par insertion, hachage, arbres et ensembles dynamiques communs ; manquent graphes, files de priorité, arbres équilibrés explicites et texte."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF2010",
+   "coursHote": "KAIN6M08",
+   "empreinte": "11ddf13be37d9629",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Arbres, arbres équilibrés et graphes communs; structures séquentielles, tris, files de priorité et texte absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Arbres, arbres équilibrés, graphes et parcours communs ; manquent structures séquentielles, tris, files de priorité, traitement de texte et ensembles."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF2010",
+   "coursHote": "KAIN7M04",
+   "empreinte": "d72f746375f43abb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Graphes, parcours et complexité communs, mais axé théorie des graphes et NP; structures de données de base absentes."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF2610",
+   "coursHote": "KAIN8M09",
+   "empreinte": "c2093745d9aae578",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Processus, threads, synchronisation, interblocage et mémoire communs; temps réel et ordonnancement temps réel absents."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Processus, fils d'exécution, synchronisation, interblocage et mémoire couverts ; seul le volet temps réel manque."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF2705",
+   "coursHote": "KAIN8M12",
+   "empreinte": "03ad475486d5b6e8",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Transformations, projections, textures, lumière, couleurs et GPU communs, à un niveau introductif; tests de fragments, sélection et splines peu précisés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Transformations, projections, textures, lumière, couleur et programmation GPU communs ; description brève, sans tests de fragments, splines détaillées ni sélection."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF3405",
+   "coursHote": "KAIN6M11",
+   "empreinte": "661c3e66f0f3e2b0",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Transmission, détection d'erreurs, Ethernet, IP, TCP et contrôle de flot communs; qualité de service, IPv6 et sans-fil absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Ethernet, détection d'erreurs, IP, routage, retransmission et contrôle de flot communs ; manquent qualité de service, IPv6, sans fil, commutation."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF3405",
+   "coursHote": "KAIN8M07",
+   "empreinte": "a859b09614e17db7",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "TCP avancé, commutateurs et qualité de service communs; fondements des couches, tramage, adressage et routage IP absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF3710",
+   "coursHote": "KAIN7M07",
+   "empreinte": "e575ec025ac2a835",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Entité-association probable, algèbre relationnelle, SQL, normalisation et accès par programme communs; transactions, stockage et indexation absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Algèbre relationnelle, SQL, conception, normalisation et accès depuis Java communs ; manquent transactions, concurrence, stockage et indexation."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF8250E",
+   "coursHote": "KAIN6M05",
+   "empreinte": "e2379a0435b9edcd",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Bandits, processus de décision markoviens, programmation dynamique et gradients de politique communs; approximation, planification, exploration et sujets avancés peu couverts."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Bandits, processus décisionnels markoviens, programmation dynamique, Q-learning et gradient de politique communs ; manquent nombreux sujets avancés (hiérarchique, partiellement observable, hors ligne)."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF8405",
+   "coursHote": "KAIN9M09",
+   "empreinte": "c1dd8abb149d3b97",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Sans-fil, cellulaire, mobilité IP et capteurs communs; systèmes d'exploitation mobiles, applications, services et localisation absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Réseaux sans fil, cellulaires, capteurs et mobilité IP communs ; manquent applications mobiles, systèmes d'exploitation mobiles et développement de services."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF8460",
+   "coursHote": "KAIN8M13",
+   "empreinte": "71f2ee82e21c170a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Données textuelles et réseaux neuronaux pour la langue communs; analyse syntaxique, extraction d'information, questions-réponses et dialogue absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF8480",
+   "coursHote": "KAIN8M04",
+   "empreinte": "684f729e24b3eb66",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Client-serveur, objets distants, intergiciels et transactions communs ; infonuagique, virtualisation, synchronisation du temps et tolérance aux pannes manquent."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Client-serveur, objets distants, intergiciels et transactions réparties communs ; manquent infonuagique, virtualisation, tolérance aux défaillances, synchronisation du temps, pair-à-pair."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF8775",
+   "coursHote": "KAIN7M04",
+   "empreinte": "03b879e4e419b467",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Complexité, graphes, algorithmes voraces et NP communs ; programmation dynamique, métaheuristiques, probabiliste, analyse empirique et décidabilité absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Complexité, P et NP, graphes et algorithmes voraces communs ; manquent programmation dynamique, diviser-pour-régner, métaheuristiques, probabiliste, amortie et approximation."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF8808",
+   "coursHote": "KAIN9M16",
+   "empreinte": "490df7ebf393dd20",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Visualisation scientifique (isosurfaces, volumes, champs vectoriels) ; design graphique, perception, interaction, réseaux et géovisualisation peu ou pas traités."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Visualisation commune, mais axée sur données scientifiques, volumes et champs vectoriels ; manquent design graphique, perception, interaction, réseaux, géovisualisation."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "LOG1810",
+   "coursHote": "KAIN5M12",
+   "empreinte": "50634ab956aa3eeb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Introduction à la programmation en C, sans logique, preuves, combinatoire ni graphes."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "LOG1810",
+   "coursHote": "KAIN7M03",
+   "empreinte": "e6eb69d1c7ce684b",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Logique, règles de déduction et induction communes, mais au service de la compilation ; graphes, combinatoire et nombres absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Logique, règles de déduction et induction communes, mais but de compilation et Coq ; manquent combinatoire, théorie des nombres, graphes, récurrences."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "LOG2400",
+   "coursHote": "KAIN8M03",
+   "empreinte": "ed93e02acea6e6f9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Cycle de vie, analyse, conception et UML couverts ; patrons de conception et décomposition en couches non mentionnés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Cycle de vie, analyse, conception et notation UML communs ; cours d'introduction général, patrons de conception et architecture en couches non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "LOG2400",
+   "coursHote": "KAIN9M06",
+   "empreinte": "9ad597fab0479216",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Interaction humain-machine et méthodes centrées utilisateur, sans analyse orientée objet ni patrons de conception logicielle."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "LOG2420",
+   "coursHote": "KAIN9M06",
+   "empreinte": "68d53dceb87b36bc",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Psychologie cognitive, conception centrée utilisateur, ergonomie et architecture communes ; évaluation, tests utilisateurs, coûts-bénéfices et persuasion absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Ergonomie cognitive, conception centrée utilisateur, analyse des besoins et architecture interactive communs ; manquent évaluation heuristique, tests utilisateurs, persuasion, personnalisation."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "LOG2440",
+   "coursHote": "KAIN6M07",
+   "empreinte": "03940290b385641e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "HTTP, HTML, serveur et services Web couverts ; CSS et programmation client peu explicites, vérification et tests absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "HTTP, HTML, client-serveur, programmation serveur et services web communs ; CSS peu présent et tout le volet tests manque."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "LOG3000",
+   "coursHote": "KAIN8M03",
+   "empreinte": "8175141064f1056d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Modèles de processus, activités du cycle de vie et gestion de configuration couverts ; évaluation, amélioration, métamodèles et gestion d'équipes manquent."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Cycle de vie, modèles de processus, activités, gestion de versions et outils communs ; manquent évaluation, amélioration, métamodèle, analyse empirique des processus."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "LOG3000",
+   "coursHote": "KAIN8M05",
+   "empreinte": "3dbb87102df3e639",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Projet logiciel pratique de la spécification à la livraison ; processus, modèles, évaluation et amélioration non enseignés."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Projet de développement en équipe ; l'étude des processus, leur gestion, évaluation et modélisation ne sont pas enseignées."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "LOG3005I",
+   "coursHote": "KAX6COTC",
+   "empreinte": "a747b670f459d70f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Communication écrite professionnelle commune ; présentations orales, évaluations et portfolio disciplinaire absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "LOG3210",
+   "coursHote": "KAIN5M06",
+   "empreinte": "62ac03ab85445156",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Grammaires, automates et analyseurs syntaxiques communs ; graphes de flot, analyse de flux et instrumentation absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "LOG3210",
+   "coursHote": "KAIN5M12",
+   "empreinte": "f83558d084f508cf",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Bases du langage C, sans théorie des langages ni analyse statique."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "LOG3210",
+   "coursHote": "KAIN5M13",
+   "empreinte": "07490762b9105cf3",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Programmation C bas niveau, sans grammaires ni analyse de programmes."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "LOG3420",
+   "coursHote": "KAIN8M03",
+   "empreinte": "9c15350ea96fa4db",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Les exigences ne sont qu'une activité survolée du génie logiciel ; élicitation, validation et gestion non détaillées."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "LOG3430",
+   "coursHote": "KAIN9M03",
+   "empreinte": "dbfbbf5b4026fa89",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Tests boîte noire et boîte blanche, oracles et outils communs ; automates, intégration, statistiques, fiabilité et planification absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Tests boîte noire et blanche, oracles, validation communs ; manquent automates finis, stratégies d'intégration, approches statistiques, fiabilité, planification."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "LOG8415E",
+   "coursHote": "KAIN9M04",
+   "empreinte": "515264592e3c1241",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Déploiement sur plateformes infonuagiques, mais projet JavaEE ; virtualisation, MapReduce, NoSQL, patrons infonuagiques et ententes de service absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "LOG8430",
+   "coursHote": "KAIN8M04",
+   "empreinte": "0a822e82e3d08232",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Client-serveur, intergiciels et OSGi communs ; architecture logicielle, patrons avancés, composants et aspects peu traités."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "LOG8715",
+   "coursHote": "KAIN6M14",
+   "empreinte": "f01556b5e0b6f87e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Projet de moteur de jeu avec boucle événementielle et patrons ; performance, parallélisme, entité-composante-système et multijoueur absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "MTH1008",
+   "coursHote": "KAX5MATC",
+   "empreinte": "3e16f30d8bc8285c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Matrices, élimination, inverses, diagonalisation et complexes communs ; espaces vectoriels, orthogonalité, moindres carrés et SVD absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "MTH2304",
+   "coursHote": "KAX6MATC",
+   "empreinte": "0883afed140d0dd1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Probabilités, variables aléatoires et théorème central limite couverts ; estimation, tests d'hypothèses, régression et statistique descriptive absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Probabilité conditionnelle, variables aléatoires et théorème central limite communs ; moitié Fourier, aucune statistique, estimation, tests ni régression."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "MTH8303",
+   "coursHote": "KAIN8M10",
+   "empreinte": "73830811bc9dc146",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Chaînes de Markov discrètes et continues et files d'attente couvertes ; processus gaussiens, brownien, diffusion et renouvellement absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Chaînes de Markov discrètes et continues et files d'attente communes ; manquent processus gaussiens, mouvement brownien, diffusion, renouvellement."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "MTH8408",
+   "coursHote": "KAIN9M05",
+   "empreinte": "4874d7ee74faecfe",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Systèmes répartis tolérants aux pannes, matière sans rapport avec l'optimisation."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "MTH8414",
+   "coursHote": "KAIN8M16",
+   "empreinte": "dec67782c507b7cd",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Programmation linéaire, optimisation discrète et logiciels communs ; non linéaire, flots, métaheuristiques, génération de colonnes et contraintes non mentionnés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Programmation linéaire, discrète et logiciels d'optimisation communs ; manquent non linéaire, flots, métaheuristiques, génération de colonnes, programmation par contraintes."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "MTH8415",
+   "coursHote": "KAIN8M16",
+   "empreinte": "4babe271106bd3f0",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Programmation linéaire, optimisation discrète et dynamique communes ; non linéaire sous contraintes, jeux matriciels et flots non mentionnés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Programmation linéaire, optimisation discrète et programmation dynamique communes ; manquent optimisation non linéaire, flots et transport, jeux matriciels."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "SSH3101",
+   "coursHote": "KAIN9M17",
+   "empreinte": "4914dbb33fe3eeed",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Impacts environnementaux et éthique du numérique communs ; sociologie de la technologie, controverses, innovation et travail peu traités."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Impacts environnementaux et éthique des technologies numériques communs ; manque l'analyse sociologique : controverses, pouvoir, appropriation, travail, participation citoyenne."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "SSH3201",
+   "coursHote": "KAIN8M15",
+   "empreinte": "219e0c7c131b8d9d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Gestion de projet et éthique, sans analyse économique ni évaluation financière."
     }
    ]
   },
@@ -28327,6 +30426,609 @@
     {
      "jugement": "pas-equivalent",
      "raison": "Génie logiciel; l'estimation des coûts y concerne le logiciel, sans actualisation, rentabilité, financement, impôt ni arbres de décision."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF1007",
+   "coursHote": "N5EN03CL",
+   "empreinte": "00a91e212ba7f852",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Structures de contrôle et types communs, mais spécificités du C; ni Python, ni orienté objet, ni résolution de problèmes initiale."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF1007",
+   "coursHote": "N8EN10",
+   "empreinte": "257ca0313f83db4d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Sémantique et compilation des langages, sans initiation à la programmation."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF1015",
+   "coursHote": "N5EN03CL",
+   "empreinte": "53c6b0c6fd96136e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Langage C impératif, sans C++, classes, héritage, polymorphisme ni généricité."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF1015",
+   "coursHote": "N8EN09",
+   "empreinte": "8785f8dd5695287c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Paradigmes avancés, métaprogrammation et calculabilité, sans C++ ni orienté objet de ce niveau."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF1015",
+   "coursHote": "N8EN10",
+   "empreinte": "d69dbf3eb82e558c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Sémantique et compilation, sans programmation orientée objet en C++."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF1600",
+   "coursHote": "N5EN03CL",
+   "empreinte": "cd47945acfd60beb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Langage C, sans architecture, assembleur, mémoires ni interruptions."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF1600",
+   "coursHote": "N7EN07",
+   "empreinte": "e7376a48be57a009",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Composants d'ordinateur et hiérarchie mémoire communs, mais conception en VHDL; assembleur, adressage et synchronisation par interruptions absents."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF2010",
+   "coursHote": "N7EN13",
+   "empreinte": "4979b4fa978e5971",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Listes, arbres et complexité communs, mais but principal la programmation fonctionnelle en OCaml."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF2705",
+   "coursHote": "M34Z9N48",
+   "empreinte": "093923efee9f6d7a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Pipeline de rendu, transformations, projections, illumination, textures et OpenGL communs; nuanceurs programmables et courbes splines absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Pipeline, transformations, projections, illumination et textures communs ; manquent nuanceurs programmables, courbes et splines, sélection, panneaux et lutins."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF2705",
+   "coursHote": "N8EN01",
+   "empreinte": "e4e3fefbcaf7a759",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Concurrence, applications web et bases de données, sans infographie."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF2705",
+   "coursHote": "N8EN11",
+   "empreinte": "ba6ea40deedc4395",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Pipeline de rendu commun, mais surtout analyse d'images et reconstruction de surfaces; transformations et illumination non décrites."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF3405",
+   "coursHote": "N7EN05A",
+   "empreinte": "76ee898d448955f7",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Routage, congestion TCP et traduction d'adresses communs; couches basses, tramage, réseaux locaux et qualité de service absents."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF3405",
+   "coursHote": "N7EN06",
+   "empreinte": "5925ed7b05003470",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Ethernet et commutation de circuits ou paquets communs; TCP/IP, routage, qualité de service et congestion absents."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF3710",
+   "coursHote": "N7EN12",
+   "empreinte": "cc7f1b9c736147f3",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Entité-association, relationnel, algèbre, SQL, normalisation, hachage et index communs, mais mêlés à l'optimisation; transactions absentes."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Entité-association, algèbre relationnelle, SQL, normalisation, hachage et index communs, mais traitement bref mêlé d'optimisation ; manquent transactions et SQL enchâssé."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF8225",
+   "coursHote": "N9EN19",
+   "empreinte": "1b9efac47f43cadf",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Apprentissage statistique et profond communs; réseaux bayésiens, Markov, inférence, décision et langage absents."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF8245AE",
+   "coursHote": "M34Z7IAD",
+   "empreinte": "2462312e08baf63c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "ACP, régression, classification bayésienne, SVM et arbres communs; réseaux de neurones, théorie, noyaux et ensembles absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "ACP, régression, classification bayésienne, SVM et arbres communs, mais niveau introductif ; manquent réseaux de neurones, apprentissage bayésien et théorie."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF8245AE",
+   "coursHote": "N9EN19",
+   "empreinte": "0d756a662b880ef1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Régression, classification, arbres, ensembles, SVM et réseaux profonds communs; estimation bayésienne, processus gaussiens et théorie de l'apprentissage absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Modèles linéaires, arbres, ensembles, SVM, réseaux profonds, convolutifs et récurrents communs ; manquent estimation bayésienne, processus gaussiens, théorie de l'apprentissage."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF8402",
+   "coursHote": "N7EN05A",
+   "empreinte": "1a784a0fb4eb9d5e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Routage, congestion et interconnexion Internet, sans contenu de sécurité."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF8405",
+   "coursHote": "N8EN19",
+   "empreinte": "dfe84cf90828bf3e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Architectures cellulaires 2G et 3G seulement; applications mobiles, réseaux ad hoc, objets connectés et mobilité IP absents."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF8405",
+   "coursHote": "N8EN24",
+   "empreinte": "ea463d497eeadb5f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Cellulaire, réseaux sans fil et objets connectés communs; gestion de mobilité, applications, systèmes d'exploitation et services mobiles absents."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "INF8480",
+   "coursHote": "N7EN09",
+   "empreinte": "eff8a45aa7ea5513",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Intergiciels, objets distribués et conception d'applications réparties communs; infonuagique, virtualisation, tolérance aux fautes et transactions réparties absentes."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "LOG1810",
+   "coursHote": "N7EN10",
+   "empreinte": "c8131a8754ad8b88",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Automates, machines de Turing, langages et théorie des graphes couverts ; logique, preuves, ensembles, combinatoire, récurrences et arithmétique absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Automates, machines de Turing, langages et théorie des graphes communs ; manquent logique, preuves, ensembles, théorie des nombres, combinatoire, récurrences."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "LOG1810",
+   "coursHote": "N8EN10",
+   "empreinte": "1234512edefb7426",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Sémantique des langages et compilation, sans les thèmes de structures discrètes."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "LOG2400",
+   "coursHote": "N7EN11",
+   "empreinte": "de4177396885af68",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Patrons de conception et ingénierie dirigée par les modèles, mais description trop générale pour vérifier l'analyse orientée objet."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "LOG3210",
+   "coursHote": "N5EN03CL",
+   "empreinte": "56198d9257801a77",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Langage C et outils de compilation, sans théorie des langages ni analyse de programmes."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "LOG3210",
+   "coursHote": "N7EN08",
+   "empreinte": "f38309ced027b057",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Analyses lexicale, syntaxique et sémantique d'un compilateur ; analyse statique de flux et analyse dynamique absentes."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "LOG3210",
+   "coursHote": "N8EN10",
+   "empreinte": "21d7c0fbb2e5d6cf",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Analyse syntaxique abstraite, typage et génération de code ; analyses de flux, treillis et analyse dynamique absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Analyse syntaxique, arbres abstraits et optimisation de code effleurés, mais axé traduction et sémantique ; manquent analyse de flux et analyse dynamique."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "LOG3420",
+   "coursHote": "N7EN11",
+   "empreinte": "636de2089952273e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Patrons de conception et ingénierie dirigée par les modèles ; les exigences ne sont pas traitées."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "LOG3430",
+   "coursHote": "N7EN03",
+   "empreinte": "b74fa5f4242400bf",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Codage de canal et communications numériques, sans test logiciel."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "LOG3430",
+   "coursHote": "N8EN10",
+   "empreinte": "4e7cba2cad39c340",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Sémantique et traduction des langages, sans méthodes de test logiciel."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "LOG8235",
+   "coursHote": "N9EN01",
+   "empreinte": "6228c95e0af4172f",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Réseaux d'accès pour objets connectés, sans intelligence artificielle ni jeux vidéo."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "LOG8430",
+   "coursHote": "N7EN09B",
+   "empreinte": "c7c27c5a65f0f386",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Invocation distante, messages et services Web communs ; patrons de conception, plugiciels, composants et choix d'architecture absents."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "MTH1008",
+   "coursHote": "N6EN04A",
+   "empreinte": "deeb6e084047d379",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Algèbre linéaire numérique (LU, QR, SVD, valeurs propres) ; espaces vectoriels, sous-espaces, orthogonalité et transformations linéaires non enseignés."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "MTH1008",
+   "coursHote": "N8EN03L",
+   "empreinte": "7a6ca2054e5a8d25",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Algèbre linéaire creuse et factorisations pour données, cours avancé qui n'enseigne pas les fondements vectoriels."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "MTH2304",
+   "coursHote": "N5EN02",
+   "empreinte": "92c567d1b1a80593",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Variables continues, vecteurs gaussiens et convergence communs, avec théorie de la mesure ; aucune statistique inférentielle."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "MTH8107",
+   "coursHote": "N8EN03L",
+   "empreinte": "f5fa9b7166a8bca0",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Matrices creuses, graphes, factorisations pour données communes ; probabilités, optimisation et apprentissage profond absents."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "MTH8107",
+   "coursHote": "N9EN19",
+   "empreinte": "08ddbf3fbc19495a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Apprentissage profond et optimisation communs, mais axé méthodes et applications ; algèbre linéaire numérique, faible rang et acquisition comprimée absents."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "MTH8207",
+   "coursHote": "N8EN06B",
+   "empreinte": "ba24f1b0611e3828",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Espaces de Sobolev, formulation variationnelle, éléments finis et convergence couverts ; problèmes transitoires, non linéaires, stabilisation et programmation absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Espaces de Sobolev, formulation variationnelle, éléments finis et convergence communs ; manquent problèmes non linéaires, transitoires, stabilisation et projet de résolveur."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "MTH8211",
+   "coursHote": "N6EN04A",
+   "empreinte": "b6ff44ccb6e62cbe",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Méthodes directes et itératives, conditionnement et valeurs propres couverts ; grande taille creuse, préconditionnement, MPI et GPU absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Factorisations, méthodes itératives, moindres carrés, valeurs propres et singulières communs ; manquent matrices creuses, préconditionnement, calcul parallèle et grande taille."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "MTH8211",
+   "coursHote": "N8EN03L",
+   "empreinte": "b863d99a5724bec2",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Systèmes creux de grande taille communs, mais orientation données ; méthodes itératives, préconditionnement, valeurs propres et calcul parallèle peu explicites."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "MTH8211",
+   "coursHote": "N9EN20",
+   "empreinte": "ba5dff72df754e65",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Solveurs parallèles directs et creux, discrétisation par éléments finis communs ; moindres carrés, valeurs singulières, préconditionnement explicite et GPU absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Systèmes linéaires creux, méthodes directes, calcul parallèle et préconditionnement implicite communs ; manquent moindres carrés, valeurs propres et singulières, Julia."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "MTH8303",
+   "coursHote": "N8EN18",
+   "empreinte": "35a2fecac13d7fde",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Chaînes et décisions de Markov appliquées aux réseaux ; le reste porte sur graphes complexes, peu de processus stochastiques."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Chaînes de Markov et modèles stochastiques effleurés, mais axé performance des réseaux et graphes aléatoires ; processus stochastiques non étudiés systématiquement."
+    }
+   ]
+  },
+  {
+   "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+   "sigle": "MTH8515",
+   "coursHote": "N8EN06B",
+   "empreinte": "af5f3347115b71bd",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Espaces de Sobolev, formulation variationnelle et espaces fonctionnels communs ; calcul des variations, séries de Fourier généralisées et Karhunen-Loève absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Espaces de Sobolev, Hilbert implicite et formulation variationnelle communs ; manquent calcul des variations, Euler, Hamiltonien, Fourier généralisé, meilleure approximation."
     }
    ]
   },

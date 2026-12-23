@@ -52,6 +52,12 @@
               @if (meilleurs().length > 1) {
                 <button type="button" class="bouton" (click)="retenirMeilleurs()">Retenir les {{ meilleurs().length }} meilleurs équivalents</button>
               }
+              @if (dossier.mieuxAilleurs(); as a) {
+                <p class="petit secondaire ailleurs">
+                  Avec un équivalent&nbsp;: {{ a.ici }} sur {{ a.voulus }} ici, {{ a.nombre }} sur {{ a.voulus }} à {{ a.nom }}.
+                  <a routerLink="/comparer" [queryParams]="{ u: a.adresse }">Comparer les deux</a>
+                </p>
+              }
             } @else {
               <p class="aucun">Aucun pour l’instant. <a routerLink="/grille">Coche-les dans ta grille</a>, ou pars des cours ci-dessous.</p>
             }
