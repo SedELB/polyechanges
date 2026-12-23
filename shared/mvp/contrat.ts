@@ -359,6 +359,8 @@ export interface CoursPolyResume {
   universites: number;
   /** Codes de pays où il y a un équivalent. */
   pays: string[];
+  /** Nombre d'équivalents donnés en français (aussi en français : Europe seulement). */
+  enFrancais: number;
 }
 
 /** Un cours d'accueil lié à un cours de Poly. */

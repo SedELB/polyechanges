@@ -51,10 +51,13 @@ export class EtapeBilan {
   protected readonly doublons = computed(() => {
     const pour = new Map<string, string[]>();
     for (const r of this.retenus()) {
-      const code = r.hote?.code ?? r.paire.coursHote;
-      pour.set(code, [...(pour.get(code) ?? []), r.cours.sigle]);
+      const { coursHote } = r.paire;
+      pour.set(coursHote, [...(pour.get(coursHote) ?? []), r.cours.sigle]);
     }
-    return [...pour].filter(([, sigles]) => sigles.length > 1).map(([code, sigles]) => ({ code, sigles: sigles.join(' et ') }));
+    const nom = (id: string) => this.retenus().find((r) => r.paire.coursHote === id)?.hote ?? null;
+    return [...pour]
+      .filter(([, sigles]) => sigles.length > 1)
+      .map(([id, sigles]) => ({ id, code: nom(id)?.code === 'Sans code' ? nom(id)!.titre : (nom(id)?.code ?? id), sigles: sigles.join(' et ') }));
   });
 
   /** La fiche MoveOn : une seule source pour ses quatre faits. */

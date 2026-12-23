@@ -67,7 +67,7 @@
                   </li>
                 }
               </ul>
-              @for (d of doublons(); track d.code) {
+              @for (d of doublons(); track d.id) {
                 <p class="alerte avec-icone">
                   <app-icone nom="alerte" />{{ d.code }} est retenu pour {{ d.sigles }}. Vérifie avec Poly s’il peut compter pour les deux.
                 </p>

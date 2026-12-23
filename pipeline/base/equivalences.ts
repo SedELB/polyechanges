@@ -1,5 +1,6 @@
 /** Tire de la base SQL ce que lit la page « Équivalences » : tous les cours de Poly, et les équivalents de chacun. */
 import type { CouvertureUniversite, CoursPolyResume, Equivalent, FichierEquivalences } from '../../shared/mvp/index.js';
+import { codeAffiche } from '../mvp/partenaires/coursHotes.js';
 import type { Base } from './construire.js';
 
 /** Pistes montrées quand un cours n'a aucun équivalent. */
@@ -17,7 +18,9 @@ export function resumeEquivalences(db: Base): CoursPolyResume[] {
   const lignes = db
     .prepare(
       `SELECT c.sigle, c.titre, c.credits, c.origine, c.non_compare AS raison, c.equivalents, c.elevees, c.universites,
-              (SELECT group_concat(DISTINCT e.pays) FROM equivalents e WHERE e.sigle = c.sigle) AS pays
+              (SELECT group_concat(DISTINCT e.pays) FROM equivalents e WHERE e.sigle = c.sigle) AS pays,
+              (SELECT count(*) FROM liens l JOIN cours h ON h.id = l.cours
+               WHERE l.sigle = c.sigle AND l.avis IN ('elevee', 'moyenne') AND h.langues LIKE '%fr%') AS enFrancais
        FROM couverture c ORDER BY c.sigle`,
     )
     .all() as LigneResume[];
@@ -30,6 +33,7 @@ const JOINTURE = 'FROM liens l JOIN cours c ON c.id = l.cours JOIN universites u
 
 const versEquivalent = ({ langues, horsListe, ...l }: LigneEquivalent): Equivalent => ({
   ...l,
+  code: codeAffiche(l.code),
   ...(langues && { langues: langues.split(',') as ('en' | 'fr')[] }),
   ...(horsListe === 1 && { horsListe: true as const }),
 });

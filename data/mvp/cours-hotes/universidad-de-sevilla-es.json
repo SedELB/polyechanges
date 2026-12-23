@@ -1,0 +1,485 @@
+{
+  "universite": "universidad-de-sevilla-es",
+  "cours": [
+    {
+      "code": "1970020",
+      "titre": "Mathematical Methods",
+      "credits": null,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Numerical linear algebra. Solving nonlinear equations and systems of equations. Interpolation. Numerical quadrature and differentiation. Numerical methods for differential equations and systems of equations.",
+        "plan": "LESSON 1: Systems of Linear Equations (19.5 hrs.) Gaussian Elimination Gaussian Elimination Method Operating Cost Matlab and Octave Commands Matrix Norms and Condition Number Overdetermined Problems Overdetermined Problems: Least Squares Solution QR Decomposition of a Matrix Householder Method for QR Decomposition Matlab and Octave Commands Rank-Deficient Matrices: Singular Value Decomposition Singular Value Decomposition (SVD) Matlab and Octave Commands Relevant Particular Cases Symmetric and Positive Definite Matrices Band Matrices Sparse Matrices Direct Methods Overview of Matlab and Octave Methods and Commands Questions and Problems LESSON 2: Calculating Eigenvalues ​​(3 hrs.) Review Questions Numerical Methods for Calculating Eigenvalues ​​and Eigenvectors Introduction The Power Method QR Iteration Matlab and Octave Commands The Case of Non-Diagonalizable Matrices Questions and Problems LESSON 3: Nonlinear Equations and Systems of Equations Introduction (6 hrs.) Solving Nonlinear Equations (Newton's, Bisection, and Secant Methods) Matlab and Octave Commands Systems of Equations Newton's Method Practical Questions Matlab and Octave Commands Questions and Exercises LESSON 4: Interpolation (6 hrs.) Polynomial Interpolation Introduction The Interpolating Polynomial Lagrange Form and Properties Matlab and Octave Commands Newton's Form of the Interpolating Polynomial Divided Differences Piecewise polynomial interpolation Piecewise linear interpolation Piecewise cubic interpolation Splines Summary of Matlab and Octave commands Questions and problems LESSON 5: Numerical Quadrature and Differentiation (4.5 hrs.) Numerical quadrature Introduction Basic quadrature formulas Composite quadrature Adapted quadrature Matlab and Octave commands Numerical differentiation Questions and problems LESSON 6: Numerical methods for equations and systems of ODEs (6 hrs.) General aspects /Second-order problems/ Matlab and Octave commands. Notions of numerical methods for ODEs Runge-Kutta methods Convergence. Global and local error Nested pairs of Runge-Kutta methods Application: The shooting method for boundary value problems Questions and problems",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "1990002",
+      "titre": "Computer Fundamentals",
+      "credits": null,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Basic computer architecture. Low-level microprocessor programming.",
+        "plan": "Topic 1. Information Encoding, Number Systems, and Binary Arithmetic (Approx. 1 lecture hour) 1.1 Information Encoding 1.2 Positional Number Systems 1.3 Base Conversion 1.4 Octal and Hexadecimal Number Systems 1.5 Number Representation and Notation 1.6 Integer Representation 1.7 Binary Arithmetic Topic 2. Introduction to Computer Architecture (2 hours) 2.1 What Is a Computer? 2.2 Historical Development of Computers 2.3 Conceptual Models of a Computer System: functional, structural and procedural 2.4 The Computer as a Multilevel Machine 2.6 The von Neuman Architecture 2.7 Bus interfaces Topic 3. Memory architecture and management (3 hours) 3.1 Memory hierarchy 3.2 Cache memory 3.3 Main memory 3.4 Data storage: magnetic disk and flash memory 3.5 Virtual memoryl Topic 4. The processor (1.5 hours) 4.1 Introduction 4.2 Performance analysis 4.3 Architectures x86 and ARM 4.4 RISC vs CISC processors 4.5 Microprocessors and microcontrollers Topic 5. Structural and Functional Models of the Simplez i3 Educational Computer (1.5 hours) 5.1 Introduction 5.2 Structural Model 5.3 Functional Model: Data and Instruction Representation 5.4 Addressing Modes 5.5 Peripheral Management 5.6 Summary Topic 6. Assembly Language Programming for the Simplez-I3 Computer (1.5 lecture hours) 6.1 Assembly Language: instructions, directives and process 6.2 Loop Construction 6.3 Summation of 100 Numbers 6.4 Counting with Register (1.5 hours) 7.1 Introduction 7.2 CPU Registers 7.3 Data Registers 7.4 Address Registers 7.5 Status Register 7.6 Memory Data Organization Topic 8. Motorola 68020 Microprocessor: Instruction Set and Assembly Programming (1.5 hours) 8.1 Instruction Set Architecture (ISA) 8.1.1 Data Transfer Instructions 8.1.2 Integer Arithmetic Instructions (Data Registers) 8.1.3 Integer Arithmetic Instructions (Address Registers) 8.1.4 Logical Instructions 8.1.5 Bit Shift and Rotate Instructions 8.1.6 Branch Instructions 8.1.7 Processor Control Instructions 8.2 Assembly Language Programming 8.3 Programming Example Topic 9. Motorola 68020 Microprocessor: Addressing Modes (1.5 hours) 9.1 Assembly Notation 9.2 Addressing Modes 9.2.1 Register Direct 9.2.2 Address Register Indirect 9.2.3 Address Register Indirect with Post-Increment 9.2.4 Address Register Indirect with Pre-Decrement 9.2.5 Address Register Indirect with Displacement 9.2.6 Address Register Indirect with Index 9.2.7 Memory Indirect 9.2.8 Absolute Addressing 9.2.9 Immediate Addressing Topic 10. Motorola 68020 Microprocessor: The Stack and Its Applications (1.5 hours) 10.1 Stack Fundamentals 10.2 Applications in Subroutines 10.2.1 Preserving the Return Address 10.2.2 Saving CPU Registers 10.2.3 Parameter Passing 10.2.4 Complete Stack Frame Organization Topic 11. Hardware Aspects of the Motorola 68000 Microprocessor: Pin Functions (1.5 hours) 11.1 Introduction 11.2 CPU Pin Description 11.3 Memory Organization 11.4 Bus Timing: Asynchronous Bus Operation 11.5 Function Codes 11.6 Bus Arbitration and Control 11.7 System Control Signals 11.8 Interfacing Motorola 6800 Peripherals 11.9 Hardware Interrupts Topic 12. Hardware Aspects of the Motorola 68000 Processor: Exceptions (1.5 hours) 12.1 Introduction 12.2 Exception Priorities 12.3 Exception Handling Sequence 12.4 Modifying Exception Handlers by Copying the Exception Vector Table 12.5 Assembly Implementation of the Exception Vector Table Copy Method Topic 13. Hardware Aspects of the Motorola 68000 Processor: Exception Types (1.5 hours) 13.1 Introduction 13.2 External Exceptions 13.2.1 External Hardware Interrupts 13.2.2 Reset 13.2.3 Bus Error 13.3 Internal Exceptions 13.3.1 Software Interrupts 13.3.2 Check Instructions 13.3.3 Internal Processor Errors 13.3.4 Trace Mode (Single-Step Execution) 13.3.5 Emulation Instructions",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "1990004",
+      "titre": "Mathematics I",
+      "credits": null,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Linear algebra, geometry, complex numbers.",
+        "plan": "Topic 1: Complex Numbers (approximately 8 h.) Topic 2: Conics and Quadrics (approximately 8 h.) Topic 3: Matrix Algebra. Systems of Linear Equations (approximately 8 h.) Topic 4: The Vector Space Rn (approximately 10 h.) Topic 5: Orthogonality (approximately 10 h.) Topic 6: Eigenvalues ​​and Eigenvectors (approximately 12 h.)",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "1990005",
+      "titre": "Mathematics II",
+      "credits": null,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Differential and integral calculus.",
+        "plan": "**Chapter 1: Differentiability and Applications of the Derivative** Lesson 1: Functions of one and several variables. differentiation. Functions of one variable, concepts of derivative, tangent line, differentiation. Functions of several variables, concept of partial derivatives, differentiation, directional derivatives, gradient vector, tangent plane. Lesson 2: Applications of the derivative in functions of one and several variables. Extreme values ​​of functions of one, two, and three variables and Weierstrass' Theorem. Critical points and classification criteria. Constrained extreme and Lagrange Multipliers method. Taylor polynomials in one and two variables. **Chapter 2: Integration and Applications of the Integral** Lesson 3: Integration in functions of one variable. Antiderivatives and indefinite integration, integration techniques. Riemann sums and the definite integral. Applications of the definite integral: area of ​​a plane region, arc length of a curve, volumes through integration in one variable. Lesson 4: Integration in functions of several variables. Parameterization of curves. Iterated integrals and Fubini's Theorem. Double and triple integrals, properties and applications in calculating areas and volumes. Changes of coordinates: polar, cylindrical, and spherical. **Chapter 3: Vector Analysis** Lesson 5: Line integrals. Vector fields. Curl and divergence. Conservative vector fields. Line integrals of scalar and vector fields. Conservative fields and path independence. Green's theorem. Lesson 6: Surface integrals. Parameterization of surfaces. Surface area. Surface integrals of scalar and vector fields. Gauss' divergence theorem. Stokes' theorem",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "1990006",
+      "titre": "Statistics",
+      "credits": null,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Statistical methods, stochastic processes and applications in Telecommunications Engineering.",
+        "plan": "Unit 1: Descriptive Statistics Unit 2: Probability Theory Unit 3: Foundations of Random Variables Unit 4: Joint Probability Distributions Unit 5: Discrete Random Variable Models Unit 6: Continuous Random Variable Models Unit 7: Sampling Distributions. Convergence Unit 8: Point Estimation and Statistical Intervals Unit 9: Hypothesis Testing Unit 10: Stochastic Processes",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "1990008",
+      "titre": "Mathematics III",
+      "credits": null,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Knowledge of advanced aspects of Mathematical Analysis and its applications: differential equations, Laplace transform, systems of differential equations, Fourier analysis, partial differential equations.",
+        "plan": "Lesson 1. DIFFERENTIAL EQUATIONS (approximately 12 hours) * First-order differential equations. * First-order linear equations. * Second-order linear equations. * Vibrations in LRC circuits. Lesson 2. LAPLACE TRANSFORM (approximately 12 hours) * Definition and properties. * Application to second-order linear equations. *The transfer function. Lesson 3. SYSTEMS OF DIFFERENTIAL EQUATIONS (approximately 12 hours) * Systems of linear differential equations. * Homogeneous systems. * Calculation of particular solutions. Lesson 4. PARTIAL DIFFERENTIAL EQUATIONS (approximately 12 hours) * The Fourier series of a function. * The wave equation and the method of separation of variables. *The heat equation. Lesson 5. FOURIER ANALYSIS (approximately 12 hours) * Complex form of Fourier series. *The Fourier transform. * The Z-transform. * The discrete Fourier transform.",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "51600002",
+      "titre": "Industrial Communications",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Thematic blocks: Block 1. Signal modulation in communications. Block 2. Guided and unguided signal propagation. Block 3. Fundamentals of optical communications. Block 4. Industrial buses and optical sensor networks. Block 5. Topologies and links used in industrial communication networks. Block 6. Industrial communication networks.",
+        "plan": "Block 1. Signal Modulation in Communications. Topic 1. Fourier Transform. (~2h) Topic 2. Linear Systems. (~2h) Topic 3. A/D Modulation. (~2h) Block 2. Guided and Unguided Signal Propagation. Topic 4. Antennas. (~3h) Topic 5. Transmission Lines and Media. (~3h) Block 3. Fundamentals of Optical Communications. Topic 6. Light-Matter Interaction. (~2h) Topic 7. Optical Fiber. (~3h) Topic 8. Light Emitters and Detectors. (~3h) Topic 9. Point-to-Point Optical Communication Systems. (~2h) Block 4. Industrial Buses and Optical Sensor Networks. Topic 10. Fiber Optic-Based Industrial Buses. (~2h) Topic 11. Optical Sensor Networks. (~2h) Block 5. Topologies and Links Used in Industrial Communication Networks. Topic 12. Topologies and Links Used in Industrial Communication Networks. (~1h) Block 6. Industrial Communication Networks. Topic 13. Factory, Plant, and Cell Networks. SCADA System. (~1h) Topic 14. Fieldbus Practicals. (~12h)",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "51600011",
+      "titre": "Robotics Projects",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Design/development methodology in V Robotic systems architecture Techniques for robotics projects Selection of hardware and software components",
+        "plan": "The subject is based on the completion of a group robotics project whose evolution will be complemented with training in the following topics: - Design methodology - Robotic systems architecture - Techniques for robotics projects - Selection of hardware and software components - Analysis of the social, health and safety, environmental, economic and industrial implications of a robotics project.",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "51600014",
+      "titre": "Advanced Digital Systems and Applications",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Thematic blocks: Embedded systems and IoT systems Embedded operating systems Programmable devices Laboratory practices on embedded systems and programmable devices.",
+        "plan": "Part 1 - Processor Systems Topic 1: Introduction to Embedded Systems and IoT (2h 50min) Topic 2: The Raspberry Pi (2h 50min) Topic 3: Advanced Features of Embedded Systems (8h 30min) Practical 1: Introduction to Raspberry Pi. Digital Inputs and Outputs and Communications (2h 50min) Practical 2: Instrumentation Applications with Raspberry Pi (SenseHat). (2h 50min) Practical 3: Using the RaspiCamera and OpenCV. (2h 50min) Practical 4: IoT Communications: MQTT and HTTP (2h 50min) Part 2 - Programmable Devices Topic 4: FPGA Architecture (1h 50min) Topic 5: Advanced Digital Design Methodologies (2h) Topic 6: Advanced VHDL (1h 50min) Topic 7: Verification Capabilities in Digital Circuits (2h 50min) Practical 5: Development of a Protocol Driver for Verification (2h 50min) Practical 6: Development of a Protocol Monitor for Verification (2h 50min)",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "52040017",
+      "titre": "Biosensors and Bioelectronics",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Theoretical Part: 1st - Introduction. - Presentation of the subject. Biology, medicine, and electronics. Example devices. 2nd - Biosensors. - Types, interfaces, integration, and applications. 3rd - Bioelectronics. - Biomedical/bioelectronic devices, quality management and certification, battery-less devices, and energy harvesting. Practical Part: 1st - Functional and safety requirements. 2nd - Development of a real bioelectronic system.",
+        "plan": "The theoretical content of the subject is divided into: Block 1: Biological Foundations (2.5 hours) Fundamentals of biology and medicine Biological reactions relevant to detection (bioreception) Sensing in medicine, environment, safety, and food Block 2: Transduction Foundations (3 hours) Definition and concept of a biosensor Classification of transducers (optical, electrochemical, piezoelectric, thermal, etc.) Principles of transduction (sensitivity, selectivity, and limit of detection) Block 3: Optical Biosensors (6 hours) Fundamentals of optical detection Nanophotonics and nanofabrication Applications of optical biosensors Block 4: Electrical Biosensors (6 hours) Electrochemical biosensors Piezoelectric biosensors Lab-on-Chip systems and microfluidics Electrodes for recording and stimulation Block 5: Safety and Reliability (1.5 hours) Regulations for medical devices and equipment Biological energy harvesting systems Wearable biosensors and IoT New materials and trends Block 6 Presentations (1 hour) Presentation of work The content of the Practical sessions for this subject is divided into: Practical session block 1: Electrophysiology simulator (3 hours) Electrophysiology of neuronal cells Electrophysiology of functional energy expenditure Practical session block 2: Transducer design (3 hours) Transducer design (I): Modeling and simulation of bioreceptor-analytical interactions Transducer design (II): Analysis and optimization of the analytical characteristics of the biosensor Functional requirements: Analysis of case studies and specification of initial functional requirements Practical session block 3: Simulation of optical biosensors (3 hours) Simulation of optical transducers (I): Use of the transfer matrix method to simulate the spectral response of a photonic crystal. Simulation of optical transducers (II): Use of a numerical simulator to model photonic propagation in an integrated sensor. Practical Block 4: (3 hours) Electrode design and stimulation patterns for neurodegenerative diseases Biosensor manufacturing process Practical Block 5: (3 hours) Electronic Validation Protocol for Medical Devices and Applications Evaluation of energy harvesting systems in the human body Research work (5 hours) Identification of pathologies according to ICMD 11. Health protocol associated with the pathology to be treated Use cases for diagnosis and treatment Literature review The theoretical content of the subject is divided into Block 1: Biological Fundamentals (2.5 hours) Fundamentals of biology and medicine Relevant biological reactions for detection (bioreception) Sensing in medicine, environment, safety, and food Block 2: Fundamentals of Transduction (3 hours) Definition and concept of biosensor Classification of transducers (optical, electrochemical, piezoelectric, thermal, etc.) Principles of transduction (sensitivity, selectivity, and detection limit) Block 3: Optical Biosensors (6 hours) Fundamentals of optical detection Nanophotonics and nanofabrication Applications of optical biosensors Block 4: Electrical Biosensors (6 hours) Electrochemical biosensors Piezoelectric biosensors Lab-on-Chip systems and microfluidics Electrodes for recording and stimulation Block 5: Safety and Reliability (1.5 hours) Regulations for medical devices and equipment Biological energy harvesting systems Wearable biosensors and IoT New materials and trends Block 6: Presentations (1 hour) Presentation of works The content of the practical sessions of the course is divided into: Practical block 1: Electrophysiology simulator (3 hours) Electrophysiology of neuronal cells Electrophysiology of functional energy expenditure Practical block 2: Transducer design (3 hours) Transducer design (I): Modeling and simulation of bioreceptor-analyte interactions Transducer design (II): Analysis and optimization of biosensor analytical characteristics Functional requirements: Analysis of case studies and specification of initial functional requirements Practical block 3: Simulation of optical biosensors (3 hours) Simulation of optical transducers (I): use of the transfer matrix method to simulate the spectral response of a photonic crystal. Simulation of optical transducers (II): use of a numerical simulator to model photonic propagation in an integrated sensor. Practical block 4: (3 hours) Design of electrodes and stimulation patterns for neurodegenerative diseases Biosensor manufacturing process. Practical block 5: (3 hours) Protocol for electronic validation of medical devices and applications Evaluation of human body energy harvesting systems. Research work (5 hours) Identification of pathologies according to ICMD 11. Health protocol associated with the pathology to be treated Use cases for diagnosis and treatment Bibliographical review",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "52040018",
+      "titre": "Communications and Data Analytics in IoT",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Block I. Short-range wireless interfaces for IoT. Block II. Long-range wireless interfaces for IoT. Block III. Data analysis and artificial intelligence in IoT. --------------------- English Version --------------------- CONTENTS OR THEMATIC BLOCKS Block I. Short-range wireless interfaces for IoT. Block II. Long-range wireless interfaces for IoT. Block III. Data analysis and artificial intelligence in IoT.",
+        "plan": "Topic 1. Introduction to IoT Communication and Data Analysis. Topic 2. Short-Range Interfaces for IoT. IEEE 802.15 Family Standards. Using Data Analysis for Localization. Topic 3. Long-Range Interfaces for IoT. Cellular Communication Systems for IoT in Licensed Bands. IoT Communication Systems in Unlicensed Bands. Other Systems. Topic 4. Data Analytics and Artificial Intelligence in IoT. Machine Learning. Edge Computing. Big Data. Analysis of Practical Cases.",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "52040032",
+      "titre": "Communication Technologies in Biomedicine",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "eHealth Point of care Biomedical sensors Body sensor networks Antennas for biomedical sensors Intrabody communications Communication standards for PAN environments Communications in WAN environments Electromagnetic exposure regulations and legislation Interaction of electromagnetic fields with biological tissues Therapeutic applications of electromagnetic fields",
+        "plan": "Block 1. Connected Health (approx. 9 h) Topic 1.1. Global vision of connected health. Topic 1.2. Design of connected health systems. Topic 1.3. Communication standards for connected health. Topic 1.4. IoT systems for connected health. Lab session 1. IoMT Systems (2 h) Block 2. Communications for Wearable and Implanted Systems (approx. 9 h) Topic 2.1. Introduction to biological effects of electromagnetic fields. Topic 2.2. Intrabody communications. Topic 2.3. Communications with implanted systems. Lab session 2 (2 hours). Acquisition of electrophysiological signals. Block 3. Antennas for Biomedical Applications (approx. 8 h) Topic 3.1. Electrically small antennas. Topic 3.2. Wearable antennas. Topic 3.3. Antennas for implanted devices. Lab session 4 (2 hours). Design and characterization of antennas for biomedical applications. Block 4. Communications in neural systems (approx. 6 h) Topic 4.1. Functional properties of neurons Topic 4.2. Passive membrane modeling Topic 4.2. Active membrane modeling Topic 4.3. Saltatory conduction Lab session 4 (2 h). Neural modeling.",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "52210023",
+      "titre": "Data Engineering in Organizations",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Computer tools for data processing, management, and analysis. - Supervised machine learning. - Unsupervised machine learning. - Application to industrial organizations.",
+        "plan": "The course is organized into three thematic blocks, combining theory, theoretical-practical sessions, and hands-on activities using tools such as Python and RapidMiner. The schedule covers 40 hours, divided into theory (16h) and practicals (24h), with a methodological structure based on lectures, problem-solving, and problem-based learning. The methodologies used are: - AF1 / AF2: MAG (MD1), PBs (MD2) - AF3 / AF4: AbPBs (MD3), PBs (MD4) THEORETICAL CONTENTS. Theoretical activities (16h in total) BLOCK I: INTRODUCTION AND DATA PREPARATION Topic 1. Course Introduction - Content: Course overview, competencies, structure, and tools. - Methodology: MAG (MD1) - Duration: 1h - Session: 1 Topic 2. Introduction to Python for Data Engineering - Content: Syntax basics, control structures, fundamental libraries. - Methodology: MAG (MD1), PBs (MD2) - Duration: 2h - Sessions: 2, 3 Topic 3. Data Processing and Visualization - Content: Cleaning, handling missing values ​​and outliers, visualization with Matplotlib and Seaborn. - Methodology: MAG (MD1), PBs (MD2) - Duration: 2h - Sessions: 4, 5 Topic 4. Feature Extraction and Selection - Content: Dimensionality reduction, PCA. - Methodology: MAG (MD1), PBs (MD2) - Duration: 2h - Session: 6 BLOCK II: UNSUPERVISED LEARNING Topic 5. Clustering - Content: K-Means, Canopy, Dendrogram, cluster evaluation. - Methodology: MAG (MD1), PBs (MD2) - Duration: 2h - Session: 11 BLOCK III: SUPERVISED LEARNING Topic 6. k-NN Algorithm - Content: Introduction to supervised learning. Classification with k-NN. Metrics. - Methodology: MAG (MD1), PBs (MD2) - Duration: 2h - Session: 12 Topic 7. Linear and Multiple Regression - Content: Simple and multiple prediction models. - Methodology: MAG (MD1), PBs (MD2) - Duration: 2h - Session: 13 Topic 8. Logistic Regression - Content: Binary classification with logistic regression. - Methodology: MAG (MD1), PBs (MD2) - Duration: 1h - Session: 18 Topic 9. Decision Trees and Random Forest - Content: Tree-based and ensemble classification models. - Methodology: MAG (MD1), PBs (MD2) - Duration: 1h - Session: 19 Topic 10. Perceptron and Basic Neural Networks - Content: Introduction to neural networks, multilayer perceptron. - Methodology: MAG (MD1), PBs (MD2) - Duration: 1h - Session: 20 PRACTICAL CONTENTS. Practical activities (24h in total) Practicals are interleaved with theoretical sessions and conducted in computer-equipped classrooms using two tools: Python and RapidMiner. Activity: Python Practice 1 Description: Data cleaning and preprocessing Tools: Python, Pandas Methodology: AbPBs (MD3), PBs (MD4) Sessions: 7, 8 Hours: 2h Activity: RapidMiner Practice 1 + Test Description: Preprocessing and cleaning with RapidMiner Tools: RapidMiner Methodology: AbPBs (MD3), PBs (MD4) Sessions: 9 Hours: 3h Activity: RapidMiner Practice 2 Description: Visualization and feature selection Tools: RapidMiner Methodology: AbPBs (MD3), PBs (MD4) Sessions: 10 Hours: 3h Activity: Python Practice 2 Description: PCA and advanced visualization Tools: Python, Scikit-learn Methodology: AbPBs (MD3), PBs (MD4) Sessions: 14, 15 Hours: 2h Activity: RapidMiner Practice 3 + Test Description: Association and clustering Tools: RapidMiner Methodology: AbPBs (MD3), PBs (MD4) Sessions: 16 Hours: 3h Activity: RapidMiner Practice 4 Description: Supervised models in RapidMiner Tools: RapidMiner Methodology: AbPBs (MD3), PBs (MD4) Sessions: 17 Hours: 3h Activity: Python Practice 3 Description: Regression and classification Tools: Python, Scikit-learn Methodology: AbPBs (MD3), PBs (MD4) Sessions: 21, 22 Hours: 2h Activity: RapidMiner Practice 5 + Test Description: Neural networks and SVM Tools: RapidMiner Methodology: AbPBs (MD3), PBs (MD4) Sessions: 23 Hours: 3h Activity: RapidMiner Practice 6 Description: Final integrative application Tools: RapidMiner Methodology: AbPBs (MD3), PBs (MD4) Sessions: 24 Hours: 3h",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "52210048",
+      "titre": "Electronic Technology",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Synchronous and asynchronous digital circuits. Digital subsystems. High-level programming languages. Introduction to microprocessors. Electronic design of digital systems.",
+        "plan": "Introduction to Electronic Technology: from the idea to the product based on electronic technology (1 session: 1h and 15 min). - Electronic sensors (1 session: 1h and 15 min). - Electronic actuators (1 session: 1h and 15 min). - Tracking class I: sensors and actuators (1h and 15 min). - Raspberry pi pico W family (3 sessions: 1h and 15 min). - Programming interfaces of the Raspberry pi pico W (2 sessions: 2h and 30 min). - Operational amplifier (1 session: 1h and 15 min). - Exercises with operational amplifiers (1 session: 1h and 15 min). - Operational amplifier selection (1 session: 1h and 15 min). - Conditioning circuits for electronic sensors and actuators (2 sessions: 2h and 30 min). - Follow-up class II: conditioning circuits (1h and 15 min). - Circuit simulation with CAD tools. - Follow-up class III: simulation of conditioning circuits (1h and 15 min). - PCB design with CAD tools (2 sessions 2h and 30 min). - Follow-up class IV: schematic and PCB of the conditioning circuit (1h and 15 min). - PCB assembly and commissioning (remaining sessions). Practical exercises: 1. Python and MicroPython tutorial (2 hours). 2. Sensors and actuators with Raspberry pico W (2 hours). 3. Adaptation circuit (2 hours). 4. Evaluation of the work (2.5 hours).",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "52280002",
+      "titre": "Artificial Intelligence for Space Applications and Earth Observation Missions",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "AI Tools and Methodologies: Deep Learning, Reinforcement Learning; Linear and Quadratic Programming; Mixed Integer Programming (MIP); Heuristic Algorithms including Genetic Algorithms and Particle Swarm Optimization (PSO); Implementation of AI tools and optimization algorithms; Computational Geometry; Applications to Earth Observation missions; Space mission planning and scheduling problems.",
+        "plan": "T1. Generative AI (3h): LLMs, multimodality, applications T2. Optimization Fundamentals (4.5h): Linear/quadratic programming, MIP, genetic algorithms, PSO T3. Earth Observation Mission Modeling (4.5h): Mission architecture, scheduling constraints, coverage optimization, computational geometry T4. Neural Networks and Deep Learning (4h): Deep learning fundamentals, backpropagation, implementation frameworks T5. Convolutional Neural Networks (4h): CNN architectures, satellite image processing, feature extraction T6. Physics-Informed Neural Networks (4h): PINN theory, orbital mechanics applications, solving ODEs with NNs T7. Reinforcement Learning (10h): RL fundamentals, policy gradients, applications T8. Trajectory Optimization with RL (6h): applications to orbital mechanics",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "52280003",
+      "titre": "Communications and Electronics for Aerospace Engineers",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Digital Signal Processing; Radio Frequency and Radio Propagation Systems; Electronic Communications Systems; Electronic Systems for Navigation.",
+        "plan": "Part I: Fundamentals of Communication Systems Introduction (3 h) - Goal of a communication system - Types of Signals and Shannon's unifying view - Channel types - Communication systems as layers - Regulation overview Communication System Description (9 h) - Source coding: compression and expected throughput - Encryption: symmetric and public/private key - Channel coding: impact on throughput - Multiplexing - Modulation: power, throughput, and bandwidth - Multiple access - Propagation Communication Channel Model (9 h) - Antennas, propagation, and Friis - Losses in radio propagation - Channel model: additive white Gaussian noise (AWGN) - Non-linearities - Devices in transmitters and receivers - GEO satellite communication as an example Part II: Electronics of Communications Systems Embedded Computing - Introduction to embedded computing systems (3h) Microcontroller Architecture - Example of microcontroller device (2h) Microcontroller programming - Microcontroller programming using C Code Composer (4h) - Study and Configuration of Peripherals (6h) Circuits and Electronic Systems for Communications - Analog circuits and electronic systems for Communications (3h) - Digital Circuits and electronic systems for Communications (3h)",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "52280004",
+      "titre": "Electronic Components and Systems for Space",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Testing and qualification of electronic components; Testing and qualification of complex electronic systems; Design for qualification of programmable electronic devices for space; Design of space electronic systems",
+        "plan": "Block 1 Mechanical Design for Space Electronic Systems (2.5h) Block 2 Thermal Design for Space Electronic Systems (10h) Block 3 Radiation Resistant Design for Space Electronics Systems (15h) Block 4 Testing and Qualification of Space Electronics Systems (2.5h) Laboratory Session 1 (2.5h) Laboratory Session 2 (2.5h) Laboratory Session 3 (2.5h) Laboratory Session 4 (2.5h)",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "52280005",
+      "titre": "Ground Segment and On-Board Computer",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ground stations; ground segment management; ground support for payloads; operations; data processing and correction",
+        "plan": "Block 1: Ground Segment - Unit 1: Introduction to the Ground Segment (5 hours) Overview of the components and operations of the ground segment in a satellite mission, including mission control and communication. ________________________________________ Block 2: On-Board Computer - Unit 2: Introduction to On-Board Computers (1.5 hours) Basic concepts, roles, and importance of the OBC in satellite systems. - Unit 3: On-Board Computer Hardware (3 hours) Study of the physical architecture and components of an OBC, including processors, buses, and memory. - Unit 4: On-Board Computer Software (3 hours) Examination of the onboard software stack, its functions, and interaction with hardware. ________________________________________ Block 3: Real-Time Operating Systems - Unit 6: Introduction to Real-Time Operating Systems (1.5 hours) Fundamentals of RTOS and their relevance in space applications. - Unit 7: FreeRTOS Distribution and Scheduler (1.5 hours) Study of the FreeRTOS kernel, task scheduler, and project structure. - Unit 8: Tasks (1.5 hours) How to create, manage, and schedule tasks in an RTOS environment. - Unit 9: Notifications/Thread Flags (1.5 hours) Mechanisms for inter-task communication and synchronization. - Unit 10: Queues (1.5 hours) Use of queues for safe data exchange between tasks. Lab Sessions: - Lab 1: Orbit Tracking (5 hours) Practical session to learn how to track satellite orbits. - Lab 2: Introduction to STM32CubeIDE and RTOS Requirements (1.5 hours) Hands-on introduction to STM32CubeIDE and why RTOS is needed in embedded systems. - Lab 3: First Application in FreeRTOS (1.5 hours) Creating and running a basic multitasking application using FreeRTOS. - Lab 4: Priorities and Tasks (1.5 hours) Experimenting with task priorities and their effect on scheduling. - Lab 5: Notifications and Temperature Sensor (1.5 hours) Implementing notifications and reading data from a temperature sensor. - Lab 6: Queues, UART, and RTC (3 hours) Combining queues with communication interfaces and the real-time clock. - Unit 7: Course Project Presentation: Design of an On-Board Computer (1.5 hours) Explanation of the semester project, where students will conceptualize and design an OBC. - Lab 8: Project Follow-Up: Design of an OBC (4.5 hours) Guided development time to work on the OBC design project.",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "52280008",
+      "titre": "Satellite Electronic Systems",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Types of instruments; instrument models; Earth observation sensors; scientific missions and instrumentation; payload requirements analysis and design; operations concept",
+        "plan": "Mechanical Structure (2h) Propulsion Subsystem (2h) Thermal Control Subsystem (2h) Power Supply Subsystem (2h) Telemetry, tracking and command (2h) Attitude and orbit control sybsystem (4h) Payload subsystem (4h) Antenna subsystem (2h) Laboratory Session 1 (4h) Laboratory Session 2 (4h) Laboratory Session 3 (4h) Laboratory Session 4 (4h) Laboratory Session 5 (4h)",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "52280009",
+      "titre": "Space Communications",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Satellite communications systems Ground stations Radio link Modulation Multiplexing and multiple access Satellite networks GNSS",
+        "plan": "Part I: Satellite communications essentials and technologies Unit 1: Introduction to satellite communication systems (1.5 h) - Architecture of a satcom system - Frequency bands - Requirements and limitations - Orbits and related issues: LEO, GEO, MEO - Regulation Unit 2: Digital modulation and link design for satellite communications (9 h) - Signal representation - Performance and availability objectives - Digital modulation - Satcom link budget principles and performance - Multiple access Unit 3: Elements of a satellite communication system (9 h) - Onboard and earth station architecture - Transmitter, receiver - Antennas Test 1 (1.5 h) Part II: Satellite communication systems Unit 4: GNSS: GPS and Galileo (3 h) - System architecture - GNSS signals - Frequency, phase and code recovery - Navigation message - Calculating position and DOP Unit 5: Fixed, broadcast and mobile satellite services (3 h) - Satellite television - Fixed satellite services - Broadcast satellite service - Satcom and 5G - VSAT technology, VSAT-DVB - Intelsat, Inmarsat, Eutelsat - Starlink, SatelIoT, IRIS2 Unit 6: Satellite meteorological and earth observation (1.5 h) - Eumetsat - Sentinel Unit 7: Future trends in satellite communications (1.5 h) - Satellite quantum communications - Laser satellite communications Test 2 (1.5 h) Lab sessions: Session 1: Planning satcoms with HTZ Communications (1.5 h) Session 2: Modeling satellite systems with Matlab Satellite Communitations Toolbox (2 h) Session 3: Focused session on GPS (1.5 h) Session 4: Replacing SatCom earth stations with SDR components (1.5 h) Session 5: Measuring SatCom standards with Pathwave VSA (1.5 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://etsi.us.es/en/utils/docencia/consultas_academicas/programas_asignaturas.php?idioma=en",
+          "consulteLe": "2026-12-23",
+          "sha256": "e33929f6a407223ce8069acf11b1e5901bf8420d136eb22d23d681873a61c1e9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    }
+  ]
+}

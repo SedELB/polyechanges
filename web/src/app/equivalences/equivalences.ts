@@ -55,6 +55,7 @@ export class Equivalences {
 
   protected readonly recherche = signal('');
   protected readonly maGrille = signal(false);
+  protected readonly enFrancais = signal(false);
   protected readonly pays = signal<string | null>(null);
 
   /** Les cours comparés qui répondent à la recherche : avec un équivalent d'abord, et les cours de grille avant ceux au choix. */
@@ -64,7 +65,7 @@ export class Equivalences {
     const pays = this.pays();
     return this.tous()
       .filter((c) => c.raison === null && (!grille || grille.has(c.sigle)) && mots.every((m) => plat(`${c.sigle} ${c.titre}`).includes(m)))
-      .filter((c) => !pays || c.pays.includes(pays))
+      .filter((c) => (!pays || c.pays.includes(pays)) && (!this.enFrancais() || c.enFrancais > 0))
       .sort(
         (a, b) =>
           Number(a.equivalents === 0) - Number(b.equivalents === 0) ||
@@ -105,8 +106,9 @@ export class Equivalences {
     const cours = this.ouvert();
     const fichier = donneesDe(this.lectureDetail());
     if (!cours || !fichier || fichier.sigle !== cours.sigle) return null;
-    const dansLePays = (e: Equivalent): boolean => !this.pays() || this.universites().get(e.universite)?.pays === this.pays();
-    return { cours, groupes: this.grouper(cours.sigle, fichier.equivalents.filter(dansLePays)), pistes: this.grouper(cours.sigle, fichier.pistes), total: fichier.equivalents.length };
+    const garde = (e: Equivalent): boolean =>
+      (!this.pays() || this.universites().get(e.universite)?.pays === this.pays()) && (!this.enFrancais() || (e.langues?.includes('fr') ?? false));
+    return { cours, groupes: this.grouper(cours.sigle, fichier.equivalents.filter(garde)), pistes: this.grouper(cours.sigle, fichier.pistes), total: fichier.equivalents.length };
   });
 
   /** Le cours dont toutes les universités sont demandées ; sinon, les premières seulement. */
@@ -160,6 +162,11 @@ export class Equivalences {
     ]
       .filter(Boolean)
       .join(' · ');
+  }
+
+  protected sansFiltre(): void {
+    this.pays.set(null);
+    this.enFrancais.set(false);
   }
 
   protected choisie(id: string): boolean {
