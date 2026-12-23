@@ -29,9 +29,9 @@ Les étudiants de Poly parlent français : les cours donnés en français compte
 écrite seulement dans une autre langue n'est pas comparée. La preuve de langue et ce qui n'a pas pu être lu sont dans
 `data/preuves/langue-europe.md`.
 
-### Les descriptions en français ou en portugais, traduites pour le calcul
-Le modèle du critère gelé ne lit que l'anglais : 406 fiches (Télécom Paris, École polytechnique, Lisbonne, Marseille, Louvain…)
-étaient listées sans être comparées. Une IA les a traduites en anglais, et la traduction est versionnée dans
+### Les descriptions en français, en portugais ou en espagnol, traduites pour le calcul
+Le modèle du critère gelé ne lit que l'anglais : 770 fiches (Télécom Paris, École polytechnique, INSA Toulouse, Compiègne,
+Lisbonne, Madrid…) étaient listées sans être comparées. Une IA les a traduites en anglais, et la traduction est versionnée dans
 `data/mvp/traductions-descriptions.json`.
 
 - Elle ne sert qu'au **calcul des notions**. Les juges lisent le texte publié, et le lien mène à la page officielle.
@@ -42,13 +42,31 @@ Le modèle du critère gelé ne lit que l'anglais : 406 fiches (Télécom Paris,
   se ressemblent.
 
 ### Des listes sans description
-Télécom SudParis et deux écoles de l'UPC publient leurs cours sans description lisible. Ils sont listés, et la fiche dit
-pourquoi aucun n'est comparé, au lieu de « 0 équivalent ».
+Télécom SudParis, Valence et trois écoles de l'UPC publient leurs cours sans description lisible. Ils sont listés, et la fiche
+dit pourquoi aucun n'est comparé, au lieu de « 0 équivalent ». Les autres partenaires d'Europe non lus ont chacun leur raison dans
+`data/mvp/universites-non-lues.json` : catalogue fermé aux robots, site en panne ou école sans rapport avec le logiciel.
 
 ### Comparer des universités, copier son plan
 - La page « Comparer » met jusqu'à trois universités côte à côte : tes cours, les places, le GPA, les tests. Tout est dans
   l'adresse, donc la page se partage et le bouton Retour défait un ajout. Aucune note globale : ce serait inventer un classement.
 - Le Bilan se copie en texte simple, avec les liens, pour le coller dans un courriel ou une demande.
+
+### Aller plus loin que le logiciel
+Les cours d'orientation de Poly touchent la gestion, l'énergie et le transport, que les catalogues d'informatique ignorent. Les
+lecteurs de LUT, NTNU et Vilnius ont été élargis à ces domaines, puis 22 cours ont été cherchés un à un à KTH, Luleå, TUM et
+Eindhoven : 93 cours de Poly sur 107 ont un équivalent, contre 76 avant.
+
+### Dire quand une autre université couvre mieux tes cours
+L'étape Correspondance écrit « 1 sur 5 ici, 5 sur 5 à … » et mène à la comparaison des deux. Le compte ne regarde que les cours
+cochés « À faire en échange » ; à égalité, l'université qui a le plus d'équivalents pour toute la grille passe devant.
+
+### Des filtres dans l'adresse
+Le pays, la langue et le tri restent dans l'adresse des pages Équivalences et Université : le bouton Retour et un lien partagé
+les retrouvent. Changer un filtre n'ajoute pas d'étape au bouton Retour.
+
+### Un cours publié sans code
+L'INSA Toulouse ne donne pas de code à ses cours. Le site écrit « Sans code » plutôt que la fin de l'adresse de la page, gardée
+seulement comme identifiant.
 
 ### Moins de paires lues, aucune paire publiée sans lecture
 - Une paire est lue si les deux descriptions entières se ressemblent à 0,50 ou plus, et si le calcul lui donne 25 % ou plus ou

@@ -14,6 +14,8 @@ const BACHELIER = [
   '2IPE0', '2IOA0', '2IIE0', '2IHA10', '2WF90', '2WBB0', '2DL10', '2DBI00', '2DBN00', '2DI90', '2MBA00',
   'JBI010', 'JBI020', 'JBI030', 'JBI040', 'JBI050', 'JBI060', 'JBI070', 'JBI080', 'JBI090', 'JBI100', 'JBM020', 'JBM050', 'JBM060', 'JBM150', 'JBG030', 'JBG040', 'JBG050',
 ];
+/** Ajoutés un à un : analyse et énergie, que le filtre `HORS_DOMAINE` ne doit pas écarter. */
+const AJOUTS = ['0EM140', '2MBA40', '2MBA60', '4EM70'];
 const CODES = /\b(?:2[A-Z]{3}\d{2}|2I[A-Z]\d{2}|2[A-Z]{2}\d0|JBI\d{3})\b/g;
 /** Mémoires, stages, séminaires et matières hors du domaine. */
 const HORS_DOMAINE = /thesis|internship|seminar|graduation|preparation|final (bachelor )?project|master project|career orientation|\bstage\b|physic|chemi|biolog|mechanic|thermo|power|energy/i;
@@ -73,14 +75,23 @@ export function lireFiche(detail: Detail): FicheLue | null {
   };
 }
 
+/** Cours ajoutés : retire les examens, l'horaire et les noms entre parenthèses après chaque sujet. */
+const sansDeroulement = (t: string): string =>
+  t
+    .split(/\nEXAMINATION AND GRADING/)[0]!
+    .split('\n')
+    .filter((l) => !/scheduled typically|hrs\. per week/i.test(l))
+    .map((l) => l.replace(/ \([A-Z][a-z]+\)$/, ''))
+    .join('\n');
+
 const lecteur: LecteurEurope = {
   universite: 'technische-universiteit-eindhoven-nl',
   preuveLangue: { texte: 'Champ « Instruction language » de chaque cours du catalogue OSIRIS 2026-2027.', url: 'https://tue.osiris-student.nl/onderwijscatalogus/extern/cursus?cursuscode=2IL50&collegejaar=2026' },
   portee:
-    'Cours 2026-2027 en anglais dont le code figure au guide 2024 du master en informatique ou dans une liste de codes de bachelier. Le catalogue complet n’a pas pu être parcouru ; les heures ne sont pas lues.',
+    'Cours 2026-2027 en anglais dont le code figure au guide 2024 du master en informatique ou dans une liste de codes de bachelier, plus quelques cours d’analyse et d’énergie. Le catalogue complet n’a pas pu être parcouru ; les heures ne sont pas lues.',
   async collecter(lire) {
     const guide = (await pagesPdf(await lire(GUIDE))).flat().join('\n');
-    const codes = [...new Set([...BACHELIER, ...(guide.match(CODES) ?? [])])].sort();
+    const codes = [...new Set([...BACHELIER, ...AJOUTS, ...(guide.match(CODES) ?? [])])].sort();
     const cours: CoursEurope[] = [];
     for (const code of codes) {
       const trouve = await lireOuRien(lire, `${API}${code}/2026`);
@@ -89,8 +100,9 @@ const lecteur: LecteurEurope = {
       if (!id_cursus) continue;
       const page = await lireOuRien(lire, `${API}${id_cursus}`);
       const fiche = page && lireFiche(JSON.parse(html(page)) as Detail);
-      if (!page || !fiche || HORS_DOMAINE.test(fiche.titre)) continue;
-      cours.push({ ...fiche, page });
+      if (!page || !fiche || (HORS_DOMAINE.test(fiche.titre) && !AJOUTS.includes(code))) continue;
+      const description = fiche.description && AJOUTS.includes(code) ? sansDeroulement(fiche.description) : fiche.description;
+      cours.push({ ...fiche, description, page });
     }
     return cours;
   },

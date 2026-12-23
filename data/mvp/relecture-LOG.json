@@ -1,5 +1,5 @@
 {
- "methode": "Relecture à l'aveugle par une intelligence artificielle (cinq juges séparés, Claude Opus 5.6) : chaque juge a lu les deux descriptions, les crédits et les heures, sans le pourcentage ni le critère. Paires : toutes celles que le critère v1 affichait (114) et 26 témoins tirés au hasard parmi les paires écartées, mélangés. Les 15 paires de plus de 50 % et 15 autres ont été lues par un second juge ; l'avis le plus sévère est retenu. Ces avis n'ont servi à régler aucun critère. Second tour, même jour et mêmes consignes, cinq autres juges : les 114 paires des cours au choix que le critère v2 affiche et 26 nouveaux témoins ; second avis pour les 16 paires de plus de 50 % et 15 autres. Troisième tour, même jour et mêmes consignes, douze autres juges : pour chaque cours de Poly et chaque université, les deux cours les plus proches selon les notions et les deux plus proches selon la description entière, même sous 25 % (603 paires jamais relues), et 21 nouveaux témoins. Puis trois autres juges : second avis pour les 51 paires jugées élevées ou moyennes qui n'en avaient qu'un, mélangées à 21 paires faibles. Quatrième tour, même jour et mêmes consignes, huit autres juges : les paires des cours ajoutés depuis les catalogues des universités, choisies par la même règle (399 paires), et 17 nouveaux témoins. Puis deux autres juges : second avis pour les 36 paires jugées élevées ou moyennes, mélangées à 14 paires faibles. Un cours de Seoul National University (4190.676), publié avec la description d'un autre cours, a ensuite été retiré de la comparaison ; un dernier juge a lu la paire qui prend sa place, mélangée à 14 nouveaux témoins. Cinquième tour, mêmes consignes : 26 cours de POSTECH dont la fiche n'est qu'en coréen sont comparés avec la description anglaise du guide officiel de 2026. Un juge a lu leurs 6 paires choisies par la même règle, avec 14 nouveaux témoins ; un autre a donné un second avis pour les 2 jugées élevées ou moyennes, mélangées à 12 paires faibles des tours précédents. Sixième tour (Taïwan, Japon, Chine et Hong Kong, cours donnés en anglais) : même consigne, mais chaque description n'est écrite qu'une fois par dossier. Les paires choisies par la même règle ne sont lues que si les deux descriptions entières se ressemblent à 0,40 ou plus : dans les tours précédents, aucune équivalence n'était sous 0,43. Dix juges ont lu 709 paires et 50 témoins, tous écartés ; deux autres ont donné un second avis pour les 92 jugées élevées ou moyennes, mélangées à 37 paires faibles. Septième tour (Singapour, Inde, Malaisie, Thaïlande et Vietnam) : même consigne, même règle de choix. Dix-huit juges ont lu 1 676 paires et 90 témoins (89 écartés, 1 jugé faible) ; cinq autres ont donné un second avis pour les 341 jugées élevées ou moyennes, mélangées à 136 paires faibles. Huitième tour (six universités d'Europe : Aalto, Chalmers, EPFL, KTH, Lund et Uppsala ; et 49 cours d'orientation de Poly face aux universités d'Asie) : même consigne, autres juges (Claude Sonnet). Avant ce tour, un de ces juges a relu à l'aveugle 90 paires déjà jugées : même décision « équivalent ou non » pour 87 paires, et le même avis exact pour 80. À partir de ce tour, une paire n'est lue que si les deux descriptions entières se ressemblent à 0,50 ou plus : sur les 491 équivalences des tours précédents, 441 respectent cette règle, qui divise la lecture par plus de deux ; quelques équivalences peuvent donc manquer. Une paire à 25 % ou plus qui n'a pas été lue n'est pas publiée. Huit juges ont lu 705 paires et 40 témoins, tous écartés ; quatre autres ont donné un second avis pour les 218 jugées élevées ou moyennes, mélangées à 87 paires faibles. Neuvième tour (neuf universités d'Europe : EURECOM, Louvain, Liège, Bruxelles, Karlsruhe, Munich, Prague, Dublin et Turin) : même consigne et même règle qu'au huitième. Six juges ont lu 662 paires et 30 témoins, tous écartés ; trois autres ont donné un second avis pour les 249 jugées élevées ou moyennes, mélangées à 100 paires faibles : même avis exact pour 296 des 349, jamais plus d'un cran d'écart, et 19 ne sont plus proposées. Dixième tour (douze universités d'Europe : Marseille, Nantes, Gand, KU Leuven, LUT, UPC Barcelone (FIB), Ensimag, Esisar, Bologne, UPM Madrid (ETSIT), Luleå et Linz) : même consigne et même règle. Cinq juges ont lu 534 paires et 25 témoins, tous écartés ; trois autres ont donné un second avis pour les 208 jugées élevées ou moyennes, mélangées à 83 paires faibles. Onzième tour (quatre universités d'Europe : Eindhoven, Vilnius, Wroclaw et NTNU) : même consigne et même règle. Trois juges ont lu 301 paires et 15 témoins, tous écartés ; deux autres ont donné un second avis pour les 124 jugées élevées ou moyennes, mélangées à 50 paires faibles. Douzième tour (trois universités d'Europe : CentraleSupélec, Darmstadt et UPM Madrid (ETSIINF)) : même consigne et même règle. Un juge a lu 96 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 33 jugées élevées ou moyennes, mélangées à 13 paires faibles. Treizième tour (cours décrits en français ou en portugais : Lisbonne, Marseille et CentraleSupélec) : même consigne et même règle. Le calcul des notions lit une traduction en anglais faite par une IA (data/mvp/traductions-descriptions.json) ; les juges lisent le texte publié. Un juge a lu 120 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 39 jugées élevées ou moyennes, mélangées à 16 paires faibles. Quatorzième tour (Télécom Paris, École polytechnique, Dresde et Clausthal) : même consigne et même règle, avec la même traduction pour le calcul des cours décrits en français. Trois juges ont lu 153 paires et 15 témoins, tous écartés ; un autre a donné un second avis pour les 45 jugées élevées ou moyennes, mélangées à 18 paires faibles. Quinzième tour (Mines Saint-Étienne, Málaga, Séville et Comillas) : même consigne et même règle. Un juge a lu 68 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 22 jugées élevées ou moyennes, mélangées à 12 paires faibles. Seizième tour (INSA Toulouse, Compiègne et IMT Mines Alès, décrits en français) : même consigne et même règle. Deux juges ont lu 135 paires et 10 témoins, tous écartés ; un autre a donné un second avis pour les 48 jugées élevées ou moyennes, mélangées à 19 paires faibles. Dix-septième tour (cours ajoutés de LUT, NTNU et Vilnius : gestion, énergie, transport) : même consigne et même règle. Deux juges ont lu 137 paires et 10 témoins, tous écartés ; un autre a donné un second avis pour les 33 jugées élevées ou moyennes, mélangées à 13 paires faibles. Dix-huitième tour (ENSTA, IMT Mines Albi, UPM ETSII, et les cours ajoutés d'ETSIT et de Comillas) : même consigne et même règle. Un juge a lu 89 paires et 5 témoins, quatre écartés et un jugé faible (donc non proposé) ; un autre a donné un second avis pour les 27 jugées élevées ou moyennes, mélangées à 12 paires faibles. Dix-neuvième tour (Polytech Grenoble, Phelma, Génie industriel et ENSEEIHT) : même consigne et même règle. Deux juges ont lu 176 paires et 10 témoins, neuf écartés et un jugé faible (donc non proposé) ; un autre a donné un second avis pour les 51 jugées élevées ou moyennes, mélangées à 20 paires faibles.",
+ "methode": "Relecture à l'aveugle par une intelligence artificielle (cinq juges séparés, Claude Opus 5.6) : chaque juge a lu les deux descriptions, les crédits et les heures, sans le pourcentage ni le critère. Paires : toutes celles que le critère v1 affichait (114) et 26 témoins tirés au hasard parmi les paires écartées, mélangés. Les 15 paires de plus de 50 % et 15 autres ont été lues par un second juge ; l'avis le plus sévère est retenu. Ces avis n'ont servi à régler aucun critère. Second tour, même jour et mêmes consignes, cinq autres juges : les 114 paires des cours au choix que le critère v2 affiche et 26 nouveaux témoins ; second avis pour les 16 paires de plus de 50 % et 15 autres. Troisième tour, même jour et mêmes consignes, douze autres juges : pour chaque cours de Poly et chaque université, les deux cours les plus proches selon les notions et les deux plus proches selon la description entière, même sous 25 % (603 paires jamais relues), et 21 nouveaux témoins. Puis trois autres juges : second avis pour les 51 paires jugées élevées ou moyennes qui n'en avaient qu'un, mélangées à 21 paires faibles. Quatrième tour, même jour et mêmes consignes, huit autres juges : les paires des cours ajoutés depuis les catalogues des universités, choisies par la même règle (399 paires), et 17 nouveaux témoins. Puis deux autres juges : second avis pour les 36 paires jugées élevées ou moyennes, mélangées à 14 paires faibles. Un cours de Seoul National University (4190.676), publié avec la description d'un autre cours, a ensuite été retiré de la comparaison ; un dernier juge a lu la paire qui prend sa place, mélangée à 14 nouveaux témoins. Cinquième tour, mêmes consignes : 26 cours de POSTECH dont la fiche n'est qu'en coréen sont comparés avec la description anglaise du guide officiel de 2026. Un juge a lu leurs 6 paires choisies par la même règle, avec 14 nouveaux témoins ; un autre a donné un second avis pour les 2 jugées élevées ou moyennes, mélangées à 12 paires faibles des tours précédents. Sixième tour (Taïwan, Japon, Chine et Hong Kong, cours donnés en anglais) : même consigne, mais chaque description n'est écrite qu'une fois par dossier. Les paires choisies par la même règle ne sont lues que si les deux descriptions entières se ressemblent à 0,40 ou plus : dans les tours précédents, aucune équivalence n'était sous 0,43. Dix juges ont lu 709 paires et 50 témoins, tous écartés ; deux autres ont donné un second avis pour les 92 jugées élevées ou moyennes, mélangées à 37 paires faibles. Septième tour (Singapour, Inde, Malaisie, Thaïlande et Vietnam) : même consigne, même règle de choix. Dix-huit juges ont lu 1 676 paires et 90 témoins (89 écartés, 1 jugé faible) ; cinq autres ont donné un second avis pour les 341 jugées élevées ou moyennes, mélangées à 136 paires faibles. Huitième tour (six universités d'Europe : Aalto, Chalmers, EPFL, KTH, Lund et Uppsala ; et 49 cours d'orientation de Poly face aux universités d'Asie) : même consigne, autres juges (Claude Sonnet). Avant ce tour, un de ces juges a relu à l'aveugle 90 paires déjà jugées : même décision « équivalent ou non » pour 87 paires, et le même avis exact pour 80. À partir de ce tour, une paire n'est lue que si les deux descriptions entières se ressemblent à 0,50 ou plus : sur les 491 équivalences des tours précédents, 441 respectent cette règle, qui divise la lecture par plus de deux ; quelques équivalences peuvent donc manquer. Une paire à 25 % ou plus qui n'a pas été lue n'est pas publiée. Huit juges ont lu 705 paires et 40 témoins, tous écartés ; quatre autres ont donné un second avis pour les 218 jugées élevées ou moyennes, mélangées à 87 paires faibles. Neuvième tour (neuf universités d'Europe : EURECOM, Louvain, Liège, Bruxelles, Karlsruhe, Munich, Prague, Dublin et Turin) : même consigne et même règle qu'au huitième. Six juges ont lu 662 paires et 30 témoins, tous écartés ; trois autres ont donné un second avis pour les 249 jugées élevées ou moyennes, mélangées à 100 paires faibles : même avis exact pour 296 des 349, jamais plus d'un cran d'écart, et 19 ne sont plus proposées. Dixième tour (douze universités d'Europe : Marseille, Nantes, Gand, KU Leuven, LUT, UPC Barcelone (FIB), Ensimag, Esisar, Bologne, UPM Madrid (ETSIT), Luleå et Linz) : même consigne et même règle. Cinq juges ont lu 534 paires et 25 témoins, tous écartés ; trois autres ont donné un second avis pour les 208 jugées élevées ou moyennes, mélangées à 83 paires faibles. Onzième tour (quatre universités d'Europe : Eindhoven, Vilnius, Wroclaw et NTNU) : même consigne et même règle. Trois juges ont lu 301 paires et 15 témoins, tous écartés ; deux autres ont donné un second avis pour les 124 jugées élevées ou moyennes, mélangées à 50 paires faibles. Douzième tour (trois universités d'Europe : CentraleSupélec, Darmstadt et UPM Madrid (ETSIINF)) : même consigne et même règle. Un juge a lu 96 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 33 jugées élevées ou moyennes, mélangées à 13 paires faibles. Treizième tour (cours décrits en français ou en portugais : Lisbonne, Marseille et CentraleSupélec) : même consigne et même règle. Le calcul des notions lit une traduction en anglais faite par une IA (data/mvp/traductions-descriptions.json) ; les juges lisent le texte publié. Un juge a lu 120 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 39 jugées élevées ou moyennes, mélangées à 16 paires faibles. Quatorzième tour (Télécom Paris, École polytechnique, Dresde et Clausthal) : même consigne et même règle, avec la même traduction pour le calcul des cours décrits en français. Trois juges ont lu 153 paires et 15 témoins, tous écartés ; un autre a donné un second avis pour les 45 jugées élevées ou moyennes, mélangées à 18 paires faibles. Quinzième tour (Mines Saint-Étienne, Málaga, Séville et Comillas) : même consigne et même règle. Un juge a lu 68 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 22 jugées élevées ou moyennes, mélangées à 12 paires faibles. Seizième tour (INSA Toulouse, Compiègne et IMT Mines Alès, décrits en français) : même consigne et même règle. Deux juges ont lu 135 paires et 10 témoins, tous écartés ; un autre a donné un second avis pour les 48 jugées élevées ou moyennes, mélangées à 19 paires faibles. Dix-septième tour (cours ajoutés de LUT, NTNU et Vilnius : gestion, énergie, transport) : même consigne et même règle. Deux juges ont lu 137 paires et 10 témoins, tous écartés ; un autre a donné un second avis pour les 33 jugées élevées ou moyennes, mélangées à 13 paires faibles. Dix-huitième tour (ENSTA, IMT Mines Albi, UPM ETSII, et les cours ajoutés d'ETSIT et de Comillas) : même consigne et même règle. Un juge a lu 89 paires et 5 témoins, quatre écartés et un jugé faible (donc non proposé) ; un autre a donné un second avis pour les 27 jugées élevées ou moyennes, mélangées à 12 paires faibles. Dix-neuvième tour (Polytech Grenoble, Phelma, Génie industriel et ENSEEIHT) : même consigne et même règle. Deux juges ont lu 176 paires et 10 témoins, neuf écartés et un jugé faible (donc non proposé) ; un autre a donné un second avis pour les 51 jugées élevées ou moyennes, mélangées à 20 paires faibles. Vingtième tour (22 cours cherchés pour les cours de Poly sans équivalent : KTH, Luleå, TUM et Eindhoven) : même consigne et même règle. Un juge a lu 57 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 11 jugées élevées ou moyennes, mélangées à 12 paires faibles.",
  "relueLe": "2026-12-22",
  "paires": [
   {
@@ -42108,6 +42108,105 @@
   },
   {
    "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "CIV8750",
+   "coursHote": "AH2036",
+   "empreinte": "55cc82b381a57195",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Planification stratégique et demande communes, mais centrée sur le ferroviaire; manquent modes durables, externalités, consultation et indicateurs urbains."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "CIV8750",
+   "coursHote": "AH2173",
+   "empreinte": "1418435a87be1084",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Planification stratégique et demande en transport collectif communes; manquent plans urbains, consultation, externalités, indicateurs et modes actifs ou partagés."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Planification stratégique et demande communes, mais centré sur le transport collectif : mobilité durable, externalités, modes actifs et consultation absents."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "CIV8780",
+   "coursHote": "AF2901",
+   "empreinte": "029f5dffe8356b02",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Seule la conception des voies ferrées est commune; manquent systèmes de métro et tramway, capacité, économie, gares et alimentation."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "CIV8780",
+   "coursHote": "AH2029",
+   "empreinte": "91ca78c65702c2c6",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Transport guidé et capacité communs, mais centré sur la signalisation; manquent conception des métros et tramways, infrastructures et économie."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "CIV8780",
+   "coursHote": "AH2036",
+   "empreinte": "e17e0139c5b5692d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Infrastructure, capacité, demande et véhicules communs, mais orientation planification; manquent conception de métro, tramway, gares, alimentation et dimensionnement."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "CIV8780",
+   "coursHote": "SD2307",
+   "empreinte": "4f5339e9c8cebb89",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Technologie ferroviaire commune, mais centrée sur le matériel roulant; manquent conception des réseaux, gares, génie civil, dimensionnement et économie."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "DDI8001",
+   "coursHote": "MJ2418",
+   "empreinte": "a96fff8647ece379",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Pollution, carbone et analyse du cycle de vie communs; manquent cadre légal, indicateurs, responsabilité sociale, certification et enjeux sociaux."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Pollution, énergie et cycle de vie communs, mais cadre légal, indicateurs, responsabilité sociale, certification et acteurs du développement durable manquent."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
    "sigle": "DDI8002",
    "coursHote": "DD2419",
    "empreinte": "e61718843f152576",
@@ -42116,6 +42215,92 @@
     {
      "jugement": "pas-equivalent",
      "raison": "Projet de robotique en équipe, sans développement durable, analyse de cycle de vie, écoconception ni rapport de durabilité."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "DDI8002",
+   "coursHote": "DM2720",
+   "empreinte": "824dafd651731ec4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Analyse du cycle de vie et durabilité communes, mais appliquées au numérique; manquent normes ISO, écoconception détaillée, procédés et rapport de durabilité."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Analyse de cycle de vie et durabilité communes, mais orientation numérique et interaction : normes ISO14040, écoconception industrielle et rapport de durabilité peu couverts."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "DDI8002",
+   "coursHote": "MJ2383",
+   "empreinte": "90fdf66f110c5116",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Économie et modélisation énergétiques; seuls les indicateurs de développement durable recoupent les études de cas, sans cycle de vie ni écoconception."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "ELE8780",
+   "coursHote": "AH2029",
+   "empreinte": "3570a89f20e11b58",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Signalisation, enclenchements, protection automatique des trains et transport urbain communs; manquent fiabilité, télécommunications, centres de contrôle, cybersécurité et automatisation avancée."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Signalisation, enclenchement, ATP et transport urbain communs ; gestion des risques, RAM, SCADA, télécommunications et cybersécurité manquent."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "ELE8780",
+   "coursHote": "AH2036",
+   "empreinte": "c435648b835b392a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Signalisation, sécurité et gestion des risques évoquées brièvement; manquent technologies de signalisation, automatisation, télécommunications, SCADA et cybersécurité."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "ELE8780",
+   "coursHote": "SD2307",
+   "empreinte": "1a72dd55dafb7090",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Matériel roulant et traction, sans signalisation, sécurité des systèmes, automatisation ni télécommunications."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "ELE8781",
+   "coursHote": "AH2036",
+   "empreinte": "63aaf92595d820ce",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Planification et exploitation ferroviaires, sans alimentation électrique, traction, protection ni compatibilité électromagnétique."
     }
    ]
   },
@@ -42133,6 +42318,36 @@
     {
      "jugement": "moyenne",
      "raison": "Alimentation ferroviaire, caténaire, traction et compatibilité électromagnétique communes ; protection, dimensionnement, installation et maintenance absents ; véhicules routiers ajoutés."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "ELE8781",
+   "coursHote": "SD2307",
+   "empreinte": "55bb7149ac60972d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Traction et captage de courant communs; manquent conception, dimensionnement, protection et maintenance des systèmes d'alimentation électrique."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Seuls la traction et le captage de courant sont communs ; alimentation, dimensionnement, protection, maintenance et compatibilité électromagnétique de l'électrification manquent."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "ENE8210",
+   "coursHote": "MJ2383",
+   "empreinte": "1d2b6cc0560d24e9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Domaine énergétique et économie communs, mais centré sur la modélisation; manquent sources primaires, conversion, stockage et rendements."
     }
    ]
   },
@@ -42177,6 +42392,19 @@
   },
   {
    "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "ENE8220",
+   "coursHote": "MJ2383",
+   "empreinte": "e6b2861ec4d39954",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Infrastructures énergétiques et économie communes, mais centré sur la modélisation; manquent profils de consommation et réseaux électriques."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
    "sigle": "ENE8230",
    "coursHote": "EG2210",
    "empreinte": "0b44e6573386394f",
@@ -42198,6 +42426,23 @@
     {
      "jugement": "faible",
      "raison": "Optimisation de systèmes de production communs; demande sectorielle, prévision, équilibre de marché, apprentissage technologique, multiobjectif et modélisation multirégions absents."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "ENE8230",
+   "coursHote": "MJ2383",
+   "empreinte": "aa3fbf4b88b0a1cc",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Concepts économiques, programmation linéaire, modèle énergétique, scénarios et interprétation communs; manquent prévision, multiobjectif, apprentissage technologique et aspects sectoriels."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Modèles technico-économiques, programmation linéaire, scénarios et interprétation communs ; prévision, multiobjectif, systèmes électriques et apprentissage technologique absents."
     }
    ]
   },
@@ -42229,6 +42474,32 @@
   },
   {
    "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "IND8116",
+   "coursHote": "EJ2440",
+   "empreinte": "f3944f6b35d90aa4",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Traction électrique des véhicules, sans rapport avec la préparation et la réalisation d'une mission industrielle à l'étranger."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "IND8137A",
+   "coursHote": "ME2626",
+   "empreinte": "0f49f10a5514975d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Financement et plan d'affaires communs; manquent profil entrepreneurial, création d'entreprise, propriété intellectuelle, marché, organisation et commercialisation."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
    "sigle": "IND8144",
    "coursHote": "ID1018",
    "empreinte": "c2643c474dbc05f0",
@@ -42237,6 +42508,75 @@
     {
      "jugement": "pas-equivalent",
      "raison": "Initiation à la programmation, sans financement d'entreprise, propriété intellectuelle ni montage financier."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "IND8144",
+   "coursHote": "ME2626",
+   "empreinte": "808be052b6096dde",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Plan d'affaires, évaluation, ratios et sources de financement technologique communs; manquent propriété intellectuelle, crédits d'impôt et négociation."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Évaluation d'entreprise, ratios, plans d'affaires et sources de financement technologiques communs ; propriété intellectuelle, crédits d'impôt et programmes publics manquent."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "IND8780",
+   "coursHote": "AF2901",
+   "empreinte": "51af45a584bef941",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Conception géométrique et mécanique des voies, sans exploitation, stratégies de maintenance, horaires ni mesures d'urgence."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "IND8780",
+   "coursHote": "AH2029",
+   "empreinte": "0d0a2a8193599bb5",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Horaires et transport urbain communs, mais centré sur la signalisation; manquent maintenance, exploitation, mesures d'urgence et mise en service."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "IND8780",
+   "coursHote": "AH2036",
+   "empreinte": "6b6516c86ce43435",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Exploitation, horaires et maintenance des infrastructures évoqués; manquent méthodes de maintenance, maintenabilité, hivernage, personnel, urgences et mise en service."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "IND8780",
+   "coursHote": "SD2307",
+   "empreinte": "dd7d90bf320f71cb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Technologie du matériel roulant, sans exploitation, maintenance, horaires, mesures d'urgence ni mise en service."
     }
    ]
   },
@@ -43370,6 +43710,23 @@
   {
    "universite": "kungliga-tekniska-hogskolan-kth-se",
    "sigle": "INF8725",
+   "coursHote": "DM1135",
+   "empreinte": "c023830471d7667f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Convolution, Fourier, transformée en Z, filtres et images communs; manquent restauration, segmentation, détection de contours et probablement modélisation du bruit."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Convolution, Fourier, transformée en Z et filtres FIR/IIR communs ; restauration et segmentation d'images absentes."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "INF8725",
    "coursHote": "EQ2321",
    "empreinte": "ea142a3baa683e5c",
    "temoin": false,
@@ -43467,6 +43824,19 @@
     {
      "jugement": "faible",
      "raison": "Cours de structures de données; analyse élémentaire commune, mais programmation dynamique, voraces, métaheuristiques et classes de complexité absentes."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "INF8801A",
+   "coursHote": "DD2301",
+   "empreinte": "c5ac64f491177067",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours d'intégration sur la carrière et l'éthique, sans recherche d'images par le contenu ni traitement multimédia."
     }
    ]
   },
@@ -43841,6 +44211,19 @@
   },
   {
    "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "LOG8235",
+   "coursHote": "II1308",
+   "empreinte": "efa735628c3b4ee7",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Initiation à la programmation, sans intelligence artificielle de jeu, navigation, physique, animation ni génération procédurale."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
    "sigle": "LOG8371",
    "coursHote": "DD2480",
    "empreinte": "dd9a1fe4ae20c53c",
@@ -43888,6 +44271,87 @@
     {
      "jugement": "pas-equivalent",
      "raison": "Infographie et conception de jeux, sans moteur de jeu, mémoire, parallélisme ni réseau multijoueur."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "MEC8256",
+   "coursHote": "MJ2383",
+   "empreinte": "0a34cd720d39a119",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Économie et modélisation énergétiques, sans systèmes de chauffage, climatisation, réfrigération ni calculs de consommation des bâtiments."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "MEC8258",
+   "coursHote": "MJ2383",
+   "empreinte": "bc1eebdd62d7a75a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Économie, environnement et durabilité énergétiques communs, mais centré sur la modélisation; manquent techniques de conversion, rendements et stockage."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Systèmes énergétiques et développement durable communs, mais centré sur l'économie et la modélisation, non sur les techniques de conversion."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "MEC8258",
+   "coursHote": "MJ2418",
+   "empreinte": "381f3720c9aa2009",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Climat, pollution et cycle de vie communs; les techniques de conversion, leurs rendements et le stockage ne sont pas couverts."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Environnement, cycle de vie et pollution communs, mais les techniques de conversion d'énergie et leurs rendements sont absents."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "MEC8780",
+   "coursHote": "AH2036",
+   "empreinte": "e974ed2164e7a670",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Véhicules ferroviaires évoqués du point de vue de l'exploitation; manquent dimensionnement, traction, freinage, bogies, confort et fabrication."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Même domaine ferroviaire, mais centré sur planification et exploitation : traction, freinage, bogies, confort, fabrication et entretien du matériel absents."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "MEC8780",
+   "coursHote": "SD2307",
+   "empreinte": "e175eb320731c723",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Traction, freinage, bogies, captage, confort, bruit et environnement couverts; seuls fabrication, entretien et interfaces sont peu explicités."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Traction, captage, freinage, bogies, caisses, bruit, vibrations et confort couverts ; fabrication et entretien peu traités."
     }
    ]
   },
@@ -44424,6 +44888,23 @@
   },
   {
    "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "PHS8603",
+   "coursHote": "MJ2418",
+   "empreinte": "5122b13fd5b6e2b4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Pollutions de l'air, de l'eau et du sol, dispersion, déchets radioactifs communs; analyse par filière énergétique et conversion peu explicitées."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Pollution de l'air, de l'eau, du sol, dispersion et déchets radioactifs communs ; conversion et impacts par filière peu couverts."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
    "sigle": "SSH3201",
    "coursHote": "EH2720",
    "empreinte": "a7263b9712d9a680",
@@ -44432,6 +44913,75 @@
     {
      "jugement": "pas-equivalent",
      "raison": "Gestion de projets techniques, sans actualisation, évaluation financière, coûts ni fiscalité."
+    }
+   ]
+  },
+  {
+   "universite": "lulea-tekniska-universitet-se",
+   "sigle": "DDI8002",
+   "coursHote": "F0040T",
+   "empreinte": "1ed27279e3774058",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Enjeux de durabilité et rapport d'étude communs, mais centré sur l'énergie; manquent analyse du cycle de vie, écoconception et normes."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Durabilité et rédaction de rapport communes, mais centré sur les systèmes énergétiques : cycle de vie, écoconception et études de cas produits absents."
+    }
+   ]
+  },
+  {
+   "universite": "lulea-tekniska-universitet-se",
+   "sigle": "ENE8210",
+   "coursHote": "F0040T",
+   "empreinte": "29c5088eb30c9d77",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Ressources, impacts, coûts et transition énergétiques communs, mais traités de façon générale; manquent technologies de conversion, vecteurs, stockage et rendements."
+    }
+   ]
+  },
+  {
+   "universite": "lulea-tekniska-universitet-se",
+   "sigle": "ENE8220",
+   "coursHote": "F0040T",
+   "empreinte": "fb299379a6ae4bd4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Secteurs de consommation et transition communs, traités généralement; manquent profils détaillés, réseaux électriques, écoulement de puissance et réseaux de chaleur."
+    }
+   ]
+  },
+  {
+   "universite": "lulea-tekniska-universitet-se",
+   "sigle": "ENE8230",
+   "coursHote": "F0040T",
+   "empreinte": "8c74b059017a6671",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Scénarios et données énergétiques communs; manquent modélisation mathématique, optimisation, prévision, analyse de sensibilité et modèles multirégions."
+    }
+   ]
+  },
+  {
+   "universite": "lulea-tekniska-universitet-se",
+   "sigle": "GCH2730",
+   "coursHote": "F0040T",
+   "empreinte": "d16670fd8a8cf411",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Seul le développement durable est commun; manquent bilans de matière et d'énergie, thermodynamique, électrochimie et systèmes informatiques."
     }
    ]
   },
@@ -44475,6 +45025,19 @@
     {
      "jugement": "pas-equivalent",
      "raison": "Programmation fonctionnelle et logique, paradigme différent de l'orienté objet en C++."
+    }
+   ]
+  },
+  {
+   "universite": "lulea-tekniska-universitet-se",
+   "sigle": "INF2010",
+   "coursHote": "D7056E",
+   "empreinte": "23d0468e898d26b0",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Analytique prédictive et apprentissage automatique, sans structures de données, tri, arbres ni graphes."
     }
    ]
   },
@@ -44886,6 +45449,36 @@
     {
      "jugement": "faible",
      "raison": "Machines virtuelles, conteneurs, MapReduce et mobile communs, mais le cours porte surtout sur les systèmes répartis."
+    }
+   ]
+  },
+  {
+   "universite": "lulea-tekniska-universitet-se",
+   "sigle": "MEC8258",
+   "coursHote": "F0040T",
+   "empreinte": "5fc400c56c2d0550",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Énergie, climat, durabilité et coûts communs, traités généralement; manquent mécanismes et rendements de conversion et analyse du cycle de vie."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Énergie, environnement et durabilité communs, mais les mécanismes et rendements des techniques de conversion ne sont pas au programme."
+    }
+   ]
+  },
+  {
+   "universite": "lulea-tekniska-universitet-se",
+   "sigle": "PHS8603",
+   "coursHote": "F0040T",
+   "empreinte": "04849852deb896f1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Impacts environnementaux de l'énergie abordés généralement; manquent pollutions détaillées, propagation, détection, santé et risques par filière."
     }
    ]
   },
@@ -79560,6 +80153,19 @@
   },
   {
    "universite": "technische-universitat-munchen-tum-de",
+   "sigle": "DDI8002",
+   "coursHote": "EI8029",
+   "empreinte": "60d01b770f5cf1b5",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Systèmes et économie de l'énergie, sans analyse du cycle de vie, écoconception ni rapport de durabilité."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universitat-munchen-tum-de",
    "sigle": "DDI8004",
    "coursHote": "CIT4230002",
    "empreinte": "6efd3db3aa3814d0",
@@ -79581,6 +80187,62 @@
     {
      "jugement": "pas-equivalent",
      "raison": "Traitement automatique des langues, sans rapport avec l'électrification ferroviaire."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universitat-munchen-tum-de",
+   "sigle": "ENE8210",
+   "coursHote": "EI8029",
+   "empreinte": "b99159ff9f8c7bb8",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Sources fossiles et renouvelables, centrales, vecteurs, hydrogène et économie communs; nucléaire, stockage, piles et déchets peu ou pas explicités."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Énergies fossiles et renouvelables, conversion, hydrogène et économie communs ; nucléaire, cogénération, pollution par source et déréglementation peu ou pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universitat-munchen-tum-de",
+   "sigle": "ENE8220",
+   "coursHote": "EI8029",
+   "empreinte": "f67cd9df521a0c96",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Usages de l'énergie et marchés communs; manquent profils sectoriels détaillés, réseaux de transport et de distribution électriques et réseaux de chaleur."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universitat-munchen-tum-de",
+   "sigle": "ENE8230",
+   "coursHote": "EI8029",
+   "empreinte": "416a6db6360e0f45",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Économie de l'énergie et outils de modélisation communs; manquent optimisation, prévision, sensibilité, multiobjectif et usage approfondi d'un modèle."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universitat-munchen-tum-de",
+   "sigle": "GCH2730",
+   "coursHote": "EI8029",
+   "empreinte": "608153434f0fd446",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Économie de l'énergie, sans bilans de matière et d'énergie de procédés, thermodynamique, électrochimie ni systèmes informatiques."
     }
    ]
   },
@@ -80912,6 +81574,23 @@
   },
   {
    "universite": "technische-universitat-munchen-tum-de",
+   "sigle": "MEC8258",
+   "coursHote": "EI8029",
+   "empreinte": "cce1ae37a4895693",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Sources fossiles et renouvelables, centrales, réchauffement et économie communs; analyse du cycle de vie, stockage et mécanismes détaillés peu explicités."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Fossiles, renouvelables, réchauffement et centrales communs ; mécanismes de conversion moins détaillés, cycle de vie, nucléaire et stockage non précisés."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universitat-munchen-tum-de",
    "sigle": "MTH1008",
    "coursHote": "EI7494",
    "empreinte": "365a34a1781b26ba",
@@ -81318,6 +81997,49 @@
    ]
   },
   {
+   "universite": "technische-universitat-munchen-tum-de",
+   "sigle": "PHS1101",
+   "coursHote": "IN0037",
+   "empreinte": "079857774675325c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Cinématique, dynamique et corps rigides communs, orientés simulation de jeux; manquent statique, frottement, fluides statiques et résolution de problèmes d'ingénierie."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universitat-munchen-tum-de",
+   "sigle": "PHS4700",
+   "coursHote": "IN0037",
+   "empreinte": "fb32dc2e5c47d3a7",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Dynamique, corps rigides, collisions, particules, corps déformables et fluides communs; manquent ondes, acoustique et optique."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Dynamique, corps rigides, collisions, particules, déformables et fluides communs ; ondes, acoustique et optique absentes."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universitat-munchen-tum-de",
+   "sigle": "PHS8603",
+   "coursHote": "EI8029",
+   "empreinte": "86bc451785faa672",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Conversion et filières énergétiques communes; manquent pollution, détection, propagation, santé et risques, à peine évoqués."
+    }
+   ]
+  },
+  {
    "universite": "technische-universiteit-eindhoven-nl",
    "sigle": "DDI8003",
    "coursHote": "2IMS50",
@@ -81332,6 +82054,83 @@
   },
   {
    "universite": "technische-universiteit-eindhoven-nl",
+   "sigle": "ENE8210",
+   "coursHote": "0EM140",
+   "empreinte": "abf0aa8ad42193e9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Sources, coûts, stockage et environnement communs, mais orientation économique et politique; manque l'étude technique des sources et de leurs rendements."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Énergie et transition communes, mais centré sur économie et politiques : sources primaires, technologies, rendements et vecteurs peu traités."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universiteit-eindhoven-nl",
+   "sigle": "ENE8210",
+   "coursHote": "4EM70",
+   "empreinte": "42c489179162c81c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Solaire, éolien, biomasse, géothermie, conversion et stockage communs; manquent énergies fossiles, nucléaire, hydraulique et gestion du marché."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Solaire, éolien, biomasse, géothermie, cogénération et stockage communs ; énergies fossiles, nucléaire, hydraulique et déréglementation absents."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universiteit-eindhoven-nl",
+   "sigle": "ENE8230",
+   "coursHote": "0EM140",
+   "empreinte": "628ed2362f84cbaa",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Économie de l'énergie, outils de décision et scénarios communs; manquent optimisation mathématique, modèles techno-économiques, duales et multiobjectif."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Économie de l'énergie et outils d'analyse communs, mais pas d'optimisation mathématique ni de modélisation technico-économique, centre du cours."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universiteit-eindhoven-nl",
+   "sigle": "ENE8230",
+   "coursHote": "4EM70",
+   "empreinte": "e9a056b392dedb8a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Technologies renouvelables et conception d'une centrale, sans modélisation techno-économique des systèmes, marchés, optimisation ni scénarios."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universiteit-eindhoven-nl",
+   "sigle": "GCH2730",
+   "coursHote": "0EM140",
+   "empreinte": "5e6b4093f1e85398",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Énergie et société, sans bilans de matière et d'énergie, thermodynamique, électrochimie ni systèmes informatiques."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universiteit-eindhoven-nl",
    "sigle": "IND8119",
    "coursHote": "2IMN10",
    "empreinte": "064fcc103fe91416",
@@ -81340,6 +82139,19 @@
     {
      "jugement": "pas-equivalent",
      "raison": "Architecture de systèmes répartis, sans gestion d'équipe, leadership, communication ni conflits."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universiteit-eindhoven-nl",
+   "sigle": "IND8127A",
+   "coursHote": "2IMS50",
+   "empreinte": "e7eb3e299b00a543",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Informatique et sécurité quantiques, sans rapport avec la mondialisation, la finance internationale ou les firmes multinationales."
     }
    ]
   },
@@ -82074,6 +82886,49 @@
   },
   {
    "universite": "technische-universiteit-eindhoven-nl",
+   "sigle": "MEC8256",
+   "coursHote": "4EM70",
+   "empreinte": "aa5ca6b77b5b68d5",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Sources renouvelables et centrale géothermique; les échangeurs et le stockage ne couvrent ni chauffage, climatisation, réfrigération ni consommation des bâtiments."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universiteit-eindhoven-nl",
+   "sigle": "MEC8258",
+   "coursHote": "0EM140",
+   "empreinte": "4a86246893bcc3a6",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Énergie, économie, climat et stockage communs, mais orientation politique; les mécanismes et rendements des techniques de conversion manquent."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universiteit-eindhoven-nl",
+   "sigle": "MEC8258",
+   "coursHote": "4EM70",
+   "empreinte": "0fdf8990845363da",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Solaire, éolien, géothermie, biomasse, conversion et stockage communs; manquent fossile, nucléaire, hydraulique, climat et analyse du cycle de vie."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Conversion solaire, éolienne, biomasse, géothermie et stockage communs ; fossile, nucléaire, hydraulique, climat et cycle de vie manquent."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universiteit-eindhoven-nl",
    "sigle": "MTH1008",
    "coursHote": "2DRR00",
    "empreinte": "247f1924ad559e87",
@@ -82104,6 +82959,23 @@
   },
   {
    "universite": "technische-universiteit-eindhoven-nl",
+   "sigle": "MTH3400",
+   "coursHote": "2MBA40",
+   "empreinte": "0c0a4861142912c0",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Espaces métriques, suites et séries communs; manquent Lebesgue, Banach et Hilbert, analyse complexe, formes différentielles et structures algébriques."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Espaces métriques, suites et séries communs ; Lebesgue, Banach, Hilbert, plusieurs variables, analyse complexe et algèbre absents."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universiteit-eindhoven-nl",
    "sigle": "MTH8107",
    "coursHote": "2DRR00",
    "empreinte": "29d251e7091b5cf2",
@@ -82112,6 +82984,19 @@
     {
      "jugement": "faible",
      "raison": "Rappels d'algèbre linéaire, SVD et faible rang communs; probabilités, optimisation et apprentissage profond absents."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universiteit-eindhoven-nl",
+   "sigle": "MTH8207",
+   "coursHote": "2MBA60",
+   "empreinte": "cf3aa4eee3658d26",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Analyse réelle de base, sans formulations variationnelles, distributions, éléments finis, convergence numérique ni programmation d'un résolveur."
     }
    ]
   },
@@ -82138,6 +83023,19 @@
     {
      "jugement": "faible",
      "raison": "Particules, corps rigides, fluides et collisions communs; ondes, acoustique et optique absentes."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universiteit-eindhoven-nl",
+   "sigle": "PHS8603",
+   "coursHote": "0EM140",
+   "empreinte": "102ffec9ec495f0b",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Énergie et impacts environnementaux communs, mais orientation économique et politique; manquent pollution, propagation, détection, santé et risques par filière."
     }
    ]
   },

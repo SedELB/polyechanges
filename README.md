@@ -18,9 +18,9 @@ Montréal, tu vois où partir et quels cours y faire, et chaque chiffre mène à
    en PDF ou à copier en texte.
 
 **Couvert aujourd'hui :** génie logiciel, 5 cohortes (28 grilles), 136 universités partenaires sur le globe, dont 24
-en Asie et 42 en Europe avec leurs cours. En Asie hors Corée du Sud, seuls les cours donnés en anglais sont repris ; en Europe,
+en Asie et 58 en Europe avec leurs cours. En Asie hors Corée du Sud, seuls les cours donnés en anglais sont repris ; en Europe,
 ceux donnés en anglais ou en français ([Asie](data/preuves/langue-asie.md), [Europe](data/preuves/langue-europe.md)). Des 107 cours
-de Poly comparés, 76 ont au moins un équivalent. La page « Équivalences » les donne tous, cours par cours, et la page
+de Poly comparés, 93 ont au moins un équivalent. La page « Équivalences » les donne tous, cours par cours, et la page
 « Comparer » met jusqu'à trois universités côte à côte.
 
 ## Comment ça marche
@@ -90,7 +90,10 @@ très mal décrit peut rester caché.
 
 ## Limites
 
-- Un seul programme. Les cours d'accueil couvrent 66 partenaires en Asie et en Europe ; les 70 autres n'ont que leur fiche.
+- Un seul programme. Les cours d'accueil couvrent 82 partenaires en Asie et en Europe ; les 54 autres n'ont que leur fiche.
+- Cinq universités d'Europe listent leurs cours sans description lisible : aucun n'y est comparé, et la fiche le dit.
+- 770 descriptions en français, en portugais ou en espagnol sont traduites par une IA pour le calcul seulement. Personne n'a relu
+  ces traductions.
 - Une paire de cours n'est lue que si les deux descriptions se ressemblent assez : quelques équivalences peuvent manquer.
 - Les catalogues officiels d'Universiti Malaya, d'UTM et de Chulalongkorn datent de 2020 à 2024 : un cours peut avoir changé.
 - Les cours au choix et les cours spécialisés des grilles ne sont pas encore proposés.

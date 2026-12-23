@@ -13,6 +13,8 @@
 
 /* Trois colonnes ne tiennent pas toujours sur un téléphone : le tableau défile, le nom des lignes reste au-dessus. */
 .cadre {
+  /* Les textes cachés des boutons restent dans le cadre qui défile. */
+  position: relative;
   padding: 0;
   overflow-x: auto;
 }
