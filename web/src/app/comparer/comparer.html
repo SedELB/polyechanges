@@ -1,0 +1,137 @@
+<div class="page">
+  <div class="intro">
+    <div>
+      <h1>Compare des universités</h1>
+      <p class="secondaire">Jusqu’à {{ max }}, côte à côte. Les places, le GPA et les tests viennent du répertoire MoveOn de Poly.</p>
+    </div>
+    @if (comparees().length < max && dossier.universites().length > 0) {
+      <div class="champ">
+        <label for="ajout">Ajouter une université</label>
+        <select id="ajout" #ajout (change)="ajouter(ajout.value); ajout.value = ''">
+          <option value="">Choisir…</option>
+          @for (u of autres(); track u.id) {
+            <option [value]="u.id">{{ u.nom }}{{ u.nombre >= 0 ? ' (' + u.nombre + ' cours équiv.)' : '' }}</option>
+          }
+        </select>
+      </div>
+    }
+  </div>
+
+  <app-etat-lecture [lecture]="dossier.lectureUniversites" quoi="Universités" forme="carte" />
+
+  @if (dossier.universites().length > 0) {
+    @if (comparees().length === 0) {
+      <div class="vide">
+        <h2>Aucune université à comparer</h2>
+        <p>Ajoute une université dans la liste, ou ouvre une fiche et touche « Comparer ».</p>
+        <a class="bouton" routerLink="/universite">Voir les universités</a>
+      </div>
+    } @else {
+      <div class="cadre carte" tabindex="0" role="region" aria-label="Comparaison des universités">
+        <table [style.--colonnes]="comparees().length">
+          <thead>
+            <tr>
+              <td></td>
+              @for (u of comparees(); track u.id) {
+                <th scope="col">
+                  <a routerLink="/universite" [queryParams]="{ fiche: u.id }">{{ u.nom }}</a>
+                  <span class="secondaire petit">{{ nomPays(u.pays) }}</span>
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Cours de {{ dossier.grille() ? 'ta grille' : 'Poly' }} avec un équivalent</th>
+              @for (u of comparees(); track u.id) {
+                <td>
+                  @if (equivalents(u.id); as e) {
+                    <strong class="valeur">{{ e.length }}</strong>
+                  } @else {
+                    <span class="non-disponible">Non comparés</span>
+                  }
+                </td>
+              }
+            </tr>
+            @for (c of dossier.enEchange(); track c.sigle) {
+              <tr>
+                <th scope="row">
+                  <a routerLink="/equivalences" [queryParams]="{ cours: c.sigle }">{{ c.sigle }}</a>
+                  <span class="secondaire petit">{{ c.titre }}</span>
+                </th>
+                @for (u of comparees(); track u.id) {
+                  <td>
+                    @if (equivalents(u.id); as e) {
+                      @if (e.includes(c.sigle)) {
+                        <span class="succes avec-icone"><app-icone nom="valide" [taille]="20" />Équivalent</span>
+                      } @else {
+                        <span class="secondaire">Aucun</span>
+                      }
+                    } @else {
+                      <span class="non-disponible">Non comparés</span>
+                    }
+                  </td>
+                }
+              </tr>
+            }
+            @for (f of faits(); track f.titre) {
+              <tr>
+                <th scope="row">{{ f.titre }}</th>
+                @for (v of f.valeurs; track v.id) {
+                  <td>
+                    @if (v.texte && v.long) {
+                      <details>
+                        <summary>Lire le texte</summary>
+                        <p class="moveon">{{ v.texte }}</p>
+                      </details>
+                    } @else if (v.texte) {
+                      <span class="moveon">{{ v.texte }}</span>
+                    } @else {
+                      <span class="non-disponible">Non disponible</span>
+                    }
+                  </td>
+                }
+              </tr>
+            }
+            <tr>
+              <th scope="row">Source</th>
+              @for (u of comparees(); track u.id) {
+                <td>
+                  @if (source(u); as s) {
+                    <app-source [source]="s" libelle="Fiche MoveOn" />
+                  }
+                </td>
+              }
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td></td>
+              @for (u of comparees(); track u.id) {
+                <td>
+                  <div class="gestes">
+                    @if (choisie(u.id)) {
+                      <span class="succes avec-icone"><app-icone nom="valide" [taille]="20" />Choisie</span>
+                    } @else {
+                      <button type="button" class="bouton" (click)="choisir(u)">
+                        Choisir<span class="visuellement-cache"> {{ u.nom }}</span>
+                      </button>
+                    }
+                    <button type="button" class="bouton" (click)="retirer(u.id)">
+                      Retirer<span class="visuellement-cache"> {{ u.nom }} de la comparaison</span>
+                    </button>
+                  </div>
+                </td>
+              }
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      @if (dossier.enEchange().length === 0) {
+        <p class="conseil">
+          <a routerLink="/grille">Coche tes cours « À faire en échange »</a> : tu verras lesquels ont un équivalent dans chaque université.
+        </p>
+      }
+    }
+  }
+</div>

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { monter, texte } from '../../testing/monter';
 import { EtapeBilan } from './bilan';
 
@@ -46,6 +46,23 @@ describe('EtapeBilan', () => {
     const [donne, catalogue] = [...element.querySelectorAll('.lignes li')].map(texte);
     expect(donne).not.toContain('absent des listes');
     expect(catalogue).toContain('absent des listes de cours de 2026');
+  });
+
+  it('copie le plan en texte, avec les liens et ce qui manque', async () => {
+    const ecrire = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText: ecrire } });
+    const { bouton, cliquer } = await monter(EtapeBilan, {
+      aFaireEnEchange: ['EXM1000', 'EXM2000'],
+      universite: 'exemple-aa',
+      retenus: { EXM1000: 'h1' },
+    });
+    await cliquer(bouton('Copier mon plan'));
+    vi.unstubAllGlobals();
+    const copie = ecrire.mock.calls[0][0] as string;
+    expect(copie).toMatch(/EXM1000 .* -> H1 /);
+    expect(copie).toMatch(/\n {2}https:/);
+    expect(copie).toMatch(/EXM2000 .* -> aucun cours retenu/);
+    expect(copie).toContain('à faire valider par Polytechnique');
   });
 
   it('n’offre pas d’imprimer un bilan sans cours retenu', async () => {

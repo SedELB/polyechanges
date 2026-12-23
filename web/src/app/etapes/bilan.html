@@ -134,6 +134,9 @@
             <app-source [source]="demarche.source" libelle="Préparer la demande de participation" />
             <p>« {{ quiDecide.texte }} »</p>
             <app-source [source]="quiDecide.source" libelle="Revenir d’échange" />
+            @if (retenus().length > 0) {
+              <button type="button" class="bouton ecran-seulement copier" (click)="copier()">Copier mon plan en texte</button>
+            }
           </section>
         </div>
       </div>

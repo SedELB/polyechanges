@@ -29,6 +29,27 @@ Les étudiants de Poly parlent français : les cours donnés en français compte
 écrite seulement dans une autre langue n'est pas comparée. La preuve de langue et ce qui n'a pas pu être lu sont dans
 `data/preuves/langue-europe.md`.
 
+### Les descriptions en français ou en portugais, traduites pour le calcul
+Le modèle du critère gelé ne lit que l'anglais : 406 fiches (Télécom Paris, École polytechnique, Lisbonne, Marseille, Louvain…)
+étaient listées sans être comparées. Une IA les a traduites en anglais, et la traduction est versionnée dans
+`data/mvp/traductions-descriptions.json`.
+
+- Elle ne sert qu'au **calcul des notions**. Les juges lisent le texte publié, et le lien mène à la page officielle.
+- Le site l'écrit sur la paire : « La description n'est pas publiée en anglais : une IA l'a traduite ».
+- Une empreinte du texte publié accompagne chaque traduction : si la page change, le cours n'est plus comparé avec
+  l'ancien texte (testé).
+- La traduction n'a pas été relue par une personne. Un script vérifie seulement qu'aucune fiche ne manque et que les longueurs
+  se ressemblent.
+
+### Des listes sans description
+Télécom SudParis et deux écoles de l'UPC publient leurs cours sans description lisible. Ils sont listés, et la fiche dit
+pourquoi aucun n'est comparé, au lieu de « 0 équivalent ».
+
+### Comparer des universités, copier son plan
+- La page « Comparer » met jusqu'à trois universités côte à côte : tes cours, les places, le GPA, les tests. Tout est dans
+  l'adresse, donc la page se partage et le bouton Retour défait un ajout. Aucune note globale : ce serait inventer un classement.
+- Le Bilan se copie en texte simple, avec les liens, pour le coller dans un courriel ou une demande.
+
 ### Moins de paires lues, aucune paire publiée sans lecture
 - Une paire est lue si les deux descriptions entières se ressemblent à 0,50 ou plus, et si le calcul lui donne 25 % ou plus ou
   la place parmi les deux plus proches de l'université. Cette règle garde 441 des 491 équivalences trouvées avant, et divise

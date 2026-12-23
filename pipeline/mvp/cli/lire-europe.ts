@@ -11,6 +11,7 @@ import { DOSSIER_COLLECTE_HOTES, DOSSIER_COPIES_HOTES } from '../config.js';
 import { copieDe } from '../partenaires/copies.js';
 import { schemaCollecte, type CoursCollecte } from '../partenaires/coursHotes.js';
 import type { CoursEurope, LecteurEurope, Lire } from '../partenaires/europe/modele.js';
+import { heuresEnFrancais } from '../partenaires/heures.js';
 import { sansDoublons } from '../partenaires/lecteursAsie.js';
 import { sansAdresse } from '../partenaires/reprise.js';
 
@@ -28,6 +29,7 @@ function versCollecte(lu: CoursEurope): CoursCollecte {
   return {
     ...c,
     titre: sansEntites(c.titre),
+    heures: c.heures && heuresEnFrancais(c.heures),
     langues,
     source,
     description:

@@ -1,0 +1,533 @@
+{
+  "universite": "technische-universitat-clausthal-de",
+  "cours": [
+    {
+      "code": "S 1201",
+      "titre": "Computer Performance Evaluation",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Das Modul vermittelt einen Überblick über die grundlegenden Methoden und Algorithmen der Leistungsmodellierung und -bewertung mit Fokus auf Rechnernetze. Ein Schwerpunkt des Kurses liegt hierbei auf der praktischen Anwendung von entsprechenden Softwarewerkzeugen. Darüber hinaus gibt der Kurs eine Einführung in die mathematischen Grundlagen, die grundlegenden stochastischen Konzepte und Algorithmen. Im Einzelnen behandelt das Modul den Modellierungsprozess und Modellvalidierung, Markov-Ketten, Warteschlangensysteme und -netze, stochastische Petri-Netze, analytische und numerische Lösungsansätze und diskrete, ereignisorientierte Simulation. Die Softwarewerkzeuge WinPEPSY, Matlab, SHARPE, und MOSEL-2 werden von den Studierenden praktisch angewendet",
+        "plan": "Kenntnisse: Die Studierenden kennen wichtige theoretische Grundlagen sowie praktische Vorgehensweisen, Methoden und Werkzeuge der Leistungsmodellierung und quantitativen Leistungsbewertung von Rechnersystemen und Rechnernetzen. Insbesondere sind sie mit Warteschlangenmodellen und zeitkontinuierlichen Markov- Ketten sowie deren Analyse vertraut. Fertigkeiten: Die Studierenden können bewährte und neue Modellierungs-techniken, Analysemethoden und Softwarewerkzeuge ein-schätzen, auswählen und für praktisch relevante Fragestellungen anwenden. Kompetenzen: Sie können praktische Problemstellungen in analytische Modelle übertragen und die Leistung des untersuchten Realsystems durch die Analyse des Modells bewerten.",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "148a1c8937e31a34e0e5f150371eda4a6c2bdceb80bb056b2a4ca6f670de6856"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "S 1204",
+      "titre": "Methodological Foundations of Distributed Systems",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "In dieser Vorlesung wird der Fokus auf verschiedene Methoden gelegt, die zur Lösung zahlreicher Probleme in verteilten Systemen eingesetzt werden können. Das zweite Kapitel befasst sich mit der Graphentheorie und der notwendigen mathematischen Formulierung zur Darstellung eines Graphen. Anschließend werden zwei Eigenschaften mathematisch definiert, damit Graphen verglichen werden können. Schließlich werden zahlreiche Algorithmen vorgestellt, um Graphen für Small World Networks und Scale Free Networks zu erstellen. Kapitel drei behandelt grundlegende Konzepte der Informationstheorie, wie z. B. was ist Entropie, die Modellierung von Kommunikation und entsprechende Kodierungsschemata, die Berechnung der Kapazität eines verrauschten und rauschfreien Kommunikationskanals. In Kapitel 4 werden die Grundlagen der Regelungstheorie behandelt. Insbesondere werden die Hauptkomponenten genannt, die zur Regelung einer Anlage notwendig sind, PID-Regler, und wie die Stabilität eines Systems berechnet wird, wobei Bounded-Input Bounded-Output, Zero- Input und Lyaponov-Stabilitäten besprochen werden. Die Spieltheorie wird in Kapitel 5 behandelt, wo erste Konzepte und Terminologien eines Spiels eingeführt werden. Dann wird erörtert, wie ein gegebenes Spiel unter Berücksichtigung verschiedener Lösungskonzepte (z. B. Nash-Gleichgewicht) gelöst werden kann. Der letzte Teil dieses Kapitels diskutiert über das Design von Mechanismen, gibt wichtige Eigenschaften davon an und stellt das VCG-Konzept vor. Das letzte Kapitel dieser Vorlesung gibt eine grundlegende Einführung in die Optimierung. Genauer gesagt werden die lineare und ganzzahlige lineare Programmierung erklärt und ein auf Heursitik basierendes nichtlineares Optimierungsverfahren (Hill Climbing) besprochen.",
+        "plan": "Der Kurs vermittelt einen Überblick über die grundlegenden Methoden und Methodologien bei Verteilten Systemen mit Fokus auf Rechnernetzen. Ein Schwerpunkt des Kurses liegt auf dem konzeptionellen Verständnis der theoretischen Grundlagen. Darüber hinaus erfolgt eine Einführung in die mathematischen Grundlagen sowie die grundlegenden stochastischen Konzepte und Algorithmen.",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "148a1c8937e31a34e0e5f150371eda4a6c2bdceb80bb056b2a4ca6f670de6856"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "S 1245",
+      "titre": "Network Security",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Einführung in gängige Terminologien im Bereich der IT-Sicherheit • Wiederholung relevanter Konzepte der Rechnerkommunikation • Grundlagen und Einsatzbereiche kryptografischer Algorithmen (symmetrische und asymmetrische Kryptografie, Hash-Funktionen, Signaturen, Schlüsselaustausch) sowie deren praktischer Einsatz • Analyse von Techniken (Firewalls, VPN, DMZ) zum Schutz sensibler Daten gegen unbefugten Zugriff • Vorstellung der Grundlagen (z. B. DSGVO) und Verfahren zum Schutz der Privatsphäre",
+        "plan": "• Erkennen und Bewerten von Sicherheitsrisiken in vernetzten Rechnersystemen • Absicherung Internet-basierter Applikationen durch geeignete Schutzmechanismen • Fähigkeit zum Entwurf geeigneter Netzwerktopologien zum Schutz wichtiger Infrastruktur • Verfahren zum Schutz der Privatsphäre im künftigen Internet kennen und einsetzen lernen",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "148a1c8937e31a34e0e5f150371eda4a6c2bdceb80bb056b2a4ca6f670de6856"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "S 1246",
+      "titre": "Big Data Management and Analytics",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The following topics are covered in this module: • Characteristics, challenges and applications of Big Data • NoSQL and NewSQL databases • Cloud and multi-tenant databases • Data processing with Hadoop, MapReduce and Spark • Management and mining of data streams • Frequent item sets • Pre-processing of data • High-dimensional • Graph databases and analysis of graph data • Social networks, recommender systems",
+        "plan": "After successfully completing this module, students understand the challenges of managing and analyzing very large data volumes and data streams in modern data-intensive applications and are proficient in IT-based solutions.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "dbfb817f246962c67627237ca7f62285af93d00171666ef3cceccacbb5b8efde"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "S 1253",
+      "titre": "Energieinformatik",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "In dieser Vorlesung konzentrieren wir uns darauf, was das intelligente Stromnetz vom \"traditionellen\" Stromnetz, wie es seit dem letzten Jahrhundert bekannt ist, unterscheidet. Darüber hinaus vermitteln wir den Studierenden ein grundlegendes Verständnis der Smart Grid-Architektur und einen Schwerpunkt auf die Kommunikations- und Vernetzungsseite. Wir werden uns auf die Frage konzentrieren, wie IKT dem Energiesystem dienen kann und wie die verschiedenen Teile des intelligenten Netzes angemessen modelliert werden können. Zunächst diskutieren wir die Entwicklung der Energiesysteme und ihrer Marktakteure. Dazu gehören Herausforderungen und Lösungsansätze zur Integration erneuerbarer Energiequellen in ein intelligentes Netz unter Verwendung der Modellierung sowohl der Energiequellen als auch der Flexibilität. Im zweiten Teil werden wir uns auf das Demand-side Management (DSM) und die verschiedenen Möglichkeiten seiner Realisierung konzentrieren. Im dritten Teil erhalten die Studierenden einen Überblick über Prognosemethoden wie die lineare Regression und wie Fehler berechnet werden können. Der vierte Teil ist der fortgeschrittenen Mess-Infrastruktur gewidmet und wird den Studenten einen Überblick über die verwendeten Kommunikationstechnologien geben. Im letzten Teil konzentrieren wir uns auf Anwendungen und Dienste im Smart Grid, wie z.B. Demand-response oder virtuelle Kraftwerke.",
+        "plan": "Lernen Sie die Architekturen, Konzepte und Protokolle für den Entwurf und die effiziente Verwaltung eines Stromnetzes kennen. Ein besonderes Augenmerk wird den Computernetzwerken und Telekommunikationstechnologien gewidmet.",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "148a1c8937e31a34e0e5f150371eda4a6c2bdceb80bb056b2a4ca6f670de6856"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "S 1262",
+      "titre": "Aeronautical Informatics",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction to Aircraft and Flight Systems Man-Machine Interactions Platforms and Architectures Software Infrastructure Data Integration Avionics Software Development Avionics Integration Automation and Autonomy Safety and Certification",
+        "plan": "After successful completion of the course the students will: - Understand basics of aircraft and flight systems - Understand the common airborne hardware/software platforms and architectures - Understand engineering principles of building software intensive systems for airborne platforms In the course students will aquire hands-on experience on development of airborne software intensive systems.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "148a1c8937e31a34e0e5f150371eda4a6c2bdceb80bb056b2a4ca6f670de6856"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "S 1631",
+      "titre": "Model Checking and Games",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1. Foundations of model checking (Büchi automata, CTL & LTL, translation from LTL to Büchi automata, counter-example trace generation) 2. Symbolic methods for model checking such as SAT Solving and BDDs 3. Model checking in practice (using the tools Spin and Alloy) 4. Games with omega-regular winning conditions / Reactive synthesis",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "148a1c8937e31a34e0e5f150371eda4a6c2bdceb80bb056b2a4ca6f670de6856"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "S 1639",
+      "titre": "Deep Learning",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Behandelt werden unter anderem folgende Themen: • Multilayer Perceptrons, Backpropagration und Stochastic Gradient Descent • Regularisierung • Wahl der Netzwerkarchitektur • Convolutional Neural Networks • Transfer Learning • Generative Modelle • Self-Supervised Learning • Recurrent Neural Networks • Transformer",
+        "plan": "Die Studierenden kennen die grundlegenden Begriffe und Verfahren des Deep Learning und können diese qualifiziert benutzen und beurteilen. Sie können für ein gegebenes Problem geeignete neuronale Netze definierten, trainieren, und bewerten. Die Studierenden kennen übliche Netzwerkstrukturen, zum Beispiel für Objekterkennung, Salienz, Style Transfer, und Natural Language Processing.153",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "148a1c8937e31a34e0e5f150371eda4a6c2bdceb80bb056b2a4ca6f670de6856"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "S 6797",
+      "titre": "Digital Entrepreneurship",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Entrepreneurial Mind-Set – Development – Mind-Sets in Individuals – Mind-Sets in Organizations – Social Entrepreneurship • Initiating Entrepreneurial Ventures – Entrepreneurial Ventures and Innovation – Assessment of Entrepreneurial Opportunities – Pathways to Entrepreneurial Ventures – Sources of Capital for Entrepreneurs • Developing Entrepreneurial Ventures – Legal Challenges – Marketing Challenges – Financial Preparation – Business Plan • Growth Strategies for Entrepreneurial Ventures – Strategic Entrepreneurial Growth – Valuation of Entrepreneurial Ventures – Harvesting the Entrepreneurial Venture",
+        "plan": "In this module, students learn the basics of entrepreneurship and deepen their knowledge in essential fields of its application (e.g., startups, corporate entrepreneurship, social enterprises, digital business models). Furthermore, the relationship to innovation management (esp. to the necessity of opportunity recognition as a task of entrepreneurship) and the strategic orientation of the entrepreneur compared to the classical manager will be delineated. A major focus of the course is the entrepreneurship orientation as a central object of research in recent years. With the help of this orientation, students will be shown how companies, teams and company representatives must be aligned to take advantage of the dynamics of digitalization. Finally, crucial components from initiating over developing entrepreneurial ventures to final growth will be considered. In this way, students not only gain competencies in recognizing and differentiating entrepreneurship, but also in evaluating its strengths and weaknesses regarding digital and non-digital issues.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "dbfb817f246962c67627237ca7f62285af93d00171666ef3cceccacbb5b8efde"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "S 8181",
+      "titre": "Computer Integrated Manufacturing incl. Lab",
+      "credits": 6,
+      "heures": "70 h de présence et 110 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The lecture of the module Computer-Integrated Manufacturing teaches technical and organizational basics as well as current technologies for integrated information management in production. The information flow from product development to machine control is shown, taking into account various manufacturing technologies, and the systems and methods required for data preparation, integration and transfer are introduced. The module is divided into the following topics: 1. Terms and definitions of computer-integrated manufacturing 2. Operational and data interfaces between design & development and production 3. Central information objects, interfaces and information systems in the (virtual) product creation process 4. Technologies of additive manufacturing and Industry 4.0 5. Methods and principles of design for assembly, design for manufacturing and design for additive manufacturing 6. Methods and tools of integrated production planning and control 7. Functionality and types of production control systems 8. Concept of the digital factory and use of cyber physical systems in the product development process 9. Analysis and selection of systems for end-to-end information management in the product development process",
+        "plan": "After completing the module, students will have a basic knowledge of data processing in production and have an overview of modern approaches such as cyber physical system, additive manufacturing and Industry 4.0 as well as the underlying technologies and methods of information processing. Students will be able to recognize key relationships between product design and manufacturability/assemblability, taking into account modern manufacturing processes and use them for product design. The following learning objectives are pursued: • Students will be able to recognize central systems, methods and technologies for continuous information management in the product development process and explain and differentiate between their functions and modes of action • Students will be able to distinguish and apply methods for the planning, development and control of production systems and explain the function of production control systems, the function of production control systems and the structure of information systems • Students can explain the principles of design for assembly, design for manufacturing and design for additive manufacturing and apply them to product design; they are able to assess existing product designs with regard to their compliance with these principles • Students are familiar with the basic concepts of information processing in Industry 4.0 applications and can explain how cyber physical systems work, they are able to characterize existing Industry 4.0 technologies and locate them in the product development process The laboratory for the Computer Integrated Manufacturing module enables students to practically apply selected methods for the simulation of production processes (e.g. NC simulation), quality assurance and process planning.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "dbfb817f246962c67627237ca7f62285af93d00171666ef3cceccacbb5b8efde"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "S 8184",
+      "titre": "Product Data Management in Industry 4.0",
+      "credits": 6,
+      "heures": "98 h de présence et 82 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Using an exemplary PDM system, application-orientated basics in the following subject areas are taught: 1. Product structure management (part master records and variant management) 2. Document management, incl. interfaces to external systems (CAD, Office, ...) 3. Classification and characteristics 4. Workflow and process management (incl. release and change management) 5. Process modelling and documentation 6. Structure and types of digital twins 7. Selected technologies for Industry 4.0 solutions",
+        "plan": "The module introduces the basics of product data management in the context of product creation in Industry 4.0. After successfully completing the module, students will be able to: • to differentiate between data for the planning and control of product creation processes and to link this data with tasks from product development and production planning, • explain technologies for data collection in the context of Industry 4.0, • describe the functionality and utilisation of selected PDM systems and formulate requirements for the selection of PDM systems This is based on the following knowledge, which is acquired upon completion of the module: • Basics of product data technology • Components and use cases of digital twins in product creation After completing the module, students will be able to practically apply a selected PDM system for specified use cases in product development and develop solutions for the collection and provision of product data.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "dbfb817f246962c67627237ca7f62285af93d00171666ef3cceccacbb5b8efde"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "S 8418",
+      "titre": "Optimization in Engineering",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1. Structure and formulation of optimisation problems (objective function, constraints, degrees of freedom) 2. Optimisation problems without constraints (a) Optimality conditions (necessary and sufficient conditions) (b) One-dimensional optimisation methods (equidistant search, interpolation method, golden section) (c) Multidimensional optimisation methods; line search directions (sequential variation of variables, steepest descent, conjugate gradients), Nelder-Mead method, Newton methods (Newton-Raphson, quasi-Newton methods, Gauss-Newton for quadratic problems) (d) Line search methods (Wolfe conditions, ‘trust region’ method, ‘dogleg’ method, Marquardt method) 3. Optimisation problems with constraints (a) Optimality conditions (Karush-Kuhn-Tucker conditions), uniqueness of the solution (b) Non-linear programming (reduced gradient, sequential quadratic programming, ‘active set’ strategy) (c) Penalty functions, barrier functions (d) Linear programming (Dantzig’s simplex method) 4. Global optimisation (a) Genetic algorithms (b) Evolutionary algorithms 5. Optimal control (a) Optimality conditions (Euler-Lagrange equations) for unconstrained and constrained problems (b) Hamilton function",
+        "plan": "Students learn the basics of numerical, model-based optimisation; exemplified by simple process engineering systems. Students acquire the following skills/qualifications: • Formulate and classify optimisation problems from technical or economic problems • Overview of available computer-aided solution methods for stationary optimisation problems • Selection of appropriate algorithms for different optimisation problems • Detailed knowledge of the advantages and disadvantages of the methods learned • Implement optimisation problems in simulation environments and adequately evaluate their results - both in the event of failure of the method and for the evaluation of an found approximate solution",
+        "langue": "en",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "dbfb817f246962c67627237ca7f62285af93d00171666ef3cceccacbb5b8efde"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W 0532",
+      "titre": "Statistical Methods of Machine Learning",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Logistische Regression, • Diskriminanzanalyse, • Regression and Classification Trees, • Random Forests, • Neural Networks, • Kernel Methoden, • Support Vector Machines, • Nearest-Neighbour Methoden, • Cluster Analyse, • Hauptkomponenten Analyse, • Grafische Modelle, • Kreuzvalidierung, • Bootstrap",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "148a1c8937e31a34e0e5f150371eda4a6c2bdceb80bb056b2a4ca6f670de6856"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W 1228",
+      "titre": "Complexity Theory",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Addendum to Chomsky hierarchy: • Myhill-Nerode, minimal automata, • Type 1= LBA’s, • Dyck=CFL • Lindenmeyer systems Undecidability: • Universal DTM, Posts Correspondence theorem • Tilings of the plane • Partial Recursive functions, Random Access Machines • Grzegorcyk hierarchy • smn, recursion theorem, Rice, Greibach • Hilbert's 10. Problem • Oracle TM (N)SPACE vs (N)TIME: • Main relations • Speed up, gap-union theorems • Time vs Space EXPSPACE • Complexity Classes, reductions • Structure of NP, Polynomial Hierachy • Structue of PSPACE, complete problems Advanced Topics: • Arithmetical-, analytical Hierarchy • Descriptive complexity",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "148a1c8937e31a34e0e5f150371eda4a6c2bdceb80bb056b2a4ca6f670de6856"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W 1256",
+      "titre": "Wireless Sensor Networks",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The following topics are covered in this module: • Typical application scenarios for wireless sensor networks • Hardware components and platforms • Operating systems for wireless sensors • Methods for local data acquisition and processing • Energy- and bandwidth-efficient media access • Routing protocols for data transmission across multiple intermediate nodes • Integration of wireless sensor networks with the Internet • Simulation tools and practical experiments in testbeds",
+        "plan": "The main qualification objectives of this module are: • Familiarisation with application areas of networked embedded systems and the associated technical requirements for hardware and software • Developing an in-depth understanding of wireless communication and the ability to identify, implement and evaluate solution approaches (e.g. in the area of media access methods) • Knowledge of modern tools and procedures for application development on embedded systems, in particular using the Contiki OS operating system • Overview of the design space and technologies for implementing applications based on networked embedded systems (e.g. cyber-physical systems, Internet of Things, machine-to-machine communication) • Development of the ability to practically test implemented solutions and derive boundary conditions for their use",
+        "langue": "en",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "dbfb817f246962c67627237ca7f62285af93d00171666ef3cceccacbb5b8efde"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W 1260",
+      "titre": "Advanced Cyber-Physical Systems",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The lecture contains the following topics: • Introduction to modelling techniques • Discrete and hybrid automata • Data types, data representation and their limitations • Microprocessor-based systems • Interfacing between computer systems and machines • Cyber security",
+        "plan": "In this course, students will acquire basic knowledge of cyber-physical systems as well as advanced knowledge in specific parts. The focus is on explaining the structure, functionality and possible uses of cyber-physical systems in relation to Industry 4.0. The qualification objectives of the module are therefore: The students acquire knowledge and methodological skills in the use of cyber-physical systems and their capabilities for application in industrial systems and their evaluation. • The students acquire the essential basic knowledge of technologies from computer science that are important for the application of cyber-physical systems in Industry 4.0. • After successfully passing, the students can model small systems concerning their behavior inside industrial applications. • The students acquire basic and advanced knowledge about cyber security inside industrial applications. The students plan the approach to completing a project task based on the knowledge they have acquired and evaluate it in relation to the state of the art and the required use of resources. The students are able to classify and evaluate the results achieved and present them to a specialist audience and present them in a project report.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "dbfb817f246962c67627237ca7f62285af93d00171666ef3cceccacbb5b8efde"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W 1266",
+      "titre": "Requirements Engineering",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Bedeutung, Grundbegriffe und Kernaufgaben des Requirements Engineering • Methoden der Anforderungserhebung wie Interviews, Workshops oder Fragebögen • Methoden zur Anforderungsermittlung (Szenarienbasierte Analyse, Formale Spezifikation) • Verb-Substantiv-Methode zur Analyse von Anforderungstexten • Dokumentation von Anforderungen • Beschreibungsformen (UML, Automaten, Sichten) • Textbasierte Anforderungsspezifikationen mit strukturiertem Text und Storycards • Modellbasierte Anforderungsspezifikation mit Anwendungsfall-, Domänen-, Aktivitäts- und Screen-Mockup-Modellen • System- und Produktanforderungen, Qualitätsanforderungen • Qualitätssicherung von Anforderungen • Requirements Management • Systemmodelle im Requirements Engineering",
+        "plan": "Die Studierenden können Methoden für die systematische Anforderungsermittlung anwenden und darauf basierend große Systeme entwickeln. Sie können die erlernten Methoden auf verschiedene Entwicklungsaufgaben übertragen. Die Vorlesung beginnt mit einer Einführung in die Ziele, Aufgaben und Inhalte des Requirements Engineering. Nach einem Überblick über Anforderungsarten, wesentliche Prozessschritte, Methoden und Techniken der Anforderungsentwicklung und Spezifikation werden folgende Themen des Requirements Engineering vertiefend behandelt: Anforderungserhebung und ihre strukturierte Dokumentation, Use Case/Szenario-Modellierung, Nicht-funktionale Anforderungen, Requirements Management, Systemmodelle in Requirements Engineering und Requirements Engineering in Produktlinien/-management. Diese Themen und ihre Requirements Engineering Techniken werden anhand von Fallstudien aus Forschung und industrieller Praxis vermittelt und in praktischen Übungen vertiefend bearbeitet.",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "148a1c8937e31a34e0e5f150371eda4a6c2bdceb80bb056b2a4ca6f670de6856"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W 1269",
+      "titre": "Simulation Engineering",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Topics include: • Introduction to Simulation Engineering • Simulating Continuous Systems • Simulating Discrete Systems • Basic Elements of Simulations • Monte Carlo Simulation • Real Time Simulation • Distributed Simulation • Visualization • Simulation Engineering Process • Conceptual Modeling and Requirements Engineering • Simulation Tools and Languages • Simulation Design and Implementation • Verification and Validation • Simulation Project Management • The students will conduct a literature survey on selected simulation engineering topics of interest and present the results in class",
+        "plan": "After successful completion of the course the students will: • Understand key methods and tools for developing simulation systems, • Understand elementary types of simulation applications: real time simulations, Monte Carlo simulations and distributed simulations, • Understand basics of simulation development process including conceptual modeling, requirements engineering, design, implementation, validation & verification and project management, In the course students will acquire hands-on experience on conceptual modeling, requirements engineering, design, development and testing over simple case studies in practice hours and as homework.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "148a1c8937e31a34e0e5f150371eda4a6c2bdceb80bb056b2a4ca6f670de6856"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W 1270",
+      "titre": "Human Control of Automated Systems in Aviation",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Automatisieren eines Systems • Rollen und Fähigkeiten von Menschen und Maschinen • Historie; Automatisierungsbeispiel (einschließlich Mensch-Maschine- Schnittstellen), Statistiken und Motivation • Stufen von Automation, Systemüberwachung, Aufgabenteilung • Information, Gedächtnis, Vigilanz, Aufmerksamkeit, Situationsbewusstsein, Arbeitsbelastung • Entscheidungsfindungsprozess • Unterstützungssysteme und Auswirkungen auf Akzeptanz, Vertrauen, Compliance, Vertrauen, Verlust von Fertigkeiten, Human Factors • Fehler (Mode Confusion, fehlende Salienz, Display Clutter) • Maschinensensorik, Datentransformation, Modulkommunikation • Beispiele für Assistenzsysteme mit detaillierter Funktionalität aus der Luftfahrt (Flugzeug-Cockpit, Luftverkehrskontrolle, Eisenbahn), Gekoppelte Systeme • Menschliche Sensorik • Anwendungen von Spracherkennung, Gestenerkennung, Blickverfolgung • Multimodale Mensch-Maschine-Interaktion • Aufmerksamkeitslenkung • Beispiele für menschliche Überwachung und Interaktion in automatisierten Systemen der Luftfahrt (Luftseite: Flugmanagementsystem; Bodenseite: Tower-Lotsenarbeitsplätze, Center- Lotsenarbeitsplätze) und Kurzbeispiele aus Straßenverkehr, Schienenverkehr, Luft- und Raumfahrt, Medizin, Kraftwerke • Maschinelles Lernen/Künstliche Intelligenz und Auswirkungen auf Kollaboration, Zertifizierbarkeit, Zusammenarbeit von natürlicher und künstlicher Intelligenz bei Überwachungsaufgaben • Forschungsmethoden in Bezug auf Automatisierung/Assistenzsysteme für menschliche Bediener, Entwicklungsprozesse • Technologie-Reifegrade/Systemreife • Versuchsplanung zur Validierung von automatisierten Systemen • Durchführen einer Studie mit Menschen als aktive Operateure • Analyse der Systemleistung, menschlichen Leistung, Sicherheit • Soziale, wirtschaftliche, ökologische Auswirkungen von Automatisierung, künstlicher Intelligenz, Mensch-Maschine-Interaktion • Ausblick auf zukünftige Arbeiten, v.a. in höheren Automationsgraden",
+        "plan": "Nach erfolgreichem Abschluss dieses Moduls sind die Studierenden in der Lage • menschliche Faktoren für die Überwachung automatisierter Systeme v.a. in der Luftfahrt zu berücksichtigen, • Hintergründe zur Automatisierung und Digitalisierung von Luftfahrtsystemen zu erläutern, • die Verknüpfung verschiedener Themen der Informatik, die zu Anwendungen und Interaktionen zwischen Menschen und Maschinen beitragen, zu verstehen, • Beispiele für die Überwachung von automatisierten Systemen durch den Menschen zu reflektieren sowie • Entwicklungs- und Bewertungsprozesse für Mensch-Maschine-Konzepte und -Implementierungen für Überwachungsaufgaben in der Luftfahrt grundsätzlich in die Praxis zu überführen.",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2021-22/MHB_Informatik_M.Sc._2020_16_12_2021.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "148a1c8937e31a34e0e5f150371eda4a6c2bdceb80bb056b2a4ca6f670de6856"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W 1364",
+      "titre": "Applied Computational Engines",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The following topics are covered in this module • SAT Solving (Basic algorithms for SAT solving: unit propagation, backtracking, variable selection, and learning; Tseitin encoding and alternatives; SAT encodings in practice; Theory of tractability: “Backdoors”) • Quantified Boolean Formula (QBF) solving • Integer Linear Programming (ILP) and Linear Programming (LP) as an “easy” subset (Definitions & encodings, extension: Quadratic programming) • SMT solving (Basic idea and algorithms, SMT encodings of complex problems) • Supporting the encoding of difficult problems (Delta debugging & fuzz testing) • BDDs • Maximum flow algorithms & their applications • Automata for PSPACE-complete problems • Robust problem solving: games of infinite duration • Applied branch-and-bound",
+        "plan": "Successful completion of the module enables students to: • identify difficult computational problems that may arise in the professional life of a computer scientist or engineer that can be solved using standard computing machines. • know the strengths and limitations of a variety of computing machines such as SAT solvers, QBF solvers and linear programming tools. • apply some commonly used computational engines to a variety of decision and optimisation problems.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "dbfb817f246962c67627237ca7f62285af93d00171666ef3cceccacbb5b8efde"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W 7948",
+      "titre": "Intelligent Forming systems",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1. Fundamentals of forming processes (Lecture) 2. Fundamentals of forming machines (Lecture) 3. Further basics depending on the individual subtasks 4. Work experience with various sub-tasks (specified by lecturers) for the joint development of an intelligent forming process. Key aspects: Design of the forming tools, if necessary with FEM and construction of the production plant. Selection of sensor technology and development of pattern/feature recognition and AI for setting the process parameters. Development of data management with connection to the forming machine, WEB and simulation server. Networking and control of the system components 5. Consolidation of the group work and presentation",
+        "plan": "One aim of the course is to build up selected knowledge on the basis of the lecture and to familiarise non-specialist students with the methods and theories of forming technology and metallurgy. The educational objective is achieved when the students understand the importance of the various disciplines (computer science, mathematics, mechanical engineering and metallurgy) in practice and are able to automate conventional forming machines with future-oriented algorithms through the networked interdisciplinary tasks. The ability to work in a team is promoted in the large group (all participants) and in many small groups. Working on the topic of the small group encourages creativity and independence in the application of knowledge from the students’ respective disciplines. Various interdisciplinary contexts train the interface competence and a final presentation with a test and demonstration of the self-regulating forming system trains presentation skills and rhetoric.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "dbfb817f246962c67627237ca7f62285af93d00171666ef3cceccacbb5b8efde"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W 8743",
+      "titre": "Advanced System Automation",
+      "credits": 6,
+      "heures": "56 h de présence et 124 h de travail personnel au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The lecture covers the following topics: • Introduction to discrete-event systems • Modeling with finite automata • Languages of finite automata • Analysis and control (supervisory control) of finite automata • Modeling with Petri nets • Control design for Petri nets • Timed Petri nets and max-plus algebra",
+        "plan": "Students acquire a basic understanding of discrete-event systems and their modeling and control. They are able to: • model discrete-event systems with finite automata and Petri nets, • analyse the languages of finite automata, • design and implement control strategies for finite automata and Petri nets, • understand and apply advanced models and concepts such as timed Petri nets and max-plus algebra",
+        "langue": "en",
+        "source": {
+          "url": "https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Modulhandbuecher/Neu_in_2024-25/MHB_MSc_IM_2022_15_01_2025.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "dbfb817f246962c67627237ca7f62285af93d00171666ef3cceccacbb5b8efde"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    }
+  ]
+}

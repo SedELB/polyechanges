@@ -50,6 +50,8 @@ export interface CoursHoteCompare {
   plan: string | null;
   charge: ChargeCours;
   horsListe?: true;
+  /** Textes anglais lus par le calcul quand la description publiée n'est pas en anglais. */
+  calcul?: { titre: string; description: string; plan: string | null };
 }
 
 export interface Comparables {
@@ -87,6 +89,7 @@ export function coursComparables(collecte: CollecteHotes, cyclesSupFermes: boole
       plan: c.description.plan ?? null,
       charge: { credits: c.credits, heures: c.heures },
       ...(c.horsListe && { horsListe: c.horsListe }),
+      ...(c.pourCalcul && { calcul: { titre: c.pourCalcul.titre, description: c.pourCalcul.texte, plan: c.pourCalcul.plan } }),
     });
   }
   return { cours, sansDescription, coreenSeulement, chinoisSeulement, cyclesSuperieursExclus };
@@ -129,7 +132,8 @@ export async function calculerCorrespondances(
   const { embed } = avecMemoire(embedder);
   const passages = new Map<string, number[][]>();
   for (const h of hotes) {
-    const textes = splitPassages({ title: h.titre, description: h.description, outline: h.plan });
+    const lu = h.calcul ?? h;
+    const textes = splitPassages({ title: lu.titre, description: lu.description, outline: lu.plan });
     passages.set(h.id, await embed(textes, 'passage'));
   }
   const resultat: CorrespondanceCalculee[] = [];

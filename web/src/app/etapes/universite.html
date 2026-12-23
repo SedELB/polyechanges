@@ -52,7 +52,7 @@
                       } @else if (n > 0) {
                         <span class="valeur">{{ n }}</span><span class="detail">cours équiv.</span>
                       } @else {
-                        <span class="valeur nulle">cours non lus</span>
+                        <span class="valeur nulle">non comparés</span>
                       }
                     } @else {
                       <span class="valeur nulle">0 cours équiv.</span>
@@ -101,7 +101,7 @@
                   <p>Aucun équivalent trouvé pour {{ dossier.grille() ? 'ta grille' : 'les cours de Poly' }}.</p>
                 }
               } @else {
-                <p class="secondaire">{{ dossier.raisonNonLue(u.id) ?? 'Les cours de cette université ne sont pas encore lus.' }}</p>
+                <p class="secondaire">{{ dossier.raisonNonLue(u.id) ?? 'Les cours de cette université ne sont pas encore lus, donc pas comparés.' }}</p>
               }
             </section>
             <dl>
@@ -139,6 +139,7 @@
                   Choisir cette université
                 }
               </button>
+              <a class="bouton" routerLink="/comparer" [queryParams]="{ u: aComparer(u.id) }">Comparer</a>
             </div>
           </article>
         } @else {

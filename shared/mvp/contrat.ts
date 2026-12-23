@@ -259,6 +259,8 @@ export interface CoursHote {
    * session peut différer ». Le cours reste comparé.
    */
   descriptionGenerale: boolean;
+  /** La description publiée n'est pas en anglais : le calcul en a lu une traduction faite par une IA. */
+  descriptionTraduite?: true;
   /** Document d'où vient le cours. */
   source: Source;
 }
@@ -387,10 +389,10 @@ export interface FichierEquivalences {
 
 /** Ce que le site sait des cours d'une université. Fichier : `couverture.json`, par identifiant d'université. */
 export interface CouvertureUniversite {
-  /** Nombre de cours lus dans son catalogue. */
+  /** Nombre de cours de son catalogue comparés à ceux de Poly. */
   cours: number;
   /** Les cours de Poly qui y ont au moins un équivalent. */
   sigles: string[];
-  /** Pourquoi aucun de ses cours n'est lu. */
+  /** Pourquoi aucun de ses cours n'est comparé. */
   raison?: string;
 }

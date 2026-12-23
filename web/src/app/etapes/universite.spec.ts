@@ -52,7 +52,7 @@ describe('EtapeUniversite', () => {
     const lignes = () => [...element.querySelectorAll('.liste a')].map(texte);
     expect(lignes()[0]).toContain('BB');
     expect(lignes()[0]).toContain('1 sur 1 cours à faire');
-    expect(lignes()[1]).toContain('cours non lus');
+    expect(lignes()[1]).toContain('non comparés');
     expect(texte(element.querySelector('.fiche section'))).toContain('2 cours de ta grille ont un équivalent ici, dont 1 sur 1 à faire en échange.');
     const tri = element.querySelector<HTMLSelectElement>('#tri')!;
     const trier = async (valeur: string) => {

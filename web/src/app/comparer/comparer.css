@@ -1,0 +1,116 @@
+/* Nombre d'universités comparées, donné par la page. */
+:host {
+  --colonnes: 1;
+}
+
+.page {
+  padding-bottom: var(--e7);
+}
+
+.intro .champ {
+  width: min(100%, 22rem);
+}
+
+/* Trois colonnes ne tiennent pas toujours sur un téléphone : le tableau défile, le nom des lignes reste au-dessus. */
+.cadre {
+  padding: 0;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: calc(var(--colonnes) * 9.5rem);
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th,
+td {
+  padding: var(--e3) var(--e4);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  display: table-cell;
+  font-size: var(--t-corps);
+  line-height: var(--interligne-titre);
+}
+
+th > .petit {
+  display: block;
+  margin-top: var(--e1);
+  font-weight: 400;
+}
+
+tbody th {
+  font-weight: 600;
+}
+
+.valeur {
+  font-size: var(--t-sous-titre);
+}
+
+.moveon {
+  white-space: pre-line;
+}
+
+.gestes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e2);
+}
+
+.conseil {
+  margin-top: var(--e4);
+}
+
+/* Étroit : le nom de la ligne passe au-dessus de ses valeurs. */
+@media (max-width: 47.99em) {
+  thead td,
+  tfoot td:first-child {
+    display: none;
+  }
+
+  tr {
+    display: grid;
+    grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr));
+    border-top: 1px solid var(--ligne);
+  }
+
+  thead tr {
+    border-top: 0;
+  }
+
+  thead th {
+    display: block;
+  }
+
+  tbody th {
+    position: sticky;
+    left: 0;
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding-bottom: 0;
+    color: var(--secondaire);
+    font-size: var(--t-petit);
+  }
+
+  tbody th > .petit {
+    display: inline;
+    margin-inline-start: var(--e2);
+  }
+}
+
+@media (min-width: 48em) {
+  tr > :first-child {
+    width: 24%;
+  }
+
+  tbody tr,
+  tfoot tr {
+    border-top: 1px solid var(--ligne);
+  }
+}
