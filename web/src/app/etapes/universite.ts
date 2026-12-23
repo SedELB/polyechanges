@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, signal, untracked, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import type { FicheMoveOn } from '@shared/mvp';
+import type { FicheMoveOn, Universite } from '@shared/mvp';
 import { map } from 'rxjs';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
@@ -11,6 +11,12 @@ import { Suite } from '../commun/suite';
 import { DossierService, nomPays } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
 import { Globe } from '../universite/globe';
+
+/** Ordre de la liste : les cours cochés « à faire en échange », tous les cours, ou le nom. */
+type Tri = 'voulus' | 'equivalents' | 'nom';
+
+/** Universités affichées avant « Voir les autres ». */
+const PREMIERES = 20;
 
 /** Étape 3 : choix de l'université (globe, sélecteur de pays et liste à gauche, fiche MoveOn à droite). */
 @Component({
@@ -33,28 +39,35 @@ export class EtapeUniversite {
       .map((code) => ({ code, nom: nomPays(code) }))
       .sort((a, b) => a.nom.localeCompare(b.nom, 'fr')),
   );
-  protected readonly tri = signal<'equivalents' | 'nom'>('equivalents');
-  /** Les universités du pays choisi (toutes sans pays) : celles où le plus de cours ont un équivalent d'abord, ou par nom. */
+  protected readonly voulus = computed(() => this.dossier.enEchange().length);
+  protected readonly triChoisi = signal<Tri | null>(null);
+  /** Sans choix : les cours que l'étudiant veut faire en échange, s'il en a coché ; sinon tous ses équivalents. */
+  protected readonly tri = computed<Tri>(() => this.triChoisi() ?? (this.voulus() > 0 ? 'voulus' : 'equivalents'));
+  /** Les universités du pays choisi (toutes sans pays), dans l'ordre demandé. */
   protected readonly liste = computed(() =>
     this.dossier
       .universites()
       .filter((u) => !this.pays() || u.pays === this.pays())
-      .sort((a, b) => (this.tri() === 'nom' ? 0 : this.nombre(b.id) - this.nombre(a.id)) || a.nom.localeCompare(b.nom, 'fr')),
+      .sort((a, b) => (this.tri() === 'nom' ? 0 : this.plusDeCours(a, b)) || a.nom.localeCompare(b.nom, 'fr')),
+  );
+  /** Les premières de la liste ; toutes à la demande. L'université ouverte et la choisie restent visibles. */
+  protected readonly complete = signal(false);
+  protected readonly visibles = computed(() =>
+    this.complete() ? this.liste() : this.liste().filter((u, i) => i < PREMIERES || u.id === this.fiche()?.id || this.choisie(u.id)),
   );
   /** Les cinq universités où le plus de cours ont un équivalent. */
   protected readonly meilleures = computed(() =>
     this.dossier
       .universites()
       .filter((u) => this.nombre(u.id) > 0)
-      .sort((a, b) => this.nombre(b.id) - this.nombre(a.id) || a.nom.localeCompare(b.nom, 'fr'))
+      .sort((a, b) => this.plusDeCours(a, b) || a.nom.localeCompare(b.nom, 'fr'))
       .slice(0, 5),
   );
   /** Les cours de l'étudiant qui ont un équivalent dans l'université ouverte ; `null` si ses cours ne sont pas lus. */
   protected readonly equivalents = computed(() => {
     const sigles = this.dossier.equivalentsParUniversite().get(this.fiche()?.id ?? '');
     if (!sigles) return null;
-    const voulus = this.dossier.enEchange();
-    return { sigles, voulus: voulus.length, voulusTrouves: voulus.filter((c) => sigles.includes(c.sigle)).length };
+    return { sigles, voulusTrouves: this.voulusTrouves(this.fiche()!.id) };
   });
 
   /** La fiche ouverte est dans l'adresse (`?fiche=`) : le bouton Retour du navigateur la referme. */
@@ -83,6 +96,22 @@ export class EtapeUniversite {
   /** Cours qui ont un équivalent là-bas ; -1 quand les cours de l'université ne sont pas lus. */
   protected nombre(id: string): number {
     return this.dossier.equivalentsParUniversite().get(id)?.length ?? -1;
+  }
+
+  /** Parmi les cours cochés « à faire en échange », ceux qui ont un équivalent là-bas. */
+  protected voulusTrouves(id: string): number {
+    const sigles = this.dossier.equivalentsParUniversite().get(id) ?? [];
+    return this.dossier.enEchange().filter((c) => sigles.includes(c.sigle)).length;
+  }
+
+  /** L'université qui a le plus de cours utiles d'abord : ceux que l'étudiant veut faire si c'est le tri, puis tous les autres. */
+  private plusDeCours(a: Universite, b: Universite): number {
+    const voulus = this.tri() === 'voulus' ? this.voulusTrouves(b.id) - this.voulusTrouves(a.id) : 0;
+    return voulus || this.nombre(b.id) - this.nombre(a.id);
+  }
+
+  protected trier(valeur: string): void {
+    this.triChoisi.set(valeur as Tri);
   }
 
   /** La source des faits de la fiche, quand c'est la même pour tous : elle n'est alors écrite qu'une fois. */

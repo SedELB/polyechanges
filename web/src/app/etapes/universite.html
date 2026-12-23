@@ -23,7 +23,10 @@
           </div>
           <div class="champ">
             <label for="tri">Trier par</label>
-            <select id="tri" #choixTri (change)="tri.set(choixTri.value === 'nom' ? 'nom' : 'equivalents')">
+            <select id="tri" #choixTri (change)="trier(choixTri.value)">
+              @if (voulus() > 0) {
+                <option value="voulus" [selected]="tri() === 'voulus'">Cours à faire</option>
+              }
               <option value="equivalents" [selected]="tri() === 'equivalents'">Équivalents</option>
               <option value="nom" [selected]="tri() === 'nom'">Nom</option>
             </select>
@@ -35,7 +38,7 @@
         <section aria-labelledby="titre-liste">
           <h2 id="titre-liste">{{ liste().length }} {{ liste().length > 1 ? 'universités partenaires' : 'université partenaire' }}</h2>
           <ul class="liste">
-            @for (u of liste(); track u.id) {
+            @for (u of visibles(); track u.id) {
               <li>
                 <a routerLink="." [queryParams]="{ fiche: u.id }" [attr.aria-current]="fiche()?.id === u.id ? 'true' : null">
                   <span>
@@ -44,7 +47,9 @@
                   </span>
                   <span class="compte">
                     @if (nombre(u.id); as n) {
-                      @if (n > 0) {
+                      @if (n > 0 && tri() === 'voulus') {
+                        <span class="valeur">{{ voulusTrouves(u.id) }} sur {{ voulus() }}</span><span class="detail">cours à faire</span>
+                      } @else if (n > 0) {
                         <span class="valeur">{{ n }}</span><span class="detail">cours équiv.</span>
                       } @else {
                         <span class="valeur nulle">cours non lus</span>
@@ -60,6 +65,11 @@
               </li>
             }
           </ul>
+          @if (visibles().length < liste().length) {
+            <button type="button" class="bouton" (click)="complete.set(true)">
+              Voir les {{ liste().length - visibles().length }} autres universités
+            </button>
+          }
         </section>
       </div>
 
@@ -77,7 +87,7 @@
                 @if (e.sigles.length > 0) {
                   <p>
                     <strong>{{ e.sigles.length }}</strong> cours de {{ dossier.grille() ? 'ta grille' : 'Poly' }}
-                    {{ e.sigles.length > 1 ? 'ont' : 'a' }} un équivalent ici{{ e.voulus > 0 ? ', dont ' + e.voulusTrouves + ' sur ' + e.voulus + ' à faire en échange' : '' }}.
+                    {{ e.sigles.length > 1 ? 'ont' : 'a' }} un équivalent ici{{ voulus() > 0 ? ', dont ' + e.voulusTrouves + ' sur ' + voulus() + ' à faire en échange' : '' }}.
                   </p>
                   <details>
                     <summary>Voir lesquels</summary>
@@ -96,7 +106,7 @@
             </section>
             <dl>
               @for (f of faits(u.moveOn); track f.titre) {
-                <div>
+                <div [class.long]="(f.valeur?.texte?.length ?? 0) > 80">
                   <dt>{{ f.titre }}</dt>
                   @if (f.valeur; as v) {
                     <dd>
