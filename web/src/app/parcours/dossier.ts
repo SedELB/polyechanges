@@ -97,6 +97,19 @@ export class DossierService {
       couverture.filter(([, c]) => c.cours > 0).map(([id, c]) => [id, c.sigles.filter((s) => !grille || (grille.has(s) && !faits.includes(s)))]),
     );
   });
+  /** L'université où le plus de cours « À faire en échange » ont un équivalent, si elle fait mieux que la choisie. */
+  readonly mieuxAilleurs = computed(() => {
+    const choisie = this.parcours.universite();
+    const voulus = this.enEchange().map((c) => c.sigle);
+    const parUniversite = this.equivalentsParUniversite();
+    const nombre = (id: string) => (parUniversite.get(id) ?? []).filter((s) => voulus.includes(s)).length;
+    if (!choisie || !parUniversite.has(choisie)) return null;
+    const [mieux] = this.universites()
+      .map((u) => ({ id: u.id, nom: u.nom, nombre: nombre(u.id), tous: parUniversite.get(u.id)?.length ?? 0 }))
+      .sort((a, b) => b.nombre - a.nombre || b.tous - a.tous || a.nom.localeCompare(b.nom, 'fr'));
+    const ici = nombre(choisie);
+    return mieux && mieux.nombre > ici ? { ...mieux, ici, voulus: voulus.length, adresse: `${choisie},${mieux.id}` } : null;
+  });
   /** Pourquoi les cours d'une université ne sont pas lus ; `null` si on ne le sait pas. */
   readonly raisonNonLue = (id: string): string | null => donneesDe(this.lectureCouverture())?.[id]?.raison ?? null;
 

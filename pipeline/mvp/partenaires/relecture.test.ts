@@ -48,10 +48,12 @@ describe('relecture', () => {
     const f = lireRelecture(RELECTURE);
     const temoins = f.paires.filter((p) => p.temoin);
     expect(temoins.length).toBeGreaterThan(0);
-    // Tirés au hasard, donc parfois un peu parents : deux sont jugés faibles (sécurité réseau et INF8102,
-    // programmation système et INF1600).
+    // Tirés au hasard, donc parfois un peu parents : quatre sont jugés faibles, donc jamais proposés (applications web
+    // et IND8211, statistique et INF8245AE, sécurité réseau et INF8102, programmation système et INF1600).
     const parents = temoins.filter((p) => avisRetenu(p).jugement !== 'pas-equivalent');
     expect(parents.map((p) => [p.sigle, p.coursHote, avisRetenu(p).jugement])).toEqual([
+      ['IND8211', '4PUIARTW', 'faible'],
+      ['INF8245AE', 'MOD-IFIA1-S2-Stat', 'faible'],
       ['INF8102', 'CS 6008', 'faible'],
       ['INF1600', 'CS.20300', 'faible'],
     ]);

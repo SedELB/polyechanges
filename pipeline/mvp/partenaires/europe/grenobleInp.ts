@@ -52,11 +52,12 @@ export function lireFiche(page: string): FicheGrenoble | null {
   const $ = cheerio.load(page);
   if (!$('body.cours').length) return null;
   const complement = $('div.hsep').filter((_, d) => /Code de l.enseignement|Course ID/i.test($(d).text()));
-  const code = normalizeText(complement.find('strong').first().text());
+  // Certaines écoles ne répètent pas le code au pied de la fiche : il termine alors le titre.
+  const code = normalizeText(complement.find('strong').first().text()) || (/\s-\s*((?=[0-9A-Z]*\d)[0-9A-Z]{6,10})$/.exec(normalizeText($('h1').first().text()))?.[1] ?? '');
   const titre = normalizeText($('h1').first().text()).replace(new RegExp(`\\s*-\\s*${code}$`), '');
   if (!code) return null;
   // Le texte de remplacement de l'image dit « FR » même pour le drapeau anglais : c'est le fichier qui fait foi.
-  const drapeaux = complement.find('img[src*="drapeaux"]').toArray().map((i) => /drapeaux\/(\w+)\./.exec($(i).attr('src') ?? '')?.[1]);
+  const drapeaux = $('div.hsep').filter((_, d) => /Langue\(s\) d|language\(s\)/i.test($(d).text())).find('img[src*="drapeaux"]').toArray().map((i) => /drapeaux\/(\w+)\./.exec($(i).attr('src') ?? '')?.[1]);
   const langues = (['en', 'fr'] as const).filter((l) => drapeaux.includes(l));
   const annee = /(?:emploi du temps|course schedule for)\s+(\d{4})/i.exec($.text())?.[1];
   const ects = Number(/(\d+(?:[.,]\d+)?)\s*$/.exec(normalizeText($('#credits_ects').text()))?.[1]?.replace(',', '.'));
@@ -89,8 +90,8 @@ export function lireFiche(page: string): FicheGrenoble | null {
     titre,
     credits: ects > 0 ? ects : null,
     heures: heures.length ? `${heures.join(', ')} au total` : null,
-    // 3e, 4e et 5e année du cycle ingénieur (bac+3 à bac+5) ; les codes WM… portent le semestre de master (7 à 9).
-    niveau: /^3/.test(code) ? 'premier-cycle' : /^([45]|W[A-Z]+[789])/.test(code) ? 'cycles-superieurs' : null,
+    // 3e, 4e et 5e année du cycle ingénieur (bac+3 à bac+5) ; les codes WM… (master) et KA… (Polytech) portent le semestre.
+    niveau: /^(3|KA[A-Z]{2}[56]M)/.test(code) ? 'premier-cycle' : /^([45]|W[A-Z]+[789]|KA[A-Z]{2}[789]M)/.test(code) ? 'cycles-superieurs' : null,
     description: contenu ?? objectifs,
     plan: contenu && objectifs ? objectifs : null,
     langues,
@@ -113,7 +114,7 @@ async function lireVersion(lire: Lire, url: string): Promise<Lue | null> {
 }
 
 /** La fiche en anglais si son texte l'est vraiment, sinon la française. */
-export async function lireCours(lire: Lire, url: string, anneeMin: number): Promise<(CoursEurope & { noms: string[] }) | null> {
+export async function lireCours(lire: Lire, url: string, anneeMin: number, parDefaut: LangueCours[] = []): Promise<(CoursEurope & { noms: string[] }) | null> {
   const lue = await lireVersion(lire, url);
   if (!lue || (lue.fiche.annee ?? 0) < anneeMin) return null;
   const complete = (l: Lue): boolean => !!l.fiche.titre && !!l.fiche.description;
@@ -130,12 +131,16 @@ export async function lireCours(lire: Lire, url: string, anneeMin: number): Prom
     }
   }
   const { fiche, page } = choisie;
-  if (!complete(choisie) || fiche.langues.length === 0) return null;
+  const langues = fiche.langues.length ? fiche.langues : parDefaut;
+  if (!complete(choisie) || langues.length === 0) return null;
   const { annee: _a, versions: _v, ...cours } = fiche;
-  return { ...cours, description: fiche.description, langueDescription: langueTexte(fiche.description!), url: choisie.url, page };
+  return { ...cours, langues, description: fiche.description, langueDescription: langueTexte(fiche.description!), url: choisie.url, page };
 }
 
 const EVALUATION = /\([^()]*% of (the )?final grade\)|\b(mid-?term|final) exam\b[^.:]{0,40}\([^()]*%[^()]*\)/gi;
+
+/** Intervenant nommé entre parenthèses : « (by Prénom NOM, …) ». */
+const INTERVENANT = /\s*\((?:[Pp]rof\.?|[Bb]y) \p{Lu}[\p{Ll}-]+ \p{Lu}{2,}[^()]*\)/gu;
 
 /**
  * Retire du texte les noms des responsables relevés sur l'ensemble des fiches : la phrase entière si elle est courte,
@@ -155,7 +160,7 @@ export function sansNoms(cours: (CoursEurope & { noms: string[] })[]): CoursEuro
   const nom = formes.size ? new RegExp(`(?<![\\p{L}])(${[...formes].map(echappe).join('|')})(?![\\p{L}])`, 'iu') : null;
   const nettoyer = (t: string | null): string | null => {
     if (!t) return t;
-    const phrases = t.replace(EVALUATION, '').split(/(?<=[.!?])\s+/);
+    const phrases = t.replace(EVALUATION, '').replace(INTERVENANT, '').split(/(?<=[.!?])\s+/);
     const gardees = phrases.flatMap((p) => {
       if (!nom || !nom.test(p)) return [p];
       return p.length < 250 ? [] : [p.replace(new RegExp(nom.source, 'giu'), '')];
@@ -163,4 +168,29 @@ export function sansNoms(cours: (CoursEurope & { noms: string[] })[]): CoursEuro
     return normalizeText(gardees.join(' ')) || null;
   };
   return cours.map(({ noms: _n, ...c }) => ({ ...c, description: nettoyer(c.description), plan: nettoyer(c.plan) }));
+}
+
+const HORS_COMMUN = /sport|anglais|english|allemand|espagnol|fran[cç]ais|french|langue|LV ?\d|stage|internship|entrepren|projet de fin|PFE|projet industriel|industrial project|tandem|soutien|mobilité|alternance|entreprise|engagement|APS\b/i;
+
+/** Les fiches que mènent des pages de syllabus de semestre, les noms de responsables retirés. */
+export async function collecterSemestres(
+  lire: Lire,
+  index: string[],
+  { retenu = /./, anneeMin = 2025, max = 150, parDefaut }: { retenu?: RegExp; anneeMin?: number; max?: number; parDefaut?: LangueCours[] } = {},
+): Promise<CoursEurope[]> {
+  const liens = new Map<string, string>();
+  for (const adresse of index) {
+    const page = await lireOuRien(lire, adresse);
+    if (!page) continue;
+    for (const c of lireIndex(html(page), adresse)) {
+      if (!HORS_COMMUN.test(c.titre) && retenu.test(c.titre) && !liens.has(c.code)) liens.set(c.code, c.url);
+    }
+  }
+  const cours = [];
+  for (const url of [...liens.values()].slice(0, 220)) {
+    if (cours.length >= max) break;
+    const c = await lireCours(lire, url, anneeMin, parDefaut);
+    if (c) cours.push(c);
+  }
+  return sansNoms(cours);
 }

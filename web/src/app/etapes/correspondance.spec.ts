@@ -42,6 +42,16 @@ describe('EtapeCorrespondance', () => {
     expect(element.textContent).toContain('jamais une équivalence officielle');
   });
 
+  it('signale l’université où plus de tes cours ont un équivalent, avec le lien pour comparer', async () => {
+    const couverture = { 'exemple-aa': { cours: 9, sigles: ['EXM1000'] }, 'exemple-bb': { cours: 9, sigles: ['EXM1000', 'EXM2000'] } };
+    const fichiers = { ...FICHIERS_EXEMPLE, 'data/couverture.json': couverture };
+    const { element } = await rendre({ fichiers, aFaireEnEchange: ['EXM1000', 'EXM2000'] });
+    expect(texte(element.querySelector('.ailleurs'))).toContain('1 sur 2 ici, 2 sur 2 à Université d’exemple BB');
+    expect(element.querySelector('.ailleurs a')?.getAttribute('href')).toContain('u=exemple-aa,exemple-bb');
+    TestBed.resetTestingModule();
+    expect((await rendre({ fichiers, aFaireEnEchange: ['EXM1000'] })).element.querySelector('.ailleurs')).toBeNull();
+  });
+
   it('retient d’un coup le meilleur équivalent de chaque cours, et l’annule d’un coup', async () => {
     const correspondances = CORRESPONDANCES.correspondances.map((p) =>
       p.sigle === 'EXM2000' && p.coursHote === 'h2'

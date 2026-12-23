@@ -1,0 +1,1590 @@
+{
+  "universite": "grenoble-inp-polytech-grenoble-fr",
+  "cours": [
+    {
+      "code": "KAIN5M05",
+      "titre": "Mathématiques discrètes (MD)",
+      "credits": null,
+      "heures": "18 h de cours, 18 h de travaux dirigés au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/mathematiques-discretes-md-kain5m05",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1. Ensembles et partitions. Mots et langages. 2. Fonctions et images réciproques. Quelques problèmes de codage. 3. Relations d'équivalence et passage au quotient. Notions de sémantique.",
+        "plan": "Le but de l'enseignement de MATHEMATIQUES DISCRETES est l'approfondissement de plusieurs notions fondamentales de mathématiques, accompagné d'un aperçu de leur utilisation en informatique. Ce cours est conçu comme une introduction aux études de INFO : on y étudie un petit nombre de concepts-clés (notions d'algorithme, de langage, de codage,...) qui sous-tendent l'étude des outils informatiques vue dans d'autres cours. 1. Les ensembles et leurs partitions sont illustrés par des exemples portant sur les mots et les langages. 2. Les fonctions et leurs images réciproques fournissent un point de vue unifié sur les problèmes de codage : encodage binaire, compression, cryptographie, codes correcteurs. 3. Les relations d'équivalence et la notion de passage au quotient permettent d'appréhender des questions fondamentales de sémantique des langages de programmation.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/mathematiques-discretes-md-kain5m05",
+          "consulteLe": "2026-12-23",
+          "sha256": "5afeeb8343af8953e499d110b0e54cc9383065e90ad8fbfd9f2506b49cc4aafa"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN5M06",
+      "titre": "Automata theory and grammars (A&G)",
+      "credits": null,
+      "heures": "16 h de cours, 16 h de travaux dirigés, 10 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/automata-theory-and-grammars-ag-kain5m06",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Proof of partial program correctness by the Floyd-Hoare-Dijkstra technique: how to be sure that a program is doing what is expected. In other words, will you get on the plane which runs an autopilot you programmed? Automata (with finite state / stack numbers, deterministic / non-deterministic): what is the computation model of a processor? are there languages ?more powerful than others? Equivalent representations (from Regular Grammars to Arden's Equations then to Regular Expressions and finally to Finite State Automata): how do we go from a readable description to a version usable by a processor? Application and implementation of Automata (ie. Programmable Logic Controller): PLC are used to program (lexical analyzers, micro-controllers, interfaces, protocols, games, ...), to control (production chains, physical, ...) and to check (drivers, security policies ...) in fact we find them everywhere. Attributed and Generative Grammars: Grammars are the everyday tool of developpers who translate language or data from one format to another. Application (mini-project): implementation of a data format translator using a syntactic parser generator (ANTLR or JavaCC)",
+        "plan": "The course \"Automata & Grammars\" has 4 components: The presentation of fundamental results of computer science: a technique of correctness proof of programs, different computation models (sequential, parallel, non-deterministic), the computation in finite time of operations on infinite data (the languages represented as automata), recursion The illustration of these notions in the case of automata and grammars A concrete example of recent use of automata: verification of drivers, medical protocols, autonomous character in video games, ... A concrete example of the use of attributed grammars Targeted skills know how to prove that a program is correct know how to program using an automaton know how to write a simple analyzer / translator",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/automata-theory-and-grammars-ag-kain5m06",
+          "consulteLe": "2026-12-23",
+          "sha256": "4d053ae675170a4bac815c27e874b3da68eb846a4d421eeb6887ef45e9ee3c06"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN5M07",
+      "titre": "Imperative programming and algorithmics (aip)",
+      "credits": null,
+      "heures": "13,5 h de cours, 18 h de travaux dirigés, 10,5 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/imperative-programming-and-algorithmics-aip-kain5m07",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Notions of states, assertions and invariants. Illustration with the insertion sort algorithm. Introduction to a programming language Notion of complexity, illustration with the insertion sort Programming with modules/packages Sequential models of algorithms Data structures for dynamic sets Pointers Hash tables Trees",
+        "plan": "In this course we introduce the basics of Imperative Programming and Algorithmics.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/imperative-programming-and-algorithmics-aip-kain5m07",
+          "consulteLe": "2026-12-23",
+          "sha256": "b17a8c26a21cc638ce309aef1b820b89e09986ad61d5406f1b8a2bc855eb907b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN5M08",
+      "titre": "Object oriented programming 1",
+      "credits": null,
+      "heures": "6 h de cours, 36 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/object-oriented-programming-1-kain5m08",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "debugging in object-oriented programming imperative programming in object object graph and aliasing polymorphic programming by interfaces role of encapsulation code performance and quality the concept of data flows and their encoding",
+        "plan": "This course is an introduction to object-oriented programming through practice, in guided autonomy. It is organized following an Agile work methodology, based on Sprints and Tasks, to be done individually by each student. Sprints are validated by a battery of tests, allowing to move to the next level. Students are encouraged to discuss the difficulties encountered and the knowledge they acquire. This course is designed to allow each student to find a progression adapted to their initial level in programming and at their own pace. At the end of the first semester, the student will master the fundamentals of object-oriented programming and will have the ability to produce correct code. They will also be able to use an integrated programming environment to improve their productivity. POO1 is a prerequisite for POO2 of the following semester.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/object-oriented-programming-1-kain5m08",
+          "consulteLe": "2026-12-23",
+          "sha256": "b728b5407c9fd7c8e789b647ec23a2c090de2ac0674a0cab265e0c04302f0aa1"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN5M10",
+      "titre": "Linux install party",
+      "credits": null,
+      "heures": "1,5 h de cours, 4 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/linux-install-party-kain5m10-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Upon arrival, RICM students are invited to a Linux Install Party ( LIP ) Presentation of two ways of installing Linux : virtual machine or native with dual boot, management of disks and partitions (1h) Installation of the LINUX operating system (3h) Introduction to machine administration (1h) : partitioning, hierarchy of directories, permissions management , package installation, user creation",
+        "plan": "Install on their machine the linux operating system and the programming tools that will be useful for them in year 3. Upon completion of their training RICM engineers will be able to manage a fleet of machines. The L.I.P is a first step towards this goal that leads students to be able to administer their own work machine",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/linux-install-party-kain5m10-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "306cd9f4fb6bbb96ce13f36031d58483249198b9e70cff7a485f3bd248b07a3a"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN5M12",
+      "titre": "Prog C",
+      "credits": null,
+      "heures": "1,5 h de cours, 4 h de travaux dirigés, 12 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/prog-c-kain5m12-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Syntax and basic algorithms basic types simple functions basic language constructs arrays and strings classic array traversal algorithms pointers (manipulation, memory management, parameter passing, address arithmetic, etc.). bitwise operators (implementing of a set by a bit field) Calling mechanisms and memory management local/global variables: scope and lifetime pointers and arrays passing arguments by value / by reference function call stacks and parameter passing",
+        "plan": "This course takes place at the beginning of the first year. It is specially designed for a heterogeneous audience (beginners and experienced programmers). It is organized around activities with automatic correction, so that each student can progress at his or her own pace, and a mini team project, so that students can get to know each other and form multi-ability work groups. The course begins with an introduction to compilation and debugging tools. Next, students learn the basics of the C language through simple programming exercises, accompanied by self-correcting Moodle quizzes and fill-in-the-blank code. Students who are new to programming will gain an essential foundation for the rest of the first semester. More experienced students are encouraged to help beginners. The fact that they are able to explain allows them to check how well they have mastered the basics and to review any concepts they have not yet mastered.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/prog-c-kain5m12-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "2bff4a7ce25a17c081edfdb6b5b8181cfb2c8ab8a60766fd1676400756d42373"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN5M13",
+      "titre": "C language for embedded systems",
+      "credits": null,
+      "heures": "9 h de cours, 9 h de travaux dirigés, 15 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/c-language-for-embedded-systems-kain5m13",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Survey of basic notions (conditional and iterative statements, I/O, functions, arrays). Types in C (arithmetic, characters, strings) and their encoding. Arrays and pointers (memory management, parameter passing, arithmetic on addresses,...). More on strings. Modular programming and compiling, Makefile; creation of libraries. Bitwise operators. Structures and linked lists (creation, destruction, management).",
+        "plan": "Mastery of the C language, especially for \"low level\" programming (close to the system and the hardware).",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/c-language-for-embedded-systems-kain5m13",
+          "consulteLe": "2026-12-23",
+          "sha256": "fd1f753e38f5361a3ffd814b62c6fc22916dd3be8b534d7e2d6c0dc07f940ba4"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN5M14",
+      "titre": "IT project management",
+      "credits": null,
+      "heures": "4 h de cours, 8 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/it-project-management-kain5m14",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Tools for C programming The first step is to learn how to use the shell, the make compilation management tool, and the gcc compilation chain, including the gdb debugger in command-line mode. Later in the semester, we'll introduce the code analysis tool Valgrind, which, among other things, detects memory management errors, very common in C. A version management tool We present the git version management tool for software under development. We start with the basic commands for individual work. We continue with the proper use of branches for team work on the same software, to facilitate code merging. An Integrated Development Environment (IDE) This involves learning how to use the main functions of an IDE: project creation and management, navigation through the various views, debugging using an integrated symbolic debugger. We'll be using Eclipse, the reference IDE for software development in the Java language. Eclipse is particularly well-suited to this task, as it was originally developed by and for object-oriented developers. To support C programming in Eclipse, a CDT plugin provides a complete development environment equivalent to that of the Java language.",
+        "plan": "The aim of this course is to introduce students to the most common tools for software development under Linux. These tools are essential for improving software quality and developer efficiency.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/it-project-management-kain5m14",
+          "consulteLe": "2026-12-23",
+          "sha256": "af99d0336a7e3d841b615d6edac9042a5e28dcae825224d4a85cc3a24aae6463"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN5M16",
+      "titre": "Embedded Systems",
+      "credits": null,
+      "heures": "18 h de travaux dirigés, 15 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/embedded-systems-kain5m16",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Number representation and integer arithmetic Study of circuits for arithmetic calculations Basic principles of processor and memory operation Assembly language and translation into machine language Variable management (in memory, in registers) Management of complex data structures (arrays, structure) Translation of block-structure languages into assembly language",
+        "plan": "Master assembly language programming (practical case of the ARM processor) and understand how to translate a C language program into assembly language.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/embedded-systems-kain5m16",
+          "consulteLe": "2026-12-23",
+          "sha256": "51b37ac520cc2e576751b6163cc215bbee9565d07bdcbceb40e479a697103844"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN6M05",
+      "titre": "Numerical methods (NM)",
+      "credits": null,
+      "heures": "11,5 h de cours, 4,5 h de travaux dirigés, 12 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/numerical-methods-nm-kain6m05",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Chapter 1: Introduction Chapter 2: Mathematical Concepts Chapter 3: Reinforcement Learning Chapter 4: Multi-Armed Bandit Problem Chapter 5: Markov Decision Processes Chapter 6: Dynamic Programming and RL Algorithms",
+        "plan": "Numerical methods are a set of mathematical techniques used to solve numerical problems, often when exact analytical solutions are not available. They are widely used in engineering, physics, computer science, and many other scientific fields. This course demonstrates the use of numerical methods in Artificial Intelligence by presenting the theoretical and practical foundations of reinforcement learning. This technique is based on mathematical models such as Markov Decision Processes (MDPs), Bellman equations, and optimization methods. The application of numerical methods in reinforcement learning involves solving equations (e.g., successive iterations in Q-Learning or gradient-based methods used in Policy Gradient) and using optimization approaches (e.g., algorithms like Deep Q-Learning or Actor-Critic).",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/numerical-methods-nm-kain6m05",
+          "consulteLe": "2026-12-23",
+          "sha256": "7970e0034c212076b964838a4acad098335ab647f9e3edc0f7addee4c41c70ba"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN6M06",
+      "titre": "Signal processing (SP)",
+      "credits": null,
+      "heures": "13,5 h de cours, 13,5 h de travaux dirigés au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/signal-processing-sp-kain6m06",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1 Introduction and theoretical basis 2 Continuous-time deterministic signals 3 Sampling and quantization of signals 4 Discrete-time deterministic signals",
+        "plan": "Introduction to signal theory and digital signal processing. This course is necessary for the processing, coding and transmission of information. Ability to handle and process simple signals.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/signal-processing-sp-kain6m06",
+          "consulteLe": "2026-12-23",
+          "sha256": "f81c7eb29122cacd6f81650b4337f68f933108954fb79b3f7a1e7f63659515d6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN6M07",
+      "titre": "Web programming",
+      "credits": null,
+      "heures": "12 h de cours, 18 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/web-programming-kain6m07",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1. Introduction to web technologies - standard web server infrastructure - HTTP (GET, POST methods, headers, diagnostic codes) - HTML 5 basics - introduction to PHP 2. Data Formats - manipulation of tables in PHP - structured data in PHP - CSV, prototyping in unix filters - JSON - XML and data validation 3. Two execution models (O.Gruber) - tasks (threads) and synchronization - reactive: event-driven programming 4. Webservices - Web APIs and HTTP methods - REST principles - exploitation of curl and libcurl 5. Metadata - notions of multimedia in HTTP / HTML - images - audio and video in HTML5 - multimedia metadata - notions of semantic web and micro-formats - XML application: Atom and RSS",
+        "plan": "Use web technologies to recover, process and disseminate public data and shape them.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/web-programming-kain6m07",
+          "consulteLe": "2026-12-23",
+          "sha256": "1501be146931de44e42ab2fc0f02b260887d34787c5112130403a5bd49eecf34"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN6M08",
+      "titre": "Advanced algorithms (aa)",
+      "credits": null,
+      "heures": "12 h de cours, 4 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/advanced-algorithms-aa-kain6m08",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Data structures of trees and graphs and their most classic associated algorithms",
+        "plan": "The course presents the basic algorithms for tree and graph structures. Different types of trees will be studied (such as ABR, AVL, ...). Several types of graphs will also be studied (oriented, weighted). Some of these algorithms will be implemented on 3 TPs. These TPs on these data structures allow students to become familiar with the dynamic mechanisms of memory allocation.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/advanced-algorithms-aa-kain6m08",
+          "consulteLe": "2026-12-23",
+          "sha256": "c51f9e73780246a7f16a1ad99450a04b058c60c50ff50d8f8cb5016a82edb0d4"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN6M09",
+      "titre": "Object oriented programming 2",
+      "credits": null,
+      "heures": "6 h de cours, 18 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/object-oriented-programming-2-kain6m09",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The notion of inheritance (specialization/generalization) Polymorphic programming by inheritance. Use inheritance to restructure/evolve code Confrontation with more complex and less guided creations. Introduction to event-oriented programming.",
+        "plan": "This teaching is the continuation of POO1 of the first semester and uses the same Agile format around Sprints and Tasks. OOP2 sprints will deepen object-oriented programming through topics illustrating the contribution of OOP for software engineering: polymorphic programming the use of inheritance and encapsulation. This course deepens the key concepts of OOP necessary for the success of a large-scale project at the end of the year: 3 weeks in a group of 6 students for the design and object programming of a graphic game.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/object-oriented-programming-2-kain6m09",
+          "consulteLe": "2026-12-23",
+          "sha256": "8114375e310eef6c86bd07e66847f48a5210493b0e0e9ba28fcb1f363d519ac6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN6M11",
+      "titre": "Networks (NS)",
+      "credits": null,
+      "heures": "16,5 h de cours, 18 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/networks-ns-kain6m11",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Physical media and information coding Information packetization Multiple media access (example of Ethernet protocol) Principles of error detection and correction Addressing and routing (IP protocol) Error recovery by retransmission and flow control algorithms (TCP protocol) Client/server application programming using Sockets",
+        "plan": "Discover the concept of computer networks, from the physical medium to software applications using these networks. Understand the various issues involved in transferring information between computers and the solutions implemented in the main Internet protocols. Acquire initial notions of network administration: installation, system configuration, observations, performance.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/networks-ns-kain6m11",
+          "consulteLe": "2026-12-23",
+          "sha256": "0e247da2bd20b2a02b0ebf7211c6ca7a36685e997939df0ed702a50799090fbc"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN6M13",
+      "titre": "It project management",
+      "credits": null,
+      "heures": "6 h de cours, 6 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/it-project-management-kain6m13",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Technical side using Git in a team: best practices and identifying roles Git internal principle and advanced commands dividing up a project via interfaces test-driven development experimentation on a mini-project (12h: event graphics engine) Human side: Emmanuel DUFOUR (external consultant) managing a team of developers time management conflict management",
+        "plan": "GPI 2 - Team-based IT project management This course is concentrated on a full-time week of lectures and practical work on a mini-project. It is a preparation for the Team Development Project (PLE) which takes place over the following 3 weeks. We examine the various facets of the computer engineer's job within a team: the technical and human aspects of project management.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/it-project-management-kain6m13",
+          "consulteLe": "2026-12-23",
+          "sha256": "d81e881c0659766c5179ba841d630cdfd1976d05a4d12922dbd50295c948e739"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN6M14",
+      "titre": "Team software development projet",
+      "credits": null,
+      "heures": "10 h de cours, 3 h de travaux dirigés, 12 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/team-software-development-projet-kain6m14",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The assignment is to develop an event-driven application. This topic covers a wide range of computer applications across various fields. To motivate the students, the subject takes the concrete form of a game engine. The theme of the game is left open, but the engine must respect the following constraints: The behavior of each active entity is defined by an automaton. Automata, characters and scenery are described in a file, which requires the use of a parser to import them into the engine. Design follows the MVC pattern (model, view, controller) the engine is event-driven: a single task manages interactions (keyboard, mouse), the graphical interface and physical model updates The scheduling of entity activation must guarantee fluid and fair simulation of active elements. The project provides an introduction to software engineering through the use of a version management system ; the importance of software architecture; the role of integration tests; the role of interfaces in breaking down tasks; producing developer/user documentation; preparing a demo. The project consists of two phases: Weeks 1 and 2: closely supervised development of the core engine, creation of a game prototype, presentation of a game proposal, and drafting of a contract for the final game. Weeks 2 and 3: expansion of the engine, game development, presentation and demonstration, and evaluation of compliance with the contract.",
+        "plan": "The project applies the theoretical and practical skills acquired during the third year. The goal is to develop a software application over a four-week period on a full-time basis in teams of five or six students. The objectives of this course are to reinforce what has been learned to illustrate the concepts of project management and software engineering to challenge students, who are accustomed to structured lab work, to design a complete software application in a more open-ended setting to gain an understanding of team management, cooperation, and conflict resolution.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/team-software-development-projet-kain6m14",
+          "consulteLe": "2026-12-23",
+          "sha256": "3757e91bd13ec7a5c6e2f8ab98a8665d1ed57204fc0fce0e3b6d69085e456025"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN6M16",
+      "titre": "Hardware architecture",
+      "credits": null,
+      "heures": "1,5 h de cours, 24 h de travaux dirigés, 6 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/hardware-architecture-kain6m16",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Elementary memory components (flip-flops, registers, memories) Sequential circuits and finite automata synthesis Principles of algorithmic machine architectures: from simple cases to the processor These concepts are illustrated by circuit descriptions in the synchronous reactive systems language Lustre. It enables students to take a designer's point of view by giving descriptions in Lustre of the various components and validating them by simulation.",
+        "plan": "Understand how a processor works by studying its architecture and the circuits that make it up. Understand how a processor executing a machine language program runs and interacts with its memory.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/hardware-architecture-kain6m16",
+          "consulteLe": "2026-12-23",
+          "sha256": "00a917ac54891eb5b6b4eb4f1d02bbbfd87594c00e040d85049abcccf753f677"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN6M17",
+      "titre": "Socially Responsible Engineer",
+      "credits": null,
+      "heures": "6 h de cours au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/socially-responsible-engineer-kain6m17",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Topics covered Environmental Impacts of Digital Technology (J.Combaz, CNRS) Life Cycle Analysis and the Rebound Effect (J.Combaz, CNRS) Energy Issues (M.Périn, MCF UGA) Kaya Equation, Calculation of GHG Emissions (M.Périn, MCF UGA) Invited speaker 2024: Web Eco-Design (B.Bellabes, Norsys) 2023: Circular Economy with the Digital Product Passport (C.Bernier, CEA)",
+        "plan": "This course takes place during a mini-project week. It consists of a series of lectures and workshops to raise awareness of the societal and environmental impacts of digital technology. Future engineers are made aware of their role in a changing society, through an introduction to the major challenges of an industrial and digital society. It raises awareness of the impact of computer engineers in their work and in society as drivers of change.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/socially-responsible-engineer-kain6m17",
+          "consulteLe": "2026-12-23",
+          "sha256": "8d54bd2bc4bc28a2dae80c3912e44c22503a50ba69f5d131940d1a60d2835688"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN7M03",
+      "titre": "Programming languages and compilation",
+      "credits": null,
+      "heures": "15 h de cours, 15 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/programming-languages-and-compilation-kain7m03",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Compiler architecture and compilation steps higher-order typed logic, deduction rules structural induction, induction on an inductive relation practice of the Coq proof assistant abstract syntax trees computational and relational semantics of programming languages (functional semantics, natural semantics, structural operational semantics) correct by construction design and implementation of compilers",
+        "plan": "The objective of this course is twofold. 1) An introduction to the Coq proof assistant, which is authoritative in the field of verification especially for certified compilers and OS. 2) The study of the concepts underlying the compilation of programming languages, in particular the main formalisms used to define their semantics. The practice is based on Coq.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/programming-languages-and-compilation-kain7m03",
+          "consulteLe": "2026-12-23",
+          "sha256": "2c6539f07901e2d388c8c9b3b29ef794f32f61eabdfb13d3027bd57da089ac03"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN7M04",
+      "titre": "Algorithmic complexity and cryptography",
+      "credits": null,
+      "heures": "15 h de cours, 15 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/algorithmic-complexity-and-cryptography-kain7m04",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "0) Review on graphs: basic vocabulary and graph representation 1) Review on algorithmic complexity: O(...) notation, complexity of a recursive algorithm, complexity of a variable-length nested double loop, complexity linear in the number of edges on a graph 2) Concepts of connectivity, traversal, and Eulerian graphs 3) Unrooted trees and minimum spanning trees; Kruskal's algorithm with Union-Find implemented as a forest: what is the complexity gain? 4) Coloring and some special classes: bipartite graphs, planar graphs (4-color theorem), interval graphs 5) Matching and transversals; König's theorem in the bipartite case 6) Flows and cuts; Ford-Fulkerson algorithm; max-flow/min-cut theorem 7) P and NP complexity classes basic vocabulary of complexity: instance; decision problem versus optimization problem; complexity of a problem versus complexity of an algorithm ; brief mention of the Turing machine for algorithm definition NP-difficulty reduction; Cook-Levin theorem NP-complete problems, mainly from graph theory or Boolean satisfiability (SAT): Clique, Stable, Vertex Cover, Coloring, Traveling Salesman, Hamiltonian Cycle, 3-SAT and some of its variants, Subset Sum, Knapsack",
+        "plan": "1) Know how to model a real-world problem as a graph problem (application to transportation, scheduling, game, assignment, etc.) 2) Know how to solve a graph problem using classical algorithms (whose complexity will be mastered) and justify the optimality of the proposed solution. 3) Know how to reason about discrete structures, particularly how to write a proof, the specific justification of an algorithm, and especially induction. 4) Know how to calculate the complexity of a sophisticated algorithm (recursive, variable-length loops, or using an advanced data structure such as Union-Find) 4) Know how to identify NP-complete problems, prove that they are in NP, and properly perform a polynomial reduction",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/algorithmic-complexity-and-cryptography-kain7m04",
+          "consulteLe": "2026-12-23",
+          "sha256": "9f517b299f03975a52bd70e29ade935056eec8eb621ea30e18117eca76fb8271"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN7M05",
+      "titre": "Functionnal programming",
+      "credits": null,
+      "heures": "15 h de cours, 15 h de travaux dirigés, 15 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/functionnal-programming-kain7m05",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is an introduction to the functional programming based on the Ocaml language. Lectures à followed by training sessions with computers (TD) and more extended and advanced examples in practical sessions. The following themes are explored: -OCaml basics -Recursive data-structures of data and recursive programming -Evaluation mechanism -Higher order functions -Modules and functors -Typing, type inference, polymorphism -Exceptions, references, mutable types -Streams and recursive descending parsing -Initiation to lambda-calculus",
+        "plan": "Understand the paradigm of functional programming wiht the example of the OCaml language. Be able to recognize its use in various situations including with other languages such as Java or C. Understand and manage elementary situations involving recursive programming and recursive types. Be able to write an interpreter for a simple imperative language.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/functionnal-programming-kain7m05",
+          "consulteLe": "2026-12-23",
+          "sha256": "476533753006636838a27e6ff126edc36ad297d801c5f7e217442623a8a2dc55"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN7M06",
+      "titre": "Human-machine interactions",
+      "credits": null,
+      "heures": "18 h de cours, 18 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/human-machine-interactions-kain7m06",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction to fondements of Human-Computer Interaction. Programing with events: architecture and techniques. Graphical User Interface toolkits: JavaFX",
+        "plan": "Understand and master the development of human-machine interaction systems.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/human-machine-interactions-kain7m06",
+          "consulteLe": "2026-12-23",
+          "sha256": "c18b198fbac95ec6fde8b6a7c3046312fd69d79b99ac36c14c2d4f10758847f4"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN7M07",
+      "titre": "Database system",
+      "credits": null,
+      "heures": "16,5 h de cours, 16,5 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/database-system-kain7m07",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1. Relational algebra and SQL queries. 2. Data base design: diagrams, constraints. 3. Normalization. 4. JDBC.",
+        "plan": "The lecture Database System is a standard introduction lecture on relational databases.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/database-system-kain7m07",
+          "consulteLe": "2026-12-23",
+          "sha256": "404dd7c882bb50ed40d458af809cc000b30c95e787d3d5c7e63327c3fad7e2ef"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN7M09",
+      "titre": "Technologie des réseaux (TR)",
+      "credits": null,
+      "heures": "18 h de cours, 15 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/technologie-des-reseaux-tr-kain7m09",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Rappel Routage, UDP/TCP Approndissement TCP IPv6 Système de noms de domaine (DNS: Domain Name Server) Protocole sans état System NFS (Network File System) Protocole HTTP (Hypertext Transfer Protocol Translation d'adresse réseaux (NAT)",
+        "plan": "Cet enseignement fait suite au cours de réseaux de l'année précédente. Il reprend les notions abordées et les approfondies. Ce cours permet à l'élève ingénieur de compléter ses connaissances et sa pratique des technologies élémentaires et intermédiaires des réseaux nécessaires à l'informatique généraliste actuelle et notamment celle nécessaire aux développements des applications distribuées.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/technologie-des-reseaux-tr-kain7m09",
+          "consulteLe": "2026-12-23",
+          "sha256": "d0e0c5ec62625e900f22bdb1b47748d3e43ac747f8ed4836be2c5a8b9551d973"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN7M10",
+      "titre": "Probabilités et simulation (PS)",
+      "credits": null,
+      "heures": "18 h de cours, 15 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/probabilites-et-simulation-ps-kain7m10",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Analyse de résultats expérimentaux Modélisation probabiliste, exemples et formalisation Génération de variables aléatoires de loi discrète Principales lois discrètes Fonction génératrices Variables aléatoires de loi continue Enumération et Simulation Estimation statistique Loi normale et théorèmes limite Test d'hypothèse",
+        "plan": "Le cours vise à donner les bases des probabilités avec application à l'analyse d'algorithmes et à la randomization. Les compétences visées sont: Acquérir et maîtriser le langage des probabilités dans le contexte informatique (modélisation) ; Savoir générer des données distribuées selon une loi donnée (écrire les algorithmes) ; Savoir construire des plans d'expériences simples et savoir analyser les résultats avec rigueur.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/probabilites-et-simulation-ps-kain7m10",
+          "consulteLe": "2026-12-23",
+          "sha256": "b172cb453b6a5360b008a710a9feaba7e4dbef11b4e46e5fcc95d2f506c9b332"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN8M03",
+      "titre": "Software engineering",
+      "credits": null,
+      "heures": "15 h de cours, 15 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/software-engineering-kain8m03",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction to Software Engineering (SE) SE Processes : iterative, waterfall, V, incremental, spiral, agile SE Activities : requirements, specification, design, implementation, validation, integration, deployment, maintenance, evolution Design with the UML 2.0 notation Collaborative tools for software production: build managers (Ant, Maven), version control (SVN, Git), bugs trackers, tests (BDD, ...), continuous integration, forges, code analysis (software metrics) Software and open-source economies Case studies with UML 2.0 and SCRUM",
+        "plan": "This is an introductory lecture in Software Engineering.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/software-engineering-kain8m03",
+          "consulteLe": "2026-12-23",
+          "sha256": "2349ad76ea7390d0d9ca8e4536fb2498c6e02aedf87bf19aa4b075ed58757b56"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN8M04",
+      "titre": "Distributed systems and middlewares",
+      "credits": null,
+      "heures": "15 h de cours, 15 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/distributed-systems-and-middlewares-kain8m04",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction to distributed systems - Models - Tools - Services 2 Client / Serveur Pattern - Principles - Client-Server on Sockets - Client-Server on RPC 3 Distributed Objects - Principles - Naming - RMI Usecase 4 Transactions - Concurrency Control - 2-phase Commit 5 Asynchronous Distributed Systems - Principles (Message-oriented Middleware) - JMS Usecase r 6 Web Applications - HTTP - Servlets/JSP 7 Deployment of Distributed Applications - OSGi",
+        "plan": "Introduction to Distributed Systems",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/distributed-systems-and-middlewares-kain8m04",
+          "consulteLe": "2026-12-23",
+          "sha256": "d68161ae5c30f7952bca6d17c2b388aeee877506e8c4205c00ae58a40fcdf99f"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN8M05",
+      "titre": "Egineering project",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/egineering-project-kain8m05",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is a software development project realized by a team of 2 to 4 students. The project subjects are given at the beginning of the semester. Each team chooses a subject and manages the software project from the specification to the release. The subjects are renewed annually. The subjects usually involve the integration of several technologies that may be new to the students, the application areas are very diverse (embedded systems, internet of things, robotics, scientific high performance computing, virtualization, mobile app, ...)",
+        "plan": "Software development project realized by a team of 2 to 4 students",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/egineering-project-kain8m05",
+          "consulteLe": "2026-12-23",
+          "sha256": "c687f3265aa19d96ff313c0b9946fb39490c7bfed73b5a7cdcf59aadbbb439ff"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN8M07",
+      "titre": "Advanced networks",
+      "credits": null,
+      "heures": "15 h de cours, 18 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/advanced-networks-kain8m07",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Technologies of switches and bridges Topologies for LAN, Data Centers and Computing Centers Spanning trees, STP and RSTP protcoles Advanced TCP Multicasting for Internet Quality of Service for networks",
+        "plan": "The objectives of this lecture is to acquire advance knowledge on network technologies, and to learn and pratice specific protocols. This lecture is a first step in network expertise.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/advanced-networks-kain8m07",
+          "consulteLe": "2026-12-23",
+          "sha256": "8a803a0339ee8b97344f9524d13161d9184b89fd142115ae95867ef72f95cc3b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN8M08",
+      "titre": "Parallel and distributed algorithmic",
+      "credits": null,
+      "heures": "15 h de cours, 15 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/parallel-and-distributed-algorithmic-kain8m08",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Asynchronous model of a distributed system. Wave algorithm. Election. Resource management and mutual exclusion. Global state and snapshots. Analysis and correction proof. nProgramming.",
+        "plan": "Objectives: understand the complexity of distributed systems. Study and analyze some classical algorithms. Understand the difficulty of observing and verifying distributed systems Goals : Teach students the notion of abstraction, an abstract model of distributed system, the algorithmic approach.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/parallel-and-distributed-algorithmic-kain8m08",
+          "consulteLe": "2026-12-23",
+          "sha256": "ffc02ba64bec6c878a7525e67c221dd04925eac6141f8609b58f752ff7b2f8e6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN8M09",
+      "titre": "Operating systems internals",
+      "credits": null,
+      "heures": "15 h de cours, 24 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/operating-systems-internals-kain8m09",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Process and thread management. Synchronization and deadlocks. Memory management. I/O and secondary storage. Practical labs with the simulated system NachOS.",
+        "plan": "Understand the challenges and the compromises for implementing operating systems.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/operating-systems-internals-kain8m09",
+          "consulteLe": "2026-12-23",
+          "sha256": "1e6f18756ca64537910e17533c8ddbd82f1edea793660c149c7f1b7dfb5dcc33"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN8M10",
+      "titre": "Performance engineering",
+      "credits": null,
+      "heures": "15 h de cours, 15 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/performance-engineering-kain8m10",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Performance and QoS Measuring performance Modeling computer systems Numerical simulation Discrete-time Markov chains Traffic modeling Continuous-time Markov chains Queuing systems",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/performance-engineering-kain8m10",
+          "consulteLe": "2026-12-23",
+          "sha256": "63ab6ffd574fa2475b51850a04bc7c94d21f8add1b9339dc56b26e68d31e086b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN8M11",
+      "titre": "Signal processing",
+      "credits": null,
+      "heures": "15 h de cours, 15 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/signal-processing-kain8m11",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Digital signal processing 1 and 2D. Discretisation Linear filtering: impulse response / frequency response DFT, ZFT Digital filter design",
+        "plan": "The aim of this course, designed for Multimedia option students, is to offer an advanced course on digital filtering for signals and images. It is illustrated by concrete cases where filtering is required on data (images, signals) collected from sensors. Practical exercises in the Python language are offered to illustrate the concepts of this subject in practical terms.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/signal-processing-kain8m11",
+          "consulteLe": "2026-12-23",
+          "sha256": "41b5015d140a9ede4c8c2adcb6601531e5b3ec3a89606af00f32f31f2b7894cb"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN8M12",
+      "titre": "Image synthesis",
+      "credits": null,
+      "heures": "15 h de cours, 15 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/image-synthesis-kain8m12",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Pixel representation Elementary geometric notions Perspective projection 3D Transformations Texture mapping Light and color perception Geometric design GPU Programming",
+        "plan": "In this course we introduce the basics of Computer Graphics and Image Synthesis",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/image-synthesis-kain8m12",
+          "consulteLe": "2026-12-23",
+          "sha256": "12fb6b25ea989526aa7f8e0a969b81e23f16d0c16411472e6c5cf04d9a4b7cab"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN8M13",
+      "titre": "Natural language processing",
+      "credits": null,
+      "heures": "15 h de cours, 18 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/natural-language-processing-kain8m13",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1. Introduction: Communication, Language, and Technologies 2. Representation and Encoding of Speech Signals 3. Extraction and Encoding of Textual Data 4. Preprocessing and Language Data Models 5. Methods and Metrics for Evaluating Inferential Systems 6. Artificial Neuron for Machine Learning 7. Artificial Neural Networks 8. Advanced Neural Architectures (CNN, Transformers) 9. Self-Supervised Methods for Learning Large Language Models (Speech) 10. Self-Supervised Methods for Learning Large Language Models (Text)",
+        "plan": "This course introduces engineering techniques used in the characterization and modeling of language information. Its objective is to introduce the processing techniques used in current language information analysis systems, based on textual and/or vocal data corpora. The objectives of this course are as follows: To know how to extract representations of acoustic and textual data in order to analyze or model these data To know how to implement a processing chain to model language information To know how to use large language models (LLMs) available on open-source platforms (Huggingface) for modeling tasks To develop a critical sense of analysis",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/natural-language-processing-kain8m13",
+          "consulteLe": "2026-12-23",
+          "sha256": "c0fc7cbd8399c708636e94983b1a560692ea7b241da84b205021e86a746a76ee"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN8M14",
+      "titre": "Information retrieval",
+      "credits": null,
+      "heures": "15 h de cours, 15 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/information-retrieval-kain8m14",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1. Indexing, representation and compression (2 lectures) 2. Information Retrieval (3 lectures) 3. Information Retrieval on the web (1 lecture) 4. Document classification (4 lectures)",
+        "plan": "In this course we introduce the scientifics fundamentals of the most important tasks in Information Retrieval.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/information-retrieval-kain8m14",
+          "consulteLe": "2026-12-23",
+          "sha256": "b8d5425b56861341829df86945f9f51c781a5b38f8c78364b26b1329536f20a1"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN8M15",
+      "titre": "Éthique, transitions et gestion de projet (GP)",
+      "credits": null,
+      "heures": "8 h de cours, 3 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/ethique-transitions-et-gestion-de-projet-gp-kain8m15",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Comprendre ce qu'est un projet et , la différence par rapport au travail universitaire, ses méthodes et outils génériques, méthodes agiles apports et limites, concevoir un projet, organiser et piloter un projet ou des tâches dans un projet, manager et motiver une équipe, réfléchir collectivement et déterminer son éthique d'ingénieur, identifier, analyser et réduire les impacts socio-environnementaux du projet, Le tout mis en oeuvre à l'occasion du projet de 4A, accompagnement, évaluation intermédiaire et finale avec le projet réalisé.",
+        "plan": "Equiper les étudiants avec les méthodes et outils de Gestion de projets et comprendre leur intégration dans des projets technologiques spécifiques à la filière, tout en travaillant sur l'éthique de l'ingénieur et en intégrant les transitions dans leur projet technique",
+        "langue": "fr",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/ethique-transitions-et-gestion-de-projet-gp-kain8m15",
+          "consulteLe": "2026-12-23",
+          "sha256": "666df75f10a4851d422a7c96d40549659d6905724aaec0a2e21df5292e1fdf7c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN8M16",
+      "titre": "Operational research",
+      "credits": null,
+      "heures": "15 h de cours, 16,5 h de travaux dirigés, 1,5 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/operational-research-kain8m16",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Linear Programming Discrete optimisation Dynamic programming Case study and applications on industrial software",
+        "plan": "Operational Research offers scientific methods to help make better decisions. The idea is to develop and use mathematical and computer tools to master complex problems. Practical applications are historically in the direction and management of large systems of men, machines and materials in industry, service, humanitarian, environment ... The targeted skills are: Understand the main tools of operational research. To have methodological elements to choose, in the face of a practical problem, the methods of resolution and the most adapted tools. Knowing how to manipulate computer tools to solve a discrete optimization problem. .",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/operational-research-kain8m16",
+          "consulteLe": "2026-12-23",
+          "sha256": "bbe7332e56c44001b957f700f4928f10750e34a49aea43481d8d9e7c2459f7b0"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN9M03",
+      "titre": "Software engineering",
+      "credits": null,
+      "heures": "18 h de cours, 18 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/software-engineering-kain9m03",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "It is composed of two parts concerning both architectural design and validation by test. Architecture - introduction - representation - design - validation Test - fault/error/failure - test data and oracle - \"black-box\" testing methods - \"white-box\" testing methods - tools for testing",
+        "plan": "Objectives: awareness of software design (architecture) and validation (tests) Targeted skills : - represent a coherent software architecture (in a given formalism) - know, know how to use (justifying) architectural styles - awareness of the validation of an architecture with respect to requirements - put the test back into a development cycle in relation to the requirements - know and know basic techniques of test construction (structural and functional)",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/software-engineering-kain9m03",
+          "consulteLe": "2026-12-23",
+          "sha256": "f62f4517568fc2e9e7af73edef638b56f66025e695afef9c989a8bf4a60bd344"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN9M04",
+      "titre": "E-commerce technologies (team project)",
+      "credits": null,
+      "heures": "15 h de cours, 59 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/e-commerce-technologies-team-project-kain9m04-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course aims to teach main technologies for the development and the deployment of ICT services on modern cloud computing platforms. The students are organized by teams of 3-4 members. The team specifies and develops an original ICT service with JavaEE and deploys it on a hybrid cloud computing platform (Amazon EC2 and Microsoft Azure). Requirement Engineering Design of a usable Web HMI IT service design and development with JavaEE (Servlet, JSP, AJAX, canvas MVC2, EJB) Deployment and supervision of the service of a hybrid cloud computing platform (Amazon EC2 and Microsoft Azure) Software Quality (Software metrics, Continuous Integration) Unit testing, Integration testing, Performance benchmarking",
+        "plan": "objectives: study and learning of standard technologies for the development and deployment of IT services (eCommerce, eGov, ...) Targeted skills : master JavaEE's core technologies for the development of IT services know how to deploy a service in a cloud (cloud) infrastructure know how to organize team work in a limited time",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/e-commerce-technologies-team-project-kain9m04-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "9721ccec30986057fc0ac8ec524c63414dd45531548fcc469f9f78a8d425c33e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN9M05",
+      "titre": "Distributed Systems and Applications",
+      "credits": null,
+      "heures": "16 h de cours, 12 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/distributed-systems-and-applications-kain9m05",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course are focus on the design of distributed systems, in particular the impact that fault tolerance has on that design. The course is organized around case studies.",
+        "plan": "The study of distributed systems is essentially the study of a group of machines that cooperate via exchanging messages, in the presence of failures (machine or network). To resist failure is a design challenge that will take your coding skills to the next level.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/distributed-systems-and-applications-kain9m05",
+          "consulteLe": "2026-12-23",
+          "sha256": "5895971b3c0565d49c2330a18136148c24faba4ee33286451529e04b271428ad"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN9M06",
+      "titre": "Human-computer interaction (hci)",
+      "credits": null,
+      "heures": "12 h de cours, 20 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/human-computer-interaction-hci-kain9m06",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1) Models from cognitive psychology Human Information Processor / ICS / Theory of Action 2) Design methods and their integration within Software Engineering life cycles Steps of the user-centered design methods Activity analysis Task modeling: formalisms and notations Design scenarios Ergonomic properties: Interaction robustness and flexibility 3) Software design of interactive systems: software architecture modelling",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/human-computer-interaction-hci-kain9m06",
+          "consulteLe": "2026-12-23",
+          "sha256": "4904c5f027d82eee479cf58375201a461e2613898e380f1c68a1ae212ec60b8c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN9M07",
+      "titre": "Apprentissage Machine (ML)",
+      "credits": null,
+      "heures": "18 h de cours, 18 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/apprentissage-machine-ml-kain9m07",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1- Mesures de dis(similarités), codages et prétraitements des données 2- Classification non supervisée / Clustering (dédiée aux données massives) 3- Classification supervisée en vue de la prédiction 4- Protocole de validation en classification : approches empiriques, rééchantillonnage, validation du nombre de classes, validation croisée 5- Travaux pratiques ainsi qu?un projet final en apprentissage sur des données publiques à échelle réelle.",
+        "plan": "La science des données est une discipline au confluent de la statistique, de l?intelligence artificielle et de l?apprentissage machine, dont l?objectif est l?analyse de grands ensembles de données pour l?extraction de connaissances et l?aide à la décision. La science des données prend un intérêt grandissant dans les applications émergeantes (Médias et réseaux sociaux, smart-grid, internet des objets, smart-cities, mobilité humaine, etc.), nécessitant l?utilisation de méthodes fines et avancées pour l?analyse et la prédiction à partir de données complexes (massives, structurées, reliées, dynamique?). Ces méthodologies sont au c?ur de nombreux logiciels dits d'intelligence artificielle utilisés tant au niveau industriel qu?académique. Ce cours expose les principales méthodes et techniques d?analyse des données conduisant à l?élaboration d?un projet d?analyse exploratoire et décisionnelle : la préparation des données et codages pour la constitution de la base d?analyse, analyse des objectifs et choix des modèles d?analyses, validation et l?interprétations des résultats. Ce cours est étayé par des travaux pratiques, un projet d?analyse décisionnelle et l?utilisation d?un logiciel d?analyse des données R.",
+        "langue": "fr",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/apprentissage-machine-ml-kain9m07",
+          "consulteLe": "2026-12-23",
+          "sha256": "f4551e41eb2aba325668efac8271d70af208f05d4b528e01a12e8909aaac563e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN9M08",
+      "titre": "Networks and distributed applications security",
+      "credits": null,
+      "heures": "10 h de cours, 18 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/networks-and-distributed-applications-security-kain9m08",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Network and Exchanges Security Services and Applications Security Systems and Clients Security Privacy protection Lab sessions",
+        "plan": "Learn to analyze the information system security needs for communications and distributed applications. Introduction to the concepts, methods and tools of securing the Information System. Present the basic concepts and methods in the field of security by developing concrete solutions to meet these needs Present the key issues related to privacy protection in information systems.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/networks-and-distributed-applications-security-kain9m08",
+          "consulteLe": "2026-12-23",
+          "sha256": "8cd1f1ce55f7ded4cfafc2ebe06f99776181f83226116983ccd02acddf28522b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN9M09",
+      "titre": "Mobility - wireless - sensor networks",
+      "credits": null,
+      "heures": "14 h de cours, 4 h de travaux dirigés, 3 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/mobility-wireless-sensor-networks-kain9m09",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course focuses on mobile networks in general and first addresses the transmission of information over wireless networks (notions of propagation, modulation, access control), to illustrate them with a close-up on WiFi technology, and more succinctly LTE networks. The course then continues with the management of logical and physical mobility within IP (\"IPv6 Mobile\" protocol) and ends with a presentation of the services of reliable diffusion of digital contents (videos for example) on a very large scale. found on the mobile phone networks, with a focus on the correcting codes which are a key part of them. Wireless sensor network: This part presents the sensor networks. Hardware and architecture",
+        "plan": "Bring a better understanding of networks, from Internet of Things to WiFi.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/mobility-wireless-sensor-networks-kain9m09",
+          "consulteLe": "2026-12-23",
+          "sha256": "d7890984c0c05c66eedc44cf3e4c30a002dcef4143ce5bd9db28173a172a9cf1"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN9M10",
+      "titre": "Administration des réseaux et des infrastructures (ARI) cloud",
+      "credits": null,
+      "heures": "24 h de cours, 16 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/administration-des-reseaux-et-des-infrastructures-ari-cloud-kain9m10",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Travaux pratiques sur : SNMP BGP OSPF SMTP WiFi Wireless Sensor Networks",
+        "plan": "Développer une expérience pratique de l'utilisation des réseaux. Séminaire industriel et R&D sur les technologies de pointes.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/administration-des-reseaux-et-des-infrastructures-ari-cloud-kain9m10",
+          "consulteLe": "2026-12-23",
+          "sha256": "da58b4a7be0a9771b0510b64131423b0e84a3e375e8e14c1bbd754a30abf9f39"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN9M11",
+      "titre": "Wide area network protocols",
+      "credits": null,
+      "heures": "25 h de cours, 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/wide-area-network-protocols-kain9m11",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Insights of protocols and functioning for: SNMP, BGP, OSPF, SMTP Grid5000 cloud for HPC distributed Virtual Machines",
+        "plan": "Understand SNMP, BGP, OSPF, SMTP protocols Grid5000 cloud for HPC distributed systems of Virtual Machines Systems",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/wide-area-network-protocols-kain9m11",
+          "consulteLe": "2026-12-23",
+          "sha256": "09c9119f8044ce9fa89a4c8ac40a340a323697de141da2c6b1e96978fba71821"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN9M12",
+      "titre": "Market and technological watch",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/market-and-technological-watch-kain9m12",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "In your future engineering life, you will have on one hand, to train yourself on an emerging technology and on the other hand to make a technological (and strategic) watch in relation with your company and projects. Your synthesis is the subject of a compelling oral presentation to an audience (in the future, your colleagues, your bosses or your clients) with slides and a repeated speech. Finally, you will make the presentation of a demonstration. The topics are renewed every year. The list of topics already treated is available here",
+        "plan": "Synthesize, evaluate and know how to present a technology, a specification, a trend in the fields of the IT sector",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/market-and-technological-watch-kain9m12",
+          "consulteLe": "2026-12-23",
+          "sha256": "67993ffc03c801406107fff8d7b642dd6f3ab567a12395eb96885985e0b19d64"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN9M13",
+      "titre": "Interaction humain-machine avancée (IHMA)",
+      "credits": null,
+      "heures": "18 h de cours, 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/interaction-humain-machine-avancee-ihma-kain9m13",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Cours 1: Définitions, classifications et heuristiques Cours 2: Collaboration entre monde virtuel et monde réel Cours 3: Séance Projet Cours 4: Séance Projet + évaluation",
+        "plan": "Acquérir des connaissances sur la conception de collecticiel Être capable de concevoir et implémenter un collecticiel",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/interaction-humain-machine-avancee-ihma-kain9m13",
+          "consulteLe": "2026-12-23",
+          "sha256": "2970575da723ca9bafd0e90b7e09ffa5e97c93ae2ed0affd2f1b9b54a872c306"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN9M14",
+      "titre": "Market and technological watch",
+      "credits": null,
+      "heures": "4,5 h de cours, 60 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/market-and-technological-watch-kain9m14",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "synthesizing, evaluating and reporting on technology / specification / trend in the fields of RICM",
+        "plan": "Synthesize, evaluate and know how to present a technology, a specification, a trend in the fields of the IT sector",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/market-and-technological-watch-kain9m14",
+          "consulteLe": "2026-12-23",
+          "sha256": "140022bd959236895c1dfa244b25a91491b88ef0e6f44470fed67b0b527f0caf"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN9M16",
+      "titre": "Data vizualisation",
+      "credits": null,
+      "heures": "22 h de cours, 22 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/data-vizualisation-kain9m16",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction to visualization Classification and representation of data Multiresolution modeling Isosurface techniques Direct volume rendering Scattered data visualization Vector field visualization",
+        "plan": "The goal of data visualization is to provide an intuitive understanding of complex data from simulations or observations. Previously reserved to specialized areas related to engineering, medical imaging or industrial design; it has recently opened up to mainstream applications with the free provision of data, particularly environmental data. The objective of this course is to describe the framework and the main methods implemented for data visualization. The practical work allows to illustrate very concretely the techniques presented in class. A more ambitious practical project on the visualization of data from the Rhone-Alpes air observatory will be developed.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/data-vizualisation-kain9m16",
+          "consulteLe": "2026-12-23",
+          "sha256": "c8de25222ee6af0e83c6ad7bc15aaf91a042f91a848f237bbfc18e1d05da1c37"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAIN9M17",
+      "titre": "Ingénierie numérique soutenable (INS)",
+      "credits": null,
+      "heures": "12 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/ingenierie-numerique-soutenable-ins-kain9m17",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Cette UE effectue un panorama des limites planétaires avec un focus sur l’énergie et les ordres de grandeur impliqués dans les sociétés technologiques. Les impacts du numérique sont mis en regards de ces limites de manière systémique, à la fois pour la fabrication des composants et des infrastructures ainsi que pour le fonctionnement des systèmes opérationnels. Dans ce contexte, une réflexion sur l’éthique de l’ingénierie numérique responsable est effectuée collectivement.",
+        "plan": "sensibilisation à l'impact sociétal et environnemental des technologies du numérique",
+        "langue": "fr",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/ingenierie-numerique-soutenable-ins-kain9m17",
+          "consulteLe": "2026-12-23",
+          "sha256": "38db14e17a67bbbacdfd8ab828468b06a1290f1ba6455182b9e336ce85091f6a"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAX5COTC",
+      "titre": "Communication CC",
+      "credits": null,
+      "heures": "12 h de travaux dirigés au total",
+      "niveau": null,
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/communication-cc-kax5cotc",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "7 thematic sessions Fundamentals of relational communication Team spirit Communicate in a group Valuation Improvisation and sense of repartee Non-verbal communication Stress management",
+        "plan": "- Acquire know-how and greater fluency in public speaking: structured and lively, clear and concise speech Become aware of the different parameters involved in oral performance, especially non-verbal communication Manage emotions in front of an audience Improve ability to argue, convince and listen",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/communication-cc-kax5cotc",
+          "consulteLe": "2026-12-23",
+          "sha256": "87d0973bcc11a986d5677d2d886eff2da85edae5283d95be800f436dc3594640"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAX5CSTC",
+      "titre": "Communication scientifique (CS)",
+      "credits": null,
+      "heures": "2 h de cours, 4 h de travaux dirigés au total",
+      "niveau": null,
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/communication-scientifique-cs-kax5cstc",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1 Le rapport Structure d’un rapport Le corps du texte Les illustrations La bibliographie Les annexes 2 La présentation orale Structure Le texte Les illustrations La bibliographie Réponses aux questions 3 Un point particulier sur l’analyse et la présentation des données L’incertitude sur les mesures L’ajustement des données 4 Quelques outils informatiques",
+        "plan": "Toute étude aboutit à sa diffusion, écrite ou orale - Communiquer des résultats de façon claire et cohérente fait partie de la méthodologie scientifique et technique, et donc des compétences de l’ingénieur - La communication scientifique et technique obéit à des règles, plus ou moins universelles de nos jours - L’objectif est de fournir quelques pistes pour la production : -d’un rapport écrit -d’un exposé oral",
+        "langue": "fr",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/communication-scientifique-cs-kax5cstc",
+          "consulteLe": "2026-12-23",
+          "sha256": "402d9b4315d1cc77cc781e1eb09eaa6fb95a292cc150f696a71092fdeb33dd7b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAX5DDTC",
+      "titre": "DDRS awareness workshop",
+      "credits": null,
+      "heures": "5 h de cours, 4 h de travaux dirigés au total",
+      "niveau": null,
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/ddrs-awareness-workshop-kax5ddtc",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "A workshop among * Climate fresk * Digital collage * Biodiversity collage * Controversy workshop * 2 Tonnes workshop Conferences Theatre workshop",
+        "plan": "The aim of the course is to raise awareness about sustainable society and the responsibility of engineers. Impact of technologies Energy Abiotic resources Planetary boundaries",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/ddrs-awareness-workshop-kax5ddtc",
+          "consulteLe": "2026-12-23",
+          "sha256": "c2b78e909132825f9dfbe8706512dc3a2749d7bc8852942e1e1f28c233dc6358"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAX5EDTC",
+      "titre": "Economics - law CC",
+      "credits": null,
+      "heures": "14 h de travaux dirigés au total",
+      "niveau": null,
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/economics-law-cc-kax5edtc",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Economics: The Donut Economy by Kate Raworth: inclusive and sustainable economic development in a safe and just space for humanity 1. Changing the goal: GDP is not the target 2. See the whole picture: from autonomous market to integrated economy 3. Cultivating human nature: from rational economic man to social and adaptable humans 4. Understanding systems better: from mechanical equilibrium to dynamic complexity 5. Redesigning for better distribution 6. Creating to regenerate 7. Be growth agnostic Law : Sources of law and the French legal system Legal personality, subjective rights and contracts The legal personality of nature",
+        "plan": "Acquire a general knowledge of the main issues in economics and law. Take an enlightened look at current economic events and the roles and rights of the citizen.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/economics-law-cc-kax5edtc",
+          "consulteLe": "2026-12-23",
+          "sha256": "a8be1d5b94b5898ffea320780b500b8c44c3353a0084063d31dd6ee4e81a868f"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAX5MATC",
+      "titre": "Mathematics CC",
+      "credits": null,
+      "heures": "18 h de cours, 18 h de travaux dirigés au total",
+      "niveau": null,
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/mathematics-cc-kax5matc",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "GENERAL MATHEMATICS 1. Analysis Complex numbers Study of a function Taylor expansion Differential equations Integrals Generalized integrals 2. Linear algebra Basic operations on a rectangular matrix Gauss algorithm and applications Inversion of a matrix and calculus of a determinant Matrices diagonalization",
+        "plan": "The main objective of this course is to acquire or reinforce the basic notions of mathematics: differential equations, complex numbers, integration, linear algebra",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/mathematics-cc-kax5matc",
+          "consulteLe": "2026-12-23",
+          "sha256": "f90ecded854fb49d095c722d10a76b595e1acfa76daa272212579c73eb991d9b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAX6COTC",
+      "titre": "Communication CC",
+      "credits": null,
+      "heures": "1 h de cours, 12 h de travaux dirigés au total",
+      "niveau": null,
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/communication-cc-kax6cotc",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "session 1: mindmap initiation; session 2: spelling test and answers; session 3: synonym awareness and application to professional emails; session 4: concept of a plan and drafting of a standard document memorandum/project phase; session 5: types of argumentation and writing a company speech; session 6: examination and self-assessment",
+        "plan": "argumentation with linguistic and rhetorical tools; introduction to some forms of professional documents; review the main bases of spelling with a view to proofreading a professional document",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/communication-cc-kax6cotc",
+          "consulteLe": "2026-12-23",
+          "sha256": "2a0d8430835a86882ccb8d35d89508c8642a47590cfa2d55ec39523aece1f7c8"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAX6ERTC",
+      "titre": "Exposition à la recherche (ER)",
+      "credits": null,
+      "heures": "2 h de cours au total",
+      "niveau": null,
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/exposition-a-la-recherche-er-kax6ertc",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Présentation des différents métiers liés à la recherche. Témoignage d'ingénieur de recherche, de doctorants, de parcours de création d'entreprise, ...",
+        "plan": "Sensibiliser tous les élèves ingénieurs à la recherche aussi bien dans le monde académique qu'industriel.",
+        "langue": "fr",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/exposition-a-la-recherche-er-kax6ertc",
+          "consulteLe": "2026-12-23",
+          "sha256": "560560262a259444fe82e45bab29780f1af561dff792f2ca956da7afcb1b7c79"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAX6MATC",
+      "titre": "Mathematics CC",
+      "credits": null,
+      "heures": "18 h de cours, 16 h de travaux dirigés au total",
+      "niveau": null,
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/mathematics-cc-kax6matc",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "FOURIER ANALYSIS 1. Fourier series Fourier series of a periodic function and Parseval theorem Fourier series of a periodic function and Dirichlet theorem 2. Fourier transform Fourier transform basic properties Fourier transform inversion theorem Plancherel theorem Fourier transform and convolution PROBABILITY Conditional probability and independence Discrete random variables Continuous random variables Characteristic function of a random variable Central limit theorem",
+        "plan": "Fourier analysis and probabilities allow to manipulate the mathematical tools essential to other engineering sciences: Fourier analysis is essential for signal processing and solving partial differential equations, probabilities for statistics and data processing.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/mathematics-cc-kax6matc",
+          "consulteLe": "2026-12-23",
+          "sha256": "59e39c139e40bda936b417da633e8bee75a1970aa8ab81deb112db4ed6ccaed2"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAX7ERTC",
+      "titre": "Exposition à la recherche (ER)",
+      "credits": null,
+      "heures": "2 h de cours au total",
+      "niveau": null,
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/exposition-a-la-recherche-er-kax7ertc",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Présentation du doctorat, des différents financements et de la bourse CIFRE (collège doctorale de l'UGA). Témoignage de doctorants, d'ingénieurs en recherche et développement dans des laboratoires de recherche et des entreprises",
+        "plan": "Sensibiliser tous les élèves ingénieurs à la recherche aussi bien dans le monde académique qu'industriel.",
+        "langue": "fr",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/exposition-a-la-recherche-er-kax7ertc",
+          "consulteLe": "2026-12-23",
+          "sha256": "d2b2236f619c9ca8fa8e4124a42250e5df58e297675d41b8505cbe8a0976e070"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAX7ESTC",
+      "titre": "Sociotechnical survey",
+      "credits": null,
+      "heures": "6 h de cours, 8 h de travaux dirigés au total",
+      "niveau": null,
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/sociotechnical-survey-kax7estc",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Understand the essential importance of methods in limiting bias, draw up a survey plan (construct the essential detailed hypotheses, a qualitative survey using semi-structured interviews and a quantitative survey using questionnaires), carry out this survey plan and draw up an assessment in terms of content and method.",
+        "plan": "Learn how to conduct surveys and interviews on socio-technical phenomena, an activity that students will have to carry out during their studies and throughout their careers as engineers, for example to manage socio-technical transition projects.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/sociotechnical-survey-kax7estc",
+          "consulteLe": "2026-12-23",
+          "sha256": "c95c0e690ca08ae54d79910bdd625f8dd31a295af5c5a22d27056fd3376df636"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "code": "KAX7IATC",
+      "titre": "IAE double degree preparation",
+      "credits": null,
+      "heures": "6 h de cours, 32 h de travaux dirigés au total",
+      "niveau": null,
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/iae-double-degree-preparation-kax7iatc",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is provided on the recommendation of the IAE to bring students who want to prepare for the Master Ingénieur Manager double degree. It develops management skills, particularly in entrepreneurship. It also aims to strengthen project management skills through operational work. This is operational teaching in project teams.",
+        "plan": "This course is reserved for students who have been selected after applying in Year 3. The aim is to provide knowledge in entrepreneurship and complementary knowledge in project management. These courses will be used as equivalents for the MAE diploma.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/iae-double-degree-preparation-kax7iatc",
+          "consulteLe": "2026-12-23",
+          "sha256": "4cd43fd222967d3ae915040c2d5432d5e02c2283db0bad95883fbd223f6fef3d"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAX7IPTC",
+      "titre": "Professional integration",
+      "credits": null,
+      "heures": "8 h de travaux dirigés au total",
+      "niveau": null,
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/professional-integration-kax7iptc",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Each student works on her/his career plan and its presentation during the first few minutes of a recruitment interview. This presentation should not just be a reading of the CV, but should also help to conduct the interview afterwards. Students should bring their updated CVs and 2 or 3 advertisements they would like to apply for. Role-playing interviews will be organised.",
+        "plan": "Learn how to present your application orally so that you can conduct the entire recruitment interview and target your applications according to your career plan.",
+        "langue": "en",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/professional-integration-kax7iptc",
+          "consulteLe": "2026-12-23",
+          "sha256": "1a32fa63c0c3322b4fbd5389842e865f8a582f32a6d11d22ec21c225b081cd5b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "KAX8KATC",
+      "titre": "Kaléidoscope (KALEID)",
+      "credits": null,
+      "heures": "25 h de travaux dirigés au total",
+      "niveau": null,
+      "source": {
+        "url": "https://polytech.grenoble-inp.fr/fr/formations/kaleidoscope-kaleid-kax8katc",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Quatre-vingt cinq activités variées sont proposées, de durées variables (entre 1 et 4 jours) autour des thèmes suivants : Enseignements d’initiation Ethique Fablabs, prototypage International- Interculturel Recherche Transitions",
+        "plan": "Semaine d’enseignements et de projets mélangeant les élèves des huit écoles de Grenoble INP. Pendant cette semaine les élèves de deuxième année et de M1 sont invités à participer à des activités pédagogiques proposées par les autres écoles de Grenoble INP, par son Département Humanités et Pédagogies, par les FabLabs, par des associations étudiantes, par la Design Factory-UGA et par les laboratoires de recherche qui sont en lien avec les écoles.",
+        "langue": "fr",
+        "source": {
+          "url": "https://polytech.grenoble-inp.fr/fr/formations/kaleidoscope-kaleid-kax8katc",
+          "consulteLe": "2026-12-23",
+          "sha256": "d9c22e2d4e473adb52fcf048f96d6e7e31e109f73fbd16c0c2dacefe167ef69b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    }
+  ]
+}
