@@ -141,6 +141,8 @@ export class DossierService {
     const ici = nombre(choisie);
     return mieux && mieux.nombre > ici ? { ...mieux, ici, voulus: voulus.length, adresse: `${choisie},${mieux.id}` } : null;
   });
+  /** Tous les cours de Poly, au choix compris, qui ont un équivalent dans une université. */
+  readonly siglesCouverts = (id: string): readonly string[] => donneesDe(this.lectureCouverture())?.[id]?.sigles ?? [];
   /** Pourquoi les cours d'une université ne sont pas lus ; `null` si on ne le sait pas. */
   readonly raisonNonLue = (id: string): string | null => donneesDe(this.lectureCouverture())?.[id]?.raison ?? null;
 
@@ -149,16 +151,24 @@ export class DossierService {
     (id) => this.donnees.coursHotes(id),
   );
   readonly coursHotes = computed(() => new Map((donneesDe(this.lectureCoursHotes())?.cours ?? []).map((c) => [c.id, c])));
+  private readonly auChoixDemandes = signal(false);
+  private readonly avecAuChoix = computed(() => this.auChoixDemandes() || this.casesRemplies());
+  /** Les correspondances des cours de la grille, et celles des cours au choix s'il y en a de choisis ou si un écran les demande. */
   readonly lectureCorrespondances = lecture(
-    // Un changement de clé relit : le fichier des cours au choix ne s'ajoute que s'il y en a de choisis.
-    () => this.parcours.universite() && `${this.parcours.universite()}${this.casesRemplies() ? '+choix' : ''}`,
-    () => this.donnees.toutesCorrespondances(this.parcours.universite() ?? '', this.casesRemplies()),
+    // Un changement de clé relit : le fichier des cours au choix ne s'ajoute que s'ils servent.
+    () => this.parcours.universite() && `${this.parcours.universite()}${this.avecAuChoix() ? '+choix' : ''}`,
+    () => this.donnees.toutesCorrespondances(this.parcours.universite() ?? '', this.avecAuChoix()),
   );
   readonly correspondances = computed(() => donneesDe(this.lectureCorrespondances()));
 
   /** À appeler à l'ouverture d'une case à remplir. */
   demanderOptions(): void {
     this.optionsDemandees.set(true);
+  }
+
+  /** À appeler par l'écran des cours au choix faisables à l'université. */
+  demanderCorrespondancesAuChoix(): void {
+    this.auChoixDemandes.set(true);
   }
 
   /** À appeler par un écran qui montre d'autres universités que la choisie. */

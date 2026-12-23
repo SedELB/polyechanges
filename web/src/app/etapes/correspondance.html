@@ -63,6 +63,13 @@
               <p class="aucun">Aucun pour l’instant. <a routerLink="/grille">Coche-les dans ta grille</a>, ou pars des cours ci-dessous.</p>
             }
           </section>
+          @if (auChoixFaisables(); as n) {
+            <section aria-labelledby="au-choix">
+              <h2 id="au-choix">Tes cours au choix</h2>
+              <p class="petit secondaire">Pour remplir les cases vides de ta grille.</p>
+              <a class="bouton au-choix" routerLink="/correspondance/au-choix">{{ n }} cours au choix faisable{{ n > 1 ? 's' : '' }} ici</a>
+            </section>
+          }
           @if (l.aEnvisager.length > 0) {
             <section aria-labelledby="a-envisager">
               <h2 id="a-envisager">À envisager aussi</h2>

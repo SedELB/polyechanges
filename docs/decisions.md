@@ -209,6 +209,16 @@ cours comme les autres, et entre tout de suite dans l'échange ; un projet, jama
 - Sans liste publiée, la case montre les 89 cours connus et dit que Poly en accepte d'autres.
 - Le site ne vérifie pas les règles fines d'une orientation (minimum par axe, par exemple).
 
+### Remplir les cases depuis l'université
+Dans Correspondance, un bouton annonce combien de cours au choix ont un équivalent à l'université choisie. Il ouvre une page
+qui ne montre que ceux-là, rangés par case. « Ajouter » pose le cours dans la première case qui a de la place, le met en
+échange et retient le cours d'accueil affiché ; « Annuler » défait les trois.
+- Le nombre vient de `couverture.json`, déjà lu. Un test vérifie, pour les 82 universités, qu'il annonce exactement les
+  équivalents publiés. Les comparaisons des cours au choix ne se téléchargent qu'à l'ouverture de la page.
+- Les orientations les mieux couvertes sont en premier. L'orientation personnalisée, qui accepte tout, est en dernier.
+- Un cours d'accueil n'est pas retenu deux fois tout seul : la page propose le suivant, ou dit pour quel cours il l'est déjà.
+- L'ordre des cours ne dépend pas de ce qui est déjà retenu : une ligne ne bouge pas après un clic.
+
 ### Règles officielles de l'échange
 - LOG3005 et SSH3501 ne peuvent pas être cochés en échange : le guide du Registrariat les exclut du contrat d'études.
 - L'avertissement de charge suit Poly, « entre 12 et 15 crédits au baccalauréat ». Il remplace un seuil de 18 crédits

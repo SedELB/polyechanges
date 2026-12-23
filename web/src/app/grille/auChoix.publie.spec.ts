@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { FichierOptions, Grille } from '@shared/mvp';
+import { type CouvertureUniversite, developper, type FichierCorrespondancesAbrege, type FichierOptions, type Grille, placeDe } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
+import { blocsFaisables, etatFaisable } from '../correspondance/faisables';
 import { CHOIX_VIDE } from '../parcours/parcours';
 import { casesDe, coursDe, creditsPoses, etatOption, grilleAvecChoix, poser } from './auChoix';
 import { disposer } from './disposition';
@@ -37,5 +38,28 @@ describe('les grilles publiées', () => {
       const places = disposer(affichee).noeuds.filter((n) => n.genre === 'cours' && n.cours.case === c.cle);
       expect(places.length > 0).toBe(c.section.position !== null);
     }
+  });
+});
+
+describe('les cours au choix par université', () => {
+  const couverture = lire<Record<string, CouvertureUniversite>>('couverture.json');
+  const comparees = Object.entries(couverture).filter(([, c]) => c.cours > 0);
+
+  it('le nombre annoncé avant d’ouvrir la page est celui des équivalents qu’elle montre', () => {
+    for (const [id, { sigles }] of comparees) {
+      const paires = ['correspondances', 'correspondances-choix'].flatMap(
+        (d) => developper(lire<FichierCorrespondancesAbrege>(`${d}/${id}.json`)).correspondances,
+      );
+      expect([...new Set(paires.filter((p) => placeDe(p) === 'equivalente').map((p) => p.sigle))].sort(), id).toEqual([...sigles].sort());
+    }
+  });
+
+  it.each(grilles)('%s : tout cours faisable a une case', (fichier) => {
+    const grille = lire<Grille>(`grilles/LOG/${fichier}`);
+    const cases = casesDe(grille, options);
+    const couverts = new Set(comparees.flatMap(([, c]) => c.sigles));
+    const blocs = blocsFaisables(cases, options, grille, couverts, CHOIX_VIDE);
+    expect(blocs.length).toBeGreaterThan(1);
+    for (const b of blocs) for (const c of b.cours) expect(etatFaisable(c, b, options, grille).etat, `${b.titre} ${c.sigle}`).toBe('possible');
   });
 });

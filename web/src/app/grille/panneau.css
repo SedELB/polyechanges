@@ -38,28 +38,8 @@ h2:focus {
   outline: none;
 }
 
-.jauge {
+app-jauge {
   grid-column: 1 / -1;
-}
-
-.barre {
-  height: var(--e2);
-  margin-top: var(--e1);
-  overflow: hidden;
-  border-radius: var(--e2);
-  background: var(--ligne);
-}
-
-.barre span {
-  display: block;
-  height: 100%;
-  max-width: 100%;
-  background: var(--primaire);
-  transition: width var(--d-moyen) var(--entree);
-}
-
-.alerte .barre span {
-  background: var(--alerte);
 }
 
 .contenu {
