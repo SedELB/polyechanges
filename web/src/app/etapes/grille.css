@@ -139,7 +139,7 @@ section h2 {
   margin-bottom: var(--e3);
 }
 
-section ul {
+.a-verifier ul {
   display: grid;
   gap: var(--e2);
 }
@@ -205,10 +205,10 @@ section ul {
 
   .contenu {
     gap: var(--e4);
-    padding-bottom: var(--e3);
+    padding-bottom: var(--e2);
   }
 
-  /* Le panneau d'une case se tient à droite de la grille, sur toute la hauteur. */
+  /* Le panneau d'une case se tient à droite de la grille. */
   .contenu.ouvert {
     grid-template-columns: minmax(0, 1fr) clamp(20rem, 30vw, 27rem);
   }
@@ -219,7 +219,7 @@ section ul {
 
   .ouvert > app-panneau-case {
     grid-column: 2;
-    grid-row: 1 / span 4;
+    grid-row: 1;
   }
 
   .modes {

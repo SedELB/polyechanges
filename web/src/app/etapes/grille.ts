@@ -19,7 +19,15 @@ import { Icone } from '../commun/icone';
 import { MessagesService } from '../commun/messages';
 import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
-import { dAutreOrientation, type Emplacement, emplacementsDe, type GrilleAffichee, poserLibre } from '../grille/auChoix';
+import {
+  type CoursAffiche,
+  dAutreOrientation,
+  type Emplacement,
+  emplacementsDe,
+  type GrilleAffichee,
+  poserLibre,
+  retirer,
+} from '../grille/auChoix';
 import { GrapheGrille, type Refus } from '../grille/graphe';
 import { PanneauCase } from '../grille/panneau';
 import { avertissements, basculer, basculerTrimestre, ecartDeCharge, modeDe, texteExigence } from '../grille/regles';
@@ -100,7 +108,7 @@ export class EtapeGrille {
     if (this.mode() === 'echange') this.dossier.demanderOptions();
   }
 
-  /** Ouvre les cours d'une case ; un deuxième clic la referme. En mode échange, une case libre se coche d'un clic. */
+  /** Ouvre les cours d'une case, ou de « Changer » ; un deuxième clic la referme. En mode échange, une case libre se coche d'un clic. */
   protected ouvrirCase(cle: string): void {
     const g = this.dossier.grille();
     const place = g && emplacementsDe(g).find((p) => p.id === cle);
@@ -116,6 +124,15 @@ export class EtapeGrille {
     this.parcours.majChoix(choix);
     this.messages.dire(`${sigle} ajouté à l’échange`, () => this.parcours.restaurer(avant));
     this.versLaCase(place.id);
+  }
+
+  /** Un clic sur le cours d'une case le retire, quel que soit le mode : la case redevient vide, au même endroit. */
+  private viderCase(cours: CoursAffiche): void {
+    const avant = this.parcours.photo();
+    this.refus.set(null);
+    this.parcours.majChoix(retirer(this.dossier.choix(), [cours.sigle], this.dossier.cases()));
+    this.messages.dire(`${cours.sigle} retiré`, () => this.parcours.restaurer(avant));
+    this.versLaCase(`${cours.case}#${cours.rang}`);
   }
 
   /** Ferme le panneau et rend le focus à sa case. */
@@ -167,6 +184,8 @@ export class EtapeGrille {
   protected basculer(sigle: string): void {
     const g = this.dossier.grille();
     if (!g) return;
+    const pose = g.cours.find((c) => c.sigle === sigle && c.case);
+    if (pose) return this.viderCase(pose);
     const avant = this.parcours.photo();
     const r = basculer(g, this.dossier.choix(), sigle, this.mode());
     if (r.accepte) {

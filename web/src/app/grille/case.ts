@@ -32,14 +32,13 @@ import { titreSection } from './disposition';
       align-content: space-between;
       width: 100%;
       height: 100%;
-      min-height: var(--cible);
       padding: var(--e1) var(--e3);
       border: 1px dashed var(--contour);
       border-radius: var(--r-bloc);
       background: var(--surface);
       color: var(--secondaire);
       font-size: var(--t-petit);
-      line-height: 1.25;
+      line-height: var(--interligne-titre);
       text-align: left;
       cursor: pointer;
       transition: border-color var(--d-court) var(--entree);
@@ -62,7 +61,7 @@ import { titreSection } from './disposition';
     }
 
     /* Rangées basses : une seule ligne de titre. */
-    :host-context(.serre) .titre {
+    :host(.une) .titre {
       text-overflow: ellipsis;
       white-space: nowrap;
     }
@@ -71,6 +70,12 @@ import { titreSection } from './disposition';
       display: flex;
       justify-content: space-between;
       gap: var(--e2);
+    }
+
+    @media (max-width: 47.99em) {
+      button {
+        min-height: var(--cible);
+      }
     }
 
     .action {

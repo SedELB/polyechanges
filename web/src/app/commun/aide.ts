@@ -12,7 +12,7 @@ let compteur = 0;
   imports: [Icone],
   template: `
     <button type="button" class="bouton" [attr.popovertarget]="id" [style.anchor-name]="ancre">
-      <app-icone nom="aide" [taille]="20" />{{ libelle() }}
+      <app-icone [class.alerte]="icone() === 'alerte'" [nom]="icone()" [taille]="20" />{{ libelle() }}
     </button>
     <div popover [id]="id" role="note" [attr.aria-label]="libelle()" [style.position-anchor]="ancre">
       <div class="texte"><ng-content /></div>
@@ -65,6 +65,7 @@ let compteur = 0;
 export class Aide {
   /** La question à laquelle le panneau répond (ex. « Comment est-ce calculé ? »). */
   readonly libelle = input.required<string>();
+  readonly icone = input<'aide' | 'alerte'>('aide');
   protected readonly id = `aide-${++compteur}`;
   protected readonly ancre = `--${this.id}`;
 }

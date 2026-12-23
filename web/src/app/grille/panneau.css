@@ -10,7 +10,7 @@ dialog {
   width: 100%;
   max-width: none;
   /* Entre l'en-tête et la barre du bas. */
-  height: calc(100dvh - var(--h-tete) - 2 * var(--e8) - var(--e7));
+  height: calc(100dvh - var(--h-tete) - 3 * var(--e8));
   max-height: none;
   margin: 0;
   padding: 0;
@@ -38,7 +38,9 @@ h2:focus {
   outline: none;
 }
 
+/* `relative` : sans lui, les textes pour lecteurs d'écran sortent de la liste et allongent toute la page. */
 .contenu {
+  position: relative;
   display: grid;
   flex: 1;
   align-content: start;

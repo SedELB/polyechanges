@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 import { RouterLink } from '@angular/router';
 
 /**
- * Barre du bas de chaque étape : où tu en es (contenu projeté) et la seule action principale de l'écran, un lien (`vers`)
- * ou un bouton (`action`). Avec un libellé seul, le bouton est éteint : l'étape n'est pas finie et le contenu dit ce qu'il manque.
+ * Barre du bas de chaque étape : où tu en es (contenu projeté ; `cote` se met à droite) et la seule action principale de
+ * l'écran, un lien (`vers`) ou un bouton (`action`). Avec un libellé seul, le bouton est éteint : l'étape n'est pas finie et le contenu dit ce qu'il manque.
  */
 @Component({
   selector: 'app-suite',
@@ -11,6 +11,7 @@ import { RouterLink } from '@angular/router';
   template: `
     <div class="page">
       <div class="etat"><ng-content /></div>
+      <ng-content select="[cote]" />
       @if (vers(); as v) {
         <a class="bouton principal" [routerLink]="v">{{ libelle() }}</a>
       } @else if (agit()) {
@@ -41,6 +42,7 @@ import { RouterLink } from '@angular/router';
     }
 
     .etat {
+      flex: 1;
       display: -webkit-box;
       -webkit-box-orient: vertical;
       -webkit-line-clamp: 2;

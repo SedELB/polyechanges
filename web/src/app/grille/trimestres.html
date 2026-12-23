@@ -37,9 +37,8 @@
             [class.complete]="m === 'complete'"
             [class.echange]="m === 'echange'"
             [attr.data-case]="place?.id"
-            [attr.aria-pressed]="place ? null : m === mode()"
-            [attr.aria-expanded]="place ? caseOuverte() === place.id : null"
-            (click)="place ? ouvrirCase.emit(place.id) : clic.emit(c.sigle)"
+            [attr.aria-pressed]="place ? true : m === mode()"
+            (click)="clic.emit(c.sigle)"
           >
             <span class="sigle">{{ c.sigle }}</span>
             <span class="etat">
@@ -53,9 +52,14 @@
               <span class="details">{{ d }}</span>
             }
             @if (place) {
-              <span class="details changer">Changer de cours</span>
+              <span class="details">Touche-le pour le retirer</span>
             }
           </button>
+          @if (place) {
+            <button type="button" class="bouton" [attr.aria-expanded]="caseOuverte() === place.id" (click)="ouvrirCase.emit(place.id)">
+              Changer de cours<span class="visuellement-cache"> : {{ c.sigle }}</span>
+            </button>
+          }
           @if (avertissement(c.sigle); as a) {
             <p class="alerte petit avec-icone"><app-icone nom="alerte" [taille]="16" />{{ a }}</p>
           }
