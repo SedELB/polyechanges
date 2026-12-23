@@ -20,6 +20,12 @@ import { DossierService, nomPays } from '../parcours/dossier';
     }
   `,
   styles: `
+    /* Sans choix, le titre garde la même distance de l'en-tête. */
+    :host(.sans-choix) {
+      display: block;
+      height: var(--e4);
+    }
+
     ol {
       display: flex;
       column-gap: var(--e2);
@@ -66,7 +72,7 @@ import { DossierService, nomPays } from '../parcours/dossier';
       }
     }
   `,
-  host: { class: 'ecran-seulement' },
+  host: { class: 'ecran-seulement', '[class.sans-choix]': 'choix().length === 0' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Fil {

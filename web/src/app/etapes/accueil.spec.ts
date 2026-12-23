@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import { monter, texte } from '../../testing/monter';
+import { FICHIERS_EXEMPLE } from '../../testing/servir';
 import { MessagesService } from '../commun/messages';
 import { ParcoursService } from '../parcours/parcours';
 import { EtapeAccueil } from './accueil';
@@ -17,8 +18,22 @@ describe('EtapeAccueil', () => {
   it('dit ce qui est couvert d’après les données, et que Poly décide', async () => {
     const { element } = await monter(EtapeAccueil, { profil: false });
     const limites = texte(element.querySelector('.limites'));
-    expect(limites).toContain('Programme d’exemple A. 2 universités, 2 pays.');
+    expect(limites).toContain('Programme d’exemple A. 2 universités partenaires dans 2 pays, dont 1 avec des cours comparés à ceux de Poly.');
     expect(limites).toContain('Les équivalences seront traitées par le registrariat');
+  });
+
+  it('ne télécharge pas les fiches des universités', async () => {
+    const lus: string[] = [];
+    const fichiers = new Proxy(FICHIERS_EXEMPLE, {
+      has: (cible, cle) => {
+        lus.push(String(cle));
+        return cle in cible;
+      },
+    });
+    await monter(EtapeAccueil, { fichiers });
+    expect(lus).toContain('data/apercu.json');
+    expect(lus).not.toContain('data/universites.json');
+    expect(lus).not.toContain('data/couverture.json');
   });
 
   it('reprend à la première étape qui reste', async () => {

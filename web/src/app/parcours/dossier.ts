@@ -1,4 +1,4 @@
-import { computed, Injectable, inject } from '@angular/core';
+import { computed, Injectable, inject, signal } from '@angular/core';
 import type { Correspondance, CoursGrille, CoursHote } from '@shared/mvp';
 import { donneesDe, lecture } from '../commun/lecture';
 import { DonneesService } from '../donnees/donnees';
@@ -74,15 +74,18 @@ export class DossierService {
     return g ? totalCredits(g, this.choix(), 'complete') : 0;
   });
 
+  /** Vrai dès qu'un écran montre les universités : l'accueil, le profil et la grille ne les téléchargent pas. */
+  private readonly universitesDemandees = signal(false);
+  private readonly cleUniversites = computed(() => (this.universitesDemandees() || this.parcours.universite() ? 'universites' : null));
   readonly lectureUniversites = lecture(
-    () => 'universites',
+    this.cleUniversites,
     () => this.donnees.universites(),
   );
   readonly universites = computed(() => donneesDe(this.lectureUniversites()) ?? []);
   readonly universite = computed(() => this.universites().find((u) => u.id === this.parcours.universite()) ?? null);
 
   private readonly lectureCouverture = lecture(
-    () => 'couverture',
+    () => (this.universitesDemandees() ? 'couverture' : null),
     () => this.donnees.couverture(),
   );
   /**
@@ -123,6 +126,11 @@ export class DossierService {
     (id) => this.donnees.toutesCorrespondances(id),
   );
   readonly correspondances = computed(() => donneesDe(this.lectureCorrespondances()));
+
+  /** À appeler par un écran qui montre d'autres universités que la choisie. */
+  demanderUniversites(): void {
+    this.universitesDemandees.set(true);
+  }
 
   /** Chaque cours en échange et ce qui est retenu pour lui. */
   readonly lignes = computed<LigneBilan[]>(() => {

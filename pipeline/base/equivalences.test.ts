@@ -4,7 +4,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { type CoursPolyResume, FICHIERS, type FichierEquivalences, type Universite } from '../../shared/mvp/index.js';
 import { DOSSIER_SORTIE, UNIVERSITES_NON_LUES } from '../mvp/config.js';
 import { construireBase } from './construire.js';
-import { couvertureUniversites, fichiersEquivalences, resumeEquivalences } from './equivalences.js';
+import { apercu, couvertureUniversites, fichiersEquivalences, resumeEquivalences } from './equivalences.js';
 
 const lire = <T>(chemin: string): T => JSON.parse(readFileSync(join(DOSSIER_SORTIE, chemin), 'utf8')) as T;
 const { raisons } = JSON.parse(readFileSync(UNIVERSITES_NON_LUES, 'utf8')) as { raisons: Record<string, string> };
@@ -20,6 +20,7 @@ describe('base des équivalences', () => {
   it('les fichiers de la page « Équivalences » sont ceux que donne la base', () => {
     expect(lire<CoursPolyResume[]>(FICHIERS.equivalences())).toEqual(resume);
     expect(lire(FICHIERS.couverture())).toEqual(couverture);
+    expect(lire(FICHIERS.apercu())).toEqual(apercu(lire<Universite[]>(FICHIERS.universites()), couverture));
     expect(readdirSync(join(DOSSIER_SORTIE, 'equivalences')).sort()).toEqual(fichiers.map((f) => `${f.sigle}.json`).sort());
     for (const f of fichiers) expect(lire<FichierEquivalences>(FICHIERS.equivalencesDe(f.sigle)), f.sigle).toEqual(f);
   });

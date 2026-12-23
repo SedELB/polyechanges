@@ -64,6 +64,10 @@ cochés « À faire en échange » ; à égalité, l'université qui a le plus d
 Le pays, la langue et le tri restent dans l'adresse des pages Équivalences et Université : le bouton Retour et un lien partagé
 les retrouvent. Changer un filtre n'ajoute pas d'étape au bouton Retour.
 
+### L'accueil ne télécharge plus les 136 fiches
+Il ne montre que trois nombres, lus dans `apercu.json` (71 octets compressés au lieu de 23 ko). Les fiches et la couverture se
+chargent au premier écran qui montre des universités.
+
 ### Un cours publié sans code
 L'INSA Toulouse ne donne pas de code à ses cours. Le site écrit « Sans code » plutôt que la fin de l'adresse de la page, gardée
 seulement comme identifiant.
