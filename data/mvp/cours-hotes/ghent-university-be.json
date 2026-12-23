@@ -1,0 +1,1661 @@
+{
+  "universite": "ghent-university-be",
+  "cours": [
+    {
+      "code": "C003711",
+      "titre": "Computational Challenges in Bioinformatics",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/C003711",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective of this course is to focus on existing computational challenges in the field of bioinformatics and the techniques that are applied in scientific literature to deal with those challenges. Both compute intensive and data intensive ('big data') problems are considered. Even though the main focus of the course is on the software aspects, certain hardware acceleration techniques are covered. The goal of this course is aimed at students that are interested in software development in the field of bioinformatics.\nSequence alignment\nNeedleman-Wunsch and Smith-Waterman algorithm, advanced variants\nMultiple sequence alignment\nImplementation aspects and hardware acceleration\nGene prediction\nMarkov models\nViterbi algorithm\nString matching and applications\nData structures and algorithms for string matching: suffix trees, suffix arrays,\nBurrows-Wheeler transformation, FM index\nApplications to read mapping\nGraph-based algorithms and applications\nDe Bruijn graphs\nApplication to genome assembly",
+        "plan": "To understand the commonly used data structures and algorithms that are commonly used in bioinformatics applications.\nTo understand the most important computationally intensive problems in bioinformatics and the existing solutions (or heuristics) to solve them.\nBeing able to estimate the runtime and memory footprint based on the computational complexity of the underlying algorithm and the size of the problem.\nBeing able to design advanced algorithms and software implementations based on standard data structures and algorithms.\nTo take into account the computational feasibility when critically assessing several algorithmic approaches.\nTo spend enough time on the design and the computational complexity evaluation prior to the actual implementation of software.\nTo understand the tradeoffs between performance, memory footprint and accuracy.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/C003711",
+          "consulteLe": "2026-12-23",
+          "sha256": "2292d6f4525a57d9e1120030b46c5f21fc39f34efc893efb3f6528196d72d0e7"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E003422",
+      "titre": "Fundamentals of Statistical Sensor Processing",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E003422",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This introductory course provides insight into the available alternatives for estimating unknown quantities (estimation) or testing hypotheses (decision) from (sensor) data. Within this context, she also elaborates on combining (multimodal) sensor data (sensor fusion). These methods are of great importance in communication technology, signal processing, machine learning and data processing, among others.\nThis course consists of lectures, supplemented by guided self-study in preparation for guided exercise sessions.\nIntroduction to Estimation and Detection Problems\nDefinition of sensing and inverse problems as estimation and decision problems\nClassical estimation theory: Fisher estimate, unbiased minimum variance\nestimates, maximum probability estimates, Pearson's method of moments,\nlinear estimates, least squares estimates\nBayesian estimation theory\nDecision theory: classical decision, Bayesian decision\nEstimation and decision for sensor fusion (different sensor fusion strategies,\ntheoretical foundations, Likelihood ratio estimation, pixel-level fusion)\nCase studies of estimation & decision & sensor fusion\nMultimodal sensors & the influence of changing circumstances (changing data\nstatistics)",
+        "plan": "Modelling estimation or detection problems mathematically.\nDetermining and estimating the performance of optimal receiver structures.\nDeveloping an intuition for appropriate estimation techniques and their advantages/disadvantages.\nDeveloping an intuition for appropriate sensor fusion techniques and their advantages/disadvantages.\nConsidering the pros and cons of the different paradigms.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E003422",
+          "consulteLe": "2026-12-23",
+          "sha256": "c74c670974e5c84c62b70732637ceafa23df8111fc55c9a1ed8d1fc79a567ece"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E003600",
+      "titre": "Information Theory",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E003600",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course provides an in-depth treatment of the concepts and principles of information, source coding (compression and quantization) and channel coding (protection against transmission errors). Derivation of the theoretical bounds and study a number of important classes of practical codes.\nIntroduction\nNon binary cyclic codes\nInformation measures for e.g. communication and machine learning\nChannel models, capacity and channel coding theorem\nConvolutional codes, trellis codes\nQuantization and rate distortion theory",
+        "plan": "Interprete and use information measures.\nCompute theoretical bounds for channel coding and quantization.\nCompute the optimal quantizer.\nAnalyse hard and soft decoding.\nRecognize the graphical representation of codes.\nApply Viterbi decoding.\nApply error detection and error correction for soft and hard decoding.\nCompute performance.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E003600",
+          "consulteLe": "2026-12-23",
+          "sha256": "08312d272f9f3ef022a15bc94b400eb688ded9fd89df7b58f61f607d1452dfbc"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E003710",
+      "titre": "Game Theory and Multiagent Systems",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E003710",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Game theory studies decision making by several distinct agents, each having their individual and often conflicting objectives. This course introduces the concepts of game theory and multi-agent systems applied to various engineering problems where the overall system dynamics follow from the actions of multiple agents.\nPrime engineering examples include flow control where agents adapt their demand to possible congestion, routing decisions in networks, where agents look for the best route through a network, and power control where agents make a trade-off between the power needed for and the success of an operation (like a transmission over a wireless channel).\nIntroduction: Game theory and mechanism design for multi-agent systems;\nmedium access control problems; routing problems; resource allocation\nproblems.\nStatic non-cooperative games: Matrix games and continuous-kernel games;\nDominating strategies; Nash Equilibrium; Price of anarchy; Price of stability;\nMixed and correlated equilibria; Computation of Nash equilibrium in matrix\ngames. Multiple resource congestion game.\nDynamic non-cooperative games: Extensive form games with imperfect\ninformation: normal form, subgame perfect equilibrium, sequential equilibria;\nMultistage games with observed actions; Repeated games; Stackelberg games;\nRelay selection and power control game.\nEvolutionary games: Evolutionary stable strategies; Replicator dynamics;\nHawk-dove game; Evolutionary games for the Aloha protocol and for peer-to-\npeer networking.\nGames with incomplete information: Mixed and behavioural strategies.\nBayesian Nash equilibrium. Applications in auctions. Different auction formats.\nRevenue and efficiency properties of different auctions.\nMechanism design: Optimal auctions; Revelation principle. Implementability;\nRevenue-equivalence theorem; Vickrey–Clarke–Groves mechanisms;\nMechanisms in networking, decentralized mechanisms.\nCooperative games: Coalitions; Monotone games; Superadditive games;\nConvex games; Core of the game; Shapley value.\nBargaining games: bargaining games without transfer of utility, Nash\nbargaining solution, Kalai-Smorodinsky bargaining somution, bargaining games\nwith transfer of utility.",
+        "plan": "Master the formulation and mathematical solution techniques of non-cooperative games.\nSelect the most suitable models, methods and techniques for specific game- theoretic engineering problems.\nAssess the outcome of games quantitatively and qualitatively.\nMaster the design of decentralized mechanisms.\nMaster the formulation and mathematical solution techniques of cooperative games.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E003710",
+          "consulteLe": "2026-12-23",
+          "sha256": "3332d1373f6aac9029af1fa1a21eb161c7b346de403e67169e94bc1e3ab9b5b3"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E004120",
+      "titre": "Optimisation Techniques",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E004120",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To familiarize the students with the most important optimization problems with discrete and continuous variables: to teach the students to formulate these problems mathematically starting from a practical problem definition, and to solve them with appropriate algorithms.\nIntroduction: Overview\nGraph algorithms: spanning trees, shortest paths, dynamic programming\nLinear programs: basic principles, simplex algorithm, internal search, duality and\nsensitivity, multi-objective problems\nDiscrete optimisation: lumpy linear programs, methods, assignment problems,\nrouting problems\nNon-linear programs with continuous variables: principles, improving search,\nconstrained programs, important special cases\nNetwork flows: flow-improving paths and cycle-cancelling, network simplex",
+        "plan": "Understanding concepts such as relaxation, dualisation of constraints, partial solutions...\nBeing able to develop an algorithm starting from basic principles.\nHaving insight into algorithms and the conditions under which they can be applied.\nHaving insight into the possible solutions and the possible locations of optima.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E004120",
+          "consulteLe": "2026-12-23",
+          "sha256": "97868a6c7a1f66765247aabd3e098f03a3a9af3aadb00737664fa6e3aa662d73"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E004122",
+      "titre": "Advanced Discrete Algorithms",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E004122",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "(AY 2026-2027 = 3 ECTS) The goal of this course is to give insight in advanced graph-based techniques to tackle a wide variety of problems in domains like communication networks, AI/ML, road networks, etc. Besides this, students also get insight into exact and approximation methods to solve general optimization problems.\nPart 1: graphs\nSingle shortest-path problems: label-setting vs. label-correcting algorithms,\nBellman-Ford algorithm, enhanced algorithms\nAll-pairs shortest-path problems: Floyd-Warshall algorithm, Johnson’s\nalgorithm\nMaximum flow and minimum cost flow: residual network concept, Ford-\nFulkerson algorithm, Busacker-Gowen algorithm, maximum flow minimum cut\ntheorem\nNetwork traversal: Eulerian cycles and paths, Hamilton cycles\nDirected acyclic graphs\nPart 2: optimization\nLinear programming technique: Simplex algorithm\nCombinatorial Optimization and Mixed Integer Linear Programming:\nBranch&Bound algorithm\nDesign of heuristics: dedicated heuristics, meta-heuristics (e.g. steepest\ndescent, simulated annealing, tabu search, evolutionary algorithms)",
+        "plan": "Overview of advanced graph algorithms, optimization techniques and heuristical methods.\nInsight in the functioning, applications and limitations of these methods.\nModel real-life computer science problem as a mathematical optimization problem.\nCareful assessment of different solution approaches for this.\nDesign of suited algorithm for real-life problem",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E004122",
+          "consulteLe": "2026-12-23",
+          "sha256": "c0bf13fcf5bd47702c36c2856aeade10097e4c84dd66e101d6e29b5cc0d7201a"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E004255",
+      "titre": "Operations Research Models and Methods",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E004255",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Operations Research is the engineering discipline that deals with application of advanced analytical methods to help make informed decisions. It employs mathematical modeling techniques, statistical analysis, and mathematical optimization methods to determine optimal or near-optimal solutions to the complex decision-making problems.\nThis course \"Operations Research Models and Methods\" provides students with the necessary knowledge and skills, in these methods and techniques, to enable them tackle the wide range of optimization problems stemming from management and control of the various engineering, production and logistical systems. The focus is first put on the fundamentals on which these methods and techniques are built, then how they work, and finally on their potential practical applications to real- world engineering problems.\nDeterministic optimization models\nModel Building in Mathematical Programming\nLinear Programming and the Simplex Algorithms\nDuality in Linear Programming and Sensitivity Analysis\nMixed-Integer Linear Programming Models and Algorithms\nNetwork Optimization Models and Algorithms\nNonlinear Programming Models and Algorithms\nStochastic optimization models\nDecision Making Under Uncertainty and Game Theory\nDeterministic and Probabilistic Dynamic Programming\nStochastic processes and Markov Chains\nMarkov decision processes and\nValue, policy, and hybrid value-policy iteration methods\nSuccessive approximations and direct policy search\nLearning and Approximate Dynamic Programming",
+        "plan": "Being able to develop linear, nonlinear and mixed-integer mathematical models for the fundamental engineering optimization problems and recognize their deterministic or stochastic nature and its impact;\nUnderstand and master the fundamental optimization techniques used to solve these fundamental engineering optimization and related decision-making problems;\nBeing able to carry out a sensitivity analysis to assess the impact of the relevant parameters on the conclusions, the modelling simplifications and assumptions that were made;\nBeing able to critically interpret the results obtained and validate or invalidate the corresponding decisions, simplifications and assumptions that were made;",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E004255",
+          "consulteLe": "2026-12-23",
+          "sha256": "6f0aac93a95877e351c6d23967dd244fbca77a2d6576e31aa0b4b9eefa33237a"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E004720",
+      "titre": "Network Modelling and Design",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E004720",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The goal of this course is to give insight in the wide variety of network problems and their mutual similarities/differences. To introduce the concepts, models and techniques to efficiently solve these problems.\nOverview and diversity of network problems\nNetwork modelling and analysis\nNetwork traversal and routing\nDesign of random networks\nModels for social networks and communication networks\nAdvanced topics and recent evolutions",
+        "plan": "Representing real-life network problems via mathematical formulation.\nIdentifying similarities and differences between varying network problems.\nKnowing the key techniques for solving important network problems.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E004720",
+          "consulteLe": "2026-12-23",
+          "sha256": "2c5084f1c2677f7669c5e94345a857d2d15a4dd6fca6537e2a48e938fb27256f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E004721",
+      "titre": "Network Modelling",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E004721",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The goal of this course is to give insight in the wide spectrum of network problems in a variety of application domains. To introduce the concepts, graph models and techniques to efficiently model and solve complex network problems.\nOverview and diversity of network problems\nNetwork modelling and analysis: vertex degrees, distance statistics, clustering,\ncentrality\nNetwork traversal, routing algorithms in road networks\nModelling of social networks and biological networks: sociogram, equivalent\nroles, motifs\nGenerating random networks: small-world and scale-free characteristics\nAdvanced topics and recent evolutions",
+        "plan": "Representing real-life network problems via mathematical formulation.\nIdentifying similarities and differences between network problems from different application domains.\nSolving important network problems.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E004721",
+          "consulteLe": "2026-12-23",
+          "sha256": "ca84a4e42cfc3b168320853d3b3649180ae074be866fee0258b68e4a7b7f308b"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E008711",
+      "titre": "Network Hacking and Protection",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E008711",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "ICT infrastructure is at the heart of both critical and non-critical functionality which as a society we have come to rely upon. With the ongoing digitization (e.g. smart appliances, smart phones, smart homes, smart cities, smart energy grids, cloud- systems) it is essential that the security of this infrastructure is given proper attention.\nThe goal of this course is to get to know by which methods cyber-attackers will typically attempt to infiltrate or disturb proper functionality of these systems, and\n– if they gain entry – how they will attempt to gain control over lateral systems and potentially conceal their steps. Armed with this knowledge, setting up proper multi-layered network defences against such attacks will be explained.\nThis is complementary to courses such as Information Security, which focuses specifically on cryptography and implementations of it at a high level of abstraction; and Software Hacking and Protection, where the behaviour of the system is (either partially or fully) unknown by an attacker, the goal of an attacker is to understand or manipulate the behaviour of this system; and Secure Software\nSystems, which focuses on (often remotely) exploitable flaws and bugs in software designs and implementations.\nThis course builds on the knowledge gained in earlier courses on computer architecture, operating systems and computer networking.\nNetwork protections (firewalls, DDoS protection services)\nRecon (OSINT, vulnerability / network scanning, web app scanning) to identify\nand enumerate targets\nPenetration testing (MetaSploit a.o.)\nRemote privilege escalation and client-side attacks\nLateral network movement\nIntrusion Detection (fingerprinting and heuristics)\nPhysical access attacks (drives / devices)\nSocial engineering attacks (doppelganger domains, phishing)\nWireless network takeovers\nJump-servers, Privileged Access Workstations\nDigital forensics: examining digital devices after a security incident\nThreat modelling (risk factors in network security: where to place key\ninfrastructure / DMZ)\nSecure IoT design - SCALA - other types of networks\nSecure virtualization options: Containers, microVMs, sandboxing, etc.\nZero trust systems (enclaves, confidential containers, use of rented\ninfrastructure for sensitive payloads, etc.)\nIncident management: practical key / secret management (e.g. in Kubernetes),\nback-up infrastructure, fault tolerance, administrative access doors",
+        "plan": "Understand and be able to use the terminology dealing with offensive and defensive network security aspects (red team, blue team, purple team).\nDeep understanding of reconnaissance techniques (OSINT, vulnerability scanning, etc.).\nThe ability to conduct penetration tests on networked applications and present findings in a professional manner.\nLikewise the ability to detect unsolicited penetration tests being performed on self-governed infrastructure.\nDeep understanding of vulnerabilities in networked software, analysis of their impact, and construction of countermeasures to prevent them from being abused.\nDeep understanding of techniques to secure virtualised orchestrated workloads.\nKnowledge of zero trust system principles.\nThe ability to design and set up a secured company network which includes public facing services and conversely the ability to penetrate an insecure network.\nThe ability to perform digital forensics on a system that was subject of a security breach.\nCommunicating and presenting domain-specific knowledge in a correct and clear manner, with the appropriate language skills, incl. the use of correct terminology.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E008711",
+          "consulteLe": "2026-12-23",
+          "sha256": "269ee6293e3ac5764ba681da1017ee9df3453760bac0adc44b77709c2b4d6a39"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E010010",
+      "titre": "Signal Processing",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E010010",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Learn how to apply signal models for the solution of diverse problems in signal processing. Learn to design signal processing systems from specifications.\nSignal models: Signal spaces, signal transformations, applications\nDigital-filter design: IIR and FIR filters; multirate filtering\nThe DFT and its applications: FFT, fast convolution, filtering in frequency\ndomain, cepstrum\nSpectral signal analysis\nNon-stationary signals and systems",
+        "plan": "Understand and correctly interpret signal processing methods and models\nUnderstand and apply digital filter design methods\nConvert a realistic problem statement into signal processing system specifications\nSelection of the best design method for accomplishing certain system requirements\nInventarisation and comparison of suitable methods for solving a specific problem\nLearn to communicate effectively with peers",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E010010",
+          "consulteLe": "2026-12-23",
+          "sha256": "f7c6ebcb24cc2d1e9835aa9d238ef800f8e1da9766ba6c6600abd2f2c5ad8343"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E010220",
+      "titre": "Speech Processing",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E010220",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "In this course, the basic principles underlying modern systems for speech recognition, speech coding (e.g. GSM, MPEG), and speech synthesis are explained.\nModern speech processing builds upon the principles of signal processing, machine learning (including deep learning), and artificial intelligence (search algorithms). In that aspect, this course also serves as an introduction to (or recapitulation of) these techniques as well as an illustration of the application of these techniques in a specific domain.\nSpeech and hearing\nSpeech recognition\nDigital speech reproduction\nSpeech synthesis",
+        "plan": "Get to know the properties of speech as an acoustic signal or as a carrier of linguistic information.\nGet to know the most important speech coding methods and understand the underlying basic principles.\nGet to know the major components of a speech recognition system and the way they these components operate and interact with each other.\nGet to know the major components of s speech synthesis system and the way these components operate and interact\nBe able to apply knowledge of speech production and perception to understand why certain decisions were made during the design of speech processing systems.\nLearn how to combine principles from signal processing, computational linguistics, machine learning, and artificial intelligence in one system.\nLearn when and how to speech processing technology can help to build new applications or to improve the human-machine interaction in existing application.\nLearn to understand the principles beyond the theory in such a way that you can also apply them in other domains such as image processing or dynamic system modeling.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E010220",
+          "consulteLe": "2026-12-23",
+          "sha256": "10c909ad99eeca5a811183afaf34a2ee4b60f1fdf56f6c35883f346d350d2e40"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E010311",
+      "titre": "Visual Computing",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E010311",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course offers an introduction to the fundamental concepts and techniques of visual computing. The entire processing chain of visual information is covered: from light and image acquisition and sensory perception to image representations, analysis, reconstruction, and display.\nThe course discusses the underlying principles in terms of physics, mathematics, and computer science, which form the foundation of modern visual systems. These principles are illustrated with application examples from industry and scientific research in the fields of image enhancement, 3D reconstruction, and AR/VR.\nImage Acquisition and Perception:\n· Physical properties of light and its interaction with materials\n· Photometric and radiometric quantities, reflection models (BxDF)\n· Sensors and imaging: conversion of light into digital signals, exposure parameters, dynamic range, lens behavior, depth of field, camera models\n· The human visual system: color perception, stereoscopy, perceptual aspects\n· Sampling theory, linear filtering\n· Computational imaging and applications\nEstimation Theory:\n· Basic principles of estimation theory (maximum likelihood estimator, maximum a posteriori estimator), applied to image/video\n· Noise models and image statistics, probabilistic image models\n· Linear and nonlinear image processing techniques: inverse filters, regularization, Wiener filtering, linear and nonlinear diffusion\nRepresentations and Data Structures:\n· Color representation and color adaptation\n· Plenoptic function with links to light fields, motion fields, etc.\n· Structured and unstructured data (pixels, voxels, point clouds)\n· Implicit and explicit 3D representations (SDF, NeRF, 3DGS)\n· Image and video representations\n· Conversion between representations, image transformations\n· Multiscale representations and wavelets\nRendering, Analysis, and Modeling:\n· Image reproduction: display systems\n· Introduction to computer graphics: simple graphics pipelines, rasterization, shading models, ray casting\n· Basic techniques for image and video analysis, segmentation techniques\n· Light field visualization for immersive applications",
+        "plan": "Understanding the principles of image formation, analysis and synthesis\nProcessing image and video data, analysis and visualization using appropriate algorithms and models\nModeling visual systems based on concepts from physics and mathematics\nModeling visual systems based on concepts from physics and mathematics",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E010311",
+          "consulteLe": "2026-12-23",
+          "sha256": "b5ed477a5e5c711f0b68802ac2af68c061ee05b0309fce693660f0ef083cf414"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E010371",
+      "titre": "Medical Imaging",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E010371",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The goal of this course is to make the students familiar with medical imaging and image processing techniques. An overview will be given of the working mechanisms of the most important medical imaging techniques, their advantages and disadadvantages , their applications and recent technical developments. In addition, an introduction is given to the most commonly used techniques in medical image processing and analysis.\n1 Introduction to images and image processing: sampling, filters convolution theorem\n2 X-rays radiography and principle of computed tomography and analytical reconstruction\n3 SPECT imaging: collimation, detection and image degrading effects\n4 PET imaging: principle, image degrading effects and iterative reconstruction\n5 Ultrasonic imaging\n6 MRI: basic principles of magnetic resonance and image formation\n7 Image enhancement and filtering: histogram-based methods, linear and nonlinear filters for noise reduction, edge enhancement and detection.\n8 Image registration and visualization\n9 Segmentation: thresholding, region growing, level sets, classification, mathematical morphology",
+        "plan": "Understand physical principles of different medical imaging techniques\nBe capable of defining components of medical imaging systems\nHave insight in advantages and disadvantages of existing image reconstruction techniques\nBe able to judge the advantages and disadvantages of different medical imaging techniques.\nBe able to explain the basic principles of the most important techniques in image enhancement, image segmentation and image registration.\nUnderstand relationship between different image processing techniques",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E010371",
+          "consulteLe": "2026-12-23",
+          "sha256": "d9c475a6f217d63c43e348402aeb07b84180ace2dee0f9c58b523acbd4caa9c1"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E011322",
+      "titre": "Queueing Analysis and Simulation",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E011322",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course introduces basic concepts of queueing analysis and simulation for assessing the performance of computer and communication systems. Specifically, the course discusses techniques for dimensioning queues and buffers and for the estimation of buffer occupancies, loss probabilities and delays in such queues.\n· Introduction: discrete-time queueing models and telecommunications; terminology for queueing systems; general queueing-theoretic laws (equilibrium condition, Little’s law)\n· Elementary buffer analysis in discrete time: typical techniques and results; balance equations; approach via probability generating functions\n· Analysis of more general buffer models in discrete time (with a more- dimensional state description): correlated arrival processes; variable transmission times; output interruptions; priority systems\n· Generation of random numbers: linear congruential generators, shift- register generators, jump-ahead algorithms; inversion method; rejection method; ratio method.\n· Monte Carlo estimators, confidence intervals, bootstrapping, and resampling.\n· Quasi–Monte Carlo.\n· Simulation of spatial and spatio-temporal processes.\n· Discrete-event systems: events, event list (agenda), handlers.\n· Importance weighting and other variance reduction techniques.\n· Rare events: importance weighting, splitting, cross-entropy method.\n· Ergodicity, stationarity, burn-in period, regeneration, perfect simulation.\n· Optimization and sensitivity analysis",
+        "plan": "To master mathematical techniques for queueing analysis in discrete time and to apply them creatively\nTo construct a simulation program and to process simulation results\nTo select the most suitable models, methods and techniques for specific queueing problems\nTo assess the performance of buffer systems quantitatively and qualitatively\nTo have insight into results of buffer analysis and to understand the influence of model parameters on the buffer behavior",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E011322",
+          "consulteLe": "2026-12-23",
+          "sha256": "fd5bf1fe6a6a5df67de42e74926888502129c5c1c03b7cea77186b932567a741"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E011610",
+      "titre": "Performance Analysis of Telecommunication Systems",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E011610",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction to elementary and more advanced queueing theoretic techniques in discrete time for the modelling, the performance evaluation, the dimensioning and the design of subsystems in nowadays integrated communication networks.\nIntroduction: discrete-time queueing models and telecommunications\nElementary buffer analysis in discrete time: typical techniques and results\nAnalysis of more advanced buffer models in discrete time (with a more-\ndimensional state description): correlated arrival processes, variable\ntransmission times, output interruptions, priority systems",
+        "plan": "To master typical mathematical techniques for buffer analysis in discrete time and to apply them creatively\nTo establish system equations for discrete-time buffer systems\nTo have insight into the use of probability generating functions for the analysis of discrete-time buffer systems\nTo select the most suitable analysis techniques for specific discrete-time buffer models\nTo assess the performance of buffer systems quantitatively and qualitatively\nTo have insight into results of buffer analysis and to understand the influence of model parameters on the buffer behavior",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E011610",
+          "consulteLe": "2026-12-23",
+          "sha256": "c92671eb36a08bb79d89146a3384b4cc0adcaa3450f702fe23cceefa648ca1a9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E012130",
+      "titre": "Modulation and Detection",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E012130",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course builds on the acquired basic knowledge of communication theory and signal processing.\nWe study the operation and performance of advanced transmitter and receiver structures for digital communications over various channel types. We cover key concepts and techniques, and we review the application of these concepts in a system context. Students learn methodologies to design, analyse and evaluate receiver structures by themselves.\nThe course provides an understanding of the underlying decision and estimation theory and connects to information theory.\nDecision and estimation theory: likelihood function, sufficient statistic, ML and\nMAP criteria, performance bounds; special focus on AWGN vector channel\nChannel characterization and modelling: fading and dispersion, coherence time\nand bandwidth; physical, mathematical and statistical channel models\nCommunication over dispersive channels and fading channels: time, frequency\nand spatial diversity; linear, decision-feedback and optimal equalization; spread-\nspectrum and OFDM\nCommunication over MIMO channels: transmitter and receiver structures with\nmultiple antennas; spatial multiplexing, diversity-multiplexing trade-off;\ncombining and precoding\nMulti-user (MU) systems: interference between users; duplexing, multiplexing\nand multiple access; FDD, TDD, FDM(A), TDM(A), CDM(A), OFDM(A), SDM(A),\nMU-MIMO",
+        "plan": "Design of receiver structures for digital communication\nPerformance evaluation of receiver structures for digital communication\nAnalysis of techniques for transmission over different channel types: dispersive channels, fading channels, MIMO channels and MU channels\nUnderstanding the effect of channel properties (fading, dispersion) on communication link reliability\nImplementation of different parts of a \"physical-layer\" digital communication system, in MATLAB or Python, in order to perform computer simulations",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E012130",
+          "consulteLe": "2026-12-23",
+          "sha256": "c4c2ebad4371b427b5a77a81b3f7cd5c4ab07adfc2ff5f3a859f7413f71cfda7"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E012210",
+      "titre": "Advanced Modulation and Coding",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E012210",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course deals with communication systems that make use of advanced modulation, coding, detection and estimation. A selection of the topics mentioned below will be covered\nAdvanced coding: turbo codes; LDPC codes\nAdvanced modulation and detection: Modulation and detection for systems with\nmultiple antennas (MIMO)\nIterative (\"turbo\") estimation and detection: decoding; equalization;\nsynchronization",
+        "plan": "Recognize and use factor graphs.\nAnalyse and apply turbo codes, LDPC codes.\nEvaluate systems with multiple antennas.\nApply turbo estimation.\nUnderstand and use techniques to reduce the effect of interference.\nUnderstand and use iterative techniques to reach theoretical performance bounds.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E012210",
+          "consulteLe": "2026-12-23",
+          "sha256": "ab14e8d05a8a1812660738d9e43116c469e70348602f02661abfbe71c3d573c2"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E012320",
+      "titre": "Mobile and Broadband Access Networks",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E012320",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Concepts and technology of wireless and wired access communication networks\nNetwork modeling algorithms and calculations\nWireless transmission and Medium Access Control (MAC)\nBasic network modeling techniques\nWireless ad hoc network design issues (clustering, flooding, routing, robustness)\nCellular networks: GSM, UMTS, LTE and next evolutions\nDesign and dimensioning of cellular networks\nMobile network layer\nBroadband access networks (e.g. fiber)\nDesign and dimensioning of broadband access networks",
+        "plan": "to analyse theoretical concepts in order to explain the operation and limitations of wireless and wired access networks\nto gain insight in network modeling algorithms and their applications/limitations\nto apply these techniques for routing and design problems in access networks\nto analyse the behavior of mobile and wireless networks through network simulations\nto design network protocols for mobile and wireless networks and to optimize protocol parameters\nto analyse and evaluate access networks and mobile networks in terms of performance and usability for diverse applications",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E012320",
+          "consulteLe": "2026-12-23",
+          "sha256": "d5f99dfee402395818da6d0c4b10cc4249cace4f6ac3d0122511123399a5dfc3"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E012321",
+      "titre": "Connected Systems",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E012321",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Modern engineering challenges require ultra-reliable, low-latency communication and flexible system architectures. While mass-market solutions dominate consumer applications, professional and industrial contexts demand high-end networking capabilities that combine wired and wireless technologies, real-time performance, and resilience. This course explores networking technologies and end-to-end architectures that enable demanding, high-performance applications across diverse domains such as industrial automation, robotics, professional multimedia, automotive systems, and other mission-critical environments. It brings both theoretical foundations and practical insights into these advanced systems.\nCourse introduction: connectivity needs, use cases, technology, market and\nstandardization landscape\nWired connected systems: Ethernet technology, Time-Sensitive Networking\nconcepts ( time synchronization, scheduling, shaping, frame replication,\nmanagement, configuration models), system aspects (TSN hardware and\nsoftware support, simulation tools, practical deployments, bridging legacy\nsystems), alternative technologies (optical, EthertCAT, UltraEthernet)\nWireless systems - introduction: basic principles of wireless communication,\nmodulation, multiplexing and multiple access, duplex techniques, medium\naccess control\nWireless connected systems – Wi-Fi: Wi-Fi concepts and evolutions, wireless\nTSN (synchronisation, scheduling, replication, mobility), system design (openwifi\nsystem-on-chip-design, driver, OpenWrt, management algorithms, practical\ndeployments)\nWireless connected systems – 5G: Cellular concepts (UE, RAN, xHaul, core), 4G,\n5G, O-RAN, 5G URLLC, 5G TSN, system design\nHigher-layer capabilities: real-time operating systems, DetNet (layer 3), eBPF,\ntransport protocols (L4S, network-aware TCP), application aspects\nCase studies: audio/video distribution, industrial automation & robotics, resilient\nmission-critical communication, etc.\nFuture outlook",
+        "plan": "To know the different components that constitute an end-to-end connected system and understand the impact of each component on the overall performance\nTo understand the operation of wired and wireless connectivity solutions used in high-end connected systems\nTo design communication systems tailored to the requirements of demanding applications and use cases and optimize protocol parameters\nTo analyze the behavior of connected systems and the impact of protocol parameters through network simulations\nTo understand how to bring a system design into practice\nTo be able to follow and understand future developments in the domain of connected systems\nTo translate the requirements of a targeted system into a concrete solution",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E012321",
+          "consulteLe": "2026-12-23",
+          "sha256": "c2554b404ef15171e2338956464b3ceb65d54b4d126be14970493a8bce003c6b"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E012802",
+      "titre": "Broadband cable-TV and in-home networks",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E012802",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course follows the bachelor course \"Communication networks\" and applies the techniques acquired in this course to the services on the broadband cable-TV network and home network.\nIn the 1990s, the unidirectional cable TV networks, used for broadcasting (TV and radio), were converted into bi-directional Hybrid Fiber Coaxial (HFC) networks to allow data communication.\nA protocol has been developed for data communication on the HFC network: the\nAmerican standard DOCSIS (Data Over Cable System Interface Specification) and the European derived standard EuroDOCSIS. This is an alternative to the xDSL standard used for telephone networks. The (Euro)DOCSIS standard was introduced in the networks worldwide in the early 2000s. Various versions have been defined in the meantime: versions 1.0, 1.1, 2.0, 3.0, 3.1 and 4.0 which version after version, among other things, achieved increased speeds and applied improved security techniques and advanced error correction methods.\nThe extension of the HF network is the home network. The challenge is to achieve the speeds of the HFC network in a home environment through good architecture and advanced Wi-Fi protocols.\nArchitecture of the broadband cable-TV network: Evolution from the coaxial\ncable-TV network to a broadband hybrid fiber coax (HFC) network; electrical and\noptical components of the HFC network\nData on the broadband cable-TV network: Physical and MAC layer standard:\n(Euro)DOCSIS, QoS and Data security in the broadband HFC network\nNetwork capacity of an HFC network\nComparison with other networks: xDSL, FTTx\nHome networks: architecture and standards, Wi-Fi in home",
+        "plan": "Being able to relate the services on a telecommunication network to underlying protocols.\nHave insight in the different aspects such as QoS, security, capacity related to services on the broadband cable-TV network and home network.\nBeing able to design cable TV-networks regarding capacity.\nBeing able to critically study a paper from literature\nBeing able to present in English the essence of a technical article in a comprehensible way",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E012802",
+          "consulteLe": "2026-12-23",
+          "sha256": "250f0fa02d5d24d412f2fe1051bc77a8ef4c63cf82b2e05e0008f8c0f31456a9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E016210",
+      "titre": "Advanced Media Systems",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E016210",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The main goal of this course is to familiarize students with the key concepts in the advanced multimedia systems. Additionally, students are expected to gain practical experience of working with and creating advanced multimedia systems.\nVideo and Image Capture:\nCamera Calibration: Intrinsics, extrinsics, distortion models\nStereo 360° Video: projections, stitching\nLight Field Cameras: Plenoptic function\nHolographic Capture: Interference pattern acquisition\nGenerative AI\nVisual Content Synthesis: diffusion and denoising process\n3D-Aware Generative Models\nDetection: deepfake detection and provenance verification\nData Representation:\nVideo: GOP structures\nLight Fields: LF parameterizations (2D-4D), refocusing\nVolumetric Video: implicit neural representations (e.g., NeRFs), sparse kernel- based representations (Gaussian Splatting)\nAudio: spatial/ambisonic audio (1st–8th order)\nCompression Techniques:\nImage/Video Compression: H.265/HEVC, H.266/VVC\nAI Image/Video Compression: JPEG AI\nAudio Compression: spatial codecs (Higher Order Ambisonics (HOA), Dolby-\nAtmos)\nRate-Distortion Theory & Metrics: PSNR, SSIM, MS-SSIM, VMAF\nMedia Storage and Streaming\nContainer Formats: MP4, Matroska (mkv)\nAdaptive Streaming: DASH, MPEG OMAF (360/VR)\nDisplay and Interaction Systems\nStandard Displays: HDR\nVR/AR Displays: HMDs (e.g., VR headsets), latency, tracking systems\nLight Field Displays: Integral imaging, multi-plane\nHolographic Displays: SLM-based systems, synthetic aperture, true 3D light wave reconstruction",
+        "plan": "Gain in-depth understanding of the physical and computational principles behind multimodal data acquisition.\nFormulate and analyze representation models for audiovisual data.\nUnderstand and apply advanced compression theory to multimodal data.\nDesign and model efficient systems for media transmission and visualization.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E016210",
+          "consulteLe": "2026-12-23",
+          "sha256": "90f6565cfe1646aa5a0ef1ba1e733671b22e73e01eb97a712a49e6b5692cc9bb"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E016220",
+      "titre": "Computer Simulation",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E016220",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course introduces students to the fundamental concepts and techniques of simulation, an essential tool in modern computer science. It bridges theoretical knowledge in probability, statistics, and algorithms with practical computational methods. The course aims to equip students with the ability to design, implement, and critically assess simulation models for research and real-world applications.\nGeneration of random numbers: linear congruential generators, shift-register\ngenerators, jump-ahead algorithms; inversion method; rejection method; ratio\nmethod.\nMonte Carlo estimators, confidence intervals, bootstrapping, and resampling.\nQuasi–Monte Carlo.\nSimulation of spatial and spatio-temporal processes.\nDiscrete-event systems: events, event list (agenda), handlers.\nImportance weighting and other variance reduction techniques.\nRare events: importance weighting, splitting, cross-entropy method.\nErgodicity, stationarity, burn-in period, regeneration, perfect simulation.\nOptimization and sensitivity analysis\nApplication to approximate counting problems",
+        "plan": "Being able to build simulation programs using state-of-the-art algorithms.\nHaving fundamental knowledge of how correlation, variance, simulation. length and replications influence the reliability (bias, MSE) of the estimation.\nBeing able to interpret and report simulation results correctly.\nUnderstanding the rare events, extremely large state space, etc.\nBeing able to reflect on the value of simulation results for analysis design decisions.\nHaving knowledge of the most frequently used techniques and algorithms for simulation-based optimization.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E016220",
+          "consulteLe": "2026-12-23",
+          "sha256": "47d7c870beeb43b28dbd39135893f05449826f59cc87937d2101fe921603c6e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E016340",
+      "titre": "Probabilistic Graphical Models",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E016340",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Probabilistic graphical models (PGM) are powerful tools for representing complex inference problems and incorporating uncertainty into the reasoning process. As such, they find numerous applications in many domains, including machine learning, computer vision, natural language processing and computational biology.\nIncorporating uncertainties into reasoning and decision-making processes is especially important in high-stakes applications (e.g., health), where data is scarce, or the model structure is uncertain. The course gives a strong theoretical basis as well as practical insights into probabilistic graphical models and the corresponding inference mechanisms. The role of probabilistic graphical models in some of the latest developments in artificial intelligence (AI) is addressed (variational inference, variational autoencoders and diffusion probabilistic models).\nRecapitulation: basics of reasoning under uncertainty (including the concepts of\nrandom variables, discrete and continuous distributions, Monte Carlo\napproximations, foundations of Bayesian inference and its links to information\ntheory)\nBayesian statistics: MAP estimation, Expectation maximization (EM algorithm),\nBayesian model selection, choice of prior, Latent variable models, Gaussian\nmixture models\nDirected graphical models (Bayesian networks): Markov and Hidden Markov\nModels, Causal models\nNon-directed graphical models (Markov Random Fields, Conditional Random\nFields), Latent Linear models\nA unified treatment of probabilistic graphical models (directed and non-directed)\nas factor graphs; explaining connections to information-theoretic approaches.\nInference approaches: Exact inference, Markov Chain Monte Carlo (MCMC)\nsampling, Belief propagation, Bethe approximation, Variational inference, Mean\nField Approximation\nStructure learning\nSelected advanced topics (the role of PGM in modern artificial intelligence,\nVariational autoencoder, Diffusion Probabilistic models)",
+        "plan": "A very firm grasp of probability and information theory and how it is applied for learning\nBe able to view a probabilistic model in its components (prior, likelihood, etc.) and how they interact with each other\nProperly train a probabilistic model: choose a prior, inference method and likelihood for the problem at hand\nBe able to represent a complex inference problem as a probabilistic graphical model and apply appropriate inference mechanisms to solve it (like message passing and sampling)\nA strong foundation for comprehending unseen probabilistic techniques from literature and quickly notice their limitations\nGood understanding of some of the latest developments in AI that are based on\nPGM (variational autoencoders, diffusin probabilistic models)",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E016340",
+          "consulteLe": "2026-12-23",
+          "sha256": "bb0fb8f3a88d1384ee132be94453d3d1361b1ed1d7f42e091417b3977672c4d1"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E016341",
+      "titre": "Probabilistic Graphical Models",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E016341",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Probabilistic graphical models (PGM) provide a fundamental framework for representing complex inference problems and incorporating uncertainty into the reasoning process. As such, they find numerous applications in many domains, including machine learning, computer vision, natural language processing and computational biology. Incorporating uncertainty into reasoning and decision- making is essential, especially in situations where data is scarce,noisy or otherwise unreliable, or when the underlying relationships are not fully known. The course gives a strong theoretical basis as well as practical insights into Bayesian networks, undirected graphical models, their temporal extensions and the corresponding inference mechanisms (sampling, message passing and variational inference). The role of probabilistic graphical models in modern artificial intelligence (AI) developments is addressed within selected topics and seminars covering Bayesian neural networks, variational autoencoders, diffusion probabilistic models and message passing in graph neural networks.\nRecapitulation: basics of reasoning under uncertainty (including the concepts of\nrandom variables, discrete and continuous distributions, Monte Carlo\napproximations, foundations of Bayesian inference and its links to information\ntheory)\nBayesian statistics: MAP estimation, Expectation maximization (EM algorithm),\nBayesian model selection, choice of prior, Latent variable models, Gaussian\nmixture models\nDirected graphical models (Bayesian networks): Markov and Hidden Markov\nModels, Causal models\nNon-directed graphical models (Markov Random Fields, Conditional Random\nFields), Latent Linear models\nA unified treatment of probabilistic graphical models (directed and non-directed)\nas factor graphs; explaining connections to information-theoretic approaches.\nInference approaches: Exact inference, Markov Chain Monte Carlo (MCMC)\nsampling, Belief propagation, Bethe approximation, Variational inference, Mean\nField Approximation\nStructure learning\nSelected advanced topics (the role of PGM in modern artificial intelligence,\nBayesian neural networks, Variational autoencoder, Diffusion Probabilistic\nmodels, Graph neural networks)",
+        "plan": "A very firm grasp of probability and information theory and how it is applied for learning\nBe able to view a probabilistic model in its components (prior, likelihood, etc.) and how they interact with each other\nProperly train a probabilistic model: choose a prior, inference method and likelihood for the problem at hand\nBe able to represent a complex inference problem as a probabilistic graphical model and apply appropriate inference mechanisms to solve it (like message passing and sampling)\nA strong foundation for comprehending unseen probabilistic techniques from literature and quickly notice their limitations\nGood understanding of some of the latest developments in AI that are based on\nPGM (variational autoencoders, diffusin probabilistic models)",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E016341",
+          "consulteLe": "2026-12-23",
+          "sha256": "c65f954fece7cae90218d33a71a109472620c8e702de78126cb5a2ebfc464293"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E016360",
+      "titre": "Cognitive and Brain-Inspired Artificial Intelligence",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E016360",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course offers an interdisciplinary view of artificial intelligence. It is an in-depth course in addition to basic courses, such as Artificial Intelligence (AI) and Machine\nLearning (ML), and makes the connection between cognition, nervous systems and brains on the one hand, and new developments and major trends within AI and\nML.\nThe course handles 6 themes, chosen from but not limited to the following topics.\nCognitive sciences and the relationship to artificial intelligence.\nThe similarities and differences between natural and artificial cognition.\nThe interaction between evolution, environment and the individual and how this\nis relevant for AI.\nComputational creativity (definitions and metrics of creativity, generative AI).\nEmbodied cognition (Central Pattern Generators, active compliance, mechanical\noptimization of sensors and morphology, vision systems).\nArithmetic and learning in the brain (neurons and synapses, synaptic learning,\nself-organization, reward-based learning, back propagation).\nConsciousness (concepts related to consciousness, theories of consciousness,\nconsciousness in natural and artificial systems).\nEmotion (concepts of emotion, quantifying emotion, the contribution of emotion\nto cognition, decision making and learning).\nNatural language (the contribution of language to cognition, semantics, the\nunique position of the human species).\nImitation and learning from demonstration (situating imitation, the role of\nimitation in machine learning).",
+        "plan": "Consult interdisciplinary sources relevant to artificial intelligence, machine learning and robotics.\nIndependently assess and interpret interdisciplinary sources relevant to artificial intelligence, machine learning and robotics.\nBeing able to identify similarities and differences between biological and artificial cognition and intelligence.\nMastering the interdisciplinary jargon specific to cognitive sciences, artificial intelligence, machine learning and robotics.\nDisplay interdisciplinary insights relevant to artificial intelligence, machine learning and robotics.\nApplying an interdisciplinary insight to a well-defined problem in artificial intelligence, machine learning or robotics.\nAbility to communicate with colleagues about interdisciplinary work.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E016360",
+          "consulteLe": "2026-12-23",
+          "sha256": "03ade0249062b02f5e663ce849d04dfe7f2f1a9d6626c2bb94966b1cd88d4577"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E016712",
+      "titre": "Computer Graphics",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E016712",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Computer graphics deals with generating and manipulating images and virtual scenes with the aid of computers. Today it constitutes a core technology embedded in cell phone and computer displays, digital photography, film, video games, virtual and augmented reality, and many specialized applications. This course teaches the fundamentals of Computer Graphics, starting from image formation and rendering on a computer screen. The student is taught basic methodology to construct and manipulate complex graphical objects and virtual scenes using meshing, transformations, lighting, shading and texturing objects in 3D. We also address creating meshes from point clouds (acquired by devices such as LiDAR), as well as techniques for deformation of curves and surfaces and animation of objects.\nAttention will be devoted also to state-of-the-art computer graphics approaches, which are often based on deep learning and an emerging area of geometric deep learning.\nApplicable for the course of 6 ECTS (course offering A):\nDigital representation of images: Raster images, Vector images.\n2D and 3D transformations; Quaternions and rotation\nViewing in 3D: Projections; Synthetic camera model; Conceptual and practical\nviewing models, clipping, rasterization\nMeshes: Mesh generation, compression and subdivision strategies\nPoint clouds and Scene graphs: Point cloud meshing; Space partitioning (Octree,\nBSP-tree, k-d tree), factals\nIllumination and Shading: Phong model, Gouraud and Phong shading, Elements\nof Ray tracing, Ray casting and Radiosity\nTexture synthesis and texture mapping\nCurves and Surfaces: Bezier curves, Splines, NURBS, Rendering curves and\nsurfaces\nAnimation: kinematics, dynamics, motion capture, boids, particle systems\nDeep learning in computer graphics: Scene generation and animation using deep\nlearning; Deep geometric learning\nAdvanced topics and applications (medical image visualization; advanced\ntechniques for scene rendering or animation, virtual reality, augmented reality)\nApplicable for the course of 3 ECTS (course offering B):\nDigital representation of images: Raster images, Vector images\n2D and 3D transformations; Quaternions and rotation\nViewing in 3D: Projections; Synthetic camera model; Conceptual and practical\nviewing models\nMeshes: Mesh generation and subdivision strategies\nPoint clouds and Scene graphs: Point cloud meshing; Space partitioning (Octree,\nk-d tree)\nIllumination and Shading: Phong model, Gouraud and Phong shading, Elements\nof advanced rendering (Ray tracing, Radiosity)\nTexture synthesis and texture mapping",
+        "plan": "To be able to distinguish basic graphics formats (raster and vector graphics) and to know their specific properties.\nTo understand, and to know how to apply elementary transformations in two and three dimensions, for translation, rotation and distortion of objects.\nTo understand and to know how to apply the concept of viewing in 3D: synthetic camera model, parallel and perspective projections, visibility in a display window.\nTo be able to apply illumination and shading to the generated objects and scenes and to generate synthetic textures.\nTo be able to generate virtual graphical objects using graphics programming frameworks such as OpenGL, WebGL or VTK.\nApplicable only for the course of 6 ECTS (course offering A):\n• The student applies the basic principles of deforming curves and surfaces in\n• 3D.\n• The student understands the principles of animation.\n• The student understands the applications of computer graphics in specific\n• domains such as medical image visualization.\n• The student understands the applications of deep learning in computer\n• graphics.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E016712",
+          "consulteLe": "2026-12-23",
+          "sha256": "7f190ca2ca3b7f0ac51b0b3b570a8a0953aa663e01c01e4690c6d976471857be"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E017310",
+      "titre": "Cloud Storage and Computing",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E017310",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "As software systems are becoming more and more complex and fully intertwined with our daily lives, the need to operate these systems in a reliable and typically always-on manner is becoming more and more apparent. Companies with great ideas, can over the course of a few months time see global uptake of their software products, through proper use of cloud infrastructure in a pay-as-you-go model.\nThe goal of this course is to get to know how microservice based applications can lead to more agile ways of developing software and how the ensuing embrace failure mantra of distributed systems can be used to increase the reliability of said applications. The increased complexity of these multi-service applications can be countered by means of automation on numerous levels: introducing DevOps culture, CI/CD pipelines, infrastructure-as-code, testing automation, etc. Container technologies are identified as a prime candidate to deploy such microservices, while managing the complexity of running thousands of container instances is shown to be the work of a dedicated container orchestration platform. The course will provide students both theoretical and hands-on extensive knowledge of state- of-the-art techniques to develop, operate and support modern cloud-native applications.\nThis course builds on the knowledge gained in earlier courses on computer architecture, operating systems and computer networking.\nCloud concepts: pay-per-use, cloud offerings (IaaS, CaaS, PaaS, SaaS,\nFaaS/serverless, MaaS), public / private / hybrid / multi-cloud choices,\nstandards\nMicroservice based application design: concept of applications as loosely coupled\nservices, strengths and drawbacks, communication methods, patterns to\nincrease resilience in highly distributed environments, etc.\nDevOps: from source code to operational support\nVirtualisation: overview of container technologies (OS-level virtualisation,\nmicroVMs, sandboxing, trusted computing, WebAssembly, etc.)\nContainer orchestration: Kubernetes architecture and functionality\nInfrastructure-as-Code, automation / configuration management and\nprovisioning tools\nCloud Native Computing Foundation developments: service meshes, monitoring,\npolicy agents, artefact registries, etc.\nDistributed storage systems: file stores, object stores, block stores",
+        "plan": "Understand and be able to use the terminology dealing with cloud-based distributed systems, OS-level virtualisation and orchestration\nKnowledge of the drive and motivation behind microservice based applications\nDeep understanding of OS-level virtualisation types, along with strengths and weaknesses in terms of security and performance\nDeep understanding of container orchestration functionality, including attaching workloads to persistent storage\nThe ability to set up a Cloud-based application on a large public cloud vendor, using Infrastructure-as-Code tooling\nThe ability to set up a CI/CD pipeline transforming versioned source code into artefacts which automatically get tested and deployed on a container orchestration platform\nCommunicating and presenting domain-specific knowledge in a correct and clear manner, with the appropriate language skills, incl. the use of correct terminology",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E017310",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad94311a22d98596c2fa51ab4c436d08c99a5cce07c8c18f90823aba2e73fce8"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E017920",
+      "titre": "Design of Multimedia Applications",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E017920",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The main purpose of this course is to let the students familiarize with the most important concepts behind the design of multimedia applications. Moreover, the students will gain some experience with setting up multimedia applications, including integration of different subsystems.\nblock-based hybrid coding for digital video\nmeasuring image and video quality: objective vs. subjective distortion metrics /\nquality metrics\nstandards for compression of multimedia data (e.g., H.264/AVC, H.265/HEVC,\nH.266/VVC)\ntransmission aspects: error resilience and concealment\ncoding and compression of 3D meshes\naudio compression (e.g., MP3)\ncapita selecta: recent advances in multimedia technology\ndesign decisions & implementation aspects of complex & integrated multimedia\napplications\ndesign of concrete components of multimedia applications: computer exercises\n(specifically tailored to actual state-of-the-art technologies)",
+        "plan": "to understand, know, and be able to apply mathematical transformations that form the basis for the encoding and compression of multimedia data\nto understand and know current techniques for encoding multimedia data, and be able to implement (parts of) them\nto understand and know the structure and functionality of standards for coding of multimedia data\nto understand and know current techniques for error detection, resilience, and concealment, and be able to implement (parts of) them\nto be able to analyze specific functional multimedia applications and to identify the associated technology requirements, and to be able to design and deploy an integrated multimedia application",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E017920",
+          "consulteLe": "2026-12-23",
+          "sha256": "3835018d9538e904f01f902b13a2296d89585f4599a731b48b646be7e32972c2"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E017930",
+      "titre": "Parallel and Distributed Software Systems",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E017930",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course addresses various aspects of the design and implementation of parallel and distributed software. Students receive a state-of-the-art overview of parallel and distributed software systems and learn about different algorithms and software engineering techniques for this important class of software systems. The emphasis is on algorithmic and software aspects, with particular attention to the impact of hardware architectures on performance.\nBasic concepts, definitions, and classifications.\nPerformance metrics and limiting factors: speedup, efficiency, scalability,\navailability, Amdahl’s and Gustafson’s laws, CAP theorem, network models, node\nfailures.\nDistributed software: message passing, RPC, RMI, marshalling, message-\noriented middleware and services.\nAlgorithms for coordination, consensus, and anonymous networks.\nIdentification and definition of functional and non-functional requirements for\ndistributed software systems.\nDesign of a software architecture that meets the predefined quality\nrequirements using the Attribute-Driven Design methodology and the use of\nsoftware patterns and design tactics.\nCloud computing models: service, deployment, and pricing models; cloud\nplatforms and programming models. (for Master of Science in Computer Science\nstudents only)\nMicroservices and containers (for Master of Science in Computer Science\nstudents only)\nHigh-performance distributed computing: MPI, communication patterns, problem\ndecomposition, case studies.\nShared-memory programming: data consistency, concurrency, synchronization,\ndeadlocks, thread safety.\nMonitoring and management of large-scale systems: measurements,\nautonomous management, control-theory-based management.\nAccelerators for artificial intelligence: kernels, thread and memory hierarchy,\ncontrol flow.",
+        "plan": "Recognize and understand the main algorithmic problems in parallel and distributed software.\nKnow the functions of middleware and the main architectures for parallel and distributed systems.\nExplain different parallel and distributed software models.\nApply basic strategies to solve algorithmic problems.\nTranslate software project requirements into technical and non-technical requirements and design a software architecture that meets these specifications.\nDevelop a basic design for parallel or distributed applications and assess their performance.\nTake scalability and performance into account when making design decisions.\nEvaluate and apply algorithms for standard problems.\nCritically assess alternatives before implementation.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E017930",
+          "consulteLe": "2026-12-23",
+          "sha256": "5d3aaa540cb42a808127def9929b43c5f809ef4ba3c720b5e7fbd1fa00e708fe"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E017942",
+      "titre": "Software Hacking and Protection",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E017942",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Since the start of the ICT-revolution, companies, organizations, private citizens, governments, and society at large have come to depend more and more on software. Today, software benefits many aspects of our private and public lives. At the same time, it is a key enabler of many business models. Software can also be abused and weaponized in various ways, however, to disrupt private lives, business models, and society at large. There hence exists a strong need to defend (systems running) software against a range of attacks. Doing so requires defensive software protection knowledge and skills, but also offensive training. After all, poachers make the best gamekeepers. Moreover, at the technical level, the required skills largely overlap: many technically neutral methods and tools can be used offensively as well as defensively, the difference solely depending on whether the targeted software is malware or goodware.\nIn this course, we focus on the technical knowledge and skills, so-called hacking skills, required to attack and protect software assets. These assets are the most valuable and sensitive parts of programs that need to remain confidential in the face of reverse engineering and of which the integrity needs to be maintained in the face of software tampering attempts. We study and practice a wide range of software analysis and tampering techniques, including side channel and fault- injection techniques that rely on physical implementation features, as well as protections such as obfuscations that aim to mitigate unauthorized uses of those techniques to protect assets and their security requirements. We study and practice the complex tasks of deploying good combinations of protections and of evaluating the achieved levels of protection, including the design and execution of empirical experiments in the domain of reverse engineering and software protection. Furthermore, we study and practice how to use a range of software analyses and forensic techniques to analyze and detect malware, as well the techniques that malware authors deploy in an attempt to evade detection.\nThe attacks and mitigations in the scope of this course are commonly called machine-at-the-end techniques, as they are deployed by parties that have (almost) complete control over the end devices on which they attack and analyze the software, such that they don’t need to rely on exploitable vulnerabilities for their attacks and analyses. This course hence complements the courses on\nInformation Security, which focuses on cryptography to counter machine-in-the- middle attacks; Secure Software and Systems, which focuses on (often remotely) exploitable flaws and bugs in software designs and implementations; and Network\nSecurity, which focuses on attacks with which network infrastructures are penetrated.\nThis course builds on the knowledge gained in earlier courses on computer architecture, operating systems, and programming in low-level languages (C,\nC++).\nContext: machine-at-the-end attack model, software assets, security\nrequirements, security economics\nStatic reverse engineering tools and techniques: interactive disassemblers,\ndecompilers, pattern matching, etc.\nDynamic reverse engineering tools and techniques: debuggers, hooking,\nemulation, tracing, statistical analysis, symbolic and concolic execution, taint\nanalysis, delta analyses, fuzzing, etc.\nSoftware tampering techniques, static and dynamic\nSoftware obfuscation techniques (layout, design, code, data)\nPreventive software protection techniques: anti-debugging, anti-tampering, anti-\nemulation\nSoftware protection evaluation and validation methodologies, incl. the design,\nexecution, and analysis of empirical experiments with human subjects\nSoftware asset risk management approaches, decision support for software\nprotection, impact on software development life cycle\nPhysical attacks based on side channels and fault injection\nMalware analysis, detection, and classification techniques\nDomain-specific attacks and defense on assets embedded in software:\ncryptographic assets, machine learning models, and possibly others\nHardware support for code and data confidentiality and integrity",
+        "plan": "Understanding of the machine-at-the-end attack model, including its relevant constructs, models, and methods.\nDevise appropriate machine-at-the-end attack strategies based on knowledge about the targeted assets and applications.\nKnowledge of, a deeper understanding of, and experience with the tools and techniques commonly deployed in machine-at-the-end software attacks.\nExecute a range of machine-at-the-end attack steps on software (reverse engineering, software tampering) as part of attack strategies.\nExtended knowledge of the techniques used for software protection against machine-at-the-end attacks, understanding their limitations and the need to combine and layer multiple techniques to obtain useful protection.\nDeploy software protection tools effectively and efficiently.\nUnderstanding strategies for and the complexities of deploying, evaluating, and validating software protections, including applicable risk management approaches.\nKnowing how to design, execute, and analyze empirical experiments involving human subjects for expanding the knowledge in software protection and machine-at-the-end attack models, including threats to validity.\nKnowing the different types of malware and their core features.\nUnderstanding the most used malware detection, classification, and analysis methods, and how malware tries to evade those.\nBeing able to deploy forensic malware analysis techniques and tools.\nCommunicating domain-specific knowledge in a correct and clear manner, with the appropriate language skills, incl. the use of correct terminology.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E017942",
+          "consulteLe": "2026-12-23",
+          "sha256": "a912a3003230cd0d5711cc50e27056003441a1e2d34ca6be282f6879e683a2f7"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E017950",
+      "titre": "Secure Software and Systems",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E017950",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Software systems control a large part of our lives and society at large, and process an ever-growing amount of personal and private data. The security of these systems is thus of the utmost importance: a small design flaw or implementation bug in the code of such a system can lead to a loss of confidentiality (for example, leaking private data), a loss of integrity (for example, an attackers being able to take over control of the system), and availability (such that legitimate users can no longer access the system). Unfortunately, most software is riddled with such bugs.\nThus, it is of the utmost importance to prevent the exploitation of bugs or flaws. To do so, we need to understand how exactly an attacker can leverage which bugs into working exploits. This will provide insights into how we need to mitigate the impact of such exploits, and how to prevent these bugs from being exploitable. By appropriately limiting the programming constructs used when developing software, some classes of exploitable bugs can even be eliminated entirely.\nIn this course, we will exploit, mitigate, and prevent vulnerabilities in software systems. We focus on (remotely) exploitable flaws and bugs in software designs and implementations through which an attacker can gain (more) control over a system (escalation of privilege, remote code execution, ...), or can gain unauthorized access to information. We study the root causes of design flaws and implementation bugs, and study how these can be exploited by an attacker to violate the confidentiality, integrity, and availability of a system. We will pay particular attention to bugs caused by the use of lower-level programming languages such as C and C++. We furthermore study how we can find vulnerable constructs in code during testing. We study and apply methods that allow us to create code that inherently contain less vulnerabilities. We compare different ways to mitigate the impact of attacks (potentially aided by extensions of the operating system), which includes preventing entire classes of attack.\nThis course complements the courses Software Hacking and Protection, which focuses on man-at-the-end attack techniques, which are deployed by parties that have (almost) complete control over the end devices on which they attack and analyze the software, such that they don’t need to rely on exploitable vulnerabilities for their attacks and analyses; and Network Security, which focuses on attacks with which network infrastructures are penetrated.\nThis course builds on the knowledge gained in earlier courses on computer architecture (in particular on x86 assembly), operating systems, and programming in low-level languages (C, C++).\nvulnerabilities: classifications, bugs vs flaws, tracking, disclosure processes,\nundefined behavior\nvulnerability exploitation techniques: control data attacks, non-control data\nattacks, including HW-based vulnerabilities and exploitation (covert channels,\ntiming-based side channels, Spectre, Meltdown, ...)\nexploit mitigation techniques (diversification policies, integrity policies,\nsandboxing, hardware-based mitigations, ...)\nsecure software architecture, development and management, principle of least\nprivilege\nunsafe and safe programming languages, secure coding patterns, secure coding\nguidelines\ntools and techniques for detecting vulnerabilities: fuzzing techniques, sanitizers,\ntesting, model checking, symbolic and concolic techniques, …\ntools and techniques for maintaining and attestating system integrity\nsecurity and privacy by design applied to software and systems\nsecure software development life cycle aspects, software maturity models,\nDevSecOps, Shift Left, ...\nsystem threat modeling, security requirements\nsystem security economics and legal aspects of hacking and security issues, bug\nbounties, ...",
+        "plan": "Have an understanding of, and be able to use the terminology of basic aspects of systems and software security, of risks, security requirements, handling of security issues, policy options, legal limitations (ethical hacking, white hat vs. black hat, responsible handling and disclosing of sensitive information, ...).\nDeep understanding of vulnerabilities in software, being able to find them, analysing their impact, and constructing exploits for them.\nDeep understanding of preventive counter-measures and detection methods, being able to choose and apply and combine appropriate protections.\nCreating software systems that contain fewer vulnerabilities, and are able to resist exploits better.\nKnowledge of security by design software development principles.\nHave insight in attacks based on systems being implemented on specific hardware platforms (side channel attacks) and in protections to mitigate those attacks.\nCommunicating and presenting domain-specific knowledge in a correct and clear manner, with the appropriate language skills, including the correct use of terminology.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E017950",
+          "consulteLe": "2026-12-23",
+          "sha256": "18928ad079ca207b6ebf83ae6bb5ffc46d131a1e0759ec8df299418fba291a79"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E018130",
+      "titre": "NoSQL Databases",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E018130",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is a specialization course about NoSQL databases in which aspects of data management, that cannot be solved by conventional database technologies, are studied. Solutions to the problems of Volume, Variety, Velocity and Veracity are presented.\nIntroduction: characteristics of Big Data, the CAP theorem and BASE systems.\nDistributed database technology: client/server architectures, multi-database\nsystems, distributed storage and mobile databases.\nKey-value stores\nDocument stores\nColumn stores\nGraph databases\nQuery languages for tree and graph structures: XPath, JSONPath, Cypher\nFormal models for document structures\nSemantic indexing\nPolyglot database systems: design and usage",
+        "plan": "Knowing and understanding the basic concepts of NoSQL databases\nKnowing and understanding the solutions for distributed database technology\nUnderstanding the principles of enforcing a schema\nBeing able to work with different NoSQL systems\nKnowing query languages for NoSQL databases",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E018130",
+          "consulteLe": "2026-12-23",
+          "sha256": "b09154050e417877ecc09bffc076d145e13d7948c34be64f746fc3687a3173ed"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E018160",
+      "titre": "Knowledge Graphs",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E018160",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Managing data on one machine for one specific kind of use is fairly straightforward.\nIt is from the moment that that initial dataset needs to be shared with more than one application and needs to be combined with other datasets managed by other organizations on different machines, that more complex computer science and information technology problems arise. In this course we will deep-dive in the current state of the art in creating Knowledge on Web-Scale. Your personal data, data published publicly on the Web and data explicitly shared with you, becomes your Knowledge Graph that applications and services can use to assist you in your day to day activities.\nData scientists and engineers today claim 80% of their time goes to preparing and integrating the data: let us take you on a quest to fully automate data integration.\nData exchange: open or shared\nFindability, accessibility, interoperability, and reusability of data through the\nFAIR principles\nOpen data portals\nThe European Interoperability Framework\nThe search for a universal data model\nLinked Data and the RDF data model\nLinked Data serializations\nLogic with N3\nLinked Data architecture\nLinked Data Fragments\nEvent sourcing and Linked Data Event Streams\nRDF Stream Processing\nThe Open World Assumption\nConway’s Law\nCreating ontologies with RDFS and OWL\nMaking datasets discoverable with DCAT\nValidating RDF and building application profiles with SHACL\nWeb querying\nAn introduction to SPARQL\nQuerying a data source\nAlgorithms for evaluating queries\nFederated querying of data\nLink traversal\nTrust in the context of the Web\nA guest lecture by a European data-tech company or organization",
+        "plan": "Engage in discussion about the position, importance, and limitations of open data, shared data, and knowledge graphs.\nChoosing the appropriate Web API\nModeling data as RDF graphs\nPublishing knowledge graph on the Web from raw data\nDesigning a data architecture with fully automated data adoption and assessing trade-offs\nBuilding a Linked Data vocabulary and application profile in RDF\nInterpreting and creating SKOS, RDFS, and OWL descriptions\nInterpreting and designing for context\nValidating RDF data\nQuerying over heterogeneous interfaces on the Web\nPositioning the opportunities and challenges of knowledge graphs in a specific domain.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E018160",
+          "consulteLe": "2026-12-23",
+          "sha256": "e36efd9184622aed0da06d5e90f104d44e6f0d1ab59aca9e53fe7b7e18354550"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E018230",
+      "titre": "Recommender Systems",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E018230",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Recommender systems are techniques and algorithms that generate content suggestions based on personal interests of the user. These systems are typically used to cope with the problem of information overload on many online services such as Amazon, Netflix and Facebook.\nResearch on recommender systems is a recent domain, originating from research on information retrieval, machine learning and data mining. As with search engines, information or content will be retrieved (information retrieval) and presented to the end user. Unlike search engines that use the entered search terms, recommender systems will select content based on personal interests. A recommender system will automatically learn these personal interests (machine learning) based on the user behavior such as interactions with the service and any feedback. Learning these personal preferences is performed using large amounts of historical data in which specific patterns are identified (data mining).\nBackground and objectives of recommender systems for the various\nstakeholders (user, service provider)\nInput for recommender systems\nProcessing implicit and explicit feedback\nScaling and normalization of data\nData sparsity problems\nUnary data vs. rating data\nOutput of recommender systems\nPredictions vs. recommendations\nSocial aspects\nThe filter bubble\nPrivacy aspects\nNon-personalized recommender systems\nProduct-association rules\nPopularity metrics\nRecommendation algorithms\nContent-based recommender systems\nVector-Space model\nSimilarity metrics for content-based systems\nWord2Vec\nCollaborative filtering systems\nItems-based vs. user-based\nCollective intelligence\nSimilarity metrics for collaborative filtering\nCold start and scalability problems\nRestricted Boltzmann machines\nTrust networks\nMethods based on dimensionality reduction\nSingular Value Decomposition\nFunk SVD\nAdvanced recommendation techniques\nAlgorithms based on social networking data\nRule-based systems and case-based reasoning\nAlgorithms based on trust and reputation of users\nCombining algorithms in hybrid systems\nRecommendations using neural networks\nRecommender systems in practice\nRecommendation architectures\nImplementation aspects\nOptimizing calculations\nApplication domains\nEvaluation of recommender systems\nOffline evaluation\nEvaluation methodologies\nAccuracy metrics\nDecision-support metrics\nRank metrics\nOnline evaluation\nUser evaluation\nA/B testing\nAdditional quality metrics\nSerendipity\nDiversity\nUsefulness\nConfidence\nExplaining recommendations (explanations)\nActive learning for recommender systems\nContext-aware recommender systems\nContext dimensions\nContext generalization\nContextual pre-filtering, contextual post-filtering, contextual modelling\nRecommendations for groups\nAggregation of profiles vs. aggregation of recommendations\nAggregation methods\nAttacks on recommender systems\nAttack strategies\nDialog-based recommender systems\nInteraction between user and recommender system\nExpert-based systems",
+        "plan": "Modelling of user interests, interactions, and intentions.\nAnalysing and interpreting data originating from user interactions in the context of designing and developing a recommender system.\nDesigning a recommender system focused on a specific case.\nFormulating an evaluation methodology in terms of the goals of the recommender system.\nReporting and critically evaluating the results of a recommender system.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E018230",
+          "consulteLe": "2026-12-23",
+          "sha256": "304cecd4420e5333e3f679ecd93680163aa36b6eb13808f267188c3702a3b043"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E018240",
+      "titre": "Big Data Technology",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E018240",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The main purpose of this course is to let the students gain hands-on experience with the most important concepts of End-to-End Big Data Engineering. They will learn how to manage and visualize Big Data.\nData collection & Open Data\nWeb scraping\nData formats\nBig Data Systems\nSpark & Hadoop\nMapReduce programming model\nCloud AI & pre-trained models\nKnowledge Graphs & FAIR\nFAIR data principles\nLinked Data\nRDF databases\nData spaces\nGDPR basics\nData Visualization 101\nHuman Perception\nDesign principles\nInteraction\nData journalism\nData processing architectures\nStream management system (messenging, processing)\nBuilding blocks and principles of Big Data architectures\nLambda & Kappa architecture\nModern designs: Microservices, Data Mesh and Data Virtualization\nInformation retrieval\nInverted indexing\nQuery matching\nLink Analysis\nImage Retrieval\nImpact of LLMs on retrieval\nRecommender system\nNeighborhood-based\nLatent factor model\nEvaluation\nGuest Lectures from Belgian Big Data companies",
+        "plan": "Understanding the possibilities and limitations of Big Data technology\nUnderstanding the components of Big Data systems\nUnderstanding the industry applications of Big Data\nCombining Big Data components into a system architecture to meet specific product needs\nUnderstanding the Big Data life cycle\nCleaning Big Data for production use\nVisually and non-visually exploring Big Data\nCreating interactive dashboards over Big Data\nHandle datasets with multiple challenging dimensions (size, format, quality, …)\nDealing with high-velocity data via messaging and stream processing\nOvercoming data heterogeneity through semantic technologies",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E018240",
+          "consulteLe": "2026-12-23",
+          "sha256": "9ebd5cf2ebdb63bd7c438efa5e0086e05c5c0bf0bca726fa8236e044f9c4c8d4"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E018241",
+      "titre": "Big Data Technology",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E018241",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course addresses the technologies and design principles required to manage data at scale. It focuses on the challenges that emerge when data need to be distributed, heterogeneous, continuously generated, or when the data are subject to interoperability, trust, and compliance requirements. By covering data exchange, knowledge representation, stream-oriented architectures, and workflow orchestration, the course equips students with the conceptual foundation needed to understand and design scalable and responsible big data infrastructures.\nAn opening guest lecture positioning big data in societal, industrial and/or\nstrategic context\nKnowledge representation\nInteroperability\nStorage models\nSerializations and data formats\nWeb APIs for data storage and query answering\nFoundations of Big Data\nVolume, velocity, variety, veracity\nHistoric foundations and architectural concepts\nDivide and conquer strategies for dealing with volume\nVeracity and trust\nVerifiable Credentials\nIdentifiers and identity\nData spaces and contract negotiation\nFrom access control to usage control with ODRL and DPV\nVelocity and Streaming data\nStream processing\nPublish-subscribe protocols\nArchitectures such as extract-transform-load, event sourcing, medaillon, shift-\nleft, etc.\nCompliance and governance\nIntellectual property rights on data\nEuropean frameworks relevant to data\nVariety and AI: dealing with unstructured data\nScheduling, orchestration, and workflows\nWe include industry examples and lab sessions.",
+        "plan": "Explaining the main challenges of big data systems in terms of among others volume, velocity, variety, and veracity.\nExplaining distributed storage and processing architectures and the trade-offs.\nApplying appropriate knowledge representation, storage, and serialization technologies for specific data-intensive use cases.\nExplaining how interoperability can be achieved across heterogeneous data systems.\nExplaining and applying trust mechanisms in data ecosystems, including identifiers, digital identity, verifiable credentials, and usage control.\nExplaining and applying the legal and governance constraints that shape big data infrastructures, including privacy, intellectual property, and European data regulation.\nDealing with high-velocity data through stream processing, event-driven architectures, and messaging patterns.\nExplaining how heterogeneous and unstructured data can be exploited in AI- oriented systems.\nDesigning and orchestrating workflows for data-intensive applications using workflow and integration technologies.\nAssessing big data architectures with respect to scalability, interoperability, trustworthiness, and compliance.\nApplying core big data concepts and technologies in practical settings.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E018241",
+          "consulteLe": "2026-12-23",
+          "sha256": "dfdd7dfab246292658c2eed7b8dfde5389712d07ade02fd04e5b80080cbbb317"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E018520",
+      "titre": "Compilers",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E018520",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "A computer uses a machine language whereas programmes are written in a higher programming language. Compilers form the connection between the programmer and the computer. Beside computer architecture, the compiler is responsible for the performance of the machine. This happens in two steps. In the front end, lexical and parsing techniques are used to convert the source code to an intermediate representation. In the back end, optimization techniques and code generation techniques are deployed to map the representation optimally to the targeted architecture. In this couse, theoretical basic concepts are coupled to the implementation of a compiler used world-wide, and to a number of recent developments in the domain.\nIntroduction: Data structures for compilers, Overview of the different phases in\na compilation\nLexical analysis: Tokens and regular expressions, Finite automata\nParsing: Context free grammar, Predictive and LR parsers\nAbstract syntax: Semantic actions, Abstract syntax tree\nSemantic analysis: Symbol tables, Tyhpe checking\nActivation records: Stack window and local variables, Passing arguments\nIntermediary representation: Derivation tree, Translation of intermadiary code\nBasic blocks and traces: Canoncial trees, Conditional jumps\nInstruction selection: Algorithms for instruction selection\nLiveness analysis and register allocation: Liveness equations, Graph coloring and\nregister allocation\nData flow analysis: Data structures for data flow representation, Data flow\nalgorithms\nLoop optimizations: Reducible loops, Loop optimizations, Control flow analysis\nCode generation: pipelining and scheduling\nMemory optimisation: prefetching, loop transformations\nSupport for high-level languages: garbage collection, polymorphism, class\nhierarchies\nJust-in-time compilation techniques\nCapita selecta state-of-the-art compiler techniques",
+        "plan": "Understand and explain the structure of a compiler.\nUnderstand and explain the construction and operation of automata for lexical analysis.\nUnderstand, explain, and apply the construction and operation of various parsing techniques and their complexity.\nUnderstand and explain typechecking on abstract syntax trees.\nUnderstand, explain, and construct various representations of code, data, dependencies, and attributes.\nUnderstand, explain, and execute dependency analysis for liveness analysis and code optimization.\nUnderstand and apply instruction selection algorithms.\nUnderstand, explain, and apply graph coloring algorithms for register allocation.\nUnderstand, explain, and deploy intermediate representations for the generation of machine-independent code.\nUnderstand, explain, and deploy various loop analyses and transformations for code optimization.\nUnderstand, explain, and deploy various data flow analyses and related code optimizations.\nUnderstand, explain, and deploy static code scheduling and loop pipelining techniques.\nUnderstand, explain, and deploy the implementation of support high-level language features such as garbage collection, polymorphism, and class inheritance.\nProgramming basic compiler functionality (lexer, parser, semantic analysis, code generation, etc.) in a lab environment.\nProgram basic compiler functionality in a world-wide used, complex compiler, using its internal interfaces.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E018520",
+          "consulteLe": "2026-12-23",
+          "sha256": "1e120612d5f1d6218f1c55e58a5a65910076683925886db7a77e4c9e8eb20960"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E018700",
+      "titre": "Data Quality",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E018700",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is a specialization course in which mechanisms for safeguarding data quality are thought. A first part of the course deals with different methods to measure data quality. A second part studies algorithms that allow to detect and systematically repair errors in data. A third part deals with the problem of deduplication. Next, in a fourth part, the problem of outlier detection is treated and finally, a fifth part will focus on specific quality problems with temporal data.\nIntroduction to data quality\nMeasurement of data quality: ordinal systems, uncertainty models and cost-\nbased measurement\nBasics of constraint-based formalisms\nControl digits\nEdit rules: error localization, the Fellegi-Holt model, FCF algorithm\nThe Chase algorithm for functional dependencies\nData deduplication: Fellegi-Sunter model, string comparison, merging of\nduplicate data.\nOutlier detection: distance-based models, pivot index, spatial partitioning,\nisolation forests\nData quality in temporal databases: trend decomposition, change detection,\ncurrency",
+        "plan": "Knowing and understanding the basic techniques for measurement of data quality\nUnderstanding how consistency can be enforced and being able to apply this\nUnderstanding how a dataset can be deduplicated\nUnderstanding how outliers can be found\nKnowing and understanding specific quality problems with temporal data.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E018700",
+          "consulteLe": "2026-12-23",
+          "sha256": "88c44776316637813eb9e64f878d56a8f08f22ceef043964c388b4e454c3f665"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E019170",
+      "titre": "Internet of Things",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E019170",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "At an amazing pace, new devices, mainly embedded devices, are being connected to the Internet. This revolution will transform the traditional human-centric internet to an Internet of Things (IoT), thereby enabling a whole new range of intelligent services in domains such as manufacturing, health, smart homes, logistics, etc. The aim of this course is to give insight in the wide variety of platforms, wireless communication technologies and network protocols that are available to realize this Internet of Things.\n1 Introduction to IoT\n2 IoT hardware platforms and operating systems:\n3 Wireless communication technologies for IoT: physical layer and MAC layer aspects, wireless IoT standards including LPWAN technologies (LoRa, SigFox,\n1 IEEE 802.11ah, NB-IoT), IEEE 802.15.4(e), BLE and BLE meshing\n4 IP-connected smart objects and networks: IPv6 protocol stack for constrained devices, the 6LoWPAN adaptation layer, routing in multi-hop sensor networks\n5 Embedded web services and Web of Things: HTTP for constrained devices, the\n1 Constrained Application Protocol, discovery, device management (LWM2M), data models (LWM2M and IPSO)\n6 Other relevant standardization bodies and protocols: Open Connectivity\n1 Foundation, publish-subscribe (MQTT), Thread, initiatives of big industrial players, etc.\n7 Tracking, tracing and positioning\n8 IoT Security: threats and attacks, protection\n9 Recent evolutions in IoT: open standards on top of LPWAN, management of constrained networks, Industrial IoT",
+        "plan": "To describe the operation of current standards for IoT communication.\nTo understand and discuss the strengths and weaknesses of existing IoT communication solutions\nTo assess the impact of implementation decisions for an IoT system (e.g. choice of communication technology, interaction model, etc.)\nTo design communication protocols tailored to the constraints of embedded devices.\nTo evaluate the performance of an IoT communication solution.\nTo implement, assess and report on a recent IoT technology.\nTo be able to follow and understand future developments in the IoT domain.\nTo translate the requirements of a targeted IoT system into a concrete solution",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E019170",
+          "consulteLe": "2026-12-23",
+          "sha256": "20c4f219d468934f9b841ba07aeddc893268cbd247f89e011ac1bb437313f025"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E019370",
+      "titre": "Robotics",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E019370",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The field of robotics is a fast-evolving and increasingly prominent application area for artificial intelligence and algorithms. Robotics builds on advanced informatics tools to collect and interpret information from sensors, and to plan and perform actions based on this information. The goal of this course is to give a quick overview of selected hardware (such as sensors, actuators, and mobile computing) to then dive into concepts and methods used to design and program autonomous mobile robotics. The course will focus on sensor fusion, kinematics, dynamics, localisation and mapping, and machine learning. The course will frame the content through the presentation of use cases, such as mobile robots, human-robot interaction, and biologically inspired robots. The theories will be applied during hands-on lab work and a robotics project.\nA selection from the following topics:\nSensors and actuators for mobile robotics\nRepresentation of a robotic system and its motion by transformation groups\nBasic information acquisition principles: sensor properties, quantifying\ninformation; regularization; data fusion from static to dynamic contexts.\nDirect and inverse kinematics; underactuated systems; planning robot motions\nand steering with transformation groups, Denavit-Hartenberg formulation\nRobot-internal representations of its environment\nNavigation for autonomous robots: reasoning in a spatial environment,\nlocalisation, (simultaneous) localisation and mapping.\nIntroduction to advanced information acquisition: computer vision for robotics,\ninformation extraction from high-dimensional data based on central model of\nexpectations (a.o. pattern detection, compressive sensing)\nIntroduction to machine learning (artificial intelligence): acquiring information on\na system's model",
+        "plan": "Understand the breadth and challenges faced in the field of mobile robotics.\nHave entry-points to the literature and current work about robotics, sensor processing and robot control applied to a variety of autonomous robotic tasks.\nUnderstand the assumptions and rationale behind data interpretation, information extraction and artificial intelligence/machine learning applied to mobile robotics.\nPropose, analyse and compare different hard- and software options for sensing and actuation in mobile robotics.\nRepresent simple motion systems with matrix groups, examine their possibilities and limitations, derive control laws for selected mobile robots.\nUnderstand simple planning strategies for mobile robots.\nRealise and exploit the importance of a full problem formulation, including representation of (expectations about) the environment, for information interpretation by mobile robots.\nUnderstand a selection of application domains for mobile robot technology.\nUnderstand, appreciate and apply the broad, interdisciplinary perspective on robotics applications, such as human-robot interaction and biologically inspired robots.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E019370",
+          "consulteLe": "2026-12-23",
+          "sha256": "a5f8cca8e163b575f0e9fe4a1b8da5c4ee58faa1acd3adb69a802b0c354ff481"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E019380",
+      "titre": "Intelligent Robot Manipulation",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E019380",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Please mark: this course has a numerus clausus. The number of students admitted to this course per academic year is limited to 12. The students are selected on a random basis. Prospective students must add the course to their curriculum in Oasis no later than September 20 (12:00 pm). After that, the 12 places will be assigned randomly to the students who have subscribed to the course before this deadline. The list of selected students will be published no later than September 23.\nThe faculty's student administration organises the random selection. The students must comply to the initial competences of the course. If not selected, the course will be removed from the curriculum by the faculty's student administration.\nToday, robotic manipulators are used for all kinds of repetitive tasks in industrial applications. However, applying robots in small businesses or homes is much harder. Major obstacles of robot manipulators in small-scale contexts are safety, dynamic environmental factors, extremely high task variability, etc. This course discusses the fundamental and practical challenges of deploying robotic manipulators in small-scale dynamic environments. We discuss various theoretical aspects, which are then explored in a real-world setting. For this, students will work on a physical setup with a collaborative robotic manipulator. Upon completing this course, students can deduce the theoretical concepts in integrating intelligent robotic arms for challenging tasks, such as folding laundry or order picking, and put them into practice on physical setups.\nThe course provides an overview (theory and practice) of the various aspects of intelligent robotic manipulation systems:\n1 Application of intelligent robot manipulation\n2 The robot manipulator in its environment: mathematical representations and transformations, kinematics\n3 Planning and control\n4 Multimodal sensing, object detection and localisation\n5 Simulators for robot manipulation\n6 Bridging the SIM2REAL gap: learning from synthetic data\n7 A control (eco)system for robots\n8 System integration of intelligent robot manipulators",
+        "plan": "Understanding the challenges involved with the integration of intelligent collaborative robotic manipulators.\nUnderstanding the mathematical representations and transformations involved in the context of robotic manipulation.\nUnderstanding the different components of a robotic manipulator system.\nBe able to apply the various components of a robotic manipulation system on a\n(real-world) physical (robot)platform.\nBe able to apply the different components of a robotic manipulation system to new contexts.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E019380",
+          "consulteLe": "2026-12-23",
+          "sha256": "0ab95ed9ba120d257298ecc203aceed600dbbdd356d907535795e6efb77bd858"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E019400",
+      "titre": "Information Security",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E019400",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Teaching basic concepts about information security (mathematical base, applications and legal aspects)\nTeaching to apply security techniques\nIntroduction: security aspects and objectives, possible attacks\nSecurity techniques: mathematical basis for encryption, cryptographic\nalgorithms and protocols\nApplications: network built-in security, private key/certificate storage, intrusion\nprotection, biometric systems, security project\nSecurity Standards: standards\nLegal Aspects: computer crime, privacy and protection of personal data, e-\ndocuments",
+        "plan": "Understanding security services (confidentiality, authentication, etc.).\nUnderstanding the operation of security mechanisms (encryption, Firewall, biometry, etc.).\nEstimating the necessary resources to crack cryptographic security mechanisms.\nUsing security mechanisms to achieve security functions.\nRecognising the complexity of achieving good information security.\nRecognising the social and legal aspects of information security.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E019400",
+          "consulteLe": "2026-12-23",
+          "sha256": "0e436c83c1b4f73deb67f64651becbef48fa2feeb71bf10534d6bd862246cb7f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E031110",
+      "titre": "Digital Electronics",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E031110",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is offered in the Bachelor's Programmes in Electrical Engineering and\nComputer Science Engineering, and follows basic courses on electrical networks and computer architecture.\nThe goal of this course is to introduce the student into the design methodolgy of logic-level digital circuits. We make the connection between the physical properties of CMOS gates and their implications for circuits and systems. Starting from the necessary mathematical foundations (switching algebra) we analyse the major optimization algorithms. The use of modern, state-of-the-art computer-based design tools is addressed during the labs.\nAs such, this course is a preparation to systems design courses at the R/T and systems levels and advanced computer architecture, offered in the Master's\nProgrammes on Electrical Engineering and/or Computer Science Engineering.\nDigital systems and design\nLogic-level circuit models: Boolean algebra and function, implementation\nproperties in CMOS\nOverview of digital building blocks and technologies and their properties\nAlgorithms for synthesis of networks of logic gates and synchronous finite state\nmachines\nSynchronous behaviour and its implementation: analysis of feedback circuits,\nmemory elements, communication between synchronous automata,\ndecomposition and composition at the logic level\nTesting of digital systems\nDigital design in practice: behaviour description in VHDL, following the digital\ndesign trajectory, realisation of a design on FPGA",
+        "plan": "To be able to specify Boolean functions and synchronous finite state machines and interpret such specifications.\nTo be familiar with some basic algorithms for combinational and sequential logic design and to be able to apply them to small examples.\nTo thoroughly understand the principles of synchronous design and the requirements for correct operation of synchronous digital circuits.\nTo be familiar with the available technologies for realising digital systems and to have a basic understanding of the origin of physical properties such as delay and power dissipation.\nTo be able to describe simple digital systems in VHDL and to be able to verify their operation using simulation and automated testbenches.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E031110",
+          "consulteLe": "2026-12-23",
+          "sha256": "a54b609e59b911fcf510f058d6c92c0397778ea5c787342bb762572b6b69389a"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E031251",
+      "titre": "Design Methodology for FPGAs",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E031251",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The goal of this course is to familiarise students with different aspects and phases in the design of complex hardware/software systems. First, we build on the competences gained from the course Digital Electronics and we elaborate on models of computation, architecture exploration, hardware/software partitioning, hardware design at RT and system level, and interface synthesis. We also discuss the very important aspect of data transfers and memory use and elaborate on\nCAD, verification and testing of digital systems, and on real time scheduling and power optimization.\nSoC, embedded systems and performance measures\nModels of computation\nSystem specification techniques and design languages\nHardware architectures\nHardware design at RT and architecture level\nComputer-aided design\nFunctional verification, validation and testing\nOptimisation of data transfers and memory use\nHigh level synthesis and system design\nArchitecture exploration\nHW/SW partitioning\nHW/SW interfaces\nRTOS\nDynamic power management in systems\nModern complex system design trajectories",
+        "plan": "Being able to draw Pareto curves\nBeing able to analyse and use control and timing concepts in digital systems\nBeing able to design a complex digital system in a hierarchical way\nKnowing how to use programmable components such as FPGAs to implement a digital system\nKnowing the different sorts of interfaces and how they can be designed\nUnderstanding how the design of a memory hierarchy can influence the performance of a system\nBeing able to design and simulate test benches\nBeing able to recognise the impact of performance measures on the implementation\nKnowing how to systematically explore the design space\nKnowing what an RTOS is and how it differs from another OS\nBeing able to perform a hardware design from specification to final realisation in reconfigurable hardware",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E031251",
+          "consulteLe": "2026-12-23",
+          "sha256": "f968100eec5c50a0e4e752bf40d64a4bfeb2e8035fb4eca20f4cd2ea3bee343b"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E031710",
+      "titre": "Research Project",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E031710",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The students review a specified scientific research topic by performing a scientific literature search. They present their findings in writing in a structured manner. The content should be correct, should be written down formally and should be structured up to scientific standards. Students acquire competences that are a.o. essential to successfully carry out a master thesis.\nStudents will be taught about scientific literature search and scientific writing. They will apply this knowledge, in groups of typically 4-5 students, to a specified topic.\nThe different topics are embedded in research domains close to the educational programmes of the students. Each group will be coached by a senior researcher.",
+        "plan": "Perform a literature search in the scientific literature.\nAnalyse research results of others and research methologies in an objective and critical manner.\nBe aware of ongoing evolutions in the field of interest, improve competence to expert level.\nCooperate in heterogeneous groups.\nReport on technical or scientific subjects in writing.\nCommunicate also in English about the field of interest.\nAct in an ethical, professional and social way.\nInterpret the historical evolution of own field of engineering and its social relevance.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E031710",
+          "consulteLe": "2026-12-23",
+          "sha256": "1c5a0e423cb2c0f93a88b487b11fe1dd2384e0fdce80d058883aa75fe64114f1"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E031800",
+      "titre": "AI Research Seminar",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E031800",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Research in classical as well as new fields within the broad domain of Artificial\nIntelligence is rapidly growing, with numerous contributions every month both from the academic world and from industrial research organizations. Keeping track of the main trends and selecting contributions to study in depth is not obvious.\nThe goal of this course is to give students experience in critically following up and filtering recent AI research publications, as well as in processing and presenting them, with particular attention to the possibilities (and limitations) of very recent developments (e.g., in generative AI).\nThis course will be part of the list of elective courses for the Major in AI within the\nMaster of Science in Computer Science Engineering.\nThe course consists of different main parts:\n(1) introductory lectures,\n(2) expert presentations,\n(3) literature selection, and\n(4) in-depth presentations by students.\nGiven the flipped classroom setting of parts (3) and (4), the number of lectures\ndevoted to each part depends on the number of registered students.\nPart (1): introductory lecture(s):\nThe purpose of the course will be explained, with a map of the AI research\nlandscape (sub-areas and the most important conferences and journals), with\nsome guidelines on how to follow up on AI, and how to critically read and\npresent AI research papers.\nPart (2): expert presentation(s):\nInvited AI experts will present some of the most recent advances in the\nfield. Given the extremely rapid evolution in AI, the topic of these lectures\ncannot be determined long in advance. However, advances in the domain of\ngenerative AI (GenAI) are likely candidates, due to the recently increased public\naccess to powerful GenAI applications.\nPart (3): literature selection:\nIn groups of 2 to 3, students will be instructed to explore recent AI literature,\nalong a number of pre-selected topics. The students will make a choice of up to\n3 candidate (narrow) subdomains, to be pitched to their peers in a flipped\nclassroom setting. The selected papers must be timely and of high quality (e.g.,\npublished as full-length papers in recent editions of top conferences such as\nICML, NeurIPS, KDD, AAAI, IJCAI, ACL, EMNLP, NAACL, RSS, ICRA, IROS, ICCV,\nIJCAI, ECAI, ECML-PKDD, and others subject to approval, or top AI journals).\nThe chosen topics must differ from the topic of the Master thesis.\nBesides more fundamental research directions (e.g., advances in energy-based\nmodels, or techniques for model de-biasing), there should also be an applied\nresearch direction, related to one of the expert presentation topics, and for\nwhich open source resources are available (e.g., retrieval-augmented\ngeneration). For that topic, the students will pitch their own idea for a potentially\ninnovative application.\nIn consultation with the students, the lecturers will decide on one topic to be\nprepared for an in-depth presentation in Part (4).\nPart (4): in-depth presentations by students:\nEach group of students will present their selected topic, in an in-depth\npresentation. In case the applied topic was selected, this will involve presenting\na small-scale demo application.\nAfter each in-depth presentation, each student submits a short assessment,\nproviding:\na summary of top methodological novelty / main contribution in the presented\nwork,\nand a peer-assessment in the form of anonymous constructive qualitative\nfeedback along different dimensions (educational qualities, technical clarity\nand correctness of the presentation, quality of the answers to questions).\nColleagues or other external experts will be invited where needed, to participate\nin specific sessions.",
+        "plan": "Ability to critically read recent AI research papers, critically understand the main contributions and insights generated, present this understanding to an audience of peers, and engage in a dialogue with the audience in a Q&A session.\nAbility to critically follow and interact during AI research presentations given by peers.\nIn-depth knowledge of some well-chosen recent research directions in AI.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E031800",
+          "consulteLe": "2026-12-23",
+          "sha256": "ec83a8fe407e028eb192b21bd011442fae4079a04d5a288cca057a21833a0945"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E032322",
+      "titre": "Sensor Based Measurement Systems",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E032322",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course covers the electronic measurement of several physical quantities, using sensors, data acquisition and signal processing. This course is divided into two parts. Part 1 describes the general characteristics of a measurement system: principles of signal conditioning (sensor principles, data transmission, data acquisition and signal processing) and characterisation (static and dynamic). Part 2 describes examples for measuring strain, pressure, gasses, temperature, humidity, displacement, power consumption, acceleration,... Attention is paid to sensors made by MEMS technology.\nPart 1: signal conditioning, characterisation\nPart 2: analogue sensors, digital sensors\nExtra document: introduction of the group work",
+        "plan": "Understand and describe the operation of sensors and signal conditioners\nDealing with inaccurate measurement data in a judicious way; eliminate or take into account interferences and digitizing artifacts.\nProgramming of microcontrollers for data acquisition and programming in\nPython to process measurement data.\nCollaborate in a small group on a project to design and realize a practical sensor based measurement system.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E032322",
+          "consulteLe": "2026-12-23",
+          "sha256": "f14b84035fa5c5bb65764223ff6ddd031c9b7be76723a880f9b3680dec0c3fb9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E033702",
+      "titre": "Hardware-design Project",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E033702",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is aimed at the effective application, in a team context, of the design principles taught in the compulsory courses, and of the detailed knowledge acquired in the elective courses. It should enable the student to make a design in accordance with the main subject that the student has chosen and his or her choices in the core curriculum. Realisation of the design means actual hardware design, fabrication, evaluation and debugging. As the course is followed by students from the programmes Electrical Engineering (options ECS and CIT) as well as Computer Science Engineering (Embedded Systems), projects are offered out of which the respective students can make an appropriate choice. 1 project for each group of 3 to 4 students is foreseen.\nElectronic Design Project",
+        "plan": "To transform theoretical knowledge from other courses into practical applications.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E033702",
+          "consulteLe": "2026-12-23",
+          "sha256": "e830b8af0f43c693ff81887afde9ef10fc9d01e48a124578e196351c15b491ec"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E033710",
+      "titre": "Design Project",
+      "credits": 9,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E033710",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course focuses on the actual application of design principles in a team of students. These design principles are taught in the compulsory courses and in the optional courses. More specifically, this entails that the students work together on a project in the form of a challenge that they must successfully complete by the end of the academic year. This project is carried out by the entire group in mutual division of tasks, both on a technical level and in terms of project leadership.\nEveryone will have to fulfill their role in order to jointly realize the project.\nStudents go through different phases of the software development process, ranging from idea generation to realization of a proof of concept, which meets the proposed challenge. Our challenges are usually linked to external companies and organisations, or they are generated based on a societal challenges or originate from a research idea.\nThe main goal is to emulate a realistic company environment for the execution of the project. This course enables the students to propose design assignments, defend the proposals, and execute them with in heterogeneous teams (with different backgrounds and interests) in accordance to the chosen courses in their respective curricula. The project realization takes place by the whole team, with a dedicated task assignment, both technical tasks and project management tasks.\nExecution of the project is composed of: project management, analysis of the requirements, architecture design, detailed design and implementation, evaluation and validation, documentation and prototype design. The projects are also proposed to an (external) expert panel. Project groups vary in size between 6 and\n10 students, dependent on the projects’ requirements. The project management and the development of entrepreneurial skills, such as customer aware design, are an important part of the project.\nProject management and project methodology (incl. dedicated tools).\nAnalysis of the requirements.\nArchitecture design (software and/or hardware).\nDetailed design and implementation.\nPrototype design and evaluation.\nDocumentation.\nProduct finalization and cost budget/risk-analysis of the final project results.",
+        "plan": "Transfer theoretical knowledge from other course to practical applications.\nUtilize Design Thinking principles to identify user needs, brainstorm innovative solutions, and iteratively develop and refine prototypes.\nDefine clear and comprehensive requirements and design a software architecture that meet these requirements.\nRealize a prototype given a stringent time frame and limited means which meets the predefined acceptance & quality criteria.\nEfficiently prepare, organize and lead project reviews.\nMake a planning for a large development team and identify the dependencies.\nImplement the configuration management of complex projects.\nIdentify the risks of a project and design a mitigation plan.\nDocument a project in a professional way.\nPresent project results during a final pitch.\nCritically reflect on one's own thinking, contributions and actions within a team.\nCritically evaluate the use of (generative) AI and its impact on project outcomes.\nDemonstrate effective teamwork skills by collaborating respectfully and efficiently within the team, contributing to shared goals, resolving conflicts constructively, and reflecting on group dynamics and individual roles to improve team performance.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E033710",
+          "consulteLe": "2026-12-23",
+          "sha256": "cf2a84dfef723833bec2e455ac4b6a331fc104da8976f67dd43dac3171532ee3"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E034140",
+      "titre": "Parallel Computer Systems",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E034140",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course continues on the courses 'Computer Architecture' and 'Operating\nSystems'.\nThis course describes:\nmodern high-performance microarchitectural techniques implemented in\ncontemporary microprocessors for exploiting instruction-level parallelism and for\nbridging the memory wall;\nmethods for exploiting thread-level parallelism, including fundamentals of\nshared-memory multiprocessors, multicore and manycore processor\narchitectures, multi-threading;\nbasics of datacenter and supercomputer organization;\nimpact of technology including power/energy and reliability;\nfundamentals in systems performance.\nProcessor architecture\nExploiting instruction-, data- and memory-level parallelism\nSuperscalar processor architectures\nPipelining, in-order, out-of-order, speculative execution\nMemory hierarchy\nMultiprocessor architecture\nExploiting thread-level parallelism\nFundamentals of shared-memory systems\nCache coherency, memory consistency, synchronization\nMulticore and manycore architectures\nMulti-threading (simultaneous, fine-grained, coarse-grained, GPU)\nInterconnection networks\nData center and supercomputer architecture\nOrganization\nCost analysis\nPerformance, power and reliability issues – impact of technology\nIron Law of Performance, Amdahl’s Law\nDynamic and static power consumption, power- and thermal-aware design\nFault-tolerance, soft and hard errors, redundant computation",
+        "plan": "Understand and be able to describe the architecture and their impact on performance of superscalar processor architectures, shared-memory multiprocessors, multi-threading, datacenters, supercomputers.\nUnderstand and be able to describe the impact of technology on parallel computer systems.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E034140",
+          "consulteLe": "2026-12-23",
+          "sha256": "ba97b4346f684656440d6f2e2c80f5b3789ed463b5d066c38f198ecf14d98ba5"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E034500",
+      "titre": "Sustainable Computing",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E034500",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of the course is to make computer science engineering students aware of the importance of sustainability in computing and to cover techniques to improve sustainability across the computer system stack. The course is intended to give an overview of the impact of computing on sustainability and various energy efficiency aspects of computer systems and computing, ranging from production to use and end-of-life, from electronic circuits up to the applications, and for systems ranging from small mobile devices to large data centers.\nTopics to be covered in the course:\nLifetime of a computer system (from production, to usage, to recycling, to\nwaste) and its impact on sustainability\nPower, energy and thermal-aware management of computing systems\nModeling and measurement\nManagement at the hardware level: voltage and frequency management, re-\nconfigurability, dark silicon, heterogeneity, specialization\nManagement at the runtime level: operating system, hypervisor, language\nruntime\nManagement at the application level: QoS/SLA-aware computing, approximate\ncomputing\nManagement at the system level: mobile devices, multicore processors,\ndatacenters (cooling)\nInterplay of sustainable computing with performance, fault tolerance, reliability\nand security\nOptional topics: energy harvesting, intermittent computing, biodegradable\ncomputing, etc.\nThe course will have a strong emphasis on hot research topics in sustainable computing. The course will consist of theory lectures, seminar-type assignments and hands-on experiments through which the students will characterize and analyze the sustainability of modern-day computer systems.",
+        "plan": "Understand the impact of computing on sustainability.\nBe able to explain sustainable computing systems.\nBe able to measure and model the power and energy efficiency of a computer system.\nBe able to analyze and optimize computer systems for improved sustainability.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E034500",
+          "consulteLe": "2026-12-23",
+          "sha256": "45893f7f9b55f77e27a3fb46a2acba12b72a46c7067f99766da5e9937d5ec2cf"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E060240",
+      "titre": "Quality Engineering and Industrial Statistics",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E060240",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is an advanced course in applied industrial statistics. A primary course in probability and statistics is required.\nGoal: To teach the students a profound knowledge of industrial statistcs and familiarize them with common statistical tools for quality control, process monitoring and process improvement; to activate the knowledge through cases, projects and exercises - with pen & paper as well as with statistical software.\nIntroduction to quality systems: quality concepts, philosophies and systems\nMultidimensional data: Exploratory Data Analysis and Principal Component\nAnalysis.\nOverview of preliminaries (industrial) statistics: random samples, statistical\ninference, tests of hypotheses, point estimation of quality parameters,\nconfidence intervals for quality parameters\nSimple and multiple linear regression.\nStatistical process control: methods and philosophy of statistical process control,\ncontrol charts for variables, control charts for attributes\nOther process monitoring techniques and capability analysis: Cumulative Sum\nand Exponentially Weighted Moving Average control charts, other statistical\nprocess monitoring and control techniques, process and measurement system\ncapability analysis\nAcceptance sampling plan systems: acceptance sampling for attributes and\nvariables\nDesign and analysis of experiments: designed experiments, experiments with a\nsingle factor, analysis of variance (ANOVA), randomized blocks\nDesign and analysis of experiments: designed experiments with multiple factors,\n2 k factorial design, blocking\nDesign and analysis of experiments: fractional factorial designs, 2 k-p designs,\nconfounding, resolution,\nAnalysis of factorial designs: connection to regression models, dummy coding,\ncontrasts, post-hoc model adequacy check\nProcess optimization with designed experiments: response surface methods and\nother approaches to process optimization, Taguchi approach to quality and\nrobust designs\nImplementation of all these aspects using software for statistical computing, in casu R.",
+        "plan": "Being able to describe and quantify variability in quality data\nBeing able to select, execute and interpret the results of suitable hypothesis tests for quality data\nBeing able to build suitable models from measurement data using linear regression and interpret them correctly\nBeing able to perform one- and two-way ANOVA and analyse the results\nBeing able to select, design, interpret and assess the performance of suitable control charts\nBeing able to calculate and interprete process and measurement capability\nBeing able to set up suitable and effective experiments\nBeing able to select suitable techniques of acceptance sampling, dimension their parameters and reflect on the benefits and advantages of other techniques\nBeing able to critically reflect on the objectivity, validity and relevance of statistical results\nPossess sufficient working knowledge of R in order to correctly perform and interpret the discussed methods of industrial statistics and quality control\nHave sufficient theoretical insight into the fundamental assumptions and objectives of statistical methods to asses their range of applicability and limitiations",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E060240",
+          "consulteLe": "2026-12-23",
+          "sha256": "1b92511b2f0baf52c754080300173eca9cc9b83368a95cb6d5b194f7324e3e85"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E061330",
+      "titre": "Machine Learning",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E061330",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective of this course is to provide theoretical and practical insights into the use of contemporary machine learning in advanced practical applications. It also offers a broad perspective on recent evolutions in the field and a critical analysis of their impact on people and society. A theoretical framework is offered better understand the benefits and limitations of each technique, but the focus is on understanding how to correctly apply machine learning in practice. This course comes with a hands-on component, in which you learn to apply techniques, design multi-component AI-systems and learn to analyse their performance.\nFor the application of machine learning models, the Python programming language is used. Students are therefore expected to be fluent in Python programming and have previous experience with the Machine learning library Scikit Learn.\nBrief historical overview and revision of the most important fundamental\nconcepts of machine learning\nAdvanced unsupervised learning techniques for clustering, dimensionality\nreduction and density estimation\nDeep learning: theory and practical network design, transfer learning, deep\nunsupervised and self-supervised learning, attention and transformers,\nintroduction to recent technologies for large language models and image\ngeneration\nAdvanced probabilistic and Bayesian techniques, Gaussian processes, variational\nlearning\nRisks and pitfalls of powerful deep learning: algorithmic bias, overconfidence,\n(lack of) explainability, unfairness (and techniques to address them)\nImpact of recent evolutions in AI on society, ethical and legal considerations",
+        "plan": "Understand the fundamental principles and challenges of machine learning.\nUnderstand the mathematical background of some common and advanced machine learning models.\nImplement simple machine learning models and correctly apply machine learning libraries for more advanced techniques.\nAnalyse a new machine learning problem and address it by correctly applying the principles of machine learning and selecting suitable common machine learning models.\nUnderstand and critically evaluate the techniques presented in scientific literature on machine learning.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E061330",
+          "consulteLe": "2026-12-23",
+          "sha256": "112133ac7a905701d647e3a11aacc2f4cb6215a6112333eabc28e08bee113623"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E061335",
+      "titre": "Advanced Machine Learning",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E061335",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This advanced ML course builds on the foundations of\nArtificial Intelligence (E016350) and\nMachine Learning: Learning from Data (E061331).\nIt offers a unified, in-depth treatment of modern ML methods, integrating rigorous theory with practical implementation. The course emphasises mathematical foundations and hands-on Python work, preparing students for applications in research and engineering.\nPart I – Advanced Machine Learning\nReview of key ML principles and mathematical foundations\nAdvanced supervised learning: regression and classification\nKernel methods\nEnsemble learning\nAdvanced unsupervised learning: clustering and dimensionality reduction\nEM algorithm, latent variable models\nProbabilistic and Bayesian learning\nVariational learning and sampling methods\nGaussian processes\nActive learning and Bayesian optimisation\nPart II – Deep Generative Models\nOverview of generative modelling and probabilistic foundations\nGenerative autoregressive models\nrecap: LSTM, GRU\nTransformers\nVariational Autoencoders (VAE)\nInvertible models\nNormalizing Flows (NF)\nDiffusion Models\nEnergy-based Models\nGenerative Adversarial Networks (GANs)\nApplications in vision, language, and physics-informed learning",
+        "plan": "Understand the mathematical background, critically analyse, and clearly explain advanced machine learning methods, and apply them to complex data problems.\nCompare and justify ML model choices by weighing assumptions, data/compute requirements, generalisation, uncertainty quantification and calibration, and robustness; select the most appropriate ML method for a given application.\nCritically read, synthesise, and communicate research literature in advanced machine learning and generative modelling.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E061335",
+          "consulteLe": "2026-12-23",
+          "sha256": "0519b4bd2d512a7ff4d1e6727821f4f82f37220424c1a9138e3dbe85fcab286f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E061341",
+      "titre": "Natural Language Processing",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E061341",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "In various application domains, a substantial fraction of data comprises natural language text, e.g., web pages, news articles, magazines, blogs, tweets, Facebook posts, chat messages, etc. This purely textual information comprises useful information that would be a lot more valuable if it were interpretable for further automated computer processing (e.g., by conversion to structured information in databases). Unlocking the value of that information by developing techniques to interpret human language using computer algorithms is what Natural language processing (NLP) aims at.\nNLP is a field that combines computer science, artificial intelligence and linguistics and is generally aimed at enabling computers to solve tasks that involve understanding and/or generating natural language. These tasks that have to deal with human language are omnipresent in our daily lives and range from basic search (in web search engines), to automatic question answering or machine translation.\nIn this course, we focus on the processing of language in written form (and thus will not deal with, e.g., speech processing). More specifically, this course serves as an introduction to (1) Classical NLP, also referred to as Statistical NLP (SNLP) since it heavily relies on statistics and machine learning, as well as (2) Neural NLP, i.e., methods based on neural networks. In SNLP, computers are not directly programmed to process language, but typically learn how to process (or generate) language based on the statistics of an (often vast) corpus of natural language.\nMore recent models based on neural networks are typically trained end-to-end on the textual data, typically avoiding specific feature engineering and/or explicit definition of subtasks in Classical NLP (e.g., PoS tagging, dependency parsing) as pipelined steps towards the final end goal.\nGiven the extremely rapid evolution of the field of neural NLP, both in terms of research publications and open source models and software, we will encourage students to look into recent literature and share some of their insights with the group. In particular, after an in-depth introduction of the core building blocks of transformers and seminal model architectures, the students will read a recent transformer-based paper and summarize it in a short pitch to their peers.\nThe purpose of the course is to empower students with both theoretical and practical knowledge of the most important concepts and techniques in NLP, so that they know (1) the major NLP tasks (including text classification, sequence tagging, syntactic parsing, language modelling, machine translation), (2) the essential methods and frameworks (including both statistical NLP and neural network based methods), as well as (3) the practical implementations thereof (including modern software tools, e.g., Pytorch).\nIntroduction: what is NLP; basic NLP tasks, sample applications;\nClassical NLP\nTechniques for text classification (including Naïve Bayes, logistic regression)\nN-gram language models\nSequence tagging (including Part-of-speech tagging)\nConstituency and dependency parsing\nNeural NLP\nRecurrent sequence models\nNeural language models\nWord and sentence representations\nSequence to sequence models (including machine translation)\nTransformers: building blocks, seminal autoencoding and generative models\nNeural text matching methods (incl. contrastive learning objectives)\nFinetuning transformer models (incl. finetuning objectives, parameter-efficient\nfinetuning)\nRecent developments (incl. dense retrieval, retrieval-augmented generation,\nverifiers)",
+        "plan": "Know the basic NLP tasks and the methods to address them (e.g., text preprocessing, language modeling, parsing, sequence tagging, text classification, sequence-to-sequence tasks)\nExplain, apply and evaluate methods for NLP-based applications such as named entity recognition, machine translation, sentence classification or information extraction.\nHave insights in models based on learned representations (ranging from static word embeddings to pre-trained transformer models) and compatible neural network building blocks, to leverage these learned representations to solve custom problems in NLP.\nExplain and understand various types (e.g., intrinsic and extrinsic) and measures of evaluation.\nImplement and evaluate an NLP application using Python.\nHands-on experience in following up recent literature and deploying newly released models.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E061341",
+          "consulteLe": "2026-12-23",
+          "sha256": "0ed8e6a1d2ce22357d8d0c89dabb428e558a1614e172610c10cd068df4910baf"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E061350",
+      "titre": "Deep Generative Models",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E061350",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This elective course is located in the major Artificial Intelligence of the Master of\nScience in Computer Science Engineering, and we extend the knowledge acquired in the compulsory courses Machine Learning. Furthermore, the course is closely related to the elective courses Deep Learning, Robotics, Artificial Intelligence and\nMachine Learning based Natural Language Processing. In this course, we will zoom in on a specific class of models within machine learning, namely generative models. Naive Bayes, (Hidden) Markov Models and Bayesian Networks have already been discussed in the Machine Learning course, and in this course we expand the family of generative models with powerful and recent techniques from the field of deep learning.\nIntroduction and review: what are generative models, position within the field of\nmachine learning, graphical models, probability distributions.\nDeep learning: multilayer perceptrons (MLP), convolutional neural networks\n(CNN), loss functions, backpropagation, stochastic gradient descent.\nAutoregressive models: recurrent neural networks (RNN), LSTM and GRU,\ntemporal convolutions, dilated convolutions, transformer networks.\nVariational autoencoders: learning low-dimensional data representations, data\ncompression, reparameterization trick, ELBO, variational inference, discrete\nlatents, priors.\nAdversarial models: generative adversarial networks (GAN) and variants,\ntraining algorithm stabilization, evaluation of generative models, anthology from\nliterature.\nFlow models: change of variables theorem, invertible transformations,\nnormalizing flows, coupling layers, autoregressive flows.\nDiffusion models: forward and reverse processes, evidence lower bound (ELBO),\nmodel paramterisation, examples\nActive inference: state belief models, reinforcement learning, world models,\npreferred state as a reward alternative, free energy.\nApplications will be covered in all previous topics, including examples from\nrobotics, image processing, anomaly detection, natural language processing,\naudio, etc.",
+        "plan": "Understanding and clearly explaining the inner mechanisms and aspects of the covered generative models.\nComparing advantages, disadvantages and other properties of the covered generative models and selecting the most appropriate model for a given application.\nBeing able to implement a standard variational autoencoder, generative adversarial network, flow model and recurrent neural network in a deep learning framework, and being able to train and evaluate the models, and use the models to generate (new) data.\nUnderstanding and clearly explaining the main findings of a recent scientific publication within the field of generative modeling.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E061350",
+          "consulteLe": "2026-12-23",
+          "sha256": "cbbd7bdd4f05dedf8b4a625612eb385a9b2d5178bf227eeee6f6aee7bf6ea2ac"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E061360",
+      "titre": "Reinforcement Learning",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E061360",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Reinforcement learning is the third major category in machine learning, alongside supervised and unsupervised learning. This technique is used for sequential decision problems, where an agent takes actions that maximize its expected cumulative reward. Combined with deep neural networks, called deep reinforcement learning, this technique is used for control problems in many domains.\nThe objective of this course unit is to apply both the basic principles and modern paradigms for reinforcement learning, so that the student is armed to easily understand and frame new academic literature in this domain independently. Both single-agent and multi-agent situations are discussed. In a number of assignments, students gain hands-on experience\nModelling sequential decision making as Markov Decision Process\nConcepts, learning and planning for tabular reinforcement learning: value\niteration, Q-learning, SARSA, policy improvement theorem\nDeep Value-Based RL: Deep Q Networks (DQN), Double DQN, prioritized\nexpeirence replay\nPolicy-based RL: REINFORCE, Asynchronous Advantage Actor Critic (A3C),\nProximal Policy Optimization\nModel-based RL: uncertainty models, world models, model-predictive control,\ndeep end-to-end planning and learning\nmulti-agent RL: decentralized partially observable MDP, self-play, cooperative\nbehavior",
+        "plan": "Application of reinforcement learning on tractable environments\nAcquire knowledge and insights into the state-of-the-art in the domain of reinforcement learning, and being able to situate novel techniques in the subbranches of RL\nBeing able to critically assess latest scientific advances in the domain of RL\nImplement and evaluate modern techniques for deep reinforcement learning to solve concrete problem statements of sequential decision-making.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E061360",
+          "consulteLe": "2026-12-23",
+          "sha256": "a568ef5461a48f8e46eeb805744e289f42e6d88be67ec291874498762af8488c"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E061370",
+      "titre": "Data Visualization for and with AI",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E061370",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Datavisualisation is used to communicate statistics and information in a visual manner. This is used frequently in research, in evidence-based methods (decision- and policy-making) and in the development of data- and AI-driven systems. In this course you will learn about the different aspects of data visualization, current best practices, and gain experience in hands-on use of (programming) tools to create data visualizations and dashboards. Specific attention will be paid to the use of data visualization in development of AI systems (including interactive exploration and improvement of data quality) and to AI methods to automate the data- visualization process itself.\nWhy data visualization: in general & use cases\nTheory and principles of data visualisation\nTheory of perception and design mantras\nVisualization of various data types, including structured data: time series, maps,\nand (knowledge) graphs\nDashboards, interactive graphs, and tools to develop web apps\nVisualisation to explore data and AI models, including data quality and\nbias/fairness\nAI to automate data visualization\nEvaluation of (interactive) visualisation\nGuest lecture from a company",
+        "plan": "Be able to explain what data visualization is and motivate its use\nHave knowledge of human perception in the context of data visualization\nHave knowledge of and be able to apply the theory of data visualization and design principles\nAppropriately apply existing (semi-automatic) tools for make graphs for different data types and structured data: time series, maps, (knowledge) graphs\nBe able to design and implement interactive graphs and dashboards (as a web app)\nBe familiar with the application of visualization in data exploration and the development of AI models, including exploration and improvement of data quality and bias/fairness\nCritically reflect on (interactive) data visualizations and dashboards and have knowledge on how to evaluate these",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E061370",
+          "consulteLe": "2026-12-23",
+          "sha256": "fd0480a737832da9716bf57a6c1758030eacc8121c960bd649a175f2539e42bd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E061380",
+      "titre": "Embedded Machine Learning",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E061380",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Machine learning is becoming popular across a wide range of embedded platforms, such as smartphones, wearables, home appliances, and autonomous vehicles. This course will cover recent advances in the implementation of machine learning models at the edge for embedded systems with limited resources in terms of storage, computing, and power. It will present model optimization techniques to ensure machine learning models can be executed on resource-constrained devices while achieving good accuracy performance. Specifically, the course will provide an overview of: a) The importance of machine learning for embedded systems at the edge, b) Efficient inference through model optimization, and c) Efficient model training. Students will gain hands-on experience with model optimization techniques and deploying machine learning models on Nano 33 BLE Sense.\nMachine learning at the edge or extreme edge (model reduction vs model\nperformance, model reduction techniques, power saving)\nOverview of embedded systems, machine learning/deep learning workflow\nPruning and sparsity (pruning granularity, pruning criterion, pruning ratio, fine-\ntuning of pruned network)\nQuantization (K-means quantization, linear quantization, post-training\nquantization, quantization-aware training)\nNeural architecture search (design search space, hardware-aware neural\narchitecture search, performance estimation)\nKnowledge distillation (self-,online-, and combined-distillation, network\naugmentation)\nDistributed training\nOn-device training and transfer learning\nLabs on pruning, quantization and deploying them on Nano 33 BLE Sense",
+        "plan": "To realize the importance of Machine Learning for Embedded systems\nTo gain insight in machine learning workflow of training a deep learning model and deploying on a microcontroller\nTo understand various machine learning algorithm optimizations\nTo analyze various software and hardware optimization\nTo learn how to train machine learning models and deploy on a microcontroller using TensorFlow Lite for microcontrollers.\nTo gain insight in ultra-low-power system design",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E061380",
+          "consulteLe": "2026-12-23",
+          "sha256": "afa74f9a92f566e6d67b75f96b529a8eaccec4dd3bcd49c3efa084994144b8e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E061390",
+      "titre": "Quantum Computing: Architecture and Algorithms",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E061390",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course gives an introduction to quantum computing, its practical use, and the hardware components of a quantum computer. It is based on normal computer architecture concepts but extended with the use of quantum bits, called qubits, and quantum gates.\nThe course first introduces the \"new computing rules\" at the quantum scale and the reasons why they are expected to lead to a new technological breakthrough. It then describes the structure of a quantum computer, several basic quantum routines, and alternative quantum computing paradigms. Finally, it introduces the concept of quantum error correction: why is it so difficult to build a quantum computer, and which solutions are envisioned for this?\nQuantum computing – basic principles\nComputing as one of the quantum technologies\nQuantum bits – qubits and Quantum gates\nQuantum principles such as superposition, full-entanglement, no-cloning\naccelerated computing thanks to quantum routines\nquantum annealing computing paradigm\na few standard quantum routines\nerrors on quantum hardware\nquantum error correction and quantum information protection",
+        "plan": "To understand the basics of quantum computing and quantum logic\nTo understand the properties such as superposition, full entanglement of qubits\nTo understand quantum gates, Bloch sphere and quantum circuits. To understand and implement small quantum circuits on a small number of qubits\nUnderstand and identify the possible application of some fundamental routines for quantum speedup, but also their fundamental limitations\nUnderstand the fragility of quantum computing hardware as well as some methods to deal with it.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E061390",
+          "consulteLe": "2026-12-23",
+          "sha256": "d0d02b78a165625e51812b85476c876356f633522d3411ba280dabaf9a3eab2c"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E061670",
+      "titre": "Autonomous Vehicle Perception",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E061670",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course offers students insight into the how and why of autonomous vehicles, e.g., driving (cars), flying (UAV) or even vessels. Students will learn how autonomous vehicles perceive their environment using different sensors, what are the limits of those sensors, what are the typical problems an autonomous vehicle must solve when navigating and what are the classical solutions for this.\nThis course consists of lectures supplemented by a project.\nLectures:\nIntroduction and presentation of use cases for autonomous vehicles.\nBasic problems in autonomous vehicle perception (positioning, observation,\nSLAM problem...)\nPhysical principles of perception and sensors (light-material interaction,\nproperties of light, antennas and propagation...)\nMathematical concepts of sensor performance (bandwidth, resolution,\nquantization, dynamic range...)\nSensor technology (quantitative vs qualitative, active vs passive sensors,\nstrengths and weaknesses...)\nPrinciples of positioning (absolute and relative reference systems, odometry,\ntracking, SLAM...)\nPrinciples of mapping (SLAM, stitching, photogrammetry, registration ...)\nInterpretation of the environment (object detection&tracking, path planning ...)",
+        "plan": "Understand basic navigation and perception problems and solutions\nReason about the sensor systems on board an autonomous vehicle\nDesign a sensor system for a given use case\nAnalyze, develop, and apply algorithms and modern design techniques for telecommunications, data management, and multimedia.\nDesign, integrate, and apply information processing systems with embedded hardware.\nPossess advanced, application-oriented knowledge of one's own engineering discipline and be able to apply this creatively and critically to new problem statements.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E061670",
+          "consulteLe": "2026-12-23",
+          "sha256": "ab66a789eec575580cc9a74df6878490609eb581d1c8257d9845fba65a44dc97"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E063671",
+      "titre": "Biomaterials and Tissue Engineering",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E063671",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The main objective of this course is to provide overview of the types of biomaterials and major tissue engineering approaches. The properties and limitations of polymeric, ceramic and metallic materials for scaffold-based and scaffold-free applications are discussed.\n1 Part on (Bio)polymers: Advanced applications of polymers for medical applications including scaffolds for tissue engineering, polymers for cell encapsulation, thermo responsive materials, Manufacturing, biofabrication and physical properties.\n2 Part on bioceramics, biocompatibility and tissue engineering: chemical, physical and mechanical properties of bioceramics and biopolymer-based materials.\n1 Biocompatibility, interactions with cells and the body.\n3 Part on Biometals: chemical, physical and mechanical properties of biometals, corrosion and applications in the biomedical sector. The basic biometals will be explained, but the main focus will be on the advanced processing including 3D printing technology and advanced biometals such as shape-memory alloys, bio- resorbable metals etc.",
+        "plan": "Knowledge on the various biomaterials and their applied combinations in the medical sector.\nKnowledge on the newer developments and forming methods of the various biomaterials.\nInsights in the potential and limitations of the various biomaterials.\nKnowledge on methods for in vitro characterization of biomaterials.\nKnowledge on how biomaterials are developed and improved.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E063671",
+          "consulteLe": "2026-12-23",
+          "sha256": "d31abc9d9c8597f5040fe921973cae745c9b9e2b488ca22642d71dfc78167388"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E074011",
+      "titre": "Quantitative Cell and Tissue Analysis",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E074011",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course builds on the contents of From Genome tot Organism and focuses on the principles behind and the application of quantitative techniques for the analysis and assessment of the structure and function of extracellular vesicles, cells and tissues.\nTechniques:\nCell and tissue culture techniques\nHistology and histological techniques\nEnzyme and Enzyme kinetics\nLight microscopy techniques\nElectron microscopy\nCell biomechanics and atomic force microscopy\nMolecular spectroscopy\nPCR (Polymerase Chain Reaction) and qPCR\nGelelectrophoresis and western blotting\nIntroduction into omics\nHigh-throughput and lab-on-chip technologies\nApplications:\nExtracellular vesicles\nCells\nTissues",
+        "plan": "Understand the working principles of techniques to analyze extracellular vesicles, cells and tissues\nUnderstanding of histology and histological techniques and being able to interpret histological coupes\nUnderstand various complementary techniques for the analysis of cell morphology, cell properties, structure and function and be able to interpret the analyses\nUnderstand the relation between cell composition and cell function as inferred from the complementary techniques\nUnderstand various complementary techniques for the analysis of the size, the concentration, the desnity and the molecular composition and be able to interpret the analyses",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E074011",
+          "consulteLe": "2026-12-23",
+          "sha256": "3f3da93d79630b49f6a88a3dd9cc86dcef6ed27c6d9e8685810e45e6de7464d8"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E076221",
+      "titre": "Manufacturing Planning and Control",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E076221",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Most engineering jobs involve taking some responsibility for a system that produces goods and/or services for customers. Therefore, apart from the technical and technological knowhow of the constituting elements (machines, materials, ICT, etc.), engineers also need to be knowledgeable about the operational management of such systems, in order to optimize effectiviness and efficiency.\nThis course covers the main techniques for production system planning and control, with special attention to dealing with the inherent uncertainty and variability.\nManufacturing planning:\n'Master Production Scheduling' and 'Sales and Operations Panning'\nMRP, MRP-II, ERP\nScheduling\nInventory management\nForecasting\nShop floor control:\nFactory Physics\nPush vs. pull production activity control\nOperations management:\nManufacturing strategy\nTheory of Constraints\nLean Manufacturing and Six Sigma",
+        "plan": "indicate the strategic importance of production planning and control for a company\nanalyse and control complex production systems by using mathematical models\nquantify the impact of variability on the performance of a production system\ndistinguish and correctly apply methods and tools for planning production and inventory at strategic, tactical and operational level\nassess the usefulness of the different methods and tools for shop floor control in varying situations",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E076221",
+          "consulteLe": "2026-12-23",
+          "sha256": "90ce972e57f053d9d3784f069e1ef46262aeda97f940aa2fa6f86db4ed717483"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E076951",
+      "titre": "Engineering Economics",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E076951",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course fits in the master's programme in engineering. The aim of the course is to provide students with useful terminology, methodology and practical skills in the domain of engineering economy, based on scientific insights. Eventually, students should be able complement technological projects with an economic analysis in order to assess the techno-economic feasibility of these projects.\nTheoretical part\nMODULE 1 – Investment Analysis and Techno-Economic Assessment\nTime value of money and economic equivalence, nominal and effective interest\nrates\nInvestment analysis for a single project, selection among multiple investment\nprojects, mutually exclusive alternatives\nTechno-economic assessment\nMODULE 2 – Advanced Investment Analysis and Techno-Economics\nAfter-tax analysis\nReplacement analysis\nAnalysis under uncertainty: sensitivity and scenario analysis, Monte Carlo\nsimulation\nFlexibility in investment decisions, real options analysis\nMODULE 3 – Business Models and Societal Impact\nBusiness model and value proposition, Osterwalder canvas\nBusiness model patterns: long tail, unbundling, multi-sided platform, free and\nopen models\nSocietal cost-benefit analysis, social return on investment, Sustainable\nDevelopment Goals (UN SDGs)\nMODULE 4 – Cost and Management Accounting\nCost calculation and cost allocation\nCost estimation and cost evolution\nPricing techniques, break-even and profitability analysis\nPractical part\nDiscussion of realistic cases in interactive case sessions\nOnline exercises in order to practice application of main concepts\nSpreadsheet exercises that allow students to learn how to apply the course\nconcepts in practice",
+        "plan": "Perform a cost assessment for a technological product or service\nSubstantiate an investment decision for a technological project, before and after tax\nEvaluate the impact of risk and uncertainty on an investment decision making process for technological projects\nDevelop a sustainable business model for a technological product or service\nDevelop a spreadsheet model in order to compare different engineering alternatives from an economic perspective\nHave the attitude to read popularizing texts on economic and business topics.\nApply the main concepts from an economic text in an engineering context\nUnderstand scientific papers in the domain of management accounting and business modeling",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E076951",
+          "consulteLe": "2026-12-23",
+          "sha256": "7469639f1d974a7c7526d878b2ec79072c07a99745554d629aef2e5c2d30cddb"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E092623",
+      "titre": "Modelling of Physiological Systems",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E092623",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of the course is to familiarize the student with human physiology in general and physiological systems in particular, with attention to physiologcal control and regulation. The organism is studied on cellular and organ level, as well as on an integrated level. There is attention for transport physics and modelling techniques applied to physiological systems.\nIntroduction: The human body on a macroscopic scale\nAnatomy and physiology of the central nervous system\nElectrophysiology and communication between (nerve)cells, Hodgkin-Huxley\nmodel\nAnatomy and physiology of the heart; pressure-volume relation and ventricular\nelastance\nThe cardiovascular system: Heart-arterial coupling\nArterial impedance: the arterial systeem as a lumped parameter model or as a\nwave system\nHemodynamics and anaysis of wave propagation and reflection\nPhysiology and modelling of the musculo-skeletal system\nLungs and exercise physiology\nAnatomy and physiology of the kidney\nKinetic modelling on a macroscale - compartment models\nDissection of the heart and brain\nComputer exercises",
+        "plan": "Acquire basic knowledge of the anatomy and physiology of organ systems and the organism and insight into physiological processes.\nAnalysis, schematizing and mathematical modelling of physiological processes.\nUse and development of code (Python) for the analysis and processing of physiological data and the implementation of mathematical models.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E092623",
+          "consulteLe": "2026-12-23",
+          "sha256": "d958e793b2b30174383f073a34a05d621ccc16ff421190e60263e1f50641f1bd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E092662",
+      "titre": "From Genome to Organism",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E092662",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Aim of the course is introduce students into the anatomy and physiology of the human body, by giving insight into the molecules of life, principles of cellular organisation, gene structure and gene expression, fertilization and embryogensis and in the structure and functioning of the human body.\nThe Molecules of Life: Nucleic Acids, Proteins, Lipids, Carbohydrates\nPrinciples of Cellular Organisation: Structure of the Cell, The Generation of\nCellular Energy, Cell Division\nDNA structure, the Genetic Code; replication of DNA, Gene Expression and\nProtein Synthesis\nFertilization and embryogenesis\nBasic principles of the anatomy and physiology of different tissues and organs of\nthe human body, including skin, bone, muscle, the nervous, digestive,\ncardiovascular, respiratory and immune system.",
+        "plan": "Basic knowledge of the structure and physiology of the cell; molecular biology; protein structure.\nBasic knowledge of the structure of DNA; de genetic code; DNA replication; gene expression; and protein synthesis.\nBasic knowledge of fertilization and embryogenesis of the human body.\nBasic knowledge of the anatomy and physiology of the skin, bone, muscle, immune system, nervous system, cardiovascular, respiratory and digestive system of the human body.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E092662",
+          "consulteLe": "2026-12-23",
+          "sha256": "0ba779481ff25f03c1855a50f41fc79ebbb49b63c657092223c575812e3768d7"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "E098010",
+      "titre": "Integrated Portfolio",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E098010",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "In this course, students get the opportunity to validate their participation in student-driven initiatives (that are recognized by the programme) into their curriculum. Students will create a portfolio of demonstrably acquired competencies, including a clear description of the work process.\nStudents participate in student-led or student-driven initiatives or intensive programmes, that focus on socially relevant challenges, collaboration, international experiences, interdisciplinary approaches, and innovation. In this way, they broaden their academic perspective and learn to apply previously acquired (theoretical) knowledge and skills to collaboratively solving challenging problems beyond the academic-scientific context. These projects or programmes are related to the student’s discipline or programme of study, they serve a societal purpose, and are linked to the United Nations’ sustainability goals.\nExamples of initiatives that can be included through this course, are (the list is non-exhaustive):\nUGent-Racing\nUGent-Sailing\nLegal Techathon\nSolar Decathlon\nOrganising exhibitions\nHumasol projects (except internships)\nStudents work on the project supervised by the organization and create a portfolio of their experiences and acquired competencies.\nStudents who wish to include this course in their curriculum must apply with the lecturer-in-charge timely, preferably before the beginning of the academic year.\nThe initiatives must be recognized by the lecturer-in-charge, in consultation with the programme board, prior to subscribing to the course via the curriculum. Upon approval, the lecturer-in-charge and the student will define the individual learning objectives that the student needs to achieve within the project or programme activities.\nRegular follow-up by the lecturer(s) ensures the academic take. The lecturer-in- charge provides supportive sessions on relevant topics, such as brainstorming, time management, or project management (for example, through guest speakers).\nThe lecturer also organizes a closing event where students present their achievements to each other. Coaching will be provided on the development of the student's portfolio and feedback will be given on the project’s progress.\nThe total study time includes 180 hours (for 6 ECTS) or 90 hours (for 3 ECTS).\nParticipating in the projects requires a minimum duration of 165 hours (for 6\nECTS) or 75 hours (for 3 ECTS), supplemented by supportive guest lectures, portfolio maintenance, the closing event, preparation, and feedback.",
+        "plan": "Be able to create a structured approach and timeline for a project and successfully execute the intended plan.\nHave relevant advanced technical or scientific knowledge related to the project and use it to formulate appropriate research questions.\nConsider various angles when addressing a problem, leading to innovative and sustainable realisations.\nExhibit entrepreneurial skills while keeping the focus on scientific integrity and ethical standards.\nHave the necessary collaboration skills to function effectively within a\n(international) project team, understanding one’s role clearly, and maintain a constructive attitude toward giving and receiving feedback.\nBe able to communicate effectively with peers and non-experts about finished projects and one’s own accomplishments.",
+        "langue": "en",
+        "source": {
+          "url": "https://studiekiezer.ugent.be/2026/studiefiche/en/E098010",
+          "consulteLe": "2026-12-23",
+          "sha256": "a7f79f2c23f666416008caf472e690bd14e5ec2e8813d63f712f41b3b7050078"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    }
+  ]
+}

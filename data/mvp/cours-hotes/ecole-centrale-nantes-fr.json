@@ -1,0 +1,2501 @@
+{
+  "universite": "ecole-centrale-nantes-fr",
+  "cours": [
+    {
+      "code": "ADATA",
+      "titre": "Data Analysis",
+      "credits": 3,
+      "heures": "14 h de cours, 18 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This lecture is an introduction to statistical learning. Main objectives: - understanding the main concepts of statistical learning - introduction to standard methods in statistical learning - practice on real data using standard Python libraries",
+        "plan": "- introduction to statistical learning - standard methods for classification - CART random forests and boosting - unsupervised learning - introduction to kernel methods",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "33d41929c57000b14ef24f6bd89508a9b9168caf752276650164f40b8809e82b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "AF APN",
+      "titre": "Functional analysis",
+      "credits": 3,
+      "heures": "14 h de cours, 16 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• know the classical integration theorems; • know standard examples of infinite-dimensional Banach spaces (in particular lp and Lp), handle different topologies on these spaces; • show that a linear application is continuous, determine its norm; • know results on orthogonality and orthogonal projection in Hilbert spaces, manipulate Hilbertian bases.",
+        "plan": "1. Reminder of integration 2. Banach spaces, example of lp and Lp spaces, absolutely convergent series in Banach spaces 3. Continuity of linear applications, norms of linear operators 4. Hilbert spaces, projection onto a complete convex, Hilbertian bases, Riesz representation, Lax-Milgram",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "8c4b9472c1573148b4b6ae59dfdc69244701456d5ab1ce3d9e6c6f2212b579e5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "AGATH",
+      "titre": "Algorithmic game theory",
+      "credits": 3,
+      "heures": "16 h de cours, 0 h de TD et 14 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ath the end of this course, students will know how to : - model decision problems involving several agents in various environments as strategic games - algorithmically compute strategies giving the best personal gain or the best global equilibrium - program artificial intelligence agents based on these concepts",
+        "plan": "The course is divided in three main parts: 1. Normal form games - games, payoffs, strategies - solution concepts : dominated strategies, Nash equilibria, maximal regret minimisation, correlated equilibria - two-player zero-sum games 2. Extensive form games - sequential games - subgame perfect equilibria - backward induction - approximations : Monte Carlo and statistical evaluation 3. Repeated games - finitely and infinitely repeated games - regret-based learning",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "0df08bd4ac720cb2631a4951f7c056cda7546925b9d9980e2438f7314b560986"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "AIMED",
+      "titre": "Advanced machine learning and medical imaging",
+      "credits": 3,
+      "heures": "10 h de cours, 14 h de TD et 8 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course will address advanced aspects of acquiring, reconstructing, and processing biomedical signals and images. The module aims to put into practice concepts acquired in previous periods (optimization approaches, data analysis algorithms, machine learning methods, etc.) in various practical application contexts. It also introduces at-the-edge techniques. Speakers from industry and research will present real-world challenges they are working on and propose mini-projects to be solved during practical sessions. These thematic sessions will be accompanied by additional lectures and practical sessions, providing alternative solutions",
+        "plan": "Introduction to various medical imaging modalities such as ultrasound, computed tomography (CT), positron emission tomography (PET), or magnetic resonance imaging (MRI). Practical implementation of conventional, learning or hybrid algorithms for image formation/reconstruction, noise reduction, classification, segmentation, registration, and anomaly detection.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "4d84b9b5e59ca3dc00bc71976c8fa69a8aa31af9c727fe4f6f92209a6f9f031c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ALGOA",
+      "titre": "Advanced algorithmics",
+      "credits": 3,
+      "heures": "18 h de cours, 0 h de TD et 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "At the end of this course, students will be able to: 1. Analyze algorithms - assess their complexity - prove their functional and non-functional properties 2. Design efficient algorithms: - by choosing adapted data structures - by using generic solving methods",
+        "plan": "This course consists of three main parts: 1. Program analysis - basic properties of algorithms: termination, correctness, completeness, complexity - inductive proofs and invariants - computation models for complexity - decidability and complexity of algorithmic problems - complexity assessment : worst case, base case, recursive algorithms - complexity in average et randomized algorithms 2. Algorithm design paradigms - exhaustive enumeration - backtracking - divide and conquer - dynamic programming - greedy algorithms - problem transformations 3. Data structures - arrays and lists - amortized complexity - stacks and queues - priority queues and heaps - binary search trees and AVL trees - hash tables Lab work will enable the practical application of these notions through the design and development of a file compression tool.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "0df08bd4ac720cb2631a4951f7c056cda7546925b9d9980e2438f7314b560986"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ALPRO",
+      "titre": "Algorithmics and programming",
+      "credits": 4,
+      "heures": "10 h de cours, 4 h de TD et 16 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To provide students with the fundamentals of algorithmic and programming with Python and Matlab. Starting with the general concepts of algorithm and efficiency, to understand basic algorithms for simple programs. Python: - Python fundamentals and program structure - Programs, modules and Numpy, deal with structures. - Object oriented Programming with Python: classes, objects, attributes, methods. Maltab : - Basic fundamentals of the Matlab scripts. - Introduction to the visualization and graphics for data analysis using Matlab - Using Matlab for statistical analysis",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "5fab83e8a6171a921fe44cc11d215f15fbcfa99169efb4760400401df49e9479"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "AMORO",
+      "titre": "Advanced Modeling of Robots",
+      "credits": 6,
+      "heures": "22 h de cours, 0 h de TD et 16 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m2",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course presents advanced modelling techniques (geometric, kinematic and dynamic) of robots (tree structure robots, parallel robots, and hybrid robots) composed of rigid links. At the end of the course the students will be able to: • Understand the fundamentals of the mathematical models of robots and their applications in robot design, control and simulation. • Analyse the mobility of parallel robots and understand the notion of operation modes • Analyse, identify and illustrate the serial and parallel (including the constraint) singularities of parallel robots • Identify the geometric and dynamic parameters of a robot • Use the best methods to develop the required models of a given architecture • Apply the given techniques to other systems such as mobile robots or passenger cars • Use the convenient numerical schemes for numerical integration. • Use modelling, optimization, and signal processing tool box software packages (Matlab, Adams). • Description of complex mechanical systems (tree-structured or closed loop systems), • Geometric and kinematic models of closed-loop structure robots, constraints equations, mobility analysis, singularity analysis (introduction to DHm convention of tree-structured and closed loop systems) • Workspace analysis of full-mobility and lower-mobility parallel robots • Calibration of geometric parameters • Reminder of dynamics principles (Newton-Euler, Euler-Lagrange, Principle of virtual works) for open and closed-loop mechanism systems • Dynamic modelling of rigid tree-structure robots: the inverse and direct dynamic problems, the base inertial parameters, computation of the ground forces. • Dynamic modelling of rigid parallel robots without and with actuation redundancy: the inverse and direct dynamic problems, the base inertial parameters, computation of the ground forces. • Analysis of the degeneracy conditions of the dynamic model of rigid parallel robots, and singularity crossing • Identification of dynamic parameters Practical Work: Exercises will be set, involving modelling, identification and simulation of robots. Advanced technical papers from recent international conferences will be analysed and reviewed.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m2",
+          "consulteLe": "2026-12-23",
+          "sha256": "d5f4d57bf390ad1164cb77292e48c708b7aefc371990fcb0e383b7a8a34e4d8d"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "AMULT",
+      "titre": "Multi-sensor data analysis",
+      "credits": 3,
+      "heures": "10 h de cours, 10 h de TD et 10 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course focuses on techniques for analysing multi-sensor data using so-called source separation methods. These recent methods - principal component analysis, independent component analysis and non-negative matrix factorization - exploit sensor redundancy to analyse data content by exploiting linear mixture models and adopting statistical assumptions about the sources. The second part of the course addresses applications for signal and image processing in order to show how to adapt analysis methods to the constraints of the applications.",
+        "plan": "1. Source separation methods a) Algebraic methods b) Iterative methods c) Statistical approaches (maximum likelihood and Bayesian estimation) 2. Applications for signal analysis a) Spectrometry b) Biomedical signals 3. Applications for hyperspectral imaging a) Concepts of remote sensing b) Geometrical approaches c) Hyperspectral image analysis by source separation",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "4d84b9b5e59ca3dc00bc71976c8fa69a8aa31af9c727fe4f6f92209a6f9f031c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ANEDP",
+      "titre": "Partial differential equations",
+      "credits": 3,
+      "heures": "18 h de cours, 12 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of this course is to provide the main tools of mathematical PDE analysis arising from physics and mechanics models. For that, we provide fundamental classical theorems for a rigorous justification of variational approaches.",
+        "plan": "1. Introduction: weak derivations, smooth functions 2. Sobolev spaces: injection, trace 3. Variational formulation for second-order elliptic equations",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "8c4b9472c1573148b4b6ae59dfdc69244701456d5ab1ce3d9e6c6f2212b579e5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ANNUM1",
+      "titre": "Numerical analysis",
+      "credits": 3,
+      "heures": "14 h de cours, 16 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "- Know the different classes of equations (linear PDEs) and the model equations (stationary and non-stationary heat, transport, waves) - Know how to construct a finite difference scheme, and study its properties of consistency, stability and convergence - Know how to implement a numerical solution on a computer - Know how to analyze results, quantify errors",
+        "plan": "- PDEs and mathematical models - Stationary heat equation, finite difference method, consistency, stability and convergence - Heat equation (non-stationary), explicit and implicit finite difference schemes - Transport equation, characteristic curves, finite difference schemes - Wave equation",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "8c4b9472c1573148b4b6ae59dfdc69244701456d5ab1ce3d9e6c6f2212b579e5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ANNUM2",
+      "titre": "Advanced numerical analysis",
+      "credits": 3,
+      "heures": "20 h de cours, 6 h de TD et 6 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course presents mathematical aspects of variationnal approximation method forpartial differential equations. As applications, we will focus on construction, the convergence analysis and the programming of the finite element method (FEM) .",
+        "plan": "1. Complements in functionnal analysis (Lax-Milgram) 2. Galerkin method (Céa, Strang, ..) 3. Finite element of Lagrange and Hermite (Interpolation, finite element, mesh, error) 4. Finite elements method for second order problems 1D, 2D, 3D Lab with Matlab and Python",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "8c4b9472c1573148b4b6ae59dfdc69244701456d5ab1ce3d9e6c6f2212b579e5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APPLI",
+      "titre": "R&D applications",
+      "credits": 3,
+      "heures": "16 h de cours, 16 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is composed of interventions given by R&D engineers and researchers working on data analysis and processing problems in various fields of science and engineering. It aims at presenting how different kinds of information processing problems (signal, image, data analysis) are tackled in several industrial or academic research activities, using modern methodologies, in particular using the various courses and tools seen in the first two periods of the year of the DATASIM track.",
+        "plan": "Each course takes place over one day. The morning is dedicated to a presentation of the problem encountered, its methodological obstacles and the solutions that are proposed. The afternoon is dedicated to the practical implementation of the methods developed in the first part, on real data. Provisional program (subject to changes): ONERA: Co-design approaches for the joint acquisition and processing of data, and applications in optical imaging RENAULT: Introduction to Data Fusion for Driving Assistance and Autonomous Vehicles DB-SAS: Ultrasound imaging for non-destructive testing Université Gustave Eiffel : Image Processing using LBM: Anisotropic Diffusion and Segmentation Lagrange Laboratory (Observatory of the Côte d'Azur): Introduction to detection and some applications in Astrophysics CNES: Space imaging: from principles to applications",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "4d84b9b5e59ca3dc00bc71976c8fa69a8aa31af9c727fe4f6f92209a6f9f031c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APST1 APN",
+      "titre": "Statistical Learning",
+      "credits": 3,
+      "heures": "14 h de cours, 0 h de TD et 18 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This lecture is an introduction to statistical learning. Main objectives: - understanding the main concepts of statistical learning - introduction to standard methods in statistical learning - practice on real data using standard Python libraries",
+        "plan": "- introduction to statistical learning - standard methods for classification - Estimating model errors and tuning methods - CART and random forests - Introduction to Deep Learning (Feed Forward and CNNs) - Classical methods of non supervised learning",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "8c4b9472c1573148b4b6ae59dfdc69244701456d5ab1ce3d9e6c6f2212b579e5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APST2 APN",
+      "titre": "Advanced statistical learning",
+      "credits": 3,
+      "heures": "16 h de cours, 0 h de TD et 16 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Study and practice of standard and more advanced algorithms in statistical learning Practice of standard algorithms with Scikit-learn and Keras.",
+        "plan": "Boosting methods Deep Learning (CNNs, RNNs, Autoencodeurs, GAN, Diffusion) Kernel Methods Gaussian Mixture Models",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "8c4b9472c1573148b4b6ae59dfdc69244701456d5ab1ce3d9e6c6f2212b579e5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APSTA",
+      "titre": "Machine learning theory and practice",
+      "credits": 3,
+      "heures": "10 h de cours, 10 h de TD et 10 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of this course is to provide students with the key notions of machine learning, essential today in dealing with the ubiquitous collection of increasing amounts of data. The course will introduce the different types of machine learning and their applications in the context of signals and images. We will review the most influential methods for unsupervised and supervised learning. The sessions will alternate between lectures, practical exercises, and mini-projects in Python.",
+        "plan": "- Introduction to machine learning - Supervised and unsupervised methods - Data representation, variable selection, and dimensionality reduction - Evaluation measurements - Probabilistic and linear classification methods - Support Vector Machines (SVM) - Decision trees and random forests - Neural networks - Introduction to deep learning - Semantic Segmentation",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "4d84b9b5e59ca3dc00bc71976c8fa69a8aa31af9c727fe4f6f92209a6f9f031c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ARPRO",
+      "titre": "Advanced and Robot Programming",
+      "credits": 4,
+      "heures": "10 h de cours, 0 h de TD et 20 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To provide students with the fundamentals of modern programming (with C++) and industrial robot manipulator programming with specialized robot languages. After completing the course, students will be able to: • Write a C++ program from scratch or expand an existing project, using external libraries • Create their own classes and know how to understand a class interface documentation • Use tools such as Cmake, Qt Creator, a debugger and a profiler • Use the STL when needed C++ • Basic types, STL useful classes (string, vector, pair, map), struct • Control blocks: if/then/else, for, while, switch • Functions: argument passing, overloading • Classes: attributes and methods, inheritance • Templates, lambda-functions and STL algorithms • Code organization • Compilation with CMake and an IDE • Debugger and profiler • Bruce Eckel, Thinking in C++, volumes 1 and 2, 2007. • Online ressources (CppCon, stack overflow, competitive programming websites)",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "6d03c58d78f1001da5274ed69002abba1f97602d8cf221d2dbe941e2e0dbd531"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ARSIG",
+      "titre": "Signal representation and analysis",
+      "credits": 3,
+      "heures": "8 h de cours, 12 h de TD et 10 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Extracting relevant information from a data set is a key step for efficient data processing. For example, the use of specific analysis methods is crucial for event detection in a noisy environment, extraction of characteristic features for statistical learning and classification, noise reduction or data compression. This course introduces a set of mathematical (analytical and numerical) tools for representing a signal, an image or, more generally, a data set, in order to extract its meaningful and useful information. Different analysis tools are presented, both in their mathematical and informational foundations and in their practical numerical implementation, through application examples taken from real data processing problems. The first part of the course deals with the analysis of stationary signals, through Fourier analysis and high-resolution spectral analysis. Time-frequency and time-scale representations are studied for the analysis of non-stationary data. Finally, some elements concerning the more recent sparse representation framework are introduced, which generalise the former representations to more complex issues, in particular adapted to modern problems concerning big data processing.",
+        "plan": "1. Spectral analysis for stationary signals: Fourier analysis, high-resolution methods. Lab work: detection of multiple oscillating components in noise; application to exoplanet detection from time series. 2. Time-frequency analysis: linear (short-term Fourier transform) and quadratic (spectrogram, Wigner-Ville) representations. Numerical tutored work: comparison of different time-frequency representations; time-frequency representations of piano instruments. 3. Non-stationary signals: time-scale representations and wavelet transforms. Lab work: Discrete Wavelet Transform and multiscale analysis; application to signal denoising and image compression. 4. Toward more general models: sparse representations. Lab work: denoising through projection into orthogonal bases and into redundant spaces ; denoising of piecewise constant signals.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "4d84b9b5e59ca3dc00bc71976c8fa69a8aa31af9c727fe4f6f92209a6f9f031c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ARTIN",
+      "titre": "Artificial Intelligence",
+      "credits": 6,
+      "heures": "16 h de cours, 2 h de TD et 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course introduces the key notions of artificial intelligence and machine learning, essential today in dealing with the ubiquitous collection of increasing amounts of data. Starting from general theoretical concepts, we will review the most influential methods for unsupervised and supervised learning. The sessions will alternate between lectures and practical Python exercises. - General notions of machine learning - Unsupervised methods for clustering - From linear classification to Support Vector Machines (SVM) - Decision trees and ensemble methods - Neural networks and introduction to deep learning - Evaluation measurements",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "5fab83e8a6171a921fe44cc11d215f15fbcfa99169efb4760400401df49e9479"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ATRIM",
+      "titre": "Image processing and analysis",
+      "credits": 3,
+      "heures": "8 h de cours, 12 h de TD et 10 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is an introduction to the essential techniques of digital image processing. It covers how images are acquired, formed, stored, processed, and used. We will review different types of image-processing methods, including intensity transformation techniques, convolutional filtering and their frequency-domain representation, as well as the fundamentals of geometric transformations and segmentation. The module consists of a series of lectures, guided exercises, and practical application of the techniques taught using Python.",
+        "plan": "Content: - Introduction to digital images - Quantitative image quality metrics - Morphological operators - Spatial filtering - Spectral filtering - Geometric transformations - Segmentation methods",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "4d84b9b5e59ca3dc00bc71976c8fa69a8aa31af9c727fe4f6f92209a6f9f031c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "AUDIO",
+      "titre": "Audio content analysis and Information Retrieval",
+      "credits": 3,
+      "heures": "10 h de cours, 12 h de TD et 8 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course aims to train students in: - the principles of audio numerical representation (acoustic, encoding, processing) - the principles of psycho acoustics (perception, cognition) - modelling and learning of high level attributes (musical information retrieval)",
+        "plan": "Basics of Acoustics Representation of sounds - spectrogramme, spectral analysis Sound Processing and data analysis - PCA, MDS Perception and psychoacoustics Auditory Scene Analysis Source separation",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "4d84b9b5e59ca3dc00bc71976c8fa69a8aa31af9c727fe4f6f92209a6f9f031c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "AUVE",
+      "titre": "Autonomous Vehicle",
+      "credits": 4,
+      "heures": "18 h de cours, 0 h de TD et 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m2",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course presents the basics of perception, localization, mapping and path planning for intelligent and autonomous vehicles. Topics covered will include: · LiDAR perception · Mapping with occupancy grid using SLAM (Simultaneous Localization And Mapping) · GNSS localization and geographic to Cartesian coordinates transformation · Map for road navigation · V2X (vehicle to everything) communication · Global path planning using map or occupancy grid and local path planning based on tentacles paradigm · Introduction to autonomous vehicles and Intelligent Transport Systems (ITS) · LiDAR perception · SLAM (Simultaneous Localization And Mapping) · GNSS localization · Map for autonomous vehicles navigation · V2X (vehicle to everything) communication · Global and local path planning",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m2",
+          "consulteLe": "2026-12-23",
+          "sha256": "d5f4d57bf390ad1164cb77292e48c708b7aefc371990fcb0e383b7a8a34e4d8d"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "AVG",
+      "titre": "Advanced Visual Geometry",
+      "credits": 4,
+      "heures": "20 h de cours, 0 h de TD et 10 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m2",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course presents the fundamentals of advanced vision-based perception algorithms. Vision is one of the most promising senses to be used in robotics, providing important geometrical information on the surroundings of the robot. In this way, two- view geometry extended to multiple-view geometry will be investigated in order to address the difficult problems of relative pose estimation, 3D registration, pose and velocity estimation, and SLAM (simultaneous localization and mapping). Depth cameras will also be introduced as they are used more and more in robot perception. At the end of the course the students will be able to: • Understand what can be done from visual geometry • Develop algorithms for visual odometry • Develop algorithm for SLAM applications • Perform 3D registration • Projective geometry • Epipolar geometry (Homography, Essential and fundamental matrix) • Multi view geometry • Visual odometry • Pose and velocity estimation • 3D registration • Visual SLAM (Mono, stereo) • RGB-D cameras Practical Sessions: LAB1: Projective Geometry LAB2: Two-views Geometry LAB3: Visual Odometry",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m2",
+          "consulteLe": "2026-12-23",
+          "sha256": "d5f4d57bf390ad1164cb77292e48c708b7aefc371990fcb0e383b7a8a34e4d8d"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "BDONN",
+      "titre": "DataBases",
+      "credits": 3,
+      "heures": "10 h de cours, 10 h de TD et 10 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective of this course is to understand the functioning of databases, from both theoretical and practical perspectives. Starting from relational algebra, we study the conceptual modeling of a more or less well defined problem and its transformation into a relational model and its operations through administrative tools or software. The focus lies particularly on the treatment of ill-posed problems, or the exploitation of poorly designed databases in order to prepare engineers for real situations.",
+        "plan": "This course includes lectures, exercices and practical work. Lectures will follow the following programme: - Introduction to Databases - Relationnal Databases + Functional Modeling, Relational Modeling, Physical Modeling + Relational Algebra + Introduction to Normal Forms + Introduction to SQL + Programming databases with java, python and PL/SQL - Notions of BI - Introduction to noSQL and Big Data + Introduction to mongoDB + Introduction to Cassandra, CHEBOTKO Diagramme Practical work consists in a projet that requires database modelling and creation, SQL requests, programming in java, triggers implementation, use of MongoDB database through python and java programs.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "33d41929c57000b14ef24f6bd89508a9b9168caf752276650164f40b8809e82b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "BIOSIM",
+      "titre": "Biomedical Signals, Images and Methods",
+      "credits": 4,
+      "heures": "12 h de cours, 8 h de TD et 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m2",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "These introductory lectures to biomedical imaging aim to prepare the students for today’s challenges and growing opportunities in computer-aided biomedical solutions. At the end of the course the students will be able to: • Describe the functioning principles of different biomedical imaging systems such as: X-ray, electrophysiology, magnetic resonance imaging and ultrasound, etc. • Recognize the fundamental problems in medical image analysis, including the need for filtering, segmentation and registration. • Describe different methods to solve the problems above. • Use Python and Matlab languages to implement and run such solutions. Introduction • History of biomedical imaging • Structural vs functional imaging and some physiology Biomedical measurement techniques • X-ray, positron emission tomography (PET) • Ultrasound • Electrophysiology • Magnetic resonance imaging (MRI) Biomedical image processing • segmentation • filtering • registration • tomography Practical hands-on sessions with Python and Matlab",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m2",
+          "consulteLe": "2026-12-23",
+          "sha256": "25b457cf51b484cefb95ab9fcea10e02ea099198c797c672f28f3f0bf391e84e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CCE1",
+      "titre": "Cultural and Communication English",
+      "credits": 2,
+      "heures": "0 h de cours, 32 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course aims at improving your critical thinking and persuasion skills in English. Using documentaries, we will explore, discuss and debate a range of cultural, political, social, and environmental issues relevant to current world events. Speaking and understanding English as a second or third language is a great achievement, but does it mean you are an effective communicator? The next step involves, among other things, critical thinking and persuasive skills, both of crucial importance in the modern professional environment. We will address these issues by analyzing documentaries that will lead to formal debates. Several competencies will be developed through class exercises. Oral presentations will be an opportunity put your verbal as well as your non-verbal communication skills into practice. During debate, you will be able to sharpen your analytical skills, provide constructive feedback, defend an argument, and prove a point. Course objectives - Improving your communication skills - Becoming an active listener - Enhancing your non-verbal communication skills - Developing critical thinking toward media - Boosting leadership skills through moderating - Organizing evidence and arguments Each session will be dedicated to a particular cultural, political, social or environmental topic of relevance in the wider anglophone world. Each topic will include multimedia material in the form of a short documentary or documentary excerpt. During class, students will lead a primer presentation, a moderated discussion and a formal debate. Primer Presentation: In pairs, you will hold a short talk to prime us on the topic of that week’s documentary: you will introduce us to the topic by setting it in a wider context and establishing what’s at stake. Moderated Discussion : In pairs, you will moderate a discussion related to the themes explored by the documentary. Moderators will come prepared with open-ended questions pertaining to the strengths and weakness of the documentary. They will distinguish between",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "5fab83e8a6171a921fe44cc11d215f15fbcfa99169efb4760400401df49e9479"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CCE2",
+      "titre": "Cultural and Communication English",
+      "credits": 2,
+      "heures": "0 h de cours, 32 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Interview techniques and communicational English: • Understand the general concepts of interactive communication • Build a media project • Acquire interview techniques • Understand the process of sourcing and checking facts and figures • Understand issues related to plagiarism • Create a bibliography • Behavioral skills in an inter-cultural environment: • Strengthen self-confidence and capacity for interaction • Develop active listening and reformulation skills • Develop networking skills Cultural and Communicational English: exercises to explore in practice the areas of culture and communication. Media project (for example: prepare, conduct and promote interviews for a radio programme: L’Heure Centralienne (http: //www.euradionantes.eu/emission/l-heure-centralienne), with the contribution of professors, PhD students, industrial partners, industry players at fairs, etc. Written and televised press, information and digital tools, general documents business environment and company strategies. Internet conferences (Ted Talks, etc.), our own educational materials on Hippocampus (Moodle).",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "5fab83e8a6171a921fe44cc11d215f15fbcfa99169efb4760400401df49e9479"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CCE3",
+      "titre": "Cultural and Communication English",
+      "credits": 2,
+      "heures": "0 h de cours, 32 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m2",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Understand the fundamental principles of scientific writing and the importance of clarity and precision in communication. • Structure scientific documents effectively, adhering to genre-specific conventions. • Employ appropriate language and tone for diverse scientific audiences. • Integrate and cite sources correctly to support research arguments and findings. • Edit and revise their writing for coherence, style, and grammatical accuracy. • Prepare and deliver scientific presentations, both written and oral. Introduction to Scientific Writing Overview: This course provides an essential foundation in scientific writing, equipping students with the skills necessary to effectively communicate research findings and scientific concepts. Through a combination of lectures, workshops, and practical assignments, students will learn the conventions of scientific writing, including structure, style, and clarity. The course will cover various types of scientific documents, such as research papers, literature reviews, grant proposals, and poster presentations. Course Structure: The course will be organized into weekly sessions that include lectures on theoretical concepts, hands-on writing exercises, peer review workshops, and discussions of exemplary scientific literature. Students will engage in collaborative projects and receive constructive feedback to enhance their writing skills. Assessment: Students will be assessed through a combination of assignments, including written documents, peer review participation, and presentations. Active participation in workshops and discussions is also required to foster a collaborative learning environment.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m2",
+          "consulteLe": "2026-12-23",
+          "sha256": "25b457cf51b484cefb95ab9fcea10e02ea099198c797c672f28f3f0bf391e84e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CLACO",
+      "titre": "Classical Linear Control",
+      "credits": 5,
+      "heures": "22 h de cours, 4 h de TD et 4 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Review the fundamentals of classical control for linear systems and provide a control methodology starting from the open loop analysis of the system to be controlled to the synthesis of a closed loop using classical PID type controllers (one degree of freedom controllers) which can be combined with a feedforward part (two degrees of freedom controllers). • Description of SISO linear systems through the transfer function • Analysis of behaviour (poles/zeros, first/second/more general systems, time domain/frequency domain responses etc) • Definition the Control objectives (stability/performance, tracking/regulation) • Nominal/robust stability (Routh, Nyquist criteria, stability margins). • Nominal/robust performance and the unavoidable trades off between stability and performance. • Synthesis of PID type controllers, using frequency approach tunings, in a classical closed loop (one degree of freedom controller strategy). • Possibility of introducing a feedforward contribution which tries to “invert” the first closed loop obtained (two degrees of freedom controllers). After completing this course, the students will be able to: • Analysis of the dynamic behaviour of a SISO linear system • Design a PID type controller as an example of a feedback controller • Design a feedforward controller to increase tracking performance",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "5fab83e8a6171a921fe44cc11d215f15fbcfa99169efb4760400401df49e9479"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "COARV",
+      "titre": "Advanced Concepts for Virtual Reality and Augmented Reality",
+      "credits": 3,
+      "heures": "14 h de cours, 0 h de TD et 18 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective of this module is to tackle advanced concepts related to Computer Graphics, Virtual Reality and Augmented Reality. This course is divided into two phases: - a \"flipped classroom\" phase where a number of documents and resources are made available to students who need to prepare them independently over the duration of the module; - a grouped \"mini-project\" phase (4 or 5) in Unity 3D with the aim of taking over and continuing an existing project.",
+        "plan": "The \"flipped classroom\" part of this module covers the following topics: - Development of an Augmented Reality application under Unity using the Vuforia library. - Introduction to ray tracing by developing an application from scratch. - Introduction to WebGL development. - Optional: Advanced rendering with OpenGL. The \"Unity Project\" part aims to strengthen teamwork skills, task distribution and technical skills in Unity.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "eac50c95849d6dbde8fa6eb0279c2d50bc2992b3dd2b3017dbb8af07621d4716"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "COBSS",
+      "titre": "Non-linear control and observation",
+      "credits": 3,
+      "heures": "14 h de cours, 8 h de TD et 8 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course's main objective is to introduce the basic tools for the analysis and control of linear and nonlinear systems in the state approach.",
+        "plan": "Linear systems Part 1: systems analysis (controllability, observability) Part 2: Synthesis controllers (state feedback, observers, reconstructed state feedback) Part 3: Robust stability. Nonlinear systems Part 4: systems analysis (accessibility, observability) Part 5: synthesis regulators (input-output linearization, robust control-sliding mode). Labs: LAB1: inverted pendulum (linear version) LAB2: inverted pendulum (nonlinear version)",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "248a7535da94cd2aa8f26fac8d6bf8f2234abc73320a979f25533f9b51cd719b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "COLLI",
+      "titre": "Collision detection and haptic feedback",
+      "credits": 3,
+      "heures": "8 h de cours, 22 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Collision detection is the building block of physical engines, which govern interactions between dynamic objects in a digital environment. This course will introduce you to the algorithms allowing you to efficiently calculate collisions between different geometric primitives commonly used in 3D image synthesis (3D points, curves, planes, triangular or quadrilateral facets, etc.) as well as the different bounding volumes that can be used to improve the efficiency of collision calculations. Force-feedback, thanks to the use of haptic devices, can reproduce tactile and force stimuli for the user when interacting with virtual objects. To this end, it is necessary to detect collisions between parts of the human body and virtual objects, both accurately and very quickly (around 1KhZ according to Brooks' law). The concepts presented in this module are followed by numerous practical exercises carried out directly in Unity.",
+        "plan": "- Collision detection - General principles of collision detection - Geometric basis - Ray tracing - Bounding boxes - Space partitioning - Haptic rendering - Physics engines - Overview and scientific foundations - Statics / Dynamics and friction - Mechanical simulation of rigid solids - Devices - Haptic device and force-feedback - Pseudo-haptics",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "eac50c95849d6dbde8fa6eb0279c2d50bc2992b3dd2b3017dbb8af07621d4716"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "COMRO",
+      "titre": "Robot Control",
+      "credits": 3,
+      "heures": "6 h de cours, 12 h de TD et 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course's main objective is to apply the control techniques of nonlinear systems in particular cases of robot manipulators and mobile robots.",
+        "plan": "Part 1: Introduction to classical robot control Part 2: Computed torque of manipulator arms Part 3: Position control / force Part 4: Introduction to parametric identification of robots Part 5: Control of mobile robots back by static, dynamic return and Lyapunov Part 6: Follow path and trajectory Labs: LAB1: Control by torque calculated from a manipulator arm LAB2: Control of mobile robots LAB3: Parametric identification (geometric parameters, dynamic)",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "248a7535da94cd2aa8f26fac8d6bf8f2234abc73320a979f25533f9b51cd719b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CONFS",
+      "titre": "Virtual Reality Applications: Conferences",
+      "credits": 3,
+      "heures": "8 h de cours, 22 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This series of conferences is fully organized by our partner CLARTÉ in Laval for one week of the second semester. Several industrial and academic speakers are invited to share their vision and use of Virtual/Mixed/Augmented Reality. Practical sessions are also available using CLARTÉ's state-of-the-art equipment. Apart from the series of conferences, students will take part in a 1.5/2 days Hackathon where they will develop a prototype of VR or AR application benefiting from CLARTÉ's hardware and expertise.",
+        "plan": "Examples of speakers: Renault, PSA Peugeot-Citroën, Airbus, Saint-Gobain Research, Inria Rennes, etc.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "eac50c95849d6dbde8fa6eb0279c2d50bc2992b3dd2b3017dbb8af07621d4716"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "COROB",
+      "titre": "Robot Design",
+      "credits": 3,
+      "heures": "14 h de cours, 8 h de TD et 8 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is about the optimum design of serial and parallel robots. Some performance indices will be provided and the design problems will be formulated as optimization problems. Those optimization problems may be mono- or multi-objective and subject to constraints. The geometric, kinematic, kinetostatic, elastostatic and dynamic performance of the robots will be considered in those design problems. Moreover, some optimization routines will be taught to solve the optimization problems at hand.",
+        "plan": "Part 1: Geometric, kinematic, kinetostatic, elastostatic and dynamic modeling of robots Part 2: Performance indices: maximal regular workspace, dexterity indices, transmission factors for velocities and wrenches, elastostatic and elastodynamic indices (considering actuator stiffness only), accuracy / resolution, maximal torque value, energy, etc. Part 3: Problem of the non-homogeneity of Jacobian matrices Pare 4: Sensitivity analysis of serial and parallel manipulators to geometric errors and joint clearances. Part 5: Static Balancing: use of counterweights or springs Part 6: Trajectory planning Part 7: Optimal task placement Part 8: Optimal and robust design",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "248a7535da94cd2aa8f26fac8d6bf8f2234abc73320a979f25533f9b51cd719b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "COVIS",
+      "titre": "Computer Vision",
+      "credits": 4,
+      "heures": "20 h de cours, 0 h de TD et 10 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• To acquire knowledge and skills in computer vision and image processing to understand and to master methods for artificial perception and scene understanding. • To learn to implement current visual odometry pipelines used in mobile robots and to understand and how to tune Deep Learning algorithms for semantic segmentation. • Introduction • Image Formation 1: perspective projection and camera models • Image Formation 2: camera calibration algorithms • Filtering and Edge detection • Feature Point Detection • Multiple-view Geometry and Robust Estimation • Deep Learning and Semantic Segmentation Practical Work: Sessions on camera calibration, template tracking and object detection will be proposed.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "5fab83e8a6171a921fe44cc11d215f15fbcfa99169efb4760400401df49e9479"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CPLUS",
+      "titre": "C++ Programming",
+      "credits": 3,
+      "heures": "12 h de cours, 6 h de TD et 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "C++ is the historical programming language for Virtual Reality because of interactivity requirements. It is also a consequently used language and learning it can open many doors. The goal of this course is to have the students create computer programs taking advantage of object-oriented concepts. For this, they will have to master object concepts (encapsulation, inheritance and polymorphism) as well as useful C++ extensions such as exceptions and containers. In order to acquire operational knowledge of C++ programming, most of the course will be take the format of practical lab work. This course is a pre-requisite to many other courses of the Virtual Reality specialisation.",
+        "plan": "- Reminder of C programming and algorithms - Introduction to object concepts - Objects in C++ - The Standard Library: containers, functors, algorithms, streams - Exceptions",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "eac50c95849d6dbde8fa6eb0279c2d50bc2992b3dd2b3017dbb8af07621d4716"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSOPT",
+      "titre": "Scientific computing and numerical optimization",
+      "credits": 3,
+      "heures": "8 h de cours, 12 h de TD et 10 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course focuses on scientific computing and numerical optimization methods that are used in signal and image processing. It first provides a theoretical description of the methods and then addresses some applications such as non-linear curve fitting and signal/image denoising.",
+        "plan": "1. Scientific computing - Matlab - Python 2. Unconstrained optimization - basic concepts: differential calculus, mathematical properties, optimality conditions - iterative methods (first and second order methods, descent direction, line search, trust region) - applications (usual functions, parametric curve fitting, signal denoising) 3. Constrained optimization - exterior penalty methods - interior-point methods - applications to image restoration 4. Global optimization - interval methods - evolutionary methods - Monte Carlo methods",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "4d84b9b5e59ca3dc00bc71976c8fa69a8aa31af9c727fe4f6f92209a6f9f031c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "DEEP",
+      "titre": "Deep Learning",
+      "credits": 3,
+      "heures": "15 h de cours, 5 h de TD et 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "At the end of this course, students will know the theory and algorithmics underlying feed-forward artificial neural networks, as well as the main theory elements for different representatives of the family of deep neural networks (recurrent networks, auto-encoders, generative networks). They will also be acquainted with their practical use through dedicated software libraries. Finally, they will see how these models can be applied to solve real-life problems through several case-studies.",
+        "plan": "1. Feed-forward networks - Response computation - Optimization and learning - Convolutional networks - Principles of transfer learning and fine tuning 2. Recurrent networks - Long term Short Term Memories (LSTM) - Models for natural language processing: embeddings, attention, and transformers 3. Auto-encoders et generative models - Auto-encoders - Generative adversarial networks (GAN) - Diffusion Models 4. Case-studies - Autonomous vehicles - Biomedical applications.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "0df08bd4ac720cb2631a4951f7c056cda7546925b9d9980e2438f7314b560986"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "DESIRE",
+      "titre": "Design of Signal and Image Representations",
+      "credits": 4,
+      "heures": "12 h de cours, 12 h de TD et 6 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m2",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Extracting relevant information from a data set is a key issue data processing. For example, the use of specific methods is crucial for the detection of events in noise, denoising, inpainting, data compression, extraction of characteristic features for machine learning and classification. This course introduces a set of mathematical (both analytical and numerical) tools for representing a signal, an image or, more generally, a data set in one or several dimensions, in order to extract the meaningful and useful information contained within. Different tools are presented, both in their mathematical and informational foundations and in their practical implementation, through application examples taken from real data analysis problems. Starting from Fourier-based representations, time-frequency and time-scale representations are introduced for the analysis of non-stationary data. Multiscale analysis (in particular, based on wavelet transforms) is detailed. Then, a second part is dedicated to the recent framework of sparse representations, which generalise the former representations to more complex problems, in particular adapted to big data processing. Both information theory and algorithms are studied (greedy methods, convex optimization, combinatorial optimization) in order to understand the main concepts and limitations, with applications ranging from denoising to inpainting, compressed sensing and dictionary learning. Time-scale analysis and wavelet transforms. Theory and practice of wavelet transforms. Orthogonal transforms, standard wavelet transforms. Har and soft thresholding. Lab: Discrete Wavelet Transform and multiscale analysis; application to signal denoising and image compression. Sparse representations. Toward more general models. Interest of non-orthogonal transforms. Redundant dictionaries (unions of bases, wavelet packets). EStimation and the l_0 \"norm\". Convex optimization based on the l_1-norm. Greedy algorithms. Information theory, sparse recovery and compressed sensing. Towards dictionary learning. Lab: Sparsity-aware denoising: different models and appropriate algorithms.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m2",
+          "consulteLe": "2026-12-23",
+          "sha256": "25b457cf51b484cefb95ab9fcea10e02ea099198c797c672f28f3f0bf391e84e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DESRO",
+      "titre": "Mechanical Design Methods in Robotics",
+      "credits": 4,
+      "heures": "18 h de cours, 0 h de TD et 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course presents an overview of the robot design process: (i) specifications, (ii) conceptual design, (iii) embodiment design and (iv) detailed design. Particular attention will be paid to the conceptual design phase as it is a distinct phase of the design process and 75% of total product life-cycle cost is committed at that stage. The conceptual design deals with the type- synthesis and evaluation of robot architecture. A focus will be placed on the design of serial and parallel robots. Design is an engineering activity that affects almost all areas of human life, using the laws and insights of science, building upon special experience, and providing the prerequisite for the physical realisation of solution ideas. This course will deal with all the phases of the design process of a product, namely: task definition, conceptual design, embodiment, detailed design. Particular attention will be paid to the conceptual design phase as stated above. The following subjects will be discussed: • Conceptual design: concept generation, concept evaluation. • Product design: documentation, product generation, evaluation for function and performance, evaluation for cost, ease of assembly and other measures. • Computer aided design, use of CAD software. • The design of robotic production cells. • Fundamentals of integrated design of control and drive systems taking into account measurement, gearing and transmission systems. After completing this course, the students will be able to: • Design serial and parallel robotic manipulators. • Correctly formulate the information required for conceptual design (requirements), • Use CAD systems on the basic level for the design of a typical mechanism (serial arm), • Elaborate the design on general level without consideration of material, drive systems and actuators, • Generate manufacturing drawings. The course is evaluated with a final exam and a final project that is conducted by groups of two students. Projects are suggested by the instructor.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "6d03c58d78f1001da5274ed69002abba1f97602d8cf221d2dbe941e2e0dbd531"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DEVMO",
+      "titre": "UI-UX Design and mobile Dev",
+      "credits": 3,
+      "heures": "12 h de cours, 10 h de TD et 8 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "UI-UX : Learn the principles of creating a User Interface (UI) taking into account user experience (UX). Mobile development: Learn the logic behind the creation of a mobile application for the Android platform.",
+        "plan": "User Interfaces: - History of interfaces - Interaction styles - User experience - Visual perception - Ergonomic criteria Mobile development: - Production process of an Android application - Programming activities in JAVA Interface/mobile development project to practise the concepts (two students).",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "33d41929c57000b14ef24f6bd89508a9b9168caf752276650164f40b8809e82b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "DRONES",
+      "titre": "Aerial and maritime drones",
+      "credits": 4,
+      "heures": "18 h de cours, 0 h de TD et 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m2",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course presents the state of the art and current challenges for aerial and underwater drones. It covers the modeling, state estimation and control of such robots. At the end of the course, students should be able to model drones, setup a state estimation scheme depending on the considered environment and perform position and velocity control with various approaches. · Maritime robots o Applications and Technology o Modeling: hydrodynamics, thrusters and fins o Sensors: sonar, DVL, acoustic beacons o Experimental and simulation challenges o Control and state estimation · Aerial drones o Modeling of multi-rotor aerial vehicles o Attitude and position control o Trajectory tracking control o Formation control of a fleet of drones and consensus o Modeling of new aerial systems such as flying parallel robots",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m2",
+          "consulteLe": "2026-12-23",
+          "sha256": "d5f4d57bf390ad1164cb77292e48c708b7aefc371990fcb0e383b7a8a34e4d8d"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DYBAC",
+      "titre": "Dynamic Model Based Control",
+      "credits": 4,
+      "heures": "22 h de cours, 4 h de TD et 4 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To show that using in a control law “a dynamic model” of a dynamical system can be the base of a fruitful control methodology. This course is an extension of two courses: Classical Linear Control and Modelling of Manipulators. In the first part (16h), for linear multivariable systems, the model is used, first of all, to obtain observer-based controllers (state space approach of linear multivariable systems) as the feedback part of the control law, and secondly, in a possible feedforward part. In the second part (16h), it is shown how the dynamic model of mechanisms or, more specifically, serial robots can be obtained, as this model is the basis of the so-called “computed torque control law”. Different formalisms for the computation of the dynamic model will be explored (Newton-Euler, Lagrange equations). Clearly, the objective of the course is to present a unified methodology to obtain control laws. In this methodology, once the dynamic model has been obtained, then the non-linear coupled MIMO systems can be linearized and decoupled, and finally the linear methodology of the first part can be applied. Part 1 state space approach of linear multivariable systems: • Time domain state response, modal decomposition of the response • Controllability, observability • Observer-based controllers • Possible two degrees of freedom controllers. Part 2, mechanisms or more specifically, serial robots: • Recalls of classical mechanics • Newton-Euler equations • Euler-Lagrange equations • Optimal computation of dynamic models for serial robots (recursive formalisms) Skills: After completing this course the students will be able to • Use all classical tools of the linear state space approach to analyse (mode, controllability, etc) and design observer-based controllers. • Compute the dynamic model of open-loop mechanisms and robots • Evaluate the benefit of the use of a dynamical model in a control law.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "6d03c58d78f1001da5274ed69002abba1f97602d8cf221d2dbe941e2e0dbd531"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "FEBIO",
+      "titre": "Filtering and biomedical signal processing",
+      "credits": 3,
+      "heures": "10 h de cours, 12 h de TD et 8 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "- master analogue and digital filter synthesis techniques in line with application constraints - implement digital filter applications for real signal processing - be familiar with methods for acquiring and processing biomedical signals",
+        "plan": "1/ Linear filtering - characterization of filters (specifications on frequency response) - linear filter synthesis methods - IIR and FIR filter synthesis 2/ Biomedial signal processing - Electrocardiography: acquisition principles and processing methods - Electromyography: acquisition principles and processing methods - Electroencephalography: acquisition principles and processing methods",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "4d84b9b5e59ca3dc00bc71976c8fa69a8aa31af9c727fe4f6f92209a6f9f031c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "FONRV",
+      "titre": "Fundamentals of Virtual Reality",
+      "credits": 3,
+      "heures": "22 h de cours, 4 h de TD et 4 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course provides a general introduction to key concepts in Virtual/Mixed/Augmented Reality. It will provide students with an in-depth understanding of these concepts. After defining the main concepts of virtual reality, augmented reality and mixed reality, this course will look at the different elements that enable immersion and user interaction: - on the one hand, the technical elements (sensory-motor interfaces), - human elements (human senses and motor responses). This course will also address the notions of presence and embodiment in virtual environments, as well as the principles and challenges of haptic feedback (the ability to make touch felt in Virtual or Augmented Reality), a key concept but one that is complex to implement. In order to raise students' awareness of the essential notions to be taken into account when designing a VR application. This course will introduce them to a comprehensive methodology covering both the design and evaluation of virtual/mixed/augmented reality applications. Human vision will be presented in detail, and in particular the complexities of representing stereoscopic vision will be put into practice in a practical session where students will be able to see how important it is to implement stereoscopic 3D rendering of objects properly, otherwise Virtual Reality users will experience discomfort (simulator sickness -- cybersickness). Finally, the main fields of application will be presented.",
+        "plan": "- Definitions - The concept of presence - Design and evaluation of virtual reality applications - Human senses and motor responses - Stereoscopic vision - Interfacing devices for Virtual Reality - Introduction to Augmented Reality",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "eac50c95849d6dbde8fa6eb0279c2d50bc2992b3dd2b3017dbb8af07621d4716"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "GELOG",
+      "titre": "Software Engineering",
+      "credits": 3,
+      "heures": "22 h de cours, 8 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To acquire the fundamentals in Software Engineering and Project Management.",
+        "plan": "The course is structured around several major themes: - Software development cycles (specifications, life cycle, planning, quality, specifications, production, acceptance), - Analysis, specification and design models with a particular emphasis on UML, - Fundamentals of IT project management, - Introduction to Agile development (Scrum) and DevOps. Upon completion of the course, students are expected to be able to design and model software and write specifications.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "33d41929c57000b14ef24f6bd89508a9b9168caf752276650164f40b8809e82b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "GPGPU",
+      "titre": "Programming on graphical processor units",
+      "credits": 3,
+      "heures": "18 h de cours, 0 h de TD et 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Integrate the concepts of parallel computing (communication and synchronization), Understand how these principles can be implemented, Gain insight into higher-level mechanisms, Practise to understand the specific features of concurrency Learn about proving properties of concurrent systems.",
+        "plan": "1. General 2 Introduction: why parallel programs? 3 Synchronization through shared variables 4 Synchronization through communication 5 Verification of properties of (distributed) computer systems 6 Temporal logics, model-checking 7 Time checking 8 Conclusion 9 Bibliography",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "0df08bd4ac720cb2631a4951f7c056cda7546925b9d9980e2438f7314b560986"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "GRAAL",
+      "titre": "Graphs and algorithms",
+      "credits": 3,
+      "heures": "12 h de cours, 6 h de TD et 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course aims at giving an overview of graphs and their algorithms, while highlighting their pratictal applications.",
+        "plan": "Fist, multiple notions about graphs and algorithms will be presented. After that, a set of topics will be proposed to the students. Each of them (as a group) will have to work on one of these subjects and present it to the class. These topics will cover graph theory (coloring, coupling, indepdent sets, etc.), visual representation of graphes, usage of graphs as a modeling tool, efficient implementation of algorithms, etc. This list is not exhaustive.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "0df08bd4ac720cb2631a4951f7c056cda7546925b9d9980e2438f7314b560986"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "GRASP",
+      "titre": "Graph theory and time series analysis",
+      "credits": 3,
+      "heures": "10 h de cours, 10 h de TD et 10 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "At the end of this course, students will know: • Estimate the parameters of time series models (AR, MA, ARMA, ARIMA, etc.) • Prediction of future values and corresponding uncertainties from estimated models • Know the basic principles of signal processing on graph: Fourier transform on graph, filtering, statistical and deep learning on graphs, convolutional networks on graphs. • Apply signal processing and learning methods to a problem and data real (neuroscience, brain connectivity)",
+        "plan": "The first part of the course focuses on experimental modeling of time series. It provides a detailed description of the time series forecasting and modeling chain, from data analysis to model validation. The second part covers the principles of graph signal processing and graph convolutional neural networks. 1. Time series analysis - Basics of time series: important characteristics of a time series graph, auto-regressive (AR) model, autocorrelation function (ACF), moving average (MA) models, study of residuals. - Moving average (MA) models, partial autocorrelation, useful notations (lag operators..) - Identification and estimation of ARMA, ARIMA models; use of ARIMA models to forecast future values. - Seasonal ARIMA models and exponential smoothing 2. Signal processing and learning on graphs - Basic notions of graph-based modeling, signal on graphs, applications, the interest of representation, how to define a graph? - Graph fourier transform, convolution and filtering of signals on graphs - Neural networks on graphs, theory and applications in different fields 3. Practical applications - Prediction of climate change with ARIMA, SARIMA models. In-depth analysis of models and data transformations. - Node and Graph Classification. Applications on real data: social networks and neuroscience",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "4d84b9b5e59ca3dc00bc71976c8fa69a8aa31af9c727fe4f6f92209a6f9f031c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "IMAGRV",
+      "titre": "Real-time 3D computer graphics",
+      "credits": 3,
+      "heures": "18 h de cours, 12 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objectives are to 1/ understand the principles underlying the generation and rendering of real-time computer graphics, 2/ apply those techniques and algorithms in real-life examples by using the most common APIs both in academia and in industry. This course presents the fundamentals of real-time computer graphics: 3D rendering, virtual cameras, representation of 3D objects by a set of polygons with colors, textures, etc. The ability to display computer generated images in real-time is a pre- requisite for many other computer graphic related application domains such as Virtual Reality, Augmented Reality, Scientific Visualisation or Video Games. During the practical sessions, students will use the most common programming interfaces for real-time computer graphics such as OpenGL. Modern real-time rendering techniques such as shaders are also tackled using the Cg programming language in Unity3D. Finally, a last part of the module focuses on visually programming shaders in Unity (using ShaderGraph).",
+        "plan": "1) Presenting the main algorithms used for displaying computer generated images 2) OpenGL: - Introducing OpenGL: the most common low level graphical programming interface that allows real-time rendering of 3D objects. Presentation of the graphical pipeline. - Geometrical Transformations: how can we go from a 3D object to a 2D image on a screen (model view and projection transformations, etc.). - Z-buffer algorithm, backface culling, texture mapping, etc. - Implementing and interacting with a simple 3D scene 3) Shaders Shaders are programs to customise the graphical pipeline used to display in real-time 3D objects on a 2D screen. Presentation of the modified graphical pipeline allowing shaders. Writing shaders in the Cg programming language. 4) Visually programming shaders in Unity with ShaderGraph After having studied shaders and their writing in code in Unity (programming in Cg and ShaderLab), we present how to use ShaderGraph to visually program shaders. This tool allows us to easily achieve more complex effects. Several sessions are dedicated to the presentation of this tool and the creation of two visual effects.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "eac50c95849d6dbde8fa6eb0279c2d50bc2992b3dd2b3017dbb8af07621d4716"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "IMINV",
+      "titre": "Imaging and Inverse Methods",
+      "credits": 3,
+      "heures": "10 h de cours, 8 h de TD et 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Inverse methods are used when information about an object under study is acquired indirectly, by measuring the effects of a physical phenomenon whose causes are sought. This measurement principle can be found in many applications: optics, acoustics, medical imaging, oceanography, astronomy, non-destructive testing of materials, etc. This is the case for most imaging devices, where the aim is to map physical properties inside an object under study from measurements located at its periphery (e.g., X-ray tomography, or CT scan). This is also the case for methods aiming to restore a signal, an image, a data set from a version that was downgraded, distorted and filtered by the acquisition device (e.g., PSF of a microscope or of a telescope). This course aims to introduce students to basic and more advanced tools to address an inversion problem, from the definition of the direct problem (physical modelling) and general information theory elements (incomplete data, ill-posed problem, statistical inference), to the resolution principle essentially based on regularization, up to the efficient numerical computation of the solution by means of specific algorithms.",
+        "plan": "1. General points: ill-posed problems, regularization, a priori information 2. Deconvolution: standard (linear) methods, quadratic regularization 3. Non-linear methods, spike train deconvolution, sparsity 4. Image restoration and tomography",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "4d84b9b5e59ca3dc00bc71976c8fa69a8aa31af9c727fe4f6f92209a6f9f031c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "IMPRO",
+      "titre": "Image Processing",
+      "credits": 5,
+      "heures": "8 h de cours, 10 h de TD et 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is an introduction to the essential techniques for digital image processing. It covers how images are acquired, formed, stored, processed, and used. We will review different types of image processing methods, including intensity transformation techniques, enhancement, filtering, denoising, geometric transformations and some segmentation bricks. The course is composed of a series of lectures accompanied by significant hands-on experience to put into practice and analyze the taught techniques. - Introduction to digital images - Quantitative image quality metrics - Morphological operators - Spatial filtering - Spectral filtering - Geometric transformations - Segmentation methods",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "5fab83e8a6171a921fe44cc11d215f15fbcfa99169efb4760400401df49e9479"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INDUR",
+      "titre": "Sustainability, ethics and computing",
+      "credits": 3,
+      "heures": "12 h de cours, 10 h de TD et 8 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Objectives in terms of knowledge: 1. Regulation and ethics: - Legal framework for automatic data processing - Ethics and responsibility - Possible biases of artificial intelligence (AI) - Autonomous agents and ethics - Moral reasoning and ethical responsibility in AI - Social issues 2. Green computing: - Identify the principles of green computing and the associated levers: - Direct and indirect issues and impacts - Hardware and software energy consumption - Digital Sobriety - Algorithms and green software: software eco-design - Green data centers Objectives in terms of skills: 1. Know how to build an ethical and responsible analysis of automatic information processing (identification of the impact of this processing, possible biases, etc.) 2. Know how to implement a diagnosis of the energy consumption of computer applications",
+        "plan": "Course outline: 1. General introduction to the concepts of sustainability and ethics in computer science 2. Case studies introduced at the beginning of the course and taken up again at the end to complete the knowledge acquired in the field of analysis and implementation of more responsible and sustainable solutions. 3. Series of lectures/lectures/talks on \"green computing\" and \"ethics and responsibility\"",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "0df08bd4ac720cb2631a4951f7c056cda7546925b9d9980e2438f7314b560986"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INRES",
+      "titre": "Sustainable Computing",
+      "credits": 3,
+      "heures": "18 h de cours, 12 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Knowledge objectives: - Concepts of digital responsability - Technical tools associated with digital responsability - Introduction to low-tech aspects of digital technology Skills objectives: - Apply the knowledge acquired to practical cases",
+        "plan": "Part 1 - Digital Responsibility - Presentation of the French Digital Responsibility label - Digital Technology Fresk Part 2 - Responsible Design: GR491 - GR491 Reference Framework - Digital Accessibility Part 3 - Low-tech aspects of digital technology Part 4 – Implementation in practical cases",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "33d41929c57000b14ef24f6bd89508a9b9168caf752276650164f40b8809e82b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INTEG",
+      "titre": "Integration",
+      "credits": 3,
+      "heures": "12 h de cours, 20 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Allow the students to realize a group work that integrates the knowledge from various modules of the curriculum.",
+        "plan": "This module aims at coverinv the entire perception chain in terms of force, vision, calibration and control of a robot manipulator. It is based on simulation work using Gazebo and ROS, followed by validation on a real robot (Franka Panda). The tasks to be carried out are as follows: - development of a comanipulation strategy with sight centering constraints - validation of the strategy on the real robot, in order to acquire photos of the calibration checkboard - off-line calibration of the homogeneous end-effector/camera matrix using the photos - development of a visual servoing method in simulation - development of a hybrid vision-force control in simulation - validation of the hybrid vision-force control on the real robot",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "248a7535da94cd2aa8f26fac8d6bf8f2234abc73320a979f25533f9b51cd719b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INTER",
+      "titre": "3D Interaction",
+      "credits": 3,
+      "heures": "8 h de cours, 22 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Interaction between the user and the virtual world is inherent to Virtual Reality. Nevertheless, interacting with a 3D world raises important challenges that will be addressed in this module: navigating inside the virtual world, whatever its size, selection and manipulation of objects in a virtual and maybe complex environment that may contain numerous virtual objects. In this course, you will study and implement different 3D interaction metaphors and use peripherals allowing you to interact with the 3D objects populating a virtual environment in a \"natural\" way, for example via voice commands, manual interactions (in use a Leap Motion) or via controllers from a Meta Quest 2 HMD.",
+        "plan": "- Introduction - Needs and motivation - Virtual environments - History of 3D interaction - Input devices - Output devices - Interaction techniques - for selection - for manipulation - for navigation - Interaction in augmented reality - System control - GUI, vocal control, gestural control, BCI, VirtualTools etc - Performance evaluation",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "eac50c95849d6dbde8fa6eb0279c2d50bc2992b3dd2b3017dbb8af07621d4716"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "LEARN",
+      "titre": "Machine Learning, Data Analysis and Information Retrieval",
+      "credits": 4,
+      "heures": "12 h de cours, 6 h de TD et 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m2",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective of this course is to address advanced concepts in machine learning, which have become essential to cope with the continuous growth of data collection in all fields of industry and research. The course will cover various supervised and unsupervised learning methods, with a particular focus on deep learning methods and their application in signal and image processing. The sessions will include lectures, reading research articles, as well as practical exercises in Python. By the end of the course, students will be able to: - Extract discriminative and compact data representations. - Better understand research articles in the field of deep learning. - Implement advanced learning algorithms on signal and image databases. - Design an experimental evaluation protocol for assessing learning methods. - Review of main machine and deep learning concepts - Linear and non-linear methods for dimensionality reduction - Convolutional Neural Networks - Unsupervised deep learning methods - Semantic segmentation models - Generative models - Sequential and attention-based models (transformers) - Experimental protocols for machine learning",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m2",
+          "consulteLe": "2026-12-23",
+          "sha256": "25b457cf51b484cefb95ab9fcea10e02ea099198c797c672f28f3f0bf391e84e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MADIS",
+      "titre": "Discrete Mathematics",
+      "credits": 3,
+      "heures": "20 h de cours, 10 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective of this course is to provide a number of mathematical tools used in solving computer problems. - To show the diversity of tools needed in information coding - To introduce some elements of theoretical computer science underlying the other courses of the computer science specialisation.",
+        "plan": "- Introduction to information coding - Theoretical foundations of coding theory and its history, - Application examples, associated algorithms. - Error correcting codes, - Cryptography. - Graphs - Introduction to graph theory (shortest paths, minimum cover, flow, layout).",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "33d41929c57000b14ef24f6bd89508a9b9168caf752276650164f40b8809e82b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MANIP",
+      "titre": "Modelling of Manipulators",
+      "credits": 4,
+      "heures": "16 h de cours, 0 h de TD et 14 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course introduces the modelling and basic control of serial robot arms. The topics include robot architecture and modeling conventions, forward and inverse kinematic model, differential kinematic modelling and the basics of trajectory planning and tracking. At the end of the course, students will be able to: • Have a clear view of 3D geometry, including rotation parametrization and velocity screws • Define a table of modified Denavit-Hartenberg parameters to model a robot from a sketch • Compute (manually or with software) the direct and differential kinematic models • Derive the inverse kinematic model for standard manipulators (6R / 3P3R) • Understand position and velocity control modes • Know how to generate a trajectory from a sequence of 3D waypoints • Know various symbolic or numeric software tools that can be used to model and control robots • Robot architecture, joint and operational spaces • Homogeneous transformation matrices, 3D geometry, velocity screw • Modified Denavit-Hartenberg parametrization and direct kinematics • Definition and computation of the robot Jacobian • Inverse kinematics in exact and iterative forms • Trajectory generation • Basic position and velocity control modes (trajectory / velocity tracking) Exercises will involve modelling and simulating various serial manipulators. • Slides and labs are available online.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "6d03c58d78f1001da5274ed69002abba1f97602d8cf221d2dbe941e2e0dbd531"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MATOSS",
+      "titre": "Mathematical tools for signals and systems",
+      "credits": 4,
+      "heures": "16 h de cours, 10 h de TD et 4 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course provides basic mathematical knowledge required for understanding theory and developing relevant methods for the analysis of signals and systems. One part is dedicated to probability and statistics. It addresses the characterization and the processing of random signals by means of statistical tools. It thus provides the theoretical foundations used in the development of signal modelling methods for the resolution of numerous problems: biomedical signal and image processing (diagnosis, tools to assist the disabled), music signal processing (restoration of old recordings, reconstruction of the score, coding and compression), positioning systems (fusion of GPS and odometry), etc. Another part is dedicated to understanding and modeling linear operators by means of matrix representations, and exploit the corresponding formalism with standard linear algebra tools such as matrix rank, determinant, matrix inversion, vector spaces, particular matrix properties and, most of all, eigenvalue problems. Such tools are widely used for establishing and understanding state-space representations in control, solving multivariate differential equations, manipulating linear transforms such as the Discrete Fourier Transform or wavelet transforms. At the end of the course, the students will be able to: - Provide a statistical description of a random process - Solve a statistical estimation problem in a practical situation - Develop a numerical algorithm to calculate and to characterize the solution - Characterize solutions to linear systems - Formulate a linear operation applied on vectors by means of a matrix and study its main properties - Solve eigenvalue problems, exploit diagonalized forms Probability and statistics - Probability theory: random vectors, density, mean, variance. - Time analysis, frequency analysis: random signals, autocorrelation, power spectral density. - Classical estimation Theory, Bayesian estimation: maximum likelihood (ML) estimation, minimum mean square error (MMSE) estimator, maximum a posteriori (MAP) estimator, linear minimum mean square error (LMMSE). - Markov chains, Markov processes - Statistical filtering: Kalman Linear algebra - Vectors and matrices, basic operations - Solutions to Linear systems: existence, uniqueness, resolution; linear independence and matrix rank - Determinants. Matrix inversion - Inner product spaces, linear transformations - Matrix eigenvalue problems, eigenbases and diagonalization - Quadratic forms, transformation into principal axes",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "5fab83e8a6171a921fe44cc11d215f15fbcfa99169efb4760400401df49e9479"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MATSIP",
+      "titre": "Mathematical Tools for Signal and Image Processing",
+      "credits": 4,
+      "heures": "12 h de cours, 8 h de TD et 10 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m2",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course focuses on scientific computing and numerical optimization methods that are used in signal and image processing. It firstly provides a theoretical description of the methods and then addresses some examples such as non-linear curve fitting, image restoration and applications in modern signal processing problems. At the end of the course the students will be able to: • Formalize an optimization problem • Choose an appropriate algorithm to solve an optimization problem • Introduction to scientific computing tools: Matlab, Python • Unconstrained optimization (basic concepts, differential calculus, mathematical properties, optimality conditions, iterative methods, descent direction, line search, trust region) • Constrained optimization (exterior penalty methods, interior-point methods, applications to image restoration) • Global optimization interval methods, evolutionary methods, Monte Carlo methods)",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m2",
+          "consulteLe": "2026-12-23",
+          "sha256": "25b457cf51b484cefb95ab9fcea10e02ea099198c797c672f28f3f0bf391e84e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MBS",
+      "titre": "Modelling for health and biology",
+      "credits": 3,
+      "heures": "18 h de cours, 8 h de TD et 4 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course introduces mathematical modelling and analysis of biological populations, from local dynamics to spatial spread. It connects ordinary differential equations, diffusion, reaction–diffusion and the Fisher–KPP equation, relating solution properties to growth, dispersal and colonisation mechanisms. By the end of the course, students will be able to: — formulate a simple deterministic model and state its assumptions, parameters, and initial or boundary conditions; — analyse equilibria and stability, positivity of solutions and long-time behaviour; — apply maximum and comparison principles to diffusion and reaction–diffusion equations; — characterise Fisher–KPP travelling fronts and explain how growth and dispersal affect their speed; — assess the biological scope and limitations of the resulting conclusions.",
+        "plan": "1. Ordinary differential equations and population dynamics. Derivation of non-spatial models; exponen- tial and logistic growth; initial value problems, existence and uniqueness; positivity, equilibria, stability and asymptotic behaviour. Interpretation of parameters and modelling limitations. 2. The heat equation and diffusion. Introduction of spatial structure; diffusion as a dispersal mechanism; the Cauchy problem and the heat kernel; boundary conditions; maximum and comparison principles; qualitative properties and long-time behaviour. 3. Reaction–diffusion equations. Coupling local dynamics and dispersal; existence of solutions in simple settings; positivity, bounds and comparison; steady states and long-time behaviour; interpretation in terms of population persistence or extinction. 4. The Fisher–KPP equation and propagation. The diffusive logistic model; travelling fronts and the profile equation; minimal wave speed in the one-dimensional homogeneous model; spreading from localised initial data; interpretation of colonisation and biological invasion phenomena.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "8c4b9472c1573148b4b6ae59dfdc69244701456d5ab1ce3d9e6c6f2212b579e5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MEDEVRV",
+      "titre": "Industrial Software Development",
+      "credits": 3,
+      "heures": "6 h de cours, 6 h de TD et 20 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course focuses on the various development tools aimed at enabling an engineer to work effectively within a team on IT projects. Thus, students will be able to build quality applications by collaborating with different members of a team. This course includes the use of version managers, the implementation of UML, agile working methodologies and good programming practices. All of these concepts are approached theoretically, then put into practice during a team project spread over several sessions in C++, then an application on Unity in C#. Indeed, Virtual Reality and Augmented Reality projects are more complex for working effectively in a group, and specific working methods will also be addressed.",
+        "plan": "1) Code version management - Git command line - Git desktop - Git applied to Unity 2) Unified Modeling Language (UML) applied to development - Class diagram - Activity diagram 3) Agile methodology - Presentation of non-agile methods - Presentation of agile methodology (Kanban/Scrum) 4) Code Metric - Generation and reading keys 5) Code documentation - Good practices - Tools to generate documentation ‘automatically’ 6) Two small group projects, allowing you to apply the different concepts.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "eac50c95849d6dbde8fa6eb0279c2d50bc2992b3dd2b3017dbb8af07621d4716"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MEDEV_INFOSI",
+      "titre": "Industrial Software Development",
+      "credits": 3,
+      "heures": "6 h de cours, 10 h de TD et 16 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course aims to provide methods and tools for developing industrial-quality software. This includes unit and integration tests, version management, code metrics, continuous integration services, and design patterns. It will also be an opportunity to extend the students' technical knowledge. Lab work will use java language. All notions covered in lectures will be applied practically in lab sessions.",
+        "plan": "- Group work in computer science - Version management - Software tests - Unit testing - Advanced build tools and continuous integration - Code metrics",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "33d41929c57000b14ef24f6bd89508a9b9168caf752276650164f40b8809e82b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MICRO",
+      "titre": "Embedded Computing",
+      "credits": 4,
+      "heures": "12 h de cours, 2 h de TD et 16 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "At the end of the course the students will be able to: • understand the architecture of a microcontroller • design a low-level driver to access a peripheral of a microcontroller and deal with microcontroller interrupts • design a bare metal application, i.e. without any real time operating system. The first part of the course deals with the software environment for deeply embedded systems: • data representation, bit operations, memory model, common C design rules, low level C • debugging : breakpoints, memory watch, etc The second part introduces some basic hardware peripherals of a microcontroller to interact with the environment: • standard GPIO • timers and PWM • interrupts, external interrupts • serial communication peripherals The third part of the module focuses on the design of both bare metal applications and driver. • Philip Koopman, Better Embedded Software Systems, Drumnadrochit Education LLC, 2010",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "5fab83e8a6171a921fe44cc11d215f15fbcfa99169efb4760400401df49e9479"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MIDWA",
+      "titre": "Middleware",
+      "credits": 3,
+      "heures": "6 h de cours, 8 h de TD et 16 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The goal of this course is to discover Robot Operating System, especially the version 2. This framework allows for the design of a whole robotic architecture with several elementary programs that communicate together, which is a common situation in robotics.",
+        "plan": "Contents 1: General architecture: nodes, topics and services 2: Low-level tools for assisted development 3: Higher-level tools Labs: The labs will be using the Baxter robot from Rethink Robotics LAB1: Using nodes and topics, writing launch files to run several nodes LAB2: Message reading an writing LAB3: Using the TF topic (frame transformation) and services LAB4: Mobile robotics",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "248a7535da94cd2aa8f26fac8d6bf8f2234abc73320a979f25533f9b51cd719b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MNP APN",
+      "titre": "Probabilistic numerical methods",
+      "credits": 3,
+      "heures": "14 h de cours, 0 h de TD et 16 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "At the end of the course, the student will be able to understand and use stochastic methods for estimating quantities that are expressed as mathematical expectations. He/She will be able to propose and implement a simulation method for generating a sample from a certain distribution or a Markov chain allowing to infer the target quantity, and to evaluate the the precision of the estimation. Finally, he/she will be able to understand and use randomized numerical methods for solving high dimensional problems in scientific computing and data science which can not be treated with classical method in numerical linear algebra.",
+        "plan": "The first part of this course deals with the main methods of simulation of random variables: generation of pseudo-random numbers, inverse cdf method, rejection method and simulation of Markov chain with finite state space. The course then presents the Monte Carlo and MCMC methods as well as variance reduction techniques. The last part of the course deals with randomized numerical linear algebra methods for high dimensional problems. It will present the principles of parsimonious sampling and random projection methods, and their applications to performing algebraic operations, matrix factorization, the solution of least squares problems and data compression.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "8c4b9472c1573148b4b6ae59dfdc69244701456d5ab1ce3d9e6c6f2212b579e5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOBRO",
+      "titre": "Mobile Robots",
+      "credits": 5,
+      "heures": "20 h de cours, 0 h de TD et 10 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective of the course is to provide students with the necessary tools to model, localize and control conventional wheeled mobile robots, along with tools to plan their path. The following subjects will be addressed: • Modelling of wheeled Robots: Constraint equations, Classification of robots using degrees of mobility and steerability, Posture kinematic model, Configuration kinematic model, Motorisation of wheels. • Localization: Relative localization using odometry, Absolute localisation, Localization sensors, Localization using extended Kalman filtering. Observability analysis of localization problems. • trajectories planing : maps et navigable space, global and local trajectories planing. • Control: Controllability and stabilization, static and dynamic feedback linearization, non-linear control based on Lyapunov functions. Practical Work: • The students implement a Kalman filter-based localization algorithm using data recorded with a real robot. • Trajectories tracking with various control laws.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "6d03c58d78f1001da5274ed69002abba1f97602d8cf221d2dbe941e2e0dbd531"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MODRV",
+      "titre": "From physical geometry to 3D virtual models",
+      "credits": 3,
+      "heures": "21 h de cours, 10 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Define needs and mathematical basis of parametric surfaces and use of methods for mesh generation. Geometric and physical models for virtual reality are required to create virtual worlds. It is essential to be able to represent 3D objects. This course presents different ways to represent 3D objects (meshes, tessellation, parametric surfaces, solid models, etc.) only digitally or from real objects (thanks to 3D scanner). Finally, in order to simulate physical phenomena in real time, we have to implement simplification model techniques to accelerate numerical calculations. The module also includes an introduction to 3D modeling software: Blender. This introduction covers the Blender interface, creating simple 3D shapes with this tool, and simply animating 3D characters.",
+        "plan": "1. Parametric Surfaces - Introduction to parametric curves and surfaces: historical aspects - Properties and limits of Bézier-surfaces - Parametric surfaces : B-Splines, NURBS - Tessellation, surface approximation by a point cloud 2. Mesh generation - General introduction to volumetric mesh generation: classification structured/non-structured, conformity/non-conformity - Structured mesh generation, link with Partial Differential Equations (PDEs) - Non-structured mesh generation: Delaunay triangulation, frontal and mixed methods, quadtree/octree - Space parametrization 3. Lab Work - 3D scanning using a laser scanner and the Creform software - 3D scanning based on photogrammetry using Photoscan - Point cloud processing with CATIA - Volumetric reconstruction using CATIA - Reverse-engineering to nurbs-splines: surface lifting (GSD) - 3D scan from scratch (Freeform IMA + FSK) 4. Tutorials for Blender 10ENGINEERING PROGRAMME - OD INFORV - 10/12/2026",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "eac50c95849d6dbde8fa6eb0279c2d50bc2992b3dd2b3017dbb8af07621d4716"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MODST APN",
+      "titre": "Stochastic modeling",
+      "credits": 3,
+      "heures": "18 h de cours, 12 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The goal of this course is to introduce the necessary tools to describe continuous time stochastic models and their relationship with partial differential equations. Also, we discuss numerical method to simulate such processes. In particular, we revisit numerical solutions for PDEs with probabilist point of views. These tools will be illustrated on models from physics, economics and biology for example.",
+        "plan": "1. Brownian motion : stochastic process, definitions, simulation 2. Ito stochastic integral and process : Théorème de Girsanov 3. Stochastic differential equations : generalities, strong and weak solution, diffusion process, numerical integration (Euler Maruyama, Milstein), convergence 4. Probabilistic PDEs representation: heat equation and brownian motion, Feynman Kac representation theorem",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "8c4b9472c1573148b4b6ae59dfdc69244701456d5ab1ce3d9e6c6f2212b579e5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOROB",
+      "titre": "Manipulator Robot Modelling",
+      "credits": 3,
+      "heures": "10 h de cours, 8 h de TD et 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The main aim of this course is to study and apply the mathematical tools needed to develop models (geometric, kinematic and dynamic) dedicated to manipulator robots, and to study their kinematic redundancy.",
+        "plan": "Part1: Introduction to robotics Part2: Background on geometry, kinematics and dynamics of solids Part3: direct and inverse geometrical modeling of manipulator arms Part4: direct and inverse kinematics modeling of manipulator arms Part5: direct and inverse dynamic modeling of manipulator arms Labs: LAB1: Introduction to tools and methods for modeling LAB2: Complete modeling of a robot manipulator with 6 degrees of freedom LAB3: Exploiting kinematic redundancy in an anthropomorphic robot.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "248a7535da94cd2aa8f26fac8d6bf8f2234abc73320a979f25533f9b51cd719b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MSTAT",
+      "titre": "Statistical data modelling and analysis",
+      "credits": 3,
+      "heures": "10 h de cours, 10 h de TD et 10 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course addresses the characterization and the processing of random signals by means of statistical tools. It provides the theoretical foundations used in practical problems to estimate a quantity of interest and to retrieve sought information. Applications concern: biomedical signal and image processing (diagnosis, tools to assist the disabled), music signal processing (recording, restoration, coding), positioning systems, etc. At the end of the course the students will be able to: • Provide a statistical description of a random process • Solve a statistical estimation problem in a practical situation • Derive a numerical algorithm to calculate and to characterize the solution",
+        "plan": "- Probability theory: random vectors, density, mean, variance. - Time analysis, frequency analysis: random signals, autocorrelation, power spectral density. - Classical estimation, Bayesian estimation: maximum likelihood (ML) estimation, minimum mean square error (MMSE) estimator, maximum a posteriori (MAP) estimator, linear minimum mean square error (LMMSE). - Markov chains, Markov processes. - Statistical filtering: Bayes, Kalman, particles.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-datasim-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "4d84b9b5e59ca3dc00bc71976c8fa69a8aa31af9c727fe4f6f92209a6f9f031c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MVP",
+      "titre": "Probabilistic modelling and verification",
+      "credits": 3,
+      "heures": "16 h de cours, 6 h de TD et 8 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Students will learn about probabilistic state modeling techniques such as Markov chains, Markovian decision processes and their timed and imperfect information extensions, as well as the formal verification techniques dedicated to them. The methods and techniques of this course will be illustrated and evaluated during tutorials in Python.",
+        "plan": "The course is divided in two main parts: 1. Probabilistic Modeling Discrete-time Markov chains (DTMC) Markov decision processes (MDP) Imperfect information extensions (HMC and PO-MDP) 2. Formal verification for probabilistic models Probabilistic Model-Checking Statistical Model-Checking",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "0df08bd4ac720cb2631a4951f7c056cda7546925b9d9980e2438f7314b560986"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "OBJET",
+      "titre": "Object Oriented Programming",
+      "credits": 3,
+      "heures": "10 h de cours, 0 h de TD et 20 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective of this course is for students to be able to program in the Java object-oriented language. It will introduce the main concepts of object-oriented programming (encapsulation, inheritance, polymorphism) to model them using UML (Unified Modelling Language), and put them into practice with Java language. Then, the course will focus on the major classes of data structures and algorithms based on the implementation in Java. Finally, some specific mechanisms will be covered such as interfaces, abstraction, generics, exceptions and introspection. The course consists of lectures as well as numerous practical sessions. During the lab work, students realize a project that evolves to integrate all the notions discussed in the classes, the project runs throughout the whole course.",
+        "plan": "Introduction to Java Object-oriented concepts Data structures and how to use them in Java Abstract classes and methods, Interfaces Generics and Exceptions Reflexivity/Introspection Addendum: Packages Threads in Java Graphical User Interface in Swing",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "33d41929c57000b14ef24f6bd89508a9b9168caf752276650164f40b8809e82b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "OPTEC",
+      "titre": "Optimization Techniques",
+      "credits": 5,
+      "heures": "14 h de cours, 0 h de TD et 16 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course presents different theoretical and computational aspects of a wide range of optimization methods for solving a variety of problems in different fields related to the Master's program. The main objective of this course is to give the students the ability to formalise, select the appropriate method, implement the optimisation problem and then analyse the results in order to take the best decision regarding the objectives, variables and constraints. The students will be able to understand different theoretical and computational aspects of a wide range of optimization methods. • Basic concepts of optimization • Basic concepts of optimization • Unconstrained optimization - First and second order optimality conditions - The steepest descent method - Advanced descent methods • Constrained optimization - First and second order optimality conditions - Extension of unconstrained methods - Methods with penalization • Use of optimization toolboxes",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "5fab83e8a6171a921fe44cc11d215f15fbcfa99169efb4760400401df49e9479"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "PAPY",
+      "titre": "Advanced programming in Python",
+      "credits": 3,
+      "heures": "8 h de cours, 0 h de TD et 22 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "At the end of this course, student will have the skills to: 1. Set up a robust Python environment and a suitable development environment. 2. Write efficient Python programmes using libraries and modern abstractions. 3. Ensure readability and maintenance by following modular architecture and community style guidelines. 4. Package their code for distribution on other machines including dependencies.",
+        "plan": "1. The right way to work with Python • setting up the right environment: IDE, jupyter notebooks, Python environments (conda, etc.) • language philosophy, syntax • Python interpreter • good practice for programming in Python (PEP8 style guidelines, etc.) 2. Code structure and data types • variables, memory and references • data types and structures • object oriented programming (OOP): classes • writing robust code: architecture, introspection, exceptions, etc. 3. Using modules • native modules: os, sys, subprocess • external libraries: using pip and conda • useful examples: numpy, scipy, matplotlib • create your own modules 4. Towards production code • decorators • integration with other langages (C++, etc.) • testing and debugger • distribution and portability",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "0df08bd4ac720cb2631a4951f7c056cda7546925b9d9980e2438f7314b560986"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "PASME",
+      "titre": "Parallel, social and medical robotics",
+      "credits": 3,
+      "heures": "12 h de cours, 8 h de TD et 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To familiarize students with parallel robots, social robotics and medical robotics. Part A: Parallel robots A parallel robot comprises a movable platform with n degrees of freedom and a fixed base connected together by at least two kinematic chains. The movements of the movable platform are generally controlled by n motorized kinematic connections. The most common parallel robot is the Gough-Stewart platform. This platform is used in flight simulators, among other things, and is controlled via six motorized prismatic joints. However, many other parallel manipulators with six degrees of freedom or less have been developed over the past three decades. In this course, several parallel robots, including parallel cable robots, will be presented and analyzed. Part B: Social robotics Social robotics is the broad field of robotics that provides interaction (in the broadest sense of the term) with humans. These robots can take many forms, from the most abstract object to the humanoid robot that reproduces the appearance of the human body, as well as some of its sensory and cognitive capabilities. The goal of the course is to make students aware of the many social promises of these technologies, as well as the scientific and human issues they raise, especially from an ethical perspective. Part C: Medical robotics The goal of this course is to give students a general overview of the various advances in medical robotics. Emblematic cases of medical robots currently on the market will be presented in detail, as well as new applications in the research phase. Teleoperated and comanipulated robotic assistance systems will be studied and case studies will be proposed to understand the robotic issues related to medical constraints.",
+        "plan": "Course contents Part A: Parallel robots (4 hours of lectures, 4 hours of tutorials) Part 1: Enumeration and classification of existing parallel robots Part 2: Geometric modeling of parallel robots Part 3: Workspace Analysis of parallel robots Part 4: Kinematic Modeling of parallel robots Part 5: Analysis of singularities of parallel robots Part 6: Presentation of parallel manipulators with several modes of motion Tuto1: Plotting the workspace of parallel planar robots Tuto2: Search singular configurations of parallel manipulators Part B: Social robotics (4 hours of lectures) Part 1: State of the art and definitions Part 2: Social acceptability Part 3: Human-Robot Interaction Part 4: Robotics and social intelligence Part 5: Influence of robot appearance 26ENGINEERING PROGRAMME - OD ROBOTIQUE - 10/12/2026 Part 6: Social robotics and ethics Part C: Medical robotics (4 hours of lectures, 2 hours of tutorials, 12 hours of labs) Part 1: Introduction to medical robotics Part 2: Surgical robotics Part 3: Non-invasive medical robotics Part 4: Teleoperated systems Part 5: Comanipulated systems Lab1: Simulation of a robotic surgical assistant",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "248a7535da94cd2aa8f26fac8d6bf8f2234abc73320a979f25533f9b51cd719b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "PLANI",
+      "titre": "Planification",
+      "credits": 3,
+      "heures": "12 h de cours, 18 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective of this course is to get the students acquainted with the main notions and methods in collision free trajectory planning in robotics.",
+        "plan": "• Overview of various classes of problems in trajectory planning. • Useful concepts: path, trajectory, configuration space, topology and dimension of configuration space, task space, obstacles, obstacles in configuration space. • Algorithm properties: optimality, complexity, completeness. • Trajectory generation for robot manipulators: joint synchronization, interpolators. • Planning in finite state spaces, trees, graphs, the A alorithm, optimality conditions of A. • Algorithms \"Bug1\" and \"Bug2\". • Potential field methods. • Planning using road maps, visibility graph, Voronoi diagram, generalized Voronoi diagram, sensor based building of the generalized Voronoi diagram. • Random sampling based planning: PRM (Probabilistic Road Map), basic PRM implementation. • Single query planners: EST (Expansive Search Tree), RRT (Rapidly exploring Random Trees). • Case studies.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "248a7535da94cd2aa8f26fac8d6bf8f2234abc73320a979f25533f9b51cd719b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "PRLOG",
+      "titre": "Logic programming",
+      "credits": 3,
+      "heures": "20 h de cours, 0 h de TD et 10 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is an overview of the logic programming paradigm, which is a declarative paradigm of programming. We will use Answer Set Programming (ASP) as a modeling language and framework. The aim of ASP is to propose a solution to a problem (notably a combinatorial search problem) by modelling this problem instead of coding its solution. Modelling is performed in the form of logical rules (first order predicates) that have a defined syntax and semantics. The resolution of ASP logic programmes is carried out with very powerful solvers. In this course we will use gringo and clasp.",
+        "plan": "The course presents an overview of the following aspects : — Declarative programming — ASP Syntax — ASP Semantics — Modelling of a problem This course will be strongly articulated around practical tutorial and lab sessions. The main idea of these sessions will be to propose logic programmes to solve classical combinatorial search problems.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "0df08bd4ac720cb2631a4951f7c056cda7546925b9d9980e2438f7314b560986"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "PROAV",
+      "titre": "Advanced Programming",
+      "credits": 3,
+      "heures": "10 h de cours, 12 h de TD et 8 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To provide students with the fundamentals of modern programming (with C++) and industrial robot manipulator programming with specialized robot languages. After completing the course, students will be able to: • Write a C++ program from scratch or expand an existing project, using external libraries • Create their own classes and know how to understand a class interface documentation • Use tools such as Cmake, Qt Creator, a debugger and a profiler • Use the STL when needed",
+        "plan": "C++ • Basic types, STL useful classes (string, vector, pair, map), struct • Control blocks: if/then/else, for, while, switch • Functions: argument passing, overloading • Classes: attributes and methods, inheritance • Templates, lambda-functions and STL algorithms • Code organization • Compilation with Cmake, using external libraries • Debugger and profiler",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "248a7535da94cd2aa8f26fac8d6bf8f2234abc73320a979f25533f9b51cd719b"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "PROBA APN",
+      "titre": "Probability",
+      "credits": 3,
+      "heures": "14 h de cours, 16 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Understand the foundations of probability theory. Learn techniques that are necessary for statistics. Understand the different notions of convergence of a random variable.",
+        "plan": "- Introduction to measure theory, classical theorems of integration with respect to a general measure. - Real-valued random variables, usual probability laws, cumulative distribution function, expectation, variance, L^p spaces. - Vector-valued random variables, independence, characteristic function. - Convergence of random variables, almost sure, in probability, L^p, and in law. Illustration with the law of large numbers, the central limit theorem.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "8c4b9472c1573148b4b6ae59dfdc69244701456d5ab1ce3d9e6c6f2212b579e5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "PRSTO APN",
+      "titre": "Stochastic processes",
+      "credits": 3,
+      "heures": "14 h de cours, 10 h de TD et 6 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of this course is to describe the stochastic processes that are commonly used in the mathematical modeling of random phenomena which evolve over time (or space). We will study basic processes, show how they are involved in the modeling of systems, and finally solve some problems, mostly related to limit theorems. Acquired skills: Establish a simple (or simplified) mathematical model of a complex random system. Illustrate the properties of this model by showing properties in finite horizon or asymptotic properties, and interpret these properties by simulations of random processes.",
+        "plan": "1. Poisson and Renewal Processes 2. Markov Chains 3. Martingales Practical sessions: simulation of complex processes, illustration of limit theorems.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "8c4b9472c1573148b4b6ae59dfdc69244701456d5ab1ce3d9e6c6f2212b579e5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "PRWEB",
+      "titre": "Web Programming",
+      "credits": 3,
+      "heures": "4 h de cours, 4 h de TD et 22 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective of this course is to provide students with the fundamentals of web programming. It starts with HTML-CSS and JavaScript before witching to higher level frameworks. Students will thus have to program a small but functional Web application using: - Spring (Java) - ReactJS/NodeJS This course includes a number of practical sessions devoted to working with frameworks and building Web applications.",
+        "plan": "This course includes lectures and lab work. Lectures: - Introducing HTML, CSS and Javascript - PHP - J2EE - Web servers - Notions of Web Programming Frameworks Lab work: - HTML, Javascript, AJAX - SPRING - ReactJS/NodeJS",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "33d41929c57000b14ef24f6bd89508a9b9168caf752276650164f40b8809e82b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "QCM",
+      "titre": "Quality, design and modelling",
+      "credits": 3,
+      "heures": "9 h de cours, 8 h de TD et 13 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course covers three key themes of computer development in business: Software Engineering, Databases, and Computer Development Methods. The objectives of these three topics are, respectively: - To acquire the basics of Software Engineering and IT Project Management. - To acquire the basics of software engineering and computer project management, to master the elements of design and use of relational databases. - To develop using tools and methods that allow the construction of software applications of industrial quality. Following this course, the skills acquired should allow to: - Design and model software and write specifications. - Master the elements of design and use of relational databases. - Collaborate in developing software, and automated test suites, and guarantee the quality of the code.",
+        "plan": "1. Software engineering. We will cover here: - Software development cycles: specification, life cycle, planning, quality, specification, production, acceptance. - UML design models: use cases, class diagrams, sequence diagrams, state-transition diagrams, and activity diagrams. 2. Databases - Conceptual and physical modeling, relational model - SQL queries - Design of database query programs 3. Methods of computer development. We will discuss version management tools, unit tests, and code metrics here.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "0df08bd4ac720cb2631a4951f7c056cda7546925b9d9980e2438f7314b560986"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "QI",
+      "titre": "Uncertainty quantification",
+      "credits": 3,
+      "heures": "18 h de cours, 0 h de TD et 14 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of the course is to introduce fundamental concepts and mathematical tools for the modeling and quantification of uncertainty in predictive science and engineering, and to provide students with a theoretical understanding of numerical methods for stochastic and parametric models. Acquired skills: tools for probabilistic modeling of uncertainties, uncertainty propagation methods, rare events estimation methods, robust optimization methods, tools for sensitivity analysis, approximation and model order reduction methods.",
+        "plan": "- Introduction to uncertainty quantification - Uncertainty modelling - Monte-Carlo methods, application to rare event estimation - Sensitivity analysis and specific methods - Robust optimization methods - Approximation of models: elements of approximation theory, interpolation, learning, model order reduction",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-mathappli-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "8c4b9472c1573148b4b6ae59dfdc69244701456d5ab1ce3d9e6c6f2212b579e5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "RASOM",
+      "titre": "Modeling and Control of Unmanned Systems (Aerial/Submarine)",
+      "credits": 3,
+      "heures": "14 h de cours, 8 h de TD et 8 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course's main objective is to inform engineering students on the problems associated with modeling, perception, navigation and control stand-alone systems like aerial drones and submarines.",
+        "plan": "Part 1A: Unmanned Aerial Systems (UAS) Part 1B: Fixed Wing (General Introduction & Basics of Aerodynamics, Stability and Derivation of a Dynamic Model, Control, Aspects of Flight Dynamics & Autopilot Design) Rotary Wing (Introduction to Rotorcraft, Dynamic Modeling of Rotorcraft, Control of Rotorcraft). Part 2: Unmanned Submarine Vehicles (USV) Introduction to Submarine Systems, Dynamic Modeling of Submarine Systems, Control of Submarine Systems Lab Work: LAB1: Fixed Wing UAS Model and Control LAB2: Modeling and control of a Quadrotors LAB3: State Estimation & Control",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "248a7535da94cd2aa8f26fac8d6bf8f2234abc73320a979f25533f9b51cd719b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "RL",
+      "titre": "Reinforcement learning",
+      "credits": 3,
+      "heures": "12 h de cours, 4 h de TD et 16 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "At the end of this cours, students will know how to model decision problems in uncertain and unknown environments, in which some actions give a reward (or a punishment). They will also know how to learn algorithmically a strategy/policy optimizing the long-term cumulative reward.",
+        "plan": "1. Introduction and modelling Markov decision processes with rewards; Utility functions for states and actions, optimal policies; Bellman optimality equations and dynamic programming. 2. Utility-based learning Monte Carlo methods; Temporal differences; Approximation of utility functions. 3. Parameterized strategy-based learning Policy gradients; Actor-critic methods.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "0df08bd4ac720cb2631a4951f7c056cda7546925b9d9980e2438f7314b560986"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SECUR",
+      "titre": "Systems and Data security",
+      "credits": 3,
+      "heures": "20 h de cours, 10 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective of this course is to give students an understanding of computer security, cybersecurity, and copyright. For this, each of these aspects is covered by a professional in the field, who addresses the basic concepts, the tools used in practice, and illustrates his or her point with examples.",
+        "plan": "- Introduction to internet security, main attacks, encryption, and main mechanisms. Introduction to LDAP authentication. - Security from an administrative perspective. Security planning, RSSI, Using security audit. - Security from a company audit perspective. - Security from a technical point of view. Main attacks: how we can protect computers and software. - Security from a legal point of view. CNIL, software licenses. RGPD. - Personal data protection.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "33d41929c57000b14ef24f6bd89508a9b9168caf752276650164f40b8809e82b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SIPRO",
+      "titre": "Signal Processing",
+      "credits": 5,
+      "heures": "16 h de cours, 0 h de TD et 14 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Keeping a floating wind turbine afloat, optimising its energy production, ensuring the autonomous behaviour of a robot, regulating the blood sugar level of a diabetic patient - these are just some of the applications that require automated action. The wind turbine, the robot and the patient are the systems. The action, or control law, is based on the processing of information collected over time, the signals, and on the formalisation of the behaviour of these systems. This course covers the fundamental principles of automatic control and signal processing, i.e. mathematical analysis and representation followed by the development of the control law, prior to computer implementation. It is a benchmark for the essential knowledge covered in any international course of this type. At the end of this teaching, the student will be able: • To interpret the spectral representations of signals • To understand the time sampling of signals (sample rate, anti-aliasing filter etc.) • To model a system using the transfer functions language • To model a system using the state space language • To switch from one representation to the other • To link the physical phenomena to the parameters of these representations (stability, response velocity etc.) • To simulate these mathematical representations with adapted scientific software tools (Matlab, Simulink) • Analysis of continuous-time and discrete-time signals o Fourier, Laplace and z transforms o Sample, hold, quantization, Shannon theorem • Modelling of continuous-time and discrete-time linear time invariant (LTI) systems o Transfer function, state space representation o Poles, zeros, stability o Time response, frequency response o Sampling o Simulation (Matlab Simulink) o First-order and second-order systems • Design of an actual digital control implementation o Analog to Digital Converter, Digital to Analog converter o Sample and hold • Lab work o A codec based on the Fourier transform o Spacecraft control simulation",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "5fab83e8a6171a921fe44cc11d215f15fbcfa99169efb4760400401df49e9479"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "SIRIM",
+      "titre": "Signal and Image Restoration, Inversion Methods",
+      "credits": 4,
+      "heures": "12 h de cours, 12 h de TD et 6 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m2",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Inverse methods are used when information about an object under study is acquired indirectly, by measuring the effects of a physical phenomenon from which the causes are searched. This measurement principle is encountered in many applications: optics, acoustics, medical imaging, oceanography, astronomy, nondesctructive control of materials, ... Such a methodology is used in most imaging methods, where a map of the physical properties inside an object is searched from measurements acquired from outside (e.g., X-ray tomography, or CT scan). This is also the case for methods aiming to restore a signal, an image, a data set from a version that was downgraded, noisy and filtered by the acquisition device (e.g., PSF of a microscope or of a telescope). This course shows basic and more advanced tools which enable one to address an inversion problem, from the definition of the direct problem (physical modeling) and general information theory elements (incomplete data, ill-posed problem, stastistical inference), the resolution principle essentially based on regularization, up to the efficient numerical computation of the solution by dedicated algorithms. 1. General points: ill-posed problems, regularization, a priori information 2. Deconvolution: standard (linear) methods, quadratic regularization 3. Non-linear methods, spike train deconvolution, sparsity 4. Image restoration and tomography",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m2",
+          "consulteLe": "2026-12-23",
+          "sha256": "25b457cf51b484cefb95ab9fcea10e02ea099198c797c672f28f3f0bf391e84e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "SISIF",
+      "titre": "Systems Identification and Signal Filtering",
+      "credits": 4,
+      "heures": "12 h de cours, 10 h de TD et 8 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Signal filtering is a basic operation in signal processing which allows, for instance, undesired content to be deleted. The first part of this course deals with methods to design analog and digital filters and their application for the processing of real signals. The second part of the course focuses on experimental modeling of time series. It provides a detailed description of the time series forecasting and modeling chain from data acquisition to model validation. After completing this course, the students will be able to: • specify all the desired properties of a linear filter • design a linear filter fulfilling the specifications and apply it to a real signal • model time series and estimate model parameters • undertake times series forecasting, estimate future values of a time series. 1. Signal filtering - principles of linear filtering, filter characterization in the frequency domain - analog filter synthesis - digital filter synthesis (FIR, IIR) 2. Time series analysis - Time series basics: important features on a time series plot, Auto-regressive(AR) model, Autocorrelation function (ACF) - Moving Average (MA) models, partial autocorrelation, useful notations (backshift operators etc) - Identifying and estimating ARMA, ARIMA models; using ARIMA models to forecast future values. 3. Applications - Audio signal filtering - Time series 1: fMRI BOLD signals, time series analysis, plotting, correlation, ACF, PACF, stationarity .. - Time series 2: Forecasting the climate change in a specific city in the worm (temperature forecasting) (based on past values and models)",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "5fab83e8a6171a921fe44cc11d215f15fbcfa99169efb4760400401df49e9479"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "SOFAR",
+      "titre": "Software Architecture for Robotics",
+      "credits": 4,
+      "heures": "4 h de cours, 0 h de TD et 28 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The main objective of this course is to master the use of ROS (Robot Operating System), a framework for developing modular programs for robotics. The course covers the following aspects: • Lectures on ROS • Labs tutorials on ROS • Group project on ROS https://docs.ros.org/en/humble/index.html",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "6d03c58d78f1001da5274ed69002abba1f97602d8cf221d2dbe941e2e0dbd531"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "SOROMO",
+      "titre": "Soft Robot Modelling",
+      "credits": 4,
+      "heures": "18 h de cours, 0 h de TD et 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m2",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Objectives: This course presents modelling techniques (geometric, kinematic and dynamic) for some classes of soft robots (for instance: concentric tube robots (CTRs), Tendon-driven continuum robots (TDCRs), Continuum parallel robots (CPRs)) made of thin deformable rods. At the end of the course the students will be able to: • Understand the fundamentals of the mathematical models of several classes of soft robots made of thin deformable rods. • Be able to write their geometric and kinematic models based on ODEs / DAEs • Analyze their stability performances • Understand the mathematical fundamentals for the numerical solvers used in order to find the solutions to the model. • Understand the mathematical fundamentals of some typical numerical integrators. • Understand the mathematical fundamentals of some typical discretization techniques used in order to solve the ODEs/DAEs representing the robot models. • Understand the basics of dynamics modeling of flexible rods. Teaching plan Introduction to soft robots, concepts of continuum mechanics Statics of the Cosserat rod Geometrico-static models of tendon-actuated continuum robots (TACR), concentric tube continuum robots (CTR), continuum parallel robots (CPR) Tangent geometrico-static models of TACR, CTR, CPR Introduction to numerical methods (solvers, (Newton, Levenberg-Marquardt), integrators (Newton, Runge-Kutta, spectral integration, shooting methods, finite differences) Stability analysis Geometrico-static model of Cosserat rods on Lie groups, application to TACR, CTR, CPR Strain-assumed modes method in statics Practical Work: Labs will be set, involving modeling and simulation of robots. Experimental setup will serve to compare models with physical reality.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m2",
+          "consulteLe": "2026-12-23",
+          "sha256": "d5f4d57bf390ad1164cb77292e48c708b7aefc371990fcb0e383b7a8a34e4d8d"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "STASC",
+      "titre": "Introduction to statistics and data science with Python",
+      "credits": 3,
+      "heures": "15 h de cours, 17 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This lecture is an introduction to statistical learning. Main objectives: - understanding the main concepts of statistical learning - introduction to standard methods in statistical learning - practice on real data using standard Python libraries",
+        "plan": "- introduction to statistical learning - standard methods for classification - CART random forests and boosting - unsupervised learning - introduction to kernel methods",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infoia-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "0df08bd4ac720cb2631a4951f7c056cda7546925b9d9980e2438f7314b560986"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "STFAS",
+      "titre": "Spectral and Time Frequency Analysis",
+      "credits": 4,
+      "heures": "12 h de cours, 8 h de TD et 10 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Spectral analysis concerns the estimation of the frequency content of a given signal, which is the fundamental tool for detecting and characterizing harmonic components or wideband phenomena in stationary signals. This course first provides an overview of most frequently used spectral analysis tools, from standard methods based on Fourier analysis to high- resolution methods. Then, time-frequency analysis is considered, which extends spectral analysis to non-stationary signals (that is, when the frequency content changes with time). A last part is dedicate to time-scale analysis of nonstationary signals and wavelet transforms. All methods are presented both in their mathematical and informational foundations and in their practical numerical implementation, through application examples taken from real-life data analysis problems. 1. Spectral analysis. Fourier-Transform-based methods: advantages and limitations, windowing, periodograms. High- resolution methods: linear prediction models, subspace methods, regularized methods. Labs/projects: detection of multiple oscillating components in noise; exoplanet detection from time series; Fourier-based image compression. 2. Time-frequency representation. Linear models based on the Short-Term Fourier Transform. Quadratic representations: spectrograms and extensions. Labs/projects: comparison of time-frequency representations; application to automatic music transcription; use of time-frequency representations for automatic classification (speaker recognition). 3. Toward time-scale representations: continuous and discrete wavelet transforms.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m1",
+          "consulteLe": "2026-12-23",
+          "sha256": "5fab83e8a6171a921fe44cc11d215f15fbcfa99169efb4760400401df49e9479"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "STOMET",
+      "titre": "Stochastic Methods",
+      "credits": 4,
+      "heures": "12 h de cours, 10 h de TD et 8 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m2",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course addresses the characterization and the processing of random signals by means of statistical tools. It provides the theoretical foundations used in practical problems to estimate a quantity of interest and to retrieve sought information. Applications concern: biomedical signal and image processing (diagnosis, tools to assist the disabled), music signal processing (recording, restoration, coding), positioning systems, etc. At the end of the course the students will be able to: • Provide a probabilistic description of a stochastic process • Propose a recursive estimation algorithm • Derive a stochastic simulation algorithm to calculate an approximate solution to an estimation problem • Probability theory, estimation theory: reminders from M1-SIP-MATOSS. • Monte-Carlo • Stochastic simulation • Expectation-Maximization algorithm (EM) • Markov chains, Markov processes • Monte-Carlo Markov Chain (MCMC) • Monte-Carlo through rejection • Statistical filtering: Bayes, Kalman, EKF, UKF, particle filter",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-dassip-m2",
+          "consulteLe": "2026-12-23",
+          "sha256": "25b457cf51b484cefb95ab9fcea10e02ea099198c797c672f28f3f0bf391e84e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "SYRES",
+      "titre": "Systems and Networks",
+      "credits": 3,
+      "heures": "20 h de cours, 10 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course aims to provide the fundamentals of systems and networks. The first part of the course defines what is an operating system, the services to be expected and principal components. The second part of the course presents the problems of data-processing networks (general concepts, overview, challenges, customer-server, groupware, security).",
+        "plan": "The course is divided into 4 chapters: 1 - Networks + General concepts, ISO Architecture, TCP/IP, Ethernet 2 - Introduction to Operating Systems + Main functions of the Operating System, Architecture + Commands in Terminal 3 - Cloud + General concepts + Main architectures 4 - Quantic Architectures + General concepts",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "33d41929c57000b14ef24f6bd89508a9b9168caf752276650164f40b8809e82b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SYSIN",
+      "titre": "Information Systems",
+      "credits": 3,
+      "heures": "20 h de cours, 10 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of this course is to understand information systems, how they are built, how they can be analyzed.",
+        "plan": "This course focus on following points : - Structure and management of an Information System - Cartography of an Information System, Urbanization of Information Systems - Managing Information Systems Projects - Data management. - Risk management",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-infosi-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "33d41929c57000b14ef24f6bd89508a9b9168caf752276650164f40b8809e82b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TBC",
+      "titre": "Task-based Control",
+      "credits": 6,
+      "heures": "20 h de cours, 0 h de TD et 10 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m2",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course presents the fundamentals of the modelling and control techniques used in sensor- based and task-based control. The course goes from visual servoing to hierarchical and model-predictive control. At the end of the course the students will be able to: • Understand the different properties of visual servoing schemes • Know how and when to combine simple tasks to get a complex behavior • Use hierarchical control to handle constraints or specific behavior the robot should have • Understand the basics of model-predictive control The following subjects will be covered: • Kinematic control of robots • Visual servoing (2D, 3D, hybrid, image moments) • Visual servoing applications (manipulators, mobile robots, aerial robots, parallel robots, humanoids etc) • Redundancy and task priority • Unilateral constraints in sensor space (object visibility, obstacle avoidance) • Model-predictive control All these aspects are detailed with their mathematical grounds.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/study/masters/syllabus-coro-imaro-m2",
+          "consulteLe": "2026-12-23",
+          "sha256": "d5f4d57bf390ad1164cb77292e48c708b7aefc371990fcb0e383b7a8a34e4d8d"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "TPRV",
+      "titre": "Hands on VR: immersive 3D audio, haptics, Augmented Reality",
+      "credits": 3,
+      "heures": "16 h de cours, 16 h de TD et 0 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To create interaction between the virtual world and reality: how to transfer a real object into the virtual world and how to simulate / interact with simple tools. Thanks to haptic devices and real-virtual links, it is possible to manipulate physical objects through real time simulation of the virtual world. This course will look at the use of tools dedicated to Computer Aided Design for Virtual Reality (Dassault Système's 3DExperience) as well as software covered in the other courses of this specialization (3D scanner for 3D modeling, 3D interaction, etc.). In addition, part of this module is devoted to sound immersion: through the use of the PureData software, students will be introduced to the concepts of spatial sound and must develop an application incorporating 3D sound spatialization. Finally, a last part will concern the deployment of Augmented Reality applications on Microsoft HoloLens 2 headsets. This part will enable students to lay the foundations for an industrial Augmented Reality application on an OST headset.",
+        "plan": "The entire course is conducted through practical sessions. Students will gain hands-on experience of Virtual Reality through involvement in short projects alongside industry experts or researchers. The project topics are: - Tracking and kinematics of the human body - Modeling 3D scene in Blender - Assembly / maintenance / ergonomics - haptic - Spatializing objects and 3D scenes (PureData) - Creation of Unity applications for Augmented Reality using an HoloLens 2 OST headset and the MRTK 3 API.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "eac50c95849d6dbde8fa6eb0279c2d50bc2992b3dd2b3017dbb8af07621d4716"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "VETIN",
+      "titre": "Intelligent vehicle and transport",
+      "credits": 3,
+      "heures": "18 h de cours, 0 h de TD et 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The first part of the course aims to give students an overview of the applications of mobile robots. This part also covers the basics of their kinematic modelling, together with the mathematical tools used in vehicle localization algorithms. The second part of the course addresses some of the issues related to human-machine interactions in the field of automotive transportation. The emphasis is on a multidisciplinary approach to system design, at the interface between cognitive ergonomics and engineering. The illustrations are mainly from the field of driver assistance and autonomous vehicles.",
+        "plan": "- Constraint equations of wheeled mobile robots. - Mobile robot mobility depending on the types of wheels. - Kinematic modelling of wheeled mobile robots. - The localization function in mobile robotics, with a focus on odometry and Kalman filtering tools. - Psychology and ergonomics applied to human-machine systems. - Perception for the control of vehicular motion. - Human-machine cooperation in driving. - The autonomous vehicle.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "248a7535da94cd2aa8f26fac8d6bf8f2234abc73320a979f25533f9b51cd719b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "VIROB",
+      "titre": "Vision for Robotics",
+      "credits": 3,
+      "heures": "12 h de cours, 10 h de TD et 8 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course's main objective is to present the basic principles of vision (image formation, image processing, visual geometry and Deep Learning). The topics covered include the formation of images, vision sensors, 2D image processing, feature detectors and descriptors, camera calibration, pose estimation, multi-view geometry and semantic segmentation using Deep Learning.",
+        "plan": "Lectures: - Introduction - Image Formation 1: perspective projection and camera models - Image Formation 2: camera calibration algorithms - Filtering and Edge detection - Feature Point Detection - Multiple-view Geometry and Robust Estimation - Deep Learning and Semantic Segmentation Tutorials: - Projective Geometry and camera models Practical Sessions : LAB1: Camera calibration LAB2: Feature point detection",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-robotique-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "248a7535da94cd2aa8f26fac8d6bf8f2234abc73320a979f25533f9b51cd719b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "VISUS",
+      "titre": "Scientific Visualization",
+      "credits": 3,
+      "heures": "10 h de cours, 12 h de TD et 8 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course aims to illustrate digital technologies to visualize scientific data. It addresses concepts of visualization (data types, geometry and topology), graphic rendering and visual perception. Practical sessions are proposed using VTK library and ParaView software. The main objective is to make students familiar with the main rendering techniques for scientific visualization, use visual perception to design efficient visualizations and understand the current issues in this scientific field.",
+        "plan": "- Introduction to scientific visualization: definitions and issues - Introduction to VTK and ParaView - Scalar field visualization - Volume rendering - Vector field visualization - Scientific visualization in virtual reality (interactions, immersion)",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "eac50c95849d6dbde8fa6eb0279c2d50bc2992b3dd2b3017dbb8af07621d4716"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "VSION",
+      "titre": "Computer vision and augmented reality",
+      "credits": 3,
+      "heures": "6 h de cours, 0 h de TD et 25 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course aims at illustrating the mathematical tools that allow computers to extract useful information from images: image segmentation, object detection, pose computation, etc. In order to acquire practical knowledge of computer vision and augmented reality, the course will include an initiation to OpenCV library with many lab sessions ranging from basic image processing to pose computation for Augmented Reality and 3D reconstruction. We will also look at the use of neural networks for computer vision applications, with a practical demonstration using PyTorch (in Python).",
+        "plan": "- Sensors, image construction - Image processing - Feature point detection, tracking - Initiation to the OpenCV library (C++) - Camera calibration - Pose computation for augmented reality - Tracking in image sequences - 3D Reconstruction - Neural Networks for Computer Vision (in Python)",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ec-nantes.fr/engineering-programme-diplome-dingenieur/course-specialisations-yrs-23/syllabus-od-inforv-en",
+          "consulteLe": "2026-12-23",
+          "sha256": "eac50c95849d6dbde8fa6eb0279c2d50bc2992b3dd2b3017dbb8af07621d4716"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    }
+  ]
+}
