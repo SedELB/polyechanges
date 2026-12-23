@@ -14,7 +14,7 @@
         <div class="filtres">
           <div class="champ">
             <label for="pays">Pays</label>
-            <select id="pays" #choixPays (change)="pays.set(choixPays.value || null)">
+            <select id="pays" #choixPays (change)="filtres.ecrire({ pays: choixPays.value || null })">
               <option value="" [selected]="!pays()">Tous les pays</option>
               @for (p of lesPays(); track p.code) {
                 <option [value]="p.code" [selected]="p.code === pays()">{{ p.nom }}</option>
@@ -23,7 +23,7 @@
           </div>
           <div class="champ">
             <label for="tri">Trier par</label>
-            <select id="tri" #choixTri (change)="trier(choixTri.value)">
+            <select id="tri" #choixTri (change)="filtres.ecrire({ tri: choixTri.value })">
               @if (voulus() > 0) {
                 <option value="voulus" [selected]="tri() === 'voulus'">Cours à faire</option>
               }
@@ -40,7 +40,7 @@
           <ul class="liste">
             @for (u of visibles(); track u.id) {
               <li>
-                <a routerLink="." [queryParams]="{ fiche: u.id }" [attr.aria-current]="fiche()?.id === u.id ? 'true' : null">
+                <a routerLink="." [queryParams]="{ fiche: u.id }" queryParamsHandling="merge" [attr.aria-current]="fiche()?.id === u.id ? 'true' : null">
                   <span>
                     <span class="nom">{{ u.nom }}</span>
                     <span class="detail">{{ nomPays(u.pays) }}{{ u.coordonnees ? '' : ', sans position sur le globe' }}</span>
@@ -74,7 +74,7 @@
       </div>
 
       <div class="col-detail">
-        <a class="bouton retour" routerLink="."><app-icone nom="gauche" [taille]="20" />Toutes les universités</a>
+        <a class="bouton retour" routerLink="." [queryParams]="{ fiche: null }" queryParamsHandling="merge"><app-icone nom="gauche" [taille]="20" />Toutes les universités</a>
         @if (fiche(); as u) {
           <article class="carte fiche" [attr.aria-label]="'Fiche : ' + u.nom">
             <div>

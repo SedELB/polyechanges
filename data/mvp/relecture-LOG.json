@@ -1,5 +1,5 @@
 {
- "methode": "Relecture à l'aveugle par une intelligence artificielle (cinq juges séparés, Claude Opus 5.6) : chaque juge a lu les deux descriptions, les crédits et les heures, sans le pourcentage ni le critère. Paires : toutes celles que le critère v1 affichait (114) et 26 témoins tirés au hasard parmi les paires écartées, mélangés. Les 15 paires de plus de 50 % et 15 autres ont été lues par un second juge ; l'avis le plus sévère est retenu. Ces avis n'ont servi à régler aucun critère. Second tour, même jour et mêmes consignes, cinq autres juges : les 114 paires des cours au choix que le critère v2 affiche et 26 nouveaux témoins ; second avis pour les 16 paires de plus de 50 % et 15 autres. Troisième tour, même jour et mêmes consignes, douze autres juges : pour chaque cours de Poly et chaque université, les deux cours les plus proches selon les notions et les deux plus proches selon la description entière, même sous 25 % (603 paires jamais relues), et 21 nouveaux témoins. Puis trois autres juges : second avis pour les 51 paires jugées élevées ou moyennes qui n'en avaient qu'un, mélangées à 21 paires faibles. Quatrième tour, même jour et mêmes consignes, huit autres juges : les paires des cours ajoutés depuis les catalogues des universités, choisies par la même règle (399 paires), et 17 nouveaux témoins. Puis deux autres juges : second avis pour les 36 paires jugées élevées ou moyennes, mélangées à 14 paires faibles. Un cours de Seoul National University (4190.676), publié avec la description d'un autre cours, a ensuite été retiré de la comparaison ; un dernier juge a lu la paire qui prend sa place, mélangée à 14 nouveaux témoins. Cinquième tour, mêmes consignes : 26 cours de POSTECH dont la fiche n'est qu'en coréen sont comparés avec la description anglaise du guide officiel de 2026. Un juge a lu leurs 6 paires choisies par la même règle, avec 14 nouveaux témoins ; un autre a donné un second avis pour les 2 jugées élevées ou moyennes, mélangées à 12 paires faibles des tours précédents. Sixième tour (Taïwan, Japon, Chine et Hong Kong, cours donnés en anglais) : même consigne, mais chaque description n'est écrite qu'une fois par dossier. Les paires choisies par la même règle ne sont lues que si les deux descriptions entières se ressemblent à 0,40 ou plus : dans les tours précédents, aucune équivalence n'était sous 0,43. Dix juges ont lu 709 paires et 50 témoins, tous écartés ; deux autres ont donné un second avis pour les 92 jugées élevées ou moyennes, mélangées à 37 paires faibles. Septième tour (Singapour, Inde, Malaisie, Thaïlande et Vietnam) : même consigne, même règle de choix. Dix-huit juges ont lu 1 676 paires et 90 témoins (89 écartés, 1 jugé faible) ; cinq autres ont donné un second avis pour les 341 jugées élevées ou moyennes, mélangées à 136 paires faibles. Huitième tour (six universités d'Europe : Aalto, Chalmers, EPFL, KTH, Lund et Uppsala ; et 49 cours d'orientation de Poly face aux universités d'Asie) : même consigne, autres juges (Claude Sonnet). Avant ce tour, un de ces juges a relu à l'aveugle 90 paires déjà jugées : même décision « équivalent ou non » pour 87 paires, et le même avis exact pour 80. À partir de ce tour, une paire n'est lue que si les deux descriptions entières se ressemblent à 0,50 ou plus : sur les 491 équivalences des tours précédents, 441 respectent cette règle, qui divise la lecture par plus de deux ; quelques équivalences peuvent donc manquer. Une paire à 25 % ou plus qui n'a pas été lue n'est pas publiée. Huit juges ont lu 705 paires et 40 témoins, tous écartés ; quatre autres ont donné un second avis pour les 218 jugées élevées ou moyennes, mélangées à 87 paires faibles. Neuvième tour (neuf universités d'Europe : EURECOM, Louvain, Liège, Bruxelles, Karlsruhe, Munich, Prague, Dublin et Turin) : même consigne et même règle qu'au huitième. Six juges ont lu 662 paires et 30 témoins, tous écartés ; trois autres ont donné un second avis pour les 249 jugées élevées ou moyennes, mélangées à 100 paires faibles : même avis exact pour 296 des 349, jamais plus d'un cran d'écart, et 19 ne sont plus proposées. Dixième tour (douze universités d'Europe : Marseille, Nantes, Gand, KU Leuven, LUT, UPC Barcelone (FIB), Ensimag, Esisar, Bologne, UPM Madrid (ETSIT), Luleå et Linz) : même consigne et même règle. Cinq juges ont lu 534 paires et 25 témoins, tous écartés ; trois autres ont donné un second avis pour les 208 jugées élevées ou moyennes, mélangées à 83 paires faibles. Onzième tour (quatre universités d'Europe : Eindhoven, Vilnius, Wroclaw et NTNU) : même consigne et même règle. Trois juges ont lu 301 paires et 15 témoins, tous écartés ; deux autres ont donné un second avis pour les 124 jugées élevées ou moyennes, mélangées à 50 paires faibles. Douzième tour (trois universités d'Europe : CentraleSupélec, Darmstadt et UPM Madrid (ETSIINF)) : même consigne et même règle. Un juge a lu 96 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 33 jugées élevées ou moyennes, mélangées à 13 paires faibles. Treizième tour (cours décrits en français ou en portugais : Lisbonne, Marseille et CentraleSupélec) : même consigne et même règle. Le calcul des notions lit une traduction en anglais faite par une IA (data/mvp/traductions-descriptions.json) ; les juges lisent le texte publié. Un juge a lu 120 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 39 jugées élevées ou moyennes, mélangées à 16 paires faibles. Quatorzième tour (Télécom Paris, École polytechnique, Dresde et Clausthal) : même consigne et même règle, avec la même traduction pour le calcul des cours décrits en français. Trois juges ont lu 153 paires et 15 témoins, tous écartés ; un autre a donné un second avis pour les 45 jugées élevées ou moyennes, mélangées à 18 paires faibles. Quinzième tour (Mines Saint-Étienne, Málaga, Séville et Comillas) : même consigne et même règle. Un juge a lu 68 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 22 jugées élevées ou moyennes, mélangées à 12 paires faibles. Seizième tour (INSA Toulouse, Compiègne et IMT Mines Alès, décrits en français) : même consigne et même règle. Deux juges ont lu 135 paires et 10 témoins, tous écartés ; un autre a donné un second avis pour les 48 jugées élevées ou moyennes, mélangées à 19 paires faibles. Dix-septième tour (cours ajoutés de LUT, NTNU et Vilnius : gestion, énergie, transport) : même consigne et même règle. Deux juges ont lu 137 paires et 10 témoins, tous écartés ; un autre a donné un second avis pour les 33 jugées élevées ou moyennes, mélangées à 13 paires faibles.",
+ "methode": "Relecture à l'aveugle par une intelligence artificielle (cinq juges séparés, Claude Opus 5.6) : chaque juge a lu les deux descriptions, les crédits et les heures, sans le pourcentage ni le critère. Paires : toutes celles que le critère v1 affichait (114) et 26 témoins tirés au hasard parmi les paires écartées, mélangés. Les 15 paires de plus de 50 % et 15 autres ont été lues par un second juge ; l'avis le plus sévère est retenu. Ces avis n'ont servi à régler aucun critère. Second tour, même jour et mêmes consignes, cinq autres juges : les 114 paires des cours au choix que le critère v2 affiche et 26 nouveaux témoins ; second avis pour les 16 paires de plus de 50 % et 15 autres. Troisième tour, même jour et mêmes consignes, douze autres juges : pour chaque cours de Poly et chaque université, les deux cours les plus proches selon les notions et les deux plus proches selon la description entière, même sous 25 % (603 paires jamais relues), et 21 nouveaux témoins. Puis trois autres juges : second avis pour les 51 paires jugées élevées ou moyennes qui n'en avaient qu'un, mélangées à 21 paires faibles. Quatrième tour, même jour et mêmes consignes, huit autres juges : les paires des cours ajoutés depuis les catalogues des universités, choisies par la même règle (399 paires), et 17 nouveaux témoins. Puis deux autres juges : second avis pour les 36 paires jugées élevées ou moyennes, mélangées à 14 paires faibles. Un cours de Seoul National University (4190.676), publié avec la description d'un autre cours, a ensuite été retiré de la comparaison ; un dernier juge a lu la paire qui prend sa place, mélangée à 14 nouveaux témoins. Cinquième tour, mêmes consignes : 26 cours de POSTECH dont la fiche n'est qu'en coréen sont comparés avec la description anglaise du guide officiel de 2026. Un juge a lu leurs 6 paires choisies par la même règle, avec 14 nouveaux témoins ; un autre a donné un second avis pour les 2 jugées élevées ou moyennes, mélangées à 12 paires faibles des tours précédents. Sixième tour (Taïwan, Japon, Chine et Hong Kong, cours donnés en anglais) : même consigne, mais chaque description n'est écrite qu'une fois par dossier. Les paires choisies par la même règle ne sont lues que si les deux descriptions entières se ressemblent à 0,40 ou plus : dans les tours précédents, aucune équivalence n'était sous 0,43. Dix juges ont lu 709 paires et 50 témoins, tous écartés ; deux autres ont donné un second avis pour les 92 jugées élevées ou moyennes, mélangées à 37 paires faibles. Septième tour (Singapour, Inde, Malaisie, Thaïlande et Vietnam) : même consigne, même règle de choix. Dix-huit juges ont lu 1 676 paires et 90 témoins (89 écartés, 1 jugé faible) ; cinq autres ont donné un second avis pour les 341 jugées élevées ou moyennes, mélangées à 136 paires faibles. Huitième tour (six universités d'Europe : Aalto, Chalmers, EPFL, KTH, Lund et Uppsala ; et 49 cours d'orientation de Poly face aux universités d'Asie) : même consigne, autres juges (Claude Sonnet). Avant ce tour, un de ces juges a relu à l'aveugle 90 paires déjà jugées : même décision « équivalent ou non » pour 87 paires, et le même avis exact pour 80. À partir de ce tour, une paire n'est lue que si les deux descriptions entières se ressemblent à 0,50 ou plus : sur les 491 équivalences des tours précédents, 441 respectent cette règle, qui divise la lecture par plus de deux ; quelques équivalences peuvent donc manquer. Une paire à 25 % ou plus qui n'a pas été lue n'est pas publiée. Huit juges ont lu 705 paires et 40 témoins, tous écartés ; quatre autres ont donné un second avis pour les 218 jugées élevées ou moyennes, mélangées à 87 paires faibles. Neuvième tour (neuf universités d'Europe : EURECOM, Louvain, Liège, Bruxelles, Karlsruhe, Munich, Prague, Dublin et Turin) : même consigne et même règle qu'au huitième. Six juges ont lu 662 paires et 30 témoins, tous écartés ; trois autres ont donné un second avis pour les 249 jugées élevées ou moyennes, mélangées à 100 paires faibles : même avis exact pour 296 des 349, jamais plus d'un cran d'écart, et 19 ne sont plus proposées. Dixième tour (douze universités d'Europe : Marseille, Nantes, Gand, KU Leuven, LUT, UPC Barcelone (FIB), Ensimag, Esisar, Bologne, UPM Madrid (ETSIT), Luleå et Linz) : même consigne et même règle. Cinq juges ont lu 534 paires et 25 témoins, tous écartés ; trois autres ont donné un second avis pour les 208 jugées élevées ou moyennes, mélangées à 83 paires faibles. Onzième tour (quatre universités d'Europe : Eindhoven, Vilnius, Wroclaw et NTNU) : même consigne et même règle. Trois juges ont lu 301 paires et 15 témoins, tous écartés ; deux autres ont donné un second avis pour les 124 jugées élevées ou moyennes, mélangées à 50 paires faibles. Douzième tour (trois universités d'Europe : CentraleSupélec, Darmstadt et UPM Madrid (ETSIINF)) : même consigne et même règle. Un juge a lu 96 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 33 jugées élevées ou moyennes, mélangées à 13 paires faibles. Treizième tour (cours décrits en français ou en portugais : Lisbonne, Marseille et CentraleSupélec) : même consigne et même règle. Le calcul des notions lit une traduction en anglais faite par une IA (data/mvp/traductions-descriptions.json) ; les juges lisent le texte publié. Un juge a lu 120 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 39 jugées élevées ou moyennes, mélangées à 16 paires faibles. Quatorzième tour (Télécom Paris, École polytechnique, Dresde et Clausthal) : même consigne et même règle, avec la même traduction pour le calcul des cours décrits en français. Trois juges ont lu 153 paires et 15 témoins, tous écartés ; un autre a donné un second avis pour les 45 jugées élevées ou moyennes, mélangées à 18 paires faibles. Quinzième tour (Mines Saint-Étienne, Málaga, Séville et Comillas) : même consigne et même règle. Un juge a lu 68 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 22 jugées élevées ou moyennes, mélangées à 12 paires faibles. Seizième tour (INSA Toulouse, Compiègne et IMT Mines Alès, décrits en français) : même consigne et même règle. Deux juges ont lu 135 paires et 10 témoins, tous écartés ; un autre a donné un second avis pour les 48 jugées élevées ou moyennes, mélangées à 19 paires faibles. Dix-septième tour (cours ajoutés de LUT, NTNU et Vilnius : gestion, énergie, transport) : même consigne et même règle. Deux juges ont lu 137 paires et 10 témoins, tous écartés ; un autre a donné un second avis pour les 33 jugées élevées ou moyennes, mélangées à 13 paires faibles. Dix-huitième tour (ENSTA, IMT Mines Albi, UPM ETSII, et les cours ajoutés d'ETSIT et de Comillas) : même consigne et même règle. Un juge a lu 89 paires et 5 témoins, quatre écartés et un jugé faible (donc non proposé) ; un autre a donné un second avis pour les 27 jugées élevées ou moyennes, mélangées à 12 paires faibles.",
  "relueLe": "2026-12-22",
  "paires": [
   {
@@ -9080,6 +9080,644 @@
    ]
   },
   {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "IND8780",
+   "coursHote": "CSC_4IN05_TA",
+   "empreinte": "287e661d0b4a5ee3",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Programmation Java, sans aucun lien avec l'exploitation et la maintenance ferroviaires."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF1007",
+   "coursHote": "CSC_4IN02_TA",
+   "empreinte": "15ee0828b06ab266",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Orienté objet en C++ et embarqué supposant les bases acquises ; Python, algorithmique initiale et représentation des données absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF1007",
+   "coursHote": "CSC_4IN13_TA",
+   "empreinte": "098f482f84064fc6",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Portée et structures de contrôle communes, mais le cours vise la sémantique et la compilation en OCaml, non l'initiation à Python."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF1007",
+   "coursHote": "CSC_4OS01_TA",
+   "empreinte": "ffbe67cdb049a9de",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Cours de systèmes d'exploitation et programmation bas niveau en C, non une introduction à la programmation Python."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF1015",
+   "coursHote": "CSC_4IN02_TA",
+   "empreinte": "0d4890753058dfee",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Initiation à l'orienté objet en C++ avec embarqué ; généricité, héritage multiple, pointeurs intelligents, exceptions et bibliothèque standard non couverts."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF1015",
+   "coursHote": "CSC_4IN04_TA",
+   "empreinte": "a922a802ca5dcb6c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Orienté objet avancé en C++ avec généricité, héritage et projet ; interfaces graphiques, événements et pointeurs intelligents non mentionnés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "C++, généricité, héritage et concepts objets communs ; allocation dynamique, pointeurs intelligents, exceptions, algorithmes et interfaces graphiques non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF1015",
+   "coursHote": "CSC_4IN21_TA",
+   "empreinte": "dddd0d91d1e5623e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Orienté objet en C++ avec héritage, polymorphisme et généricité ; interfaces graphiques, événements et exceptions non mentionnés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "C++, généricité, héritage et polymorphisme communs ; pointeurs intelligents, exceptions, surcharge, bibliothèque standard et interfaces graphiques non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF1600",
+   "coursHote": "ECE_4ES01_TA",
+   "empreinte": "6d478d2aa8ad4627",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Jeu d'instructions, mémoire, périphériques et pipeline communs ; programmation en assembleur et lien avec le langage de haut niveau absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Jeu d'instructions, mémoire et périphériques communs ; but centré sur superscalaire et multicœurs, sans programmation assembleur ni représentation des données."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF2010",
+   "coursHote": "APM_4RO01_TA",
+   "empreinte": "07323b37f7ee3465",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Quelques algorithmes de graphes communs, mais le but est la recherche opérationnelle ; structures de données et tri absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF2010",
+   "coursHote": "APM_4RO02_TA",
+   "empreinte": "a0f1cce77d5a40bc",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Seuls les algorithmes de graphes se recoupent ; listes, piles, arbres équilibrés, tri et filtrage de chaînes absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Graphes et leurs algorithmes communs ; listes, piles, files, arbres équilibrés, tri et traitement de texte absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF2610",
+   "coursHote": "CSC_4OS01_TA",
+   "empreinte": "fc553fb465501ef1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Processus, threads, synchronisation, communication, ordonnancement et mémoire couverts avec pratique ; temps réel et interblocage non mentionnés."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Processus, threads, synchronisation, communication, ordonnancement et mémoire couverts au même niveau ; interblocage et temps réel non explicités."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF3405",
+   "coursHote": "CSC_4IN22_TA",
+   "empreinte": "df1737452156e570",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Couches, accès, interconnexion et analyse de trafic communs ; détail de TCP/IP, qualité de service et congestion peu assurés."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Couches, accès au réseau et interconnexion communs, mais panorama général pour non spécialistes ; protocoles, routage, qualité de service peu vérifiables."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF3710",
+   "coursHote": "CSC_4IN06_TA",
+   "empreinte": "c8ca37062c3072d3",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Entité-association, relationnel, SQL intégré à un programme, concurrence et indexation couverts ; normalisation et stockage moins explicites."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Entité-association, relationnel, SQL, SQL dans un programme, concurrence et indexation couverts ; algèbre relationnelle et formes normales non mentionnées."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF3710",
+   "coursHote": "CSC_4IN07_TA",
+   "empreinte": "63cfb5d9c40cf0b6",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Entité-association, relationnel, SQL intégré, concurrence et indexation couverts ; algèbre relationnelle et normalisation moins explicites."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Entité-association, relationnel, SQL, SQL dans un programme, concurrence et indexation couverts ; algèbre relationnelle et formes normales non mentionnées."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF3710",
+   "coursHote": "CSC_4IN23_TA",
+   "empreinte": "96cb04be086e5601",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Entité-association, algèbre relationnelle, SQL intégré, concurrence et indexation couverts ; normalisation moins explicite."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Entité-association, relationnel, algèbre relationnelle, SQL, JDBC, concurrence et index couverts ; formes normales non mentionnées."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF8085",
+   "coursHote": "CSC_4IN12_TA",
+   "empreinte": "b419cc9b59731523",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Réseaux, web, authentification, systèmes et attaques couverts ; cryptographie approfondie, analyse de risque, contrôle d'accès et cadre légal limités."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Attaques, sécurité réseau, web, système et authentification communs ; cryptographie approfondie, gestion du risque, contrôle d'accès et cadre légal peu couverts."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF8103",
+   "coursHote": "CSC_4IN12_TA",
+   "empreinte": "43f6546963e61881",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Introduction technique aux attaques et protections ; gouvernance, modèles organisationnels, alignement d'affaires et plan de recouvrement absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF8107",
+   "coursHote": "CSC_4IN12_TA",
+   "empreinte": "f315cd4f913ab52b",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Attaques et audit communs, mais tests d'intrusion plutôt que détection, supervision, centre d'opérations et réponse aux incidents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF8225",
+   "coursHote": "APM_4MA02_TA",
+   "empreinte": "8f5d8943feebbc8d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Modèles de Markov cachés et inférence communs ; réseaux bayésiens, décision, classificateurs et apprentissage profond absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Chaînes de Markov cachées et inférence bayésienne communes ; réseaux bayésiens, décision, apprentissage automatique et profond absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF8225",
+   "coursHote": "CSC_4MI21_TA",
+   "empreinte": "b39613d9cabbd2fc",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Apprentissage automatique général commun ; réseaux bayésiens, modèles de Markov, inférence probabiliste et traitement de la langue absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF8245AE",
+   "coursHote": "APM_4STA3_TA",
+   "empreinte": "523161160bdea782",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Régression, classification logistique, ACP, arbres et régularisation couverts ; réseaux de neurones, SVM, noyaux et théorie de l'apprentissage absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Régression, classification logistique, ACP, arbres et régularisation communs ; réseaux de neurones, SVM, méthodes d'ensemble et apprentissage bayésien absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF8775",
+   "coursHote": "APM_4RO01_TA",
+   "empreinte": "e01e5b934cda0676",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Graphes et optimisation combinatoire communs ; analyse asymptotique, patrons de conception d'algorithmes, complexité et décidabilité absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Graphes et optimisation combinatoire communs ; analyse asymptotique, patrons de conception d'algorithmes, classes de complexité et décidabilité absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "INF8775",
+   "coursHote": "APM_4RO02_TA",
+   "empreinte": "ebe27e71a105b137",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Algorithmes de graphes et d'optimisation combinatoire communs ; analyse asymptotique, patrons algorithmiques généraux et classes de complexité absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Algorithmes de graphes et optimisation combinatoire communs ; analyse asymptotique, diviser-pour-régner, programmation dynamique, métaheuristiques et complexité absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "LOG2440",
+   "coursHote": "CSC_4IN10_TA",
+   "empreinte": "17aa1d272120ed87",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Seuls les tests logiciels sont communs ; la conception d'applications web, HTML, CSS et HTTP sont absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "LOG2440",
+   "coursHote": "CSC_4IN11_TA",
+   "empreinte": "bafcdbd5a51de8c9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "HTML, CSS, client, serveur et déploiement couverts ; vérification, tests unitaires, d'intégration et d'acceptation absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "HTML, CSS, client et serveur, déploiement web communs ; tests unitaires, d'intégration et d'acceptation absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "LOG3210",
+   "coursHote": "CSC_4IN13_TA",
+   "empreinte": "09edfe616c30849c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Grammaires et analyse syntaxique communes, mais analyse statique de flux, graphes de contrôle et analyse dynamique absentes."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "LOG3430",
+   "coursHote": "CSC_4IN10_TA",
+   "empreinte": "947e2eed2f8fde46",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Types de tests, couverture, spécification et automatisation couverts ; tests d'automates, stratégies d'intégration, méthodes statistiques et fiabilité non mentionnés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Types de tests, couverture, spécification et automatisation communs ; tests d'automates, stratégies d'intégration, approches statistiques et fiabilité non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "MTH2304",
+   "coursHote": "APM_4STA1_TA",
+   "empreinte": "b852371a147366a8",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Estimation, tests et modèle linéaire communs, mais cours avancé supposant les bases ; probabilités et variables aléatoires absentes."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "MTH2304",
+   "coursHote": "APM_4STA9_TA",
+   "empreinte": "322a2185995d7e28",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Estimation commune, mais cours avancé fréquentiste et bayésien ; probabilités de base, tests d'hypothèses et régression absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Estimation et propriétés des estimateurs communes ; probabilités de base, lois, tests d'hypothèses, statistique descriptive et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "MTH3302",
+   "coursHote": "APM_4STA3_TA",
+   "empreinte": "23e185b47d50fb84",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Régression, modèles linéaires généralisés, logistique, ACP et classification couverts ; statistique bayésienne, MCMC et théorie de l'information absentes."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Régression, modèles linéaires généralisés, logistique, ACP et sélection de modèle communs ; statistique bayésienne, MCMC et théorie de l'information absentes."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "MTH8207",
+   "coursHote": "APM_4ANN1_TA",
+   "empreinte": "1ced9893f853e44f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Théorie variationnelle, Galerkin, convergence et programmation d'éléments finis couvertes ; problèmes non linéaires, transitoires et stabilisés renvoyés ailleurs."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Formulations variationnelles, Galerkin, convergence et implémentation couvertes ; problèmes non linéaires, transitoires et méthodes stabilisées absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "MTH8207",
+   "coursHote": "APM_4ANN2_TA",
+   "empreinte": "af6cc58942f77e9d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Suite avancée sur éléments non conformes et hp ; fondements variationnels, Lax-Milgram, Ritz et éléments de base supposés acquis."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "MTH8211",
+   "coursHote": "APM_4SIM3_TA",
+   "empreinte": "0bed970d3699f60a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Calcul parallèle et solveur d'éléments finis communs, mais méthodes directes, itératives, moindres carrés, valeurs propres et préconditionnement absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "MTH8302",
+   "coursHote": "APM_4STA3_TA",
+   "empreinte": "d69f2515d77b7a62",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Régression multiple, logistique et sélection de variables communes ; toute l'analyse de variance et les plans à facteurs sont absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Régression, logistique et sélection de variables communes ; l'analyse de variance, plans à facteurs et diagnostics, centraux, sont absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "MTH8303",
+   "coursHote": "APM_4PRB2_TA",
+   "empreinte": "b71f60b68ca006bd",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Chaînes de Markov discrètes communes ; temps continu, Poisson, brownien, renouvellement et files d'attente absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "MTH8408",
+   "coursHote": "APM_4OPT1_TA",
+   "empreinte": "9521b90011899774",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Théorie de l'optimisation différentiable et modélisation communes ; algorithmes renvoyés à un autre cours et contrôle optimal absent."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "MTH8408",
+   "coursHote": "APM_4OPT2_TA",
+   "empreinte": "505c492ffb03a970",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Algorithmes d'optimisation communs, description très brève ; contrôle optimal, calcul des variations et systèmes dynamiques absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "MTH8414",
+   "coursHote": "APM_4RO01_TA",
+   "empreinte": "179874f841d5a4d6",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Initiation aux graphes et à la programmation mathématique ; métaheuristiques, génération de colonnes, contraintes et logiciels de modélisation absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Graphes et programmation mathématique communs à un niveau d'initiation ; métaheuristiques, génération de colonnes, programmation par contraintes et logiciels absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "MTH8414",
+   "coursHote": "APM_4RO02_TA",
+   "empreinte": "a011de8b525d2288",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Programmation linéaire, entière, graphes et flots couverts ; non linéaire, métaheuristiques, génération de colonnes et programmation par contraintes absentes."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Programmation linéaire et en nombres entiers, flots et graphes communs ; non linéaire, métaheuristiques, génération de colonnes et programmation par contraintes absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "MTH8415",
+   "coursHote": "APM_4RO02_TA",
+   "empreinte": "ab61209db1bb30f4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Programmation linéaire, entière, plus courts chemins et flots couverts ; optimisation non linéaire, jeux matriciels et gestion de stock absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Programmation linéaire et entière, plus courts chemins et flots communs ; jeux matriciels, optimisation non linéaire, ordonnancement et stocks absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "MTH8442",
+   "coursHote": "APM_4RO02_TA",
+   "empreinte": "89f52fdf5fb58d60",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Programmation linéaire en nombres entiers commune ; problèmes d'ordonnancement d'ateliers, métaheuristiques et gestion de projets absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "MTH8515",
+   "coursHote": "APM_4ANA1_TA",
+   "empreinte": "627f32a8a565c930",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Espaces de Hilbert et de Sobolev communs ; calcul des variations absent et formulation variationnelle des problèmes aux limites non mentionnée."
+    }
+   ]
+  },
+  {
    "universite": "ecole-polytechnique-federale-epf-lausanne-ch",
    "sigle": "ENE8220",
    "coursHote": "EE-570",
@@ -14027,6 +14665,522 @@
     {
      "jugement": "faible",
      "raison": "Optimisation convexe conique avancée ; algorithmes non linéaires généraux et contrôle optimal absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "ENE8230",
+   "coursHote": "MOD-IFIE3-S1-DataChallenge",
+   "empreinte": "1b0f5a934ac9ca78",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Hackathon d'analyse de données sur des problèmes industriels ; aucune modélisation technico-économique, prévision économique ni optimisation de systèmes énergétiques."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "GCH2730",
+   "coursHote": "MOD-IFIA1-S1-Maths",
+   "empreinte": "7702a6fd99e304a2",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Mathématiques de l'ingénieur ; aucun bilan de matière ou d'énergie, électrochimie ni développement durable."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "IND8211",
+   "coursHote": "MOD-IFIA2-S1-BasDon",
+   "empreinte": "a97444f1c3db333a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Modélisation conceptuelle et relationnelle communes, mais sans typologie des SI, processus d'affaires, application web ni progiciels intégrés."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "IND8211",
+   "coursHote": "MOD-IFIE1-S1-IniBasesDon",
+   "empreinte": "a97444f1c3db333a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Modélisation conceptuelle et relationnelle communes, mais sans typologie des SI, processus d'affaires, application web ni progiciels intégrés."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "IND8211",
+   "coursHote": "MOD-IFIE3-S1-ProgicielSI",
+   "empreinte": "dc4467ff0b9d5cb0",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Architecture des SI et progiciels intégrés communs, mais sans analyse, conception UML, base de données relationnelle ni application web."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Architecture des systèmes d'information et ERP communs ; manquent modélisation UML, processus d'affaires, bases de données et application web."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "INF1007",
+   "coursHote": "MOD-IFIA1-S2-AlgoProg",
+   "empreinte": "0cb3cd67d91d7712",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Algorithmique, Python, structures de données, notions d'orienté objet et validation couverts ; manquent surtout représentation interne des données et bibliothèques scientifiques."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Algorithmes, Python, classes et débogage communs ; environnement informatique, représentation des données, héritage et bibliothèques scientifiques non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "INF1007",
+   "coursHote": "MOD-IFIE1-S1-AlgoProg",
+   "empreinte": "0cb3cd67d91d7712",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Algorithmique, Python, structures de données, notions d'orienté objet et validation couverts ; manquent surtout représentation interne des données et bibliothèques scientifiques."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Algorithmes, Python, classes et débogage communs ; environnement informatique, représentation des données, héritage et bibliothèques scientifiques non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "INF2010",
+   "coursHote": "MOD-IFIE2-S1-OptimDiscrete",
+   "empreinte": "1c73236211c097fd",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Graphes, arbres et parcours communs ; structures séquentielles, tri, arbres équilibrés, files de priorité et chaînes absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "INF3405",
+   "coursHote": "MOD-IFIE3-S1-ReseauSecuInfra",
+   "empreinte": "5f772bb7624134ac",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "OSI, adressage, routage et IPv6 communs, mais réseaux partagés avec sécurité et infrastructure ; tramage, contrôle d'erreurs et qualité de service absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "INF3710",
+   "coursHote": "MOD-IFIA2-S1-BasDon",
+   "empreinte": "928b9c7013809f4c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Entité-association, relationnel, formes normales et SQL couverts ; algèbre relationnelle, transactions, concurrence, stockage et indexation absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Entité-association, modèle relationnel, formes normales et SQL communs ; transactions, concurrence, indexation, stockage et SQL enchâssé manquent."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "INF3710",
+   "coursHote": "MOD-IFIE1-S1-IniBasesDon",
+   "empreinte": "928b9c7013809f4c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Entité-association, relationnel, formes normales et SQL couverts ; algèbre relationnelle, transactions, concurrence, stockage et indexation absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Entité-association, modèle relationnel, formes normales et SQL communs ; transactions, concurrence, indexation, stockage et SQL enchâssé manquent."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "INF8085",
+   "coursHote": "MOD-IFIE3-S1-ReseauSecuInfra",
+   "empreinte": "0212cadc78ff309d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Cryptographie, authentification et politique de sécurité communes, mais sécurité logicielle, systèmes, web et détection d'intrusion largement absentes."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "INF8111",
+   "coursHote": "MOD-IFIE2-S1-AnaDon",
+   "empreinte": "5a9cabf7d921b1fe",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Préparation des données et apprentissage automatique communs ; graphes, réseaux sociaux, mégadonnées, flots et détection d'anomalies absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "INF8175",
+   "coursHote": "MOD-IFIE3-S1-IAetMatx",
+   "empreinte": "f480be931aabd04d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Réseaux de neurones appliqués à l'industrie seulement ; recherche, contraintes, logique, inférence et apprentissage par renforcement absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "INF8175",
+   "coursHote": "MOD-IFIE3PRO-S2-IAetMatx",
+   "empreinte": "f480be931aabd04d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Réseaux de neurones appliqués à l'industrie seulement ; recherche, contraintes, logique, inférence et apprentissage par renforcement absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "INF8215",
+   "coursHote": "MOD-IFIE3-S1-IAetMatx",
+   "empreinte": "9cd66fbfa0a99a89",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Réseaux de neurones appliqués à l'industrie seulement ; recherche, contraintes, logique, inférence et apprentissage par renforcement absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "INF8215",
+   "coursHote": "MOD-IFIE3PRO-S2-IAetMatx",
+   "empreinte": "9cd66fbfa0a99a89",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Réseaux de neurones appliqués à l'industrie seulement ; recherche, contraintes, logique, inférence et apprentissage par renforcement absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "INF8245AE",
+   "coursHote": "MOD-IFIA1-S2-Stat",
+   "empreinte": "b3ff395e016a054e",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Estimation et régression linéaire communes, mais cours de statistique classique sans algorithmes d'apprentissage automatique."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "INF8402",
+   "coursHote": "MOD-IFIE3-S1-ReseauSecuInfra",
+   "empreinte": "2b3e285fcb491b7b",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Protocoles sécurisés, VPN et cryptographie communs ; sécurité des réseaux mobiles, capteurs, IMS et pair-à-pair absente."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "INF8480",
+   "coursHote": "MOD-IFIE3-S1-ReseauSecuInfra",
+   "empreinte": "23a519eca43a30ef",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Infrastructure, nuage et intergiciels survolés ; architectures réparties, virtualisation, synchronisation, transactions et tolérance aux pannes non traitées."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "INF8602",
+   "coursHote": "MOD-IFIE3-S1-ReseauSecuInfra",
+   "empreinte": "28f98f0e980a0a29",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Réseaux, cybersécurité générale et infrastructure ; contrôle d'accès système, intégrité du flot et isolation des processus absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "INF8808",
+   "coursHote": "MOD-IFIE3-S1-VisuBusinessIntel",
+   "empreinte": "d8027e162be0b303",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Visualisation par code Python commune, mais axée sur les tableaux de bord ; perception, design, réseaux et géovisualisation absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "LOG1810",
+   "coursHote": "MOD-IFIE2-S1-OptimDiscrete",
+   "empreinte": "f9de30c5d3e90a15",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Graphes, arbres, preuves et machines de Turing communs ; logique, ensembles, arithmétique, combinatoire, récurrences et automates absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Graphes, arbres, preuves et machine de Turing communs ; logique, ensembles, relations, arithmétique, combinatoire, récurrences et automates absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "LOG2440",
+   "coursHote": "MOD-IFIE3-S1-Web",
+   "empreinte": "3191292df9a7cd73",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Client-serveur, HTML, CSS, programmation frontale et dorsale et tests couverts ; stratégies de test moins détaillées."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Client-serveur, HTML, CSS, développement côté client et serveur et tests d'applications web couverts ; méthodologie de test moins détaillée."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "LOG8100",
+   "coursHote": "MOD-IFIE3-S1-ReseauSecuInfra",
+   "empreinte": "6f546913d1e703d3",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Cryptographie, authentification et notions de sécurité communes ; développement sécuritaire, DevOps, conteneurs et analyse de vulnérabilités logicielles absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "LOG8430",
+   "coursHote": "MOD-IFIE3-S1-ReseauSecuInfra",
+   "empreinte": "3e5692bc4cee0014",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Réseaux, sécurité et infrastructure ; pas de patrons de conception, composants, plugiciels ni architecture logicielle avancée."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "LOG8430",
+   "coursHote": "MOD-IFIE3-S1-Web",
+   "empreinte": "2c9dd4de092067d3",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Architecture n-tiers et cadres web communs ; chargement dynamique, plugiciels, patrons distribués, aspects et concurrence absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "MTH8207",
+   "coursHote": "MOD-IFIA1-S1-Maths",
+   "empreinte": "8d669c0237e24013",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Mathématiques de base de l'ingénieur ; ni formulations variationnelles ni éléments finis."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "MTH8408",
+   "coursHote": "MOD-IFIA3-S1-Optim",
+   "empreinte": "6fd044e4c676d2fd",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Optimisation avec et sans contraintes, algorithmes, modélisation et résolution numérique couverts ; contrôle optimal et calcul des variations absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Optimisation avec et sans contraintes, algorithmes et modélisation communs ; contrôle optimal, calcul des variations et commande de systèmes absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "MTH8408",
+   "coursHote": "MOD-IFIE2-S1-Optim",
+   "empreinte": "49a6b3cb3be5de8f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Optimisation avec et sans contraintes, algorithmes, modélisation et résolution numérique couverts ; contrôle optimal et calcul des variations absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Optimisation avec et sans contraintes, algorithmes et modélisation communs ; contrôle optimal, calcul des variations et commande de systèmes absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "MTH8414",
+   "coursHote": "MOD-IFIA3-S1-Optim",
+   "empreinte": "d6ca3b613e6e41d5",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Programmation linéaire, entière, non linéaire et logiciels couverts ; flots, métaheuristiques, génération de colonnes et programmation par contraintes absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Programmation linéaire, entière, non linéaire et logiciels communs ; flots, métaheuristiques, génération de colonnes et programmation par contraintes absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "MTH8414",
+   "coursHote": "MOD-IFIA3-S1-OptimDiscrete",
+   "empreinte": "81f7433f621ef61a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Heuristiques, métaheuristiques et graphes communs ; programmation linéaire, non linéaire, entière, génération de colonnes et contraintes absentes."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "MTH8414",
+   "coursHote": "MOD-IFIE3-S1-Optim",
+   "empreinte": "4f601c3e91367964",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Programmes mixtes et métaheuristiques communs ; flots, programmation non linéaire, génération de colonnes et programmation par contraintes absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Métaheuristiques et programmes en nombres entiers communs ; accent multicritère, sans flots, génération de colonnes, programmation par contraintes ni bases linéaires."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "MTH8415",
+   "coursHote": "MOD-IFIA3-S1-OptimDiscrete",
+   "empreinte": "f7ef437e34134da4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Graphes et problèmes discrets communs, mais accent sur les heuristiques ; programmation linéaire, non linéaire et dualité absentes."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Graphes, flots et liens avec la programmation linéaire communs ; accent sur heuristiques et complexité, sans théorie linéaire, non linéaire ni jeux."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "MTH8415",
+   "coursHote": "MOD-IFIE3-S1-Optim",
+   "empreinte": "3418b77104439f69",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Programmes mixtes communs, mais accent sur le multicritère et les métaheuristiques ; fondements linéaires, graphes et flots absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-albi-fr",
+   "sigle": "MTH8442",
+   "coursHote": "MOD-IFIE3-S1-Optim",
+   "empreinte": "b1a4315e3a5878fb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Métaheuristiques et programmes mixtes communs ; modèles d'ateliers, ordonnancement, séparation et évaluation et gestion de projets absents."
     }
    ]
   },
@@ -82289,6 +83443,19 @@
   },
   {
    "universite": "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-de-telecomunicacion-etsit-es",
+   "sigle": "ENE8220",
+   "coursHote": "93000806",
+   "empreinte": "b83b40db51125c77",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Gestion d'actifs médias et diffusion vidéo, sans lien avec la consommation, le transport ou la distribution de l'énergie."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-de-telecomunicacion-etsit-es",
    "sigle": "IND8138A",
    "coursHote": "93001392",
    "empreinte": "34eaa8340a8fe5df",
@@ -82430,6 +83597,19 @@
   },
   {
    "universite": "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-de-telecomunicacion-etsit-es",
+   "sigle": "INF8725",
+   "coursHote": "93000842",
+   "empreinte": "f14820714fc1948e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Filtrage et caractéristiques de signaux biomédicaux communs, mais accent sur les modalités d'imagerie ; transformées et segmentation non détaillées."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-de-telecomunicacion-etsit-es",
    "sigle": "LOG3000",
    "coursHote": "93001374",
    "empreinte": "b5257b762c2cb11f",
@@ -82438,6 +83618,19 @@
     {
      "jugement": "pas-equivalent",
      "raison": "Systèmes d'information, intelligence d'affaires et architecture de services ; l'agilité mentionnée reste un recoupement superficiel."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-de-telecomunicacion-etsit-es",
+   "sigle": "LOG3430",
+   "coursHote": "93000806",
+   "empreinte": "021ce64c5225a93c",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Gestion d'actifs médias, sans méthodes de test ni validation du logiciel."
     }
    ]
   },
@@ -82498,6 +83691,122 @@
     {
      "jugement": "faible",
      "raison": "Budget, risques et perspective financière de projets communs ; actualisation, évaluation de rentabilité et impôt non traités."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-industriales-etsii-es",
+   "sigle": "ENE8230",
+   "coursHote": "53002034",
+   "empreinte": "eff0f3094ded6c05",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Séries temporelles, Monte-Carlo et optimisation appliqués à l'énergie, mais sans modélisation technico-économique, équilibre de marché, multiobjectif ni scénarios."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-industriales-etsii-es",
+   "sigle": "GCH2730",
+   "coursHote": "53002034",
+   "empreinte": "b18e19f74a8e6cc9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Outils logiciels pour l'ingénierie énergétique ; pas de bilans de matière et d'énergie, thermodynamique, électrochimie ni développement durable."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-industriales-etsii-es",
+   "sigle": "INF1007",
+   "coursHote": "53002059",
+   "empreinte": "2650a6518071eb68",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Introduction à Python orientée analyse de données ; algorithmique, structures de contrôle, orienté objet et méthodologie de programmation peu ou pas traités."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-industriales-etsii-es",
+   "sigle": "INF1600",
+   "coursHote": "53001548",
+   "empreinte": "b64e0305a7632b89",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Pipeline et hiérarchie mémoire communs, mais l'accent porte sur le multicœur et GPU ; assembleur et interruptions absents."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-industriales-etsii-es",
+   "sigle": "INF3405",
+   "coursHote": "53001234",
+   "empreinte": "2642b4a06b0643b7",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Commutation, couches OSI, Ethernet, sans fil, TCP/IP et routage couverts ; qualité de service et congestion moins traitées."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Commutation, modèle en couches, Ethernet, sans fil et TCP/IP communs ; contrôle d'erreurs, qualité de service, congestion et IPv6 non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-industriales-etsii-es",
+   "sigle": "INF3405",
+   "coursHote": "53001552",
+   "empreinte": "4b26c51224edb60c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Commutation, couches OSI, Ethernet, sans fil, TCP/IP et routage couverts ; qualité de service et congestion moins traitées."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Commutation, modèle en couches, Ethernet, sans fil et TCP/IP communs ; contrôle d'erreurs, qualité de service, congestion et IPv6 non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-industriales-etsii-es",
+   "sigle": "INF8405",
+   "coursHote": "53001545",
+   "empreinte": "2cf163eabfe9b35a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Réseaux de capteurs, protocoles et Internet des objets communs ; applications mobiles, systèmes mobiles, réseaux cellulaires et localisation absents."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-industriales-etsii-es",
+   "sigle": "INF8725",
+   "coursHote": "53001546",
+   "empreinte": "97386c6ee210f3e5",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Analyse spectrale et filtres numériques communs, mais tout le traitement d'images, filtrage, restauration et segmentation, est absent."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Analyse spectrale et filtres numériques communs ; tout le traitement d'images (filtrage, restauration, segmentation) est absent."
     }
    ]
   },
@@ -82708,6 +84017,45 @@
   },
   {
    "universite": "universidad-pontificia-comillas-madrid-icai-school-of-engineering-es",
+   "sigle": "INF8102",
+   "coursHote": "DTC-MIINT-522",
+   "empreinte": "2f6c6fb3d9d679b8",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Concepts infonuagiques, identités et infrastructure en code communs, mais la sécurité, la conformité et la réponse aux incidents sont quasi absentes."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-pontificia-comillas-madrid-icai-school-of-engineering-es",
+   "sigle": "INF8103",
+   "coursHote": "DTC-MIINT-523",
+   "empreinte": "ae962bc902b179ef",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Cadres, risques, menaces et recouvrement communs, mais orientation industrielle ; modèles organisationnels, rôles d'équipes et alignement d'affaires absents."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-pontificia-comillas-madrid-icai-school-of-engineering-es",
+   "sigle": "INF8107",
+   "coursHote": "DTC-MIINT-523",
+   "empreinte": "370b33f28c8c64b0",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Chaîne de frappe, Mitre et centres opérationnels abordés, mais analyse d'alertes, livres de jeu et indicateurs de supervision absents."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-pontificia-comillas-madrid-icai-school-of-engineering-es",
    "sigle": "INF8175",
    "coursHote": "DEAC-MUIINT-113",
    "empreinte": "0c3f1a6e3689d3ae",
@@ -82793,6 +84141,36 @@
     {
      "jugement": "moyenne",
      "raison": "Rappels de décision markovienne, approximation, gradient de politique et apprentissage inverse communs ; bandits, planification, fondements tabulaires peu couverts ; accent sur apprentissage profond."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-pontificia-comillas-madrid-icai-school-of-engineering-es",
+   "sigle": "LOG8415E",
+   "coursHote": "DOI-MIINT-516",
+   "empreinte": "52eff4ae30bdc87e",
+   "temoin": true,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Apprentissage automatique, sans concepts ni architectures d'infonuagique."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-pontificia-comillas-madrid-icai-school-of-engineering-es",
+   "sigle": "LOG8415E",
+   "coursHote": "DTC-MIINT-522",
+   "empreinte": "368ef923406b5393",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Concepts, modèles de service, virtualisation, NoSQL et mégadonnées couverts ; qualité de service, ententes, interopérabilité et aspects légaux absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Modèles de service, virtualisation, NoSQL, mégadonnées et architectures communs ; qualité de service, SLA, fiabilité, interopérabilité et aspects légaux absents."
     }
    ]
   },

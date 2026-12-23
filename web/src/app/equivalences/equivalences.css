@@ -4,6 +4,12 @@
   margin-bottom: var(--e5);
 }
 
+.cases {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--e4);
+}
+
 .case {
   display: flex;
   align-items: center;

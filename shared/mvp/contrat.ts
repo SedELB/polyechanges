@@ -357,10 +357,8 @@ export interface CoursPolyResume {
   equivalents: number;
   elevees: number;
   universites: number;
-  /** Codes de pays où il y a un équivalent. */
-  pays: string[];
-  /** Nombre d'équivalents donnés en français (aussi en français : Europe seulement). */
-  enFrancais: number;
+  /** Par code de pays où il y a un équivalent : combien, et combien sont donnés en français. */
+  pays: Record<string, [tous: number, enFrancais: number]>;
 }
 
 /** Un cours d'accueil lié à un cours de Poly. */

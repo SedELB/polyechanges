@@ -31,6 +31,20 @@ describe('EtapeUniversite', () => {
     expect(texte(element.querySelector('#titre-liste'))).toBe('1 université partenaire');
   });
 
+  it('retrouve le pays et le tri dans l’adresse, et les garde quand une fiche s’ouvre', async () => {
+    const { element, cliquer } = await rendre({ adresse: 'pays=KR&tri=nom' });
+    expect(element.querySelector<HTMLSelectElement>('#pays')?.value).toBe('KR');
+    expect(element.querySelector<HTMLSelectElement>('#tri')?.value).toBe('nom');
+    await cliquer(element.querySelector<HTMLElement>('.liste a'));
+    expect(element.querySelector('.fiche')).not.toBeNull();
+    expect(element.querySelectorAll('.liste a')).toHaveLength(1);
+  });
+
+  it('ignore un pays inconnu dans l’adresse', async () => {
+    const { element } = await rendre({ adresse: 'pays=XX' });
+    expect(element.querySelectorAll('.liste a')).toHaveLength(2);
+  });
+
   it('dit dans la liste quelle université n’est pas sur le globe', async () => {
     const { element } = await rendre();
     const lignes = [...element.querySelectorAll('.liste a')].map(texte);

@@ -1,0 +1,893 @@
+{
+  "universite": "imt-mines-albi-fr",
+  "cours": [
+    {
+      "code": "MOD-IFIA1-S1-Maths",
+      "titre": "Mathématiques pour l'Ingénieur",
+      "credits": null,
+      "heures": "21 heures en présentiel",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/13691/MOD-IFIA1-S1-MATHS-mathematiques-pour-l-ingenieur",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce programme de mathématiques vous permettra de résoudre des problèmes couramment rencontrés dans la pratique de l'ingénierie dans des domaines tels que la cinétique chimique, la mécaniques de fluides, le transferts de matière et de chaleur (liste non exhaustive).",
+        "plan": "A la fin de ce module, les élèves seront capables de : Calculer un déterminant et déterminer des valeurs propres et les vecteurs propres d’une matrice. Diagonaliser une matrice. Résoudre des équations différentielles du premier et du deuxième ordre rencontrées en physique, autres que celles à coefficients constants. Aborder un problème de physique impliquant des fonctions de plusieurs variables. Calculer une intégrale multiple, dans le cadre d’un problème de physique. Manipuler les opérateurs différentiels (gradient, divergence, rotationnel).",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/13691/MOD-IFIA1-S1-MATHS-mathematiques-pour-l-ingenieur",
+          "consulteLe": "2026-12-23",
+          "sha256": "be5d99b385aa8fbb1b0020a29398c9ca3a71951419b5b8615bef0c2e93b7391f"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIA1-S2-AlgoProg",
+      "titre": "Algorithmique et programmation",
+      "credits": null,
+      "heures": "21 heures en présentiel",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/13693/MOD-IFIA1-S2-ALGOPROG-algorithmique-et-programmation",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Démarche d’analyse. Notation algorithmique. Traduction en Python. Notions de programmation orientée objet. Bonnes pratiques de programmation. Démarche de validation d’un programme.",
+        "plan": "À la fin de ce module, les élèves seront capables de : Concevoir et écrire des algorithmes et les traduire dans un langage de programmation (Python) Choisir quand et pourquoi utiliser certaines structures de données (listes, classes simples, etc.) et les utiliser dans des algorithmes/programmes. Concevoir, analyser, programmer et déboguer un programme complet.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/13693/MOD-IFIA1-S2-ALGOPROG-algorithmique-et-programmation",
+          "consulteLe": "2026-12-23",
+          "sha256": "81af53e52ed84a495ee4d7c2d7758c4464ea7a39eb91ce65a710a940186108fb"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIA1-S2-ObjetsConnectes",
+      "titre": "Objets connectés et usine du futur : défis et enjeux",
+      "credits": null,
+      "heures": "23 heures en présentiel",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/17860/MOD-IFIA1-S2-OBJETSCONNECTES-objets-connectes-et-usine-du-futur-defis-et-enjeux",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "L'objectif de ce module est d'introduire les principaux concept et enjeux de l'usine digital.",
+        "plan": "Comprendre les principes fondamentaux de l'usine digitale et des technologies émergentes (IoT, jumeaux numériques, réalité augmentée). Explorer les applications et l'impact de ces technologies dans l'optimisation des processus industriels. Développer des compétences dans les outils et méthodes utilisés dans une usine connectée. Appréhender les défis et opportunités liés à la digitalisation des chaînes de production et à la gestion de données industrielles.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/17860/MOD-IFIA1-S2-OBJETSCONNECTES-objets-connectes-et-usine-du-futur-defis-et-enjeux",
+          "consulteLe": "2026-12-23",
+          "sha256": "f8f2428e08e09c1f2e670e09a4d29593109ee3c5517331fb55b0904c7d913c07"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIA1-S2-Stat",
+      "titre": "Statistiques pour l'ingénieur",
+      "credits": null,
+      "heures": "23 heures en présentiel",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/13697/MOD-IFIA1-S2-STAT-statistiques-pour-l-ingenieur",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Tout ingénieur est amené à prendre des décisions au vu de certaines informations, dans des contextes où de nombreuses incertitudes demeurent. Il importe donc qu'un ingénieur soit formé aux techniques de gestion du hasard et de traitement de données expérimentales. Cet enseignement a pour objectif de : - acquérir les connaissances de base en traitement de données, - apprendre à mener des calculs en univers incertain à l'aide des probabilités, - savoir appliquer les statistiques à des situations classiques du métier d'ingénieur dans des fonctions de R&D, dans des fonctions d'exploitant, - comprendre la portée de la discipline des statistiques appliquées dans la société et dans le quotidien de la vie courante.",
+        "plan": "Á la fin de ce module, les élèves seront capables de : - reconnaître et manipuler une loi de distribution de variables aléatoires, - analyser un problème pour choisir une statistique, calculer un intervalle de confiance et appliquer un test statistique, - estimer les paramètres et leur incertitude dans le cas d'une régression linéaire simple ou multiple, - opérer une ANOVA, - calculer les statistiques descriptives d'un ensemble de données",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/13697/MOD-IFIA1-S2-STAT-statistiques-pour-l-ingenieur",
+          "consulteLe": "2026-12-23",
+          "sha256": "a636b189d7e69dabd54b01bd3429a1a7d99ad3d4605a948ca0500bbc815b0d32"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIA2-S1-BasDon",
+      "titre": "Initiation aux bases de données",
+      "credits": null,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/14792/MOD-IFIA2-S1-BASDON-initiation-aux-bases-de-donnees",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module s’articulera autour de quatre étapes : - Modélisation d’un système décrit informellement par l’utilisation de diagrammes entité-association (arbres de dépendances fonctionnelles, formes normales et MCD via UML, règles de gestion) - Transformation des modèles conceptuels produits en modèles relationnels de données - Implémentation en SQL sur un système de gestion de base de données (SGBD) - Insertion, mise à jour et récupération de données dans le cadre de travaux pratiques",
+        "plan": "A la fin de ce module, les élèves seront capables de : - Analyser une demande informelle pour en extraire un dictionnaire des données, un modèle conceptuel de données et les règles de gestion associées. - Transformer un modèle conceptuel de données en modèle relationnel en l’implémentant en SQL. - Interroger une base de données (via des requêtes SQL). - Restituer les enjeux (juridiques, de sécurité, de performance, de fiabilité, de passage à l’échelle, impact écologique) liés à l’utilisation et au stockage des données",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/14792/MOD-IFIA2-S1-BASDON-initiation-aux-bases-de-donnees",
+          "consulteLe": "2026-12-23",
+          "sha256": "01d71cb37e37764b143f5f3c062ffb957ab40243904c7cc37e7c5b154f2e74e9"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIA2-S1-Robot",
+      "titre": "Robotique et machines à commande numérique",
+      "credits": null,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/14806/MOD-IFIA2-S1-ROBOT-robotique-et-machines-a-commande-numerique",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Un procédé de fabrication consiste à usiner la pièce sur des machines à commande numérique. Ce module a pour objectifs : de vous permettre de justifier une gamme d'usinage de préparer l'assemblage nécessaire à placer dans l'environnement de la MOCN de vous initier aux ateliers FAO de fraisage et de tournage de Catia. Vous allez aborder ce sujet sous deux angles complémentaires : la Fabrication Assistée par Ordinateur (FAO) et les Machines-Outils à Commandes Numériques (MOCN). Vous verrez notamment que Catia n'est pas qu'un outil de conception : vous allez l'utiliser ici comme une passerelle entre conception et usinage, pour préparer les fichiers qui pourront être interprétés par l'outil de fabrication.",
+        "plan": "A la fin de ce module, les élèves seront capables de : - de visualiser globalement la chaîne numérique dans l’environnement industriel de type production et fabrication mécanique, et d’élaborer les usinages numériques de pièces jusqu’au pied de la machine : - positionner la pièce_0 (brute) et la pièce_1 (finie) dans le montage d'usinage puis dans la MOCN - choisir les outils de coupe et de paramétrer les conditions d'usinage. - réaliser un projet en FAO (fraisage et tournage) jusqu'à la publication du programme CN d'une phase d'usinage.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/14806/MOD-IFIA2-S1-ROBOT-robotique-et-machines-a-commande-numerique",
+          "consulteLe": "2026-12-23",
+          "sha256": "d499a4822dd37795cd07da997bb1f0ffc330268fb985c3348ba82e408549c4ad"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIA2-S2-AnaDon",
+      "titre": "Analyse de données",
+      "credits": null,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/14789/MOD-IFIA2-S2-ANADON-analyse-de-donnees",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module s’articulera autour de cinq points clés pour tout projet d’analyse de données : Familiarisation “quick and dirty” et nettoyage d’un jeu de données Découverte des différentes méthodes d’apprentissage automatique Mise en pratique de l’analyse de séries temporelles Restitution des résultats sous forme de visualisations adaptées Sensibilisation aux enjeux éthiques, sociétaux et environnementaux liés à l’analyse de jeux de données",
+        "plan": "A la fin de ce module, les élèves seront capables de : Préparer et nettoyer un jeu de données en vue d’une analyse Choisir les méthodes d’analyse (statistiques ou par apprentissage) ; adaptées aux données et aux objectifs de l’analyse ; Restituer l’analyse sous forme de visualisations adaptées ; Mener un projet d’analyse de données avec ses parties prenantes et ses jalons.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/14789/MOD-IFIA2-S2-ANADON-analyse-de-donnees",
+          "consulteLe": "2026-12-23",
+          "sha256": "4f5fc2f852d051821032f7b69869c8975f1fdb9d2d387246099bb0d542bacf25"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIA2-S2-CalcNum",
+      "titre": "Introduction au calcul numérique",
+      "credits": null,
+      "heures": "24.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/14807/MOD-IFIA2-S2-CALCNUM-introduction-au-calcul-numerique",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module est le premier d’une série de 2 modules consacrés à la prise en main par la pratique de différents aspects du calcul numérique. Il se compose de 3 séquences : Assimilation de bonnes pratiques de programmation dans le cadre du calcul numérique, partiellement en auto-formation. Méthodes numériques d’approximation : linéarisation et identification paramétrique, recherche de zéro et de minima. Méthodes numériques pour la résolution des équations différentielles ordinaires (EDO).",
+        "plan": "A la fin de ce module, les élèves seront capables de : Connaître et appliquer les bonnes pratiques de programmation en calcul numérique (en utilisant le langage MATLAB) Concevoir des algorithmes et utiliser des méthodes numériques courantes en ingénierie, évaluer leurs performances Mettre en œuvre ces méthodes pour traiter des opérations de base de calcul numérique (traitement de données discrètes, recherche de valeurs particulières) Résoudre des systèmes d’équations différentielles ordinaires par des méthodes numériques adaptées",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/14807/MOD-IFIA2-S2-CALCNUM-introduction-au-calcul-numerique",
+          "consulteLe": "2026-12-23",
+          "sha256": "5982daa7d9095611705eeaadb7ae95b64e43e94c18259db9fc8c3f83fa208302"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIA3-S1-AQHSE",
+      "titre": "Assurance Qualité, Hygiène, Sécurité et Environnement",
+      "credits": null,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/15858/MOD-IFIA3-S1-AQHSE-assurance-qualite-hygiene-securite-et-environnement",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "La première partie est consacrée à la qualité (projet, production et fournisseurs, client), avec les outils et méthodes associés (APQP, DFMEA, PFMEA, 8D + 5W). La seconde partie est consacrée à l’hygiène, sécurité et environnement.",
+        "plan": "Etre un acteur de la démarche APQP Déployer une méthodologie FMEA (D et P) Déployer une méthodologie 8D",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/15858/MOD-IFIA3-S1-AQHSE-assurance-qualite-hygiene-securite-et-environnement",
+          "consulteLe": "2026-12-23",
+          "sha256": "dc495d75a5b4fbddd9049b4a0a4c8dd874ef9afad7746ad138334b94b5c2cb8c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIA3-S1-ModPhy",
+      "titre": "Modélisation et résolution numérique de systèmes physiques",
+      "credits": null,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/15855/MOD-IFIA3-S1-MODPHY-modelisation-et-resolution-numerique-de-systemes-physiques",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "3 séances de rappels et d’apports généraux sur Matlab (traitement de données, systèmes algébriques, matrices creuses) 5 séances de projet",
+        "plan": "A la fin de ce module, les élèves seront capables de : Classer et identifier les méthodes numériques standards avec leurs principes, avantages et limites, pour la résolution de systèmes d'équations (algébriques linéaires ou différentielles) Utiliser et programmer les méthodes numériques relatives à la résolution de ces systèmes Modéliser un système et mettre en œuvre une résolution numérique Interpréter les résultats d’une simulation numérique pour évaluer sa pertinence et exactitude.",
+        "langue": "en",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/15855/MOD-IFIA3-S1-MODPHY-modelisation-et-resolution-numerique-de-systemes-physiques",
+          "consulteLe": "2026-12-23",
+          "sha256": "4da44a83ec834968a0509acaf5d41fb7372b382dd353b5783b18f1d8de9264e2"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIA3-S1-Optim",
+      "titre": "Optimisation linéaire et non linéaire",
+      "credits": null,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/15856/MOD-IFIA3-S1-OPTIM-optimisation-lineaire-et-non-lineaire",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Au cours des enseignements de ce module, la caractérisation, la formulation et la modélisation d’un problème d’optimisation, qu’il soit linéaire ou non linéaire, avec ou sans variables entières, avec ou sans contraintes, seront présentées. Les bases théoriques et les principaux algorithmes seront étudiés ainsi que la mise en pratique sur des cas d’application classiques avec une résolution numérique (utilisation d’outils logiciels). L’analyse des résultats et des performances sera également au programme.",
+        "plan": "A la fin de ce module, les élèves seront capables de : Modéliser un problème sous le formalisme de l’optimisation Comprendre les méthodes de résolution exacte Utiliser un outil logiciel pour résoudre un problème d’optimisation linéaire Appliquer les notions de dualité pour mener une analyse de sensibilité Comparer les principaux algorithmes d’optimisation non-linéaire sans et avec contraintes Utiliser un outil logiciel pour résoudre un problème d’optimisation non linéaire Analyser les performances de l’algorithme utilisé",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/15856/MOD-IFIA3-S1-OPTIM-optimisation-lineaire-et-non-lineaire",
+          "consulteLe": "2026-12-23",
+          "sha256": "ea4eceb4cc2f85931c07e38324c9d44aafe3fd13776dff5cc93966bc9ee41219"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIA3-S1-OptimDiscrete",
+      "titre": "Méthodes d'optimisation pour des problèmes discrets (enseignement modulaire)",
+      "credits": null,
+      "heures": "24.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/18708/MOD-IFIA3-S1-OPTIMDISCRETE-methodes-d-optimisation-pour-des-problemes-discrets-enseignement-modulaire",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module s’inscrit en complément du module d’optimisation linéaire et non linéaire du tronc commun. Il élargit l’étude de l’optimisation à des problèmes discrets et à des méthodes de résolution adaptées lorsque les approches exactes deviennent difficiles à mettre en œuvre. Le module est organisé autour de quatre axes complémentaires :(1) les heuristiques, qui permettent de construire rapidement des solutions approchées à des problèmes d’optimisation ; (2) la modélisation par graphes, avec l’étude de différents problèmes et des algorithmes associés ; (3) la complexité algorithmique, pour comprendre les difficultés intrinsèques de certains problèmes et les limites des méthodes exactes ; et enfin (4) les métaheuristiques, à travers l’étude de grandes familles de méthodes. Ces notions sont mises en pratique à travers des activités de modélisation, de programmation et d’expérimentation.",
+        "plan": "À l'issue de ce module, les élèves seront capables de : Formaliser un problème d’optimisation : Identifier la fonction objectif, les contraintes éventuelles Modéliser un problème d’optimisation combinatoire sous forme de graphe et mobiliser les algorithmes adaptés. Analyser la complexité d’un problème ou d’un algorithme Choisir, adapter et paramétrer une méthode de résolution (heuristiques, métaheuristiques). Expérimenter et analyser des modèles et méthodes d’optimisation : comparer les résultats, identifier les limites et les facteurs influençant les performances.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/18708/MOD-IFIA3-S1-OPTIMDISCRETE-methodes-d-optimisation-pour-des-problemes-discrets-enseignement-modulaire",
+          "consulteLe": "2026-12-23",
+          "sha256": "3f14ae3a5729ff62f29fd75e1d60943aa0076da7bacbd1d7adb7966472a6de54"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIA3-S2-AutomCont",
+      "titre": "Automatique continue",
+      "credits": null,
+      "heures": "30 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/15866/MOD-IFIA3-S2-AUTOMCONT-automatique-continue",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Donner aux étudiants les bases de l’automatique continue.",
+        "plan": "A l'issue de ce cours, les élèves seront capable de : - analyser les performances d'un système dynamique (stabilité, rapidité, précision, immunité aux perturbations) aussi bien en boucle ouverte qu'en boucle fermée - concevoir une boucle fermée pour assurer l'asservissement ou la régulation d'un système dynamique - fixer des performances finales souhaitées étant donné un cahier des charges, choisir un correcteur adapté (P, PI, PD, PID) et calculer ses paramètres",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/15866/MOD-IFIA3-S2-AUTOMCONT-automatique-continue",
+          "consulteLe": "2026-12-23",
+          "sha256": "88811637c0e17ff4985e486d424bbbead7c495a27a4730e717bf613e0601903c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE1-S1-AlgoProg",
+      "titre": "Algorithmique et programmation",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/12682/MOD-IFIE1-S1-ALGOPROG-algorithmique-et-programmation",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Démarche d’analyse. Notation algorithmique. Traduction en Python. Notions de programmation orientée objet. Bonnes pratiques de programmation. Démarche de validation d’un programme.",
+        "plan": "À la fin de ce module, les élèves seront capables de : Concevoir et écrire des algorithmes et les traduire dans un langage de programmation (Python) Choisir quand et pourquoi utiliser certaines structures de données (listes, classes simples, etc.) et les utiliser dans des algorithmes/programmes. Concevoir, analyser, programmer et déboguer un programme complet.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/12682/MOD-IFIE1-S1-ALGOPROG-algorithmique-et-programmation",
+          "consulteLe": "2026-12-23",
+          "sha256": "632a2c71a1372fd61e04b14700c553049d32effd9f9d50b9c6920198a1b2d4c5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE1-S1-IniBasesDon",
+      "titre": "Initiation aux bases de données",
+      "credits": null,
+      "heures": "19.5 heures en présentiel",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/12694/MOD-IFIE1-S1-INIBASESDON-initiation-aux-bases-de-donnees",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module s’articulera autour de quatre étapes : - Modélisation d’un système décrit informellement par l’utilisation de diagrammes entité-association (arbres de dépendances fonctionnelles, formes normales et MCD via UML, règles de gestion) - Transformation des modèles conceptuels produits en modèles relationnels de données - Implémentation en SQL sur un système de gestion de base de données (SGBD) - Insertion, mise à jour et récupération de données dans le cadre de travaux pratiques",
+        "plan": "A la fin de ce module, les élèves seront capables de : - Analyser une demande informelle pour en extraire un dictionnaire des données, un modèle conceptuel de données et les règles de gestion associées. - Transformer un modèle conceptuel de données en modèle relationnel en l’implémentant en SQL. - Interroger une base de données (via des requêtes SQL). - Restituer les enjeux (juridiques, de sécurité, de performance, de fiabilité, de passage à l’échelle, impact écologique) liés à l’utilisation et au stockage des données",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/12694/MOD-IFIE1-S1-INIBASESDON-initiation-aux-bases-de-donnees",
+          "consulteLe": "2026-12-23",
+          "sha256": "709f4f59486cc493d84e4c6e8bebbb27bd412cec803bc402e66d1f0e9c1c59d3"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE1-S1-IntroCalcNum",
+      "titre": "Introduction au calcul numérique",
+      "credits": null,
+      "heures": "30 heures en présentiel",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/12683/MOD-IFIE1-S1-INTROCALCNUM-introduction-au-calcul-numerique",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module est le premier d’une série de 3 modules consacrés à la prise en main par la pratique de différents aspects du calcul numérique. Il se compose de 3 séquences : Assimilation de bonnes pratiques de programmation dans le cadre du calcul numérique, partiellement en auto-formation Techniques d’approximation à partir de données discrètes (interpolation, dérivation, régression polynomiale...) Régression linéaire et non-linéaire pour l’identification paramétrique",
+        "plan": "À la fin de ce module, les élèves seront capables de : Connaître et appliquer les bonnes pratiques de programmation en calcul numérique (en utilisant le langage MATLAB) Concevoir des algorithmes et utiliser des méthodes numériques courantes en ingénierie, évaluer leurs performances Mettre en œuvre ces méthodes pour traiter des opérations de base de calcul numérique (traitement de données discrètes, recherche de valeurs particulières, identification paramétrique)",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/12683/MOD-IFIE1-S1-INTROCALCNUM-introduction-au-calcul-numerique",
+          "consulteLe": "2026-12-23",
+          "sha256": "9ce6cdacf833541851ac403ba645760cf885233bdb2d3b20024dea599b2e341f"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE1-S1-StatInge",
+      "titre": "Statistiques pour l'ingénieur",
+      "credits": null,
+      "heures": "21 heures en présentiel",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/12680/MOD-IFIE1-S1-STATINGE-statistiques-pour-l-ingenieur",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Tout ingénieur est amené à prendre des décisions au vu de certaines informations, dans des contextes où de nombreuses incertitudes demeurent. Il importe donc qu'un ingénieur soit formé aux techniques de gestion du hasard et de traitement de données expérimentales. Cet enseignement a pour objectif de : - acquérir les connaissances de base en traitement de données, - apprendre à mener des calculs en univers incertain à l'aide des probabilités, - savoir appliquer les statistiques à des situations classiques du métier d'ingénieur dans des fonctions de R&D, dans des fonctions d'exploitant, - comprendre la portée de la discipline des statistiques appliquées dans la société et dans le quotidien de la vie courante.",
+        "plan": "Á la fin de ce module, les élèves seront capables de : - reconnaître et manipuler une loi de distribution de variables aléatoires, - analyser un problème pour choisir une statistique, calculer un intervalle de confiance et appliquer un test statistique, - estimer les paramètres et leur incertitude dans le cas d'une régression linéaire simple ou multiple, - opérer une ANOVA, - calculer les statistiques descriptives d'un ensemble de données, - surveiller un processus à l'aide d'une carte de contrôle de la moyenne, - déterminer si un processus est capable ou apte.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/12680/MOD-IFIE1-S1-STATINGE-statistiques-pour-l-ingenieur",
+          "consulteLe": "2026-12-23",
+          "sha256": "ee9c140ce5ef3432915d443bed1a9387053ec656f0e5f76844a30e6fa20344a1"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE1-S2-CalcNum",
+      "titre": "Calcul numérique pour l'ingénieur",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/12698/MOD-IFIE1-S2-CALCNUM-calcul-numerique-pour-l-ingenieur",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module fait suite au module intitulé « introduction au calcul numérique » qui constitue le prérequis majeur. Il se compose des 3 parties suivantes : 1- Séquences de cours/TD/TPs consacrées aux : - Méthodes numériques pour la résolution des systèmes algébriques non linéaires (notions de convergence/vitesse de convergence, schémas itératifs, critères d’arrêt et temps calcul) ; - Méthodes numériques pour la résolution des systèmes d’équations différentielles (méthodes explicites/implicites, notions d’ordre/précision, raideur d’un système) ; 2- Notions d’intégration numérique (Trapèzes, Simpson, Gauss…) qui sont abordées en TAPE ; 3- Projet de programmation réalisé sous Matlab faisant intervenir l’ensemble des notions précédentes initié en présentiel et finalisé en TAPE.",
+        "plan": "À la fin de ce module, les élèves seront capables de : Classer et identifier les méthodes numériques standards avec leurs principes, avantages et limites, pour la résolution de systèmes d'équations (algébriques non linéaires ou différentielles) Utiliser et programmer les méthodes numériques relatives à la résolution de ces systèmes Utiliser et programmer les méthodes d’intégration numérique standards Assimiler les bonnes pratiques de programmation dans ces domaines",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/12698/MOD-IFIE1-S2-CALCNUM-calcul-numerique-pour-l-ingenieur",
+          "consulteLe": "2026-12-23",
+          "sha256": "c201fd0918670cbc361be3158a3884811e6d1e2368b33edf1434ac76c4d02054"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE2-S1-AnaDon",
+      "titre": "Analyse de données (enseignement modulaire)",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/14739/MOD-IFIE2-S1-ANADON-analyse-de-donnees-enseignement-modulaire",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module s’articulera autour de cinq points clés pour tout projet d’analyse de données : Familiarisation “quick and dirty” et nettoyage d’un jeu de données Découverte des différentes méthodes d’apprentissage automatique Mise en pratique de l’analyse de séries temporelles Restitution des résultats sous forme de visualisations adaptées Sensibilisation aux enjeux éthiques, sociétaux et environnementaux liés à l’analyse de jeux de données",
+        "plan": "A la fin de ce module, les élèves seront capables de : Préparer et nettoyer un jeu de données en vue d’une analyse Choisir les méthodes d’analyse (statistiques ou par apprentissage) ; adaptées aux données et aux objectifs de l’analyse ; Restituer l’analyse sous forme de visualisations adaptées ; Mener un projet d’analyse de données avec ses parties prenantes et ses jalons.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/14739/MOD-IFIE2-S1-ANADON-analyse-de-donnees-enseignement-modulaire",
+          "consulteLe": "2026-12-23",
+          "sha256": "4a054b0f2d3282b17455fb59c3473c52c578537c3189bda83b7ac9c12f38ee90"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE2-S1-Autom",
+      "titre": "Automatique Continue (enseignement modulaire)",
+      "credits": null,
+      "heures": "30 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/14745/MOD-IFIE2-S1-AUTOM-automatique-continue-enseignement-modulaire",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Donner aux étudiants les bases de l’automatique continue.",
+        "plan": "A l'issue de ce cours, les élèves seront capable de : - analyser les performances d'un système dynamique (stabilité, rapidité, précision, immunité aux perturbations) aussi bien en boucle ouverte qu'en boucle fermée - concevoir une boucle fermée pour assurer l'asservissement ou la régulation d'un système dynamique - fixer des performances finales souhaitées étant donné un cahier des charges, choisir un correcteur adapté (P, PI, PD, PID) et calculer ses paramètres",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/14745/MOD-IFIE2-S1-AUTOM-automatique-continue-enseignement-modulaire",
+          "consulteLe": "2026-12-23",
+          "sha256": "a26cdafb6bd8712ee815dc1292c04c9d7cb382cee31470b752bb11ef250a8939"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE2-S1-Optim",
+      "titre": "Optimisation linéaire et non-linéaire",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/14740/MOD-IFIE2-S1-OPTIM-optimisation-lineaire-et-non-lineaire",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Au cours des enseignements de ce module, la caractérisation, la formulation et la modélisation d’un problème d’optimisation, qu’il soit linéaire ou non linéaire, avec ou sans variables entières, avec ou sans contraintes, seront présentées. Les bases théoriques et les principaux algorithmes seront étudiés ainsi que la mise en pratique sur des cas d’application classiques avec une résolution numérique (utilisation d’outils logiciels). L’analyse des résultats et des performances sera également au programme.",
+        "plan": "A la fin de ce module, les élèves seront capables de : - Modéliser un problème sous le formalisme de l’optimisation - Modéliser un problème par un programme linéaire (PL) ou un programme linéaire en nombres entiers (PLNE) - Connaître les méthodes de résolution exacte (Branch&Bound, simplexe, méthode graphique) - Utiliser un outil logiciel pour résoudre un problème d’optimisation linéaire - Appliquer les notions de dualité (passage du primal au dual, théorème de la dualité, théorème des écarts complémentaires) - Mener une analyse de sensibilité - Interpréter et comparer les principaux algorithmes d’optimisation non-linéaire sans et avec contraintes - Utiliser un outil logiciel pour résoudre un problème d’optimisation non linéaire - Analyser les performances de l’algorithme utilisé",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/14740/MOD-IFIE2-S1-OPTIM-optimisation-lineaire-et-non-lineaire",
+          "consulteLe": "2026-12-23",
+          "sha256": "54fb42a15b782d7e0cfd5fa0e74af64122fcb1101b6be3579049b264ff6be9c1"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE2-S1-OptimDiscrete",
+      "titre": "Introduction à l'optimisation discrète (enseignement modulaire)",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/14855/MOD-IFIE2-S1-OPTIMDISCRETE-introduction-a-l-optimisation-discrete-enseignement-modulaire",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module introduit les fondements de la théorie des graphes et les notions de complexité des problèmes. La première partie sera consacrée à la découverte de problèmes combinatoires, qui seront en premier lieu abordés via la théorie des graphes Les concepts fondamentaux (connexité, arbres, chemins, flots, coloration, etc.) seront explorés, avec un focus sur la modélisation, les algorithmes de résolution classiques et les preuves formelles. La deuxième partie sera consacrée aux notions de complexité des problèmes combinatoires. Les concepts essentiels en théorie de la complexité (Machine de Turing, réduction polynomiale) seront présentés. Les étudiants apprendront à formaliser une réduction polynomiale et à l’utiliser pour classifier la complexité de nouveaux problèmes. Un lien sera établi avec d'autres techniques d’optimisation (notamment la programmation linéaire), qui pourront être comparées et confrontées sur des problèmes combinatoires, afin d’analyser leurs performances en fonction de la complexité des problèmes.",
+        "plan": "A l’issue du module, les étudiants seront capables de : Modéliser des problèmes réels sous forme de problèmes de graphes Identifier et appliquer les algorithmes adaptés à la résolution de problèmes de graphes Analyser la complexité de problèmes d’optimisation discrète en formalisant une réduction polynomiale et exhibant des certificats polynomiaux Démontrer des propriétés fondamentales dans des graphes Faire le lien entre les différentes méthodes d’optimisation discrète abordées",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/14855/MOD-IFIE2-S1-OPTIMDISCRETE-introduction-a-l-optimisation-discrete-enseignement-modulaire",
+          "consulteLe": "2026-12-23",
+          "sha256": "07db9cccb7c51c51307167f5ce9a79484ca1c0ff9fcef4d170b1a246915601a4"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE2-S2-BigData",
+      "titre": "Introduction au Big Data",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/16093/MOD-IFIE2-S2-BIGDATA-introduction-au-big-data",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Les notions ACID et BASE Présentation des limites de SQL et des apports du NoSQL Déploiement d’un serveur SQL Mise en œuvre d’un ORM Utilisation d’un moteur de base de données Graph ou Key/Value ou TimeSeries Présentation des concepts de DataLake et d’ETL Utilisation d’un outil de reporting",
+        "plan": "A la fin de ce module, les élèves seront capables de : Concevoir et implémenter une base de données selon les contraintes métiers et technologiques associées à la situation Exploiter une base de données pour extraire/visualiser les informations Comprendre et programmer une correspondance entre relations et objets (ORM) Utiliser un outil de reporting",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/16093/MOD-IFIE2-S2-BIGDATA-introduction-au-big-data",
+          "consulteLe": "2026-12-23",
+          "sha256": "ff808d5ac891c731834bfd8d4ebc595a2b9475510bbcbf54fbea60c8be1dafc1"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE2-S2-DonIndus",
+      "titre": "Sciences des données pour l'industrie",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/14765/MOD-IFIE2-S2-DONINDUS-sciences-des-donnees-pour-l-industrie",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Décider du type de données dont vous avez besoin Comprendre les problèmes classiques de prise de décision rencontrés dans l'industrie du point de vue des exigences en matière de données (planification de la capacité, modèles d'allocation d'emplacement, planification de la production, modèles d'inventaire, etc.) Comment les exigences en matière de données diffèrent en ce qui concerne le niveau de décision dans les problèmes stratégiques, tactiques et opérationnels Collecte de données vs utilisation de données historiques Préparer les données pour la modélisation Nettoyage, manipulation des données Comprendre la nature des données Statistiques descriptives Techniques de visualisation de données (affichages graphiques tels que boxplot, nuage de points, histogramme, etc.) Adapter un modèle Discussion de quelques distributions continues et discrètes importantes (normale, exponentielle, poisson, log-normale, binomiale, etc.) Distribution/Ajustage de modèle Techniques de prévision (analyse de séries temporelles) Gestion de l'incertitude",
+        "plan": "A la fin de ce module, les élèves seront capables de : Décider quel type de données est requis pour un certain problème de décision Préparer les données pour la modélisation Adapter un modèle aux données Prédire les données futures (analyse de séries chronologiques)",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/14765/MOD-IFIE2-S2-DONINDUS-sciences-des-donnees-pour-l-industrie",
+          "consulteLe": "2026-12-23",
+          "sha256": "43426115d794e5ce4769545c52b0ec6592444c00d57c7b02e6062bf9747034e1"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE3-S1-AnaDonAvancee",
+      "titre": "Analyse avancée de données",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/15929/MOD-IFIE3-S1-ANADONAVANCEE-analyse-avancee-de-donnees",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module vise à fournir les notions clés de l'apprentissage automatique (« Machine Learning »), domaine en pleine expansion aujourd’hui dans de nombreux domaines scientifiques et devenant essentiel pour traiter les collections de données (images, signaux, etc). Ce module présentera différents types de courants d'apprentissage automatique (supervisé et non supervisé) et leurs applications, puis se focalisera sur l’apprentissage profond. L’apprentissage profond (« Deep Learning ») est un sous-domaine de l’apprentissage automatique principalement basé sur l’utilisation de réseaux de neurones. Bien que les techniques soient présentées dans une perspective large et générale, les applications se concentreront sur de l’analyse d’images (« Computer Vision »). Les sessions alterneront entre cours magistraux visant à détailler les concepts de base et éléments théoriques, et TDs / mini-projets pour la pratique réelle des algorithmes d’apprentissage automatique.",
+        "plan": "A la fin de ce module, les élèves seront capables de : - mettre en forme et prétraiter des données en amont d’une analyse par algorithme d’apprentissage automatique ; - comprendre les principaux algorithmes à la base de l’apprentissage automatique supervisé et non-supervisé ; - mettre en œuvre des algorithmes d’apprentissage automatique (« Machine Learning ») et profond (« Deep Learning ») existants et adaptés aux données et aux objectifs de l’analyse (problèmes de classification et de régression à partir de base de données d’images) ; - évaluer, améliorer et présenter sous forme de visualisations adaptées les performances d’un algorithme d’apprentissage automatique.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/15929/MOD-IFIE3-S1-ANADONAVANCEE-analyse-avancee-de-donnees",
+          "consulteLe": "2026-12-23",
+          "sha256": "917d2d2bdfa1396a319a692009401a5fe81276fbf7eef495dc53defee455945a"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE3-S1-DataChallenge",
+      "titre": "Data Challenge",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/17115/MOD-IFIE3-S1-DATACHALLENGE-data-challenge",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "La transition énergétique passe aujourd’hui par la capacité à optimiser la gestion, le stockage et la distribution des énergies grâce aux systèmes d'information. Le module est constitué d’une part de plusieurs interventions d’industriels partageant leurs problématiques métier (de préférence autour de la transition énergétique), d’autre part d’un hackathon permettant de s’attaquer à la résolution d’un problème métier particulier, abordé par le prisme de l’analyse de données avancée, l'Intelligence Artificielle et le Big Data.",
+        "plan": "A la fin de ce module, les élèves seront capables de : Mobiliser leurs connaissances en Big Data, IA et analyse avancée des données, en gestion de projet d’analyse de données. Analyser un problème métier et son contexte particulier. Proposer des solutions techniques innovantes pour répondre à un problème métier. Collaborer efficacement au sein d’équipes pluridisciplinaires sous contrainte de temps. Communiquer des résultats techniques en les recontextualisant dans leur domaine métier. Communiquer de façon professionnelle en présentation orale.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/17115/MOD-IFIE3-S1-DATACHALLENGE-data-challenge",
+          "consulteLe": "2026-12-23",
+          "sha256": "cf5144fceb5a74f2c44582f818491b3d81989ec7c3f15d63b063cb72f5ddc663"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE3-S1-IAetMatx",
+      "titre": "IA appliquée aux procédés et matériaux",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/15903/MOD-IFIE3-S1-IAETMATX-ia-appliquee-aux-procedes-et-materiaux",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Module disponible en \"English Track\". Ce module a pour objectif, au travers d'applications industrielles, de conforter les principes approches algorithmiques liées aux IA.",
+        "plan": "À la fin de ce module, les élèves seront sensibilisés aux : Principales méthodes (réseaux de neurones, méta modèles, réduction de modèles…) À des applications concrètes dans l’industrie Application réseaux neurones aux écoulements milieux fibreux Applications IA à l’usinage Applications jumeaux numériques aux matériaux céramiques Applications Recurent Neural Network aux lois de comportement viscoélastique non-linéaire",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/15903/MOD-IFIE3-S1-IAETMATX-ia-appliquee-aux-procedes-et-materiaux",
+          "consulteLe": "2026-12-23",
+          "sha256": "77e5a060311bce0a7a079f5349cc1979b042561600d32dc0a707999334fd2e2b"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MOD-IFIE3-S1-NumResp",
+      "titre": "Numérique respsonsable et gestion de projet",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/17110/MOD-IFIE3-S1-NUMRESP-numerique-respsonsable-et-gestion-de-projet",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Le module est composé de 2 parties. Numérique responsable : c’est est un numérique inclusif et éthique, respectueux des individus et de la planète. Il est là pour encadrer le fait que le numérique nous apporte de nombreux bienfaits. Les sujets abordés dans ce cours concernent les actions à mener pour évoluer vers un usage raisonné du numérique (sobriété), les pistes de réduction des impacts environnementaux dès la conception d'un service numérique avec une vision globale sur l'ensemble du cycle de vie. Appréhender, comprendre et appliquer la gestion de projet agile",
+        "plan": "A la fin de ce module, les élèves seront capables de : Comprendre les principaux mécanismes de la pollution numérique Comprendre l’impact environnemental des sites web (approche globale) Comprendre les enjeux de l’écoconception et de la sobriété numérique Analyser et réduire l’impact d’un site web Identifier les actions à mener pour évoluer vers un usage raisonné du numérique Utiliser les principes de la gestion de projet agile",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/17110/MOD-IFIE3-S1-NUMRESP-numerique-respsonsable-et-gestion-de-projet",
+          "consulteLe": "2026-12-23",
+          "sha256": "f0463c1eb93242b9eeab747eae63eab4a9a16ab7c697ef0b22a868bdb4dfa0d2"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE3-S1-Optim",
+      "titre": "Optimisation globale et multicritères",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/17112/MOD-IFIE3-S1-OPTIM-optimisation-globale-et-multicriteres",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module fait suite à « Optimisation linéaire et non-linéaire » en 2A. La résolution de problèmes linéaires de type MILP de grande taille sera étudiée, ainsi que des approches pour l’optimisation multicritères (pondération, epsilon-contrainte). Les principales classes de métaheuristiques pour l’optimisation globale seront également analysées, mises en œuvre et comparées selon des indicateurs de performances adaptés. Les séances seront sous forme de cours/TP. Ces notions seront ensuite développées et évaluées dans le cadre d’un projet en binômes en semi-autonomie.",
+        "plan": "À la fin de ce module, les élèves seront capables de : Définir diverses classes d’algorithmes d’optimisation et identifier leurs limites et contextes d’application Résoudre des problèmes d’optimisation multicritères linéaires et non-linéaires Comparer les performances de différentes classes de métaheuristiques pour l’optimisation globale",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/17112/MOD-IFIE3-S1-OPTIM-optimisation-globale-et-multicriteres",
+          "consulteLe": "2026-12-23",
+          "sha256": "e208749da2efd00a68eaf8c210e7763a417adac580daf8b4cdf374999ba15379"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE3-S1-ProgObjet",
+      "titre": "Programmation orientée objet",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/16036/MOD-IFIE3-S1-PROGOBJET-programmation-orientee-objet",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module part de l’apprentissage du langage Java pour appréhender le paradigme objet (Encapsulation, Héritage, Composition, etc.). Il s’articule autour de 6 parties : Une initiation aux outils de développement Éditeurs (Débogage) Versioning (Git) Conteneurisation (Docker) Premiers TDs JAVA pour être capable de créer et manipuler des objets Historique et concepts de la Programmation Orientée Objet Historique et concepts du langage Java TDs JAVA plus poussés utilisant des frameworks ou librairies, notamment Spring permettant de créer une application standalone, une librairie, une application Web Une initiation aux patrons de conception (dans l’optique de les reconnaître et de les appliquer lors du développement)",
+        "plan": "A la fin de ce module, les élèves seront capables de : Connaître le paradigme objet et ses concepts principaux Appliquer cette connaissance pour représenter un problème de conception sous forme d’objets et bâtir une méthodologie de développement élaborée Créer un projet de développement en langage orienté objet, un environnement de travail pour la programmation Développer une architecture objet implémentant une solution au problème de conception",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/16036/MOD-IFIE3-S1-PROGOBJET-programmation-orientee-objet",
+          "consulteLe": "2026-12-23",
+          "sha256": "43c7ee5cdc5b4447333ab8daacb909dbfa5928c239f42bb16b431c165f435354"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE3-S1-ProgicielSI",
+      "titre": "Progiciel et système d'information d'entreprise",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/16024/MOD-IFIE3-S1-PROGICIELSI-progiciel-et-systeme-d-information-d-entreprise",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Module disponible en \"English Track\". A la fin de ce module, les élèves seront capables de : Avoir une vision globale de l’architecture des systèmes d’information de l’entreprise Comprendre le fonctionnement d’un ERP et la modélisation de l'entreprise dans un ERP (données organisationnelles) Lister les principaux modules de l’ERP SAP Utiliser les principaux modules de l’ERP SAP en lien avec la production et la gestion des articles",
+        "plan": "A la fin de ce module, les élèves seront capables de : Avoir une vision globale de l’architecture des systèmes d’information de l’entreprise Comprendre le fonctionnement d’un ERP et la modélisation de l'entreprise dans un ERP (données organisationnelles) Lister les principaux modules de l’ERP SAP Utiliser les principaux modules de l’ERP SAP en lien avec la production et la gestion des articles",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/16024/MOD-IFIE3-S1-PROGICIELSI-progiciel-et-systeme-d-information-d-entreprise",
+          "consulteLe": "2026-12-23",
+          "sha256": "96d1dae749cb63a4625db1076aae17e8b790ac4e93068f7a962a0a869873d317"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MOD-IFIE3-S1-ReseauSecuInfra",
+      "titre": "Réseau, sécurité et infrastructure",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/16041/MOD-IFIE3-S1-RESEAUSECUINFRA-reseau-securite-et-infrastructure",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Présentation :modèle OSI de l’ISO, IPv4, IPv6, plan d’adressage, routage, matériels actifs, DNS, DHCP... Utilisation de quelques protocoles et fonctionnalités réseau : ssh, http(s) et quic, smtp, serveurs proxy, vpn... Découverte de la cybersécurité (cryptologie, cryptographie, cryptanalyse, chiffrements symétriques et asymétriques,fonction de hachage, authentification…), mise en œuvre pratique (clés SSH, certificats HTTPS…) et PSSI (méthodologie, management…). Présentation des enjeux d’une infrastructure informatique (fiabilité, sécurisation, disponibilité…), de sa mise en œuvre (serveurs internes et/ou cloud, architecture, middleware et urbanisation) et de son pilotage (cmmi, itil…).",
+        "plan": "À la fin de ce module, les élèves seront capables de : Comprendre les principes et fonctionnement des réseaux informatiques et les paradigmes de leurs usages applicatifs Connaître les enjeux et outils de la cybersécurité et d'une « politique de sécurité des systèmes d’information » Connaître les méthodes de pilotage et de gestion des infrastructures informatiques",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/16041/MOD-IFIE3-S1-RESEAUSECUINFRA-reseau-securite-et-infrastructure",
+          "consulteLe": "2026-12-23",
+          "sha256": "203dafe385f23ac44a88a31bbe54c99db423f7609220251de1e05ea75cef2a04"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE3-S1-ScenePhyImage",
+      "titre": "Scène physique et imagerie",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/15928/MOD-IFIE3-S1-SCENEPHYIMAGE-scene-physique-et-imagerie",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Partie EC1 (environ 15 H) pourra se décomposer comme suit : ~4,5 H d’Optique (notions de base : sources lumineuses, composants optiques, montages optiques simples et leurs limites, introduction aux capteurs d’images). ~7,5 H sur les Propriétés Optiques des Solides : Les grandeurs R, T, A et E pour un solide dense (définitions -exemples) -Lien avec l’électromagnétisme, expression complète pour R, T, A et E pour une lame à face parallèle, extension à un solide bi-couches. Notions sur les propriétés optiques des milieux dispersés (poudres ou sprays). Notions sur les outils de caractérisations des propriétés optiques des solides denses ou divisés (spectrométrie). ~3 H de TP incluant un moyen de caractérisation et l’étude d’une lame à face parallèle (ex : filtre gris). Partie EC2 : Ce module, d'une durée de 15 heures (hors évaluation), se compose de 10 séances alternées de cours, TDs et TPs : Les séances de cours (environ 4,5 h) permettent d'introduire les notions théoriques visant à comprendre la définition des opérateurs de traitement (filtrage, segmentation, morphologie mathématique, analyse globale et individuelle, classification statistique). Quelques capteurs d'acquisition d'images sont également brièvement présentés. Les étudiants sont rapidement amenés à résoudre un ensemble d'applications pratiques sur un logiciel de traitement et d’analyse d’images (environ 7,5 h de TP). Tout au long du cours, de courts exercices (environ 3 h de TD) sont proposés afin de vérifier la bonne compréhension des opérateurs appliqués.",
+        "plan": "A la fin de ce module, les élèves seront capables de (EC1) : - Connaître et choisir des composants optiques simples en vue d’un montage de laboratoire. - Comprendre le fonctionnement d’un capteur d’images et le choisir selon ses caractéristiques et l’application visée. - Connaître les fondements des propriétés Optiques des solides (milieux denses et notion sur les milieux dispersés) - Compréhension et prédiction des propriétés de réflexion (R), de transmission (T), d’absorption (A) et/ou d’émission (E) d’un solide ou d’un milieu dispersé. - Connaître les techniques expérimentales de base permettant de caractériser R,T, A et E. Et (EC2) : - Connaître et choisir les opérateurs de traitement d'images de base (filtrage, segmentation, morphologie mathématique, …) adaptés pour extraire et quantifier l'information contenue dans une image 2D monochrome ou multispectrale, - Résoudre une problématique simple d'analyse d'images dans divers domaines d'application (science des matériaux, génie des procédés, caractérisation de poudres, microscopie quantitative, imagerie multispectrale, vision industrielle, ...), - Utiliser le logiciel de traitement d'images Aphelion en autonomie (ou prendre en main rapidement tout autre logiciel de traitement d'images).",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/15928/MOD-IFIE3-S1-SCENEPHYIMAGE-scene-physique-et-imagerie",
+          "consulteLe": "2026-12-23",
+          "sha256": "a6972ffe6c620210b169d69c0b395f5c73dbbeabf029ae76efce9274311c042d"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE3-S1-SimulProc",
+      "titre": "Simulation numérique de procédés",
+      "credits": null,
+      "heures": "30 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/15926/MOD-IFIE3-S1-SIMULPROC-simulation-numerique-de-procedes",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module présente l'application de la méthode des éléments finis (MEF) pour la résolution de problèmes transitoires lors de la simulation numérique d'opérations ou de procédés de mise en forme des matériaux : thermo-soufflage de polymère (boitier), emboutissage de tôle métallique (coupelle, boitier), formage superplastique d'alliage métallique (boitier), forgeage de lopin métallique (vis) ou de mise en œuvre : refroidissement en fonderie (boitier). Cette approche est couramment utilisée par les bureaux des méthodes pour définir et valider une gamme de fabrication.",
+        "plan": "A la fin de ce module, les étudiants seront capables : - de proposer une modélisation d'un problème de mécanique des milieux continus ou de thermomécanique en couplage faible pour la mise en forme ou la mise en œuvre des matériaux - réaliser une mise en données d'un modèle de simulation numérique pour des problèmes transitoires résolues par la MEF en schéma de résolution implicite ou explicite, pour une opération ou d'un procédé de fabrication simple par déformation plastique ou viscoplastique (température, vitesse de déformation) avec l'étude du refroidissement - d'analyser des résultats numériques pour la prévision de la géométrie, des états de contraintes et de déformations résiduels, des défauts potentiels (plis, amincissement, rupture) des efforts mis en jeu - de comparer d'un point de vue des matériaux (polymère, métal) et des procédés la mise en forme (soufflage, emboutissage, formage superplastique) d'un composant simple (boitier) - découverte d'un environnement industriel de simulation numérique par EF pour l'aide à la décision du choix de paramètres procédés (effort de serre flan, jonc de retenue, forme initiale du flan, capacité de presse)",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/15926/MOD-IFIE3-S1-SIMULPROC-simulation-numerique-de-procedes",
+          "consulteLe": "2026-12-23",
+          "sha256": "e1cd25fddd82177bc61aa454578d3e68f84d32a018aca7ed020d427cb9eed0a5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE3-S1-VisuBusinessIntel",
+      "titre": "Visualisation et business intelligence",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/17111/MOD-IFIE3-S1-VISUBUSINESSINTEL-visualisation-et-business-intelligence",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Le cours de visualisation de données présente les principes et les enjeux du BI et en pratique aborde les différentes étapes de création de dashboards. Une première partie du cours est dédiée à la résolution de problèmes concrets de Business Intelligence par l’utilisation d’une application permettant la création de dashboards pertinents. La deuxième partie du cours est, elle, dédiée à la réalisation de visualisation par le code (utilisation de librairies spécialisées en Python) afin d’être capable de produire des visualisations personnalisées adaptées aux données et problèmes posés.",
+        "plan": "À la fin de ce module, les élèves seront capables d’ : Utiliser à bon escient les outils de visualisation (par le code et via des applications dédiées) Comprendre les enjeux du Business Intelligence pour l’aide à la décision Créer un Dashboard Appliquer l’usage de logiciel de Data Management, de Reporting et de DataViz.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/17111/MOD-IFIE3-S1-VISUBUSINESSINTEL-visualisation-et-business-intelligence",
+          "consulteLe": "2026-12-23",
+          "sha256": "736eea211c2be905a72ac55d407e747a989feefb25917202d35420e827ad58dd"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE3-S1-Web",
+      "titre": "Développement Web",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/16037/MOD-IFIE3-S1-WEB-developpement-web",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Concept Client/Serveur Utilisation d’un logiciel d’historisation (ex: Git) Développement full stack (base de données, serveur (backend) et client (frontend)): Mise en oeuvre des connaissances acquises en base de données Logique applicative et concept de route, framework de développement backend (ex: Flask ou FastAPI) Interface homme/machine (IHM) : HTML, CSS et framework de développement Web (ex : React) Concepts et outils d’intégration continue (DevOps)",
+        "plan": "A la fin de ce module, les élèves seront capables de : Comprendre et utiliser une architecture n-tiers Concevoir, implémenter et déboguer une application Web Tester une application et de mener un développement Web en intégration continue",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/16037/MOD-IFIE3-S1-WEB-developpement-web",
+          "consulteLe": "2026-12-23",
+          "sha256": "d4efee7d226398c2b6c5bc1cb114cefbf7fe8f8056bc235bfcfe9c2ea83270df"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MOD-IFIE3PRO-S2-IAetMatx",
+      "titre": "IA appliquée aux procédés et matériaux",
+      "credits": null,
+      "heures": "22.5 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/18699/MOD-IFIE3PRO-S2-IAETMATX-ia-appliquee-aux-procedes-et-materiaux",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Module disponible en \"English Track\". Ce module a pour objectif, au travers d'applications industrielles, de conforter les principes approches algorithmiques liées aux IA.",
+        "plan": "À la fin de ce module, les élèves seront sensibilisés aux : Principales méthodes (réseaux de neurones, méta modèles, réduction de modèles…) À des applications concrètes dans l’industrie Application réseaux neurones aux écoulements milieux fibreux Applications IA à l’usinage Applications jumeaux numériques aux matériaux céramiques Applications Recurent Neural Network aux lois de comportement viscoélastique non-linéaire",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.mines-albi.fr/catalogue/2026-2027/ue/18699/MOD-IFIE3PRO-S2-IAETMATX-ia-appliquee-aux-procedes-et-materiaux",
+          "consulteLe": "2026-12-23",
+          "sha256": "4622a950ba646bf04252a4ce3a3ff17c3fe7c9497cd3989efaa39c8e3cfc0116"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,674 @@
+{
+  "universite": "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-industriales-etsii-es",
+  "cours": [
+    {
+      "code": "53001211",
+      "titre": "Control Systems and Automation",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_05AZ_53001982_1S_2022-23.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Los ingenieros de procesos son a menudo responsables de la operación de los procesos automatizados de manufactura industrial de alimentos, combustibles, materias primas, productos químicos, etc. A medida que los procesos se vuelven más grandes y/o más complejos, el papel de la automatización de procesos se vuelve cada vez más importante. El objetivo de esta asignatura es enseñar a los ingenieros de procesos cómo diseñar y ajustar controladores de retroalimentación para la operación automatizada de procesos industriales de producción. Objetivos específicos.\n- Aprender el desarrollo de estrategias de control consiste en identificar y formular los siguiente procedimientos\n1. Objetivo(s) de control.\n2. Las variables de entrada las clasifican como (a) manipuladas o (b) variables de perturbación; las entradas pueden cambiar continuamente o en intervalos discretos de tiempo.\n3. Las variables de salida las clasifican como (a) medidas o (b) variables no medidas; las mediciones pueden realizarse de forma continua o en intervalos discretos de tiempo.\n4. Las restricciones que se clasifican como (a) duras o (b) blandas.\n5. Las características operativas los clasifican como (a) continuos, (b) discontinuos o (c) híbridos\n6. Consideraciones de seguridad, ambientales y económicas.\n7. Diseñar estructuras de control, los controladores industriales pueden ser de naturaleza realimentada o de anticipativos.\n8. Ajuste de reguladores por medios experimentales y empíricos\n- Aprender el manejo de una herramienta industrial de control de procesos, como Matlab y Simulink\n- Utilización de una máquinas de estado y de la guía GEMMA para el diseño estructurado de sistemas de automatización industrial\n- Resolver problemas de ingeniería en el ámbito del control y automatización",
+        "plan": "1. Introducción\n1.1. Modelos de procesos, relaciones constitutivas y formas dinámicas\n1.2. Modelos lineales y desviación de variables\n1.3. Ejercicios estudiantes\n2. Modelado de procesos y especificaciones de control\n2.1. Instrumentación\n2.2. Visión general del control de procesos\n2.3. Modelos de procesos y comportamiento dinámico\n2.4. Estudio del comportamiento dinámico de los procesos: Sistemas de primer orden, segundo orden y superior,\n2.5. Modelado matemático y empírico de procesos\n2.6. Procesos con tiempo muerto\n2.7. Modelado y simulación de procesos con Simulink\n2.8. Ejercicios estudiantes\n3. Control Regulatorio Básico.\n3.1. Introducción al control en lazo cerrado de procesos, desarrollo de bloques de control\n3.2. Diseño de controladores basado en algoritmos PID\n3.3. Estabilidad y algoritmos de compensación de perturbaciones y de reducción de ruido de realimentación derivativa\n3.4. Diseño de controladores para grandes retardos\n3.5. Diseño de compensadores anti-windup y anticipativos\n3.6. Ejercicios estudiantes\n4. Control avanzado de procesos\n4.1. Control avanzado en cascada\n4.2. Control avanzado basado en el criterio de rápido-lento\n4.3. Control anticipativo para procesos en cascada\n4.4. Ejercicios estudiantes\n5. Introducción a la automatización\n6. Diseño de sistemas de automatización",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_05AZ_53001982_1S_2022-23.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "cb555a348dfa4f32a5754ede0ed934c1e263b77e18b2ba9bdf904964201c833a"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001225",
+      "titre": "Numerical Methods – Profile II",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05AZ_53001225_1S_2024-25.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "La asignatura se ocupa del Cálculo Científico y de los Métodos Numéricos que deben permiten analizar y resolver problemas prácticos en el contexto de la Ingeniería Industrial que se modelizan y simulan en términos matemáticos. Objetivos de la asignatura:\n- Introducción al diseño, análisis e ingeniería numérica de procedimientos y algoritmos para abordar y resolver problemas de ingeniería de base científica.\n- Simulación matemática de fenómenos naturales, económicos y sociales.\n- Diseño ingenieril y científico de modelos matemáticos.\n- Profundizar en el manejo del ordenador como herramienta fundamental para dar solución a esos problemas y desafíos.",
+        "plan": "1. Introducción: tipos de errores, aritmética finita, buen condicionamiento, estabilidad numérica.\n2. Soluciones de ecuaciones algebraicas en una variable. Elementos de Álgebra lineal numérica. Sistemas de ecuaciones lineales. Sistemas de ecuaciones no lineales..\n3. Optimización: problemas de optimización lineal; problemas de optimización no lineal sin restricciones y con restricciones; problemas de optimización global.\n4. Interpolación y aproximación.\n5. Derivación e integración numéricas.\n6. Resolución numérica de ecuaciones diferenciales ordinarias: el método de Euler (explícito e implícito); métodos de Runge-Kutta, estabilidad, consistencia y convergencia; método del disparo.\n7. Métodos numéricos para la integración de ecuaciones diferenciales en derivadas parciales : marco funcional y formulación variacional; solución débil y formulación de la solución de elementos finitos.",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05AZ_53001225_1S_2024-25.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "3ed3a09364a3874977e794defef2798a6a16f6689d970cab1121f70764fcb411"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001234",
+      "titre": "Communications",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05AZ_53001234_1S_2024-25.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This subject has been designed towards so that the student is able to know and evaluate different communication systems, with deeper knowledge on the OSI layered model. In addition to this, the practical approach of some parts of the subject allows the student to really follow the information flow throughout all the OSI layers and from generation, transmission and reception. So, the student will be able to see how information flows through physical transmission media, how it is addressed at LAN level, the way packets are routed through a series of networks, identify session protocls and diagnose them, and see how higher layers operate, also. The first couple of lessons address general concepts such as multiplexing techniques, swithcing techniques, modulation, transmission types, the concept of encapsulation, etc. After this, several lessons revise in more detail the layers, classified in: a) Ethernet (physical and link layer levels), b) TCP/IP (network and transport), and c) Applications (session, presentation and application itself). After this travel trhoughout all layers, other networks are revisited. For instance, wireless networks are covered by two topics: cellular networks (with emphasis on GSM), Wireless LANs (WiFi) and lower power lower rate ones such as Bluetooth and Zigbee, are seen. Another lesson addresses the specific problems of control networks. The CAN protocol is analysed in detail as a widely used control network example. Esta asignatura tiene un enfoque destinado a que el alumno conozca y sepa evaluar diferentes sistemas de comunicaciones, profundizando en la funcionalidad de las diferentes capas del modelo OSI de comunicaciones. El aspecto práctico de la asignatura permite, además, que el alumno identifique y localice la información en todas las fases de generación, transmisión y recepción. Así, el alumno puede 'ver' la información tal como viaja por los medios físicos, cómo se direcciona a nivel de red local, el viaje de los datos a través de una sucesión de redes a través de Internet, identificar y diagnosticar los problemas de sesión y de protocolos de nivel superior. Tras unos primeros temas en los que se cubren aspectos genéricos de las comunicaciones, como técnicas de conmutación, multiplexación, modulación o de paquetes, sin entrar a valorar o analizar redes específicas, y con énfasis en conceptos básicos como el encapsulamiento de la información a través de las capas OSI, se visitan ejemplos muy extendidos en cada una de las capas. Así pues, se ven características de las redes Ethernet (capas física y de enlace), los protocolos TCP/IP, incluyendo conceptos avanzados como NAT, firewalls y VPNs, o protocolos de sesión tales como el http o el protocolo de correo electrónico (smtp) o el servicio de nombres. Tras haber visitado ejemplos representativos de cada una de las capas, se desciende de nuevo a los niveles más bajos pare revisar aspectos de otras redes. En particular, se estudian conceptos de redes celulares (GSM y otros tipos), y redes inalámbricas (WiFi, Bluetooth, Zigbee)",
+        "plan": "1. Generic communications concepts /Conceptos generales de comunicaciones\n2. The OSI layer model /Modelo de capas OSI\n3. Ethernet Networks / Redes Ethernet\n4. TCP/IP\n5. Network services / Servicios de red\n6. Mobile and cellular networks / Redes móviles y celulares\n7. Wireless networks / Redes inalámbricas\n8. Other communication technologies\n9. Ciberseguridad / Cybersecurity",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05AZ_53001234_1S_2024-25.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "1ba6eb002b667c1a5255880971d053d5bacb80ad6235857044af79ba4bed0819"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001236",
+      "titre": "Electronic Instrumentation",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05AZ_53001236_1S_2024-25.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "[ES] La asignatura se plantea como una continuación de las asignaturas de Electrónica Analógica que se imparten en cursos de grado y máster de diferentes titulaciones. A partir de los conocimientos fundamentales de electrónica analógica, se plantea la aplicación de los circuitos teóricos a sistemas reales de instrumentación. El principal objetivo de esta asignatura es el diseño de la parte analógica de los sistemas de instrumentación. [EN] The subject is proposed as a continuation of the Analog Electronics subjects taught in bachelor's and master's courses in different academic programs. It is based on the fundamental principles of analog electronics and the application of these concepts of theoretical circuits to real Instrumentation systems. The main objective of this subject is the design of the analog part of instrumentation systems.",
+        "plan": "1. Filtrado analógico / Analog filters\n2. Sistemas típicos de Instrumentación Analógica / Common analog instrumentation systems\n3. Sensores y circuitos de medida asociados / Sensors and measurement circuits",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05AZ_53001236_1S_2024-25.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "100b1cfd394df35be4d44b6a73034424eda026760ea6b005eb958026f6c75f5f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001238",
+      "titre": "Nonlinear Systems",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05AZ_53001238_1S_2024-25.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Se estudiarán diferentes métodos de análisis de estabilidad y comportamiento de sistemas dinámicos no lineales, partiendo del conocimiento de la dinámica de sistemas lineales. Se abordará asimismo el diseño de sistemas en los que se explotará el conocimiento adquirido sobre el comportamiento de los sistemas no lineales.",
+        "plan": "1. Presentación de la asignatura\n2. Introducción a los sistemas no lineales\n3. Flujos dinámicos en la recta\n4. Flujos dinámicos en el plano\n4.1. Sistemas lineales\n4.2. Diagrama de fase\n4.3. Ciclos límite\n5. Función descriptiva\n6. Flujos de orden superior: Método de Lyapunov\n7. Feedback linearization\n8. Sliding mode control\n9. Backstepping\n10. Pasividad\n11. Otras estrategias de control no lineal",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05AZ_53001238_1S_2024-25.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "48e1cf04d55b9939347e43b08972cddf7d1520405648136533fc775d4f8f358a"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001240",
+      "titre": "Microelectronics",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05AZ_53001240_1S_2024-25.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This subject addresses two main topics: on the one hand, microelectronics, including CMOS technology (CMOS logic, fabrication, physical design and layout), advanced digital subsystems and components, key VLSI design concepts and methods (static timing analysis, low-power design, clock distribution and metastability) and IC testing; on the other hand, reconfigurable computing, including FPGA architectures, reconfiguration techniques, and both design- and run-time reconfiguration support.",
+        "plan": "1. Microelectronics\n1.1. Introduction to microelectronics\n1.2. CMOS Technology: CMOS logic, fabrication, physical design and layout\n1.3. Advanced digital modules: datapath subsystems and memories\n1.4. Practical aspects of VLSI design: static timing analysis, low-power design, clock distribution and metastability\n1.5. IC testing and Design For Testability (DFT)\n2. Reconfigurable Computing\n2.1. Introduction to reconfigurable computing and self-adaptive systems\n2.2. FPGA architectures and other reconfigurable devices\n2.3. Reconfiguration techniques for commercial FPGAs\n2.4. Design tools for reconfigurable systems using commercial FPGAs\n2.5. Run-time management of reconfigurable systems",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05AZ_53001240_1S_2024-25.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "ef326df956417a3185f2ccd93623e49dba29db241194dc6f0a478dfe27a9dd64"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001243",
+      "titre": "Digital Signal Processing",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/2S/GA_05AZ_53001243_2S_2024-25.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1.- Introduction. SIgnals / Introducción. Señales 2.- Fundamentals. Temporal and frequency domains / Fundamentos. Dominios temporal y en frecuencia. 3.- Spectral Analysis Techniques / Técnicas de análisis espectral 4.- Oversampled systems / Sistemas sobremuestreados. 5.- Digital filters / Filtros digitales 6.- Filter realization / Implementación de filtros 7.- Data compression / Compresión de datos 8.- Architectures for DSP / Arquitecturas de micros DSP",
+        "plan": "1. Introduction.Signals / Introducción. Señales\n2. Fundamentals. Temporal and frequency domains /Fundamentos. Dominios temporal y en frecuencia\n3. Spectral analysis technqieues / Técnicas de análisis espectral\n4. Oversampled systems / Sistemas sobremuestreados\n5. Digital filters / Filtros digitales\n6. Filter realization / Implementación de filtros\n7. Data compression / Compresión de datos\n8. DSP processor architectures / Arquitecturas de procesadores DSP",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/2S/GA_05AZ_53001243_2S_2024-25.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "05277725165155bac90fb827ef2daa3b66f7ee4eb2c1332f331ec788052eb97f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001405",
+      "titre": "Supply Networks",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05BC_53001405_1S_2024-25.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Section 3.2 Recommeded prior knowledge to take this course This course has been designed under the assumption that students have some prior knowledge on Operations Management. Recommended previous knowledge include: demand forecasting, inventory management models, production planning and scheduling ; MRP, JIT manufacturing, lean management, linear programming models: formulation, solving and sensitivity analysis, MILP: formulation, solving and understanding the results. This Supply Chain Management course addresses the following objectives: To understand the concept of supply chain networks/ecosystems, and the means and activities within its scope. To identify the main factors involved in supply chain networks/ecosystems design and the approaches and methods used for this purpose. To recognize the main supply chain management activities and basic techniques to perform them, with a special emphasis on the management of circular supply chain networks/ecosystems. To understand the role of supply chain networks/ecosystems in providing products and services that satisfy human needs, and their positive/negative impacts from a social and environmental standpoint. The course, as indicated in section 3. Prior Knowledge, has been designed under the assumption that students have already some basic knowledge on Operations Management (\"Gestión de la Producción\", 1st course MSc Chemical Engineering, or equivalent course). Recommended knowledge to review before course sessions include: demand forecasting inventory management models, production planning and scheduling; MRP; JIT manufacturing and lean; linear programming models: formulation, solving and sensitivity analysis; MILP: formulation, solving and understanding the results.",
+        "plan": "1. The concept: supply chains / supply chain networks / supply chain ecosystems\n2. The Forrester effect. Competition, cooperation and collaboration in supply chain networks/ecosystems\n3. Supply Chain Strategy: efficiency, responsiveness, resilience, agilism\n4. Integrated product and supply chain design\n5. Global supply chains: risk management, sustainability and ESG factors, governance\n6. Closed-loop supply chains: regenerative and restorative economy/engineering\n7. Distribution and transportation networks design",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05BC_53001405_1S_2024-25.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "23e75e7cabea82170a99c2b98666bc54d4c77df9472d7472a132f54c2e3ee9a4"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001521",
+      "titre": "Tools for Big Data Analytics",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_05BD_53001521_1S_2022-23.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is taugh in the third semester of the master in Organizational Engineering, in the fall season. As a general idea it aims to, Understand the real meaning of Big Data problems and solutions, through different use cases, to compare with classical IT solutions regularly found Be aware and able to apply ETL solutions for those environments. Be aware of the CI/CD contexts and microservice orietned platforms. Be able to create models and visualize the forecasts connecting them with decision making processes The course is mainly oriented by case enrollment. In previous editions this course took advantage of RosettaHub middleware to interface with AWS, making it possible to have a context for distributing computing. However, the UPM authorities did not continuate the agreement with RosettaHub, therefore this solution is no longer available. Therefore, students are kindly requested to install anaconda on their own computers and practical knowledge regarding Hadoop/Spark will be provided by the istructor but no hardware will be granted for students to play with. Application cases will be gathered from the real life, including datasets and other referential characteristics. The motivation for the analysis to be carry out will emphasize their contribution to the SDGs, highlighting how these technologies can help organizations to do better regarding such aspects. Deeply, the SDGs to be worked with, are: SDG8: Good Jobs and Economic Growth. Because of students will realize how value creation can be linked to the successful contribution to solve the raised cases due to their effects SDG9: Industry, Innovation andInfrastructure. Most of the examples will be linked to the industry examples, as cases allow to observe effects from the shopfloor to the organizational level as well. SDG3: Good Health and Well being. Because of workers are key aspects in the value stream of the organizations and cases will care about sensing them.",
+        "plan": "1. INTRODUCTION AND BUSINESS PERSPECTIVE\n1.1. Why do we need big data solutions? Who are using such approaches?\n1.2. What does IoT and IIoT mean ? What is the foreseen impact in regular business?\n1.3. How to store data in BD? How does it work? A Technology perspective\n2. BIG-DATA ARCHITECTURE\n2.1. Clusters\n2.2. Data bases in BigData\n3. BIGDATA ANALYTICS\n3.1. Doing operations with data living in BD environments\n3.2. Spark solution and other related stuff around\n4. COMMERTIAL vs HOME MADE SOLUTIONS\n4.1. The big players\n4.2. OpenSource solutions\n5. DEEP LEARNING\n5.1. What does DL stand for?\n5.2. Is it the same that Machine Learning?\n5.3. Creating ML models in python\n5.4. Creating DL models in python with Keras and TF\n6. PRACTICAL ASSIGNMENT\n6.1. CRISP/DM Framework\n6.2. Dealing with the data and the business case\n6.3. Growing models\n6.4. Analysis of results\n6.5. Value proposal",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_05BD_53001521_1S_2022-23.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "f6205dadf5e8f5037846f5375635eb3be3db4d6486d52bb0a059ac1a02626d84"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001535",
+      "titre": "Electronic Lab",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_05BG_53001535_1S_2022-23.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This is a very practical subject where the students, working in teams, must design and implement an electronic circuit covering all the stages of a real project design flow: specifications, electrical and schematic design, physical design, manufacturing, assembly, testing and debugging. Esta es una asignatura de carácter muy práctico donde los alumnos, trabajando en equipos, deberán realizar un proyecto de circuito electrónico cubriendo todas las etapas de un proyecto real: concepción de la idea, diseño eléctrico, diseño físico, fabricación, montaje, pruebas y depuración.",
+        "plan": "1. Introduction: Course objectives (Presentación y objetivos)\n2. Component selection (Selección de componentes)\n3. Schematics and simulation (Realización de esquemas para simulación)\n4. Physical design of a PCB (Diseño de placas de circuito impreso)\n5. Practical use of lab instrumentation (Instrumentación de laboratorio)\n6. Circuit assemblly and debugging (Montaje y depuración)",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_05BG_53001535_1S_2022-23.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "3d4a038538a999d871da2d19750738b3b003805cbceaed39c424d7e0a2479ed5"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001545",
+      "titre": "Wireless Sensor Networks",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_05BG_53001545_1S_2022-23.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The subject Wireless Sensor Networks contains the key technological aspects that are used today in the new Internet of Things paradigm. Topics form radio communications, processing, power supply, sensing circuits and deployment methodologies, among others, are explained in this subject. There are several practical aspects as distributed applications, low power budget, low data rate constraints, among others, that are faced in the semester.",
+        "plan": "1. Introduction to Wireless Sensor Networks\n2. Hardware of WSN nodes\n3. WSN architecture. Topologies\n4. Routing protocols, self-organization and node discovery in WSNs\n5. Power consumption and power saving systems in WSNs\n6. Deployment techniques and commissioning\n7. Testbeds and debugging\n8. Security in WSNs",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_05BG_53001545_1S_2022-23.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "b218e97cde2cc88b6110bf38584aa630a6199561c0aac25edf7a402331098bc4"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001546",
+      "titre": "DSP: Methods and Algorithms",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/2S/GA_05BG_53001546_2S_2022-23.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1.- Introduction. SIgnals / Introducción. Señales 2.- Fundamentals. Temporal and frequency domains / Fundamentos. Dominios temporal y en frecuencia. 3.- Spectral Analysis Techniques / Técnicas de análisis espectral 4.- Oversampled systems / Sistemas sobremuestreados. 5.- Digital filters / Filtros digitales 6.- Filter realization / Implementación de filtros 7.- Cyphering / Encriptación 8.- Data compression / Compresión de datos 9.- Arquitecturas de micros DSP",
+        "plan": "1. Introduction.Signals / Introducción. Señales\n2. Fundamentals. Temporal and frequency domains /Fundamentos. Dominios temporal y en frecuencia\n3. Spectral analysis technqieues / Técnicas de análisis espectral\n4. Oversampled systems / Sistemas sobremuestreados\n5. Digital filters / Filtros digitales\n6. Filter realization / Implementación de filtros\n7. Cyphering / Encriptación\n8. Data compression / Compresión de datos\n9. DSP processor architectures / Arquitecturas de procesadores DSP",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/2S/GA_05BG_53001546_2S_2022-23.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "22cf8eef78e863cd30f703abd6f7a43198340a5caa14a955fc777c5b3f866284"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001547",
+      "titre": "Design of Embedded Systems",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_05BG_53001547_1S_2022-23.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course tackles the problem of the design of embedded systems from a twofold point of view. On the one hand, it deals with hardware platforms for embedded systems on FPGAs, including on-chip communications, hardware/software interfaces, the implementation of custom accelerators and on-chip debugging techniques. On the other hand, Operating systems for embedded systems will be studied, since they are main components in nowadays systems. Special emphasis will be placed on real-time constraints. This course will have a practical orientation, based on the use of state-of-the art design tools (i.e. Xilinx Vivado), that enable the implementation of mixed systems with custom HW and the associated SW, that are implemented on state-of-the art SoPCs (i.e. Xilinx Zynq).",
+        "plan": "1. Embedded Computing Platforms\n1.1. System on Programmable Chips (SoPCs)\n1.2. On-chip Communications\n1.3. Hardware/Software Interfaces\n1.4. SW/HW Debugging Techniques\n2. Embedded Operating Systems\n2.1. Operating Systems Overview\n2.2. Operating Systems for Embedded Systems\n3. Real-Time Embedded Systems\n3.1. Real-time Systems & Scheduling\n3.2. Real-time Operating Systems",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_05BG_53001547_1S_2022-23.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "2cd047928cbd08c9060dbf265799a7562939b2a12fe34ef7c8f17e34abf8b869"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001548",
+      "titre": "Embedded Processing Architectures",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/2S/GA_05BG_53001548_2S_2022-23.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This subject is focused as an architectural approach towards more performing processing architectures. Nowadays, there is a paradigmatic change from single processing architectures to multiple processor / multiple core approaches. There is no way to increase performance with just a single core, and so, other alternatives are required. We are assuming students have basic knowledge of microprocessor programming and basic architectures. Taking this as the starting point, we first review ways of improving performance by means of enhanced architectures, improved from the point of view of internal bus arrangements, load/store operation, RISC instruction set coding, and, later, pipelining and memory hierarchy are reviewed in detailed. All these approaches are done quantitatively and trading cost vs performance (following the world widespread theories from Patterson and Hennesy), Once it is shown that there are no further ways to improve performance with single core architectures, we move to multi-core and many-core approaches. Here, the problem is not only architectural, but also it has an impact on how to program and synchronize this type of systems. Therefore, this part contains an interleaved scheme where architectures are reviewed and then, ways of programming them are explained and practiced. In this regard, multi-core (shared memory or distributed memory) programming is covered with pthreads and OpenMP, many-core (e.g., GPU) system programming is covered with OpenCL. The course also addresses the appearance of domain-specific architectures and the methods to program them.",
+        "plan": "1. Computer Architecture Basics\n2. Memory Hierarchy in Computing Systems\n3. Parallelism in Computing Systems\n3.1. Instruction-Level Parallelism\n3.2. Thread-Level Parallelism & Multi-Core Architectures\n3.3. Data-Level Parallelism & Many-Core Architectures\n4. Domain-Specific Computing",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/2S/GA_05BG_53001548_2S_2022-23.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "9c086a2849f76debfb5f412724886fafd97be4b54c4e807e9d009a0b8e7bb4eb"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001550",
+      "titre": "Integrated Circuits and Reconfigurable Computing",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_05BG_53001550_1S_2022-23.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This subject has a twofold purpose: on one side, it addresses microelectronic and technological issues, including microelectronic design techniques. On the other side, it also addresses the field of reconfigurable systems, ranging from basic techniques based on FPGA technology to complex ones that address self-adaptive self-repairing self- aware systems that make use of reconfiguration technques as the underlying technology for adaptation in the context of adaptive intelligent cyber physical systems.",
+        "plan": "1. Introducción / Introduction\n1.1. Presentación de la asignatura /Subject presentation\n1.2. Historia de la (micro)electrónica / History of microelectronics\n1.3. Evolución de la tecnología / Technology evolution\n1.4. Retos de la microelectrónica / Main challenges of microelectronic design\n2. Tecnología microelectrónica / Microelectronic technology\n2.1. Tecnología CMOS / CMOS Technologiy\n2.2. Diseño de circuitos lógicos con transistores CMOS / Desig n f logic circuits with CMOS technology\n2.3. Proceso de fabricación de circuitos integrados / Manufacturing process\n2.4. Diseño físico (layout) / Physical design /layout\n2.5. Test de sistemas digitales / Digital systems test\n3. Técnicas de diseño / Design Techniques\n3.1. Alternativas de implementación / Implementation alternatives\n3.2. Metodologías de diseño / Design Methods\n3.3. Arquitecturas de procesamiento de datos / Data processing Architectures\n4. Reconfigurable systems\n4.1. Introducción a las técnicas de reconfiguración / Introduction to reconfiguration technologies\n4.2. Arquitectra interna de FPGAs y métodos de reconfiguración / FPGA Internal Architecture and Reconfiguration methods\n4.3. Arquitecturas virtuales y herramientas / Virtual Architectures and Tools for reconfiguration\n4.4. Diseño de sistemas reconfigurables con herrramientas comerciales / Design of reconfigurable systems with commercial flows\n5. Aplicaciones de computación reconfigurable / Reconfigurable computing applications\n5.1. HW adaptativo y evolutivo / Adaptive and evolvable HW\n5.2. Computación reconfigurable y aceleración HW / Reconfigurable computing and HW acceleration\n5.3. Otras aplicaciones del cómputo reconfigurable / Other applications of reconfigurable systems",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_05BG_53001550_1S_2022-23.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "b066e84420ffc3d90353a160bd1b6e517c7c86970ca5fc639d7b58294d469dfe"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001552",
+      "titre": "Communication Networks",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_05BG_53001552_1S_2022-23.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This subject has been designed towards so that the student is able to know and evaluate different communication systems, with deeper knowledge on the OSI lyered model. In addition to this, the practical approach of some parts of the subject allows the student to really follow the information flow throughout all the OSI kayers and from generation, transmission and reception. So, the student will be able to see how information flows through physical transmission media, how it is addressed at LAN level, the way packets are routed through a series of networks, identify session protocls and diagnose them, and see how higher layers operate, also. The first couple of lessons address general concepts such as multiplexing techniques, swithcing techniques, modulation, transmission types, the concept of encapsulation, etc. After this, several lessons revise in more detail the layers, classified in: a) Ethernet (physical and link layer levels), b) TCP/IP (network and transport), and c) Applications (session, presentation and application itself). After this travel trhoughout all layers, other networks are revisited. For instance, wireless networks are covered by two topics: cellular networks (with emphasis on GSM), Wireless LANs (Wifi) and lower power lower rate ones such as Bluetooth and Zignee, are seen. Another lesson addresses the specific problems of control networks. The CAN protocol is analysed in detail as a widely used control network example. Esta asignatura tiene un enfoque destinado a que el alumno conozca y sepa evaluar diferentes sistemas de comunicaciones, profundizando en la funcionalidad de las diferentes capas del modelo OSI de comunicaciones. El aspecto práctico de la asignatura permite, además, que el alumno identifique y localice la información en todas las fases de generación, transmisión y recepción. Así, el alumno puede 'ver' la información tal como viaja por los medios físicos, cómo se direcciona a nivel de red local, el viaje de los datos a través de una sucesión de redes a través de Internet, identificar y diagnosticar los problemas de sesión y de protocolos de nivel superior. Tras unos primeros temas en los que se cubren aspectos genéricos de las comunicaciones, como técnicas de conmutación, multiplexación, modulación o de paquetes, sin entrar a valorar o analizar redes específicas, y con énfasis en conceptos básicos como el encapsulamiento de la información a través de las capas OSI, se visitan ejemplos muy extendidos en cada una de las capas. Así pues, se ven características de las redes Ethernet (capas física y de enlace), los protocolos TCP/IP, incluyendo conceptos avanzados como NAT, firewalls y VPNs, o protocolos de sesión tales como el http o el protocolo de correo electrónico (smtp) o el servicio de nombres. Tras haber visitado ejemplos representativos de cada una de las capas, se desciende de nuevo a los niveles más bajos pare revisar aspectos de otras redes. En particular, se estudian conceptos de redes celulares (GSM y otros tipos), y redes inalámbricas (WiFi, Bluetooth, Zigbee)",
+        "plan": "1. Generic communications concepts /Conceptos generales de comunicaciones\n2. The OSI layer model /Modelo de capas OSI\n3. Ethernet Networks / Redes Ethernet\n4. TCP/IP\n5. Network services / Servicios de red\n6. Mobile and cellular networks / Redes móviles y celulares\n7. Wireless networks / Redes inalámbricas\n8. Control networks / Redes de control",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_05BG_53001552_1S_2022-23.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "04f7642369366fee09df021f63fb8293627edb97812f13cac1dc71935b348c19"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001553",
+      "titre": "Electronic Instrumentation",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_05BG_53001553_1S_2022-23.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "[ES] La asignatura se plantea como una continuación de las asignaturas de Electrónica Analógica que se imparten en cursos de grado y máster de diferentes titulaciones. A partir de los conocimientos fundamentales de electrónica analógica, se plantea la aplicación de los circuitos teóricos a sistemas reales de instrumentación. El principal objetivo de esta asignatura es el diseño de la parte analógica de los sistemas de instrumentación. [EN] The subject is proposed as a continuation of the Analog Electronics subjects taught in bachelor's and master's courses in different academic programs. It is based on the fundamental principles of analog electronics and the application of these concepts of theoretical circuits to real Instrumentation systems. The main objective of this subject is the design of the analog part of instrumentation systems.",
+        "plan": "1. Diseño de redes RC y sistemas de control analógicos / Design of RC networks and analog control systems\n2. Filtrado analógico / Analog filters\n3. Sistemas típicos de Instrumentación Analógica / Common analog instrumentation systems\n4. Sensores y circuitos de medida asociados / Sensors and measurement circuits",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_05BG_53001553_1S_2022-23.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "d11dc8f52bb93af684289de18da294a05211099f1f48dda3b393b23cf533656b"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001554",
+      "titre": "Electronic Design for Reliability",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/2S/GA_05BG_53001554_2S_2022-23.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Esta asignatura tienen un caracter teórico-práctico, donde se estudian los conceptos relacionados con la fiabilidad de los sistemas eléctrónicos. El enfoque metodológico se basa en ir de lo más general o abstracto a lo concreto, finalizando en el estudio de pautas y recomendaciones concretas en el diseño de sistemas eléctronicos para aplicaciones críticas.",
+        "plan": "1. Introduction\n2. Reliability and Availability\n2.1. Probability distribution of Failures\n2.2. Combinational modelling\n2.3. State Space modelling\n3. Analysis techniques\n3.1. Part Stress Analysis (PSA)\n3.1.1. Derating Techniques\n3.1.2. Thermal management\n3.1.3. HI-REL components\n3.2. Failure rate calculation: MOSFET, capacitor, ...\n3.3. Reliability calculation of a system: Space application\n3.4. Worst Case Analysis (WCA)\n3.4.1. Component Tolerances\n3.4.2. Stability of a System\n3.4.3. Montecarlo Analysis\n3.5. Failure modes and criticality analysis (FMECA)\n4. Design techniques for dependability\n4.1. Design for Fault tolerance\n4.2. Prognostic Health management\n4.3. Space Power Distribution System: Design for Fault tolerance",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/2S/GA_05BG_53001554_2S_2022-23.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "dec0faedb146567da2b12c8a734a242d8801dae55f1d5e9f1056ced8b3b48def"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001557",
+      "titre": "Digital Electronics and Microprocessors",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_05BG_53001557_1S_2022-23.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course offers all the students in the Master on Industrial Electronics the possibility of acquiring practical state- of-the-art knowledge on digital electronics and microprocessors, which will serve them as a foundation to successfully complete more advanced courses in the Master program. The course will be focused on the practical implementation of digital systems using the VHDL hardware description language and state-of-the-art professional design tools (similar to those used in the industry). Students will also put in practice their skills to design systems based on microprocessors, using commercial architectures and devices, also widely used at industrial level.",
+        "plan": "1. Digital Electronics\n1.1. Introduction to VHDL for Synthesis and Simulation of Digital Circuits\n1.2. Description of Combinatorial Circuits using VHDL\n1.3. Description of Sequential Circuits using VHDL\n1.4. Description of FSMs using VHDL\n1.5. LABs on Digital Circuit Design using VHDL with Xilinx Vivado\n2. Microprocessors\n2.1. Introduction to Microcontrollers\n2.2. I/O Devices and Programming Methods\n2.3. Interrupts\n2.4. Labs on Microcontroller System Design using Arduino",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/1S/GA_05BG_53001557_1S_2022-23.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "6a0841be9953c807273778a51572d34621038bc85073957fae4febefff0008d3"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001565",
+      "titre": "Nonlinear Systems",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05BH_53001565_1S_2024-25.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Se estudiarán diferentes métodos de análisis de estabilidad y comportamiento de sistemas dinámicos no lineales, partiendo del conocimiento de la dinámica de sistemas lineales. Se abordará asimismo el diseño de sistemas en los que se explotará el conocimiento adquirido sobre el comportamiento de los sistemas no lineales.",
+        "plan": "1. Presentación de la asignatura\n2. Introducción a los sistemas no lineales\n3. Flujos dinámicos en la recta\n4. Flujos dinámicos en el plano\n4.1. Sistemas lineales\n4.2. Diagrama de fase\n4.3. Ciclos límite\n5. Función descriptiva\n6. Flujos de orden superior: Método de Lyapunov\n7. Feedback linearization\n8. Sliding mode control\n9. Backstepping\n10. Pasividad\n11. Otras estrategias de control no lineal",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05BH_53001565_1S_2024-25.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4c9d0919a3f6748f1857f1b380bf23b51a06104e4c8d30c79367015b54b6eae5"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001593",
+      "titre": "Advanced Numerical Methods",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05BF_53001593_1S_2024-25.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Se presentan métodos numéricos, y el correspondiente software que implementan estos métodos, para el estudio de materia con atas densidades de energía (HEDP) e intermedias (WDM). La primera parte de la asignatura trata de diferentes leyes de conservación: las ecuaciones de fluidodinámica y las ecuaciones de Maxwell. Finalmente se explican los fundamentos básficos de la teoría del funcional de densidad, con especial énfasis en paquetes de software que se utilizan actualmente para distintas aplicaciones desdeel estudio de catalizadores, fármacos, optimización de reacciones químicas y propiedades de plasmas característicos de WDM.",
+        "plan": "1. Métodos Numéricos para Leyes de Conservación\n1.1. Método de Godunov en 1D\n1.2. Método de Godunov en 2D y 3D\n1.3. Otros métodos conservativos\n2. Ecuaciones de Maxwell\n2.1. Métodos en diferencias Finitas (FDTD)\n2.2. Método de Godunov\n3. Teoría del Funcional de Densidad (DFT)\n3.1. Sistemas de muchas partículas\n3.2. Software de DFT\n3.3. Otras técnicas para estudiar sistemas de muchas partículas",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05BF_53001593_1S_2024-25.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fed7f56c3fcb3438f46f87f2d47a0bca643e7643500033058f953ae355185f45"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001662",
+      "titre": "ROS Programming",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.industriales.upm.es/internacional/incoming/courses-taught-in-english/",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001883",
+      "titre": "Electronic Design for Reliability",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.industriales.upm.es/internacional/incoming/courses-taught-in-english/",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001982",
+      "titre": "Control Systems and Automation",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.industriales.upm.es/internacional/incoming/courses-taught-in-english/",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53001984",
+      "titre": "Electronic systems design",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/2S/GA_05AZ_53001984_2S_2022-23.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Esta asignatura pretende que los alumnos sean capaces de abordar el diseño de sistemas electrónicos desde un punto de vista teórico y práctico. Los alumnos adquieren conocimientos fundamentales teóricos de sensores, actuadores, procesamiento analógico de señal, convertidores analógico-digitales y digitales analógicos. Los alumnos han de trabajar en equipos para diseñar un sistema electrónico con unas determinadas especificaciones funcionales y de operación, donde podrán aplicar los conocimientos teóricos adquiridos y desarrollar habilidades para resolver problemas reales.",
+        "plan": "1. Señales. Componentes Reales y tratamiento analógico de señal\n2. Filtros Activos. Aislamiento. Fuentes de alimentación\n3. Sensores y Actuadores\n4. istema de Adquisición de datos. Conversión A/D y D/A",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2022-23/2S/GA_05AZ_53001984_2S_2022-23.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "6a492cd234b5bbfe2e036afe607cdcab3c30049efd9f9ac69fa73268b75d957d"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53002034",
+      "titre": "Computing Tools for Fuel Engineers",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2023-24/2S/GA_05BK_53002034_2S_2023-24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Se trata de una asignatura con una clara orientación práctica que utilizará diferentes herramientas de software para resolver problemas variados que se pueden encontrar en el contexto de la ingeniería energética",
+        "plan": "1. 3D Graphical design and printing for energy applications\n2. Excel for optimization in energy problems\n3. Uncertainty assessment with Monte-Carlo simulations using R\n4. Aplicaciones en Matlab para el tratamiento de registros de plantas energéticas.\n4.1. Series temporales. Conceptos básicos. Análisis estadístico con Matlab\n4.2. Análisis en el dominio de la frecuencia o análisis de Fourier. Programación en Matlab.\n4.3. Análisis en el dominio del tiempo. Análisis Amplitud-tiempo-frecuencia con la transformada de Hilbert- Huang. Programación en Matlab",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2023-24/2S/GA_05BK_53002034_2S_2023-24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "b4b2e19657a2ccf6f960422f261aa623b27275147f45c6fcee41377fffa97b23"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53002059",
+      "titre": "Data Analysis",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2023-24/2S/GA_05BK_53002059_2S_2023-24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "La asignatura repasará conceptos estadísticos básicos y dará al alumno una visión de la estructura más habitual de las fuentes de datos, entrando luego en la aplicación práctica de las herramientas más comunes al análisis de datos en lenguaje de programación PYTHON, de uso común en la ciencia de datos. El curso se impartirá sobre cuadernos de JUPYTER. Además se dará de una introducción práctica sobre el control de versiones mediante GIT y la utilización de algoritmos de inteligencia artificial (AI) y de aprendizaje automático (Machine Learning) sobre bases de datos mediante el uso de SCIKIT-LEARN.",
+        "plan": "1. FUNDAMENTOS\n1.1. ESTADISTICA\n1.1.1. Regresión y correlación.\n1.1.2. Variables aleatorias y distribuciones\n1.1.3. Estadística descriptiva\n1.2. BASES DE DATOS\n1.2.1. Bases de datos relacionales y multidimensionales.\n1.2.2. NoSQL.\n1.2.3. Big Data.\n2. TRATAMIENTO Y ANÁLISIS DE DATOS\n2.1. Introducción a la programación en Python\n2.2. Adquisición de datos: Formatos más comunes.\n2.3. Tratamiento de datos: \"Missings\",\" outliers\", formatos.\n2.4. Agregación de datos. Data wrangling.\n2.5. Importación y exportación a Excel. Visualización de datos.\n2.6. Business Intelligence\n2.7. Control de versiones. GIT\n2.8. Captura de datos de fuentes abiertas. Webscrapping.\n3. \"MACHINE LEARNING\" y \"AI\".\n3.1. Fundamentos: Introducción a los Sistemas de \"Machine Learning\".\n3.2. Pasos proyecto ML. Introducción a SCIKIT-LEARN\n3.3. Introducción a los modelos de Predicción.\n3.3.1. Regresión lineal.\n3.3.2. Regresión logística.\n3.4. Introducción a los modelos de Clasificación.\n3.4.1. K-Means",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2023-24/2S/GA_05BK_53002059_2S_2023-24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "c65fc295d52ee00eff30bd9ed0fe95f3722b1cfc4031e235fe243ebc2922325e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53002091",
+      "titre": "Mathematical Models in Nonlinear Dynamics",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05AZ_53002091_1S_2024-25.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "La asignatura de \"Modelos Matemáticos en Dinámica No Lineal\" tiene como objetivo principal adquirir una visión global de los fenómenos no lineales que gobiernan muchos problemas de la ingeniería y de las técnicas matemáticas para resolverlos. La asignatura tiene dos partes diferenciadas e independientes. Una primera parte centrada en los Sistemas Dinámicos (módulos I,II, III y IV) y una segunda enfocada en el Control Óptimo (módulos V y VI). Se trata de una asignatura presencial en el aula, que comprende clases teóricas, con la aplicación práctica de modelos a casos reales, sesiones monográficas y trabajo en el aula y en casa. Se requerirá una participación muy activa de los alumnos, para que identifiquen problemas reales en los que subyacen los patrones explicados, o se puedan resolver por medio de las técnicas explicadas. El cronograma representa una orientación del plan docente de la asignatura, y podrá sufrir variaciones dependiendo del desarrollo del curso académico.",
+        "plan": "1. Sistemas dinámicos y estabilidad\n1.1. Introducción\n1.2. Puntos fijos. Análisis de estabilidad lineal\n1.3. Estabilidad por el método directo de Liapunov\n1.4. Teorema de Poincaré-Bendixson\n1.5. Estabilidad de órbitas periódicas\n1.6. Conjuntos límite y atractores\n1.7. Aplicaciones\n2. Bifurcaciones de equilibrios\n2.1. Subvariedades invariantes\n2.2. Puntos fijos hiperbólicos y linealización: el teorema de Hartman-Grobman\n2.3. Puntos fijos no hiperbólicos: el teorema de la subvariedad centro\n2.4. Formas normales\n2.5. Bifurcaciones locales de equilibrios en sistemas uni y bidimensionales\n2.5.1. Bifurcaciones transcrítica, silla-nodo, horca, Hopf\n2.5.2. Estabilidad estructural de las bifurcaciones\n2.5.3. Bifurcaciones imperfectas. Bifurcación horca perturbada y bifurcación cúspide\n2.6. Bifurcaciones globales\n2.6.1. Homoclinas y heteroclinas\n2.7. Introducción al caos\n3. Oscilaciones en la Ingeniería\n3.1. Vibraciones lineales\n3.1.1. Oscilador armónico\n3.1.2. Ecuaciones de Hill y de Mathieu\n3.1.2.1. Estabilidad de órbitas periódicas. Teoría de Floquet\n3.1.2.2. Resonancia paramétrica\n3.2. Vibraciones no lineales\n3.2.1. Ecuación de Duffing\n3.2.1.1. La ecuación del péndulo\n3.2.1.2. Ecuación de Duffing débilmente no lineal\n3.2.1.3. Ecuación de Duffing forzada\n3.2.2. Ecuación de Van der Pol (oscilador autoexcitado)\n3.2.2.1. Un circuito LCR con diodo Zener\n3.2.2.2. Ecuación de Van der Pol débilmente no lineal\n3.2.2.3. Ecuación de Van der Pol fuertemente no lineal: oscilaciones de relajación\n4. Sistemas dinámicos en tiempo discreto\n4.1. Ecuaciones en diferencias lineales\n4.2. La ecuación logística\n4.2.1. Bifurcación de duplicación de periodo\n4.2.2. Diagrama de bifurcación\n4.2.3. La relación con la ecuación del péndulo forzado\n4.3. Estabilidad no lineal\n5. Cálculo de variaciones\n5.1. Introducción\n5.2. Condición débil de primer orden para extremal\n5.3. Formalismo hamiltoniano y la mecánica\n5.4. Problemas variacionales con restricciones\n5.5. Condiciones de segundo orden para extremal\n5.6. Aplicaciones\n6. Control Optimo\n6.1. Del cálculo de variaciones al control óptimo\n6.1.1. Condición necesaria fuerte para extremal\n6.1.2. Cálculo de variaciones versus control óptimo\n6.1.3. Problemas de control óptimo\n6.1.4. Enfoque variacional de los problemas de tiempo fijo y punto final libre\n6.2. El principio del máximo\n6.2.1. Los fundamentos\n6.2.2. Esbozo de la prueba del principio del máximo\n6.2.3. Aplicaciones",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05AZ_53002091_1S_2024-25.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "34fc4b3ee9ab261887c1590612ec7f8ff49ef4f62ddc4c1851de2cb8c1dba03f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "53002093",
+      "titre": "Signal Processing in Engineering",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05AZ_53002093_1S_2024-25.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "En esta asignatura se imparten contenidos teórico-prácticos sobre métodos numéricos de utilidad para los alumnos en su futuro profesional. Más concretamente, se abordan algunos problemas que surgen en Ingeniería como: análisis espectral, muestreo de señales, extracción de ruido, etc, y se aportan herramientas matemáticas como el Análisis de Fourier y la Transformada Wavelet para su resolución. Los contenidos teóricos de la asignatura se complementan con ejemplos prácticos en ordenador.",
+        "plan": "1. Series de Fourier\n1.1. Aproximación trigonométrica de funciones periódicas. Series de Fourier. Coeficientes de Fourier..\n1.2. Fenómeno de Gibbs.\n2. Transformada de Fourier\n2.1. Definición y propiedades.\n2.2. Teorema del muestreo de Shannon: reconstrucción de señales de banda limitada.\n2.3. Aplicaciones del análisis de Fourier: diseño de filtros y análisis espectral.\n3. Transformada Discreta de Fourier (DFT)\n3.1. Definición de la DFT. Motivación a partir de los coeficientes de Fourier.\n3.2. Matriz de Fourier y DFT. Propiedades de la DFT. Algoritmo FFT.\n3.3. Interpoliación trigonométrica. Relación con la DFT.\n3.4. Aplicaciones de la DFT: compresión de datos, filtrado de señales digitales.\n4. Transformada wavelet\n4.1. Transformada wavelet continua\n4.1.1. Familias de wavelets. Análisis multirresolución.\n4.2. Transformada wavelet discreta\n4.2.1. Algoritmo de Mallat\n4.2.2. Wavelets ortogonales de Daubechies\n4.2.3. Aplicaciones de la transformada wavelet: aproximación de funciones, compresión, extracción de ruido, detección de singularidades.\n5. Aplicaciones en Ingeniería",
+        "langue": "autre",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2024-25/1S/GA_05AZ_53002093_1S_2024-25.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "34ee1bcda3b9116ff78fc6bf556614ab0ecdb0e8179bc6228ddab35530f9b368"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    }
+  ]
+}
