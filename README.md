@@ -11,18 +11,19 @@ Montréal, tu vois où partir et quels cours y faire, et chaque chiffre mène à
 1. **Profil.** Programme, année d'admission, concentration.
 2. **Grille.** Ta grille de cheminement officielle, dessinée avec ses préalables. Tu coches ce qui est fait et ce que tu
    veux faire en échange ; les règles de Poly s'appliquent pendant que tu coches.
-3. **Université.** Un globe, puis une fiche : places, moyenne exigée, tests de langue, nombre de candidats.
-4. **Correspondance.** Pour chaque cours, les cours d'accueil qui lui ressemblent, les notions couvertes, celles qui
-   manquent, et le lien vers la description officielle. Tu retiens celui que tu veux.
+3. **Université.** À partir de 12 crédits à faire en échange, le minimum de Poly : un globe, puis une fiche avec les places, la
+   moyenne exigée, les tests de langue et le nombre de candidats.
+4. **Correspondance.** Pour chaque cours, les cours d'accueil qui lui ressemblent, de l'équivalence élevée à la très faible, les
+   notions couvertes, celles qui manquent, et le lien vers la description officielle. Tu retiens celui que tu veux.
 5. **Bilan.** Ton plan d'échange : cours retenus, crédits, sources et prochaine démarche, à imprimer, à enregistrer
    en PDF ou à copier en texte.
 
 **Couvert aujourd'hui :** génie logiciel, 5 cohortes (28 grilles), 136 universités partenaires sur le globe, dont 24
 en Asie et 58 en Europe avec leurs cours. En Asie hors Corée du Sud, seuls les cours donnés en anglais sont repris ; en Europe,
-ceux donnés en anglais ou en français ([Asie](data/preuves/langue-asie.md), [Europe](data/preuves/langue-europe.md)). Des 107 cours
-de Poly comparés, 96 ont au moins un équivalent. La page « Équivalences » les donne tous, cours par cours, et la page
-« Comparer » met jusqu'à trois universités côte à côte. Pour chacun de ces 107 cours et chaque université comparée, le site
-montre toujours un cours : un équivalent, ou le plus proche, marqué « pas un équivalent ».
+ceux donnés en anglais ou en français ([Asie](data/preuves/langue-asie.md), [Europe](data/preuves/langue-europe.md)). Des 116 cours
+de Poly comparés, 95 ont au moins une équivalence élevée ou moyenne. La page « Équivalences » les donne toutes, cours par cours, et
+la page « Comparer » met jusqu'à trois universités côte à côte. Quand une université n'a rien de proche, le site montre quand même
+son cours le plus ressemblant, marqué « Équivalence très faible ».
 
 ## Comment ça marche
 
@@ -93,15 +94,16 @@ avant l'Europe, 46 en avaient au moins une dans les 24 universités d'Asie. Dans
 
 - Un seul programme. Les cours d'accueil couvrent 82 partenaires en Asie et en Europe ; les 54 autres n'ont que leur fiche.
 - Cinq universités d'Europe listent leurs cours sans description lisible : aucun n'y est comparé, et la fiche le dit.
-- 770 descriptions en français, en portugais ou en espagnol sont traduites par une IA pour le calcul seulement. Personne n'a relu
-  ces traductions.
+- 846 descriptions dans d'autres langues que l'anglais sont traduites par une IA pour le calcul seulement. Personne n'a relu ces
+  traductions.
+- Les cours d'autres départements (physique, mécanique…) ne sont pas encore lus : un cours comme PHS1101 n'a presque rien.
 - Une paire de cours n'est lue que si les deux descriptions se ressemblent assez : quelques équivalences peuvent manquer.
 - Les catalogues officiels d'Universiti Malaya, d'UTM et de Chulalongkorn datent de 2020 à 2024 : un cours peut avoir changé.
 - Les listes de cours au choix sont celles de 2026-2027 pour toutes les cohortes ; celle d'une autre année peut différer.
-- Les cours d'accueil décrits seulement en coréen ou en chinois, ou sans description, ne sont pas comparés.
+- Un cours sans description n'est comparé que par son titre : jamais mieux que « faible ».
 - Les grilles PDF n'ont pas de texte lisible : elles ont été transcrites de l'image, puis contrôlées avec la page
   officielle des cours ([écarts relevés](data/mvp/controle-grilles-LOG.md)).
-- Les places et les exigences datent de leur consultation, affichée à côté de chacune.
+- Les places et les exigences datent de leur consultation, gardée dans les données.
 
 ## Essayer en local
 

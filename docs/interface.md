@@ -16,9 +16,15 @@ Mesures du 22 décembre 2026, site en local, données réelles (génie logiciel,
 - animations relevées à l'ouverture d'un cours : 150, 300 et 400 ms, tout est posé après 0,4 s. En mouvement réduit :
   0,01 ms partout.
 
-Mesures du 23 décembre 2026, panneau des cours au choix ouvert : `axe-core` sans problème à 1280 px (clair et sombre) et à
-375 px (sombre) ; aucun défilement horizontal à 375, 768, 1024 et 1280 px ; ouverture, choix et fermeture au clavier, avec
-retour du focus à la case. Mêmes mesures, même résultat, pour la page des cours au choix faisables à une université.
+Mesures du 23 décembre 2026, après l'essai du site par l'utilisateur, avec les données de KAIST :
+
+- `axe-core` sur 12 états (accueil, profil vide et rempli, grille, case ouverte, université, fiche, comparaison, correspondance,
+  bilan, équivalences, équivalences d'un cours), à 1920 px (clair), 1366 px (sombre) et 390 px (clair et sombre) : aucun
+  problème, sauf une ligne de liste en partie sous la barre du bas à 390 px ;
+- aucun défilement horizontal de la page dans ces 48 cas, aucune erreur dans la console ;
+- la grille entière se voit sans défiler à 1920 × 945 et à 1536 × 730 ;
+- parcours complet avec de vrais clics, de la grille au bilan : trimestre coché d'un clic, case remplie, pays écrit, cours retenu,
+  cours retiré.
 
 | Critère | Ce qui est fait | Preuve | |
 |---|---|---|---|
@@ -27,8 +33,8 @@ retour du focus à la case. Mêmes mesures, même résultat, pour la page des co
 | Espace blanc | 48 ou 64 px entre sections, 8 à 16 px dans un groupe | Jetons `--e1` à `--e8` | ◐ |
 | Lecture en F et en Z | Accueil en Z ; ailleurs, l'essentiel en haut à gauche | Choix de composition, non mesuré avec des lecteurs | ◐ |
 | Proximité | La source suit sa donnée ; un refus s'affiche sur le cours concerné | `grille.spec.ts` | ✔ |
-| Alignement | Colonnes et marges communes ; 90rem au plus | Captures | ◐ |
-| Divulgation progressive | Avis, raison et bouton d'abord ; crédits, heures, cours faibles et écartés sur demande ; sans équivalent, le cours le plus proche, marqué « pas un équivalent » | `correspondance.spec.ts`, `equivalences.spec.ts` | ✔ |
+| Alignement | Colonnes et marges communes ; 90rem au plus, sauf la grille et le globe, qui prennent la largeur | Captures | ◐ |
+| Divulgation progressive | Avis, raison et bouton d'abord ; notions, crédits, heures et équivalences très faibles sur demande | `correspondance.spec.ts`, `equivalences.spec.ts` | ✔ |
 | **Retour et interactions** | | | |
 | Affordance | Boutons, liens et cartes distincts ; contours à 3:1 | `jetons.test.ts` | ✔ |
 | Chargement | Squelette à la forme du contenu, après 150 ms ; en-tête présent avant Angular | Lecture ralentie de 3,5 s | ✔ |
@@ -45,7 +51,7 @@ retour du focus à la case. Mêmes mesures, même résultat, pour la page des co
 | Mode sombre | Palette propre, vérifiée séparément | `jetons.test.ts` | ✔ |
 | **Accessibilité** | | | |
 | Contraste | 4,5:1 pour le texte, 3:1 pour les contours et repères | `jetons.test.ts` et `axe-core` | ✔ |
-| Cibles | 44 px, y compris les points du globe et les liens de source (zone élargie) | Mesure de chaque contrôle | ✔ |
+| Cibles | 44 px, y compris les liens de source (zone élargie) et les repères du globe vu de loin ; de près, 26 px entre deux repères | Mesure de chaque contrôle | ✔ |
 | Clavier | Tout le parcours ; focus jamais caché | Essai avec de vraies touches et mesure automatique | ✔ |
 | ARIA | HTML natif d'abord ; focus sur le titre à chaque étape ; changements annoncés | `app.spec.ts`, `axe-core` | ✔ |
 | Mouvement réduit | Toutes les animations coupées | Durée maximale mesurée : 0,01 ms | ✔ |
@@ -57,8 +63,8 @@ retour du focus à la case. Mêmes mesures, même résultat, pour la page des co
 | Seuils d'écran | 320 d'abord, puis 768, 1024 et 1280 px, en `em` | Mesure de débordement | ✔ |
 | Loi de Jakob | Contrôles natifs, liens soulignés, bouton Retour du navigateur respecté | L'adresse garde le cours et la fiche ouverts | ✔ |
 | **Lois cognitives** | | | |
-| Fitts | Suite large et toujours visible ; « Retenir » placé avant le détail | Captures | ◐ |
-| Hick | Un choix ouvre le suivant ; programmes en construction à part | `profil.spec.ts` | ✔ |
+| Fitts | Suite large et toujours visible ; au Profil, elle suit le dernier choix ; un trimestre se coche d'un clic | Captures | ◐ |
+| Hick | Un choix ouvre le suivant ; 5 universités d'abord, les autres sur demande ; longues listes à filtrer en écrivant | `profil`, `universite` et `combo.spec.ts` | ✔ |
 | Peak-End | La ligne se trace entre les deux cours ; le Bilan conclut | Choix de conception, non mesuré avec des utilisateurs | ◐ |
 | Charge mentale | Un objectif par écran, écrit dans le titre | Titres des 6 écrans | ◐ |
 | Reconnaître plutôt que se rappeler | Nom à côté de chaque sigle ; choix toujours visibles | Captures | ✔ |
