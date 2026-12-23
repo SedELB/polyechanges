@@ -6,6 +6,661 @@
     "sha256": "5a0055712ce67a1f079caa254062ecbd917f5ed4c1935cdd8acec143b9ed062f"
   },
   "cours": {
+    "CIV8750": {
+      "description": "Plans de transport, plans stratégiques (déplacement des personnes), plans de développement urbains, processus de prise de décision, mécanismes de consultation. Stratégies novatrices pour favoriser l'utilisation des modes durables de transport : études de cas et analyse. Prévision de la demande de transport : modèles classiques, nouvelles approches et résultats. Logiciels de planification. Externalités liées aux infrastructures de transport et à leur utilisation : santé publique, sécurité, pollution, utilisation de l'espace, étalement urbain et dépendance à l'automobile. Indicateurs de transport et de mobilité durable : bases de données et mécanismes d'évaluation. Approche alternative de déplacement : autopartage, vélo-partage, covoiturage, voies réservées, modes actifs, intermodalité, gestion des stationnements.",
+      "notions": [
+        {
+          "id": "transport-plans",
+          "fr": "plans de transport et plans stratégiques de déplacement",
+          "en": "transportation plans and strategic mobility planning"
+        },
+        {
+          "id": "decision-consultation",
+          "fr": "processus de décision et mécanismes de consultation",
+          "en": "transportation planning decision processes and public consultation"
+        },
+        {
+          "id": "sustainable-modes-strategies",
+          "fr": "stratégies favorisant les modes durables",
+          "en": "strategies to promote sustainable transportation modes"
+        },
+        {
+          "id": "travel-demand-forecasting",
+          "fr": "prévision de la demande de transport",
+          "en": "travel demand forecasting models"
+        },
+        {
+          "id": "planning-software",
+          "fr": "logiciels de planification",
+          "en": "transportation planning software"
+        },
+        {
+          "id": "transport-externalities",
+          "fr": "externalités : santé, sécurité, pollution",
+          "en": "transportation externalities: public health, safety and pollution"
+        },
+        {
+          "id": "urban-sprawl-car-dependency",
+          "fr": "étalement urbain et dépendance à l'automobile",
+          "en": "land use, urban sprawl and car dependency"
+        },
+        {
+          "id": "mobility-indicators",
+          "fr": "indicateurs de mobilité durable",
+          "en": "sustainable transport and mobility indicators"
+        },
+        {
+          "id": "shared-mobility",
+          "fr": "autopartage, vélo-partage et covoiturage",
+          "en": "carsharing, bikesharing and carpooling"
+        },
+        {
+          "id": "active-intermodal-parking",
+          "fr": "modes actifs, intermodalité et stationnement",
+          "en": "active transportation, intermodality and parking management"
+        }
+      ]
+    },
+    "CIV8780": {
+      "description": "Besoins environnementaux et aspects historiques; Besoins des autorités et dimensionnement du système; Economie des systèmes ferroviaires & résilience; Ingénierie des systèmes ferroviaires; Concepts de la onception de systèmes de métro; Concepts de la conception de systèmes de tramway; Concepts de la conception de systèmes de train de banlieu; Capacité opérationnelle du système; Parties prenantes et intermodalité; Normes nord-américaines, besoins des autorités et dimensionnement des systems; Infrastructures ferroviaires - Lignes et travaux de génie civil; Infrastructures ferroviaires - Gares, voies, aiguillages, et alimentation électrique.",
+      "notions": [
+        {
+          "id": "rail-history-environment",
+          "fr": "besoins environnementaux et aspects historiques",
+          "en": "environmental needs and history of guided transit"
+        },
+        {
+          "id": "system-sizing-authorities",
+          "fr": "besoins des autorités et dimensionnement",
+          "en": "transit authority requirements and rail system sizing"
+        },
+        {
+          "id": "rail-economics-resilience",
+          "fr": "économie et résilience des systèmes ferroviaires",
+          "en": "railway system economics and resilience"
+        },
+        {
+          "id": "railway-engineering",
+          "fr": "ingénierie des systèmes ferroviaires",
+          "en": "railway systems engineering"
+        },
+        {
+          "id": "metro-design",
+          "fr": "conception de systèmes de métro",
+          "en": "metro system design concepts"
+        },
+        {
+          "id": "tramway-design",
+          "fr": "conception de systèmes de tramway",
+          "en": "tramway system design concepts"
+        },
+        {
+          "id": "commuter-rail-design",
+          "fr": "conception de trains de banlieue",
+          "en": "commuter rail system design concepts"
+        },
+        {
+          "id": "operational-capacity",
+          "fr": "capacité opérationnelle",
+          "en": "operational capacity of rail transit"
+        },
+        {
+          "id": "stakeholders-intermodality",
+          "fr": "parties prenantes et intermodalité",
+          "en": "transit stakeholders and intermodality"
+        },
+        {
+          "id": "north-american-standards",
+          "fr": "normes nord-américaines",
+          "en": "North American rail standards"
+        },
+        {
+          "id": "lines-civil-works",
+          "fr": "lignes et travaux de génie civil",
+          "en": "railway lines and civil engineering works"
+        },
+        {
+          "id": "stations-track-power",
+          "fr": "gares, voies, aiguillages et alimentation",
+          "en": "stations, track, switches and electric power supply"
+        }
+      ]
+    },
+    "DDI8001": {
+      "description": "Contexte historique, repères et acteurs du développement durable. Concepts théoriques, modèles, indicateurs et mesures tels que : produit intérieur brut, indice de développement humain, Genuine Progress Indicators, empreinte écologique. Cadre légal : Loi 118, Loi sur la qualité de l'environnement du Québec, Loi sur les ingénieurs. Leviers et outils de mise en uvre : responsabilité sociale des organisations, analyse de cycle de vie, écoconception. Outils de reddition de compte, certification : normes de l'Organisation internationale de normalisation et du Bureau de normalisation du Québec, Global reporting initiave, écolabel. Enjeux majeurs tels que : biodiversité, eau, sols, énergie, changements climatiques, industrie extractive, procédés de transformation, matières résiduelles, milieu bâti, transport, éthique, société. Défis et contraintes.",
+      "notions": [
+        {
+          "id": "sd-history-actors",
+          "fr": "contexte historique et acteurs du développement durable",
+          "en": "history and key actors of sustainable development"
+        },
+        {
+          "id": "sd-indicators",
+          "fr": "indicateurs : PIB, IDH, empreinte écologique",
+          "en": "sustainability indicators: GDP, human development index, ecological footprint"
+        },
+        {
+          "id": "environmental-legal-framework",
+          "fr": "cadre légal québécois",
+          "en": "Quebec legal framework for sustainability and environmental quality"
+        },
+        {
+          "id": "corporate-social-responsibility",
+          "fr": "responsabilité sociale des organisations",
+          "en": "corporate social responsibility"
+        },
+        {
+          "id": "lca-ecodesign",
+          "fr": "analyse de cycle de vie et écoconception",
+          "en": "life cycle assessment and ecodesign"
+        },
+        {
+          "id": "sustainability-reporting",
+          "fr": "reddition de compte et normes",
+          "en": "sustainability reporting and ISO standards (Global Reporting Initiative)"
+        },
+        {
+          "id": "ecolabel-certification",
+          "fr": "certification et écolabel",
+          "en": "environmental certification and ecolabels"
+        },
+        {
+          "id": "biodiversity-water-soil",
+          "fr": "biodiversité, eau et sols",
+          "en": "biodiversity, water and soil issues"
+        },
+        {
+          "id": "energy-climate",
+          "fr": "énergie et changements climatiques",
+          "en": "energy and climate change issues"
+        },
+        {
+          "id": "industry-waste",
+          "fr": "industrie extractive, transformation et matières résiduelles",
+          "en": "extractive industry, manufacturing processes and waste materials"
+        },
+        {
+          "id": "built-environment-transport",
+          "fr": "milieu bâti et transport",
+          "en": "built environment and transportation sustainability"
+        },
+        {
+          "id": "ethics-society",
+          "fr": "éthique et société",
+          "en": "ethics and society in sustainable development"
+        }
+      ]
+    },
+    "DDI8002": {
+      "description": "Synthèse et méthodologie d'application des principes du développement durable (DD) à partir d'études de cas ou de problèmes rencontrés pour la prise en compte des relations environnementales, économiques et sociales propres à un produit, procédé ou service pendant tout son cycle de vie. Aspect méthodologique de la préparation d'un rapport de durabilité. Revue des critères d'écoconception. Application de l'analyse du cycle de vie selon les normes ISO14040 et suivantes. Rôle de l'ingénieur dans les débats de société. Connaissance des milieux de mises en uvre des principes du DD. Exemples d'intégration des aspects à impacts durables dans les procédés de transformation et dans l'utilisation des produits et services. Exemples de l'influence de la source d'énergie utilisée pour développer une technologie, un produit ou un service sur leurs impacts de durabilité.",
+      "notions": [
+        {
+          "id": "sd-case-methodology",
+          "fr": "méthodologie d'application du développement durable par études de cas",
+          "en": "applying sustainable development principles to case studies"
+        },
+        {
+          "id": "life-cycle-relations",
+          "fr": "relations environnementales, économiques et sociales sur le cycle de vie",
+          "en": "environmental, economic and social impacts over the life cycle"
+        },
+        {
+          "id": "sustainability-report",
+          "fr": "préparation d'un rapport de durabilité",
+          "en": "preparing a sustainability report"
+        },
+        {
+          "id": "ecodesign-criteria",
+          "fr": "critères d'écoconception",
+          "en": "ecodesign criteria"
+        },
+        {
+          "id": "lca-iso14040",
+          "fr": "analyse du cycle de vie selon ISO 14040",
+          "en": "life cycle assessment following ISO 14040"
+        },
+        {
+          "id": "engineer-societal-debates",
+          "fr": "rôle de l'ingénieur dans les débats de société",
+          "en": "role of the engineer in public societal debates"
+        },
+        {
+          "id": "sd-implementation-settings",
+          "fr": "milieux de mise en œuvre du développement durable",
+          "en": "real-world settings for implementing sustainable development"
+        },
+        {
+          "id": "sustainable-processes-products",
+          "fr": "impacts durables dans les procédés et produits",
+          "en": "sustainability in manufacturing processes and product use"
+        },
+        {
+          "id": "energy-source-impact",
+          "fr": "influence de la source d'énergie sur les impacts",
+          "en": "influence of energy source on sustainability impacts"
+        }
+      ]
+    },
+    "DDI8003": {
+      "description": "Étude détaillée de l'analyse du cycle de vie (ACV). Normalisation ISO 14040 et 14044. Définition des objectifs et du champ de l'étude. Analyse de l'inventaire : aspects mathématiques, approches ascendante et descendante, approches attributionnelle et conséquentielle, multi-fonctionnalité. Évaluation des impacts du cycle de vie : chaînes de cause à effet, modèles et facteurs de caractérisation, méthodologies d'évaluation des impacts du cycle de vie. Impacts et indicateurs environnementaux. Classification, caractérisation, normalisation et pondération. Interprétation des résultats : analyses de contribution, de sensibilité, d'incertitude, de scénario. Utilisation des bases de données et des logiciels d'ACV. Analyse critique d'une ACV publique. Réalisation d'un projet réel d'ACV dans le domaine de compétence de l'étudiant. Types d'études ACV : interne, rapport tierce partie, assertion comparative divulguée au public.",
+      "notions": [
+        {
+          "id": "iso-14040-14044",
+          "fr": "normes ISO 14040 et 14044",
+          "en": "ISO 14040 and 14044 life cycle assessment standards"
+        },
+        {
+          "id": "goal-and-scope",
+          "fr": "objectifs et champ de l'étude",
+          "en": "LCA goal and scope definition"
+        },
+        {
+          "id": "life-cycle-inventory",
+          "fr": "analyse de l'inventaire",
+          "en": "life cycle inventory analysis"
+        },
+        {
+          "id": "attributional-consequential",
+          "fr": "approches attributionnelle et conséquentielle",
+          "en": "attributional versus consequential LCA"
+        },
+        {
+          "id": "multifunctionality",
+          "fr": "multi-fonctionnalité",
+          "en": "multifunctionality in life cycle inventory"
+        },
+        {
+          "id": "impact-assessment",
+          "fr": "évaluation des impacts et facteurs de caractérisation",
+          "en": "life cycle impact assessment methods and characterization factors"
+        },
+        {
+          "id": "normalization-weighting",
+          "fr": "caractérisation, normalisation et pondération",
+          "en": "classification, characterization, normalization and weighting of impacts"
+        },
+        {
+          "id": "interpretation-sensitivity",
+          "fr": "interprétation : contribution, sensibilité, incertitude",
+          "en": "LCA interpretation: contribution, sensitivity, uncertainty and scenario analysis"
+        },
+        {
+          "id": "lca-software-databases",
+          "fr": "bases de données et logiciels d'ACV",
+          "en": "life cycle assessment databases and software"
+        },
+        {
+          "id": "critical-review",
+          "fr": "analyse critique d'une ACV publiée",
+          "en": "critical review of published LCA studies"
+        },
+        {
+          "id": "lca-project",
+          "fr": "réalisation d'un projet réel d'ACV",
+          "en": "real-world life cycle assessment project"
+        }
+      ]
+    },
+    "DDI8004": {
+      "description": "Notions de vulgarisation scientifique appliquée aux enjeux environnementaux et dédiée à différents publics cibles. Place du discours scientifique sur l'environnement dans la société. Survol des enjeux climatiques : ressources fossiles, cycles du carbone, scénarios du Groupe d'experts intergouvernemental sur l'évolution du climat, énergies renouvelables. Principes généraux de vulgarisation : public, narration, fiction, effet de surprise. Contenu d'une présentation scientifique : amorce, structure inversée, comparaisons, jargon. Sens critique, biais de confirmation, désinformation. Écoanxiété, complotisme, techniques de mobilisation. Outils de vulgarisation : images, balados, vidéos. Art oratoire : termes, synonymes, facteur humain. Techniques de rétroaction et amélioration continue.",
+      "notions": [
+        {
+          "id": "science-popularization",
+          "fr": "vulgarisation scientifique pour divers publics",
+          "en": "popular science communication on environmental issues for target audiences"
+        },
+        {
+          "id": "science-in-society",
+          "fr": "place du discours scientifique dans la société",
+          "en": "role of environmental science discourse in society"
+        },
+        {
+          "id": "climate-issues",
+          "fr": "enjeux climatiques et scénarios du GIEC",
+          "en": "climate issues: fossil resources, carbon cycles and IPCC scenarios"
+        },
+        {
+          "id": "narrative-storytelling",
+          "fr": "narration, fiction et effet de surprise",
+          "en": "storytelling, fiction and surprise in science communication"
+        },
+        {
+          "id": "presentation-structure",
+          "fr": "amorce, structure inversée, comparaisons, jargon",
+          "en": "structuring a scientific presentation and handling jargon"
+        },
+        {
+          "id": "bias-disinformation",
+          "fr": "biais de confirmation et désinformation",
+          "en": "critical thinking, confirmation bias and disinformation"
+        },
+        {
+          "id": "eco-anxiety-mobilization",
+          "fr": "écoanxiété, complotisme et mobilisation",
+          "en": "eco-anxiety, conspiracy theories and mobilization techniques"
+        },
+        {
+          "id": "communication-media",
+          "fr": "images, balados et vidéos",
+          "en": "science communication through images, podcasts and videos"
+        },
+        {
+          "id": "public-speaking",
+          "fr": "art oratoire",
+          "en": "public speaking"
+        },
+        {
+          "id": "feedback-improvement",
+          "fr": "rétroaction et amélioration continue",
+          "en": "presentation feedback and continuous improvement"
+        }
+      ]
+    },
+    "ELE8780": {
+      "description": "Signalisation ferroviaire. Sécurité des systèmes : gestion des risques (APD, niveaux d'intégrité, ALARP), fiabilité, disponibilité, maintenabilité (RAM), interlocking (Smartlock, iVPI). Technologies de signalisation : ETCS, PTC. Automatisation : GoA2 à GoA4, CBTC, ATP, ATO. Infrastructures ferroviaires : alimentation, ventilation, portes palières, détection (circuits de piste, compteurs d'essieux, GPS). Centres de contrôle : SCADA, supervision. Télécommunications : BCN, LTE. Transition technologique : rétrofit, intégration des lignes. Cybersécurité et résilience. Impacts de l'automatisation sur l'aménagement du territoire. Études de cas et visites techniques.",
+      "notions": [
+        {
+          "id": "railway-signalling",
+          "fr": "signalisation ferroviaire",
+          "en": "railway signalling"
+        },
+        {
+          "id": "safety-risk-management",
+          "fr": "gestion des risques et niveaux d'intégrité",
+          "en": "safety risk management, safety integrity levels and ALARP"
+        },
+        {
+          "id": "ram",
+          "fr": "fiabilité, disponibilité, maintenabilité",
+          "en": "reliability, availability and maintainability (RAM)"
+        },
+        {
+          "id": "interlocking",
+          "fr": "enclenchement (interlocking)",
+          "en": "railway interlocking systems"
+        },
+        {
+          "id": "etcs-ptc",
+          "fr": "technologies de signalisation ETCS et PTC",
+          "en": "ETCS and Positive Train Control signalling technologies"
+        },
+        {
+          "id": "train-automation",
+          "fr": "automatisation GoA2 à GoA4, CBTC, ATP, ATO",
+          "en": "automatic train control: CBTC, ATP, ATO and grades of automation"
+        },
+        {
+          "id": "train-detection",
+          "fr": "détection des trains",
+          "en": "train detection: track circuits, axle counters and GPS"
+        },
+        {
+          "id": "rail-infrastructure-equipment",
+          "fr": "alimentation, ventilation et portes palières",
+          "en": "rail power supply, ventilation and platform screen doors"
+        },
+        {
+          "id": "control-centres-scada",
+          "fr": "centres de contrôle et SCADA",
+          "en": "rail control centres and SCADA supervision"
+        },
+        {
+          "id": "rail-telecom",
+          "fr": "télécommunications ferroviaires",
+          "en": "railway telecommunication networks including LTE"
+        },
+        {
+          "id": "retrofit-integration",
+          "fr": "rétrofit et intégration des lignes",
+          "en": "signalling retrofit and line integration"
+        },
+        {
+          "id": "cybersecurity-resilience",
+          "fr": "cybersécurité et résilience",
+          "en": "rail cybersecurity and resilience"
+        }
+      ]
+    },
+    "ELE8781": {
+      "description": "Introduction à l'électrification ferroviaire, systèmes d'alimentation électrique ferroviaire, conception et dimensionnement des systèmes d'électrification, protection des systèmes d'électrification, installation et maintenance des systèmes d'électrification, systèmes de traction électrique, compatibilité électromagnétique et perturbations, perspectives et innovations.",
+      "notions": [
+        {
+          "id": "railway-electrification",
+          "fr": "introduction à l'électrification ferroviaire",
+          "en": "railway electrification fundamentals"
+        },
+        {
+          "id": "traction-power-supply",
+          "fr": "systèmes d'alimentation électrique ferroviaire",
+          "en": "railway electric power supply systems"
+        },
+        {
+          "id": "electrification-design",
+          "fr": "conception et dimensionnement de l'électrification",
+          "en": "design and sizing of electrification systems"
+        },
+        {
+          "id": "electrification-protection",
+          "fr": "protection des systèmes d'électrification",
+          "en": "electrical protection of electrification systems"
+        },
+        {
+          "id": "installation-maintenance",
+          "fr": "installation et maintenance",
+          "en": "installation and maintenance of electrification systems"
+        },
+        {
+          "id": "electric-traction",
+          "fr": "systèmes de traction électrique",
+          "en": "electric traction systems"
+        },
+        {
+          "id": "emc-disturbances",
+          "fr": "compatibilité électromagnétique et perturbations",
+          "en": "electromagnetic compatibility and interference"
+        },
+        {
+          "id": "electrification-innovations",
+          "fr": "perspectives et innovations",
+          "en": "future prospects and innovations in rail electrification"
+        }
+      ]
+    },
+    "ENE8210": {
+      "description": "Définition de l'énergie. Notions de base sur l'énergie. Les différentes sources primaires de l'énergie. Énergies fossiles: charbon, pétrole, gaz naturel. Énergie nucléaire. Énergies renouvelables : énergie hydraulique, énergie éolienne, énergie solaire, biomasse, énergie géothermale, énergie des déchets, fusion thermonucléaire. Notion de vecteur énergétique : électricité, chaleur, cogénération et trigénération, hydrogène, piles à combustible. Production, stockage, transport et utilisation de l'énergie. Rendement, coût et efficacité énergétique selon le type de sources. Relation entre source d'énergie et type de pollution. Gestion de l'énergie : avantages et inconvénients de la déréglementation de la distribution de l'électricité en Amérique du Nord. Énergie et recyclage des déchets. Économies d'énergie, perspectives d'avenir.",
+      "notions": [
+        {
+          "id": "energy-fundamentals",
+          "fr": "définition et notions de base sur l'énergie",
+          "en": "energy definitions and basic concepts"
+        },
+        {
+          "id": "fossil-fuels",
+          "fr": "charbon, pétrole, gaz naturel",
+          "en": "fossil fuels: coal, oil and natural gas"
+        },
+        {
+          "id": "nuclear-fusion",
+          "fr": "énergie nucléaire et fusion",
+          "en": "nuclear energy and thermonuclear fusion"
+        },
+        {
+          "id": "renewable-energy",
+          "fr": "énergies renouvelables",
+          "en": "renewable energy: hydro, wind, solar, biomass, geothermal and waste"
+        },
+        {
+          "id": "energy-carriers",
+          "fr": "vecteurs énergétiques",
+          "en": "energy carriers: electricity, heat and hydrogen"
+        },
+        {
+          "id": "cogeneration-fuel-cells",
+          "fr": "cogénération, trigénération et piles à combustible",
+          "en": "cogeneration, trigeneration and fuel cells"
+        },
+        {
+          "id": "energy-storage-transport",
+          "fr": "production, stockage et transport de l'énergie",
+          "en": "energy production, storage, transport and use"
+        },
+        {
+          "id": "efficiency-cost",
+          "fr": "rendement, coût et efficacité énergétique",
+          "en": "conversion efficiency and cost of energy sources"
+        },
+        {
+          "id": "energy-pollution",
+          "fr": "source d'énergie et pollution",
+          "en": "pollution associated with each energy source"
+        },
+        {
+          "id": "electricity-deregulation",
+          "fr": "déréglementation de l'électricité",
+          "en": "deregulation of electricity distribution in North America"
+        },
+        {
+          "id": "waste-recycling-energy",
+          "fr": "énergie et recyclage des déchets",
+          "en": "energy and waste recycling"
+        },
+        {
+          "id": "energy-savings-outlook",
+          "fr": "économies d'énergie et perspectives",
+          "en": "energy conservation and future outlook"
+        }
+      ]
+    },
+    "ENE8220": {
+      "description": "Consommation énergétique dans différents secteurs. Profils de consommation résidentielle et commerciale; besoins énergétiques des bâtiments. Profils de consommation des procédés industriels (moyennes et grandes industries). Profil de consommation du transport des biens et des personnes. Transport des matières énergétiques. Transport de l'énergie sous forme de chaleur: réseaux de chaleur. Électricité comme vecteur de transport d'énergie. Transport de l'énergie électrique: principe de fonctionnement d'un réseau de transport, notions d'écoulement de puissance, limites de transit et notions de stabilité. Réseaux de distribution électrique: rôle, architecture et limites d'opération. Infrastructures associées aux réseaux électriques. Défis contemporains du transport et de la distribution de l'énergie électrique: intégration des sources d'énergie renouvelables, gestion de la charge et des prix du marché. Aspects économiques.",
+      "notions": [
+        {
+          "id": "sector-consumption",
+          "fr": "consommation énergétique par secteur",
+          "en": "energy consumption by sector"
+        },
+        {
+          "id": "building-load-profiles",
+          "fr": "profils résidentiels et commerciaux, besoins des bâtiments",
+          "en": "residential and commercial load profiles and building energy needs"
+        },
+        {
+          "id": "industrial-consumption",
+          "fr": "consommation des procédés industriels",
+          "en": "energy consumption profiles of industrial processes"
+        },
+        {
+          "id": "transportation-consumption",
+          "fr": "consommation du transport",
+          "en": "energy consumption of passenger and freight transportation"
+        },
+        {
+          "id": "energy-commodity-transport",
+          "fr": "transport des matières énergétiques",
+          "en": "transportation of energy commodities"
+        },
+        {
+          "id": "district-heating",
+          "fr": "réseaux de chaleur",
+          "en": "district heating networks"
+        },
+        {
+          "id": "power-transmission",
+          "fr": "réseau de transport et écoulement de puissance",
+          "en": "electric power transmission and power flow"
+        },
+        {
+          "id": "transfer-limits-stability",
+          "fr": "limites de transit et stabilité",
+          "en": "transmission transfer limits and grid stability"
+        },
+        {
+          "id": "distribution-networks",
+          "fr": "réseaux de distribution électrique",
+          "en": "electric distribution network architecture and operating limits"
+        },
+        {
+          "id": "grid-infrastructure",
+          "fr": "infrastructures des réseaux électriques",
+          "en": "power grid infrastructure"
+        },
+        {
+          "id": "renewables-integration",
+          "fr": "intégration des énergies renouvelables",
+          "en": "integration of renewable energy into power grids"
+        },
+        {
+          "id": "load-market-economics",
+          "fr": "gestion de la charge et prix du marché",
+          "en": "load management, electricity market prices and economics"
+        }
+      ]
+    },
+    "ENE8230": {
+      "description": "Formes d'énergie et grands consommateurs, concepts économiques fondamentaux, séries chronologiques et concepts de prévision, concepts de base en modélisation et optimisation mathématique. Approche techno-économique, aspects chronologique et géographique, dimensions politique et techno-économique, linéarité, équilibre de marché, compétition parfaite, apprentissage technologique endogène versus exogène, modèles multirégions, problématiques mono-objectif et multiobjectif, modélisation des systèmes électriques, aspects particuliers pour bâtiments, transports et industries à forte consommation énergétique. Outillage pour l'utilisation d'un modèle techno-économique. Analyse et interprétation des résultats, analyse de sensibilité et interprétation des solutions duales, courbes Pareto pour modèle multiobjectif. Simulation avec scénarios.",
+      "notions": [
+        {
+          "id": "energy-consumers",
+          "fr": "formes d'énergie et grands consommateurs",
+          "en": "energy forms and major consumers"
+        },
+        {
+          "id": "energy-economics",
+          "fr": "concepts économiques fondamentaux",
+          "en": "fundamental economic concepts for energy systems"
+        },
+        {
+          "id": "time-series-forecasting",
+          "fr": "séries chronologiques et prévision",
+          "en": "time series and forecasting"
+        },
+        {
+          "id": "optimization-modelling",
+          "fr": "modélisation et optimisation mathématique",
+          "en": "mathematical modelling and optimization basics"
+        },
+        {
+          "id": "market-equilibrium",
+          "fr": "équilibre de marché et compétition parfaite",
+          "en": "market equilibrium and perfect competition"
+        },
+        {
+          "id": "technological-learning",
+          "fr": "apprentissage technologique endogène et exogène",
+          "en": "endogenous versus exogenous technological learning"
+        },
+        {
+          "id": "multiregion-models",
+          "fr": "modèles multirégions",
+          "en": "multiregional energy system models"
+        },
+        {
+          "id": "multiobjective-pareto",
+          "fr": "multiobjectif et courbes de Pareto",
+          "en": "multi-objective optimization and Pareto curves"
+        },
+        {
+          "id": "power-system-modelling",
+          "fr": "modélisation des systèmes électriques",
+          "en": "electric power system modelling"
+        },
+        {
+          "id": "demand-sector-modelling",
+          "fr": "bâtiments, transports et industries énergivores",
+          "en": "modelling energy use in buildings, transport and energy-intensive industry"
+        },
+        {
+          "id": "sensitivity-duals",
+          "fr": "sensibilité et solutions duales",
+          "en": "sensitivity analysis and interpretation of dual solutions"
+        },
+        {
+          "id": "scenario-simulation",
+          "fr": "simulation avec scénarios",
+          "en": "scenario-based simulation with techno-economic models"
+        }
+      ]
+    },
     "GBM1611": {
       "description": "Relations entre structure, interaction et fonction des molécules fondamentales de la cellule (protéines, glucides, lipides, acides nucléiques). Mécanismes et cinétiques enzymatiques, introduction au métabolisme et au génie génétique. Application de logiciels et de bases de données pour l'analyse des séquences, des structures macromoléculaires et des interactions. Techniques biochimiques utiles à l'ingénieur.e : détection et quantification des macromolécules de la cellule et de leurs interactions.",
       "notions": [
@@ -58,6 +713,1021 @@
           "id": "biochemical-techniques",
           "fr": "détection et quantification des macromolécules",
           "en": "biochemical techniques to detect and quantify macromolecules"
+        }
+      ]
+    },
+    "IND8107": {
+      "description": "Définition et enjeux de la gestion des changements technologiques et organisationnels en entreprise. Positionnement du projet de changement. Identification et catégorisation des acteurs. Mise sur pied d'une structure de gestion du changement. Analyse de la situation actuelle et définition de la situation future. Anticipation des impacts du changement et de la résistance au changement. Légitimation du projet de changement. Choix d'une stratégie de conception et d'une stratégie de réalisation du changement. Modulation des impacts anticipés. Recours à des mesures d'accompagnement. Synchronisation et révision des stratégies. Résorption de la résistance au changement. Évaluation du succès du changement. Études de cas de gestion de changements technologiques ou organisationnels.",
+      "notions": [
+        {
+          "id": "change-management-stakes",
+          "fr": "enjeux de la gestion du changement",
+          "en": "technological and organizational change management"
+        },
+        {
+          "id": "project-positioning",
+          "fr": "positionnement du projet de changement",
+          "en": "positioning a change project"
+        },
+        {
+          "id": "stakeholder-identification",
+          "fr": "identification des acteurs",
+          "en": "stakeholder identification and categorization"
+        },
+        {
+          "id": "change-governance",
+          "fr": "structure de gestion du changement",
+          "en": "setting up a change management structure"
+        },
+        {
+          "id": "current-future-state",
+          "fr": "situation actuelle et situation future",
+          "en": "current-state analysis and future-state definition"
+        },
+        {
+          "id": "impacts-resistance",
+          "fr": "impacts et résistance au changement",
+          "en": "anticipating change impacts and resistance to change"
+        },
+        {
+          "id": "change-legitimation",
+          "fr": "légitimation du projet",
+          "en": "legitimizing the change project"
+        },
+        {
+          "id": "design-implementation-strategy",
+          "fr": "stratégies de conception et de réalisation",
+          "en": "choosing change design and implementation strategies"
+        },
+        {
+          "id": "support-measures",
+          "fr": "mesures d'accompagnement",
+          "en": "change support and accompaniment measures"
+        },
+        {
+          "id": "change-success-evaluation",
+          "fr": "évaluation du succès du changement",
+          "en": "evaluating the success of organizational change"
+        }
+      ]
+    },
+    "IND8108": {
+      "description": "Concepts, théories, modèles et applications de la créativité. Caractéristiques de la créativité en sciences et en génie. Pratiques exemplaires de soutien à la créativité dans les entreprises. Facteurs organisationnels, sociaux et personnels favorisant la créativité. Analyse des comportements, modes de travail et attitudes de créateurs dans différents domaines. Analyses préalables à la création portant sur des tâches, problèmes, contextes et populations. Stratégies et méthodes de production d'idées individuelles et en groupe : remue-méninge, analogie/métaphore, transfert, pensée critique, résolution de problèmes, rencontres improbables, persona, carnet d'idées. Méthodes C-K (Concepts-Connaissances) et TRIZ. Outils d'aide à la structuration, au suivi et à la représentation des idées. Évaluation des idées créatives.",
+      "notions": [
+        {
+          "id": "creativity-theories",
+          "fr": "concepts, théories et modèles de la créativité",
+          "en": "creativity concepts, theories and models"
+        },
+        {
+          "id": "creativity-science-engineering",
+          "fr": "créativité en sciences et en génie",
+          "en": "characteristics of creativity in science and engineering"
+        },
+        {
+          "id": "company-support-practices",
+          "fr": "pratiques de soutien à la créativité en entreprise",
+          "en": "company practices that support creativity"
+        },
+        {
+          "id": "creativity-factors",
+          "fr": "facteurs organisationnels, sociaux et personnels",
+          "en": "organizational, social and personal factors of creativity"
+        },
+        {
+          "id": "creator-behaviours",
+          "fr": "comportements et attitudes des créateurs",
+          "en": "behaviours, work habits and attitudes of creators"
+        },
+        {
+          "id": "pre-creation-analysis",
+          "fr": "analyses préalables des problèmes et contextes",
+          "en": "analysing tasks, problems, contexts and users before ideation"
+        },
+        {
+          "id": "ideation-methods",
+          "fr": "production d'idées : remue-méninge, analogie, transfert",
+          "en": "idea generation methods: brainstorming, analogy and transfer"
+        },
+        {
+          "id": "ck-triz",
+          "fr": "méthodes C-K et TRIZ",
+          "en": "C-K theory and TRIZ inventive problem solving"
+        },
+        {
+          "id": "idea-structuring-tools",
+          "fr": "outils de structuration et de suivi des idées",
+          "en": "tools for structuring, tracking and visualizing ideas"
+        },
+        {
+          "id": "creative-idea-evaluation",
+          "fr": "évaluation des idées créatives",
+          "en": "evaluation of creative ideas"
+        }
+      ]
+    },
+    "IND8110": {
+      "description": "Notions fondamentales en économie de l'environnement et principaux enjeux traités du point de vue de l'ingénieur dans son milieu de travail : problèmes de biens publics, externalité et passager clandestin. Instruments réglementaires et économiques : normes, lois, taxes et permis. Valeur de l'environnement : valeur d'usage et de non-usage, méthodes d'évaluation contingente, méthode du prix hédonique. Innovation : politiques environnementales, hypothèse de Porter, compétition et incitatifs des firmes. Accords internationaux, commerce, hypothèse du paradis des pollueurs. Développement durable : équité intergénérationnelle, faisabilité et critère de durabilité, rapports sur le développement durable. Ressources naturelles renouvelables : modèles de pêcheries, droits de propriété, tragédie des biens communs. Ressources naturelles non renouvelables : industrie pétrolière et mines, modèles à temps discret et continu. Paradoxe vert, braconnage, conflits et coûts de transaction. Autres enjeux choisis en ingénierie tels que : énergies vertes, risque et irréversibilité.",
+      "notions": [
+        {
+          "id": "environmental-economics",
+          "fr": "économie de l'environnement : biens publics et externalités",
+          "en": "environmental economics: public goods, externalities and free riding"
+        },
+        {
+          "id": "policy-instruments",
+          "fr": "normes, lois, taxes et permis",
+          "en": "regulatory and economic instruments: standards, taxes and permits"
+        },
+        {
+          "id": "environmental-valuation",
+          "fr": "valeur de l'environnement",
+          "en": "environmental valuation: contingent valuation and hedonic pricing"
+        },
+        {
+          "id": "porter-hypothesis",
+          "fr": "politiques environnementales et hypothèse de Porter",
+          "en": "environmental policy, innovation and the Porter hypothesis"
+        },
+        {
+          "id": "trade-pollution-haven",
+          "fr": "accords internationaux et paradis des pollueurs",
+          "en": "international environmental agreements, trade and pollution haven hypothesis"
+        },
+        {
+          "id": "intergenerational-equity",
+          "fr": "équité intergénérationnelle et durabilité",
+          "en": "intergenerational equity and sustainability criteria"
+        },
+        {
+          "id": "renewable-resources",
+          "fr": "pêcheries et tragédie des biens communs",
+          "en": "renewable resource economics: fisheries, property rights and tragedy of the commons"
+        },
+        {
+          "id": "nonrenewable-resources",
+          "fr": "pétrole et mines",
+          "en": "non-renewable resource economics: oil and mining"
+        },
+        {
+          "id": "green-paradox-conflicts",
+          "fr": "paradoxe vert, braconnage, conflits, coûts de transaction",
+          "en": "green paradox, poaching, conflicts and transaction costs"
+        },
+        {
+          "id": "green-energy-risk",
+          "fr": "énergies vertes, risque et irréversibilité",
+          "en": "green energy, risk and irreversibility"
+        }
+      ]
+    },
+    "IND8115": {
+      "description": "Enjeux mondiaux du point de vue économique et technologique. Technologie comme vecteur et enjeu de la concurrence internationale. Économie politique mondiale et politique industrielle dans un contexte de mondialisation. Spécificité du tissu industriel canadien et québécois. Innovation et grands cycles économiques. Concurrence et processus d'innovation. Structure et dynamique des industries. Stratégie technologique dans une entreprise multinationale et dans une petite ou une moyenne entreprise (PME). Analyse de cas québécois et internationaux.",
+      "notions": [
+        {
+          "id": "global-econ-tech-issues",
+          "fr": "enjeux mondiaux économiques et technologiques",
+          "en": "global economic and technological issues"
+        },
+        {
+          "id": "technology-competition",
+          "fr": "technologie et concurrence internationale",
+          "en": "technology as a driver of international competition"
+        },
+        {
+          "id": "industrial-policy",
+          "fr": "économie politique mondiale et politique industrielle",
+          "en": "global political economy and industrial policy under globalization"
+        },
+        {
+          "id": "canadian-industry",
+          "fr": "tissu industriel canadien et québécois",
+          "en": "structure of Canadian and Quebec industry"
+        },
+        {
+          "id": "innovation-long-waves",
+          "fr": "innovation et grands cycles économiques",
+          "en": "innovation and long economic cycles"
+        },
+        {
+          "id": "competition-innovation",
+          "fr": "concurrence et processus d'innovation",
+          "en": "competition and the innovation process"
+        },
+        {
+          "id": "industry-dynamics",
+          "fr": "structure et dynamique des industries",
+          "en": "industry structure and dynamics"
+        },
+        {
+          "id": "technology-strategy",
+          "fr": "stratégie technologique, multinationale ou PME",
+          "en": "technology strategy in multinationals and SMEs"
+        }
+      ]
+    },
+    "IND8116": {
+      "description": "Préparation de la mission industrielle : géographie, histoire, culture et système des valeurs, système politique, système économique, système industriel, système d'éducation et système scientifique du pays à étudier. Planification et organisation de la mission Poly-Monde. Financement et logistique. Visites industrielles dans le pays ciblé. Rédaction d'un rapport de mission.",
+      "notions": [
+        {
+          "id": "country-culture",
+          "fr": "géographie, histoire, culture et valeurs du pays",
+          "en": "geography, history, culture and values of a host country"
+        },
+        {
+          "id": "country-political-system",
+          "fr": "système politique du pays",
+          "en": "political system of the host country"
+        },
+        {
+          "id": "country-economic-system",
+          "fr": "système économique du pays",
+          "en": "economic system of the host country"
+        },
+        {
+          "id": "country-industrial-system",
+          "fr": "système industriel du pays",
+          "en": "industrial system of the host country"
+        },
+        {
+          "id": "country-education-science",
+          "fr": "systèmes d'éducation et scientifique",
+          "en": "education and scientific research systems of the host country"
+        },
+        {
+          "id": "mission-planning",
+          "fr": "planification et organisation de la mission",
+          "en": "planning and organizing an international industrial mission"
+        },
+        {
+          "id": "mission-financing-logistics",
+          "fr": "financement et logistique",
+          "en": "fundraising and logistics for a study mission"
+        },
+        {
+          "id": "industrial-visits",
+          "fr": "visites industrielles à l'étranger",
+          "en": "industrial site visits abroad"
+        },
+        {
+          "id": "mission-report",
+          "fr": "rapport de mission",
+          "en": "writing a mission report"
+        }
+      ]
+    },
+    "IND8119": {
+      "description": "Évolution de l'environnement technologique. Modes d'organisation et de gestion. Gestion et leadership. Profil et personnalité du gestionnaire. Modes d'organisation du travail en équipe : équipes internationales, multidisciplinaires, interinstitutionnelles. Formation d'équipes dans un environnement technologique. Partage des tâches. Création d'un esprit d'équipe. Développement d'un climat de confiance. Habiletés de communication. Animation et conduite de réunion. Gestion de la créativité intellectuelle. Gestion du stress. Négociations et résolution de conflits. Recrutement, évaluation et motivation du personnel. Gestion des intérêts et de la carrière. Réseautage et mentorat.",
+      "notions": [
+        {
+          "id": "tech-environment-evolution",
+          "fr": "évolution de l'environnement technologique et modes de gestion",
+          "en": "evolving technological environment and management modes"
+        },
+        {
+          "id": "leadership-profile",
+          "fr": "leadership et personnalité du gestionnaire",
+          "en": "management, leadership and manager personality"
+        },
+        {
+          "id": "team-types",
+          "fr": "équipes internationales et multidisciplinaires",
+          "en": "international, multidisciplinary and inter-institutional teams"
+        },
+        {
+          "id": "team-building",
+          "fr": "formation d'équipes, tâches, esprit d'équipe et confiance",
+          "en": "team building, task sharing and trust"
+        },
+        {
+          "id": "communication-meetings",
+          "fr": "communication et conduite de réunion",
+          "en": "communication skills and meeting facilitation"
+        },
+        {
+          "id": "managing-creativity",
+          "fr": "gestion de la créativité intellectuelle",
+          "en": "managing intellectual creativity"
+        },
+        {
+          "id": "stress-management",
+          "fr": "gestion du stress",
+          "en": "stress management"
+        },
+        {
+          "id": "negotiation-conflict",
+          "fr": "négociation et résolution de conflits",
+          "en": "negotiation and conflict resolution"
+        },
+        {
+          "id": "personnel-management",
+          "fr": "recrutement, évaluation et motivation",
+          "en": "staff recruitment, evaluation and motivation"
+        },
+        {
+          "id": "career-mentoring",
+          "fr": "carrière, réseautage et mentorat",
+          "en": "career management, networking and mentoring"
+        }
+      ]
+    },
+    "IND8120": {
+      "description": "Fondements et spécificités du marketing de la haute technologie. Enjeux des nouveaux produits et services : innovation incrémentale et innovation radicale. Gestion de la fonction marketing pour une entreprise technologique. Marketing relationnel : organisation et structuration de la chaîne de valeur - création et capture. Gestion clients, réseaux, partenariats, alliances. Relations recherche et développement (R-D) et marketing. Analyse des environnements interne et externe de la firme : marché, estimation de la demande, analyse de la concurrence, orientations stratégiques de la firme. Techniques de segmentation, ciblage et positionnement. Types de consommateurs. Stratégies de marketing mixte : modèles d'affaires et force de vente. Marketing social et Internet.",
+      "notions": [
+        {
+          "id": "high-tech-marketing",
+          "fr": "marketing de la haute technologie",
+          "en": "high-technology marketing"
+        },
+        {
+          "id": "incremental-radical-innovation",
+          "fr": "innovation incrémentale et radicale",
+          "en": "incremental versus radical new product innovation"
+        },
+        {
+          "id": "relationship-value-chain",
+          "fr": "marketing relationnel et chaîne de valeur",
+          "en": "relationship marketing and value chain creation and capture"
+        },
+        {
+          "id": "partnerships-alliances",
+          "fr": "clients, réseaux, partenariats, alliances",
+          "en": "customer, network, partnership and alliance management"
+        },
+        {
+          "id": "rd-marketing-interface",
+          "fr": "relations R-D et marketing",
+          "en": "R&D and marketing interface"
+        },
+        {
+          "id": "market-competition-analysis",
+          "fr": "marché, demande et concurrence",
+          "en": "market, demand and competitor analysis"
+        },
+        {
+          "id": "segmentation-positioning",
+          "fr": "segmentation, ciblage et positionnement",
+          "en": "segmentation, targeting and positioning"
+        },
+        {
+          "id": "consumer-types",
+          "fr": "types de consommateurs",
+          "en": "consumer types"
+        },
+        {
+          "id": "marketing-mix-business-models",
+          "fr": "marketing mixte, modèles d'affaires, force de vente",
+          "en": "marketing mix, business models and sales force"
+        },
+        {
+          "id": "social-internet-marketing",
+          "fr": "marketing social et Internet",
+          "en": "social and Internet marketing"
+        }
+      ]
+    },
+    "IND8121": {
+      "description": "Introduction à la coopération internationale et aux principaux acteurs et enjeux du développement international au sein du système international contemporain. Effets de la mondialisation sur les nouveaux acteurs des organisations internationales. Rôle de l'ingénieur face aux grands enjeux du développement international et approche transdisciplinaire des projets de coopération en ingénierie. Stratégies d'analyses de situations de gestion de travail en ingénierie dans des contextes organisationnels, sociaux, culturels, économiques et politiques différents. Influences de la culture et de la communication dans la permanence du changement de projets de coopération pour le développement. Aspects environnementaux et sociaux des projets de coopération internationale : évaluation environnementale, solutions fondées sur la nature, approche de développement axée sur les droits, approche féministe, objectifs de développement durable. Conditions de réussite de la planification et de la mise en oeuvre d'un projet en coopération internationale.",
+      "notions": [
+        {
+          "id": "international-cooperation",
+          "fr": "coopération et développement internationaux",
+          "en": "international cooperation and development actors and issues"
+        },
+        {
+          "id": "globalization-organizations",
+          "fr": "mondialisation et organisations internationales",
+          "en": "effects of globalization on international organizations and new actors"
+        },
+        {
+          "id": "engineer-role-development",
+          "fr": "rôle de l'ingénieur et approche transdisciplinaire",
+          "en": "engineer's role and transdisciplinary approach in development projects"
+        },
+        {
+          "id": "cross-context-analysis",
+          "fr": "analyse de situations de travail en contextes différents",
+          "en": "analysing engineering work across social, cultural and political contexts"
+        },
+        {
+          "id": "culture-communication",
+          "fr": "influences de la culture et de la communication",
+          "en": "culture and communication in development cooperation projects"
+        },
+        {
+          "id": "environmental-social-assessment",
+          "fr": "évaluation environnementale et solutions fondées sur la nature",
+          "en": "environmental assessment and nature-based solutions"
+        },
+        {
+          "id": "rights-feminist-approaches",
+          "fr": "approche axée sur les droits et approche féministe",
+          "en": "human rights-based and feminist development approaches"
+        },
+        {
+          "id": "sdgs",
+          "fr": "objectifs de développement durable",
+          "en": "Sustainable Development Goals"
+        },
+        {
+          "id": "cooperation-project-success",
+          "fr": "planification et mise en œuvre réussies",
+          "en": "success factors for planning and implementing cooperation projects"
+        }
+      ]
+    },
+    "IND8127A": {
+      "description": "Mondialisation et commerce international. Stratégies d'internationalisation des entreprises. Concepts de l'économie financière internationale. Système monétaire international. Taux de change. Institutions du développement (Fonds monétaire international, Banque mondiale). Mondialisation versus régionalisation (ALENA, APEC, UE). Organisation mondiale du commerce. Accords commerciaux. Politiques de concurrence. Stratégies d'investissement à l'étranger. Fonctionnement des multinationales (logique d'impartition et d'échanges intra firmes, gestion des ressources). Pratiques liées au commerce international. Import-export. Gestion et logistique internationale. Risques liés au commerce international.",
+      "notions": [
+        {
+          "id": "globalization-trade",
+          "fr": "mondialisation et commerce international",
+          "en": "globalization and international trade"
+        },
+        {
+          "id": "internationalization-strategies",
+          "fr": "stratégies d'internationalisation",
+          "en": "firm internationalization strategies"
+        },
+        {
+          "id": "monetary-system-exchange",
+          "fr": "système monétaire et taux de change",
+          "en": "international monetary system and exchange rates"
+        },
+        {
+          "id": "development-institutions",
+          "fr": "FMI et Banque mondiale",
+          "en": "International Monetary Fund and World Bank"
+        },
+        {
+          "id": "regional-integration",
+          "fr": "mondialisation et régionalisation",
+          "en": "globalization versus regional economic integration (NAFTA, APEC, EU)"
+        },
+        {
+          "id": "wto-agreements",
+          "fr": "OMC et accords commerciaux",
+          "en": "World Trade Organization and trade agreements"
+        },
+        {
+          "id": "competition-policy",
+          "fr": "politiques de concurrence",
+          "en": "competition policy"
+        },
+        {
+          "id": "foreign-investment",
+          "fr": "investissement à l'étranger",
+          "en": "foreign direct investment strategies"
+        },
+        {
+          "id": "multinational-operations",
+          "fr": "fonctionnement des multinationales",
+          "en": "multinational operations: outsourcing and intra-firm trade"
+        },
+        {
+          "id": "import-export-logistics",
+          "fr": "import-export et logistique internationale",
+          "en": "import-export and international logistics management"
+        },
+        {
+          "id": "trade-risks",
+          "fr": "risques du commerce international",
+          "en": "international trade risks"
+        }
+      ]
+    },
+    "IND8137A": {
+      "description": "Phénomène de l'entrepreneuriat. Entrepreneurs technologiques : motivations, caractéristiques, valeurs, carrière, rôle. Processus de création d'une entreprise : sources de l'idée, choix des partenaires et aspects juridiques. Modèles et plan d'affaires. Chaînes de valeur : fournisseurs-clients, partenaires technologiques et commerciaux. Organisation des fonctions critiques de l'entreprise : démarrage et développement de produits ; croissance et organisation. Protection de la propriété intellectuelle, transferts de technologie et autres aspects contractuels. Définition et analyse du marché et plan de commercialisation. Organismes et politiques d'appui au démarrage d'entreprises en technologie. Sources de crédit à court, moyen et long termes. Plan financier pour le démarrage. Ratios financiers. Sources de financement.",
+      "notions": [
+        {
+          "id": "entrepreneurs-profile",
+          "fr": "entrepreneuriat et profil des entrepreneurs",
+          "en": "technology entrepreneurs: motivations, traits and roles"
+        },
+        {
+          "id": "venture-creation",
+          "fr": "création d'entreprise : idée, partenaires, aspects juridiques",
+          "en": "new venture creation: idea sources, partners and legal aspects"
+        },
+        {
+          "id": "business-plan",
+          "fr": "modèles et plan d'affaires",
+          "en": "business models and business plans"
+        },
+        {
+          "id": "value-chain-partners",
+          "fr": "chaînes de valeur et partenaires",
+          "en": "value chains, suppliers, customers and partners"
+        },
+        {
+          "id": "startup-growth-organization",
+          "fr": "démarrage, développement de produits et croissance",
+          "en": "startup product development, growth and organization"
+        },
+        {
+          "id": "ip-technology-transfer",
+          "fr": "propriété intellectuelle et transfert de technologie",
+          "en": "intellectual property protection and technology transfer"
+        },
+        {
+          "id": "market-commercialization",
+          "fr": "analyse du marché et plan de commercialisation",
+          "en": "market analysis and commercialization plan"
+        },
+        {
+          "id": "startup-support",
+          "fr": "organismes et politiques d'appui",
+          "en": "organizations and policies supporting tech startups"
+        },
+        {
+          "id": "startup-financial-plan",
+          "fr": "plan financier et ratios",
+          "en": "startup financial plan and financial ratios"
+        },
+        {
+          "id": "funding-sources",
+          "fr": "sources de financement et de crédit",
+          "en": "sources of financing and short, medium and long-term credit"
+        }
+      ]
+    },
+    "IND8138A": {
+      "description": "Contexte, enjeux et défis associés aux projets internationaux. Environnement économique, politique et social des projets internationaux. Types de projets internationaux. Cas particulier des projets réalisés dans les pays en développement. Principaux acteurs et types d'ententes liées au développement international. Élaboration et faisabilité. Planification et déroulement des projets de développement. Processus de gestion et de coordination des acteurs. Rédaction d'un plan de mise en oeuvre. Évaluation de projets internationaux.",
+      "notions": [
+        {
+          "id": "international-project-context",
+          "fr": "contexte, enjeux et défis des projets internationaux",
+          "en": "context and challenges of international projects"
+        },
+        {
+          "id": "project-environment",
+          "fr": "environnement économique, politique et social",
+          "en": "economic, political and social environment of international projects"
+        },
+        {
+          "id": "project-types",
+          "fr": "types de projets internationaux",
+          "en": "types of international projects"
+        },
+        {
+          "id": "developing-countries",
+          "fr": "projets dans les pays en développement",
+          "en": "projects in developing countries"
+        },
+        {
+          "id": "actors-agreements",
+          "fr": "acteurs et ententes",
+          "en": "international development actors and agreements"
+        },
+        {
+          "id": "feasibility-design",
+          "fr": "élaboration et faisabilité",
+          "en": "international project design and feasibility"
+        },
+        {
+          "id": "planning-execution",
+          "fr": "planification et déroulement",
+          "en": "planning and execution of development projects"
+        },
+        {
+          "id": "stakeholder-coordination",
+          "fr": "gestion et coordination des acteurs",
+          "en": "managing and coordinating project stakeholders"
+        },
+        {
+          "id": "implementation-plan",
+          "fr": "plan de mise en œuvre",
+          "en": "writing an implementation plan"
+        },
+        {
+          "id": "project-evaluation",
+          "fr": "évaluation de projets",
+          "en": "international project evaluation"
+        }
+      ]
+    },
+    "IND8144": {
+      "description": "Stratégie d'approche dans le processus d'obtention d'un financement pour les entreprises technologiques : outils, intervenants et partenaires. Problématiques spécifiques du financement de démarrage et du financement de croissance. Valeur de la technologie. Propriété intellectuelle : protection, coûts, valeur du capital humain. Stratégie du montage financier : budgets, ratios, cautionnement personnel, études de marché. Évaluation et analyse des besoins de l'entreprise en fonction des programmes et sources de financement disponibles : sources publiques, sources privées, crédits d'impôt, entreprises de valorisation. Impact des différentes sources de financement et de l'aspect technologique du modèle d'affaires. Négociations avec les différents acteurs financiers.",
+      "notions": [
+        {
+          "id": "financing-approach",
+          "fr": "stratégie pour obtenir du financement",
+          "en": "strategy for securing technology venture funding"
+        },
+        {
+          "id": "seed-growth-financing",
+          "fr": "financement de démarrage et de croissance",
+          "en": "seed versus growth financing"
+        },
+        {
+          "id": "technology-valuation",
+          "fr": "valeur de la technologie",
+          "en": "technology valuation"
+        },
+        {
+          "id": "ip-human-capital",
+          "fr": "propriété intellectuelle et capital humain",
+          "en": "intellectual property protection, costs and human capital value"
+        },
+        {
+          "id": "financial-package",
+          "fr": "montage financier, budgets, ratios, cautionnement",
+          "en": "financial structuring, budgets, ratios and personal guarantees"
+        },
+        {
+          "id": "market-studies",
+          "fr": "études de marché",
+          "en": "market studies for financing"
+        },
+        {
+          "id": "needs-assessment",
+          "fr": "évaluation des besoins de financement",
+          "en": "assessing company financing needs"
+        },
+        {
+          "id": "funding-sources",
+          "fr": "sources publiques et privées, crédits d'impôt",
+          "en": "public and private funding sources and tax credits"
+        },
+        {
+          "id": "business-model-impact",
+          "fr": "impact du financement sur le modèle d'affaires",
+          "en": "effect of financing sources on the technology business model"
+        },
+        {
+          "id": "investor-negotiation",
+          "fr": "négociation avec les acteurs financiers",
+          "en": "negotiating with financiers"
+        }
+      ]
+    },
+    "IND8200": {
+      "description": "Introduction à différents aspects de l'organisation industrielle : conception d'usine, aménagement d'usine, étude du travail, équilibrage des chaînes de production, planification de la fabrication, gestion des stocks, « juste-à-temps » et normes de qualité ISO 9000. Le cours met l'accent sur la compréhension pratique et stratégique des concepts organisationnels.",
+      "notions": [
+        {
+          "id": "plant-design",
+          "fr": "conception d'usine",
+          "en": "factory design"
+        },
+        {
+          "id": "plant-layout",
+          "fr": "aménagement d'usine",
+          "en": "plant layout"
+        },
+        {
+          "id": "work-study",
+          "fr": "étude du travail",
+          "en": "work study"
+        },
+        {
+          "id": "line-balancing",
+          "fr": "équilibrage des chaînes de production",
+          "en": "assembly line balancing"
+        },
+        {
+          "id": "production-planning",
+          "fr": "planification de la fabrication",
+          "en": "manufacturing planning"
+        },
+        {
+          "id": "inventory-management",
+          "fr": "gestion des stocks",
+          "en": "inventory management"
+        },
+        {
+          "id": "just-in-time",
+          "fr": "juste-à-temps",
+          "en": "just-in-time production"
+        },
+        {
+          "id": "iso-9000",
+          "fr": "normes de qualité ISO 9000",
+          "en": "ISO 9000 quality standards"
+        }
+      ]
+    },
+    "IND8211": {
+      "description": "Analyse, conception et réalisation des systèmes d'information d'entreprise. Typologie des systèmes d'information, architecture des entreprises. Ingénierie des processus d'affaires : diagramme d'activité. Modèle conceptuel : cas d'utilisation, diagramme de classes. Relation entre la structure informationnelle et le traitement de l'information. Ingénierie d'une application web de système d'information : architecture et technologies. Base de données relationnelle. Passage du modèle conceptuel au modèle logique. Progiciels de gestion intégrés dans les entreprises de production de biens et de services : sélection, implantation, utilisation.",
+      "notions": [
+        {
+          "id": "is-analysis-design",
+          "fr": "analyse, conception et réalisation de systèmes d'information",
+          "en": "analysis, design and implementation of enterprise information systems"
+        },
+        {
+          "id": "is-typology-architecture",
+          "fr": "typologie et architecture d'entreprise",
+          "en": "information system types and enterprise architecture"
+        },
+        {
+          "id": "business-process-engineering",
+          "fr": "processus d'affaires et diagramme d'activité",
+          "en": "business process engineering and activity diagrams"
+        },
+        {
+          "id": "use-case-class-diagrams",
+          "fr": "cas d'utilisation et diagramme de classes",
+          "en": "conceptual modelling with use case and class diagrams"
+        },
+        {
+          "id": "information-structure-processing",
+          "fr": "structure informationnelle et traitement",
+          "en": "relationship between information structure and information processing"
+        },
+        {
+          "id": "web-application",
+          "fr": "application web : architecture et technologies",
+          "en": "web application architecture and technologies"
+        },
+        {
+          "id": "relational-databases",
+          "fr": "base de données relationnelle",
+          "en": "relational databases"
+        },
+        {
+          "id": "conceptual-to-logical",
+          "fr": "passage du modèle conceptuel au modèle logique",
+          "en": "mapping a conceptual model to a logical data model"
+        },
+        {
+          "id": "erp-systems",
+          "fr": "progiciels de gestion intégrés",
+          "en": "ERP system selection, implementation and use"
+        }
+      ]
+    },
+    "IND8501": {
+      "description": "Notions générales de droit. Contrat de travail et contrat d'entreprise. Charte des droits et libertés de la personne. Loi sur la santé et la sécurité du travail. Droits et obligations des travailleurs et employeurs. Loi sur les accidents du travail et les maladies professionnelles. Loi sur les normes du travail. Code du travail. Système professionnel québécois. Responsabilité professionnelle. Loi sur les ingénieurs. Code de déontologie des ingénieurs. Éthique.",
+      "notions": [
+        {
+          "id": "general-law",
+          "fr": "notions générales de droit",
+          "en": "general legal concepts"
+        },
+        {
+          "id": "employment-contracts",
+          "fr": "contrat de travail et contrat d'entreprise",
+          "en": "employment contracts and service contracts"
+        },
+        {
+          "id": "rights-charter",
+          "fr": "Charte des droits et libertés",
+          "en": "charter of human rights and freedoms"
+        },
+        {
+          "id": "occupational-health-safety",
+          "fr": "santé et sécurité du travail",
+          "en": "occupational health and safety law"
+        },
+        {
+          "id": "workplace-injuries",
+          "fr": "accidents du travail et maladies professionnelles",
+          "en": "workers' compensation for industrial accidents and occupational diseases"
+        },
+        {
+          "id": "labour-standards-code",
+          "fr": "normes du travail et Code du travail",
+          "en": "labour standards and labour code"
+        },
+        {
+          "id": "professional-system",
+          "fr": "système professionnel québécois",
+          "en": "Quebec professional regulation system"
+        },
+        {
+          "id": "professional-liability",
+          "fr": "responsabilité professionnelle",
+          "en": "professional liability"
+        },
+        {
+          "id": "engineers-act-ethics",
+          "fr": "Loi sur les ingénieurs, déontologie et éthique",
+          "en": "Engineers Act, engineering code of ethics and ethics"
+        }
+      ]
+    },
+    "IND8710": {
+      "description": "Principes généraux de gestion de la recherche-développement (R&D) et de l'innovation technologique et industrielle. Caractéristiques de la technologie et de l'innovation. Modèles linéaires et modèles systémiques. Propriété intellectuelle, valorisation et mise en contexte. Veille : sources d'information, activités et méthodes. Conditions de succès et causes d'échec dans la gestion des projets d'innovation. Organisation de la R&D et de l'innovation : systèmes rigides et systèmes souples. Couplage R&D, marketing et production. R&D et innovation ouverte. R&D et innovation face aux défis environnementaux. Gestion et contrôle de projets de R&D et d'innovation. Échéanciers, budgets et techniques de gestion de projets. Créativité et rôle des individus.",
+      "notions": [
+        {
+          "id": "rd-innovation-management",
+          "fr": "gestion de la R&D et de l'innovation",
+          "en": "management of R&D and technological innovation"
+        },
+        {
+          "id": "linear-systemic-models",
+          "fr": "modèles linéaires et systémiques",
+          "en": "linear and systemic models of innovation"
+        },
+        {
+          "id": "ip-valorization",
+          "fr": "propriété intellectuelle et valorisation",
+          "en": "intellectual property and research commercialization"
+        },
+        {
+          "id": "technology-watch",
+          "fr": "veille",
+          "en": "technology and competitive intelligence monitoring"
+        },
+        {
+          "id": "success-failure-factors",
+          "fr": "conditions de succès et causes d'échec",
+          "en": "success and failure factors of innovation projects"
+        },
+        {
+          "id": "rd-organization",
+          "fr": "organisation de la R&D",
+          "en": "rigid versus flexible R&D organization structures"
+        },
+        {
+          "id": "rd-marketing-production",
+          "fr": "couplage R&D, marketing et production",
+          "en": "coupling of R&D, marketing and production"
+        },
+        {
+          "id": "open-innovation",
+          "fr": "innovation ouverte",
+          "en": "open innovation"
+        },
+        {
+          "id": "environmental-challenges",
+          "fr": "R&D face aux défis environnementaux",
+          "en": "R&D and innovation facing environmental challenges"
+        },
+        {
+          "id": "rd-project-control",
+          "fr": "échéanciers, budgets et contrôle de projets",
+          "en": "R&D project scheduling, budgeting and control"
+        },
+        {
+          "id": "creativity-individuals",
+          "fr": "créativité et rôle des individus",
+          "en": "creativity and the role of individuals in innovation"
+        }
+      ]
+    },
+    "IND8711": {
+      "description": "Cycle typique d'une innovation technologique et industrielle : entrepreneurship, créativité, valorisation de la recherche, stratégie d'entreprise, création et développement d'une entreprise basée sur une innovation, expansion en milieu international, propriété intellectuelle, ressources humaines, marketing, financement, choix entre la PME et la grande entreprise pour développer une innovation, intrapreneurship, succès par l'innovation. Études de cas exposées par des ingénieurs et gestionnaires d'entreprise.",
+      "notions": [
+        {
+          "id": "innovation-cycle",
+          "fr": "cycle d'une innovation technologique",
+          "en": "life cycle of a technological innovation"
+        },
+        {
+          "id": "entrepreneurship-creativity",
+          "fr": "entrepreneuriat et créativité",
+          "en": "entrepreneurship and creativity"
+        },
+        {
+          "id": "research-commercialization",
+          "fr": "valorisation de la recherche",
+          "en": "research commercialization"
+        },
+        {
+          "id": "corporate-strategy",
+          "fr": "stratégie d'entreprise",
+          "en": "corporate strategy for innovation"
+        },
+        {
+          "id": "venture-creation",
+          "fr": "création et développement d'une entreprise",
+          "en": "creating and growing an innovation-based company"
+        },
+        {
+          "id": "international-expansion",
+          "fr": "expansion internationale",
+          "en": "international expansion of innovative firms"
+        },
+        {
+          "id": "intellectual-property",
+          "fr": "propriété intellectuelle",
+          "en": "intellectual property"
+        },
+        {
+          "id": "hr-marketing-financing",
+          "fr": "ressources humaines, marketing et financement",
+          "en": "human resources, marketing and financing for innovation"
+        },
+        {
+          "id": "sme-vs-large-firm",
+          "fr": "PME ou grande entreprise",
+          "en": "developing innovation in SMEs versus large firms"
+        },
+        {
+          "id": "intrapreneurship",
+          "fr": "intrapreneuriat",
+          "en": "intrapreneurship"
+        }
+      ]
+    },
+    "IND8774": {
+      "description": "Prise de décision industrielle. Caractéristiques, rôle et pratique de l'aide à la décision industrielle. Processus de décision. Erreurs-types dans la prise de décision. Collecte et validation des données nécessaires à la prise de décision. Évaluations actuarielles de projets industriels. Évaluations et choix multicritères, méthodes AHP, Électre. Décision dans un contexte de recrutement de personnel. Décision et problème de localisation d'une usine. Décision en environnement incertain. Méthodes quantitatives d'analyse de risque. Collecte et valorisation de l'information. Décision en présence de plusieurs acteurs/décideurs. Introduction à la théorie des jeux. Équilibre de Nash. Jeux répétés. Décision et stratégie d'externalisation. Décision et négociation avec les fournisseurs.",
+      "notions": [
+        {
+          "id": "decision-aid-process",
+          "fr": "aide à la décision et processus de décision",
+          "en": "industrial decision aid and decision processes"
+        },
+        {
+          "id": "decision-errors",
+          "fr": "erreurs-types de décision",
+          "en": "common decision-making errors"
+        },
+        {
+          "id": "data-information-value",
+          "fr": "collecte, validation et valorisation de l'information",
+          "en": "collecting, validating and valuing decision information"
+        },
+        {
+          "id": "actuarial-evaluation",
+          "fr": "évaluations actuarielles de projets",
+          "en": "actuarial evaluation of industrial projects"
+        },
+        {
+          "id": "multicriteria-ahp-electre",
+          "fr": "choix multicritères AHP et Électre",
+          "en": "multicriteria decision analysis with AHP and ELECTRE"
+        },
+        {
+          "id": "recruitment-location-decisions",
+          "fr": "recrutement et localisation d'usine",
+          "en": "personnel selection and plant location decisions"
+        },
+        {
+          "id": "uncertainty-risk",
+          "fr": "décision en incertitude et analyse de risque",
+          "en": "decision under uncertainty and quantitative risk analysis"
+        },
+        {
+          "id": "game-theory-nash",
+          "fr": "théorie des jeux, Nash, jeux répétés",
+          "en": "game theory, Nash equilibrium and repeated games"
+        },
+        {
+          "id": "multi-actor-decision",
+          "fr": "décision à plusieurs acteurs",
+          "en": "group and multi-actor decision making"
+        },
+        {
+          "id": "outsourcing-supplier-negotiation",
+          "fr": "externalisation et négociation fournisseurs",
+          "en": "outsourcing decisions and supplier negotiation"
+        }
+      ]
+    },
+    "IND8780": {
+      "description": "Description des principaux concepts opérationnels des lignes urbaines, suburbaines et principales. Modes d'exploitation des systèmes ferroviaires : Principes du règlement principal applicables aux chemins de fer urbains et suburbains. Concepts de maintenance corrective, préventive, prédictive des systèmes ferroviaires et viabilité. Prise en compte du concept de maintenabilité dans dans la conception des équipements et infrastructures ferroviaires. Stratégies de maintenance hivernale des infrastructures. Méthodes et outils de maintenance applicables. Procédures et formation du personnel de maintenance. Gestion des horaires. Mesures d'urgence. Essais et mise en service. Études de cas.",
+      "notions": [
+        {
+          "id": "operating-concepts",
+          "fr": "concepts opérationnels des lignes",
+          "en": "operating concepts of urban, suburban and mainline railways"
+        },
+        {
+          "id": "operating-rules",
+          "fr": "modes d'exploitation et règlement",
+          "en": "railway operating modes and rulebook principles"
+        },
+        {
+          "id": "maintenance-types",
+          "fr": "maintenance corrective, préventive, prédictive",
+          "en": "corrective, preventive and predictive maintenance of rail systems"
+        },
+        {
+          "id": "design-maintainability",
+          "fr": "maintenabilité dans la conception",
+          "en": "designing rail equipment and infrastructure for maintainability"
+        },
+        {
+          "id": "winter-maintenance",
+          "fr": "maintenance hivernale",
+          "en": "winter maintenance of rail infrastructure"
+        },
+        {
+          "id": "maintenance-methods-tools",
+          "fr": "méthodes et outils de maintenance",
+          "en": "maintenance methods and tools"
+        },
+        {
+          "id": "staff-procedures-training",
+          "fr": "procédures et formation du personnel",
+          "en": "maintenance procedures and staff training"
+        },
+        {
+          "id": "timetable-management",
+          "fr": "gestion des horaires",
+          "en": "train timetable management"
+        },
+        {
+          "id": "emergency-measures",
+          "fr": "mesures d'urgence",
+          "en": "railway emergency procedures"
+        },
+        {
+          "id": "testing-commissioning",
+          "fr": "essais et mise en service",
+          "en": "testing and commissioning of rail systems"
         }
       ]
     },
@@ -811,6 +2481,236 @@
         }
       ]
     },
+    "MEC8252": {
+      "description": "Les combustibles : description, classification, production et consommation. Notions de combustion, point de rosée des fumées, rendement de combustion. Équilibre chimique, température de flamme adiabatique, vitesse de réaction. Dynamique des jets, description et calcul des flammes. Description et calcul des brûleurs. Fours industriels, description et calculs. Classification et effets des polluants. Étude des processus générant les polluants. Effet de serre et changement climatique, impact des polluants atmosphériques sur la santé. Techniques de mesure et méthodes de réduction des polluants.",
+      "notions": [
+        {
+          "id": "fuels",
+          "fr": "combustibles",
+          "en": "fuel types, production and consumption"
+        },
+        {
+          "id": "combustion-efficiency",
+          "fr": "combustion, point de rosée, rendement",
+          "en": "combustion basics, flue gas dew point and combustion efficiency"
+        },
+        {
+          "id": "equilibrium-flame-temperature",
+          "fr": "équilibre chimique et température adiabatique",
+          "en": "chemical equilibrium and adiabatic flame temperature"
+        },
+        {
+          "id": "reaction-kinetics",
+          "fr": "vitesse de réaction",
+          "en": "chemical reaction rates"
+        },
+        {
+          "id": "jets-flames",
+          "fr": "dynamique des jets et flammes",
+          "en": "jet dynamics and flame calculation"
+        },
+        {
+          "id": "burners",
+          "fr": "brûleurs",
+          "en": "burner description and design calculations"
+        },
+        {
+          "id": "industrial-furnaces",
+          "fr": "fours industriels",
+          "en": "industrial furnaces"
+        },
+        {
+          "id": "pollutant-formation",
+          "fr": "polluants et processus générateurs",
+          "en": "air pollutant classification, effects and formation"
+        },
+        {
+          "id": "climate-health-effects",
+          "fr": "effet de serre et santé",
+          "en": "greenhouse effect, climate change and health impacts of air pollutants"
+        },
+        {
+          "id": "pollution-measurement-control",
+          "fr": "mesure et réduction des polluants",
+          "en": "pollutant measurement and emission reduction methods"
+        }
+      ]
+    },
+    "MEC8256": {
+      "description": "Différents systèmes de chauffage, de climatisation et de réfrigération. Calcul de la consommation énergétique : méthode des degrés jours et des fourchettes de température, simulation horaire, tarification énergétique. Systèmes de chauffage : rappel sur les pompes, chaudières, corps de chauffe, serpentin, réservoir d'expansion, régulation, à la vapeur et radiant. Systèmes de climatisation : rappel sur les ventilateurs, dimensionnement des gaines, filtres, serpentins, régulation, diffusion d'air dans une pièce. Systèmes de réfrigération : cycle à compression, pompes à chaleur, réfrigérants, systèmes à absorption, rejet thermique. Logiciels de simulations énergétiques.",
+      "notions": [
+        {
+          "id": "hvacr-systems",
+          "fr": "systèmes de chauffage, climatisation, réfrigération",
+          "en": "heating, air conditioning and refrigeration systems"
+        },
+        {
+          "id": "energy-consumption-calculation",
+          "fr": "degrés-jours et fourchettes de température",
+          "en": "building energy calculation with degree-day and bin methods"
+        },
+        {
+          "id": "energy-simulation",
+          "fr": "simulation horaire et logiciels",
+          "en": "hourly building energy simulation software"
+        },
+        {
+          "id": "energy-tariffs",
+          "fr": "tarification énergétique",
+          "en": "energy tariffs"
+        },
+        {
+          "id": "heating-equipment",
+          "fr": "pompes, chaudières, corps de chauffe, serpentins",
+          "en": "heating equipment: pumps, boilers, coils and expansion tanks"
+        },
+        {
+          "id": "steam-radiant-heating",
+          "fr": "chauffage à la vapeur et radiant",
+          "en": "steam and radiant heating"
+        },
+        {
+          "id": "fans-ducts-filters",
+          "fr": "ventilateurs, gaines, filtres",
+          "en": "fans, duct sizing and filters"
+        },
+        {
+          "id": "room-air-diffusion",
+          "fr": "diffusion d'air dans une pièce",
+          "en": "room air diffusion"
+        },
+        {
+          "id": "refrigeration-cycles",
+          "fr": "cycle à compression et absorption",
+          "en": "vapour compression and absorption refrigeration cycles"
+        },
+        {
+          "id": "heat-pumps-refrigerants",
+          "fr": "pompes à chaleur, réfrigérants, rejet thermique",
+          "en": "heat pumps, refrigerants and heat rejection"
+        }
+      ]
+    },
+    "MEC8258": {
+      "description": "Relation énergie, économie et changement climatique ; mécanismes et conséquences du changement climatique ; Contextualisation au développement durable et à l'analyse de cycle de vie des systèmes énergétiques ; rendement, coût environnemental et mécanisme des différentes techniques de conversion d'énergie : énergie fossile, biomasse, nucléaire, solaire, éolienne, géothermie, éolien, hydraulique, thermopile, stockage d'énergie.",
+      "notions": [
+        {
+          "id": "energy-economy-climate",
+          "fr": "énergie, économie et changement climatique",
+          "en": "relationship between energy, economy and climate change"
+        },
+        {
+          "id": "climate-mechanisms",
+          "fr": "mécanismes et conséquences du changement climatique",
+          "en": "mechanisms and consequences of climate change"
+        },
+        {
+          "id": "sustainability-lca",
+          "fr": "développement durable et cycle de vie des systèmes énergétiques",
+          "en": "sustainability and life cycle analysis of energy systems"
+        },
+        {
+          "id": "fossil-conversion",
+          "fr": "conversion de l'énergie fossile",
+          "en": "fossil fuel energy conversion"
+        },
+        {
+          "id": "biomass-energy",
+          "fr": "biomasse",
+          "en": "biomass energy conversion"
+        },
+        {
+          "id": "nuclear-energy",
+          "fr": "nucléaire",
+          "en": "nuclear power"
+        },
+        {
+          "id": "solar-energy",
+          "fr": "solaire",
+          "en": "solar energy conversion"
+        },
+        {
+          "id": "wind-energy",
+          "fr": "éolienne",
+          "en": "wind energy"
+        },
+        {
+          "id": "geothermal-hydro",
+          "fr": "géothermie et hydraulique",
+          "en": "geothermal and hydroelectric power"
+        },
+        {
+          "id": "thermopile-storage",
+          "fr": "thermopile et stockage d'énergie",
+          "en": "thermopiles and energy storage"
+        },
+        {
+          "id": "efficiency-environmental-cost",
+          "fr": "rendement et coût environnemental",
+          "en": "conversion efficiency and environmental cost of energy technologies"
+        }
+      ]
+    },
+    "MEC8780": {
+      "description": "Dimensionnement des trains. Caractéristiques des types de trains (métro, tramway, de grandes lignes et de grandes vitesses). Systèmes de traction et collecte d'énergie. Systèmes de freinage. Confort global et éco-conception (Bruit, vibrations, climatisation, éclairage, effort d'éco-conception, ergonomie, feu, fumée et toxicité). Familles de bogies. Innovation dans le domaine du matériel roulant. Fabrication du matériel roulant et chaîne d'approvisionnement. Interfaces avec les infrastructures (système de communication train-voie, train autonome, systèmes permettant l'évacuation d'urgence et intervention). Entretien du matériel roulant.",
+      "notions": [
+        {
+          "id": "train-sizing-types",
+          "fr": "dimensionnement et types de trains",
+          "en": "train sizing and types: metro, tramway, mainline and high-speed"
+        },
+        {
+          "id": "traction-power-collection",
+          "fr": "traction et collecte d'énergie",
+          "en": "rolling stock traction and current collection systems"
+        },
+        {
+          "id": "braking",
+          "fr": "systèmes de freinage",
+          "en": "train braking systems"
+        },
+        {
+          "id": "comfort-noise-hvac",
+          "fr": "confort : bruit, vibrations, climatisation",
+          "en": "rail passenger comfort: noise, vibration, air conditioning and lighting"
+        },
+        {
+          "id": "ecodesign-ergonomics",
+          "fr": "éco-conception et ergonomie",
+          "en": "ecodesign and ergonomics of rolling stock"
+        },
+        {
+          "id": "fire-smoke-toxicity",
+          "fr": "feu, fumée et toxicité",
+          "en": "fire, smoke and toxicity requirements"
+        },
+        {
+          "id": "bogies",
+          "fr": "familles de bogies",
+          "en": "railway bogie families"
+        },
+        {
+          "id": "rolling-stock-innovation",
+          "fr": "innovation du matériel roulant",
+          "en": "rolling stock innovation"
+        },
+        {
+          "id": "manufacturing-supply-chain",
+          "fr": "fabrication et chaîne d'approvisionnement",
+          "en": "rolling stock manufacturing and supply chain"
+        },
+        {
+          "id": "infrastructure-interfaces",
+          "fr": "communication train-voie, train autonome, évacuation",
+          "en": "train-to-wayside communication, autonomous trains and evacuation systems"
+        },
+        {
+          "id": "rolling-stock-maintenance",
+          "fr": "entretien du matériel roulant",
+          "en": "rolling stock maintenance"
+        }
+      ]
+    },
     "MTH1008": {
       "description": "Élimination à l'aide de matrices. Opérations matricielles et inverses. Factorisations A=LU et A=LDU. Transposées et permutations. Espaces de vecteurs. Noyau. Rang et forme réduite en lignes. Indépendance, base et dimension. Les quatre sous-espaces fondamentaux. Orthogonalité et sous-espaces. Projections. Approximations par moindres carrés. Bases orthogonales et procédé de Gram-Schmidt. Matrices orthogonales. Valeurs propres. Vecteurs propres. Diagonalisation. Matrices symétriques. Matrices définies positives. Décomposition en valeurs singulières. Transformations linéaires. Choix de base. Nombres complexes. Matrices hermitiennes et unitaires. Applications.",
       "notions": [
@@ -876,6 +2776,756 @@
         }
       ]
     },
+    "MTH3141": {
+      "description": "Ensemble de récits historiques, biographiques et anecdotiques portant sur des résultats mathématiques fondamentaux. Impacts et applications en génie. Constructions avec règle et compas. Axiomatisation de la géométrie. Calcul de la constante Pi. Découvertes des nombres complexes, logarithmes, et racines de polynômes. Calcul différentiel et intégral, corps en mouvement. Probabilités. Nombres premiers. Contributions des principaux mathématiciens.",
+      "notions": [
+        {
+          "id": "math-history",
+          "fr": "récits historiques et biographiques de résultats fondamentaux",
+          "en": "history of fundamental mathematical results"
+        },
+        {
+          "id": "engineering-impact",
+          "fr": "impacts et applications en génie",
+          "en": "engineering applications of historical mathematical results"
+        },
+        {
+          "id": "ruler-compass",
+          "fr": "constructions à la règle et au compas",
+          "en": "compass and straightedge constructions"
+        },
+        {
+          "id": "geometry-axioms",
+          "fr": "axiomatisation de la géométrie",
+          "en": "axiomatization of geometry"
+        },
+        {
+          "id": "computing-pi",
+          "fr": "calcul de la constante Pi",
+          "en": "computation of the constant pi"
+        },
+        {
+          "id": "complex-logs-roots",
+          "fr": "nombres complexes, logarithmes, racines de polynômes",
+          "en": "discovery of complex numbers, logarithms and polynomial roots"
+        },
+        {
+          "id": "calculus-motion",
+          "fr": "calcul différentiel et intégral, mouvement",
+          "en": "differential and integral calculus of moving bodies"
+        },
+        {
+          "id": "probability",
+          "fr": "probabilités",
+          "en": "probability"
+        },
+        {
+          "id": "prime-numbers",
+          "fr": "nombres premiers",
+          "en": "prime numbers"
+        },
+        {
+          "id": "great-mathematicians",
+          "fr": "contributions des principaux mathématiciens",
+          "en": "contributions of major mathematicians"
+        }
+      ]
+    },
+    "MTH3400": {
+      "description": "Espaces topologiques. Suites et séries dans les espaces métriques généraux. Intégrale de Lebesgue dans Rn. Espaces Lp. Espaces de Banach et de Hilbert. Calcul différentiel des fonctions de plusieurs variables. Séries de Taylor à plusieurs variables. Théorème des fonctions inverses et implicites. Formes différentielles et intégration. Fonctions analytiques d'une variable complexe. Séries de Laurent. Intégration des fonctions d'une variable complexe et calcul des résidus. Structures algébriques abstraites et exemples : groupes, anneaux, algèbres et corps. Ce cours vise principalement les étudiants souhaitant compléter leurs études dans une Grande École française ou intéressés d'approfondir leurs connaissances en analyse mathématique, et se distingue par une approche abstraite des concepts abordés et l'emphase sur la rigueur et la notion de preuve mathématique.",
+      "notions": [
+        {
+          "id": "topology-metric-series",
+          "fr": "espaces topologiques, suites et séries",
+          "en": "topological spaces, sequences and series in metric spaces"
+        },
+        {
+          "id": "lebesgue-lp",
+          "fr": "intégrale de Lebesgue et espaces Lp",
+          "en": "Lebesgue integral and Lp spaces"
+        },
+        {
+          "id": "banach-hilbert",
+          "fr": "espaces de Banach et de Hilbert",
+          "en": "Banach and Hilbert spaces"
+        },
+        {
+          "id": "multivariable-differential",
+          "fr": "calcul différentiel et séries de Taylor à plusieurs variables",
+          "en": "multivariable differential calculus and Taylor series"
+        },
+        {
+          "id": "inverse-implicit-theorems",
+          "fr": "théorèmes des fonctions inverses et implicites",
+          "en": "inverse and implicit function theorems"
+        },
+        {
+          "id": "differential-forms",
+          "fr": "formes différentielles et intégration",
+          "en": "differential forms and integration"
+        },
+        {
+          "id": "analytic-laurent",
+          "fr": "fonctions analytiques et séries de Laurent",
+          "en": "complex analytic functions and Laurent series"
+        },
+        {
+          "id": "residue-calculus",
+          "fr": "intégration complexe et résidus",
+          "en": "complex integration and residue calculus"
+        },
+        {
+          "id": "abstract-algebra",
+          "fr": "groupes, anneaux, algèbres et corps",
+          "en": "groups, rings, algebras and fields"
+        },
+        {
+          "id": "rigorous-proof",
+          "fr": "rigueur et preuve mathématique",
+          "en": "mathematical rigour and proofs"
+        }
+      ]
+    },
+    "MTH8107": {
+      "description": "Présentation des principales méthodes mathématiques à la base des algorithmes d'apprentissage profond. Rappels et notions importantes d'algèbre linéaire utilisées en science des données. Matrices de grande taille et algèbre linéaire numérique. Matrices de faible rang et acquisition comprimée. Matrices spéciales: transformées de Fourier discrètes; graphes. Rappels et notions importantes de probabilités et de statistique pour les problèmes d'apprentissage. Optimisation. Apprentissage à l'aide de données. Application des notions étudiées pour des problèmes d'apprentissage profond.",
+      "notions": [
+        {
+          "id": "linear-algebra-data",
+          "fr": "algèbre linéaire pour la science des données",
+          "en": "linear algebra for data science"
+        },
+        {
+          "id": "numerical-linear-algebra",
+          "fr": "grandes matrices et algèbre linéaire numérique",
+          "en": "numerical linear algebra for large matrices"
+        },
+        {
+          "id": "low-rank-compressed-sensing",
+          "fr": "faible rang et acquisition comprimée",
+          "en": "low-rank matrices and compressed sensing"
+        },
+        {
+          "id": "dft-graph-matrices",
+          "fr": "matrices spéciales : Fourier discret, graphes",
+          "en": "discrete Fourier transform and graph matrices"
+        },
+        {
+          "id": "probability-statistics-learning",
+          "fr": "probabilités et statistique pour l'apprentissage",
+          "en": "probability and statistics for machine learning"
+        },
+        {
+          "id": "optimization",
+          "fr": "optimisation",
+          "en": "optimization for machine learning"
+        },
+        {
+          "id": "learning-from-data",
+          "fr": "apprentissage à l'aide de données",
+          "en": "learning from data"
+        },
+        {
+          "id": "deep-learning-math",
+          "fr": "méthodes mathématiques de l'apprentissage profond",
+          "en": "mathematical foundations of deep learning algorithms"
+        }
+      ]
+    },
+    "MTH8207": {
+      "description": "Espaces fonctionnels. Distributions. Formulations variationnelles. Théorème de Lax-Milgram. Méthode de Ritz. Éléments finis unidimensionnels. Éléments finis bidimensionnels et multidimensionnels. Analyse de convergence. Problèmes non linéaires. Problèmes transitoires. Systèmes d'équations aux dérivées partielles. Méthodes stabilisées. Projet de programmation d'un résolveur éléments-finis.",
+      "notions": [
+        {
+          "id": "function-spaces",
+          "fr": "espaces fonctionnels",
+          "en": "function spaces"
+        },
+        {
+          "id": "distributions",
+          "fr": "distributions",
+          "en": "theory of distributions (generalized functions)"
+        },
+        {
+          "id": "variational-formulations",
+          "fr": "formulations variationnelles",
+          "en": "variational formulations of boundary value problems"
+        },
+        {
+          "id": "lax-milgram",
+          "fr": "théorème de Lax-Milgram",
+          "en": "Lax-Milgram theorem"
+        },
+        {
+          "id": "ritz-method",
+          "fr": "méthode de Ritz",
+          "en": "Ritz method"
+        },
+        {
+          "id": "fem-1d",
+          "fr": "éléments finis unidimensionnels",
+          "en": "one-dimensional finite elements"
+        },
+        {
+          "id": "fem-multid",
+          "fr": "éléments finis multidimensionnels",
+          "en": "two- and multi-dimensional finite elements"
+        },
+        {
+          "id": "convergence-analysis",
+          "fr": "analyse de convergence",
+          "en": "finite element convergence analysis"
+        },
+        {
+          "id": "nonlinear-transient",
+          "fr": "problèmes non linéaires et transitoires",
+          "en": "finite elements for nonlinear and time-dependent problems"
+        },
+        {
+          "id": "pde-systems",
+          "fr": "systèmes d'EDP",
+          "en": "systems of partial differential equations"
+        },
+        {
+          "id": "stabilized-methods",
+          "fr": "méthodes stabilisées",
+          "en": "stabilized finite element methods"
+        },
+        {
+          "id": "fem-solver-project",
+          "fr": "programmation d'un résolveur",
+          "en": "programming a finite element solver"
+        }
+      ]
+    },
+    "MTH8211": {
+      "description": "Méthodes directes et itératives pour la résolution de systèmes d'équations algébriques linéaires, de problèmes aux moindres carrés linéaires et de problèmes de moindre norme de grande taille. Approximation de valeurs propres et singulières. Matrices creuses. Préconditionnement. Introduction au calcul \"multithread\", distribué (MPI) et GPU (CUDA) pour l'algèbre linéaire avec un langage tel que Julia. Problème de contextualisation (discrétisation d'équations aux dérivées partielles à l'aide de la méthode des éléments finis sur maillage non structuré ou solution d'un problème d'optimisation non linéaire de grande taille). Projet de programmation en Julia guidé à travers les séances de laboratoire.",
+      "notions": [
+        {
+          "id": "linear-systems",
+          "fr": "méthodes directes et itératives pour systèmes linéaires",
+          "en": "direct and iterative methods for large linear systems"
+        },
+        {
+          "id": "least-squares-norm",
+          "fr": "moindres carrés et moindre norme",
+          "en": "linear least-squares and least-norm problems"
+        },
+        {
+          "id": "eigen-singular",
+          "fr": "valeurs propres et singulières",
+          "en": "approximation of eigenvalues and singular values"
+        },
+        {
+          "id": "sparse-matrices",
+          "fr": "matrices creuses",
+          "en": "sparse matrices"
+        },
+        {
+          "id": "preconditioning",
+          "fr": "préconditionnement",
+          "en": "preconditioning"
+        },
+        {
+          "id": "parallel-gpu",
+          "fr": "calcul multithread, distribué et GPU",
+          "en": "multithreaded, distributed (MPI) and GPU (CUDA) linear algebra"
+        },
+        {
+          "id": "pde-discretization",
+          "fr": "discrétisation d'EDP par éléments finis",
+          "en": "linear systems from finite element discretization of PDEs on unstructured meshes"
+        },
+        {
+          "id": "optimization-linear-systems",
+          "fr": "problèmes d'optimisation non linéaire de grande taille",
+          "en": "linear algebra within large-scale nonlinear optimization"
+        },
+        {
+          "id": "julia-programming",
+          "fr": "programmation en Julia",
+          "en": "scientific programming in Julia"
+        }
+      ]
+    },
+    "MTH8301": {
+      "description": "Étude et optimisation des processus, principes de base en expérimentation, terminologie, expériences comparatives, principales méthodes d'assignation des traitements, analyse de la variance d'expériences avec un seul facteur, analyse diagnostique des résidus, expériences avec plusieurs facteurs, conception de plans fractionnaires, niveau de résolution d'un plan, autres types de plans, analyse de la variance de plans complets et des plans fractionnaires, calcul des effets, tests d'hypothèses, modèles de prédiction, méthodes graphiques de présentation des résultats, conception et analyse de plans en blocs, analyse de covariance, méthodologie des surfaces de réponse, fonctions de désirabilité, conception robuste de Taguchi, plans optimaux, plans avec contraintes, plans pour les mélanges, expériences en unités divisées, plans en mesures répétées, plans avec facteurs aléatoires, plans sur ordinateur pour les codes numériques et la simulation.",
+      "notions": [
+        {
+          "id": "experimental-principles",
+          "fr": "principes d'expérimentation et comparaisons",
+          "en": "principles of experimentation and comparative experiments"
+        },
+        {
+          "id": "treatment-assignment-blocks",
+          "fr": "assignation des traitements et plans en blocs",
+          "en": "treatment randomization and block designs"
+        },
+        {
+          "id": "anova-diagnostics",
+          "fr": "analyse de la variance et résidus",
+          "en": "analysis of variance and residual diagnostics"
+        },
+        {
+          "id": "factorial-fractional",
+          "fr": "plans factoriels et fractionnaires, résolution",
+          "en": "factorial and fractional factorial designs and design resolution"
+        },
+        {
+          "id": "covariance-analysis",
+          "fr": "analyse de covariance",
+          "en": "analysis of covariance"
+        },
+        {
+          "id": "response-surface",
+          "fr": "surfaces de réponse et désirabilité",
+          "en": "response surface methodology and desirability functions"
+        },
+        {
+          "id": "taguchi-robust",
+          "fr": "conception robuste de Taguchi",
+          "en": "Taguchi robust design"
+        },
+        {
+          "id": "optimal-constrained",
+          "fr": "plans optimaux et avec contraintes",
+          "en": "optimal and constrained experimental designs"
+        },
+        {
+          "id": "mixture-designs",
+          "fr": "plans pour les mélanges",
+          "en": "mixture experiments"
+        },
+        {
+          "id": "split-plot-repeated",
+          "fr": "unités divisées et mesures répétées",
+          "en": "split-plot and repeated measures designs"
+        },
+        {
+          "id": "random-factors",
+          "fr": "plans avec facteurs aléatoires",
+          "en": "designs with random factors"
+        },
+        {
+          "id": "computer-experiments",
+          "fr": "plans pour codes numériques et simulation",
+          "en": "design of computer and simulation experiments"
+        }
+      ]
+    },
+    "MTH8302": {
+      "description": "Classification des modèles statistiques, modèle de régression avec un prédicteur, analyse de la variance, tests d'hypothèses, prédictions, analyse diagnostique des résidus, mesures correctives, transformations, modèles de régression multiple, estimation des paramètres, analyse de la variance, tests d'hypothèses, prédictions, problème de multicolinéarité, méthodes de sélection de prédicteurs pour la construction de modèles, identification d'observations influentes, modèles avec prédicteurs catégoriques, modèle de régression logistique, modèles non linéaires, régression PLS, modèle d'analyse de la variance avec un facteur, analyse des moyennes, modèles d'analyse de la variance avec deux facteurs croisés, facteurs emboîtés, facteurs blocs, analyse de covariance, modèles d'analyse de variance avec trois facteurs et plus, modèles avec plusieurs variables de réponse, analyse de variance multidimensionnelle, modèle à mesures répétées, introduction à la fouille de données.",
+      "notions": [
+        {
+          "id": "simple-regression",
+          "fr": "régression à un prédicteur",
+          "en": "simple linear regression"
+        },
+        {
+          "id": "multiple-regression",
+          "fr": "régression multiple",
+          "en": "multiple regression estimation and inference"
+        },
+        {
+          "id": "residuals-transformations",
+          "fr": "résidus, mesures correctives, transformations",
+          "en": "regression residual diagnostics and transformations"
+        },
+        {
+          "id": "multicollinearity-selection",
+          "fr": "multicolinéarité et sélection de prédicteurs",
+          "en": "multicollinearity and predictor selection"
+        },
+        {
+          "id": "influential-categorical",
+          "fr": "observations influentes et prédicteurs catégoriques",
+          "en": "influential observations and categorical predictors"
+        },
+        {
+          "id": "logistic-regression",
+          "fr": "régression logistique",
+          "en": "logistic regression"
+        },
+        {
+          "id": "nonlinear-pls",
+          "fr": "modèles non linéaires et PLS",
+          "en": "nonlinear and partial least squares (PLS) regression"
+        },
+        {
+          "id": "anova-factorial",
+          "fr": "analyse de variance à un ou plusieurs facteurs",
+          "en": "one-way and multi-factor analysis of variance"
+        },
+        {
+          "id": "nested-block-covariance",
+          "fr": "facteurs emboîtés, blocs, covariance",
+          "en": "nested factors, blocking and analysis of covariance"
+        },
+        {
+          "id": "manova-multiresponse",
+          "fr": "plusieurs variables de réponse",
+          "en": "multivariate analysis of variance with multiple responses"
+        },
+        {
+          "id": "repeated-measures",
+          "fr": "mesures répétées",
+          "en": "repeated measures models"
+        },
+        {
+          "id": "data-mining",
+          "fr": "fouille de données",
+          "en": "introduction to data mining"
+        }
+      ]
+    },
+    "MTH8303": {
+      "description": "Rappels de probabilités. Propriétés des processus stochastiques. Processus gaussiens. Chaînes de Markov à temps discret et à temps continu. Processus de naissance et de mort. Mouvement brownien. Processus de diffusion. Processus de Poisson. Processus de Poisson non homogènes et autres généralisations. Processus de renouvellement. Files d'attente avec un seul et avec plusieurs serveurs.",
+      "notions": [
+        {
+          "id": "stochastic-properties",
+          "fr": "probabilités et propriétés des processus",
+          "en": "properties of stochastic processes"
+        },
+        {
+          "id": "gaussian-processes",
+          "fr": "processus gaussiens",
+          "en": "Gaussian processes"
+        },
+        {
+          "id": "discrete-markov",
+          "fr": "chaînes de Markov à temps discret",
+          "en": "discrete-time Markov chains"
+        },
+        {
+          "id": "continuous-markov",
+          "fr": "chaînes de Markov à temps continu",
+          "en": "continuous-time Markov chains"
+        },
+        {
+          "id": "birth-death",
+          "fr": "processus de naissance et de mort",
+          "en": "birth-death processes"
+        },
+        {
+          "id": "brownian-diffusion",
+          "fr": "mouvement brownien et diffusion",
+          "en": "Brownian motion and diffusion processes"
+        },
+        {
+          "id": "poisson-processes",
+          "fr": "processus de Poisson et généralisations",
+          "en": "homogeneous and non-homogeneous Poisson processes"
+        },
+        {
+          "id": "renewal-processes",
+          "fr": "processus de renouvellement",
+          "en": "renewal processes"
+        },
+        {
+          "id": "queueing",
+          "fr": "files d'attente",
+          "en": "single-server and multi-server queueing models"
+        }
+      ]
+    },
+    "MTH8408": {
+      "description": "Optimisation de fonctions avec et sans contraintes. Conditions d'optimalité et algorithmes numériques. Modélisation de problèmes concrets rencontrés en génie et résolution numérique. Méthodes à mémoire limitée. Introduction au contrôle et au calcul des variations. Résolution de problèmes de contrôle en utilisant les techniques d'optimisation. Commande de systèmes dynamiques, méthodes numériques de contrôle, exemples concrets et actuels.",
+      "notions": [
+        {
+          "id": "unconstrained-constrained",
+          "fr": "optimisation avec et sans contraintes",
+          "en": "unconstrained and constrained optimization"
+        },
+        {
+          "id": "optimality-conditions",
+          "fr": "conditions d'optimalité",
+          "en": "optimality conditions"
+        },
+        {
+          "id": "numerical-algorithms",
+          "fr": "algorithmes numériques",
+          "en": "numerical optimization algorithms"
+        },
+        {
+          "id": "engineering-modelling",
+          "fr": "modélisation de problèmes de génie",
+          "en": "modelling and numerically solving engineering optimization problems"
+        },
+        {
+          "id": "limited-memory",
+          "fr": "méthodes à mémoire limitée",
+          "en": "limited-memory optimization methods"
+        },
+        {
+          "id": "calculus-of-variations",
+          "fr": "contrôle et calcul des variations",
+          "en": "calculus of variations"
+        },
+        {
+          "id": "optimal-control",
+          "fr": "contrôle résolu par optimisation",
+          "en": "solving optimal control problems with optimization"
+        },
+        {
+          "id": "dynamic-systems-control",
+          "fr": "commande de systèmes dynamiques",
+          "en": "numerical control of dynamical systems"
+        }
+      ]
+    },
+    "MTH8414": {
+      "description": "Résolution de problèmes en ingénierie à l'aide des techniques de la recherche opérationnelle : programmation linéaire et non linéaire, programmation linéaire en nombres entiers, flots dans les réseaux, méthodes heuristiques et métaheuristiques, génération de colonnes, programmation par contraintes. Langages de modélisation. Logiciels d'optimisation mathématique. Applications en ingénierie et logistique.",
+      "notions": [
+        {
+          "id": "linear-programming",
+          "fr": "programmation linéaire",
+          "en": "linear programming"
+        },
+        {
+          "id": "nonlinear-programming",
+          "fr": "programmation non linéaire",
+          "en": "nonlinear programming"
+        },
+        {
+          "id": "integer-programming",
+          "fr": "programmation en nombres entiers",
+          "en": "integer linear programming"
+        },
+        {
+          "id": "network-flows",
+          "fr": "flots dans les réseaux",
+          "en": "network flows"
+        },
+        {
+          "id": "heuristics",
+          "fr": "heuristiques et métaheuristiques",
+          "en": "heuristics and metaheuristics"
+        },
+        {
+          "id": "column-generation",
+          "fr": "génération de colonnes",
+          "en": "column generation"
+        },
+        {
+          "id": "constraint-programming",
+          "fr": "programmation par contraintes",
+          "en": "constraint programming"
+        },
+        {
+          "id": "modelling-solvers",
+          "fr": "langages de modélisation et logiciels",
+          "en": "optimization modelling languages and solver software"
+        },
+        {
+          "id": "engineering-logistics",
+          "fr": "applications en ingénierie et logistique",
+          "en": "operations research for engineering and logistics problems"
+        }
+      ]
+    },
+    "MTH8415": {
+      "description": "Présentation des résultats fondamentaux, des principaux modèles et des techniques de résolution en recherche opérationnelle, avec applications aux sciences de l'ingénieur. Programmation linéaire et application aux jeux matriciels; optimisation non linéaire sous contraintes et application en ingénierie; programmation en nombres entiers et application au problème de sac-à-dos; cheminements optimaux dans les graphes et applications à l'ordonnancement et à la gestion de stock; flots dans les réseaux et problèmes de transport.",
+      "notions": [
+        {
+          "id": "lp-matrix-games",
+          "fr": "programmation linéaire et jeux matriciels",
+          "en": "linear programming and matrix games"
+        },
+        {
+          "id": "constrained-nonlinear",
+          "fr": "optimisation non linéaire sous contraintes",
+          "en": "constrained nonlinear optimization"
+        },
+        {
+          "id": "integer-programming",
+          "fr": "programmation en nombres entiers",
+          "en": "integer programming"
+        },
+        {
+          "id": "knapsack",
+          "fr": "problème du sac-à-dos",
+          "en": "knapsack problem"
+        },
+        {
+          "id": "shortest-paths",
+          "fr": "cheminements optimaux dans les graphes",
+          "en": "optimal paths in graphs"
+        },
+        {
+          "id": "scheduling",
+          "fr": "ordonnancement",
+          "en": "scheduling with graph path methods"
+        },
+        {
+          "id": "inventory",
+          "fr": "gestion de stock",
+          "en": "inventory management models"
+        },
+        {
+          "id": "network-flows-transport",
+          "fr": "flots et problèmes de transport",
+          "en": "network flows and transportation problems"
+        }
+      ]
+    },
+    "MTH8418": {
+      "description": "Algorithmes et techniques d'optimisation sans dérivées pour les problèmes de type boîte noire : preuves de convergence, calcul non-lisse de Clarke, concepts géométriques, heuristiques, régions de confiance, fonctions substitut. Traitement des contraintes, optimisation multiobjectif, optimisation globale, optimisation robuste, variables entières et de catégorie. Applications en génie : alliages, modèles hydrologiques, optimisation multidisciplinaire.",
+      "notions": [
+        {
+          "id": "blackbox-optimization",
+          "fr": "algorithmes sans dérivées pour boîtes noires",
+          "en": "derivative-free and blackbox optimization algorithms"
+        },
+        {
+          "id": "convergence-clarke",
+          "fr": "convergence et calcul non lisse de Clarke",
+          "en": "convergence proofs with Clarke nonsmooth calculus"
+        },
+        {
+          "id": "geometric-heuristics",
+          "fr": "concepts géométriques et heuristiques",
+          "en": "geometric concepts and heuristics in derivative-free optimization"
+        },
+        {
+          "id": "trust-regions",
+          "fr": "régions de confiance",
+          "en": "trust-region methods"
+        },
+        {
+          "id": "surrogates",
+          "fr": "fonctions substitut",
+          "en": "surrogate models for expensive optimization"
+        },
+        {
+          "id": "constraint-handling",
+          "fr": "traitement des contraintes",
+          "en": "constraint handling in derivative-free optimization"
+        },
+        {
+          "id": "multiobjective",
+          "fr": "optimisation multiobjectif",
+          "en": "multi-objective optimization"
+        },
+        {
+          "id": "global-robust",
+          "fr": "optimisation globale et robuste",
+          "en": "global and robust optimization"
+        },
+        {
+          "id": "integer-categorical",
+          "fr": "variables entières et de catégorie",
+          "en": "integer and categorical variables"
+        },
+        {
+          "id": "engineering-applications",
+          "fr": "applications : alliages, hydrologie, multidisciplinaire",
+          "en": "engineering design applications: alloys, hydrology and multidisciplinary optimization"
+        }
+      ]
+    },
+    "MTH8442": {
+      "description": "Problèmes de planification de la production et modèles de programmation linéaire. Description des problèmes d'ordonnancement de la production en ateliers classiques. Classification des problèmes : à une machine, machines parallèles, ateliers à cheminement unique et à cheminement multiple. Cas particuliers pouvant se résoudre par des algorithmes optimaux simples. Méthodes générales pour résoudre les cas plus complexes de façon optimale : programmation mathématique, séparation et évaluation progressive, énumération implicite. Méthodes approximatives : méta-heuristiques, programmation par contraintes, affectations selon des règles de décision. Problème de gestion de projets avec ou sans contraintes de ressources. Applications industrielles.",
+      "notions": [
+        {
+          "id": "planning-lp",
+          "fr": "planification et programmation linéaire",
+          "en": "production planning with linear programming models"
+        },
+        {
+          "id": "shop-scheduling",
+          "fr": "ordonnancement en ateliers classiques",
+          "en": "classical shop scheduling problems"
+        },
+        {
+          "id": "single-parallel-machines",
+          "fr": "une machine et machines parallèles",
+          "en": "single-machine and parallel-machine scheduling"
+        },
+        {
+          "id": "flow-job-shop",
+          "fr": "cheminement unique et multiple",
+          "en": "flow shop and job shop scheduling"
+        },
+        {
+          "id": "simple-optimal-algorithms",
+          "fr": "cas résolus par algorithmes optimaux simples",
+          "en": "polynomially solvable scheduling cases with simple optimal algorithms"
+        },
+        {
+          "id": "exact-methods",
+          "fr": "programmation mathématique, séparation et évaluation",
+          "en": "exact scheduling methods: mathematical programming and branch and bound"
+        },
+        {
+          "id": "metaheuristics",
+          "fr": "méta-heuristiques",
+          "en": "metaheuristics for scheduling"
+        },
+        {
+          "id": "constraint-programming",
+          "fr": "programmation par contraintes",
+          "en": "constraint programming for scheduling"
+        },
+        {
+          "id": "dispatching-rules",
+          "fr": "règles de décision",
+          "en": "dispatching rules"
+        },
+        {
+          "id": "project-scheduling",
+          "fr": "gestion de projets avec contraintes de ressources",
+          "en": "resource-constrained project scheduling"
+        }
+      ]
+    },
+    "MTH8515": {
+      "description": "Calcul des variations : équations d'Euler, problèmes avec contraintes, hamiltonien, variation générale d'une fonctionnelle, conditions de transversalité, extrémales brisées. Analyse fonctionnelle : espaces linéaires normés, espaces de Banach, espaces de Sobolev, espaces de Hilbert, projections, meilleure approximation, séries de Fourier généralisées, bases de Karhunen-Loève. Formulation variationnelle de problèmes aux limites, solution faible. Théorème de Riesz. Théorème de Lax-Milgram.",
+      "notions": [
+        {
+          "id": "euler-equations",
+          "fr": "équations d'Euler et contraintes",
+          "en": "calculus of variations: Euler equations and constrained problems"
+        },
+        {
+          "id": "hamiltonian-transversality",
+          "fr": "hamiltonien, transversalité, extrémales brisées",
+          "en": "Hamiltonian, transversality conditions and broken extremals"
+        },
+        {
+          "id": "normed-banach",
+          "fr": "espaces normés et de Banach",
+          "en": "normed linear spaces and Banach spaces"
+        },
+        {
+          "id": "sobolev-spaces",
+          "fr": "espaces de Sobolev",
+          "en": "Sobolev spaces"
+        },
+        {
+          "id": "hilbert-projection",
+          "fr": "espaces de Hilbert et meilleure approximation",
+          "en": "Hilbert spaces, projections and best approximation"
+        },
+        {
+          "id": "generalized-fourier",
+          "fr": "séries de Fourier généralisées et Karhunen-Loève",
+          "en": "generalized Fourier series and Karhunen-Loève bases"
+        },
+        {
+          "id": "weak-formulation",
+          "fr": "formulation variationnelle et solution faible",
+          "en": "variational formulation and weak solutions of boundary value problems"
+        },
+        {
+          "id": "riesz-theorem",
+          "fr": "théorème de Riesz",
+          "en": "Riesz representation theorem"
+        },
+        {
+          "id": "lax-milgram",
+          "fr": "théorème de Lax-Milgram",
+          "en": "Lax-Milgram theorem"
+        }
+      ]
+    },
     "PHS1101": {
       "description": "Introduction à la mécanique analytique avec accent sur la résolution de problèmes en ingénierie. Concepts fondamentaux : lois de Newton et leur application en statique et en dynamique du point matériel et des corps rigides. Statique : force, moment de force et systèmes force-couple équivalents. Diagramme du corps libre. Structures simples en équilibre statique en deux et en trois dimensions. Frottement statique et cinétique entre solides. Centre de masse et moment d'inertie. Statique des fluides: principe de Pascal, principe d'Archimède, poussée sur une paroi. Dynamique : cinématique et dynamique du point matériel en coordonnées cartésiennes et normale/tangentielle. Principe travail-énergie, puissance mécanique et rendement. Impulsion, quantité de mouvement et moment cinétique. Systèmes de particules variables. Mouvement plan, dynamique et énergie cinétique de rotation des corps rigides en deux dimensions.",
       "notions": [
@@ -938,6 +3588,56 @@
           "id": "rigid-body-rotation",
           "fr": "mouvement plan et rotation des corps rigides",
           "en": "plane motion and rotation of rigid bodies"
+        }
+      ]
+    },
+    "PHS8603": {
+      "description": "Conversion de l'énergie. Pollution de l'espace, de l'air, de l'eau, du sol et pollution souterraine due à la production et à la conversion de l'énergie. Détection et propagation de la pollution. Étude des impacts sur l'environnement et sur la santé pour les filières du charbon, du pétrole, de l'hydro-électrique et du nucléaire. Pollution et risques associés aux modes de production d'électricité géothermique, éolienne, solaire, par fusion et par biomasse.",
+      "notions": [
+        {
+          "id": "energy-conversion",
+          "fr": "conversion de l'énergie",
+          "en": "energy conversion"
+        },
+        {
+          "id": "air-water-soil-pollution",
+          "fr": "pollution de l'air, de l'eau et du sol",
+          "en": "air, water, soil and underground pollution from energy production"
+        },
+        {
+          "id": "space-pollution",
+          "fr": "pollution de l'espace",
+          "en": "space pollution"
+        },
+        {
+          "id": "pollution-detection-propagation",
+          "fr": "détection et propagation de la pollution",
+          "en": "pollution detection and dispersion"
+        },
+        {
+          "id": "environment-health-impacts",
+          "fr": "impacts sur l'environnement et la santé",
+          "en": "environmental and health impact assessment of energy systems"
+        },
+        {
+          "id": "coal-oil-impacts",
+          "fr": "filières charbon et pétrole",
+          "en": "impacts of coal and oil energy chains"
+        },
+        {
+          "id": "hydro-impacts",
+          "fr": "filière hydroélectrique",
+          "en": "impacts of hydroelectricity"
+        },
+        {
+          "id": "nuclear-impacts",
+          "fr": "filière nucléaire",
+          "en": "impacts of nuclear power"
+        },
+        {
+          "id": "renewable-fusion-risks",
+          "fr": "géothermie, éolien, solaire, fusion, biomasse",
+          "en": "pollution and risks of geothermal, wind, solar, fusion and biomass power"
         }
       ]
     },

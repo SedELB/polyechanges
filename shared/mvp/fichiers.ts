@@ -22,4 +22,8 @@ export const FICHIERS = {
   universites: (): string => 'universites.json',
   coursHotes: (universite: string): string => `cours-hotes/${segment(universite)}.json`,
   correspondances: (universite: string): string => `correspondances/${segment(universite)}.json`,
+  equivalences: (): string => 'equivalences.json',
+  equivalencesDe: (sigle: string): string => `equivalences/${segment(sigle)}.json`,
+  /** Par université : cours lus, et cours de Poly qui y ont un équivalent. */
+  couverture: (): string => 'couverture.json',
 } as const;

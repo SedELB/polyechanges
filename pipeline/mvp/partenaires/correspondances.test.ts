@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { estPubliee, type FichierCorrespondances } from '../../../shared/mvp/index.js';
+import { developper, estPubliee, type FichierCorrespondancesAbrege } from '../../../shared/mvp/index.js';
 import type { Embedder } from '../../criterion/embedder.js';
 import { CRITERE, CYCLES_SUP_FERMES, UNIVERSITES, UNIVERSITES_RETENUES } from '../config.js';
 import {
@@ -82,7 +82,7 @@ describe('correspondances exportées (web/public/data/correspondances)', () => {
       const f = lire(`correspondances/${u}.json`);
       const cours = new Map((lire(`cours-hotes/${u}.json`).cours as { id: string; lienDescription: string | null; niveau: string; comparaison: string }[]).map((c) => [c.id, c]));
       expect(f.critere).toBe(CRITERE);
-      for (const c of (f as FichierCorrespondances).correspondances) {
+      for (const c of developper(f as FichierCorrespondancesAbrege).correspondances) {
         const h = cours.get(c.coursHote);
         expect(h?.comparaison, `${u} ${c.coursHote}`).toBe('comparee');
         expect(h?.lienDescription, `${u} ${c.coursHote}`).not.toBeNull();

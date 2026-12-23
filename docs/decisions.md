@@ -19,7 +19,7 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
 Vingt universités d'Asie s'ajoutent aux quatre de Corée du Sud, qui ne changent pas. Seuls les cours donnés en anglais
 entrent, et le globe montre maintenant les 136 partenaires.
 
-- **Deux sources.** Onze listes venaient du premier site (`npm run cours-asie`). Neuf catalogues officiels ont été lus le
+- **Deux sources.** Onze listes venaient du premier site (`npm run cours-repris`). Neuf catalogues officiels ont été lus le
   22 décembre (`npm run lire-asie`) : Singapour, Inde, Malaisie, Thaïlande et Vietnam.
 - **La langue est prouvée** université par université dans `data/preuves/langue-asie.md`, avec les deux preuves moins sûres
   (CityU et SJTU) et ce qui n'a pas pu être lu : HCMUT, dont le site ne répond pas, et les descriptions de Tongji.

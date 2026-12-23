@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FICHIERS } from '../../../shared/mvp/index.js';
 import { lireCatalogue, titresTraduits } from '../../catalogue/titres.js';
-import { CYCLES_SUP_FERMES, DOSSIER_COLLECTE_HOTES, DOSSIER_COPIES_HOTES, DOSSIER_SORTIE, LISTES_DE_SESSION, UNIVERSITES_COREE, UNIVERSITES_RETENUES } from '../config.js';
+import { CYCLES_SUP_FERMES, DOSSIER_COLLECTE_HOTES, DOSSIER_COPIES_HOTES, DOSSIER_SORTIE, LISTES_DE_SESSION, UNIVERSITES_COREE, UNIVERSITES_LUES_EUROPE, UNIVERSITES_REPRISES_EUROPE, UNIVERSITES_RETENUES } from '../config.js';
 import { ajouterCatalogue } from './ajoutCatalogue.js';
 import {
   comparaison,
@@ -16,6 +16,8 @@ import {
 } from './coursHotes.js';
 
 const collectes = UNIVERSITES_RETENUES.map((u) => lireCollecte(join(DOSSIER_COLLECTE_HOTES, `${u}.json`)));
+const europe = collectes.filter((c) => ([...UNIVERSITES_REPRISES_EUROPE, ...UNIVERSITES_LUES_EUROPE] as readonly string[]).includes(c.universite));
+const asie = collectes.filter((c) => !europe.includes(c));
 const coree = collectes.filter((c) => (UNIVERSITES_COREE as readonly string[]).includes(c.universite));
 const de = (u: string) => collectes.find((c) => c.universite === u)!;
 const ferme = (u: string): boolean => u in CYCLES_SUP_FERMES;
@@ -23,7 +25,7 @@ const copies = existsSync(join(DOSSIER_COPIES_HOTES, 'index.json'));
 
 describe('cours des universités (data/mvp/cours-hotes)', () => {
   it('reprend toutes les listes publiées', () => {
-    expect(collectes.map((c) => [c.universite, c.cours.length])).toEqual([
+    expect(asie.map((c) => [c.universite, c.cours.length])).toEqual([
       ['kaist-kr', 366],
       ['korea-kr', 165],
       ['postech-kr', 179],
@@ -91,7 +93,7 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
       descriptionGenerale: false,
     });
     expect(JSON.stringify(exporte)).not.toContain(kaist.description!.texte!.slice(0, 30));
-    for (const c of collectes) expect(JSON.stringify(c), c.universite).not.toMatch(/Levy|교수님/);
+    for (const c of coree) expect(JSON.stringify(c), c.universite).not.toMatch(/Levy|교수님/);
     const sans = de('korea-kr').cours.find((x) => !x.description && x.niveau === 'premier-cycle')!;
     expect(versCoursHote(sans, true)).toMatchObject({ lienDescription: null, comparaison: 'description-absente' });
   });
@@ -116,7 +118,7 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
   });
 
   it('dit pourquoi un cours n’est pas comparé : cycles supérieurs fermés, description absente ou dans une autre langue', () => {
-    const raisons = collectes.map((c) => {
+    const raisons = asie.map((c) => {
       const n: Record<string, number> = {};
       for (const x of c.cours) n[comparaison(x, ferme(c.universite))] = (n[comparaison(x, ferme(c.universite))] ?? 0) + 1;
       return [c.universite, n];
@@ -147,6 +149,48 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
       ['chulalongkorn-university-th', { comparee: 63 }],
       ['vinuniversity-vn', { comparee: 42 }],
     ]);
+  });
+
+  it('Europe : cours lus et comparés de chaque université, donnés en anglais ou en français, sans courriel ni balise', () => {
+    expect(europe.map((c) => [c.universite, c.cours.length, c.cours.filter((x) => comparaison(x, false) === 'comparee').length])).toMatchInlineSnapshot(`
+      [
+        [
+          "aalto-university-fi",
+          122,
+          121,
+        ],
+        [
+          "chalmers-tekniska-hogskola-se",
+          119,
+          119,
+        ],
+        [
+          "ecole-polytechnique-federale-epf-lausanne-ch",
+          166,
+          166,
+        ],
+        [
+          "kungliga-tekniska-hogskolan-kth-se",
+          300,
+          300,
+        ],
+        [
+          "lunds-universitet-se",
+          108,
+          108,
+        ],
+        [
+          "uppsala-universitet-se",
+          79,
+          78,
+        ],
+      ]
+    `);
+    for (const c of europe) {
+      expect(new Set(c.cours.map((x) => x.code)).size, c.universite).toBe(c.cours.length);
+      expect(JSON.stringify(c).match(/.{20}([\w.]+@[\w-]+\.\w+|<\/?(p|br|div|li|span)\b|&(amp|lt|gt|nbsp);)/g), c.universite).toBeNull();
+      for (const x of c.cours) expect(x.langues?.length ?? 1, `${c.universite} ${x.code}`).toBeGreaterThan(0);
+    }
   });
 
   it('signale les cours à sujet variable dont la description est celle du cours-cadre', () => {

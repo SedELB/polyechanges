@@ -3,7 +3,7 @@
 Décision du 22 déc. 2026 : pour l'Asie, le site n'ajoute que les cours donnés en anglais. Les 4 universités coréennes,
 déjà en place, ne changent pas. Tout a été consulté le 22 déc. 2026, sauf indication contraire.
 
-## Listes déjà lues par le premier site (`npm run cours-asie`)
+## Listes déjà lues par le premier site (`npm run cours-repris`)
 
 | Université | Ce qui prouve la langue | Où |
 | --- | --- | --- |

@@ -27,6 +27,13 @@ export function ecrireJson(chemin: string, valeur: unknown): void {
   writeFileSync(chemin, `${JSON.stringify(valeur, null, 2)}\n`, 'utf8');
 }
 
+/** JSON sans espaces, pour un fichier que le site télécharge : une ligne par élément du premier niveau d'un tableau. */
+export function ecrireJsonCompact(chemin: string, valeur: unknown): void {
+  mkdirSync(dirname(chemin), { recursive: true });
+  const texte = Array.isArray(valeur) ? `[\n${valeur.map((v) => JSON.stringify(v)).join(',\n')}\n]` : JSON.stringify(valeur);
+  writeFileSync(chemin, `${texte}\n`, 'utf8');
+}
+
 /** Date ISO `AAAA-MM-JJ` d'un instant. */
 export const jourIso = (instant: Date): string => instant.toISOString().slice(0, 10);
 

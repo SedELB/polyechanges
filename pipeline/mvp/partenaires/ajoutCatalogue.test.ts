@@ -106,7 +106,7 @@ describe('fichiers du site', () => {
   it('marquent « hors liste » exactement les paires dont le cours manque aux listes de session', () => {
     for (const u of ['kaist-kr', 'korea-kr', 'postech-kr', 'snu-kr']) {
       const collectes = new Set(lire(`data/mvp/cours-hotes/${u}.json`).cours.map((c: { code: string }) => c.code));
-      const paires = lire(`web/public/data/correspondances/${u}.json`).correspondances as { coursHote: string; horsListe?: true }[];
+      const paires = lire(`web/public/data/correspondances/${u}.json`).paires as { coursHote: string; horsListe?: true }[];
       expect(paires.filter((p) => (p.horsListe ?? false) !== (u !== 'kaist-kr' && !collectes.has(p.coursHote)))).toEqual([]);
     }
   });
