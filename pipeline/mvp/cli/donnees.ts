@@ -41,6 +41,7 @@ import { ajouterCatalogue } from '../partenaires/ajoutCatalogue.js';
 import { calculerCorrespondances, coursComparables, fermeturesCyclesSup } from '../partenaires/correspondances.js';
 import { lireCollecte, relireCopiesBrutes, versFichierCoursHotes } from '../partenaires/coursHotes.js';
 import { rapportCorrespondances, type ResumeUniversite } from '../partenaires/rapportCorrespondances.js';
+import { marquerPlusProches, proximites } from '../partenaires/plusProche.js';
 import { ajouterRelectures, empreintePaire, lireRelecture } from '../partenaires/relecture.js';
 import { ajouterTraductions, lireTraductions } from '../partenaires/traductions.js';
 import { lireUniversites } from '../partenaires/universites.js';
@@ -137,8 +138,9 @@ async function main(): Promise<void> {
     const relues = ajouterRelectures(c.universite, calculees, relecture, (sigle, id) =>
       empreintePaire({ poly: pageCours.get(sigle)!.description ?? '', hote: hotes.get(id)! }),
     );
-    const correspondances = relues.filter(estPubliee).filter((x) => x.relecture !== null);
-    const nonRelues = relues.filter(estPubliee).length - correspondances.length;
+    const publiees = marquerPlusProches(relues, await proximites([...poly, ...auChoix], comparables.cours, embedder)).filter(estPubliee);
+    const correspondances = publiees.filter((x) => x.relecture !== null);
+    const nonRelues = publiees.length - correspondances.length;
     const fichier: FichierCorrespondances = { universite: c.universite, critere: CRITERE, calculeLe, correspondances };
     ecrireJsonCompact(sortie(FICHIERS.correspondances(c.universite)), abreger(fichier, (sigle) => notionsDe.get(sigle)!));
     resumes.push({ universite: c.universite, total: c.cours.length, ...comparables, correspondances });

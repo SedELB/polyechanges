@@ -114,7 +114,11 @@ export class Equivalences {
     if (!cours || !fichier || fichier.sigle !== cours.sigle) return null;
     const garde = (e: Equivalent): boolean =>
       (!this.pays() || this.universites().get(e.universite)?.pays === this.pays()) && (!this.enFrancais() || (e.langues?.includes('fr') ?? false));
-    return { cours, groupes: this.grouper(cours.sigle, fichier.equivalents.filter(garde)), pistes: this.grouper(cours.sigle, fichier.pistes), total: fichier.equivalents.length };
+    const pistes = fichier.pistes.filter(garde).map((e) => {
+      const u = this.universites().get(e.universite);
+      return { ...e, nom: u?.nom ?? e.universite, pays: u?.pays ?? '' };
+    });
+    return { cours, groupes: this.grouper(cours.sigle, fichier.equivalents.filter(garde)), pistes, total: fichier.equivalents.length };
   });
 
   /** Le cours dont toutes les universités sont demandées ; sinon, les premières seulement. */
@@ -124,6 +128,14 @@ export class Equivalences {
     if (!d) return [];
     // Une ou deux de plus tiennent sans bouton.
     return this.tousPour() === d.cours.sigle || d.groupes.length <= PREMIERES + 2 ? d.groupes : d.groupes.slice(0, PREMIERES);
+  });
+
+  /** Même règle pour les cours les plus proches, quand ils s'ouvrent d'eux-mêmes parce que le cours n'a aucun équivalent. */
+  protected readonly toutesPistesPour = signal<string | null>(null);
+  protected readonly pistesVisibles = computed(() => {
+    const d = this.detail();
+    if (!d) return [];
+    return d.total > 0 || this.toutesPistesPour() === d.cours.sigle || d.pistes.length <= PREMIERES + 2 ? d.pistes : d.pistes.slice(0, PREMIERES);
   });
 
   protected readonly avis = AVIS;

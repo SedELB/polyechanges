@@ -277,7 +277,8 @@ export interface FichierCoursHotes {
 
 /**
  * À partir de ce % (inclus), une paire est publiée quel que soit l'avis de la relecture ; en dessous, elle ne l'est que
- * si la relecture lui trouve une équivalence, même faible (`estPubliee`).
+ * si la relecture lui trouve une équivalence, même faible, ou si c'est le cours le plus proche d'une université qui n'a
+ * rien de mieux (`estPubliee`).
  */
 export const SEUIL_PUBLICATION = 25;
 
@@ -313,6 +314,11 @@ export interface Correspondance {
    * que le site a lues : à afficher « vérifie qu'il se donne pendant ton échange ».
    */
   horsListe?: true;
+  /**
+   * L'université n'a aucun équivalent, même faible, pour ce cours de Poly : voici celui de ses cours dont la description
+   * ressemble le plus à la sienne. Jugé non équivalent : à afficher « Le plus proche, pas un équivalent ».
+   */
+  plusProche?: true;
   /** Relecture des deux descriptions, sans voir le % ; `null` = non relue. */
   relecture: Relecture | null;
 }
@@ -383,7 +389,10 @@ export interface Equivalent {
 export interface FichierEquivalences {
   sigle: string;
   equivalents: Equivalent[];
-  /** Sans aucun équivalent : les cours les plus proches, dont l'équivalence est jugée faible. */
+  /**
+   * Le cours le plus proche de chaque université sans équivalent, là où il a été lu : jugé faible, ou pas équivalent
+   * (`Correspondance.plusProche`).
+   */
   pistes: Equivalent[];
 }
 

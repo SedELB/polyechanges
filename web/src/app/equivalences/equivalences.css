@@ -86,6 +86,14 @@ h2:focus {
 
 .pistes {
   display: grid;
-  gap: var(--e3);
+  gap: var(--e4);
   margin-top: var(--e3);
+}
+
+.pistes + .bouton {
+  margin-top: var(--e4);
+}
+
+.pistes h3 {
+  font-size: var(--t-corps);
 }

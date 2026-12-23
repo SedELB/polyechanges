@@ -24,7 +24,7 @@ Mesures du 22 décembre 2026, site en local, données réelles (génie logiciel,
 | Lecture en F et en Z | Accueil en Z ; ailleurs, l'essentiel en haut à gauche | Choix de composition, non mesuré avec des lecteurs | ◐ |
 | Proximité | La source suit sa donnée ; un refus s'affiche sur le cours concerné | `grille.spec.ts` | ✔ |
 | Alignement | Colonnes et marges communes ; 90rem au plus | Captures | ◐ |
-| Divulgation progressive | Avis, raison et bouton d'abord ; crédits, heures, cours faibles et écartés sur demande | `correspondance.spec.ts` | ✔ |
+| Divulgation progressive | Avis, raison et bouton d'abord ; crédits, heures, cours faibles et écartés sur demande ; sans équivalent, le cours le plus proche, marqué « pas un équivalent » | `correspondance.spec.ts`, `equivalences.spec.ts` | ✔ |
 | **Retour et interactions** | | | |
 | Affordance | Boutons, liens et cartes distincts ; contours à 3:1 | `jetons.test.ts` | ✔ |
 | Chargement | Squelette à la forme du contenu, après 150 ms ; en-tête présent avant Angular | Lecture ralentie de 3,5 s | ✔ |

@@ -21,9 +21,12 @@ export function placeDe(c: Pick<Correspondance, 'relecture'>): Place {
   return c.relecture ? PLACE[c.relecture.jugement] : 'a-part';
 }
 
-/** La paire est-elle publiée ? Sous `SEUIL_PUBLICATION`, il faut qu'elle soit relue et pas jugée non équivalente. */
-export function estPubliee(c: Pick<Correspondance, 'relecture' | 'pourcentage'>): boolean {
-  return c.pourcentage >= SEUIL_PUBLICATION || (c.relecture !== null && placeDe(c) !== 'ecartee');
+/**
+ * La paire est-elle publiée ? Sous `SEUIL_PUBLICATION`, il faut qu'elle soit relue et pas jugée non équivalente, ou que ce
+ * soit le cours le plus proche d'une université qui n'a rien de mieux.
+ */
+export function estPubliee(c: Pick<Correspondance, 'relecture' | 'pourcentage' | 'plusProche'>): boolean {
+  return c.pourcentage >= SEUIL_PUBLICATION || c.plusProche === true || (c.relecture !== null && placeDe(c) !== 'ecartee');
 }
 
 /** Ordre d'affichage : le meilleur avis d'abord ; à avis égal, un cours vu dans une liste de cours donnés, puis le % le plus haut. */

@@ -11,6 +11,7 @@ const fichier: FichierCorrespondances = {
   correspondances: [
     { sigle: 'INF1', coursHote: 'A1', pourcentage: (2 / 3) * 100, notionsCouvertes: [n('a'), n('c')], notionsManquantes: [n('b')], poly: charge, hote: { credits: 5, heures: null }, relecture: { jugement: 'elevee', raison: 'Même contenu.', relueLe: '2026-12-22' } },
     { sigle: 'INF1', coursHote: 'A2', pourcentage: 0, notionsCouvertes: [], notionsManquantes: [n('a'), n('b'), n('c')], poly: charge, hote: { credits: null, heures: null }, horsListe: true, relecture: null },
+    { sigle: 'INF2', coursHote: 'A2', pourcentage: 0, notionsCouvertes: [], notionsManquantes: [n('a'), n('b'), n('c')], poly: charge, hote: { credits: null, heures: null }, plusProche: true, relecture: { jugement: 'pas-equivalent', raison: 'Autre matière.', relueLe: '2026-12-23' } },
   ],
 };
 
@@ -20,6 +21,7 @@ describe('forme abrégée des correspondances', () => {
   });
 
   it('n’écrit les notions d’un cours de Poly qu’une fois', () => {
-    expect(JSON.stringify(abreger(fichier, () => [n('a'), n('b'), n('c')])).match(/notion a/g)).toHaveLength(1);
+    const { poly } = abreger(fichier, () => [n('a'), n('b'), n('c')]);
+    expect(JSON.stringify(poly['INF1']).match(/notion a/g)).toHaveLength(1);
   });
 });

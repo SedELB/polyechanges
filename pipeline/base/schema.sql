@@ -65,6 +65,7 @@ CREATE TABLE liens (
   raison      TEXT,
   relu_le     TEXT,
   hors_liste  INTEGER NOT NULL DEFAULT 0,
+  plus_proche INTEGER NOT NULL DEFAULT 0,  -- 1 : pas un équivalent, mais ce que l'université a de plus proche
   PRIMARY KEY (sigle, cours)
 ) STRICT;
 CREATE INDEX liens_par_cours ON liens(cours);

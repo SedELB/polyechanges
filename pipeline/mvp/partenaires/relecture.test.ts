@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { developper, FICHIERS, placeDe, type FichierCorrespondancesAbrege } from '../../../shared/mvp/index.js';
+import { developper, FICHIERS, placeDe, type CoursPolyResume, type FichierCorrespondancesAbrege, type FichierCoursHotes } from '../../../shared/mvp/index.js';
 import { DOSSIER_SORTIE, RELECTURE, UNIVERSITES_RETENUES } from '../config.js';
 import { ajouterRelectures, avisRetenu, empreintePaire, lireRelecture, type FichierRelecture, type PaireRelue } from './relecture.js';
 
@@ -41,6 +41,18 @@ describe('relecture', () => {
         (x) => (avis.get(`${u}|${x.sigle}|${x.coursHote}`) ?? 0) < (placeDe(x) === 'equivalente' ? 2 : 1) || x.relecture === null,
       );
       expect(insuffisantes.map((x) => `${x.sigle} ${x.coursHote}`), u).toEqual([]);
+    }
+  });
+
+  it('aucun avis favorable ne s’est perdu parce que la description a changé après la lecture', () => {
+    const lire = <T>(chemin: string): T => JSON.parse(readFileSync(join(DOSSIER_SORTIE, chemin), 'utf8')) as T;
+    const compares = new Set(lire<CoursPolyResume[]>(FICHIERS.equivalences()).filter((c) => c.raison === null).map((c) => c.sigle));
+    const favorables = lireRelecture(RELECTURE).paires.filter((p) => compares.has(p.sigle) && avisRetenu(p).jugement !== 'pas-equivalent');
+    for (const u of UNIVERSITES_RETENUES) {
+      const comparables = new Set(lire<FichierCoursHotes>(FICHIERS.coursHotes(u)).cours.filter((c) => c.comparaison === 'comparee').map((c) => c.id));
+      const publiees = new Set(lire<FichierCorrespondancesAbrege>(FICHIERS.correspondances(u)).paires.map((p) => `${p.sigle} ${p.coursHote}`));
+      const perdues = favorables.filter((p) => p.universite === u && comparables.has(p.coursHote)).map((p) => `${p.sigle} ${p.coursHote}`);
+      expect(perdues.filter((p) => !publiees.has(p)), u).toEqual([]);
     }
   });
 
