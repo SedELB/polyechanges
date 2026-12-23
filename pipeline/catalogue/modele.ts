@@ -24,7 +24,7 @@ const categorie = z.enum(Object.keys(CATEGORIES) as [Categorie, ...Categorie[]])
 /** La principale d'abord. Vide quand la page ne dit pas de quoi parle le cours (« Sujets spéciaux » sans sujet). */
 const categories = z.array(categorie).max(2);
 
-const langue = z.enum(['ko', 'en']);
+const langue = z.enum(['ko', 'en', 'zh']);
 const texte = z.string().min(1);
 /**
  * Texte publié par l'université, avec ses traductions. `null` : pas encore traduit. `enPublie` : la version anglaise
@@ -63,7 +63,7 @@ export const coursCatalogue = z.object({
   categories: categories.nullable(),
   credits: z.number().positive().nullable(),
   /** Heures par semaine. */
-  heures: z.object({ cours: z.number(), laboratoire: z.number() }).nullable(),
+  heures: z.object({ cours: z.number(), laboratoire: z.number(), travauxDiriges: z.number().positive().optional() }).nullable(),
   type: z.object({ original: texte, fr: texte }).nullable(),
   /** `texte` garde la nuance « printemps et automne » ou « printemps ou automne ». */
   sessions: z.object({ liste: z.array(z.enum(['printemps', 'automne'])).min(1), texte }).nullable(),
@@ -85,6 +85,8 @@ export type CoursLu = Omit<CoursCatalogue, 'titre' | 'description' | 'categories
   /** Titre anglais publié à côté d'un titre coréen. */
   titreAnglais: string | null;
   description: string | null;
+  /** Donnée quand la description est en chinois : un titre ou un texte anglais peut citer quelques mots chinois. */
+  langueDescription?: 'zh';
 };
 
 /** `en` seulement quand l'université ne publie pas de version anglaise. */

@@ -1,0 +1,1468 @@
+{
+  "par": "IA (Claude Sonnet 5.6)",
+  "le": "2026-12-22",
+  "cours": {
+    "sjtu-cn:CS2810J": {
+      "empreinte": "4a0fc4ed5d7ba8a3",
+      "titre": {
+        "fr": "Structures de données et algorithmes"
+      },
+      "description": {
+        "fr": "Introduction à l'analyse asymptotique des algorithmes et à la notation grand O; algorithmes de recherche et de tri; structures de données fondamentales, dont les files de priorité, les tables de hachage, les arbres binaires, les arbres binaires de recherche, les arbres de recherche équilibrés et les graphes; algorithmes de base sur les graphes; introduction à la programmation dynamique."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "sjtu-cn:CS3620J": {
+      "empreinte": "b874a22d71f22ed2",
+      "titre": {
+        "fr": "Principes mathématiques de l'intelligence artificielle"
+      },
+      "description": {
+        "fr": "Ce cours présente les fondements mathématiques de l'IA : incertitude et information; optimisation; apprentissage par renforcement, depuis les bandits à plusieurs bras jusqu'aux méthodes acteur-critique, en passant par les processus de décision markoviens, les équations de Bellman, l'apprentissage par différence temporelle et le théorème du gradient de politique; et approximation de fonctions."
+      },
+      "categories": [
+        "ia",
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:CS4440J": {
+      "empreinte": "47a4fdf8d20cdc1d",
+      "titre": {
+        "fr": "Réseaux"
+      },
+      "description": {
+        "fr": "Ce cours constitue une introduction à une vaste catégorie de réseaux, dont les réseaux sociaux, les réseaux informatiques, les réseaux d'échanges commerciaux, etc. Plus précisément, nous présentons comment ces réseaux sont connectés, comment ils se forment, comment les processus et les transactions s'y déroulent, et comment ils sont transformés et interconnectés dans le monde moderne. Les étudiants apprendront à élaborer et à appliquer des modèles et des outils mathématiques issus de la théorie des graphes, des probabilités et de la théorie des jeux afin d'analyser des processus de réseau, par exemple comment les opinions et les modes se répandent dans les réseaux, comment les publicités commanditées sont conçues, comment le contenu Web est affiché, comment fonctionnent les systèmes de recommandation, etc."
+      },
+      "categories": [
+        "algorithmes",
+        "interfaces"
+      ]
+    },
+    "sjtu-cn:CS4450J": {
+      "empreinte": "2550aced8fcd0d12",
+      "titre": {
+        "fr": "Introduction à l'apprentissage automatique"
+      },
+      "description": {
+        "fr": "Ce cours vise à offrir une introduction à l'apprentissage automatique avec quelques applications pratiques en R. La perspective adoptée est plus statistique qu'informatique. Les techniques classiques d'apprentissage supervisé et non supervisé seront toutes deux abordées, mais l'accent sera davantage mis sur les variantes de la régression. En suivant ce cours, les étudiants sont censés acquérir les notions mathématiques de base qui sous-tendent les méthodes courantes d'apprentissage automatique. De plus, les étudiants apprendront à programmer en R et à résoudre des problèmes concrets."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "sjtu-cn:CS4620J": {
+      "empreinte": "c1ee58cdeeeddf74",
+      "titre": {
+        "fr": "Apprentissage par renforcement"
+      },
+      "description": {
+        "fr": "L'apprentissage par renforcement (RL) est un paradigme clé de l'apprentissage automatique dans lequel des agents autonomes apprennent un comportement optimal en interagissant avec un environnement, sans supervision par étiquettes, en utilisant des signaux de récompense comme rétroaction. Contrairement à l'apprentissage profond supervisé, le RL vise la prise de décisions séquentielles en situation d'incertitude. Ce cours présente la théorie et la pratique fondamentales du RL : processus de décision markoviens, programmation dynamique, méthodes de Monte-Carlo et par différence temporelle, apprentissage Q, réseaux Q profonds et algorithmes de gradient de politique. Les étudiants implémentent des algorithmes standards en Python et les appliquent à des tâches de commande de référence. Des applications en robotique, en IA de jeu, en traitement du langage naturel et dans les systèmes de décision intelligents sont abordées tout au long du cours."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "sjtu-cn:CS4650J": {
+      "empreinte": "b498be334f8bf4df",
+      "titre": {
+        "fr": "Grands modèles de langage"
+      },
+      "description": {
+        "fr": "Ce cours présente les grands modèles de langage à la fois comme des artefacts scientifiques et comme des systèmes d'ingénierie. Les étudiants étudient le cycle de vie complet des LLM modernes, de la segmentation en jetons et des architectures Transformer au préentraînement, au post-entraînement, à l'ajustement fin supervisé, à l'alignement sur les préférences, à l'évaluation, à la génération augmentée par récupération, aux agents et à la génération multimodale. Le cours met l'accent sur des expériences reproductibles à petite échelle qui aident les étudiants à comprendre comment ces systèmes fonctionnent en pratique, ce qu'ils font bien, où ils échouent, et comment ils devraient être évalués et encadrés de façon responsable."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "sjtu-cn:CS4750J": {
+      "empreinte": "e35e7c2a43284976",
+      "titre": {
+        "fr": "Introduction à la cryptographie"
+      },
+      "description": {
+        "fr": "Ce cours est centré sur la compréhension de la cryptologie, c'est-à-dire l'étude des techniques permettant de sécuriser l'information, les transactions ou les calculs numériques. Ce cours est bâti autour d'une idée simple : on a plus de chances d'être en sécurité après avoir compris le « pourquoi » plutôt que le « comment ». Par conséquent, pour préparer au mieux les étudiants à un paysage de la sécurité en évolution rapide, ce cours met l'accent sur les principes clés qui sous-tendent la cryptologie. Ainsi, les cours magistraux de même que les travaux et les examens comporteront une part juste, mais raisonnable, de contenu mathématique."
+      },
+      "categories": [
+        "securite"
+      ]
+    },
+    "sjtu-cn:CS4770J": {
+      "empreinte": "fe12603aeae933a1",
+      "titre": {
+        "fr": "Introduction aux algorithmes"
+      },
+      "description": {
+        "fr": "Dans ce cours, notre but est de comprendre les algorithmes, c'est-à-dire d'étudier les techniques courantes pour résoudre systématiquement des problèmes informatiques. Notre objectif n'est pas de présenter une longue liste d'algorithmes, mais plutôt de réfléchir ensemble à leur conception et à leur évaluation. Tout au long du trimestre, nous rencontrerons divers types de problèmes informatiques et, après nous être assurés de bien les comprendre, nous concevrons des méthodes appropriées dont l'exactitude et l'efficacité seront évaluées en profondeur. À la fin du cours, les étudiants devraient avoir acquis des connaissances non seulement sur les algorithmes eux-mêmes, mais surtout sur la façon de réfléchir pour élaborer de nouvelles méthodes efficaces et efficientes afin de résoudre des problèmes informatiques."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "sjtu-cn:CS4800J": {
+      "empreinte": "e9241097eb838727",
+      "titre": {
+        "fr": "Génie logiciel"
+      },
+      "description": {
+        "fr": "Accent sur le processus de développement logiciel en groupe d'un système logiciel vaste et complexe au service d'un bien social. Aspects pragmatiques de la production de systèmes logiciels, portant sur les principes de structuration, les méthodologies de conception et l'analyse formelle et informelle. Une documentation de projet importante est exigée. Projets en équipe obligatoires."
+      },
+      "categories": [
+        "genie-logiciel"
+      ]
+    },
+    "sjtu-cn:CS4810J": {
+      "empreinte": "160df29a31fd9982",
+      "titre": {
+        "fr": "Génie logiciel agentique"
+      },
+      "description": {
+        "fr": "Ce cours présente une double perspective du génie logiciel, qui traduit l'intention humaine en systèmes logiciels exécutables. D'une part, nous présentons le génie logiciel sous l'angle classique, c'est-à-dire comment des ingénieurs logiciels humains peuvent bâtir des systèmes logiciels complexes, y compris des techniques comme le modèle en V, la gestion de versions, les tests et le débogage de logiciels, ainsi que le CI/CD, qui jette les bases de la civilisation de l'infrastructure TI moderne; d'autre part, nous présentons comment des agents d'IA peuvent automatiser la pratique du SE (génie logiciel) pour accélérer le processus de construction tout en gardant sous contrôle les hallucinations inhérentes aux modèles. Nous attendons des étudiants qu'ils puissent, après le cours, bâtir leur propre solution agentique pour construire et maintenir des logiciels complexes. Ce cours comprend des cours magistraux et des expérimentations. Les étudiants sont évalués de façon continue à partir de leurs projets de cours."
+      },
+      "categories": [
+        "genie-logiciel",
+        "ia"
+      ]
+    },
+    "sjtu-cn:CS4820J": {
+      "empreinte": "dfbcea0fb1e51c7e",
+      "titre": {
+        "fr": "Introduction aux systèmes d'exploitation"
+      },
+      "description": {
+        "fr": "Ce cours est bâti autour de la conception et du développement des systèmes d'exploitation (OS). Après nous être concentrés sur la communication interprocessus et le multifil, nous étudions comment gérer la mémoire, le matériel, les systèmes de fichiers et la sécurité. Alors que les cours magistraux portent sur la conception théorique d'un OS, les devoirs, les laboratoires et le projet offrent aux étudiants davantage de pratique concrète. Linux sert d'OS de référence, et diverses tâches sont réalisées au niveau du noyau (modules ou code source) ainsi qu'au moyen de la technologie eBPF. Les étudiants peuvent choisir de s'inscrire à CS4820 seulement ou en même temps à CS4820 et à CS4821."
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "sjtu-cn:CS4821J": {
+      "empreinte": "de042d61d991f3e1",
+      "titre": {
+        "fr": "Introduction aux systèmes d'exploitation : laboratoire associé"
+      },
+      "description": {
+        "fr": "Il s'agit d'un cours axé sur des projets et des laboratoires dans lequel les étudiants réalisent des tâches plus avancées que dans CS4820. Le but de ce cours est de permettre aux étudiants d'approfondir leur compréhension des concepts développés dans CS4820. Les étudiants qui prévoient poursuivre leurs études dans des domaines comme les systèmes ou le développement logiciel devraient grandement profiter de ce contenu supplémentaire. Ce cours doit être suivi en même temps que CS4820."
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "sjtu-cn:CS4830J": {
+      "empreinte": "def73518c6d94fdd",
+      "titre": {
+        "fr": "Construction de compilateurs"
+      },
+      "description": {
+        "fr": "Introduction aux techniques de compilation, dont les algorithmes d'analyse syntaxique, le traitement sémantique et l'optimisation. Les étudiants implémentent un compilateur pour un langage de programmation substantiel à l'aide d'un système de génération de compilateurs."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "sjtu-cn:CS4840J": {
+      "empreinte": "fdf350962a151e44",
+      "titre": {
+        "fr": "Systèmes de bases de données"
+      },
+      "description": {
+        "fr": "Ce cours présente les principes, la conception et la mise en œuvre des systèmes de bases de données relationnelles. Les étudiants apprennent la modélisation des données entité-association et sa transposition en schémas relationnels, la théorie des bases de données relationnelles, y compris les dépendances fonctionnelles et la normalisation, le SQL pour définir et interroger des bases de données, et la programmation d'applications de bases de données avec PL/pgSQL et Python. Ils acquièrent aussi une compréhension conceptuelle du traitement des requêtes, des transactions et de la concurrence, et sont initiés aux systèmes de bases de données modernes comme les bases de données NoSQL et vectorielles. Tous les travaux pratiques utilisent le SGBD PostgreSQL."
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "sjtu-cn:CS4880J": {
+      "empreinte": "d44c600010cef9eb",
+      "titre": {
+        "fr": "Vision par ordinateur"
+      },
+      "description": {
+        "fr": "Ce cours présente les fondements et la pratique moderne de la vision par ordinateur. Les étudiants apprennent les tâches fondamentales (classification d'images, détection d'objets, segmentation d'images, compréhension de vidéos et vision 3D) ainsi que les modèles d'apprentissage profond qui les rendent possibles, dont les CNN, les RNN, les mécanismes d'attention et les Transformers. Le cours combine les approches classiques et les techniques de pointe, avec des laboratoires pratiques et un projet d'équipe d'un trimestre qui mettent l'accent sur l'implémentation pratique et l'évaluation à l'aide de PyTorch."
+      },
+      "categories": [
+        "images",
+        "ia"
+      ]
+    },
+    "sjtu-cn:CS4890J": {
+      "empreinte": "b458cafa599efdb1",
+      "titre": {
+        "fr": "Réseaux informatiques"
+      },
+      "description": {
+        "fr": "Ce cours couvre l'architecture de base des systèmes, la pile de protocoles ainsi que les algorithmes et les protocoles des réseaux de communication informatiques. Les étudiants acquerront les connaissances de base sur les architectures de réseaux informatiques, les services, les applications et les modèles de protocoles; étudieront les protocoles des différentes couches, dont les couches physique, liaison de données, réseau et transport; comprendront les supports de transmission, la commutation, l'arbitrage de l'accès multiple, le routage, le contrôle de la congestion, le contrôle de flux, la multidiffusion et la sécurité; et apprendront en détail l'architecture de l'Internet."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "sjtu-cn:CS4920J": {
+      "empreinte": "e5d1a4677a3ef49e",
+      "titre": {
+        "fr": "Introduction à l'intelligence artificielle"
+      },
+      "description": {
+        "fr": "Ce cours offre une vue d'ensemble et une introduction à l'intelligence artificielle : les composantes de base des systèmes intelligents (recherche, raisonnement en contexte de certitude et d'incertitude, prise de décision, apprentissage), quelques algorithmes clés et leurs applications."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "sjtu-cn:DS4720J": {
+      "empreinte": "189f33234f409d13",
+      "titre": {
+        "fr": "Méthodes et outils pour les mégadonnées"
+      },
+      "description": {
+        "fr": "Au carrefour de l'informatique, de la science des données et du génie informatique, ce cours porte sur la compréhension des outils et des méthodes courants pour traiter les mégadonnées, c'est-à-dire des données beaucoup trop volumineuses pour tenir sur un seul ordinateur, même doté du plus grand espace disque offert à ce jour. En particulier, nous commençons par une introduction approfondie à la conception de systèmes répartis pour les mégadonnées, avant d'étudier l'utilisation de méthodes avancées conçues pour s'exécuter sur des grappes de mégadonnées. À la fin de ce cours, les étudiants acquièrent une compréhension à la fois théorique et pratique des algorithmes modernes d'analyse de données ainsi que des technologies et des cadres de mégadonnées les plus avancés. Au fil du trimestre, ils apprennent à concevoir, à déployer et à développer des logiciels pour traiter les mégadonnées."
+      },
+      "categories": [
+        "donnees",
+        "systemes"
+      ]
+    },
+    "sjtu-cn:DS4721J": {
+      "empreinte": "1aa718b98ae9c79d",
+      "titre": {
+        "fr": "Méthodes et outils pour les mégadonnées"
+      },
+      "description": {
+        "fr": "Ce cours offre une introduction à l'analyse des mégadonnées. Il est centré sur la compréhension des algorithmes de mégadonnées ainsi que des technologies et des cadres de mégadonnées."
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "sjtu-cn:DS4760J": {
+      "empreinte": "2d588963f85c67e4",
+      "titre": {
+        "fr": "Fouille de données"
+      },
+      "description": {
+        "fr": "Fouille de données, données de graphes, méthodes à noyaux, réduction de la dimensionnalité, fouille de séquences, regroupement, regroupement fondé sur des représentants, regroupement hiérarchique, regroupement fondé sur la densité, regroupement spectral, classification, arbres de décision, analyse discriminante linéaire, machines à vecteurs de support, analyse en composantes principales, décomposition en valeurs singulières, moteurs de recherche, systèmes de recommandation, données de grande dimension, données à grande échelle."
+      },
+      "categories": [
+        "donnees",
+        "ia"
+      ]
+    },
+    "sjtu-cn:DS4761J": {
+      "empreinte": "c59acfcdcfe7414c",
+      "titre": {
+        "fr": "Fouille de données et apprentissage automatique"
+      },
+      "description": {
+        "fr": "Le cours couvre les algorithmes de fouille de données et d'apprentissage automatique pour l'analyse de jeux de données modernes. L'accent sera mis sur les questions statistiques (p. ex. le biais du modèle, le surapprentissage et l'interprétation des résultats) et les questions de calcul (p. ex. la complexité algorithmique, les implémentations efficaces) qui se posent dans les applications contemporaines."
+      },
+      "categories": [
+        "donnees",
+        "ia"
+      ]
+    },
+    "sjtu-cn:ECE2150J": {
+      "empreinte": "5873168c8587b23f",
+      "titre": {
+        "fr": "Introduction aux circuits"
+      },
+      "description": {
+        "fr": "Ce cours offre une étude des fondements de l'analyse des circuits électriques, en présentant les lois et les techniques fondamentales pour analyser les circuits en courant continu et les circuits en régime dynamique. Les étudiants apprennent à appliquer les théorèmes des réseaux électriques, à concevoir des circuits de base à amplificateurs opérationnels et à caractériser le comportement des réseaux RLC dans les domaines temporel et fréquentiel. Les concepts sont consolidés par un laboratoire à suivre en même temps."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sjtu-cn:ECE2160J": {
+      "empreinte": "0e5899af3b214c2c",
+      "titre": {
+        "fr": "Introduction aux signaux et systèmes"
+      },
+      "description": {
+        "fr": "Ce cours initie les étudiants aux concepts de base de la théorie des systèmes linéaires à temps continu. L'analyse des systèmes à temps continu est abordée à la fois dans le domaine temporel et dans le domaine fréquentiel. Les sujets comprennent la linéarité, la réponse impulsionnelle, la convolution, la réponse en fréquence, le filtrage, les séries de Fourier, les transformées de Fourier, le théorème d'échantillonnage, la relation entre les systèmes à temps continu et à temps discret (si le temps le permet), les transformées de Laplace, la fonction de transfert d'un système, les pôles et les zéros, la stabilité. Les applications de ces techniques seront présentées à l'aide d'exemples tirés des circuits, du traitement du signal, des communications et de la commande. Des séances d'exercices hebdomadaires et des laboratoires de matériel et de logiciel sont également inclus dans ce cours."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:ECE2300J": {
+      "empreinte": "ecefbd18ae416889",
+      "titre": {
+        "fr": "Électromagnétisme I"
+      },
+      "description": {
+        "fr": "Ce cours est conçu pour couvrir les concepts de base de l'électromagnétisme. Plus précisément, les étudiants apprendront les principes de base de l'électrostatique et de la magnétostatique. De plus, les étudiants apprendront aussi les équations de Maxwell et les ondes électromagnétiques."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE2700J": {
+      "empreinte": "bc5015af978f31fe",
+      "titre": {
+        "fr": "Introduction à la conception logique"
+      },
+      "description": {
+        "fr": "Systèmes binaires et non binaires, algèbre de Boole, techniques de conception numérique, portes logiques, minimisation logique, circuits combinatoires standards, circuits séquentiels, bascules, synthèse de circuits séquentiels synchrones, PLA, ROM, RAM, circuits arithmétiques, conception assistée par ordinateur. Le laboratoire comprend des expériences de conception et de CAO."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "sjtu-cn:ECE2800J": {
+      "empreinte": "1fc32e715888e9e8",
+      "titre": {
+        "fr": "Programmation et introduction aux structures de données"
+      },
+      "description": {
+        "fr": "Techniques de développement d'algorithmes et de programmation efficace; tests et exactitude des programmes; syntaxe des langages de programmation et sémantique statique et à l'exécution; abstraction procédurale, récursivité et modes de passage des paramètres; type de données abstrait, héritage, gabarits et polymorphisme; types de données structurés, pointeurs, tableaux, structures de données chaînées, piles et files."
+      },
+      "categories": [
+        "programmation",
+        "algorithmes"
+      ]
+    },
+    "sjtu-cn:ECE3110J": {
+      "empreinte": "5dfe34548859c0d6",
+      "titre": {
+        "fr": "Circuits électroniques"
+      },
+      "description": {
+        "fr": "Ce cours couvre l'analyse et la conception de circuits électroniques analogiques utilisant des dispositifs à semi-conducteurs non linéaires et leur application dans des circuits fondamentaux comme les amplificateurs à un étage, les paires différentielles et les miroirs de courant. Les techniques d'analyse combinent la modélisation théorique et la simulation par ordinateur. Les étudiants emploient des modèles de dispositifs et des approximations pour l'analyse manuelle de circuits, puis utilisent des outils de simulation pour vérifier leurs résultats. Le cours comprend un volet en laboratoire dans lequel les étudiants construisent, mesurent et caractérisent des circuits, ce qui permet de valider concrètement les concepts théoriques."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sjtu-cn:ECE3120J": {
+      "empreinte": "69625c6ff435c9ba",
+      "titre": {
+        "fr": "Circuits intégrés numériques"
+      },
+      "description": {
+        "fr": "Ce cours est conçu pour présenter les principes et les concepts des circuits intégrés CMOS. Le cours commencera par les principes des dispositifs : les diodes à jonction p-n et les transistors à effet de champ métal-oxyde-semi-conducteur (MOSFET). Le cours est ensuite développé pour présenter la brique de base des circuits numériques : un inverseur CMOS permettant de convertir « 0 » en « 1 » et « 1 » en « 0 ». Le délai, la consommation d'énergie et la surface du dessin des masques seront analysés et optimisés. Des circuits plus complexes, comme les logiques combinatoires, les registres et les mémoires, seront abordés à la fin. Après le cours, les étudiants devraient pouvoir concevoir de façon autonome des circuits intégrés à logique statique à grande échelle et en dessiner les masques, par exemple des calculatrices, des multiplicateurs et des machines à états finis. Les laboratoires et les projets sont spécialement conçus pour aider les étudiants à acquérir des compétences en conception logicielle de circuits à l'aide de Cadance."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sjtu-cn:ECE3200J": {
+      "empreinte": "d52b50c4cc52f2f0",
+      "titre": {
+        "fr": "Introduction aux dispositifs à semi-conducteurs"
+      },
+      "description": {
+        "fr": "Ce cours vise à présenter les principes et les concepts des circuits intégrés CMOS. Le cours commencera par les principes des dispositifs : diodes à jonction p-n et transistors à effet de champ métal-oxyde-semi-conducteur (MOSFET). Le cours est ensuite développé pour présenter le bloc de base des circuits numériques : un inverseur CMOS qui convertit « 0 » en « 1 » et « 1 » en « 0 ». Le délai, la consommation de puissance et la surface de la topologie seront analysés et optimisés. Des circuits plus complexes, comme la logique combinatoire, les registres et les mémoires, seront abordés à la fin. Après le cours, les étudiants devraient être capables de concevoir de façon autonome des circuits intégrés logiques statiques à grande échelle et d'en réaliser la topologie, comme des calculatrices, des multiplicateurs et des machines à états finis. Les laboratoires et les projets sont spécialement conçus pour aider les étudiants à acquérir des compétences en conception logicielle de circuits avec Cadance."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sjtu-cn:ECE3300J": {
+      "empreinte": "6f5b28940fd8f18a",
+      "titre": {
+        "fr": "Électromagnétisme II"
+      },
+      "description": {
+        "fr": "Champs électromagnétiques variant dans le temps et équations de Maxwell. Propagation, réflexion et transmission des ondes planes. Optique géométrique. Rayonnement et antennes. Applications des ondes électromagnétiques aux systèmes. Le volet laboratoire consiste en des expériences comportant des mesures micro-ondes et optiques ainsi que la conception de systèmes pratiques."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE3340J": {
+      "empreinte": "f8daca01a63d90a8",
+      "titre": {
+        "fr": "Principes d'optique"
+      },
+      "description": {
+        "fr": "Ce cours présente les principes de base de l'optique. Les sujets comprennent les sources de lumière et la propagation de la lumière, l'optique géométrique, les lentilles et l'imagerie, le tracé de rayons et les aberrations des lentilles; l'interférence des ondes lumineuses, les faisceaux de lumière cohérents et incohérents, la diffraction de Fresnel et de Fraunhofer, et d'autres sujets choisis d'optique moderne."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE3510J": {
+      "empreinte": "b98d172d6a6e221a",
+      "titre": {
+        "fr": "Traitement et analyse numériques des signaux"
+      },
+      "description": {
+        "fr": "Ce cours couvre les principes fondamentaux et les applications du traitement numérique des signaux. La discussion préliminaire porte sur les systèmes linéaires à temps discret et invariants dans le temps et comprend les trois représentations utilisant la réponse impulsionnelle, l'équation aux différences et la transformée de Fourier. Certains sujets pratiques, comme l'échantillonnage et la quantification, sont aussi couverts. Du côté du calcul, la transformée de Fourier discrète (DFT) est traitée en détail et des algorithmes efficaces sont présentés. La transformée en z et son application à l'analyse des systèmes linéaires à temps discret sont étudiées. Pour faciliter les applications réelles, la conception de filtres numériques est examinée sous tous ses aspects, dont le fenêtrage, l'ondulation constante, l'invariance impulsionnelle et la transformation bilinéaire. L'utilisation de MATLAB et d'autres plateformes de programmation est encouragée pour réaliser les devoirs et le projet."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:ECE3700J": {
+      "empreinte": "0e728ffc60153b7b",
+      "titre": {
+        "fr": "Introduction à l'organisation des ordinateurs"
+      },
+      "description": {
+        "fr": "Ce cours vise à couvrir les concepts de base de l'organisation et du matériel des ordinateurs. Instructions exécutées par un processeur et façon d'utiliser ces instructions dans des programmes simples en langage d'assemblage. Concept de programme enregistré. Chemin de données et unité de commande pour plusieurs mises en œuvre d'un processeur. Évaluation des performances, pipeline, caches, mémoire virtuelle, entrées/sorties."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "sjtu-cn:ECE3730J": {
+      "empreinte": "89d22ac891bbcad0",
+      "titre": {
+        "fr": "Conception de systèmes à base de microprocesseurs"
+      },
+      "description": {
+        "fr": "Ce cours vise à couvrir différents aspects des systèmes à base de microprocesseurs et comprend des séances de cours magistraux et de laboratoire. Les sujets comprennent la carte mémoire du microprocesseur, le développement logiciel, la simulation, le débogage et les tests; l'interfaçage matériel et logiciel; les principes des interruptions; la configuration et la commande de périphériques pour les minuteries, UART, ADC, PWM, I2C et d'autres dispositifs externes. Des expériences avec des installations de laboratoire spécialement conçues aideront les étudiants à acquérir des compétences en développement de logiciels embarqués avec les langages de programmation assembleur et C."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "sjtu-cn:ECE4010J": {
+      "empreinte": "f17083ac2616bff7",
+      "titre": {
+        "fr": "Méthodes probabilistes en ingénierie"
+      },
+      "description": {
+        "fr": "Ce premier cours de probabilités et statistique offre une large introduction au domaine. L'accent est mis sur la transmission des concepts fondamentaux qui prépareront les étudiants à des cours plus avancés en statistique (statistique bayésienne, régression avancée) ainsi que dans des domaines appliqués (analyse de données, apprentissage automatique, mathématiques financières). Le cours met l'accent sur des mathématiques rigoureuses (une base solide en calcul à plusieurs variables et une familiarité avec les matrices, les déterminants, les valeurs propres, etc. sont tenues pour acquises), une compréhension approfondie des concepts pertinents, ainsi que le sens et l'interprétation des résultats mathématiques en statistique dans la vie réelle. Le premier tiers du cours est consacré à une introduction à la théorie des probabilités, tandis que les deux derniers tiers portent sur les méthodes statistiques."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:ECE4110J": {
+      "empreinte": "7015323a845e3bb3",
+      "titre": {
+        "fr": "Circuits micro-ondes I"
+      },
+      "description": {
+        "fr": "Théorie des lignes de transmission, lignes microruban et coplanaires, paramètres S, graphes de fluence, réseaux d'adaptation, coupleurs directifs, filtres passe-bas et passe-bande, détecteurs à diodes. Conception, fabrication et mesures (1-10GHz) de micro-ondes"
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE4130J": {
+      "empreinte": "5366a6ce88924488",
+      "titre": {
+        "fr": "Circuits amplificateurs monolithiques"
+      },
+      "description": {
+        "fr": "Principes de fonctionnement et considérations de conception des circuits CMOS, en particulier des amplificateurs opérationnels avec ou sans rétroaction. Les principaux sujets comprennent : la réponse en fréquence, la rétroaction négative, les amplificateurs opérationnels et la stabilité des amplificateurs opérationnels. Du côté du projet, en tant que cours comportant une expérience majeure de conception (MDE), ce cours permet aux étudiants de parcourir un processus complet de conception de circuits, depuis la naissance d'un concept jusqu'à la simulation, aux essais sur plaquette d'expérimentation, à la topologie de la carte de circuit imprimé (PCB) et enfin à la démonstration des fonctions conçues."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sjtu-cn:ECE4140J": {
+      "empreinte": "d18e9e22c77f7c15",
+      "titre": {
+        "fr": "Introduction aux MEMS"
+      },
+      "description": {
+        "fr": "Systèmes microélectromécaniques (MEMS), dispositifs et technologies. Techniques de micro-usinage et de microfabrication, dont le traitement planaire de couches minces, la gravure du silicium, le collage de plaquettes, la photolithographie, le dépôt et la gravure. Mécanismes de transduction et modélisation dans différents domaines d'énergie. Analyse de capteurs et d'actionneurs micro-usinés capacitifs, piézorésistifs et thermiques, et de leurs applications."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sjtu-cn:ECE4200J": {
+      "empreinte": "c2704e54f142b6ea",
+      "titre": {
+        "fr": "Principes physiques sous-jacents aux appareils intelligents"
+      },
+      "description": {
+        "fr": "Ce cours offre une introduction générale à la physique qui sous-tend les dispositifs à l'état solide. Les sujets généraux comprennent : introduction à la mécanique quantique; conducteurs de basse dimension; structure de bandes électroniques; transport balistique; génération-recombinaison de porteurs; processus de diffusion et de dérive des porteurs minoritaires; absorption et émission de lumière; effets magnétiques; dispositifs optoélectroniques de basse dimension et transistors CMOS. En plus d'étudier ces sujets, les étudiants doivent avoir une assez bonne compréhension des sujets de recherche avancés actuels dans les domaines connexes en lisant des articles de recherche dans les meilleures revues."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sjtu-cn:ECE4210J": {
+      "empreinte": "c73707a863fc9716",
+      "titre": {
+        "fr": "Propriétés des transistors"
+      },
+      "description": {
+        "fr": "Ce cours propose une exploration de la physique des dispositifs à semi-conducteurs, en reliant les principes de fonctionnement sous-jacents aux applications électroniques modernes. Il commence par les diodes fondamentales à jonction PN et progresse vers une analyse des BJT et des FET, dont les JFET et les HEMT. Le programme s'étend aux technologies de pointe comme les MOSFET et les transistors en couches minces (TFT) pour les écrans, ainsi que les architectures à grilles multiples, le FinFET et au-delà. Le cours vise à bâtir une solide compréhension physique pouvant s'appliquer aux dispositifs à semi-conducteurs actuels et futurs."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sjtu-cn:ECE4230J": {
+      "empreinte": "15b87f9de4b75397",
+      "titre": {
+        "fr": "Laboratoire de dispositifs à l'état solide"
+      },
+      "description": {
+        "fr": "Ce cours couvrira les principes de base des procédés de fabrication des dispositifs à semi-conducteurs et des circuits intégrés modernes, et offrira une expérience pratique de la fabrication et de la mesure de dispositifs à semi-conducteurs."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sjtu-cn:ECE4270J": {
+      "empreinte": "e3bc76ef184d1af9",
+      "titre": {
+        "fr": "Conception VLSI I"
+      },
+      "description": {
+        "fr": "Cours magistraux et travaux de laboratoire visant à initier les étudiants à la mise en œuvre de systèmes intégrés au niveau des masques, avec un accent sur la synthèse aux niveaux architectural et système. Les sujets comprennent le flot ASIC de la logique combinatoire, les machines à états finis, la logique séquentielle, les microprocesseurs, les E/S, les blocs de mémoire, le parallélisme, la distribution de l'horloge et de l'alimentation, ainsi que des sujets avancés de conception comme les systèmes à haute vitesse et les systèmes à réseaux de neurones."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sjtu-cn:ECE4310J": {
+      "empreinte": "3aa9f8e7285455ea",
+      "titre": {
+        "fr": "Optique pour l'ingénieur"
+      },
+      "description": {
+        "fr": "Ce cours couvre les principes électromagnétiques de la lumière et son interaction avec les matériaux avancés. L'enseignement est donné au moyen de cours théoriques et de projets numériques axés sur la conception inverse. L'évaluation repose sur des examens complets et des rapports techniques. L'accent est mis sur le lien entre l'optique théorique et la recherche contemporaine en photonique."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE4340J": {
+      "empreinte": "8a2a947029ad4315",
+      "titre": {
+        "fr": "Principes de photonique"
+      },
+      "description": {
+        "fr": "Introduction aux concepts fondamentaux de la propagation, du confinement et de la résonance des ondes lumineuses, et aux dispositifs optoélectroniques à semi-conducteurs. Des sujets choisis sur les applications et la recherche de pointe seront abordés, par exemple l'imagerie, les circuits intégrés photoniques, la communication par fibre optique, les écrans, les cellules solaires et les DEL, et la nanophotonique. Une séance de laboratoire sur les capteurs à fibre optique."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE4380J": {
+      "empreinte": "7bfa6807166a1281",
+      "titre": {
+        "fr": "Laboratoire avancé de lasers et d'optique"
+      },
+      "description": {
+        "fr": "Construction et conception d'optiques et de lasers; optique non linéaire; fibres optiques; détecteurs; communication optique; affichage; spectroscopie. Le projet exige la conception et le montage d'un système optique pratique."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE4410J": {
+      "empreinte": "5568676e5dfd1a79",
+      "titre": {
+        "fr": "Développement d'applications pour les entrepreneurs"
+      },
+      "description": {
+        "fr": "Meilleures pratiques en génie logiciel des applications et meilleures pratiques des entrepreneurs du logiciel en matière de conception, de production et de commercialisation d'applications. Les étudiants s'engageront dans la pratique concrète de l'entrepreneuriat en inventant, en construisant et en commercialisant réellement leurs propres applications mobiles."
+      },
+      "categories": [
+        "genie-logiciel"
+      ]
+    },
+    "sjtu-cn:ECE4411J": {
+      "empreinte": "0f5d33a0ba0618f2",
+      "titre": {
+        "fr": "Applications mobiles pour les entrepreneurs"
+      },
+      "description": {
+        "fr": "Ce cours porte sur l'approche globale du développement de services entrepreneuriaux à l'aide d'applications sur Android, iOS, RV, RA, voiture, drone, IdO, etc. Le cours abordera les meilleures pratiques en génie logiciel des applications mobiles et les meilleures pratiques des entrepreneurs du logiciel en matière de conception, de production et de commercialisation d'applications mobiles. Les étudiants s'engageront dans la pratique concrète de l'entrepreneuriat en inventant, en construisant et en commercialisant réellement leurs propres applications mobiles. Le cours n'enseigne pas aux étudiants comment programmer un appareil mobile; on s'attend à ce qu'ils l'apprennent par eux-mêmes."
+      },
+      "categories": [
+        "genie-logiciel"
+      ]
+    },
+    "sjtu-cn:ECE4500J": {
+      "empreinte": "0f77f21da950d5bb",
+      "titre": {
+        "fr": "Conception de fin d'études"
+      },
+      "description": {
+        "fr": "Il s'agit du cours de conception de fin d'études pour la majeure ECE. L'objectif pédagogique de ce cours est de donner à chaque étudiant une compréhension approfondie de la façon d'aborder par une démarche structurée des défis ouverts, et d'apprendre à innover et à appliquer les connaissances en ingénierie, en apparence fragmentées, acquises au JI à la conception et à la fabrication de véritables systèmes mécaniques, mécatroniques ou électriques/informatiques."
+      },
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "sjtu-cn:ECE4530J": {
+      "empreinte": "f90d059d1bb514b6",
+      "titre": {
+        "fr": "Prise de décision dans les villes intelligentes"
+      },
+      "description": {
+        "fr": "Introduction aux applications clés des villes intelligentes et aux problèmes de prise de décision pertinents. Concepts de véhicules connectés et autonomes, de systèmes de transport intelligents, de réseau électrique intelligent, de vie intelligente, d'environnement intelligent, d'économie intelligente, de gouvernance intelligente."
+      },
+      "categories": []
+    },
+    "sjtu-cn:ECE4550J": {
+      "empreinte": "40fe889ef3cbd0b9",
+      "titre": {
+        "fr": "Signaux et systèmes de communication numérique"
+      },
+      "description": {
+        "fr": "Techniques de transmission numérique dans les communications de données, avec application aux communications informatiques et spatiales; conception et détection de signaux numériques à faible taux d'erreur; techniques de transmission directe et avec rétroaction; filtres adaptés; modems, codage en blocs et codage convolutif; décodage de Viterbi."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "sjtu-cn:ECE4580J": {
+      "empreinte": "6010f5f628a3236a",
+      "titre": {
+        "fr": "Instrumentation et conception biomédicales"
+      },
+      "description": {
+        "fr": "Les étudiants conçoivent et construisent des instruments biomédicaux fonctionnels. Le matériel comprend des amplificateurs d'instrumentation et des filtres actifs construits à l'aide d'amplificateurs opérationnels. L'acquisition, le traitement, l'analyse et l'affichage des signaux sont réalisés. Les modules de projet comprennent la mesure du volume et des débits respiratoires, les biopotentiels (électrocardiogramme) et l'analyse optique de la saturation en oxygène du sang artériel (oxymétrie de pouls)."
+      },
+      "categories": [
+        "circuits",
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:ECE4600J": {
+      "empreinte": "19aa378947ed7247",
+      "titre": {
+        "fr": "Analyse et conception de systèmes de commande"
+      },
+      "description": {
+        "fr": "Ve460 est un cours d'introduction de premier cycle sur la commande par rétroaction. Il couvre la plupart des sujets fondamentaux de la commande classique, dont la simplification des schémas-blocs, la stabilité, la réponse temporelle, le lieu des racines et les techniques dans le domaine fréquentiel. Nous discutons en classe de nombreuses techniques d'analyse et de conception de la commande, et les étudiants peuvent perfectionner davantage leurs habiletés grâce à des devoirs soigneusement choisis. Les étudiants acquerront des connaissances de base et une intuition d'ingénieur en commande automatique, de sorte que, dans leur future carrière, lorsqu'ils feront face à un défi de commande par rétroaction, ils seront bien préparés et pourront accomplir le travail rapidement."
+      },
+      "categories": [
+        "robotique"
+      ]
+    },
+    "sjtu-cn:ECE4620J": {
+      "empreinte": "aba6a65d3637a4f5",
+      "titre": {
+        "fr": "Technologies de communication sans fil"
+      },
+      "description": {
+        "fr": "Les cours magistraux amènent les étudiants à se concentrer sur la matière analytique centrale du cours, accompagnée d'explications qualitatives et différentes pour faciliter leur compréhension. Les séances de laboratoire permettent aux étudiants d'utiliser les connaissances acquises en classe pour résoudre des problèmes réels et leur font aussi acquérir des compétences pratiques en construction, en mesure et en débogage. Les sujets comprennent le traitement du signal pour les communications sans fil, la synchronisation, la modélisation du canal sans fil, les techniques de modulation et l'apprentissage automatique pour les communications sans fil."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "sjtu-cn:ECE4700J": {
+      "empreinte": "17e0df5b5eb866ad",
+      "titre": {
+        "fr": "Architecture des ordinateurs"
+      },
+      "description": {
+        "fr": "Ce cours est une solution de remplacement à ECE4500J et peut être suivi comme cours de fin d'études (MDE). Il offre aux étudiants avancés une compréhension approfondie de la conception des processeurs modernes, en mettant en lumière les compromis architecturaux dans les processeurs avancés, les systèmes de mémoire et leurs interactions. Le cours met l'accent sur l'apprentissage pratique par la conception et la vérification d'un processeur ou de ses sous-systèmes à l'aide d'approches standards comme HDL, HLS ou d'autres simulateurs populaires d'architecture des ordinateurs, en intégrant les connaissances pertinentes acquises tout au long de leurs études au GC."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "sjtu-cn:ECE4710J": {
+      "empreinte": "2e26ae249d966b93",
+      "titre": {
+        "fr": "Introduction à la science des données"
+      },
+      "description": {
+        "fr": "Le cours couvrira les concepts et les compétences nécessaires pour aborder des problèmes réels d'analyse de données. Nous présenterons des concepts de probabilités, d'inférence statistique et d'apprentissage automatique. En travaillant sur des ensembles de données réels, vous développerez des compétences en programmation et en calcul scientifique (R et Python). Dans ce cours, vous apprendrez à construire à partir de zéro des modèles fondés sur les données pour éclairer la prise de décision."
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "sjtu-cn:ECE4711J": {
+      "empreinte": "05fe311e4737f192",
+      "titre": {
+        "fr": "Programmation parallèle appliquée avec des GPU"
+      },
+      "description": {
+        "fr": "Ce cours vise à enseigner le calcul parallèle et le développement d'applications pour les GPU. Le cours porte sur la pensée computationnelle, les formes de parallélisme, les modèles de programmation, la mise en correspondance des calculs parallèles avec le matériel, les structures de données efficaces, les paradigmes d'algorithmes parallèles efficaces et des études de cas d'applications."
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "sjtu-cn:ECE4730J": {
+      "empreinte": "e4bda0bab3313b34",
+      "titre": {
+        "fr": "Systèmes embarqués avancés"
+      },
+      "description": {
+        "fr": "Des cours magistraux, des expériences et des projets sont conçus pour initier l'étudiant aux bases du matériel, des logiciels et des algorithmes des systèmes embarqués."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "sjtu-cn:ECE4810J": {
+      "empreinte": "b38edb3d577cb6be",
+      "titre": {
+        "fr": "Conception de systèmes sur puce"
+      },
+      "description": {
+        "fr": "Ce cours présentera la motivation, la conception et l'utilisation des architectures et des systèmes modernes de systèmes sur puce (SoC). Il offre une couverture pratique de l'étendue du génie informatique dans le contexte des plateformes SoC, des concepts au silicium, dont la prise de décision en conception, les compromis, la conception conjointe matériel-logiciel et toutes les étapes de la conception d'un système SoC (du RTL au GDSII). Les principaux composants d'un SoC, comme les mémoires sur puce et les réseaux de communication, ainsi que les principales interfaces, comme les interfaces de sécurité, les interfaces multimédias, les interfaces d'alimentation et les interfaces de capteurs, seront abordés. Des plateformes SoC hétérogènes modernes largement utilisées dans l'industrie, comme les FPGA Xilinx, les SoC ARM, les FPGA Intel, les accélérateurs d'IA et d'autres, seront présentées. Les étudiants auront l'occasion de travailler avec certaines des plateformes SoC les plus populaires et d'acquérir une expérience pratique de conception au moyen de laboratoires, de projets et d'exercices."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "sjtu-cn:ECE4850J": {
+      "empreinte": "3eb46fb6704a3e86",
+      "titre": {
+        "fr": "Optimisation en apprentissage automatique"
+      },
+      "description": {
+        "fr": "L'optimisation en apprentissage automatique est un cours fondamental pour les étudiants des cycles supérieurs en théorie et applications de la commande. Dans ce cours, les méthodes d'optimisation, en particulier l'optimisation convexe, seront présentées, y compris la théorie et la conception d'algorithmes. Il deviendra la base de recherche pour l'apprentissage automatique et d'autres sujets en commande et en mathématiques."
+      },
+      "categories": [
+        "maths-signal",
+        "ia"
+      ]
+    },
+    "sjtu-cn:ECE4870J": {
+      "empreinte": "4de66a759dfd6654",
+      "titre": {
+        "fr": "Infographie interactive"
+      },
+      "description": {
+        "fr": "Matériel d'infographie, tracé de lignes, matricialisation, anticrénelage, interface utilisateur graphique (GUI), géométrie affine, géométrie projective, transformation géométrique, polygones, courbes, splines, modèles solides, éclairage et ombrage, rendu d'images, lancer de rayons, radiosité, élimination des surfaces cachées, placage de textures, animation, réalité virtuelle et visualisation scientifique."
+      },
+      "categories": [
+        "images"
+      ]
+    },
+    "sjtu-cn:ECE4900J": {
+      "empreinte": "6206580fa8f7760b",
+      "titre": {
+        "fr": "Recherche au premier cycle"
+      },
+      "description": {
+        "fr": "Les cours de recherche au premier cycle offrent aux étudiants de premier cycle des occasions de travailler avec des professeurs à titre individuel sur leurs projets de recherche. Le cours permet aux étudiants de s'engager tôt dans la recherche scientifique pendant leurs études de premier cycle et de se préparer à leur future carrière universitaire dans des domaines choisis de l'ingénierie."
+      },
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "sjtu-cn:ECE4921J": {
+      "empreinte": "d87280e4bffaa8e6",
+      "titre": {
+        "fr": "Intelligence artificielle : principes et techniques"
+      },
+      "description": null,
+      "categories": [
+        "ia"
+      ]
+    },
+    "sjtu-cn:ECE6101J": {
+      "empreinte": "8408ffd7e5575e4a",
+      "titre": {
+        "fr": "Circuits à haute fréquence"
+      },
+      "description": {
+        "fr": "Ce cours porte sur les blocs de base fondamentaux des circuits dans les communications sans fil à haute fréquence. Les composants de circuits passifs et actifs seront abordés dans le cours. Les étudiants apprendront la physique ainsi que les outils de simulation associés aux outils avancés de conception de circuits et de conception électromagnétique."
+      },
+      "categories": [
+        "ondes-energie",
+        "circuits"
+      ]
+    },
+    "sjtu-cn:ECE6201J": {
+      "empreinte": "8f81e00e42630939",
+      "titre": {
+        "fr": "Physique des semi-conducteurs"
+      },
+      "description": {
+        "fr": "L'objectif principal de ce cours est de faire comprendre pourquoi les semi-conducteurs sont particuliers par rapport aux métaux et aux isolants. À cet égard, commencer par ces deux matériaux extrêmes est d'une importance fondamentale pour comprendre les semi-conducteurs. Il y aura un certain chevauchement avec Ve504 et, comme le cours couvre plusieurs aspects de la physique de l'état solide, je crois qu'il est très utile d'offrir aux étudiants différents points de vue sur les mêmes concepts, qui ne sont ni triviaux ni intuitifs. Dans ce cours, je tente d'établir un pont entre deux conceptions différentes et souvent séparées de la science des matériaux, les approches de l'ingénierie et de la physique."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sjtu-cn:ECE6202J": {
+      "empreinte": "d76fa9169e74855f",
+      "titre": {
+        "fr": "Physique de l'état solide"
+      },
+      "description": {
+        "fr": "Introduction Introduction à la mécanique quantique et à la mécanique statistique, structure cristalline, réseau réciproque, liaison chimique Propriétés thermiques Vibration du réseau, dynamique du réseau, phonon, capacité thermique, conductivité thermique, introduction à la dynamique du réseau, équation de transport de Boltzmann pour les phonons Propriétés électriques Gaz d'électrons libres, liaisons fortes, structure de bandes, semi-conducteurs, introduction au calcul ab initio Propriétés optiques Interaction lumière-matière, mécanismes et modèles"
+      },
+      "categories": [
+        "circuits",
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE6203J": {
+      "empreinte": "6e78b6d8eb2d4e13",
+      "titre": {
+        "fr": "Mécanique quantique appliquée I"
+      },
+      "description": {
+        "fr": "Le cours présente le formalisme de la mécanique quantique selon une approche standard fondée sur le concept de fonction d'onde et son interprétation probabiliste. Les postulats de la mécanique quantique sont formulés et appliqués à l'étude de problèmes à une et à trois dimensions, en mettant l'accent sur ceux qui sont pertinents pour les applications en physique atomique et de l'état solide et en optique. Une gamme de méthodes approximatives de la mécanique quantique est présentée et illustrée"
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE6209J": {
+      "empreinte": "1dadf788796d377f",
+      "titre": {
+        "fr": "Principes des dispositifs à semi-conducteurs"
+      },
+      "description": {
+        "fr": "Ce cours est offert aux étudiants des cycles supérieurs afin de présenter un survol approfondi des principes des dispositifs à semi-conducteurs, comme les jonctions PN, les MOSFET et les dispositifs nanoélectroniques émergents. Il présentera aussi les techniques utilisées dans la fabrication des dispositifs à semi-conducteurs et des dispositifs nanoélectroniques modernes ainsi que les principes sous-jacents. Le cours couvre la physique des principaux dispositifs à semi-conducteurs et les techniques clés de traitement dans les dispositifs à semi-conducteurs et les circuits intégrés modernes, dotant ainsi les étudiants des connaissances requises des ingénieurs et des scientifiques de l'industrie des semi-conducteurs. Le cours décrira aussi comment les progrès récents en nanotechnologie ont permis de réaliser des dispositifs électroniques à semi-conducteurs avancés. S'il y a lieu, le cours comprendra des séances de laboratoire ou des projets permettant aux étudiants de réaliser leur propre conception de dispositifs à semi-conducteurs."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sjtu-cn:ECE6301J": {
+      "empreinte": "bd44216dc6bb7648",
+      "titre": {
+        "fr": "Optique non linéaire et ultrarapide"
+      },
+      "description": {
+        "fr": "Le cours couvre les deux sujets entremêlés de l'optique avancée : l'optique non linéaire et l'optique ultrarapide. Les étudiants peuvent acquérir grâce à ce cours les idées fondamentales sur la technologie optique moderne. L'optique non linéaire est l'étude des phénomènes qui se produisent à la suite de la modification des propriétés optiques d'un système matériel par la présence de lumière. Habituellement, seule la lumière laser est suffisamment intense pour modifier les propriétés optiques d'un système matériel. Une approche consiste à utiliser des impulsions laser ultrarapides, comprimées dans le domaine temporel pour atteindre une puissance de crête extrêmement élevée afin d'exciter la non-linéarité optique. Les phénomènes optiques non linéaires sont « non linéaires » en ce sens qu'ils se produisent lorsque la réponse d'un système matériel à un champ optique appliqué dépend de façon non linéaire de l'intensité du champ optique. Ce cours se veut une introduction au vaste domaine des phénomènes et des applications rencontrés en optique non linéaire et en optique ultrarapide. Les fondements théoriques de l'interaction non linéaire entre la lumière et la matière seront d'abord passés en revue, puis les applications connexes seront présentées."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE6302J": {
+      "empreinte": "dce26526a317762c",
+      "titre": {
+        "fr": "Théorie électromagnétique I"
+      },
+      "description": {
+        "fr": "Équations de Maxwell, relations constitutives et conditions aux limites. Potentiels et représentation des champs électromagnétiques. Théorèmes d'unicité, de dualité, d'équivalence, de réciprocité et de Babinet. Ondes planes, cylindriques et sphériques, fonction de Green dyadique. Guides d'ondes et antennes élémentaires."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE6303J": {
+      "empreinte": "a2f2becd9683b8e2",
+      "titre": {
+        "fr": "Optique et photonique"
+      },
+      "description": {
+        "fr": "Les sujets comprennent un rappel d'électromagnétisme, les rayons et les faisceaux optiques, l'optique guidée et les plasmons de surface, les résonateurs, le couplage de guides d'ondes, la propagation des ondes dans les milieux périodiques, la FDTD et la diffusion en nanophotonique."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE6305J": {
+      "empreinte": "d8e9f2663b005e3e",
+      "titre": {
+        "fr": "Ondes optiques dans les cristaux"
+      },
+      "description": {
+        "fr": "Propagation des faisceaux gaussiens, loi ABCD; caractéristiques des cristaux, tenseur diélectrique; biréfringence; activité optique; électro-optique et dispositifs; acousto-optique et dispositifs; introduction à l'optique non linéaire : génération d'harmoniques, redressement optique, mélange à quatre ondes, autofocalisation et automodulation de phase."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE6306J": {
+      "empreinte": "f3839aea5cde6028",
+      "titre": {
+        "fr": "Lasers"
+      },
+      "description": {
+        "fr": "Le cours couvre les processus physiques fondamentaux des lasers, présente l'ingénierie pertinente et explore une variété d'applications particulières fondées sur les lasers. Les étudiants peuvent acquérir les bases théoriques fondamentales du concept de fonctionnement du laser ainsi que de l'optoélectronique connexe. De la mécanique quantique à la description classique du fonctionnement des lasers, de nombreux aspects physiques et matériels des dispositifs laser seront pleinement explorés. Ce cours se veut une introduction au vaste domaine des phénomènes et des applications rencontrés en lasers et en optique. Les fondements théoriques de l'interaction non linéaire entre la lumière et la matière seront d'abord passés en revue, et les applications connexes seront aussi présentées."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE6307J": {
+      "empreinte": "bdfe471524cd2796",
+      "titre": {
+        "fr": "Fibres optiques et optique biomédicale"
+      },
+      "description": {
+        "fr": "Ce cours couvre les bases des fibres et leurs applications, dont la propagation de la lumière, la dispersion et les pertes, les technologies des fibres, les non-linéarités dans les fibres, les applications en communication et en biomédecine. Ce cours permet aussi aux étudiants de comprendre la recherche actuelle en optique biomédicale, dont les principes théoriques fondamentaux de l'optique des tissus, les approches numériques du transport de la lumière dans les tissus et les modalités d'imagerie optique biomédicale."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE6308J": {
+      "empreinte": "abedc96f941e5e5b",
+      "titre": {
+        "fr": "Laboratoire d'optique moderne"
+      },
+      "description": {
+        "fr": "Une école d'ingénierie mature exige une formation par des cours portant à la fois sur les connaissances théoriques et pratiques. Étant donné la nature interdisciplinaire de la recherche au JI, il y a une demande croissante d'utilisation d'instruments optiques pour la métrologie (Peisen Huang), la mesure de précision (Lei Shao), l'optoélectronique (Yaping Dan), la détection optique (Xuyang Lu), l'imagerie (Sung-Liang Chen) et les dispositifs photoniques (Wenjie Wan). Ce nouveau cours de laboratoire répond au besoin des nouveaux étudiants des cycles supérieurs en EE du JI, ainsi que de ceux en ME, d'acquérir des connaissances et une expérience pratiques d'introduction en optique, en technologie de l'électromagnétisme et dans leurs applications. Le nouveau cours offre une introduction à l'optique de laboratoire, aux principes optiques ainsi qu'aux dispositifs et systèmes optiques. Ce cours couvre un large éventail de sujets, dont la polarisation, la cohérence, la diffraction, l'holographie, l'imagerie, la communication optique, l'affichage, l'optique adaptative, etc. Le cours sera donné à la fois en classe et en laboratoire. La plupart des systèmes optiques du laboratoire font appel à bon nombre des principes et des composants que nous étudierons en classe. Le but est d'aider l'étudiant à acquérir, par l'apprentissage pratique, une compréhension approfondie des principes physiques sous-jacents aux dispositifs et systèmes optiques modernes. En général, il y a un cours magistral et une période de laboratoire chaque semaine. Les cours magistraux sont complétés par des exercices de laboratoire hebdomadaires, des séries de problèmes et un projet final de laboratoire ou un examen final au choix de l'étudiant. À noter : il existe un cours de premier cycle semblable, VE 438, réservé aux étudiants de premier cycle et comportant une exigence additionnelle de projet MDE. Devant la demande urgente et forte des étudiants des cycles supérieurs, nous avons décidé de détacher ce nouveau cours uniquement pour la formation des étudiants des cycles supérieurs. Nous pouvons principalement utiliser tout le matériel acheté pour VE438."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE6340J": {
+      "empreinte": "0be229c7e4993703",
+      "titre": {
+        "fr": "Traitement optique de l'information"
+      },
+      "description": {
+        "fr": "Ce cours passera en revue la physique de la formation des images et les algorithmes d'inversion d'images, en mettant l'accent sur l'utilisation d'a priori de parcimonie (imagerie compressive.) Des notions de base de statistique et de traitement du signal seront requises, ainsi que des notions de base d'optique géométrique et d'optique de Fourier (p. ex. Ve 334.)"
+      },
+      "categories": [
+        "images",
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE6601J": {
+      "empreinte": "8639c49cf2e8b860",
+      "titre": {
+        "fr": "Probabilités et processus aléatoires"
+      },
+      "description": {
+        "fr": "Le but de ce cours est d'apprendre à travailler avec des modèles probabilistes d'expériences aléatoires, comme l'exigent les cours et les recherches ultérieurs aux cycles supérieurs. Le cours couvre plusieurs façons de décrire de telles expériences (modèles probabilistes, variables aléatoires, vecteurs aléatoires et processus aléatoires) et plusieurs façons de décrire leur loi de probabilité (mesures de probabilité : fonctions de répartition, de masse et de densité). Une grande partie du cours s'intéresse à la façon de calculer diverses grandeurs probabilistes (p. ex. probabilités d'événements, espérances, corrélations, meilleures estimations, spectres de fréquences) à partir d'autres grandeurs probabilistes (p. ex. fonctions de densité). Les sujets du cours sont semblables à ceux couverts dans Ve401, mais un niveau de compréhension plus profond est attendu, une plus grande attention est accordée à la formulation mathématique et les processus aléatoires sont davantage couverts."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:ECE6602J": {
+      "empreinte": "5c3cb9f822b11b5d",
+      "titre": {
+        "fr": "Systèmes linéaires"
+      },
+      "description": {
+        "fr": "Maîtriser les connaissances fondamentales et les méthodes analytiques de la théorie des systèmes linéaires, être capable de décrire le système par la représentation d'état et établir la représentation d'état à partir de l'équation différentielle du système. Maîtriser les méthodes pour obtenir les racines caractéristiques du système, la solution de l'équation non homogène dans les systèmes linéaires invariants et variants dans le temps, et deux méthodes pour résoudre l'équation d'état dans le système à temps DISCRET. Maîtriser la définition de la commandabilité et de l'observabilité et leurs critères respectifs. Maîtriser les méthodes d'analyse de la stabilité d'un système par la première méthode de Lyapunov et la seconde méthode de Lyapunov. Maîtriser les méthodes de conception de base du retour d'état et des observateurs d'état. Maîtriser les éléments fondamentaux de la théorie du domaine fréquentiel. Avoir une compréhension générale des nouveaux développements de la théorie des systèmes linéaires."
+      },
+      "categories": [
+        "robotique",
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:ECE6603J": {
+      "empreinte": "c8205f4b52c490cd",
+      "titre": {
+        "fr": "Théorie de l'information"
+      },
+      "description": {
+        "fr": "Ce cours présente la théorie de l'information, la théorie mathématique des communications. Il s'agit principalement d'un cours théorique qui donne un aperçu des limites fondamentales des systèmes de communication. Les sujets comprennent la définition mathématique et les propriétés de l'information, le principe d'équipartition asymptotique, les taux d'entropie d'un processus stochastique, la compression de données, la capacité du canal, l'entropie différentielle, le canal gaussien et la théorie débit-distorsion."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "sjtu-cn:ECE6604J": {
+      "empreinte": "1688716f88ead5c6",
+      "titre": {
+        "fr": "Introduction à la communication et au codage numériques"
+      },
+      "description": {
+        "fr": "Ce cours couvrira les concepts et les théories de base des communications numériques. Les sujets comprennent : présenter les bases de la théorie de l'information; étudier la théorie et les algorithmes de base du codage de source; étudier la théorie et les approches de la quantification scalaire et vectorielle; comprendre les schémas et les théories de base de la modulation; comprendre les théories de la démodulation et de la détection; étudier la théorie et les schémas de base du codage de canal; étudier les récepteurs optimaux sur des canaux AWGN et à bande limitée."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "sjtu-cn:ECE6605J": {
+      "empreinte": "1d8db276999ac6c5",
+      "titre": {
+        "fr": "Traitement d'images"
+      },
+      "description": {
+        "fr": "Ce cours couvre les éléments fondamentaux de l'imagerie et du traitement d'images. Les sujets comprennent la formation, l'échantillonnage, l'interpolation, la représentation, le rehaussement, la restauration, l'analyse et la compression d'images. Les sujets ci-dessus sont les applications; une grande partie du cours portera sur les méthodes : transformées de Fourier, filtrage, échantillonnage, ondelettes, processus aléatoires, etc. Plutôt que de tenter de couvrir le plus grand nombre possible de méthodes de traitement d'images, ce cours traite des éléments fondamentaux de chacun des sujets ci-dessus avec assez de profondeur pour faciliter la lecture autonome ultérieure de la littérature sur le traitement d'images."
+      },
+      "categories": [
+        "images"
+      ]
+    },
+    "sjtu-cn:ECE6607J": {
+      "empreinte": "92bae765e3e7495d",
+      "titre": {
+        "fr": "Systèmes non linéaires et commande"
+      },
+      "description": {
+        "fr": "Cours des cycles supérieurs sur les systèmes non linéaires et la commande. Introduction aux phénomènes non linéaires : équilibres multiples, cycles limites, bifurcations, comportement dynamique complexe. Systèmes dynamiques planaires, analyse à l'aide des techniques du plan de phase. Analyse entrée-sortie et stabilité. Théorie de la stabilité de Lyapunov. Critère du cercle et critère de Popov. Linéarisation par rétroaction, commande par mode glissant. • Introduction aux phénomènes non linéaires : complexité en dynamique non linéaire, exemples classiques, équilibres multiples, cycles limites, dynamique complexe, bifurcations • Systèmes non linéaires du second ordre : techniques du plan de phase, théorie de Poincare-Bendixson des cycles limites, théorie de l'indice • Analyse entrée-sortie et stabilité : théorème du petit gain, passivité, fonctions descriptives • Théorie de la stabilité de Lyapunov : théorèmes de base de stabilité et d'instabilité, théorème de LaSalle, méthode indirecte de Lyapunov • Commande non linéaire : linéarisation par retour d'état pour les systèmes SISO et MIMO, involutivité, crochets de Lie, théorème de Frobenius, dynamique des zéros, inversion, poursuite, stabilisation"
+      },
+      "categories": [
+        "robotique"
+      ]
+    },
+    "sjtu-cn:ECE6608J": {
+      "empreinte": "d778efc14d12e244",
+      "titre": {
+        "fr": "Traitement statistique du signal"
+      },
+      "description": {
+        "fr": "Il s'agit d'une introduction de cycle supérieur aux fondements de la théorie de la détection et de l'estimation portant sur des modèles de signaux et de systèmes dans lesquels les arguments techniques sont statistiques. La matière de ce cours constitue une base commune pour les travaux dans les domaines du traitement statistique du signal, des communications et de la commande. Le but de ce cours est de vous amener à développer de nouvelles façons de concevoir les signaux et les systèmes et de résoudre des problèmes comportant du hasard. Vous apprendrez à modéliser des problèmes réels de manière à inclure à la fois les incertitudes et les connaissances a priori, et à élaborer des algorithmes efficaces fondés sur des critères d'optimalité particuliers."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:ECE6609J": {
+      "empreinte": "81c629f7a89c22cb",
+      "titre": {
+        "fr": "Méthodes matricielles pour le traitement du signal, l'analyse de données et l'apprentissage automatique"
+      },
+      "description": {
+        "fr": "Théorie et application des méthodes matricielles au traitement du signal, à l'analyse de données et à l'apprentissage automatique. Les sujets théoriques comprennent les sous-espaces, la décomposition en valeurs propres et en valeurs singulières, le théorème de projection, les techniques des moindres carrés avec contraintes, régularisés et sans contraintes ainsi que les algorithmes itératifs. Applications comme la réduction du flou d'images, le classement de pages Web, la segmentation et la compression d'images, les réseaux sociaux, l'analyse de circuits, les systèmes de recommandation et la reconnaissance de chiffres manuscrits."
+      },
+      "categories": [
+        "maths-signal",
+        "ia"
+      ]
+    },
+    "sjtu-cn:ECE6701J": {
+      "empreinte": "437e8ede43b5896c",
+      "titre": {
+        "fr": "Méthodes et outils pour les mégadonnées"
+      },
+      "description": {
+        "fr": "L'objectif de ce cours est d'initier les étudiants aux bases des méthodes et des outils des mégadonnées. Le cours commence par une introduction large et pratique à des sujets en visualisation de données, en analyse de données, en apprentissage automatique et en fouille de données. Le cours examine et aborde ensuite les technologies actuelles de l'écosystème et de l'infrastructure des mégadonnées. Les étudiants devraient acquérir une bonne connaissance du langage de programmation statistique R et des technologies et cadres de mégadonnées les plus avancés, comme Hadoop, Spark et Drill."
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "sjtu-cn:ECE6702J": {
+      "empreinte": "82874ce312689ef5",
+      "titre": {
+        "fr": "Résolution de problèmes avec des techniques d'IA"
+      },
+      "description": {
+        "fr": "Ce cours présente une sélection de techniques d'intelligence artificielle qui se sont révélées efficaces pour résoudre des problèmes généraux (notamment le raisonnement et la planification, l'apprentissage ou la prise de décision). Bien que l'accent soit mis sur la façon d'utiliser ces outils, les aspects théoriques pertinents sont aussi survolés afin de fournir une base solide à leur application efficace."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "sjtu-cn:ECE6703J": {
+      "empreinte": "2a49fa6d2f25552d",
+      "titre": {
+        "fr": "Conception assistée par ordinateur de circuits intégrés"
+      },
+      "description": {
+        "fr": "Le cours porte sur les mathématiques, les structures de données et les algorithmes fondamentaux qui permettent la conception automatique des circuits intégrés à très grande échelle modernes. Le contenu comprend : introduction à l'algèbre de Boole computationnelle, comme les diagrammes de décision binaires et la satisfiabilité; synthèse logique à deux niveaux et à plusieurs niveaux; mappage technologique; conception physique, dont le placement et le routage; analyse temporelle; heuristiques d'optimisation à grande échelle comme le recuit simulé."
+      },
+      "categories": [
+        "circuits",
+        "algorithmes"
+      ]
+    },
+    "sjtu-cn:ECE6704J": {
+      "empreinte": "a22dd7c11fc131e1",
+      "titre": {
+        "fr": "Réseaux informatiques avancés"
+      },
+      "description": {
+        "fr": "Il s'agit d'un cours de cycle supérieur sur les réseaux informatiques, qui couvrira des sujets dont les protocoles réseau, la mesure des réseaux, la sécurité des réseaux, les réseaux sans fil, etc. Pour chaque sujet, nous apprendrons d'abord les notions fondamentales, puis nous lirons des articles de recherche connexes. Les étudiants feront des travaux pour mettre en pratique ce qu'ils ont appris, et présenteront et évalueront plusieurs articles choisis. Parallèlement, les étudiants formeront des équipes pour travailler sur un projet de recherche lié aux réseaux informatiques et rendront compte de leurs progrès sous forme de présentations et d'articles techniques."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "sjtu-cn:ECE6705J": {
+      "empreinte": "f50e9c6e226ef8a0",
+      "titre": {
+        "fr": "Apprentissage par renforcement profond"
+      },
+      "description": {
+        "fr": "L'apprentissage par renforcement (RL) est une approche générique d'intelligence artificielle permettant d'apprendre de façon autonome par essais et erreurs. Le RL profond est l'intégration de l'apprentissage profond et de l'apprentissage par renforcement. Ce cours couvrira les principaux algorithmes et approches récents en RL profond et les illustrera sur diverses applications (commande des feux de circulation, jeux vidéo, robotique…). Ce cours propose une présentation du RL profond, en mettant l'accent sur ses développements récents. Les sujets comprennent les bases du RL, l'apprentissage Q profond, les gradients de politique, les algorithmes acteur-critique, le RL fondé sur un modèle, l'apprentissage par imitation, le RL inverse, le RL hiérarchique et le RL multi-agent."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "sjtu-cn:ECE6706J": {
+      "empreinte": "ecc4789fb6a86a84",
+      "titre": {
+        "fr": "Apprentissage non supervisé pour les sciences"
+      },
+      "description": {
+        "fr": "Les algorithmes d'apprentissage non supervisé sont des méthodes permettant de transformer des ensembles de données et d'y trouver une structure sans l'aide d'exemples étiquetés pour les guider. Les étudiants apprendront la théorie sous-jacente aux modèles d'apprentissage automatique non supervisé ainsi qu'une pléthore d'algorithmes d'optimisation. Les étudiants apprendront aussi comment l'apprentissage automatique non supervisé est lié à l'analyse multi-omique sur cellule unique, et les progrès récents tant en apprentissage non supervisé que dans ses applications à l'analyse multi-omique sur cellule unique. L'apprentissage non supervisé et l'analyse multi-omique sur cellule unique constituent une partie essentielle d'un programme de formation moderne en bio-informatique. En multi-omique sur cellule unique, qui a été désignée « méthode de l'année » par Nature Methods en 2013, 2018 et 2019, les ensembles de données sont rarement organisés et annotés. Compte tenu de la forte incertitude, de la grande dimension et de la forte hétérogénéité des données multi-omiques sur cellule unique, l'apprentissage non supervisé a été le principal outil de l'analyse multi-omique sur cellule unique."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "sjtu-cn:ECE6707J": {
+      "empreinte": "cd509b9e5305d564",
+      "titre": {
+        "fr": "Conception VLSI numérique moderne"
+      },
+      "description": {
+        "fr": "Ce cours des cycles supérieurs propose une exploration approfondie de la conception numérique moderne à très grande échelle d'intégration (VLSI). Il couvre les principes, les méthodologies et les outils essentiels à la conception et à l'analyse de circuits intégrés numériques complexes. Le cours est structuré de manière à fournir à la fois des connaissances théoriques et des compétences pratiques, préparant les étudiants à relever des défis réels de conception VLSI. Pour exposer les étudiants aux aspects modernes du monde du VLSI numérique, les avancées émergentes seront couvertes parallèlement à chaque sujet principal. En plus de parcourir les éléments clés et les approches de conception qui rendent possibles les puces complexes à grande échelle d'aujourd'hui, ce cours met aussi l'accent sur les approches de pensée critique pour analyser les compromis, lesquelles jouent un rôle essentiel dans la recherche en ingénierie."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sjtu-cn:ECE6901J": {
+      "empreinte": "04516b2dcee7dd81",
+      "titre": {
+        "fr": "Réseaux de neurones convolutifs pour la reconnaissance visuelle"
+      },
+      "description": null,
+      "categories": [
+        "images",
+        "ia"
+      ]
+    },
+    "sjtu-cn:ECE6902J": {
+      "empreinte": "fffc9468a607893a",
+      "titre": {
+        "fr": "Introduction à la géométrie de l'information"
+      },
+      "description": null,
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:ECE6903J": {
+      "empreinte": "45c966a8e8aa5389",
+      "titre": {
+        "fr": "Systèmes d'apprentissage automatique répartis"
+      },
+      "description": {
+        "fr": "Les techniques d'apprentissage automatique (ML) connaissent une adoption en croissance rapide dans divers secteurs industriels. Cependant, la conception des systèmes qui soutiennent les modèles de ML dans des déploiements réels et l'application de modèles de ML appropriés pour résoudre des problèmes concrets de systèmes demeurent un obstacle important. Les systèmes d'apprentissage automatique émergent comme un domaine de recherche interdisciplinaire à l'intersection des systèmes traditionnels et de l'intelligence artificielle. Ce cours est un cours avancé axé sur la recherche qui présente un large éventail d'applications, de problèmes, de techniques et de solutions dans le domaine des systèmes d'apprentissage automatique. Le contenu couvre deux directions complémentaires et d'égale importance dans les systèmes d'apprentissage automatique : le ML pour les systèmes et les systèmes pour le ML. Les sujets comprennent l'entraînement réparti, la compression, l'informatique en périphérie, l'apprentissage fédéré et des applications prometteuses, comme la diffusion vidéo en continu et l'ordonnancement des tâches. Les étudiants entreront en contact avec les derniers développements dans ce domaine, apprendront à concevoir des algorithmes d'apprentissage automatique efficaces pour gérer les contraintes pratiques des systèmes, ainsi qu'à modéliser les problèmes réels et à les résoudre sous l'angle de l'apprentissage automatique."
+      },
+      "categories": [
+        "ia",
+        "systemes"
+      ]
+    },
+    "sjtu-cn:ECE6904J": {
+      "empreinte": "e8c14cbb1127621a",
+      "titre": {
+        "fr": "Modélisation, simulation et gestion des batteries"
+      },
+      "description": {
+        "fr": "Le cours couvrira les bases de la modélisation, de la simulation et de la gestion des batteries lithium-ion, qui sont constituées de plusieurs cellules élémentaires de batterie connectées en série et/ou en parallèle. Le cours couvrira : un survol des technologies de batteries, avec une attention particulière aux véhicules électriques et aux micro-réseaux, diverses fonctions du BMS avec la modélisation et la simulation correspondantes. les concepts d'état de la batterie, dont l'état de charge (SOC), l'état de santé (SOH) et l'état de fonctionnement (SOF) l'estimation de l'énergie restante emmagasinée dans la batterie, sa capacité à alimenter une charge, ainsi que des considérations de diagnostic et de pronostic. Matlab/Simulink sera largement utilisé pour aider les étudiants à apprendre les techniques de modélisation, comme les modèles à circuit équivalent de batterie, les limites des modèles et les approches pour estimer le SOC, le SOH et le SOF de la batterie. Le cours comporte un projet de mi-session, un projet final et plusieurs courts tests en classe."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE7601J": {
+      "empreinte": "56104b4716fe33b0",
+      "titre": {
+        "fr": "Réseaux sans fil"
+      },
+      "description": {
+        "fr": "Dans la première partie du cours, vous apprendrez les notions fondamentales des réseaux sans fil, de la couche physique à la couche application, pour différents réseaux sans fil, p. ex. les réseaux locaux sans fil, les réseaux personnels sans fil, les réseaux cellulaires. Dans la seconde partie du cours, nous discuterons des défis de recherche et des approches de pointe pour différents sujets de recherche précis. Au moyen des cours magistraux, de la lecture d'articles et de présentations, vous acquerrez une large compréhension de la technologie actuelle et des efforts de recherche en réseautique sans fil, tout en développant davantage vos habiletés de présentation orale et de rédaction de critiques de recherche. De plus, les étudiants doivent réaliser un projet de recherche bien défini, seuls ou en binôme, afin d'acquérir de l'expérience dans la conception et l'évaluation de protocoles et/ou de techniques pour les réseaux sans fil."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "sjtu-cn:ECE7603J": {
+      "empreinte": "2bedf4e04658e977",
+      "titre": {
+        "fr": "Communications sans fil millimétriques et térahertz"
+      },
+      "description": {
+        "fr": "Les systèmes de communication à ondes millimétriques (mmWave) (30–300 GHz) ont été officiellement adoptés dans les systèmes cellulaires de cinquième génération (5G), et plusieurs sous-bandes mmWave ont été attribuées aux communications sous licence. Bien que la tendance vers des fréquences porteuses plus élevées soit claire, la largeur de bande consécutive totale disponible pour les systèmes mmWave est encore inférieure à 10 GHz, ce qui rend difficile la prise en charge de débits de l'ordre du térabit par seconde. Dans ce contexte, la communication dans la bande térahertz (0.1–10 THz) est envisagée comme une technologie sans fil clé pour satisfaire les demandes futures au sein de la 5G et au-delà. Ce cours portera sur les technologies de pointe des émetteurs-récepteurs et des antennes, la propagation des ondes électromagnétiques, les technologies de la couche physique (dont la modulation, le MIMO massif, etc.), la conception des couches liaison et réseau (dont le contrôle d'accès au support, la découverte du réseau et l'association, l'interférence, l'allocation des ressources, etc.), ainsi que les applications clés et les directions d'élargissement (dont les communications spatiales, les communications sécurisées et militaires, la localisation, les nanoréseaux, etc.)"
+      },
+      "categories": [
+        "reseaux",
+        "ondes-energie"
+      ]
+    },
+    "sjtu-cn:ECE7604J": {
+      "empreinte": "38c466c7db7f958c",
+      "titre": {
+        "fr": "Sujets avancés en commande"
+      },
+      "description": {
+        "fr": "Dans ce cours, nous présenterons les idées de base de plusieurs sujets avancés en théorie de la commande, dont la commande des systèmes non linéaires, l'identification de systèmes et l'estimation de paramètres pour les systèmes linéaires et non linéaires, la commande adaptative et la commande par rejet actif des perturbations. Ce sont tous des sujets au cœur de diverses applications de la commande, et bon nombre d'entre eux pourraient à eux seuls faire l'objet d'un cours indépendant. En raison des limites de temps, nous présenterons les résultats les plus importants de ces domaines. Nous discuterons aussi de l'utilisation de ces théories dans des applications réelles comme la commande du mouvement et la commande de procédés. Nous nous attendons à ce que les étudiants acquièrent des connaissances approfondies en théorie ainsi qu'une certaine expérience pratique des applications de ces théories."
+      },
+      "categories": [
+        "robotique"
+      ]
+    },
+    "sjtu-cn:ECE7605J": {
+      "empreinte": "fdad185e25aa0ffa",
+      "titre": {
+        "fr": "Sujets avancés en commande II"
+      },
+      "description": {
+        "fr": "Ce cours portera sur les sujets avancés en commande et en optimisation. En nous appuyant sur les connaissances d'algèbre linéaire et de géométrie différentielle acquises dans les cours antérieurs Ve 560 Linear Systems et Ve562 Nonlinear Systems and Control, nous appliquerons ces techniques de commande linéaires et non linéaires à divers systèmes physiques intéressants, comme les systèmes industriels complexes, les systèmes multi-agents et les systèmes quantiques. Nous discuterons des outils d'analyse, de conception et d'optimisation pour la mise en œuvre de la commande dans ces systèmes."
+      },
+      "categories": [
+        "robotique"
+      ]
+    },
+    "sjtu-cn:ECE7606J": {
+      "empreinte": "01eb18db5b96b8a9",
+      "titre": {
+        "fr": "Commande stochastique et apprentissage par renforcement"
+      },
+      "description": {
+        "fr": "Commande et optimisation des processus de Markov à temps discret et à temps continu. Méthodes fondées sur l'apprentissage avec solutions exactes ou approximatives. Modèle probabiliste, convergence de variables aléatoires. Chaînes de Markov à états dénombrables, chaînes de Markov à états continus, théorie de la stabilité de Foster-Lyapunov, processus décisionnels de Markov, programmation dynamique. Processus de Markov à temps continu, processus de Poisson, théorie des files d'attente, générateur infinitésimal, processus de Markov déterministes par morceaux. Méthode de Monte-Carlo, méthode des différences temporelles, programmation dynamique approximative, apprentissage Q, commande adaptative fondée sur l'apprentissage. Les applications comprennent les véhicules connectés et autonomes, les systèmes de transport intelligents, les systèmes informatiques et de communication, les réseaux sociaux, les épidémies et la finance."
+      },
+      "categories": [
+        "robotique",
+        "ia"
+      ]
+    },
+    "sjtu-cn:ECE7607J": {
+      "empreinte": "782d9d16769b47ea",
+      "titre": {
+        "fr": "Théorie de l'acquisition comprimée et ses applications"
+      },
+      "description": {
+        "fr": "Il s'agit d'une introduction de cycle supérieur aux fondements de l'acquisition comprimée et à leurs applications. Dans la partie théorique, les idées de base de la réduction aléatoire de dimension et des problèmes inverses mal posés seront couvertes. En particulier, le concept de concentration de la mesure aléatoire et certains outils de base des probabilités en grande dimension seront présentés pour aider à comprendre l'utilisation de l'échantillonnage aléatoire. Certaines régularisations structurelles et certains algorithmes courants seront abordés, accompagnés d'analyses simplifiées. Dans la partie applications, ce cours couvrira les scénarios pratiques les plus importants, dont l'imagerie computationnelle, la communication sans fil, le radar et l'analyse de données. Ce cours présentera les algorithmes largement utilisés et leurs variantes dans ces applications."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:ECE7608J": {
+      "empreinte": "03a9ea857efc20a0",
+      "titre": {
+        "fr": "Réseaux de données"
+      },
+      "description": null,
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "sjtu-cn:ECE7609J": {
+      "empreinte": "0f1ad93e5afc8656",
+      "titre": {
+        "fr": "Principes de la science de l'imagerie"
+      },
+      "description": {
+        "fr": "La science de l'imagerie est un domaine interdisciplinaire qui étudie en profondeur les façons d'évaluer et d'optimiser les systèmes d'imagerie et les façons de tirer des inférences à partir de données d'images. Ce cours présentera les principes de base de la science de l'imagerie et ses applications en imagerie médicale. Le cours couvrira les fondements de la formation des images et de l'évaluation de la qualité des images. Les sujets comprennent les descriptions mathématiques des systèmes d'imagerie, les problèmes inverses, les modèles d'observateurs et la perception visuelle. Cinq modalités courantes d'imagerie médicale et des applications choisies de l'intelligence artificielle (IA) en imagerie médicale seront aussi couvertes."
+      },
+      "categories": [
+        "images"
+      ]
+    },
+    "sjtu-cn:ENGR1010J": {
+      "empreinte": "75bcf008df2ff5fa",
+      "titre": {
+        "fr": "Introduction aux ordinateurs et à la programmation"
+      },
+      "description": {
+        "fr": "Ce cours initie les étudiants en ingénierie aux méthodes algorithmiques de base et à des langages particuliers, dont MATLAB et C/C++. Ce cours porte sur le développement d'algorithmes pour résoudre des problèmes pertinents à la pratique de l'ingénierie et sur la mise en œuvre de ces algorithmes avec MATLAB et C/C++."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "sjtu-cn:MATH1150J": {
+      "empreinte": "c60bdae113c05d58",
+      "titre": {
+        "fr": "Calcul différentiel et intégral I"
+      },
+      "description": {
+        "fr": "Le présent cours couvre le calcul différentiel et intégral des fonctions d'une seule variable réelle. Les connaissances mathématiques préalables seront revues au besoin. Les sujets comprennent les propriétés des nombres rationnels, réels et complexes; les suites, la convergence; les fonctions, la convergence et la continuité; les fonctions polynomiales, rationnelles, trigonométriques, exponentielles et réciproques; la dérivée et ses applications; les extrema, la monotonie, la convexité, les asymptotes et le tracé de courbes; les séries et les séries entières, les développements de Taylor."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:MATH1160J": {
+      "empreinte": "ddfd6d02bb8e6bce",
+      "titre": {
+        "fr": "Calcul différentiel et intégral II"
+      },
+      "description": {
+        "fr": "Ce cours porte sur le calcul des fonctions d'une seule variable réelle. Les connaissances mathématiques préalables seront revues au besoin. Les sujets du cours comprennent l'intégrale de Riemann/Darboux, le théorème fondamental du calcul, la règle de substitution, l'intégration par parties, les intégrales impropres, les applications de l'intégration, les aires et les longueurs de courbes; les séries et les séries entières, la convergence absolue et conditionnelle, les critères de la racine et du rapport, le rayon de convergence, le théorème de Taylor avec reste intégral, les séries de Taylor et leurs applications. Si le temps le permet, d'autres sujets, comme une brève introduction aux équations différentielles et à la modélisation simple, peuvent être inclus."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:MATH1560J": {
+      "empreinte": "bc6f22d49f945d75",
+      "titre": {
+        "fr": "Calcul II avancé"
+      },
+      "description": {
+        "fr": "Révision de la trigonométrie, des nombres complexes et des fonctions; suites et convergence; fonctions et continuité; la dérivée et ses applications; l'intégrale de Riemann; applications de l'intégration; séries et séries entières; courbes (si le temps le permet)."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:MATH1860J": {
+      "empreinte": "9e3c32b4822bf985",
+      "titre": {
+        "fr": "Mathématiques avancées II"
+      },
+      "description": {
+        "fr": "La séquence Honors Mathematics est une introduction au calcul au niveau avancé. Les nouveaux concepts sont souvent présentés dans un contexte abstrait, de sorte qu'ils puissent ensuite être appliqués dans des cadres plus généraux. La plupart des théorèmes sont démontrés et l'on montre que les idées nouvelles découlent de la théorie établie précédemment. Au début, les applications sont moins nombreuses, car l'accent est d'abord mis sur l'établissement d'une solide base mathématique avant de passer à l'analyse de modèles complexes. Ce cours bâtit de solides fondements mathématiques et porte sur le calcul des fonctions d'une seule variable réelle."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:MATH2030J": {
+      "empreinte": "26b6a37327d13e81",
+      "titre": {
+        "fr": "Mathématiques discrètes"
+      },
+      "description": {
+        "fr": "Ce cours diffère des cours de mathématiques habituels en ce qu'il n'examine en profondeur aucun sujet particulier. Nous visitons plutôt plusieurs domaines mathématiques différents, regroupés de façon assez lâche sous l'appellation « mathématiques discrètes ». Ces domaines ont en commun de traiter de problèmes liés aux nombres entiers (par opposition aux nombres réels fondamentaux pour le calcul). Par conséquent, les questions peuvent souvent être formulées en termes assez élémentaires. Bon nombre de ces problèmes sont classiques et ont été analysés par des philosophes de la nature et des scientifiques pendant des siècles ou (dans certains cas) des millénaires."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "sjtu-cn:MATH2140J": {
+      "empreinte": "9a2625cd7cbdf23a",
+      "titre": {
+        "fr": "Algèbre linéaire"
+      },
+      "description": {
+        "fr": "Ce cours de deuxième année porte sur l'algèbre linéaire, l'étude de la branche des mathématiques liée aux équations linéaires. À partir de la définition simple d'un espace vectoriel, nous construisons tous les outils nécessaires pour développer la théorie spectrale et effectuer la diagonalisation par blocs de matrices et d'endomorphismes. Pour de nombreux étudiants, il s'agit du premier cours introduisant des concepts mathématiques abstraits. C'est aussi un cours unique en ce sens qu'il commence sans supposer de connaissances mathématiques antérieures et que tous les résultats sont rigoureusement démontrés et enchaînés. Bien qu'il n'ait aucun préalable, ce cours s'adresse aux étudiants de deuxième année qui ont déjà réussi MATH2(1|5|8)5."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:MATH2150J": {
+      "empreinte": "b2530a1c3a6f3ecf",
+      "titre": {
+        "fr": "Calcul différentiel et intégral III"
+      },
+      "description": {
+        "fr": "Les sujets du cours comprennent des éléments d'algèbre linéaire dans Rn; les fonctions de plusieurs variables; les courbes dans R3; les coordonnées curvilignes; les champs vectoriels et les fonctions potentielles; les intégrales de volume dans R2??et R3; les surfaces paramétrées dans R3; les théorèmes de Green, de Gau?? (théorème de la divergence) et de Stokes."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:MATH2160J": {
+      "empreinte": "4884559ad4e81ffa",
+      "titre": {
+        "fr": "Calcul différentiel et intégral IV"
+      },
+      "description": {
+        "fr": "Les sujets du cours comprennent les équations différentielles simples du premier ordre; le problème aux valeurs propres et la diagonalisation de matrices symétriques; les systèmes linéaires d'équations du premier ordre à coefficients constants; les équations différentielles linéaires simples du second ordre à coefficients constants; la transformée de Laplace; les séries de Fourier; la méthode des séries pour la résolution des EDO; la séparation de variables de base pour les EDP"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:MATH2550J": {
+      "empreinte": "baf6485b160368e2",
+      "titre": {
+        "fr": "Calcul III avancé"
+      },
+      "description": {
+        "fr": "Les sujets comprennent les espaces linéaires euclidiens; les vecteurs, l'algèbre matricielle, l'inverse et le déterminant; les produits scalaire et vectoriel en 2D et en 3D; les droites, les plans et les fonctions à valeurs vectorielles (dérivées et intégrales, longueur d'arc et courbure); les fonctions de plusieurs variables (continuité, dérivées partielles, différentiabilité, règle de dérivation en chaîne, dérivées directionnelles et gradient, valeurs extrêmes, multiplicateurs de Lagrange); les intégrales multiples; les champs vectoriels, les intégrales curvilignes, le théorème de Green, le rotationnel et la divergence; les intégrales de surface, le théorème de Stokes, le théorème de la divergence"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:MATH2560J": {
+      "empreinte": "a66452cd3b27d8b7",
+      "titre": {
+        "fr": "Calcul IV avancé"
+      },
+      "description": {
+        "fr": "Les sujets comprennent les modèles mathématiques et les EDO simples du premier ordre (séparables, linéaires, homogènes, de Bernoulli, de Riccati, exactes), les intervalles d'existence et les équations autonomes; les EDO implicites du premier ordre et les solutions singulières; les espaces vectoriels normés et les éléments d'algèbre linéaire (systèmes d'équations linéaires, problème aux valeurs propres, diagonalisation); les systèmes normaux d'EDO, la démonstration du théorème d'existence, les EDO d'ordre supérieur, les équations linéaires homogènes à coefficients constants, les vibrations; les systèmes linéaires d'EDO à coefficients constants; l'équation de Bessel et les solutions en série; la transformée de Laplace; le produit scalaire et l'orthogonalité, les séries trigonométriques de Fourier réelles et exponentielles; les problèmes aux limites pour les EDP, les problèmes aux valeurs propres de Sturm-Liouville; les systèmes autonomes d'EDO; les portraits de phase et la stabilité"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:MATH2850J": {
+      "empreinte": "80479e4d9e59ae1d",
+      "titre": {
+        "fr": "Mathématiques avancées III"
+      },
+      "description": {
+        "fr": "La séquence Honors Mathematics est une introduction au calcul au niveau avancé. Les nouveaux concepts sont souvent présentés dans un contexte abstrait, de sorte qu'ils puissent ensuite être appliqués dans des cadres plus généraux. La plupart des théorèmes sont démontrés et l'on montre que les idées nouvelles découlent de la théorie établie précédemment. Au début, les applications sont moins nombreuses, car l'accent est d'abord mis sur l'établissement d'une solide base mathématique avant de passer à l'analyse de modèles complexes. Ce cours offre une introduction à l'algèbre linéaire des espaces de dimension finie et applique ces résultats à la théorie des fonctions de plusieurs variables. Un fort accent est mis sur les concepts qui jouent un rôle important dans les applications en physique et en génie, comme les intégrales curvilignes et de surface et les champs vectoriels."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:MATH2860J": {
+      "empreinte": "96b604c102ee994c",
+      "titre": {
+        "fr": "Mathématiques avancées IV"
+      },
+      "description": {
+        "fr": "La séquence Honors Mathematics est une introduction au calcul au niveau avancé. Les nouveaux concepts sont souvent présentés dans un contexte abstrait, de sorte qu'ils puissent ensuite être appliqués dans des cadres plus généraux. La plupart des théorèmes sont démontrés et l'on montre que les idées nouvelles découlent de la théorie établie précédemment. Au début, les applications sont moins nombreuses, car l'accent est d'abord mis sur l'établissement d'une solide base mathématique avant de passer à l'analyse de modèles complexes. Ce cours porte sur la théorie analytique des équations différentielles et présente une sélection d'outils de l'algèbre linéaire et de l'analyse complexe pour leur résolution."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:MATH4170J": {
+      "empreinte": "5800e51234fa6a57",
+      "titre": {
+        "fr": "Algèbre linéaire"
+      },
+      "description": {
+        "fr": "De nombreux problèmes en sciences, en génie et en statistique se formulent le mieux au moyen de matrices. Ce cours est une étude de l'algèbre linéaire, avec un accent sur les propriétés des matrices et les opérations sur celles-ci. La diversité plutôt que la profondeur des applications est privilégiée. Cours équivalents : Vv214"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:MATH4540J": {
+      "empreinte": "6e074c0646cfb898",
+      "titre": {
+        "fr": "Problèmes aux limites pour les équations aux dérivées partielles"
+      },
+      "description": {
+        "fr": "Lois de conservation et établissement d'EDP à partir de modèles physiques; EDP quasi linéaires du premier ordre et méthode des caractéristiques; équation de Burgers et solutions faibles; ondes de choc; l'équation eikonale et d'autres EDP non linéaires du premier ordre; classification des EDP quasi linéaires du second ordre et leur transformation sous forme normale; problèmes aux limites de divers types; l'équation des ondes sur une corde infinie et la méthode de d'Alembert; l'équation de la chaleur dans une barre finie et sa résolution par séparation des variables; les séries de Fourier-Euler et leur convergence; les espaces de fonctions de carré intégrable avec poids et le problème de la meilleure approximation; les problèmes aux limites de Sturm-Liouville; la séparation des variables pour les équations d'évolution non homogènes à une dimension; les problèmes sur des barres infinies et semi-infinies et la transformée de Fourier; les solutions dispersives; l'analyse de l'équation des télégraphistes; la séparation des variables en dimensions supérieures; les fonctions de Bessel et les polynômes de Legendre; les développements multipolaires en électromagnétisme; l'équation de Poisson et les propriétés des fonctions harmoniques."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:MATH4710J": {
+      "empreinte": "cf5f9df7dccb9ec7",
+      "titre": {
+        "fr": "Introduction aux méthodes numériques"
+      },
+      "description": {
+        "fr": "Ce cours est axé sur la compréhension des méthodes numériques, c'est-à-dire l'étude des techniques permettant de résoudre des problèmes d'analyse mathématique au moyen d'approximations numériques. Il passe en revue les méthodes numériques de base utilisées pour résoudre des problèmes scientifiques et de génie. L'accent est réparti également entre la conception et l'analyse des méthodes et leurs applications pratiques."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:MATH6001J": {
+      "empreinte": "7e77d8c2f48749aa",
+      "titre": {
+        "fr": "Méthodes des mathématiques appliquées I"
+      },
+      "description": {
+        "fr": "Dans la première partie, des notions d'algèbre linéaire sont revues et étendues aux espaces vectoriels de dimension infinie. Cela comprend des concepts comme les produits scalaires, les normes et les bases (de Schauder). Comme application, les polynômes de Legendre, introduits comme une orthonormalisation des monômes sur l'intervalle [-1,1], sont présentés et leur rôle dans les développements multipolaires est exploré. Ensuite, les espaces de Hilbert sont introduits, ce qui mène aux espaces de fonctions de carré intégrable et aux séries de Fourier. Un retour sur les résultats obtenus et leur comparaison avec les cas de dimension finie de l'algèbre linéaire concluent cette partie. La deuxième partie porte sur les applications linéaires bornées sur des espaces (de dimension infinie), en présentant les éléments de matrice de ces opérateurs et en les utilisant pour définir les opérateurs de Hilbert-Schmidt pour les suites de carré sommable et les fonctions de carré intégrable. Les notions d'inverse et d'adjoint des opérateurs linéaires bornés sont discutées et le spectre de ces opérateurs est introduit. Les opérateurs compacts sont présentés et, à partir d'une question tirée de la théorie des équations aux dérivées partielles, le théorème spectral pour les opérateurs compacts est établi. La dernière partie est consacrée aux applications de la théorie spectrale, dont la méthode de Rayleigh-Ritz (appliquée spécifiquement aux problèmes aux valeurs propres de Sturm-Liouville) et les décompositions polaire et en valeurs singulières des opérateurs compacts, ce qui inclut bien sûr ces décompositions pour les matrices."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:MATH6002J": {
+      "empreinte": "c5ff6951ca11de6e",
+      "titre": {
+        "fr": "Méthodes des mathématiques appliquées II"
+      },
+      "description": {
+        "fr": "Le cours s'articule autour de la résolution d'équations différentielles par des méthodes inspirées du traitement des sources ponctuelles (charges, masses, forces, etc.). Des exemples tirés du génie mécanique et du génie électrique seront utilisés tout au long du cours. Notre motivation initiale est le désir de comprendre le traitement des sources ponctuelles. En partant de la fonction delta de Dirac comme symbole formel désignant une source ponctuelle, nous entreprenons un traitement formel des fonctions généralisées (distributions), comprenant les intégrales en valeur principale, les notions de convergence et les familles delta, la transformée de Fourier au sens des distributions et les solutions d'équations au sens des distributions. Nous appliquerons ensuite la théorie des distributions aux équations différentielles ordinaires (EDO). Les solutions fortes, faibles et au sens des distributions sont introduites et des formules de solution générale sont obtenues. L'accent est ensuite mis sur l'obtention des fonctions de Green pour les problèmes aux limites (BVP) des EDO, ce qui mène à une brève discussion de la résolubilité et des fonctions de Green modifiées pour les EDO. La dernière partie du cours étend aux EDP les méthodes des EDO. Les formules de Green pour les problèmes aux limites de première, deuxième et troisième espèce sont établies. Des méthodes pour trouver les fonctions de Green sont ensuite explorées, dont les développements complets et partiels en fonctions propres et la méthode des images. Pour compléter le sujet, une courte introduction à l'utilisation des fonctions de Green pour l'équation de Laplace dans la méthode des éléments de frontière (BEM) est présentée."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sjtu-cn:MATH6003J": {
+      "empreinte": "ece5eafdc631ca77",
+      "titre": {
+        "fr": "Introduction à l'analyse numérique en génie"
+      },
+      "description": {
+        "fr": "Le cours offre une introduction au vaste éventail d'approches numériques de base et avancées pouvant servir à résoudre des problèmes de génie liés aux équations différentielles. L'explication de la pertinence, des limites et des modifications possibles des méthodes numériques est l'objet principal du cours. Certains théorèmes de convergence et estimations d'erreur sont discutés et démontrés. Dans la dernière partie du cours, nous travaillerons avec des résultats récents dans le domaine des approximations numériques; les étudiants liront divers articles, en discuteront et, s'ils le souhaitent, prolongeront certains des résultats existants. Le cours offre aussi une pratique de la programmation avec MATLAB/Maple."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    }
+  }
+}

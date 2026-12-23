@@ -1,0 +1,1908 @@
+{
+  "par": "IA (Claude Sonnet 5.6)",
+  "le": "2026-12-22",
+  "cours": {
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 101": {
+      "empreinte": "fbef5b4e46183d71",
+      "titre": {
+        "fr": "Programmation informatique et utilisation"
+      },
+      "description": {
+        "fr": "Ce cours est une introduction à la résolution de problèmes par ordinateur à l'aide d'un langage moderne comme Java ou C/C++. Les sujets abordés comprendront : * Utilisation : les notions de base du développeur comme l'éditeur, l'environnement de programmation intégré, l'interpréteur de commandes Unix, les modules, les bibliothèques. * Éléments de programmation : la représentation en machine, les types primitifs, les tableaux et les enregistrements, les objets, les expressions, les instructions de contrôle, l'itération, les procédures, les fonctions et les entrées/sorties de base. * Applications : des exemples de problèmes en ingénierie, en sciences, en traitement de texte et en méthodes numériques."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 103": {
+      "empreinte": "8f1f26834c2cfa56",
+      "titre": {
+        "fr": "Informatique et science"
+      },
+      "description": {
+        "fr": "Histoire des sciences : histoire de la science et de la technologie modernes, de la révolution scientifique à la révolution industrielle jusqu'à nos jours; incidence des facteurs sociaux, économiques et politiques sur le développement de la science et de la technologie. Philosophie des sciences : méthode scientifique, raisonnement scientifique, science médiocre/pseudoscience et erreurs de raisonnement. Quantification en science, en technologie et dans la vie quotidienne : sens du hasard, probabilité, probabilité conditionnelle et ses pièges, tests bayésiens et tests de signification, science des données dans la vie réelle, modélisation mathématique de problèmes hors des sciences physiques. Passé, présent et avenir de l'informatique (EXEMPLE DE LISTE DE SUJETS) : ordinateur à programme enregistré, logique booléenne, machines de Turing, théorie de la calculabilité. Évolution : des circuits informatiques, des tubes à vide aux microprocesseurs; des technologies de mémoire et de stockage; des langages de programmation, des systèmes d'exploitation, des logiciels d'application. Interfaces utilisateur : du clavier à la commande vocale; ordinateurs : de l'ordinateur central aux téléphones intelligents; réseaux : Internet, WWW; intelligence artificielle et apprentissage automatique; rôle de l'informatique à l'égard des objectifs de développement durable. Coût environnemental de l'informatique. Ingénierie et éthique. Pièges et biais de l'IA et de l'apprentissage automatique. Périls des mégadonnées. Biais algorithmiques."
+      },
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 104": {
+      "empreinte": "e16417faf84ae81d",
+      "titre": {
+        "fr": "Laboratoire de systèmes logiciels"
+      },
+      "description": {
+        "fr": "Programmation du shell : commandes et opérateurs du shell, programmation avec des scripts shell. Débogage et profilage : assainissement du code avec lint. Débogage avec gdb : le processus de débogage. Contrôle de l'exécution au moyen de points d'arrêt et de points de surveillance et inspection de l'état pendant l'exécution. Production de données de profilage et examen à l'aide de gprof. Gestion de versions et outils de construction : utilisation de git pour la création et la gestion de dépôts. Branches et développement logiciel collaboratif. Modules, compilation séparée et édition des liens. Automatisation du processus de construction au moyen de make et cmake. Python : Python de base : structures de données essentielles, gestion des fichiers, expressions régulières. Numpy : les ndarrays et leur utilisation. Matplotlib : création de graphiques et de diagrammes. Création Web : conception, mise en forme et programmation de pages Web avec HTML, CSS et Javascript. Java : le modèle d'exécution du bytecode Java. L'orientation objet en Java, les classes, les interfaces et l'héritage. Tableurs avec scripts : création de données tabulaires et leur manipulation par programme au moyen de Google Sheet/Excel/Libreoffice. Rédaction de rapports techniques et documentation du code : composition de documents scientifiques avec Latex. Documentation du code avec Doxygen/Pydoc/Javadoc. Projet : les outils et les techniques appris dans le cours doivent être appliqués de façon démontrable dans un projet de cours."
+      },
+      "categories": [
+        "programmation",
+        "genie-logiciel"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 105": {
+      "empreinte": "1068d871feabeade",
+      "titre": {
+        "fr": "Structures discrètes"
+      },
+      "description": {
+        "fr": "Propositions et prédicats, preuves et techniques de preuve. Ensembles, relations et fonctions, cardinalité, dénombrement de base. Ensembles partiellement ordonnés et treillis : théorème de Dilworth, inversion et treillis distributifs. Théorie des graphes : chemins, cycles, arbres, connexité. Théorie des groupes : théorème de Lagrange, homomorphismes, applications."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 108": {
+      "empreinte": "e16417faf84ae81d",
+      "titre": {
+        "fr": "Laboratoire de systèmes logiciels"
+      },
+      "description": {
+        "fr": "Programmation du shell : commandes et opérateurs du shell, programmation avec des scripts shell. Débogage et profilage : assainissement du code avec lint. Débogage avec gdb : le processus de débogage. Contrôle de l'exécution au moyen de points d'arrêt et de points de surveillance et inspection de l'état pendant l'exécution. Production de données de profilage et examen à l'aide de gprof. Gestion de versions et outils de construction : utilisation de git pour la création et la gestion de dépôts. Branches et développement logiciel collaboratif. Modules, compilation séparée et édition des liens. Automatisation du processus de construction au moyen de make et cmake. Python : Python de base : structures de données essentielles, gestion des fichiers, expressions régulières. Numpy : les ndarrays et leur utilisation. Matplotlib : création de graphiques et de diagrammes. Création Web : conception, mise en forme et programmation de pages Web avec HTML, CSS et Javascript. Java : le modèle d'exécution du bytecode Java. L'orientation objet en Java, les classes, les interfaces et l'héritage. Tableurs avec scripts : création de données tabulaires et leur manipulation par programme au moyen de Google Sheet/Excel/Libreoffice. Rédaction de rapports techniques et documentation du code : composition de documents scientifiques avec Latex. Documentation du code avec Doxygen/Pydoc/Javadoc. Projet : les outils et les techniques appris dans le cours doivent être appliqués de façon démontrable dans un projet de cours."
+      },
+      "categories": [
+        "programmation",
+        "genie-logiciel"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 152": {
+      "empreinte": "eadddb5ea538c3e2",
+      "titre": {
+        "fr": "Abstractions et paradigmes de programmation"
+      },
+      "description": {
+        "fr": "Révision du processus de développement de programmes, enjeux de la conception de programmes, programmation structurée, abstractions de données et de contrôle, programmation avec assertions. Raisonnement sur les programmes et preuve de leur exactitude. Idées à la base des paradigmes de programmation impératif, applicatif, orienté objet et logique, comme le typage, les expressions, les fonctions pures, la récursivité, les fonctions d'ordre supérieur, l'encapsulation, l'héritage, la satisfaction de buts, le retour arrière, l'unification. Quelques-unes des idées à la base de la mise en œuvre des paradigmes. Le cours doit être centré sur des problèmes et des applications qui illustrent les principaux thèmes."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 154": {
+      "empreinte": "e3504aab87812269",
+      "titre": {
+        "fr": "Laboratoire sur les paradigmes de programmation"
+      },
+      "description": {
+        "fr": "Travaux de programmation qui illustrent les concepts du cours CS 152."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 207": {
+      "empreinte": "1068d871feabeade",
+      "titre": {
+        "fr": "Structures discrètes"
+      },
+      "description": {
+        "fr": "Propositions et prédicats, preuves et techniques de preuve. Ensembles, relations et fonctions, cardinalité, dénombrement de base. Ensembles partiellement ordonnés et treillis : théorème de Dilworth, inversion et treillis distributifs. Théorie des graphes : chemins, cycles, arbres, connexité. Théorie des groupes : théorème de Lagrange, homomorphismes, applications."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 208": {
+      "empreinte": "3133cf467a7be45f",
+      "titre": {
+        "fr": "Théorie des automates et logique"
+      },
+      "description": {
+        "fr": "Logique propositionnelle : révision et résolution SAT, quelques résolutions de casse-têtes. Logique des prédicats : syntaxe, sémantique, équivalences de quantificateurs, notion d'indécidabilité de la logique des prédicats. Rudiments des langages formels. Machines à états finis (DFA/NFA/epsilon NFA), expressions régulières. Propriétés des langages réguliers. Théorème de Myhill-Nerode. Non-régularité. Automates à pile. Propriétés des langages non contextuels. Machines de Turing : hypothèse de Turing, calculabilité au sens de Turing, versions non déterministes, à plusieurs rubans et autres des machines de Turing. Thèse de Church, ensembles récursivement énumérables et calculabilité au sens de Turing. Machines de Turing universelles. Insolubilité, le problème de l'arrêt, solubilité partielle, énumérabilité au sens de Turing, acceptabilité et décidabilité, problèmes insolubles concernant les machines de Turing. Problème de correspondance de Post."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 210": {
+      "empreinte": "d28ceebb726bd356",
+      "titre": {
+        "fr": "Conception logique"
+      },
+      "description": {
+        "fr": "Introduction : la nature de la logique, algèbre de Boole et fonctions de commutation, systèmes de numération, binaire, hexadécimal et autres systèmes. Fonctions de commutation : représentation et propriétés des fonctions de commutation et leurs réalisations logiques à l'aide de PORTES et de commutateurs. Simplification des fonctions de commutation. Introduction à VHDL : introduction à la CAO pour la conception logique, concepts de description comportementale et structurelle, introduction aux outils de CAO, concepts et instructions du langage VHDL. CAO de circuits logiques au moyen de VHDL et de FPGA, CPLD. Blocs de construction des systèmes numériques : éléments de logique combinatoire, décodeurs/encodeurs, multiplexeurs, démultiplexeurs, éléments de logique séquentielle, bascules, registres, registres à décalage et compteurs. Exemples d'applications. Conception optimale : mintermes et maxtermes, formes canoniques, cubes et sous-cubes, implicants et implicants premiers, minimisation à l'aide des tableaux de Karnaugh, algorithme de Quine-McCluskey pour trouver les implicants premiers, sélection d'implicants premiers pour une expression minimale à l'aide de tables d'implicants premiers. Aléas dans les circuits combinatoires. Machines à états finis (FSM) : modèles synchrones, asynchrones et en mode impulsionnel, machines de Mealy et de Moore. Diagrammes d'états, tables d'états, codage des états et synthèse à l'aide de bascules D, JK et T. Minimisation des états pour les machines complètement et incomplètement spécifiées. Table de flux primitive, minimisation des états et table de flux réduite. Codage des états et courses dans les circuits asynchrones, codages des états sans course. Détection et correction d'erreurs : erreurs dans les messages de longueur fixe et leur détection par contrôles de parité. Correction au moyen de codes de Hamming. Erreurs dans les messages de longueur variable et codes polynomiaux (codes cycliques), propriétés de détection d'erreurs des polynômes et détection d'erreurs en rafale. Mise en œuvre à l'aide de machines linéaires."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 213": {
+      "empreinte": "8079e8f51978fc84",
+      "titre": {
+        "fr": "Structures de données et algorithmes"
+      },
+      "description": {
+        "fr": "Introduction aux structures de données, aux types de données abstraits, à l'analyse des algorithmes. Création et manipulation de structures de données : tableaux, listes, piles, files, arbres, tas, tables de hachage, arbres équilibrés, arbres préfixes, graphes. Algorithmes de tri et de recherche, statistiques d'ordre, parcours en profondeur et en largeur, plus courts chemins et arbre couvrant minimal."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 213 M": {
+      "empreinte": "8079e8f51978fc84",
+      "titre": {
+        "fr": "Structures de données et algorithmes"
+      },
+      "description": {
+        "fr": "Introduction aux structures de données, aux types de données abstraits, à l'analyse des algorithmes. Création et manipulation de structures de données : tableaux, listes, piles, files, arbres, tas, tables de hachage, arbres équilibrés, arbres préfixes, graphes. Algorithmes de tri et de recherche, statistiques d'ordre, parcours en profondeur et en largeur, plus courts chemins et arbre couvrant minimal."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 215": {
+      "empreinte": "33a57c466efa3233",
+      "titre": {
+        "fr": "Analyse et interprétation des données"
+      },
+      "description": {
+        "fr": "Le rôle de la statistique. Méthodes graphiques et numériques pour décrire et résumer les données. Probabilité. Distributions de population. Variabilité d'échantillonnage et distributions d'échantillonnage. Estimation à partir d'un seul échantillon. Tests d'hypothèses sur un seul échantillon. Comparaison de deux populations ou traitements. Régression linéaire simple et corrélation. Études de cas."
+      },
+      "categories": [
+        "maths-signal",
+        "donnees"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 217": {
+      "empreinte": "03a288c722bdd665",
+      "titre": {
+        "fr": "Intelligence artificielle et apprentissage automatique"
+      },
+      "description": {
+        "fr": "(1) Recherche : recherche non informée, recherche A*, recherche avec adversaire, recherche locale. (2) Planification : problèmes de décision markoviens, itération sur les valeurs et itération sur les politiques. (3) Raisonnement probabiliste : réseaux bayésiens, indépendance conditionnelle, inférence exacte et approximative. (4) Apprentissage supervisé : méthodes linéaires de classification et de régression, régularisation, validation croisée, arbres de décision, réseaux de neurones, méthodes d'ensemble. (5) Apprentissage non supervisé : regroupement par k-moyennes. (6) Sujets choisis en traitement du langage naturel, robotique, vision par ordinateur, systèmes multiagents"
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 218": {
+      "empreinte": "d2ea064aa5c3eefd",
+      "titre": {
+        "fr": "Conception et analyse d'algorithmes"
+      },
+      "description": {
+        "fr": "Modèles de calcul, analyse des algorithmes, complexité en temps et en espace, analyse en moyenne et dans le pire cas, bornes inférieures. Techniques de conception d'algorithmes : diviser pour régner, algorithmes gloutons, programmation dynamique, amortissement, randomisation. Classes de problèmes P, NP, PSPACE; réductibilité, problèmes NP-difficiles et NP-complets. Algorithmes d'approximation pour certains problèmes NP-difficiles."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 218 M": {
+      "empreinte": "d2ea064aa5c3eefd",
+      "titre": {
+        "fr": "Conception et analyse d'algorithmes"
+      },
+      "description": {
+        "fr": "Modèles de calcul, analyse des algorithmes, complexité en temps et en espace, analyse en moyenne et dans le pire cas, bornes inférieures. Techniques de conception d'algorithmes : diviser pour régner, algorithmes gloutons, programmation dynamique, amortissement, randomisation. Classes de problèmes P, NP, PSPACE; réductibilité, problèmes NP-difficiles et NP-complets. Algorithmes d'approximation pour certains problèmes NP-difficiles."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 219": {
+      "empreinte": "2ba26f64d9f013ca",
+      "titre": {
+        "fr": "Systèmes d'exploitation"
+      },
+      "description": {
+        "fr": "Introduction aux systèmes d'exploitation : besoins des applications, la pile des systèmes et le rôle du système d'exploitation, abstractions, interfaces, gestion des ressources, notions de base d'architecture matérielle. Processus et gestion des processus : l'interface des appels système, l'abstraction de processus, les modes d'exécution utilisateur et noyau, la communication interprocessus, les fondements de l'ordonnancement du processeur. Gestion de la mémoire : la mémoire vue par un processus, l'abstraction d'espace d'adressage au moyen de la mémoire virtuelle, la pagination à la demande, les politiques de gestion de la mémoire. Concurrence et synchronisation : cas d'utilisation de l'exécution concurrente, introduction à la synchronisation, concurrence dans l'espace utilisateur et dans l'espace noyau, conception et utilisation des primitives de synchronisation. Systèmes de fichiers : la persistance et l'abstraction de fichier, l'interface des périphériques et la gestion des périphériques, les principes de conception des systèmes de fichiers."
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 224": {
+      "empreinte": "7aa4e615781e2268",
+      "titre": {
+        "fr": "Réseaux informatiques"
+      },
+      "description": {
+        "fr": "Architecture d'Internet et abstraction en couches. Couche application : architectures d'applications réseau et exemples. Programmation par sockets. Couche transport : conception de protocoles de transport, analyse de TCP. Couche réseau : adressage, routage, acheminement, routage interdomaine. Conception des routeurs et ordonnancement. QoS et allocation des ressources. Ingénierie du trafic, traduction d'adresses réseau et autres sujets pratiques. Couche liaison : accès au canal, commutation, VLAN, MPLS. Notions de base de la couche PHY : tramage, codage, modulation."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 224 M": {
+      "empreinte": "42141cf5508e4d4d",
+      "titre": {
+        "fr": "Réseaux informatiques"
+      },
+      "description": {
+        "fr": "Conception de protocoles de réseaux informatiques à toutes les couches : supports de transmission, protocoles de liaison de données, contrôle d'accès au support, routage et contrôle de la congestion, contrôle d'admission, mise en forme et régulation du trafic, interconnexion de réseaux (IP) et protocoles de la couche transport (TCP). Analyse de la performance des réseaux."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 228": {
+      "empreinte": "73c989d8bcb460ca",
+      "titre": {
+        "fr": "Logique pour l'informatique"
+      },
+      "description": {
+        "fr": "1 Logique propositionnelle : 1.1 Phrases déclaratives 1.2 Déduction naturelle 1.2.1 Règles de la déduction naturelle 1.2.2 Règles dérivées 1.2.3 Équivalence démontrable 1.3 La logique propositionnelle en tant que langage formel 1.4 Sémantique de la logique propositionnelle 1.4.1 La signification des connecteurs logiques 1.4.2 Correction de la logique propositionnelle 1.4.3 Complétude de la logique propositionnelle 1.5 Formes normales 1.5.1 Équivalence sémantique, satisfaisabilité et validité 1.5.2 Formes normales conjonctives et validité 1.5.3 Clauses de Horn et satisfaisabilité 1.6 Solveurs SAT 2 Logique des prédicats 2.1 La logique des prédicats en tant que langage formel 2.1.1 Termes 2.1.2 Formules 2.1.3 Variables libres et liées 2.1.4 Substitution 2.2 Théorie de la preuve de la logique des prédicats 2.2.1 Règles de la déduction naturelle 2.2.2 Équivalences de quantificateurs 2.3 Sémantique de la logique des prédicats 2.3.1 Modèles 2.3.2 Conséquence sémantique 2.3.3 La sémantique de l'égalité 2.4 Indécidabilité de la logique des prédicats 2.5 Expressivité de la logique des prédicats 3 Exactitude des programmes 3.1 Notion d'exactitude des programmes 3.1.1 Triplets de Hoare 3.1.2 Correction partielle et totale 3.1.3 Variables de programme et variables logiques 3.2 Calcul de preuve pour la correction partielle 3.2.1 Règles de preuve 3.2.2 Tableaux de preuve 3.3 Calcul de preuve pour la correction totale 3.4 Programmation par contrat 4 Autres applications telles que la logique dans les bases de données, la programmation logique, la résolution de casse-têtes 5 Pratique avec des outils de vérification"
+      },
+      "categories": [
+        "algorithmes",
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 228 M": {
+      "empreinte": "0ff93d0440f2c350",
+      "titre": {
+        "fr": "Logique pour l'informatique"
+      },
+      "description": {
+        "fr": "1 Logique propositionnelle : 1.1 Phrases déclaratives 1.2 Déduction naturelle 1.2.1 Règles de la déduction naturelle 1.2.2 Règles dérivées 1.2.3 Équivalence démontrable 1.3 La logique propositionnelle en tant que langage formel 1.4 Sémantique de la logique propositionnelle 1.4.1 La signification des connecteurs logiques 1.4.2 Correction de la logique propositionnelle 1.4.3 Complétude de la logique propositionnelle 1.5 Formes normales 1.5.1 Équivalence sémantique, satisfaisabilité et validité 1.5.2 Formes normales conjonctives et validité 1.5.3 Clauses de Horn et satisfaisabilité 1.6 Solveurs SAT 2 Logique des prédicats 2.1 La logique des prédicats en tant que langage formel 2.1.1 Termes 2.1.2 Formules 2.1.3 Variables libres et liées 2.1.4 Substitution 2.2 Théorie de la preuve de la logique des prédicats 2.2.1 Règles de la déduction naturelle 2.2.2 Équivalences de quantificateurs 2.3 Sémantique de la logique des prédicats 2.3.1 Modèles 2.3.2 Conséquence sémantique 2.3.3 La sémantique de l'égalité 2.4 Indécidabilité de la logique des prédicats 2.5 Expressivité de la logique des prédicats 3 Exactitude des programmes 3.1 Notion d'exactitude des programmes 3.1.1 Triplets de Hoare 3.1.2 Correction partielle et totale 3.1.3 Variables de programme et variables logiques 3.2 Calcul de preuve pour la correction partielle 3.2.1 Règles de preuve 3.2.2 Tableaux de preuve 3.3 Calcul de preuve pour la correction totale 3.4 Programmation par contrat 4 Autres applications telles que la logique dans les bases de données, la programmation logique, la résolution de casse-têtes 5 Pratique avec des outils de vérification"
+      },
+      "categories": [
+        "algorithmes",
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 230": {
+      "empreinte": "7d560e443ab2deeb",
+      "titre": {
+        "fr": "Conception logique numérique et architecture des ordinateurs"
+      },
+      "description": {
+        "fr": "1 Portes logiques, somme de produits (SOP), produit de sommes (POS), tableaux de Karnaugh, systèmes de numération : virgule fixe, virgule flottante, circuits combinatoires 2 Circuits combinatoires, circuits séquentiels 3 Circuits séquentiels, FSM 4 FSM, minimisation des FSM 5 Introduction aux processeurs, CPU. Architecture de Von Neumann, architecture du jeu d'instructions (ISA) et microarchitecture, organisation de l'ordinateur 6 Traitement des instructions en pipeline 7 Semaine de mi-session 8 Processeurs superscalaires 9 Processeurs superscalaires, SMT 10 Hiérarchie de mémoire, y compris la mémoire virtuelle 11 Compléments sur les caches, DRAM 12 Stockage et E/S 13 GPU, TPU et accélérateurs, étude de cas : processeurs et GPU récents"
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 231": {
+      "empreinte": "5d189ea36869b03c",
+      "titre": {
+        "fr": "Laboratoire de logique numérique et d'architecture des ordinateurs"
+      },
+      "description": {
+        "fr": "Laboratoires sur (a) Verilog/VHDL, (b) les circuits combinatoires et séquentiels, (c) la programmation en langage d'assemblage, (d) le traitement des instructions en pipeline et les processeurs superscalaires, et (e) les optimisations de la hiérarchie de mémoire à l'aide d'outils comme Pin et de simulateurs d'architecture,"
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 232": {
+      "empreinte": "2c58a89c0664efd2",
+      "titre": {
+        "fr": "Laboratoire de conception logique numérique et d'architecture des ordinateurs"
+      },
+      "description": {
+        "fr": "Laboratoire d'introduction à Verilog, laboratoire de mise en train, laboratoire noté 1 : circuit combinatoire, laboratoire noté 2 : circuit séquentiel, laboratoire noté 3 : mise en œuvre d'une FSM, laboratoire noté 4 : programmation en langage d'assemblage, laboratoire noté 5 : traitement des instructions en pipeline, introduction à Intel PIN, Perf, VTune et aux simulateurs d'architecture, laboratoire noté 6 : processeurs superscalaires, laboratoire noté 7 : hiérarchie de mémoire et optimisations associées, laboratoire noté 8 : optimisations de la DRAM, laboratoire noté 9 : travaux de programmation GPU simple"
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 236": {
+      "empreinte": "72495009a3dd8642",
+      "titre": {
+        "fr": "Laboratoire de systèmes d'exploitation"
+      },
+      "description": {
+        "fr": "Exercices pour utiliser et comprendre les concepts des systèmes d'exploitation comme la gestion des processus, la synchronisation des processus, la gestion de la mémoire, les systèmes de fichiers, etc. Conception et mise en œuvre de fonctionnalités d'un système d'exploitation à l'aide de xv6, un système d'exploitation pédagogique. Les travaux de laboratoire seront de deux types : (i) écrire des programmes simples (p. ex. un interpréteur de commandes) à l'aide des API d'appels système de Linux, et (ii) explorer les mécanismes internes d'un système d'exploitation pédagogique simple (xv6) et y ajouter des fonctionnalités"
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 240": {
+      "empreinte": "021f0b251fb558b5",
+      "titre": {
+        "fr": "Intelligence artificielle et apprentissage automatique (laboratoire)"
+      },
+      "description": {
+        "fr": "(1) Recherche : recherche non informée, recherche A*, (2) Planification : problèmes de décision markoviens, itération sur les valeurs et itération sur les politiques. (3) Raisonnement probabiliste : réseaux bayésiens, indépendance conditionnelle, inférence exacte et approximative. (4) Apprentissage supervisé : méthodes linéaires de classification et de régression, régularisation, validation croisée, arbres de décision, réseaux de neurones, méthodes d'ensemble. (5) Apprentissage non supervisé : regroupement par k-moyennes."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 251": {
+      "empreinte": "eba45b9a6192ebbb",
+      "titre": {
+        "fr": "Laboratoire de systèmes logiciels"
+      },
+      "description": {
+        "fr": "1. Vim/emacs HTML, CSS 2. Logiciels de rapports et de présentation : latex, beamer, logiciels de dessin (p. ex. inkscape, xfig, open-office) 3. EDI (p. ex. eclipse, netbeans), lecture de code, débogage, Java de base, collections et interfaces Java 4. Fils d'exécution Java, interfaces graphiques Java, introduction à la documentation : p. ex. doxygen/javadocs 5. Gestion de versions : SVN/Git 6. Notions de base d'Unix : shell, système de fichiers, permissions, hiérarchie des processus, surveillance des processus, ssh, rsync 7. Outils Unix : p. ex. awk, sed, grep, find, head, tail, tar, cut, sort 8. Scripts Bash : redirection des E/S, tubes 9. Programmation en Python 10. Makefile, bibliothèques et édition des liens 11. Logiciels de tracé de graphiques (p. ex. gnuplot) 12. Outils de profilage (p. ex. gprof, prof) 13. Sujets facultatifs (peuvent être propres aux projets individuels des étudiants302222) : introduction aux sockets, SQL de base pour le stockage des données, JDBC/pygresql. Un projet serait inclus, touchant à plusieurs des sujets ci-dessus et aidant les étudiants à voir les liens entre des sujets apparemment disparates. Le projet devrait aussi représenter une charge importante : 20 à 30 heures de travail."
+      },
+      "categories": [
+        "programmation",
+        "genie-logiciel"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 252": {
+      "empreinte": "c7cc949ac8259b32",
+      "titre": {
+        "fr": "Laboratoire de réseaux informatiques"
+      },
+      "description": {
+        "fr": "Expériences à l'appui de l'étude de la pile de protocoles Internet : (a) Comprendre l'utilisation de divers outils en ligne de commande comme ping, arp, route, ifconfig, host, traceroute, dig, etc. (b) Utiliser des outils de capture de paquets comme tcpdump, wireshark pour comprendre divers concepts : encapsulation/décapsulation; multiplexage et démultiplexage, fonctionnement de dhcp, fragmentation IP, fonctionnement d'ARP, fonctionnement d'ICMP, fonctionnement de TCP, protocoles d'application tels que HTTP, FTP, SMTP."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 288": {
+      "empreinte": "d21b6621f6cdbd9d",
+      "titre": {
+        "fr": "Laboratoire de conception logique"
+      },
+      "description": {
+        "fr": "Expériences avec des blocs logiques à l'aide de SSI/MSI, expériences de conception et/ou utilisation d'outils de minimisation. Utilisation de VHDL et de la simulation en conception logique. Un petit projet de conception utilisant les outils et des circuits MSI et/ou des PLD."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 293": {
+      "empreinte": "fdf926fc9b91e488",
+      "titre": {
+        "fr": "Laboratoire de structures de données"
+      },
+      "description": {
+        "fr": "Mise en œuvre et expérimentation de structures de données de base et leur utilisation dans des opérations dynamiques sur les données pour différents algorithmes et domaines de problèmes; comparaison de la complexité asymptotique avec le comportement réel des algorithmes; projet."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 296": {
+      "empreinte": "606da1913a3d7e3c",
+      "titre": {
+        "fr": "Laboratoire de systèmes logiciels"
+      },
+      "description": {
+        "fr": "Introduction au système d'exploitation UNIX (système de fichiers et structure des répertoires, et processus). Outils Unix (programmation du shell, grep, tar, compress, sed, find, sort, etc.). Programmation en AWK. Introduction au World Wide Web (html, cgi). Programmation en Java, programmation d'interfaces graphiques en Java. Programmation par sockets en Java. Outils de programmation (make, gestion du code source avec sccs/rcs, débogueurs). Traitement de documents avec Latex."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 302": {
+      "empreinte": "596fdd5621890745",
+      "titre": {
+        "fr": "Mise en œuvre des langages de programmation"
+      },
+      "description": {
+        "fr": "Les modèles d'exécution compilé et interprété. Analyse lexicale et syntaxique à l'aide de lex et yacc. Analyse de la portée et de la visibilité. Le rôle des types. Analyse des types d'un langage avec types de base, types dérivés, polymorphisme paramétrique et sous-types. Moments de liaison. Disposition des données et gestion de leur durée de vie. La pile et le tas comme structures de stockage. Mise en œuvre des appels de fonctions. Structures des enregistrements d'activation. Allocation dynamique de la mémoire et ramasse-miettes. Mise en œuvre des fonctions d'ordre supérieur : les fermetures. Mise en œuvre des structures de contrôle, gestion des exceptions. Mise en œuvre des concepts orientés objet : objets, héritage et répartition dynamique. Mise en œuvre d'un générateur de code naïf pour une machine virtuelle. Vérification de sécurité du code de la machine virtuelle."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 305": {
+      "empreinte": "c2d9d7b7d0cf295f",
+      "titre": {
+        "fr": "Architecture des ordinateurs"
+      },
+      "description": {
+        "fr": "Organisation de l'ordinateur, architecture de von Neumann. Conception du jeu d'instructions, mesure de la performance, loi d'Amdahl, CPI, chemin de données et chemin de commande, pipeline, aléas, hiérarchie de mémoire, conception de la cache, performance de la cache, un peu de théorie des files d'attente (si le temps le permet), stockage sur disque, RAID, codes correcteurs d'erreurs, codes de Hamming, E/S, bus, multiprocesseurs (si le temps le permet)"
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 306": {
+      "empreinte": "851ea71c9212980e",
+      "titre": {
+        "fr": "Laboratoire de mise en œuvre des langages de programmation"
+      },
+      "description": {
+        "fr": "Conception et mise en œuvre d'un compilateur pour un sous-ensemble suffisamment riche d'un véritable langage de programmation. Le compilateur sera généré automatiquement à l'aide d'outils tels que LEX et YACC. Les travaux devraient couvrir l'analyse syntaxique, la construction de l'AST, la génération de code à 3 adresses et la génération de code."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 308": {
+      "empreinte": "1f4d0c76ffd009eb",
+      "titre": {
+        "fr": "Laboratoire de systèmes embarqués"
+      },
+      "description": null,
+      "categories": [
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 310": {
+      "empreinte": "be4e10cb09f6a767",
+      "titre": {
+        "fr": "Théorie des automates"
+      },
+      "description": {
+        "fr": "Machines à états finis (DFA/NFA/epsilon NFA), expressions régulières. Propriétés des langages réguliers. Théorème de Myhill-Nerode. Non-régularité. Automates à pile. Propriétés des langages non contextuels. Machines de Turing : hypothèse de Turing, calculabilité au sens de Turing, versions non déterministes, à plusieurs rubans et autres des machines de Turing. Thèse de Church, ensembles récursivement énumérables et calculabilité au sens de Turing. Machines de Turing universelles. Insolubilité, le problème de l'arrêt, solubilité partielle, énumérabilité au sens de Turing, acceptabilité et décidabilité, problèmes insolubles concernant les machines de Turing. Problème de correspondance de Post."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 310 M": {
+      "empreinte": "be4e10cb09f6a767",
+      "titre": {
+        "fr": "Théorie des automates"
+      },
+      "description": {
+        "fr": "Machines à états finis (DFA/NFA/epsilon NFA), expressions régulières. Propriétés des langages réguliers. Théorème de Myhill-Nerode. Non-régularité. Automates à pile. Propriétés des langages non contextuels. Machines de Turing : hypothèse de Turing, calculabilité au sens de Turing, versions non déterministes, à plusieurs rubans et autres des machines de Turing. Thèse de Church, ensembles récursivement énumérables et calculabilité au sens de Turing. Machines de Turing universelles. Insolubilité, le problème de l'arrêt, solubilité partielle, énumérabilité au sens de Turing, acceptabilité et décidabilité, problèmes insolubles concernant les machines de Turing. Problème de correspondance de Post."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 316": {
+      "empreinte": "75e5aa94b96c1ff4",
+      "titre": {
+        "fr": "Laboratoire de mise en œuvre des langages de programmation"
+      },
+      "description": {
+        "fr": "Conception et mise en œuvre d'un compilateur pour un sous-ensemble suffisamment riche d'un véritable langage de programmation. Le compilateur sera généré automatiquement à l'aide d'outils tels que LEX et YACC."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 317": {
+      "empreinte": "7c49168175395c2f",
+      "titre": {
+        "fr": "Bases de données et systèmes d'information"
+      },
+      "description": {
+        "fr": "Vue d'ensemble des systèmes de gestion des données. Modèle relationnel et langages de requête (algèbre et calcul relationnels, SQL). Conception de bases de données à l'aide du modèle ER, diagrammes ER, diagrammes de classes UML. Conception de bases de données relationnelles et normalisation. Intégrité et sécurité. Conception et développement de systèmes d'information Web. Vue d'ensemble des structures de stockage et de l'indexation, du traitement et de l'optimisation des requêtes, et du traitement des transactions. Introduction aux concepts de gestion des mégadonnées tels que : le stockage de données réparti et extensible, y compris les systèmes de fichiers répartis, les magasins clé-valeur, les bases de données en colonnes et les bases de données orientées graphes, la réplication et la cohérence, et le traitement concurrent des données à l'aide du paradigme Map Reduce. Introduction à l'aide à la décision et à l'analyse des données, aux entrepôts de données et à la fouille de données, et à la recherche d'information."
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 320": {
+      "empreinte": "fc5fd1eba2c067f5",
+      "titre": {
+        "fr": "Mise en œuvre des langages de programmation"
+      },
+      "description": {
+        "fr": "Les modèles d'exécution compilé et interprété. Analyse lexicale et syntaxique à l'aide de lex et yacc. Analyse de la portée et de la visibilité. Le rôle des types. Analyse des types d'un langage avec types de base et types dérivés. Moments de liaison. Disposition des données et gestion de leur durée de vie. La pile et le tas comme structures de stockage. Mise en œuvre des appels de fonctions. Structures des enregistrements d'activation. Mise en œuvre des structures de contrôle, gestion des exceptions. Mise en œuvre des concepts orientés objet : objets, héritage et répartition dynamique. Mise en œuvre d'un générateur de code naïf pour une machine virtuelle."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 333": {
+      "empreinte": "d1c1b860434eef86",
+      "titre": {
+        "fr": "Laboratoire de systèmes d'exploitation"
+      },
+      "description": {
+        "fr": "Expériences pour utiliser et comprendre les fonctions des systèmes d'exploitation comme la gestion des processus, la communication interprocessus, la synchronisation des processus, la gestion de la mémoire et les systèmes de fichiers, etc. Initiation à l'utilisation d'outils pour mesurer et surveiller les paramètres et les services liés aux systèmes d'exploitation. Conception et mise en œuvre de fonctionnalités d'un système d'exploitation."
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 335": {
+      "empreinte": "3736da60855d22b6",
+      "titre": {
+        "fr": "Intelligence artificielle et apprentissage automatique (laboratoire)"
+      },
+      "description": {
+        "fr": "(1) Recherche : recherche non informée, recherche A*, recherche avec adversaire, recherche locale. (2) Planification : problèmes de décision markoviens, itération sur les valeurs et itération sur les politiques. (3) Raisonnement probabiliste : réseaux bayésiens, indépendance conditionnelle, inférence exacte et approximative. (4) Apprentissage supervisé : méthodes linéaires de classification et de régression, régularisation, validation croisée, arbres de décision, réseaux de neurones, méthodes d'ensemble. (5) Apprentissage non supervisé : regroupement par k-moyennes. (6) Sujets choisis en traitement du langage naturel, robotique, vision par ordinateur, systèmes multiagents."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 337": {
+      "empreinte": "03a288c722bdd665",
+      "titre": {
+        "fr": "Intelligence artificielle et apprentissage automatique"
+      },
+      "description": {
+        "fr": "(1) Recherche : recherche non informée, recherche A*, recherche avec adversaire, recherche locale. (2) Planification : problèmes de décision markoviens, itération sur les valeurs et itération sur les politiques. (3) Raisonnement probabiliste : réseaux bayésiens, indépendance conditionnelle, inférence exacte et approximative. (4) Apprentissage supervisé : méthodes linéaires de classification et de régression, régularisation, validation croisée, arbres de décision, réseaux de neurones, méthodes d'ensemble. (5) Apprentissage non supervisé : regroupement par k-moyennes. (6) Sujets choisis en traitement du langage naturel, robotique, vision par ordinateur, systèmes multiagents"
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 339": {
+      "empreinte": "eadddb5ea538c3e2",
+      "titre": {
+        "fr": "Abstractions et paradigmes de programmation"
+      },
+      "description": {
+        "fr": "Révision du processus de développement de programmes, enjeux de la conception de programmes, programmation structurée, abstractions de données et de contrôle, programmation avec assertions. Raisonnement sur les programmes et preuve de leur exactitude. Idées à la base des paradigmes de programmation impératif, applicatif, orienté objet et logique, comme le typage, les expressions, les fonctions pures, la récursivité, les fonctions d'ordre supérieur, l'encapsulation, l'héritage, la satisfaction de buts, le retour arrière, l'unification. Quelques-unes des idées à la base de la mise en œuvre des paradigmes. Le cours doit être centré sur des problèmes et des applications qui illustrent les principaux thèmes."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 341": {
+      "empreinte": "665d8fbee68d9648",
+      "titre": {
+        "fr": "Laboratoire d'architecture des ordinateurs"
+      },
+      "description": {
+        "fr": "Organisation de l'ordinateur, architecture de von Neumann. Conception du jeu d'instructions, mesure de la performance, loi d'Amdahl, CPI, chemin de données et chemin de commande, pipeline, aléas, hiérarchie de mémoire, conception de la cache, performance de la cache, un peu de théorie des files d'attente (si le temps le permet), stockage sur disque, RAID, codes correcteurs d'erreurs, codes de Hamming, E/S, bus, multiprocesseurs (si le temps le permet)"
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 344": {
+      "empreinte": "f55aeb31cdf2c5f9",
+      "titre": {
+        "fr": "Intelligence artificielle"
+      },
+      "description": {
+        "fr": "Recherche : représentation des problèmes; recherche dans l'espace d'états; algorithme A* et ses propriétés; recherche AO*, minimax et élagage alpha-bêta, IA dans les jeux. Logique : systèmes formels; notion de preuve, décidabilité, correction, cohérence et complétude; calcul des prédicats (PC), réfutation par résolution, interprétation de Herbrand, Prolog. Représentation des connaissances : représentation des connaissances fondée sur le calcul des prédicats, réponse intelligente aux questions, réseaux sémantiques, cadres (frames), scripts, dépendance conceptuelle, ontologies, notions de base du Web sémantique. Apprentissage : apprentissage à partir d'exemples, arbres de décision, réseaux de neurones, modèles de Markov cachés, apprentissage par renforcement, théorie de l'apprenabilité. Incertitude : approches formelles et empiriques, dont la théorie bayésienne, la logique floue, la logique non monotone, le raisonnement par défaut. Planification : monde des blocs, STRIPS, satisfaction de contraintes, notions de base de la planification probabiliste. Sujets avancés : introduction à des sujets comme la vision par ordinateur, les systèmes experts, le traitement du langage naturel, les mégadonnées, le neurocalcul, la robotique, la recherche sur le Web."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 347": {
+      "empreinte": "0ce59bc409f23c2f",
+      "titre": {
+        "fr": "Systèmes d'exploitation"
+      },
+      "description": {
+        "fr": "Vue d'ensemble des systèmes d'exploitation : traitement par lots, multiprogrammation, systèmes à temps partagé et à temps réel. Processus concurrents : communication et synchronisation. Gestion des processus, interblocages. Gestion de la mémoire principale : pagination, segmentation, partage de programmes et de données. Gestion des périphériques. Gestion de l'information : système de fichiers, sécurité. Une étude de cas d'UNIX."
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 347 M": {
+      "empreinte": "0ce59bc409f23c2f",
+      "titre": {
+        "fr": "Systèmes d'exploitation"
+      },
+      "description": {
+        "fr": "Vue d'ensemble des systèmes d'exploitation : traitement par lots, multiprogrammation, systèmes à temps partagé et à temps réel. Processus concurrents : communication et synchronisation. Gestion des processus, interblocages. Gestion de la mémoire principale : pagination, segmentation, partage de programmes et de données. Gestion des périphériques. Gestion de l'information : système de fichiers, sécurité. Une étude de cas d'UNIX."
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 348": {
+      "empreinte": "1f9a8d7962e6073f",
+      "titre": {
+        "fr": "Réseaux informatiques"
+      },
+      "description": {
+        "fr": "Conception de protocoles de réseaux informatiques à toutes les couches : supports de transmission, protocoles de liaison de données, contrôle d'accès au support, routage et contrôle de la congestion, contrôle d'admission, mise en forme et régulation du trafic, interconnexion de réseaux (IP) et protocoles de la couche transport (TCP). Analyse de la performance des réseaux."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 349": {
+      "empreinte": "2126436ecbbc98dd",
+      "titre": {
+        "fr": "Laboratoire de bases de données et de systèmes d'information"
+      },
+      "description": {
+        "fr": "Requêtes SQL de base et avancées/analytiques. Accès aux bases de données à partir de langages de programmation. Conception et développement de systèmes d'information adossés à une base de données. Enjeux de sécurité liés à l'accès aux bases de données et au développement d'applications Web. Traitement parallèle des données à l'aide de Spark ou de plateformes semblables. Bases de données orientées graphes et bases de données de flux et de séries chronologiques. Projet d'équipe sur des applications de bases de données ou sur leurs mécanismes internes."
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 355": {
+      "empreinte": "1fe33da9393ede4a",
+      "titre": {
+        "fr": "Laboratoire sur les paradigmes de programmation"
+      },
+      "description": {
+        "fr": "• Abstractions de programmation • Programmation fonctionnelle • Programmation orientée objet • Raisonnement sur les programmes à l'aide d'assertions • Modèles de mise en œuvre des paradigmes"
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 377": {
+      "empreinte": "78a111b3acb1ee36",
+      "titre": {
+        "fr": "Laboratoire de systèmes d'exploitation"
+      },
+      "description": null,
+      "categories": [
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 378": {
+      "empreinte": "c7cc949ac8259b32",
+      "titre": {
+        "fr": "Laboratoire de réseaux informatiques"
+      },
+      "description": {
+        "fr": "Expériences à l'appui de l'étude de la pile de protocoles Internet : (a) Comprendre l'utilisation de divers outils en ligne de commande comme ping, arp, route, ifconfig, host, traceroute, dig, etc. (b) Utiliser des outils de capture de paquets comme tcpdump, wireshark pour comprendre divers concepts : encapsulation/décapsulation; multiplexage et démultiplexage, fonctionnement de dhcp, fragmentation IP, fonctionnement d'ARP, fonctionnement d'ICMP, fonctionnement de TCP, protocoles d'application tels que HTTP, FTP, SMTP."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 386": {
+      "empreinte": "a56b485ca9416b81",
+      "titre": {
+        "fr": "Laboratoire d'intelligence artificielle"
+      },
+      "description": {
+        "fr": "Le laboratoire suivra de près le cours théorique CS344 et vise à éclairer les leçons qui y sont abordées. La mise en œuvre et l'étude de A*, l'utilisation de l'inférence en Prolog, les coquilles de systèmes experts, les plateformes de réseaux de neurones, la prédiction et l'étiquetage de séquences à l'aide de HMM, la simulation de la navigation d'un robot et d'autres exercices de ce genre sont fortement recommandés."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 387": {
+      "empreinte": "f0a6ef083980959b",
+      "titre": {
+        "fr": "Laboratoire de bases de données et de systèmes d'information"
+      },
+      "description": {
+        "fr": "Utilisation de systèmes de bases de données prenant en charge le SQL interactif. Applications client-serveur à deux niveaux à l'aide de JDBC ou ODBC, applications Web à trois niveaux à l'aide de servlets Java/JDBC ou d'un équivalent. Conception d'applications et d'interfaces utilisateur à l'aide de ces systèmes. Outils d'analyse des données. Projet de laboratoire consistant à construire des applications adossées à des données avec des interfaces client Web ou des cadres d'applications mobiles."
+      },
+      "categories": [
+        "donnees",
+        "interfaces"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 405": {
+      "empreinte": "541363af0c25b638",
+      "titre": {
+        "fr": "Théorie des jeux et conception algorithmique de mécanismes"
+      },
+      "description": {
+        "fr": "Voici une liste provisoire des sujets. • Théorie des jeux non coopératifs – fondement de l'étude de la conception de mécanismes ◦ Modèles quantitatifs d'interaction stratégique : rationalité, intelligence, connaissance commune ◦ Jeux à coups simultanés à information complète – représentation sous forme normale ▪ Notions d'équilibre : domination de stratégies, équilibre de Nash ▪ Résultats d'existence pour l'équilibre de Nash mixte et pur ▪ Complexité du calcul de l'équilibre de Nash ▪ Équilibre corrélé. ◦ Jeux à coups séquentiels à information complète – représentation sous forme extensive ▪ Jeux sous forme extensive à information parfaite et imparfaite ▪ Concepts d'équilibre – équilibre parfait en sous-jeux, équilibre bayésien parfait, analogies avec l'équilibre de Nash pur et mixte ◦ Jeux à information incomplète ▪ Jeux bayésiens ▪ Concepts d'équilibre liés au système de croyances ▪ Équilibres de Nash et bayésiens dans les jeux à information incomplète • Introduction à la conception de mécanismes ◦ Information incomplète sur les types de joueurs ◦ Fonction de bien-être social, résultat d'impossibilité d'Arrow ◦ Fonction de choix social, résultat de Gibbard-Satterthwaite ◦ Restriction du domaine ◦ Préférences unimodales ◦ Domaine de l'allocation de tâches ◦ Préférences quasi linéaires • Quelques applications réelles de la conception de mécanismes"
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 408": {
+      "empreinte": "cd20e8d9a753710d",
+      "titre": {
+        "fr": "Théorie des graphes"
+      },
+      "description": {
+        "fr": "Couplages : condition de couplage de Hall, théorème du 1-facteur de Tutte, théorème de Petersen, f-facteurs de graphes, algorithme de couplage biparti pondéré, algorithme des mariages stables, algorithme des fleurs d'Edmonds. Connexité : connexité par sommets et par arêtes, décomposition en oreilles, théorème de Menger, théorème des chemins disjoints de Mader. Coloration des graphes : coloration des sommets, théorème de Brooks, coloration des arêtes, théorème de Vizing, coloration par listes. Graphes planaires : formule d'Euler, caractérisation des graphes planaires, coloration des graphes planaires, graphes duaux, nombre de croisements. Théorie extrémale des graphes : théorème de Turán, théorie de Ramsey pour les graphes, théorème de Dirac. Concepts avancés choisis : graphes parfaits, partition de graphes en chemins et en cycles, graphes aléatoires."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 409": {
+      "empreinte": "e4d93cf19d4fb658",
+      "titre": {
+        "fr": "Introduction à la cryptographie"
+      },
+      "description": {
+        "fr": "Chiffrement parfaitement secret : masque jetable, limites de la sécurité parfaite. Chiffrement à clé privée : définition de la sécurité CPA du chiffrement, construction d'un schéma sûr au sens CPA : fonctions pseudo-aléatoires et chiffrements par blocs, générateurs pseudo-aléatoires, chiffrements par flot, fonctions à sens unique, prédicats difficiles (hardcore predicates), la sécurité CCA – motive les codes d'authentification de message, quelques constructions pratiques. Fonctions de hachage et applications : définition des fonctions de hachage, authentification de messages à l'aide de fonctions de hachage, attaques, quelques applications supplémentaires. Chiffrement à clé publique : sécurité CPA, introduction à certaines notions d'arithmétique modulaire connexes, constructions d'El Gamal, RSA et Rabin, quelques attaques contre RSA. Preuves à divulgation nulle de connaissance : introduction avec motivation, définition de la divulgation nulle de connaissance à vérificateur honnête, un protocole (coloration de graphes ou un autre problème NP-complet)"
+      },
+      "categories": [
+        "securite"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 409 M": {
+      "empreinte": "541d3bdf4df37aa6",
+      "titre": {
+        "fr": "Introduction à la cryptographie"
+      },
+      "description": {
+        "fr": "La cryptographie est la science qui consiste à accomplir des tâches (p. ex. la communication) de façon sécurisée en présence d'adversaires (p. ex. des oreilles indiscrètes). Dans ce cours, nous étudierons d'abord certaines tâches de base en cryptographie (p. ex. la communication sécurisée), en mettant l'accent sur la modélisation précise des capacités et du but de l'adversaire -- le modèle de menace -- et sur la preuve formelle de la sécurité dans ce modèle -- la preuve de sécurité. Ensuite, nous verrons comment des applications plus complexes que vous utilisez tous les jours (p. ex. HTTPS, la messagerie sécurisée, le mot de passe à usage unique) peuvent être bâties à partir de ces éléments. De plus, nous aurons aussi des séances pratiques visant à vous faire découvrir des bibliothèques cryptographiques utilisées dans le monde réel."
+      },
+      "categories": [
+        "securite"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 416 M": {
+      "empreinte": "3cb7a6a5ae9f1da1",
+      "titre": {
+        "fr": "Fondements de la sécurité des réseaux et de la cryptographie"
+      },
+      "description": {
+        "fr": "Vulnérabilités, risques, attaques, défenses, informatique judiciaire. Exemples et applications de la cryptographie à clé publique et de la cryptographie à clé secrète. Hachage cryptographique, signatures numériques, certificats numériques et PKI. Protocoles de base d'authentification et d'accord de clés, SSL/TLS et Kerberos. Vulnérabilités et attaques touchant TCP, DNS, ARP, etc. et attaques DDoS. Méthodes de collecte de renseignements et de reconnaissance sur les réseaux et les postes. Sécurité Web - injection SQL, XSS, etc. Sécurité logicielle et débordement de tampon. Types de logiciels malveillants et études de cas. Contrôle d'accès, pare-feu et détection d'intrusion sur les postes et les réseaux."
+      },
+      "categories": [
+        "securite"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 419": {
+      "empreinte": "1ec0016e54ed9a69",
+      "titre": {
+        "fr": "Introduction à l'apprentissage automatique"
+      },
+      "description": {
+        "fr": "Ce cours offrira un vaste survol de l'apprentissage automatique en mettant l'accent sur les applications. Apprentissage supervisé : arbres de décision, classificateurs par plus proches voisins, classificateurs génératifs comme le classificateur bayésien naïf, machines à vecteurs de support. Apprentissage non supervisé : regroupement par K-moyennes, regroupement hiérarchique, EM, extraction d'ensembles d'items. Applications : reconnaissance d'images, reconnaissance de la parole, recherche de données textuelles et Web, bio-informatique, fouille de données commerciales."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 449": {
+      "empreinte": "f371b54820fdcfaa",
+      "titre": {
+        "fr": "Sujets en programmation de l'intelligence artificielle"
+      },
+      "description": {
+        "fr": "Reconnaissance et analyse de formes, apprentissage supervisé et non supervisé, apprentissage dans les réseaux de neurones, mémoires associatives. Traitement du langage naturel : étapes du traitement, techniques d'analyse syntaxique. GPSG, LFG et autres approches chomskyennes de ce type. Méthodes fondées sur la grammaire des cas, traitement morphologique, construction et organisation du lexique, représentation des connaissances pour le traitement du langage naturel. Systèmes intelligents en gestion : problèmes stratégiques et opérationnels, mesures d'efficacité, heuristiques dans les problèmes de planification et d'ordonnancement, apprentissage et reconfiguration des processus. Gestion de l'information : recherche intelligente sur le Web, mesures de distance sémantique. Systèmes intelligents en médecine : approches diagnostiques et pronostiques, apprentissage à partir de cas et évolution des systèmes. Systèmes de réécriture, démonstration automatique de théorèmes, logique d'ordre supérieur et logique non monotone."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 593": {
+      "empreinte": "b61138a9f71b451b",
+      "titre": {
+        "fr": "Projet de double diplôme I"
+      },
+      "description": null,
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 594": {
+      "empreinte": "e71fcf0928ea6c3f",
+      "titre": {
+        "fr": "Projet de double diplôme II"
+      },
+      "description": null,
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 6001": {
+      "empreinte": "e77c858a64269a65",
+      "titre": {
+        "fr": "Théorie des jeux et conception algorithmique de mécanismes"
+      },
+      "description": {
+        "fr": "Voici une liste provisoire des sujets. Théorie des jeux non coopératifs – fondement pour l'étude de la conception de mécanismes ◦ Modèles quantitatifs des interactions stratégiques : rationalité, intelligence, connaissance commune ◦ Jeux à coups simultanés à information complète – représentation sous forme normale ▪ Notions d'équilibre : domination de stratégies, équilibre de Nash ▪ Résultats d'existence pour les équilibres de Nash en stratégies mixtes et pures ▪ Complexité du calcul de l'équilibre de Nash ▪ Équilibre corrélé. ◦ Jeux à coups séquentiels à information complète – représentation sous forme extensive ▪ Jeux sous forme extensive à information parfaite et imparfaite ▪ Concepts d'équilibre – équilibre parfait en sous-jeux, équilibre bayésien parfait, analogies avec l'équilibre de Nash pur et mixte ◦ Jeux à information incomplète ▪ Jeux bayésiens ▪ Concepts d'équilibre liés au système de croyances ▪ Équilibres de Nash et bayésiens dans les jeux à information incomplète Introduction à la conception de mécanismes ◦ Information incomplète sur les types des joueurs ◦ Fonction de bien-être social, résultat d'impossibilité d'Arrow ◦ Fonction de choix social, résultat de Gibbard-Satterthwaite ◦ Restriction de domaine ◦ Préférences unimodales ◦ Domaine de l'affectation de tâches ◦ Préférences quasi linéaires Quelques applications concrètes de la conception de mécanismes"
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 6002": {
+      "empreinte": "123153dba79b6144",
+      "titre": {
+        "fr": "Sujets choisis en conception de mécanismes"
+      },
+      "description": {
+        "fr": "Ce cours porte sur des sujets choisis en conception de mécanismes. Ces sujets comprennent l'appariement stable, la publicité sur Internet, les enchères pour la recherche commanditée, le routage égoïste, les jeux sur les réseaux, les jeux de potentiel. Il s'agit d'un cours axé sur la recherche ; les étudiants doivent donc lire et présenter des sujets de recherche de pointe dans ce domaine, et aussi développer des compétences en rédaction en vue d'un rapport technique formel. Le plan provisoire de la matière est le suivant. Partie 1 : -Un bref rappel des bases de la conception de mécanismes -Sujet spécial : théorie des jeux coopératifs -Théorie de l'appariement stable -Domaine quasi linéaire 1. Publicité sur Internet 2. Enchères 3. Domaines à un seul paramètre - Partage équitable - Aspects algorithmiques de la conception de mécanismes - Jeux de réseau Partie 2 : Articles choisis, tirés des principales conférences et revues, sur des sujets de recherche en conception de mécanismes dans le paradigme de l'intelligence artificielle et des systèmes multiagents. L'objectif est de comprendre un domaine, d'en faire le survol et de tenter de progresser dans l'extension des résultats et leur documentation."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 6003": {
+      "empreinte": "926aaaeb5ee285f2",
+      "titre": {
+        "fr": "Sécurité du Web"
+      },
+      "description": {
+        "fr": "Module 1 : Notions de base sur le Web Motivation, bref historique, composition d'une page Web, fonctionnement interne des navigateurs, protocoles du Web, gestion des sessions, fonctionnement interne des serveurs, panorama de la sécurité du Web. Parallèlement à cette théorie, nous explorerons aussi quelques séances pratiques portant sur l'utilisation de Wireshark pour explorer le trafic des protocoles Web, des outils de développement des navigateurs firefox/chrome pour inspecter/modifier des pages Web, des témoins, du stockage et d'OWASP ZAP, un outil polyvalent de test de sécurité des applications Web Module 2 : Attaques côté serveur et défense Injection SQL (Structured Query Language), falsification de requête côté serveur (SSRF), divulgation d'information, injection de commandes, vulnérabilités du téléversement de fichiers, authentification, autorisation, traversée de répertoires, vulnérabilités des API, injection de gabarits côté serveur, attaques DOS Les séances pratiques exploreront concrètement un sous-ensemble de ces attaques côté serveur. Module 3 : Attaques côté client et défense Falsification de requête intersites (CSRF), partage de ressources entre origines (CORS), script intersites (XSS), Web sockets, détournement de clic Les séances pratiques exploreront concrètement un sous-ensemble de ces attaques côté client. Module 4 : Sujets divers (un sous-ensemble sera couvert selon le temps disponible) Vie privée, code tiers, attaques visant les LLM sur le Web, pollution des paramètres HTTP, prise de contrôle de sous-domaines, etc."
+      },
+      "categories": [
+        "securite",
+        "interfaces"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 6007": {
+      "empreinte": "e453bb63fcb46a8c",
+      "titre": {
+        "fr": "Apprentissage automatique multiagent (MAML)"
+      },
+      "description": {
+        "fr": "Module I : Formulation de base de l'apprentissage fédéré (FL), algorithme FedAvg, non-convexité. Défis du FL : (i) hétérogénéité (ii) goulot d'étranglement de la communication (iv) attaques adverses (v) confidentialité des données. Pour y répondre, nous étudions (i) le regroupement en FL, le contrôle de l'hétérogénéité bornée (ii) le calcul de moyennes locales et la compression des données (compresseurs \\delta-approximatifs) (iii) les estimateurs robustes (médiane géométrique, moyenne tronquée) et (iv) la confidentialité différentielle. Nous étudions divers algorithmes assortis de garanties théoriques fines. Module II : Bandits multiagents Bandits manchots multibras collaboratifs multiagents. Algorithmes de type « gossip », borne supérieure de confiance modifiée, garanties sur le regret. Bandits fédérés – regret et identification du meilleur bras. Bandits fédérés hétérogènes, regroupement et personnalisation. Apprentissage par renforcement fédéré (TD et Q-learning). Module III : Marchés d'appariement Formulation des marchés d'appariement à plusieurs agents et bras au moyen d'un graphe biparti, appariement stable, algorithmes d'appariement : Gale-Shapley, apprentissage des préférences dans un cadre de bandit manchot, lien avec les marchés économiques. Algorithmes : (i) borne supérieure de confiance avec évitement des collisions (CA-UCB) (ii) Explore-Then-Gale Shapley (ETGS) (iii) borne supérieure de confiance dominée (UCBD3). Variantes : marché dynamique, marché structuré, marché robuste"
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 6008": {
+      "empreinte": "f5725c045e18d93f",
+      "titre": {
+        "fr": "Sécurité des réseaux"
+      },
+      "description": {
+        "fr": "Module 1 : Notions de base sur les réseaux (un survol rapide) Pile de protocoles Internet, technologies de la couche liaison, protocoles de la couche réseau, protocoles de la couche transport, applications courantes : Web, courriel, multimédia et SNMP Parallèlement à la théorie, des séances pratiques porteront sur l'utilisation d'outils de capture/manipulation de paquets comme Wireshark et Scapy, et de commandes réseau courantes comme arp, ip, ping, ss, nc, dig, wget, curl, nmap, etc. Module 2 : Attaques réseau et défenses Les attaques visant les diverses couches de la pile de protocoles seront couvertes. Couche liaison : écoute clandestine par inondation MAC, usurpation ARP, saut de VLAN, attaques contre les réseaux sans fil Couche réseau : IP4/IPv6, ICMP, DHCP, attaques fondées sur le routage, y compris DOS Couche transport : attaques fondées sur UDP et TCP, y compris DOS Couche application : DNS, courriel, SNMP, attaques fondées sur le multimédia, y compris DOS Les séances pratiques exploreront concrètement un sous-ensemble de ces attaques Module 3 : Protocoles réseau sécurisés Couche liaison : 802.1X, WEP/WPA, MAC-sec Couche réseau : IPsec, IKE, openVPN Couche transport : TLS Couche application : SSH, DNSsec, témoins DNS, sécurité du courriel (S/MIME, DKIM, DMARC, STARTTLS, SMTP-AUTH, IMPAS), sécurité de SNMP Les séances pratiques exploreront un sous-ensemble de ces protocoles, leur configuration et le trafic correspondant au moyen de wireshark Module 4 : Durcissement des réseaux Défense en profondeur, analyseurs de vulnérabilités, topologies réseau sécurisées (DMZ, segmentation du réseau), contrôle d'accès sécurisé au réseau, pare-feu, IDS, pots de miel et réseaux de pots de miel Les séances pratiques exploreront des outils de sécurité réseau comme openvas (analyseur de vulnérabilités réseau) ; iptables (configuration de pare-feu), la détection d'intrusion sur les hôtes et les réseaux (OSSEC et Snort)"
+      },
+      "categories": [
+        "securite",
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 601": {
+      "empreinte": "ca706fae58a2596b",
+      "titre": {
+        "fr": "Algorithmes et complexité"
+      },
+      "description": {
+        "fr": "Consultez la page Web ci-dessous. Techniques de conception et d'analyse des algorithmes. Modèles formels de calcul, complexité en temps et en espace, théorie de la NP-complétude, approximabilité des problèmes NP-difficiles. Introduction aux algorithmes parallèles, randomisés et en ligne."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 6010": {
+      "empreinte": "1ee62206107ef6e1",
+      "titre": {
+        "fr": "Infonuagique appliquée"
+      },
+      "description": {
+        "fr": "Contenu théorique : * Introduction : motivation, bref historique, divers modèles de service (logiciel-service, plateforme-service, infrastructure-service, etc.) et de déploiement (public, privé, hybride, communautaire) * Composants de base du nuage et leur manifestation infonuagique - Centres de données : fonctionnement interne et manifestation infonuagique sous forme de régions, de zones de disponibilité, de SLA, de domaines de défaillance, de groupes de placement, de résidence des données, etc. - Virtualisation du calcul : serveur physique ou hyperviseurs, machines virtuelles, conteneurs. Manifestations infonuagiques sous forme de services de VM, d'environnements d'exécution de conteneurs, de calcul géré - Internet et réseautique : Internet et réseautique IP, DNS, NAT, réseaux publics ou privés. Manifestations infonuagiques sous forme de VPC, de sous-réseaux, de tables de routage, de passerelles Internet, de passerelles NAT, d'équilibreurs de charge, de CDN - Gestion des identités et des accès (IAM) : utilisateurs ou rôles, permissions et politiques, principe du moindre privilège, clés d'API ou accès fondé sur les rôles. Manifestations infonuagiques sous forme d'utilisateurs, de rôles et de politiques IAM, d'identités de service - Technologies de stockage : stockage en blocs, stockage de fichiers, stockage d'objets. Manifestations infonuagiques sous forme de volumes en blocs, de systèmes de fichiers en réseau, de stockage d'objets (compartiments S3), de niveaux d'archivage - Systèmes répartis : défis d'extensibilité, de tolérance aux pannes et de cohérence. Manifestations infonuagiques sous forme de files de messages, de bases de données gérées, de services avec ou sans état * Exploitation du nuage - Conscience des coûts : modèle de paiement à l'utilisation, pièges courants en matière de coûts : ressources de calcul inactives, transfert de données (coûts de sortie), mauvaise utilisation des niveaux de stockage - Bases de la sécurité : responsabilité partagée, groupes de sécurité / règles de pare-feu, risques d'exposition des données (p. ex., compartiments publics) - Observabilité : journaux ou métriques, démarche de débogage de base à l'aide des journaux et des métriques - Nuage piloté par les API : console, interface en ligne de commande ou trousses de développement logiciel, l'infrastructure sous forme d'appels d'API * Tendances émergentes : multinuage hybride, informatique sans serveur, microservices, applications natives du nuage, informatique en périphérie Le contenu théorique ci-dessus sera entrecoupé d'activités pratiques, présentées sous forme de démonstrations ou de devoirs de laboratoire. Ces séances auront lieu pendant les heures de cours, tous les 3 ou 4 cours théoriques. Volet pratique : (fondé sur l'offre gratuite d'Amazon AWS) * Lancement de VM et de conteneurs dans le nuage * Introduction aux dockers * Exploration de la gestion des identités et des accès (IAM) par accès programmatique aux services * Création d'un nuage privé virtuel (VPC) et lancement d'une application Web répartie * Extension d'applications pour utiliser des équilibreurs de charge et des CDN * Rattachement de différents types de stockage à des applications * Extension d'applications pour utiliser des files de messages"
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 6011": {
+      "empreinte": "50388bd247a29ba6",
+      "titre": {
+        "fr": "Introduction à la cryptographie"
+      },
+      "description": {
+        "fr": "* Chiffrement parfaitement secret : masque jetable, limites de la sécurité parfaite * Chiffrement à clé privée : définition de la sécurité CPA du chiffrement, construction d'un schéma sûr au sens CPA – fonctions pseudo-aléatoires et chiffrements par blocs, générateurs pseudo-aléatoires, chiffrements par flot, fonctions à sens unique, prédicats difficiles, sécurité CCA – motive les codes d'authentification de message, quelques constructions pratiques. * Fonctions de hachage et applications : définition des fonctions de hachage, authentification des messages à l'aide de fonctions de hachage, attaques, quelques applications supplémentaires * Chiffrement à clé publique : sécurité CPA, introduction à certaines notions connexes d'arithmétique modulaire, constructions El Gamal, RSA et Rabin, quelques attaques contre RSA. * Preuves à divulgation nulle de connaissance : introduction avec motivation, définition de la divulgation nulle face à un vérificateur honnête, un protocole (coloration de graphe ou un autre problème NP-complet)"
+      },
+      "categories": [
+        "securite"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 6012": {
+      "empreinte": "abc7ce31857975c6",
+      "titre": {
+        "fr": "Apprentissage profond : fondements et applications"
+      },
+      "description": {
+        "fr": "Modules : 1. Éthique et aspects sociaux : vie privée, gouvernance des données, explicabilité et transparence, incidence environnementale et sociale. 2. Bases : approximateurs de fonctions, rétropropagation et différentiation automatique, fonctions de perte, ajustement des modèles, mesure de la performance, régularisation, apprentissage supervisé, non supervisé et par renforcement. 3. Architectures : réseau de neurones convolutif, réseaux résiduels, modèles de séquences, attention, transformeurs, réseaux de neurones sur graphes. 4. IA générative : réseaux antagonistes génératifs, modèles à flots, autoencodeurs, modèles de diffusion. 5. IA agentique, apprentissage multimodal, grands modèles de langage, apprentissage augmenté par récupération, apprentissage de représentations, applications en vision par ordinateur, aux systèmes textuels et aux domaines scientifiques."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 6013": {
+      "empreinte": "24e786784dd02911",
+      "titre": {
+        "fr": "IA efficace"
+      },
+      "description": {
+        "fr": "Le cours couvrira en général des approches algorithmiques, y compris celles qui tiennent compte du matériel, pour améliorer l'efficacité de l'inférence et de l'entraînement en IA. Il abordera des sujets comme * Compression de modèles * Parcimonie/élagage * Soutien matériel à la parcimonie * Quantification * Soutien matériel à la quantification * Mémoire de paramètres élastique, hachage tenant compte du matériel * Recherche d'architectures neuronales * Rang faible (matrices papillon, matrices monarch, etc.) * Techniques PEFT comme LoRA et ses variantes, SketchTune, etc. * Distillation des connaissances * Attention parcimonieuse (attention parcimonieuse à l'inférence/à l'entraînement, préremplissage/décodage) * Décodage spéculatif * Compression du cache KV * Mise en cache sémantique des requêtes * Solutions de rechange à l'attention (SSM, attention linéaire) * Techniques de recherche d'information dans l'inférence des LLM (SLIDE, etc.) * Langages IR pour GPU à venir * Extension et compaction du contexte"
+      },
+      "categories": [
+        "ia",
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 602": {
+      "empreinte": "1ccbc1aa3b530eac",
+      "titre": {
+        "fr": "Algorithmes appliqués"
+      },
+      "description": {
+        "fr": "Algorithmes choisis dans des domaines comme les algorithmes de graphes et combinatoires, la géométrie algorithmique, les algorithmes de traitement de chaînes, les algorithmes algébriques et de théorie des nombres, la programmation linéaire et l'optimisation combinatoire."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 603": {
+      "empreinte": "e577a6a7b44468c0",
+      "titre": {
+        "fr": "Algorithmes géométriques"
+      },
+      "description": {
+        "fr": "Sujets de base en géométrie algorithmique : géométrie combinatoire des arrangements, diagrammes de Voronoï, polytopes convexes, algorithmes pour les construire, structures de recherche géométrique, emploi de la randomisation en géométrie algorithmique, applications de base à l'infographie, etc."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 604": {
+      "empreinte": "d56ca7414f0982b0",
+      "titre": {
+        "fr": "Combinatoire"
+      },
+      "description": {
+        "fr": "Résultats min-max. Théorème de Dilworth, théorème de Hall. Théorème de Menger. Sujets sur les tournois. Graphes parfaits. Le théorème faible des graphes parfaits. Théorie de Ramsey. Systèmes d'ensembles. Théorèmes de Sperner, d'Erdos-Rado et d'Erdos-Ko-Rado. Ordres colex et théorème de Kruskal-Katona. La méthode probabiliste. Quelques exemples d'application de la méthode probabiliste. Méthode du second moment et applications. Théorie des matroïdes. La théorie des plans (designs). Combinatoire et conception d'algorithmes. La fonction thêta de Lovasz et son utilisation dans la conception d'algorithmes."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 605": {
+      "empreinte": "944681b2972436c4",
+      "titre": {
+        "fr": "Probabilités et statistique pour l'informatique"
+      },
+      "description": {
+        "fr": "Révision des notions de base en probabilités. Lois discrètes et continues, lois courantes (Poisson, exponentielle, gaussienne, etc.), fonctions de variables aléatoires. Lois à plusieurs variables, lois conjointes et marginales, covariance et corrélation, sommes de variables aléatoires, théorie de l'échantillonnage. Estimateurs, intervalles de confiance, tests d'hypothèses et valeurs P, plans d'expériences. Sujets divers - chaînes de Markov, théorie des files d'attente."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 606": {
+      "empreinte": "d205168fda38c6c0",
+      "titre": {
+        "fr": "Fondements du calcul parallèle"
+      },
+      "description": {
+        "fr": "Questions théoriques fondamentales liées à la conception d'algorithmes et d'architectures parallèles. Ordinateurs parallèles fondés sur des réseaux d'interconnexion comme les hypercubes, les réseaux « shuffle-exchange », les arbres, les grilles et les réseaux papillon. Algorithmes parallèles pour l'arithmétique, l'algèbre linéaire, le tri, la transformée de Fourier, l'évaluation de récurrences et les problèmes sur les graphes denses. Utilisation de techniques de plongement de graphes pour comparer différents réseaux. Ordinateurs parallèles à mémoire partagée. Algorithmes pour le classement de listes, l'ensemble indépendant maximal, l'évaluation d'expressions arithmétiques, les problèmes d'enveloppe convexe et autres. Routage de messages sur des grilles multidimensionnelles, des réseaux papillon, des hypercubes, des réseaux « shuffle-exchange », des « fat-trees » et autres. Simulation de la mémoire partagée sur des réseaux. Routage sur des réseaux fondés sur des graphes expanseurs. Limites de la parallélisation et P-complétude. Modèle de grille de Thompson pour les VLSI. Tracés de réseaux d'interconnexion standards. Techniques de bornes inférieures pour les compromis de surface et de surface-temps au carré. Réseaux universels en surface."
+      },
+      "categories": [
+        "systemes",
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 608": {
+      "empreinte": "41cda6673df0da50",
+      "titre": {
+        "fr": "Algorithmes d'approximation"
+      },
+      "description": {
+        "fr": "Notion d'algorithmes d'approximation pour les problèmes NP-difficiles. Rapports d'approximation, schémas d'approximation. Introduction à la programmation linéaire et à la méthode primale-duale. Exemples tirés de l'ordonnancement, du remplissage de boîtes (Bin Packing), de la couverture par ensembles, de la conception de réseaux, des algorithmes de graphes, des flots et des coupes. Introduction à la difficulté d'approximation."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 6101": {
+      "empreinte": "7ba8268c122ac7a7",
+      "titre": {
+        "fr": "Indexation et recherche de textes et de graphes"
+      },
+      "description": {
+        "fr": "Ce cours remplacera CS635. Ce code a été réutilisé pendant des décennies alors que le cours a été remanié à plusieurs reprises. Les progrès récents en recherche d'information profonde rendent nécessaire le lancement d'un cours entièrement nouveau. Index inversé classique pour la recherche parcimonieuse ; classement par pertinence ; apprentissage du classement ; indexation sémantique latente et modèles thématiques ; plongements de mots ; recherche dense ; hachage sensible à la localité ; proximité et appariement de graphes ; indexation et recherche de graphes. Voir aussi les détails dans la feuille jointe."
+      },
+      "categories": [
+        "donnees",
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 6102": {
+      "empreinte": "0b24e3d24b571a54",
+      "titre": {
+        "fr": "Sécurité des implémentations en cryptographie"
+      },
+      "description": {
+        "fr": "• Semaine 1 : Introduction à la cryptographie : principes de base de la sécurité, introduction à la cryptographie à clé symétrique et asymétrique ; cryptanalyse ; corps finis pour la cryptographie. • Semaine 2 : La cryptographie dans le monde réel : implémentation de l'exponentiation modulaire — algorithme « Square and Multiply » ; brève introduction au langage de description de matériel Verilog. • Semaine 3 : Implémentation des chiffrements symétriques — représentation en corps composites, boîte S de Canright, implémentation « bitslice », boîtes S de 4 bits • Semaine 4 : Sécurité des implémentations : attaque temporelle et par analyse de consommation contre l'algorithme « Square-and-Multiply ». Cause fondamentale des fuites d'information ; introduction à l'analyse de consommation. • Semaine 5 : Analyse de consommation I : attaque par différence des moyennes contre AES. Estimation statistique du taux de succès, rapport signal sur bruit ; estimation de la complexité d'une attaque. • Semaine 6 : Analyse de consommation II : attaque par corrélation de consommation, attaque par information mutuelle, attaques par gabarits • Semaine 7 : Évaluation des fuites : compléments sur les attaques par gabarits, TVLA, information mutuelle • Semaine 8 : Contre-mesures aux attaques par analyse de consommation I : délai aléatoire, permutation aléatoire, introduction au masquage, implémentation à seuil • Semaine 9 : Contre-mesures aux attaques par analyse de consommation II : non-interférence forte, non-interférence avec isolation des sondes • Semaine 10 : Attaques par fautes I : introduction, attaque différentielle par fautes contre AES • Semaine 11 : Attaques par fautes II : attaques par fautes avancées : FSA, SIFA, FTA, contre-mesures aux attaques par fautes, étude de cas en PQC • Semaine 12 : Effets de la microarchitecture sur les attaques par analyse de consommation : interaction entre le DVFS et la consommation • Semaine 13 : Effets de la microarchitecture sur les attaques par fautes : attaques par sous-alimentation et par fautes persistantes • Semaine 14 : Sécurité de la chaîne d'approvisionnement : chevaux de Troie matériels, verrouillage logique ; fonctions physiques non clonables"
+      },
+      "categories": [
+        "securite"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 6103": {
+      "empreinte": "4ec8a7424c2d719a",
+      "titre": {
+        "fr": "IA centrée sur l'humain : des modèles d'apprentissage aux systèmes responsables"
+      },
+      "description": {
+        "fr": "Partie 1 : Apprendre des humains. Externalisation ouverte pour l'apprentissage automatique : survol des cadres d'externalisation ouverte, méthodes d'agrégation d'étiquettes humaines bruitées, stratégies d'apprentissage actif, hétérogénéité des rétroactions ; apprentissage à partir de rétroactions implicites/relatives : apprentissage du classement, moteurs de recherche et recommandation personnalisée de contenu ; introduction à la causalité : différence avec la corrélation, diagrammes causaux (DAG), estimation des effets causaux ; comportement stratégique : modélisation d'agents stratégiques, mécanismes d'apprentissage lorsque les utilisateurs s'adaptent au système ; apprentissage et prise de décision avec l'humain dans la boucle : cadres pour les systèmes de décision partagée, combinaison des prédictions de l'apprentissage automatique avec le jugement humain. Partie 2 : Une IA responsable pour les humains. Équité et diversité : mesures de l'équité, algorithmes et techniques pour atténuer les biais, intégration de la diversité comme objectif ; vie privée : confidentialité différentielle, compromis entre confidentialité et utilité ; interprétabilité et explicabilité, systèmes de recommandation et boucles de rétroaction : modélisation du renforcement et de l'amplification des biais, compréhension de la dynamique ; l'IA au service du bien commun ; alignement entre l'humain et l'IA ; gouvernance de l'IA : cadres d'évaluation de la performance de l'IA et de son incidence sociale, transparence et auditabilité ; IA éthique."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 6104": {
+      "empreinte": "d41e3a84b8f4dced",
+      "titre": {
+        "fr": "Vérification quantitative"
+      },
+      "description": {
+        "fr": "Le cours traite de la modélisation, de la spécification et de l'analyse de systèmes matériels, logiciels et intelligents, en mettant l'accent sur des aspects quantitatifs comme le temps, la probabilité, le coût et leurs combinaisons. Nous cherchons à poser des questions sur la sûreté, la fiabilité, la prévisibilité et la performance, et à y répondre automatiquement, par exemple « Le système peut-il tomber en panne en 30 s ? », « Quelle est la probabilité d'une défaillance du système dans les 24 prochaines heures ? » Nous commencerons par couvrir les modèles d'automates quantitatifs de base et discuterons des techniques de vérification. Nous passerons ensuite aux systèmes probabilistes et à leur vérification. Nous nous concentrerons ensuite sur les logiques quantitatives et les spécifications plus riches, et enfin, nous couvrirons plusieurs domaines d'application, en particulier dans les systèmes intelligents et en lien avec eux. 1. Chaînes de Markov et processus de décision markoviens (MDP). Dans ce module, nous couvrons les bases de la théorie des chaînes de Markov et son extension aux MDP. Nous examinerons les MDP sous l'angle des états et sous l'angle des distributions, et présenterons des outils de vérification de pointe comme PRISM et STORM.2. Modèles d'automates quantitatifs et vérification. Ce module comprendra les automates temporisés et leur analyse d'accessibilité, les automates hybrides et les automates pondérés. Nous présenterons aussi des outils de pointe pour les automates temporisés, notamment UPPAAL et Tchecker.3. Logiques quantitatives, spécification et raisonnement plus riches. Dans ce module, nous examinons les logiques probabilistes et temporisées ainsi que les algorithmes de vérification de modèles en général. 4. Applications aux systèmes intelligents. Ce module comprendra la modélisation quantitative d'ensembles d'arbres de décision et de réseaux de neurones. Pour tous ces modèles, nous examinerons plusieurs propriétés d'intérêt, dont la robustesse, l'équité, la sensibilité et l'explicabilité."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 6105": {
+      "empreinte": "b693275b25eaa600",
+      "titre": {
+        "fr": "Fondements algorithmiques de la science des données"
+      },
+      "description": {
+        "fr": "● Formulation des problèmes et outils de preuve. Tâches de calcul en apprentissage automatique ; modèles de temps, d'espace et d'accès aux données. Échantillonnage, garanties uniformes et rôle de la dimension VC, avec des notions complémentaires fournies au besoin. ● Géométrie en haute dimension et réduction de dimensionnalité. Projections aléatoires et lemme de Johnson–Lindenstrauss ; bornes sur la distorsion et la dimension ; applications aux ensembles de données finis. Présenter les plongements de sous-espaces et distinguer leurs garanties de la préservation des distances entre un nombre fini de points. ● Décomposition en valeurs singulières. Valeurs et vecteurs singuliers ; meilleure approximation de rang (k) ; méthode de la puissance ; applications à l'analyse en composantes principales. ● Marches aléatoires et échantillonnage. Chaînes de Markov et distributions stationnaires ; méthode de Monte-Carlo par chaînes de Markov ; notions de base sur la convergence et le mélange ; applications à l'échantillonnage en haute dimension et à l'estimation d'aires et de volumes. ● Recherche approximative des plus proches voisins. Formulations de la recherche de voisins proches et leur relation avec les requêtes du plus proche voisin ; hachage sensible à la localité et amplification ; compromis entre prétraitement, espace et temps de requête. Liens avec la similarité cosinus et le produit scalaire sous des hypothèses énoncées. Brève étude de cas sur HNSW. ● Algorithmes pour les données massives : traitement en flux, esquisses et échantillonnage. Flux à insertions seulement et flux « turnstile » ; résumés linéaires et fusionnables ; esquisses représentatives des fréquences et des moments. Analyser des algorithmes choisis comme Count-Min et l'esquisse du second moment, en précisant leurs hypothèses sur les mises à jour. Présenter une borne inférieure simple sur l'espace. ● Regroupement et coresets. Objectifs k-center et k-means ; algorithmes d'approximation choisis. Coresets pondérés et une construction représentative, avec des hypothèses et des garanties d'erreur explicites. Composition et fusion-réduction, y compris l'accumulation des erreurs ; applications en flux et réparties. ● Estimation sous-linéaire. Modèles d'accès par requêtes ; un problème d'estimation sur les graphes ou en géométrie, avec une analyse complète et une limite simple ou une borne inférieure dans le même modèle. Distinguer la complexité en requêtes sous-linéaire, le temps de requête sous-linéaire après prétraitement et l'espace sous-linéaire en flux. ● Un sujet avancé au choix. Choisir entre l'approximation de l'attention par échantillonnage ou par méthodes à noyau, les algorithmes augmentés par l'apprentissage avec des garanties sensibles à l'erreur, ou le calcul massivement parallèle par agrégation d'esquisses et de coresets. Le choix s'appuiera sur la matière de base."
+      },
+      "categories": [
+        "algorithmes",
+        "donnees"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 6107": {
+      "empreinte": "7e030a980cc1f085",
+      "titre": {
+        "fr": "Optimisation combinatoire"
+      },
+      "description": null,
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 613": {
+      "empreinte": "bbce5c6cbf182f4f",
+      "titre": {
+        "fr": "Conception et implémentation de langages de programmation fonctionnelle"
+      },
+      "description": {
+        "fr": "Illustration des concepts de base de la programmation fonctionnelle à l'aide de Haskell : les fonctions comme objets de première classe, l'évaluation paresseuse, les types de données et le filtrage par motif, les types, les classes et la surcharge, les entrées-sorties sans effets de bord. Introduction au lambda-calcul : syntaxe des lambda-termes, conversions alpha, bêta et delta, formes normales, réductions en ordre applicatif et en ordre normal, théorèmes de Church-Rosser, combinateur Y et récursivité. Inférence de types : algorithme de vérification de types de Hindley-Milner et son extension pour traiter les classes de types. Implémentation des langages fonctionnels : supercombinateurs et « lambda lifting », réduction de graphes, machine à trois instructions (TIM). Sujets choisis en programmation fonctionnelle : formalisme de Bird-Meertens, interprétation abstraite, programmation fonctionnelle à l'aide des monades. Sujets choisis en programmation fonctionnelle : formalisme de Bird-Meertens, interprétation abstraite, programmation fonctionnelle à l'aide des monades."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 614": {
+      "empreinte": "77034674bf2d2164",
+      "titre": {
+        "fr": "Compilateurs avancés"
+      },
+      "description": {
+        "fr": "Préalables : avoir suivi un cours de premier cycle sur les compilateurs Introduction à l'optimisation de code. Théorie classique de l'analyse de flot de données. Flots de données bidirectionnels. Algorithmes unifiés d'analyse de flot de données. Une théorie généralisée de l'analyse de flot de données. Représentation des programmes pour l'optimisation - forme SSA, etc. Génération de code efficace pour les expressions. Générateurs de générateurs de code (CGG). Génération de code pour les machines à pipeline. Techniques d'allocation de registres. Parallélisation et vectorisation des programmes."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 615": {
+      "empreinte": "c81df6f0762677dd",
+      "titre": {
+        "fr": "Spécification et vérification formelles des programmes"
+      },
+      "description": {
+        "fr": "Raisonnement sur les programmes séquentiels : les programmes comme systèmes de transitions d'états (éventuellement infinis) ; spécification de la correction des programmes à l'aide de préconditions et de postconditions ; sémantiques de correction partielle et totale ; logique de Hoare et ses règles pour un langage séquentiel impératif simple ; sémantiques de la plus faible précondition et de la plus forte postcondition ; importance centrale des invariants dans la vérification de programmes. Brève introduction aux treillis et à la théorie de l'interprétation abstraite ; quelques domaines abstraits numériques : intervalles, matrices de bornes de différences, octogones, polyèdres ; calcul de postconditions abstraites et d'invariants de boucle abstraits ; raffinement des abstractions et raffinement d'abstraction guidé par les contre-exemples Abstraction par prédicats et programmes booléens ; conversion d'une assertion en un problème d'accessibilité d'un emplacement ; accessibilité d'un emplacement à l'aide de l'abstraction par prédicats pour des programmes simples et pour des programmes avec des appels de fonctions (éventuellement récursifs) ; découverte de prédicats à l'aide du raffinement d'abstraction guidé par les contre-exemples La vérification de programmes comme problème de résolution de contraintes ; vérification de propriétés d'exécutions bornées et non bornées de programmes à l'aide de la résolution de contraintes Analyse de formes : utilisation de la logique de séparation et de la logique trivalente Raisonnement sur les systèmes réactifs : introduction aux logiques temporelles : LTL et CTL ; structures de Kripke comme modèles de systèmes réactifs (matériels et logiciels) ; algorithmes de vérification de modèles LTL et CTL et quelques applications"
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 616": {
+      "empreinte": "20de51104a12520f",
+      "titre": {
+        "fr": "Compilateurs parallélisants"
+      },
+      "description": {
+        "fr": "Compilateurs parallélisants - motivation et survol, structure d'un compilateur parallélisant ; révision des techniques d'optimisation de code dans les compilateurs pour machines séquentielles. Détection du parallélisme - dépendance de données, vecteurs de direction, dépendances portées par une boucle et indépendantes des boucles ; tests de dépendance de données et leur applicabilité, construction du graphe de dépendance de données. Dépendance de contrôle et graphe de dépendance de contrôle. Transformations de restructuration et extraction automatique du parallélisme ; représentation des espaces d'itération de boucles à imbrications multiples ; transformations de boucles comme la distribution de boucles, la fusion de boucles imbriquées (loop coalescing), l'échange de boucles et la transformation de réduction de cycles (cycle shrinking). Introduction aux modèles de machines et aux algorithmes associés pour la génération de code parallèle et la construction de graphes de tâches. Analyse interprocédurale - information sur les alias, analyse sommaire de flot de données, propagation interprocédurale des constantes, analyse interprocédurale de dépendance de données et parallélisation des instructions d'appel. Partitionnement et ordonnancement d'un graphe de tâches ; modèles de communication, algorithmes de partitionnement et d'ordonnancement, algorithmes d'ordonnancement dynamique, génération du code cible. Études de cas sur des travaux contemporains en matière de compilateurs parallélisants."
+      },
+      "categories": [
+        "programmation",
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 618": {
+      "empreinte": "7450f5c0b687f93f",
+      "titre": {
+        "fr": "Analyse de programmes"
+      },
+      "description": {
+        "fr": "Préalables. Premier cours de construction de compilateurs. Fondements mathématiques de l'analyse de programmes Treillis : ordres partiels et approximations, treillis bornés, treillis complets. Espaces de fonctions : monotonie, distributivité, séparabilité, caractère borné. Calculs de points fixes : plus petit point fixe et induction, plus grand point fixe et coinduction. Interprétation abstraite : fonctions de concrétisation et d'abstraction, correspondance de Galois. Analyse des alias des données du tas Types d'information sur les alias : sensible/insensible au contexte, sensible/insensible au flot, alias possibles/certains. Représentations des propriétés du tas : graphes de formes, graphes d'alias, graphes de formes du stockage, k-limitation, représentations compactes, graphes d'accès. Analyse de flot de données pour les alias. Analyse de vivacité des données du tas Graphes de formes et approche fondée sur un automate de sûreté du tas. Inférence statique de types polymorphes sensibles au flot. Inférence de types pour la validation et inférence de types pour l'optimisation. Analyse de flot de données pour les langages monomorphes. Extensions aux types polymorphes, graphes de types et opérations. Analyse interprocédurale de flot de données Analyse sensible/insensible au contexte. Approche fonctionnelle. Approche par chaînes d'appels. Graphes de chaînes d'appels. Approche par chaînes d'appels pour les problèmes k-bornés."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 620": {
+      "empreinte": "cda17078d48e0663",
+      "titre": {
+        "fr": "Nouvelle tendance en technologie de l'information"
+      },
+      "description": {
+        "fr": "Méthodes formelles et apprentissage automatique : l'apprentissage automatique (ML) est de plus en plus utilisé dans des applications où des garanties formelles sont souhaitables. Par exemple, les véhicules autonomes utilisent des composants de ML, dont les mauvaises décisions peuvent mener à des accidents mortels. Le système ACAS Xu pour l'évitement des collisions des drones autonomes en est un autre exemple, où un réseau de neurones doit satisfaire des propriétés rigoureusement spécifiées en logique. Les garanties formelles de robustesse des réseaux de classification d'images exigent que l'étiquette de classe ne change pas tant que l'image n'est pas perturbée au-delà d'un seuil acceptable. Pour diverses raisons historiques, la recherche dominante en ML s'est concentrée sur le développement d'un ensemble extrêmement riche d'outils, de techniques et de modèles qui permettent d'obtenir une excellente performance dans la plupart des scénarios, sans garanties formelles dans tous les cas limites possibles. Dans ce cours, nous nous intéresserons principalement au comportement des composants de ML dans ces cas limites difficiles à débusquer. Nous étudierons comment les techniques des méthodes formelles (FM) peuvent servir à fournir des garanties rigoureuses sur le comportement de composants de ML comme les réseaux de neurones profonds (DNN) et les réseaux de neurones récurrents (RNN). Les méthodes formelles ont été utilisées avec succès par le passé pour fournir des garanties rigoureuses pour des systèmes matériels et logiciels, les travaux connexes ayant mené à au moins trois prix Turing. L'application des FM à la preuve de propriétés de composants de ML modernes pose toutefois de nouveaux défis en raison de l'échelle et de la taille de ces composants, et aussi des particularités de leur fonctionnement. Au cours de la dernière décennie, cela a suscité un grand intérêt dans les communautés de recherche en ML et en FM, et les méthodes formelles pour l'apprentissage automatique constituent maintenant un volet courant de la plupart des conférences en ML/FM. Ce cours se concentrera principalement sur quatre axes de recherche dans ce domaine : (i) l'utilisation du raffinement d'abstraction pour analyser les DNN, (ii) l'utilisation de techniques spécialisées de résolution de contraintes pour raisonner sur les DNN, (iii) l'analyse des RNN par la théorie des automates, et (iv) les méthodes formelles pour l'explicabilité et la robustesse des composants de ML. Le cours devrait être utile aux étudiants en méthodes formelles comme en apprentissage automatique, et se situe à l'intersection de ces domaines."
+      },
+      "categories": [
+        "programmation",
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 621": {
+      "empreinte": "988a03bf41d11dc2",
+      "titre": {
+        "fr": "Intelligence artificielle"
+      },
+      "description": {
+        "fr": "Préalables : cours de premier cycle en intelligence artificielle Représentation des connaissances : logique des prédicats du premier ordre, systèmes de production, réseaux sémantiques, formalismes des cadres et des scripts. Résolution en logique des prédicats, unification, stratégies de résolution par réfutation. Acquisition des connaissances et apprentissage : apprentissage par exemples et par analogie, apprentissage par cœur, apprentissage neuronal, approche intégrée. Planification et robotique : planificateurs STRIPS, ABSTRIPS, NOAH et MOLGEN, notions préliminaires de planification répartie et en temps réel, planification fondée sur l'architecture de subsomption. Systèmes experts : blocs fondamentaux, études de cas dans divers domaines, notion de coquille, systèmes experts connexionnistes. Introduction à la compréhension du langage naturel : problèmes d'ambiguïté, d'ellipse et de polysémie, lexicalisation et analyse syntaxique, réseaux de transition et réseaux de transition augmentés, interfaces en langage naturel. Introduction à la vision par ordinateur : détection de contours, correspondance de points et stéréopsie, orientations de surfaces. Bases des réseaux de neurones : perceptrons, réseaux à propagation avant, algorithme de rétropropagation, compréhension préliminaire de l'apprentissage non supervisé."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 626": {
+      "empreinte": "db74621490ccb3cb",
+      "titre": {
+        "fr": "Traitement de la parole et du langage naturel et le Web"
+      },
+      "description": {
+        "fr": "Son : biologie du traitement de la parole ; lieu et mode d'articulation ; particularités des voyelles et des consonnes ; détection des frontières de mots ; calculs fondés sur argmax ; HMM et reconnaissance de la parole Mots et formes des mots : principes fondamentaux de la morphologie ; morphologie isolante, flexionnelle, agglutinante ; morphèmes infixes, préfixes et suffixes, diversité morphologique des langues indiennes ; paradigmes morphologiques ; analyse morphologique à base de règles : morphologie fondée sur les automates finis ; apprentissage automatique de la morphologie ; analyse syntaxique superficielle ; entités nommées ; modèles à entropie maximale ; champs aléatoires Structures : théories de l'analyse syntaxique, HPSG, LFG, X-barre, minimalisme ; algorithmes d'analyse syntaxique ; analyse syntaxique robuste et extensible de textes bruités comme les documents Web ; hybride d'analyse à base de règles et d'analyse probabiliste ; résolution de l'ambiguïté de portée et de l'ambiguïté de rattachement Sens : réseaux de connaissances lexicales, théorie de Wordnet ; Wordnets des langues indiennes et dictionnaires multilingues ; rôles sémantiques ; désambiguïsation lexicale ; désambiguïsation lexicale (WSD) et multilinguisme ; métaphores ; coréférences Applications du Web 2.0 : analyse des sentiments ; implication textuelle ; traduction automatique robuste et extensible ; systèmes de question-réponse en contexte multilingue ; analytique et réseaux sociaux, recherche d'information translinguistique (CLIR)"
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 631": {
+      "empreinte": "2322fc96864b0006",
+      "titre": {
+        "fr": "Techniques d'implémentation des systèmes de bases de données relationnelles"
+      },
+      "description": {
+        "fr": "Structures de stockage physique et d'indexation, algorithmes de traitement des requêtes, optimisation des requêtes, traitement des transactions et sérialisabilité, contrôle de la concurrence, reprise. Gestion des mégadonnées : traitement des transactions et des requêtes sur des bases de données parallèles et réparties, y compris les questions de disponibilité, de réplication, de cohérence, de contrôle de la concurrence et de reprise. Tendances émergentes en bases de données."
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 632": {
+      "empreinte": "05e50b0cacccf467",
+      "titre": {
+        "fr": "Systèmes de gestion de bases de données avancés"
+      },
+      "description": {
+        "fr": "Le cours portera sur des articles traitant de domaines de recherche actifs choisis, tirés des plus grandes tribunes de recherche en bases de données. Les domaines d'intérêt actuel en recherche comprennent : (i) les jointures optimales au pire cas, de l'algorithme de Yannakakis aux algorithmes modernes comme Diamond Join, et le traitement robuste des requêtes (ii) l'exploitation du matériel moderne pour l'analytique de données : exécution efficace des requêtes sur du matériel moderne, y compris les GPU, les FPGA et des combinaisons de CPU et de GPU. (iii) L'indexation vectorielle : indexation des données à l'aide de plongements vectoriels, y compris les techniques de recherche approximative des plus proches voisins comme HNSW et IVF, les techniques de quantification vectorielle, par produit, etc. Techniques ANN filtrées comme ACORN, recherche vectorielle tenant compte des autorisations. (iv) Le ML pour les bases de données : du texte vers SQL, index appris, ML pour l'estimation de cardinalité et l'optimisation fondée sur les coûts. Effet des changements de charge de travail sur les modèles appris. (v) Les bases de données pour le ML : soutien des bases de données à la programmation agentique, axé sur la gestion des versions, opérations de bases de données améliorées par le ML * Le cours comprendra des articles de recherche sur les domaines ci-dessus et sur d'autres domaines de recherche contemporains, qui évolueront avec le temps. * Le cours comportera un volet de présentation d'articles et un volet de projet."
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 635": {
+      "empreinte": "499fd138e214d494",
+      "titre": {
+        "fr": "Recherche d'information et fouille pour l'hypertexte et le Web"
+      },
+      "description": {
+        "fr": "Préalables : MA 212 ou l'équivalent, CS 301 ou l'équivalent, CS 317 ou l'équivalent Recherche d'information traditionnelle, index inversés, modèle vectoriel. Rappel et précision. Internet, le Web, HTTP et HTML. Nécessité de recherches supplémentaires. Modèles pour l'hypertexte et les données semi-structurées. Distinctions entre les vues centrées sur les données et les vues centrées sur les documents. Apprentissage supervisé pour le texte. Types de classificateurs, forces et faiblesses. Sélection de caractéristiques, motivations, modèles et algorithmes. Apprenants bayésiens. Modélisation de la dépendance entre caractéristiques. Exploitation des hiérarchies thématiques. Estimation des paramètres, lissage et rétrécissement (shrinkage). Classificateurs à entropie maximale et à vecteurs de support. Apprentissage non supervisé pour le texte. Définitions des problèmes de regroupement. Mesures de distance et leurs faiblesses. Méthodes descendantes et ascendantes. Problèmes de la haute dimensionnalité. Techniques d'accélération fondées sur la projection. Formulations probabilistes, approche d'espérance-maximisation (EM). Intégration de l'information sur les hyperliens et de la rétroaction des utilisateurs. Apprentissage semi-supervisé. Application d'EM. Exploitation de l'information sur les hyperliens pour l'étiquetage par relaxation et le co-entraînement. Répercussions sur la performance. Apprentissage par renforcement. Analyse des réseaux sociaux. Indexation des citations. Notions de prestige et de centralité. Applications au Web. Intégration de l'information textuelle et de la structure des balises hypertextes. Recherche par proximité généralisée. Modèles d'évolution des réseaux sociaux. Techniques d'échantillonnage et de mesure du Web. Découverte de ressources. Exploration du Web orientée par les buts et fondée sur le contenu. Localité thématique et son utilisation dans la découverte de ressources. Apprentissage de graphes de contexte. Extraction d'information. Filtrage par motif ou modèles probabilistes. Modèles de Markov. Modèles hiérarchiques. Segmentation d'enregistrements. Utilisation de dictionnaires, de réseaux lexicaux et de bases de connaissances pour une meilleure exactitude."
+      },
+      "categories": [
+        "donnees",
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 641": {
+      "empreinte": "10a633bb62aeaba7",
+      "titre": {
+        "fr": "Réseaux informatiques"
+      },
+      "description": {
+        "fr": "Architecture d'Internet et abstraction en couches. Couche application : architecture des applications réseau et exemples. Programmation avancée des sockets. Conception de serveurs Web à haute performance. Couche transport : conception de protocoles de transport, mécanisme de contrôle de congestion, analyse de TCP. Variantes de TCP. Couche réseau : adressage, routage, acheminement, routage interdomaine. Programmation réseau sous Linux. Conception des routeurs, politiques d'ordonnancement pour la QoS et l'allocation des ressources. Ingénierie du trafic. Traduction d'adresses réseau et autres sujets pratiques. Couche liaison : accès au canal, commutation, VLAN, MPLS. Compréhension de la performance des réseaux : bases de la théorie des files d'attente. Introduction à la réseautique sans fil et à la sécurité des réseaux. Sujets avancés : réseaux définis par logiciel. Réseautique des centres de données, virtualisation des réseaux, virtualisation des fonctions réseau"
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 646": {
+      "empreinte": "81a07a00073d3a42",
+      "titre": {
+        "fr": "Réseaux optiques et d'accès"
+      },
+      "description": {
+        "fr": "Le cours vise à initier l'étudiant au vaste domaine de la réseautique optique et d'autres technologies d'accès connexes. Le cours commence par une introduction aux communications optiques qui permet à l'étudiant de comprendre la transmission optique. Le cours se penche ensuite sur les aspects réseau des réseaux optiques, en mettant particulièrement l'accent sur les paradigmes des chemins optiques (lightpaths), pour mener finalement aux paradigmes émergents du RPR et des « light-trails ». Les efforts porteront sur les architectures, les technologies, l'architecture des nœuds et les protocoles des réseaux optiques contemporains. En particulier, l'accent sera mis sur l'analyse et la conception des plateformes et des réseaux optiques émergents. Les développements récents comme le RPR seront étudiés et des problèmes ouverts seront discutés. Au cours des dernières semaines, l'attention passe des réseaux optiques aux réseaux d'accès en approfondissant la réseautique orientée services. Une partie de cet effort porte sur les services émergents générateurs de revenus comme la télévision par IP (IPTV), le Triple Play, PWE3, etc. Les technologies de réseaux d'accès qui s'interfacent avec les réseaux optiques seront aussi étudiées. Des technologies comme WiFi et WiMax seront couvertes dans le cours du point de vue de la conception de bout en bout."
+      },
+      "categories": [
+        "reseaux",
+        "ondes-energie"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 647": {
+      "empreinte": "e099e9cdd08db8f8",
+      "titre": {
+        "fr": "Réseaux sans fil avancés"
+      },
+      "description": {
+        "fr": "Préalable : IT 601 (informatique mobile) souhaitable, mais non obligatoire. Contrôle d'accès au support dans les réseaux locaux sans fil. Études de cas de 802.11, Hiperlan, Bluetooth. Analyse de la performance et qualité de service. Réseaux ad hoc à un ou plusieurs sauts : questions de routage. Études de cas de Mobile IP, IPv6, DSR, AODV et d'autres protocoles. Questions liées au transport : adaptations de TCP au sans-fil et à la mobilité. Architectures plates et hiérarchiques, mobilité des personnes/des sessions/des utilisateurs et architectures de soutien."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 648": {
+      "empreinte": "28f03dd7a2c9b4f1",
+      "titre": {
+        "fr": "Sujets spéciaux en algorithmes de réseaux"
+      },
+      "description": null,
+      "categories": [
+        "reseaux",
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 649": {
+      "empreinte": "c0d1fa6e96f9a7ec",
+      "titre": {
+        "fr": "Sécurité des réseaux"
+      },
+      "description": {
+        "fr": "Préalables : IT 605 ou l'équivalent. Sécurité des données : révision de la cryptographie. Exemples – RSA, DES, ECC, etc. Authentification, non-répudiation et intégrité des messages. Signatures numériques et certificats. Protocoles utilisant la cryptographie (exemple – Kerberos). Attaques contre les protocoles. Sécurité des réseaux : pare-feu, serveurs mandataires, détection d'intrusion réseau. Sécurité du transport : mécanismes de TLS, SSL, IPSec. Autres sujets : authentification biométrique, commerce électronique sécurisé (p. ex. SET), cartes à puce, sécurité des communications sans fil."
+      },
+      "categories": [
+        "securite",
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 651": {
+      "empreinte": "f317f350cc24e8b8",
+      "titre": {
+        "fr": "Systèmes à microprocesseurs avancés"
+      },
+      "description": null,
+      "categories": [
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 653": {
+      "empreinte": "ae19a08d810bf9ce",
+      "titre": {
+        "fr": "Informatique mobile"
+      },
+      "description": {
+        "fr": "Informatique mobile : introduction, défis, historique. Exemples de systèmes mobiles. Cadriciels de la couche application pour les systèmes mobiles (étude de cas d'Android). Autres écosystèmes mobiles (p. ex., RFID, réseaux véhiculaires). Lignes directrices de conception des applications mobiles : efficacité énergétique, délestage de code, concurrence, gestion du fonctionnement déconnecté, communication réseau efficace, externalisation ouverte. Localisation, services géodépendants, applications sensibles au contexte, confidentialité de la position. Sécurité mobile. Optimisation de la performance du Web mobile et de la vidéo. Interfaçage des systèmes mobiles avec d'autres réseaux et des nuages. Le cours comportera un important volet de projet dans lequel les étudiants construisent une application mobile en réseau en appliquant toutes les lignes directrices de conception apprises pendant le cours."
+      },
+      "categories": [
+        "systemes",
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 654": {
+      "empreinte": "9107fc997f90dedc",
+      "titre": {
+        "fr": "Sujets d'actualité en VLSI et en conception de systèmes"
+      },
+      "description": {
+        "fr": "Flot de conception des systèmes VLSI, architectures VLSI, vérification de la conception matérielle, vérification formelle de conceptions de haut niveau (vérification du C par rapport au HDL), vérification d'équivalence séquentielle de conceptions aux niveaux RTL et système, conception de matériel corrigeable, techniques de validation et de débogage post-silicium, conception en vue de la validation. Techniques avancées de test VLSI : test tenant compte de la puissance et de la température, réduction du volume de données de test, développement de tests tenant compte des cellules, test de puces 3D, etc. Conception de systèmes robustes : analyse de la sûreté de fonctionnement à travers les niveaux d'abstraction de la conception, conception allant au-delà du pire cas. Calcul approximatif, logique réversible et informatique quantique."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 663": {
+      "empreinte": "e31bf6b30b0eec8c",
+      "titre": {
+        "fr": "Principes fondamentaux du traitement numérique des images"
+      },
+      "description": {
+        "fr": "Les sujets couverts comprendront les suivants : (1) Acquisition et représentation des images : * modèle de caméra et formation des images ; * captation, échantillonnage, quantification ; * représentation de la couleur et espaces de couleur, système visuel humain ; * formats de fichiers d'images. (2) Opérations de base et transformations d'intensité : * interpolation d'images ; * seuillage d'images ; * modification du contraste, égalisation et spécification d'histogramme. (3) Filtrage spatial : * bruit et artéfacts dans les images ; * systèmes et filtres linéaires, convolution, corrélation ; * lissage et rehaussement de la netteté des images, appariement de gabarits, autres applications ; * détection des contours et des coins ; * filtrage des images en couleur. (4) Segmentation d'images : * méthodes fondées sur les régions ; * contours actifs ; * mean shift. (5) Restauration d'images : * dégradations des images ; * méthodes de débruitage et de défloutage ; * mesures d'évaluation de la qualité des images. (6) Traitement dans le domaine fréquentiel : * transformées de Fourier et leurs propriétés ; * théorème d'échantillonnage ; * applications au filtrage d'images. (7) Compression d'images : * codage, entropie ; * JPEG ; * représentations multiéchelles des images. (8) Traitement morphologique des images. (9) Analyse en composantes principales et applications au traitement d'images, p. ex. les visages propres (eigenfaces). (10) Réseaux de neurones profonds pour le traitement d'images : * architectures de réseaux de neurones ; * fonctions de perte et méthodes d'apprentissage ; * applications."
+      },
+      "categories": [
+        "images"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 671": {
+      "empreinte": "d0164ebe1542c77e",
+      "titre": {
+        "fr": "TIC pour le développement socioéconomique"
+      },
+      "description": null,
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 674": {
+      "empreinte": "9ad8aa6bf768f3aa",
+      "titre": {
+        "fr": "Compréhension en vision par ordinateur"
+      },
+      "description": null,
+      "categories": [
+        "images"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 675": {
+      "empreinte": "fad24ea40efb2cbb",
+      "titre": {
+        "fr": "Infographie"
+      },
+      "description": {
+        "fr": "Contenu du cours : 1. Tramage de droites et de cercles, algorithmes de découpage 2. Caméra synthétique et modèles de formation des images 3. Transformations 2D et 3D 4. Le pipeline de modélisation et de visualisation 5. Visibilité 6. Lancer de rayons 7. Modèles d'ombrage et d'illumination 8. Placage de textures 9. Courbes et surfaces 10. Modélisation hiérarchique, animation."
+      },
+      "categories": [
+        "images"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 678": {
+      "empreinte": "3e05c12c5043ad32",
+      "titre": {
+        "fr": "Sujets d'actualité en systèmes intelligents"
+      },
+      "description": null,
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 681": {
+      "empreinte": "fc8808dcd68a6b31",
+      "titre": {
+        "fr": "Analyse de la performance des systèmes informatiques et des réseaux"
+      },
+      "description": {
+        "fr": "Mesures de performance des systèmes informatiques et de réseautique ; tests de charge en boucle ouverte et fermée et mesure de la performance ; modélisation de la performance à l'aide de systèmes de files d'attente markoviens (M/M/c/k), analyse asymptotique des files, lois fondamentales des systèmes de files d'attente : loi de l'utilisation, loi de Little ; files non markoviennes (M/G/1), réseaux de files d'attente ouverts et fermés ; conception, implémentation et analyse statistique de modèles de simulation à événements discrets ; application de modèles guidés par les données à la prédiction de la performance : (modèles d'apprentissage automatique - p. ex. régression à vecteurs de support, modèles fondés sur le regroupement, optimisation bayésienne, modèles à réseaux de neurones). Études de cas et applications de ces méthodes au moyen de lectures d'articles et de projets sur un éventail de systèmes répartis et en réseau --- p. ex. systèmes Web, plateformes de virtualisation, nuages, plateformes de traitement réparti de données et systèmes d'apprentissage, applications réparties, protocoles de réseau, architectures de réseaux dorsaux, etc."
+      },
+      "categories": [
+        "systemes",
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 682": {
+      "empreinte": "0cadfaa105e13030",
+      "titre": {
+        "fr": "Génie logiciel"
+      },
+      "description": {
+        "fr": "Survol des concepts de base introductifs, développement logiciel et cycle de vie, estimation de l'effort de projet, estimations fondées sur les lignes de code (LOC) et les points de fonction. Analyse des systèmes logiciels, modèle entité-association (ER), diagrammes de flot de données. Document de spécification des exigences. Méthodes de conception de logiciels, conception de l'architecture logicielle, conception des modules. Considérations sur l'interface utilisateur Développement de produits logiciels, codage et tests, implémentation. Génie logiciel assisté par ordinateur."
+      },
+      "categories": [
+        "genie-logiciel"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 683": {
+      "empreinte": "1b8d9329f2ba28be",
+      "titre": {
+        "fr": "Architecture des ordinateurs avancée"
+      },
+      "description": {
+        "fr": "Introduction au calcul de haute performance : survol, traitement en pipeline ou traitement parallèle Architectures parallèles : classification et performance. Traitement en pipeline : performance des pipelines, conception de pipelines arithmétiques, pipelines multifonctions, notion de table de réservation, vecteur de collision et aléas. Pipelines de traitement des instructions : aléas d'instructions et de données, détection et résolution des aléas, sauts différés, exécution différée. Philosophie RISC. Théorie de l'ordonnancement des pipelines : algorithme glouton d'ordonnancement de pipeline, diagramme d'états, diagramme d'états modifié, cycles de latence, cycles optimaux, ordonnancement des pipelines statiques et dynamiques. Implémentation des ordonnanceurs de pipeline Réseaux d'interconnexion : classification des réseaux d'interconnexion, réseaux à un seul étage / à plusieurs étages, commutateurs crossbar, réseaux de Clos, réseaux de Benes, algorithmes de routage. Réseaux Omega, à connexion cubique et autres. Introduction aux architectures de neurocalcul Sujets tirés de la littérature courante, en étude autonome et présentations par les étudiants."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 684": {
+      "empreinte": "22dd050d1e7ef197",
+      "titre": {
+        "fr": "Systèmes embarqués"
+      },
+      "description": {
+        "fr": "Préalables : EE-712 (Embedded Systems), surtout pour ceux qui veulent faire un MTP dans le domaine - sinon, ce cours peut aussi être vu comme un cours autonome). Introduction aux systèmes embarqués, conception conjointe matériel/logiciel, cœurs de microcontrôleurs embarqués, mémoires embarquées, exemples de systèmes embarqués, capteurs et techniques d'interfaçage, concepts de temps réel, systèmes d'exploitation temps réel, services/capacités requis d'un RTOS (par opposition à un système d'exploitation traditionnel) Paradigmes de gestion des ressources/d'ordonnancement : priorités statiques, ordonnancements statiques, ordonnancement dynamique, au mieux (best effort), meilleures pratiques actuelles en ordonnancement (p. ex. Rate Monotonic ou ordonnancements statiques), problèmes du monde réel : blocage, imprévisibilité, interruptions, mise en cache, exemples de systèmes d'exploitation pour les systèmes embarqués - RT Linux, VRTX Langages de programmation pour les systèmes embarqués, soutien système pour les systèmes embarqués, vérification des systèmes embarqués, applications choisies fondées sur des systèmes embarqués : cartes à puce, commande de procédés, robotique, appareils réseau, etc. Méthodologie de développement logiciel : UML temps réel (RoseRT), DOORS, etc. Études de cas, commande d'un procédé de moulage par injection, simulateur de vol, gestionnaire d'appels d'un centre d'appels numérique, codec,"
+      },
+      "categories": [
+        "architecture",
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 686": {
+      "empreinte": "185d388dca04bfec",
+      "titre": {
+        "fr": "Systèmes orientés objet"
+      },
+      "description": {
+        "fr": "Principes de l'orientation objet, motivations de la POO, objets et classes, abstraction et encapsulation, messages, héritage, redéfinition, héritage multiple, liaison dynamique, méthodes virtuelles, polymorphisme d'inclusion, classes abstraites, classes virtuelles, mécanismes de liaison dynamique en Smalltalk et en C++. Notations OO, méthode CRC pour la conception de classes, relations entre classes. Étude comparative de quelques langages de programmation orientés objet typiques tels que C++, JAVA, Eiffel et Smalltalk. Pureté de l'orientation objet : le paradigme Smalltalk. Analyse et conception orientées objet. Introduction au génie logiciel orienté objet. Analyse des cas d'utilisation, diagrammes d'objets. Modèles dynamiques : diagrammes d'interaction entre objets et diagrammes d'états. Modèle fonctionnel. De l'analyse à la conception. Cette section couvre les sujets pertinents tirés de diverses méthodologies, comme celles de Jacobson, de Rumbaugh, de Booch et la méthodologie unifiée. Éléments de réutilisation de la conception : patrons de conception orientés objet. Systèmes concurrents et répartis orientés objet : objets actifs, Charm++, sous-traitance, mécanismes de concurrence orientés objet, norme CORBA. Concepts avancés tels que l'anomalie d'héritage, la réflexion dans les systèmes orientés objet, les interfaces multiples, les objets filtres, les filtres compositionnels, les objets métier et les méta-objets."
+      },
+      "categories": [
+        "programmation",
+        "genie-logiciel"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 691": {
+      "empreinte": "408390904adce2c1",
+      "titre": {
+        "fr": "Projet de R et D"
+      },
+      "description": null,
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 692": {
+      "empreinte": "17144c81bacc3f60",
+      "titre": {
+        "fr": "Projet de R et D II"
+      },
+      "description": null,
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 694": {
+      "empreinte": "3314f809930d6694",
+      "titre": {
+        "fr": "Séminaire"
+      },
+      "description": null,
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 695": {
+      "empreinte": "053b80b564d0a416",
+      "titre": {
+        "fr": "Sujets en virtualisation et en infonuagique"
+      },
+      "description": {
+        "fr": "• Vue d'ensemble de la virtualisation et de l'infonuagique • Technologies et architectures de virtualisation • Fonctionnement interne des moniteurs de machines virtuelles/hyperviseurs • Mesure et profilage des applications virtualisées • Politiques de consolidation et de placement de serveurs • Approvisionnement dynamique et gestion des ressources • Mécanismes de migration • Gestion de l'énergie dans les environnements virtualisés • Conséquences de l'affinité et de l'interférence des ressources • Exemples de mise en œuvre de services infonuagiques"
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 699": {
+      "empreinte": "0014546b9afbe74e",
+      "titre": {
+        "fr": "Laboratoire de logiciel"
+      },
+      "description": {
+        "fr": "1. Vim/emacs, HTML, CSS 2. Préparation de rapports et de présentations à l'aide de latex, de beamer, de logiciels de dessin (p. ex. inkscape, xfig, open-office) et de logiciels de tracé de graphiques (p. ex. pyplot, gnuplot) 3. Soutien à la programmation : IDE (p. ex. eclipse, netbeans), Makefile, outils de débogage, outils de profilage (p. ex. gprof, prof), gestion de versions (SVN/Git), revue de code 4. Java de base, collections Java, interfaces 5. Notions de base d'Unix : interpréteur de commandes, système de fichiers, permissions, hiérarchie des processus, surveillance des processus, ssh, rsync 6. Outils Unix : p. ex. awk, sed, grep, find, head, tail, tar, cut, sort, scripts Bash : redirection des E/S, tubes 7. Programmation à l'aide d'un langage de script (p. ex. python) 8. Outils d'analyse lexicale et syntaxique (p. ex. lex/yacc, flex/bison) 9. Sujets facultatifs (qui peuvent être propres aux projets individuels des étudiants 302222) : introduction aux sockets, SQL de base pour le stockage de données, JDBC/pygresql, PHP, applications mobiles. Un projet touchant à plusieurs des sujets ci-dessus serait inclus, pour aider les étudiants à voir les liens entre des sujets en apparence disparates. Le projet devrait aussi représenter une charge importante : 20 à 30 heures de travail."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 7001": {
+      "empreinte": "510cd9da15de9719",
+      "titre": {
+        "fr": "Perception et apprentissage en robotique"
+      },
+      "description": {
+        "fr": "Principes fondamentaux de la robotique probabiliste et de la commande fondée sur l'apprentissage, couvrant des sujets tels que : 1. Estimation récursive d'état 2. Localisation de robots mobiles à l'aide du filtre de Kalman et du filtre particulaire 3. Modèles de mouvement et de capteurs des robots 4. Techniques de cartographie telles que la cartographie par grille d'occupation 5. Variantes de SLAM telles que EKF-SLAM, Graph-SLAM et SLAM par filtre particulaire 6. Algorithmes d'exploration de scènes tels que l'exploration fondée sur les frontières et les approches fondées sur la théorie de l'information 7. Planification dans l'incertitude à l'aide de MDP et de POMDP 8. Techniques d'apprentissage des robots à partir de démonstrations, telles que l'apprentissage par imitation et le clonage comportemental 9. Application de l'apprentissage par renforcement à la commande de robots 10. Modèles génératifs pour la commande"
+      },
+      "categories": [
+        "robotique",
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 7002": {
+      "empreinte": "de91e3f8acdaadd6",
+      "titre": {
+        "fr": "Avancées en perception et apprentissage en robotique"
+      },
+      "description": {
+        "fr": "Le cours couvrira entre autres des sujets comme la localisation et la cartographie (SLAM), la perception, la navigation, la planification et la commande, l'exploration, la manipulation, l'interaction humain-robot et la commande fondée sur l'apprentissage au moyen de l'apprentissage par imitation, de l'apprentissage par renforcement, des modèles génératifs et des modèles du monde, ainsi que des approches à base de modèles de fondation, dont les modèles Vision-Language-Action (VLA). Comme le domaine évolue rapidement, nous mettrons à jour la liste des sujets au besoin."
+      },
+      "categories": [
+        "robotique",
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 7004": {
+      "empreinte": "f67424bb3c1fc89c",
+      "titre": {
+        "fr": "Théorie du codage en informatique"
+      },
+      "description": {
+        "fr": "Notions de base de la correction d'erreurs, bornes débit-distance, constructions aléatoires, codes algébriques, codes expanseurs, algorithmes de décodage (algébriques et combinatoires), décodage en liste, localité dans les codes : LTC, LDC et LCC, codes quantiques (codes toriques, de surface et stabilisateurs), applications hors de la théorie du codage au pseudo-aléatoire, à la difficulté d'approximation et à la cryptographie, percées récentes au choix du professeur."
+      },
+      "categories": [
+        "reseaux",
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 709": {
+      "empreinte": "85cee8665212d7b8",
+      "titre": {
+        "fr": "Optimisation convexe"
+      },
+      "description": {
+        "fr": "Il s'agit principalement d'un cours d'introduction à l'optimisation convexe. L'accent est toutefois mis sur des sujets qui pourraient être utiles aux chercheurs en apprentissage automatique et en vision par ordinateur. En conséquence, certains sujets avancés ou spécialisés sont inclus : 1. Théorie • Analyse convexe : ensembles convexes, fonctions convexes, calcul des fonctions convexes • Optimalité des programmes convexes : conditions nécessaires et suffisantes du 1er ordre, conditions KKT • Dualité : dualité de Lagrange et dualité conique 2. Programmes convexes standards et applications • Programmes linéaires et quadratiques • Programmes coniques : QCQP, SOCP, SDP 3. Techniques d'optimisation • Problèmes lisses : descente de gradient (projetée), méthode accélérée de Nesterov, méthodes de Newton • Problèmes non lisses : descente de sous-gradient (projetée) • Sujets spéciaux : méthodes des contraintes actives et des plans sécants"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 711": {
+      "empreinte": "e6463fd43af13bbe",
+      "titre": {
+        "fr": "Sujets en théorie computationnelle des anneaux et des algèbres"
+      },
+      "description": {
+        "fr": "Un choix de sujets parmi la liste suivante : théorie des anneaux commutatifs : homomorphismes, idéaux et modules; exemples d'anneaux et d'idéaux finis et infiniment engendrés; anneaux de fonctions; anneaux intègres, corps, idéaux premiers et maximaux; sous-anneaux et restrictions; suranneaux et extensions. Anneaux euclidiens et anneaux principaux; modules de type fini sur les anneaux principaux; la transformation linéaire unique; la forme normale de Smith pour les modules sur les anneaux principaux et son calcul; applications aux réseaux euclidiens et au traitement du signal. Algèbres : le théorème de la base de Hilbert et la génération finie des idéaux; algèbres de polynômes et solution de systèmes d'équations; le Nullstellensatz de Hilbert; variétés et idéaux. L'algorithme de Buchberger; calcul avec les bases de Macaulay et de Grobner."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 713": {
+      "empreinte": "d5c76954a0690ebd",
+      "titre": {
+        "fr": "Sujets choisis en automates et logiques"
+      },
+      "description": {
+        "fr": "Le cours vise à offrir une introduction à la théorie des automates fonctionnant sur des mots infinis et des arbres infinis, ainsi qu'à leurs liens avec les logiques. Ces automates et les logiques associées sont d'une importance fondamentale dans les domaines de la spécification formelle et de la vérification des systèmes réactifs. Si le temps le permet, nous aborderons aussi quelques résultats de base de la théorie des modèles finis. Voici la liste des sujets qui seront abordés dans ce cours. Automates sur les mots finis : équivalence entre MSO et automates; automates sur les mots infinis : différentes conditions d'acceptation; propriétés de clôture, équivalence des différentes conditions d'acceptation et traductions associées; résultats de déterminisation et de complémentation; équivalence entre automates et MSO, et décidabilité de MSO; automates sur les arbres infinis : différentes conditions d'acceptation; propriétés de clôture, comparaison du pouvoir d'expression des différentes conditions d'acceptation et traductions associées; résultat de complémentation pour les automates d'arbres au moyen des jeux de parité; équivalence entre MSO et automates d'arbres; décidabilité de MSO sur les arbres; jeux de parité et détermination; jeux d'Ehrenfeucht-Frasse en logique et applications."
+      },
+      "categories": [
+        "algorithmes",
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 721": {
+      "empreinte": "6971d38e4038c85c",
+      "titre": {
+        "fr": "Introduction à la complexité du calcul"
+      },
+      "description": {
+        "fr": "Un bref survol de la calculabilité : la thèse de Church-Turing, décidabilité, réductibilité, le théorème de récursion, autoréférence, décidabilité des théories logiques. Complexité en temps et en espace : mesure de la complexité, les classes P et NP, la question P contre NP, NP-complétude, le théorème de Cook-Levin, le théorème de Savitch, résultats de séparation, théorème d'Immerman-Szelepcsenyi, PSPACE-complétude, calculabilité en espace logarithmique, les classes L et NL, alternance, classes de complexité alternante, la hiérarchie polynomiale en temps (c) Intraitabilité : théorèmes de hiérarchie, complétude en espace exponentiel, relativisation, complexité des circuits (d) Complexité parallèle, complexité probabiliste, preuves interactives : NC et sa relation avec les classes temps-espace, machines de Turing probabilistes, la classe BPP, exemples de systèmes de preuve interactive, IP=PSPACE (e) Preuves vérifiables de manière probabiliste : PCP et la difficulté d'approximation (f) La hiérarchie arithmétique, le problème de Post, problèmes complets dans la hiérarchie arithmétique, le théorème de Friedburg-Muchnik"
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 725": {
+      "empreinte": "3f4faffb4cf80b64",
+      "titre": {
+        "fr": "Fondements de l'apprentissage automatique"
+      },
+      "description": {
+        "fr": "Préalable concomitant de mise à niveau : fondements mathématiques. Cours parallèle recommandé : CS709 (optimisation convexe). Contenu du cours : apprentissage supervisé : arbres de décision, classificateurs des plus proches voisins, classificateurs génératifs comme le classificateur bayésien naïf, analyse discriminante linéaire, cadre de régularisation de la perte pour la classification, machines à vecteurs de support. Méthodes de régression : régression par les moindres carrés, régression à noyau, arbres de régression. Apprentissage non supervisé : k-moyennes, méthodes hiérarchiques, EM, factorisation en matrices non négatives, théorie débit-distorsion."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 728": {
+      "empreinte": "a7e82a24c6688c45",
+      "titre": {
+        "fr": "Organisation de l'information du Web"
+      },
+      "description": {
+        "fr": "CS728 (officiellement « Organizing Web Information »; officieusement « Machine Learning for Natural Language and Knowledge Graphs ») est la suite de CS635 (officieusement « Indexing and Retrieval of Text and Graphs »). Comme CS772 (« Deep Learning for Natural Language Processing ») n'est pas offert au trimestre en cours, CS728 en est la solution de rechange la plus proche. Voir le plan de cours à jour ici et les diapositives d'introduction ici (nécessite le LDAP de l'IITB). CS728 n'a aucun préalable strict et est ouvert aux étudiants admissibles de tous les départements."
+      },
+      "categories": [
+        "ia",
+        "donnees"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 736": {
+      "empreinte": "31b3a89bd7eeb741",
+      "titre": {
+        "fr": "Traitement informatique des images médicales"
+      },
+      "description": {
+        "fr": "Veuillez consulter https://www.cse.iitb.ac.in/~suyash/medical_image_computing.html"
+      },
+      "categories": [
+        "images"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 738": {
+      "empreinte": "8fb6fe8892e8d5ea",
+      "titre": {
+        "fr": "Concepts, algorithmes et outils pour la vérification de modèles"
+      },
+      "description": {
+        "fr": "Contenu du cours : a) Validation de systèmes : un survol de haut niveau de l'objectif de la validation de systèmes, de la simulation, des tests, de la vérification formelle, de la vérification de modèles et de la démonstration automatique de théorèmes. Modélisation de systèmes réactifs concurrents avec NuSMV. (b) Vue d'ensemble de la logique propositionnelle et de la logique des prédicats, résolution SAT/SMT et ROBDD. MSO sur les mots. Vérification de modèles des propriétés MSO fondée sur la théorie des automates. Outil MONA. (c) Vue d'ensemble des logiques temporelles PLTL et CTL. Automates sur les mots infinis. Algorithmes de vérification de modèles pour PLTL et complexité. Vérification de propriétés PLTL avec NuSMV. (d) Vérification de modèles des logiques arborescentes : algorithme de vérification de modèles à états explicites pour CTL. Logique du mu-calcul. Vérification symbolique de modèles pour le mu-calcul et CTL. Vérification de modèles pour CTL avec équité. Vérification de propriétés CTL avec NuSMV. (e) Vérification de modèles de systèmes en temps réel : automates temporisés. Décidabilité de l'accessibilité. Accessibilité fondée sur les zones. La logique TCTL et son utilisation. Vérification de propriétés en temps réel avec l'outil UPPAAL."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 740": {
+      "empreinte": "98f1e6d878afb3b2",
+      "titre": {
+        "fr": "Mathématiques pour l'informatique visuelle"
+      },
+      "description": {
+        "fr": "Le plan de cours comprend un sous-ensemble des sujets de la liste suivante : 1) Calcul à plusieurs variables * Fonctions (à plusieurs variables, à valeurs vectorielles) et leurs dérivées, série de Taylor, calcul matriciel, calcul vectoriel de base 2) Algèbre linéaire numérique * Matrices particulières (p. ex. orthogonales, SPD), décompositions matricielles (p. ex. SVD, analyse en valeurs propres) 3) Probabilités et statistique * Lois de probabilité, moyenne, variance, covariance, bornes, fonction de vraisemblance, règle de Bayes, entropie, divergence, information mutuelle 4) Optimisation * Sans contraintes (descente de gradient, méthode de Newton, algorithme de Levenberg-Marquardt, méthodes quasi-Newton), avec contraintes (contraintes d'égalité, multiplicateurs de Lagrange)"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 744": {
+      "empreinte": "c0d121184e53fabd",
+      "titre": {
+        "fr": "Conception et ingénierie des systèmes informatiques"
+      },
+      "description": {
+        "fr": "Ordonnancement du processeur, gestion des processus et communication interprocessus, gestion de la mémoire, programmation à sûreté des fils d'exécution, synchronisation et contrôle de la concurrence, mécanismes d'accès aux E/S synchrones et asynchrones, conception et mise en œuvre de systèmes répartis extensibles, métriques d'évaluation, outils et techniques de mesure, de profilage et d'analyse des systèmes. Ces concepts seront enseignés au moyen d'une série d'exercices et de travaux portant sur la conception, la mise en œuvre et l'évaluation d'applications telles qu'un serveur Web, un serveur de fichiers, un moteur de jeu, etc."
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 752": {
+      "empreinte": "89f741b8b893de4c",
+      "titre": {
+        "fr": "Dynamique des systèmes : modélisation et simulation pour le développement"
+      },
+      "description": {
+        "fr": "Contenu du cours : • Les principes des systèmes comme structure du savoir : systèmes ouverts et systèmes à rétroaction, causalité en chaîne linéaire par rapport aux systèmes à rétroaction • Pensée en systèmes à rétroaction/diagrammes de boucles causales : causalité, chaînes causales, diagrammes de boucles causales, polarités des liens, polarités des boucles, boucles de rétroaction positive et négative, boucles du 1er ordre et du 2e ordre • Stocks et flux : notion de stock, taux de variation, conservation du stock, frontière du système (sources et puits des flux). Simulation par ordinateur : introduction à Vensim, simulations à temps discret. Modèles acycliques. Modes fondamentaux de comportement dynamique : croissance exponentielle, recherche d'objectif, courbe en S. Test de modèles, étalonnage et analyse du comportement. Plusieurs études de cas (variables selon les offres du cours). Sujets avancés (couverture facultative) : estimation de paramètres par maximum de vraisemblance et bootstrap, travail avec des données bruitées : filtrage de Kalman et réinitialisation d'état, optimisation stochastique, analyse de décision et simulation, commande optimale de systèmes complexes."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 754": {
+      "empreinte": "d0afaf3fa202a83e",
+      "titre": {
+        "fr": "Traitement d'images avancé"
+      },
+      "description": {
+        "fr": "En plus d'être de simples tableaux à deux ou trois dimensions contenant des nombres (les valeurs d'intensité des pixels), les images que l'on voit et acquiert dans la vie quotidienne ont plusieurs propriétés très intéressantes. Par exemple, de petites vignettes provenant de différentes régions spatiales d'une image sont très semblables entre elles. Un autre exemple est que ces images, lorsqu'elles sont transformées par certains types d'opérations matricielles (p. ex. la transformée en ondelettes ou la transformée en cosinus discrète), produisent des coefficients très creux (c'est-à-dire que la plupart d'entre eux ont une valeur nulle ou proche de zéro). Ces propriétés sont essentielles à l'élaboration d'algorithmes efficaces et précis pour diverses applications telles que la suppression du bruit dans les images, la suppression du flou, la séparation d'images, la compression et même la criminalistique fondée sur les images. De plus, ces propriétés ont aussi inspiré la conception de nouveaux capteurs permettant d'acquérir des images beaucoup plus rapidement (une technologie appelée acquisition comprimée), ce qui est vraiment crucial dans les tâches faisant intervenir la vidéo ou certains types d'images médicales (comme l'imagerie par résonance magnétique, IRM). Ce cours étudiera de façon systématique plusieurs techniques de ce genre motivées par ces propriétés intéressantes des images naturelles. Le cours explorera une partie importante de la théorie (dont les preuves de quelques théorèmes vraiment magnifiques), des algorithmes et de nombreuses applications. Il exposera les étudiants à un large éventail de techniques modernes et de pointe en traitement d'images. Un plan de cours (provisoire) plus détaillé est accessible ici. Beaucoup des problèmes que nous traiterons dans ce cours entrent dans la catégorie des problèmes inverses, c'est-à-dire des problèmes où le nombre d'inconnues semble, à première vue, dépasser le nombre de données connues, et où il y a en plus une contamination par du bruit ou dans la matrice du système. Beaucoup des techniques étudiées dans ce cours sont très pertinentes à l'ère des MÉGADONNÉES, et elles sont axées sur l'acquisition intelligente des données. Peut-on acquérir des données dans un format compressé afin d'économiser des ressources : le temps, la dose de rayonnement administrée à un patient dans un tomodensitomètre, l'énergie électrique? Étonnamment, bien que nous étudiions ces techniques dans le contexte du traitement d'images, elles sont très génériques et applicables à divers autres domaines. L'an dernier, au début de la pandémie, de nombreux étudiants de ce cours nous ont aidés, un collègue et moi, à mettre au point des techniques permettant d'économiser les ressources utilisées pour les tests RTPCR de la COVID-19! Nécessité du cours. Ce cours couvrira des techniques de pointe pour plusieurs applications en traitement d'images et en fournira des fondements théoriques rigoureux. Il intéressera aussi les étudiants travaillant dans des domaines connexes tels que l'apprentissage automatique, la statistique ou le traitement du signal. Outre CSE et EE, ce cours intéressera des étudiants de diverses disciplines telles que CMiNDS, KCDH, IEOR, Syscon et EP. Applications du traitement d'images. Le cours couvrira des techniques rigoureusement fondées qui peuvent s'appliquer à des problèmes intéressants de traitement d'images : débruitage avec différents modèles de bruit, défloutage avec différents modèles de flou (mouvement/défocalisation), reconstruction tomographique (dans les appareils de tomodensitométrie ainsi qu'en biologie/virologie), suppression des reflets, criminalistique fondée sur les images, compression d'images, reconstruction comprimée, dont la reconstruction de vidéos, d'images d'imagerie par résonance magnétique (IRM) et d'images hyperspectrales. Quelques problèmes de pointe en traitement d'images et en apprentissage automatique : complétion/reconstitution de matrices de rang faible, reconstruction de phase, analyse en composantes principales robuste (RPCA) et RPCA comprimée."
+      },
+      "categories": [
+        "images",
+        "maths-signal"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 758": {
+      "empreinte": "810ca7fa9b243796",
+      "titre": {
+        "fr": "Outils avancés de la cryptographie moderne"
+      },
+      "description": {
+        "fr": "Au cours des quatre dernières décennies, la cryptographie moderne est devenue un domaine doté de solides fondements mathématiques. En plus de développer l'idée de « sécurité prouvable », les recherches sur la nature fondamentale du secret et de la sécurité ont ouvert un éventail de nouvelles possibilités qui vont bien au-delà du chiffrement. Ce cours vous présentera certains de ces outils, ainsi que les concepts de base nécessaires pour définir formellement leur sécurité et la prouver."
+      },
+      "categories": [
+        "securite"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 760": {
+      "empreinte": "cbb70f21d649587d",
+      "titre": {
+        "fr": "Sujets en complexité du calcul"
+      },
+      "description": {
+        "fr": "Voir la page d'accueil du cours."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 761": {
+      "empreinte": "04625a3eeb4938ba",
+      "titre": {
+        "fr": "Dérandomisation et pseudo-aléatoire"
+      },
+      "description": {
+        "fr": "Classes de complexité randomisées : BPP, RP, RL, et motivation de la dérandomisation. BPP subseteq Exp. Indépendance deux à deux et réduction de l'erreur pour BPP. Test d'identité polynomiale (PIT) et quelques applications. Test de primalité de Miller-Rabin et dérandomisation AKS. Graphes expanseurs, marches aléatoires et borne de Chernoff sur les expanseurs. Algorithmes randomisés et déterministes en espace logarithmique pour la connectivité s-t. Générateurs pseudo-aléatoires. Difficulté contre aléa. PIT de profondeur 2. Espaces à faible biais et indépendance presque k à k. PRG pour RL (Nisan, INW). PIT pour les ROABP. PIT pour le déterminant de rang 1."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 763": {
+      "empreinte": "0fa3970e62f8db0a",
+      "titre": {
+        "fr": "Vision par ordinateur"
+      },
+      "description": {
+        "fr": "Sous-ensemble de cette liste de sujets : géométrie de la caméra, géométrie multivue et vision stéréoscopique; recalage d'images : recalage fondé sur des points caractéristiques pour les transformations affines/l'homographie; flot optique (recalage non rigide); recalage robuste; représentation des connaissances et inférence; détection d'objets; forme à partir de l'ombrage et stéréophotométrie; structure à partir du mouvement; photographie computationnelle et super-résolution"
+      },
+      "categories": [
+        "images"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 767": {
+      "empreinte": "d49d2a3f00352623",
+      "titre": {
+        "fr": "Apprentissage automatique théorique"
+      },
+      "description": {
+        "fr": "Compte tenu de l'évolution constante du domaine et de l'enthousiasme récent des théoriciens pour l'apprentissage automatique, nous avons retenu un large ensemble de sujets. Le plan serait de couvrir un sous-ensemble des modules énumérés ci-dessous (pas plus de 2 ou 3 par offre du cours). Module I : introduction à l'apprentissage PAC, cadre de l'apprentissage statistique, théorie de la dimension VC. Module II : algorithmes en ligne, algorithmes de bandits, réduction de la dimensionnalité, algorithmes d'esquisse et de traitement de flux, boosting. Module III : aspects théoriques de l'apprentissage profond. Module IV : machines à vecteurs de support, optimisation convexe, factorisation en matrices non négatives, tenseurs en apprentissage automatique et applications, modèles stochastiques par blocs. Module V : apprentissage de circuits booléens de profondeur constante (Linial-Mansour-Nisan), apprentissage à partir de preuves naturelles (Carmosino-Impagliazzo-Kabanets-Kolokolova), limites computationnelles de l'apprenabilité. Module VI : liens plus récents entre la théorie et l'apprentissage automatique, liens avec la théorie des jeux, liens avec la théorie du codage"
+      },
+      "categories": [
+        "ia",
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 769": {
+      "empreinte": "63c4db420f21b2fb",
+      "titre": {
+        "fr": "Optimisation en apprentissage automatique"
+      },
+      "description": {
+        "fr": "L'intention est de couvrir un sous-ensemble raisonnable des sujets suivants. L'optimisation continue et l'optimisation discrète sont deux piliers importants de l'apprentissage automatique. L'optimisation continue intervient généralement dans l'apprentissage des paramètres des modèles, tandis que les problèmes d'optimisation discrète apparaissent dans l'inférence et dans des tâches auxiliaires telles que la sélection de caractéristiques, la sélection de sous-ensembles de données, la compression de modèles, etc. Dans la première partie de ce cours, nous couvrirons l'optimisation continue avec ses applications en apprentissage automatique. Les sujets abordés comprendront la convexité, les méthodes de gradient, les algorithmes proximaux, les variantes stochastiques et en ligne des méthodes mentionnées, les méthodes de descente par coordonnées, les méthodes de sous-gradient, l'optimisation non convexe, Frank-Wolfe, les méthodes accélérées, la dualité de Lagrange et de Fenchel, les méthodes du second ordre, les méthodes quasi-Newton, l'optimisation sans gradient et d'ordre zéro. Nous couvrirons aussi certains sujets avancés, dont l'optimisation non convexe, les algorithmes de minimisation alternée et les variantes parallèles/réparties des algorithmes. Nous ancrerons tous ces algorithmes dans des applications et des fonctions de perte en apprentissage automatique (en partant de la régression logistique, de la régression linéaire, des SVM et de la factorisation de matrices jusqu'aux réseaux de neurones profonds). En résumé, en optimisation continue, nous couvrirons des sujets tels que les notions de base de l'optimisation continue, la convexité, la descente de gradient, la descente de gradient projetée/proximale, la descente de sous-gradient, la descente de gradient accélérée, Newton et quasi-Newton, la dualité : Lagrange, Fenchel, la descente par coordonnées, Frank-Wolfe, l'optimisation continue en pratique, etc. La deuxième partie de ce cours couvrira les fondements de l'optimisation discrète. Nous commencerons par les formes de base de l'optimisation combinatoire (sac à dos, coupes et chemins s-t, couplages et matroïdes), puis nous traiterons des fonctions sous-modulaires et de leurs applications. Nous couvrirons des algorithmes de minimisation et de maximisation sous-modulaires sous diverses contraintes combinatoires. Nous traiterons aussi de modèles probabilistes discrets tels que les processus ponctuels déterminantaux (DPP). Nous ancrerons tous ces résultats algorithmiques et théoriques dans des applications réelles en sélection de caractéristiques, en synthèse et en recherche diversifiée, en prédiction structurée, en sélection de sous-ensembles de données et en compression de modèles. En résumé, en optimisation discrète, nous couvrirons des sujets tels que les problèmes à coût linéaire avec des applications en apprentissage automatique, les matroïdes, les arbres couvrants, les chemins s-t, les coupes s-t, les couplages, les couvertures (couvertures d'ensembles, couvertures par sommets, couvertures par arêtes), l'optimisation discrète non linéaire, les fonctions sous-modulaires et leurs applications en apprentissage automatique, la sous-modularité et la convexité, la minimisation sous-modulaire, la maximisation sous-modulaire, au-delà de la minimisation et de la maximisation : autres formes d'optimisation sous-modulaire, l'optimisation discrète en pratique"
+      },
+      "categories": [
+        "maths-signal",
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 771": {
+      "empreinte": "9030d650a9ea6e61",
+      "titre": {
+        "fr": "Fondements de la vérification et du raisonnement automatisé"
+      },
+      "description": {
+        "fr": "Module 1 : logique (21 heures) • Logique propositionnelle : syntaxe et sémantique, table de vérité, systèmes de preuve de satisfiabilité, équivalences, formes normales, encodage de tseitin (3 heures) • Syntaxe et sémantique de la FOL (logique du premier ordre), problème SAT en FOL, systèmes de preuve (sans la complétude), théories en FOL (6 heures) 2 • Langage de programmation simple, sémantique à petits pas et à grands pas, postcondition la plus forte, précondition la plus faible, logique de Hoare, invariants, outils de vérification d'invariants (6 heures) • Solveurs de satisfiabilité (SAT) pour la logique propositionnelle, CDCL, optimisations dans CDCL, encodage de problèmes en problèmes SAT, solveurs de satisfiabilité modulo des théories (SMT) (6 heures). Module 2 : automates (21 heures) • Syntaxe et sémantique de la logique temporelle linéaire (LTL) et de la logique du temps arborescent (CTL), formes normales, problèmes de satisfiabilité (6 heures) • Automates sur les mots finis, DFA et NFA, construction par sous-ensembles, lemme de pompage des expressions régulières (3 heures) • Automates sur les mots infinis, automate de Buchi (BA) par rapport aux langages ω-réguliers, équivalence des NBA avec LTL, test du vide (6 heures) • Calculabilité, machine de Turing, décidabilité (6 heures)"
+      },
+      "categories": [
+        "programmation",
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 773": {
+      "empreinte": "69c3ba2f4c8312bb",
+      "titre": {
+        "fr": "Architecture des ordinateurs pour la performance et la sécurité"
+      },
+      "description": {
+        "fr": "Module sur la performance ------------------------ • Analyse des goulots d'étranglement de la microarchitecture (partie frontale et partie arrière) sur des ordinateurs de bureau, des appareils mobiles et des serveurs • Optimisations de la partie frontale et de la partie arrière de la microarchitecture : mise en cache, préchargement, TLB, caches de la MMU • Hiérarchie de mémoire pour les systèmes multicœurs et à très grand nombre de cœurs, dont les mécanismes de cohérence des caches et de cohérence mémoire • Systèmes de mémoire émergents : DRAM embarquée, HBM, NVM comme la mémoire persistante (Intel Optane). Module sur la sécurité ------------------------ • Attaques par exécution transitoire : Spectre, Meltdown, etc. • Canaux temporels et fondés sur les conflits à travers les caches, les TLB, le préchargeur, les BTB, les prédicteurs de branchement et les contrôleurs de DRAM : attaques et mesures d'atténuation • Microarchitecture des environnements d'exécution de confiance : Intel SGX, ARM TrustZone, Keystone • Attaques physiques : Row-hammer, rémanence des données et attaques par démarrage à froid, rétro-ingénierie d'unités de la microarchitecture et de modèles DNN au moyen de la microarchitecture, compromis entre performance et sécurité"
+      },
+      "categories": [
+        "architecture",
+        "securite"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 777": {
+      "empreinte": "060174b0040d8111",
+      "titre": {
+        "fr": "Projet de R et D I (MSR)"
+      },
+      "description": null,
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 778": {
+      "empreinte": "d88aa60152dda1f0",
+      "titre": {
+        "fr": "Projet de R et D II (MSR)"
+      },
+      "description": null,
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 779": {
+      "empreinte": "e0573d6a28816ce1",
+      "titre": {
+        "fr": "Combinatoire extrémale"
+      },
+      "description": {
+        "fr": "Contenu (liste des sujets et sous-sujets à couvrir dans les cours, les travaux pratiques et les devoirs) : révision de l'algèbre linéaire de base. Méthodes d'algèbre linéaire. Un sous-ensemble des sujets suivants sera couvert. Arguments de rang. Théorèmes Oddtown et Eventown. Le théorème de Graham-Pollak. Méthodes des espaces de polynômes. Les théorèmes de Raychaudhuri-Wilson et de Frankl-Wilson. Versions modulaires. Matrices symétriques réelles. Les égalités de Courant-Fischer. Entrelacement des valeurs propres. Le théorème de Perron-Frobenius. Spectre de la matrice d'adjacence et du laplacien, avec des applications à la théorie des graphes. Un sous-ensemble des sujets suivants sera couvert. Théorie extrémale des ensembles, plans et codes. Théorie extrémale des graphes. Théorie de Ramsey de base. La méthode polynomiale avec des applications choisies."
+      },
+      "categories": [
+        "algorithmes",
+        "maths-signal"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 781": {
+      "empreinte": "f048c93a5e51fc49",
+      "titre": {
+        "fr": "Méthodes formelles en apprentissage automatique"
+      },
+      "description": {
+        "fr": "1. Notions de base pertinentes pour le cours : 1. Notions de logique pertinentes (1 semaine) : expression de propriétés à l'aide des logiques propositionnelle, du premier ordre et temporelle linéaire, triplets de Hoare, satisfaction et validité des formules. 2. Notions d'apprentissage automatique pertinentes (1 semaine) : 1. Réseaux de neurones profonds à propagation avant : structure, fonctions de perte, fonctions non linéaires utilisées dans les réseaux de neurones, notions d'entraînement, réseaux de neurones comme classificateurs, réseaux de neurones binarisés 2. Apprentissage par renforcement : agent, environnement, fonction de récompense, stratégie, notions de Q-learning 3. Apprentissage probablement approximativement correct : théorème de base et applications 2. Les réseaux de neurones profonds (DNN) à propagation avant sous l'angle des méthodes formelles 1. Modélisation (1 semaine) : systèmes de contraintes, recours à l'abstraction et au raffinement 2. Spécification des propriétés (1 semaine) : sûreté, robustesse, équité, pièges 3. Algorithmes et techniques de vérification de propriétés sur des modèles 1. Techniques de résolution de contraintes, étude de cas approfondie (1 semaine) : ReLUplex et son application à la vérification de la sûreté d'ACAS-Xu 2. Techniques de raffinement d'abstraction, étude de cas approfondie (2 semaines) : DeepPoly et son application à la vérification d'un classificateur MNIST 4. Analyse de la robustesse à l'aide de la résolution de contraintes et du comptage de modèles (1 semaine) 5. Génération d'interprétations explicables avec garanties (1 semaine) 3. L'apprentissage par renforcement (RL) sous l'angle des méthodes formelles 1. Synthèse de boucliers pour un apprentissage par renforcement sûr avec des processus de décision markoviens (MDP) comme modèles (2 semaines) 2. Apprentissage par renforcement sûr au moyen de la commande spéculative justifiée (1.5 semaine) 3. Apprentissage par renforcement sûr par extraction de politiques sous forme d'arbres de décision (1.5 semaine)"
+      },
+      "categories": [
+        "programmation",
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 782": {
+      "empreinte": "622e2deef346778b",
+      "titre": {
+        "fr": "Algèbre et calcul"
+      },
+      "description": {
+        "fr": "Algorithmes d'évaluation rapide de polynômes, multiplication de polynômes, division avec reste, PGCD de polynômes, résultant et propriétés. Algorithmes de factorisation de polynômes et applications. Réseaux euclidiens, problème du plus court vecteur, algorithme LLL et applications. Algorithmes de théorie des nombres comme le PGCD, résolution de systèmes linéaires sur les entiers, approximation rationnelle des nombres irrationnels. Algorithmes de factorisation des entiers. Algorithme de Shor pour la factorisation des entiers sur les ordinateurs quantiques. Algorithmes de test de primalité, comprenant des algorithmes randomisés et déterministes. Géométrie algébrique computationnelle, problème d'appartenance à un idéal, bornes sur les degrés, méthodes fondées sur les bases de Groebner. Indépendance algébrique, jacobien et applications. Sujets en théorie de la complexité algébrique"
+      },
+      "categories": [
+        "algorithmes",
+        "maths-signal"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 784": {
+      "empreinte": "a658a46ba7d20851",
+      "titre": {
+        "fr": "Synthèse d'images"
+      },
+      "description": {
+        "fr": "Ce cours traite du processus de formation ou de synthèse d'images sur un ordinateur. Nous commencerons par des discussions détaillées des méthodes classiques de rendu en infographie et couvrirons ce domaine passionnant et en évolution rapide jusqu'à son entrée dans l'ère moderne du rendu neuronal. Ce n'est PAS un cours d'apprentissage profond ni d'apprentissage automatique. C'est un cours d'informatique visuelle. Les étudiants doivent avoir suivi un premier cours en infographie, en traitement d'images ou en vision par ordinateur. Le cours se veut très pratique et comprendra un bon mélange de théorie, de travaux de programmation et de travaux exigeant de travailler avec des plateformes à code source ouvert de création de contenu numérique (DCC) comme Blender, entre autres. Les sujets couverts comprennent : illumination globale et rendu; radiométrie, photométrie; lancer de rayons; réflectance des surfaces et BRDF; tracé de chemins Monte Carlo : échantillonnage préférentiel, transport de lumière de Metropolis; placage de photons, illumination ambiante, nuanceurs; rendu volumique; rendu fondé sur les images; panoramas plans; morphage de vues, synthèse de nouvelles vues; fonction plénoptique, champs de lumière; rendu neuronal et différentiable; représentation et rendu neuronaux de scènes; champs de radiance neuronaux; rendu différentiable; rendu inverse; synthèse d'images à partir de texte, d'audio et d'autres images : modèles génératifs d'images; synthèse d'images pour la réalité virtuelle et la réalité augmentée; panoramas sphériques (360); anticrénelage neuronal; latence, conflit vergence-accommodation et autres causes d'inconfort en réalité virtuelle; rendu fovéal; réel ou synthétique; statistiques des images réelles; méthodes de détection des fausses images; utilisation responsable des images synthétisées"
+      },
+      "categories": [
+        "images"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 787": {
+      "empreinte": "b36b6381d55ad322",
+      "titre": {
+        "fr": "Ingénierie des langages pour les programmes complexes : une perspective C++"
+      },
+      "description": {
+        "fr": "Ce cours porte sur le vaste ensemble de fonctionnalités d'ingénierie et de conception des langages qu'offre le langage de programmation C++ pour développer des programmes complexes, et sur leurs applications aux logiciels et aux outils système. (i) Composants et modularité : espaces de noms, recherche de Koneig, règles de portée, initialiseurs, différents types de constructeurs et de destructeurs, compilation séparée, bibliothèques, erreurs et exceptions. (ii) Fonctions et contrôle : surcharge et enchaînement d'opérateurs, fonctions lambda, modèles de passage de paramètres, itérateurs, sémantique de l'affectation, mises en œuvre de la répartition dynamique et des tables virtuelles. (iii) Programmation concurrente et répartie : fils d'exécution, synchronisation, programmes parallèles et répartis (iv) Programmation générique : construction de gabarits et ensemble des fonctionnalités de la bibliothèque standard de gabarits, fonctions et macros variadiques, gabarits variadiques, métaprogrammation par gabarits (v) Données, flux et conversions : types et règles de typage, inférence de types, problèmes de sûreté du typage, modèles de mémoire, chaînes de caractères, expressions régulières, conteneurs, intervalles, flux de fichiers, flux de chaînes. (vi) Patrons et compositions : mises en œuvre de patrons de conception tels que Stratégie, Prototype, Monteur, Visiteur, Composite, Adaptateur, Mandataire, Observateur et Itérateur. (vii) Applications avancées en C++ : ingénierie et mise en œuvre de programmes exploitant le riche ensemble de fonctionnalités et de patrons de conception, et application de ceux-ci à des logiciels système tels que des services d'événements répartis de type éditeur-abonné, l'algorithmique séquentielle, des outils fondés sur les modèles comme les traducteurs de modèles et les analyseurs, des systèmes de fichiers, des interpréteurs et des moteurs d'exécution de langages expérimentaux, et des fonctionnalités de langage étendues à des fins spécialisées."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 789": {
+      "empreinte": "f24229bb1836b4d8",
+      "titre": {
+        "fr": "Introduction aux systèmes de preuve probabilistes"
+      },
+      "description": {
+        "fr": "Nous connaissons tous la notion traditionnelle de théorème et de preuve (telle qu'enseignée dans CS208). Dans ce cours, nous explorerons ce que signifie assouplir cette notion pour obtenir des preuves « probabilistes », où la validité doit être vérifiée avec une probabilité suffisamment élevée. En particulier, nous couvrirons : * les preuves interactives, qui permettent par exemple à un vérificateur /efficace/, Vera, de vérifier qu'une certaine position aux échecs est gagnante pour les noirs * les preuves vérifiables de manière probabiliste, qui permettent à Vera de vérifier qu'un théorème est vrai en n'ayant à examiner qu'une /petite partie/ de la preuve * les preuves à divulgation nulle de connaissance, qui permettent par exemple à Vera de vérifier que Peter (le prouveur) /connaît/ une solution à une grille de Sudoku sans rien apprendre de /plus/ sur la solution * les SNARK, qui permettent par exemple à Vera de vérifier qu'un calcul gourmand en ressources qu'elle a délégué à l'infonuagique a été correctement exécuté. Ces preuves se sont révélées avoir des conséquences théoriques d'une grande portée pour la théorie de la complexité et la cryptographie. Et plus récemment, ces notions assouplies de systèmes de preuve se sont aussi avérées extrêmement utiles en pratique, avec des applications allant des chaînes de blocs à l'infonuagique. Dans ce cours, nous étudierons ces systèmes de preuve /en profondeur/, principalement d'un point de vue théorique, mais en nous appuyant sur des applications du monde réel."
+      },
+      "categories": [
+        "securite",
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 790": {
+      "empreinte": "c4850b578f31f96f",
+      "titre": {
+        "fr": "Technologies de protection de la vie privée"
+      },
+      "description": {
+        "fr": "Dans ce cours, nous explorerons les recherches les plus récentes sur la détection et la neutralisation de ces menaces, en couvrant des sujets tels que les systèmes de détection et de contournement des pare-feu, les contre-mesures au pistage Web et à l'analyse de trafic, les réseaux de communication anonymes comme Tor et d'autres technologies de protection de la vie privée (PETS). * Filtrage du trafic : introduction : qu'est-ce que le trafic, en quoi cela diffère-t-il du fonctionnement standard d'un pare-feu, différents niveaux chez différents FSI? * Déclencheurs du filtrage du trafic : quel type de contenu est filtré? Mécanismes techniques permettant de reconnaître quel type de contenu est bloqué. Cela implique d'étudier les tables IP, de construire des paquets à l'aide de sockets bruts pour contourner la pile de protocoles du noyau, etc. * Techniques de mesure pour détecter les pare-feu : comment évaluer le blocage, différentes approches de détection et leurs limites, etc. Étude détaillée des protocoles SSL et TLS, repérage des fuites d'information dans les protocoles DNS, HTTP et TLS. Utilisation de traceroutes pour connaître les chemins réseau, repérage du saut réseau où se trouve le pare-feu, etc. * Grand pare-feu de Chine (GFC) : l'un des dispositifs de blocage de contenu les plus perfectionnés déployés à l'échelle d'un pays. Étude de la façon dont les chercheurs en sécurité des réseaux caractérisent à distance les capacités de filtrage du GFW depuis plus de deux décennies. Cela implique d'étudier la création du bloc de contrôle de transmission (TCB), la façon dont des paquets sur mesure peuvent briser le TCB, etc. * Repérage des failles des pare-feu : caractérisation des boîtiers intermédiaires perfectionnés (pare-feu modifiés) déployés par différents FSI, mesure des délais de bout en bout causés par ces boîtiers à l'aide de HTTP Ping, Iperf, etc. * Vie privée : vue d'ensemble : différentes définitions de la vie privée et attentes à son égard; notions de vie privée aux différentes couches réseau * Vie privée : pistage Web : comment un utilisateur est pisté sur le Web; témoins de pistage; empreinte du navigateur, etc. Les pare-feu peuvent-ils contribuer au pistage des utilisateurs? * Vie privée : techniques anti-pistage : listes de traqueurs, bloqueurs de publicités, cloisonnement des témoins, etc. * Vie privée : lois sur la vie privée : idée générale du GDPR, du CCPA et de la DPDPA, etc., et savoir-faire détaillé de leur mise en œuvre technique * Vie privée : anonymat sur Internet : définitions de l'anonymat, pourquoi l'anonymat, etc. * Vie privée : solutions d'anonymat : mandataires, Tor, Mixnets (introduction). Modalités du cours : combinaison de cours magistraux en classe, de lectures d'articles et de volets pratiques (travaux de programmation, projets)."
+      },
+      "categories": [
+        "securite",
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 791": {
+      "empreinte": "cedfddec6d1140ad",
+      "titre": {
+        "fr": "Fondements probabilistes de l'IA"
+      },
+      "description": {
+        "fr": "Ce cours couvre des sujets avancés en statistique, en apprentissage automatique et en algorithmique qui constituent les fondements de l'IA générative moderne. De façon générale, le thème est la modélisation, l'entraînement et la génération de plusieurs variables interdépendantes. Sujets couverts : modèles graphiques probabilistes, plus précisément les réseaux bayésiens, méthodes d'inférence comme la transmission de messages, modèles à base d'énergie, méthodes d'échantillonnage comme l'échantillonnage préférentiel, échantillonnage MCMC comme la MC de Langevin. Modèles génératifs latents profonds comme les auto-encodeurs variationnels, flots normalisants, GAN, modèles de diffusion pour les données continues et discrètes, génération sous contraintes à partir de modèles de diffusion. Algorithmes d'inférence efficace et sous contraintes pour les grands modèles de langue. Adaptation de modèles préentraînés : réglage fin, apprentissage en contexte, raccordement de modèles, apprentissage continu. Autres sujets récents en apprentissage automatique. Le cas échéant, les techniques seront reliées à des applications en traitement du langage naturel, en vision, en bases de données et en sciences."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 793": {
+      "empreinte": "8b655e7d07512e4c",
+      "titre": {
+        "fr": "IA multimodale à grande échelle"
+      },
+      "description": {
+        "fr": "Ce cours présentera les fondements et les avancées de la construction et de la compréhension de modèles multimodaux à grande échelle qui intègrent la vision, le langage, l'audio et d'autres modalités. Il couvrira les principes architecturaux des transformeurs multimodaux, les avancées du mécanisme d'attention, le mélange d'experts, les stratégies d'alignement et les techniques de fusion intermodale. Les sujets centraux comprennent les stratégies et les objectifs d'apprentissage auto-supervisé, l'apprentissage contrastif, les modèles génératifs vision-langage et les paradigmes unifiés de préentraînement multimodal. Le cours explorera les principes fondamentaux de la tokénisation, les approches de tokénisation, dont la tokénisation propre à chaque modalité, la prédiction de plusieurs jetons, le décodage spéculatif, les plongements d'images, de texte et d'audio, et les espaces de représentation conjoints. Une attention sera aussi accordée aux objectifs d'entraînement, à la constitution des jeux de données, aux lois d'échelle ainsi qu'aux principes qui sous-tendent la curation des données, le mélange des données, l'optimisation et la planification du taux d'apprentissage, les approches de parallélisation et les conséquences pour le matériel. Les assises théoriques telles que l'alignement des modalités, l'ancrage et la généralisation compositionnelle seront aussi abordées. Le cours comprendra également les tendances récentes de la recherche en réglage par instructions, ainsi que les difficultés d'évaluation, l'interprétabilité, la sécurité, les biais et la gouvernance des données dans l'IA multimodale à grande échelle. Un volet pratique comportant des expérimentations sur des modèles avec des cadriciels à code source ouvert sera aussi inclus, de même qu'un projet axé sur la découverte de la littérature la plus récente. Certains sujets appliqués, tels que les modèles agentiques multimodaux, le VQA et la génération augmentée par récupération, seront aussi abordés."
+      },
+      "categories": [
+        "ia",
+        "images"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 794": {
+      "empreinte": "34a758bf3907b69f",
+      "titre": {
+        "fr": "Systèmes pour l'apprentissage automatique"
+      },
+      "description": {
+        "fr": "1. Révision des notions de base des modèles d'apprentissage profond, de leurs architectures et de leur terminologie, dont les transformeurs, en insistant sur la nature de la charge de travail (p. ex. les opérations matricielles, le calcul de la matrice d'attention, les besoins en FLOPS et en mémoire). 2. Vue d'ensemble des architectures modernes de GPU. Performance et utilisation des ressources des GPU dans le contexte de l'apprentissage profond, p. ex. les concepts d'intensité arithmétique, de ratio opérations:octets, les charges de travail limitées par le calcul par rapport à celles limitées par la mémoire, les optimisations tenant compte du matériel pour les charges d'apprentissage profond, p. ex. le pavage des opérations matricielles. 3. Cadriciels de programmation (p. ex. Tensorflow, PyTorch) et compilateurs pour les systèmes d'IA et d'apprentissage automatique. 4. Optimisations tenant compte du matériel et définies par logiciel : mise en cache KV, algorithmes d'attention efficaces (FlashAttention, Rabe-Staats), modèles d'apprentissage profond compressés (élagage, quantification, partage de paramètres, distillation des connaissances). 5. Entraînement et inférence à grande échelle : techniques parallèles et réparties d'entraînement (parallélisme de données, parallélisme en pipeline, apprentissage fédéré, études de cas de l'entraînement d'un grand modèle (p. ex. l'article sur LLama3, DeepSeek). Serveurs et déploiements d'inférence de LLM à haute performance : optimisations de l'allocation de la mémoire du cache KV, optimisations par réutilisation, traitement par lots, parallélisme, délestage, ordonnancement des requêtes. 6. Exercices de laboratoire : exercices pratiques de programmation CUDA, construction de pipelines d'apprentissage automatique (p. ex. pour l'inférence de LLM) dans PyTorch et mesure de l'effet sur la performance de diverses techniques de systèmes étudiées dans le cours. Le cours peut comprendre un volet de projet qui encourage les étudiants à explorer d'autres aspects de ce sujet."
+      },
+      "categories": [
+        "ia",
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 797": {
+      "empreinte": "16dce2da58df4fea",
+      "titre": {
+        "fr": "Projet, étape I (M. Tech.)"
+      },
+      "description": null,
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CS 899": {
+      "empreinte": "43ae5af7b50488a4",
+      "titre": {
+        "fr": "Habiletés de communication"
+      },
+      "description": {
+        "fr": "1) Discussion sur les bases de la méthode scientifique : pourquoi faisons-nous ce que nous faisons? Également les techniques de prise de notes et la correction d'épreuves. 2) Aspects particuliers de la lecture et de la rédaction d'articles techniques 3) Discussion et débat après des lectures suggérées, l'écoute de balados, de webdiffusions, de conférences TED, etc. (hors ligne). 4) La communication comme mise en récit : l'art de raconter. Comprend une discussion sur la structure d'une « bonne » histoire. 5) Habiletés de communication visuelle : le langage de l'esthétique, les polices, la couleur. L'art de l'illustration et du choix des modèles de présentation. Introduction aux outils de création de diapositives. 6) Les racines d'une bonne communication : éthique et sincérité. Discussion. Également une discussion sur le plagiat. 7) Écrire et parler au sujet des relations au travail, des questions de genre, des stéréotypes, des préjugés, de l'étiquetage 8) Discussion sur le point de vue contextuel, la communication non verbale, l'analyse des manières pendant les interactions et les présentations, et le langage corporel."
+      },
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "indian-institute-of-technology-bombay-iit-bombay-in:CSS 801": {
+      "empreinte": "be6f2efdfccf12e6",
+      "titre": {
+        "fr": "Séminaire (doctorat)"
+      },
+      "description": null,
+      "categories": [
+        "projets-recherche"
+      ]
+    }
+  }
+}

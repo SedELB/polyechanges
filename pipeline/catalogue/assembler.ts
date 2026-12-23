@@ -12,15 +12,15 @@ function texte(
   original: string,
   t: { fr: string; en?: string | undefined } | null | undefined,
   anglais: string | null = null,
+  langueOriginale: CoursCatalogue['titre']['langueOriginale'] = HANGUL.test(original) ? 'ko' : 'en',
 ): CoursCatalogue['titre'] {
-  const langueOriginale = HANGUL.test(original) ? 'ko' : 'en';
   const publie = langueOriginale === 'en' ? original : anglais;
   return { original, langueOriginale, fr: t?.fr ?? null, en: publie ?? t?.en ?? null, enPublie: publie !== null };
 }
 
 /** Joint les traductions aux cours lus. Une traduction d'un ancien texte est ignorée. */
 export function assembler(lus: CoursLu[], traductions: FichierTraductions): CoursCatalogue[] {
-  return lus.map(({ titre, titreAnglais, description, ...reste }) => {
+  return lus.map(({ titre, titreAnglais, description, langueDescription, ...reste }) => {
     const trouvee = traductions.cours[reste._id];
     const t = trouvee?.empreinte === empreinteDe({ titre, description, titreAnglais }) ? trouvee : null;
     const { _id, universite, departement, code, autresCodes, niveau, ...suite } = reste;
@@ -32,7 +32,7 @@ export function assembler(lus: CoursLu[], traductions: FichierTraductions): Cour
       autresCodes,
       niveau,
       titre: texte(titre, t?.titre, titreAnglais),
-      description: description === null ? null : texte(description, t?.description),
+      description: description === null ? null : texte(description, t?.description, null, langueDescription),
       categories: t?.categories ?? null,
       ...suite,
       traitement: t ? { par: traductions.par, le: traductions.le } : null,

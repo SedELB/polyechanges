@@ -1,0 +1,638 @@
+{
+  "par": "IA (Claude Sonnet 5.6)",
+  "le": "2026-12-22",
+  "cours": {
+    "sciencetokyo-jp:CSC.T421": {
+      "empreinte": "2e4f491d054fc656",
+      "titre": {
+        "fr": "Interaction humain-machine"
+      },
+      "description": null,
+      "categories": [
+        "interfaces"
+      ]
+    },
+    "sciencetokyo-jp:CSC.T422": {
+      "empreinte": "40e4719568bc220b",
+      "titre": {
+        "fr": "Théorie mathématique des programmes"
+      },
+      "description": {
+        "fr": "La théorie mathématique des programmes est un domaine de l'informatique théorique qui vise à construire des modèles mathématiques des programmes informatiques et à fournir une base pour analyser, vérifier et comprendre leurs propriétés. Dans ce cours, vous apprenez des théories de base telles que la sémantique opérationnelle, la sémantique dénotationnelle, la sémantique axiomatique et les techniques de vérification formelle du comportement des programmes. Comme applications des théories de base, vous apprenez aussi la théorie des domaines. Le thème principal de ce cours est de bâtir une base pour appliquer les concepts et la théorie des programmes, comme la sémantique opérationnelle, la sémantique dénotationnelle et la sémantique axiomatique. Ce cours vous fait apprendre les définitions formelles des langages de programmation. Vous apprenez aussi, au moyen d'exercices, des techniques de preuve pour la validation du comportement des programmes à un niveau qui vous permet de les appliquer à un autre domaine de l'informatique."
+      },
+      "categories": [
+        "programmation",
+        "algorithmes"
+      ]
+    },
+    "sciencetokyo-jp:CSC.T426": {
+      "empreinte": "214e3d4c54e40b35",
+      "titre": {
+        "fr": "Méthodologie de développement logiciel"
+      },
+      "description": null,
+      "categories": [
+        "genie-logiciel"
+      ]
+    },
+    "sciencetokyo-jp:CSC.T431": {
+      "empreinte": "11c92a367892ba2d",
+      "titre": {
+        "fr": "Systèmes cyberphysiques"
+      },
+      "description": {
+        "fr": "Un système cyberphysique (CPS) est un ensemble d'entités de calcul qui communiquent entre elles et interagissent avec le monde physique au moyen de capteurs et d'actionneurs. De tels systèmes sont omniprésents aujourd'hui, des automobiles aux villes intelligentes. Dans ce cours, les concepts de base, la théorie et les enjeux des systèmes cyberphysiques sont examinés. Le cours vise à faire en sorte que les étudiants non seulement saisissent les concepts, mais acquièrent aussi les compétences de base pour modéliser et vérifier formellement des systèmes cyberphysiques. À la fin du cours, les étudiants devraient pouvoir : (1) expliquer les concepts de base des systèmes cyberphysiques, des systèmes réactifs, des modèles de calcul synchrones et asynchrones, des systèmes dynamiques, du modèle temporisé et des systèmes hybrides. (2) comprendre les propriétés de sûreté et de vivacité des modèles de calcul synchrones et asynchrones. (3) comprendre les propriétés des systèmes dynamiques, du modèle temporisé et des systèmes hybrides."
+      },
+      "categories": [
+        "architecture",
+        "programmation"
+      ]
+    },
+    "sciencetokyo-jp:CSC.T438": {
+      "empreinte": "5fe8e247b796299f",
+      "titre": {
+        "fr": "Algorithmes répartis"
+      },
+      "description": {
+        "fr": "Les algorithmes répartis forment la base des systèmes infonuagiques et des applications en réseau. L'objectif principal de ce cours est de présenter les concepts de base, la théorie et les techniques qui sont au cœur des systèmes répartis. Autant que possible, le cours cherche à relier les algorithmes et leurs preuves à des implémentations pratiques, en intercalant des exercices pratiques occasionnels dans la matière. Ce cours prolonge les cours de base sur les concepts des systèmes d'exploitation (en particulier sur la concurrence) et présente les aspects fondamentaux des algorithmes répartis, comme la causalité, l'allocation des ressources, l'évaluation de prédicats globaux et l'ordonnancement des messages, ainsi que les approches les plus courantes pour les résoudre. IMPORTANT : Ce cours n'est PAS HyFlex. Après avoir suivi ce cours, l'étudiant pourra comprendre comment fonctionnent les systèmes répartis et quels problèmes ces systèmes doivent traiter. Cette compréhension sera un outil utile pour formaliser des idées et acquérir une compréhension plus fine et plus approfondie des enjeux liés à des domaines plus précis des systèmes concurrents asynchrones, comme les systèmes infonuagiques, les systèmes pair-à-pair, l'informatique en grappe, l'IdO, les systèmes sur puce, etc. De plus, et surtout, l'étudiant acquerra une vision modulaire des algorithmes en devenant capable de décomposer les algorithmes classiques en leurs parties de base et de les recombiner pour traiter de nouveaux problèmes ou de nouveaux environnements. À la fin du cours, l'étudiant devrait pouvoir lire et comprendre rapidement la plupart des publications récentes sur les algorithmes répartis."
+      },
+      "categories": [
+        "systemes",
+        "algorithmes"
+      ]
+    },
+    "sciencetokyo-jp:CSC.T440": {
+      "empreinte": "2d069425cd1fece8",
+      "titre": {
+        "fr": "Organisation et architecture des ordinateurs"
+      },
+      "description": {
+        "fr": "Ce cours vise à présenter aux étudiants les technologies de pointe et les tendances futures en architecture des ordinateurs, en mettant l'accent sur le microprocesseur, qui joue un rôle crucial dans la réduction de taille, la personnalisation et l'amélioration des performances et de la consommation d'énergie des systèmes informatiques tels que les PC, les appareils mobiles personnels et les systèmes embarqués. Dans ce cours, les étudiants apprennent d'abord les architectures de jeux d'instructions et les mécanismes d'extraction du parallélisme au niveau des instructions utilisés dans les processeurs superscalaires à exécution dans le désordre. Ensuite, ils apprennent les mécanismes d'exploitation du parallélisme au niveau des fils d'exécution adoptés dans les multiprocesseurs et les processeurs multicœurs. En suivant ce cours, les étudiants apprendront : (1) l'organisation et l'architecture des processeurs haute performance actuels (2) les mécanismes d'extraction du parallélisme au niveau des instructions utilisés dans les microprocesseurs haute performance (3) les méthodes d'exploitation du parallélisme au niveau des fils d'exécution adoptées dans les multiprocesseurs et les processeurs multicœurs"
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "sciencetokyo-jp:EEE.C441": {
+      "empreinte": "d6f03007a7b304af",
+      "titre": {
+        "fr": "Technologie VLSI I"
+      },
+      "description": {
+        "fr": "Il est très important de comprendre la technologie des circuits intégrés à très grande échelle (VLSI) qui soutient la société moderne en arrière-plan. On traitera donc des circuits intégrés CMOS, en particulier des techniques de mise à l'échelle, de la technologie de miniaturisation (technique d'exposition, technique de formation de couches minces, technique de gravure, implantation ionique, techniques CMP, etc.), de la technologie des dispositifs de mémoire, de la technologie des capteurs, de la technologie des actionneurs, de la technologie des interconnexions, de la technologie des dispositifs passifs, de la technologie de mise en boîtier, et d'autres sujets. Au terme de ce cours, l'objectif est de comprendre les circuits intégrés à grande échelle qui soutiennent la société moderne. Nous visons en outre à pouvoir appliquer ces connaissances à la conception réelle de circuits intégrés."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sciencetokyo-jp:EEE.D402": {
+      "empreinte": "f32ae3091db92dae",
+      "titre": {
+        "fr": "Fondements des matériaux électroniques I"
+      },
+      "description": {
+        "fr": "La structure de bandes des matériaux électroniques joue un rôle essentiel comme base de divers dispositifs électroniques. On peut tirer de la structure de bandes des propriétés importantes pour les applications aux dispositifs. Cependant, il n'est pas facile de comprendre l'interprétation physique de la structure de bandes. Dans ce cours, nous cherchons à apprendre comment se forment les structures de bandes des solides cristallins et comment on peut les calculer. Ce cours permettra aux étudiants de mieux comprendre l'interprétation physique de la structure de bandes. Ce cours couvre les théories des bandes des solides. Les concepts de zone de Brillouin, le théorème de Bloch, l'approximation du réseau vide et les liaisons chimiques dans les solides sont présentés comme base des théories des bandes. Les étudiants apprennent ensuite les méthodes des électrons presque libres utilisant les approximations du réseau vide et du potentiel de perturbation, ainsi que la théorie des liaisons fortes, qui peut reproduire avec précision les structures de bandes des semi-conducteurs. En particulier, nous apprenons la méthodologie de calcul des structures de bandes des semi-conducteurs de type diamant et zincblende, fondée sur la théorie semi-empirique des liaisons fortes. 1. Comprendre la formation des structures de bandes dans les potentiels de réseaux périodiques à l'aide du modèle des électrons presque libres des solides cristallins fondé sur la théorie des perturbations. 2. Saisir le concept et la méthodologie de la théorie des liaisons fortes. 3. Comprendre les structures de bandes des semi-conducteurs de type diamant et zincblende."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sciencetokyo-jp:EEE.D422": {
+      "empreinte": "167f321af11c54b7",
+      "titre": {
+        "fr": "Fondements de l'électronique organique"
+      },
+      "description": {
+        "fr": "Ce cours vise à donner aux étudiants une compréhension systématique des propriétés électroniques des semi-conducteurs organiques et des matériaux diélectriques, ainsi que des principes de fonctionnement des dispositifs électroniques fondés sur ces matériaux. Partant des propriétés diélectriques fondamentales comme la polarisation et la réponse diélectrique, le cours couvre un large éventail de concepts essentiels de la physique des dispositifs, dont les orbitales moléculaires dérivées de la méthode de Hückel, le cadre HOMO/LUMO, le transport des porteurs de charge dans les matériaux amorphes et cristallins, l'injection de porteurs de charge à partir des électrodes, ainsi que l'absorption optique et la génération d'excitons. En s'appuyant sur ces fondements, le cours examine aussi des dispositifs d'application représentatifs, comme l'électrophotographie, les diodes électroluminescentes organiques (OLED), les transistors organiques à effet de champ (OFET) et les cellules photovoltaïques organiques (OPV), dans le but de développer une compréhension unifiée des relations entre les propriétés des matériaux et la performance des dispositifs. En reliant des éléments clés, dont le comportement diélectrique, les états électroniques dans les matériaux organiques, le transport des porteurs, les interfaces d'injection et les processus de photoexcitation, les étudiants acquerront les perspectives nécessaires au choix des matériaux et à la conception des dispositifs. Au terme du cours, les étudiants devraient avoir acquis des connaissances avancées et pratiques qui relient la « compréhension des propriétés des matériaux » à la « compréhension du fonctionnement des dispositifs », ce qui leur permettra d'appliquer ces acquis à l'analyse, à la conception et à la détermination de problèmes dans la recherche sur les dispositifs électroniques. 1. Expliquer les propriétés fondamentales des matériaux diélectriques et des matériaux électroniques organiques. 2. Comprendre et appliquer correctement les modèles de transport de charge dans les matériaux organiques (c.-à-d. distinguer et utiliser les modèles appropriés selon la situation). 3. Décrire l'injection de charges à partir des électrodes et les propriétés d'interface pertinentes. 4. Expliquer les processus d'absorption optique, de formation d'excitons et de génération de charges. 5. Expliquer les principes de fonctionnement de divers dispositifs à partir des propriétés des matériaux sous-jacents. 6. Comprendre les relations de cause à effet entre les propriétés des matériaux et les caractéristiques des dispositifs, et appliquer cette compréhension à la conception et à l'analyse des dispositifs."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sciencetokyo-jp:EEE.D431": {
+      "empreinte": "eb14d33ec41b5730",
+      "titre": {
+        "fr": "Fondements de la lumière et de la matière I"
+      },
+      "description": null,
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sciencetokyo-jp:EEE.D442": {
+      "empreinte": "6b68b7a65a0a2c40",
+      "titre": {
+        "fr": "Séminaire spécial sur les mémoires à semi-conducteurs"
+      },
+      "description": {
+        "fr": "En génie électrique et électronique et en génie de l'information et des communications, il est important de comprendre la technologie des mémoires à semi-conducteurs qui soutient l'industrie électronique actuelle. Les sujets précis des cours concernent les circuits de mémoire à semi-conducteurs, leurs structures, les méthodes de fabrication, la technologie de conception, la technologie des tests, la fiabilité, la technologie de mise en boîtier et leurs méthodes de production, qui seront abordés pour une compréhension globale. [Cible] Comprendre les mémoires à semi-conducteurs qui soutiennent l'industrie électronique actuelle. Nous visons en outre à pouvoir appliquer ces connaissances à la conception réelle de circuits de mémoire. [Thème] Dans ce cours sur les circuits de mémoire à semi-conducteurs, leurs structures, les méthodes de production, la technologie de conception, la technologie des tests, la fiabilité, la technologie de mise en boîtier et leurs méthodes de production seront abordés pour une compréhension globale des fondements du génie électrique et électronique et du génie de l'information et des communications. Les objectifs pédagogiques correspondants sont : (1) Compétences de spécialiste : compétences fondamentales de spécialiste (4) Compétences appliquées (esprit d'investigation ou capacité de cerner des problèmes) : organisation et analyse (7) Compétences permettant d'acquérir un large éventail d'expertises et de l'étendre à des domaines spécialisés plus avancés et autres"
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sciencetokyo-jp:EEE.D443": {
+      "empreinte": "9ef3ddaf1516a8a2",
+      "titre": {
+        "fr": "Cours spécial I sur le Green-niX intégré"
+      },
+      "description": {
+        "fr": "Ce cours offre un survol complet des tendances technologiques des dispositifs à semi-conducteurs intégrés, qui soutiennent la société moderne, sous un large éventail de perspectives, dont les dispositifs, les procédés, la conception, la simulation et les applications. Ces cours sont donnés par des conférenciers de diverses entreprises qui dominent l'industrie des semi-conducteurs. En plus de recevoir un survol des bases de la technologie dans chaque domaine, les étudiants peuvent écouter les exposés des conférenciers fondés sur leur propre expérience, par exemple sur ce qui est important comme technologie industrielle dans les tendances de l'heure de l'industrie des semi-conducteurs et sur les perspectives que devraient avoir les responsables du développement technologique. De plus, les étudiants apprennent par des exemples pratiques l'importance de la collaboration entre différents domaines dans le développement de la technologie des semi-conducteurs, une technologie d'ensemble qui couvre un large éventail de domaines. Par ce cours, les étudiants découvrent les divers éléments technologiques qui soutiennent les dispositifs à semi-conducteurs et les efforts de chaque entreprise, comprennent la relation entre leur propre domaine d'expertise et l'industrie des semi-conducteurs, et développent leur capacité à mettre au point des technologies en gardant un œil sur le marché. Grâce à ces cours, les étudiants peuvent acquérir les connaissances et les compétences nécessaires pour réaliser leurs propres projets de carrière et développer la capacité de collaborer avec d'autres pour résoudre des problèmes. Ce cours (Cours spécial I sur le Green-niX intégré) et le Cours spécial II sur le Green-niX intégré, qui sera donné au 3Q, sont offerts en parallèle selon un concept commun et structurés pour couvrir un large éventail de contenus. Ce cours peut être considéré comme un cours d'entrepreneuriat (le GA correspondant est GA1M). L'objectif de ce cours est de comprendre les tendances technologiques de pointe des dispositifs à semi-conducteurs et d'acquérir les compétences pour développer des technologies avec une vue d'ensemble et en tenant compte du marché. Nous visons en outre à faire comprendre la diversité des cheminements de carrière dans l'industrie des semi-conducteurs grâce aux expériences de développement technologique dans ce secteur rapportées par des formateurs d'entreprises de divers domaines spécialisés."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sciencetokyo-jp:EEE.D444": {
+      "empreinte": "a7e07e197824f960",
+      "titre": {
+        "fr": "Cours spécial II sur le Green-niX intégré"
+      },
+      "description": {
+        "fr": "Ce cours offre un survol complet des tendances technologiques des dispositifs à semi-conducteurs intégrés, qui soutiennent la société moderne, sous un large éventail de perspectives, dont les dispositifs, les procédés, la conception, la métrologie, l'inspection et les applications. Ces cours sont donnés par des conférenciers de diverses entreprises qui dominent l'industrie des semi-conducteurs. En plus de recevoir un survol des bases de la technologie dans chaque domaine, les étudiants peuvent écouter les exposés des conférenciers fondés sur leur propre expérience, par exemple sur ce qui est important comme technologie industrielle dans les tendances de l'heure de l'industrie des semi-conducteurs et sur les perspectives que devraient avoir les responsables du développement technologique. De plus, les étudiants apprennent par des exemples pratiques l'importance de la collaboration entre différents domaines dans le développement de la technologie des semi-conducteurs, une technologie d'ensemble qui couvre un large éventail de domaines. Par ce cours, les étudiants découvrent les divers éléments technologiques qui soutiennent les dispositifs à semi-conducteurs et les efforts de chaque entreprise, comprennent la relation entre leur propre domaine d'expertise et l'industrie des semi-conducteurs, et développent leur capacité à mettre au point des technologies en gardant un œil sur le marché. Grâce à ces cours, les étudiants peuvent acquérir les connaissances et les compétences nécessaires pour réaliser leurs propres projets de carrière et développer la capacité de collaborer avec d'autres pour résoudre des problèmes. Ce cours (Cours spécial II sur le Green-niX intégré) et le Cours spécial I sur le Green-niX intégré, donné au 1Q, sont offerts en parallèle selon un concept commun et structurés pour couvrir un large éventail de contenus. Ce cours peut être considéré comme un cours d'entrepreneuriat (le GA correspondant est GA1M). L'objectif de ce cours est de comprendre les tendances technologiques de pointe des dispositifs à semi-conducteurs et d'acquérir les compétences pour développer des technologies avec une vue d'ensemble et en tenant compte du marché. Nous visons en outre à faire comprendre la diversité des cheminements de carrière dans l'industrie des semi-conducteurs grâce aux expériences de développement technologique dans ce secteur rapportées par des conférenciers d'entreprises de divers domaines spécialisés."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sciencetokyo-jp:EEE.D471": {
+      "empreinte": "b69281b926bc4cb4",
+      "titre": {
+        "fr": "Physique et applications des dispositifs au silicium"
+      },
+      "description": null,
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sciencetokyo-jp:EEE.P402": {
+      "empreinte": "2805f2fda6f2ff25",
+      "titre": {
+        "fr": "Commande et analyse des systèmes d'entraînement électrique et de moteurs"
+      },
+      "description": null,
+      "categories": [
+        "ondes-energie",
+        "robotique"
+      ]
+    },
+    "sciencetokyo-jp:EEE.P412": {
+      "empreinte": "a38814b94d74bb26",
+      "titre": {
+        "fr": "Circuits et systèmes d'électronique de puissance"
+      },
+      "description": {
+        "fr": "Ce cours présente des méthodes d'analyse et de commande des circuits d'électronique de puissance qui convertissent et commandent l'énergie électrique à l'aide de dispositifs de commutation de puissance à semi-conducteurs. Il traite des transitions de commutation dans les MOSFET et les IGBT, de la commutation dans les convertisseurs en pont à source de tension, de la commande par rétroaction de la tension et du courant, des applications aux convertisseurs raccordés au réseau, de divers convertisseurs de raccordement au réseau et des technologies émergentes connexes. L'analyse d'un circuit d'électronique de puissance exige de tenir compte de la réponse transitoire sur une très large plage d'échelles de temps, allant d'une période du réseau électrique de 20 millisecondes à une transition de commutation de quelques centaines de nanosecondes. Bien que les ordinateurs récents offrent de hautes performances de calcul, l'analyse de la réponse dynamique sur une longue durée avec un pas de temps très petit exigerait énormément de calculs. Ce cours présente des méthodes d'analyse et de modélisation permettant de résoudre efficacement la réponse dynamique des convertisseurs d'électronique de puissance. Ces méthodes sont aussi utiles pour la commande de ces convertisseurs. Les étudiants sont censés étudier ces méthodes fondamentales ainsi que leurs applications à divers autres problèmes pratiques. À la fin du cours, les étudiants pourront : 1) Comprendre la structure de base et les méthodes d'attaque des MOSFET de puissance et des transistors bipolaires à grille isolée (IGBT). 2) Comprendre la topologie et les principes de fonctionnement des circuits d'électronique de puissance de base. 3) Analyser les caractéristiques de fonctionnement des circuits d'électronique de puissance de base."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sciencetokyo-jp:EEE.P414": {
+      "empreinte": "9b8ee2351140fddc",
+      "titre": {
+        "fr": "Commande et analyse en électronique de puissance"
+      },
+      "description": {
+        "fr": "Ce cours présente des méthodes d'analyse et de commande des circuits d'électronique de puissance qui convertissent et commandent l'énergie électrique à l'aide de dispositifs de commutation de puissance à semi-conducteurs. Il traite des transitions de commutation dans les MOSFET et les IGBT, de la commutation dans les convertisseurs en pont à source de tension, de la commande par rétroaction de la tension et du courant, des applications aux convertisseurs raccordés au réseau, de divers convertisseurs de raccordement au réseau et des technologies émergentes connexes. L'analyse d'un circuit d'électronique de puissance exige de tenir compte de la réponse transitoire sur une très large plage d'échelles de temps, allant d'une période du réseau électrique de 20 millisecondes à une transition de commutation de quelques centaines de nanosecondes. Bien que les ordinateurs récents offrent de hautes performances de calcul, l'analyse de la réponse dynamique sur une longue durée avec un pas de temps très petit exigerait énormément de calculs. Ce cours présente des méthodes d'analyse et de modélisation permettant de résoudre efficacement la réponse dynamique des convertisseurs d'électronique de puissance. Ces méthodes sont aussi utiles pour la commande de ces convertisseurs. Les étudiants sont censés étudier ces méthodes fondamentales ainsi que leurs applications à divers autres problèmes pratiques. À la fin du cours, les étudiants pourront : 1) Comprendre la topologie et les principes de fonctionnement des circuits d'électronique de puissance de base. 2) Analyser et commander des circuits d'électronique de puissance de base. 3) Comprendre la stratégie de commande des convertisseurs raccordés au réseau. 4) Concevoir le circuit principal et le régulateur d'un convertisseur simple raccordé au réseau."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sciencetokyo-jp:EEE.P451": {
+      "empreinte": "3df2aab6fe27231c",
+      "titre": {
+        "fr": "Génie des plasmas"
+      },
+      "description": {
+        "fr": "Le plasma est un gaz ionisé électriquement neutre constitué d'électrons et d'ions. Le plasma joue un rôle important en génie moderne. La théorie et les concepts relatifs au plasma sont assez courants en génie électrique et électronique. Dans ce cours, les étudiants apprennent les bases de la physique des plasmas, la génération et la mesure du plasma, jusqu'aux applications industrielles du plasma. Il comprend l'excitation et l'ionisation, le mouvement des particules chargées dans les champs électromagnétiques, le plasma vu comme des particules, le plasma vu comme un fluide, les collisions et le transport, le confinement du plasma, les ondes dans le plasma et la mesure du plasma. Le concept et l'étude de la physique des plasmas sont devenus l'un des fondements de tous les aspects des sciences et du génie. En particulier, les ingénieurs et les chercheurs en électricité et en électronique doivent apprendre la physique des plasmas autant que l'électromagnétisme. L'objectif est de comprendre les fondements et les applications des plasmas du point de vue du génie, en partant du mouvement des particules chargées dans un champ électromagnétique, des caractéristiques d'un ensemble de particules chargées et des phénomènes d'ionisation."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sciencetokyo-jp:EEE.P461": {
+      "empreinte": "4a026c71ee4d139c",
+      "titre": {
+        "fr": "Technologie de la puissance pulsée"
+      },
+      "description": {
+        "fr": "Ce cours traite de la génération, du diagnostic et des applications des impulsions électriques de forte puissance. Un large éventail de technologies de puissance pulsée est abordé, comprenant des concepts fondamentaux aussi bien qu'avancés. Les sujets traités sont les générateurs haute tension, les dispositifs et circuits de stockage d'énergie, les interrupteurs de forte puissance, les réseaux de formation d'impulsions, les lignes de formation d'impulsions, les circuits de compression magnétique d'impulsions et les diagnostics électromagnétiques et optiques des systèmes de puissance pulsée. Les applications de la technologie de puissance pulsée aux lasers, au plasma non thermique ainsi qu'aux domaines environnemental et médical sont abordées. Les étudiants doivent simuler des circuits de puissance pulsée typiques et le claquage des gaz. Les étudiants acquerront une compréhension globale des technologies de puissance pulsée, largement utilisées dans l'industrie, par la génération, le diagnostic et les applications des impulsions électriques de forte puissance. Au terme de ce cours, les étudiants devraient pouvoir concevoir des circuits de puissance pulsée comprenant des interrupteurs de forte puissance et des réseaux ou lignes de formation d'impulsions avec des charges à décharge, en utilisant le simulateur de circuits LTSpice ou le logiciel MATLAB pour résoudre divers circuits de puissance pulsée et le claquage des gaz. Ils devraient aussi pouvoir choisir des méthodes de mesure et des techniques de mise à la terre et de blindage appropriées pour les courants pulsés élevés et les hautes tensions, et comprendre les applications de la technologie de puissance pulsée."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sciencetokyo-jp:EEE.S401": {
+      "empreinte": "ec1466d5a034d980",
+      "titre": {
+        "fr": "Ondes électromagnétiques avancées"
+      },
+      "description": {
+        "fr": "Ce cours porte sur la solution directe des équations de Maxwell ainsi que sur la diffraction et la diffusion des ondes électromagnétiques. Les sujets comprennent la dérivation et l'interprétation de la solution de l'équation d'onde, le théorème d'équivalence des champs, et la diffusion en coordonnées cylindriques et son interprétation. En combinant exposés et rapports, le cours permet aux étudiants de comprendre les méthodes d'analyse des ondes électromagnétiques et leurs interprétations. Le cours fait suite à l'électricité et magnétisme, aux champs et ondes électromagnétiques et à l'ingénierie des guides d'ondes, donne aux étudiants des interprétations approfondies du rayonnement et de la diffusion des ondes électromagnétiques, et est suivi de cours avancés comme la théorie des circuits à guides d'ondes, la modélisation et la simulation électriques et l'ingénierie des mesures RF. À la fin de ce cours, les étudiants pourront : 1) Dériver l'équation d'onde à partir des équations de Maxwell et comprendre la signification de sa solution. 2) Comprendre la signification du théorème d'équivalence des champs. 3) Résoudre des problèmes de diffusion en coordonnées cylindriques. 4) Comprendre la signification de la diffraction et de la diffusion des ondes électromagnétiques."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "sciencetokyo-jp:EEE.S451": {
+      "empreinte": "97e0f95d63eb52cf",
+      "titre": {
+        "fr": "Ingénierie des communications sans fil"
+      },
+      "description": {
+        "fr": "Ce cours permet aux étudiants d'acquérir les techniques de base pour concevoir des systèmes de communication sans fil, comme les réseaux locaux sans fil et les systèmes cellulaires de notre vie quotidienne. En prenant IEEE802.11a comme représentant des systèmes de communication sans fil modernes, le cours détaille les technologies utilisées dans ce système, comme la gestion du brouillage, la combinaison en diversité et le multiplexage. À la fin du cours, les étudiants pourront comprendre le concept de conception, l'architecture de l'émetteur-récepteur, le rôle des composants et les spécifications du réseau local sans fil IEEE802.11a. En classe, des connaissances avancées sur la propagation dans le canal, la modulation et la démodulation, la combinaison en diversité, le codage correcteur d'erreurs, la modulation et le codage adaptatifs, l'égaliseur adaptatif, le multiplexage orthogonal en fréquence, le traitement des signaux de réseaux d'antennes et le multiplexage MIMO sont enseignées, et toutes constituent des technologies obligatoires pour les systèmes de communication sans fil modernes. À la fin de ce cours, les étudiants pourront : 1) Établir le bilan de liaison de systèmes de communication sans fil dans des environnements donnés. 2) Comprendre l'architecture de l'émetteur-récepteur et ses spécifications dans les réseaux locaux sans fil et les systèmes cellulaires modernes. 3) Décrire mathématiquement des systèmes de communication sans fil à l'aide de la transformée de Fourier et des probabilités et statistiques appliquées 4) Comprendre les technologies générales relatives au brouillage, à l'évanouissement du canal et au multiplexage utilisées dans les systèmes de communication sans fil modernes."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "sciencetokyo-jp:ICT.A406": {
+      "empreinte": "7f69a54128b53b6c",
+      "titre": {
+        "fr": "Systèmes d'information centrés sur l'humain I"
+      },
+      "description": {
+        "fr": "Dans le domaine des systèmes d'information centrés sur l'humain, l'enseignant donne des exposés sur des sujets choisis du traitement de l'information médiatique, du traitement intelligent de l'information, du traitement de l'information sensorielle et du traitement de l'information biologique. La science sous-jacente et les technologies matérielles et logicielles sont abordées. Ce cours vise à fournir les connaissances de base pour comprendre les systèmes d'information centrés sur l'humain. En terminant ce cours, les étudiants pourront (1) comprendre les fondements de la psychophysique, des statistiques, de l'ingénierie de la mesure, de l'analyse multivariée, de l'ingénierie des écrans et de l'interface humaine. (2) Puis, à partir de (1), trouver les liens entre ces méthodologies et le traitement de l'information médiatique, le traitement intelligent de l'information, le traitement de l'information sensorielle et le traitement de l'information biologique, (3) appliquer ces méthodologies à leurs propres recherches."
+      },
+      "categories": [
+        "interfaces",
+        "images"
+      ]
+    },
+    "sciencetokyo-jp:ICT.A418": {
+      "empreinte": "31d2e55328c08c97",
+      "titre": {
+        "fr": "Systèmes d'information centrés sur l'humain II"
+      },
+      "description": {
+        "fr": "Dans le domaine des systèmes d'information centrés sur l'humain, l'enseignant donne des exposés sur des sujets qui comprennent le traitement de l'information, les réseaux, l'interface humaine, l'analyse des ondes, les systèmes acoustiques, le traitement du signal, la théorie de l'information, les systèmes de traitement de l'information et la reconnaissance de formes. La science sous-jacente et les technologies matérielles et logicielles liées aux systèmes d'information, de même que les dernières tendances du domaine, sont présentées. Ce cours vise à offrir un survol de la recherche, du développement et de l'utilisation des systèmes d'information centrés sur l'humain, ainsi qu'à faire comprendre de façon globale les technologies qui soutiennent ces systèmes. En terminant ce cours, les étudiants pourront (1) avoir une compréhension globale de la technologie moderne des systèmes d'information, comme les fondements de la psychophysique, des statistiques, de l'ingénierie de la mesure, de l'ingénierie des écrans et de l'interface humaine. (2) Apprendre la science sous-jacente et les technologies matérielles et logicielles liées aux systèmes d'information, comme le traitement de l'information, les réseaux et l'interface humaine, ainsi que les tendances actuelles du domaine. (3) Appliquer ces connaissances à leurs propres recherches."
+      },
+      "categories": [
+        "interfaces",
+        "maths-signal"
+      ]
+    },
+    "sciencetokyo-jp:ICT.C401": {
+      "empreinte": "ebcb1f6bca6c3526",
+      "titre": {
+        "fr": "Cryptographie moderne"
+      },
+      "description": {
+        "fr": "Les modèles, les définitions de sécurité et les preuves de sécurité de techniques cryptographiques comme les schémas de chiffrement, l'authentification de messages, la signature numérique et le partage de secret sont expliqués. La cryptographie porte non seulement sur les systèmes de chiffrement, mais aussi sur l'authentification de messages, la signature numérique, l'authentification des utilisateurs, etc. La sécurité de ces techniques est garantie par les mathématiques, en particulier la théorie des nombres. Les étudiants sont censés apprendre la théorie derrière ces techniques. À la fin de ce cours, les étudiants pourront 1) expliquer le mécanisme des technologies cryptographiques fondamentales, 2) expliquer le fondement de la sécurité des techniques cryptographiques, 3) expliquer la différence entre la sécurité calculatoire et la sécurité au sens de la théorie de l'information, 4) distinguer ce que l'on peut accomplir en utilisant la cryptographie moderne."
+      },
+      "categories": [
+        "securite"
+      ]
+    },
+    "sciencetokyo-jp:ICT.H409": {
+      "empreinte": "3aa256ddb1476da3",
+      "titre": {
+        "fr": "L'optique en traitement de l'information"
+      },
+      "description": {
+        "fr": "[Description du cours] En partant de la signification physique de l'information d'une image numérique, on étudie la relation entre la radiométrie et la photométrie. On explique ensuite les connaissances fondamentales nécessaires pour comprendre les systèmes d'acquisition, de traitement et d'affichage d'images, comme l'optique géométrique et la théorie des aberrations, les bases de l'optique ondulatoire et l'analyse de Fourier des systèmes d'imagerie optique. Sur cette base théorique, on étudie les caractéristiques d'un système d'imagerie, comme sa résolution et sa profondeur de champ, avec les exemples d'un appareil photo numérique, de la vidéo et du microscope. De plus, la théorie de base de la science des couleurs est présentée avec son application à l'imagerie et à l'affichage en couleur. Enfin, les principes et les limites des technologies d'acquisition et d'affichage d'images 3D sont abordés à partir des connaissances en optique géométrique et ondulatoire. [But] À partir du concept de l'optique comme support d'information, les étudiants comprendront les caractéristiques des systèmes d'imagerie optique en apprenant les fondements de l'optique géométrique, de l'optique ondulatoire, de la radiométrie et de la photométrie. Puisque la transmission de l'information visuelle passe principalement par la lumière, l'acquisition de connaissances en optique permet aux étudiants de traiter les systèmes d'information visuelle, les dispositifs de mesure optique et d'autres systèmes connexes. De plus, les étudiants saisiront les composantes techniques nécessaires au développement de systèmes pratiques. À la fin de ce cours, les étudiants pourront 1. Expliquer les fondements de l'optique géométrique, de l'optique ondulatoire, de la radiométrie et de la photométrie, 2. Saisir le concept de l'optique comme support d'information et l'appliquer pour comprendre les caractéristiques des systèmes d'imagerie optique, 3. Trouver la bonne direction pour approfondir les détails en vue du développement de systèmes d'imagerie pratiques."
+      },
+      "categories": [
+        "ondes-energie",
+        "images"
+      ]
+    },
+    "sciencetokyo-jp:ICT.H411": {
+      "empreinte": "9a0ebb351a1390cb",
+      "titre": {
+        "fr": "Informatique sensorielle de base"
+      },
+      "description": {
+        "fr": "On décrit comment le système perceptif humain obtient, transfère, analyse et intègre l'information du monde extérieur afin qu'une image perceptive finale puisse être créée dans le cerveau humain. Les aspects fondamentaux des systèmes sensoriels visuel et autres, dont les structures, les méthodes de mesure des réponses perceptives et les fonctions psychophysiques et physiologiques, sont expliqués à l'aide de nombreuses données expérimentales. Cela permettra aux étudiants de comprendre les connaissances de base sur les fonctions et les structures des systèmes sensoriels humains et la façon de raisonner quand on les étudie. À la fin de ce cours, les étudiants pourront 1) comprendre les propriétés de base des systèmes sensoriels humains comme la vision et l'audition et 2) expliquer la relation entre ces propriétés et les systèmes d'information."
+      },
+      "categories": [
+        "interfaces"
+      ]
+    },
+    "sciencetokyo-jp:ICT.I415": {
+      "empreinte": "d8815e544c54b53e",
+      "titre": {
+        "fr": "Conception de systèmes VLSI"
+      },
+      "description": {
+        "fr": "Ce cours est conçu pour couvrir les théories et les technologies sous-jacentes qui soutiennent le processus de conception systématique des VLSI actuels. Acquérir une compréhension approfondie des théories mathématiques et des algorithmes permettant de résoudre d'importants problèmes de CAO pour la conception de systèmes VLSI, en particulier en synthèse logique et en synthèse de haut niveau."
+      },
+      "categories": [
+        "circuits",
+        "algorithmes"
+      ]
+    },
+    "sciencetokyo-jp:ICT.I419": {
+      "empreinte": "3aaccd6362ab697e",
+      "titre": {
+        "fr": "Conception des dessins de masques VLSI"
+      },
+      "description": {
+        "fr": "Les VLSI qui soutiennent le génie de l'information et des communications sont réalisés par la conception du système et du comportement, la conception logique et de circuits, la conception des dessins de masques et la vérification des performances. Parmi ces étapes de conception, la conception des dessins de masques est souvent appelée conception physique, ou placement et routage d'après les procédures qu'elle comprend. Le but de ce cours est de comprendre que la conception des dessins de masques est l'une des étapes de conception les plus importantes, dont la performance du VLSI dépend fortement, et d'acquérir les méthodes de base de cette conception. À la fin de ce cours, les étudiants pourront : 1) Comprendre et expliquer la vue d'ensemble de la conception des dessins de masques VLSI 2) Acquérir les méthodes de conception de base et les appliquer pour résoudre des problèmes de base 3) Comprendre et expliquer que la plupart des problèmes de conception des dessins de masques sont formulés en exploitant leur aspect combinatoire 4) Comprendre et expliquer des approches pour s'attaquer à des problèmes non résolus."
+      },
+      "categories": [
+        "circuits",
+        "algorithmes"
+      ]
+    },
+    "sciencetokyo-jp:ICT.I420": {
+      "empreinte": "10733512b845326a",
+      "titre": {
+        "fr": "Conception de circuits intégrés analogiques"
+      },
+      "description": null,
+      "categories": [
+        "circuits"
+      ]
+    },
+    "sciencetokyo-jp:ICT.S407": {
+      "empreinte": "cd0483e97f4c0d0a",
+      "titre": {
+        "fr": "Traitement des signaux sans fil"
+      },
+      "description": {
+        "fr": "Le cours porte sur les applications du traitement du signal aux communications numériques sans fil, comme l'égalisation, les antennes en réseau adaptatives et l'annulation du brouillage. De plus, les algorithmes adaptatifs, qui estiment les paramètres de ces éléments, sont étudiés en détail. Un objectif majeur du cours est d'aider les étudiants à acquérir une compréhension approfondie d'importantes techniques de transmission pour les communications numériques sans fil. Les principaux objectifs de ce cours sont les suivants : 1) Pouvoir comprendre en profondeur les principes de l'égalisation, des antennes en réseau adaptatives et de l'annulation du brouillage en tant que techniques de traitement du signal. 2) Pouvoir saisir en profondeur les principes des algorithmes adaptatifs qui estiment les paramètres des éléments ci-dessus."
+      },
+      "categories": [
+        "reseaux",
+        "maths-signal"
+      ]
+    },
+    "sciencetokyo-jp:MCS.M421": {
+      "empreinte": "2567ad22b6116f39",
+      "titre": {
+        "fr": "Optimisation discrète"
+      },
+      "description": {
+        "fr": "Ce cours présente une structure mathématique appelée matroïde. Pour résoudre efficacement des problèmes d'optimisation discrète, il faut étudier la structure des problèmes. Un matroïde, qui est une abstraction de la notion d'indépendance linéaire dans les espaces vectoriels, est une structure fondamentale de la théorie de l'optimisation discrète. Ce cours commence par la définition et les caractérisations des matroïdes, puis montre leurs propriétés ainsi que des algorithmes pour résoudre des problèmes d'optimisation discrète ayant une structure de matroïde. Le cours explique aussi des sujets et des concepts connexes, comme les aspects polyédriques des matroïdes et les fonctions sous-modulaires. Le but de ce cours est d'amener les étudiants à reconnaître que la structure de matroïde est essentielle pour résoudre des problèmes d'optimisation discrète. On dit souvent que les matroïdes apparaissent dans la plupart des problèmes d'optimisation discrète qu'on peut résoudre efficacement. La connaissance des structures derrière les problèmes résolubles efficacement vous aidera à résoudre votre problème aussi efficacement que possible. Les objectifs de ce cours sont les suivants. 1. Les étudiants expliquent les propriétés de base des matroïdes et leur importance dans la théorie de l'optimisation discrète 2. Les étudiants reconnaissent les problèmes d'optimisation discrète de base ayant des structures de matroïde 3. Les étudiants expliquent des algorithmes pour les problèmes d'optimisation discrète de base ayant des structures de matroïde"
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "sciencetokyo-jp:MCS.M428": {
+      "empreinte": "17d1107a366e5b98",
+      "titre": {
+        "fr": "Théorie des langages de programmation"
+      },
+      "description": {
+        "fr": "Les langages de programmation sont un outil qui permet aux humains de communiquer avec les ordinateurs. Tout comme le langage naturel, les langages de programmation reposent sur des théories qui permettent de raisonner rigoureusement sur des programmes complexes. Ce cours vise à donner aux étudiants les connaissances fondamentales de la théorie des langages de programmation. Plus précisément, nous étudions comment définir la syntaxe, l'évaluation et le typage de plusieurs petits langages de programmation. Les étudiants sont censés pouvoir expliquer le comportement des programmes d'un point de vue mathématique."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "sciencetokyo-jp:MCS.M429": {
+      "empreinte": "f4ff1393d5487746",
+      "titre": {
+        "fr": "Systèmes répartis"
+      },
+      "description": {
+        "fr": "Cette année, ce cours sera donné en anglais. Ce cours présente l'architecture, la communication, les processus, la désignation, la cohérence, la sécurité et la tolérance aux pannes, qui sont les fondements des systèmes répartis. Les étudiants apprennent les aspects pratiques de la construction et de l'exploitation de systèmes répartis en prenant les microservices comme exemples. Découvrir les outils d'orchestration et les maillages de services pour une exploitation efficace des microservices, et expérimenter les microservices avec une introduction à Kubernetes et à Istio. De plus, le cours présente les détails des conteneurs et de la configuration réseau. Vous pourrez acquérir les compétences suivantes : 1. Vous apprendrez l'architecture, les processus, les communications, la sécurité, etc., qui soutiennent les systèmes répartis. 2. Vous pourrez exploiter des microservices. 3. Vous pourrez évaluer et améliorer les performances de systèmes répartis. 4. Vous pourrez déboguer et analyser des systèmes répartis à l'aide de maillages de services. 5. Vous pourrez comprendre et utiliser correctement la virtualisation par conteneurs et la configuration réseau qui soutiennent les microservices."
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "sciencetokyo-jp:MCS.M430": {
+      "empreinte": "bcd64155f03bdb1e",
+      "titre": {
+        "fr": "Cryptomonnaie et technologie des chaînes de blocs"
+      },
+      "description": {
+        "fr": "La cryptomonnaie, selon le terme le plus récent, est un vieux rêve des ingénieurs et des chercheurs, en particulier des cryptographes. Autrefois, plusieurs autres termes ont aussi été forgés, par exemple argent électronique et monnaie numérique, mais le terme, et la réalisation d'ingénierie, qui a connu le plus de succès est celui que l'on voit aujourd'hui dans les nouvelles : la cryptomonnaie. Dans ce cours, les étudiants apprennent l'histoire, la théorie et la pratique des cryptomonnaies : les composantes d'une cryptomonnaie, dont les portefeuilles, le minage, la chaîne de blocs et les registres, ainsi que les primitives cryptographiques, dont les modèles de sécurité, les mises en gage, le partage de secret et les preuves à divulgation nulle de connaissance. À la fin de ce cours, les étudiants pourront comprendre : 1) L'histoire, la théorie et la conception des cryptomonnaies 2) La description pratique des cryptomonnaies 3) Les composantes d'une cryptomonnaie et les primitives cryptographiques"
+      },
+      "categories": [
+        "securite"
+      ]
+    },
+    "sciencetokyo-jp:MCS.M431": {
+      "empreinte": "cc8031dc48f6f21e",
+      "titre": {
+        "fr": "Équations de diffusion non linéaires"
+      },
+      "description": {
+        "fr": "Les équations de diffusion linéaires et non linéaires sont des exemples types d'équations aux dérivées partielles paraboliques et apparaissent dans divers modèles mathématiques des phénomènes de diffusion. Dans ce cours, nous présentons des méthodes mathématiques pour analyser le comportement des solutions. En particulier, nous étudions des méthodes analytiques fondées sur la structure d'invariance d'échelle des équations. L'objectif est de comprendre les méthodes d'analyse du comportement des solutions de l'équation de diffusion linéaire (équation de la chaleur). En nous appuyant sur cette méthode, nous visons à analyser en pratique des équations de diffusion non linéaires (équation des milieux poreux et équation de la chaleur semi-linéaire)."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sciencetokyo-jp:MCS.T403": {
+      "empreinte": "d09fcd8d3378d042",
+      "titre": {
+        "fr": "Théorie de l'apprentissage statistique"
+      },
+      "description": {
+        "fr": "Des sujets avancés de la théorie des statistiques et de l'apprentissage automatique sont abordés. Plus précisément, les étudiants apprennent les méthodes d'apprentissage non paramétriques connues sous le nom de méthodes à noyau, le théorème d'approximation universelle pour les modèles de réseaux de neurones, les propriétés statistiques des erreurs d'entraînement et de prédiction, et des méthodes d'analyse de l'erreur de généralisation. [Objectifs] La science statistique et l'apprentissage automatique sont des disciplines dans lesquelles on extrait des données des informations utiles pour faciliter la prédiction et la prise de décision. Les étudiants n'apprennent pas la méthodologie comme de simples connaissances, mais aussi la théorie sous-jacente, dont la validité de ces méthodes, afin de favoriser la compréhension de l'essentiel. Les étudiants appliquent largement toutes sortes de techniques à une variété de problèmes et apprennent à construire eux-mêmes de nouvelles techniques. [Sujets] Les étudiants de ce cours apprennent plusieurs des techniques les plus avancées de la science statistique, à partir de leurs liens avec divers domaines d'application. Nous mettons l'accent en particulier sur le lien avec l'apprentissage automatique, en présentant des sujets centraux de la science statistique et de l'apprentissage automatique."
+      },
+      "categories": [
+        "ia",
+        "maths-signal"
+      ]
+    },
+    "sciencetokyo-jp:MCS.T408": {
+      "empreinte": "1385c061777fadc1",
+      "titre": {
+        "fr": "Structures discrètes, algébriques et géométriques"
+      },
+      "description": {
+        "fr": "Ce cours présente les structures algébriques et géométriques issues de la théorie des nœuds et de la topologie quantique du point de vue de la théorie des catégories. Les sujets comprennent les catégories monoïdales, les catégories de tresses et d'enchevêtrements, les dualités, les catégories pivotales et les catégories enrubannées. Nous étudions aussi les algèbres de Hopf et leurs catégories de représentations pour comprendre comment ces structures catégoriques découlent de l'algèbre. Par des exemples concrets et le calcul graphique, les étudiants explorent les structures mathématiques communes qui sous-tendent des objets discrets, algébriques et géométriques. En suivant ce cours, les étudiants comprendront les concepts de base de catégorie, de foncteur, de transformation naturelle, de catégorie monoïdale, de catégorie tressée, de dualité, de catégorie pivotale et de catégorie enrubannée, et pourront travailler avec ces structures sur des exemples concrets. Les étudiants apprendront aussi à utiliser le calcul graphique et à comprendre les structures monoïdales, les dualités et les tressages qui apparaissent dans les catégories de représentations des algèbres de Hopf."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sciencetokyo-jp:MCS.T410": {
+      "empreinte": "19856a45696a3f5c",
+      "titre": {
+        "fr": "Probabilités appliquées"
+      },
+      "description": {
+        "fr": "Ce cours porte sur les processus stochastiques et leurs applications. Cette année, les sujets comprennent la théorie des processus ponctuels et son application à la modélisation et à l'analyse des réseaux sans fil. À la fin de ce cours, les étudiants pourront comprendre la théorie fondamentale des processus ponctuels, l'un des processus stochastiques de base, et son application à la modélisation et à l'analyse des réseaux de communication sans fil."
+      },
+      "categories": [
+        "maths-signal",
+        "reseaux"
+      ]
+    },
+    "sciencetokyo-jp:MCS.T412": {
+      "empreinte": "08900c9b375b7a0a",
+      "titre": {
+        "fr": "Visualisation de l'information"
+      },
+      "description": {
+        "fr": "Ce cours présente les bases et les tendances récentes de la visualisation de l'information et de l'analytique visuelle (analyse visuelle de données). Il donne aussi aux participants les compétences pratiques requises. (1) Comprendre les concepts de la visualisation de l'information et de l'analytique visuelle (2) Acquérir les techniques de traitement des données requises pour la visualisation de l'information et l'analytique visuelle (3) Comprendre diverses méthodes de visualisation employées en visualisation de l'information et en analytique visuelle"
+      },
+      "categories": [
+        "donnees",
+        "interfaces"
+      ]
+    },
+    "sciencetokyo-jp:MCS.T416": {
+      "empreinte": "1caa43c3113a3bba",
+      "titre": {
+        "fr": "Logique et calcul"
+      },
+      "description": {
+        "fr": "Ce cours couvre l'intersection de la théorie des langages de programmation et de la logique mathématique. La notion clé est la « correspondance de Curry-Howard », qui montre la relation directe entre les programmes informatiques et les preuves mathématiques. Les sujets comprennent la syntaxe et la sémantique des logiques classique et intuitionniste, divers systèmes de preuve (déduction naturelle, calcul des séquents, etc.) et le lambda-calcul (théorème de Church-Rosser, lambda-calcul non typé et typé, théorème de normalisation forte, etc.). Les étudiants acquerront une compréhension des fondements logiques du calcul."
+      },
+      "categories": [
+        "algorithmes",
+        "programmation"
+      ]
+    },
+    "sciencetokyo-jp:MCS.T419": {
+      "empreinte": "c6e025fb3896c0a4",
+      "titre": {
+        "fr": "Équations différentielles stochastiques"
+      },
+      "description": null,
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sciencetokyo-jp:MTH.A401": {
+      "empreinte": "fcbc36a30a542966",
+      "titre": {
+        "fr": "Sujets avancés en algèbre A"
+      },
+      "description": {
+        "fr": "Ce cours offre une introduction aux fondements de la théorie des perfectoïdes, un domaine d'importance croissante en géométrie algébrique, en théorie des nombres et en algèbre commutative. En lien avec le programme de « Sujets avancés en algèbre B », les leçons couvrent les éléments essentiels de l'algèbre commutative, les modules de Banach et les espaces adiques. Ce cours explore les propriétés structurelles des anneaux commutatifs en différentes caractéristiques. Nous commençons par utiliser l'endomorphisme de Frobenius comme outil fondamental pour analyser les anneaux de caractéristique positive. Sur cette base, nous présentons la théorie de la clôture étroite (« Tight Closure »), développée par Hochster et Huneke, pour étudier les singularités et les conjectures homologiques. La dernière partie du cours fait le pont entre la caractéristique positive et la caractéristique zéro en examinant les anneaux de caractéristique mixte. Nous approfondissons les fondements de la théorie des perfectoïdes, en nous concentrant sur la façon dont l'algèbre commutative non noethérienne facilite les « presque-mathématiques » (« Almost Mathematics ») nécessaires pour relier ces mondes algébriques disparates."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sciencetokyo-jp:MTH.A402": {
+      "empreinte": "3bc1a93159598e3c",
+      "titre": {
+        "fr": "Sujets avancés en algèbre B"
+      },
+      "description": {
+        "fr": "S'appuyant sur la matière vue dans « Sujets avancés en algèbre A », ce cours présente les fondements des presque-mathématiques (« Almost Mathematics »). De plus, après avoir traité des valuations continues, des anneaux de Banach, des anneaux de Tate et des anneaux perfectoïdes, nous présentons un exposé du théorème de presque pureté. Les étudiants deviendront compétents dans les presque-mathématiques et dans la manipulation des algèbres perfectoïdes au moyen de l'application de Frobenius. Le cours vise aussi à approfondir la compréhension du concept d'espace perfectoïde et de l'équivalence de basculement (foncteur de basculement)."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sciencetokyo-jp:MTH.A403": {
+      "empreinte": "237c9671fbd059aa",
+      "titre": {
+        "fr": "Sujets avancés en algèbre C"
+      },
+      "description": {
+        "fr": "Ce cours est une introduction à la théorie des représentations des groupes quantiques. Les groupes quantiques de ce cours sont les groupes quantiques de Drinfeld–Jimbo (algèbres enveloppantes quantifiées), qui sont des algèbres de Hopf pouvant être vues comme une « q-déformation » des algèbres enveloppantes universelles des algèbres de Lie semi-simples. La théorie des représentations des groupes quantiques peut être vue comme une déformation, par un paramètre q, de la théorie des représentations des algèbres de Lie semi-simples. Elle fournit de nombreux sujets importants, dont la construction de solutions non triviales de l'équation de Yang–Baxter quantique, la théorie des bases cristallines et des bases canoniques, et des analogies avec la théorie des représentations modulaires par la spécialisation de q aux racines de l'unité. Dans ce cours, nous partirons de la définition des groupes quantiques et apprendrons les bases de leur théorie des représentations. Nous donnons aussi un aperçu de la théorie des bases cristallines et des bases canoniques. Le but de ce cours est de comprendre comment le paramètre q déforme la théorie des algèbres de Lie semi-simples et d'étudier les applications de telles déformations. Ce cours est suivi de « Sujets avancés en algèbre D ». - Être capable d'expliquer la définition des algèbres enveloppantes quantifiées associées aux données radicielles.- Être capable d'expliquer la classification des modules intégrables de plus haut poids sur les algèbres enveloppantes quantifiées.- Être capable d'expliquer la construction de la R-matrice universelle.- Être capable d'expliquer les propriétés des bases cristallines et des bases canoniques."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sciencetokyo-jp:MTH.A404": {
+      "empreinte": "9e5e955f96d0266b",
+      "titre": {
+        "fr": "Sujets avancés en algèbre D"
+      },
+      "description": {
+        "fr": "Ce cours fait suite à « Sujets avancés en algèbre C » et présente la théorie des représentations des groupes quantiques ainsi que des sujets avancés connexes. Le but de ce cours est d'apprendre la théorie des bases cristallines et des bases canoniques, ainsi qu'une quantification des espaces par la théorie des représentations des groupes quantiques. - Être capable d'expliquer les relations entre les algèbres enveloppantes quantifiées et les algèbres enveloppantes quantifiées modifiées.- Être capable d'expliquer les propriétés des bases canoniques des algèbres enveloppantes quantifiées modifiées.- Être capable d'expliquer la définition des anneaux de coordonnées quantifiés."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sciencetokyo-jp:MTH.B401": {
+      "empreinte": "584aded9d6ea19ca",
+      "titre": {
+        "fr": "Sujets avancés en géométrie A"
+      },
+      "description": {
+        "fr": "Ce cours est une introduction à la cohomologie des groupes et fournit les connaissances nécessaires pour travailler dans ce domaine. La cohomologie des groupes a une longue histoire et est utilisée dans divers domaines comme la géométrie, les classes caractéristiques et la théorie des nombres. Elle est étudiée des points de vue algébrique et topologique, parfois de façon indépendante. Dans ce cours, après avoir présenté les définitions et des exemples, nous couvrirons les résultats fondamentaux, dont le théorème de Hopf. Le cours vise aussi à couvrir les bases des revêtements, des groupes fondamentaux et des complexes CW. Les étudiants comprendront les fondements de la cohomologie des groupes. L'objectif final du cours est de comprendre le théorème de Hopf et ses applications."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sciencetokyo-jp:MTH.B402": {
+      "empreinte": "c1df540afcf52028",
+      "titre": {
+        "fr": "Sujets avancés en géométrie B"
+      },
+      "description": {
+        "fr": "Ce cours présente les structures produits (d'ordre supérieur) en cohomologie des groupes (comme les cup-produits et les produits de Massey), puis montre des exemples de recherche et des applications de la cohomologie des groupes. Par exemple, nous mentionnerons des applications aux dérivées de Fox et à la topologie en dimensions 2 et 3. Nous prévoyons couvrir un sujet en environ deux séances. Ce cours est la continuation du cours « Sujets spéciaux en géométrie » donné au premier trimestre. Le but de ce cours est d'apprendre l'utilité et l'étendue des applications de la cohomologie des groupes au moyen des cup-produits et d'exemples d'applications de la cohomologie des groupes. Des exemples d'utilisation et de calcul de la cohomologie des groupes seront aussi étudiés."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sciencetokyo-jp:MTH.B403": {
+      "empreinte": "529d917ae220057d",
+      "titre": {
+        "fr": "Sujets avancés en géométrie C"
+      },
+      "description": null,
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sciencetokyo-jp:MTH.B404": {
+      "empreinte": "9d633464a32dc055",
+      "titre": {
+        "fr": "Sujets avancés en géométrie D"
+      },
+      "description": null,
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sciencetokyo-jp:MTH.C401": {
+      "empreinte": "009616a46e6c06bc",
+      "titre": {
+        "fr": "Sujets avancés en analyse A"
+      },
+      "description": {
+        "fr": "Ce cours couvre la théorie de base des EDP elliptiques du second ordre. En prenant le problème de Dirichlet comme exemple central, nous présentons les techniques classiques, dont le principe du maximum, la méthode de Perron, les approches variationnelles et la méthode des sous-solutions et sur-solutions. Nous explorerons aussi des aspects qualitatifs des solutions, comme la symétrie. Ce cours est conçu pour être suivi de « Sujets avancés en analyse B ». Comprendre la théorie de base des équations aux dérivées partielles elliptiques du second ordre, en mettant l'accent sur les principes du maximum."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sciencetokyo-jp:MTH.C402": {
+      "empreinte": "31d5ae13383a1dc1",
+      "titre": {
+        "fr": "Sujets avancés en analyse B"
+      },
+      "description": {
+        "fr": "Ce cours présente la théorie fondamentale des équations aux dérivées partielles elliptiques du second ordre. En particulier, nous étudierons en détail la théorie des solutions faibles fondée sur les espaces de Sobolev et examinerons l'existence et la régularité des solutions à l'aide de l'analyse fonctionnelle et des méthodes variationnelles. De plus, nous couvrirons la théorie de De Giorgi-Nash-Moser, qui est un outil essentiel pour étudier la régularité des solutions d'équations non linéaires. Ce cours est conçu comme la suite de « Sujets avancés en analyse A ». Comprendre la théorie de base des problèmes surdéterminés pour les équations aux dérivées partielles elliptiques."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sciencetokyo-jp:MTH.C403": {
+      "empreinte": "4fb8aa8fd0622ab1",
+      "titre": {
+        "fr": "Sujets avancés en analyse C"
+      },
+      "description": {
+        "fr": "Ce cours porte sur les méthodes fondamentales de l'analyse mathématique des équations aux dérivées partielles non linéaires. Plus concrètement, j'expliquerai des sujets d'introduction tirés des théorèmes de point fixe, de la théorie du degré, de la méthode variationnelle et de la théorie des bifurcations. Ce cours est suivi de Sujets avancés en analyse D. Comprendre les méthodes fondamentales de l'analyse fonctionnelle non linéaire et leurs applications aux équations aux dérivées partielles non linéaires."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "sciencetokyo-jp:MTH.C404": {
+      "empreinte": "75eda312fd421d2a",
+      "titre": {
+        "fr": "Sujets avancés en analyse D"
+      },
+      "description": {
+        "fr": "Ce cours porte sur les méthodes fondamentales de l'analyse mathématique des équations aux dérivées partielles non linéaires. Plus concrètement, j'expliquerai des sujets d'introduction tirés des théorèmes de point fixe, de la théorie du degré, de la méthode variationnelle et de la théorie des bifurcations. Ce cours fait suite à Sujets avancés en analyse C. Comprendre les méthodes fondamentales de l'analyse fonctionnelle non linéaire et leurs applications aux équations aux dérivées partielles non linéaires."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    }
+  }
+}

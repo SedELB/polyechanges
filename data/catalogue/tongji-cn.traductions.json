@@ -1,0 +1,668 @@
+{
+  "par": "IA (Claude Sonnet 5.6)",
+  "le": "2026-12-22",
+  "cours": {
+    "tongji-cn:10018401": {
+      "empreinte": "7e5033b027bc851c",
+      "titre": {
+        "fr": "Théorie des circuits"
+      },
+      "description": null,
+      "categories": [
+        "circuits"
+      ]
+    },
+    "tongji-cn:10025603": {
+      "empreinte": "849ae5ce66db5cf7",
+      "titre": {
+        "fr": "Génie de l'énergie électrique"
+      },
+      "description": null,
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "tongji-cn:10032001": {
+      "empreinte": "6494b3b2a9fd8781",
+      "titre": {
+        "fr": "Commande automatique I"
+      },
+      "description": null,
+      "categories": [
+        "robotique"
+      ]
+    },
+    "tongji-cn:10032101": {
+      "empreinte": "211faee6d6010686",
+      "titre": {
+        "fr": "Commande automatique II"
+      },
+      "description": null,
+      "categories": [
+        "robotique"
+      ]
+    },
+    "tongji-cn:10032601": {
+      "empreinte": "fa30226c3e9bf122",
+      "titre": {
+        "fr": "Fondements de l'électronique"
+      },
+      "description": null,
+      "categories": [
+        "circuits"
+      ]
+    },
+    "tongji-cn:10033602": {
+      "empreinte": "87310330dd7c5061",
+      "titre": {
+        "fr": "Génie des micro-ondes et conception d'antennes"
+      },
+      "description": null,
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "tongji-cn:10054002": {
+      "empreinte": "45d8fe1bb85752b0",
+      "titre": {
+        "fr": "Physique des semi-conducteurs"
+      },
+      "description": null,
+      "categories": [
+        "circuits"
+      ]
+    },
+    "tongji-cn:10057402": {
+      "empreinte": "5f0aec09ca2c65f8",
+      "titre": {
+        "fr": "Théorie de la commande automatique"
+      },
+      "description": null,
+      "categories": [
+        "robotique"
+      ]
+    },
+    "tongji-cn:10071303": {
+      "empreinte": "10e05e50ca14ad6d",
+      "titre": {
+        "fr": "Principes et technologie des ordinateurs"
+      },
+      "description": null,
+      "categories": [
+        "architecture"
+      ]
+    },
+    "tongji-cn:10201901": {
+      "empreinte": "74fec9a087e356f1",
+      "titre": {
+        "fr": "Techniques d'électronique analogique"
+      },
+      "description": null,
+      "categories": [
+        "circuits"
+      ]
+    },
+    "tongji-cn:10202004": {
+      "empreinte": "d342a6f1d120e7e5",
+      "titre": {
+        "fr": "Technologie de l'électronique numérique"
+      },
+      "description": null,
+      "categories": [
+        "circuits"
+      ]
+    },
+    "tongji-cn:10202601": {
+      "empreinte": "f23c610b29c55d14",
+      "titre": {
+        "fr": "Technologie de l'électronique de puissance"
+      },
+      "description": null,
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "tongji-cn:10204401": {
+      "empreinte": "7404124a21f6f400",
+      "titre": {
+        "fr": "Circuits électroniques à haute fréquence"
+      },
+      "description": null,
+      "categories": [
+        "circuits"
+      ]
+    },
+    "tongji-cn:10214304": {
+      "empreinte": "2f594f9f1b273358",
+      "titre": {
+        "fr": "Signaux et systèmes"
+      },
+      "description": null,
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "tongji-cn:10220401": {
+      "empreinte": "7e5033b027bc851c",
+      "titre": {
+        "fr": "Théorie des circuits"
+      },
+      "description": null,
+      "categories": [
+        "circuits"
+      ]
+    },
+    "tongji-cn:10225702": {
+      "empreinte": "531dc92a1a4516de",
+      "titre": {
+        "fr": "Réseaux de communication informatiques"
+      },
+      "description": null,
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "tongji-cn:10500716": {
+      "empreinte": "33b789ba4a04aa9d",
+      "titre": {
+        "fr": "Laboratoire de technologie électronique"
+      },
+      "description": null,
+      "categories": [
+        "circuits"
+      ]
+    },
+    "tongji-cn:10501602": {
+      "empreinte": "057fbb984e5dbab3",
+      "titre": {
+        "fr": "Traitement numérique du signal"
+      },
+      "description": null,
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "tongji-cn:1080067": {
+      "empreinte": "c6ec9c996489e946",
+      "titre": {
+        "fr": "Systèmes non linéaires"
+      },
+      "description": null,
+      "categories": [
+        "robotique",
+        "maths-signal"
+      ]
+    },
+    "tongji-cn:1080102": {
+      "empreinte": "8f043bc5d125dbd7",
+      "titre": {
+        "fr": "Analyse et optimisation des systèmes"
+      },
+      "description": null,
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "tongji-cn:1080103": {
+      "empreinte": "02ae6e8d7d590c87",
+      "titre": {
+        "fr": "Conception avancée de circuits intégrés"
+      },
+      "description": null,
+      "categories": [
+        "circuits"
+      ]
+    },
+    "tongji-cn:1080104": {
+      "empreinte": "d6bb05c7c2bda9b5",
+      "titre": {
+        "fr": "Conception de puces pour systèmes intégrés"
+      },
+      "description": null,
+      "categories": [
+        "circuits",
+        "architecture"
+      ]
+    },
+    "tongji-cn:1080105": {
+      "empreinte": "abaaf67fc8f7e541",
+      "titre": {
+        "fr": "Électromagnétisme avancé"
+      },
+      "description": null,
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "tongji-cn:1080106": {
+      "empreinte": "359c5bc16d68e5a5",
+      "titre": {
+        "fr": "Frontières de la science et du génie de la microélectronique"
+      },
+      "description": null,
+      "categories": [
+        "circuits"
+      ]
+    },
+    "tongji-cn:1080112": {
+      "empreinte": "534146572e0490aa",
+      "titre": {
+        "fr": "Micro-nano-optoélectronique"
+      },
+      "description": null,
+      "categories": [
+        "ondes-energie",
+        "circuits"
+      ]
+    },
+    "tongji-cn:1080114": {
+      "empreinte": "b10b448d9919109c",
+      "titre": {
+        "fr": "Théorie et applications de la perception des signaux"
+      },
+      "description": null,
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "tongji-cn:1080118": {
+      "empreinte": "1f1b2670ce098df9",
+      "titre": {
+        "fr": "Théorie des communications sans fil"
+      },
+      "description": null,
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "tongji-cn:20002440002": {
+      "empreinte": "25d2c01993c726e4",
+      "titre": {
+        "fr": "Théorie de la sécurité de la couche physique pour les communications sans fil"
+      },
+      "description": null,
+      "categories": [
+        "securite",
+        "reseaux"
+      ]
+    },
+    "tongji-cn:20002440010": {
+      "empreinte": "40ae66d2926849d6",
+      "titre": {
+        "fr": "Graphes et applications"
+      },
+      "description": null,
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "tongji-cn:20002440033": {
+      "empreinte": "185f2e001effacdd",
+      "titre": {
+        "fr": "Systèmes en réseau"
+      },
+      "description": null,
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "tongji-cn:20002440034": {
+      "empreinte": "ff461fba4cc85c13",
+      "titre": {
+        "fr": "Ingénierie de la pratique de l'IA"
+      },
+      "description": null,
+      "categories": [
+        "ia"
+      ]
+    },
+    "tongji-cn:20002440049": {
+      "empreinte": "139fe9b7c1891207",
+      "titre": {
+        "fr": "Apprentissage automatique et reconnaissance de formes"
+      },
+      "description": null,
+      "categories": [
+        "ia"
+      ]
+    },
+    "tongji-cn:20002440066": {
+      "empreinte": "88bba87c6b206900",
+      "titre": {
+        "fr": "Théorie des systèmes linéaires"
+      },
+      "description": null,
+      "categories": [
+        "robotique",
+        "maths-signal"
+      ]
+    },
+    "tongji-cn:2080214": {
+      "empreinte": "514ad94b0af5a0a7",
+      "titre": {
+        "fr": "Vision artificielle"
+      },
+      "description": null,
+      "categories": [
+        "images"
+      ]
+    },
+    "tongji-cn:2080320": {
+      "empreinte": "2e316252ae05695b",
+      "titre": {
+        "fr": "Réseaux de communication : architecture et protocoles"
+      },
+      "description": null,
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "tongji-cn:2080349": {
+      "empreinte": "a9a953e49249f9c2",
+      "titre": {
+        "fr": "Génie électronique : expérimentation, pratique, société et enquête"
+      },
+      "description": null,
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "tongji-cn:2080389": {
+      "empreinte": "cf0af027e384acf6",
+      "titre": {
+        "fr": "Électromagnétisme avancé pour l'ingénieur"
+      },
+      "description": null,
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "tongji-cn:2080424": {
+      "empreinte": "c256741d45a5addc",
+      "titre": {
+        "fr": "Sujets en génie électronique"
+      },
+      "description": null,
+      "categories": [
+        "circuits"
+      ]
+    },
+    "tongji-cn:2080425": {
+      "empreinte": "b4500e893d1673cd",
+      "titre": {
+        "fr": "Caractérisation de la propagation des ondes radio"
+      },
+      "description": null,
+      "categories": [
+        "ondes-energie",
+        "reseaux"
+      ]
+    },
+    "tongji-cn:2080429": {
+      "empreinte": "c4bd3c8c83117966",
+      "titre": {
+        "fr": "Recherches de pointe dans le domaine de l'information et des communications"
+      },
+      "description": null,
+      "categories": [
+        "projets-recherche",
+        "reseaux"
+      ]
+    },
+    "tongji-cn:2080430": {
+      "empreinte": "f8e18ab4628d5d81",
+      "titre": {
+        "fr": "Théorie de l'information et applications"
+      },
+      "description": null,
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "tongji-cn:2102002": {
+      "empreinte": "254d51ea5df77ea4",
+      "titre": {
+        "fr": "Analyse numérique"
+      },
+      "description": null,
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "tongji-cn:5000244002705": {
+      "empreinte": "b84d75432a66498f",
+      "titre": {
+        "fr": "Principes des systèmes de communication"
+      },
+      "description": null,
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "tongji-cn:5000244003318": {
+      "empreinte": "1d97d32791c788c0",
+      "titre": {
+        "fr": "Laboratoire de technologie électronique (2)"
+      },
+      "description": null,
+      "categories": [
+        "circuits"
+      ]
+    },
+    "tongji-cn:5000244008101": {
+      "empreinte": "3ddd2b699afce5fa",
+      "titre": {
+        "fr": "Équipement électronique"
+      },
+      "description": null,
+      "categories": [
+        "circuits"
+      ]
+    },
+    "tongji-cn:5000244008601": {
+      "empreinte": "ea52b3bf5e5867a4",
+      "titre": {
+        "fr": "Propagation des signaux sans fil : principes et pratique"
+      },
+      "description": null,
+      "categories": [
+        "reseaux",
+        "ondes-energie"
+      ]
+    },
+    "tongji-cn:CST239001": {
+      "empreinte": "f0df38c7d854bf9e",
+      "titre": {
+        "fr": "Paradigmes de programmation"
+      },
+      "description": null,
+      "categories": [
+        "programmation"
+      ]
+    },
+    "tongji-cn:CST239702": {
+      "empreinte": "cec40f62ae0dd9a3",
+      "titre": {
+        "fr": "Principes des bases de données et applications"
+      },
+      "description": null,
+      "categories": [
+        "donnees"
+      ]
+    },
+    "tongji-cn:CST239801": {
+      "empreinte": "cf104d3183536e1d",
+      "titre": {
+        "fr": "Réseaux informatiques"
+      },
+      "description": null,
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "tongji-cn:CST348701": {
+      "empreinte": "7d228c8f6a683e35",
+      "titre": {
+        "fr": "Analyse et conception de systèmes"
+      },
+      "description": null,
+      "categories": [
+        "genie-logiciel"
+      ]
+    },
+    "tongji-cn:CST349001": {
+      "empreinte": "e36885092a43a437",
+      "titre": {
+        "fr": "Test logiciel"
+      },
+      "description": null,
+      "categories": [
+        "genie-logiciel"
+      ]
+    },
+    "tongji-cn:CST349102": {
+      "empreinte": "da2917f163db4525",
+      "titre": {
+        "fr": "Gestion et économie du génie logiciel"
+      },
+      "description": null,
+      "categories": [
+        "genie-logiciel"
+      ]
+    },
+    "tongji-cn:CST349201": {
+      "empreinte": "fbef35ab399aab20",
+      "titre": {
+        "fr": "Développement d'applications d'entreprise en Java"
+      },
+      "description": null,
+      "categories": [
+        "genie-logiciel",
+        "programmation"
+      ]
+    },
+    "tongji-cn:CST352101": {
+      "empreinte": "ead18336e95cb5c7",
+      "titre": {
+        "fr": "Génie logiciel"
+      },
+      "description": null,
+      "categories": [
+        "genie-logiciel"
+      ]
+    },
+    "tongji-cn:CST600301": {
+      "empreinte": "d3b6c3ce90f06094",
+      "titre": {
+        "fr": "Méthodes formelles en génie logiciel"
+      },
+      "description": null,
+      "categories": [
+        "programmation",
+        "genie-logiciel"
+      ]
+    },
+    "tongji-cn:CST6006": {
+      "empreinte": "7a93c440b42022ed",
+      "titre": {
+        "fr": "Apprentissage par renforcement"
+      },
+      "description": null,
+      "categories": [
+        "ia"
+      ]
+    },
+    "tongji-cn:CST6008": {
+      "empreinte": "53d0c4db46829546",
+      "titre": {
+        "fr": "Analyste en test logiciel"
+      },
+      "description": null,
+      "categories": [
+        "genie-logiciel"
+      ]
+    },
+    "tongji-cn:CST600902": {
+      "empreinte": "647fd69ded7c1ae2",
+      "titre": {
+        "fr": "Reconnaissance de formes"
+      },
+      "description": null,
+      "categories": [
+        "ia"
+      ]
+    },
+    "tongji-cn:CST6010": {
+      "empreinte": "e301f341508372d7",
+      "titre": {
+        "fr": "Traitement avancé des images numériques"
+      },
+      "description": null,
+      "categories": [
+        "images"
+      ]
+    },
+    "tongji-cn:CST6012": {
+      "empreinte": "92612fa2eff17225",
+      "titre": {
+        "fr": "Modélisation et analyse de logiciels"
+      },
+      "description": null,
+      "categories": [
+        "genie-logiciel"
+      ]
+    },
+    "tongji-cn:CST601601": {
+      "empreinte": "b7b620aaef2f2da9",
+      "titre": {
+        "fr": "Traitement du signal sur graphes"
+      },
+      "description": null,
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "tongji-cn:CST6017": {
+      "empreinte": "8b15c1ac6ec96401",
+      "titre": {
+        "fr": "Technologies et applications avancées de l'Internet des objets"
+      },
+      "description": null,
+      "categories": [
+        "reseaux",
+        "architecture"
+      ]
+    },
+    "tongji-cn:CST601801": {
+      "empreinte": "674adf5f2d73bff7",
+      "titre": {
+        "fr": "Modèles, dynamique et algorithmes des réseaux"
+      },
+      "description": null,
+      "categories": [
+        "reseaux",
+        "algorithmes"
+      ]
+    },
+    "tongji-cn:CST6030": {
+      "empreinte": "2651cdadaf179b3b",
+      "titre": {
+        "fr": "Principes de l'intelligence artificielle"
+      },
+      "description": null,
+      "categories": [
+        "ia"
+      ]
+    },
+    "tongji-cn:CST6044": {
+      "empreinte": "de5fdd955d90beb5",
+      "titre": {
+        "fr": "Fouille de données"
+      },
+      "description": null,
+      "categories": [
+        "donnees"
+      ]
+    }
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "par": "IA (Claude Sonnet 5.6)",
+  "le": "2026-12-22",
+  "cours": {
+    "doshisha-jp:31691001": {
+      "empreinte": "d5362c53206b53c4",
+      "titre": {
+        "fr": "Génie des communications avancé"
+      },
+      "description": {
+        "fr": "Ce cours est une introduction, aux cycles supérieurs, aux fondements de la transmission fiable de l'information en génie des communications numériques. Le cours s'adresse aux étudiants des cycles supérieurs en génie et en informatique. Avec ce cours, les étudiants des cycles supérieurs acquerront des connaissances sur la transmission fiable de l'information, plus précisément sur les différentes méthodes de codage de canal utilisées dans les systèmes de communication modernes. Le but des travaux de laboratoire est d'exposer les étudiants à des questions pratiques et théoriques plus avancées en codage de canal."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "doshisha-jp:31691005": {
+      "empreinte": "0414b5f559eca68e",
+      "titre": {
+        "fr": "Calcul inspiré de la nature avancé"
+      },
+      "description": {
+        "fr": "Mettant l'accent sur l'IA en tant que résolution automatisée de problèmes, ce cours présente un ensemble d'approches de résolution de problèmes inspirées de la nature (p. ex. le calcul évolutionnaire, dont les algorithmes génétiques et la programmation génétique, les agents intelligents, les automates cellulaires, le neurocalcul, etc.) pour des problèmes de conception, d'optimisation et de commande dont les modèles analytiques sont soit inconnus, soit lourds à calculer. Les études de cas comprennent le développement du maintien de voie en conduite autonome (agent de direction anticipative, figure 1), les allures de nage ondulatoire d'un vrai robot poisson (physique) (au moyen d'algorithmes génétiques, figure 2), les allures de locomotion d'un robot modulaire complexe simulé, un robot serpent à déplacement latéral (au moyen de la programmation génétique, figure 3), la propagation de maladies respiratoires contagieuses, comme la grippe, le SRAS et la COVID-19 (au moyen d'automates cellulaires, figure 4), etc. L'enseignant devrait aussi mettre l'accent sur les principes philosophiques de l'émergence, du tout qui est plus grand que la somme de ses entités et de la transition de la quantité à la qualité (p. ex. dans les systèmes multiagents, les robots modulaires, les réseaux de neurones, les automates cellulaires, etc.), et sur les défis qu'ils posent aux chercheurs et aux développeurs de systèmes complexes inspirés de la nature. L'objectif général de l'enseignement est de s'assurer que les étudiants sont capables d'aborder des solutions inspirées de la nature à divers problèmes difficiles sur le plan du calcul dans les domaines de la conception, de l'optimisation et de la commande."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "doshisha-jp:31691010": {
+      "empreinte": "856361a283a05f6c",
+      "titre": {
+        "fr": "Traitement du langage naturel avancé"
+      },
+      "description": {
+        "fr": "Ce cours donne un aperçu des technologies du traitement du langage naturel (TALN), en mettant l'accent sur les approches fondées sur les corpus, dont les méthodes statistiques et les méthodes à base de réseaux de neurones. De plus, le cours présente des applications concrètes des technologies du TALN, comme l'analyse morphologique, l'analyse syntaxique, la reconnaissance d'entités nommées et la traduction automatique. Le cours s'adresse aux étudiants des cycles supérieurs en génie et en informatique. Grâce à ce cours, les étudiants seront capables de : - acquérir des connaissances spécialisées sur le TALN fondé sur les corpus, dont le TALN statistique et les approches fondées sur l'apprentissage automatique. - appliquer des techniques de TALN statistiques et fondées sur l'apprentissage automatique à l'aide de corpus. - explorer et examiner de façon critique les approches du TALN fondé sur les corpus, dont les méthodes statistiques et les méthodes fondées sur l'apprentissage automatique."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "doshisha-jp:31691012": {
+      "empreinte": "97d3f4d50d0f6ac7",
+      "titre": {
+        "fr": "Découverte avancée de connaissances dans les bases de données"
+      },
+      "description": {
+        "fr": "Ce cours présente les concepts, les principes et les théories sous-jacents de l'apprentissage automatique (ML) et de la découverte de connaissances (KD). Il se compose des parties I, II, III et IV suivantes. Dans chaque partie, les méthodes de ML/KD sont expliquées une à une, et leurs relations sont aussi examinées d'un point de vue unificateur pour une compréhension systématique. Partie I : Apprentissage non supervisé. Cette partie porte sur le partitionnement de données et l'analyse en composantes ou en facteurs, et présente K-Means, l'analyse en composantes principales, l'analyse factorielle, le partitionnement spectral, l'analyse en composantes principales à noyau, etc. Partie II : Apprentissage supervisé. Cette partie porte sur les fondements conceptuels et théoriques de l'apprentissage supervisé, et présente la complexité des modèles, la théorie de la décision statistique, le fléau de la dimension, etc. Partie III : Méthodes de base pour la régression et la classification. Cette partie porte sur les méthodes de base d'apprentissage supervisé, et présente la régression linéaire, la régression ridge, le Lasso, l'analyse discriminante linéaire, la régression logistique, la classification fondée sur K-Means et les K plus proches voisins. De plus, elle présente les fonctions objectifs usuelles, dont la vraisemblance, la perte 0-1 et la perte à charnière, ainsi que leurs relations. Partie IV : Méthodes avancées pour la régression et la classification. Cette partie porte sur les méthodes avancées d'apprentissage supervisé. Elle traite de la façon de rendre les modèles non linéaires (modèles linéaires par morceaux, noyautisation et réseaux de neurones) et de maîtriser la complexité des modèles (décomposition biais-variance, critères d'information et validation croisée). La partie IV présente ensuite les machines à vecteurs de support, les méthodes à noyau, les réseaux de neurones (NN), les NN profonds, les NN convolutifs, les NN récurrents, etc. De plus, l'explicabilité est abordée en comparant les modèles à base de NN avec des modèles en boîte transparente comme le modèle autorégressif et le modèle autorégressif à hétéroscédasticité conditionnelle. Les étudiants devront comprendre les concepts, les principes et les théories sous-jacents de l'apprentissage automatique (ML) et de la découverte de connaissances (KD), et acquérir la capacité d'appliquer les méthodes de ML/KD à divers problèmes réels."
+      },
+      "categories": [
+        "ia",
+        "donnees"
+      ]
+    },
+    "doshisha-jp:31691014": {
+      "empreinte": "a74d4ab2e82f5896",
+      "titre": {
+        "fr": "Traitement numérique du signal avancé"
+      },
+      "description": {
+        "fr": "Ce cours présente les fondements du traitement numérique du signal (DSP). Le traitement numérique du signal est à la base d'applications industrielles comme le traitement des signaux de capteurs, le codage de la parole, la reconnaissance automatique de la parole et la synthèse vocale. La première moitié des cours magistraux revoit les bases du traitement du signal et la seconde moitié porte sur la fonction de corrélation et le spectre, l'analyse prédictive linéaire, le cepstre et le traitement adaptatif du signal. Connaissances : comprendre les techniques de DSP utilisées dans les applications industrielles. Habiletés : choisir les méthodes de DSP appropriées selon les buts visés pour des signaux temporels unidimensionnels. Attitude : se préparer à explorer des méthodes de DSP pour analyser des signaux du monde réel."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "doshisha-jp:31691015": {
+      "empreinte": "4b7e46fdad101025",
+      "titre": {
+        "fr": "Science des données avancée"
+      },
+      "description": {
+        "fr": "*** ISTC *** Avec la diffusion des appareils mobiles et les progrès des technologies réseau, une grande quantité de données diverses s'est accumulée, et les compétences en analyse de données sont devenues de plus en plus essentielles dans divers domaines. Le but de ce cours est de doter les étudiants de connaissances de base et avancées en analyse statistique des données et en apprentissage automatique d'un point de vue pratique. Par exemple, les méthodes de classification et de partitionnement, couramment utilisées dans les compétitions d'analyse de données, seront présentées avec des exemples de plusieurs applications réelles. Le devoir final est conçu comme un travail de groupe, dans lequel les étudiants doivent travailler en collaboration avec les membres de leur équipe. Après avoir terminé ce cours, les étudiants devraient être capables de : - comprendre les principaux concepts et stratégies utilisés en analyse de données pratique ; - comprendre comment évaluer des tâches cibles de classification, de régression ou de partitionnement ; - choisir judicieusement des approches de science des données pour des problèmes réels ; - expliquer les études classiques présentées dans des articles scientifiques."
+      },
+      "categories": [
+        "donnees",
+        "ia"
+      ]
+    },
+    "doshisha-jp:31691016": {
+      "empreinte": "988c110f8e123907",
+      "titre": {
+        "fr": "Reconnaissance de formes avancée"
+      },
+      "description": {
+        "fr": "La reconnaissance de formes est un processus qui associe un motif d'entrée représenté sous une certaine forme (p. ex. image, vidéo, musique ou texte) à l'une de classes (concepts) prédéfinies. Portées par le succès des réseaux de neurones qui modélisent les connexions des neurones biologiques du cerveau humain, de nombreuses méthodes de reconnaissance de formes sont actuellement développées à une vitesse incroyable. Ce cours vise à présenter les idées et les méthodes fondamentales qui, croit-on, demeureront pendant des années. Cela permet aux étudiants d'acquérir une expertise et une expérience utiles pour suivre efficacement le développement très rapide des méthodes de reconnaissance de formes. - Les étudiants peuvent étudier les fondements de la reconnaissance de formes, en particulier les idées et les méthodes qui, croit-on, seront utiles pendant des années. - Les étudiants peuvent acquérir des connaissances utiles pour considérer diverses méthodes de reconnaissance de formes dans une perspective globale. - Les étudiants peuvent acquérir des habiletés et de l'expérience pour exécuter des méthodes de pointe en reconnaissance de formes et examiner les résultats obtenus."
+      },
+      "categories": [
+        "ia",
+        "images"
+      ]
+    },
+    "doshisha-jp:31691017": {
+      "empreinte": "4e8205a9fd1622f4",
+      "titre": {
+        "fr": "Sciences de l'information et de l'informatique avancées I"
+      },
+      "description": {
+        "fr": "Ce cours enseignera les techniques de présentation à des fins universitaires et professionnelles. Nous examinerons différents types de présentations et apprendrons à utiliser le format approprié à chaque situation. L'importance du langage corporel, de l'élocution et de l'usage des gestes sera abordée. Suivra une étude de la structure d'une présentation, insistant sur l'importance d'une introduction et d'un développement solides et d'une conclusion succincte. Enfin, l'utilisation efficace d'éléments visuels comme des graphiques et des images sera examinée. Le cours fera un large usage de PowerPoint comme aide à la présentation (aucune expérience préalable n'est nécessaire). Les étudiants seront évalués au moyen de présentations en groupe et individuelles qui auront lieu à divers moments du trimestre. IMPORTANT ! Ce cours est donné en anglais. Les étudiants doivent être capables de lire le matériel de cours et de comprendre l'anglais parlé. De plus, les étudiants doivent être disposés à faire des présentations en anglais. Les étudiants apprendront à reconnaître les erreurs courantes dans les présentations et à les éviter. Ils apprendront les notions de structure et de bonne conception des diapositives. En outre, les étudiants gagneront en confiance dans l'usage de l'anglais parlé lorsqu'ils font des présentations devant un groupe de leurs pairs."
+      },
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "doshisha-jp:31692001": {
+      "empreinte": "20f2fc329f8fab5c",
+      "titre": {
+        "fr": "Génie des infrastructures avancé"
+      },
+      "description": {
+        "fr": "Cours avancé de génie des infrastructures. L'importance des « lignes de vie » est bien comprise dans les nations modernes et technologiquement avancées. Cependant, aucun cours ni programme ne couvre à lui seul, de façon complète, tous les éléments des lignes de vie : les chemins de fer (transport), les communications et l'électricité. Les cours de génie des infrastructures avancé abordent globalement de tels sujets. Le but ultime de ce cours est de publier un manuel destiné aux jeunes ingénieurs et aux étudiants universitaires. Cette publication aidera à acquérir une compréhension approfondie des infrastructures. Chaque chapitre sera rédigé par un étudiant. Il servira de rapport final pour ce cours. (1) Comprendre les bases des lignes de vie et des infrastructures (2) Se rendre compte des différences entre les lignes de vie et les infrastructures d'un pays à l'autre (3) Être capable de suivre le cours en anglais"
+      },
+      "categories": []
+    },
+    "doshisha-jp:31692008": {
+      "empreinte": "a21b6e116aeff9b6",
+      "titre": {
+        "fr": "Génie des réseaux électriques"
+      },
+      "description": {
+        "fr": "Le Génie des réseaux électriques est un cours complet qui traite des principes des configurations, des composants, de l'exploitation, de l'analyse dynamique et de la commande des réseaux électriques. Le cours couvre non seulement les fondements des réseaux classiques de production, de transport et de distribution, mais aborde aussi les nouveaux développements touchant les sources d'énergie renouvelable, les réseaux intelligents, les microréseaux et les progrès récents des méthodes d'exploitation et de commande pertinentes. Ce cours présente un ensemble approprié et standard de sujets essentiels sur la structure, l'analyse dynamique, l'exploitation et la commande des réseaux électriques afin de préparer les étudiants des cycles supérieurs à mener un premier projet de recherche sur les préoccupations et les défis actuels des réseaux électriques modernes. Les étudiants acquerront une connaissance approfondie des questions techniques du génie des réseaux électriques touchant divers aspects de la production, du transport et de la distribution. Ce cours ne repose pas seulement sur l'apprentissage de l'équilibre entre la production et la charge, mais permet aussi aux étudiants de connaître les façons de gérer et de régler les variables importantes du réseau électrique, c'est-à-dire la fréquence, la tension et l'angle, à l'aide de moyens technologiques. Après avoir réussi ce cours, les étudiants auront une compréhension de base des principes présentés et seront capables de simuler et d'analyser un réseau électrique simple à l'aide d'un environnement de simulation."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "doshisha-jp:31692009": {
+      "empreinte": "c358790747171643",
+      "titre": {
+        "fr": "Applications avancées de l'électronique"
+      },
+      "description": {
+        "fr": "Ce cours présente les technologies électroniques les plus récentes et offre aux étudiants l'occasion de concevoir des circuits fondamentaux qui leur seront utiles dans leurs futures activités de recherche. Ce cours est offert conjointement par la Graduate School of Engineering et la Graduate School of Biomedical Sciences de l'Université Doshisha et s'adresse à tous les étudiants des cycles supérieurs inscrits à l'International Science and Technology Course. Les étudiants apprennent comment les systèmes électroniques modernes sont utilisés dans la société. En s'appuyant sur des technologies de pointe dans des domaines connexes, ils deviennent capables de concevoir des circuits électroniques de base."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "doshisha-jp:31692012": {
+      "empreinte": "37dfcaaf203686a1",
+      "titre": {
+        "fr": "Génie des communications optiques avancé"
+      },
+      "description": {
+        "fr": "Ce cours est conçu pour favoriser une meilleure compréhension des technologies liées au génie des communications optiques avancé. Grâce à ce cours, vous comprendrez la théorie des sujets suivants et serez capables de manipuler les dispositifs des systèmes de communication optique. 1) Polarisation diélectrique, dispersion, pertes et non-linéarité optique 2) Propagation des ondes électromagnétiques dans les matériaux diélectriques et divers types de guides d'ondes 3) Principe et exemples des sources de lumière, de l'amplification optique et des photodétecteurs 4) Réflexion et réfraction, interférence et état de polarisation 5) Composants optiques des systèmes de communication optique 6) Techniques de mesure des signaux électriques et optiques"
+      },
+      "categories": [
+        "ondes-energie",
+        "reseaux"
+      ]
+    },
+    "doshisha-jp:31695001": {
+      "empreinte": "6f8285b41368ed9b",
+      "titre": {
+        "fr": "Analyse avancée"
+      },
+      "description": {
+        "fr": "En tant que cours d'approfondissement de l'analyse fonctionnelle, nous expliquons la théorie spectrale des opérateurs linéaires sur les espaces de Hilbert. Les principaux sujets sont la théorie spectrale des opérateurs compacts, qui est une version en dimension infinie des problèmes aux valeurs propres pour les matrices, et le théorème spectral pour les opérateurs autoadjoints. Nous traitons aussi du spectre des opérateurs de Schrödinger à titre d'applications. On peut comprendre diverses notions concernant le spectre des opérateurs linéaires sur les espaces de Hilbert, démontrer et appliquer par soi-même plusieurs théorèmes fondamentaux comme le théorème spectral."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "doshisha-jp:31695002": {
+      "empreinte": "f06f1dc216c8c35f",
+      "titre": {
+        "fr": "Analyse numérique avancée"
+      },
+      "description": {
+        "fr": "Dans ce cours, nous étudions des sujets avancés d'analyse numérique, en mettant principalement l'accent sur les méthodes numériques pour les équations aux dérivées partielles (EDP). Nous considérons des équations fondamentales comme l'équation de Laplace, l'équation de la chaleur, l'équation des ondes et les équations de Navier–Stokes. À travers ces problèmes modèles, les étudiants apprennent les principales techniques numériques, dont la méthode des différences finies, la méthode des éléments finis et la méthode des équations intégrales de frontière. Nous étudions aussi certaines méthodes itératives pour résoudre des équations algébriques linéaires. Au terme de ce cours, les étudiants seront capables d'appliquer les méthodes numériques fondamentales et de décrire les idées de base des techniques avancées de résolution des équations aux dérivées partielles (EDP)."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "doshisha-jp:31695003": {
+      "empreinte": "383848d57969a3d9",
+      "titre": {
+        "fr": "Équations aux différences et différentielles avancées"
+      },
+      "description": {
+        "fr": "Ce cours présente une théorie d'introduction des équations différentielles ordinaires et des équations aux différences portant sur les sujets suivants. Introduction aux équations différentielles ordinaires (ODE) ; résolution des ODE ; stabilité des ODE ; introduction aux équations aux différences (DCE) ; stabilité des DCE. Les buts de ce cours sont de comprendre la résolution des équations différentielles ordinaires du premier et du second ordre et le critère de stabilité des solutions, ainsi que d'étudier le comportement asymptotique des solutions des équations aux différences."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "doshisha-jp:31695013": {
+      "empreinte": "aa32f8fc2f8ecfc4",
+      "titre": {
+        "fr": "Géométrie avancée"
+      },
+      "description": {
+        "fr": "Dans ce cours magistral, nous abordons les bases de la théorie des nœuds. Mathématiquement, un nœud est un cercle plongé dans l'espace euclidien de dimension 3, et deux nœuds sont identifiés si l'un peut être déformé continûment en l'autre en passant par des nœuds. Nous apprendrons à décrire et à identifier les nœuds par plusieurs méthodes. Pendant le cours, les étudiants doivent présenter les solutions de problèmes des manuels à la fin de chaque chapitre. L'évaluation se fait sur la présentation des solutions."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "doshisha-jp:31696502": {
+      "empreinte": "54c342dec45ccce6",
+      "titre": {
+        "fr": "Théorie des circuits électriques"
+      },
+      "description": {
+        "fr": "Le cours présente les fondements des théories des circuits électriques pour l'analyse des circuits électriques linéaires et la mesure de leurs propriétés. Les sujets comprennent les éléments résistifs et les éléments à accumulation d'énergie, les sources commandées, les méthodes d'analyse systématiques, le régime permanent en courant alternatif, la puissance et les systèmes triphasés, les régimes transitoires, la représentation et l'analyse dans le plan s, la réponse en fréquence et la transformée de Laplace. 1. Comprendre les principes et les abstractions de base du génie électrique sur lesquels repose la conception des systèmes électriques et électroniques. 2. Capacité d'appliquer les lois et les règles de base des circuits. 3. Comprendre et appliquer les théorèmes des circuits. 4. Capacité d'analyser les circuits du premier et du second ordre en régime transitoire. 5. Capacité d'analyser les circuits sinusoïdaux en régime permanent."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "doshisha-jp:31696505": {
+      "empreinte": "3458b161daea0b3c",
+      "titre": {
+        "fr": "Analyse mathématique appliquée"
+      },
+      "description": {
+        "fr": "Dans ce cours, nous étudierons les solutions d'équations aux dérivées partielles en sciences et en génie à l'aide de l'analyse de Fourier et des fonctions de Green. Les préalables sont certaines connaissances en calcul différentiel et intégral et en algèbre linéaire. Nos objectifs sont les suivants : (1) Apprendre la théorie de base des équations différentielles ordinaires (2) Comprendre comment les équations aux dérivées partielles en sciences et en génie sont résolues avec l'analyse de Fourier et les fonctions de Green."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "doshisha-jp:31696512": {
+      "empreinte": "671703c86c297e24",
+      "titre": {
+        "fr": "Systèmes répartis avancés"
+      },
+      "description": {
+        "fr": "!!!Important!!! [Préalables du cours] : 1. Expérience de l'utilisation des commandes de base UNIX/Linux en ligne de commande 2. Expérience de base de l'écriture de scripts shell UNIX/Linux 3. Maîtrise de l'anglais pour les rapports et les présentations. Ce cours est conçu pour étudier les composants logiciels des systèmes informatiques répartis. L'architecture de systèmes composés de plusieurs ordinateurs est présentée. Les problèmes de conception des systèmes informatiques répartis sont examinés. Le cours met l'accent sur la compréhension des plateformes ou des environnements de calcul réparti, en particulier l'Open Science Grid (http://www.opensciencegrid.org/). Certains cours comporteront un ou plusieurs articles à lire. Vous devez lire l'article avant de venir en classe et être prêts à faire une présentation sur les articles. La dernière moitié des cours comportera des présentations assignées pour discuter des systèmes répartis. (Cours en présentiel [si les conditions sociales ou autres changent, ce cours pourra passer en ligne ou en mode hybride]) 1. Décrire les éléments de base et l'architecture d'un système informatique réparti 2. Utiliser les outils de base du calcul réparti pour exécuter des tâches et gérer des données 3. Choisir des outils et des méthodes raisonnables pour résoudre des problèmes de calcul scientifique à l'aide du calcul réparti 4. Esquisser le rôle du calcul réparti, son histoire, son état actuel et ses enjeux, ainsi que les espoirs pour l'avenir 5. Repérer des ressources d'aide, des possibilités d'approfondissement et de développement en calcul réparti"
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "doshisha-jp:99200024": {
+      "empreinte": "47d4b028132c5773",
+      "titre": {
+        "fr": "Statistique pour les sciences sociales et les sciences humaines"
+      },
+      "description": {
+        "fr": "Ce cours initie les étudiants aux concepts et aux méthodes statistiques essentiels utilisés en sciences sociales et en sciences humaines. L'accent est mis sur la compréhension du raisonnement statistique, le choix d'outils d'analyse appropriés et l'interprétation de résultats quantitatifs dans des contextes de recherche sociaux, culturels, politiques et humanistes. Plutôt que de se concentrer sur les mathématiques avancées, le cours privilégie l'application pratique, la pensée critique et l'utilisation responsable des données. Les étudiants travailleront avec des ensembles de données réels, apprendront à évaluer les affirmations statistiques dans la littérature savante et le discours public, et élaboreront un projet de recherche à petite échelle qui intègre la théorie, les données et l'analyse statistique. À la fin du cours, les étudiants seront outillés à la fois pour mener et pour évaluer de façon critique des recherches quantitatives pertinentes à leur domaine. Objectifs du cours. À la fin de ce cours, les étudiants seront capables de : •Comprendre les concepts et la terminologie statistiques fondamentaux •Appliquer des méthodes de statistique descriptive et inférentielle à des données de sciences sociales et de sciences humaines •Interpréter des résultats statistiques et communiquer clairement les conclusions à l'écrit et à l'oral •Évaluer de façon critique la recherche quantitative dans la littérature savante •Concevoir et mener un projet de recherche empirique de base •Utiliser des logiciels statistiques à un niveau d'introduction (p. ex. SPSS, R, Excel ou l'équivalent)"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "doshisha-jp:99200025": {
+      "empreinte": "cf69b63876815253",
+      "titre": {
+        "fr": "Introduction à l'informatique et aux technologies de l'information"
+      },
+      "description": {
+        "fr": "Les progrès des technologies de l'information (TI) ont rapidement transformé notre mode de vie. Bien que les TI englobent des technologies comme la télévision et le téléphone, le terme est le plus souvent employé comme synonyme d'ordinateurs et de réseaux informatiques. Ce cours s'adresse aux étudiants qui ont peu ou pas de connaissances en informatique et présentera les bases des ordinateurs et des réseaux informatiques. Les étudiants acquerront des connaissances sur les logiciels de base requis en milieu universitaire (c.-à-d. traitement de texte, tableur et logiciel de présentation). Des exercices en classe et à la maison permettront aux étudiants d'acquérir une expérience pratique de divers logiciels. À chaque cours, l'enseignant donnera un exposé sur le sujet du jour. Une feuille d'exercices sera ensuite distribuée et les étudiants travailleront individuellement ou en groupe pour accomplir la tâche du jour. Une discussion de synthèse suivra ; les étudiants doivent participer activement aux discussions. Les étudiants auront des exercices à la maison portant sur le sujet du jour ainsi qu'une lecture pour préparer le cours suivant. Au terme de ce cours, les étudiants seront capables de : - reconnaître les parties des ordinateurs et des réseaux informatiques - décrire brièvement le fonctionnement des ordinateurs et des réseaux informatiques - utiliser les logiciels de base - produire des programmes simples"
+      },
+      "categories": []
+    },
+    "doshisha-jp:99200027": {
+      "empreinte": "b07971e8e632e9e4",
+      "titre": {
+        "fr": "Introduction à l'analyse de données quantitatives"
+      },
+      "description": {
+        "fr": "Ce cours fournit des bases sur les méthodes et les techniques d'analyse de données quantitatives. Les étudiants apprendront à recueillir, analyser, interpréter et présenter des données à l'aide d'outils et de logiciels statistiques. L'accent sera mis sur les applications réelles des méthodes quantitatives dans divers domaines, en favorisant la pensée analytique et les habiletés de résolution de problèmes. Objectifs du cours « Introduction à l'analyse de données quantitatives » 1. Comprendre les concepts de base – Apprendre les principes fondamentaux de l'analyse de données quantitatives, dont la statistique descriptive et inférentielle. 2. Développer des habiletés analytiques – Appliquer des méthodes statistiques pour analyser et interpréter des données numériques. 3. Utiliser des outils statistiques – Acquérir la maîtrise de logiciels d'analyse de données (p. ex. Excel, SPSS, R ou Python). 4. Interpréter les résultats – Évaluer de façon critique les résultats statistiques et leurs implications dans divers domaines. 5. Communiquer les résultats – Présenter efficacement des constats tirés des données à l'aide de visualisations et de rapports."
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "doshisha-jp:99200029": {
+      "empreinte": "9012f37b971c4c05",
+      "titre": {
+        "fr": "Les mathématiques et leur histoire"
+      },
+      "description": {
+        "fr": "Les mathématiques sous-tendent pratiquement tout ce que nous tenons pour acquis dans notre vie quotidienne, et elles sont parfois appelées la « reine des sciences » en raison de leurs exigences de rigueur logique et de calculs froids. Cependant, malgré leur apparence intimidante, les mathématiques sont l'aboutissement de millénaires d'efforts humains. Le but de ce cours est de donner un aperçu accessible de certaines des grandes avancées des mathématiques, couvrant la période allant de l'Antiquité au début de l'époque moderne. En plus d'apprendre comment les mathématiques se sont développées, les étudiants appliqueront des méthodes mathématiques historiques pour résoudre des problèmes. Bien que nous couvrions les mathématiciens grecs, chinois, islamiques et européens bien connus, une particularité de ce cours est qu'il comprendra aussi une section sur les mathématiques japonaises de la période d'Edo. Même si le cours comprend des travaux écrits, pour bien comprendre et suivre la pensée des mathématiciens, nous ferons aussi de la résolution de problèmes à l'aide de méthodes mathématiques historiques. Une formation en mathématiques de niveau secondaire est utile, mais un enthousiasme pour la pensée critique et la résolution de problèmes pourrait remplacer ce préalable, puisque les concepts mathématiques seront présentés tels qu'ils ont été envisagés historiquement. À la fin du cours, l'étudiant • Sera capable de désigner et d'expliquer les contributions mathématiques des mathématiciens jusqu'au début de l'époque moderne. • Sera capable de résoudre des problèmes de base avec plusieurs méthodes historiques. • Appréciera les liens et les interactions entre les différentes branches des mathématiques."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    }
+  }
+}
