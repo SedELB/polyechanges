@@ -76,6 +76,19 @@ export class EtapeCorrespondance {
     };
   });
 
+  /** Le meilleur équivalent de chaque cours en échange qui n'a rien de retenu ; un cours d'accueil ne sert qu'une fois. */
+  protected readonly meilleurs = computed<Correspondance[]>(() => {
+    const lignes = this.dossier.lignes();
+    const pris = new Set(lignes.flatMap((l) => (l.retenu ? [l.retenu.paire.coursHote] : [])));
+    const { equivalentes } = separerCorrespondances(this.dossier.correspondances() ?? [], lignes.map((l) => l.cours.sigle));
+    return lignes.flatMap(({ cours, retenu }) => {
+      const p = retenu ? undefined : equivalentes.find((x) => x.sigle === cours.sigle && !pris.has(x.coursHote));
+      if (!p) return [];
+      pris.add(p.coursHote);
+      return [p];
+    });
+  });
+
   /** Le cours ouvert est dans l'adresse (`?cours=`) : le bouton Retour du navigateur revient à la liste. */
   protected readonly coursAdresse = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((q) => q.get('cours'))), {
     initialValue: null,
@@ -142,6 +155,13 @@ export class EtapeCorrespondance {
 
   protected estRetenu(p: Correspondance): boolean {
     return this.dossier.lignes().some((l) => l.retenu?.paire.sigle === p.sigle && l.retenu.paire.coursHote === p.coursHote);
+  }
+
+  protected retenirMeilleurs(): void {
+    const avant = this.parcours.photo();
+    const paires = this.meilleurs();
+    for (const p of paires) this.parcours.retenir(p.sigle, p.coursHote);
+    this.messages.dire(`${paires.length} cours retenus`, () => this.parcours.restaurer(avant));
   }
 
   /** Retient le cours d'accueil (ou l'enlève) ; un cours seulement « à envisager » entre d'abord dans l'échange. */

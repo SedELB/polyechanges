@@ -17,7 +17,7 @@ describe('PaireCours', () => {
 
   it('signale une description générale (cours à sujet variable)', () => {
     const element = rendre({ ...COURS_HOTES.cours[0], descriptionGenerale: true });
-    expect(element.textContent).toContain('Description générale du cours : le sujet de cette session peut différer');
+    expect(element.textContent).toContain('Description générale du cours\u00a0: le sujet de cette session peut différer');
   });
 
   it('affiche le niveau publié : « Cycles supérieurs », « Premier cycle », sinon « Non disponible »', () => {

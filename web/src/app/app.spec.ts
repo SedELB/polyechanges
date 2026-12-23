@@ -9,7 +9,7 @@ import { routes } from './app.routes';
 import { CLE_CHOIX, CLE_PROFIL, CLE_UNIVERSITE } from './parcours/parcours';
 
 const ECRANS = [
-  ['profil', 'Quelle grille suis-tu ?', 'Profil'],
+  ['profil', 'Quelle grille suis-tu\u00a0?', 'Profil'],
   ['grille', 'Coche tes cours', 'Grille'],
   ['universite', 'Choisis ton université', 'Université'],
   ['correspondance', 'Choisis tes cours d’accueil', 'Correspondance'],
