@@ -8,7 +8,7 @@
   <header>
     <div>
       <h2 #titreCase id="titre-case" tabindex="-1">{{ titre() }}</h2>
-      <p class="secondaire">{{ trimestre() }}{{ place().credits === null ? '' : ', ' + place().credits + ' cr.' }}</p>
+      <p class="secondaire">{{ sousTitre() }}</p>
     </div>
     <button type="button" class="bouton" (click)="fermer.emit()">Fermer</button>
   </header>
@@ -18,16 +18,18 @@
     @if (place().cours; as cours) {
       <section class="ton-choix" aria-labelledby="ton-choix">
         <h3 id="ton-choix">Ton choix&nbsp;: {{ cours.sigle }}</h3>
-        <p>{{ cours.titre }}</p>
-        <fieldset>
-          <legend class="visuellement-cache">{{ cours.sigle }}, dans ta grille</legend>
-          @for (e of etats; track e.libelle) {
-            <label>
-              <input type="radio" name="etat-choix" [checked]="modeChoisi() === e.mode" [disabled]="e.mode === 'echange' && jamais(cours)" (change)="marquer(cours.sigle, e.mode)" />
-              {{ e.libelle }}
-            </label>
-          }
-        </fieldset>
+        <p>{{ cours.libre ? 'N’importe quel cours de ton université d’accueil. Tu le choisis à l’étape Correspondance.' : cours.titre }}</p>
+        @if (!cours.libre) {
+          <fieldset>
+            <legend class="visuellement-cache">{{ cours.sigle }}, dans ta grille</legend>
+            @for (e of etats; track e.libelle) {
+              <label>
+                <input type="radio" name="etat-choix" [checked]="modeChoisi() === e.mode" [disabled]="e.mode === 'echange' && jamais(cours)" (change)="marquer(cours.sigle, e.mode)" />
+                {{ e.libelle }}
+              </label>
+            }
+          </fieldset>
+        }
         @if (refus(); as r) {
           <p class="alerte petit avec-icone" role="alert"><app-icone nom="alerte" [taille]="16" />{{ r }}</p>
         }
@@ -36,6 +38,19 @@
       <h3>Le remplacer par</h3>
     }
     @if (laCase(); as c) {
+      @if (c.libre && !place().cours?.libre) {
+        <section class="libre">
+          <div class="haut">
+            <div>
+              <h3>Cours libre, en échange</h3>
+              <p class="petit secondaire">N’importe quel cours de ton université d’accueil. Tu le choisis à l’étape Correspondance.</p>
+            </div>
+            <button type="button" class="bouton choisir" (click)="choisirLibre()">
+              Choisir<span class="visuellement-cache">&nbsp;: un cours libre</span>
+            </button>
+          </div>
+        </section>
+      }
       @if (autre(); as nom) {
         <p>Tu as commencé l’orientation <strong>{{ nom }}</strong>. Une seule à la fois compte.</p>
         <button type="button" class="bouton" (click)="changerOrientation()">

@@ -125,6 +125,9 @@
                     </li>
                   }
                 </ul>
+                @if (dossier.enEchange().length > dossier.aComparer().length) {
+                  <p class="petit secondaire">Tes cours libres se choisissent ensuite, parmi tous les cours d’ici.</p>
+                }
               } @else {
                 <p class="secondaire">{{ dossier.raisonNonLue(u.id) ?? 'Les cours de cette université ne sont pas encore lus, donc pas comparés.' }}</p>
               }

@@ -98,6 +98,7 @@
         (clicTrimestre)="basculerTrimestre($event)"
         [caseOuverte]="caseOuverte()?.id ?? null"
         [casesAutres]="casesAutres()"
+        [casesLibres]="casesLibres()"
         (fermerRefus)="refus.set(null)"
         (ouvrirCase)="ouvrirCase($event)"
       />
@@ -112,6 +113,7 @@
         (clicTrimestre)="basculerTrimestre($event)"
         [caseOuverte]="caseOuverte()?.id ?? null"
         [casesAutres]="casesAutres()"
+        [casesLibres]="casesLibres()"
         (fermerRefus)="refus.set(null)"
         (ouvrirCase)="ouvrirCase($event)"
       />
@@ -155,6 +157,10 @@
     <p>Indique ce que tu as déjà complété, puis ce que tu veux faire en échange. Un deuxième clic sur un cours le décoche.</p>
     <p><strong>Titre d’un trimestre&nbsp;:</strong> il coche tous les cours du trimestre d’un coup.</p>
     <p><strong>Case en pointillé&nbsp;:</strong> à remplir. Le cours choisi prend sa place&nbsp;; clique dessus pour en changer.</p>
+    <p>
+      <strong>Cours libre&nbsp;:</strong> en mode «&nbsp;À faire en échange&nbsp;», un clic sur une case de tes 6 crédits au choix la garde pour
+      n’importe quel cours de ton université d’accueil. Tu le choisis à l’étape Correspondance.
+    </p>
     <p><strong>Préalable (PRE)&nbsp;:</strong> à réussir avant le cours. Ligne pleine.</p>
     <p><strong>Corequis (CO)&nbsp;:</strong> à suivre avant le cours ou en même temps. Ligne pointillée.</p>
     <p><strong>Cadenas&nbsp;:</strong> cours que Poly n’accepte jamais en échange.</p>

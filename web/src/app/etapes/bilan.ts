@@ -42,7 +42,9 @@ export class EtapeBilan {
   });
 
   protected readonly retenus = computed(() =>
-    this.dossier.lignes().flatMap(({ cours, retenu }) => (retenu ? [{ cours, ...retenu, avis: avisRelecture(retenu.paire) }] : [])),
+    this.dossier.lignes().flatMap(({ cours, retenu }) =>
+      retenu ? [{ cours, ...retenu, titre: cours.libre ? 'Cours au choix' : cours.titre, avis: retenu.paire && avisRelecture(retenu.paire) }] : [],
+    ),
   );
   protected readonly sans = computed(() => this.dossier.lignes().filter((l) => !l.retenu));
 
@@ -50,10 +52,10 @@ export class EtapeBilan {
   protected readonly doublons = computed(() => {
     const pour = new Map<string, string[]>();
     for (const r of this.retenus()) {
-      const { coursHote } = r.paire;
+      const { coursHote } = r;
       pour.set(coursHote, [...(pour.get(coursHote) ?? []), r.cours.sigle]);
     }
-    const nom = (id: string) => this.retenus().find((r) => r.paire.coursHote === id)?.hote ?? null;
+    const nom = (id: string) => this.retenus().find((r) => r.coursHote === id)?.hote ?? null;
     return [...pour]
       .filter(([, sigles]) => sigles.length > 1)
       .map(([id, sigles]) => ({ id, code: nom(id)?.code === 'Sans code' ? nom(id)!.titre : (nom(id)?.code ?? id), sigles: sigles.join(' et ') }));
@@ -77,8 +79,8 @@ export class EtapeBilan {
       '',
       ...this.retenus().map((r) => {
         const credits = r.cours.credits === null ? '' : ` (${r.cours.credits} cr.)`;
-        const hote = `${r.hote?.code ?? r.paire.coursHote} ${r.hote?.titre ?? ''}`.trim();
-        return `${r.cours.sigle} ${r.cours.titre}${credits} -> ${hote}${r.hote ? `\n  ${r.hote.lienDescription ?? r.hote.source.url}` : ''}`;
+        const hote = `${r.hote?.code ?? r.coursHote} ${r.hote?.titre ?? ''}`.trim();
+        return `${r.cours.sigle} ${r.titre}${credits} -> ${hote}${r.hote ? `\n  ${r.hote.lienDescription ?? r.hote.source.url}` : ''}`;
       }),
     ].join('\n');
   });

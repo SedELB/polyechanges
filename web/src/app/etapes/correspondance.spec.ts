@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
-import { abrege, CORRESPONDANCES, GRILLE } from '../../testing/donnees-exemple';
+import { abrege, CORRESPONDANCES, GRILLE, GRILLE_LOURDE } from '../../testing/donnees-exemple';
 import { type Depart, monter, texte } from '../../testing/monter';
 import { EN_PANNE, FICHIERS_EXEMPLE } from '../../testing/servir';
 import { MessagesService } from '../commun/messages';
@@ -13,7 +13,9 @@ describe('EtapeCorrespondance', () => {
     return {
       ...m,
       /** Les lignes de la liste de gauche, par section. */
-      liste: () => [...m.element.querySelectorAll('.col-liste section')].map((s) => [texte(s.querySelector('h2')), [...s.querySelectorAll('li a')].map(texte)]),
+      liste: () => [...m.element.querySelectorAll('.col-liste section')].map((s) => [texte(s.querySelector('h2')), [...s.querySelectorAll('.liste a')].map(texte)]),
+      /** Les cases « Choisir un autre cours ». */
+      cases: () => [...m.element.querySelectorAll('.cases a')].map((a) => a.getAttribute('href')),
       /** Les groupes de droite : titre, puis codes. */
       groupes: () =>
         [...m.element.querySelectorAll('details.groupe')].map((g) => [
@@ -33,13 +35,30 @@ describe('EtapeCorrespondance', () => {
     expect(element.querySelector('.vide a')?.getAttribute('href')).toContain('/universite');
   });
 
-  it('liste les cours en échange avec leur meilleur avis, puis ceux à envisager', async () => {
+  it('liste les cours en échange avec leur meilleur avis, puis les cours recommandés ici', async () => {
     const { liste, element } = await rendre({ aFaireEnEchange: ['EXM1000', 'EXM2000'] });
     expect(liste()).toEqual([
       ['Tes cours en échange', ['EXM1000 Cours d’exemple 1 équivalence élevée', 'EXM2000 Cours d’exemple 2 équivalence moyenne']],
-      ['À envisager aussi', ['EXM3000 Cours d’exemple 3 équivalence moyenne']],
+      ['Recommandés ici', ['H1 Cours hôte d’exemple 1 Pour EXM3000 , Cours d’exemple 3 équivalence moyenne']],
     ]);
     expect(element.textContent).not.toMatch(/meilleurs équivalents|non comparés/);
+  });
+
+  it('sous 12 crédits, une case par cours qui manque mène à la grille, en mode échange', async () => {
+    const { cases, element, cliquer } = await rendre({ aFaireEnEchange: ['EXM1000', 'EXM2000'] });
+    expect(texte(element.querySelector('.manque'))).toBe('Il te manque 6 crédits : Poly en demande au moins 12.');
+    expect(cases()).toEqual(Array(2).fill('#/grille?mode=echange'));
+    await cliquer(element.querySelector<HTMLElement>('button[aria-label="Retirer EXM1000 de l’échange"]'));
+    expect(cases()).toHaveLength(3);
+    TestBed.resetTestingModule();
+    const assez = await rendre({ aFaireEnEchange: ['EXM1000'], fichiers: { ...FICHIERS_EXEMPLE, 'data/grilles/EXA/A2000-H2001/exemple.json': GRILLE_LOURDE } });
+    expect(assez.cases()).toEqual([]);
+    expect(assez.element.querySelector('.manque')).toBeNull();
+  });
+
+  it('ne recommande pas un cours d’accueil déjà retenu pour un autre', async () => {
+    const { liste } = await rendre({ aFaireEnEchange: ['EXM1000'], retenus: { EXM1000: 'h1' } });
+    expect(liste().map(([titre]) => titre)).toEqual(['Tes cours en échange']);
   });
 
   it('propose d’abord la meilleure équivalence, même à 25 %, puis les autres', async () => {
@@ -120,7 +139,7 @@ describe('EtapeCorrespondance', () => {
     expect(parcours.retenus()).toEqual({});
   });
 
-  it('ajoute à l’échange un cours seulement « à envisager » quand on retient son cours d’accueil, et le dit avant', async () => {
+  it('ajoute à l’échange un cours recommandé quand on retient son cours d’accueil, et le dit avant', async () => {
     const { cliquer, premiere } = await rendre({ aFaireEnEchange: ['EXM1000'], adresse: 'cours=EXM3000' });
     expect(texte(premiere())).toContain('EXM3000 sera ajouté à tes cours en échange.');
     await cliquer(premiere()?.querySelector<HTMLElement>('.actions button'));
@@ -157,10 +176,11 @@ describe('EtapeCorrespondance', () => {
     expect(texte(dejaFait.element.querySelector('.col-detail'))).toContain('EXM1000 n’est pas dans tes cours en échange');
   });
 
-  it('sans cours en échange, le dit et garde les cours à envisager', async () => {
-    const { element, liste } = await rendre();
-    expect(texte(element.querySelector('.aucun'))).toContain('Aucun pour l’instant');
+  it('sans cours en échange, montre quatre cases à choisir et ouvre la première recommandation', async () => {
+    const { element, liste, cases } = await rendre();
+    expect(cases()).toHaveLength(4);
     expect(liste()[1][1]).toHaveLength(3);
+    expect(texte(element.querySelector('.col-detail h2'))).toBe('Pour EXM1000, Cours d’exemple 1');
   });
 
   it('offre « Réessayer » après une erreur, et relit vraiment le fichier', async () => {

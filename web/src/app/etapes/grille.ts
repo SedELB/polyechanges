@@ -10,7 +10,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CHARGE_ECHANGE, REGLE_JAMAIS_AU_CONTRAT } from '@shared/mvp';
 import { Aide } from '../commun/aide';
 import { EcranService } from '../commun/ecran';
@@ -19,7 +19,7 @@ import { Icone } from '../commun/icone';
 import { MessagesService } from '../commun/messages';
 import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
-import { dAutreOrientation, emplacementsDe } from '../grille/auChoix';
+import { dAutreOrientation, type Emplacement, emplacementsDe, type GrilleAffichee, poserLibre } from '../grille/auChoix';
 import { GrapheGrille, type Refus } from '../grille/graphe';
 import { PanneauCase } from '../grille/panneau';
 import { avertissements, basculer, basculerTrimestre, ecartDeCharge, modeDe, texteExigence } from '../grille/regles';
@@ -47,7 +47,8 @@ export class EtapeGrille {
 
   protected readonly charge = CHARGE_ECHANGE;
   protected readonly cle = this.parcours.cleGrille;
-  protected readonly mode = signal<Mode>('complete');
+  /** `?mode=echange` : on vient de Correspondance pour choisir un cours de plus. */
+  protected readonly mode = signal<Mode>(inject(ActivatedRoute).snapshot.queryParamMap.get('mode') === 'echange' ? 'echange' : 'complete');
 
   protected readonly avertissements = computed(() => {
     const g = this.dossier.grille();
@@ -81,6 +82,10 @@ export class EtapeGrille {
   protected readonly casesAutres = computed(
     () => new Set(this.dossier.cases().filter((c) => dAutreOrientation(c, this.dossier.choix())).map((c) => c.cle)),
   );
+  /** En mode échange, les cases qu'un clic garde pour un cours libre. */
+  protected readonly casesLibres = computed(
+    () => new Set(this.mode() === 'echange' ? this.dossier.cases().filter((c) => c.libre).map((c) => c.cle) : []),
+  );
   private readonly hote = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injecteur = inject(Injector);
 
@@ -90,16 +95,37 @@ export class EtapeGrille {
   protected readonly nomMode = NOM_MODE;
   protected readonly texteAvertissement = texteAvertissement;
 
-  /** Ouvre les cours d'une case ; un deuxième clic la referme. */
+  constructor() {
+    // Les cases qui acceptent un cours libre se lisent dans la liste des cours au choix.
+    if (this.mode() === 'echange') this.dossier.demanderOptions();
+  }
+
+  /** Ouvre les cours d'une case ; un deuxième clic la referme. En mode échange, une case libre se coche d'un clic. */
   protected ouvrirCase(cle: string): void {
+    const g = this.dossier.grille();
+    const place = g && emplacementsDe(g).find((p) => p.id === cle);
     if (this.cleOuverte() === cle) this.fermerCase();
+    else if (place && !place.cours && this.casesLibres().has(place.cle)) this.cocherLibre(place, g);
     else this.cleOuverte.set(cle);
+  }
+
+  private cocherLibre(place: Emplacement, g: GrilleAffichee): void {
+    const avant = this.parcours.photo();
+    const { sigle, choix } = poserLibre(this.dossier.choix(), this.dossier.cases(), g, place);
+    this.refus.set(null);
+    this.parcours.majChoix(choix);
+    this.messages.dire(`${sigle} ajouté à l’échange`, () => this.parcours.restaurer(avant));
+    this.versLaCase(place.id);
   }
 
   /** Ferme le panneau et rend le focus à sa case. */
   protected fermerCase(): void {
     const cle = this.cleOuverte();
     this.cleOuverte.set(null);
+    this.versLaCase(cle);
+  }
+
+  private versLaCase(cle: string | null): void {
     // Sur téléphone, rien ne prend le focus tant que le panneau couvre l'écran.
     afterNextRender(
       () => {
@@ -112,6 +138,7 @@ export class EtapeGrille {
 
   protected choisirMode(mode: Mode): void {
     this.mode.set(mode);
+    if (mode === 'echange') this.dossier.demanderOptions();
     this.refus.set(null);
   }
 

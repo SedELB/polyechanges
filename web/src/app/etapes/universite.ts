@@ -65,7 +65,7 @@ export class EtapeUniversite {
   });
   /** Le cours dont on veut un équivalent, s'il est dans la liste. */
   protected readonly coursVoulu = computed(() => this.optionsCours().find((c) => c.valeur === this.filtres.lire('equivalent'))?.valeur ?? null);
-  protected readonly voulus = computed(() => this.dossier.enEchange().length);
+  protected readonly voulus = computed(() => this.dossier.aComparer().length);
   /** Sans choix : les cours que l'étudiant veut faire en échange, s'il en a coché ; sinon tous ses équivalents. */
   protected readonly tri = computed<Tri>(() => {
     const choisi = TRIS.find((t) => t === this.filtres.lire('tri') && (t !== 'voulus' || this.voulus() > 0));
@@ -96,7 +96,7 @@ export class EtapeUniversite {
   protected readonly equivalents = computed(() => {
     const sigles = this.dossier.equivalentsParUniversite().get(this.fiche()?.id ?? '');
     if (!sigles) return null;
-    const cours = this.dossier.enEchange().map(({ sigle }) => ({ sigle, trouve: sigles.includes(sigle) }));
+    const cours = this.dossier.aComparer().map(({ sigle }) => ({ sigle, trouve: sigles.includes(sigle) }));
     return { cours, trouves: cours.filter((c) => c.trouve).length };
   });
 
@@ -132,7 +132,7 @@ export class EtapeUniversite {
   /** Parmi les cours cochés « à faire en échange », ceux qui ont un équivalent là-bas. */
   protected voulusTrouves(id: string): number {
     const sigles = this.dossier.equivalentsParUniversite().get(id) ?? [];
-    return this.dossier.enEchange().filter((c) => sigles.includes(c.sigle)).length;
+    return this.dossier.aComparer().filter((c) => sigles.includes(c.sigle)).length;
   }
 
   /** L'université qui a le plus de cours utiles d'abord : ceux que l'étudiant veut faire si c'est le tri, puis tous les autres. */

@@ -12,7 +12,6 @@ polymtl.ca bloque les robots : leurs fiches ne peuvent être lues que si l’uti
 | INF4420A | non (cours retiré ou sigle propre aux grilles 2022-2024) |
 | LOG1410 | non (cours retiré ou sigle propre aux grilles 2022-2024) |
 | LOG2810 | non (cours retiré ou sigle propre aux grilles 2022-2024) |
-| LOG8371E | non (cours retiré ou sigle propre aux grilles 2022-2024) |
 | MTH1007 | non (cours retiré ou sigle propre aux grilles 2022-2024) |
 | MTH1101 | non (cours retiré ou sigle propre aux grilles 2022-2024) |
 | MTH2302D | non (cours retiré ou sigle propre aux grilles 2022-2024) |

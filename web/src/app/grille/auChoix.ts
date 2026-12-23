@@ -22,6 +22,8 @@ export interface CoursAffiche extends CoursGrille {
   rang?: number;
   /** Le site ne l'a comparé à aucun cours : ne pas dire qu'il n'a pas d'équivalent. */
   sansComparaison?: true;
+  /** Un cours libre : n'importe quel cours de l'université d'accueil, à choisir une fois l'université connue. */
+  libre?: true;
 }
 
 export interface GrilleAffichee extends Omit<Grille, 'cours'> {
@@ -43,6 +45,8 @@ export interface CaseGrille {
   orientations: Orientation[];
   /** Les cours qu'elle ne propose pas : ceux de la concentration ont leurs propres cases. */
   exclus: ReadonlySet<string>;
+  /** Poly y accepte aussi des cours d'un autre établissement : elle peut recevoir un cours libre. */
+  libre: boolean;
 }
 
 /** La place d'un seul cours dans la grille : une case de 6 crédits en a deux. */
@@ -91,7 +95,11 @@ export function casesDe(grille: Pick<Grille, 'concentration' | 'sectionsVides'>,
     return { cle: cleCase(section), section, listes, orientations };
   });
   const concentration = new Set(cases.filter((c) => c.section.type === 'specialises').flatMap((c) => c.listes.flatMap((l) => l.sigles)));
-  return cases.map((c) => ({ ...c, exclus: c.section.type === 'choix' ? concentration : new Set<string>() }));
+  return cases.map((c) => ({
+    ...c,
+    exclus: c.section.type === 'choix' ? concentration : new Set<string>(),
+    libre: c.section.type === 'choix' && c.listes.some((l) => l.autres.some((a) => /hors établissement/i.test(a))),
+  }));
 }
 
 const CREDITS_D_UN_COURS = 3;
@@ -101,6 +109,11 @@ const ORDRE_CASES: Record<SectionVide['type'], number> = { specialises: 0, orien
 /** Le nombre de cours qu'une case demande : un par tranche de 3 crédits, un seul pour un projet. */
 export function tailleCase({ type, credits }: SectionVide): number {
   return type === 'projet-integrateur' || credits === null ? 1 : Math.max(1, Math.ceil(credits / CREDITS_D_UN_COURS));
+}
+
+/** Les crédits d'un seul emplacement d'une case. */
+function creditsDe({ type, credits }: SectionVide, rang: number): number | null {
+  return type === 'projet-integrateur' || credits === null ? credits : Math.min(CREDITS_D_UN_COURS, credits - rang * CREDITS_D_UN_COURS);
 }
 
 /**
@@ -125,7 +138,7 @@ export function emplacementsDe(grille: GrilleAffichee): Emplacement[] {
         cle,
         rang,
         section,
-        credits: section.type === 'projet-integrateur' || section.credits === null ? section.credits : Math.min(CREDITS_D_UN_COURS, section.credits - rang * CREDITS_D_UN_COURS),
+        credits: creditsDe(section, rang),
         position: positionDe(section, rang),
         cours: grille.cours.find((c) => c.case === cle && c.rang === rang) ?? null,
       }));
@@ -177,25 +190,41 @@ function premierLibre(liste: readonly string[]): number {
   return i < 0 ? liste.length : i;
 }
 
-/**
- * Met un cours dans un emplacement et dans l'échange, sauf un projet : il n'est comparé à aucun cours. Le cours qui s'y
- * trouvait s'en va.
- */
-export function poser(choix: ChoixGrille, c: Pick<CaseGrille, 'cle'>, cours: CoursOption, orientation: string | null, rang?: number): ChoixGrille {
-  const liste = [...(choix.auChoix?.[c.cle] ?? [])];
+/** Écrit un sigle dans un emplacement, et dans l'échange si on le demande. Le cours qui s'y trouvait s'en va. */
+function placer(choix: ChoixGrille, cle: string, sigle: string, enEchange: boolean, rang?: number): ChoixGrille {
+  const liste = [...(choix.auChoix?.[cle] ?? [])];
   const place = rang ?? premierLibre(liste);
   const avant = liste[place];
   while (liste.length < place) liste.push('');
-  liste[place] = cours.sigle;
-  const enEchange = cours.comparaison !== 'projet-ou-stage' && !jamaisAuContrat(cours);
-  const echange = choix.aFaireEnEchange.filter((s) => s !== avant);
+  liste[place] = sigle;
+  const echange = choix.aFaireEnEchange.filter((s) => s !== avant && s !== sigle);
   return {
     ...choix,
     dejaCompletes: choix.dejaCompletes.filter((s) => s !== avant),
-    aFaireEnEchange: enEchange ? [...echange, cours.sigle] : echange,
-    auChoix: { ...choix.auChoix, [c.cle]: liste },
-    orientation: orientation ?? choix.orientation ?? null,
+    aFaireEnEchange: enEchange ? [...echange, sigle] : echange,
+    auChoix: { ...choix.auChoix, [cle]: liste },
   };
+}
+
+/** Met un cours dans un emplacement et dans l'échange, sauf un projet : il n'est comparé à aucun cours. */
+export function poser(choix: ChoixGrille, c: Pick<CaseGrille, 'cle'>, cours: CoursOption, orientation: string | null, rang?: number): ChoixGrille {
+  const enEchange = cours.comparaison !== 'projet-ou-stage' && !jamaisAuContrat(cours);
+  return { ...placer(choix, c.cle, cours.sigle, enEchange, rang), orientation: orientation ?? choix.orientation ?? null };
+}
+
+/** Un cours libre n'a pas de sigle à Poly : ce nom en tient lieu, avec le rang de sa case parmi celles qui l'acceptent. */
+const SIGLE_LIBRE = /^Cours libre \d+$/;
+
+/** Met un cours libre dans un emplacement. Il n'existe qu'en échange : son cours d'accueil se choisit plus tard. */
+export function poserLibre(
+  choix: ChoixGrille,
+  cases: readonly CaseGrille[],
+  grille: GrilleAffichee,
+  place: Pick<Emplacement, 'id' | 'cle' | 'rang'>,
+): { sigle: string; choix: ChoixGrille } {
+  const acceptent = emplacementsDe(grille).filter((e) => cases.some((c) => c.libre && c.cle === e.cle));
+  const sigle = `Cours libre ${acceptent.findIndex((e) => e.id === place.id) + 1}`;
+  return { sigle, choix: placer(choix, place.cle, sigle, true, place.rang) };
 }
 
 /** Vide les emplacements de ces cours, sans déplacer les autres. */
@@ -217,23 +246,37 @@ export function retirer(choix: ChoixGrille, sigles: readonly string[], cases: re
   return coursOrientation(cases, apres).length > 0 ? apres : { ...apres, orientation: null };
 }
 
+/** Un cours au choix comme un cours de la grille, à la place qu'il prend ou prendrait. */
+export function enCoursAffiche(o: CoursOption, options: Pick<FichierOptions, 'source'>, section: SectionVide, rang: number): CoursAffiche {
+  const { sigle, titre, credits, heures, prealables, corequis } = o;
+  return {
+    sigle, titre, credits, heures, prealables, corequis,
+    position: positionDe(section, rang),
+    source: { url: o.lien, consulteLe: options.source.consulteLe },
+    case: cleCase(section),
+    rang,
+    ...(o.comparaison === 'orientation' && { sansComparaison: true as const }),
+  };
+}
+
 /** La grille officielle et les cours choisis. Un sigle inconnu, ou déjà dans la grille, est ignoré. */
 export function grilleAvecChoix(grille: Grille, options: FichierOptions, choix: ChoixGrille): GrilleAffichee {
   const cours: CoursAffiche[] = [...grille.cours];
   for (const section of grille.sectionsVides) {
     const cle = cleCase(section);
     for (const [rang, sigle] of (choix.auChoix?.[cle] ?? []).entries()) {
+      if (cours.some((c) => c.sigle === sigle)) continue;
+      if (SIGLE_LIBRE.test(sigle)) {
+        // Retiré de l'échange, il n'est plus rien : sa case redevient vide.
+        if (!choix.aFaireEnEchange.includes(sigle)) continue;
+        cours.push({
+          sigle, titre: 'À choisir là-bas', credits: creditsDe(section, rang), heures: null, prealables: [], corequis: [],
+          position: positionDe(section, rang), source: options.source, case: cle, rang, libre: true,
+        });
+        continue;
+      }
       const o = options.cours.find((c) => c.sigle === sigle);
-      if (!o || cours.some((c) => c.sigle === sigle)) continue;
-      const { titre, credits, heures, prealables, corequis } = o;
-      cours.push({
-        sigle, titre, credits, heures, prealables, corequis,
-        position: positionDe(section, rang),
-        source: { url: o.lien, consulteLe: options.source.consulteLe },
-        case: cle,
-        rang,
-        ...(o.comparaison === 'orientation' && { sansComparaison: true as const }),
-      });
+      if (o) cours.push(enCoursAffiche(o, options, section, rang));
     }
   }
   return { ...grille, cours };

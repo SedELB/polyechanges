@@ -169,7 +169,7 @@ export const OPTIONS: FichierOptions = {
     liste('perso', 'Orientation personnalisée (12 crédits)', null, [], ['cours du baccalauréat offerts à Polytechnique Montréal']),
     liste('math-1', '3. Maths (12 crédits)', 'Cours communs', ['MAT1', 'MAT2']),
     liste('gestion-1', '4. Gestion ( 12 crédits)', 'Cours obligatoires (6 crédits)', ['GES1', 'GES2'], ['Cours 4-084-95 (HEC)']),
-    liste('libre', 'Exemple (27 crédits)', 'Cours au choix (6 crédits)', [], ['cours du baccalauréat offerts à Polytechnique Montréal']),
+    liste('libre', 'Exemple (27 crédits)', 'Cours au choix (6 crédits)', [], ['cours du baccalauréat offerts à Polytechnique Montréal', 'cours hors établissement offerts via le BCI']),
     liste('projet', 'Exemple (27 crédits)', '6 crédits parmi les suivants', ['PRO1', 'PRO2']),
   ],
   cours: [

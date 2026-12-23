@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import type { Universite } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
-import { GRILLE, GRILLE_LOURDE, UNIVERSITES } from '../../testing/donnees-exemple';
+import { GRILLE, GRILLE_A_REMPLIR, GRILLE_LOURDE, OPTIONS, UNIVERSITES } from '../../testing/donnees-exemple';
 import { type Depart, monter, texte } from '../../testing/monter';
 import { FICHIERS_EXEMPLE } from '../../testing/servir';
 import { CLE_UNIVERSITE } from '../parcours/parcours';
@@ -32,6 +32,17 @@ const ligne = (element: HTMLElement, titre: string) => {
 };
 
 describe('Comparer', () => {
+  it('ne cherche pas d’équivalent pour un cours libre', async () => {
+    const { element } = await rendre({
+      adresse: 'u=exemple-aa',
+      aFaireEnEchange: ['EXM1000', 'Cours libre 1'],
+      auChoix: { '6 cr. au choix@': ['Cours libre 1'] },
+      fichiers: { ...fichiers, [GRILLE_EXEMPLE]: GRILLE_A_REMPLIR, 'data/options/EXA.json': OPTIONS },
+    });
+    expect(ligne(element, 'EXM1000')).toEqual(['Bonne équivalence']);
+    expect(texte(element)).not.toContain('Cours libre');
+  });
+
   it('met côte à côte les cours à faire et les faits MoveOn, avec leur source', async () => {
     const { element } = await rendre({ adresse: 'u=exemple-aa,exemple-bb,inconnue' });
     expect([...element.querySelectorAll('thead th a')].map(texte)).toEqual(universites.slice(0, 2).map((u) => u.nom));

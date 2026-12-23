@@ -2,7 +2,47 @@
   margin-top: var(--e3);
 }
 
-.aucun {
+.col-liste h2 + .petit {
+  margin-top: var(--e1);
+}
+
+.manque {
+  margin-top: var(--e4);
+}
+
+/* Une case par cours à choisir, dessinée comme une case vide de la grille. */
+.cases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e3);
+  margin-top: var(--e3);
+}
+
+.cases li {
+  max-width: none;
+}
+
+.cases a {
+  display: grid;
+  place-items: center;
+  min-height: calc(2 * var(--e7));
+  padding: var(--e3);
+  border: 1px dashed var(--contour);
+  border-radius: var(--r-bloc);
+  background: var(--surface);
+  font-weight: 600;
+  text-align: center;
+}
+
+.cases a:hover {
+  border-color: var(--primaire);
+}
+
+.pour {
+  margin-top: var(--e1);
+}
+
+.autres {
   margin-top: var(--e3);
 }
 

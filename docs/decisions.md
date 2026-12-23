@@ -14,6 +14,31 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
 - **Rien qui imite Polytechnique** : ni logo, ni rouge de Poly. La mention « Projet étudiant non officiel » est dans le README ;
   elle a quitté le site le 23 décembre 2026, à la demande de l'utilisateur.
 
+## 23 décembre 2026 : deuxième essai du site
+
+### LOG8371E est LOG8371
+Les grilles de 2023 et de 2024 écrivent « LOG8371E OU LOG8371 » : c'est le même cours, en anglais. Seul LOG8371 est publié, et
+ces grilles passent de 123 à 120 crédits. Les transcriptions gardent les deux, comme le PDF. Un choix déjà fait suit LOG8371.
+
+### Les cours libres
+La case « Cours au choix (6 crédits) » d'une concentration accepte aussi, selon Poly, des « cours hors établissement » : elle peut
+recevoir un ou deux cours libres, à prendre dans n'importe quel domaine à l'université d'accueil.
+- En mode « À faire en échange », un clic coche la case. Dans l'autre mode, le panneau propose le cours libre en premier.
+- Un cours libre n'existe qu'en échange : sorti de l'échange, sa case redevient vide. Il compte ses 3 crédits, mais ni l'étape
+  Université ni la comparaison ne lui cherchent un équivalent.
+- À l'étape Correspondance, il se choisit parmi tous les cours de l'université, sauf ceux qui ont une équivalence élevée ou moyenne
+  avec un cours de la grille. Ceux d'équivalence faible restent, en dernier, avec le cours de la grille du même domaine.
+- La case de 3 crédits (GBM1611, MEC1210, PHS1101 ou PHS4700) garde sa liste fermée : Poly n'y accepte rien d'autre.
+
+### Des cours recommandés
+« Recommandés ici » remplace « À envisager aussi ». Il part des cours de l'université : ceux qui ont une équivalence élevée ou
+moyenne avec un cours de Poly encore à faire, dans la grille ou pour une case vide. Retenir un cours au choix lui donne sa case. Une
+orientation pas encore commencée n'est jamais choisie à la place de l'étudiant.
+
+### Sous 12 crédits, des cases à remplir
+Dans Correspondance, une case « Choisir un autre cours » par tranche de 3 crédits qui manque mène à la grille, déjà en mode
+« À faire en échange ».
+
 ## 23 décembre 2026 : après l'essai du site
 
 L'utilisateur a essayé le site en local, écran par écran. Ces choix viennent de ses remarques et remplacent, quand ils les
@@ -55,12 +80,12 @@ université ne comptent toujours que les équivalences élevées et moyennes, si
 ### Sans description, le titre seul
 Quand une des deux descriptions n'est pas publiée, les titres ont été lus un à un (`data/mvp/titres-semblables.json`). Les cours du
 même sujet sont donnés comme « Équivalence faible », jamais plus : 980 paires. Le site n'affiche alors ni notions ni pourcentage,
-et écrit « Description non disponible ». Huit cours de Poly de 2022 à 2024 que la page du programme ne décrit plus reprennent les
+et écrit « Description non disponible ». Sept cours de Poly de 2022 à 2024 que la page du programme ne décrit plus reprennent les
 paires du cours décrit de même titre, ramenées à « faible ».
 
 ### Les cours de cycles supérieurs d'Asie sortent du site
 Un étudiant de bac n'y a pas droit : 1 230 cours retirés. L'Europe garde les siens (choix de l'utilisateur). INF8801A y perd son
-seul équivalent : 95 cours de Poly sur 116 en ont un, élevé ou moyen.
+seul équivalent : 95 cours de Poly sur 115 en ont un, élevé ou moyen.
 
 ### Les descriptions en coréen, en chinois et en allemand, traduites
 Comme celles en français, elles sont traduites pour le calcul et comparées. Les 38 bonnes équivalences nouvelles ont eu un second

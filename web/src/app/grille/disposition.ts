@@ -45,7 +45,7 @@ export interface Trimestres {
   titre: string;
   credits: number;
   elements: Element[];
-  /** Les cours qu'un clic sur le titre coche : ceux du trimestre, sans le stage d'été. */
+  /** Les cours qu'un clic sur le titre coche : ceux du trimestre, sans le stage d'été ni les cours libres (jamais « complétés »). */
   sigles: string[];
 }
 
@@ -89,7 +89,7 @@ export function trimestresDe(grille: GrilleAffichee): Trimestres[] {
       titre: titre ?? numerote(position),
       credits: elements.reduce((t, e) => t + (e.cours?.credits ?? e.emplacement?.credits ?? 0), 0),
       elements: [...elements, ...stages],
-      sigles: elements.flatMap((e) => (e.cours ? [e.cours.sigle] : [])),
+      sigles: elements.flatMap((e) => (e.cours && !e.cours.libre ? [e.cours.sigle] : [])),
     }));
 }
 

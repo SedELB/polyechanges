@@ -41,20 +41,24 @@
                   <li>
                     <div class="depart">
                       <span class="code">{{ r.cours.sigle }}</span>
-                      <span>{{ r.cours.titre }}</span>
+                      <span>{{ r.titre }}</span>
                       <span class="petit secondaire">{{ r.cours.credits ?? 'Non disponible' }} cr. à Poly</span>
                     </div>
                     <div class="entre">
                       <span class="visuellement-cache">vers</span>
-                      <span class="avis" [class]="r.avis.ton">{{ r.avis.texte }}</span>
+                      @if (r.avis; as avis) {
+                        <span class="avis" [class]="avis.ton">{{ avis.texte }}</span>
+                      } @else {
+                        <span class="avis secondaire">Au choix</span>
+                      }
                     </div>
                     <div class="arrivee">
-                      <span class="code">{{ r.hote?.code ?? r.paire.coursHote }}</span>
+                      <span class="code">{{ r.hote?.code ?? r.coursHote }}</span>
                       <span>{{ r.hote?.titre ?? 'Titre Non disponible' }}</span>
                       @if (r.hote?.titreOriginal; as original) {
                         <span class="petit secondaire">Titre original : <span lang="ko">{{ original }}</span></span>
                       }
-                      @if (r.paire.horsListe) {
+                      @if (r.paire?.horsListe) {
                         <span class="petit alerte">{{ horsListe }}</span>
                       }
                       @if (r.hote; as h) {

@@ -47,7 +47,7 @@
                 </td>
               }
             </tr>
-            @for (c of dossier.enEchange(); track c.sigle) {
+            @for (c of dossier.aComparer(); track c.sigle) {
               <tr>
                 <th scope="row">
                   <a routerLink="/equivalences" [queryParams]="{ cours: c.sigle }">{{ c.sigle }}</a>

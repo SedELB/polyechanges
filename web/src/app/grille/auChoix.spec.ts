@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { GRILLE, GRILLE_A_REMPLIR, OPTIONS } from '../../testing/donnees-exemple';
 import { CHOIX_VIDE, type ChoixGrille } from '../parcours/parcours';
-import { casesDe, coursDe, dAutreOrientation, emplacementsDe, estLibre, etatOption, grilleAvecChoix, orientationDe, poser, retirer } from './auChoix';
+import { casesDe, coursDe, dAutreOrientation, emplacementsDe, estLibre, etatOption, grilleAvecChoix, orientationDe, poser, poserLibre, retirer } from './auChoix';
+import { trimestresDe } from './disposition';
 import { basculer, choixDansLaGrille, totalCredits } from './regles';
 
 const cases = casesDe(GRILLE_A_REMPLIR, OPTIONS);
@@ -31,6 +32,35 @@ describe('casesDe', () => {
   it('une liste d’une autre école n’est pas libre, et garde son ordre', () => {
     expect(estLibre({ ...LIBRE.listes[0], autres: ['Cours 4-084-95 (HEC)'] })).toBe(false);
     expect(coursDe(SPE.listes[0], OPTIONS).map((c) => c.sigle)).toEqual(['OPT1', 'OPT2', 'OPT3', 'EXM3000', 'OPT4']);
+  });
+});
+
+describe('un cours libre', () => {
+  const [un, deux] = emplacementsDe(GRILLE_A_REMPLIR).filter((e) => e.cle === LIBRE.cle);
+
+  it('va seulement dans une case où Poly accepte un autre établissement', () => {
+    expect(cases.filter((c) => c.libre)).toEqual([LIBRE]);
+  });
+
+  it('entre dans la grille et dans l’échange, avec les crédits de sa case, chacun sous son nom', () => {
+    const premier = poserLibre(CHOIX_VIDE, cases, GRILLE_A_REMPLIR, un);
+    const { sigle, choix } = poserLibre(premier.choix, cases, affichee(premier.choix), deux);
+    expect([premier.sigle, sigle]).toEqual(['Cours libre 1', 'Cours libre 2']);
+    expect(choix.aFaireEnEchange).toEqual(['Cours libre 1', 'Cours libre 2']);
+    expect(affichee(choix).cours.at(-1)).toMatchObject({ libre: true, credits: 3, case: LIBRE.cle, rang: 1, prealables: [] });
+    expect(totalCredits(affichee(choix), choix, 'echange')).toBe(6);
+  });
+
+  it('laisse sa case vide dès qu’il sort de l’échange, et cède la place à un cours de Poly', () => {
+    const { choix } = poserLibre(CHOIX_VIDE, cases, GRILLE_A_REMPLIR, un);
+    expect(affichee({ ...choix, aFaireEnEchange: [] }).cours).toHaveLength(GRILLE.cours.length);
+    expect(mettre(choix, LIBRE, 'MAT1', null, 0)).toMatchObject({ aFaireEnEchange: ['MAT1'], auChoix: { [LIBRE.cle]: ['MAT1'] } });
+  });
+
+  it('ne se coche pas avec son trimestre : il ne peut pas être « Déjà complété »', () => {
+    const { choix } = poserLibre(CHOIX_VIDE, cases, GRILLE_A_REMPLIR, un);
+    const trimestre = trimestresDe(affichee(choix)).find((t) => t.elements.some((e) => e.cours?.libre));
+    expect(trimestre?.sigles).toEqual([]);
   });
 });
 
