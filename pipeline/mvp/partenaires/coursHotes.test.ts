@@ -184,6 +184,51 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           79,
           78,
         ],
+        [
+          "ceske-vysoke-uceni-technicke-v-praze-cz",
+          183,
+          171,
+        ],
+        [
+          "eurecom-fr",
+          68,
+          68,
+        ],
+        [
+          "karlsruher-institut-fur-technologie-de",
+          86,
+          86,
+        ],
+        [
+          "politecnico-di-torino-it",
+          147,
+          147,
+        ],
+        [
+          "technische-universitat-munchen-tum-de",
+          190,
+          180,
+        ],
+        [
+          "trinity-college-dublin-ie",
+          61,
+          61,
+        ],
+        [
+          "universite-catholique-de-louvain-be",
+          136,
+          128,
+        ],
+        [
+          "universite-de-liege-be",
+          86,
+          85,
+        ],
+        [
+          "universite-libre-de-bruxelles-ecole-polytechnique-de-bruxelles-be",
+          144,
+          76,
+        ],
       ]
     `);
     for (const c of europe) {

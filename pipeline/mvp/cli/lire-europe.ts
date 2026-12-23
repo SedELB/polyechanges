@@ -16,17 +16,23 @@ import { sansAdresse } from '../partenaires/reprise.js';
 
 const DOSSIER_LECTEURS = 'pipeline/mvp/partenaires/europe';
 
+const ENTITES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ' };
+/** Certains sites encodent leurs textes deux fois : il reste « &amp; » une fois la page lue. */
+const sansEntites = (t: string): string => t.replace(/&(?:amp;)*(amp|lt|gt|quot|nbsp);/g, (_, e: string) => ENTITES[e]!);
+const nettoyer = (t: string): string => sansEntites(sansAdresse(t)).trim();
+
 function versCollecte(lu: CoursEurope): CoursCollecte {
   const { url, page, description, plan, langues, langueDescription, ...c } = lu;
   const source = { url, consulteLe: page.consulteLe.slice(0, 10) };
-  const texte = description && sansAdresse(description).trim();
+  const texte = description && nettoyer(description);
   return {
     ...c,
+    titre: sansEntites(c.titre),
     langues,
     source,
     description:
       texte && texte.length >= 20
-        ? { texte, plan: plan && sansAdresse(plan).trim(), langue: langueDescription, source: { ...source, sha256: page.sha256 } }
+        ? { texte, plan: plan && nettoyer(plan), langue: langueDescription, source: { ...source, sha256: page.sha256 } }
         : null,
   };
 }

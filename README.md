@@ -112,6 +112,8 @@ npm run dev        # http://localhost:4200
 | `npm run build` | Site statique dans `web/dist/web/browser` |
 | `npm run accord` | Mesure l'accord du critère avec les paires jugées |
 | `npm run donnees` | Recalcule les données (demande le modèle et les copies brutes, non versionnés) |
+| `npm run base` | Refait la base SQL des liens entre les cours (`data/base/polyechanges.sqlite`) et la page « Équivalences » |
+| `npm run lire-europe -- <universite>` | Relit le catalogue officiel d'une université d'Europe, poliment |
 
 ## Où regarder
 
