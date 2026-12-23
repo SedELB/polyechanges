@@ -1,17 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, untracked, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { type Correspondance, type CoursHote, LIBELLES_NON_COMPARE, raisonNonCompare } from '@shared/mvp';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { comparerPaires, type Correspondance, type CoursHote, LIBELLES_NON_COMPARE, placeDe, raisonNonCompare } from '@shared/mvp';
 import { map } from 'rxjs';
 import { Aide } from '../commun/aide';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
-import { donneesDe, ensemble } from '../commun/lecture';
+import { ensemble } from '../commun/lecture';
 import { MessagesService } from '../commun/messages';
 import { Suite } from '../commun/suite';
-import { blocsFaisables, nombreFaisables } from '../correspondance/faisables';
-import { nonComparees } from '../correspondance/non-comparees';
 import { avisCourt, PaireCours } from '../correspondance/paire';
 import { recommandations, separerCorrespondances } from '../donnees/correspondances';
 import type { CoursAffiche } from '../grille/auChoix';
@@ -29,9 +27,11 @@ function pourquoiNonCompare(cours: CoursAffiche): string | null {
 /** Un cours de Poly dans la liste de gauche. */
 interface Ligne {
   cours: CoursAffiche;
-  /** Le meilleur avis (« élevée » ou « moyenne »), ou `null`. */
+  /** Le meilleur avis, d'« élevée » à « très faible », ou `null` si le cours n'est pas comparé ici. */
   meilleur: string | null;
-  /** Ce qu'on lit quand rien n'est proposé. */
+  /** Vrai pour une équivalence élevée ou moyenne. */
+  solide: boolean;
+  /** Ce qu'on lit sans aucun cours proposé. */
   sans: string;
   retenu: boolean;
 }
@@ -56,55 +56,28 @@ export class EtapeCorrespondance {
   /** Les correspondances et les cours d'accueil : un seul squelette, une seule erreur. */
   protected readonly lectureCours = ensemble(this.dossier.lectureCorrespondances, this.dossier.lectureCoursHotes);
 
-  /** Les cours de l'université qui n'ont pas été comparés (absents de toute paire), regroupés par raison. */
-  protected readonly nonComparees = computed(() => {
-    const fichier = donneesDe(this.dossier.lectureCoursHotes());
-    return fichier ? nonComparees(fichier.cours, this.nomUniversite()) : null;
-  });
-
   /** Les deux listes de gauche, ou `null` tant que la grille ou les correspondances manquent. */
   protected readonly listes = computed(() => {
     const g = this.dossier.grille();
     const toutes = this.dossier.correspondances();
     if (!g || !toutes || this.dossier.lectureCoursHotes() === null) return null;
-    const { equivalentes } = separerCorrespondances(toutes, this.dossier.enEchange().map((c) => c.sigle));
+    const triees = [...toutes].sort(comparerPaires);
     const recos = recommandations(toutes, g.cours.map((c) => c.sigle), this.dossier.choix());
     const ligne = (cours: CoursAffiche, paires: readonly Correspondance[]): Ligne => {
       // Les paires sont triées : la première est la meilleure.
-      const meilleure = paires.find((p) => p.sigle === cours.sigle);
+      const meilleure = pourquoiNonCompare(cours) ? undefined : paires.find((p) => p.sigle === cours.sigle);
       return {
         cours,
         meilleur: meilleure ? avisCourt(meilleure) : null,
-        sans: pourquoiNonCompare(cours) ? 'non comparé' : 'aucun équivalent trouvé',
+        solide: !!meilleure && placeDe(meilleure) === 'equivalente',
+        sans: pourquoiNonCompare(cours) ? 'non comparé' : 'pas encore comparé',
         retenu: this.dossier.lignes().some((l) => l.cours.sigle === cours.sigle && l.retenu),
       };
     };
     return {
-      mesCours: this.dossier.enEchange().map((c) => ligne(c, equivalentes)),
+      mesCours: this.dossier.enEchange().map((c) => ligne(c, triees)),
       aEnvisager: g.cours.filter((c) => recos.some((p) => p.sigle === c.sigle)).map((c) => ligne(c, recos)),
     };
-  });
-
-  /** Combien de cours au choix, pour les cases de la grille, ont un équivalent ici. */
-  protected readonly auChoixFaisables = computed(() => {
-    const options = this.dossier.options();
-    const grille = this.dossier.grille();
-    if (!options || !grille) return 0;
-    const couverts = new Set(this.dossier.siglesCouverts(this.idUniversite() ?? ''));
-    return nombreFaisables(blocsFaisables(this.dossier.cases(), options, grille, couverts, this.dossier.choix()));
-  });
-
-  /** Le meilleur équivalent de chaque cours en échange qui n'a rien de retenu ; un cours d'accueil ne sert qu'une fois. */
-  protected readonly meilleurs = computed<Correspondance[]>(() => {
-    const lignes = this.dossier.lignes();
-    const pris = new Set(lignes.flatMap((l) => (l.retenu ? [l.retenu.paire.coursHote] : [])));
-    const { equivalentes } = separerCorrespondances(this.dossier.correspondances() ?? [], lignes.map((l) => l.cours.sigle));
-    return lignes.flatMap(({ cours, retenu }) => {
-      const p = retenu ? undefined : equivalentes.find((x) => x.sigle === cours.sigle && !pris.has(x.coursHote));
-      if (!p) return [];
-      pris.add(p.coursHote);
-      return [p];
-    });
   });
 
   /** Le cours ouvert est dans l'adresse (`?cours=`) : le bouton Retour du navigateur revient à la liste. */
@@ -130,26 +103,22 @@ export class EtapeCorrespondance {
     if (!ligne) return null;
     const { cours } = ligne;
     const { equivalentes, aPart, ecartees } = separerCorrespondances(toutes, [cours.sigle]);
-    const proche = ecartees.find((p) => p.plusProche) ?? null;
+    // Le plus proche d'abord : c'est lui qu'on propose quand rien d'autre ne ressemble au cours.
+    const tresFaibles = [...ecartees].sort((a, b) => Number(b.plusProche ?? false) - Number(a.plusProche ?? false));
+    const equivalents = [...equivalentes, ...aPart];
+    const raison = pourquoiNonCompare(cours);
+    const [premiere, ...autres] = raison ? [] : [...equivalents, ...tresFaibles];
     return {
       cours,
       enEchange: l.mesCours.includes(ligne),
-      raison: pourquoiNonCompare(cours),
-      premiere: equivalentes[0] ?? null,
-      proche,
+      raison,
+      premiere: premiere ?? null,
       groupes: [
-        { titre: 'Autres équivalences possibles', explication: '', paires: equivalentes.slice(1), ouvert: true },
+        { titre: 'Autres équivalences possibles', explication: '', paires: autres.filter((p) => equivalents.includes(p)), ouvert: true },
         {
-          titre: 'Cours qui ressemblent un peu',
-          explication: 'Même domaine, mais le contenu principal diffère.',
-          paires: aPart,
-          ouvert: equivalentes.length === 0,
-        },
-        {
-          titre: 'Écartés après relecture',
-          explication:
-            'Le calcul leur trouvait des notions communes, mais la relecture les juge non équivalents. Ce n’est pas un avis de Poly.',
-          paires: ecartees.filter((p) => p !== proche),
+          titre: 'Équivalences très faibles',
+          explication: 'Ces cours n’ont presque rien en commun avec le tien.',
+          paires: autres.filter((p) => tresFaibles.includes(p)),
           ouvert: false,
         },
       ]
@@ -160,16 +129,14 @@ export class EtapeCorrespondance {
   });
 
   protected readonly avisCourt = avisCourt;
+  private readonly routeur = inject(Router);
+  private readonly titreMesCours = viewChild<ElementRef<HTMLElement>>('titreMesCours');
   private readonly titreDetail = viewChild<ElementRef<HTMLElement>>('titreDetail');
   private dernier: string | null = null;
   private dernierTitre: HTMLElement | null = null;
 
   constructor() {
     this.dossier.demanderUniversites();
-    // Le nombre de cours au choix faisables arrive après les cours de la grille : il ne les retarde pas.
-    effect(() => {
-      if (this.listes()) untracked(() => this.dossier.demanderOptions());
-    });
     // Le cours ouvert par l'utilisateur reçoit le focus : il est lu, et visible sur téléphone.
     effect(() => {
       const sigle = this.coursAdresse();
@@ -192,11 +159,16 @@ export class EtapeCorrespondance {
     return this.dossier.lignes().some((l) => l.retenu?.paire.sigle === p.sigle && l.retenu.paire.coursHote === p.coursHote);
   }
 
-  protected retenirMeilleurs(): void {
+  /** Enlève un cours de l'échange, et le cours d'accueil retenu pour lui ; la case de la grille garde son cours. */
+  protected retirer(sigle: string): void {
     const avant = this.parcours.photo();
-    const paires = this.meilleurs();
-    for (const p of paires) this.parcours.retenir(p.sigle, p.coursHote);
-    this.messages.dire(`${paires.length} cours retenus`, () => this.parcours.restaurer(avant));
+    const choix = this.parcours.choix();
+    this.parcours.majChoix({ ...choix, aFaireEnEchange: choix.aFaireEnEchange.filter((s) => s !== sigle) });
+    this.parcours.retenir(sigle, null);
+    this.messages.dire(`${sigle} retiré de l’échange`, () => this.parcours.restaurer(avant));
+    if (this.coursAdresse() === sigle) void this.routeur.navigate([], { queryParams: {} });
+    // Le bouton cliqué disparaît avec sa ligne : le focus reste dans la liste.
+    this.titreMesCours()?.nativeElement.focus();
   }
 
   /** Retient le cours d'accueil (ou l'enlève) ; un cours seulement « à envisager » entre d'abord dans l'échange. */

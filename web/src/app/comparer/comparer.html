@@ -1,19 +1,14 @@
 <div class="page">
+  <a class="bouton retour" routerLink="/universite" [queryParams]="{ fiche: comparees().at(0)?.id ?? null }"
+    ><app-icone nom="gauche" [taille]="20" />{{ comparees().length > 0 ? 'Retour à ' + comparees()[0].nom : 'Retour aux universités' }}</a
+  >
   <div class="intro">
     <div>
       <h1>Compare des universités</h1>
-      <p class="secondaire">Jusqu’à {{ max }}, côte à côte. Les places, le GPA et les tests viennent du répertoire MoveOn de Poly.</p>
+      <p class="secondaire">Jusqu’à {{ max }}, côte à côte.</p>
     </div>
     @if (comparees().length < max && dossier.universites().length > 0) {
-      <div class="champ">
-        <label for="ajout">Ajouter une université</label>
-        <select id="ajout" #ajout (change)="ajouter(ajout.value); ajout.value = ''">
-          <option value="">Choisir…</option>
-          @for (u of autres(); track u.id) {
-            <option [value]="u.id">{{ u.nom }}{{ u.nombre >= 0 ? ' (' + u.nombre + ' cours équiv.)' : '' }}</option>
-          }
-        </select>
-      </div>
+      <app-combo id="ajout" etiquette="Ajouter une université" indice="Écris son nom ou son pays" [options]="autres()" (choisie)="ajouter($event)" />
     }
   </div>
 
@@ -23,8 +18,7 @@
     @if (comparees().length === 0) {
       <div class="vide">
         <h2>Aucune université à comparer</h2>
-        <p>Ajoute une université dans la liste, ou ouvre une fiche et touche « Comparer ».</p>
-        <a class="bouton" routerLink="/universite">Voir les universités</a>
+        <p>Écris le nom d’une université ou d’un pays dans « Ajouter une université ».</p>
       </div>
     } @else {
       <div class="cadre carte" tabindex="0" role="region" aria-label="Comparaison des universités">
@@ -42,7 +36,7 @@
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Cours de {{ dossier.grille() ? 'ta grille' : 'Poly' }} avec un équivalent</th>
+              <th scope="row">Cours de {{ dossier.grille() ? 'ta grille' : 'Poly' }} avec une bonne équivalence</th>
               @for (u of comparees(); track u.id) {
                 <td>
                   @if (equivalents(u.id); as e) {
@@ -63,9 +57,9 @@
                   <td>
                     @if (equivalents(u.id); as e) {
                       @if (e.includes(c.sigle)) {
-                        <span class="succes avec-icone"><app-icone nom="valide" [taille]="20" />Équivalent</span>
+                        <span class="succes avec-icone"><app-icone nom="valide" [taille]="20" />Bonne équivalence</span>
                       } @else {
-                        <span class="secondaire">Aucun</span>
+                        <span class="secondaire">Équivalence faible</span>
                       }
                     } @else {
                       <span class="non-disponible">Non comparés</span>
@@ -98,7 +92,7 @@
               @for (u of comparees(); track u.id) {
                 <td>
                   @if (source(u); as s) {
-                    <app-source [source]="s" libelle="Fiche MoveOn" />
+                    <app-source [source]="s" libelle="Répertoire MoveOn de Poly" />
                   }
                 </td>
               }
@@ -112,7 +106,7 @@
                   <div class="gestes">
                     @if (choisie(u.id)) {
                       <span class="succes avec-icone"><app-icone nom="valide" [taille]="20" />Choisie</span>
-                    } @else {
+                    } @else if (!dossier.avantUniversite()) {
                       <button type="button" class="bouton" (click)="choisir(u)">
                         Choisir<span class="visuellement-cache"> {{ u.nom }}</span>
                       </button>
@@ -127,10 +121,8 @@
           </tfoot>
         </table>
       </div>
-      @if (dossier.enEchange().length === 0) {
-        <p class="conseil">
-          <a routerLink="/grille">Coche tes cours « À faire en échange »</a> : tu verras lesquels ont un équivalent dans chaque université.
-        </p>
+      @if (dossier.avantUniversite(); as b) {
+        <p class="conseil">{{ b.titre }} pour pouvoir choisir une université. <a [routerLink]="b.vers">{{ b.libelle }}</a></p>
       }
     }
   }

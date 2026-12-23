@@ -80,7 +80,9 @@ describe('fichiers du site', () => {
       // Si l'université corrige sa page, ce test échoue : retirer l'exception.
       expect(texte(id)).toBe(texte(autre));
       const c = lire(`web/public/data/cours-hotes/${universite}.json`).cours.find((x: { code: string }) => x.code === code);
-      expect(c).toMatchObject({ comparaison: 'description-absente', lienDescription: null });
+      // Un cours de cycles supérieurs n'est plus publié du tout.
+      if (catalogue.find((x) => x._id === id)?.niveau === 'cycles-superieurs') expect(c).toBeUndefined();
+      else expect(c).toMatchObject({ comparaison: 'description-absente', lienDescription: null });
     }
   });
 
@@ -95,12 +97,14 @@ describe('fichiers du site', () => {
     }
   });
 
-  it('contiennent tous les cours décrits des catalogues, une seule fois', () => {
+  it('contiennent tous les cours décrits des catalogues, une seule fois, sans ceux de cycles supérieurs', () => {
     for (const u of ['kaist-kr', 'korea-kr', 'postech-kr', 'snu-kr']) {
       const codes: string[] = lire(`web/public/data/cours-hotes/${u}.json`).cours.map((c: { code: string }) => c.code);
       expect(new Set(codes).size, u).toBe(codes.length);
       const catalogue = lire(`data/catalogue/${u}.json`) as CoursCatalogue[];
-      expect(catalogue.filter((c) => c.description && ![c.code, ...c.autresCodes].some((x) => codes.includes(x))).map((c) => c._id)).toEqual([]);
+      const sup = new Set(catalogue.filter((c) => c.niveau === 'cycles-superieurs').map((c) => c.code));
+      expect(codes.filter((c) => sup.has(c)), u).toEqual([]);
+      expect(catalogue.filter((c) => c.description && !sup.has(c.code) && ![c.code, ...c.autresCodes].some((x) => codes.includes(x))).map((c) => c._id)).toEqual([]);
     }
   });
 

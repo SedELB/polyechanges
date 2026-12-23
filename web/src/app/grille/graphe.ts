@@ -19,7 +19,7 @@ import { SourceLien } from '../commun/source';
 import type { ChoixGrille, Mode } from '../parcours/parcours';
 import type { CoursAffiche, GrilleAffichee } from './auChoix';
 import { CaseARemplir } from './case';
-import { type Arete, CARTE, disposer } from './disposition';
+import { type Arete, disposer, estStage, MESURES, mesurer, trimestresDe } from './disposition';
 import { type Avertissement, modeDe } from './regles';
 import { NOM_MODE, phraseExigences } from './textes';
 
@@ -31,6 +31,8 @@ export interface Refus {
 }
 
 const LARGEUR_REFUS = 288;
+/** Hauteur de la barre du bas (4rem) et de l'espace qui la précède. */
+const BAS_ECRAN = 76;
 
 /**
  * La grille comme un plan de lignes : un cours par station, à sa place de la grille officielle (colonnes par
@@ -53,6 +55,8 @@ export class GrapheGrille {
   readonly caseOuverte = input<string | null>(null);
   readonly casesAutres = input<ReadonlySet<string>>(new Set());
   readonly clic = output<string>();
+  /** Un clic sur le titre d'une colonne : les cours du trimestre. */
+  readonly clicTrimestre = output<string[]>();
   readonly ouvrirCase = output<string>();
   readonly fermerRefus = output<void>();
 
@@ -62,20 +66,25 @@ export class GrapheGrille {
   readonly auDebut = signal(true);
   readonly aLaFin = signal(true);
 
-  protected readonly carte = CARTE;
-  protected readonly disposition = computed(() => disposer(this.grille()));
+  /** La place que l'écran laisse au plan : tout y tient quand c'est possible. */
+  private readonly place = signal({ largeur: 0, hauteur: 0 });
+  private readonly trimestres = computed(() => trimestresDe(this.grille()));
+  protected readonly mesures = computed(() => {
+    const { largeur, hauteur } = this.place();
+    const t = this.trimestres();
+    return largeur > 0 ? mesurer(largeur, hauteur, t.length, Math.max(0, ...t.map((c) => c.elements.length))) : MESURES;
+  });
+  protected readonly disposition = computed(() => disposer(this.grille(), this.mesures(), this.trimestres()));
   /** Cours survolé ou au focus : ses lignes sont mises en avant. */
   protected readonly actif = signal<string | null>(null);
   protected readonly averti = computed(() => new Set(this.avertissements().map((a) => a.cours.sigle)));
 
   /** Bandes alternées, une année sur deux. */
   protected readonly zones = computed(() => {
-    const { annees, largeur } = this.disposition();
-    return annees.map((a, i) => ({
-      x: i === 0 ? 0 : a.x - 22,
-      largeur: (annees[i + 1]?.x ?? largeur + 22) - 22 - (i === 0 ? 0 : a.x - 22),
-      teintee: i % 2 === 1,
-    }));
+    const { colonnes, largeur } = this.disposition();
+    const demi = this.mesures().ecartX / 2;
+    const debuts = colonnes.filter((c, i) => c.annee !== colonnes[i - 1]?.annee).map((c, i) => (i === 0 ? 0 : c.x - demi));
+    return debuts.map((x, i) => ({ x, largeur: (debuts[i + 1] ?? largeur) - x, teintee: i % 2 === 1 }));
   });
 
   /** Les lignes avec leur couleur ; celles de l'échange se dessinent en dernier, par-dessus les autres. */
@@ -90,23 +99,42 @@ export class GrapheGrille {
   protected readonly bulle = computed(() => {
     const r = this.refus();
     const d = this.disposition();
-    const n = d.noeuds.find((x) => x.genre === 'cours' && x.cours.sigle === r?.sigle);
+    const n = d.noeuds.find((x) => x.cours && x.cours.sigle === r?.sigle);
     if (!r || !n) return null;
-    return { ...r, x: Math.max(8, Math.min(n.x, d.largeur - LARGEUR_REFUS - 8)), y: n.y + 38 };
+    return { ...r, x: Math.max(8, Math.min(n.x, d.largeur - LARGEUR_REFUS - 8)), y: n.y + 32 };
   });
 
   protected readonly jamais = jamaisAuContrat;
+  protected readonly stage = estStage;
   protected readonly nomMode = NOM_MODE;
 
   constructor() {
     const fenetre = inject(DOCUMENT).defaultView;
     const destruction = inject(DestroyRef);
+    const ajuster = () => {
+      const e = this.cadre().nativeElement;
+      // La bordure ne compte pas ; la barre du bas de l'écran reste sous le plan.
+      const haut = e.getBoundingClientRect().top + (fenetre?.scrollY ?? 0);
+      const place = { largeur: e.clientWidth, hauteur: (fenetre?.innerHeight ?? 0) - haut - BAS_ECRAN };
+      const avant = this.place();
+      if (avant.largeur !== place.largeur || Math.abs(avant.hauteur - place.hauteur) > 1) this.place.set(place);
+      this.mesurerDefilement();
+    };
     afterNextRender(() => {
-      this.mesurer();
+      ajuster();
       if (!fenetre?.ResizeObserver) return;
-      const observateur = new fenetre.ResizeObserver(() => this.mesurer());
+      const observateur = new fenetre.ResizeObserver(ajuster);
       observateur.observe(this.cadre().nativeElement);
-      destruction.onDestroy(() => observateur.disconnect());
+      fenetre.addEventListener('resize', ajuster);
+      destruction.onDestroy(() => {
+        observateur.disconnect();
+        fenetre.removeEventListener('resize', ajuster);
+      });
+    });
+    // Le plan a changé de taille : ce qui défile est mesuré une fois redessiné.
+    afterRenderEffect(() => {
+      this.disposition();
+      this.mesurerDefilement();
     });
     // Le panneau rétrécit le plan : la case ouverte reste en vue.
     afterRenderEffect(() => {
@@ -127,7 +155,7 @@ export class GrapheGrille {
     e.scrollBy({ left: sens * e.clientWidth * 0.8 });
   }
 
-  protected mesurer(): void {
+  protected mesurerDefilement(): void {
     const e = this.cadre().nativeElement;
     this.auDebut.set(e.scrollLeft <= 1);
     this.aLaFin.set(e.scrollLeft + e.clientWidth >= e.scrollWidth - 1);
@@ -137,6 +165,11 @@ export class GrapheGrille {
   protected compris(sigle: string): void {
     this.fermerRefus.emit();
     this.cadre().nativeElement.querySelector<HTMLElement>(`[data-sigle="${sigle}"]`)?.focus({ preventScroll: true });
+  }
+
+  /** Vrai quand tous les cours du trimestre sont cochés dans le mode choisi. */
+  protected toutCoche(sigles: readonly string[]): boolean {
+    return sigles.length > 0 && sigles.every((s) => this.modeDe(s) === this.mode());
   }
 
   protected modeDe(sigle: string): Mode | null {
@@ -156,9 +189,9 @@ export class GrapheGrille {
 
   /** Sous le titre : crédits non publiés, puis ce que les lignes ne montrent pas. */
   protected texteBas(cours: CoursAffiche, horsGraphe: string | null): string | null {
-    // Une ligne chacun, en abrégé : la carte n'a pas la place pour plus.
+    // En abrégé, sur une ligne : le texte complet est au survol.
     const parties = [cours.credits === null ? 'Cr. : Non disponible' : null, horsGraphe?.replace(/ crédits/g, ' cr.')].filter(Boolean);
-    return parties.length ? parties.join('\n') : null;
+    return parties.length ? parties.join(' · ') : null;
   }
 
   protected relie(de: string, vers: string): boolean {

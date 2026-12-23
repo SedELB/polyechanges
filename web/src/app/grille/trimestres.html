@@ -19,11 +19,16 @@
 </div>
 
 @for (t of [trimestre()]; track t.titre) {
+  @if (t.sigles.length > 1) {
+    <button type="button" class="bouton tout" (click)="clicTrimestre.emit(t.sigles)">
+      {{ toutCoche(t.sigles) ? 'Tout décocher' : 'Tout cocher' }}<span class="visuellement-cache"> : {{ t.titre }}</span>
+    </button>
+  }
   <ul class="fiches" (touchstart)="toucher($event)" (touchend)="lacher($event)">
     @for (e of t.elements; track e.id) {
-      @if ('cours' in e) {
-        @let c = e.cours;
+      @if (e.cours; as c) {
         @let m = modeDe(c.sigle);
+        @let place = e.emplacement;
         <li>
           <button
             type="button"
@@ -31,8 +36,10 @@
             [attr.data-sigle]="c.sigle"
             [class.complete]="m === 'complete'"
             [class.echange]="m === 'echange'"
-            [attr.aria-pressed]="m === mode()"
-            (click)="clic.emit(c.sigle)"
+            [attr.data-case]="place?.id"
+            [attr.aria-pressed]="place ? null : m === mode()"
+            [attr.aria-expanded]="place ? caseOuverte() === place.id : null"
+            (click)="place ? ouvrirCase.emit(place.id) : clic.emit(c.sigle)"
           >
             <span class="sigle">{{ c.sigle }}</span>
             <span class="etat">
@@ -44,6 +51,9 @@
             <span class="titre">{{ c.titre }}</span>
             @if (details(c); as d) {
               <span class="details">{{ d }}</span>
+            }
+            @if (place) {
+              <span class="details changer">Changer de cours</span>
             }
           </button>
           @if (avertissement(c.sigle); as a) {
@@ -64,9 +74,9 @@
       } @else {
         <li>
           <app-case
-            [place]="e.place"
-            [ouverte]="caseOuverte() === e.place.cle"
-            [autre]="casesAutres().has(e.place.cle)"
+            [place]="e.emplacement!"
+            [ouverte]="caseOuverte() === e.emplacement!.id"
+            [autre]="casesAutres().has(e.emplacement!.cle)"
             (ouvrir)="ouvrirCase.emit($event)"
           />
         </li>

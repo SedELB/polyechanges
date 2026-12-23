@@ -105,7 +105,7 @@ export interface CoursGrille {
   corequis: Exigence[];
   /** Document d'où viennent titre, crédits, heures, PRE et CO du cours. */
   source: Source;
-  /** Présent quand la page du programme ne publie pas la description du cours : il ne peut être comparé à rien. */
+  /** Présent quand la page du programme ne publie pas la description du cours : il n'est comparé que par son titre. */
   sansDescription?: true;
 }
 
@@ -246,10 +246,10 @@ export interface CoursHote {
   langues?: ('en' | 'fr')[];
   /**
    * Le cours a-t-il été comparé aux cours des grilles ? `'comparee'`, sinon la raison (décisions du 14 et du
-   * 15 déc. 2026) : `'description-absente'` (aucune page lue ne la publie), `'description-coreen-seulement'` (le
-   * modèle du critère ne lit que l'anglais ; à afficher « Description en coréen seulement : non comparée »),
-   * `'description-chinois-seulement'` (même raison, universités de Taïwan), `'description-francais-seulement'` et
-   * `'description-autre-langue'` (même raison, Europe),
+   * 15 déc. 2026) : `'description-absente'` (aucune page lue ne la publie : seul son titre a pu servir,
+   * `Correspondance.titreSeul`), `'description-coreen-seulement'`, `'description-chinois-seulement'`,
+   * `'description-francais-seulement'` et `'description-autre-langue'` (le modèle du critère ne lit que l'anglais, et
+   * la description n'est pas encore traduite),
    * `'cycles-superieurs-fermes'` (cours de cycles supérieurs d'une université qui les ferme aux étudiants de bac).
    */
   comparaison: ComparaisonCoursHote;
@@ -316,9 +316,14 @@ export interface Correspondance {
   horsListe?: true;
   /**
    * L'université n'a aucun équivalent, même faible, pour ce cours de Poly : voici celui de ses cours dont la description
-   * ressemble le plus à la sienne. Jugé non équivalent : à afficher « Le plus proche, pas un équivalent ».
+   * ressemble le plus à la sienne. Jugé non équivalent : à afficher « Équivalence très faible ».
    */
   plusProche?: true;
+  /**
+   * Une des deux descriptions n'est pas publiée : seuls les titres ont été comparés. Le % vaut 0 et les listes de
+   * notions sont vides : à afficher « Description non disponible », sans %.
+   */
+  titreSeul?: true;
   /** Relecture des deux descriptions, sans voir le % ; `null` = non relue. */
   relecture: Relecture | null;
 }
@@ -386,6 +391,8 @@ export interface Equivalent {
   /** Notions couvertes, en % arrondi. */
   pourcentage: number;
   horsListe?: true;
+  /** `Correspondance.titreSeul`. */
+  titreSeul?: true;
 }
 
 /** Les équivalents d'un cours de Poly, du meilleur au moins bon. Fichier : `equivalences/<sigle>.json`. */

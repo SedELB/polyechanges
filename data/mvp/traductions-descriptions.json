@@ -1,5 +1,5 @@
 {
- "methode": "Claude Sonnet, une fiche à la fois, sans rien ajouter ni résumer ; relues par script (aucune absente, longueur comparable). Elles ne servent qu'au calcul des notions : les juges lisent le texte publié.",
+ "methode": "Claude Sonnet, une fiche à la fois, sans rien ajouter ni résumer ; relues par script (aucune absente, longueur comparable). Elles ne servent qu'au calcul des notions : les juges lisent le texte publié. Ajout du 23 déc. 2026 : les textes en français de l’ENSIMAG et en allemand de Clausthal, traduits par Claude Opus ; les textes en coréen et en chinois, avec leur traduction du catalogue (data/catalogue). Les traductions des fiches POSTECH restent hors de git, comme les fiches.",
  "descriptions": {
   "centrale-mediterranee-ex-ecole-centrale-marseille-fr|L3X4QJ8H": {
    "titre": "Wave-Based Imaging and Therapies",
@@ -4620,6 +4620,462 @@
    "texte": "The aim of this course is to understand the basic principles of statistical reasoning, to know the main statistical techniques and to know how to apply them to data using the R software.",
    "plan": "Keywords: estimation, hypothesis testing, linear regression",
    "empreinte": "6358938ed853d4a5"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMA3D": {
+   "titre": "3D Animation Techniques and Motion Capture",
+   "texte": "Review of linear algebra for 3D animation. Forward kinematics, inverse kinematics. Keyframes and interpolation (Hermite, SLERP). Hierarchical representations and implementations of inverse kinematics. Surface animation (skinning, blending, barycentric coordinates). Implementation of skinning (introduction to the libigl library). Example of barycentric coordinates. Motion capture techniques. Reading and displaying data in BVH format. Example of a motion graph. Professional 3D animation software (Maya, Blender). Scripting and programming for Maya. Scripting and programming for Blender. Motion capture project using inertial measurement units (IMU). Reading and visualizing IMU data. Character animation from IMU data. Introduction to physical animation (particles, integration, rigid bodies). Presentation of a professional tool for physical motion editing.",
+   "plan": "The aim of this course is to cover a set of fundamental techniques needed for 3D animation. The course focuses on character animation with an opening to general physical animation. It addresses the necessary mathematical concepts and presents their use in the professional software Autodesk Maya and Blender. The practical part deals with the use of motion capture data.",
+   "empreinte": "1deefd88c9777fef"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMAA": {
+   "titre": "Advanced Algorithms",
+   "texte": "Cache algorithms: cache-aware and cache-oblivious algorithms. Dynamic programming. Parallel algorithms: depth computation, divide and conquer. Randomized algorithms. Approximation algorithms. Work stealing.",
+   "plan": "The advanced algorithms course aims to familiarize students with modern algorithmic techniques. It extends classical techniques and cost models with more complex models that take into account memory hierarchies and the parallelism intrinsic to modern architectures.",
+   "empreinte": "89ac15d8597779fa"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMACSCS": {
+   "titre": "Code Analysis for Safety, Compilation and Security",
+   "texte": "Comparative semantics of programming languages (C, Java, Rust, etc.). Formalization of axiomatic semantics and of deductive program verification (Floyd-Hoare-Dijkstra logic). Theory of abstract interpretation techniques and data-flow analyses. Examples: value analysis, live variables, proper initialization and taint analysis. Application to the dependability of critical systems. Application to middle-end compiler optimizations (e.g. constant propagation, dead code elimination). Application security: attacks, exploitability and protections. Tools for penetration testing.",
+   "plan": "This course introduces formal methods for code analysis (deductive verification, abstract interpretation, symbolic execution) and their applications to dependability, code optimization at compile time (middle-end) and software security (including testing and reverse engineering techniques). Several labs accompany the course (program proofs, attacks and code hardening techniques, reverse engineering and buffer overflow attack) with state-of-the-art tools (WP and EVA plugins of Frama-C, Klee, Ghidra, etc.). The course presents a unified theoretical framework for program verification and analysis.",
+   "empreinte": "52e83e9b9fc985d2"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMAFSI": {
+   "titre": "Fourier Analysis for Signals and Images",
+   "texte": "Fourier transforms of functions, analog filtering. Introduction to distributions, Fourier transforms of distributions, digital filtering, Z-transform. Sampling: from continuous to discrete. Random signals. Time-frequency analysis, wavelets. Notions of signal approximation and estimation: coding and compression.",
+   "plan": "The aim of this course is to give students the fundamental mathematical elements for the analysis and processing of digital signals. Fourier analysis is the first part of the course, then signal sampling. Random signals and time-frequency analysis form the last part.",
+   "empreinte": "3ab60a2713e448cb"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMAPP": {
+   "titre": "Parallel Algorithms and Programming",
+   "texte": "This course does not include the programming of accelerators such as GPUs (Cuda, OpenCL), which is covered by another course. Four environments are used. OpenMP: levels of integration with the compiler and the runtime (vectorization, FORALL, parallel sections, tasks, dependencies between tasks, memory sharing). MPI: message passing and synchronization (point-to-point communications, collectives, direct remote reads and writes, synchronous and asynchronous). Channels (Go): synchronization patterns (selection, OR, fan-out, fan-in, pipeline, T, sequence). One other among Rust (Fold), Fortran (PGAS), C++ (async, task, future, promise), Ada (tasks, guards), Raku (Supplies), Haskell, Scala (Agent), Kokkos, Chapel, etc.",
+   "plan": "The aim of this course is to present and practise the important variants of parallel programming, and the central algorithmic notions in this kind of programming.",
+   "empreinte": "c06e2cc27d33a5fe"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMARCHP": {
+   "titre": "Hardware Architecture of Single-Core and Multi-Core Processors",
+   "texte": "Study of a communication bus: notions of master, slave and arbiter. Architecture of simple pipelined RISC processors, based on the MIPS R3000 with a 5-stage pipeline. Caches, replacement policy, write policy. Virtual memory, TLB, MMU. SMP/MP multiprocessors, hardware support for memory coherence and consistency, and for locking. Detailed presentation of the hardware acceleration techniques used in processor architectures such as x86-64, ARM Axx, Power, etc. Out-of-order execution, scheduling. Register renaming. Speculation techniques: branch prediction, value prediction. Presentation of side-channel attacks such as Spectre and Meltdown. VLIW processors for energy efficiency. SIMD extensions to improve fine-grained parallel processing.",
+   "plan": "The aim of this course is to detail the hardware mechanisms used for the optimized execution of computer programs. These mechanisms greatly increase the performance of processors and of on-chip and on-board communications. They are also needed to understand system-level problems such as parallel programming or virtual memory support. Know the architectures of accelerators specialized for signal and image processing, such as VLIW and SIMD.",
+   "empreinte": "c0a9e5c289cca3ec"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMCII": {
+   "titre": "Counter-Introduction to AI",
+   "texte": "The course has both a large technical part, needed to understand how the systems work and put into practice in a development project, and a humanities and social sciences part. Artificial Intelligence 101: introduction to neural network learning algorithms and application to a development project. Materiality of AI and associated impacts. Application of measurement and life cycle analysis to Artificial Intelligence. Indirect impacts and social consequences of the life cycle of Artificial Intelligence systems. Dependencies of Artificial Intelligence on hardware, resources, data and humans. Science and technology studies (STS) views on these dependencies.",
+   "plan": "Have a good technical knowledge of how consumer AI systems work (in particular generative ones). Make a quantitative analysis (life cycle assessment) of the environmental impacts of an AI system and evaluate the limits of such an analysis. Understand all the dependencies of these systems on materials, energy, water and labour.",
+   "empreinte": "5a78e80d02b147d8"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMCOMP": {
+   "titre": "Compilation",
+   "texte": "The course presents the following concepts: role and architecture of a compiler; lexical and syntax analysis; semantic analysis, typing; data structures of a compiler (intermediate representations): syntax trees, control flow graph, SSA form; code generation to assembly with register allocation. These concepts are put into practice in labs through the construction of a compiler for a small imperative language.",
+   "plan": "Understand programming languages beyond syntactic aspects. Implement a simple compiler. Correctly interpret the error messages of a compiler.",
+   "empreinte": "a29632874e14614a"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMCSNE": {
+   "titre": "Designing Ethical Digital Services",
+   "texte": "Understand the links between the social effects of algorithms and technical choices. Write and analyse algorithms from an ethical perspective. Principles and standards of ecodesign, accessibility of digital services, respect for privacy.",
+   "plan": "Analyse the social effects of algorithms through a few examples, and understand how these effects are linked to design choices. Practise writing algorithms from a perspective of social and environmental sustainability. Explore different design approaches. Learn the rules of ecodesign, accessibility and personal data protection.",
+   "empreinte": "744a0b1f4628f78e"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMCXX": {
+   "titre": "C++ for Applied Mathematics",
+   "texte": "This module is organized around fundamental lectures on the language and practical work. Presentation of the language and of C++ programming tools. Introduction to Makefile. Valgrind and Gprof. Introduction to classes. Operator overloading: unary, binary, ternary, internal and external operators. Templates. Software design. Design diagrams. Design patterns.",
+   "plan": "In this module, students meet the basics of C++ programming in the context of applied mathematics. The course highlights the differences with other languages learned during the program and some strengths and weaknesses of C++. The main aspects covered are operators and template programming.",
+   "empreinte": "1bb70613ae9f4313"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMET": {
+   "titre": "Ethics of Technology",
+   "texte": "Is the engineer a scientist? When their work serves an organization, can the knowledge they use and produce be considered neutral? What is the responsibility of engineers? Is this responsibility only a constraint, based on imposed normative principles, or can it open possibilities for action and change? The course explores: the distinctions between ethics and science, science and politics, fact and value, objectivity and subjectivity, and their critique; the classical philosophical approaches of a few great authors: Aristotle (ethics), Kant (deontology), Mill and Bentham (utilitarianism); the modern and postmodern currents developed during the 20th century, such as environmental ethics, ethics of care and bioethics, ethics of technology, engineering ethics; reference points to foster reflexivity and judgement, including in the face of complex problems. The course combines theory, case studies and role play.",
+   "plan": "Understand ethics as a concept and a discipline, and how it concerns science and engineering. Discover the classical, modern and postmodern philosophical currents dealing with ethics. Produce ethical reasoning in complex situations. Reason, argue and debate on ethical questions linked to the engineering profession.",
+   "empreinte": "0af367a9134f895a"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMFAB1": {
+   "titre": "Fablab and IoT Project",
+   "texte": "Computing that interacts with an environment, and robotics in general, is very different from classical computing where data is processed and files are produced. In a robot, programs read various sensors (camera, positions, speeds, temperature, pressure, etc.) and continuously produce actions (motor, steering control, sound, etc.). IoT objects, sensors connected to a network, belong to this category because they continuously sample information on their environment and communicate their data. These cyber-physical objects are typically found in satellites, flight computers, helicopters, drones, autonomous robots, appliances and home automation. From a technical point of view, Fablab projects cover: microcontroller programming, management of sensors and actuators; real time and real-time operating systems; real-time processing and the associated theory (signal and image processing, computer vision, AI); IoT communication. Projects are carried out independently, in groups of 4 to 5 students, who propose realistic specifications, specify the general architecture of the solution and build the code and the mechanical objects.",
+   "plan": "The aim of the Fablab and IoT projects, embedded robotics, is to create objects that contain computing and interact with a concrete environment. The projects are designed and built using a Fablab.",
+   "empreinte": "88f59d49fce744e8"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMFAB2": {
+   "titre": "Fablab and IoT Project",
+   "texte": "Computing that interacts with an environment, and robotics in general, is very different from classical computing where data is processed and files are produced. In a robot, programs read various sensors (camera, positions, speeds, temperature, pressure, etc.) and continuously produce actions (motor, steering control, sound, etc.). IoT objects, sensors connected to a network, belong to this category because they continuously sample information on their environment and communicate their data. These cyber-physical objects are typically found in satellites, flight computers, helicopters, drones, autonomous robots, appliances and home automation. From a technical point of view, Fablab projects cover: microcontroller programming, management of sensors and actuators; real time and real-time operating systems; real-time processing and the associated theory (signal and image processing, computer vision, AI); IoT communication. Projects are carried out independently, in groups of 4 to 5 students, who propose realistic specifications, specify the general architecture of the solution and build the code and the mechanical objects.",
+   "plan": "The aim of the Fablab and IoT projects, embedded robotics, is to create objects that contain computing and interact with a concrete environment. The projects are designed and built using a Fablab.",
+   "empreinte": "9d7f7ecd0cb49ab6"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMFIIHM": {
+   "titre": "Foundations of Human-Computer Interaction Engineering",
+   "texte": "The notions developed are: needs analysis, field study, human-centred design, ergonomic criteria, prototyping, predictive evaluation, experimental evaluation, software architecture. After raising students' awareness of the quality of human-computer interaction and of the risks of poor quality, the course develops the key methods, models and tools of user-centred design. Analysis: theoretical (cognitive psychology, ergonomics) and practical (field analysis) reference points to define the problem and the constraints on the solution (models of the user, the environment and the platform; functional and non-functional requirements). Design: methodological reference points (creativity techniques, multi-level modelling). Implementation: tools for mock-ups, rapid prototyping and development; software architecture models. Evaluation: predictive and experimental, qualitative and quantitative techniques. The teaching consists of a course and a project carried out in groups of 3 to 4 people during the whole semester: analyse a need, design and prototype an interactive system, then evaluate it with a user experiment.",
+   "plan": "The aim is to make students aware of the elementary principles of software ergonomics and software engineering that apply to the analysis, design, implementation and evaluation of interactive systems. It is about mastering user-centred approaches to satisfy the properties of utility and usability in context, which are fundamental in the design and evaluation of user interfaces. The principles developed are applied to graphical user interfaces, including websites.",
+   "empreinte": "803d657a89984cda"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMFSGBD": {
+   "titre": "Internals of Database Management Systems",
+   "texte": "The relational model is very widespread and offers good performance if the physical schema is well configured (the work of the DBMS administrator), but scaling up is difficult. We study the internal structures of DBMSs to understand how to gain efficiency: storage media and data access, accelerating structures and indexes, query evaluation and optimization algorithms, and transaction management mechanisms. Object extensions of the relational model are also developed. Storage and indexing, triggers and stored procedures, query evaluation and optimization, labs with Oracle and MySQL, how transactions work, cache, project.",
+   "plan": "This course deals with how DBMSs work, in order to understand their characteristics and be able to use them efficiently.",
+   "empreinte": "1d141bb0f768a4fe"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMIAD": {
+   "titre": "AI and Data for Biology and Health",
+   "texte": "Five topics showing different applications of machine learning and data science to biomedicine, each taught by a researcher expert in the subject. High-dimensional machine learning for biomedicine: dimension reduction, model selection and validation, feature selection and stability problems for biomarker selection, control of the false discovery rate. Multi-omics for cancer, data integration, deconvolution. Biostatistics for cancer: patient stratification, survival predictions, biomarkers, public data and associated biases. Ecology: gene-climate association data, genetic offset, prediction of adaptation to the environment. Ecology: environmental DNA, inference of interaction networks, or metagenomics.",
+   "plan": "Statistical approaches and processing of massive and complex data in biology and health, with an emphasis on the contribution of modern methods (AI and deep learning) to many scientific fields.",
+   "empreinte": "613a39d175a08343"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMIIA": {
+   "titre": "Introduction to Artificial Intelligence",
+   "texte": "Introduction: overview, environmental and societal impacts; evaluation, metrics. Usual models and algorithms: unsupervised (EM, K-means); supervised (SVM, kernel methods, random forest); regularization (principles, Ridge, Lasso). Neural networks: perceptron, gradient descent, backpropagation; CNN classification; U-Net segmentation; sequential data (RNN, LSTM); generative models. Symbolic AI: propositional logic, first-order logic, reasoning, constraint programming.",
+   "plan": "This course aims to give an overview of the goals and methods of artificial intelligence. It covers the theoretical and practical aspects of using learning models and symbolic reasoning through lectures and many labs. The labs deal with concrete applications in various fields (biology, image processing, structured data).",
+   "empreinte": "3157ee13f182570e"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMIIV": {
+   "titre": "Introduction to Visual Computing",
+   "texte": "Rasterization-based rendering pipeline. Introduction to BRDF and shading. Representation of 3D objects (meshes). The concept of frame buffer. Reconstruction of a mesh from an image. Image formats. Camera model and calibration. 3D camera.",
+   "plan": "The aim of this course is to address the foundations of visual computing: the representation of 3D objects, rendering and computer vision. The first part focuses on rendering: represent a 3D scene, display 3D objects on the screen efficiently, compute the interaction between light and an object. The second part is devoted to the creation and manipulation of geometry (including 3D meshes): introduction to different representations of geometry, extraction of a point cloud from an image, reconstruction of a mesh from a point cloud, smoothing and simplification of a mesh. The third part is devoted to extracting data from images: image representation, filtering, camera calibration, projection of a point cloud onto an image.",
+   "empreinte": "bb44142659b7790a"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMIM": {
+   "titre": "Medical Imaging: Reconstruction, Visualization and Analysis",
+   "texte": "Medical imaging modalities: radiography (X-ray), CT scanner, MRI, ultrasound, functional and metabolic imaging, endoscopy. Part 1, tomography and 3D reconstruction: principles of reconstruction from 2D projection views, then practical work (Python labs, packages such as ITK/RTK). Part 2, visualization: volume rendering, isosurface extraction, Marching Cubes algorithms and 3D visualization techniques. Part 3, processing and analysis: classification, segmentation and registration, with conventional methods and deep learning approaches; presentation of the major methods and architectures, then practice (PyTorch labs on GPU) on real datasets. Precautions and limits: data quality and bias, regulatory and ethical constraints, limits of AI approaches in a clinical context.",
+   "plan": "Basics of medical imaging: introduction to acquisition methods and data types, then advanced techniques for processing, analysis (including deep learning) and interpretation.",
+   "empreinte": "3dbe5dcca5c64714"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMINNO": {
+   "titre": "Innovation",
+   "texte": "Four lectures: introduction to innovation projects and presentation of the challenge; analysis of the market and user needs; innovation management; inter-school competition. Eight tutorials: technology immersion, understanding the challenge and the technical issues; market immersion, exploring uses, first customer hypotheses; user analysis, personas, needs, exploratory tests; creativity workshop, idea generation and first solutions; project iterations (team coaching), development of concepts, back and forth between technology and market; formalization and structuring of the value proposition into a business model; final presentation and feedback for the pitch competition.",
+   "plan": "This course is an introduction to the dynamics and challenges of innovation management. Students acquire knowledge while concretely experiencing an innovation process in project mode. They work in teams on a technical challenge and, through successive iterations, propose a relevant application of the technology. The aim is to design a product or service that shows a real fit between a technology and a market. The deliverable is the formulation of a value proposition that can be the basis of a business model.",
+   "empreinte": "20975af2e57be02c"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMLOG": {
+   "titre": "Logic",
+   "texte": "Propositional logic: syntax of formulas, propositional symbols, connectives, interpretations, truth tables. Notions of model, satisfiability and validity of a formula; logical consequence. Formal systems. Natural deduction, Fitch system. Logical equivalence, formula transformations, normal forms. The SAT problem; DPLL algorithm. Propositional resolution. First-order logic: syntax: predicates, functions, variables, quantifiers. Semantics: interpretations, valuations, models, satisfiability, validity, consequence. Substitutions; Fitch system in first-order logic. Clausal forms, unification, resolution in first-order logic. Skolem forms, completeness of resolution, semi-decidability of first-order logic. First-order theories. Properties of binary relations: (anti)symmetry, (ir)reflexivity, transitivity. Equality. Notions of Peano arithmetic and idea of Gödel's incompleteness theorem. Satisfiability modulo theories. Other logics.",
+   "plan": "Logic plays a fundamental role in computer science in the specification, construction and verification of programs, as a programming language and in its close link with computability. It also plays a key role in artificial intelligence, databases and probability. The aim of the course is to give the basis for its use in these fields.",
+   "empreinte": "5956a7f8c1d3c04f"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMMB": {
+   "titre": "Introduction to Modelling in Biology and Bioinformatics",
+   "texte": "Basics of the sequence, structure, function paradigm and applications in modern integrative biology, for example identification of genetic variants of interest in large datasets and prediction of protein structures. Standard algorithms and tools in bioinformatics for sequence alignment and search: dynamic programming (Smith-Waterman and Needleman-Wunsch) and k-mers, use of the associated tools (Clustal, MAFFT, blast). Deterministic mechanistic modelling: biochemical reactions, ODEs. Basics of population biology: growth, selection, mutations; associated stochastic modelling.",
+   "plan": "This course presents the basics of biology for students in mathematics and computer science. The central concepts of molecular genetics and population biology are presented in computational form and handled with analytical mathematical tools (differential equations, probability and statistics) or simulation. The central algorithms and tools of bioinformatics are also introduced.",
+   "empreinte": "0496394f191c71a4"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMMG": {
+   "titre": "Geometric Modelling",
+   "texte": "A large project in pairs puts into practice the algorithms seen in class. Basic notions of affine geometry and differential geometry. Curves in geometric design. Surfaces in geometric design. Spline interpolation and approximation. Applications: free-form shape editors (Adobe Illustrator, Inkscape, etc.), robotics, 2D animation, design from sketches and 3D sketching, shape reconstruction.",
+   "plan": "This course introduces students to the fundamental principles of geometric modelling, with emphasis on the parametric representation of curves. It explores in detail Bézier curves and B-splines, essential tools in computer-aided design (CAD). Students learn to apply geometric design, interpolation and approximation techniques to create and adjust complex shapes. These methods have major applications in engineering, 3D animation, virtual reality, industrial design, prototyping and 3D printing.",
+   "empreinte": "26217eb67a65fd2e"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMMIS": {
+   "titre": "Environmental Impacts of Digital Technology",
+   "texte": "The course deals with both theory and practice. In particular, impact measurement methodologies are illustrated with practical cases (for example Python programs for the consumption measurement part). Topics: introduction to measuring the power consumption of programs (physical devices and software probes). Introduction to life cycle assessment (LCA) and application to digital technology. Rebound effect, indirect impacts and methodologies for analysing these effects. Critical views on impact taxonomies and evaluation methodologies. Introduction to the sociology of quantification. Study of prospective scenarios (ADEME, RTE, etc.).",
+   "plan": "This course is devoted to the analysis of the environmental impacts of digital technology. Its aims are to introduce the usual impact measurement methodologies, from measuring the power consumption of programs to analysing rebound and indirect effects, including life cycle assessment; to apply these methodologies to digital technology; and to explore their limits.",
+   "empreinte": "acfcb13fc513fdf7"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMMS": {
+   "titre": "Surface Modelling",
+   "texte": "This course gives a solid basis for understanding and implementing the main surface representation models (meshes, parametric surfaces, implicit surfaces, etc.) and the fundamental algorithms for processing and analysing 3D shapes. These tools are used in design, animation and simulation software and in research. Polygonal geometry processing: computational geometry (triangulations, surface meshes, Delaunay triangulation, Voronoi diagrams); geometric data structures; discrete differential geometry; mesh smoothing; parameterization, remeshing; mesh simplification; deformation methods; surface reconstruction. Surface models: notions of curves and surfaces, curvature; spline surfaces; Coons surfaces; subdivision surfaces: Catmull-Clark, Butterfly and Loop schemes; surfaces of arbitrary topology; geometry for architecture.",
+   "plan": "Surface modelling lies at the crossroads of computer science and applied mathematics. It consists in designing, representing and manipulating 3D shapes with algorithms and numerical techniques. The methods studied in this course are used in a wide variety of advanced technology sectors, such as industrial design and computer-aided manufacturing (CAD/CAM); creation of characters and environments for video games and animated films; physical and scientific simulation; virtual reality, digital sculpture and artistic creation; medical imaging and 3D reconstruction of real data.",
+   "empreinte": "f1f5d6d64d1e6579"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMMVAM": {
+   "titre": "Variational Methods Applied to Modelling",
+   "texte": "Introduction to modelling from a few examples: heat (1D/2D, stationary and time-dependent), transport, elasticity (Lamé), fluids (Stokes), fluid-structure coupling (flow around an elastic obstacle). Discussion of the mathematical difficulties specific to each type of phenomenon. Boundary value problems and variational formulations. Sobolev spaces. Stationary models, elliptic equations: variational framework, symmetric case and link with minimization, Green's formulas. Finite element method: basis functions, algorithms, implementation, a priori error analysis. Time-dependent models, parabolic equations: finite difference and finite element schemes.",
+   "plan": "Go deeper into modelling with partial differential equations and the numerical solution of these equations. Particular emphasis is placed on variational methods, including the finite element method. The theoretical foundations and the implementation of this method are studied. The final aim is to design a PDE model for a problem involving one or more physical phenomena, write it in variational form, choose a suitable approximation subspace and implement the solution in finite element software such as FreeFEM++.",
+   "empreinte": "01b199bdf47b0d46"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMOC": {
+   "titre": "Combinatorial Optimization",
+   "texte": "Maximum flow problem in a graph: Ford and Fulkerson algorithm and its variants, preflow algorithm and its variants. Minimum cost flow problem, primal simplex algorithm and primal-dual algorithm. Shortest path problems, general algorithm with detection of negative cycles. Maximum cardinality matching problem in a graph, Edmonds-Gallai theorem. Modelling of various optimization problems as flow problems. Min-max theorems related to flow problems. Description of the polyhedra associated with these problems.",
+   "plan": "In the first-year operations research course, a number of graph optimization algorithms were studied: shortest path algorithms in particular cases and minimum weight tree algorithms. In this course we study other graph problems: maximum flow, minimum cost flow, maximum cardinality and weight matching, and shortest paths in the general case. The course has both an algorithmic and a modelling aspect.",
+   "empreinte": "9d3e33847fe1a5af"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMPGL": {
+   "titre": "Software Engineering and Compilation Project",
+   "texte": "The project begins with an intensive week devoted to studying the specifications (language definition, static and dynamic semantics, target machine), presenting the technical aspects, and the expected documentation and approach. Follow-up sessions then deal with different themes: chosen software architecture, testing techniques and objectives, code acceptance. These sessions help students with both technical aspects and planning and organization. An extension part lets students go deeper into a theme of their choice (for example a library of trigonometric functions, generation of Java bytecode or ARM code, extension of the language).",
+   "plan": "The aim of this project is to illustrate certain aspects of software engineering through the development, in Java, of a large application: a compiler for an object-oriented language. The aspects targeted are mainly compliance with specifications, software design, validation techniques and a quality approach. The project also deals with project and team management.",
+   "empreinte": "1c49c0e5bc67638f"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMPOM": {
+   "titre": "Omics Data Project",
+   "texte": "A complete pipeline from raw data to interpretation: primary bioinformatics analyses (use of knowledge in algorithms, programming and data structures), secondary analyses (statistical and machine learning processing, formulation and testing of hypotheses, visualization).",
+   "plan": "This project course combines the contributions of the courses Introduction to modelling in biology and bioinformatics and AI and data for biology and health around the analysis of a real complex omics dataset to extract biological knowledge.",
+   "empreinte": "de2bd2767235142d"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMPOO": {
+   "titre": "Object-Oriented Analysis, Design and Programming",
+   "texte": "The main principles of object-oriented programming are studied, with their use in Java: classes and objects, encapsulation; inheritance and polymorphism, abstraction, interfaces; Java collections: abstract types of sets of objects and implementations, use of a component library; use of exceptions. Object-oriented analysis and design with UML: presentation of the different UML diagrams; analysis and expression of needs; object modelling; object design; design patterns.",
+   "plan": "The aim of this course is to cover the main stages of the software life cycle: analysis, design and object-oriented programming. The approaches presented rely on the UML language, which makes it possible to build object models with different diagrams, and on their use with the Java programming language. The module starts with the main notions of object-oriented programming, with emphasis on Java collections and algorithmic complexity. The second part presents techniques for object-oriented software analysis and design, illustrated by exercises and case studies.",
+   "empreinte": "bc561d9e9e118367"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMPRS": {
+   "titre": "Operating System Design Project",
+   "texte": "Interrupt handling, design of device drivers. Internal structure of the kernel (monolithic). Scheduling. Synchronization and communication between processes. Virtual memory management. Memory protection mechanisms. Extensions: multicore, files, networks, etc.",
+   "plan": "This course is a project. It consists in writing a minimalist operating system (32-bit x86 PC or RISC-V) containing the main concepts at the heart of operating systems. The project is carried out in small teams.",
+   "empreinte": "e66127b9a4251eb6"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMPSA1": {
+   "titre": "Advanced Probability and Statistics 1",
+   "texte": "The course begins with conditional expectation and its fundamental properties. It continues with discrete-time random processes and discrete-valued random processes, with particular attention to Markov chains and Poisson processes. Discrete-time martingales are then presented with the concept of stopping time. The course studies an application to the Cox-Ross-Rubinstein financial model, i.e. the binomial tree model. It then deals with nonparametric estimation methods and functional estimation, to estimate usual quantities (rank, moment, quantile) and empirical functions (density or distribution function). The course then covers extreme value theory, its estimation tools and applications to real data. It ends with goodness-of-fit tests and nonparametric statistical tests.",
+   "plan": "The first part deals with the fundamentals of discrete-time stochastic processes and presents an application to the Cox-Ross-Rubinstein model. The second part focuses on nonparametric and functional estimation methods and extreme value theory.",
+   "empreinte": "9dcf92439825af1a"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMRDIV": {
+   "titre": "R&D for Visual Computing",
+   "texte": "Methodology for reading scientific papers. Comparison of scientific results. Critical reading of papers. Writing a state of the art. Building a technical argument.",
+   "plan": "This project course develops students' ability to evaluate visual computing methods in a professional context and to convince others that a solution is applicable. In groups, students must find a technical solution to a visual computing problem that fits existing specifications, and write a report with a state of the art of benchmarks, a point-by-point comparison of the methods, a conclusion on the method to apply and an estimate of the integration work.",
+   "empreinte": "9f9d12d61d89ac14"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMROAC": {
+   "titre": "Advanced Operations Research and Complexity",
+   "texte": "Integer linear programming: modelling, solving with Branch and Bound, integer polyhedra. Dynamic programming for operations research. Approximation algorithms. Computational social choice: how to cut a cake, voting theory. The methodology of operations research and decision support tools in their environment (industry, society). Complexity classes of problems and proofs.",
+   "plan": "Model and solve complex decision problems with advanced methods.",
+   "empreinte": "32c16ef4bc44e0d6"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMRTR": {
+   "titre": "Real-Time Rendering",
+   "texte": "Introduction to modern graphics APIs. Presentation of the different pipelines. Compute pipeline. Descriptor sets. Buffers. Images. Swap chain and display on the screen. Graphics pipeline and render passes. Review of Phong shading. Textures, UV mapping, mipmapping, normal maps. BRDFs. Volume rendering. 2D and 3D procedural textures.",
+   "plan": "The aim of this course is to address real-time rendering on graphics cards. It covers the important notions for rendering 3D scenes in real time: communication between CPU and GPU via a graphics API (Vulkan C++); GPU programming with a dedicated language (Slang or GLSL); notions of physics and optics to model the interactions between light and matter: opaque surface and light (BRDF), absorbing volume and light (radiative transfer equation); approximations to compute light-matter interactions quickly.",
+   "empreinte": "9002cc2cb662f0f4"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMSD": {
+   "titre": "Data Science",
+   "texte": "The first part is devoted to models for the statistical analysis of multidimensional data and supervised classification. In particular, linear models and principal component analysis are studied. The second part is devoted to the principles of Bayesian inference, notably for hierarchically structured models where not all variables are observable. It presents Bayesian inference algorithms based on Markov chain Monte Carlo methods and many application examples: change point detection, latent variable models, unsupervised classification. Outline: formalization of learning, scientific approach, experimental design, data visualization, linear models, principal component analysis, singular value decomposition, principal component regression, correspondence analysis, generalized linear models, logistic regression, supervised classification, linear and nonlinear discriminant analysis, principles of Bayesian inference, Bayes formula, prior and posterior distributions, credible intervals, posterior predictive distribution, Bayesian inference algorithms, Markov chain Monte Carlo methods, Gibbs sampling, Metropolis-Hastings algorithm, change point detection, hierarchical models, latent variable models, Gaussian mixture models, unsupervised classification.",
+   "plan": "This course presents the fundamentals of data science: preparation, exploration and modelling of data with statistical and probabilistic methods.",
+   "empreinte": "ad14a051296fc530"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMSEC": {
+   "titre": "Operating Systems and Cloud",
+   "texte": "The main mechanisms: boot and start-up of an operating system. Process and thread management. Synchronization and concurrent programming. Memory management. Files. Process isolation and containerization. Introduction to the cloud.",
+   "plan": "This course presents the main mechanisms of operating systems and puts them into practice.",
+   "empreinte": "18dfc02b5f4b7b6f"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMTI": {
+   "titre": "Image Processing 1",
+   "texte": "Definition of an image: analog image, digital image. Fourier transform of an image, 2D FFT. Application of the Fourier transform in scanner imaging. Image digitization. Sampling, moiré phenomenon. Analog and digital image processing: continuous and discrete convolutions, linear filtering. Applications to image processing problems: denoising, edge detection, contour enhancement. Image decomposition: DCT, Haar, multiresolution. Application to image compression (principle of the JPEG format, etc.). Image processing labs in Python: image filtering, use in neural networks.",
+   "plan": "The aim of the course is to introduce the mathematical bases useful for image processing. Some examples of applications to real problems, in medical imaging for instance, illustrate the theory. Several Python labs with Jupyter notebooks illustrate the image processing algorithms seen in class.",
+   "empreinte": "df11120e28a1d242"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMUSGBD": {
+   "titre": "Using Database Management Systems",
+   "texte": "This course presents the general functions of DBMSs and gives an overview of the main data models. It then focuses on the relational model, the most widely used today. It covers relational algebra and the Structured Query Language (SQL2) for data definition and manipulation. Concurrent access and data consistency are addressed. The foundations of transactional support and the properties of atomicity, consistency, isolation and durability are studied. The design of good-quality database schemas is addressed: needs analysis, functional and multivalued dependencies, and normalization theory for the relational model. Upstream of schema design, needs analysis and entity-relationship modelling are covered independently of a particular data model. The course has a practical part with several labs, then a project: students work in teams to analyse specifications and to design and implement an application. A relational DBMS is used to create the database and develop the transactions. The application is developed in Java using JDBC to access the DBMS.",
+   "plan": "The aim of this course is to let students understand the functions of DBMSs, study their foundations and use the relational systems that are mostly used today. The course covers the essential topics from design to implementation.",
+   "empreinte": "db350fcff8f80fab"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|4MMWD": {
+   "titre": "Building and Deploying Full-Stack Applications",
+   "texte": "Understand the fundamental concepts of web development and apply them to simple applications. Master the basics of continuous deployment (CI/CD), use of GitLab and deployment on PaaS. Unit, functional and end-to-end tests for web applications. Asynchronous programming. REST API. Design and deploy full-stack applications (front end, back end) using frameworks (React, Node/Express).",
+   "plan": "This course is designed for students who want to learn the techniques linking development, continuous integration and continuous deployment in the context of full-stack distributed applications. To apply these principles at the heart of DevOps, the course relies on the development of applications using web technologies.",
+   "empreinte": "3ee38804b07b5ac4"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|5MMCEAMR": {
+   "titre": "Design and Exploration of Architectures, Multicores and Networks on Chip",
+   "texte": "Detailed presentation of the hardware acceleration techniques used in processor architectures such as x86-64, ARM Axx, Power, etc. Out-of-order execution, scheduling. Register renaming. Speculation techniques: branch prediction, value prediction. Presentation of side-channel attacks such as Spectre and Meltdown. VLIW processors for energy efficiency. SIMD extensions to improve fine-grained parallel processing.",
+   "plan": "Understand the hardware architecture and operation of the high-performance processors found in personal computers, smartphones and recent servers. Know the architectures of accelerators specialized for signal and image processing, such as VLIW and SIMD.",
+   "empreinte": "aebbeaa0d419f260"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|5MMCSAP": {
+   "titre": "Stochastic Control and Portfolio Allocation",
+   "texte": "We first present the standard approach with the dynamic programming equation and the solution by verification, and underline the limits of this method. We then move to the viscosity solutions approach: it requires more theory and technique but provides the general mathematical tool to handle stochastic control in a Markovian context. We then focus on another important class of stochastic control, optimal stopping, which typically occurs in the pricing of American options. The last part is devoted to the martingale approach for portfolio optimization. Program: introduction to the problem; standard approach via dynamic programming and verification; application examples, optimal portfolio allocation in the Merton case and with stochastic volatility; optimal stopping problems, American options; limits of the standard approach; external constraints, optimal portfolio allocation with position constraints; irreversible and reversible investment problems.",
+   "plan": "Stochastic control is a classical subject in applied mathematics and appears in many practical situations where decisions must be made under uncertainty. The aim of this course is to give an overview of the main methods and results in this field. Applications: option hedging and valuation, portfolio selection, risk management, real options and investment, optimal sale of assets, high-frequency trading.",
+   "empreinte": "b123b454d3b9659d"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|5MMGDDGE": {
+   "titre": "Large-Scale Data Management",
+   "texte": "Foundations of distributed data management: distribution and query evaluation; consistency, transactions and replication. Storage and processing of massive data: NoSQL approaches, distributed file systems, MapReduce, Spark. Geographic and temporal data: geographic information systems, time series.",
+   "plan": "Study the main aspects of managing massive distributed and heterogeneous data.",
+   "empreinte": "d3bc98c4132eae94"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|5MMIDM7": {
+   "titre": "Model-Driven Engineering",
+   "texte": "Part 1, introduction: specifying, or how to make the abstract concrete; model engineering, from contemplative to productive. Part 2, models and metamodels: domain-specific languages, design and implementation; concrete syntax versus abstract syntax through models. Part 3, model transformation: theoretical and practical concepts; from models to models; from models to code. Application exercises. Practical work: installation of the required environment, grammars and metamodels (XText, EMF, Ecore Tools), model validation (Topcased), code generation (Acceleo).",
+   "plan": "Model-driven engineering is a development approach that sees the whole software development cycle as a process of production, iterative refinement and integration of models. The development process is seen as a progressive transformation of a platform independent model, which specifies the solution of a system independently of programming technologies, into a platform specific model, which describes how this solution can be implemented in a particular technology. The course presents complementary approaches to building models and how to transform these models into technical platforms or code.",
+   "empreinte": "a0aaf9a177bb760b"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|5MMPOC": {
+   "titre": "Connected Objects Project",
+   "texte": "This is a group project. At the start, students are given time to find and define a project idea. Each group has a set of common IoT devices (sensors, Arduino boards, mobile phones, Raspberry Pi, etc.). Each group must define one or more scenarios and implement them. Students use the FabLab. Projects can be validated in a real smart apartment if needed.",
+   "plan": "Free project on connected objects. Aims: write the specifications of a finished product in response to a need (for example an environmental issue); plan the making of the finished product; draw lessons from the experience; present the finished product to non-specialists.",
+   "empreinte": "759357fb2d043cf1"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|WMM8AM29": {
+   "titre": "Statistical Learning and Applications",
+   "texte": "Review of multivariate statistics. Simple and multivariate linear regression. Cross-validation, model selection, bias-variance. Principal component analysis. Linear classification: discriminative and generative approaches. Decision trees. Ensemble methods: bagging and boosting. Performance measures and overfitting. Introduction to network analysis and community detection in graphs.",
+   "plan": "The aim of this course is to introduce students to the classical approaches of statistical learning. Theoretical and practical aspects of statistical learning are given equal importance, with several applications in class and practical sessions where the student must analyse real data with Python.",
+   "empreinte": "c61994a54b11dfea"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|WMM8AM30": {
+   "titre": "Statistical Learning and Applications, Complementary",
+   "texte": "The content closely follows what is presented in the main course Statistical learning with applications.",
+   "plan": "This course is a complement to the main course Statistical learning with applications. Its format and content are flexible and depend on the students' requests and difficulties.",
+   "empreinte": "fbfcdafadcb780b2"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|WMM8MO05": {
+   "titre": "Fundamentals of Human Computer Interaction Engineering",
+   "texte": "The notions developed are: needs analysis, field study, human-centred design, ergonomic criteria, prototyping, predictive evaluation, experimental evaluation, software architecture. After raising students' awareness of the quality of human-computer interaction and of the risks of poor quality, the course develops the key methods, models and tools of user-centred design. Analysis: theoretical (cognitive psychology, ergonomics) and practical (field analysis) reference points to define the problem and the constraints on the solution (models of the user, the environment and the platform; functional and non-functional requirements). Design: methodological reference points (creativity techniques, multi-level modelling). Implementation: tools for mock-ups, rapid prototyping and development; software architecture models. Evaluation: predictive and experimental, qualitative and quantitative techniques. The teaching consists of a course and a project carried out in groups of 3 to 4 people during the whole semester: analyse a need, design and prototype an interactive system, then evaluate it with a user experiment.",
+   "plan": "The aim is to make students aware of the elementary principles of software ergonomics and software engineering that apply to the analysis, design, implementation and evaluation of interactive systems. It is about mastering user-centred approaches to satisfy the properties of utility and usability in context, which are fundamental in the design and evaluation of user interfaces. The principles developed are applied to graphical user interfaces, including websites.",
+   "empreinte": "e055828203d6ba8a"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|WMM8MO11": {
+   "titre": "Operations Research",
+   "texte": "The course covers the following topics: linear programming (modelling, solving, duality). Integer linear programming (modelling techniques, solving with Branch and Bound, classical combinatorial optimization problems). Dynamic programming.",
+   "plan": "Know the basic methods and tools of operations research.",
+   "empreinte": "d7182aec0bf62096"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|WMM9CO01": {
+   "titre": "Advanced Models and Methods in Operations Research",
+   "texte": "Linear programming (review): modelling, solving, duality. Integer linear programming: formulations, branch and bound algorithm, cuts. Column generation and Lagrangian relaxation. Dynamic programming. Heuristic tree search. Column generation heuristics. Complexity theory. Conic optimization. Benders decomposition.",
+   "plan": "This course presents advanced methods and techniques in operations research.",
+   "empreinte": "a4528eb316404c13"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|WMM9MO88": {
+   "titre": "Next Generation Software Development",
+   "texte": "Through lectures, practical sessions and the study of recent research publications (academic and industrial), students discover: client-server programming: fundamental principles of client-server communication; frameworks, languages and tools for back-end web development; advanced language features for modular programming and application packaging; main design principles for specifying and implementing REST/RESTful applications. Software quality and maintenance: an introduction to software quality and preventive maintenance; an overview of Clean Code good practices to develop robust, reliable and scalable web applications; techniques and tools for testing web applications. DevOps and continuous integration: an introduction to software automation, versioning, packaging and continuous integration; practical use of Git and Git workflows for continuous integration; an overview of Infrastructure as Code (IaC).",
+   "plan": "This course gives an overview of the techniques, frameworks, languages and tools of advanced software and web development, with emphasis on quality, maintainability and security.",
+   "empreinte": "0bbb2490dea76d5b"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|WMMBEAI5": {
+   "titre": "Information Access: From the Web of Data to the Semantic Web",
+   "texte": "We first look at the models and algorithms used by search engines that try to make the best use of the web of data. We then see how to extend the web of data with semantic constraints (expressed in ontologies) and how to use them efficiently to check data consistency and to answer queries in a more flexible and complete way. The course then covers: pattern matching; crawling; indexing; efficient document representation; latent semantic representation; machine learning of representations; graph structure of the web and the PageRank ranking algorithm.",
+   "plan": "The aim of this course is to present the concepts, methods and algorithms used in information access systems on the web. Internet search engines use many recent techniques from information retrieval, machine learning and the semantic web.",
+   "empreinte": "af25b284c21b19d3"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|WMMF9M51": {
+   "titre": "Processing Real-Time and Heterogeneous Data",
+   "texte": "Introduction to the management of distributed and heterogeneous data: distribution of processing; NoSQL approaches, MapReduce, Spark. Data analysis and automatic, thematic organization of a collection.",
+   "plan": "The aim of this course is to study the main aspects of data management and analysis. We cover the fundamentals of centralized and distributed data management. Data heterogeneity is addressed from several angles, including integration of sources, real-time data and NoSQL approaches. We study the evaluation of declarative multi-source queries and an introduction to the Map-Reduce paradigm, used to process large data collections.",
+   "empreinte": "e26aaaee9c67c9cf"
+  },
+  "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr|WMMFMA41": {
+   "titre": "Valuation of Unit-Linked Contracts and Risk Measures",
+   "texte": "The first chapter deals with risk measures: the problem, the axioms, the usual measures and the order induced by the measures. The second chapter deals with the valuation of unit-linked contracts: actuarial concepts, usual guarantees, an explicit valuation and valuation methods using the Monte Carlo method.",
+   "plan": "This course studies risk measures (concept, properties, estimation) and their use in portfolio optimization, and the methods for valuing unit-linked contracts, called GMXB.",
+   "empreinte": "e4fb7a752f98e6a7"
+  },
+  "ntust-tw|CS3819": {
+   "titre": "Computer Graphics Tutorial",
+   "texte": "Help students implement the basic concepts and techniques of computer graphics in the C++ programming language 1. Create projects with Visual Studio and review C++ 2. Build user interfaces with Fast Light Toolkit(FLTK) 3. Image processing 4. Draw two-dimensional graphics with OpenGL 5. Draw three-dimensional graphics with OpenGL 6. Graphics acceleration programming languages",
+   "plan": null,
+   "empreinte": "cce3f92a5c21aba4"
+  },
+  "ntust-tw|CS4806": {
+   "titre": "Introduction to VLSI Design Tutorial",
+   "texte": "This is a tutorial to the « Introduction to VLSI Design » course. This course aims to provide knowledge and practice about basic logic circuit design, process technology, layout, digital system design and analysis. (This course introduces the basic components, basic architecture and fundamental operating principles of very-large-scale integrated circuits. Its purpose is for students to learn basic logic circuit design, process technology, layout design rules, digital system design methods, related performance analysis parameters, etc.) 1. Introduction to VLSI 2. Basic logic circuit design 3. Process technology 4. Layout design rules 5. Circuit and logic design 6. Digital system design methods",
+   "plan": null,
+   "empreinte": "f26e49bbaa533217"
+  },
+  "ntust-tw|CS4811": {
+   "titre": "Multimedia",
+   "texte": "This course aims to introduce the various technologies related to multimedia systems and their basic principles. 1. Introduction 2. Fundamentals 3. Introduction to computer graphics 4. Vector drawing 5. Raster images 6. Color 7. Characters and fonts 8. Video 9. Animation 10. Sound 11. Other supplementary materials",
+   "plan": null,
+   "empreinte": "84d12976184a12f4"
+  },
+  "ntust-tw|CS490A": {
+   "titre": "Special Projects in Computer Science and Information Engineering（I）",
+   "texte": "Enable students, under the guidance of a teacher, to combine the professional knowledge they have learned with practice in order to increase practical experience. Students use the professional knowledge they have learned, combined with practice, to complete a project deliverable and increase practical experience.",
+   "plan": null,
+   "empreinte": "40bc90efb760f56e"
+  },
+  "ntust-tw|CS490B": {
+   "titre": "Special Projects in Computer Science and Information Engineering（II）",
+   "texte": "Enable students, under the guidance of a teacher, to combine the professional knowledge they have learned with practice in order to increase practical experience. Students use the professional knowledge they have learned, combined with practice, to complete a project deliverable and increase practical experience.",
+   "plan": null,
+   "empreinte": "5e09d6998133dc24"
+  },
+  "ntust-tw|EC1011": {
+   "titre": "Computer Programming and Applications",
+   "texte": "This course covers the foundations of learning programming. Its goal is to teach students the basic techniques of designing general programs, and further to apply this ability, together with logical thinking, to design software systems that solve practical problems. In this course, we introduce the structure of C/C++ programs, related algorithms and basic data structures. In addition to regular classes, students strengthen their learning through hands-on computer lab sessions. 1. Computer concepts 2. Object-oriented concepts 3. Classes and objects 4. Control flow 5. Functions 6. Matrices and vectors 7. Pointers 8. Inheritance 9. Multitasking",
+   "plan": null,
+   "empreinte": "3d592c9141f6caed"
+  },
+  "ntust-tw|EC1012": {
+   "titre": "Practices of Computer Programming and Applications",
+   "texte": "Combine theory with hands-on practice to become familiar with c++ object-oriented programming 1. Introduction to C/C++ programs 2. Standard input and output, variables 3. Operators, bit operations 4. Conditional statements 5. Loops 6. Functions, recursion 7. Arrays 8. Pointers 9. Dynamic memory allocation 10. C++ classes 11. String classes 12. Standard template library 13. File streams",
+   "plan": null,
+   "empreinte": "94ef279bfa9612b4"
+  },
+  "ntust-tw|EC2107": {
+   "titre": "Electronics (I)",
+   "texte": "1.Electronic analysis 2.Operational amplifier applications 3.Diode circuits 4.MOS field-effect transistors 5.Bipolar junction transistors 6.Single-stage IC amplifiers 1.Electronic analysis 2.Operational amplifier applications 3.Diode circuits 4.MOS field-effect transistors 5.Bipolar junction transistors 6.Single-stage IC amplifiers",
+   "plan": null,
+   "empreinte": "f4afc1f6a7209d3d"
+  },
+  "ntust-tw|ET4810": {
+   "titre": "FPGA Systems design Laboratory",
+   "texte": "The aim of this course is to teach students how to use FPGAs to implement various functional circuits, to learn the Verilog HDL hardware description language, and to use constraints to optimize circuit performance on FPGAs, and to develop students' ability to build FPGA systems. 1. Introduction to the FPGA development environment 2. Verilog HDL circuit design 3. Memory circuit design 4. Serial transmission control circuit design 5. Image processing circuit design 6. Finite impulse response filter circuit design 7. CORDIC computation circuit system 8. Final project",
+   "plan": null,
+   "empreinte": "febbb16d723036c3"
+  },
+  "ntust-tw|IC1131": {
+   "titre": "Computer Programming and Applications",
+   "texte": "This course is a foundation for learning programming. Its goal is to teach students the basic techniques of designing general programs, so that they can then apply this ability, together with logical thinking, to design software systems that solve practical problems. In this course, we will introduce C/C++ program structure, related algorithms and basic data structures. In addition to regular classes, students will reinforce their learning through hands-on computer lab sessions. 1. Introduction to computers 2. Introduction to the C/C++ languages 3. Program structure development 4. Program control 5. Functions 6. Arrays 7. Pointers 8. Characters and strings 9. Formatted input/output",
+   "plan": null,
+   "empreinte": "e1a88be14ec82084"
+  },
+  "ntust-tw|IC1812": {
+   "titre": "Practices of Computer Programming and Applications",
+   "texte": "Combine theory with hands-on practice to become familiar with c++ object-oriented programming 1. Introduction to C/C++ programs 2. Standard input and output, variables 3. Operators, bit operations 4. Conditional statements 5. Loops 6. Functions, recursion 7. Arrays 8. Pointers 9. Dynamic memory allocation 10. C++ classes 11. String classes 12. Standard template library 13. File streams",
+   "plan": null,
+   "empreinte": "94ef279bfa9612b4"
+  },
+  "technische-universitat-clausthal-de|S 1201": {
+   "titre": "Computer Performance Evaluation",
+   "texte": "The module gives an overview of the basic methods and algorithms of performance modelling and evaluation with a focus on computer networks. One emphasis is the practical use of software tools. The course also introduces the mathematical foundations and the basic stochastic concepts and algorithms. In detail, the module covers the modelling process and model validation, Markov chains, queueing systems and queueing networks, stochastic Petri nets, analytical and numerical solutions and discrete event simulation. Students use the software tools WinPEPSY, Matlab, SHARPE and MOSEL-2.",
+   "plan": "Students know important theoretical foundations and practical procedures, methods and tools for performance modelling and quantitative performance evaluation of computer systems and networks, in particular queueing models and continuous-time Markov chains. They can translate practical problems into analytical models and evaluate the performance of the real system by analysing the model.",
+   "empreinte": "e91e7a864bc244eb"
+  },
+  "technische-universitat-clausthal-de|S 1204": {
+   "titre": "Methodological Foundations of Distributed Systems",
+   "texte": "This course focuses on different methods that can be used to solve many problems in distributed systems. Graph theory and the mathematical formulation needed to represent a graph; properties to compare graphs; algorithms to create graphs for small world networks and scale-free networks. Basic concepts of information theory: entropy, modelling of communication and coding schemes, computing the capacity of a noisy and a noiseless communication channel. Basics of control theory: main components needed to control a plant, PID controllers, computing the stability of a system (bounded-input bounded-output, zero-input and Lyapunov stability). Game theory: first concepts and terminology of a game, solving a game with different solution concepts (e.g. Nash equilibrium), mechanism design and the VCG concept. Basic introduction to optimization: linear and integer linear programming, and a heuristic nonlinear optimization method (hill climbing).",
+   "plan": "The course gives an overview of the basic methods and methodologies of distributed systems with a focus on computer networks, with an emphasis on conceptual understanding of the theoretical foundations.",
+   "empreinte": "8f36f642d6dff90b"
+  },
+  "technische-universitat-clausthal-de|S 1245": {
+   "titre": "Network Security",
+   "texte": "Introduction to common terminology in IT security. Review of relevant concepts of computer communication. Foundations and uses of cryptographic algorithms (symmetric and asymmetric cryptography, hash functions, signatures, key exchange) and their practical use. Analysis of techniques (firewalls, VPN, DMZ) to protect sensitive data against unauthorized access. Presentation of the foundations (e.g. GDPR) and methods for protecting privacy.",
+   "plan": "Recognize and evaluate security risks in networked computer systems. Secure Internet-based applications with suitable protection mechanisms. Design suitable network topologies to protect important infrastructure. Know and use methods for protecting privacy in the future Internet.",
+   "empreinte": "35ff58c4f92b6a34"
+  },
+  "technische-universitat-clausthal-de|S 1253": {
+   "titre": "Energy Informatics",
+   "texte": "This course focuses on what distinguishes the smart grid from the traditional power grid. It gives students a basic understanding of the smart grid architecture, with a focus on communication and networking. How can ICT serve the energy system, and how can the different parts of the smart grid be modelled appropriately? First, the evolution of energy systems and their market actors, including challenges and solutions for integrating renewable energy sources into a smart grid, with modelling of both energy sources and flexibility. Second, demand-side management (DSM) and the ways to implement it. Third, an overview of forecasting methods such as linear regression and how errors can be computed. Fourth, the advanced metering infrastructure and the communication technologies used. Last, applications and services in the smart grid, such as demand response or virtual power plants.",
+   "plan": "Learn the architectures, concepts and protocols for the design and efficient management of a power grid, with special attention to computer networks and telecommunication technologies.",
+   "empreinte": "f2ac87d6101d5407"
+  },
+  "technische-universitat-clausthal-de|S 1639": {
+   "titre": "Deep Learning",
+   "texte": "Topics include: multilayer perceptrons, backpropagation and stochastic gradient descent; regularization; choice of network architecture; convolutional neural networks; transfer learning; generative models; self-supervised learning; recurrent neural networks; transformers.",
+   "plan": "Students know the basic concepts and methods of deep learning and can use and assess them. They can define, train and evaluate suitable neural networks for a given problem. They know common network structures, for example for object detection, saliency, style transfer and natural language processing.",
+   "empreinte": "346b29bc2a7030ce"
+  },
+  "technische-universitat-clausthal-de|W 1266": {
+   "titre": "Requirements Engineering",
+   "texte": "Meaning, basic concepts and core tasks of requirements engineering. Methods for requirements elicitation such as interviews, workshops or questionnaires. Methods for requirements analysis (scenario-based analysis, formal specification). Verb-noun method for analysing requirements texts. Documentation of requirements. Forms of description (UML, automata, views). Text-based requirements specifications with structured text and story cards. Model-based requirements specification with use case, domain, activity and screen mock-up models. System and product requirements, quality requirements. Quality assurance of requirements. Requirements management. System models in requirements engineering.",
+   "plan": "Students can apply methods for systematic requirements elicitation and develop large systems on that basis. After an overview of kinds of requirements, main process steps, methods and techniques of requirements development and specification, the following topics are covered in depth: requirements elicitation and structured documentation, use case and scenario modelling, non-functional requirements, requirements management, system models in requirements engineering, and requirements engineering in product lines and product management, with case studies from research and industry.",
+   "empreinte": "0447ef6cb0ea0321"
+  },
+  "technische-universitat-clausthal-de|W 1270": {
+   "titre": "Human Control of Automated Systems in Aviation",
+   "texte": "Automating a system. Roles and abilities of humans and machines. History; automation examples (including human-machine interfaces), statistics and motivation. Levels of automation, system monitoring, task sharing. Information, memory, vigilance, attention, situation awareness, workload. Decision-making process. Support systems and effects on acceptance, trust, compliance, loss of skills, human factors. Errors (mode confusion, lack of salience, display clutter). Machine sensors, data transformation, module communication. Examples of assistance systems from aviation (aircraft cockpit, air traffic control, railway). Human senses. Applications of speech recognition, gesture recognition, eye tracking. Multimodal human-machine interaction. Attention guidance. Examples of human monitoring and interaction in automated aviation systems, and short examples from road traffic, rail, space, medicine and power plants. Machine learning and artificial intelligence and effects on collaboration and certifiability. Research methods on automation and assistance systems for human operators, development processes. Technology readiness levels. Experimental design to validate automated systems. Conducting a study with humans as active operators. Analysis of system performance, human performance and safety. Social, economic and ecological effects of automation, artificial intelligence and human-machine interaction.",
+   "plan": "After completing this module, students can take human factors into account in the monitoring of automated systems, especially in aviation, explain the background of automation and digitalization of aviation systems, and put into practice development and evaluation processes for human-machine concepts for monitoring tasks in aviation.",
+   "empreinte": "f355f009e4e84ff2"
+  },
+  "nycu-tw|CSCS10018": {
+   "titre": "Computer Science and Engineering Projects (I)",
+   "texte": "This course will train students in presentation skills, teamwork on topic projects, and basic research abilities.",
+   "plan": null,
+   "empreinte": "ca8386172d2159d8"
+  },
+  "nycu-tw|CSIC30217": {
+   "titre": "Research on Cybersecurity and AI",
+   "texte": "With the introduction of AI into the field of information security, both the defending blue team and the attacking red team gain capability. For the blue team, AI makes detection more flexible and general; for the red team, AI makes the choice of techniques and attack paths more human-like, or even better than human. For either side, not using AI to solve security problems leads to a situation of unequal weapons. In the course of using AI, AI itself also becomes an attack surface and therefore also needs to be protected. In recent years, AI development has produced an architecture with the model in the back end and the agent in the front end; both may be attacked, and attack patterns such as prompt injection, similar to SQL injection, have emerged. Research on both of the above is a popular topic in the security and AI fields. Through four units (security, AI, AI for security, and security of AI) and a collection of highly relevant papers from the past two years, this course guides students in developing the proposal for their own master's thesis or doctoral dissertation. At midterm, students give a simpler pre-proposal report, containing the problem, solution ideas, and a comparative survey, to make a first screening of unsuitable topics; after changing or revising the topic, it is finalized. At the end of the term, they give a more detailed proposal report, containing motivation, background, issues, problem statement, survey, solution, implementation plan, experiment plan, schedule, and references, to anchor the most important proposal stage of the thesis. Besides the knowledge and skills of these four fields, students learn research methods, including how to identify the problem space of a field, classify and compare existing research in that space, find out whether there is enough room for a contribution, compare their own work with existing research in problem and solution direction, precisely define and describe the problem, emphasize and describe the solution, plan implementation and experiments, and set the questions to be answered.",
+   "plan": null,
+   "empreinte": "c962ccd0e75ef84b"
+  },
+  "kaist-kr|CS.30708": {
+   "titre": "Introduction to Generative Models",
+   "texte": "This course aims to introduce the basic concepts and representative methodologies of generative models and to understand the principles behind the generation of various kinds of data. It covers major generative models such as autoregressive models, GAN, VAE, diffusion models, and flow-based models, and students learn their mathematical principles and training methods. Through this, students come to understand the foundations of the latest generative AI technology and build the groundwork for moving on to related advanced courses and research.",
+   "plan": null,
+   "empreinte": "21444d6e4bbf95de"
+  },
+  "snu-kr|M2177.004300": {
+   "titre": "Fundamentals of Deep Learning",
+   "texte": "Students acquire background knowledge of artificial intelligence (deep learning), the core technology of the Fourth Industrial Revolution, and learn how to use it, with hands-on practice in the concepts and use of Convolutional Neural Networks and Recurrent Neural Networks. The course covers basic concepts of deep learning, Stochastic Gradient Descent, backpropagation, initialization techniques, regularization techniques, convolutional neural networks (CNN), CNN architectures, recurrent neural networks (RNN), applications of RNN, and reinforcement learning. Since theory is covered in existing machine learning courses, this course emphasizes training in deep learning software in order to develop practical application skills rather than theory; it includes lectures and practice on Python, as well as lectures on numpy, the Python mathematics library. Lectures and practice on Tensorflow, an advanced deep learning library, are also given in parallel. (Common course of the College of Engineering)",
+   "plan": null,
+   "empreinte": "40d73aaa8ab20eea"
   }
  }
 }

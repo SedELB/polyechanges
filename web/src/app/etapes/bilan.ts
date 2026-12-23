@@ -30,7 +30,7 @@ export class EtapeBilan {
   protected readonly demarche = PROCHAINE_DEMARCHE;
   protected readonly quiDecide = QUI_DECIDE;
   protected readonly horsListe = HORS_LISTE;
-  protected readonly ecart = computed(() => ecartDeCharge(this.dossier.creditsEchange()));
+  protected readonly ecart = computed(() => ecartDeCharge(this.dossier.creditsRetenus()));
 
   /** Ce qui manque avant de pouvoir faire un bilan, ou `null`. */
   protected readonly manque = computed(() => {
@@ -45,7 +45,6 @@ export class EtapeBilan {
     this.dossier.lignes().flatMap(({ cours, retenu }) => (retenu ? [{ cours, ...retenu, avis: avisRelecture(retenu.paire) }] : [])),
   );
   protected readonly sans = computed(() => this.dossier.lignes().filter((l) => !l.retenu));
-  protected readonly creditsRetenus = computed(() => this.retenus().reduce((t, r) => t + (r.cours.credits ?? 0), 0));
 
   /** Cours d'accueil retenus pour plusieurs cours de Poly. */
   protected readonly doublons = computed(() => {
@@ -81,9 +80,6 @@ export class EtapeBilan {
         const hote = `${r.hote?.code ?? r.paire.coursHote} ${r.hote?.titre ?? ''}`.trim();
         return `${r.cours.sigle} ${r.cours.titre}${credits} -> ${hote}${r.hote ? `\n  ${r.hote.lienDescription ?? r.hote.source.url}` : ''}`;
       }),
-      ...this.sans().map((l) => `${l.cours.sigle} ${l.cours.titre} -> aucun cours retenu`),
-      '',
-      'Équivalences estimées par une IA, à faire valider par Polytechnique Montréal.',
     ].join('\n');
   });
 

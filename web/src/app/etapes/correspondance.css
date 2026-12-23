@@ -6,12 +6,14 @@
   margin-top: var(--e3);
 }
 
-.au-choix {
-  margin-top: var(--e3);
+.retirable {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
 }
 
-.ailleurs {
-  margin-top: var(--e3);
+.retirable .icone {
+  color: var(--secondaire);
 }
 
 .resultat {
@@ -20,6 +22,10 @@
   justify-items: end;
   max-width: 7rem;
   text-align: right;
+}
+
+.valeur.basse {
+  font-size: var(--t-corps);
 }
 
 .valeur.nulle {
@@ -69,22 +75,4 @@ h2:focus {
 .autre app-paire {
   display: block;
   padding-bottom: var(--e4);
-}
-
-.non-comparees {
-  margin-bottom: var(--e7);
-}
-
-.non-comparees h3 {
-  margin-block: var(--e4) var(--e2);
-}
-
-.non-comparees ul {
-  columns: 20rem;
-  column-gap: var(--e6);
-}
-
-.non-comparees li {
-  break-inside: avoid;
-  padding-bottom: var(--e1);
 }

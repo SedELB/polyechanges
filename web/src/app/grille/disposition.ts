@@ -1,47 +1,103 @@
 import type { PositionGrille, SectionVide, Trimestre } from '@shared/mvp';
-import { cleCase, type CoursAffiche, creditsPoses, type GrilleAffichee } from './auChoix';
+import { type CoursAffiche, type Emplacement, emplacementsDe, type GrilleAffichee } from './auChoix';
 import { estHorsGrille, texteExigence } from './regles';
 
-/** Géométrie du plan, en px : la place d'un cours, dont la station occupe le coin supérieur gauche. */
-export const CARTE = { largeur: 156, hauteur: 84 } as const;
+/** Géométrie du plan, en px : la place d'un cours (dont la station occupe le coin supérieur gauche) et ce qui la sépare des autres. */
+export interface Mesures {
+  largeur: number;
+  hauteur: number;
+  ecartX: number;
+  ecartY: number;
+}
+
+export const MESURES: Mesures = { largeur: 148, hauteur: 72, ecartX: 32, ecartY: 16 };
 /** Centre de la station dans la place du cours, et son rayon. */
-export const STATION = { x: 14, y: 18, r: 14 } as const;
-const ECART_X = 44;
-const ECART_Y = 20;
+export const STATION = { x: 12, y: 12, r: 12 } as const;
 const MARGE = 16;
-/** Hauteur des titres de colonne (trimestre, puis année). */
-export const ENTETE = 72;
+/** Hauteur des titres de colonne. */
+export const ENTETE = 64;
 /** Rayon des virages, et décalage entre deux lignes parallèles dans le même couloir. */
-const VIRAGE = 8;
-const VOIE = 6;
+const VIRAGE = 6;
+const VOIE = 4;
+
+const borner = (v: number, min: number, max: number): number => Math.max(min, Math.min(max, Math.floor(v)));
+
+/** Les mesures qui font tenir tout le plan dans la place disponible, sans descendre sous une taille lisible. */
+export function mesurer(largeur: number, hauteur: number, colonnes: number, rangees: number): Mesures {
+  if (largeur <= 0 || colonnes === 0 || rangees === 0) return MESURES;
+  const { ecartY } = MESURES;
+  const pasX = borner((largeur - 2 * MARGE + MESURES.ecartX) / colonnes, 144, 260);
+  const ecartX = pasX < 170 ? 24 : MESURES.ecartX;
+  const pasY = borner((hauteur - ENTETE) / rangees, 54 + ecartY, 88 + ecartY);
+  return { largeur: pasX - ecartX, hauteur: pasY - ecartY, ecartX, ecartY };
+}
 
 const ORDRE_TRIMESTRE: Record<Trimestre, number> = { automne: 0, hiver: 1, ete: 2 };
 const NOM_TRIMESTRE: Record<Trimestre, string> = { automne: 'Automne', hiver: 'Hiver', ete: 'Été' };
 
-export interface Colonne {
+/** Ce qui occupe une place du plan : un cours de la grille officielle, ou un emplacement à remplir (rempli ou non). */
+export type Element = { cours: CoursAffiche; emplacement: Emplacement | null } | { cours: null; emplacement: Emplacement };
+
+export interface Trimestres {
   annee: number;
   trimestre: Trimestre;
-  /** Intitulé du PDF s'il y en a un, sinon le nom du trimestre. */
+  /** Intitulé du PDF s'il y en a un, sinon « Automne 7 ». */
   titre: string;
+  credits: number;
+  elements: Element[];
+  /** Les cours qu'un clic sur le titre coche : ceux du trimestre, sans le stage d'été. */
+  sigles: string[];
+}
+
+const cleColonne = (p: PositionGrille) => `${p.annee}-${p.trimestre}`;
+const numerote = ({ annee, trimestre }: PositionGrille): string =>
+  trimestre === 'ete' ? `Été, année ${annee}` : `${NOM_TRIMESTRE[trimestre]} ${2 * annee - (trimestre === 'automne' ? 1 : 0)}`;
+
+/** « Trimestre 7 », ou « Automne 7 » quand le PDF ne donne pas de nom à la colonne. */
+export const nomTrimestre = (p: PositionGrille): string => p.libelle ?? numerote(p);
+
+export const estStage = (c: CoursAffiche): boolean => c.position.trimestre === 'ete';
+
+/**
+ * Les trimestres de la grille et ce qu'ils contiennent : les cours officiels, puis les emplacements, rangés par genre. Le
+ * stage d'été se met au bas de l'hiver qui le précède : il ne prend pas une colonne à lui seul.
+ */
+export function trimestresDe(grille: GrilleAffichee): Trimestres[] {
+  const officiels = grille.cours.filter((c) => !c.case);
+  const emplacements = emplacementsDe(grille);
+  const hivers = new Set([...officiels, ...emplacements].filter((x) => x.position.trimestre === 'hiver').map((x) => x.position.annee));
+  const colonneDe = (p: PositionGrille): PositionGrille =>
+    p.trimestre === 'ete' && hivers.has(p.annee) ? { ...p, trimestre: 'hiver', libelle: null } : p;
+
+  const colonnes = new Map<string, { position: PositionGrille; titre: string | null; elements: Element[]; stages: Element[] }>();
+  const ajouter = (position: PositionGrille, e: Element) => {
+    const p = colonneDe(position);
+    const cle = cleColonne(p);
+    const col = colonnes.get(cle) ?? { position: p, titre: null, elements: [], stages: [] };
+    col.titre ??= p.libelle;
+    (position.trimestre === 'ete' ? col.stages : col.elements).push(e);
+    colonnes.set(cle, col);
+  };
+  for (const cours of officiels) ajouter(cours.position, { cours, emplacement: null });
+  for (const emplacement of emplacements) ajouter(emplacement.position, { cours: emplacement.cours, emplacement });
+
+  return [...colonnes.values()]
+    .sort((a, b) => a.position.annee - b.position.annee || ORDRE_TRIMESTRE[a.position.trimestre] - ORDRE_TRIMESTRE[b.position.trimestre])
+    .map(({ position, titre, elements, stages }) => ({
+      annee: position.annee,
+      trimestre: position.trimestre,
+      titre: titre ?? numerote(position),
+      credits: elements.reduce((t, e) => t + (e.cours?.credits ?? e.emplacement?.credits ?? 0), 0),
+      elements: [...elements, ...stages],
+      sigles: elements.flatMap((e) => (e.cours ? [e.cours.sigle] : [])),
+    }));
+}
+
+export interface Colonne extends Trimestres {
   x: number;
 }
 
-export interface Annee {
-  annee: number;
-  x: number;
-  largeur: number;
-}
-
-export type Noeud =
-  | { genre: 'cours'; cours: CoursAffiche; x: number; y: number; texteHorsGraphe: string | null }
-  | ({ genre: 'section'; x: number; y: number } & SectionPlacee);
-
-/** Une section vide, sa clé et les crédits déjà choisis pour elle. */
-export interface SectionPlacee {
-  section: SectionVide;
-  cle: string;
-  poses: number;
-}
+export type Noeud = Element & { x: number; y: number; texteHorsGraphe: string | null };
 
 export interface Arete {
   de: string;
@@ -54,13 +110,10 @@ export interface Arete {
 export interface Disposition {
   largeur: number;
   hauteur: number;
-  annees: Annee[];
   colonnes: Colonne[];
   noeuds: Noeud[];
   aretes: Arete[];
 }
-
-const cleColonne = (p: PositionGrille) => `${p.annee}-${p.trimestre}`;
 
 /**
  * Ce que les flèches ne peuvent pas montrer, en texte : préalables en crédits et exigences dont aucun sigle n'est
@@ -73,61 +126,22 @@ export function texteHorsGraphe(cours: CoursAffiche, grille: GrilleAffichee): st
   return parties.length ? parties.join(' · ') : null;
 }
 
-/** Les sections vides, avec ce qui est déjà choisi pour elles. */
-export const sectionsPlacees = (grille: GrilleAffichee): SectionPlacee[] =>
-  grille.sectionsVides.map((section) => {
-    const cle = cleCase(section);
-    return { section, cle, poses: creditsPoses(grille, cle) };
-  });
-
-/**
- * Place chaque cours dans la colonne de son trimestre (ordre de la grille) et trace les lignes PRE et CO. Un cours choisi
- * se place juste avant la case qu'il remplit ; ce qui n'a pas de trimestre s'affiche ailleurs.
- */
-export function disposer(grille: GrilleAffichee): Disposition {
-  const positions = [...grille.cours, ...grille.sectionsVides].flatMap((x) => (x.position ? [x.position] : []));
-  const parCle = new Map<string, PositionGrille>();
-  for (const p of positions) if (!parCle.has(cleColonne(p))) parCle.set(cleColonne(p), p);
-  // L'intitulé du PDF d'une colonne : le premier qui en donne un.
-  const libelles = new Map<string, string>();
-  for (const p of positions) if (p.libelle && !libelles.has(cleColonne(p))) libelles.set(cleColonne(p), p.libelle);
-
-  const triees = [...parCle.values()].sort((a, b) => a.annee - b.annee || ORDRE_TRIMESTRE[a.trimestre] - ORDRE_TRIMESTRE[b.trimestre]);
-  const pas = CARTE.largeur + ECART_X;
-  const colonnes: Colonne[] = triees.map((p, i) => ({
-    annee: p.annee,
-    trimestre: p.trimestre,
-    titre: libelles.get(cleColonne(p)) ?? NOM_TRIMESTRE[p.trimestre],
-    x: MARGE + i * pas,
-  }));
-  /** Chaque cours a sa voie parmi trois, pour que deux lignes du même couloir ne se confondent pas. */
-  const voies = new Map<string, number>();
-  const indice = new Map(triees.map((p, i) => [cleColonne(p), i]));
-
-  const lignes = colonnes.map(() => 0);
-  const placer = (p: PositionGrille) => {
-    const i = indice.get(cleColonne(p)) ?? 0;
-    const y = ENTETE + lignes[i] * (CARTE.hauteur + ECART_Y);
-    lignes[i]++;
-    return { x: colonnes[i].x, y, colonne: i, ligne: lignes[i] - 1 };
-  };
-
+/** Place chaque élément dans la colonne de son trimestre et trace les lignes PRE et CO. */
+export function disposer(grille: GrilleAffichee, mesures: Mesures = MESURES, trimestres = trimestresDe(grille)): Disposition {
+  const pas = mesures.largeur + mesures.ecartX;
+  const colonnes: Colonne[] = trimestres.map((t, i) => ({ ...t, x: MARGE + i * pas }));
   const noeuds: Noeud[] = [];
   const ou = new Map<string, Place>();
-  const placerCours = (cours: CoursAffiche) => {
-    if (!cours.position) return;
-    const p = placer(cours.position);
-    ou.set(cours.sigle, p);
-    noeuds.push({ genre: 'cours', cours, x: p.x, y: p.y, texteHorsGraphe: texteHorsGraphe(cours, grille) });
-  };
-  for (const cours of grille.cours) if (!cours.case) placerCours(cours);
-  for (const s of sectionsPlacees(grille)) {
-    if (!s.section.position) continue;
-    for (const cours of grille.cours) if (cours.case === s.cle) placerCours(cours);
-    const p = placer(s.section.position);
-    noeuds.push({ genre: 'section', ...s, x: p.x, y: p.y });
+  for (const [colonne, { x, elements }] of colonnes.entries()) {
+    for (const [ligne, e] of elements.entries()) {
+      const y = ENTETE + ligne * (mesures.hauteur + mesures.ecartY);
+      if (e.cours) ou.set(e.cours.sigle, { x, y, colonne, ligne });
+      noeuds.push({ ...e, x, y, texteHorsGraphe: e.cours && texteHorsGraphe(e.cours, grille) });
+    }
   }
 
+  /** Chaque cours a sa voie parmi trois, pour que deux lignes du même couloir ne se confondent pas. */
+  const voies = new Map<string, number>();
   const voieDe = (sigle: string) => {
     if (!voies.has(sigle)) voies.set(sigle, ((voies.size % 3) - 1) * VOIE);
     return voies.get(sigle)!;
@@ -148,24 +162,16 @@ export function disposer(grille: GrilleAffichee): Disposition {
           const cle = `${sigle}>${cours.sigle}>${type}`;
           if (!de || sigle === cours.sigle || vues.has(cle)) continue;
           vues.add(cle);
-          aretes.push({ de: sigle, vers: cours.sigle, type, chemin: trace(de, vers, voieDe(sigle)) });
+          aretes.push({ de: sigle, vers: cours.sigle, type, chemin: trace(de, vers, voieDe(sigle), mesures) });
         }
       }
     }
   }
 
-  const annees: Annee[] = [];
-  for (const c of colonnes) {
-    const derniere = annees.at(-1);
-    if (derniere?.annee === c.annee) derniere.largeur = c.x + CARTE.largeur - derniere.x;
-    else annees.push({ annee: c.annee, x: c.x, largeur: CARTE.largeur });
-  }
-
-  const lignesMax = Math.max(0, ...lignes);
+  const rangees = Math.max(0, ...colonnes.map((c) => c.elements.length));
   return {
-    largeur: colonnes.length ? MARGE * 2 + colonnes.length * pas - ECART_X : 0,
-    hauteur: ENTETE + lignesMax * (CARTE.hauteur + ECART_Y),
-    annees,
+    largeur: colonnes.length ? MARGE * 2 + colonnes.length * pas - mesures.ecartX : 0,
+    hauteur: ENTETE + rangees * (mesures.hauteur + mesures.ecartY),
     colonnes,
     noeuds,
     aretes,
@@ -185,8 +191,8 @@ interface Place {
  * couloir entre deux rangées, puis monte ou descend dans le couloir qui précède l'arrivée. Dans une même colonne : tout
  * droit d'une station à la suivante, ou par la gauche s'il y en a d'autres entre les deux.
  */
-function trace(a: Place, b: Place, voie: number): string {
-  if (b.colonne < a.colonne) return trace(b, a, voie);
+function trace(a: Place, b: Place, voie: number, m: Mesures): string {
+  if (b.colonne < a.colonne) return trace(b, a, voie, m);
   const ya = a.y + STATION.y;
   const yb = b.y + STATION.y;
   if (a.colonne === b.colonne) {
@@ -200,8 +206,8 @@ function trace(a: Place, b: Place, voie: number): string {
     return `M${a.x},${ya}Q${xg},${ya} ${xg},${ya + sens * VIRAGE}V${yb - sens * VIRAGE}Q${xg},${yb} ${a.x},${yb}`;
   }
   const xa = a.x + STATION.x;
-  const couloir = a.y + CARTE.hauteur + ECART_Y / 2 + voie;
-  const xm = b.x - ECART_X / 2 + voie;
+  const couloir = a.y + m.hauteur + m.ecartY / 2 + voie;
+  const xm = b.x - m.ecartX / 2 + voie;
   const sens = yb > couloir ? 1 : -1;
   return (
     `M${xa},${ya + STATION.r}V${couloir - VIRAGE}Q${xa},${couloir} ${xa + VIRAGE},${couloir}H${xm - VIRAGE}` +
@@ -209,12 +215,12 @@ function trace(a: Place, b: Place, voie: number): string {
   );
 }
 
-/** « Trimestre 7 », ou « Automne, année 4 » quand le PDF ne numérote pas ses trimestres. */
-export const nomTrimestre = (p: PositionGrille | null): string =>
-  p ? (p.libelle ?? `${NOM_TRIMESTRE[p.trimestre]}, année ${p.annee}`) : 'Sans trimestre précis';
-
-/** Titre d'une section à compléter, sans les crédits (affichés à part) ni la mention « Suggestion » du PDF. */
+/** Titre d'une case, sans les crédits (affichés à part) ni la mention « Suggestion » du PDF. */
 export function titreSection(s: SectionVide): string {
-  const titre = s.libelle.replace(/\s*—\s*Suggestion\s*:.*$/, '');
+  const titre = s.libelle.replace(/\s*—\s*Suggestion\s*:.*$/, '').replace(/\s*\(\d+ (?:cr\.|crédits)\)/g, '');
+  if (s.type === 'projet-integrateur') return 'Projet intégrateur';
+  if (s.type === 'orientations' && /^Orientation/.test(titre)) return 'Orientation';
+  if (s.type === 'specialises')
+    return /filière classique/i.test(titre) ? 'Cours spécialisé' : /obligatoire/i.test(titre) ? 'Concentration, obligatoire' : 'Cours de concentration';
   return titre.replace(/^\d+ (?:cr\.|crédits) (au choix|à option)$/, 'Cours $1');
 }

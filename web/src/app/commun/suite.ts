@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 
 /**
  * Barre du bas de chaque étape : où tu en es (contenu projeté) et la seule action principale de l'écran, un lien (`vers`)
- * ou un bouton (`action`). Sans libellé ni lien, l'étape n'est pas finie et le contenu dit ce qu'il manque.
+ * ou un bouton (`action`). Avec un libellé seul, le bouton est éteint : l'étape n'est pas finie et le contenu dit ce qu'il manque.
  */
 @Component({
   selector: 'app-suite',
@@ -15,6 +15,8 @@ import { RouterLink } from '@angular/router';
         <a class="bouton principal" [routerLink]="v">{{ libelle() }}</a>
       } @else if (agit()) {
         <button type="button" class="bouton principal" (click)="action.emit()">{{ libelle() }}</button>
+      } @else if (libelle()) {
+        <button type="button" class="bouton principal" disabled>{{ libelle() }}</button>
       }
     </div>
   `,
@@ -49,6 +51,13 @@ import { RouterLink } from '@angular/router';
 
     .bouton {
       flex: none;
+    }
+
+    .bouton:disabled {
+      border: 1px dashed var(--contour);
+      background: none;
+      color: var(--secondaire);
+      cursor: default;
     }
 
     @media (max-width: 47.99em) {

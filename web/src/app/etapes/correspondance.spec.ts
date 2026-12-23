@@ -39,47 +39,14 @@ describe('EtapeCorrespondance', () => {
       ['Tes cours en échange', ['EXM1000 Cours d’exemple 1 équivalence élevée', 'EXM2000 Cours d’exemple 2 équivalence moyenne']],
       ['À envisager aussi', ['EXM3000 Cours d’exemple 3 équivalence moyenne']],
     ]);
-    expect(element.textContent).toContain('jamais une équivalence officielle');
+    expect(element.textContent).not.toMatch(/meilleurs équivalents|non comparés/);
   });
 
-  it('signale l’université où plus de tes cours ont un équivalent, avec le lien pour comparer', async () => {
-    const couverture = { 'exemple-aa': { cours: 9, sigles: ['EXM1000'] }, 'exemple-bb': { cours: 9, sigles: ['EXM1000', 'EXM2000'] } };
-    const fichiers = { ...FICHIERS_EXEMPLE, 'data/couverture.json': couverture };
-    const { element } = await rendre({ fichiers, aFaireEnEchange: ['EXM1000', 'EXM2000'] });
-    expect(texte(element.querySelector('.ailleurs'))).toContain('1 sur 2 ici, 2 sur 2 à Université d’exemple BB');
-    expect(element.querySelector('.ailleurs a')?.getAttribute('href')).toContain('u=exemple-aa,exemple-bb');
-    TestBed.resetTestingModule();
-    expect((await rendre({ fichiers, aFaireEnEchange: ['EXM1000'] })).element.querySelector('.ailleurs')).toBeNull();
-  });
-
-  it('retient d’un coup le meilleur équivalent de chaque cours, et l’annule d’un coup', async () => {
-    const correspondances = CORRESPONDANCES.correspondances.map((p) =>
-      p.sigle === 'EXM2000' && p.coursHote === 'h2'
-        ? { ...p, relecture: { jugement: 'moyenne' as const, raison: 'Raison d’exemple.', relueLe: '2000-01-01' } }
-        : p,
-    );
-    const { cliquer, bouton, element } = await rendre({
-      aFaireEnEchange: ['EXM1000', 'EXM2000'],
-      fichiers: { ...FICHIERS_EXEMPLE, 'data/correspondances/exemple-aa.json': abrege({ ...CORRESPONDANCES, correspondances }) },
-    });
-    const parcours = TestBed.inject(ParcoursService);
-    await cliquer(bouton('Retenir les 2 meilleurs équivalents'));
-    expect(parcours.retenus()).toEqual({ EXM1000: 'h1', EXM2000: 'h2' });
-    expect(element.textContent).not.toContain('meilleurs équivalents');
-    TestBed.inject(MessagesService).annuler();
-    expect(parcours.retenus()).toEqual({});
-  });
-
-  it('ne propose pas deux fois le même cours d’accueil', async () => {
-    const { element } = await rendre({ aFaireEnEchange: ['EXM1000', 'EXM2000'] });
-    expect(element.textContent).not.toContain('meilleurs équivalents');
-  });
-
-  it('propose d’abord l’équivalence, même à 25 %, et met à part ce qui est faible ou non relu', async () => {
+  it('propose d’abord la meilleure équivalence, même à 25 %, puis les autres', async () => {
     const { premiere, groupes } = await rendre({ aFaireEnEchange: ['EXM2000'], adresse: 'cours=EXM2000' });
     expect(texte(premiere()?.querySelector('.avis'))).toBe('Équivalence moyenne');
     expect(texte(premiere()?.querySelector('.trajet .resume'))).toBe('1 notion repérée sur 4 (25 %) : voir');
-    expect(groupes()).toEqual([['Cours qui ressemblent un peu (1)', ['H2 Cours hôte d’exemple 2 non relu']]]);
+    expect(groupes()).toEqual([['Autres équivalences possibles (1)', ['H2 Cours hôte d’exemple 2 non relu']]]);
   });
 
   it('dessine à la demande les notions couvertes et manquantes', async () => {
@@ -94,55 +61,52 @@ describe('EtapeCorrespondance', () => {
       'Notion d’exemple 2',
       'Notion d’exemple 3 (non repérée)',
     ]);
-    expect(texte(premiere())).toContain('Description Non disponible');
+    expect(texte(premiere())).toContain('Description non disponible');
     expect(texte(premiere()?.querySelector('dl'))).toContain('3 à Poly Non disponible à l’université d’accueil');
   });
 
-  it('écarte un cours jugé non équivalent, mais le laisse visible avec sa raison', async () => {
+  it('sans bonne équivalence, propose la faible comme une équivalence, puis les très faibles, repliées', async () => {
     const correspondances = CORRESPONDANCES.correspondances.map((p) =>
       p.sigle === 'EXM1000' && p.coursHote === 'h1'
         ? { ...p, relecture: { jugement: 'pas-equivalent' as const, raison: 'Raison d’exemple.', relueLe: '2000-01-01' } }
         : p,
     );
-    const { liste, groupes, element } = await rendre({
+    const { liste, groupes, premiere, element } = await rendre({
       aFaireEnEchange: ['EXM1000'],
       fichiers: { ...FICHIERS_EXEMPLE, 'data/correspondances/exemple-aa.json': abrege({ ...CORRESPONDANCES, correspondances }) },
     });
-    expect(liste()[0]).toEqual(['Tes cours en échange', ['EXM1000 Cours d’exemple 1 aucun équivalent trouvé']]);
-    expect(groupes().at(-1)).toEqual(['Écartés après relecture (1)', ['H1 Cours hôte d’exemple 1 écarté']]);
-    expect(element.textContent).toContain('Raison d’exemple.');
+    expect(liste()[0]).toEqual(['Tes cours en échange', ['EXM1000 Cours d’exemple 1 équivalence faible']]);
+    expect(texte(premiere()?.querySelector('.avis'))).toBe('Équivalence faible');
+    expect(premiere()?.querySelector('.actions .principal')).not.toBeNull();
+    expect(groupes()).toEqual([['Équivalences très faibles (1)', ['H1 Cours hôte d’exemple 1 très faible']]]);
+    expect(element.querySelector<HTMLDetailsElement>('details.groupe')?.open).toBe(false);
+    expect(element.textContent).not.toMatch(/aucun équivalent/i);
   });
 
-  it('sans équivalent, montre le cours le plus proche sans le faire passer pour un équivalent', async () => {
+  it('quand rien ne ressemble, montre le cours le plus proche comme équivalence très faible', async () => {
     const avis = { jugement: 'pas-equivalent' as const, raison: 'Autre matière.', relueLe: '2000-01-01' };
     const correspondances = CORRESPONDANCES.correspondances.map((p) =>
       p.sigle === 'EXM1000' ? { ...p, relecture: avis, ...(p.coursHote === 'h2' && { plusProche: true as const }) } : p,
     );
-    const { element, premiere, groupes, liste } = await rendre({
+    const { premiere, groupes, liste } = await rendre({
       aFaireEnEchange: ['EXM1000'],
       fichiers: { ...FICHIERS_EXEMPLE, 'data/correspondances/exemple-aa.json': abrege({ ...CORRESPONDANCES, correspondances }) },
     });
-    expect(liste()[0]).toEqual(['Tes cours en échange', ['EXM1000 Cours d’exemple 1 aucun équivalent trouvé']]);
-    expect(texte(element.querySelector('.col-detail > h3'))).toBe('Le plus proche, pas un équivalent');
-    expect(texte(premiere())).toContain('Pas équivalent Autre matière.');
+    expect(liste()[0]).toEqual(['Tes cours en échange', ['EXM1000 Cours d’exemple 1 équivalence très faible']]);
+    expect(texte(premiere())).toContain('Équivalence très faible Autre matière.');
     expect(texte(premiere())).toContain('H2 Cours hôte d’exemple 2');
     expect(premiere()?.querySelector('.actions .principal')).toBeNull();
-    // Il n'est pas répété parmi les écartés.
-    expect(groupes()).toEqual([['Écartés après relecture (1)', ['H1 Cours hôte d’exemple 1 écarté']]]);
+    expect(groupes()).toEqual([['Équivalences très faibles (1)', ['H1 Cours hôte d’exemple 1 très faible']]]);
   });
 
-  it('ne dit pas « aucun équivalent » d’un cours que Poly ne décrit pas : il n’est pas comparé', async () => {
-    const cours = GRILLE.cours.map((c) => (c.sigle === 'EXM1000' ? { ...c, sansDescription: true as const } : c));
+  it('un cours qu’aucune paire ne couvre dit qu’il n’est pas encore comparé, et où il l’est', async () => {
     const { liste, element } = await rendre({
       aFaireEnEchange: ['EXM1000'],
-      fichiers: {
-        ...FICHIERS_EXEMPLE,
-        'data/grilles/EXA/A2000-H2001/exemple.json': { ...GRILLE, cours },
-        'data/correspondances/exemple-aa.json': abrege({ ...CORRESPONDANCES, correspondances: [] }),
-      },
+      fichiers: { ...FICHIERS_EXEMPLE, 'data/correspondances/exemple-aa.json': abrege({ ...CORRESPONDANCES, correspondances: [] }) },
     });
-    expect(liste()[0][1]).toEqual(['EXM1000 Cours d’exemple 1 non comparé']);
-    expect(texte(element.querySelector('.col-detail .vide'))).toContain('non comparé');
+    expect(liste()[0][1]).toEqual(['EXM1000 Cours d’exemple 1 pas encore comparé']);
+    expect(texte(element.querySelector('.col-detail .vide'))).toContain('Pas encore comparé ici');
+    expect(element.querySelector('.col-detail .vide a')?.getAttribute('href')).toContain('/equivalences?cours=EXM1000');
   });
 
   it('retient un cours, le montre dans la liste, et « Annuler » revient en arrière', async () => {
@@ -163,12 +127,19 @@ describe('EtapeCorrespondance', () => {
     expect(TestBed.inject(ParcoursService).choix().aFaireEnEchange).toEqual(['EXM1000', 'EXM3000']);
   });
 
-  it('résume les cours de l’université non comparés, avec la liste repliée', async () => {
-    const { element } = await rendre({ aFaireEnEchange: ['EXM1000'] });
-    const details = element.querySelector('details.non-comparees');
-    expect(details?.hasAttribute('open')).toBe(false);
-    expect(texte(details?.querySelector('summary'))).toBe('2 cours de Université d’exemple AA non comparés : description non disponible');
-    expect([...(details?.querySelectorAll('li') ?? [])].map(texte)).toEqual(['H1 Cours hôte d’exemple 1', 'H2 Cours hôte d’exemple 2']);
+  it('enlève un cours de l’échange avec sa croix, son cours retenu aussi, et « Annuler » les remet', async () => {
+    const { cliquer, element, liste, attendre } = await rendre({ aFaireEnEchange: ['EXM1000', 'EXM2000'], retenus: { EXM1000: 'h1' }, adresse: 'cours=EXM1000' });
+    const parcours = TestBed.inject(ParcoursService);
+    await cliquer(element.querySelector<HTMLElement>('button[aria-label="Retirer EXM1000 de l’échange"]'));
+    expect(parcours.choix().aFaireEnEchange).toEqual(['EXM2000']);
+    expect(parcours.retenus()).toEqual({});
+    expect(liste()[0][1]).toHaveLength(1);
+    expect(texte(element.querySelector('.col-detail h2'))).toContain('EXM2000');
+    expect(TestBed.inject(MessagesService).courant()?.texte).toBe('EXM1000 retiré de l’échange');
+    TestBed.inject(MessagesService).annuler();
+    await attendre();
+    expect(parcours.choix().aFaireEnEchange).toEqual(['EXM1000', 'EXM2000']);
+    expect(parcours.retenus()).toEqual({ EXM1000: 'h1' });
   });
 
   it('ne remplace pas par un autre un cours de l’adresse qui n’est pas dans les listes : il le dit', async () => {

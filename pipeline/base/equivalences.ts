@@ -3,9 +3,10 @@ import type { Apercu, CouvertureUniversite, CoursPolyResume, Equivalent, Fichier
 import { codeAffiche } from '../mvp/partenaires/coursHotes.js';
 import type { Base } from './construire.js';
 
-interface LigneEquivalent extends Omit<Equivalent, 'langues' | 'horsListe'> {
+interface LigneEquivalent extends Omit<Equivalent, 'langues' | 'horsListe' | 'titreSeul'> {
   langues: string | null;
   horsListe: number;
+  titreSeul: number;
 }
 
 export function resumeEquivalences(db: Base): CoursPolyResume[] {
@@ -23,14 +24,15 @@ export function resumeEquivalences(db: Base): CoursPolyResume[] {
 }
 
 const COLONNES = `u.id AS universite, c.code, c.titre, c.credits, c.heures, c.niveau, c.langues, c.lien, l.avis, l.raison,
-  round(l.pourcentage) AS pourcentage, l.hors_liste AS horsListe`;
+  round(l.pourcentage) AS pourcentage, l.hors_liste AS horsListe, l.titre_seul AS titreSeul`;
 const JOINTURE = 'FROM liens l JOIN cours c ON c.id = l.cours JOIN universites u ON u.id = c.universite WHERE l.sigle = ?';
 
-const versEquivalent = ({ langues, horsListe, ...l }: LigneEquivalent): Equivalent => ({
+const versEquivalent = ({ langues, horsListe, titreSeul, ...l }: LigneEquivalent): Equivalent => ({
   ...l,
   code: codeAffiche(l.code),
   ...(langues && { langues: langues.split(',') as ('en' | 'fr')[] }),
   ...(horsListe === 1 && { horsListe: true as const }),
+  ...(titreSeul === 1 && { titreSeul: true as const }),
 });
 
 /** Un fichier par cours de Poly comparé : ses équivalents, puis le cours le plus proche de chaque université qui n'en a pas. */
@@ -43,7 +45,7 @@ export function fichiersEquivalences(db: Base): FichierEquivalences[] {
   const pistes = db.prepare(
     `SELECT ${COLONNES} ${JOINTURE} AND (l.avis = 'faible' OR l.plus_proche = 1)
        AND NOT EXISTS (SELECT 1 FROM equivalents e WHERE e.sigle = l.sigle AND e.id_universite = u.id)
-     ORDER BY l.plus_proche, l.pourcentage DESC, u.nom, l.hors_liste, c.code`,
+     ORDER BY l.plus_proche, l.titre_seul, l.pourcentage DESC, u.nom, l.hors_liste, c.code`,
   );
   const cours = db.prepare('SELECT sigle FROM cours_poly WHERE non_compare IS NULL ORDER BY sigle').all() as { sigle: string }[];
   return cours.map(({ sigle }) => {
@@ -57,7 +59,8 @@ export function fichiersEquivalences(db: Base): FichierEquivalences[] {
 export function couvertureUniversites(db: Base, raisons: Record<string, string>): Record<string, CouvertureUniversite> {
   const lignes = db
     .prepare(
-      `SELECT u.id, (SELECT count(*) FROM cours c WHERE c.universite = u.id AND c.non_compare IS NULL) AS cours,
+      `SELECT u.id, (SELECT count(*) FROM cours c WHERE c.universite = u.id
+                AND (c.non_compare IS NULL OR EXISTS (SELECT 1 FROM liens l WHERE l.cours = c.id))) AS cours,
               (SELECT group_concat(DISTINCT e.sigle) FROM equivalents e WHERE e.id_universite = u.id) AS sigles
        FROM universites u ORDER BY u.id`,
     )

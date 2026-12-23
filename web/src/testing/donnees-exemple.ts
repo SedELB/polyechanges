@@ -76,6 +76,9 @@ export const GRILLE: Grille = {
   sectionsVides: [{ type: 'choix', libelle: 'Section d’exemple', credits: null, position: null }],
 };
 
+/** La même grille avec des cours de 12 crédits : un seul en échange suffit pour choisir une université. */
+export const GRILLE_LOURDE: Grille = { ...GRILLE, cours: GRILLE.cours.map((c) => ({ ...c, credits: 12 })) };
+
 export const UNIVERSITES: Universite[] = [
   {
     id: 'exemple-aa',

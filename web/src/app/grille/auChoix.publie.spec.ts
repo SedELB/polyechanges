@@ -1,42 +1,66 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { type CouvertureUniversite, developper, type FichierCorrespondancesAbrege, type FichierOptions, type Grille, placeDe } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
-import { blocsFaisables, etatFaisable } from '../correspondance/faisables';
-import { CHOIX_VIDE } from '../parcours/parcours';
-import { casesDe, coursDe, creditsPoses, etatOption, grilleAvecChoix, poser } from './auChoix';
-import { disposer } from './disposition';
+import { CHOIX_VIDE, concentrationRetiree } from '../parcours/parcours';
+import { casesDe, coursDe, emplacementsDe, estLibre, etatOption, grilleAvecChoix, poser } from './auChoix';
+import { disposer, trimestresDe } from './disposition';
 
 /** Les vraies grilles du site : chaque case doit pouvoir se remplir avec ce que Poly publie. */
 const DONNEES = join(process.cwd(), 'public/data');
 const lire = <T>(chemin: string): T => JSON.parse(readFileSync(join(DONNEES, chemin), 'utf8')) as T;
 const options = lire<FichierOptions>('options/LOG.json');
 const grilles = readdirSync(join(DONNEES, 'grilles/LOG'), { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.json'));
+/** Celles que l'étape Profil propose. */
+const proposees = grilles.filter((f) => !concentrationRetiree(basename(f)));
 
 describe('les grilles publiées', () => {
   it('sont toutes là', () => expect(grilles).toHaveLength(28));
 
-  it.each(grilles)('%s : chaque case se reconnaît et se remplit', (fichier) => {
+  it.each(grilles)('%s : chaque case se remplit, au même endroit, sans allonger la grille', (fichier) => {
     const grille = lire<Grille>(`grilles/LOG/${fichier}`);
     const cases = casesDe(grille, options);
     expect(new Set(cases.map((c) => c.cle)).size).toBe(cases.length);
-    for (const c of cases) {
-      const listes = [...c.listes, ...c.orientations.flatMap((o) => o.listes)];
+    const vide = disposer(grille);
+    let choix = CHOIX_VIDE;
+    for (const { cle, rang } of emplacementsDe(grille)) {
+      const c = cases.find((x) => x.cle === cle)!;
+      const orientation = c.orientations.length === 1 ? c.orientations[0] : c.orientations.find((o) => o.nom === choix.orientation) ?? c.orientations.find((o) => o.listes.some((l) => l.sigles.length > 0));
+      const listes = orientation?.listes ?? c.listes;
       if (listes.length === 0) {
         // La seule case sans liste officielle.
         expect(c.section.libelle).toContain('Baccalauréat-maîtrise intégré');
         continue;
       }
-      let choix = CHOIX_VIDE;
-      const orientation = c.orientations.find((o) => o.listes.some((l) => coursDe(l, options).length > 0));
-      for (const cours of (orientation?.listes ?? c.listes).flatMap((l) => coursDe(l, options))) {
-        const affichee = grilleAvecChoix(grille, options, choix);
-        if (etatOption(cours.sigle, c, affichee).etat === 'possible') choix = poser(choix, c, cours, orientation?.nom ?? null);
-      }
       const affichee = grilleAvecChoix(grille, options, choix);
-      expect(creditsPoses(affichee, c.cle), c.cle).toBeGreaterThanOrEqual(c.section.credits ?? 0);
-      const places = disposer(affichee).noeuds.filter((n) => n.genre === 'cours' && n.cours.case === c.cle);
-      expect(places.length > 0).toBe(c.section.position !== null);
+      const cours = listes.flatMap((l) => coursDe(l, options, c.exclus)).find((o) => etatOption(o.sigle, { cle, rang }, affichee).etat === 'possible');
+      if (cours) choix = poser(choix, c, cours, orientation?.nom ?? null, rang);
+      // Les cases d'une autre orientation, déjà vidée de ses cours, peuvent manquer de cours libres.
+      else expect(c.orientations.length, `${cle} ${rang}`).toBeGreaterThan(0);
+    }
+    const plein = disposer(grilleAvecChoix(grille, options, choix));
+    const places = (d: typeof plein) => d.noeuds.map((n) => [n.emplacement?.id ?? n.cours?.sigle, n.x, n.y]);
+    expect(places(plein)).toEqual(places(vide));
+    expect(plein.noeuds.some((n) => n.emplacement?.cours)).toBe(vide.noeuds.some((n) => n.emplacement));
+  });
+
+  it.each(proposees)('%s : aucun trimestre vide ni plus haut que l’écran, l’été dans l’hiver qui le précède', (fichier) => {
+    const colonnes = trimestresDe(lire<Grille>(`grilles/LOG/${fichier}`));
+    expect(colonnes.map((c) => c.trimestre)).toEqual(Array.from({ length: 8 }, (_, i) => (i % 2 ? 'hiver' : 'automne')));
+    for (const c of colonnes) {
+      expect(c.elements.length, c.titre).toBeGreaterThanOrEqual(3);
+      expect(c.elements.length, c.titre).toBeLessThanOrEqual(8);
+    }
+  });
+
+  it.each(proposees)('%s : un cours de la concentration n’est pas proposé comme cours au choix', (fichier) => {
+    const cases = casesDe(lire<Grille>(`grilles/LOG/${fichier}`), options);
+    const concentration = cases.filter((c) => c.section.type === 'specialises').flatMap((c) => c.listes.flatMap((l) => l.sigles));
+    for (const c of cases.filter((x) => x.section.type === 'choix')) {
+      const proposes = c.listes.flatMap((l) => coursDe(l, options, c.exclus)).map((o) => o.sigle);
+      // Une case suit la liste courte de Poly ; les autres acceptent tout cours du baccalauréat.
+      expect(proposes.length, c.cle).toBeGreaterThan(c.listes.some(estLibre) ? 10 : 3);
+      expect(proposes.filter((s) => concentration.includes(s))).toEqual([]);
     }
   });
 });
@@ -52,14 +76,5 @@ describe('les cours au choix par université', () => {
       );
       expect([...new Set(paires.filter((p) => placeDe(p) === 'equivalente').map((p) => p.sigle))].sort(), id).toEqual([...sigles].sort());
     }
-  });
-
-  it.each(grilles)('%s : tout cours faisable a une case', (fichier) => {
-    const grille = lire<Grille>(`grilles/LOG/${fichier}`);
-    const cases = casesDe(grille, options);
-    const couverts = new Set(comparees.flatMap(([, c]) => c.sigles));
-    const blocs = blocsFaisables(cases, options, grille, couverts, CHOIX_VIDE);
-    expect(blocs.length).toBeGreaterThan(1);
-    for (const b of blocs) for (const c of b.cours) expect(etatFaisable(c, b, options, grille).etat, `${b.titre} ${c.sigle}`).toBe('possible');
   });
 });

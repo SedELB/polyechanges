@@ -1,7 +1,7 @@
 import type { CoursGrille, Exigence, Grille } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
 import { GRILLE } from '../../testing/donnees-exemple';
-import { avertissements, basculer, choixDansLaGrille, coursSansCredits, ecartDeCharge, exigencesManquantes, modeDe, texteExigence, totalCredits } from './regles';
+import { avertissements, basculer, basculerTrimestre, choixDansLaGrille, ecartDeCharge, exigencesManquantes, modeDe, texteExigence, totalCredits } from './regles';
 
 const cours = (sigle: string, credits: number | null, prealables: Exigence[] = [], corequis: Exigence[] = []): CoursGrille => ({
   ...GRILLE.cours[0],
@@ -107,11 +107,9 @@ describe('crédits non publiés (null)', () => {
   /** S : stage sans crédits publiés ; T : PRE 6 crédits. */
   const g: Grille = { ...grille, cours: [cours('A', 3), cours('S', null), cours('T', 3, [{ type: 'credits', credits: 6 }])] };
 
-  it('ne compte pas un cours sans crédits dans le total, mais le compte à part', () => {
+  it('ne compte pas un cours sans crédits dans le total', () => {
     const choix = { dejaCompletes: ['A', 'S'], aFaireEnEchange: ['S2'] };
     expect(totalCredits(g, choix, 'complete')).toBe(3);
-    expect(coursSansCredits(g, choix, 'complete')).toBe(1);
-    expect(coursSansCredits(g, choix, 'echange')).toBe(0);
   });
 
   it('vérifie un préalable en crédits avec les crédits connus seulement', () => {
@@ -120,6 +118,28 @@ describe('crédits non publiés (null)', () => {
       raison: 'prealables',
       prealables: [{ type: 'credits', credits: 6 }],
     });
+  });
+});
+
+describe('basculerTrimestre', () => {
+  it('coche tout, même un cours dont le préalable est dans le même trimestre, puis décoche tout', () => {
+    const r = basculerTrimestre(grille, vide, ['B', 'A', 'C'], 'complete');
+    expect(r).toMatchObject({ coche: true, refuses: [] });
+    expect([...r.choix.dejaCompletes].sort()).toEqual(['A', 'B', 'C']);
+    const apres = basculerTrimestre(grille, r.choix, ['B', 'A', 'C'], 'complete');
+    expect(apres).toMatchObject({ coche: false, choix: { dejaCompletes: [] } });
+  });
+
+  it('complète un trimestre à moitié coché au lieu de le décocher', () => {
+    const r = basculerTrimestre(grille, { ...vide, dejaCompletes: ['A'] }, ['A', 'C'], 'complete');
+    expect(r).toMatchObject({ coche: true, sigles: ['C'] });
+    expect(r.choix.dejaCompletes).toEqual(['A', 'C']);
+  });
+
+  it('dit les cours refusés, et ne met jamais en échange un cours que Poly refuse', () => {
+    expect(basculerTrimestre(grille, vide, ['B', 'C'], 'complete')).toMatchObject({ sigles: ['C'], refuses: ['B'] });
+    const g: Grille = { ...grille, cours: [cours('A', 3), cours('SSH3501', 2)] };
+    expect(basculerTrimestre(g, vide, ['A', 'SSH3501'], 'echange').choix.aFaireEnEchange).toEqual(['A']);
   });
 });
 

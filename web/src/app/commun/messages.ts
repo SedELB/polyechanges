@@ -6,10 +6,10 @@ export interface Message {
   annuler: (() => void) | null;
 }
 
-/** Durée d'affichage d'un message. Le survol et le focus l'arrêtent, pour laisser le temps d'annuler. */
-export const DUREE_MESSAGE = 8000;
+/** Durée d'affichage d'un message, courte pour ne pas gêner. Le survol et le focus l'arrêtent, pour laisser le temps d'annuler. */
+export const DUREE_MESSAGE = 3000;
 
-/** Le message du bas d'écran : ce qui vient de changer, et « Annuler ». Un seul à la fois. */
+/** Le message sous l'en-tête, à droite : ce qui vient de changer, et « Annuler ». Un seul à la fois. */
 @Injectable({ providedIn: 'root' })
 export class MessagesService {
   private readonly etat = signal<Message | null>(null);
@@ -69,31 +69,31 @@ export class MessagesService {
   styles: `
     .zone {
       position: fixed;
-      inset-inline: var(--e4);
-      bottom: calc(var(--h-barre) + var(--e8) + var(--e4) + env(safe-area-inset-bottom));
+      top: calc(var(--h-tete) + var(--e3) + env(safe-area-inset-top));
+      right: var(--marge);
       z-index: 40;
-      display: flex;
-      justify-content: center;
+      max-width: calc(100% - 2 * var(--marge));
       pointer-events: none;
     }
 
     .message {
       display: flex;
       align-items: center;
-      gap: var(--e4);
-      padding: var(--e1) var(--e1) var(--e1) var(--e4);
+      gap: var(--e2);
+      padding: 0 var(--e1) 0 var(--e4);
       border-radius: var(--r-controle);
       background: var(--encre);
       color: var(--fond);
+      font-size: var(--t-petit);
       box-shadow: var(--o-dessus);
       pointer-events: auto;
-      animation: monte var(--d-moyen) var(--entree);
+      animation: descend var(--d-moyen) var(--entree);
     }
 
     button {
       flex: none;
       min-height: var(--cible);
-      padding: 0 var(--e4);
+      padding: 0 var(--e3);
       border: 0;
       border-radius: var(--r-controle);
       background: none;
@@ -112,10 +112,10 @@ export class MessagesService {
       outline-offset: -4px;
     }
 
-    @keyframes monte {
+    @keyframes descend {
       from {
         opacity: 0;
-        transform: translateY(1rem);
+        transform: translateY(-0.5rem);
       }
     }
   `,

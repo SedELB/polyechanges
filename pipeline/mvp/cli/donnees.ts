@@ -31,7 +31,9 @@ import {
   PROGRAMME_ACTIF,
   REGISTRE_GRILLES,
   RELECTURE,
+  TITRES_SEMBLABLES,
   TRADUCTIONS,
+  TRADUCTIONS_HORS_GIT,
   PARTENAIRES,
   UNIVERSITES,
   UNIVERSITES_RETENUES,
@@ -39,10 +41,11 @@ import {
 import { lireCatalogue, titresTraduits } from '../../catalogue/titres.js';
 import { ajouterCatalogue } from '../partenaires/ajoutCatalogue.js';
 import { calculerCorrespondances, coursComparables, fermeturesCyclesSup } from '../partenaires/correspondances.js';
-import { lireCollecte, relireCopiesBrutes, versFichierCoursHotes } from '../partenaires/coursHotes.js';
+import { lireCollecte, relireCopiesBrutes, sansCyclesSupAsie, versFichierCoursHotes } from '../partenaires/coursHotes.js';
 import { rapportCorrespondances, type ResumeUniversite } from '../partenaires/rapportCorrespondances.js';
 import { marquerPlusProches, proximites } from '../partenaires/plusProche.js';
 import { ajouterRelectures, empreintePaire, lireRelecture } from '../partenaires/relecture.js';
+import { lireTitresSemblables, pairesDeTitres, pairesReprises } from '../partenaires/titresSeuls.js';
 import { ajouterTraductions, lireTraductions } from '../partenaires/traductions.js';
 import { lireUniversites } from '../partenaires/universites.js';
 import { dernieresCohortes, lireCheminements, versCohortes } from '../poly/cheminements.js';
@@ -81,11 +84,11 @@ async function main(): Promise<void> {
   // Cours des universités ; le texte des fiches POSTECH est relu dans data/raw (hors git).
   const fermetures = fermeturesCyclesSup(JSON.parse(readFileSync(UNIVERSITES, 'utf8')), CYCLES_SUP_FERMES);
   const ferme = (u: string): boolean => fermetures.some((f) => f.universite === u);
-  const traductions = lireTraductions(TRADUCTIONS);
+  const traductions = { ...lireTraductions(TRADUCTIONS), ...lireTraductions(TRADUCTIONS_HORS_GIT) };
   const collectes = await Promise.all(
     UNIVERSITES_RETENUES.map(async (u) => {
       const collecte = await relireCopiesBrutes(lireCollecte(join(DOSSIER_COLLECTE_HOTES, `${u}.json`)), DOSSIER_COPIES_HOTES);
-      return ajouterTraductions(ajouterCatalogue(collecte, lireCatalogue(u), LISTES_DE_SESSION.has(u)), traductions);
+      return ajouterTraductions(sansCyclesSupAsie(ajouterCatalogue(collecte, lireCatalogue(u), LISTES_DE_SESSION.has(u))), traductions);
     }),
   );
   for (const c of collectes) {
@@ -114,7 +117,7 @@ async function main(): Promise<void> {
     sections: listesDesSections(grilles, listes),
   };
   ecrireJsonCompact(sortie(FICHIERS.options(PROGRAMME_ACTIF)), fichierOptions);
-  const deGrille = new Set(poly.map((p) => p.sigle));
+  const deGrille = new Set([...poly.map((p) => p.sigle), ...sansNotions]);
   const auChoix = options.compares.filter((p) => !deGrille.has(p.sigle));
   console.log(`cours au choix : ${options.cours.length} dans ${listes.length} listes, ${auChoix.length} comparés en plus des cours de grille`);
 
@@ -123,6 +126,9 @@ async function main(): Promise<void> {
   const notionsDe = new Map([...poly, ...auChoix].map((p) => [p.sigle, p.notions.map((n) => ({ id: n.id, libelle: n.fr }))]));
   const embedder = avecDisque(await createLocalEmbedder(critere.params.model, modelsDir()), DOSSIER_VECTEURS);
   const relecture = lireRelecture(RELECTURE);
+  const titres = lireTitresSemblables(TITRES_SEMBLABLES);
+  const charges = new Map([...poly, ...auChoix].map((p) => [p.sigle, p.charge]));
+  for (const c of grilles.flatMap((g) => g.cours)) if (sansNotions.includes(c.sigle)) charges.set(c.sigle, { credits: c.credits, heures: c.heures });
   const calculeLe = new Date().toISOString().slice(0, 10);
   const resumes: ResumeUniversite[] = [];
   for (const c of collectes) {
@@ -138,12 +144,19 @@ async function main(): Promise<void> {
     const relues = ajouterRelectures(c.universite, calculees, relecture, (sigle, id) =>
       empreintePaire({ poly: pageCours.get(sigle)!.description ?? '', hote: hotes.get(id)! }),
     );
-    const publiees = marquerPlusProches(relues, await proximites([...poly, ...auChoix], comparables.cours, embedder)).filter(estPubliee);
+    const deTitres = pairesDeTitres(
+      c.universite,
+      c.cours.map((h) => ({ code: h.code, titre: h.titre, charge: { credits: h.credits, heures: h.heures }, decrit: h.description !== null })),
+      charges,
+      titres,
+    );
+    const toutes = marquerPlusProches([...relues, ...deTitres], await proximites([...poly, ...auChoix], comparables.cours, embedder));
+    const publiees = [...toutes, ...pairesReprises(toutes, charges, titres)].filter(estPubliee);
     const correspondances = publiees.filter((x) => x.relecture !== null);
     const nonRelues = publiees.length - correspondances.length;
     const ecrirePaires = (chemin: string, paires: Correspondance[]): void => {
       const fichier: FichierCorrespondances = { universite: c.universite, critere: CRITERE, calculeLe, correspondances: paires };
-      ecrireJsonCompact(sortie(chemin), abreger(fichier, (sigle) => notionsDe.get(sigle)!));
+      ecrireJsonCompact(sortie(chemin), abreger(fichier, (sigle) => notionsDe.get(sigle) ?? []));
     };
     ecrirePaires(FICHIERS.correspondances(c.universite), correspondances.filter((x) => deGrille.has(x.sigle)));
     ecrirePaires(FICHIERS.correspondancesAuChoix(c.universite), correspondances.filter((x) => !deGrille.has(x.sigle)));

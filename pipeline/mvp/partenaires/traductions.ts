@@ -4,7 +4,7 @@ import { z } from 'zod';
 import type { CollecteHotes, CoursCollecte } from './coursHotes.js';
 
 /**
- * Descriptions publiées seulement en français ou dans une autre langue d'Europe, traduites en anglais par une IA
+ * Descriptions publiées seulement dans une autre langue que l'anglais, traduites en anglais par une IA
  * (`data/mvp/traductions-descriptions.json`). Le modèle du critère gelé ne lit que l'anglais : la traduction ne sert
  * qu'au calcul des notions. Les juges lisent toujours le texte publié, et le site dit que le texte a été traduit.
  */
@@ -34,7 +34,7 @@ export function ajouterTraductions(collecte: CollecteHotes, traductions: Traduct
     ...collecte,
     cours: collecte.cours.map((c) => {
       const t = traductions[`${collecte.universite}|${c.code}`];
-      if (!t || (c.description?.langue !== 'fr' && c.description?.langue !== 'autre') || t.empreinte !== empreinteDescription(c)) return c;
+      if (!t || !c.description || c.description.langue === 'en' || t.empreinte !== empreinteDescription(c)) return c;
       return { ...c, pourCalcul: { titre: t.titre, texte: t.texte, plan: t.plan } };
     }),
   };

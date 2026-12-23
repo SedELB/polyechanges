@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
+import { GRILLE_LOURDE } from '../../testing/donnees-exemple';
 import { monter, texte } from '../../testing/monter';
 import { FICHIERS_EXEMPLE } from '../../testing/servir';
 import { MessagesService } from '../commun/messages';
@@ -37,7 +38,11 @@ describe('EtapeAccueil', () => {
   });
 
   it('reprend à la première étape qui reste', async () => {
-    const { element } = await monter(EtapeAccueil, { aFaireEnEchange: ['EXM1000'] });
+    // Moins de 12 crédits à faire en échange : la grille n'est pas finie.
+    const peu = await monter(EtapeAccueil, { aFaireEnEchange: ['EXM1000'] });
+    expect(peu.element.querySelector('.presentation a')?.getAttribute('href')).toContain('/grille');
+    TestBed.resetTestingModule();
+    const { element } = await monter(EtapeAccueil, { aFaireEnEchange: ['EXM1000'], fichiers: { ...FICHIERS_EXEMPLE, 'data/grilles/EXA/A2000-H2001/exemple.json': GRILLE_LOURDE } });
     const lien = element.querySelector('.presentation a');
     expect(texte(lien)).toBe('Reprendre');
     expect(lien?.getAttribute('href')).toContain('/universite');

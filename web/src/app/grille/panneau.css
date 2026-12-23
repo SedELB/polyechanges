@@ -9,8 +9,8 @@ dialog {
   flex-direction: column;
   width: 100%;
   max-width: none;
-  /* Entre la barre des modes et celle du bas. */
-  height: calc(100dvh - var(--h-tete) - 2 * var(--e8) - var(--e5));
+  /* Entre l'en-tête et la barre du bas. */
+  height: calc(100dvh - var(--h-tete) - 2 * var(--e8) - var(--e7));
   max-height: none;
   margin: 0;
   padding: 0;
@@ -38,10 +38,6 @@ h2:focus {
   outline: none;
 }
 
-app-jauge {
-  grid-column: 1 / -1;
-}
-
 .contenu {
   display: grid;
   flex: 1;
@@ -59,6 +55,36 @@ app-jauge {
 section {
   display: grid;
   gap: var(--e3);
+}
+
+.ton-choix {
+  justify-items: start;
+  padding: var(--e3) var(--e4);
+  border-radius: var(--r-bloc);
+  background: color-mix(in srgb, var(--primaire) 10%, transparent);
+}
+
+fieldset {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+fieldset label {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: var(--cible);
+  cursor: pointer;
+}
+
+fieldset input {
+  width: var(--e4);
+  height: var(--e4);
+  margin: 0;
+  accent-color: var(--primaire);
 }
 
 .regle {

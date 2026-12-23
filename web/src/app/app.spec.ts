@@ -3,7 +3,8 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router, withHashLocation } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { servir } from '../testing/servir';
+import { GRILLE_LOURDE } from '../testing/donnees-exemple';
+import { FICHIERS_EXEMPLE, servir } from '../testing/servir';
 import { App } from './app';
 import { routes } from './app.routes';
 import { CLE_CHOIX, CLE_PROFIL, CLE_UNIVERSITE } from './parcours/parcours';
@@ -25,11 +26,11 @@ describe('App', () => {
     }).compileComponents();
   });
 
-  async function rendre(chemin = '/') {
+  async function rendre(chemin = '/', fichiers = FICHIERS_EXEMPLE) {
     const fixture = TestBed.createComponent(App);
     const aller = async (vers: string) => {
       await TestBed.inject(Router).navigateByUrl(vers);
-      await servir(TestBed.inject(HttpTestingController), fixture);
+      await servir(TestBed.inject(HttpTestingController), fixture, fichiers);
     };
     await aller(chemin);
     const element = fixture.nativeElement as HTMLElement;
@@ -42,7 +43,7 @@ describe('App', () => {
     expect([...element.querySelectorAll('nav.etapes a')].map(texte)).toEqual([
       '1 Profil',
       '2 Grille',
-      '3 Université',
+      'Université (après 12 crédits à faire en échange)',
       '4 Correspondance',
       '5 Bilan',
     ]);
@@ -71,7 +72,7 @@ describe('App', () => {
     localStorage.setItem(CLE_PROFIL, JSON.stringify({ programme: 'EXA', cohorte: 'A2000-H2001', concentration: 'exemple' }));
     localStorage.setItem(CLE_CHOIX, JSON.stringify({ 'EXA/A2000-H2001/exemple': { dejaCompletes: [], aFaireEnEchange: ['EXM1000'] } }));
     localStorage.setItem(CLE_UNIVERSITE, 'exemple-aa');
-    const { element } = await rendre('/grille');
+    const { element } = await rendre('/grille', { ...FICHIERS_EXEMPLE, 'data/grilles/EXA/A2000-H2001/exemple.json': GRILLE_LOURDE });
     const liens = [...element.querySelectorAll('nav[aria-label="Tes choix"] a')];
     expect(liens.map((a) => a.getAttribute('href'))).toEqual(['#/profil', '#/profil', '#/universite']);
     expect(texte(liens[1])).toBe('A2000-H2001, Concentration d’exemple');
@@ -82,9 +83,17 @@ describe('App', () => {
     ]);
   });
 
-  it('affiche la mention « Projet étudiant non officiel »', async () => {
+  it('montre l’étape Université fermée tant que la grille n’a pas 12 crédits en échange', async () => {
     const { element } = await rendre();
-    expect(element.querySelector('footer')?.textContent).toContain('Projet étudiant non officiel');
+    const etape = [...element.querySelectorAll('nav.etapes li')][2];
+    expect(etape.classList).toContain('ferme');
+    expect(texte(etape)).toBe('Université (après 12 crédits à faire en échange)');
+  });
+
+  it('n’a pas de bas de page', async () => {
+    const { element } = await rendre('/profil');
+    expect(element.querySelector('footer')).toBeNull();
+    expect(element.textContent).not.toContain('non officiel');
   });
 
   it('a une bascule de thème', async () => {

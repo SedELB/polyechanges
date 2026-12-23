@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { type CoursPolyResume, FICHIERS, type FichierEquivalences, type Universite } from '../../shared/mvp/index.js';
+import { type CoursPolyResume, FICHIERS, type FichierCoursHotes, type FichierEquivalences, type Universite } from '../../shared/mvp/index.js';
 import { DOSSIER_SORTIE, UNIVERSITES_NON_LUES } from '../mvp/config.js';
 import { construireBase } from './construire.js';
 import { apercu, couvertureUniversites, fichiersEquivalences, resumeEquivalences } from './equivalences.js';
@@ -52,11 +52,17 @@ describe('base des équivalences', () => {
     }
   });
 
-  it('ne laisse aucun cours comparé sans réponse dans une université comparée', () => {
-    const comparees = Object.entries(couverture).filter(([, c]) => c.cours > 0).map(([id]) => id).sort();
+  it('ne laisse aucun cours décrit sans réponse dans une université dont les descriptions sont lues', () => {
+    // Là où seuls des titres ont été comparés, un cours de Poly peut n'avoir aucune paire.
+    const comparees = Object.keys(couverture)
+      .filter((id) => couverture[id].cours > 0 && lire<FichierCoursHotes>(FICHIERS.coursHotes(id)).cours.some((c) => c.comparaison === 'comparee'))
+      .sort();
     const compares = new Set(resume.filter((c) => c.raison === null).map((c) => c.sigle));
-    for (const f of fichiers.filter((x) => compares.has(x.sigle))) {
-      expect([...new Set([...f.equivalents, ...f.pistes].map((e) => e.universite))].sort(), f.sigle).toEqual(comparees);
+    const decrits = fichiers.filter((x) => compares.has(x.sigle) && [...x.equivalents, ...x.pistes].some((e) => !e.titreSeul));
+    expect(decrits.length).toBeGreaterThan(100);
+    for (const f of decrits) {
+      const repondent = new Set([...f.equivalents, ...f.pistes].map((e) => e.universite));
+      expect(comparees.filter((u) => !repondent.has(u)), f.sigle).toEqual([]);
     }
   });
 

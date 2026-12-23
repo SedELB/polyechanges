@@ -1,3 +1,10 @@
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--e4);
+  font-size: var(--t-petit);
+}
+
 .totaux {
   display: flex;
   gap: var(--e6);
@@ -7,26 +14,35 @@
   color: var(--secondaire);
   font-size: var(--t-petit);
   font-weight: 400;
-}
-
-.totaux .nombre {
-  font-size: var(--t-titre-3);
-  font-weight: 700;
-  line-height: var(--interligne-titre);
-}
-
-.mention {
-  max-width: 14rem;
-  font-size: var(--t-petit);
   line-height: 1.3;
 }
 
-.mention.alerte,
-.mention.succes {
+.totaux .nombre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--e2);
+  font-size: var(--t-sous-titre);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mention {
+  align-items: center;
+  gap: var(--e1);
+  font-size: var(--t-petit);
   font-weight: 600;
 }
 
-/* Le choix du mode reste visible pendant que la grille défile. */
+.mention.secondaire {
+  font-weight: 400;
+}
+
+/* Sur téléphone, le choix du mode reste visible pendant que la grille défile. */
+.haut {
+  display: contents;
+}
+
 .commande {
   position: sticky;
   top: var(--h-tete);
@@ -123,55 +139,78 @@ section h2 {
   margin-bottom: var(--e3);
 }
 
-.cases {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-  gap: var(--e4);
-  align-items: start;
-}
-
-.cases > div {
-  display: grid;
-  gap: var(--e2);
-}
-
-.pose {
-  min-height: var(--cible);
-  padding: var(--e2) var(--e3);
-  border: 1px solid var(--contour);
-  border-radius: var(--r-bloc);
-  background: var(--surface);
-  line-height: 1.35;
-  text-align: left;
-  cursor: pointer;
-}
-
-.pose span {
-  display: block;
-}
-
-.pose.complete {
-  border-color: var(--primaire);
-  background: var(--primaire);
-  color: var(--sur-primaire);
-}
-
-.pose.echange {
-  border: 3px solid var(--echange);
-  background: var(--echange-fond);
-  color: var(--sur-echange);
-}
-
 section ul {
   display: grid;
   gap: var(--e2);
 }
 
+.fleches {
+  display: flex;
+  gap: var(--e2);
+}
+
 @media (min-width: 48em) {
+  /* Une seule rangée au-dessus de la grille, pour qu'elle tienne toute dans l'écran. */
+  .haut {
+    position: sticky;
+    top: var(--h-tete);
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e2) var(--e6);
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding: 0 var(--marge) var(--e2);
+    background: var(--fond);
+  }
+
+  .haut .page {
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .haut > .intro {
+    flex: 1;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--e6);
+  }
+
+  .intro > :first-child {
+    gap: 0;
+  }
+
+  h1 {
+    font-size: var(--t-titre-3);
+    white-space: nowrap;
+  }
+
+  .sources,
+  .totaux {
+    white-space: nowrap;
+  }
+
+  .commande {
+    position: static;
+    margin: 0;
+  }
+
+  .commande .page {
+    flex-wrap: nowrap;
+    gap: var(--e4);
+  }
+
+  .contenu {
+    gap: var(--e4);
+    padding-bottom: var(--e3);
+  }
+
   /* Le panneau d'une case se tient à droite de la grille, sur toute la hauteur. */
   .contenu.ouvert {
-    grid-template-columns: minmax(0, 1fr) clamp(20rem, 34vw, 27rem);
-    column-gap: var(--e4);
+    grid-template-columns: minmax(0, 1fr) clamp(20rem, 30vw, 27rem);
   }
 
   .ouvert > * {
@@ -183,18 +222,8 @@ section ul {
     grid-row: 1 / span 4;
   }
 
-  .totaux .nombre {
-    font-size: var(--t-titre-2);
-  }
-
   .modes {
     flex: none;
     white-space: nowrap;
   }
-}
-
-.fleches {
-  display: flex;
-  gap: var(--e2);
-  margin-left: auto;
 }

@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import type { Universite } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
-import { UNIVERSITES } from '../../testing/donnees-exemple';
+import { GRILLE, GRILLE_LOURDE, UNIVERSITES } from '../../testing/donnees-exemple';
 import { type Depart, monter, texte } from '../../testing/monter';
 import { FICHIERS_EXEMPLE } from '../../testing/servir';
 import { CLE_UNIVERSITE } from '../parcours/parcours';
@@ -15,8 +15,10 @@ const universites: Universite[] = [
   { ...UNIVERSITES[1], id: 'exemple-cc', nom: 'CC' },
   { ...UNIVERSITES[1], id: 'exemple-dd', nom: 'DD' },
 ];
+const GRILLE_EXEMPLE = 'data/grilles/EXA/A2000-H2001/exemple.json';
 const fichiers = {
   ...FICHIERS_EXEMPLE,
+  [GRILLE_EXEMPLE]: GRILLE_LOURDE,
   'data/universites.json': universites,
   'data/couverture.json': {
     'exemple-aa': { cours: 4, sigles: ['EXM1000', 'EXM3000', 'HORS9999'] },
@@ -34,10 +36,10 @@ describe('Comparer', () => {
     const { element } = await rendre({ adresse: 'u=exemple-aa,exemple-bb,inconnue' });
     expect([...element.querySelectorAll('thead th a')].map(texte)).toEqual(universites.slice(0, 2).map((u) => u.nom));
     expect(ligne(element, 'Cours de ta grille')).toEqual(['2', 'Non comparés']);
-    expect(ligne(element, 'EXM1000')).toEqual(['Équivalent', 'Non comparés']);
-    expect(ligne(element, 'EXM2000')).toEqual(['Aucun', 'Non comparés']);
+    expect(ligne(element, 'EXM1000')).toEqual(['Bonne équivalence', 'Non comparés']);
+    expect(ligne(element, 'EXM2000')).toEqual(['Équivalence faible', 'Non comparés']);
     expect(ligne(element, 'GPA')).toEqual(universites.slice(0, 2).map((u) => u.moveOn.gpa?.texte ?? 'Non disponible'));
-    expect(ligne(element, 'Source')[0]).toContain('Fiche MoveOn');
+    expect(ligne(element, 'Source')[0]).toContain('Répertoire MoveOn de Poly');
   });
 
   it('replie un long texte MoveOn', async () => {
@@ -48,10 +50,19 @@ describe('Comparer', () => {
 
   it('ajoute jusqu’à trois universités, et en retire, par l’adresse', async () => {
     const { element, attendre, cliquer, bouton } = await rendre({ adresse: 'u=exemple-aa,exemple-bb' });
-    const ajout = element.querySelector<HTMLSelectElement>('#ajout')!;
-    expect([...ajout.options].map((o) => o.value)).toEqual(['', 'exemple-cc', 'exemple-dd']);
-    ajout.value = 'exemple-cc';
-    ajout.dispatchEvent(new Event('change'));
+    const ajout = element.querySelector<HTMLInputElement>('#ajout')!;
+    const proposes = () => [...element.querySelectorAll('#ajout-liste li')].map(texte);
+    const ecrire = async (mots: string) => {
+      ajout.value = mots;
+      ajout.dispatchEvent(new Event('input'));
+      await attendre();
+    };
+    // Par le pays, puis par le nom.
+    await ecrire('barb');
+    expect(proposes()).toEqual(['CC Barbade', 'DD Barbade']);
+    await ecrire('cc');
+    expect(proposes()).toEqual(['CC Barbade']);
+    ajout.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
     await attendre();
     expect(element.querySelectorAll('thead th')).toHaveLength(3);
     expect(element.querySelector('#ajout')).toBeNull();
@@ -65,6 +76,21 @@ describe('Comparer', () => {
     await cliquer(bouton('Choisir AA') ?? bouton('Choisir'));
     expect(localStorage.getItem(CLE_UNIVERSITE)).toBe('exemple-aa');
     expect(texte(element.querySelector('tfoot'))).toContain('Choisie');
+  });
+
+  it('ne laisse pas choisir avant 12 crédits à faire en échange', async () => {
+    const { bouton, element } = await rendre({ adresse: 'u=exemple-aa', fichiers: { ...fichiers, [GRILLE_EXEMPLE]: GRILLE } });
+    expect(bouton('Choisir')).toBeNull();
+    expect(texte(element.querySelector('.conseil'))).toContain('Choisis d’abord 12 crédits à faire en échange');
+  });
+
+  it('ramène à la fiche de la première université comparée, ou à la liste', async () => {
+    const { element } = await rendre({ adresse: 'u=exemple-bb,exemple-aa' });
+    const retour = () => element.querySelector('a.retour');
+    expect(texte(retour())).toBe('Retour à Université d’exemple BB');
+    expect(retour()?.getAttribute('href')).toContain('/universite?fiche=exemple-bb');
+    TestBed.resetTestingModule();
+    expect(texte((await rendre()).element.querySelector('a.retour'))).toBe('Retour aux universités');
   });
 
   it('dit quoi faire sans université à comparer', async () => {

@@ -33,7 +33,8 @@ export function rapportCorrespondances(
   l.push(`cosinus ≥ ${critere.detectThreshold}${strict ? `, ou ≥ ${strict.threshold} si une autre notion du cours lui ressemble à ${strict.similarity} ou plus` : ''}). % = notions couvertes ÷ notions du cours de Poly.`);
   l.push(`Paires publiées : ≥ ${SEUIL_PUBLICATION} %, ou jugées d'équivalence élevée, moyenne ou faible par la relecture. L'avis de la relecture décide de`);
   l.push(`l'ordre à l'écran, pas le %. Quand une université n'a rien pour un cours, même faible, son cours le plus proche est publié`);
-  l.push(`aussi, s'il a été relu : « Le plus proche, pas un équivalent ». Une estimation, jamais une équivalence officielle.`);
+  l.push(`aussi, s'il a été relu : « Équivalence très faible ». Une estimation, jamais une équivalence officielle.`);
+  l.push(`Quand une des deux descriptions n'est pas publiée, seuls les titres sont comparés (data/mvp/titres-semblables.json) : « Équivalence faible », jamais plus.`);
   l.push('');
   l.push(`- Cours de grille comparés : ${poly.length} (${poly.map((p) => p.sigle).join(', ')}).`);
   l.push(`- Cours au choix comparés en plus (listes de la page du programme) : ${auChoix.length} (${auChoix.map((p) => p.sigle).join(', ')}).`);

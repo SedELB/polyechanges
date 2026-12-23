@@ -1,10 +1,13 @@
-<div class="page">
-  <div class="intro">
+<div class="haut">
+  <div class="page intro">
     <div>
       <h1>Coche tes cours</h1>
-      <p class="secondaire">Indique ce que tu as déjà complété, puis ce que tu veux faire en échange.</p>
-      @if (dossier.grille(); as g) {
-        <app-source [source]="g.pdf" libelle="Grille officielle (PDF)" />
+      @if (dossier.grille()) {
+        <p class="sources">
+          @for (s of pdfs(); track s.source.url) {
+            <app-source [source]="s.source" [libelle]="s.libelle" />
+          }
+        </p>
         @if (telephone()) {
           <ng-container [ngTemplateOutlet]="aide" />
         }
@@ -16,73 +19,74 @@
         <div>
           <dt>Déjà complété</dt>
           <dd class="nombre">{{ dossier.creditsCompletes() }} cr.</dd>
-          @if (sansCredits().complete > 0) {
-            <dd class="mention secondaire">{{ sansCredits().complete }} cours sans crédits publiés</dd>
-          }
         </div>
         <div>
           <dt>À faire en échange</dt>
-          <dd class="nombre">{{ dossier.creditsEchange() }} cr.</dd>
-          @if (ecart(); as e) {
-            <dd class="mention alerte">
-              {{ e === 'sous' ? 'Moins de ' + charge.min : 'Plus de ' + charge.max }} crédits : Poly demande de {{ charge.min }} à
-              {{ charge.max }}
-            </dd>
-          } @else if (dossier.creditsEchange() > 0) {
-            <dd class="mention succes avec-icone"><app-icone nom="valide" [taille]="16" />Charge demandée atteinte</dd>
-          }
-          @if (sansCredits().echange > 0) {
-            <dd class="mention secondaire">{{ sansCredits().echange }} cours sans crédits publiés</dd>
-          }
+          <dd class="nombre" [class.alerte]="ecart() === 'au-dessus'">
+            {{ dossier.creditsEchange() }} cr.
+            @if (ecart() === 'au-dessus') {
+              <span class="mention">plus que {{ charge.max }}</span>
+            } @else if (dossier.chargeAtteinte()) {
+              <span class="mention succes avec-icone"><app-icone nom="valide" [taille]="16" />minimum atteint</span>
+            } @else {
+              <span class="mention secondaire">sur {{ charge.min }} au moins</span>
+            }
+          </dd>
         </div>
       </dl>
     }
   </div>
 
-  @if (!cle()) {
+  @if (dossier.grille()) {
+    <div class="commande">
+      <div class="page">
+        <fieldset class="modes">
+          <legend class="visuellement-cache">Ce que je coche</legend>
+          <label>
+            <input type="radio" name="mode" value="complete" [checked]="mode() === 'complete'" (change)="choisirMode('complete')" />
+            <span class="jeton complete"></span>Déjà complété
+          </label>
+          <label>
+            <input type="radio" name="mode" value="echange" [checked]="mode() === 'echange'" (change)="choisirMode('echange')" />
+            <span class="jeton echange"></span>À faire en échange
+          </label>
+        </fieldset>
+        @if (graphe(); as plan) {
+          @if (!plan.auDebut() || !plan.aLaFin()) {
+            <div class="fleches">
+              <button type="button" class="bouton fleche" aria-label="Trimestres précédents" [disabled]="plan.auDebut()" (click)="plan.defiler(-1)">
+                <app-icone nom="gauche" />
+              </button>
+              <button type="button" class="bouton fleche" aria-label="Trimestres suivants" [disabled]="plan.aLaFin()" (click)="plan.defiler(1)">
+                <app-icone nom="droite" />
+              </button>
+            </div>
+          }
+        }
+        @if (!telephone()) {
+          <ng-container [ngTemplateOutlet]="aide" />
+        }
+      </div>
+    </div>
+  }
+</div>
+
+@if (!cle()) {
+  <div class="page">
     <div class="vide">
       <h2>Ta grille dépend de ton profil</h2>
       <p>Choisis d’abord ton programme, ton année d’admission et ta concentration.</p>
       <a class="bouton principal" routerLink="/profil">Compléter mon profil</a>
     </div>
-  } @else {
+  </div>
+} @else if (!dossier.grille()) {
+  <div class="page">
     <app-etat-lecture [lecture]="dossier.lectureGrille" quoi="Grille" forme="graphe" />
-  }
-</div>
+  </div>
+}
 
 @if (dossier.grille(); as g) {
-  <div class="commande">
-    <div class="page">
-      <fieldset class="modes">
-        <legend class="visuellement-cache">Ce que je coche</legend>
-        <label>
-          <input type="radio" name="mode" value="complete" [checked]="mode() === 'complete'" (change)="choisirMode('complete')" />
-          <span class="jeton complete"></span>Déjà complété
-        </label>
-        <label>
-          <input type="radio" name="mode" value="echange" [checked]="mode() === 'echange'" (change)="choisirMode('echange')" />
-          <span class="jeton echange"></span>À faire en échange
-        </label>
-      </fieldset>
-      @if (graphe(); as plan) {
-        @if (!plan.auDebut() || !plan.aLaFin()) {
-          <div class="fleches">
-            <button type="button" class="bouton fleche" aria-label="Trimestres précédents" [disabled]="plan.auDebut()" (click)="plan.defiler(-1)">
-              <app-icone nom="gauche" />
-            </button>
-            <button type="button" class="bouton fleche" aria-label="Trimestres suivants" [disabled]="plan.aLaFin()" (click)="plan.defiler(1)">
-              <app-icone nom="droite" />
-            </button>
-          </div>
-        }
-      }
-      @if (!telephone()) {
-        <ng-container [ngTemplateOutlet]="aide" />
-      }
-    </div>
-  </div>
-
-  <div class="page contenu" [class.ouvert]="caseOuverte()">
+  <div class="page large contenu" [class.ouvert]="caseOuverte()">
     @if (telephone()) {
       <app-trimestres
         [grille]="g"
@@ -91,7 +95,8 @@
         [avertissements]="avertissements()"
         [refus]="refus()"
         (clic)="basculer($event)"
-        [caseOuverte]="caseOuverte()?.cle ?? null"
+        (clicTrimestre)="basculerTrimestre($event)"
+        [caseOuverte]="caseOuverte()?.id ?? null"
         [casesAutres]="casesAutres()"
         (fermerRefus)="refus.set(null)"
         (ouvrirCase)="ouvrirCase($event)"
@@ -104,7 +109,8 @@
         [avertissements]="avertissements()"
         [refus]="refus()"
         (clic)="basculer($event)"
-        [caseOuverte]="caseOuverte()?.cle ?? null"
+        (clicTrimestre)="basculerTrimestre($event)"
+        [caseOuverte]="caseOuverte()?.id ?? null"
         [casesAutres]="casesAutres()"
         (fermerRefus)="refus.set(null)"
         (ouvrirCase)="ouvrirCase($event)"
@@ -132,59 +138,23 @@
         </ul>
       </section>
     }
-
-    @if (sansTrimestre().length > 0) {
-      <section class="a-placer">
-        <h2>À choisir, sans trimestre précis</h2>
-        <div class="cases">
-          @for (s of sansTrimestre(); track s.place.cle) {
-            <div>
-              @for (c of s.cours; track c.sigle) {
-                @let m = modeDe(c.sigle, dossier.choix());
-                <button
-                  type="button"
-                  class="pose"
-                  [class.complete]="m === 'complete'"
-                  [class.echange]="m === 'echange'"
-                  [attr.aria-pressed]="m === mode()"
-                  (click)="basculer(c.sigle)"
-                >
-                  <strong>{{ c.sigle }}</strong> {{ c.titre }}
-                  <span class="petit">{{ m === 'complete' ? 'Complété' : m === 'echange' ? 'En échange' : c.credits + ' cr.' }}</span>
-                </button>
-                @if (refus(); as r) {
-                  @if (r.sigle === c.sigle) {
-                    <p class="alerte petit avec-icone" role="alert"><app-icone nom="alerte" [taille]="16" />{{ r.message }}</p>
-                  }
-                }
-              }
-              <app-case
-                [place]="s.place"
-                [ouverte]="caseOuverte()?.cle === s.place.cle"
-                [autre]="casesAutres().has(s.place.cle)"
-                (ouvrir)="ouvrirCase($event)"
-              />
-            </div>
-          }
-        </div>
-      </section>
-    }
   </div>
 
-  <app-suite vers="/universite" libelle="Choisir une université">
-    @let n = dossier.enEchange().length;
-    @if (n === 0) {
-      <span class="secondaire">Aucun cours en échange</span>
+  <app-suite [vers]="dossier.chargeAtteinte() ? '/universite' : null" libelle="Choisir une université">
+    @if (dossier.chargeAtteinte()) {
+      <strong>{{ dossier.enEchange().length }} cours</strong> en échange, {{ dossier.creditsEchange() }} cr.
     } @else {
-      <strong>{{ n }} cours</strong> en échange, {{ dossier.creditsEchange() }} cr.
+      Choisis encore <strong>{{ charge.min - dossier.creditsEchange() }} crédits</strong> à faire en échange&nbsp;: Poly en demande au moins
+      {{ charge.min }}.
     }
   </app-suite>
 }
 
 <ng-template #aide>
   <app-aide libelle="Lire la grille">
-    <p>Choisis ce que tu coches, puis clique sur un cours. Un deuxième clic le décoche.</p>
-    <p><strong>Case en pointillé&nbsp;:</strong> à remplir. Elle ouvre les cours que Poly permet d’y mettre.</p>
+    <p>Indique ce que tu as déjà complété, puis ce que tu veux faire en échange. Un deuxième clic sur un cours le décoche.</p>
+    <p><strong>Titre d’un trimestre&nbsp;:</strong> il coche tous les cours du trimestre d’un coup.</p>
+    <p><strong>Case en pointillé&nbsp;:</strong> à remplir. Le cours choisi prend sa place&nbsp;; clique dessus pour en changer.</p>
     <p><strong>Préalable (PRE)&nbsp;:</strong> à réussir avant le cours. Ligne pleine.</p>
     <p><strong>Corequis (CO)&nbsp;:</strong> à suivre avant le cours ou en même temps. Ligne pointillée.</p>
     <p><strong>Cadenas&nbsp;:</strong> cours que Poly n’accepte jamais en échange.</p>

@@ -19,6 +19,8 @@ describe('MessagesService', () => {
     expect(m.courant()).toBeNull();
   });
 
+  it('reste peu de temps : trois secondes', () => expect(DUREE_MESSAGE).toBe(3000));
+
   it('annule une seule fois, et un nouveau message remplace l’ancien', () => {
     const m = TestBed.inject(MessagesService);
     const premier = vi.fn();

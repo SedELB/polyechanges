@@ -21,11 +21,11 @@ Le site est **statique** : pas d'API. Le pipeline écrit ici des fichiers JSON, 
 | `programmes.json` | `Programme[]` | Les programmes de bac de Poly ; `statut` vaut `actif` (Génie logiciel) ou `en-construction`. |
 | `cohortes/<programme>.json` | `Cohorte[]` | Les cohortes d'un programme (les 5 dernières), chacune avec ses concentrations publiées. |
 | `grilles/<programme>/<cohorte>/<concentration>.json` | `Grille` | La grille : URL du PDF source, cours (année, trimestre, crédits, heures, PRE, CO), sections vides avec leurs crédits. Les PDF n'ont pas de texte lisible : chaque grille est **transcrite de l'image du PDF** (`data/mvp/transcriptions/`, empreinte sha256 de la copie dans `data/mvp/grilles-LOG.json`), puis contrôlée avec la page officielle des cours (`data/mvp/controle-grilles-LOG.md`). Un cours qu'une grille reprend d'une autre (« consulter le cheminement de la filière classique ») garde la source de celle-ci. |
-| `options/<programme>.json` | `FichierOptions` | Les cours au choix : listes officielles de la page du programme, fiche de chaque cours, et la ou les listes qui remplissent chaque section vide des grilles. Listes de 2026-2027 : une cohorte plus ancienne peut avoir la sienne, un peu différente. Pas encore affiché. |
+| `options/<programme>.json` | `FichierOptions` | Les cours au choix : listes officielles de la page du programme, fiche de chaque cours, et la ou les listes qui remplissent chaque section vide des grilles. Listes de 2026-2027 : une cohorte plus ancienne peut avoir la sienne, un peu différente. |
 | `universites.json` | `Universite[]` | Toutes les universités partenaires retenues, tous pays confondus, avec les textes MoveOn tels quels. |
 | `cours-hotes/<universite>.json` | `FichierCoursHotes` | Les cours publiés par une université, chacun avec le lien vers sa description et sa source. Tirés de `data/mvp/cours-hotes/` (`npm run cours-hotes`) : listes de la base locale (KAIST, Korea University, POSTECH) ou, pour SNU, « telles que publiées le 2026-11-12 » (export de la branche `nuit/partenaires`, pages enregistrées absentes de ce poste) ; descriptions lues sur les pages officielles (copies brutes, sha256). Les descriptions introuvables : `data/preuves/descriptions-cours-hotes.md`. S'y ajoutent les cours décrits des catalogues complets (`data/catalogue/`). |
 | `correspondances/<universite>.json` | `FichierCorrespondances` | Le % calculé à l'avance pour chaque paire (cours de grille de Poly, cours de l'université), notions couvertes et manquantes, crédits et heures des deux cours. Notions : critère v2 gelé (`data/criterion/v2/notions.json`, les mêmes que le v1) ou, pour les cours de grille qui n'y sont pas, `data/mvp/notions-ajoutees.json` (tirées de la description officielle, citée) ; cours sans notions : `data/preuves/notions-cours-poly.md`. Répartition des % : `data/mvp/correspondances-LOG.md`. |
-| `correspondances-choix/<universite>.json` | `FichierCorrespondances` | La même chose pour les cours au choix. Lu par `npm run base`, pas par les écrans du parcours. |
+| `correspondances-choix/<universite>.json` | `FichierCorrespondances` | La même chose pour les cours au choix. Lu par `npm run base`, et par le parcours quand un cours au choix est en échange. |
 
 ## Ce que le web en tire
 
@@ -56,12 +56,12 @@ navigateur :
   `null` si elle n'est pas relue. Les juges sont une IA, pas Poly. Une paire jugée non équivalente sort des listes et
   des recommandations ; elle reste dans le fichier, affichée à part.
 - `Grille.cours[].sansDescription` : présent quand la page du programme ne publie plus la description du cours. Il n'est
-  alors comparé à rien, et l'interface l'écrit.
+  alors comparé que par son titre.
+- `Correspondance.titreSeul` : présent quand une des deux descriptions n'est pas publiée. Seuls les titres ont été lus
+  (`data/mvp/titres-semblables.json`) : pas de notions, 0 %, et l'avis est « faible » au mieux.
 - `correspondances/<universite>.json` et `correspondances-choix/<universite>.json` ne gardent que les paires à 25 % ou plus,
-  celles à qui la relecture trouve une équivalence, même faible, et le cours le plus proche quand il n'y en a aucune (`estPubliee`). Le pipeline ne calcule pas de
-  correspondance pour un cours hôte sans description (il reste dans `cours-hotes/`, et l'interface affiche
-  « Description non disponible »), ni pour un cours de cycles supérieurs quand l'université, selon une source
-  citée, les ferme aux étudiants de bac.
+  celles à qui la relecture trouve une équivalence, même faible, et le cours le plus proche quand il n'y en a aucune (`estPubliee`). Un cours hôte sans
+  description n'est comparé que par son titre (`titreSeul`), et l'interface affiche « Description non disponible ».
 - `CoursHote.titre` : le titre publié, ou sa traduction française quand il est publié en coréen. Dans ce cas,
   `CoursHote.titreOriginal` garde le titre coréen. Traductions : `data/catalogue/` (faites par une IA).
 - `Correspondance.horsListe` : présent quand le cours vient du catalogue de l'université sans être dans les listes de
@@ -72,16 +72,17 @@ navigateur :
 - Asie hors Corée : seulement les cours donnés en anglais (`npm run cours-repris` pour les listes du premier site,
   `npm run lire-asie` pour les catalogues lus le 22 déc. 2026). Preuve de la langue, université par université, et ce qui n'a
   pas pu être lu : `data/preuves/langue-asie.md`.
-- `CoursHote.niveau` : `premier-cycle`, `cycles-superieurs`, ou `null` si l'université ne le publie pas.
-- Cycles supérieurs fermés au bac (fiche MoveOn, phrase vérifiée à chaque calcul) : KAIST (« Students are not
+- `CoursHote.niveau` : `premier-cycle`, `cycles-superieurs`, ou `null` si l'université ne le publie pas. Les cours de cycles
+  supérieurs d'Asie ne sont pas publiés : un étudiant de bac n'y a pas droit.
+- Universités dont la fiche MoveOn ferme elle-même les cycles supérieurs au bac (phrase vérifiée à chaque calcul) : KAIST (« Students are not
   allowed to register for courses from different levels of degree program. ») et Korea University (« Les étudiants de
   premier cycle ne sont pas autorisés à prendre des cours de deuxième cycle. »).
 - `CoursHote.lienDescription` : la page officielle d'où vient la description (pour POSTECH, la fiche de cours de la
   section listée, ou le guide officiel 2026 quand cette fiche n'est qu'en coréen ; pour SNU, la page du département ou son
   catalogue PDF 2020), `null` si aucune page lue ne la publie.
 - `CoursHote.comparaison` : `'comparee'`, ou la raison pour laquelle le cours n'est pas comparé :
-  `'description-absente'`, `'description-coreen-seulement'` (le modèle du critère ne lit que l'anglais ; afficher
-  « Description en coréen seulement : non comparée »), `'description-chinois-seulement'` (de même),
+  `'description-absente'`, `'description-coreen-seulement'` ou `'description-chinois-seulement'` (texte sans traduction :
+  le modèle du critère ne lit que l'anglais ; aucun cours publié n'est plus dans ce cas),
   `'cycles-superieurs-fermes'` (KAIST, Korea University et les cours
   5000 et 6000 d'IIT Delhi, selon son règlement).
 - `CoursHote.descriptionGenerale` : `true` quand la description est celle du cours-cadre d'un cours à sujet variable

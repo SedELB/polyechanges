@@ -122,10 +122,12 @@ main:focus {
   color: var(--sur-primaire);
 }
 
-footer {
-  padding-block: var(--e4);
+.ferme a {
   color: var(--secondaire);
-  font-size: var(--t-petit);
+}
+
+.ferme .numero {
+  border-style: dashed;
 }
 
 .barre {

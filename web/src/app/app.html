@@ -6,10 +6,19 @@
     <nav class="etapes" aria-label="Étapes">
       <ol>
         @for (etape of etapes; track etape.chemin; let i = $index) {
-          <li [class.fait]="faites().has(etape.chemin)">
+          <li [class.fait]="faites().has(etape.chemin)" [class.ferme]="fermees().has(etape.chemin)">
             <a [routerLink]="'/' + etape.chemin" routerLinkActive="active" ariaCurrentWhenActive="step">
-              <span class="numero">{{ i + 1 }}</span>
+              <span class="numero">
+                @if (fermees().has(etape.chemin)) {
+                  <app-icone nom="cadenas" [taille]="16" />
+                } @else {
+                  {{ i + 1 }}
+                }
+              </span>
               {{ etape.titre }}
+              @if (fermees().has(etape.chemin)) {
+                <span class="visuellement-cache">(après 12 crédits à faire en échange)</span>
+              }
               @if (faites().has(etape.chemin)) {
                 <span class="visuellement-cache">(fait)</span>
               }
@@ -39,10 +48,6 @@
 </main>
 
 <app-message />
-
-<footer class="page">
-  <p>Projet étudiant non officiel</p>
-</footer>
 
 <nav class="barre ecran-seulement" aria-label="Étapes, en bas de l’écran">
   @for (etape of etapes; track etape.chemin) {
