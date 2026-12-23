@@ -15,262 +15,262 @@ aussi, s'il a été relu : « Le plus proche, pas un équivalent ». Une estimat
 
 | Université | Cours publiés | Comparés | Sans description (non comparés) | En coréen seulement (non comparés) | En chinois seulement (non comparés) | Cycles sup. exclus | Équivalences proposées | Autres paires publiées |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| kaist-kr | 378 | 144 | 4 | 1 | 0 | 229 | 20 | 110 |
-| korea-kr | 217 | 91 | 38 | 0 | 0 | 88 | 10 | 75 |
-| postech-kr | 321 | 306 | 0 | 15 | 0 | 0 | 48 | 190 |
-| snu-kr | 249 | 225 | 23 | 1 | 0 | 0 | 29 | 162 |
-| cityu-hk | 14 | 6 | 8 | 0 | 0 | 0 | 2 | 40 |
-| doshisha-jp | 23 | 23 | 0 | 0 | 0 | 0 | 4 | 44 |
-| nagoya-jp | 36 | 36 | 0 | 0 | 0 | 0 | 3 | 47 |
-| ncku-tw | 16 | 16 | 0 | 0 | 0 | 0 | 3 | 50 |
-| ntu-tw | 96 | 79 | 14 | 0 | 3 | 0 | 10 | 59 |
-| ntust-tw | 129 | 113 | 0 | 0 | 16 | 0 | 25 | 129 |
-| nycu-tw | 130 | 109 | 14 | 0 | 7 | 0 | 19 | 116 |
-| sciencetokyo-jp | 53 | 45 | 8 | 0 | 0 | 0 | 1 | 59 |
-| sjtu-cn | 121 | 117 | 4 | 0 | 0 | 0 | 20 | 97 |
-| tohoku-jp | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 33 |
+| kaist-kr | 378 | 144 | 4 | 1 | 0 | 229 | 20 | 163 |
+| korea-kr | 217 | 91 | 38 | 0 | 0 | 88 | 10 | 120 |
+| postech-kr | 321 | 306 | 0 | 15 | 0 | 0 | 49 | 240 |
+| snu-kr | 249 | 225 | 23 | 1 | 0 | 0 | 33 | 223 |
+| cityu-hk | 14 | 6 | 8 | 0 | 0 | 0 | 2 | 109 |
+| doshisha-jp | 23 | 23 | 0 | 0 | 0 | 0 | 4 | 109 |
+| nagoya-jp | 36 | 36 | 0 | 0 | 0 | 0 | 3 | 112 |
+| ncku-tw | 16 | 16 | 0 | 0 | 0 | 0 | 3 | 114 |
+| ntu-tw | 96 | 79 | 14 | 0 | 3 | 0 | 10 | 121 |
+| ntust-tw | 129 | 113 | 0 | 0 | 16 | 0 | 25 | 182 |
+| nycu-tw | 130 | 109 | 14 | 0 | 7 | 0 | 20 | 173 |
+| sciencetokyo-jp | 53 | 45 | 8 | 0 | 0 | 0 | 1 | 123 |
+| sjtu-cn | 121 | 117 | 4 | 0 | 0 | 0 | 21 | 152 |
+| tohoku-jp | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 108 |
 | tongji-cn | 65 | 0 | 65 | 0 | 0 | 0 | 0 | 0 |
-| nanyang-technological-university-sg | 220 | 220 | 0 | 0 | 0 | 0 | 36 | 169 |
-| singapore-university-of-technology-and-design-sg | 57 | 57 | 0 | 0 | 0 | 0 | 30 | 125 |
-| indian-institute-of-technology-delhi-iit-delhi-in | 323 | 303 | 0 | 0 | 0 | 20 | 51 | 218 |
-| indian-institute-of-technology-guwahati-iit-guwahati-in | 103 | 98 | 5 | 0 | 0 | 0 | 44 | 210 |
-| indian-institute-of-technology-bombay-iit-bombay-in | 158 | 141 | 17 | 0 | 0 | 0 | 54 | 206 |
-| universiti-malaya-um-my | 91 | 91 | 0 | 0 | 0 | 0 | 32 | 81 |
-| universiti-teknologi-malaysia-utm-my | 120 | 120 | 0 | 0 | 0 | 0 | 29 | 89 |
-| chulalongkorn-university-th | 63 | 63 | 0 | 0 | 0 | 0 | 19 | 87 |
-| vinuniversity-vn | 42 | 42 | 0 | 0 | 0 | 0 | 20 | 76 |
-| aalto-university-fi | 122 | 121 | 1 | 0 | 0 | 0 | 19 | 60 |
-| chalmers-tekniska-hogskola-se | 119 | 119 | 0 | 0 | 0 | 0 | 29 | 71 |
-| ecole-polytechnique-federale-epf-lausanne-ch | 166 | 166 | 0 | 0 | 0 | 0 | 27 | 60 |
-| kungliga-tekniska-hogskolan-kth-se | 311 | 311 | 0 | 0 | 0 | 0 | 57 | 125 |
-| lunds-universitet-se | 108 | 108 | 0 | 0 | 0 | 0 | 31 | 55 |
-| uppsala-universitet-se | 79 | 78 | 1 | 0 | 0 | 0 | 21 | 56 |
-| centrale-mediterranee-ex-ecole-centrale-marseille-fr | 53 | 53 | 0 | 0 | 0 | 0 | 7 | 41 |
-| centralesupelec-fr | 42 | 42 | 0 | 0 | 0 | 0 | 18 | 45 |
-| ceske-vysoke-uceni-technicke-v-praze-cz | 183 | 171 | 12 | 0 | 0 | 0 | 49 | 84 |
-| ecole-centrale-nantes-fr | 104 | 104 | 0 | 0 | 0 | 0 | 19 | 45 |
-| ecole-nationale-superieure-de-techniques-avancees-fr | 68 | 62 | 6 | 0 | 0 | 0 | 14 | 48 |
-| ecole-polytechnique-fr | 145 | 142 | 3 | 0 | 0 | 0 | 23 | 62 |
-| eurecom-fr | 68 | 68 | 0 | 0 | 0 | 0 | 18 | 39 |
-| ghent-university-be | 69 | 69 | 0 | 0 | 0 | 0 | 23 | 50 |
-| grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr | 14 | 14 | 0 | 0 | 0 | 0 | 2 | 34 |
-| grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr | 129 | 129 | 0 | 0 | 0 | 0 | 16 | 54 |
-| grenoble-inp-ecole-d-ingenieurs-des-systemes-avances-et-des-reseaux-esisar-fr | 88 | 88 | 0 | 0 | 0 | 0 | 12 | 57 |
-| grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr | 107 | 53 | 0 | 0 | 0 | 0 | 9 | 51 |
-| grenoble-inp-polytech-grenoble-fr | 66 | 66 | 0 | 0 | 0 | 0 | 19 | 39 |
-| imt-mines-albi-fr | 37 | 37 | 0 | 0 | 0 | 0 | 10 | 51 |
-| imt-mines-ales-fr | 54 | 53 | 1 | 0 | 0 | 0 | 13 | 44 |
-| inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr | 50 | 50 | 0 | 0 | 0 | 0 | 8 | 49 |
-| institut-national-des-sciences-appliquees-de-toulouse-groupe-des-insa-fr | 91 | 91 | 0 | 0 | 0 | 0 | 22 | 66 |
-| johannes-kepler-universitat-linz-at | 170 | 168 | 2 | 0 | 0 | 0 | 25 | 67 |
-| karlsruher-institut-fur-technologie-de | 86 | 86 | 0 | 0 | 0 | 0 | 12 | 44 |
-| katholieke-universiteit-leuven-ku-leuven-be | 52 | 52 | 0 | 0 | 0 | 0 | 13 | 43 |
-| lulea-tekniska-universitet-se | 53 | 53 | 0 | 0 | 0 | 0 | 9 | 49 |
-| lut-university-fi | 156 | 156 | 0 | 0 | 0 | 0 | 42 | 99 |
-| mines-saint-etienne-fr | 129 | 116 | 13 | 0 | 0 | 0 | 15 | 51 |
-| norges-teknisk-naturvitenskapelige-universitet-no | 140 | 140 | 0 | 0 | 0 | 0 | 33 | 96 |
-| politecnico-di-torino-it | 147 | 147 | 0 | 0 | 0 | 0 | 39 | 62 |
-| technische-universitat-clausthal-de | 22 | 15 | 0 | 0 | 0 | 0 | 4 | 37 |
-| technische-universitat-darmstadt-de | 42 | 42 | 0 | 0 | 0 | 0 | 7 | 46 |
-| technische-universitat-dresden-de | 25 | 25 | 0 | 0 | 0 | 0 | 3 | 33 |
-| technische-universitat-munchen-tum-de | 193 | 183 | 10 | 0 | 0 | 0 | 41 | 83 |
-| technische-universiteit-eindhoven-nl | 82 | 80 | 2 | 0 | 0 | 0 | 17 | 62 |
-| tecnico-lisboa-ist-pt | 164 | 163 | 1 | 0 | 0 | 0 | 37 | 89 |
-| telecom-paris-fr | 157 | 147 | 10 | 0 | 0 | 0 | 19 | 88 |
+| nanyang-technological-university-sg | 220 | 220 | 0 | 0 | 0 | 0 | 37 | 222 |
+| singapore-university-of-technology-and-design-sg | 57 | 57 | 0 | 0 | 0 | 0 | 30 | 177 |
+| indian-institute-of-technology-delhi-iit-delhi-in | 323 | 303 | 0 | 0 | 0 | 20 | 51 | 256 |
+| indian-institute-of-technology-guwahati-iit-guwahati-in | 103 | 98 | 5 | 0 | 0 | 0 | 45 | 266 |
+| indian-institute-of-technology-bombay-iit-bombay-in | 158 | 141 | 17 | 0 | 0 | 0 | 55 | 260 |
+| universiti-malaya-um-my | 91 | 91 | 0 | 0 | 0 | 0 | 34 | 138 |
+| universiti-teknologi-malaysia-utm-my | 120 | 120 | 0 | 0 | 0 | 0 | 30 | 146 |
+| chulalongkorn-university-th | 63 | 63 | 0 | 0 | 0 | 0 | 19 | 139 |
+| vinuniversity-vn | 42 | 42 | 0 | 0 | 0 | 0 | 20 | 138 |
+| aalto-university-fi | 122 | 121 | 1 | 0 | 0 | 0 | 19 | 127 |
+| chalmers-tekniska-hogskola-se | 119 | 119 | 0 | 0 | 0 | 0 | 31 | 131 |
+| ecole-polytechnique-federale-epf-lausanne-ch | 166 | 166 | 0 | 0 | 0 | 0 | 29 | 137 |
+| kungliga-tekniska-hogskolan-kth-se | 311 | 311 | 0 | 0 | 0 | 0 | 59 | 181 |
+| lunds-universitet-se | 108 | 108 | 0 | 0 | 0 | 0 | 34 | 118 |
+| uppsala-universitet-se | 79 | 78 | 1 | 0 | 0 | 0 | 21 | 135 |
+| centrale-mediterranee-ex-ecole-centrale-marseille-fr | 53 | 53 | 0 | 0 | 0 | 0 | 7 | 110 |
+| centralesupelec-fr | 42 | 42 | 0 | 0 | 0 | 0 | 19 | 103 |
+| ceske-vysoke-uceni-technicke-v-praze-cz | 183 | 171 | 12 | 0 | 0 | 0 | 51 | 146 |
+| ecole-centrale-nantes-fr | 104 | 104 | 0 | 0 | 0 | 0 | 21 | 123 |
+| ecole-nationale-superieure-de-techniques-avancees-fr | 68 | 62 | 6 | 0 | 0 | 0 | 15 | 121 |
+| ecole-polytechnique-fr | 145 | 142 | 3 | 0 | 0 | 0 | 25 | 139 |
+| eurecom-fr | 68 | 68 | 0 | 0 | 0 | 0 | 19 | 115 |
+| ghent-university-be | 69 | 69 | 0 | 0 | 0 | 0 | 24 | 116 |
+| grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr | 14 | 14 | 0 | 0 | 0 | 0 | 2 | 110 |
+| grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr | 129 | 129 | 0 | 0 | 0 | 0 | 16 | 126 |
+| grenoble-inp-ecole-d-ingenieurs-des-systemes-avances-et-des-reseaux-esisar-fr | 88 | 88 | 0 | 0 | 0 | 0 | 13 | 121 |
+| grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr | 107 | 53 | 0 | 0 | 0 | 0 | 12 | 121 |
+| grenoble-inp-polytech-grenoble-fr | 66 | 66 | 0 | 0 | 0 | 0 | 20 | 107 |
+| imt-mines-albi-fr | 37 | 37 | 0 | 0 | 0 | 0 | 10 | 122 |
+| imt-mines-ales-fr | 54 | 53 | 1 | 0 | 0 | 0 | 14 | 124 |
+| inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr | 50 | 50 | 0 | 0 | 0 | 0 | 8 | 120 |
+| institut-national-des-sciences-appliquees-de-toulouse-groupe-des-insa-fr | 91 | 91 | 0 | 0 | 0 | 0 | 23 | 136 |
+| johannes-kepler-universitat-linz-at | 170 | 168 | 2 | 0 | 0 | 0 | 32 | 141 |
+| karlsruher-institut-fur-technologie-de | 86 | 86 | 0 | 0 | 0 | 0 | 15 | 127 |
+| katholieke-universiteit-leuven-ku-leuven-be | 52 | 52 | 0 | 0 | 0 | 0 | 17 | 113 |
+| lulea-tekniska-universitet-se | 53 | 53 | 0 | 0 | 0 | 0 | 10 | 116 |
+| lut-university-fi | 156 | 156 | 0 | 0 | 0 | 0 | 43 | 161 |
+| mines-saint-etienne-fr | 129 | 116 | 13 | 0 | 0 | 0 | 18 | 133 |
+| norges-teknisk-naturvitenskapelige-universitet-no | 140 | 140 | 0 | 0 | 0 | 0 | 39 | 156 |
+| politecnico-di-torino-it | 147 | 147 | 0 | 0 | 0 | 0 | 46 | 136 |
+| technische-universitat-clausthal-de | 22 | 15 | 0 | 0 | 0 | 0 | 5 | 107 |
+| technische-universitat-darmstadt-de | 42 | 42 | 0 | 0 | 0 | 0 | 8 | 117 |
+| technische-universitat-dresden-de | 25 | 25 | 0 | 0 | 0 | 0 | 7 | 108 |
+| technische-universitat-munchen-tum-de | 193 | 183 | 10 | 0 | 0 | 0 | 44 | 133 |
+| technische-universiteit-eindhoven-nl | 82 | 80 | 2 | 0 | 0 | 0 | 17 | 139 |
+| tecnico-lisboa-ist-pt | 164 | 163 | 1 | 0 | 0 | 0 | 43 | 142 |
+| telecom-paris-fr | 157 | 147 | 10 | 0 | 0 | 0 | 22 | 166 |
 | telecom-sudparis-fr | 80 | 0 | 80 | 0 | 0 | 0 | 0 | 0 |
-| trinity-college-dublin-ie | 61 | 61 | 0 | 0 | 0 | 0 | 10 | 47 |
-| universidad-de-malaga-es | 26 | 25 | 1 | 0 | 0 | 0 | 7 | 27 |
-| universidad-de-sevilla-es | 20 | 20 | 0 | 0 | 0 | 0 | 2 | 36 |
-| universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-de-telecomunicacion-etsit-es | 63 | 59 | 4 | 0 | 0 | 0 | 5 | 37 |
-| universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-industriales-etsii-es | 29 | 26 | 3 | 0 | 0 | 0 | 2 | 34 |
-| universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-informaticos-etsiinf-es | 20 | 20 | 0 | 0 | 0 | 0 | 6 | 29 |
-| universidad-pontificia-comillas-madrid-icai-school-of-engineering-es | 42 | 15 | 27 | 0 | 0 | 0 | 6 | 35 |
-| universita-di-bologna-it | 109 | 109 | 0 | 0 | 0 | 0 | 21 | 59 |
+| trinity-college-dublin-ie | 61 | 61 | 0 | 0 | 0 | 0 | 11 | 124 |
+| universidad-de-malaga-es | 26 | 25 | 1 | 0 | 0 | 0 | 7 | 103 |
+| universidad-de-sevilla-es | 20 | 20 | 0 | 0 | 0 | 0 | 3 | 106 |
+| universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-de-telecomunicacion-etsit-es | 63 | 59 | 4 | 0 | 0 | 0 | 7 | 114 |
+| universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-industriales-etsii-es | 29 | 26 | 3 | 0 | 0 | 0 | 3 | 115 |
+| universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-informaticos-etsiinf-es | 20 | 20 | 0 | 0 | 0 | 0 | 9 | 104 |
+| universidad-pontificia-comillas-madrid-icai-school-of-engineering-es | 42 | 15 | 27 | 0 | 0 | 0 | 7 | 108 |
+| universita-di-bologna-it | 109 | 109 | 0 | 0 | 0 | 0 | 24 | 136 |
 | universitat-politecnica-de-catalunya-escola-d-enginyeria-de-barcelona-est-eebe-es | 18 | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
 | universitat-politecnica-de-catalunya-escola-d-enginyeria-de-telecomunicacio-i-aeroespacial-de-castelldefels-eetac-es | 61 | 0 | 61 | 0 | 0 | 0 | 0 | 0 |
 | universitat-politecnica-de-catalunya-escola-tecnica-superior-d-enginyeria-de-telecomunicacio-de-barcelona-etsetb-es | 37 | 0 | 37 | 0 | 0 | 0 | 0 | 0 |
-| universitat-politecnica-de-catalunya-facultat-d-informatica-de-barcelona-fib-es | 108 | 101 | 7 | 0 | 0 | 0 | 27 | 56 |
+| universitat-politecnica-de-catalunya-facultat-d-informatica-de-barcelona-fib-es | 108 | 101 | 7 | 0 | 0 | 0 | 29 | 130 |
 | universitat-politecnica-de-valencia-es | 68 | 0 | 68 | 0 | 0 | 0 | 0 | 0 |
-| universite-catholique-de-louvain-be | 136 | 130 | 6 | 0 | 0 | 0 | 44 | 69 |
-| universite-de-liege-be | 86 | 85 | 1 | 0 | 0 | 0 | 26 | 55 |
-| universite-de-technologie-de-compiegne-fr | 83 | 83 | 0 | 0 | 0 | 0 | 15 | 45 |
-| universite-libre-de-bruxelles-ecole-polytechnique-de-bruxelles-be | 144 | 76 | 68 | 0 | 0 | 0 | 22 | 59 |
-| vilnius-gediminas-technical-university-lt | 211 | 209 | 2 | 0 | 0 | 0 | 59 | 107 |
-| wroclaw-university-of-science-and-technology-pl | 77 | 77 | 0 | 0 | 0 | 0 | 28 | 43 |
+| universite-catholique-de-louvain-be | 136 | 130 | 6 | 0 | 0 | 0 | 46 | 123 |
+| universite-de-liege-be | 86 | 85 | 1 | 0 | 0 | 0 | 28 | 121 |
+| universite-de-technologie-de-compiegne-fr | 83 | 83 | 0 | 0 | 0 | 0 | 16 | 123 |
+| universite-libre-de-bruxelles-ecole-polytechnique-de-bruxelles-be | 144 | 76 | 68 | 0 | 0 | 0 | 22 | 127 |
+| vilnius-gediminas-technical-university-lt | 211 | 209 | 2 | 0 | 0 | 0 | 59 | 161 |
+| wroclaw-university-of-science-and-technology-pl | 77 | 77 | 0 | 0 | 0 | 0 | 34 | 122 |
 
 ## Relecture à l’aveugle
 
 | Université | Équivalence élevée | Moyenne | Faible | Écartées | Non relues |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| kaist-kr | 4 | 16 | 81 | 29 | 0 |
-| korea-kr | 3 | 7 | 40 | 35 | 0 |
-| postech-kr | 15 | 33 | 125 | 65 | 0 |
-| snu-kr | 8 | 21 | 102 | 60 | 0 |
-| cityu-hk | 0 | 2 | 14 | 26 | 0 |
-| doshisha-jp | 1 | 3 | 13 | 31 | 0 |
-| nagoya-jp | 0 | 3 | 12 | 35 | 0 |
-| ncku-tw | 1 | 2 | 22 | 28 | 0 |
-| ntu-tw | 3 | 7 | 34 | 25 | 0 |
-| ntust-tw | 7 | 18 | 77 | 52 | 0 |
-| nycu-tw | 6 | 13 | 61 | 55 | 0 |
-| sciencetokyo-jp | 0 | 1 | 23 | 36 | 0 |
-| sjtu-cn | 6 | 14 | 62 | 35 | 0 |
-| tohoku-jp | 0 | 0 | 6 | 27 | 0 |
+| kaist-kr | 4 | 16 | 103 | 60 | 0 |
+| korea-kr | 3 | 7 | 50 | 70 | 0 |
+| postech-kr | 15 | 34 | 147 | 93 | 0 |
+| snu-kr | 8 | 25 | 132 | 91 | 0 |
+| cityu-hk | 0 | 2 | 16 | 93 | 0 |
+| doshisha-jp | 1 | 3 | 32 | 77 | 0 |
+| nagoya-jp | 0 | 3 | 26 | 86 | 0 |
+| ncku-tw | 1 | 2 | 27 | 87 | 0 |
+| ntu-tw | 3 | 7 | 47 | 74 | 0 |
+| ntust-tw | 7 | 18 | 91 | 91 | 0 |
+| nycu-tw | 6 | 14 | 78 | 95 | 0 |
+| sciencetokyo-jp | 0 | 1 | 40 | 83 | 0 |
+| sjtu-cn | 6 | 15 | 82 | 70 | 0 |
+| tohoku-jp | 0 | 0 | 9 | 99 | 0 |
 | tongji-cn | 0 | 0 | 0 | 0 | 0 |
-| nanyang-technological-university-sg | 5 | 31 | 114 | 55 | 0 |
-| singapore-university-of-technology-and-design-sg | 7 | 23 | 90 | 35 | 0 |
-| indian-institute-of-technology-delhi-iit-delhi-in | 21 | 30 | 144 | 74 | 0 |
-| indian-institute-of-technology-guwahati-iit-guwahati-in | 19 | 25 | 88 | 122 | 0 |
-| indian-institute-of-technology-bombay-iit-bombay-in | 16 | 38 | 117 | 89 | 0 |
-| universiti-malaya-um-my | 3 | 29 | 55 | 26 | 0 |
-| universiti-teknologi-malaysia-utm-my | 3 | 26 | 69 | 20 | 0 |
-| chulalongkorn-university-th | 6 | 13 | 60 | 27 | 0 |
-| vinuniversity-vn | 8 | 12 | 32 | 44 | 0 |
-| aalto-university-fi | 2 | 17 | 50 | 10 | 0 |
-| chalmers-tekniska-hogskola-se | 6 | 23 | 59 | 12 | 0 |
-| ecole-polytechnique-federale-epf-lausanne-ch | 6 | 21 | 41 | 19 | 0 |
-| kungliga-tekniska-hogskolan-kth-se | 14 | 43 | 111 | 14 | 0 |
-| lunds-universitet-se | 7 | 24 | 42 | 13 | 0 |
-| uppsala-universitet-se | 7 | 14 | 46 | 10 | 0 |
-| centrale-mediterranee-ex-ecole-centrale-marseille-fr | 0 | 7 | 24 | 17 | 0 |
-| centralesupelec-fr | 9 | 9 | 33 | 12 | 0 |
-| ceske-vysoke-uceni-technicke-v-praze-cz | 12 | 37 | 76 | 8 | 0 |
-| ecole-centrale-nantes-fr | 2 | 17 | 39 | 6 | 0 |
-| ecole-nationale-superieure-de-techniques-avancees-fr | 5 | 9 | 36 | 12 | 0 |
-| ecole-polytechnique-fr | 5 | 18 | 51 | 11 | 0 |
-| eurecom-fr | 3 | 15 | 27 | 12 | 0 |
-| ghent-university-be | 6 | 17 | 36 | 14 | 0 |
-| grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr | 0 | 2 | 12 | 22 | 0 |
-| grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr | 3 | 13 | 37 | 17 | 0 |
-| grenoble-inp-ecole-d-ingenieurs-des-systemes-avances-et-des-reseaux-esisar-fr | 2 | 10 | 49 | 8 | 0 |
-| grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr | 3 | 6 | 31 | 20 | 0 |
-| grenoble-inp-polytech-grenoble-fr | 0 | 19 | 34 | 5 | 0 |
-| imt-mines-albi-fr | 3 | 7 | 32 | 19 | 0 |
-| imt-mines-ales-fr | 2 | 11 | 32 | 12 | 0 |
-| inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr | 0 | 8 | 37 | 12 | 0 |
-| institut-national-des-sciences-appliquees-de-toulouse-groupe-des-insa-fr | 7 | 15 | 56 | 10 | 0 |
-| johannes-kepler-universitat-linz-at | 7 | 18 | 56 | 11 | 0 |
-| karlsruher-institut-fur-technologie-de | 1 | 11 | 29 | 15 | 0 |
-| katholieke-universiteit-leuven-ku-leuven-be | 2 | 11 | 30 | 13 | 0 |
-| lulea-tekniska-universitet-se | 4 | 5 | 37 | 12 | 0 |
-| lut-university-fi | 9 | 33 | 87 | 12 | 0 |
-| mines-saint-etienne-fr | 3 | 12 | 37 | 14 | 0 |
-| norges-teknisk-naturvitenskapelige-universitet-no | 6 | 27 | 82 | 14 | 0 |
-| politecnico-di-torino-it | 14 | 25 | 53 | 9 | 0 |
-| technische-universitat-clausthal-de | 1 | 3 | 13 | 24 | 0 |
-| technische-universitat-darmstadt-de | 0 | 7 | 36 | 10 | 0 |
-| technische-universitat-dresden-de | 0 | 3 | 13 | 20 | 0 |
-| technische-universitat-munchen-tum-de | 5 | 36 | 71 | 12 | 0 |
-| technische-universiteit-eindhoven-nl | 5 | 12 | 46 | 16 | 0 |
-| tecnico-lisboa-ist-pt | 10 | 27 | 73 | 16 | 0 |
-| telecom-paris-fr | 8 | 11 | 81 | 7 | 0 |
+| nanyang-technological-university-sg | 5 | 32 | 148 | 74 | 0 |
+| singapore-university-of-technology-and-design-sg | 7 | 23 | 104 | 73 | 0 |
+| indian-institute-of-technology-delhi-iit-delhi-in | 21 | 30 | 160 | 96 | 0 |
+| indian-institute-of-technology-guwahati-iit-guwahati-in | 19 | 26 | 99 | 167 | 0 |
+| indian-institute-of-technology-bombay-iit-bombay-in | 16 | 39 | 133 | 127 | 0 |
+| universiti-malaya-um-my | 3 | 31 | 71 | 67 | 0 |
+| universiti-teknologi-malaysia-utm-my | 3 | 27 | 81 | 65 | 0 |
+| chulalongkorn-university-th | 6 | 13 | 79 | 60 | 0 |
+| vinuniversity-vn | 8 | 12 | 50 | 88 | 0 |
+| aalto-university-fi | 2 | 17 | 75 | 52 | 0 |
+| chalmers-tekniska-hogskola-se | 6 | 25 | 93 | 38 | 0 |
+| ecole-polytechnique-federale-epf-lausanne-ch | 6 | 23 | 87 | 50 | 0 |
+| kungliga-tekniska-hogskolan-kth-se | 15 | 44 | 160 | 21 | 0 |
+| lunds-universitet-se | 7 | 27 | 80 | 38 | 0 |
+| uppsala-universitet-se | 7 | 14 | 80 | 55 | 0 |
+| centrale-mediterranee-ex-ecole-centrale-marseille-fr | 0 | 7 | 49 | 61 | 0 |
+| centralesupelec-fr | 9 | 10 | 47 | 56 | 0 |
+| ceske-vysoke-uceni-technicke-v-praze-cz | 12 | 39 | 100 | 46 | 0 |
+| ecole-centrale-nantes-fr | 3 | 18 | 71 | 52 | 0 |
+| ecole-nationale-superieure-de-techniques-avancees-fr | 5 | 10 | 63 | 58 | 0 |
+| ecole-polytechnique-fr | 6 | 19 | 88 | 51 | 0 |
+| eurecom-fr | 3 | 16 | 61 | 54 | 0 |
+| ghent-university-be | 6 | 18 | 70 | 46 | 0 |
+| grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr | 0 | 2 | 29 | 81 | 0 |
+| grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr | 3 | 13 | 71 | 55 | 0 |
+| grenoble-inp-ecole-d-ingenieurs-des-systemes-avances-et-des-reseaux-esisar-fr | 2 | 11 | 71 | 50 | 0 |
+| grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr | 3 | 9 | 52 | 69 | 0 |
+| grenoble-inp-polytech-grenoble-fr | 0 | 20 | 60 | 47 | 0 |
+| imt-mines-albi-fr | 3 | 7 | 64 | 58 | 0 |
+| imt-mines-ales-fr | 2 | 12 | 67 | 57 | 0 |
+| inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr | 0 | 8 | 54 | 66 | 0 |
+| institut-national-des-sciences-appliquees-de-toulouse-groupe-des-insa-fr | 8 | 15 | 90 | 46 | 0 |
+| johannes-kepler-universitat-linz-at | 8 | 24 | 95 | 46 | 0 |
+| karlsruher-institut-fur-technologie-de | 2 | 13 | 68 | 59 | 0 |
+| katholieke-universiteit-leuven-ku-leuven-be | 2 | 15 | 61 | 52 | 0 |
+| lulea-tekniska-universitet-se | 4 | 6 | 63 | 53 | 0 |
+| lut-university-fi | 9 | 34 | 131 | 30 | 0 |
+| mines-saint-etienne-fr | 3 | 15 | 77 | 56 | 0 |
+| norges-teknisk-naturvitenskapelige-universitet-no | 6 | 33 | 132 | 24 | 0 |
+| politecnico-di-torino-it | 14 | 32 | 88 | 48 | 0 |
+| technische-universitat-clausthal-de | 1 | 4 | 23 | 84 | 0 |
+| technische-universitat-darmstadt-de | 0 | 8 | 51 | 66 | 0 |
+| technische-universitat-dresden-de | 0 | 7 | 31 | 77 | 0 |
+| technische-universitat-munchen-tum-de | 5 | 39 | 98 | 35 | 0 |
+| technische-universiteit-eindhoven-nl | 5 | 12 | 89 | 50 | 0 |
+| tecnico-lisboa-ist-pt | 11 | 32 | 96 | 46 | 0 |
+| telecom-paris-fr | 8 | 14 | 116 | 50 | 0 |
 | telecom-sudparis-fr | 0 | 0 | 0 | 0 | 0 |
-| trinity-college-dublin-ie | 1 | 9 | 39 | 8 | 0 |
-| universidad-de-malaga-es | 1 | 6 | 10 | 17 | 0 |
-| universidad-de-sevilla-es | 1 | 1 | 7 | 29 | 0 |
-| universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-de-telecomunicacion-etsit-es | 4 | 1 | 21 | 16 | 0 |
-| universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-industriales-etsii-es | 0 | 2 | 13 | 21 | 0 |
-| universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-informaticos-etsiinf-es | 3 | 3 | 14 | 15 | 0 |
-| universidad-pontificia-comillas-madrid-icai-school-of-engineering-es | 2 | 4 | 10 | 25 | 0 |
-| universita-di-bologna-it | 4 | 17 | 51 | 8 | 0 |
+| trinity-college-dublin-ie | 1 | 10 | 64 | 60 | 0 |
+| universidad-de-malaga-es | 1 | 6 | 28 | 75 | 0 |
+| universidad-de-sevilla-es | 1 | 2 | 20 | 86 | 0 |
+| universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-de-telecomunicacion-etsit-es | 4 | 3 | 42 | 72 | 0 |
+| universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-industriales-etsii-es | 0 | 3 | 31 | 84 | 0 |
+| universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-informaticos-etsiinf-es | 3 | 6 | 35 | 69 | 0 |
+| universidad-pontificia-comillas-madrid-icai-school-of-engineering-es | 2 | 5 | 27 | 81 | 0 |
+| universita-di-bologna-it | 4 | 20 | 93 | 43 | 0 |
 | universitat-politecnica-de-catalunya-escola-d-enginyeria-de-barcelona-est-eebe-es | 0 | 0 | 0 | 0 | 0 |
 | universitat-politecnica-de-catalunya-escola-d-enginyeria-de-telecomunicacio-i-aeroespacial-de-castelldefels-eetac-es | 0 | 0 | 0 | 0 | 0 |
 | universitat-politecnica-de-catalunya-escola-tecnica-superior-d-enginyeria-de-telecomunicacio-de-barcelona-etsetb-es | 0 | 0 | 0 | 0 | 0 |
-| universitat-politecnica-de-catalunya-facultat-d-informatica-de-barcelona-fib-es | 7 | 20 | 46 | 10 | 0 |
+| universitat-politecnica-de-catalunya-facultat-d-informatica-de-barcelona-fib-es | 7 | 22 | 78 | 52 | 0 |
 | universitat-politecnica-de-valencia-es | 0 | 0 | 0 | 0 | 0 |
-| universite-catholique-de-louvain-be | 17 | 27 | 59 | 10 | 0 |
-| universite-de-liege-be | 5 | 21 | 40 | 15 | 0 |
-| universite-de-technologie-de-compiegne-fr | 1 | 14 | 36 | 9 | 0 |
-| universite-libre-de-bruxelles-ecole-polytechnique-de-bruxelles-be | 4 | 18 | 47 | 12 | 0 |
-| vilnius-gediminas-technical-university-lt | 10 | 49 | 93 | 14 | 0 |
-| wroclaw-university-of-science-and-technology-pl | 9 | 19 | 35 | 8 | 0 |
+| universite-catholique-de-louvain-be | 17 | 29 | 87 | 36 | 0 |
+| universite-de-liege-be | 6 | 22 | 71 | 50 | 0 |
+| universite-de-technologie-de-compiegne-fr | 1 | 15 | 73 | 50 | 0 |
+| universite-libre-de-bruxelles-ecole-polytechnique-de-bruxelles-be | 4 | 18 | 70 | 57 | 0 |
+| vilnius-gediminas-technical-university-lt | 10 | 49 | 137 | 24 | 0 |
+| wroclaw-university-of-science-and-technology-pl | 9 | 25 | 76 | 46 | 0 |
 
 ## Répartition des % (paires publiées)
 
 | Université | 0-25 % | 25-30 % | 30-40 % | 40-50 % | 50-60 % | 60-70 % | 70-80 % | 80-90 % | 90-100 % |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| kaist-kr | 78 | 6 | 23 | 11 | 8 | 4 | 0 | 0 | 0 |
-| korea-kr | 64 | 7 | 6 | 3 | 1 | 1 | 2 | 1 | 0 |
-| postech-kr | 76 | 23 | 69 | 33 | 17 | 10 | 8 | 2 | 0 |
-| snu-kr | 73 | 18 | 48 | 17 | 18 | 11 | 3 | 3 | 0 |
-| cityu-hk | 40 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
-| doshisha-jp | 40 | 0 | 3 | 3 | 1 | 0 | 1 | 0 | 0 |
-| nagoya-jp | 36 | 1 | 10 | 1 | 2 | 0 | 0 | 0 | 0 |
-| ncku-tw | 42 | 1 | 2 | 4 | 4 | 0 | 0 | 0 | 0 |
-| ntu-tw | 39 | 5 | 10 | 8 | 2 | 3 | 2 | 0 | 0 |
-| ntust-tw | 44 | 19 | 44 | 17 | 15 | 7 | 6 | 2 | 0 |
-| nycu-tw | 45 | 12 | 40 | 14 | 11 | 9 | 2 | 2 | 0 |
-| sciencetokyo-jp | 38 | 5 | 8 | 6 | 2 | 1 | 0 | 0 | 0 |
-| sjtu-cn | 55 | 9 | 26 | 9 | 7 | 6 | 4 | 0 | 1 |
-| tohoku-jp | 33 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| kaist-kr | 128 | 6 | 25 | 11 | 9 | 4 | 0 | 0 | 0 |
+| korea-kr | 109 | 7 | 6 | 3 | 1 | 1 | 2 | 1 | 0 |
+| postech-kr | 122 | 25 | 71 | 33 | 18 | 10 | 8 | 2 | 0 |
+| snu-kr | 128 | 24 | 49 | 18 | 20 | 11 | 3 | 3 | 0 |
+| cityu-hk | 109 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| doshisha-jp | 103 | 1 | 3 | 4 | 1 | 0 | 1 | 0 | 0 |
+| nagoya-jp | 100 | 1 | 11 | 1 | 2 | 0 | 0 | 0 | 0 |
+| ncku-tw | 105 | 2 | 2 | 4 | 4 | 0 | 0 | 0 | 0 |
+| ntu-tw | 99 | 6 | 11 | 8 | 2 | 3 | 2 | 0 | 0 |
+| ntust-tw | 93 | 20 | 46 | 17 | 16 | 7 | 6 | 2 | 0 |
+| nycu-tw | 100 | 13 | 42 | 14 | 11 | 9 | 2 | 2 | 0 |
+| sciencetokyo-jp | 98 | 6 | 9 | 7 | 3 | 1 | 0 | 0 | 0 |
+| sjtu-cn | 110 | 9 | 27 | 9 | 7 | 6 | 4 | 0 | 1 |
+| tohoku-jp | 108 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | tongji-cn | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| nanyang-technological-university-sg | 66 | 19 | 65 | 28 | 16 | 9 | 1 | 1 | 0 |
-| singapore-university-of-technology-and-design-sg | 38 | 8 | 44 | 29 | 17 | 9 | 5 | 2 | 3 |
-| indian-institute-of-technology-delhi-iit-delhi-in | 42 | 32 | 91 | 42 | 28 | 14 | 7 | 11 | 2 |
-| indian-institute-of-technology-guwahati-iit-guwahati-in | 25 | 32 | 82 | 36 | 40 | 18 | 6 | 9 | 6 |
-| indian-institute-of-technology-bombay-iit-bombay-in | 48 | 33 | 78 | 34 | 31 | 15 | 16 | 1 | 4 |
-| universiti-malaya-um-my | 42 | 8 | 28 | 13 | 12 | 6 | 2 | 2 | 0 |
-| universiti-teknologi-malaysia-utm-my | 54 | 4 | 31 | 12 | 9 | 6 | 2 | 0 | 0 |
-| chulalongkorn-university-th | 52 | 3 | 21 | 17 | 8 | 4 | 0 | 0 | 1 |
-| vinuniversity-vn | 28 | 9 | 25 | 19 | 3 | 4 | 6 | 1 | 1 |
-| aalto-university-fi | 45 | 1 | 9 | 9 | 5 | 6 | 1 | 2 | 1 |
-| chalmers-tekniska-hogskola-se | 34 | 8 | 19 | 14 | 10 | 10 | 5 | 0 | 0 |
-| ecole-polytechnique-federale-epf-lausanne-ch | 26 | 7 | 19 | 11 | 10 | 6 | 5 | 2 | 1 |
-| kungliga-tekniska-hogskolan-kth-se | 53 | 17 | 32 | 31 | 32 | 9 | 6 | 2 | 0 |
-| lunds-universitet-se | 41 | 3 | 10 | 6 | 12 | 6 | 6 | 1 | 1 |
-| uppsala-universitet-se | 34 | 11 | 9 | 4 | 8 | 6 | 3 | 1 | 1 |
-| centrale-mediterranee-ex-ecole-centrale-marseille-fr | 33 | 3 | 3 | 3 | 3 | 1 | 2 | 0 | 0 |
-| centralesupelec-fr | 39 | 1 | 5 | 5 | 5 | 5 | 2 | 1 | 0 |
-| ceske-vysoke-uceni-technicke-v-praze-cz | 32 | 6 | 25 | 19 | 23 | 13 | 8 | 4 | 3 |
-| ecole-centrale-nantes-fr | 38 | 5 | 10 | 3 | 6 | 0 | 1 | 1 | 0 |
-| ecole-nationale-superieure-de-techniques-avancees-fr | 42 | 1 | 7 | 6 | 3 | 1 | 2 | 0 | 0 |
-| ecole-polytechnique-fr | 57 | 7 | 8 | 7 | 3 | 0 | 2 | 1 | 0 |
-| eurecom-fr | 25 | 4 | 8 | 8 | 6 | 5 | 0 | 1 | 0 |
-| ghent-university-be | 25 | 1 | 13 | 7 | 13 | 7 | 4 | 3 | 0 |
-| grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr | 31 | 2 | 2 | 1 | 0 | 0 | 0 | 0 | 0 |
-| grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr | 46 | 4 | 5 | 5 | 3 | 3 | 4 | 0 | 0 |
-| grenoble-inp-ecole-d-ingenieurs-des-systemes-avances-et-des-reseaux-esisar-fr | 43 | 2 | 8 | 7 | 3 | 5 | 0 | 1 | 0 |
-| grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr | 28 | 2 | 12 | 6 | 5 | 2 | 4 | 0 | 1 |
-| grenoble-inp-polytech-grenoble-fr | 49 | 0 | 4 | 1 | 2 | 1 | 0 | 0 | 1 |
-| imt-mines-albi-fr | 48 | 0 | 8 | 1 | 3 | 1 | 0 | 0 | 0 |
-| imt-mines-ales-fr | 24 | 4 | 10 | 5 | 6 | 4 | 2 | 2 | 0 |
-| inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr | 43 | 4 | 5 | 2 | 3 | 0 | 0 | 0 | 0 |
-| institut-national-des-sciences-appliquees-de-toulouse-groupe-des-insa-fr | 42 | 8 | 13 | 9 | 11 | 3 | 2 | 0 | 0 |
-| johannes-kepler-universitat-linz-at | 42 | 6 | 14 | 8 | 13 | 7 | 2 | 0 | 0 |
-| karlsruher-institut-fur-technologie-de | 32 | 2 | 8 | 8 | 1 | 5 | 0 | 0 | 0 |
-| katholieke-universiteit-leuven-ku-leuven-be | 23 | 1 | 12 | 6 | 2 | 5 | 5 | 0 | 2 |
-| lulea-tekniska-universitet-se | 26 | 5 | 7 | 6 | 8 | 3 | 2 | 1 | 0 |
-| lut-university-fi | 47 | 9 | 38 | 17 | 17 | 9 | 4 | 0 | 0 |
-| mines-saint-etienne-fr | 40 | 3 | 12 | 7 | 4 | 0 | 0 | 0 | 0 |
-| norges-teknisk-naturvitenskapelige-universitet-no | 48 | 11 | 15 | 20 | 19 | 7 | 5 | 2 | 2 |
-| politecnico-di-torino-it | 28 | 5 | 21 | 16 | 12 | 7 | 7 | 4 | 1 |
-| technische-universitat-clausthal-de | 35 | 0 | 1 | 1 | 3 | 1 | 0 | 0 | 0 |
-| technische-universitat-darmstadt-de | 42 | 1 | 5 | 2 | 3 | 0 | 0 | 0 | 0 |
-| technische-universitat-dresden-de | 28 | 1 | 4 | 2 | 0 | 1 | 0 | 0 | 0 |
-| technische-universitat-munchen-tum-de | 50 | 7 | 25 | 16 | 13 | 11 | 2 | 0 | 0 |
-| technische-universiteit-eindhoven-nl | 33 | 5 | 10 | 10 | 6 | 5 | 8 | 2 | 0 |
-| tecnico-lisboa-ist-pt | 45 | 4 | 14 | 19 | 22 | 12 | 3 | 4 | 3 |
-| telecom-paris-fr | 71 | 4 | 10 | 8 | 8 | 4 | 1 | 1 | 0 |
+| nanyang-technological-university-sg | 111 | 22 | 69 | 28 | 18 | 9 | 1 | 1 | 0 |
+| singapore-university-of-technology-and-design-sg | 88 | 9 | 44 | 29 | 18 | 9 | 5 | 2 | 3 |
+| indian-institute-of-technology-delhi-iit-delhi-in | 75 | 33 | 94 | 42 | 29 | 14 | 7 | 11 | 2 |
+| indian-institute-of-technology-guwahati-iit-guwahati-in | 74 | 34 | 82 | 38 | 42 | 20 | 6 | 9 | 6 |
+| indian-institute-of-technology-bombay-iit-bombay-in | 94 | 33 | 83 | 36 | 33 | 15 | 16 | 1 | 4 |
+| universiti-malaya-um-my | 95 | 10 | 31 | 13 | 12 | 6 | 3 | 2 | 0 |
+| universiti-teknologi-malaysia-utm-my | 110 | 4 | 33 | 12 | 9 | 6 | 2 | 0 | 0 |
+| chulalongkorn-university-th | 101 | 6 | 21 | 17 | 8 | 4 | 0 | 0 | 1 |
+| vinuniversity-vn | 86 | 11 | 27 | 19 | 3 | 4 | 6 | 1 | 1 |
+| aalto-university-fi | 104 | 3 | 12 | 11 | 5 | 7 | 1 | 2 | 1 |
+| chalmers-tekniska-hogskola-se | 82 | 10 | 25 | 18 | 11 | 11 | 5 | 0 | 0 |
+| ecole-polytechnique-federale-epf-lausanne-ch | 90 | 14 | 22 | 13 | 13 | 6 | 5 | 2 | 1 |
+| kungliga-tekniska-hogskolan-kth-se | 92 | 17 | 42 | 36 | 32 | 12 | 7 | 2 | 0 |
+| lunds-universitet-se | 84 | 6 | 20 | 10 | 15 | 8 | 7 | 1 | 1 |
+| uppsala-universitet-se | 99 | 14 | 15 | 8 | 8 | 6 | 3 | 2 | 1 |
+| centrale-mediterranee-ex-ecole-centrale-marseille-fr | 97 | 6 | 4 | 4 | 3 | 1 | 2 | 0 | 0 |
+| centralesupelec-fr | 94 | 2 | 8 | 5 | 5 | 5 | 2 | 1 | 0 |
+| ceske-vysoke-uceni-technicke-v-praze-cz | 80 | 9 | 28 | 25 | 24 | 14 | 10 | 4 | 3 |
+| ecole-centrale-nantes-fr | 103 | 8 | 17 | 5 | 9 | 0 | 1 | 1 | 0 |
+| ecole-nationale-superieure-de-techniques-avancees-fr | 104 | 1 | 15 | 9 | 3 | 1 | 3 | 0 | 0 |
+| ecole-polytechnique-fr | 122 | 8 | 15 | 11 | 5 | 0 | 2 | 1 | 0 |
+| eurecom-fr | 86 | 4 | 16 | 11 | 9 | 7 | 0 | 1 | 0 |
+| ghent-university-be | 78 | 1 | 20 | 10 | 17 | 7 | 4 | 3 | 0 |
+| grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr | 104 | 2 | 5 | 1 | 0 | 0 | 0 | 0 | 0 |
+| grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr | 113 | 5 | 9 | 5 | 3 | 3 | 4 | 0 | 0 |
+| grenoble-inp-ecole-d-ingenieurs-des-systemes-avances-et-des-reseaux-esisar-fr | 104 | 2 | 10 | 8 | 4 | 5 | 0 | 1 | 0 |
+| grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr | 95 | 4 | 14 | 8 | 5 | 2 | 4 | 0 | 1 |
+| grenoble-inp-polytech-grenoble-fr | 113 | 1 | 7 | 2 | 2 | 1 | 0 | 0 | 1 |
+| imt-mines-albi-fr | 111 | 0 | 14 | 3 | 3 | 1 | 0 | 0 | 0 |
+| imt-mines-ales-fr | 85 | 5 | 18 | 8 | 12 | 6 | 2 | 2 | 0 |
+| inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr | 111 | 4 | 7 | 3 | 3 | 0 | 0 | 0 | 0 |
+| institut-national-des-sciences-appliquees-de-toulouse-groupe-des-insa-fr | 105 | 9 | 18 | 10 | 12 | 3 | 2 | 0 | 0 |
+| johannes-kepler-universitat-linz-at | 109 | 7 | 20 | 11 | 15 | 9 | 2 | 0 | 0 |
+| karlsruher-institut-fur-technologie-de | 111 | 4 | 10 | 10 | 2 | 5 | 0 | 0 | 0 |
+| katholieke-universiteit-leuven-ku-leuven-be | 78 | 3 | 15 | 7 | 9 | 8 | 8 | 0 | 2 |
+| lulea-tekniska-universitet-se | 84 | 6 | 13 | 7 | 8 | 4 | 3 | 1 | 0 |
+| lut-university-fi | 96 | 12 | 44 | 18 | 20 | 9 | 5 | 0 | 0 |
+| mines-saint-etienne-fr | 112 | 5 | 15 | 11 | 8 | 0 | 0 | 0 | 0 |
+| norges-teknisk-naturvitenskapelige-universitet-no | 83 | 19 | 26 | 26 | 20 | 10 | 7 | 2 | 2 |
+| politecnico-di-torino-it | 77 | 7 | 30 | 23 | 21 | 10 | 9 | 4 | 1 |
+| technische-universitat-clausthal-de | 106 | 0 | 1 | 1 | 3 | 1 | 0 | 0 | 0 |
+| technische-universitat-darmstadt-de | 109 | 1 | 9 | 3 | 3 | 0 | 0 | 0 | 0 |
+| technische-universitat-dresden-de | 100 | 1 | 6 | 3 | 3 | 2 | 0 | 0 | 0 |
+| technische-universitat-munchen-tum-de | 96 | 7 | 28 | 19 | 13 | 12 | 2 | 0 | 0 |
+| technische-universiteit-eindhoven-nl | 91 | 8 | 19 | 13 | 7 | 8 | 8 | 2 | 0 |
+| tecnico-lisboa-ist-pt | 91 | 6 | 21 | 20 | 24 | 12 | 4 | 4 | 3 |
+| telecom-paris-fr | 137 | 8 | 16 | 11 | 10 | 4 | 1 | 1 | 0 |
 | telecom-sudparis-fr | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| trinity-college-dublin-ie | 40 | 2 | 8 | 4 | 2 | 0 | 1 | 0 | 0 |
-| universidad-de-malaga-es | 26 | 2 | 1 | 2 | 1 | 0 | 1 | 1 | 0 |
-| universidad-de-sevilla-es | 33 | 1 | 3 | 0 | 0 | 0 | 1 | 0 | 0 |
-| universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-de-telecomunicacion-etsit-es | 34 | 0 | 2 | 1 | 0 | 1 | 1 | 1 | 2 |
-| universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-industriales-etsii-es | 28 | 1 | 3 | 2 | 0 | 2 | 0 | 0 | 0 |
-| universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-informaticos-etsiinf-es | 19 | 1 | 5 | 5 | 2 | 1 | 0 | 2 | 0 |
-| universidad-pontificia-comillas-madrid-icai-school-of-engineering-es | 23 | 1 | 2 | 4 | 3 | 2 | 4 | 1 | 1 |
-| universita-di-bologna-it | 46 | 4 | 7 | 11 | 3 | 4 | 5 | 0 | 0 |
+| trinity-college-dublin-ie | 114 | 3 | 10 | 5 | 2 | 0 | 1 | 0 | 0 |
+| universidad-de-malaga-es | 99 | 3 | 1 | 2 | 3 | 0 | 1 | 1 | 0 |
+| universidad-de-sevilla-es | 95 | 2 | 7 | 0 | 1 | 2 | 2 | 0 | 0 |
+| universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-de-telecomunicacion-etsit-es | 100 | 1 | 9 | 2 | 2 | 2 | 1 | 2 | 2 |
+| universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-industriales-etsii-es | 95 | 3 | 9 | 4 | 4 | 2 | 0 | 1 | 0 |
+| universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-informaticos-etsiinf-es | 82 | 1 | 11 | 7 | 6 | 2 | 2 | 2 | 0 |
+| universidad-pontificia-comillas-madrid-icai-school-of-engineering-es | 84 | 2 | 8 | 6 | 4 | 4 | 4 | 1 | 2 |
+| universita-di-bologna-it | 108 | 6 | 14 | 15 | 6 | 5 | 5 | 1 | 0 |
 | universitat-politecnica-de-catalunya-escola-d-enginyeria-de-barcelona-est-eebe-es | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | universitat-politecnica-de-catalunya-escola-d-enginyeria-de-telecomunicacio-i-aeroespacial-de-castelldefels-eetac-es | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | universitat-politecnica-de-catalunya-escola-tecnica-superior-d-enginyeria-de-telecomunicacio-de-barcelona-etsetb-es | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| universitat-politecnica-de-catalunya-facultat-d-informatica-de-barcelona-fib-es | 30 | 4 | 10 | 6 | 14 | 12 | 3 | 4 | 0 |
+| universitat-politecnica-de-catalunya-facultat-d-informatica-de-barcelona-fib-es | 84 | 5 | 21 | 10 | 17 | 13 | 4 | 5 | 0 |
 | universitat-politecnica-de-valencia-es | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| universite-catholique-de-louvain-be | 20 | 14 | 15 | 15 | 22 | 8 | 7 | 7 | 5 |
-| universite-de-liege-be | 32 | 8 | 14 | 9 | 5 | 7 | 2 | 3 | 1 |
-| universite-de-technologie-de-compiegne-fr | 27 | 5 | 10 | 6 | 4 | 4 | 2 | 2 | 0 |
-| universite-libre-de-bruxelles-ecole-polytechnique-de-bruxelles-be | 34 | 3 | 14 | 4 | 10 | 4 | 9 | 2 | 1 |
-| vilnius-gediminas-technical-university-lt | 63 | 19 | 24 | 25 | 27 | 4 | 2 | 2 | 0 |
-| wroclaw-university-of-science-and-technology-pl | 31 | 1 | 8 | 9 | 6 | 7 | 6 | 2 | 1 |
+| universite-catholique-de-louvain-be | 60 | 14 | 23 | 18 | 24 | 9 | 9 | 7 | 5 |
+| universite-de-liege-be | 83 | 8 | 20 | 12 | 10 | 9 | 3 | 3 | 1 |
+| universite-de-technologie-de-compiegne-fr | 82 | 6 | 22 | 10 | 8 | 5 | 4 | 2 | 0 |
+| universite-libre-de-bruxelles-ecole-polytechnique-de-bruxelles-be | 91 | 5 | 18 | 6 | 13 | 4 | 9 | 2 | 1 |
+| vilnius-gediminas-technical-university-lt | 103 | 23 | 29 | 27 | 28 | 6 | 2 | 2 | 0 |
+| wroclaw-university-of-science-and-technology-pl | 79 | 5 | 19 | 18 | 13 | 10 | 9 | 2 | 1 |
 
 ## Équivalences proposées par cours
 
@@ -317,7 +317,7 @@ Nombre de cours d’accueil jugés d’équivalence élevée ou moyenne.
 | ELE8781 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | ENE8210 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | 1 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | ENE8220 | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| ENE8230 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| ENE8230 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | GBM1611 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | IND8107 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | IND8108 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 2 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -325,44 +325,44 @@ Nombre de cours d’accueil jugés d’équivalence élevée ou moyenne.
 | IND8115 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | IND8116 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | IND8119 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| IND8120 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — |
+| IND8120 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — |
 | IND8121 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | IND8127A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — |
-| IND8137A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | — | 1 | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | 2 | — | — | — | — | — | 1 | — | — | — | — | — |
+| IND8137A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | — | 1 | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | 2 | — | — | — | 1 | — | 1 | — | — | — | — | 1 |
 | IND8138A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | IND8144 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| IND8200 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| IND8211 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | 1 | 1 | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | 1 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| IND8200 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| IND8211 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | 1 | 1 | — | — | — | — | — | — | — | — | — | — | 1 | 1 | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | 1 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | IND8501 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| IND8710 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — |
-| IND8711 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — |
-| IND8774 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — |
+| IND8710 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — |
+| IND8711 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | 1 | — | — | — | — | — | — | — | 1 | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | 1 | — |
+| IND8774 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — |
 | IND8780 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | INF8102 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — |
-| INF8103 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| INF8103 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | — | 1 | — | — | 1 | — | — | — | — | — | 2 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | INF8107 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| INF8111 | — | — | 2 | 2 | — | — | — | — | — | — | — | — | 1 | — | — | 1 | — | 1 | — | 1 | 1 | 1 | 1 | — | 1 | — | 1 | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | 1 | 1 | — | — | 2 | 1 | 2 | — | — | — | — | — | — | — | — | — | — | — | — | — | 2 | — | — | — | — | 1 | — | 2 |
-| INF8175 | — | — | 1 | 2 | — | — | — | — | — | — | — | — | 1 | — | — | 1 | 1 | 2 | 1 | 4 | — | 1 | — | 1 | 1 | — | — | 1 | 1 | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 2 | 1 | 1 | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | 1 | 1 | — | 2 | — | — |
-| INF8215 | — | — | 1 | 2 | — | — | — | — | — | — | — | — | 1 | — | — | 2 | 1 | 2 | 1 | 4 | — | 1 | — | 1 | 1 | — | — | 2 | 1 | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 2 | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | 1 | 1 | — | 2 | — | — |
-| INF8225 | — | — | 2 | 3 | — | — | — | — | — | 1 | — | — | — | — | — | 1 | 2 | — | 1 | 3 | — | — | — | — | 1 | 2 | 1 | 2 | — | — | — | — | 1 | — | — | — | 1 | 2 | — | — | — | — | — | — | — | — | — | 1 | — | 1 | — | — | — | — | — | — | 1 | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| INF8245AE | 1 | — | 2 | 1 | — | 1 | — | — | — | 2 | 2 | — | — | — | — | — | 2 | 2 | 1 | 1 | 1 | — | — | 1 | 1 | 1 | 5 | 3 | 1 | — | — | 1 | 2 | — | 1 | — | 1 | — | — | 1 | — | 1 | — | — | — | 1 | 1 | 2 | — | 1 | — | 1 | — | 2 | 1 | 1 | 1 | — | 5 | — | 1 | 1 | — | — | — | — | 1 | — | — | — | 1 | — | — | — | 1 | — | — | 1 | — | 1 | — | 1 |
-| INF8250E | 2 | — | — | 1 | — | — | — | — | 1 | — | — | — | 4 | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | 1 | — | 1 | — | — | 1 | 1 | — | — | — | — | 1 | — | 1 | — | — | 1 | — | — | — | — | — | — | — | — | — | — | 1 | — | 2 | 1 | — | — | — | — | 1 | — | — | 2 | — | — | — | — | — | — | 1 | — | — | — | — | — |
-| INF8402 | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | 1 | — | 1 | — | — | 1 | 1 | — | 2 | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | 1 | 1 | — | 1 | — | 1 | — | 1 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | — | — |
-| INF8405 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | — | 2 | — | — | 1 | — | — | — | — | 1 | — | — | — | — | 1 | — | — | — | — | 1 | — | — | — | — | — | — | — | — | 1 | 1 | 1 | — | 1 | — | — | 1 | 1 | — | 1 | — | — | — | 1 | 1 | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | 1 | — | — | 1 | — | — |
-| INF8430 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | 1 | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | 1 | — |
-| INF8460 | — | — | 2 | 1 | — | 1 | — | — | — | — | — | — | — | — | — | 1 | 1 | 2 | 2 | 1 | 1 | — | — | 1 | — | — | 2 | — | 1 | — | — | 1 | — | — | — | — | — | 1 | — | — | — | — | — | — | 1 | — | — | — | 1 | 2 | — | — | — | 1 | — | — | — | — | 1 | — | 1 | 2 | — | — | — | — | — | — | — | — | 1 | — | — | — | 3 | — | 1 | 1 | — | — | — | — |
+| INF8111 | — | — | 2 | 2 | — | — | — | — | — | — | — | — | 1 | — | — | 1 | — | 1 | — | 1 | 1 | 1 | 1 | — | 1 | 1 | 1 | 1 | — | 1 | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 2 | — | — | — | 1 | 1 | 1 | — | — | 2 | 1 | 2 | — | — | — | — | 1 | 1 | — | 1 | — | — | — | — | — | 2 | — | — | — | — | 1 | — | 2 |
+| INF8175 | — | — | 1 | 2 | — | — | — | — | — | — | — | — | 1 | — | — | 1 | 1 | 2 | 1 | 4 | — | 1 | — | 1 | 1 | — | — | 1 | 1 | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 2 | 1 | 1 | — | 1 | — | — | — | 1 | — | — | 1 | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | 1 | 1 | — | 2 | — | — |
+| INF8215 | — | — | 1 | 2 | — | — | — | — | — | — | — | — | 1 | — | — | 2 | 1 | 2 | 1 | 4 | — | 1 | — | 1 | 1 | — | — | 2 | 1 | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 2 | — | — | — | 1 | — | — | — | 1 | — | — | 1 | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | 1 | 1 | — | 2 | — | — |
+| INF8225 | — | — | 2 | 3 | — | — | — | — | — | 1 | — | — | — | — | — | 1 | 2 | — | 1 | 3 | — | — | — | — | 1 | 2 | 1 | 2 | — | — | — | — | 1 | — | — | — | 1 | 2 | — | — | — | — | — | — | — | — | — | 1 | — | 1 | — | — | — | — | — | — | 1 | 1 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| INF8245AE | 1 | — | 2 | 1 | — | 1 | — | — | — | 2 | 2 | — | — | — | — | — | 2 | 2 | 1 | 1 | 1 | — | — | 1 | 1 | 1 | 5 | 3 | 1 | — | — | 1 | 2 | 1 | 1 | — | 1 | — | — | 1 | — | 1 | — | — | — | 1 | 1 | 2 | — | 1 | — | 1 | — | 2 | 1 | 1 | 1 | — | 5 | — | 1 | 1 | — | — | — | — | 1 | — | — | 1 | 1 | — | — | — | 1 | — | 1 | 1 | — | 1 | — | 1 |
+| INF8250E | 2 | — | — | 1 | — | — | — | — | 1 | — | — | — | 4 | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | 1 | — | 1 | — | 1 | 1 | 1 | — | — | — | — | 1 | — | 1 | — | — | 1 | 1 | — | — | — | — | — | 1 | — | — | — | 1 | — | 2 | 1 | — | — | — | — | 1 | — | — | 2 | 1 | — | — | — | — | — | 1 | 1 | — | — | — | — |
+| INF8402 | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | 1 | — | 1 | — | — | 1 | 1 | — | 2 | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | 1 | 1 | — | 1 | — | 1 | — | 1 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | — | 1 |
+| INF8405 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | — | 2 | — | — | 1 | — | — | — | 1 | 1 | 1 | — | — | — | 1 | — | 1 | — | — | 1 | — | — | — | — | — | — | — | — | 1 | 1 | 1 | — | 1 | — | — | 1 | 1 | — | 1 | — | — | — | 1 | 1 | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | 1 | — | — | 1 | — | — |
+| INF8430 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | 1 | — | — | — | 1 | — | — | — | — | — | — | — | 1 | — | — | 1 | — | — | — | — | — | — | 1 | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | 1 | — |
+| INF8460 | — | — | 2 | 1 | — | 1 | — | — | — | — | — | — | — | — | — | 1 | 1 | 2 | 2 | 1 | 1 | — | — | 1 | — | — | 2 | — | 1 | — | — | 1 | — | — | — | — | — | 1 | — | — | — | — | — | — | 1 | — | — | — | 1 | 2 | 1 | — | — | 1 | — | — | — | — | 1 | — | 1 | 2 | — | — | — | — | — | — | — | — | 1 | — | — | — | 3 | — | 1 | 1 | — | — | — | — |
 | INF8602 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| INF8725 | 1 | 2 | 2 | 1 | — | — | — | — | — | 1 | 1 | — | 1 | — | — | 2 | — | 1 | — | 1 | 1 | — | 1 | 1 | — | 1 | 1 | 1 | 1 | 1 | — | — | 1 | 1 | — | 1 | — | 1 | — | 1 | — | — | — | — | 1 | — | — | 1 | — | — | — | — | 1 | — | 1 | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | 1 | — |
-| INF8770 | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| INF8775 | 1 | — | 1 | 1 | — | — | — | — | 1 | 1 | 2 | — | — | — | — | 3 | 1 | 3 | 2 | 2 | — | — | — | 1 | 1 | 1 | 2 | 2 | — | — | — | 1 | 2 | 1 | — | 1 | 1 | — | — | — | — | — | 1 | — | — | — | 1 | — | — | — | 1 | 1 | — | 1 | 1 | — | — | — | 1 | 2 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | 1 | — | — | 2 | — |
-| INF8801A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| INF8725 | 1 | 2 | 2 | 1 | — | — | — | — | — | 1 | 1 | — | 1 | — | — | 2 | — | 1 | — | 1 | 1 | — | 1 | 1 | — | 1 | 1 | 1 | 1 | 1 | — | — | 1 | 1 | — | 1 | 1 | 1 | — | 1 | — | 1 | 1 | — | 1 | — | — | 1 | — | — | — | — | 1 | — | 1 | — | — | — | — | — | — | 1 | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | 1 | 1 | — | 1 | 1 | — |
+| INF8770 | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | 1 | — | — | — | — | — | — | — | — | — | 1 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | 1 | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | 1 |
+| INF8775 | 1 | — | 1 | 1 | — | — | — | — | 1 | 1 | 2 | — | — | — | — | 3 | 1 | 3 | 2 | 2 | — | — | — | 1 | 1 | 1 | 2 | 2 | — | — | — | 1 | 2 | 1 | — | 1 | 1 | — | — | — | 1 | — | 1 | — | — | — | 1 | — | — | — | 1 | 1 | — | 1 | 1 | — | — | — | 1 | 2 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | 1 | — | — | 2 | — |
+| INF8801A | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | INF8808 | 1 | — | 1 | 1 | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | 1 | — | 1 | — | — | 1 | — | — | 1 | 1 | — | 1 | — | — | — | — | — | 1 | — | 1 | — | — | — | 1 | — | — | — | — | — | 1 | — | — | 1 | — | — | — | — | — | — | 2 | — | 1 | 1 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | 3 | — | — | — | — | — | — | — |
-| LOG4715 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | 1 | 1 | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 3 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — |
-| LOG8100 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| LOG4715 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | 1 | 1 | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 3 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | 1 |
+| LOG8100 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | LOG8235 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | 1 | — |
-| LOG8415E | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | — | 1 | — | — | — | — | — | — | — | — | 1 | 1 | — | — | — | — | — | — | 1 | 1 | — | — | 1 | 1 | — | — | 1 | — | — | — | 1 | — | — | 1 | 1 | — | 1 | — | — | — | 1 | — | 3 | 1 | — | — | — | — | — | — | — | 1 | 1 | — | — | — | 1 | — | 1 | — | — | 1 | — | 1 |
-| LOG8430 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 2 | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | 1 | — | — | — | — | — | — | — | — | — | 1 | — | 1 | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — |
-| LOG8704 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | 1 | — | — | — |
+| LOG8415E | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | — | 1 | — | — | — | — | — | — | — | — | 1 | 1 | — | — | 1 | — | — | — | 1 | 1 | — | — | 1 | 1 | — | — | 1 | — | — | 1 | 1 | — | — | 1 | 1 | — | 1 | — | — | — | 1 | — | 3 | 1 | — | — | — | — | — | — | — | 1 | 1 | — | — | — | 1 | — | 1 | — | — | 1 | — | 1 |
+| LOG8430 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 2 | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | 1 | 1 | 1 | — | — | — | 1 | 1 | — | 1 | — | 1 | — | 1 | — | — | — | — | — | — | — | 1 | — | 1 | — | — | — | — | — | — | — | — | — | — | — |
+| LOG8704 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | 1 | — | — | — |
 | LOG8715 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | MEC1210 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — |
 | MEC8252 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -370,18 +370,18 @@ Nombre de cours d’accueil jugés d’équivalence élevée ou moyenne.
 | MEC8258 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — |
 | MEC8780 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — |
 | MTH3141 | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 2 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| MTH3400 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| MTH8107 | — | — | 3 | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| MTH8207 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | 1 | — | 1 | 1 | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | 1 | 2 | — | — | — | — | 1 | — | 1 | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| MTH8211 | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | 1 | 1 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 2 | — | — | — | — | — | — | — | 1 | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — |
+| MTH3400 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| MTH8107 | — | — | 3 | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | 1 | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| MTH8207 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | 1 | — | 1 | 1 | — | — | 1 | 1 | — | — | — | — | — | — | — | — | — | — | 1 | 2 | — | — | — | — | 1 | 1 | 1 | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| MTH8211 | — | — | 1 | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | 1 | 1 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 2 | — | — | — | — | — | — | — | 1 | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — |
 | MTH8301 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — |
-| MTH8302 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | 1 | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — |
-| MTH8303 | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | 2 | — | — | — | — | — | — | — | 2 | — | 1 | 1 | — | — | — | 1 | 1 | — | — | — | — | — | — | 1 | — | 1 | — | — | — | — | 1 | — | — | — | — | — | 1 | — | — | — | — | 1 | — | 2 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | 1 | — | — | — | — |
-| MTH8408 | 1 | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | 2 | — | — | — | — | — | — | — | 1 | 1 | 1 | 1 | 1 | — | — | — | 1 | — | 3 | — | — | — | — | 1 | — | — | 2 | — | — | 1 | 1 | — | — | — | — | — | 2 | 1 | 1 | — | — | — | — | 2 | — | — | — | — | — | 1 | — | — | — | 1 | — | — | — | 1 | — | 1 | 1 | — | — | — | — |
-| MTH8414 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | 1 | — | — | 1 | — | — | — | 1 | — | 1 | — | — | 3 | — | — | — | — | 1 | 1 | — | — | 1 | — | — | — | — | — | 1 | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | 3 | — | 2 | — | 1 | — | — | 1 |
-| MTH8415 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 2 | — | — | — | — | — | — | 2 | — | — | 1 | — | — | — | 1 | — | 1 | 1 | — | 3 | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 2 | — | — | — | — | 1 | — | — | — | — | — | — | 1 | — | — | — | 1 | — | 1 | 1 | 1 | — | — | — |
+| MTH8302 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | 1 | 1 | — | — | — | 1 | — | — | 1 | — | 1 | — | — | — | — | — | — | — | — | 1 | 1 | — | 1 | — | — | — | 1 | 1 | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | 1 | — | — | — | 1 | — | 1 | — | — | — | — | — |
+| MTH8303 | — | — | — | 1 | — | — | — | — | 1 | — | — | — | — | — | — | — | — | 2 | — | — | 1 | — | — | — | — | 2 | — | 1 | 1 | — | — | — | 1 | 1 | — | — | — | — | — | — | 1 | — | 1 | — | — | — | — | 1 | — | — | — | — | — | 1 | — | — | — | 1 | 1 | — | 2 | 1 | — | — | — | — | — | — | — | — | 1 | — | — | — | 1 | — | 1 | 1 | 1 | — | — | — |
+| MTH8408 | 1 | — | 1 | 1 | — | — | — | — | — | 1 | — | — | — | — | — | — | — | 2 | 1 | 1 | — | — | — | — | — | 1 | 1 | 1 | 1 | 1 | — | — | — | 1 | — | 3 | — | — | — | — | 1 | — | — | 2 | — | — | 1 | 1 | 2 | — | — | — | — | 2 | 1 | 1 | — | — | 1 | — | 2 | 2 | — | — | — | — | 1 | — | — | — | 1 | — | — | — | 1 | — | 1 | 1 | — | — | — | 1 |
+| MTH8414 | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | 1 | — | — | 1 | — | — | — | 1 | — | 1 | — | — | 3 | — | — | — | — | 1 | 1 | — | — | 1 | — | — | — | — | — | 1 | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | 3 | — | 2 | — | 1 | — | — | 1 |
+| MTH8415 | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 2 | — | — | — | — | — | — | 2 | — | 1 | 1 | — | — | — | 1 | — | 1 | 1 | — | 3 | — | — | — | 1 | 1 | — | — | — | — | — | — | — | — | — | 2 | — | 2 | — | — | — | 2 | — | — | — | — | 1 | — | — | — | — | — | — | 1 | — | — | — | 1 | — | 1 | 1 | 1 | — | — | 1 |
 | MTH8418 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| MTH8442 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| MTH8442 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | MTH8515 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | 2 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | PHS4700 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | PHS8603 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |

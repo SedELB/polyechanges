@@ -6,6 +6,7 @@ import { DESCRIPTION_D_UN_AUTRE_COURS, UNIVERSITES_COREE } from '../config.js';
 import { ajouterCatalogue } from './ajoutCatalogue.js';
 import { coursComparables } from './correspondances.js';
 import type { CollecteHotes } from './coursHotes.js';
+import { lirePubliees } from './publiees.js';
 
 const source = { url: 'https://x.test/catalogue', consulteLe: '2026-12-22', sha256: 'a'.repeat(64) };
 const duCatalogue = (code: string, plus: Partial<CoursCatalogue> = {}): CoursCatalogue => ({
@@ -106,7 +107,7 @@ describe('fichiers du site', () => {
   it('marquent « hors liste » exactement les paires dont le cours manque aux listes de session', () => {
     for (const u of ['kaist-kr', 'korea-kr', 'postech-kr', 'snu-kr']) {
       const collectes = new Set(lire(`data/mvp/cours-hotes/${u}.json`).cours.map((c: { code: string }) => c.code));
-      const paires = lire(`web/public/data/correspondances/${u}.json`).paires as { coursHote: string; horsListe?: true }[];
+      const paires = lirePubliees(u).correspondances;
       expect(paires.filter((p) => (p.horsListe ?? false) !== (u !== 'kaist-kr' && !collectes.has(p.coursHote)))).toEqual([]);
     }
   });

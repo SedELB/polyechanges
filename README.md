@@ -20,8 +20,8 @@ Montréal, tu vois où partir et quels cours y faire, et chaque chiffre mène à
 **Couvert aujourd'hui :** génie logiciel, 5 cohortes (28 grilles), 136 universités partenaires sur le globe, dont 24
 en Asie et 58 en Europe avec leurs cours. En Asie hors Corée du Sud, seuls les cours donnés en anglais sont repris ; en Europe,
 ceux donnés en anglais ou en français ([Asie](data/preuves/langue-asie.md), [Europe](data/preuves/langue-europe.md)). Des 107 cours
-de Poly comparés, 93 ont au moins un équivalent. La page « Équivalences » les donne tous, cours par cours, et la page
-« Comparer » met jusqu'à trois universités côte à côte. Pour chaque cours obligatoire et chaque université comparée, le site
+de Poly comparés, 96 ont au moins un équivalent. La page « Équivalences » les donne tous, cours par cours, et la page
+« Comparer » met jusqu'à trois universités côte à côte. Pour chacun de ces 107 cours et chaque université comparée, le site
 montre toujours un cours : un équivalent, ou le plus proche, marqué « pas un équivalent ».
 
 ## Comment ça marche
@@ -86,8 +86,8 @@ juges y trouvent en tout 382 équivalences.
 Chaque équivalence proposée a été lue par deux juges, et l'avis le plus sévère est gardé. Des 58 cours de Poly comparés
 avant l'Europe, 46 en avaient au moins une dans les 24 universités d'Asie. Dans les quatre de Corée du Sud, c'est 31, contre 13 avec le seuil de 50 %.
 
-**Ce qui peut encore manquer.** Les juges n'ont lu que les cours que le calcul trouve les plus proches, et, pour les cours
-obligatoires, ceux dont le titre est évocateur. Un bon cours très mal décrit peut rester caché, surtout pour un cours au choix.
+**Ce qui peut encore manquer.** Les juges n'ont lu que les cours que le calcul trouve les plus proches et ceux dont le titre est
+évocateur. Un bon cours très mal décrit peut rester caché.
 
 ## Limites
 

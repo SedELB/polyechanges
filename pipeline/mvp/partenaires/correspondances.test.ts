@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { developper, estPubliee, type FichierCorrespondancesAbrege } from '../../../shared/mvp/index.js';
+import { estPubliee } from '../../../shared/mvp/index.js';
 import type { Embedder } from '../../criterion/embedder.js';
 import { CRITERE, CYCLES_SUP_FERMES, UNIVERSITES, UNIVERSITES_RETENUES } from '../config.js';
 import {
@@ -11,6 +11,7 @@ import {
   repartition,
 } from './correspondances.js';
 import type { CollecteHotes } from './coursHotes.js';
+import { lirePubliees } from './publiees.js';
 
 describe('cours de cycles supérieurs fermés au bac', () => {
   it('cite la phrase MoveOn de KAIST et de Korea University, avec sa source', () => {
@@ -73,16 +74,16 @@ describe('calcul des correspondances (méthode M)', () => {
   });
 });
 
-describe('correspondances exportées (web/public/data/correspondances)', () => {
+describe('correspondances exportées (web/public/data/correspondances et correspondances-choix)', () => {
   const dossier = 'web/public/data';
   const lire = (chemin: string) => JSON.parse(readFileSync(`${dossier}/${chemin}`, 'utf8'));
 
   it('ne garde que des paires publiables vers des cours décrits, et aucun cours de cycles supérieurs fermé', () => {
     for (const u of UNIVERSITES_RETENUES) {
-      const f = lire(`correspondances/${u}.json`);
+      const f = lirePubliees(u);
       const cours = new Map((lire(`cours-hotes/${u}.json`).cours as { id: string; lienDescription: string | null; niveau: string; comparaison: string }[]).map((c) => [c.id, c]));
       expect(f.critere).toBe(CRITERE);
-      for (const c of developper(f as FichierCorrespondancesAbrege).correspondances) {
+      for (const c of f.correspondances) {
         const h = cours.get(c.coursHote);
         expect(h?.comparaison, `${u} ${c.coursHote}`).toBe('comparee');
         expect(h?.lienDescription, `${u} ${c.coursHote}`).not.toBeNull();

@@ -14,7 +14,7 @@ interface PaireAbregee {
   relecture: Relecture | null;
 }
 
-/** Fichier : `correspondances/<universite>.json`. */
+/** Fichiers : `correspondances/<universite>.json` et `correspondances-choix/<universite>.json`. */
 export interface FichierCorrespondancesAbrege {
   universite: string;
   critere: string;
