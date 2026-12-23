@@ -132,6 +132,15 @@ Choix faits d'abord pour KAIST, puis appliqués aux trois autres :
 - Traduction par une IA, enregistrée dans un fichier à part et liée au texte exact : si l'université change un
   texte, la traduction est à refaire. Écarté : un service de traduction payant.
 
+### Catalogues des 20 autres universités d'Asie
+Même format et mêmes 16 catégories que pour la Corée : 1 865 cours, un fichier par université (`data/catalogue/`).
+
+- Seuls les cours donnés en anglais que le site a déjà lus y sont. Ce ne sont pas les catalogues complets.
+- Le site ne change pas : ces titres sont déjà publiés en anglais, et un titre anglais officiel reste tel quel à l'écran.
+- Traduits et classés par Claude Sonnet 5.6, pour ménager la limite d'utilisation. Chaque lot a passé un contrôle automatique
+  (cours manquants, texte coupé, chiffres perdus, numéros de titre) ; un échantillon seulement a été relu en entier.
+- 44 cours n'ont aucune catégorie : biologie, mécanique, gestion, survols, sujets libres. Ils ont été relus un par un.
+
 ## 15 décembre 2026 : données et écrans
 
 - **Orientations 2022-2024** : grille Classique, plus une section par orientation. Les coquilles du PDF sont gardées

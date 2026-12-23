@@ -1,12 +1,14 @@
-// Catalogue complet d'une université coréenne : `npm run catalogue -- kaist-kr` (ou korea-kr, postech-kr, snu-kr).
-// Télécharge poliment les pages publiques des départements (robots.txt respecté, 3 s entre deux pages), lit tous les
+// Catalogue d'une université : `npm run catalogue -- kaist-kr` (ou une autre : la commande sans nom en donne la liste).
+// Corée du Sud : télécharge poliment les pages publiques des départements (robots.txt respecté, 3 s entre deux pages), lit tous les
 // cours, y joint nos traductions et nos catégories, puis écrit data/catalogue/<universite>.json.
+// Ailleurs en Asie : reprend les cours déjà lus dans data/mvp/cours-hotes, sans rien télécharger.
 // `--hors-ligne` : relit les dernières copies gardées sur ce poste, sans rien télécharger.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createPoliteFetcher } from '../../fetch/politeFetch.js';
 import { copieDe } from '../../mvp/partenaires/copies.js';
 import { assembler, comparer } from '../assembler.js';
+import { collecterAsie, UNIVERSITES_ASIE } from '../asie.js';
 import type { Collecteur } from '../commun.js';
 import { collecterKaist } from '../kaist.js';
 import { collecterKorea } from '../korea.js';
@@ -19,6 +21,7 @@ const COLLECTEURS: Readonly<Record<string, Collecteur>> = {
   'korea-kr': collecterKorea,
   'postech-kr': collecterPostech,
   'snu-kr': collecterSnu,
+  ...Object.fromEntries(UNIVERSITES_ASIE.map((u) => [u, collecterAsie(u)])),
 };
 
 const universite = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? '';
@@ -50,7 +53,7 @@ const catalogue = assembler(lus, traductions).map((c) => coursCatalogue.parse(c)
 const avant: CoursCatalogue[] = existsSync(SORTIE) ? JSON.parse(readFileSync(SORTIE, 'utf8')) : [];
 writeFileSync(SORTIE, `${JSON.stringify(catalogue, null, 2)}\n`);
 
-console.log(`${catalogue.length} cours lus dans ${pages} pages du ${jour} → ${SORTIE}`);
+console.log(`${catalogue.length} cours lus dans ${pages ? `${pages} pages du ${jour}` : 'data/mvp/cours-hotes'} → ${SORTIE}`);
 const { nouveaux, disparus, modifies, aTraduire } = comparer(avant, catalogue);
 for (const [nom, ids] of Object.entries({ nouveaux, disparus, modifiés: modifies, 'à traduire et classer': aTraduire })) {
   if (ids.length) console.log(`  ${nom} : ${ids.length} (${ids.slice(0, 8).join(', ')}${ids.length > 8 ? '…' : ''})`);

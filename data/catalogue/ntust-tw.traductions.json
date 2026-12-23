@@ -1,0 +1,1584 @@
+{
+  "par": "IA (Claude Sonnet 5.6)",
+  "le": "2026-12-22",
+  "cours": {
+    "ntust-tw:AC5004": {
+      "empreinte": "14bcc5a681bd2ca3",
+      "titre": {
+        "fr": "Théories et pratiques de la CAO/FAO"
+      },
+      "description": {
+        "fr": "Ce cours vise à développer les capacités intégrées des étudiants en conception et fabrication assistées par ordinateur (CAD/CAM) au moyen d'un enseignement en anglais, de l'apprentissage par projets (PBL), de l'analyse de cas, de discussions techniques, de la pratique et d'une formation orientée vers la recherche. Aucune expérience préalable avancée en CAD/CAM ou en recherche n'est requise. Le cours est structuré progressivement, depuis les concepts fondamentaux de modélisation et de fabrication jusqu'à la conception paramétrique, l'analyse de mécanismes, la planification CAM, le développement de prototypes, la validation expérimentale et la communication de la recherche. Les étudiants apprendront à analyser des cas d'ingénierie et de conception de produits de classe mondiale, à en dégager les principes d'ingénierie sous-jacents, les limites et les possibilités d'innovation, et à transformer ces observations en questions d'ingénierie pouvant faire l'objet d'une recherche. Le cours présente aussi des stratégies de recherche documentaire, l'évaluation de la qualité des revues, la détermination des lacunes de la recherche et la discussion technique fondée sur des données probantes. Le cours n'exige aucune plateforme logicielle CAD/CAM particulière. Des outils choisis seront présentés en classe, et les étudiants peuvent adopter les logiciels appropriés selon les besoins de leur projet. À la fin du cours, les étudiants devront avoir réalisé un projet PBL orienté vers la recherche intégrant la conception, l'analyse, la fabrication, la validation et la présentation technique. Les projets de grande qualité pourront être développés davantage en vue d'une publication dans une revue. Semaine 1 — Introduction au cours : de zéro à prêt pour la recherche Semaine 2 — Étalonnage mondial de la conception et observation d'ingénierie Semaine 3 — Recherche documentaire, choix des revues et panorama de la recherche Semaine 4 — Du cas de conception à la question de recherche Semaine 5 — CAD paramétrique et variables de conception Semaine 6 — Modélisation avancée, assemblage et conception de mécanismes Semaine 7 — Simulation, méthodologie de recherche et stratégie de validation Semaine 8 — Proposition de recherche et revue de conception I Semaine 9 — Optimisation de la conception et DFMA Semaine 10 — Notions fondamentales de CAM et planification des procédés Semaine 11 — Génération de trajectoires d'outil et simulation de la fabrication Semaine 12 — Fabrication et assemblage du prototype Semaine 13 — Mesure, métrologie et collecte de données expérimentales Semaine 14 — Analyse des données et validation numérique–physique Semaine 15 — Discussion de la recherche, contribution et rédaction orientée vers un article Semaine 16 — Soutenance finale de la recherche et démonstration du prototype"
+      },
+      "categories": []
+    },
+    "ntust-tw:AC5503": {
+      "empreinte": "7965192edba29e55",
+      "titre": {
+        "fr": "Asservissement"
+      },
+      "description": {
+        "fr": "Ce cours vise à guider les étudiants des cycles supérieurs dans un examen approfondi des technologies de commande des convertisseurs de puissance avancés et des entraînements à moteur électrique, afin d'établir une base solide pour la recherche de leur mémoire de maîtrise. Le cours utilise comme manuel principal l'ouvrage classique de Jose Rodriguez, *Predictive Control of Power Converters and Electrical Drives* (Wiley, 2012), et intègre des articles de revues internationales pour guider les étudiants à travers les fondements théoriques et les relier à la recherche internationale de pointe. Ce cours adopte entièrement le modèle de la classe inversée, qui développe les compétences des étudiants en lecture autonome, en raisonnement logique et en présentation scientifique. Les étudiants doivent présenter chaque semaine des exposés sur les technologies clés de l'asservissement des moteurs électriques, avec un accent particulier sur l'innovation théorique et les applications pratiques de la commande prédictive du courant. Les sujets de discussion couvrent la commande prédictive par modèle à états finis, la conception de la fonction de coût, la simulation et l'intégration de convertisseurs à plusieurs étages. L'objectif ultime de ce cours est d'aider les étudiants à déterminer et à établir l'orientation de recherche de leur mémoire de maîtrise. Grâce à l'analyse hebdomadaire d'articles de pointe et aux discussions entre pairs, les étudiants peuvent saisir avec précision les blocages technologiques du milieu universitaire et de l'industrie, développer la capacité d'apprécier les articles de revues internationales, acquérir de solides compétences d'expression scientifique et cultiver leur pensée innovante, ce qui leur permet de mener une recherche tournée vers l'avenir. S1 : Introduction S2-S16 : Exposés + cours magistraux sur des articles de revues internationales Semaine de l'examen de mi-session : exposés Semaine de l'examen final : exposés"
+      },
+      "categories": [
+        "ondes-energie",
+        "robotique"
+      ]
+    },
+    "ntust-tw:AC5512": {
+      "empreinte": "6f0f96abdca8dea9",
+      "titre": {
+        "fr": "Systèmes de commande intelligents"
+      },
+      "description": {
+        "fr": "Ce cours présente les systèmes de commande intelligents, des algorithmes aux mécanismes, à travers la théorie, la mise en œuvre pratique et la publication. Les étudiants étudient des systèmes qui perçoivent, apprennent, font des inférences et optimisent leur comportement à partir d'informations incomplètes et en situation d'incertitude. La théorie est centrée sur trois principes du calcul souple et de l'intelligence artificielle : l'inférence par logique floue pour la prise de décision, l'apprentissage par réseaux de neurones pour la modélisation et la réduction de l'erreur, et l'évolution par algorithmes génétiques pour l'optimisation et l'adaptation. Les travaux pratiques combinent la simulation et la mise en œuvre sur des robots mobiles aériens, terrestres, de surface et sous-marins. L'apprentissage par problèmes (PbBL) et l'apprentissage par projets (PjBL) développent le travail d'équipe au moyen de tâches en classe, d'une proposition de génération de concepts et d'un projet de preuve de concept. La formation à la publication développe la rédaction scientifique en anglais selon le style des articles IEEE. Semaine Dates Sujets et activités 1 7-13 sept. Mise en place du cours : objectifs, évaluation et travail d'équipe. 2 14-20 sept. Introduction ; rédaction scientifique I et II. 3 21-27 sept. Logique floue I ; diapositives et code. 4 28 sept.-4 oct. Logique floue II ; diapositives et code. 5 5-11 oct. Logique floue III ; diapositives et code. 6 12-18 oct. Ex2 Robots mobiles à roues. 7 19-25 oct. Ex3 Commande par logique floue. 8 26 oct.-1er nov. Proposition de mi-session à remettre le 29 oct. ; examen à la maison à livres ouverts ; pas de cours. 9 2-8 nov. Réseaux de neurones à une couche. 10 9-15 nov. Ex4 Réseaux de neurones à une couche. 11 16-22 nov. Réseaux de neurones multicouches. 12 23-29 nov. Ex5 Réseaux de neurones multicouches. 13 30 nov.-6 déc. Algorithme génétique. 14 7-13 déc. Ex6 Algorithme génétique. 15 14-20 déc. Article final et documents à remettre le 16 déc. ; revue de projet le 17 déc. 16 21-27 déc. Pas de semaine d'examens officielle."
+      },
+      "categories": [
+        "robotique",
+        "ia"
+      ]
+    },
+    "ntust-tw:AC5607": {
+      "empreinte": "af1650b5a1400321",
+      "titre": {
+        "fr": "Robot mobile autonome"
+      },
+      "description": {
+        "fr": "Ce cours présente la robotique mobile autonome, des algorithmes et mécanismes jusqu'à la détection, la perception, la localisation et la cartographie, la planification de trajectoire et la commande du mouvement. Les étudiants apprennent à permettre à un robot de se déplacer de façon autonome dans un environnement réel et d'accomplir les tâches qui lui sont confiées. La théorie couvre la perception, la localisation et la cartographie, la planification de trajectoire et la commande du mouvement. Les travaux pratiques combinent la simulation et des robots mobiles aériens, terrestres, de surface et sous-marins. La formation à la publication développe la rédaction scientifique en anglais selon le style des articles IEEE. Au moyen de l'apprentissage par problèmes (PbBL) et de l'apprentissage par projets (PjBL), les équipes définissent un problème de robotique, proposent une méthode, mettent en œuvre une preuve de concept, évaluent les résultats et communiquent leurs conclusions. Semaine Dates Sujets et activités 1 7-13 sept. Mise en place du cours : objectifs, évaluation et travail d'équipe. 2 14-20 sept. Introduction ; rédaction scientifique I et II. 3 21-27 sept. Robot et simulation ; jour férié, pas de cours. 4 28 sept.-4 oct. Ex2 Robots mobiles : CoppeliaSim, robot réel, capteur, UAV. 5 5-11 oct. Cinématique et commande du mouvement ; jour férié, pas de cours. 6 12-18 oct. Ex3 Cinématique et commande du mouvement. 7 19-25 oct. Proposition de mi-session : génération de concepts ; examen à la maison à livres ouverts. 8 26 oct.-1er nov. Perception. 9 2-8 nov. Ex4 Perception : extraction de droites. 10 9-15 nov. Localisation. 11 16-22 nov. Ex5 Filtre de Kalman étendu à base de droites pour la localisation d'un robot. 12 23-29 nov. Localisation et cartographie simultanées (SLAM). 13 30 nov.-6 déc. Ex6 EKF SLAM. 14 7-13 déc. Planification ; Ex7 Planification de trajectoire. 15 14-20 déc. Article final et documents à remettre le 17 déc. ; revue de projet le 18 déc. 16 21-27 déc. Semaine officielle des examens finaux (s. o.)."
+      },
+      "categories": [
+        "robotique"
+      ]
+    },
+    "ntust-tw:AC5611": {
+      "empreinte": "5f7e0246b42d7f2d",
+      "titre": {
+        "fr": "Intelligence artificielle pour la robotique"
+      },
+      "description": {
+        "fr": "1. Théorie Apprendre les concepts d'IA à appliquer à un robot mobile 2. Mise en œuvre pratique sur un robot mobile (locomotion aérienne, terrestre, de surface et sous-marine) et simulation Apprentissage par problèmes et par projets (travail d'équipe) 3. Publication Apprendre la rédaction scientifique en anglais (style des articles IEEE) 1.Intelligence artificielle 2.Robotique 3.Apprentissage automatique (apprentissage supervisé et non supervisé) 4.Inférence fondée sur les connaissances 5.Optimisation fondée sur le calcul évolutionnaire 6.Apprentissage profond (réseau de neurones convolutif, réseau de neurones récurrent, réseau antagoniste génératif, apprentissage par renforcement, apprentissage par transfert)"
+      },
+      "categories": [
+        "robotique",
+        "ia"
+      ]
+    },
+    "ntust-tw:AC5716": {
+      "empreinte": "f85c9f6e21318d41",
+      "titre": {
+        "fr": "Système optique des spectromètres : principes de conception et applications"
+      },
+      "description": {
+        "fr": "Ce cours vise à examiner en profondeur le principe de fonctionnement des spectromètres et les théories de base de leur conception optique, puis s'étend aux applications concrètes de l'analyse spectroscopique dans l'industrie, afin que les étudiants comprennent l'ensemble du parcours du spectromètre, de la théorie physique de base aux applications réelles. Il comporte aussi un volet pratique qui donne aux étudiants l'occasion de participer au développement d'applications telles que la conception, l'assemblage et la commande de systèmes de détection spectrale. Les activités pratiques permettent de consolider les connaissances théoriques et d'améliorer la capacité de résoudre des problèmes concrets. Ce cours amène les étudiants à comprendre en profondeur les principes et les applications des spectromètres. Il commence par les concepts de base de la spectroscopie et examine l'origine des spectres atomiques ainsi que la théorie de base de la dispersion par diffraction sur réseau, afin d'établir chez les étudiants une base de connaissances en optique. Le cours passe ensuite aux principes de la conception optique, notamment les systèmes de focalisation et les éléments clés de la conception du trajet optique, pour que les étudiants puissent comprendre et concevoir des systèmes optiques de spectromètre efficaces. La partie sur les applications des spectromètres aborde les principes de fonctionnement et des cas réels de différents types d'appareils, comme les spectromètres UV, VIS-NIR et NIR, et approfondit les applications clés des spectromètres dans les analyses biochimiques ou la surveillance en contexte d'industrie 4.0. De plus, le cours met l'accent sur l'intégration de systèmes au moyen de microcontrôleurs (comme le Raspberry Pi dans un environnement de programmation Python), afin de développer la capacité des étudiants à résoudre des problèmes en situation réelle. Enfin, dans le volet pratique, les étudiants réaliseront des projets comme l'analyse de la qualité de l'eau et la reconnaissance des couleurs, ce qui allie la théorie à la pratique, consolide leurs compétences professionnelles et jette les bases de leur développement futur en recherche ou dans l'industrie.",
+        "en": "This course aims to explore in depth the working principles of spectrometers and the basic theory of their optical design, and extends to practical applications of spectroscopic analysis in industry, so that students can fully understand the complete process of the spectrometer, from basic physical theory to practical application. There is also a hands-on component that gives students the opportunity to take part in application development such as the design, assembly and control of spectral detection systems. Practical activities consolidate theoretical knowledge and improve the ability to solve real problems. This course guides students to an in-depth understanding of the principles and applications of spectrometers. It first starts from the basic concepts of spectroscopy and examines the origin of atomic spectra and the basic theory of grating diffraction dispersion, building students' knowledge base in optics. The course then turns to optical design principles, including focusing systems and the key elements of optical path design, enabling students to understand and design effective spectrometer optical systems. The part on spectrometer applications discusses the operating principles and real cases of different types such as UV, VIS-NIR and NIR spectrometers, and examines in depth the key applications of spectrometers in biochemical testing or Industry 4.0 monitoring settings. In addition, the course highlights how to use microcontrollers (such as a Raspberry Pi in a Python programming environment) for system integration, cultivating students' ability to solve problems in real situations. Finally, in the hands-on part, students carry out projects such as water quality testing and color recognition, which combines theory with practice, further consolidates students' professional skills, and lays the foundation for their future development in research or industry."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "ntust-tw:AC6502": {
+      "empreinte": "ba8080270381c7c9",
+      "titre": {
+        "fr": "Asservissement visuel"
+      },
+      "description": {
+        "fr": "1. Théorie Apprendre le concept d'asservissement visuel 2. Mise en œuvre pratique sur un robot mobile (locomotion aérienne, terrestre, de surface et sous-marine) ou simulation Apprentissage par problèmes et par projets (travail d'équipe) 3. Publication Apprendre la rédaction scientifique en anglais (style des articles IEEE) Le concept de détection et de perception visuelles comprend -tâches autonomes localisation, cartographie et planification de trajectoire -comportements recherche de but, évitement d'obstacles, suivi de trajectoire et maintien de formation"
+      },
+      "categories": [
+        "robotique",
+        "images"
+      ]
+    },
+    "ntust-tw:AS5036": {
+      "empreinte": "ffbf39d99b64a1e8",
+      "titre": {
+        "fr": "Implémentation de systèmes d'exploitation embarqués"
+      },
+      "description": {
+        "fr": "Transmettre la théorie des systèmes d'exploitation embarqués, les algorithmes d'ordonnancement, l'ordonnancement des ressources, etc. Acquérir une solide expérience de l'implémentation d'un ordonnanceur."
+      },
+      "categories": [
+        "systemes",
+        "architecture"
+      ]
+    },
+    "ntust-tw:AS5304": {
+      "empreinte": "1b8e443e65462c3c",
+      "titre": {
+        "fr": "Électronique de l'état solide (I)"
+      },
+      "description": {
+        "fr": "1. Structure cristalline 2. Liaisons cristallines 3. Phonons 4. Gaz de Fermi d'électrons libres 5. Bandes d'énergie 6. Cristaux semi-conducteurs 7. Surfaces de Fermi et métaux 8. Processus optiques et excitons semaines 1-2 1. Structure cristalline semaines 3-4 2. Liaisons cristallines semaines 5-6 3. Phonons semaines 7-8 4. Gaz de Fermi d'électrons libres semaines 9-10 5. Bandes d'énergie semaines 11-12 6. Cristaux semi-conducteurs semaines 13-14 7. Surfaces de Fermi et métaux semaines 15-16 8. Processus optiques et excitons"
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "ntust-tw:AS5362": {
+      "empreinte": "0f595e213156a3c4",
+      "titre": {
+        "fr": "Technologie et équipement de fabrication des tranches"
+      },
+      "description": {
+        "fr": "2.Croissance des lingots et découpe des tranches 3.Flux de traitement des tranches et techniques de planarisation des tranches 4.Installations et système de distribution des gaz 5.Systèmes pneumatiques, hydrauliques et de régulation de débit 6.Outils d'automatisation et de mesure 7.Système sous vide 8.Système à plasma 9.Procédés : lithographie 10.Procédés : couches minces 11.Procédés : diffusion 12.Procédés : gravure 13.Procédés : planarisation mécano-chimique"
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "ntust-tw:CS1003": {
+      "empreinte": "0921f0c04783f307",
+      "titre": {
+        "fr": "Programmation informatique"
+      },
+      "description": {
+        "fr": "Le cours présente le langage de programmation C. Les étudiants apprendront les compétences fondamentales de la programmation en C, les concepts de base de la programmation structurée et les structures de données d'usage courant. 1. Vue d'ensemble du C  Éléments de base du langage  Types de données simples  Instructions, expressions  E/S standard 2. Structures de contrôle  Structures de sélection  Structures de boucle 3. Programmation modulaire  Fonctions 4. Structures de données statiques  Tableau  Chaîne de caractères  Structure 5. Pointeur  Utilisation de base des pointeurs  Pointeur vers un tableau  Appel par adresse 6. Entrées/sorties  Sortie formatée  Contrôle avancé des E/S 7. Manipulation de fichiers  Fichier texte  Fichier binaire 8. Structures de données dynamiques  Pile et file  Liste chaînée  Arbre"
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "ntust-tw:CS1004": {
+      "empreinte": "a7065726b281ac9e",
+      "titre": {
+        "fr": "Laboratoire de programmation informatique"
+      },
+      "description": {
+        "fr": "Ce cours est le laboratoire du cours de programmation informatique. Les étudiants apprendront les compétences fondamentales de la programmation en C, les concepts de base de la programmation structurée et les structures de données d'usage courant. 1. Préparation au laboratoire 2. Structures de contrôle  Structures de sélection  Structures de boucle 3. Programmation modulaire  Fonctions 4. Structures de données statiques  Tableau  Chaîne de caractères  Structure 5. Pointeur  Utilisation de base des pointeurs  Pointeur vers un tableau  Appel par adresse 6. Entrées/sorties  Sortie formatée  Contrôle avancé des E/S 7. Manipulation de fichiers  Fichier texte  Fichier binaire 8. Structures de données dynamiques  Pile et file  Liste chaînée  Arbre"
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "ntust-tw:CS1006": {
+      "empreinte": "5e079872fee8c269",
+      "titre": {
+        "fr": "Algèbre linéaire"
+      },
+      "description": {
+        "fr": "Ce cours vise à familiariser les étudiants avec les concepts et les calculs fondamentaux de l'algèbre linéaire, qui comprennent les éléments suivants : 1.Systèmes linéaires et matrices. 2.Déterminants. 3.Espaces vectoriels et transformations linéaires. 4.Espaces munis d'un produit scalaire. 5.Valeurs propres et vecteurs propres. 1.Systèmes linéaires et matrices. (3 semaines) 2.Déterminants. (3 semaines) 3.Espaces vectoriels et transformations linéaires. (4 semaines) 4.Espaces munis d'un produit scalaire. (3 semaines) 5.Valeurs propres et vecteurs propres. (3 semaines)"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:CS161A": {
+      "empreinte": "6c4fb9b4269ba12b",
+      "titre": {
+        "fr": "Calcul différentiel et intégral I"
+      },
+      "description": {
+        "fr": "Le calcul différentiel et intégral est un fondement mathématique essentiel de la science moderne, du génie, de l'intelligence artificielle et de nombreuses autres disciplines. Il fournit des outils essentiels pour analyser et résoudre une grande variété de problèmes scientifiques et d'ingénierie. Ce cours d'un an présente les concepts et les méthodes fondamentaux du calcul différentiel et intégral, notamment les limites, la dérivation, l'intégration et la dérivation partielle. Grâce à un enseignement théorique et à des applications pratiques, les étudiants acquerront les compétences essentielles pour comprendre et appliquer le calcul, ce qui leur donnera une base mathématique solide pour les cours avancés et les études professionnelles. Dans ce cours, je présenterai des applications récentes du calcul différentiel et intégral dans la recherche avancée en IA. Plutôt que de présenter les concepts mathématiques uniquement d'un point de vue théorique, je présenterai d'abord des applications pratiques pour aider les étudiants à comprendre pourquoi ces méthodes mathématiques sont importantes et comment elles sont utilisées dans la recherche réelle en IA. Nous explorerons ensuite les concepts et les méthodes correspondants dans le manuel, puis nous reviendrons aux applications initiales en IA. Cette démarche application–théorie–application est conçue pour aider les étudiants à relier les concepts mathématiques à leur usage pratique et à acquérir une compréhension plus approfondie de la matière. Dans les séances d'exercices avec les auxiliaires d'enseignement, nous mettrons l'accent sur les calculs pratiques et la résolution de problèmes. Les auxiliaires fourniront des explications étape par étape d'exercices choisis du manuel et guideront les étudiants dans le processus de calcul. Grâce à une pratique répétée, les étudiants se familiariseront avec les techniques de calcul fondamentales et acquerront les habiletés de calcul nécessaires pour appliquer avec assurance le calcul différentiel et intégral aux problèmes de chaque sujet. Sujets 1. Fonctions (chapitre 1) 2. Limites et continuité (chapitre 2) 3. Dérivées (chapitre 3) 4. Applications des dérivées (chapitre 4) 5. Intégrales (chapitre 5) 6. Applications des intégrales définies (chapitre 6) 7. Fonctions réciproques (chapitre 7)"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:CS161B": {
+      "empreinte": "ce283d252bf6eb6c",
+      "titre": {
+        "fr": "Calcul différentiel et intégral II"
+      },
+      "description": {
+        "fr": "Ce cours vise à offrir un contenu global qui fait le lien entre le calcul différentiel et intégral et d'autres sujets mathématiques enseignés au secondaire, puis qui va plus loin. En particulier, nous couvrons certains développements théoriques comme le théorème fondamental du calcul, le théorème de la moyenne, la règle de dérivation en chaîne, la règle de L'Hôpital et l'intégration par parties, pour n'en nommer que quelques-uns. D'autres sujets comme les suites et séries infinies, les dérivées partielles et les intégrales multiples seront aussi abordés, du moins pour les éléments d'introduction. Après tout, certaines applications du calcul en science et en génie seront également étudiées de temps à autre afin de bâtir une solide expérience d'apprentissage pour les étudiants. 1. Fonctions 2. Limites et continuité 3. Dérivées 4. Applications des dérivées 5. Intégrales 6. Applications des intégrales définies 7. Fonctions réciproques 8. Techniques d'intégration 9. Suites et séries infinies 10. Sujet spécial I : dérivées partielles 11. Sujet spécial II : intégrales multiples 12. Applications du calcul différentiel et intégral"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:CS2001": {
+      "empreinte": "f7b7a150e9f6223a",
+      "titre": {
+        "fr": "Mathématiques pour ingénieurs"
+      },
+      "description": {
+        "fr": "Nombres et algèbre Calcul différentiel Calcul intégral Équations différentielles Transformées de Laplace Séries de Fourier"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:CS2008": {
+      "empreinte": "46386be25b6e4d22",
+      "titre": {
+        "fr": "Probabilités et statistique"
+      },
+      "description": {
+        "fr": "2.Probabilité conditionnelle 3.Variables aléatoires 4.Fonctions de répartition et fonctions de densité de probabilité 5.Espérance et écart-type 6.Théorème central limite » 2.Probabilité conditionnelle 3.Variables aléatoires 4.Fonctions de répartition et fonctions de densité de probabilité 5.Espérance et écart-type 6.Théorème central limite »"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:CS3001": {
+      "empreinte": "051908931d1b6dc6",
+      "titre": {
+        "fr": "Algorithmes"
+      },
+      "description": {
+        "fr": "Nous présentons les connaissances de base et avancées en algorithmique et montrons comment les appliquer à des applications réelles. Nous poursuivons la discussion du cours de structures de données et passons à des sujets plus avancés. En particulier, nous consacrerons plus de temps à la discussion de la validité des algorithmes et à l'analyse de leur complexité temporelle. I. Introduction aux algorithmes et à l'analyse des algorithmes II. Structures de données avancées III. Algorithmes de base et avancés : algorithmes de tri de base et avancés. IV. Techniques avancées de conception et d'analyse : algorithmes gloutons, diviser pour régner, programmation dynamique, etc. V. Algorithmes sur les graphes : algorithmes élémentaires sur les graphes, arbre couvrant minimal, flot maximal."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "ntust-tw:CS3004": {
+      "empreinte": "eadd68d6016953ef",
+      "titre": {
+        "fr": "Introduction aux réseaux informatiques"
+      },
+      "description": {
+        "fr": "Ce cours, soit Introduction aux réseaux informatiques, vise à familiariser les étudiants avec les concepts, les techniques et les systèmes des réseaux informatiques. À partir du contenu mentionné ci-dessus, les objectifs d'apprentissage des étudiants sont les suivants : • Objectifs d'apprentissage : à la fin du cours, vous serez capable de 1. reconnaître les concepts, les techniques et les systèmes des réseaux informatiques et les appliquer ou les modifier pour une application précise, 2. apprécier le système au moyen d'une évaluation (de la performance) et d'une comparaison, 3. évaluer le système par l'approche mathématique à l'aide de l'analyse de performance. 4. construire un programme de programmation par sockets. Chapitre 1 : Réseaux informatiques et Internet Chapitre 2 : Couche application Chapitre 3 : Couche transport Chapitre 4 : La couche réseau : plan de données Chapitre 5 : La couche réseau : plan de commande Chapitres facultatifs : les autres chapitres du manuel"
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "ntust-tw:CS3006": {
+      "empreinte": "5b254d643bc15608",
+      "titre": {
+        "fr": "Introduction à la conception VLSI"
+      },
+      "description": {
+        "fr": "« Introduction aux circuits CMOS et aux dispositifs VLSI et caractérisations Performances des circuits Portes logiques et sous-systèmes »"
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "ntust-tw:CS3032": {
+      "empreinte": "e9ecba800099d43a",
+      "titre": {
+        "fr": "Introduction aux réseaux sans fil et mobiles"
+      },
+      "description": {
+        "fr": "Ce cours, soit Introduction aux réseaux sans fil et mobiles, vise à familiariser les étudiants avec les techniques et les systèmes des réseaux sans fil et mobiles. De plus, les étudiants devront être capables d'évaluer le système existant et d'explorer un nouveau système en vue d'études ultérieures. 1. Introduction 2. Probabilités, statistique et théories du trafic 3. Propagation radio mobile 4. Codage de canal et contrôle d'erreurs 5. Concept cellulaire 6. Accès radio multiple 7. Techniques de division multiple pour les canaux de trafic 8. Attribution des canaux de trafic"
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "ntust-tw:CS3059": {
+      "empreinte": "8b9140126ae80da8",
+      "titre": {
+        "fr": "Introduction à l'informatique quantique"
+      },
+      "description": {
+        "fr": "Le cours vise à doter les étudiants d'une solide base théorique en mécanique quantique appliquée au calcul et à leur offrir une expérience pratique des cadriciels de programmation quantique. 4. Deutsch-Jozsa, algorithme de Grover, algorithme de Shor"
+      },
+      "categories": [
+        "ondes-energie",
+        "algorithmes"
+      ]
+    },
+    "ntust-tw:CS3805": {
+      "empreinte": "8220ddfaae754775",
+      "titre": {
+        "fr": "Réseaux informatiques avancés"
+      },
+      "description": {
+        "fr": "Ce cours permet de comprendre les technologies de réseautage actuelles, comme la virtualisation, les réseaux définis par logiciel et la virtualisation des fonctions réseau, ainsi que leur utilisation pratique dans les entreprises d'aujourd'hui. De plus, le cours explique clairement la qualité de service et la qualité d'expérience, ainsi que toute la gamme des questions connexes sur l'infonuagique, l'informatique en périphérie, l'informatique en brouillard et l'IdO."
+      },
+      "categories": [
+        "reseaux",
+        "systemes"
+      ]
+    },
+    "ntust-tw:CS3806": {
+      "empreinte": "4b36659d22b55ab6",
+      "titre": {
+        "fr": "Travaux dirigés de réseaux informatiques avancés"
+      },
+      "description": {
+        "fr": "Ce cours permet de comprendre les technologies de réseautage actuelles, comme la virtualisation, les réseaux définis par logiciel et la virtualisation des fonctions réseau, ainsi que leur utilisation pratique dans les entreprises d'aujourd'hui."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "ntust-tw:CS3813": {
+      "empreinte": "d8821140aa5a54ea",
+      "titre": {
+        "fr": "Conception de systèmes embarqués"
+      },
+      "description": {
+        "fr": "Ce cours pratique initie les étudiants aux systèmes embarqués, à l'IdO, au TinyML, à l'IA en périphérie (Edge AI) et aux applications propulsées par l'IA au moyen d'un apprentissage pratique par projets. Les étudiants travailleront avec le Wio Terminal(Arduino), des capteurs, des actionneurs et des services infonuagiques pour construire des systèmes embarqués interactifs et des applications IdO connectées. Le cours présente progressivement l'apprentissage automatique sur des appareils embarqués, notamment le TinyML et Edge Impulse pour la reconnaissance de gestes à partir de capteurs, la détection d'objets, la classification de sons et de mouvements et la détection d'anomalies. Les étudiants exploreront aussi le développement IdO avec Blynk, la vision par ordinateur avec MediaPipe et le développement d'applications assisté par l'IA à l'aide de NVIDIA DLI et de grands modèles de langage. Plutôt que de se limiter à des exercices de programmation individuels, le cours met l'accent sur l'intégration du matériel, du logiciel, des données et de l'IA dans des prototypes fonctionnels. Les étudiants travailleront en petites équipes pour développer leurs propres projets, collecter et traiter des données réelles, entraîner et déployer des modèles d'IA, et démontrer les systèmes obtenus au moyen d'un prototype de mi-session et d'un projet final. À la fin du cours, les étudiants auront une expérience pratique de la conception et de l'implémentation de systèmes embarqués dotés d'IA, de l'acquisition de données de capteurs et de la programmation embarquée jusqu'à l'inférence par apprentissage automatique, la connectivité IdO et les applications d'IA interactives. Semaine 1 — Introduction au cours et configuration de l'environnement Semaine 2 — Systèmes embarqués et E/S de base Semaine 3 — Capteurs, actionneurs et interaction physique Semaine 4 — Servomoteurs, son et données de capteurs Semaine 5 — LCD, accéléromètre et entrée interactive Semaine 6 — TinyML avec Edge Impulse Semaine 7 — Développement du projet de mi-session Semaine 8 — Démonstration du projet de mi-session Semaine 9 — IdO avec Blynk Semaine 10 — Commande IdO et tableaux de bord interactifs Semaine 11 — Détection d'objets avec Edge Impulse Semaine 12 — Collecte de données réelles et TinyML Semaine 13 — Applications TinyML et déploiement de modèles Semaine 14 — Vision par ordinateur avec MediaPipe Semaine 15 — Développement d'applications assisté par l'IA Semaine 16 — Démonstration du projet final"
+      },
+      "categories": [
+        "architecture",
+        "ia"
+      ]
+    },
+    "ntust-tw:CS3814": {
+      "empreinte": "e2aeb678c479b441",
+      "titre": {
+        "fr": "Laboratoire de conception de systèmes embarqués"
+      },
+      "description": {
+        "fr": "Conception, implémentation et test de systèmes embarqués. Matériel et logiciel en C pour des systèmes embarqués servant à détecter et à actionner des dispositifs externes. Systèmes embarqués courants d'E/S pour interfacer les périphériques et les protocoles d'E/S. Analyse de la consommation d'énergie. Éthique."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "ntust-tw:CS3819": {
+      "empreinte": "8d7191bd98007f3e",
+      "titre": {
+        "fr": "Travaux dirigés d'infographie"
+      },
+      "description": {
+        "fr": "Aider les étudiants à implémenter les concepts et les techniques de base de l'infographie avec le langage de programmation C++ 1. Créer des projets avec Visual Studio et réviser le C++ 2. Créer des interfaces utilisateur avec Fast Light Toolkit(FLTK) 3. Traitement d'images 4. Dessiner des figures bidimensionnelles avec OpenGL 5. Dessiner des figures tridimensionnelles avec OpenGL 6. Langages de programmation d'accélération graphique",
+        "en": "Help students implement the basic concepts and techniques of computer graphics in the C++ programming language 1. Create projects with Visual Studio and review C++ 2. Build user interfaces with Fast Light Toolkit(FLTK) 3. Image processing 4. Draw two-dimensional graphics with OpenGL 5. Draw three-dimensional graphics with OpenGL 6. Graphics acceleration programming languages"
+      },
+      "categories": [
+        "images"
+      ]
+    },
+    "ntust-tw:CS4001": {
+      "empreinte": "bf84d78333a0f871",
+      "titre": {
+        "fr": "Langages de programmation"
+      },
+      "description": {
+        "fr": "Sujets provisoires : ‧Notions préliminaires ‧Description de la syntaxe et de la sémantique ‧Noms, liaisons, vérification de types et portées ‧Types de données ‧Expressions et instruction d'affectation ‧Structures de contrôle au niveau des instructions ‧Sous-programmes ‧Types de données abstraits ‧Programmation orientée objet ‧Langages de programmation fonctionnelle ‧Langages de programmation logique Sujets provisoires : ‧Notions préliminaires ‧Description de la syntaxe et de la sémantique ‧Noms, liaisons, vérification de types et portées ‧Types de données ‧Expressions et instruction d'affectation ‧Structures de contrôle au niveau des instructions ‧Sous-programmes ‧Types de données abstraits ‧Programmation orientée objet ‧Langages de programmation fonctionnelle ‧Langages de programmation logique"
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "ntust-tw:CS4801": {
+      "empreinte": "7e6b7116670b7521",
+      "titre": {
+        "fr": "Réseaux de communication sans fil et sécurité des réseaux"
+      },
+      "description": {
+        "fr": "Ce cours présente une vue d'ensemble des méthodes de communication sans fil et cellulaire. Les canaux de communication sans fil sont caractérisés, en plus des techniques utilisées pour l'émission et la réception de données sur des canaux à évanouissements. Les techniques d'accès multiple pour une multitude de technologies sont aussi présentées. Enfin, les techniques d'interconnexion de réseaux filaires et sans fil sont aussi abordées. Les concepts de sécurité des réseaux sont également abordés en lien avec chaque sujet. 1. Introduction 2. Propagation radio mobile, codage de canal et contrôle d'erreurs 3. Accès radio multiple, systèmes de communication mobile 4. Techniques de division multiple pour les canaux de trafic 5. Réseaux ad hoc, réseaux de capteurs, LAN sans fil 6. Systèmes cellulaires 6. Protocoles réseau et sécurité"
+      },
+      "categories": [
+        "reseaux",
+        "securite"
+      ]
+    },
+    "ntust-tw:CS4802": {
+      "empreinte": "c9d9d144bd51a20d",
+      "titre": {
+        "fr": "Travaux dirigés de réseaux de communication sans fil et de sécurité des réseaux"
+      },
+      "description": {
+        "fr": "Ce cours présente une vue d'ensemble des méthodes de communication sans fil et cellulaire. Les canaux de communication sans fil sont caractérisés, en plus des techniques utilisées pour l'émission et la réception de données sur des canaux à évanouissements. Les techniques d'accès multiple pour une multitude de technologies sont aussi présentées. Enfin, les techniques d'interconnexion de réseaux filaires et sans fil sont aussi abordées. 1. Notions fondamentales de la communication 2. Contrôle d'accès au support 3. MAC IEEE 802.11 4. Protocoles réseau 5. Réseaux ad hoc et réseaux de capteurs 6. Systèmes cellulaires"
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "ntust-tw:CS4805": {
+      "empreinte": "2179ec31bc483360",
+      "titre": {
+        "fr": "Vision par ordinateur et applications : travaux dirigés"
+      },
+      "description": {
+        "fr": "1. Se familiariser avec les outils et les algorithmes de vision par ordinateur 2. Équilibrer l'apprentissage de la théorie et de la pratique de la vision par ordinateur pour des applications réelles 1. Exercices sur la caméra à sténopé 2. Exercices de géométrie projective 2D, 3. Exercices sur les modèles de caméra, 4. Exercices de géométrie projective 3D, 5. Exercices d'étalonnage de caméra, 6. Exercices de géométrie épipolaire, 7. Exercices de reconstruction multivue et 3D, 8. Exercices d'applications de la vision stéréoscopique, 9. Exercices d'applications de la réalité augmentée."
+      },
+      "categories": [
+        "images"
+      ]
+    },
+    "ntust-tw:CS4806": {
+      "empreinte": "1378ccf0e3877020",
+      "titre": {
+        "fr": "Travaux dirigés d'introduction à la conception VLSI"
+      },
+      "description": {
+        "fr": "Il s'agit des travaux dirigés du cours « Introduction à la conception VLSI ». Ce cours vise à fournir des connaissances et une pratique de la conception de circuits logiques de base, de la technologie des procédés, du dessin des masques (layout), ainsi que de la conception et de l'analyse de systèmes numériques. (Ce cours présente les composants de base, l'architecture de base et les principes de fonctionnement fondamentaux des circuits intégrés à très grande échelle. Il a pour but de faire apprendre aux étudiants la conception de circuits logiques de base, la technologie des procédés, les règles de dessin des masques, les méthodes de conception de systèmes numériques, les paramètres d'analyse de performance connexes, etc.) 1. Introduction au VLSI 2. Conception de circuits logiques de base 3. Technologie des procédés 4. Règles de dessin des masques 5. Conception de circuits et conception logique 6. Méthodes de conception de systèmes numériques",
+        "en": "This is a tutorial to the « Introduction to VLSI Design » course. This course aims to provide knowledge and practice about basic logic circuit design, process technology, layout, digital system design and analysis. (This course introduces the basic components, basic architecture and fundamental operating principles of very-large-scale integrated circuits. Its purpose is for students to learn basic logic circuit design, process technology, layout design rules, digital system design methods, related performance analysis parameters, etc.) 1. Introduction to VLSI 2. Basic logic circuit design 3. Process technology 4. Layout design rules 5. Circuit and logic design 6. Digital system design methods"
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "ntust-tw:CS4807": {
+      "empreinte": "cbf1bc1fe7800a5f",
+      "titre": {
+        "fr": "Fouille de données"
+      },
+      "description": {
+        "fr": "Ce cours présente des techniques de fouille de données pour de nombreuses applications de la vie réelle. Par exemple, il couvre des algorithmes de classification, de régression et de regroupement. Les étudiants apprendront la théorie derrière les algorithmes et s'exerceront à les exécuter sur de nombreux jeux de données réels. Il couvre aussi les réseaux de neurones actuels pour l'apprentissage profond et la fouille de textes (ou NLP)."
+      },
+      "categories": [
+        "donnees",
+        "ia"
+      ]
+    },
+    "ntust-tw:CS4808": {
+      "empreinte": "a3b3e64d7eb0cb3d",
+      "titre": {
+        "fr": "Fouille de données : travaux dirigés"
+      },
+      "description": {
+        "fr": "Ce cours présente des techniques de fouille de données pour de nombreuses applications de la vie réelle. Par exemple, il couvre des algorithmes de classification, de régression et de regroupement. Les étudiants apprendront la théorie derrière les algorithmes et s'exerceront à les exécuter sur de nombreux jeux de données réels. Il couvre aussi les réseaux de neurones actuels pour l'apprentissage profond et la fouille de textes (ou NLP)."
+      },
+      "categories": [
+        "donnees",
+        "ia"
+      ]
+    },
+    "ntust-tw:CS4809": {
+      "empreinte": "04c07a7fd8253659",
+      "titre": {
+        "fr": "Réseaux sociaux"
+      },
+      "description": {
+        "fr": "Dans ce cours, nous couvrirons certains sujets et algorithmes importants utilisés en analyse des réseaux sociaux, comme la prédiction de liens et la détection de communautés. Les étudiants devront implémenter certains de ces algorithmes dans des devoirs de programmation. Dans le projet final, les étudiants pourront mettre à profit les compétences acquises dans ce cours pour construire des applications intéressantes et utiles. Nous présenterons d'abord les sujets importants suivants, puis proposerons des exercices appropriés pour aider les étudiants à se familiariser avec la matière apprise. 1. Introduction aux réseaux sociaux 2. Modèles de réseaux sociaux 3. Tâches de classement dans les réseaux sociaux 4. Prédiction de liens 5. Détection de communautés 6. Maximisation de l'influence"
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "ntust-tw:CS4810": {
+      "empreinte": "bdf8d6fbb6e7ada5",
+      "titre": {
+        "fr": "Travaux dirigés sur les réseaux sociaux"
+      },
+      "description": {
+        "fr": "Dans ces travaux dirigés, nous présenterons l'utilisation de bibliothèques liées à certains algorithmes importants utilisés en analyse des réseaux sociaux, comme la prédiction de liens et la détection de communautés. Ces travaux dirigés présenteront l'utilisation de bibliothèques liées aux sujets suivants : 1. Introduction aux réseaux sociaux 2. Modèles de réseaux sociaux 3. Tâches de classement dans les réseaux sociaux 4. Prédiction de liens 5. Détection de communautés 6. Maximisation de l'influence"
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "ntust-tw:CS4811": {
+      "empreinte": "a9a511b787a38f4d",
+      "titre": {
+        "fr": "Multimédia"
+      },
+      "description": {
+        "fr": "Ce cours vise à présenter les diverses technologies liées aux systèmes multimédias et leurs principes de base. 1. Introduction 2. Notions de base 3. Introduction à l'infographie 4. Dessin vectoriel 5. Images matricielles 6. Couleur 7. Caractères et polices 8. Vidéo 9. Animation 10. Son 11. Autres documents complémentaires",
+        "en": "This course aims to introduce the various technologies related to multimedia systems and their basic principles. 1. Introduction 2. Fundamentals 3. Introduction to computer graphics 4. Vector drawing 5. Raster images 6. Color 7. Characters and fonts 8. Video 9. Animation 10. Sound 11. Other supplementary materials"
+      },
+      "categories": [
+        "images"
+      ]
+    },
+    "ntust-tw:CS490A": {
+      "empreinte": "9f3f8351ba690980",
+      "titre": {
+        "fr": "Projets spéciaux en informatique et génie de l'information (I)"
+      },
+      "description": {
+        "fr": "Permettre aux étudiants, sous la supervision d'un enseignant, d'allier les connaissances spécialisées acquises à la pratique afin d'accroître leur expérience pratique. Les étudiants utilisent les connaissances spécialisées acquises, en les alliant à la pratique, pour achever la réalisation d'un projet et accroître leur expérience pratique.",
+        "en": "Enable students, under the guidance of a teacher, to combine the professional knowledge they have learned with practice in order to increase practical experience. Students use the professional knowledge they have learned, combined with practice, to complete a project deliverable and increase practical experience."
+      },
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "ntust-tw:CS490B": {
+      "empreinte": "4d98f0a8a52ed6ff",
+      "titre": {
+        "fr": "Projets spéciaux en informatique et génie de l'information (II)"
+      },
+      "description": {
+        "fr": "Permettre aux étudiants, sous la supervision d'un enseignant, d'allier les connaissances spécialisées acquises à la pratique afin d'accroître leur expérience pratique. Les étudiants utilisent les connaissances spécialisées acquises, en les alliant à la pratique, pour achever la réalisation d'un projet et accroître leur expérience pratique.",
+        "en": "Enable students, under the guidance of a teacher, to combine the professional knowledge they have learned with practice in order to increase practical experience. Students use the professional knowledge they have learned, combined with practice, to complete a project deliverable and increase practical experience."
+      },
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "ntust-tw:CS5008": {
+      "empreinte": "21c1479b9191e0d2",
+      "titre": {
+        "fr": "Réseaux informatiques"
+      },
+      "description": {
+        "fr": "Ce cours examine la conception et les protocoles des réseaux informatiques. Il porte principalement sur l'architecture, les protocoles et les logiciels d'Internet. Protocoles de la couche application et conception logicielle Protocoles de la couche transport : TCP et UDP Contrôle de congestion et contrôle de flux Algorithmes de routage Adressage IP, acheminement des données Mécanismes de la couche liaison : commutation, CSMA/CD Réseaux sans fil, CSMA/CA, IEEE 802.11 Système cellulaire"
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "ntust-tw:CS5024": {
+      "empreinte": "840809da3690d5ef",
+      "titre": {
+        "fr": "Infographie"
+      },
+      "description": {
+        "fr": "« L'animation par ordinateur, le rendu par ordinateur et le jeu vidéo sont devenus très importants dans le divertissement et l'éducation. L'infographie est le fondement de tous ces sujets avancés. Dans ce cours, nous souhaitons présenter les concepts fondamentaux de l'utilisation des ordinateurs pour produire et manipuler des images au moyen de C et de C++. De façon générale, il portera sur la manipulation d'images bidimensionnelles et l'infographie tridimensionnelle (modéliser des scènes en 3D et en produire des images). Au fil du processus, nous présenterons les concepts fondamentaux de l'infographie, de l'animation par ordinateur, du rendu par ordinateur et de la technologie de la programmation de jeux. Ce cours deviendra à l'avenir le préalable des cours d'animation par ordinateur, de rendu par ordinateur et de technologie de la programmation de jeux. »"
+      },
+      "categories": [
+        "images"
+      ]
+    },
+    "ntust-tw:CS5068": {
+      "empreinte": "41c5a54703f0fac9",
+      "titre": {
+        "fr": "Simulation informatique"
+      },
+      "description": {
+        "fr": "Ce cours, soit Simulation informatique, porte sur la façon d'évaluer la performance des réseaux par une approche de simulation (ou une approche mathématique). Pour cette approche, des outils peuvent être développés à partir de la théorie des probabilités et de la statistique. Pour atteindre cet objectif, trois parties sont prévues : Partie I : Techniques de simulation (incluant une révision de la théorie des probabilités et de la statistique ainsi que sa matière avancée) Partie II : Études de cas (à partir d'articles choisis) Partie III : Analyse de performance par l'approche mathématique Partie I : Techniques de simulation (chapitres 1, 2, 4 (avec compléments), 6, 8) Partie II : Études de cas Partie III : Analyse de performance par l'approche mathématique (facultative)"
+      },
+      "categories": [
+        "reseaux",
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:CS5087": {
+      "empreinte": "2bcf275ec537db9a",
+      "titre": {
+        "fr": "Apprentissage automatique"
+      },
+      "description": {
+        "fr": "Nous présentons le concept d'apprentissage automatique et plusieurs méthodes d'apprentissage utiles, notamment les modèles linéaires, les modèles non linéaires, les approches fondées sur la marge, les modèles structurés, la réduction de dimensionnalité, l'apprentissage non supervisé (regroupement), les classificateurs d'ensemble, ainsi que divers modèles d'apprentissage profond et les progrès récents. De plus, certains sujets spéciaux comme les LLM, divers modèles de fondation et des applications seront abordés. Introduction * Introduction à l'apprentissage automatique * Fondements mathématiques * Apprentissage supervisé * Apprentissage non supervisé Méthodes d'apprentissage * ANN et algorithmes du perceptron * Régression logistique * Machines à vecteurs de support * Apprentissage profond Scénarios d'apprentissage * Apprentissage par transfert, adaptation de domaine * Apprentissage à partir de peu d'exemples * Apprentissage continu * Apprentissage fédéré * Apprentissage semi-supervisé, apprentissage actif, apprentissage autosupervisé * Détection d'anomalies Gestion de la dépendance des données * Apprentissage de données séquentielles * HMM, MRF, CRF * RNN, LSTM * Bayes naïf * Modèles graphiques probabilistes Modèles génératifs et multimodalités * Modèles discriminants et modèles génératifs * Transformeurs * LLM et divers modèles de fondation * Modèles de diffusion * Apprentissage avec des multimodalités"
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "ntust-tw:CS5095": {
+      "empreinte": "8b8c4f54b6454aca",
+      "titre": {
+        "fr": "Systèmes de bases de données avancés"
+      },
+      "description": {
+        "fr": "Le préalable de ce cours est CS 3010301 ou des connaissances équivalentes des systèmes de bases de données. Nous étudierons un ensemble de documents publiés ; certains sont des articles classiques des débuts des bases de données relationnelles. D'autres sont des articles plus récents qui couvrent un large éventail de domaines de recherche sur les systèmes de bases de données, p. ex. OLAP, XML, les cubes de données, les bases de données en mémoire centrale, l'indexation à haute dimensionnalité, etc. Ce cours couvre les tendances actuelles des systèmes de bases de données, en mettant l'accent sur l'illustration des nouvelles directions de recherche et des problèmes actuels. Le préalable de ce cours est CS 3010301 ou des connaissances équivalentes des systèmes de bases de données. Nous étudierons un ensemble d'articles, dont certains sont des articles classiques des débuts des bases de données relationnelles. D'autres sont des articles plus récents qui couvrent un large éventail de domaines de recherche sur les systèmes de bases de données."
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "ntust-tw:CS5101": {
+      "empreinte": "0f3cccb610970941",
+      "titre": {
+        "fr": "Communications et réseaux numériques sans fil"
+      },
+      "description": {
+        "fr": "Dans ce cours, nous couvrirons plusieurs sujets sur les systèmes sans fil et mobiles, notamment une brève introduction aux questions de couche physique, le contrôle d'accès au support, les protocoles de routage pour les réseaux ad hoc sans fil, les réseaux de capteurs et les systèmes cellulaires, ainsi que les bases des probabilités et de la théorie des files d'attente. - Notions fondamentales de la communication sans fil - Codage des signaux - OFDM - Réseautage sans fil ; IEEE 802.11, WiFi - Réseaux ad hoc, réseaux de capteurs - Systèmes cellulaires"
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "ntust-tw:CS5128": {
+      "empreinte": "5040aae6104e8545",
+      "titre": {
+        "fr": "Pratique de l'analytique des médias sociaux"
+      },
+      "description": {
+        "fr": "Dans ce cours, nous couvrirons certains sujets et algorithmes importants utilisés en analyse des réseaux sociaux, comme la prédiction de liens et la détection de communautés. Les étudiants devront implémenter certains de ces algorithmes dans des devoirs de programmation. Dans le projet final, les étudiants pourront mettre à profit les compétences acquises dans ce cours pour construire des applications intéressantes et utiles. Nous présenterons d'abord les sujets importants suivants, puis proposerons des exercices appropriés pour aider les étudiants à se familiariser avec la matière apprise. 1. Introduction aux réseaux sociaux 2. Modèles de réseaux sociaux 3. Tâches de classement dans les réseaux sociaux 4. Prédiction de liens 5. Détection de communautés 6. Maximisation de l'influence"
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "ntust-tw:CS5156": {
+      "empreinte": "24c704cbcace8457",
+      "titre": {
+        "fr": "Réseautage moderne avancé"
+      },
+      "description": {
+        "fr": "Les progrès récents des technologies de virtualisation révolutionnent les secteurs des TI et des télécommunications et accélèrent leur convergence. Ce cours couvre l'évolution des plateformes de calcul et de réseautage, en mettant l'accent sur les exigences d'un fournisseur de services. Une attention particulière sera accordée aux architectures de centres de données et au concept de virtualisation (aspects traitement, stockage et réseau). Le cours abordera ensuite les dernières avancées et les défis de recherche liés aux concepts de réseaux définis par logiciel et de virtualisation des fonctions réseau, ainsi que leurs répercussions sur la conception, le déploiement et la gestion des services des TIC. Le cours abordera aussi diverses architectures infonuagiques réparties, comme l'informatique en périphérie et en brouillard, et les défis de recherche."
+      },
+      "categories": [
+        "reseaux",
+        "systemes"
+      ]
+    },
+    "ntust-tw:CS5169": {
+      "empreinte": "88c3d6529e0dafd9",
+      "titre": {
+        "fr": "Analyse des menaces en cybersécurité et IA sécurisée"
+      },
+      "description": {
+        "fr": "Ce cours présente l'analyse des menaces et l'utilise pour explorer deux aspects de la sécurité de l'IA : « l'IA pour la cybersécurité » (comment les systèmes d'IA peuvent servir à traiter les problèmes de cybersécurité) et « la cybersécurité pour l'IA » (les vulnérabilités de sécurité inhérentes aux systèmes d'IA eux-mêmes). Le premier aspect comprend la façon dont la technologie de l'IA peut s'appliquer à des problèmes de cybersécurité comme la détection des menaces malveillantes ; le second couvre des questions comme la confidentialité et la sécurité des données dans les systèmes d'IA, les attaques adverses et la cybersécurité dans les environnements de calcul d'IA répartis. Enfin, nous intégrerons les deux aspects ci-dessus pour expliquer comment construire un système d'analyse des menaces avec une IA sécurisée."
+      },
+      "categories": [
+        "securite",
+        "ia"
+      ]
+    },
+    "ntust-tw:CS5173": {
+      "empreinte": "774531a4398b311e",
+      "titre": {
+        "fr": "Informatique quantique"
+      },
+      "description": {
+        "fr": "Ce cours prépare les étudiants aux études avancées et à la recherche en science de l'information quantique et dans ses applications interdisciplinaires."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "ntust-tw:EC1011": {
+      "empreinte": "ed8a426e717a3561",
+      "titre": {
+        "fr": "Programmation informatique et applications"
+      },
+      "description": {
+        "fr": "Ce cours porte sur les bases de l'apprentissage de la programmation. Il a pour objectif d'enseigner aux étudiants les techniques de base de la conception de programmes courants, puis de leur permettre d'appliquer cette capacité, avec une réflexion logique, pour concevoir des systèmes logiciels qui résolvent des problèmes concrets. Dans ce cours, nous présenterons la structure des programmes C/C++, les algorithmes connexes et les structures de données de base. En plus des cours habituels, les étudiants renforcent leur apprentissage par des travaux pratiques sur ordinateur. 1. Concepts de l'informatique 2. Concepts orientés objet 3. Classes et objets 4. Flux de contrôle 5. Fonctions 6. Matrices et vecteurs 7. Pointeurs 8. Héritage 9. Multitâche",
+        "en": "This course covers the foundations of learning programming. Its goal is to teach students the basic techniques of designing general programs, and further to apply this ability, together with logical thinking, to design software systems that solve practical problems. In this course, we introduce the structure of C/C++ programs, related algorithms and basic data structures. In addition to regular classes, students strengthen their learning through hands-on computer lab sessions. 1. Computer concepts 2. Object-oriented concepts 3. Classes and objects 4. Control flow 5. Functions 6. Matrices and vectors 7. Pointers 8. Inheritance 9. Multitasking"
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "ntust-tw:EC1012": {
+      "empreinte": "321fb8103dc1c5b7",
+      "titre": {
+        "fr": "Travaux pratiques de programmation informatique et applications"
+      },
+      "description": {
+        "fr": "Allier la théorie à la pratique pour se familiariser avec la programmation orientée objet en c++ 1. Introduction aux programmes C/C++ 2. Entrées et sorties standard, variables 3. Opérateurs, opérations sur les bits 4. Conditions 5. Boucles 6. Fonctions, récursivité 7. Tableaux 8. Pointeurs 9. Allocation dynamique de la mémoire 10. Classes C++ 11. Classes de chaînes de caractères 12. Bibliothèque de modèles standard 13. Flux de fichiers",
+        "en": "Combine theory with hands-on practice to become familiar with c++ object-oriented programming 1. Introduction to C/C++ programs 2. Standard input and output, variables 3. Operators, bit operations 4. Conditional statements 5. Loops 6. Functions, recursion 7. Arrays 8. Pointers 9. Dynamic memory allocation 10. C++ classes 11. String classes 12. Standard template library 13. File streams"
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "ntust-tw:EC161A": {
+      "empreinte": "5cefb1cc6a2dfca5",
+      "titre": {
+        "fr": "Calcul différentiel et intégral I"
+      },
+      "description": {
+        "fr": "Calcul à une variable : 1. Fonctions. 2. Limites et continuité. 3. Dérivées. 4. Applications des dérivées."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:EC161B": {
+      "empreinte": "7766ac1e7b60cda3",
+      "titre": {
+        "fr": "Calcul différentiel et intégral II"
+      },
+      "description": {
+        "fr": "1. Présenter les concepts fondamentaux du calcul différentiel et intégral, dont les séries entières et l'intégration, ainsi que des sujets plus avancés comme les équations différentielles. 2. Appliquer ces outils mathématiques à des systèmes physiques d'intérêt. 3. Guider les étudiants pour formuler des problèmes physiques à l'aide du calcul, les analyser de façon systématique et en tirer des solutions possibles. 4. Préparer les étudiants aux techniques mathématiques avancées requises dans les cours subséquents. 1. Suites et séries infinies 2. Théorie de l'intégration 3. Applications des intégrales 4. Techniques d'intégration 5. Équations différentielles"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:EC163A": {
+      "empreinte": "42a0081e742cdfd9",
+      "titre": {
+        "fr": "Physique (I)"
+      },
+      "description": {
+        "fr": "Ce cours donne d'abord une introduction à l'histoire de la physique, en partant du modèle de l'univers d'Aristote jusqu'aux lois du mouvement d'Issac Newton, à la théorie de la relativité d'Einstein et enfin au rayonnement du corps noir de Steven Hawking. Parmi ceux-ci, la mécanique newtonienne est le sujet principal de toute la session. Nous verrons en détail les bases de la mécanique classique, de la thermodynamique, de l'électromagnétisme et de l'optique."
+      },
+      "categories": []
+    },
+    "ntust-tw:EC163B": {
+      "empreinte": "c4766981091ff93a",
+      "titre": {
+        "fr": "Physique (II)"
+      },
+      "description": {
+        "fr": "Au cours de cette session, nous couvrons principalement les sujets avancés de dynamique comme le mouvement des corps rigides, la rotation, les phénomènes ondulatoires ainsi que l'électromagnétisme. La thermodynamique et l'optique géométrique seront facultatives. Cela fournira aux étudiants en EE et en CS les connaissances de base suffisantes pour leurs cours avancés comme l'électrodynamique, l'optique (classique/quantique) et les circuits électriques. champ électrique, loi de Gauss, potentiel, capacité, champ magnétique, loi de Faraday, inductance, circuits DC/ AC, champ électromagnétique"
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "ntust-tw:EC2003": {
+      "empreinte": "f4e59bf1a8a5570e",
+      "titre": {
+        "fr": "Algèbre linéaire"
+      },
+      "description": {
+        "fr": "Ce cours explore les concepts centraux de l'algèbre linéaire, notamment les matrices et les systèmes d'équations, les déterminants, les espaces vectoriels, les transformations linéaires, l'orthogonalité et les valeurs propres. Au fil de ce programme, les étudiants comprendront ces principes fondamentaux et leurs applications dans divers domaines. Matrices et systèmes d'équations Déterminants Espaces vectoriels Transformations linéaires Orthogonalité Valeurs propres Algèbre linéaire numérique Formes canoniques"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:EC2107": {
+      "empreinte": "28897a81fb147366",
+      "titre": {
+        "fr": "Électronique (I)"
+      },
+      "description": {
+        "fr": "1.Analyse électronique 2.Applications des amplificateurs opérationnels 3.Circuits à diodes 4.Transistors à effet de champ MOS 5.Transistors bipolaires à jonction 6.Amplificateurs IC à un étage 1.Analyse électronique 2.Applications des amplificateurs opérationnels 3.Circuits à diodes 4.Transistors à effet de champ MOS 5.Transistors bipolaires à jonction 6.Amplificateurs IC à un étage",
+        "en": "1.Electronic analysis 2.Operational amplifier applications 3.Diode circuits 4.MOS field-effect transistors 5.Bipolar junction transistors 6.Single-stage IC amplifiers 1.Electronic analysis 2.Operational amplifier applications 3.Diode circuits 4.MOS field-effect transistors 5.Bipolar junction transistors 6.Single-stage IC amplifiers"
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "ntust-tw:EC3006": {
+      "empreinte": "68c3bbf7974cc107",
+      "titre": {
+        "fr": "Mathématiques pour ingénieurs 1"
+      },
+      "description": {
+        "fr": "Les équations différentielles, qui peuvent être classées en équations ordinaires ou aux dérivées partielles, sont importantes, voire essentielles, pour résoudre de nombreux problèmes scientifiques et d'ingénierie qui font intervenir des variations dynamiques (par rapport au temps, à la position, etc.). Dans ce cours, les étudiants apprendront certaines théories fondamentales et techniques de résolution des équations différentielles. Nous nous concentrerons principalement sur les équations différentielles qui admettent des solutions analytiques. Les méthodes numériques ne sont abordées que très brièvement. L'identification des types et la classification de ces équations différentielles résolubles analytiquement sont montrées aux étudiants. Les méthodes de résolution sont ensuite présentées. De plus, le cours présente des exemples de modélisation de problèmes scientifiques et d'ingénierie sous forme d'équations différentielles. 1. Équations différentielles du premier ordre et problèmes à valeur initiale 2. Équations différentielles du second ordre et problèmes à valeur initiale 3. Méthodes de la transformée de Laplace pour résoudre les problèmes à valeur initiale 4. Systèmes d'équations différentielles linéaires 5. Méthodes de résolution par séries 6. Séries de Fourier 7. Équations aux dérivées partielles et problèmes aux limites"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:EC3404": {
+      "empreinte": "66825b0427face3c",
+      "titre": {
+        "fr": "Logique numérique"
+      },
+      "description": {
+        "fr": "Ce cours explore le domaine émergent des technologies de la logique numérique, en particulier les systèmes de numération et les codes, la logique booléenne, les portes logiques, les machines à états finis synchrones et la conception de contrôleurs de chemin de données. Le cours couvre l'étude des composants de base, des opérations et des combinaisons de la logique numérique. De plus, certaines nouvelles questions d'application de la logique numérique seront abordées. 1. Systèmes numériques et nombres binaires 2. Algèbre de Boole et portes logiques 3. Minimisation au niveau des portes 4. Logique combinatoire 5. Logique séquentielle synchrone 6. Registres et compteurs 7. Mémoire et logique programmable 8. Conception au niveau transfert de registres (s'il nous reste du temps !)"
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "ntust-tw:EC5001": {
+      "empreinte": "24d180efb6ea74e8",
+      "titre": {
+        "fr": "Séminaire (I)"
+      },
+      "description": {
+        "fr": "Présenter les dernières technologies et la situation actuelle du développement des industries de l'électronique, du génie électrique et de l'information, afin d'aider les étudiants à comprendre les besoins liés à la construction économique du pays et au renforcement de la compétitivité industrielle, et d'atteindre ainsi l'objectif de former des spécialistes de haut niveau en recherche et développement pour l'industrie. Des professeurs ou des experts d'établissements de recherche, de l'université et d'ailleurs, sont invités à donner des conférences thématiques sur les sujets de recherche les plus récents.",
+        "en": "Introduce the latest technologies and current development of the electronics, electrical and information industries, to help students understand the needs of national economic construction and of improving industrial competitiveness, so as to achieve the goal of training advanced research and development talent for industry. Professors or experts from research institutions, both inside and outside the university, are invited to give special lectures on the latest research topics."
+      },
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "ntust-tw:EC5002": {
+      "empreinte": "b40d47f636148a2c",
+      "titre": {
+        "fr": "Séminaire (II)"
+      },
+      "description": {
+        "fr": "Des scientifiques, des chercheurs, des professionnels de l'industrie, des professeurs et des experts d'autres domaines sont invités à présenter leurs travaux ou leurs résultats de recherche les plus récents. Les étudiants inscrits à ce cours doivent (1)rédiger un rapport de synthèse sur chaque présentation, (2)participer à des discussions de groupe, (3)présenter leurs travaux et leurs résultats de recherche aux autres."
+      },
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "ntust-tw:EC5012": {
+      "empreinte": "3f3cefb3d23e7ab9",
+      "titre": {
+        "fr": "Introduction aux industries de l'électricité et de l'informatique"
+      },
+      "description": {
+        "fr": "Ce cours présente le processus de développement et la situation actuelle de l'industrie du génie électrique et de l'informatique. Il invite des enseignants de renommée internationale à enseigner en anglais et à donner des explications approfondies sur leurs domaines professionnels afin d'améliorer la compréhension qu'ont les étudiants de l'industrie du génie électrique et de l'informatique."
+      },
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "ntust-tw:EE1408": {
+      "empreinte": "2a6bda17a94ff3b8",
+      "titre": {
+        "fr": "Laboratoire d'applications pratiques des ordinateurs numériques"
+      },
+      "description": {
+        "fr": "Ce cours utilise principalement le langage de programmation C++ pour permettre aux étudiants de comprendre la programmation et les théories de base connexes. Dans ce cours, les étudiants apprendront des concepts et des techniques importants de programmation. Des cas d'enseignement et des exercices pratiques en C++ seront utilisés pour permettre aux étudiants de comprendre les concepts du C++ et de réaliser des applications de la programmation. Introduction à l'ordinateur, à la programmation et au C++ Variables et affectation Tableau Cin et Cout instructions if, if /else et if /else if boucle while et boucle for Fonctions Examen de mi-session Chaînes de caractères Pointeurs E/S de fichiers Structures Vecteurs Classes Objets Examen final"
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "ntust-tw:EE161A": {
+      "empreinte": "16629dd828fede8b",
+      "titre": {
+        "fr": "Calcul différentiel et intégral I"
+      },
+      "description": {
+        "fr": "CH 1 Concepts de fonction, de limites et de continuité CH 2 : Règles de dérivation, CH 3 Application au tracé de graphes, aux taux, aux approximations et aux problèmes d'extremums CH 4 Intégration définie et indéfinie et théorème fondamental du calcul CH 5 Applications à la géométrie : aire, volume et longueur d'arc. Comprend aussi des applications aux sciences : valeurs moyennes, travail et probabilité CH 6 Techniques d'intégration, intégrales impropres et règle de L'Hospital CH 7 Séries infinies (en étude personnelle)"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:EE161B": {
+      "empreinte": "7a002eeef2e840d5",
+      "titre": {
+        "fr": "Calcul différentiel et intégral II"
+      },
+      "description": {
+        "fr": "Le calcul différentiel et intégral est un cours fondamental pour les étudiants en génie. Il joue un rôle important dans la compréhension des sciences, du génie, de l'économie et de l'informatique. Calcul différentiel et intégral (II) couvrira les sujets suivants. Le premier sujet porte sur la façon de modéliser le mouvement d'un objet par les équations paramétriques de sa position, ainsi que sur la façon de calculer la dérivée et la longueur d'arc de la courbe plane correspondante. Ensuite, les équations paramétriques de la position sont transformées en une fonction vectorielle de la position, de sorte que la vitesse et l'accélération peuvent être facilement représentées par les dérivées première et seconde sous forme vectorielle. Deuxièmement, nous étendrons le concept de dérivation (c.-à-d. la pente) aux fonctions de plusieurs variables par rapport à chaque variable indépendante. C'est ce qu'on appelle la dérivée partielle, qui correspond au vecteur gradient. Le vecteur gradient peut ensuite servir à optimiser itérativement la fonction et il est largement utilisé pour l'entraînement des modèles dans les applications d'apprentissage profond. L'intégration d'une fonction de plusieurs variables peut aussi servir à estimer le volume sous une surface 2D et le moment de masse d'un objet 3D. Troisièmement, le concept de champ vectoriel sera présenté. Le travail effectué par le champ vectoriel sur un objet en mouvement peut alors être estimé à l'aide de l'intégrale curviligne. De même, il est aussi possible de calculer le flux à travers une surface ou un contour par une intégrale de flux dans le champ vectoriel. CH 8 Équations paramétriques et coordonnées polaires CH 9 Vecteurs et géométrie de l'espace CH 10 Fonctions vectorielles CH 11 Fonctions de plusieurs variables CH 12 Intégrale multiple"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:EE2021": {
+      "empreinte": "06185ee227403122",
+      "titre": {
+        "fr": "Analyse vectorielle et variables complexes"
+      },
+      "description": {
+        "fr": "Les objectifs du cours Analyse vectorielle et variables complexes sont les suivants : Analyse vectorielle Le cours d'analyse vectorielle vise à aider les étudiants à comprendre et à appliquer les concepts vectoriels en calcul à plusieurs variables. Ce cours couvre principalement les théories fondamentales telles que les champs vectoriels, les intégrales curvilignes, les intégrales de surface, les gradients, les divergences et les rotationnels. À l'aide d'exemples, les étudiants approfondiront leur compréhension des opérations vectorielles dans les phénomènes physiques. Au bout du compte, les étudiants devraient être capables d'appliquer ces outils mathématiques au domaine du génie électrique. Variables complexes Le cours de variables complexes est conçu pour amener les étudiants à acquérir une compréhension approfondie de la théorie des nombres complexes et de ses applications en analyse. Le cours couvre des concepts essentiels tels que les propriétés de base des nombres complexes, les fonctions analytiques, le théorème de Cauchy et le théorème des résidus, et applique ces théories à des problèmes de physique et de génie. À la fin du cours, les étudiants devraient maîtriser les techniques de l'analyse complexe et être capables de les appliquer à la résolution de divers problèmes liés aux nombres complexes. Ce cours fournit aux étudiants un puissant ensemble d'outils mathématiques qui leur permet de mieux comprendre et analyser divers phénomènes de la nature. Le contenu principal du cours est le suivant. 1. Fonctions vectorielles, champ de gradient et dérivées directionnelles 2. Divergence et rotationnel 3. Intégrale curviligne 4. Intégrale de surface 5. Nombres complexes et fonctions complexes 6. Intégration dans le plan complexe 7. Suites et séries complexes - développements de Taylor et de Laurent 8. Singularités et théorème des résidus"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:EE2022": {
+      "empreinte": "af5aa1c83aad58f0",
+      "titre": {
+        "fr": "Probabilités"
+      },
+      "description": {
+        "fr": "Ce cours commence par présenter les modèles probabilistes et leurs applications dans les domaines du génie électrique et de l'informatique. Ensuite, nous couvrirons les concepts fondamentaux des probabilités, notamment les axiomes des probabilités, les méthodes de dénombrement, la probabilité conditionnelle, les événements indépendants et les expériences séquentielles. Nous présenterons ensuite le concept de variable aléatoire, en étudiant les fonctions de répartition (CDF), les fonctions de densité de probabilité (PDF), les fonctions de variables aléatoires, les espérances, l'inégalité de Markov et diverses transformées. Par la suite, le cours étendra l'étude d'une seule variable aléatoire à plusieurs variables aléatoires. Enfin, nous étudierons les propriétés de la somme de plusieurs variables aléatoires, en présentant la moyenne échantillonnale, la loi des grands nombres et le théorème central limite. 1. Modèles probabilistes 2. Axiomes des probabilités 3. Méthodes de dénombrement 4. Probabilité conditionnelle 5. Indépendance 6. Variables aléatoires 7. Moyenne et variance 8. Fonctions de variables aléatoires 9. Méthodes par transformées 10. Sommes de variables aléatoires 11. Théorème central limite"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:EE2201": {
+      "empreinte": "fa6b366835974fc5",
+      "titre": {
+        "fr": "Théorie des circuits (1)"
+      },
+      "description": {
+        "fr": "Ce cours vise à donner aux étudiants une compréhension fondamentale de la théorie des circuits et des techniques analytiques systématiques pour analyser et prédire le comportement des circuits. En commençant par les variables des circuits, les lois fondamentales et les caractéristiques des circuits résistifs, le cours développe des méthodes systématiques d'analyse des circuits en courant continu. Il présente ensuite les amplificateurs opérationnels et les éléments de stockage d'énergie, puis l'analyse des réponses des circuits du premier et du deuxième ordre. Au fil de ces sujets, les étudiants acquerront les connaissances essentielles et les compétences analytiques nécessaires à l'étude et à la conception de systèmes électroniques, de communication, informatiques et de commande plus avancés. Chapitre 1 : Variables des circuits Chapitre 2 : Éléments de circuit Chapitre 3 : Circuit résistif simple Chapitre 4 : Analyse des circuits Chapitre 5 : Amplificateur opérationnel Chapitre 6 : Inductance, capacité et inductance mutuelle Chapitre 7 : Circuits RL et RC du premier ordre Chapitre 8 : Circuit RLC du deuxième ordre"
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "ntust-tw:EE2217": {
+      "empreinte": "8551c99d378f2bb8",
+      "titre": {
+        "fr": "Électronique"
+      },
+      "description": {
+        "fr": "1. Introduction; 2. Circuits linéaires; 3. Amplificateurs opérationnels; 4. Diode; 5. Applications des circuits non linéaires; 6. Transistors à effet de champ à jonction (JFET); 7. Transistors à effet de champ métal-oxyde-semi-conducteur (MOSFET); 8. Transistors bipolaires à jonction (BJT); 9. Amplificateurs différentiels et à plusieurs étages."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "ntust-tw:EE2218": {
+      "empreinte": "6bc29ed142bc51c6",
+      "titre": {
+        "fr": "Circuits électroniques"
+      },
+      "description": {
+        "fr": "1. Introduction 2. Transistors à effet de champ MOS (MOSFET) 3. Amplificateur à circuit intégré à un seul étage 4. Amplificateur différentiel 5. Rétroaction"
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "ntust-tw:EE3201": {
+      "empreinte": "1a87f54517f4b217",
+      "titre": {
+        "fr": "Électromagnétisme"
+      },
+      "description": {
+        "fr": "Comprendre les grandes idées de l'électromagnétisme, notamment : les champs électromagnétiques (EM) statiques et dynamiques, les ondes à l'intérieur des milieux et à leurs frontières, le rayonnement et la propagation EM dans l'espace et dans les lignes de transmission, les forces EM sur les charges, les courants et les matériaux. Ch1 : Vecteurs et champs Ch3 : Équations de Maxwell sous forme différentielle et ondes planes uniformes dans le vide Ch4 : Champs et ondes dans les milieux matériels"
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "ntust-tw:EE3206": {
+      "empreinte": "3316257d1d5d235f",
+      "titre": {
+        "fr": "Ondes électromagnétiques"
+      },
+      "description": {
+        "fr": "Présenter les équations de Maxwell et les théories EM pertinentes, en particulier les distributions et les variations de champs dans les structures de lignes de transmission : équations de Maxwell, champs transitoires et harmoniques dans le temps, ondes planes, polarisation et propagation des ondes, ondes stationnaires, ondes réfléchies et réfractées, structures et équations des lignes de transmission, abaque de Smith et ses applications, guides d'ondes, antennes."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "ntust-tw:EE3403": {
+      "empreinte": "66825b0427face3c",
+      "titre": {
+        "fr": "Logique numérique"
+      },
+      "description": {
+        "fr": "Ce cours explore le domaine émergent des technologies de la logique numérique, en particulier les systèmes de numération et les codes, la logique booléenne, les portes logiques, les machines à états finis synchrones et la conception de contrôleurs de chemin de données. Le cours couvre l'étude des composants de base, des opérations et des combinaisons de la logique numérique. De plus, certaines nouvelles questions d'application de la logique numérique seront abordées. 1. Systèmes numériques et nombres binaires 2. Algèbre de Boole et portes logiques 3. Minimisation au niveau des portes 4. Logique combinatoire 5. Logique séquentielle synchrone 6. Registres et compteurs 7. Mémoire et logique programmable 8. Conception au niveau transfert de registres (s'il nous reste du temps !)"
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "ntust-tw:EE3405": {
+      "empreinte": "974b3d4d3e392b76",
+      "titre": {
+        "fr": "Applications des ordinateurs numériques"
+      },
+      "description": {
+        "fr": "Ce cours utilise principalement le langage de programmation C++ pour permettre aux étudiants de comprendre la programmation et les théories de base connexes. Dans ce cours, les étudiants apprendront des concepts et des techniques importants de la programmation. Des cas d'enseignement en C++ et des exercices pratiques serviront à permettre aux étudiants de comprendre les concepts du C++ et de mettre en application la programmation. À la fin du cours, l'étudiant sera capable de : 1. Introduction à l'ordinateur, à la programmation et au C++ 2. Variables et affectation 3. Tableaux 4. Décisions 5. Structures de contrôle 6. Boucles 7. Fonctions 8. Récursivité 9. Pointeurs et références 10. Classes et objets 11. Vecteurs"
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "ntust-tw:EE3410": {
+      "empreinte": "f5b822cabe48ba61",
+      "titre": {
+        "fr": "Travaux pratiques de conception de circuits intégrés à très grande échelle (VLSI)"
+      },
+      "description": {
+        "fr": "Les étudiants seront capables de : - utiliser Cadence Virtuoso pour créer des vues de schémas, de symboles et de dessins de masques - utiliser Cadence Analog Design Environment pour effectuer des analyses et des simulations de base de circuits - utiliser le flot de conception Mentor Graphics Calibre pour effectuer la vérification physique et la simulation après dessin des masques 1. Le système Linux/Unix et la configuration de l'environnement Cadence 2. Caractéristiques en courant continu des transistors et simulation dans différents coins 3. Caractéristiques petits signaux des transistors et l'outil « Calculator » 4. La hiérarchie dans la conception de circuits sous Cadence et l'utilisation des différentes vues 5. La conception, le dessin des masques et la vérification des portes logiques de base 6. Projet final : oscillateurs en anneau CMOS et FINFET"
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "ntust-tw:EE3603": {
+      "empreinte": "3cddc902872a4a53",
+      "titre": {
+        "fr": "Signaux et systèmes"
+      },
+      "description": {
+        "fr": "Ce cours couvre l'analyse mathématique et dans l'espace d'état des systèmes analogiques et numériques, notamment l'analyse de Fourier, le filtrage, la modulation, l'échantillonnage et les systèmes à rétroaction. Il donne aux étudiants, en particulier ceux de la majeure en génie électrique, une compréhension de base des signaux et des systèmes à temps continu et à temps discret, en commençant par les principes mathématiques sous-jacents. Semaine Contenu du cours 1 Introduction 2 Cours et problèmes : notions fondamentales sur les exponentielles complexes et les sinusoïdes (Ch. 1) 3 Cours et problèmes : notions fondamentales sur les séries de Fourier (Ch. 2) 4 Cours et problèmes : séries de Fourier — spectre et synthèse; exercices (Ch. 2) 5 Cours et problèmes : échantillonnage et reconstruction des signaux (Ch. 3) 6 Cours et problèmes : filtres FIR et systèmes linéaires invariants dans le temps (Ch. 4) 7 Cours et problèmes : réponse en fréquence des filtres FIR; révision de mi-session (Ch. 5) 8 Examen de mi-session 9 Cours et problèmes : la transformée en Z (Ch. 6) 10 Cours et problèmes : transformée en Z et analyse des systèmes; exercices (Ch. 6) 11 Cours et problèmes : signaux et systèmes à temps continu (Ch. 7) 12 Cours et problèmes : réponse en fréquence des systèmes LTI (Ch. 8) 13 Cours et problèmes : notions fondamentales et applications de la transformée de Fourier (Ch. 9) 14 Cours et problèmes : applications de la transformée de Fourier — modulation, échantillonnage et reconstruction (Ch. 10) 15 Cours et problèmes : exercices de synthèse et révision finale 16 Examen final"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:EE4005": {
+      "empreinte": "fe29e247623fbd5f",
+      "titre": {
+        "fr": "Algèbre linéaire"
+      },
+      "description": {
+        "fr": "C'est le cours où les étudiants, en particulier ceux de la majeure en génie électrique, commencent à acquérir les outils mathématiques utilisés dans le domaine de l'algèbre linéaire et de la théorie des matrices. Ce cours vise à présenter les notions fondamentales de l'algèbre linéaire et à explorer certaines de ses applications. Matrices et systèmes d'équations Déterminants Espaces vectoriels Orthogonalité"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:EE5036": {
+      "empreinte": "947a6dc46d8cc7c0",
+      "titre": {
+        "fr": "Implémentation de systèmes d'exploitation embarqués"
+      },
+      "description": {
+        "fr": "Avec l'évolution des comportements de consommation, les systèmes embarqués deviennent de plus en plus complexes. Pour prendre en charge des applications variées, le système d'exploitation embarqué est devenu un composant indispensable au développement de ces systèmes. En accordant une importance égale à la pratique et à la théorie, ce cours enseigne aux étudiants les concepts de base des systèmes d'exploitation embarqués, leurs composants et leur implémentation. 1. Introduction aux systèmes d'exploitation embarqués 2. Algorithmes d'ordonnancement des tâches des systèmes d'exploitation embarqués 3. Protocoles de gestion des ressources des systèmes d'exploitation embarqués 4. Manipulation d'un exemple de système d'exploitation embarqué",
+        "en": "As consumer usage behaviour changes, embedded systems are becoming increasingly complex. To support diverse applications, the embedded operating system has become an essential component in the development of such systems. From a perspective that gives equal weight to practice and theory, this course teaches students the basic concepts of embedded operating systems, their components and their implementation. 1. Introduction to embedded operating systems 2. Task scheduling algorithms of embedded operating systems 3. Resource management protocols of embedded operating systems 4. Hands-on practice with an example embedded operating system"
+      },
+      "categories": [
+        "systemes",
+        "architecture"
+      ]
+    },
+    "ntust-tw:EE5106": {
+      "empreinte": "5d51bac162f14318",
+      "titre": {
+        "fr": "Réseaux de communications personnelles"
+      },
+      "description": {
+        "fr": "L'objectif principal de ce cours est de présenter les concepts fondamentaux, l'architecture des systèmes, les caractéristiques des services, la gestion de l'exploitation et de la maintenance ainsi que les applications avancées des réseaux de communications personnelles (réseau sans fil/B5G/6G/LEO, etc.). Il vise à amener les étudiants à comprendre les théories fondamentales des systèmes, des réseaux et des services de communications personnelles, et à les préparer à de futures carrières dans l'exploitation, les applications, la recherche et le développement des réseaux PCS. À la fin de ce cours, l'étudiant sera capable de : 1. Introduction aux concepts de base et au fonctionnement du PCN. 2. Introduction à l'architecture PCN adaptée aux réseaux hétérogènes (réseau sans fil/B5G/6G/LEO…). 3. Introduction à l'architecture et au fonctionnement des services multimédias PCN. 4. Introduction à la gestion de la mobilité et du réseau PCN. 5. Introduction au réseau PCS intégré et aux applications avancées."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "ntust-tw:EE5301": {
+      "empreinte": "47908f2d6492b455",
+      "titre": {
+        "fr": "Transitoires électromagnétiques"
+      },
+      "description": {
+        "fr": "1. Comprendre les notions fondamentales des problèmes de transitoires électriques dans les réseaux des services publics d'électricité et les réseaux électriques industriels. 2. Apprendre à reconnaître et à résoudre les problèmes de transitoires dans les réseaux électriques et leurs composants. 3. Apprendre le logiciel EMTP ATPDraw pour traiter ces problèmes. Chapitre 1 Notions fondamentales sur les transitoires électriques Chapitre 2 La méthode de la transformée de Laplace pour la résolution d'équations différentielles Chapitre 3 Transitoires de commutation simples Chapitre 4 Amortissement Chapitre 5 Transitoires de commutation anormaux Chapitre 6 Transitoires dans les circuits triphasés Chapitre 7 Transitoires dans les circuits à courant continu, les équipements de conversion et les compensateurs statiques de puissance réactive Chapitre 8 Phénomènes électromagnétiques importants en régime transitoire Chapitre 9 Ondes progressives et autres transitoires sur les lignes de transport Chapitre 10 Réglage de la production Chapitre 11 Principes de la modélisation des transitoires des réseaux électriques et de leurs composants Chapitre 12 Valeurs des paramètres des réseaux et des composants à utiliser dans les calculs de transitoires et moyens de les obtenir par la mesure Chapitre 13 La foudre Chapitre 14 Coordination de l'isolement Chapitre 15 Protection des réseaux et des équipements contre les surtensions transitoires Chapitre 16 Études de cas sur les transitoires électriques Chapitre 17 Équipements de mesure des transitoires"
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "ntust-tw:EE5313": {
+      "empreinte": "805717205199f22b",
+      "titre": {
+        "fr": "Détection et reconnaissance des décharges partielles"
+      },
+      "description": {
+        "fr": "La demande de tous les secteurs en matière de qualité de l'alimentation électrique est de plus en plus pressante, ce qui rend nécessaire l'évaluation préalable de l'état de l'isolation de divers équipements électriques. Parmi les diverses méthodes de diagnostic, l'identification des décharges partielles est particulièrement prometteuse. Ce cours explore d'abord les causes et les théories connexes des décharges partielles qui se produisent dans les matériaux isolants gazeux, liquides et solides. Ensuite, il expose les cadres et les normes de détection pertinents et traite de diverses méthodes d'analyse pour le traitement des données de mesure. De plus, il examine les techniques d'identification graphique permettant d'évaluer l'état de l'isolation. Enfin, le cours applique ces diverses techniques à plusieurs appareils électriques et donne des exemples illustrant l'importance des décharges partielles. Le cours sera donné principalement sous forme d'exposés magistraux, complétés par des discussions interactives. 1. Les théories des décharges partielles dans les gaz, les liquides et les solides. 2. Détection des décharges partielles 3. Mesure et suppression du bruit 4. Extraction de caractéristiques par traitement des données 5. Reconnaissance des défauts par intelligence artificielle 6. Diagnostic des pannes par fouille de données 7. Surveillance en ligne des décharges partielles 8. Essais sur site et normes"
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "ntust-tw:EE5515": {
+      "empreinte": "b88227b72e088bc9",
+      "titre": {
+        "fr": "Cybersécurité et analytique fondée sur l'IA"
+      },
+      "description": {
+        "fr": "Le cours présente les théories et les pratiques de l'apprentissage profond pour la cybersécurité. Nous aborderons une grande variété de sujets de cybersécurité. Cela comprend les types de maliciels, les cyberattaques courantes, le renseignement sur les cybermenaces et d'autres aspects de la cybersécurité. Nous développerons des modèles d'apprentissage profond pour mettre en œuvre des solutions de défense visant à protéger un hôte contre ces attaques. Nous nous mettrons au fait de l'état de l'art en lisant des articles de conférences et de revues de premier rang. Partie A : Concepts de sécurité informatique Logiciels malveillants Analyse statique et dynamique des maliciels Les bases de l'apprentissage profond CNN pour l'analyse statique des maliciels RNN pour l'analyse dynamique des maliciels et la détection de pourriels Partie B : Émulation d'équipe rouge Audit de sécurité Détection d'intrusion Détection d'attaques Partie C : Plongement de mots et plongement de graphes Encodeur-décodeur et attention Transformer et BERT Partie A : Partie B : Partie C : Transformer et BERT Partie A : Concepts de sécurité informatique Logiciels malveillants Analyse statique et dynamique des maliciels Les bases de l'apprentissage profond CNN pour l'analyse statique des maliciels RNN pour l'analyse dynamique des maliciels et la détection de pourriels Partie B : Émulation d'équipe rouge Audit de sécurité Détection d'intrusion Détection d'attaques Partie C : Plongement de mots et plongement de graphes Encodeur-décodeur et attention Transformer et BERT"
+      },
+      "categories": [
+        "securite",
+        "ia"
+      ]
+    },
+    "ntust-tw:EE5607": {
+      "empreinte": "8b4e5049039b633d",
+      "titre": {
+        "fr": "Robotique"
+      },
+      "description": {
+        "fr": "Apprendre les sujets importants de la robotique avec apprentissage automatique. Ces sujets comprennent (i) la localisation globale par LiDAR pour les véhicules terrestres autonomes, (ii) l'autopositionnement de drones (UAV) fondé sur la vision en milieu urbain à basse altitude, (iii) le suivi robuste de piétons en présence d'occultations importantes dans les lieux publics à l'aide de nuages de points 3D, (iv) la reconnaissance d'actions en ligne fondée sur le squelette, (v) la reconnaissance de visages occultés, de petite taille et en conditions réelles, (vi) le couplage étroit UWB et IMU pour la localisation ou la navigation en temps réel, et (vii) le couplage étroit GPS et IMU ou vision pour la localisation ou la navigation en temps réel. Chacun des sept articles suivants sera discuté toutes les deux semaines. [1] “BEVPlace++: Fast, robust, and lightweight LiDAR global localization for autonomous ground vehicles,” IEEE Trans. Robotics, vol. 41, pp. 4479-4498, 2025. [2] “Vision-based UAV self-positioning in low-altitude urban environments,” IEEE Trans. Image Process., vol. 33, pp. 493-508, Mar. 2024. [3] “Robust pedestrian tracking with severe occlusions in public spaces using 3D point clouds,” IEEE Trans. Intell. Transport. Syst., vol. 26, no. 6, pp. 8411-8423, Jun. 2025. [4] “InfoGCN++: Learning representation by predicting the future for online skeleton-based action recognition,” IEEE Trans. Pattern Anal. Mach. Intell., vol. 47, no. 1, pp. 514-528, Jan. 2025. [5] “Surveillance facial image quality assessment: A multi-dimensional dataset and lightweight model,” IEEE Trans. Cir. Syst. Video Technol., earlier access, 2026. [6] “A tightly coupled UWB/PDR fusion positioning algorithm for indoor environments,” IEEE Trans. Instrum. Meas., vol. 73, article no. 8507312, pp. 1-12, 2024. [7] “Factor graph optimization-based RTK/INS integration with raw observations for robust positioning in urban canyons,” IEEE Trans. Instrum. Meas., vol. 74, article no. 9523511, pp. 1-11, 2025."
+      },
+      "categories": [
+        "robotique",
+        "images"
+      ]
+    },
+    "ntust-tw:EE5609": {
+      "empreinte": "8d0937b2c56a15d0",
+      "titre": {
+        "fr": "Programmation non linéaire"
+      },
+      "description": {
+        "fr": "L'optimisation est au cœur de tout problème de prise de décision, que ce soit en génie ou en économie. La prise de décision consiste à choisir entre diverses solutions possibles. Ce choix est dicté par notre désir de prendre la « meilleure » décision. La mesure de la qualité des solutions possibles est décrite par une fonction objectif ou un indice de performance. La théorie et les méthodes d'optimisation portent sur la sélection de la meilleure solution au sens de la fonction objectif donnée. Le but de ce cours est de fournir une connaissance pratique de la théorie et des méthodes d'optimisation. Pour atteindre ce but, nous incluons de nombreux exemples qui illustrent la théorie et les algorithmes vus en classe. Toutefois, mon intention n'est pas de fournir un livre de recettes des techniques numériques d'optimisation les plus récentes; mon but est plutôt de donner aux étudiants une base suffisante pour l'étude ultérieure de sujets avancés en optimisation. Plan provisoire : Introduction aux problèmes d'optimisation Recherche unidimensionnelle Méthodes du gradient Méthode de Newton et ses variantes Utilisation de l'intelligence computationnelle Programmation linéaire Optimisation non linéaire sous contraintes"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:EE5628": {
+      "empreinte": "f856b98fbed45d4a",
+      "titre": {
+        "fr": "Techniques et applications de l'apprentissage automatique"
+      },
+      "description": {
+        "fr": "Ce cours dote les étudiants de dernière année du premier cycle et les étudiants des cycles supérieurs des connaissances fondamentales en apprentissage automatique et de compétences pratiques d'investigation de modèles au moyen d'activités d'apprentissage guidées. Les sujets comprennent la classification, la régression, le regroupement, la réduction de dimensionnalité, l'extraction de caractéristiques, l'évaluation de modèles ainsi qu'une introduction à l'apprentissage profond et à l'apprentissage par renforcement. On attend des étudiants qu'ils expliquent leurs choix de modélisation, interprètent les résultats de validation, relèvent les limites, comparent des approches de rechange et défendent leurs conclusions. Comme il s'agit d'un cours EMI, les étudiants développeront la capacité de communiquer en anglais des idées techniques et des résultats expérimentaux au moyen d'investigations en équipe, de questions entre pairs, du partage de résultats sur Padlet et de soutenances orales. Les quatre compétences clés sont Expliquer, Défendre, Critiquer et Réfléchir. Le cours commence par le flux de travail de l'apprentissage automatique, notamment les données, les caractéristiques, les étiquettes, l'entraînement, la validation, les tests et l'évaluation des modèles. Les étudiants étudient ensuite les principales méthodes de classification, dont kNN, Naïve Bayes, l'analyse discriminante, les arbres de décision, les SVM, les méthodes d'ensemble et les réseaux de neurones. Les sujets de régression comprennent la régression linéaire, robuste et régularisée, la régression à vecteurs de support, les arbres de régression, les ensembles, les processus gaussiens et les réseaux de neurones. Le cours couvre en outre les méthodes de regroupement, la réduction de dimensionnalité, la sélection de caractéristiques et l'extraction de caractéristiques à partir de signaux bruts et variables dans le temps. L'apprentissage profond est présenté au moyen des représentations neuronales, de l'apprentissage par transfert, des courbes d'entraînement et des limites des modèles. La session se termine par un symposium d'équipes fondé sur les résultats et par un atelier sur l'apprentissage par renforcement animé par un expert de l'industrie, tandis que les activités en classe mettent l'accent sur la comparaison contrôlée, l'interprétation des résultats, les questions entre pairs et la communication technique en anglais."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "ntust-tw:EE5813": {
+      "empreinte": "dae516c6b94555a9",
+      "titre": {
+        "fr": "Communications multimédias"
+      },
+      "description": {
+        "fr": "Ce cours présente le codage de source en théorie de l'information et ses applications à la compression d'images et de vidéos. Les sujets comprennent les caractéristiques des signaux visuels, les formats d'image et de vidéo, le codage entropique, le codage de Huffman, le codage arithmétique et CABAC. Pour le codage d'images, les normes classiques telles que JBIG, JPEG et JPEG 2000 seront couvertes, notamment la prédiction, le codage par transformée, la quantification, le codage entropique et l'optimisation débit-distorsion. Les développements récents en compression d'images par apprentissage profond et JPEG-AI seront aussi présentés. Pour le codage vidéo, le cours couvre H.261, H.263, MPEG-1/2/4, H.264/AVC, H.265/HEVC et H.266/VVC. Des technologies clés telles que l'estimation de mouvement, la compensation de mouvement, le codage par transformée, le filtrage dans la boucle, la régulation du débit, l'extensibilité et CABAC seront abordées. Le cours présente aussi le codage vidéo par apprentissage profond, notamment l'estimation de mouvement apprise, la compensation de mouvement neuronale, l'optimisation débit-distorsion de bout en bout et les comparaisons avec les codecs hybrides traditionnels. Au moyen d'exposés, de documents de normes, de démonstrations logicielles et de travaux de programmation, les étudiants acquerront une compréhension théorique et pratique des technologies modernes de compression d'images et de vidéos. Plan du cours 1. Introductions 2. Signaux multimédias. 3. Théorie de l'information 4. Compression d'images et compression d'images par apprentissage profond - Codage par transformée - Compression d'images apprise 5. Codage vidéo (H.264/H.266) - estimation et compensation de mouvement - codage intra/inter-trame - codage entropique (CAVLC, CABAC) - compression vidéo apprise 6. Les systèmes les plus récents de codage vidéo par apprentissage profond"
+      },
+      "categories": [
+        "images",
+        "reseaux"
+      ]
+    },
+    "ntust-tw:ET161A": {
+      "empreinte": "40ab1663961aa369",
+      "titre": {
+        "fr": "Calcul différentiel et intégral I"
+      },
+      "description": {
+        "fr": "Étudier les outils mathématiques de base fréquemment utilisés en génie. Cette session comprend les sujets suivants : [1] Fonctions --- [2] Limites et continuité --- [3] Dérivées --- [4] Applications des dérivées --- [5] Intégration --- [6] Applications des intégrales définies --- [7] Fonctions transcendantes Calendrier prévu : (selon l'avancement réel de 2024.09 à 2025.01. Il pourrait être différent cette année.) ------ [Semaine 01] : Chap. 1, Chap. 2 (2.1, 2.2) [Semaine 02] : Chap. 2 (2.2, 2.3, 2.4) [Semaine 03] : Chap. 2 (2.4, 2.5, 2.6) [Semaine 04] : Chap. 3 (3.1, 3.2, 3.3, 3.4) [Semaine 05] : Chap. 3 (3.5) [Semaine 06] : Chap. 3 (3.6) [Semaine 07] : Chap. 3 (3.7, 3.8, 3.9) [Semaine 08] : Chap. 4 (4.1, 4.2) et examen de mi-session [Semaine 09] : Chap. 4 (4.3, 4.4) [Semaine 10] : Chap. 4 (4.5, 4.7), Chap. 5 (5.1, 5.2, 5.3) [Semaine 11] : Chap. 5 (5.3, 5.4, 5.5) [Semaine 12] : Chap. 5 (5.5, 5.6) [Semaine 13] : Chap. 5 (5.6), Chap. 6 (6.1, 6.2) [Semaine 14] : Chap. 6 (6.3, 6.4), Chap. 7 (7.1) [Semaine 15] : Chap. 7 (7.2, 7.3) [Semaine 16] : Examen final"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:ET161B": {
+      "empreinte": "e14d2dca25412072",
+      "titre": {
+        "fr": "Calcul différentiel et intégral II"
+      },
+      "description": {
+        "fr": "Étudier les outils mathématiques de base fréquemment utilisés en génie. Cette session comprend les sujets suivants : [1] Fonctions transcendantes --- [2] Techniques d'intégration --- [3] Séries infinies et séries de Taylor --- [4] Équations paramétriques et coordonnées polaires --- [5] Dérivation partielle --- [6] Intégrales multiples Calendrier prévu : (selon l'avancement de 2025.02 à 2025.06. Il pourrait être différent pour cette session.) ------ [Semaine 01] : 7.3, 7.4, 7.5 [Semaine 02] : 7.5, 7.6, 7.7 [Semaine 03] : 7.7, 7.8, 8.2 [Semaine 04] : 8.2, 8.3, 8.4, 8.5 [Semaine 05] : 8.5, 8.8 [Semaine 06] : 8.8, 9.8, 9.9, 10.1, 10.2 [Semaine 07] : 10.2, 10.3, 10.4 [Semaine 08] : 10.4, 10.5, 13.1 [Semaine 09] : 13.1, 13.2 [Semaine 10] : 13.3, 13.4, 13.5 [Semaine 11] : 13.5, 13.6, 13.7 [Semaine 12] : 13.7, 13.8, 14.1, 14.2 [Semaine 13] : 14.2, 14.3, 14.4 [Semaine 14] : 14.5, 14.8 [Semaine 15] : 14.8, 14.7"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:ET163A": {
+      "empreinte": "51484005ef5073b8",
+      "titre": {
+        "fr": "Physique (I)"
+      },
+      "description": {
+        "fr": "Ce cours donnera d'abord une introduction à l'histoire de la physique, à partir du modèle de l'univers d'Aristote, en passant par les lois du mouvement d'Issac Newton et la théorie de la relativité d'Einstein, jusqu'au rayonnement du corps noir de Steven Hawking. Parmi ces sujets, la mécanique newtonienne est le thème principal de toute la session. Nous verrons en détail les bases de la mécanique classique, de la thermodynamique, de l'électromagnétisme et de l'optique. cinématique et dynamique, puissance et énergie, quantité de mouvement, mouvement de rotation, gravité, vibrations et fluctuations, température et thermodynamique, acoustique"
+      },
+      "categories": []
+    },
+    "ntust-tw:ET163B": {
+      "empreinte": "31d7018afc04a05e",
+      "titre": {
+        "fr": "Physique (II)"
+      },
+      "description": {
+        "fr": "Ce cours donnera d'abord une introduction à l'histoire de la physique, à partir du modèle de l'univers d'Aristote, en passant par les lois du mouvement d'Issac Newton et la théorie de la relativité d'Einstein, jusqu'au rayonnement du corps noir de Steven Hawking. Parmi ces sujets, la mécanique newtonienne est le thème principal de toute la session. Nous verrons en détail les bases de la mécanique classique, de la thermodynamique, de l'électromagnétisme et de l'optique. le champ électrique, la loi de Gauss, le potentiel et la capacité, le champ magnétique, la loi de Faraday et l'inductance, les circuits à courant continu et alternatif, l'électromagnétisme, l'imagerie optique et la diffraction, la théorie de la relativité"
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "ntust-tw:ET2107": {
+      "empreinte": "699085fcea56db54",
+      "titre": {
+        "fr": "Électronique (I)"
+      },
+      "description": {
+        "fr": "1. Comprendre les caractéristiques et les fonctions des circuits électroniques de base 2. Se familiariser avec l'analyse et la conception de circuits et d'amplificateurs 1. Matériaux semi-conducteurs (2 semaines) 2. Circuits à diodes (2 semaines) 3. BJT (2 semaines) 4. Amplificateur de base à BJT (4 semaines) 5. FET (2 semaines) 6. Amplificateurs de base à FET (3 semaines)"
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "ntust-tw:ET2703": {
+      "empreinte": "2e976d012d54f8f4",
+      "titre": {
+        "fr": "Stage pratique sur les plateformes infonuagiques hybrides"
+      },
+      "description": {
+        "fr": "Ce cours présente la plateforme infonuagique publique AWS selon une orientation pratique : - Prendre des décisions architecturales fondées sur les principes d'architecture et les bonnes pratiques recommandés par AWS - Utiliser les services AWS pour rendre l'infrastructure extensible, fiable et hautement disponible - Utiliser les services gérés d'AWS pour rendre l'infrastructure plus souple et plus souple - Rendre l'infrastructure fondée sur AWS plus efficace pour améliorer la performance et réduire les coûts - Utiliser une structure bien conçue avec les solutions AWS pour améliorer l'architecture, comprendre le fonctionnement réel de l'environnement infonuagique AWS et développer la capacité des étudiants à transmettre des rapports expérimentaux Présentation de la plateforme infonuagique publique AWS selon une orientation pratique. Contenu hebdomadaire : Ouverture du cours (présentation du cours et méthode d'étude) Présentation des brevets – partie 1 Présentation des brevets – partie 2 Module 1 : Connaissances de base Module 2 : Simple Storage Service Les étudiants proposent et présentent des plans de mise en œuvre Module 3 : EC2 Module 4 : Réseau – VPC Module 5 : Service de base de données Module 6 : IAM Module 7 : Surveillance et mise en cache Module 8 : Surveillance sans serveur Travail 1 – partie 1 : Créer une page de présentation personnelle avec AWS EC2 Travail 1 – partie 2 : Créer une page de présentation personnelle avec AWS EC2 Travail 2 – partie 1 : Utiliser AWS S3 et AWS SNS pour mettre en œuvre un mécanisme d'alerte Projet final"
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "ntust-tw:ET3001": {
+      "empreinte": "68c3bbf7974cc107",
+      "titre": {
+        "fr": "Mathématiques pour ingénieurs 1"
+      },
+      "description": {
+        "fr": "Les équations différentielles, qui peuvent être classées en équations ordinaires ou aux dérivées partielles, sont importantes, voire essentielles, pour résoudre de nombreux problèmes scientifiques et d'ingénierie qui font intervenir des variations dynamiques (par rapport au temps, à la position, etc.). Dans ce cours, les étudiants apprendront certaines théories fondamentales et techniques de résolution des équations différentielles. Nous nous concentrerons principalement sur les équations différentielles qui admettent des solutions analytiques. Les méthodes numériques ne sont abordées que très brièvement. L'identification des types et la classification de ces équations différentielles résolubles analytiquement sont montrées aux étudiants. Les méthodes de résolution sont ensuite présentées. De plus, le cours présente des exemples de modélisation de problèmes scientifiques et d'ingénierie sous forme d'équations différentielles. 1. Équations différentielles du premier ordre et problèmes à valeur initiale 2. Équations différentielles du second ordre et problèmes à valeur initiale 3. Méthodes de la transformée de Laplace pour résoudre les problèmes à valeur initiale 4. Systèmes d'équations différentielles linéaires 5. Méthodes de résolution par séries 6. Séries de Fourier 7. Équations aux dérivées partielles et problèmes aux limites"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:ET3002": {
+      "empreinte": "3f52d2323c4aa1bb",
+      "titre": {
+        "fr": "Mathématiques pour ingénieurs 2"
+      },
+      "description": {
+        "fr": "Les étudiants apprendront les connaissances et les techniques de calcul de l'algèbre linéaire, qui sont indispensables aux ingénieurs. L'algèbre linéaire peut être abordée sous deux aspects : (1) le calcul matriciel et (2) les espaces vectoriels. Ces deux aspects sont liés de la façon suivante : (1) les transformations et les combinaisons de vecteurs peuvent être réalisées par des opérations sur les matrices pour l'évaluation numérique, et (2) les opérations sur les matrices peuvent être interprétées (au sens abstrait) comme des transformations et des combinaisons de vecteurs dans un espace vectoriel donné. Ce cours mettra l'accent sur cette relation entre les deux aspects et sur la façon dont ils se renforcent mutuellement. Plan du cours : 1. Systèmes d'équations linéaires et matrices 2. Déterminants 3. Espaces vectoriels 4. Transformations linéaires 5. Valeurs propres et vecteurs propres 6. Espaces munis d'un produit scalaire"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:ET3103": {
+      "empreinte": "6efcd2b04fcaf433",
+      "titre": {
+        "fr": "Électromagnétisme"
+      },
+      "description": {
+        "fr": "Il s'agit d'un cours qui présente les principes de base de l'électromagnétisme afin d'accroître les connaissances des étudiants sur le courant électrique, les champs électriques et magnétiques et le comportement des ondes électromagnétiques dans les dispositifs électroniques et optoélectroniques. Le contenu comprend l'analyse vectorielle, les champs électriques statiques, les champs magnétiques statiques, les équations de Maxwell, les ondes planes, etc. Le contenu de ce cours comprend l'analyse vectorielle, les champs électriques statiques, les champs magnétiques statiques, les champs variables dans le temps et les équations de Maxwell. Le calendrier approximatif du cours est présenté ci-dessous : Semaine 1 Introduction Semaine 2 Analyse vectorielle Semaine 3 Analyse vectorielle Semaine 4 Champ électrique statique Semaine 5 Champ électrique statique Semaine 6 Résolution de problèmes d'électrostatique Semaine 7 Résolution de problèmes d'électrostatique Semaine 8 Examen de mi-session Semaine 9 Courants électriques continus Semaine 10 Courants électriques continus Semaine 11 Champs magnétiques statiques Semaine 12 Champs magnétiques statiques Semaine 13 Champs magnétiques statiques Semaine 14 Champs variables dans le temps et équations de Maxwell Semaine 15 Champs variables dans le temps et équations de Maxwell Semaine 16 Examen final"
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "ntust-tw:ET3105": {
+      "empreinte": "cfd4bda1d244068c",
+      "titre": {
+        "fr": "Systèmes linéaires"
+      },
+      "description": {
+        "fr": "1. Définition d'un signal et d'un système 2. Système linéaire invariant dans le temps 3. Transformée de Fourier à temps discret et à temps continu (1) Introduction (2) Systèmes linéaires invariants dans le temps (3) Séries de Fourier (FS), séries de Fourier à temps discret (DTFS), transformée de Fourier (FT), transformée de Fourier à temps discret (DTFT) (4) Transformée de Laplace et transformée en Z"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:ET3305": {
+      "empreinte": "10d72f9c618c0063",
+      "titre": {
+        "fr": "Conception de logique numérique"
+      },
+      "description": {
+        "fr": "Ce cours initie les étudiants aux concepts de base des systèmes numériques, notamment leur analyse et leur conception. La logique combinatoire et la logique séquentielle seront toutes deux couvertes dans les cours magistraux. Les étudiants acquerront de l'expérience avec plusieurs niveaux de systèmes numériques, des circuits logiques simples aux circuits logiques programmables et au langage de description matérielle. De plus, nous porterons une attention particulière aux principes et aux techniques de conception, à l'analyse temporelle et aux machines à états finis. Les concepts vus dans ce cours sont nécessaires dans d'autres cours de génie électrique et informatique. • Systèmes de numération binaire, représentations des nombres et codes • Algèbre de Boole, fonctions booléennes • Portes et circuits logiques • Simplification logique à l'aide de l'algèbre de Boole et des tableaux de Karnaugh • Conception de logique combinatoire et blocs de base • Conception de logique séquentielle synchrone et machines à états • Bascules à verrouillage, bascules, registres et compteurs • Logique programmable • Notions de base sur les mémoires • Programmation Verilog"
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "ntust-tw:ET3405": {
+      "empreinte": "f66eb8dc3d70fccb",
+      "titre": {
+        "fr": "Programmation informatique et applications"
+      },
+      "description": {
+        "fr": "//Introduction aux ordinateurs, présentation des langages de programmation, conception de programmes de base, conception de programmes avancée, exemples d'applications. Fournir des connaissances et une compréhension du génie logiciel Analyse et conception de la façon de programmer en langages C/C++ Base et aperçu pour tout cours exigeant des compétences en programmation, pas seulement en EECS //Introduction aux ordinateurs, présentation des langages de programmation, conception de programmes de base, conception de programmes avancée, exemples d'applications. Introduction Vue d'ensemble de la programmation informatique Vue d'ensemble du C Conception descendante avec des fonctions Structures de sélection Répétition et boucles Pointeurs et programmation modulaire Tableaux Chaînes de caractères Récursivité Structures de données dynamiques"
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "ntust-tw:ET3708": {
+      "empreinte": "3e9053993d0cbb01",
+      "titre": {
+        "fr": "Pratique des réseaux de communication"
+      },
+      "description": {
+        "fr": "Approfondir la compréhension qu'ont les étudiants de l'exploitation des réseaux, développer par des expériences leur capacité à comprendre les principes des réseaux de communication et les procédures des protocoles réseau, leur permettre de configurer correctement les équipements et les environnements réseau, d'utiliser des outils de test réseau à des fins d'évaluation et de développer leurs compétences en rédaction de rapports de laboratoire. Aperçu du cours 1 Ouverture du cours 2 Présentation de la structure des réseaux et du modèle OSI à 7 couches 3 Introduction à Ping et ICMP avec exercices pratiques 4 Wireshark et Tracert avec analyse de paquets réseau 5 Utilisation d'AWS pour mettre en place une machine virtuelle (VM) 6 Installation et utilisation d'iPerf pour les tests de bande passante 7 Présentation et pratique de Copilot 8 Congé de l'examen de mi-session 9 Programmation par sockets 10 Programmation par sockets UDP 11 Architecture de mandataire et expérience avec les sockets 12 Implémentation d'un mandataire : simulation de la perte de paquets et du délai 13 Projet final 14 Développement du projet final I 15 Développement du projet final II 16 Présentation du projet final"
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "ntust-tw:ET4810": {
+      "empreinte": "430b6158bc826132",
+      "titre": {
+        "fr": "Laboratoire de conception de systèmes FPGA"
+      },
+      "description": {
+        "fr": "Ce cours vise à enseigner aux étudiants comment utiliser les FPGA pour réaliser divers circuits fonctionnels, à leur faire apprendre le langage de description matérielle Verilog HDL, à leur montrer comment utiliser les contraintes (constraints) pour optimiser la performance des circuits sur FPGA et à développer leur capacité à construire des systèmes FPGA. 1. Présentation de l'environnement de développement FPGA 2. Conception de circuits en Verilog HDL 3. Conception de circuits de mémoire 4. Conception de circuits de commande de transmission série 5. Conception de circuits de traitement d'images 6. Conception de circuits de filtres à réponse impulsionnelle finie 7. Système de circuits de calcul CORDIC 8. Projet de fin de session",
+        "en": "The aim of this course is to teach students how to use FPGAs to implement various functional circuits, to learn the Verilog HDL hardware description language, and to use constraints to optimize circuit performance on FPGAs, and to develop students' ability to build FPGA systems. 1. Introduction to the FPGA development environment 2. Verilog HDL circuit design 3. Memory circuit design 4. Serial transmission control circuit design 5. Image processing circuit design 6. Finite impulse response filter circuit design 7. CORDIC computation circuit system 8. Final project"
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "ntust-tw:ET4930": {
+      "empreinte": "2dee5ace252b5705",
+      "titre": {
+        "fr": "Cours de projet de fin d'études en génie électronique"
+      },
+      "description": {
+        "fr": "Ce cours vise à développer l'apprentissage actif et les capacités de résolution de problèmes des étudiants. Réaliser une intégration interdisciplinaire au lieu de simplement enseigner aux étudiants des connaissances ou des compétences professionnelles. De plus, les étudiants sont formés à trouver la documentation pertinente, à analyser des données, à mener une recherche autonome et à travailler en équipe, puis à consigner les résultats dans des rapports et à les publier. Construire une plateforme de diffusion en direct et apprendre les principes de fonctionnement qui la sous-tendent : Semaine 1 Ouverture du cours Semaine 2 Présentation du cours, questions et réponses Semaine 3 Présentation du cours, questions et réponses Semaine 4 Partage infonuagique, Microsoft Azure (questions et réponses) Semaine 5 HTML, JS, CSS, questions et réponses Semaine 6 Première présentation Semaine 7 Programmation par sockets, questions et réponses Semaine 8 API, DB, serveur Web, questions et réponses Semaine 9 Rapport d'avancement des équipes, questions et réponses Semaine 10 Partage technologique (RTMP), questions et réponses Semaine 11 Partage technologique (WebRTC), questions et réponses Semaine 12 Rapport d'avancement des équipes, questions et réponses Semaine 13 Description du rapport final et de la démonstration, partage sur la diffusion en direct Semaine 14 Rapport final Semaine 15 Démonstration avec l'auxiliaire d'enseignement Semaine 16 Démonstration avec l'auxiliaire d'enseignement"
+      },
+      "categories": [
+        "projets-recherche",
+        "interfaces"
+      ]
+    },
+    "ntust-tw:ET5115": {
+      "empreinte": "b93605ea80b55639",
+      "titre": {
+        "fr": "Conception de circuits intégrés analogiques"
+      },
+      "description": {
+        "fr": "Les principaux objectifs du cours : 1. Compréhension étendue de la conception de circuits intégrés analogiques 2. Connaissances de base suffisantes pour relever les défis futurs 3. Habileté en analyse et en débogage de circuits 4. Familiarité avec les compétences de dessin des masques, fondamentales mais solides 5. Esprit novateur et ouvert Introduction à la conception analogique Physique de base des dispositifs CMOS La jonction PN et le transistor MOS Sources de courant Amplificateurs opérationnels DAC (convertisseurs numérique-analogique) ADC (convertisseurs analogique-numérique) Oscillateurs PLL (boucle à verrouillage de phase) DLL (boucle à verrouillage numérique) Applications des boucles à verrouillage"
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "ntust-tw:ET5116": {
+      "empreinte": "192137dc5dff0443",
+      "titre": {
+        "fr": "Dessin des masques de circuits intégrés analogiques"
+      },
+      "description": {
+        "fr": "Dès le tout début de la fabrication des circuits intégrés, leurs défauts et leurs limites inhérentes seront mis en évidence. Ensuite, les principes et les techniques de dessin des masques les plus importants pour réduire l'effet de ces défauts et de ces limites seront explorés en détail afin d'améliorer non seulement le rendement, mais aussi le rendement des puces conçues. Le pourquoi et le comment d'un bon dessin des masques de circuits intégrés seront illustrés afin que les étudiants deviennent remarquables, compétitifs et bien préparés pour leur future carrière. Introduction Procédé de fabrication Désappariement et stratégies Mécanismes de défaillance Dessin des masques du transistor MOS Cadence, Calibre, HSPICE et laboratoires Étude de cas de dessin des masques MOS de haute précision Interconnexions Dessin des masques de résistances Considérations de rendement et optimisation du dessin des masques Dessin des masques de condensateurs Dessin des masques d'inductances Projet final de circuit intégré Cadence, Calibre, HSPICE et laboratoires"
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "ntust-tw:ET5121": {
+      "empreinte": "5d3a00fca84cc7c6",
+      "titre": {
+        "fr": "Sujets spéciaux sur les systèmes micro-ondes"
+      },
+      "description": {
+        "fr": "1. Introduction 2. Révision des ondes et des lignes de transmission 3. Systèmes d'antennes 4. Divers composants et leurs paramètres système 5. Paramètres système des récepteurs 6. Systèmes d'émetteurs et d'oscillateurs 7. Systèmes de communication sans fil"
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "ntust-tw:ET5127": {
+      "empreinte": "12eb26ccc5552501",
+      "titre": {
+        "fr": "Énergies renouvelables"
+      },
+      "description": {
+        "fr": "Ce cours interdisciplinaire étudie les usages, les conséquences et les choix de l'énergie moderne sous divers angles fondamentaux et appliqués, afin de soutenir le développement des énergies durables. Le cours met l'accent sur les processus physiques de conversion de l'énergie et examine l'utilisation efficace de l'énergie du point de vue de l'analyse des systèmes. Les thèmes du cours analysent des facteurs déterminants tels que les économies d'énergie, le développement et l'utilisation des énergies de remplacement (par exemple : énergie solaire, éolienne, houlomotrice et marémotrice), l'efficacité énergétique et les stratégies de stockage de l'énergie. Dans ce cours, les étudiants peuvent présenter et examiner les systèmes énergétiques existants et les choix énergétiques des pays du monde au moyen de lectures, de discussions, de travaux en classe et à la maison, et de sujets liés à l'énergie choisis individuellement et/ou en groupe. Les thèmes du cours couvrent : ● Défis énergétiques mondiaux et introduction ● Transfert de chaleur, rayonnement et énergie solaires, chauffe-eau solaire ● Solaire thermique, applications solaires, applications photovoltaïques ● Énergie hydroélectrique, quantité de mouvement des fluides ● Énergie éolienne",
+        "en": "This interdisciplinary course studies the uses, consequences and choices of modern energy from various fundamental and applied perspectives, in support of the development of sustainable energy. The course focuses on the physical processes of energy conversion, and considers the effective use of energy from a systems analysis perspective. The course topics analyze driving factors such as energy conservation and the development and use of alternative energy (for example: solar, wind, wave and tidal energy), energy efficiency and energy storage strategies. In this course, students can introduce and examine existing energy systems and the energy choices of countries around the world through reading, discussion, in-class and homework assignments, and energy-related topics selected individually and/or in groups. Course topics cover: ● Global energy challenges and introduction ● Heat transfer, solar radiation and energy, solar water heating ● Solar thermal, solar applications, photovoltaic applications ● Hydroelectric power, fluid momentum ● Wind power"
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "ntust-tw:ET5304": {
+      "empreinte": "1b8e443e65462c3c",
+      "titre": {
+        "fr": "Électronique de l'état solide (I)"
+      },
+      "description": {
+        "fr": "1. Structure cristalline 2. Liaisons cristallines 3. Phonons 4. Gaz de Fermi d'électrons libres 5. Bandes d'énergie 6. Cristaux semi-conducteurs 7. Surfaces de Fermi et métaux 8. Processus optiques et excitons semaines 1-2 1. Structure cristalline semaines 3-4 2. Liaisons cristallines semaines 5-6 3. Phonons semaines 7-8 4. Gaz de Fermi d'électrons libres semaines 9-10 5. Bandes d'énergie semaines 11-12 6. Cristaux semi-conducteurs semaines 13-14 7. Surfaces de Fermi et métaux semaines 15-16 8. Processus optiques et excitons"
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "ntust-tw:ET5310": {
+      "empreinte": "95f2318108872111",
+      "titre": {
+        "fr": "Conception de systèmes sur cartes de circuits imprimés à haute vitesse"
+      },
+      "description": {
+        "fr": "Ce cours vise à donner aux étudiants les notions fondamentales de la conception de systèmes sur cartes de circuits imprimés à haute vitesse. Chapitre 1 L'importance de la conception des interconnexions Chapitre 2 Notions fondamentales sur les lignes de transmission idéales Chapitre 3 Diaphonie Chapitre 4 Lignes microruban couplées Chapitre 5 Problèmes liés aux interconnexions non idéales Chapitre 6 Ligne à retard différentielle en serpentin Chapitre 7 Ligne de transmission différentielle à angle droit Chapitre 8 Ligne de transmission différentielle coudée avec compensation par inductance et capacité Chapitre 9 Suppression du bruit en mode commun des lignes de transmission coplanaires coudées Chapitre 10 Connecteurs, boîtiers et trous d'interconnexion Chapitre 11 Transitions à puce retournée en ondes millimétriques"
+      },
+      "categories": [
+        "circuits",
+        "ondes-energie"
+      ]
+    },
+    "ntust-tw:ET5317": {
+      "empreinte": "116a11beced581a2",
+      "titre": {
+        "fr": "Systèmes de vidéosurveillance intelligents"
+      },
+      "description": {
+        "fr": "Ce cours vise à donner aux étudiants les bases théoriques et les compétences pratiques nécessaires pour développer des systèmes de vidéosurveillance intelligents à l'aide de l'apprentissage automatique et de l'apprentissage profond. Les étudiants apprendront à implémenter et à entraîner des modèles en Python et PyTorch pour la classification d'images, la détection d'objets, la segmentation sémantique et la compréhension de vidéos. Le cours présente aussi les modèles de diffusion, l'apprentissage par renforcement, les grands modèles de langue et les modèles vision-langage, en explorant leurs applications possibles en surveillance intelligente. 1• Introduction à l'apprentissage automatique • Python et Pytorch • Fonction de perte et problème d'optimisation • Classification d'images • Optimisation numérique : descente de gradient • Entraînement des réseaux de neurones • Réseaux de neurones convolutifs, • Réseaux de neurones récurrents • Réseaux Transformer • Détection d'objets, segmentation sémantique et représentation de vidéos • Modèles de diffusion • Apprentissage par renforcement • Grands modèles de langue • Modèles de langage visuel"
+      },
+      "categories": [
+        "images",
+        "ia"
+      ]
+    },
+    "ntust-tw:ET5347": {
+      "empreinte": "d3ab8f04470aa8fc",
+      "titre": {
+        "fr": "Grands modèles de langue et applications"
+      },
+      "description": {
+        "fr": "Ce cours offre une introduction approfondie aux grands modèles de langue (LLM) et aux modèles génératifs, couvrant leurs fondements théoriques, leurs architectures techniques, le réglage fin des modèles et le développement pratique d'applications réelles. Le programme explore en détail les mécanismes internes des LLM, notamment le préentraînement linguistique, l'apprentissage par transfert et d'autres techniques de base, et examine comment les méthodes de réglage fin peuvent servir à adapter les modèles à des tâches précises. En plus des modèles de langue, le cours présente aussi les modèles génératifs, en particulier la génération d'images à partir de texte, et traite de leurs méthodes d'entraînement, ce qui permet aux étudiants de comprendre les technologies de pointe tout en développant des compétences pratiques. 1. Notions de base sur les LLM (facultatif) • Pytorch : compétences essentielles en programmation • Réseaux de neurones : introduction aux concepts 2. L'architecture des LLM • Vue d'ensemble du Transformer : modèles encodeur-décodeur et modèles à décodeur seul • Segmentation en jetons : conversion du texte en jetons • Mécanismes d'attention : auto-attention et attention par produit scalaire mis à l'échelle • Techniques de génération de texte : décodage glouton, recherche en faisceau, échantillonnage top-k, échantillonnage par noyau 3. Constitution d'un jeu de données d'instructions • Génération de données synthétiques • Techniques d'amélioration des jeux de données : Evol-Instruct, filtrage par expressions régulières • Gabarits de requêtes 4. Préentraînement des modèles • Pipeline de données et préparation du vocabulaire • Modélisation causale et modélisation masquée du langage 5. Réglage fin supervisé • Réglage fin complet, LoRA, QLoRA • Axolotl et DeepSpeed 6. Alignement sur les préférences • RLHF et jeux de données de préférences • Optimisation fondée sur PPO • Optimisation GRPO 7. Inférence et service des LLM • Décomposition de la latence : préremplissage et décodage • Gestion du cache KV et optimisation de la mémoire • Traitement par lots continu et ordonnancement • Service à long contexte et contexte d'un million de jetons • Architectures vLLM et SGLang • Hiérarchie mémoire des GPU et délestage du cache KV • Méthodes de quantification : GPTQ, AWQ, GGUF • Décodage spéculatif pour une inférence rapide 8. Évaluation et bancs d'essai • Cadres d'évaluation LLM-as-a-Judge • Jeux de données de référence : MMLU, HumanEval • Techniques d'évaluation RAG : RAGAS • Pipelines et métriques d'évaluation automatisés 9. Exécution des LLM • Utilisation par API et exécution locale • Ingénierie des requêtes 10. Retr"
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "ntust-tw:ET5507": {
+      "empreinte": "aa76fe3933694316",
+      "titre": {
+        "fr": "Circuits d'électronique de puissance"
+      },
+      "description": {
+        "fr": "Ce cours vise à former des professionnels capables de travailler dans l'industrie de l'alimentation électrique à la conception et au développement de produits d'alimentation qui permettent de faire fonctionner tous les types d'équipements électroniques. Les candidats devraient viser à maîtriser les connaissances de la technologie non seulement pour satisfaire aux exigences de conception, mais aussi pour explorer de nouveaux terrains dans la technologie de l'alimentation électrique. On attend aussi d'eux qu'ils soient capables de travailler avec d'autres professionnels, tels que des ingénieurs en semi-conducteurs et des ingénieurs mécaniciens, au développement de produits d'alimentation de haute qualité. 2. Modélisation et commande par rétroaction des convertisseurs de puissance Le cours commence par l'étude des dispositifs semi-conducteurs de puissance, des dispositifs au silicium plus traditionnels aux dispositifs à large bande interdite. Les structures et les principes de fonctionnement des dispositifs sont étudiés pour acquérir des connaissances et une capacité de résolution de problèmes en alimentation électrique. La commande des alimentations est aussi étudiée et analysée par la modélisation petits signaux. Divers circuits de convertisseurs de puissance à découpage sont étudiés, en particulier les convertisseurs isolés à transformateurs, d'usage courant. Les circuits de convertisseurs à résonance sont analysés et explorés en vue d'alimentations efficaces et à faible bruit."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "ntust-tw:ET5510": {
+      "empreinte": "8041b1435ae9b372",
+      "titre": {
+        "fr": "Compatibilité électromagnétique"
+      },
+      "description": {
+        "fr": "Ce cours vise à donner aux étudiants les notions fondamentales de la compatibilité électromagnétique. Chapitre 1 Introduction à la compatibilité électromagnétique (EMC) Chapitre 2 Exigences EMC pour les systèmes électroniques Chapitre 3 Spectres des signaux — la relation entre le domaine temporel et le domaine fréquentiel Chapitre 4 Lignes de transmission et intégrité des signaux Chapitre 5 Comportement non idéal des composants Chapitre 6 Émissions conduites et susceptibilité Chapitre 7 Antennes Chapitre 8 Émissions rayonnées et susceptibilité Chapitre 9 Diaphonie"
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "ntust-tw:ET5511": {
+      "empreinte": "cbea3f0b04715a91",
+      "titre": {
+        "fr": "Composants micro-ondes passifs"
+      },
+      "description": {
+        "fr": "Le but de ce cours est de donner aux étudiants les bases et les techniques pour traiter les circuits micro-ondes. 1. Introduction à la théorie électromagnétique 2. Théorie des lignes de transmission 3. Lignes de transmission et guides d'ondes 4. Analyse des réseaux micro-ondes 5. Adaptation et accord d'impédance"
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "ntust-tw:ET5516": {
+      "empreinte": "b0ca6757c5b7d322",
+      "titre": {
+        "fr": "Vision par ordinateur générative"
+      },
+      "description": {
+        "fr": "Ce cours présente les théories de base et les applications des avancées récentes en vision par ordinateur. Au moyen d'exposés, de lectures d'articles de recherche et d'exercices pratiques, les étudiants développeront la capacité de mener des analyses de recherche et de résoudre des problèmes pratiques. 1. Présentation du cours et fondements de l'apprentissage profond : réseaux de neurones, grands modèles de langue et Transformers 2. Architectures Transformer et apprentissage de représentations (encodeur, décodeur, Seq2Seq et BERT) 3. Modèles multimodaux et CLIP 4. Analyse approfondie de l'architecture Stable Diffusion 5. Génération texte-image et image-image (survol technique de DALL·E et de Midjourney) 6. Génération contrôlable avancée (ControlNet et IP-Adapter) 7. Techniques de réglage fin (LoRA, DreamBooth et inversion textuelle) 8. Génération de vidéos et modèles génératifs temporels (survol technique de Sora) 9. Considérations de sûreté et d'éthique dans les modèles génératifs 10. Évaluation des modèles génératifs : CLIPScore, évaluation humaine et conception expérimentale avancée"
+      },
+      "categories": [
+        "images",
+        "ia"
+      ]
+    },
+    "ntust-tw:ET5703": {
+      "empreinte": "da9424582069529f",
+      "titre": {
+        "fr": "VHDL et conception de circuits intégrés à base de cellules"
+      },
+      "description": {
+        "fr": "W02 Flot de conception de circuits intégrés à base de cellules, bibliothèque de cellules normalisées W03 Banc d'essai RTL Verilog/SystemVerilog, simulation RTL W04 Synthèse logique, contraintes temporelles SDC, simulation au niveau des portes W05 APR : importation de la conception, plan d'implantation, plan d'alimentation, placement, CTS, routage W06 Calibre DRC/LVS, extraction RC, STA, analyse de puissance, vérification après dessin des masques W08 Projet de mi-session W11 Simulation temporelle avec PrimeTime W12 Conception à faible consommation W13 Apprentissage par projet W15 Simulation RTL d'un Transformer, synthèse à faible consommation, temporisation W16 Projet final"
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "ntust-tw:ET5907": {
+      "empreinte": "ea1127c969584b6a",
+      "titre": {
+        "fr": "Réseaux sans fil multimédias"
+      },
+      "description": {
+        "fr": "(1) Applications multimédias (2) Notions fondamentales de QoS (3) Mécanismes de QoS (4) Normes choisies Ce cours donnera une vue d'ensemble des applications multimédias. Les notions fondamentales de la qualité de service (QoS) sont ensuite présentées. Certains mécanismes de QoS couramment utilisés seront exposés. Enfin, nous utiliserons quelques normes sans fil répandues comme exemples pour illustrer l'utilisation des mécanismes de QoS. Les objectifs de ce cours sont doubles : Ce cours présente les connaissances de base sur la qualité de service (QoS). Quatre grandes questions seront abordées : (1) Applications multimédias (2) Notions fondamentales de QoS (3) Mécanismes de QoS (4) Normes choisies Nous donnons une vue d'ensemble des applications multimédias. Les notions fondamentales de la qualité de service (QoS) sont ensuite présentées. Certains mécanismes de QoS couramment utilisés seront exposés. Enfin, nous utiliserons quelques normes sans fil répandues comme exemples pour illustrer l'utilisation des mécanismes de QoS. L'évaluation de cette partie se fait par un examen de mi-session. Nous utiliserons cinq travaux et un projet final pour vous permettre d'exercer vos aptitudes interpersonnelles."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "ntust-tw:ET5921": {
+      "empreinte": "ec6d4af6900079ae",
+      "titre": {
+        "fr": "Sujets spéciaux en génie électronique (I)"
+      },
+      "description": {
+        "fr": "Offert pour élargir le recrutement de professeurs étrangers participant à l'enseignement. Les matières susceptibles d'être enseignées comprennent : la conception de systèmes embarqués, la conception de systèmes de circuits intégrés à très grande échelle, les communications et le traitement du signal, les circuits intégrés et l'électronique de puissance, les ondes radio et les circuits intégrés haute fréquence, le génie photonique, le génie des semi-conducteurs",
+        "en": "Offered to broaden the recruitment of international faculty to take part in teaching. Possible topics taught include: embedded system design, very-large-scale integrated circuit system design, communications and signal processing, integrated circuits and power electronics, radio waves and high-frequency integrated circuits, photonics engineering, semiconductor engineering"
+      },
+      "categories": []
+    },
+    "ntust-tw:ET5923": {
+      "empreinte": "f2a772bfa3e1a59c",
+      "titre": {
+        "fr": "Sujets spéciaux en génie électronique (III)"
+      },
+      "description": {
+        "fr": "Le but principal de ce cours « Sujets spéciaux en génie électronique » est de fournir aux étudiants des connaissances et des techniques complètes sur le génie électronique moderne. CMOS OLED-QLED-uLED Composants électroniques avancés, composants à transistors avancés et technologie de fabrication des circuits intégrés, fibres optiques et leurs applications, composants électroniques de commande industrielle, dispositifs IdO, circuits intégrés haute fréquence, génie optoélectronique, technologies avancées du silicium, conception et fabrication CMOS avancées, technologie des dispositifs photovoltaïques et technologie OLED-QLED-uLED."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "ntust-tw:ET6207": {
+      "empreinte": "6d2ccb2e5d6ad0fb",
+      "titre": {
+        "fr": "Communications sans fil"
+      },
+      "description": {
+        "fr": "Ce cours présente les connaissances et les tâches de domaines choisis définis par la certification IEEE Wireless Communications Engineering Technology (WCET). Les domaines « Fundamentals for Communication Technology », « RF Engineering, Propagation and Antennas », « Wireless Access Technologies », « Network and Service Architecture » et « Network Management and Security » définis par IEEE WCET seront présentés. Nous utiliserons LTE (4G) et 5G comme exemples pour illustrer les connaissances connexes. Ouverture Partie I : - Technologies d'urgence (1 semaine) - Révision des notions fondamentales (2 semaines) - Ingénierie RF, propagation et antennes (3 semaines) - Technologies d'accès sans fil (4 semaines) Partie II : - Architecture des réseaux et des services (3 semaines) - Gestion et sécurité des réseaux (2 semaines) - Présentation finale et examen (1 semaine) 8 laboratoires"
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "ntust-tw:ET6408": {
+      "empreinte": "d55c4e78065792cc",
+      "titre": {
+        "fr": "Architecture des ordinateurs avancée"
+      },
+      "description": {
+        "fr": "//Ce cours porte sur le vaste sujet des systèmes informatiques avancés. Nous examinerons les systèmes de mémoire et de stockage, le parallélisme au niveau des instructions et des fils d'exécution, l'architecture de jeu d'instructions et l'informatique soucieuse de la consommation d'énergie. On attend de la classe qu'elle discute et échange après avoir lu les articles assignés. //Ce cours porte sur le vaste sujet des systèmes informatiques avancés. Nous examinerons les systèmes de mémoire et de stockage, le parallélisme au niveau des instructions et des fils d'exécution, l'architecture de jeu d'instructions et l'informatique soucieuse de la consommation d'énergie. On attend de la classe qu'elle discute et échange après avoir lu les articles assignés."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "ntust-tw:IC1131": {
+      "empreinte": "c1daf37b5da61623",
+      "titre": {
+        "fr": "Programmation informatique et applications"
+      },
+      "description": {
+        "fr": "Ce cours constitue la base de l'apprentissage de la programmation. Il vise à faire comprendre aux étudiants les techniques de base de la conception de programmes courants, afin qu'ils puissent ensuite appliquer cette capacité, avec la pensée logique, à la conception de systèmes logiciels qui résolvent des problèmes pratiques. Dans ce cours, nous présenterons la structure des programmes C/C++, les algorithmes connexes et les structures de données de base. En plus des cours habituels, les étudiants consolideront leur apprentissage par des séances pratiques à l'ordinateur. 1. Introduction à l'informatique 2. Introduction aux langages C/C++ 3. Développement de la structure des programmes 4. Contrôle des programmes 5. Fonctions 6. Tableaux 7. Pointeurs 8. Caractères et chaînes 9. Entrées et sorties formatées",
+        "en": "This course is a foundation for learning programming. Its goal is to teach students the basic techniques of designing general programs, so that they can then apply this ability, together with logical thinking, to design software systems that solve practical problems. In this course, we will introduce C/C++ program structure, related algorithms and basic data structures. In addition to regular classes, students will reinforce their learning through hands-on computer lab sessions. 1. Introduction to computers 2. Introduction to the C/C++ languages 3. Program structure development 4. Program control 5. Functions 6. Arrays 7. Pointers 8. Characters and strings 9. Formatted input/output"
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "ntust-tw:IC114A": {
+      "empreinte": "01ea6b9a0c612201",
+      "titre": {
+        "fr": "Calcul différentiel et intégral I"
+      },
+      "description": {
+        "fr": "1) Présenter les idées de base du calcul différentiel et intégral, dont la dérivation et l'intégration, ainsi que des sujets plus avancés comme les équations différentielles. 2) Appliquer ces idées aux systèmes physiques d'intérêt. 3) Guider les étudiants pour formuler les problèmes physiques en termes de calcul différentiel et intégral, puis analyser ces problèmes et trouver les solutions possibles. 4) Préparer les étudiants aux outils mathématiques avancés dont ils ont besoin. Les cours magistraux traditionnels seront la principale approche de ce cours, mais je souhaite présenter des ressources en ligne comme les vidéos et animations YouTube, Wikipédia ou les cours ouverts. Elles offrent habituellement des illustrations et des animations plus parlantes, et peuvent aider les étudiants à saisir plus facilement les idées mathématiques abstraites. De plus, les étudiants peuvent utiliser ces belles plateformes pour améliorer leur compréhension de l'anglais écrit et oral. Comme dans l'approche que je tente d'utiliser en General Physics (I), je souhaite répartir les étudiants en plusieurs groupes. Les membres d'un groupe peuvent discuter et s'entraider pour les problèmes des devoirs. Chaque semaine, je choisirai l'un des groupes. Chaque groupe peut choisir n'importe lequel des problèmes du devoir, et je lui demanderai de présenter en anglais comment il le résout."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:IC114B": {
+      "empreinte": "7766ac1e7b60cda3",
+      "titre": {
+        "fr": "Calcul différentiel et intégral II"
+      },
+      "description": {
+        "fr": "1. Présenter les concepts fondamentaux du calcul différentiel et intégral, dont les séries entières et l'intégration, ainsi que des sujets plus avancés comme les équations différentielles. 2. Appliquer ces outils mathématiques à des systèmes physiques d'intérêt. 3. Guider les étudiants pour formuler des problèmes physiques à l'aide du calcul, les analyser de façon systématique et en tirer des solutions possibles. 4. Préparer les étudiants aux techniques mathématiques avancées requises dans les cours subséquents. 1. Suites et séries infinies 2. Théorie de l'intégration 3. Applications des intégrales 4. Techniques d'intégration 5. Équations différentielles"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:IC1812": {
+      "empreinte": "321fb8103dc1c5b7",
+      "titre": {
+        "fr": "Travaux pratiques de programmation informatique et applications"
+      },
+      "description": {
+        "fr": "Allier la théorie à la pratique pour se familiariser avec la programmation orientée objet en c++ 1. Introduction aux programmes C/C++ 2. Entrées et sorties standard, variables 3. Opérateurs, opérations sur les bits 4. Conditions 5. Boucles 6. Fonctions, récursivité 7. Tableaux 8. Pointeurs 9. Allocation dynamique de la mémoire 10. Classes C++ 11. Classes de chaînes de caractères 12. Bibliothèque de modèles standard 13. Flux de fichiers",
+        "en": "Combine theory with hands-on practice to become familiar with c++ object-oriented programming 1. Introduction to C/C++ programs 2. Standard input and output, variables 3. Operators, bit operations 4. Conditional statements 5. Loops 6. Functions, recursion 7. Arrays 8. Pointers 9. Dynamic memory allocation 10. C++ classes 11. String classes 12. Standard template library 13. File streams"
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "ntust-tw:IC2001": {
+      "empreinte": "bebd22a1ab1bc331",
+      "titre": {
+        "fr": "Mathématiques discrètes"
+      },
+      "description": {
+        "fr": "Ce cours présente les concepts fondamentaux des mathématiques discrètes aux étudiants des disciplines des technologies de l'information et des communications. Les sujets comprennent la logique, la théorie des ensembles, les relations, les fonctions, les principes de dénombrement, la combinatoire, l'induction mathématique, les relations de récurrence et la théorie des graphes. Les étudiants apprennent le raisonnement mathématique, les techniques de résolution de problèmes et les méthodes formelles qui constituent les fondements théoriques de l'informatique, des algorithmes, des structures de données, de l'intelligence artificielle et des systèmes d'information."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "ntust-tw:IC2002": {
+      "empreinte": "09f48899b31383bb",
+      "titre": {
+        "fr": "Structures de données"
+      },
+      "description": {
+        "fr": "En informatique, les structures de données fournissent le cadre essentiel pour organiser et gérer efficacement les données. Ce cours présente les structures de données linéaires et non linéaires, dont les piles, les files, les listes chaînées, les arbres et les graphes. Les étudiants n'apprendront pas seulement les fondements théoriques de ces structures, mais maîtriseront aussi les techniques d'analyse nécessaires pour évaluer l'efficacité des programmes dans des situations réelles. À la fin de ce cours, les étudiants seront en mesure de choisir les structures de données et les stratégies algorithmiques les plus appropriées pour résoudre des problèmes de calcul concrets, ce qui couvre des opérations essentielles comme la recherche, le tri et le parcours des données."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "ntust-tw:IC2003": {
+      "empreinte": "f4e59bf1a8a5570e",
+      "titre": {
+        "fr": "Algèbre linéaire"
+      },
+      "description": {
+        "fr": "Ce cours explore les concepts centraux de l'algèbre linéaire, notamment les matrices et les systèmes d'équations, les déterminants, les espaces vectoriels, les transformations linéaires, l'orthogonalité et les valeurs propres. Au fil de ce programme, les étudiants comprendront ces principes fondamentaux et leurs applications dans divers domaines. Matrices et systèmes d'équations Déterminants Espaces vectoriels Transformations linéaires Orthogonalité Valeurs propres Algèbre linéaire numérique Formes canoniques"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "ntust-tw:IC3004": {
+      "empreinte": "eadd68d6016953ef",
+      "titre": {
+        "fr": "Introduction aux réseaux informatiques"
+      },
+      "description": {
+        "fr": "Ce cours, soit Introduction aux réseaux informatiques, vise à familiariser les étudiants avec les concepts, les techniques et les systèmes des réseaux informatiques. À partir du contenu mentionné ci-dessus, les objectifs d'apprentissage des étudiants sont les suivants : • Objectifs d'apprentissage : à la fin du cours, vous serez capable de 1. reconnaître les concepts, les techniques et les systèmes des réseaux informatiques et les appliquer ou les modifier pour une application précise, 2. apprécier le système au moyen d'une évaluation (de la performance) et d'une comparaison, 3. évaluer le système par l'approche mathématique à l'aide de l'analyse de performance. 4. construire un programme de programmation par sockets. Chapitre 1 : Réseaux informatiques et Internet Chapitre 2 : Couche application Chapitre 3 : Couche transport Chapitre 4 : La couche réseau : plan de données Chapitre 5 : La couche réseau : plan de commande Chapitres facultatifs : les autres chapitres du manuel"
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "ntust-tw:IC3011": {
+      "empreinte": "07b4020d4b10a659",
+      "titre": {
+        "fr": "Systèmes de bases de données"
+      },
+      "description": {
+        "fr": "Ce cours vise à établir de solides bases en systèmes de bases de données pour les étudiants en technologies de l'information et des communications. Il porte sur les concepts de bases de données, la conception de schémas relationnels, la normalisation, SQL et l'algèbre relationnelle. Les étudiants acquièrent des compétences en traitement des requêtes, en indexation, en structures de stockage et en optimisation de la performance des bases de données. Le cours couvre aussi la gestion des transactions, le contrôle de la concurrence et les techniques de reprise, et présente les bases de données réparties, les systèmes NoSQL, les technologies des mégadonnées et la sécurité des bases de données pour les applications modernes axées sur les données."
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "ntust-tw:IC3012": {
+      "empreinte": "6911148dd744b537",
+      "titre": {
+        "fr": "Systèmes d'exploitation"
+      },
+      "description": {
+        "fr": "Ce cours présente les concepts fondamentaux et les principes de conception des systèmes d'exploitation modernes aux étudiants des disciplines des technologies de l'information et des communications. Les sujets comprennent la gestion des processus, la synchronisation des processus, la gestion de la mémoire, la gestion du stockage, les systèmes de fichiers ainsi que la protection et la sécurité des systèmes. Les étudiants apprennent comment les systèmes d'exploitation gèrent les ressources matérielles et logicielles, prennent en charge l'exécution concurrente et offrent des environnements informatiques sûrs et efficaces. Le cours présente aussi les technologies de virtualisation, les systèmes à base de conteneurs et les cadriciels de calcul réparti, ce qui constitue une base pour l'infonuagique et les systèmes répartis."
+      },
+      "categories": [
+        "systemes"
+      ]
+    }
+  }
+}
