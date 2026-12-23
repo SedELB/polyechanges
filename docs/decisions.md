@@ -13,6 +13,40 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
 - **Rien de nominatif** : ni contact, ni courriel.
 - **Rien qui imite Polytechnique** : ni logo, ni rouge de Poly ; mention « Projet étudiant non officiel ».
 
+## 23 décembre 2026 : l'Europe et les liens entre les cours
+
+### Partir d'un cours de Poly, pas d'une université
+La page « Équivalences » répond à une question que le parcours en cinq étapes ne posait pas : où ce cours a-t-il un
+équivalent ? Elle ne crée aucun nouvel avis : elle range autrement les paires déjà relues.
+
+- **Une base SQL** (`npm run base`, SQLite) relie les cours, les universités et les avis. Elle sert à préparer les fichiers et
+  à poser des questions à la main ; le site reste statique et ne la télécharge pas. Un test vérifie que les fichiers publiés
+  disent la même chose qu'elle.
+- **49 cours d'orientation** de Poly entrent dans la comparaison : ceux que la page officielle des cours décrit.
+
+### L'Europe, en anglais ou en français
+Les étudiants de Poly parlent français : les cours donnés en français comptent, contrairement à l'Asie. Une description
+écrite seulement dans une autre langue n'est pas comparée. La preuve de langue et ce qui n'a pas pu être lu sont dans
+`data/preuves/langue-europe.md`.
+
+### Moins de paires lues, aucune paire publiée sans lecture
+- Une paire est lue si les deux descriptions entières se ressemblent à 0,50 ou plus, et si le calcul lui donne 25 % ou plus ou
+  la place parmi les deux plus proches de l'université. Cette règle garde 441 des 491 équivalences trouvées avant, et divise
+  la lecture par plus de deux. **Quelques équivalences peuvent donc manquer.**
+- Une paire à 25 % ou plus que personne n'a lue n'est plus affichée : avant, elle portait la mention « non relu ».
+- Les juges sont des modèles Claude Sonnet. Sur 90 paires déjà jugées, ils prennent la même décision « équivalent ou non »
+  87 fois.
+
+### Des fichiers et des écrans plus légers
+- Les fichiers de correspondances ne répètent plus les notions de chaque paire (`shared/mvp/compact.ts`) : 4,2 Mo deviennent
+  1,4 Mo, sans perte (un test refait l'aller-retour).
+- Chaque écran ne se charge qu'à son ouverture : le premier téléchargement passe de 439 à 314 ko (116 à 86 ko compressés).
+- `npm run donnees` garde les vecteurs sur le disque : 51 secondes au lieu de 6 minutes, avec les mêmes fichiers à la fin.
+- Dans la comparaison de deux cours, les notions sont repliées : on voit d'abord l'avis, sa raison et le cours d'accueil.
+
+### Les adresses courriel
+Quelques descriptions donnent un courriel de service. La phrase entière est retirée, et un test le vérifie.
+
 ## 22 décembre 2026 : fiabilité et interface
 
 ### L'Asie, avec les cours donnés en anglais seulement

@@ -99,7 +99,17 @@ export const UNIVERSITES_REPRISES_EUROPE = [
 ] as const;
 
 /** Universités d'Europe lues dans leurs catalogues officiels depuis le 23 déc. 2026 : `npm run lire-europe`. */
-export const UNIVERSITES_LUES_EUROPE = [] as const;
+export const UNIVERSITES_LUES_EUROPE = [
+  'ceske-vysoke-uceni-technicke-v-praze-cz',
+  'eurecom-fr',
+  'karlsruher-institut-fur-technologie-de',
+  'politecnico-di-torino-it',
+  'technische-universitat-munchen-tum-de',
+  'trinity-college-dublin-ie',
+  'universite-catholique-de-louvain-be',
+  'universite-de-liege-be',
+  'universite-libre-de-bruxelles-ecole-polytechnique-de-bruxelles-be',
+] as const;
 
 /**
  * Universités dont les cours sont comparés et affichés, une fois leurs paires relues à l'aveugle. Hors de Corée,

@@ -1,0 +1,1637 @@
+{
+  "universite": "eurecom-fr",
+  "cours": [
+    {
+      "code": "APPIOT",
+      "titre": "Iot Application Protocols",
+      "credits": 2.5,
+      "heures": "25 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/appiot-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The Internet of Things (IoT) introduces unique challenges at the application layer, where traditional Internet protocols like HTTP often fall short due to the resource constraints of IoT devices, such as limited battery life and processing power. This course explores cutting-edge application protocols tailored for IoT, categorized into two major paradigms: Client/Server Protocols (e.g., HTTP, CoAP) Publish/Subscribe Protocols (e.g., MQTT, XMPP, and AMQP) Beyond these protocols, the course delves into IoT-specific service architectures, including 3GPP IoT and oneM2M, providing students with the foundational knowledge to design and deploy IoT applications. This year, the course includes an expanded focus on Lightweight M2M (LwM2M), a protocol designed to enhance IoT device management and interoperability. By blending theoretical principles with hands-on experience, students will gain the skills to implement efficient and scalable IoT solutions.",
+        "plan": "This course introduces the key application protocols specifically designed for the Internet of Things (IoT), focusing on their principles, functionalities, and real-world applications. Students will explore the following topics: Application Protocols in the Internet (HTTP): Understand the foundational principles of HTTP, its role in the traditional Internet, and the challenges it faces in IoT environments due to device constraints such as limited power and processing capacity. Client/Server Protocols for IoT: Dive into the principles of client/server communication models with a focus on CoAP (Constrained Application Protocol) and WebSocket, examining their features, message structures, and use cases in IoT scenarios. Publish/Subscribe Protocols for IoT: Learn the principles of publish/subscribe architectures, studying prominent protocols such as MQTT, XMPP, and AMQP. These protocols will be analyzed in terms of their message exchange mechanisms, scalability, and suitability for IoT deployments. 3GPP Architectures for IoT: Explore IoT-specific architectures developed by 3GPP, including the role of key components such as the Interworking Function (IWF), Service Capability Exposure Function (SCEF), and Service Capability Server (SCS), to enable seamless IoT service integration. Service-Oriented Architectures for IoT: Explore service-oriented frameworks, focusing on M2M (Machine-to-Machine) and oneM2M architectures. Gain insights into their resource structures, interoperability features, and common service functions. This section also introduces Lightweight M2M (LwM2M), a protocol specifically designed for efficient IoT device management and communication. Learn how LwM2M complements existing architectures to support scalable and interoperable IoT ecosystems. Learning Outcomes By the end of this course, students will be able to: Understand IoT Protocols: Explain the principles, features, and differences between client/server and publish/subscribe protocols, including CoAP, MQTT, XMPP, AMQP, and others. Apply IoT Concepts: Demonstrate the ability to implement and experiment with IoT application protocols in practical scenarios, leveraging the knowledge gained during hands-on activities. Analyze IoT Architectures: Evaluate the structure and components of IoT service architectures, such as oneM2M and 3GPP IoT frameworks, and their suitability for specific use cases. Design IoT Applications: Develop applications that use IoT protocols to address real-world challenges, considering resource constraints and scalability requirements. Explore Advanced Topics: Gain insights into emerging IoT technologies like Lightweight M2M (LwM2M) and their role in enhancing interoperability and device management. Critically Assess Protocols: Identify the strengths and limitations of different IoT protocols and architectures, and justify the selection of appropriate protocols for specific scenarios.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/appiot-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "fe5c8ddc5706d09606f28a62a783f18dca6d4d4c07a0dc50cef7709d955a0adf"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ASI",
+      "titre": "Advanced Statistical Inference",
+      "credits": 5,
+      "heures": "Nb hours: 42.00, at least 4 Lab sessions (12 hours)",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/asi-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course focuses on the principles of learning from data and quantification of uncertainty in the context of machine learning, by complementing and enriching the “Machine Learning and Intelligence Systems” course. The presentation of the material follows a common thread based on the probabilistic data modeling approach, so that many classical learning models/algorithms can be seen as special cases of inference problems for more general probabilistic models. We will start by drawing connections between loss optimization and probabilistic inference (e.g., maximum likelihood estimation, maximum a posteriori estimation). We will then introduce the concept of Bayesian inference, and discuss how to perform inference in complex and intractable models using approximate methods (e.g., variational inference, Markov Chain Monte Carlo, Laplace approximation). We will then focus on prediction, and the evaluation of predictive models. We will start by discussing simple predictive models (e.g., linear regression, logistic regression), and then move on to more complex models (e.g., Gaussian processes, neural networks). We will discuss all these models in the context of probabilistic inference, and we will put in practice the probabilistic methods introduced in the first half. While mostly focused on supervised learning, we will also take a look at unsupervised learning and probabilistic generative models. Finally, the course will be complemented by several practical sessions, where students will be able to implement and experiment with the methods discussed in class (using Python).",
+        "plan": "The course will cover a selection of the following topics: Introduction Recap on linear algebra and calculus Overview of probability theory Bayesian inference Definition of likelihood, prior and posterior Maximum likelihood estimation Posterior estimation Model selection Approximate inference: Variational inference Laplace approximation Markov chain Monte Carlo Supervised learning: Linear regression Linear classification Kernel methods for nonlinear regression and classification (Gaussian Processes) Neural networks Generative Models: Gaussian mixture models Variational autoencoders Advanced deep generative models Learning outcomes: To identify the key elements composing a given probabilistic model To recognize the suitability of different probabilistic models given a machine-learning problem To use the appropriate techniques to derive probabilistic machine-learning algorithms To develop codeto set up analyses of data using probabilistic machine-learning algorithms",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/asi-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "a502b41cd0be63860c52819da256fa3618ff7119908a4b5236ac59d41569ea0e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ATWireless",
+      "titre": "Advanced topics in wireless communications",
+      "credits": 5,
+      "heures": "Nb hours: 42.00 including 3hr exercise session, 3hrs lab session.",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/atwireless-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course presents some recent or emerging HOT TOPICS within the area of mobile networks. The course has been modified is focused on the hottest topics of the moment, especially 5G. We emphasize emerging techniques to be used in future 5G mobile networks to allow for a significant increase in user quality, and network capacity. · We cover hot topics for 5G such as “Massive MIMO”, “network cooperation”, “interference management” and “device coordination”. About half of the course, external experts (Intel, Huawei, ETSI, etc.) from the Industry reveal hot topics seen from the wireless networking industry.",
+        "plan": "Our society is evolving towards a society of \"massive information\" generated by a plethora of devices (cars, tablets, connected things) most of which will have to communicate at mind-blowing speeds. How does one design future networks that can face the challenges: How does one optimize the use of spectrum? How does one tackle massive interference? Modern networks will bring a few new concepts to the table to solve these problems, and we will address some of these in our course. The course contains a theoretical part (about half) and a more practical part. In the theoretical part you will receive knowledge about key concepts of wireless system design currently being discussed for future application in wireless network, including hot topics like. · MIMO and Massive MIMO · Interference management · Emerging techniques for 5G · AI in Communications and Control · Distributed Computing and Communications · Quantum Communications In the practical part, you will learn from mainly external industrial experts about how wireless standards and products are being designed from industry to capture some of the theoretical concepts.Learning outcomes: Learning Outcomes : Understand key ideas behind the fantastic surge in performance in new communication networks. Understand the role of statistical data processing driving latest communication technologies such as MIMO and massive MIMO. Grasp new concepts for interference management. Learn basics regarding the intersections of Communications, Learning and Control, learn the new aspects of Distributed Computing and Communications, and delve into the new world of Quantum Communications and Computing. Learn from top industrial experts about the latest trends in research labs driving the development of broadband wireless and internet of things. Understand the role of industry cooperation towards common standards like 5G and 6G.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/atwireless-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad9a6eef9b6f9c369eb74bf05dcaa9e7d2abfd4e3d513d98c43432bd4a6ac226"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "AppStat",
+      "titre": "Applied statistics",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/appstat-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course teaches modern statistical inference methods known as Bootstrap, with various real-world examples of statistical problems, such as testing whether a new medical treatment is effective in curing disease. One main aim of statistical inference is to quantify the error of a statistical estimator for a population quantity, such as the difference between the health outcomes of treated and controlled patients. Error quantification is needed to obtain a valid conclusion about the treatment effect. Clasical statistics generally rely on an mathematical approximation of the distribution of a statistical estimate. Modern statistics based on Bootstrap do not make such an approximation; instead, it estimates the distribution of the statistical estimate by simulating the population distribution by resampling from the given data. This Bootstrap approach has widely made statistical inferences more accurate, more widely applicable, and easier to use and understand. The course not only teaches various aspects of the Boostrap approach, but also serves as a practical introduction to statistics applied to real-world problems through examples.",
+        "plan": "The agenda of the course is as follows: The basic idea of bootstrap The bootstrap method for estimating standard errors Applications to various statistical problems Bootstrap for regression Estimation of bias Hypothesis testing with the bootstrap Learning Outcomes: Use the Bootstrap method to: Perform statistical inference, such as calculating confidence intervals and hypothesis testing, in variousproblems.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/appstat-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "977bf0bb0ff3d284220940b2de881c180e6588c29e38a3c8018df1a1f4de4e05"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "BasicOS",
+      "titre": "Fundamentals in Operating Systems",
+      "credits": null,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/basicos-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Fundamental mechanisms of Operating Systems are the primary goal of the course. For this, the course introduces the notion of Operating Systems as an intermediate layer between the architecture of a computer and a set of software applications. The main mechanisms of this layer are presented, and students practice with some of these mechanisms. The course is adapted for students with no prior knowledge of Operating Systems.",
+        "plan": "Presentation of protection mechanisms Introduction and use of Linux system calls from C programs Process management, memory management, and a lab on the understanding of memory areas Communication between processes, including signals and message queues, and implementation of a chat application using message queues Presentation of how file systems are handled by Operating Systems Project: developing a remote file storage Learning Outcomes: Having a good overview of the main features of Operating Systems. Programming an application using features of an Operating System efficiently. Using the C language to interact with an Operating System.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/basicos-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "9f9a9f46718c91649a1c187b77f3b933de1c91a9c71983090bf1821c79990da5"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "BigSec",
+      "titre": "Security and privacy for Big Data and Cloud",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/bigsec-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The goal of this course is to equip students with security and privacy technologies for the Big Data and the cloud computing paradigm. Students will discover the latest advances in privacy and security technologies and will understand their limitations as well.",
+        "plan": "The course will cover the following topics: Key privacy and security requirements & risks Advanced cryptographic tools for data security and privacy Database anonymity and privacy Legal aspects Learning outcomes: Identify key security and privacy risks, Understand what the GDPR means, and demonstrate knowledge of the main technologies available for data security and privacy. Demonstrate knowledge of the main privacy enhancing technologies available for Big Data and cloud systems.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/bigsec-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "ce695ca4f4f2d01d9709f2b0e2fa7963417b9290d6638571b82b2a43c8f73d44"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "Clouds",
+      "titre": "Distributed Systems and Cloud Computing",
+      "credits": 5,
+      "heures": "Nb hours: 42.00, at least 5 Lab sessions (15 hours)",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/clouds-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The goal of this course is to provide a comprehensive view on recent topics and trends in distributed systems and cloud computing. We will discuss the software techniques employed to construct and program reliable, highly-scalable systems. We will also cover architecture design of modern datacenters and virtualization techniques that constitute a central topic of the cloud computing paradigm. The course is complemented by a number of lab sessions to get hands-on experience with Hadoop and the design of scalable algorithms with MapReduce.",
+        "plan": "Introduction Scalable algorithm design Apache Hadoop internals Apache Spark internals Cluster and datacenter schedulers Relational algebra Apache Pig and Pig Latin Distributed Storage Systems Coordinating distributed systems with Apache Zookeeper Selected topics in Cloud Computing Learning outcomes: A thorough understanding of the fundamentals of cloud computing. Gain proficiency in programming paradigms and run time systems developed for the cloud. Acquire the ability to analyze, design, and develop algorithms for solving several distributed systems problems. Explore a wide range of system design alternatives for various aspects of cloud-native application development and understand their tradeoffs.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/clouds-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "39a7394af7ec49bad4b0974dd291be512e27c75d429c0028e14514326f5838fa"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ComLab",
+      "titre": "Wireless Communication Laboratory",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/comlab-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This class approaches wireless communication from the perspective of digital signal processing (DSP). No background in digital communication is assumed, though it would be helpful. In this class, we take an experimental approach to wireless digital communication. We will use a well-known software-defined radio (SDR) platform known as the Pluto SDR where the radio can be programmed in software instead of implemented using hardware. The focus will be on the design, implementation, evaluation, and iterative optimization of a digital wireless communication link. Students will explore the mathematical foundations and practical applications of DSP in wireless communication, including signal representation, sampling, quantization, filtering, and modulation. Key topics include Fourier analysis, discrete-time signal processing, and spectral estimation techniques used in communication system design.",
+        "plan": "Course Outline Bandlimited signals and sampling Baseband/passband Structure of a wireless transceiver Introduction to software defined radio (SDR) Baseband modulation and demodulation Synchronization, Frequency offset estimation, and correction Channel estimation and equalization Lab projects Build a simple transmitter and receiver and carry out experiments with the SDR Build a simple spectrum analyzer for the SDR and carry out spectrum measurements Build a simple transmitter and receiver to send some real date over the wireless channel Build a receiver to decode the Radio Data System (RDS) signal, which is present in FM radio. Learning Outcomes: You should be able to describe the design challenges associated with building a wireless digital communication link. You should know what the complex baseband representation of a signal is and how to convert from baseband to passband and vice versa. You should know the how to modulate binary data so it can be transmitted over a wireless channel. You should understand what bandlimited system is and how sampling works. You should be able to compute power spectra of bandlimited signals. You should be able to program a very basic transmitter and receiver in python. You should be able to use a software defined radio for transmitting and receiving samples. You should understand the various kinds of synchronization required and how to compensate for different sources of asynchronicity.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/comlab-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "b77dba4bae93bf82af4969900c652beb46e4e0542e64487d75242f6c43a539ec"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ComProg",
+      "titre": "Computer Programming",
+      "credits": null,
+      "heures": "42 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/comprog-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Programming Languages and Algorithm Design have the following objectives: Introduce students to basic programming concepts and programming tools; Study three programming languages: C, as an example of low-level language; Python, as an example of high-level language; and MATLAB, as an example of domain-specific language; Provide students with methods and knowledge suitable for the design of efficient algorithms; Provide methods for the analysis of resources (memory and time) used by algorithms; Provide a catalogue of the most well-known and efficient algorithms for basic computational problems (sorting, searching, resource optimization, etc.).",
+        "plan": "The lectures will cover the following topics: Programming Languages module: Introduction to programming languages; History and evolution of the programming languages; Algorithms and programs; Input/output, expressions, conditional statements, loops; Data types, array indexing, the definition of functions; Variable duration and scope; Heap and stack memory, garbage collection; Memory allocation and deallocation; Strings and data structures; Recursion; Compiled language, and interpreter; Programming language paradigms; Introduction to the programming languages selected for the lab sessions; Algorithm Design module: Introduction to asymptotic notations Big O, Omega, Theta and their applications to the asymptotic analysis of algorithms; Study of recurrence equations for the analysis of the complexity of recursive algorithms and derivation of methods for their solution; Study of the divide and conquer technique for the design of algorithms and related application examples; Study of the dynamic programming technique for the design of algorithms and related application examples; Study of the greedy technique for the design of algorithms and related application examples; Graphs and algorithms on graphs. Breadth- and depth-first search of graphs and their applications. acyclic direct graphs and topological ordering; Algorithms for the calculation of minimum cost paths; Intelligent algorithms for comprehensive search: backtracking, branch-and-bound, and related application examples. Learning Outcomes: Know and understand the construction of a programming language; Adapt the knowledge acquired to other programming languages; Know and understand the basis of the programming languages studied; Use the basic software tools; Know and understand the different paradigms of programming languages; Design efficient algorithms; Analyse memory usage and time complexity of algorithms; Know and understand the basis of the asymptotic notations Big O, Theta, and Omega; Know and understand the best-known and most efficient algorithms for basic computational problems (sorting, searching, resource optimization, etc.).",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/comprog-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "65575d8bb2480a5cea624c6b38fafaab9b801a9a07d0f3ca387b9e3b27da4997"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CompArch",
+      "titre": "Computer architecture",
+      "credits": 5,
+      "heures": "Number of hours: 42.00",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/comparch-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course presents the architecture of microprocessor-based systems, from the internals of the processors themselves to the main peripherals, that altogether make a complete computing machine, capable of running operating systems like GNU/Linux, Android, Windows, iOS… The main focus is on the interactions between software and hardware: thanks to lectures, exercises and laboratory sessions students understand what happens between the source code of a software application and its execution on a real hardware computer system, between software concepts and the hardware components that implement them in the end. Another important aspect is the relationships between performance, safety and security. The course presents various techniques used by computer system designers to improve the performance of their machines, and the impact of these techniques in terms of safety (functional correctness) and security (sensitivity to various types of attacks).",
+        "plan": "History of computer systems Types of microprocessors, from the simplest to the most powerful Representation of data in computer systems Instruction set architectures Interactions between hardware and software Pipelined architectures, memory hierarchy and caches, branch prediction, hardware support for operating systems, peripherals… Interactions between performance, safety and security Labs on RISC-V architectures: observation of a processor during the execution of software applications, understanding of its interactions with its environment, design of a tiny operating system. Learning Outcomes: Understand the relationships between software concepts (functionality, performance, parallelism, security...) and the underlying hardware machines (processors, peripherals...). Discover the most important techniques used by the processor and/or computer vendors to improve the performance of their products (pipelining, caches, branch prediction...) and the related issues (pipeline hazards, cache coherence, speculative execution...). Understand the necessary hardware support for operating systems: processor modes, Memory Management Units (MMU), timers, interrupts, atomic operations... Become familiar with the classical trade-offs between performance, cost, and complexity in computer systems.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/comparch-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "def360bf64559b349b57776b02e20ed7176676ebf79ed351b317ed7cc0111735"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CompMeth",
+      "titre": "Computational Methods for digital communications",
+      "credits": 5,
+      "heures": "Nb hours: 42 hours.",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/compmeth-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Computational methods in digital communications provide a selection of hands-on experiments in programming and implementation techniques for high-performance computing applied to telecommunications. Students will learn architecture concepts and how to optimize software to efficiently implement different types of algorithms on software-based systems. Pedagogical Outcomes: Students will gain knowledge of some generic digital programming methods and a deeper understanding of a topic in the context of a mini-project. They will also learn to work in teams and to synthesize their understanding through a presentation at the end of the course in front of all students.",
+        "plan": "1. The first exercise familiarizes the students with programming or designing an implementation with fixed-point processing and in particular dealing with the degradation of an algorithm due to the effects of finite word length and saturated arithmetic. The students analyze the fast Fourier transform for two fixed-point arithmetic configurations using a C-language testbench. One configuration is representative of a digital signal processor while the other is of the arithmetic logic units found in a typical field-programmable gate array (FPGA). 2. The second exercise covers optimization techniques using single-instruction multiple-data (SIMD) parallelization extensions in x86-64 or ARM architectures. The students implement a simple component-wise vector multiplication for long vectors and experiment with optimization techniques to achieve the maximum performance of the architecture. The exercise highlights methods to analyze the runtime performance of a software implementation. Moreover, students will learn how to inspect the choices of a compiler to fine-tune its optimization strategy and ultimately improve the performance of the final result. 3. The mini-projects allow the students to form groups to study a particular larger problem through a team effort. Regular meetings with the instructor and teaching assistants are organized to guide the students and analyze their progress. Subjects vary from year-to-year but can include: Real-time signal acquisition and processing. GPU-based implementations Parallel computing on a modern container-based multi-server switching fabric Real-time performance analysis SIMD acceleration on embedded ARM computers Learning Outcomes: The students obtain a basic understanding of some numerical programming methods and a more detailed understanding of one topic considered in their mini-project. They also will learn to work in a team environment on the mini-project and to synthesize their understanding through a presentation to their peers at the end of the course.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/compmeth-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "d1a38e8b06eebc80176dda79af03529f57350b845b01fc0d0dd9b39a6cae3bc2"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DBSys",
+      "titre": "Database Management System Implementation",
+      "credits": 5,
+      "heures": "42 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/dbsys-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course covers the implementation of database systems by addressing the main topics, including data storage, indexing, querying; query optimization and execution; concurrency control, and transaction management. The purpose of the course is to become familiar with the principles and the ideas behind established techniques for handling data at scale. Students will implement classic and cutting-edge database systems methods in three projects. Projects represent a big chunk of this course. The projects require extending the functionality of a data management system to support novel features. In at least one of the projects, students will also write a technical report that describes and experimentally evaluates the built system. The course is complemented by lab sessions to guide students through the design and validation of the methods developed during the lectures. Part of the grade depends also on quizzes that happens in presence in every lecture using Moodle.",
+        "plan": "The course cover the following topics: Introduction to database systems Architectural foundations Storage Buffer management File and page organization Index structures Query operators and execution Query optimization Recovery Concurrency control Advanced topics Project review Learning Outcomes: Be able to identify the key elements composing a database system; Be able to recognize the suitability of different techniques given a data processing problem; Be able to use and evaluate alternative techniques for data processing problems; Be able to develop proof-of-concept components of a DBMS.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/dbsys-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "86c566e4c9f91664e2de78f31d19c04d4b802d727de50a4d1262060793803953"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DataBase",
+      "titre": "Introduction to Databases",
+      "credits": null,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/database-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Database systems are used for storing and maintaining any sort of data, providing convenient access to them through efficient query processing. This course aims to give fundamental knowledge about databases, with particular attention to relational models. Students will learn how to design a relational database, using established methods such as E/R diagrams, and implement them. In addition, this course will offer an extensive presentation of SQL query languages.",
+        "plan": "The course will cover the following topics: Introduction to database systems Database Design Principles E/R Diagrams SQL language: instructions for querying the database SQL language: instructions for creating and manipulating tables Relational Design Introduction to NoSQL databases Learning outcomes: Learn the fundamental aspects of database management systems Obtain competencies in designing relational databases Learn and practice SQL for querying databases",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/database-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "6289425b735e38376a8c88712f31e6af664624d4f6b0f70202f09ccf6153a060"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DeepLearn",
+      "titre": "Deep Learning",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/deeplearn-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Deep Learning is a branch of Machine Learning which allows to build models that have shown extremely good performance for a wide range of applications, in particular Computer Vision and Natural Language Processing. Thanks to the joint availability of large amounts of data and affordable processing power, Deep Learning has gained popularity not only in academia, but also in the industry. Moreover, the availability of numerous software libraries to implement, train and use Deep Learning models has accelerated the adoption of such modeling approach in a variety of application domains. The objective of this course is to provide a detailed and comprehensive introduction to the main statistical modeling techniques used in Deep Learning, to fundamental aspects of stochastic optimization, to a geometric interpretation of loss landscapes, and to sequential data modeling, including deep recurrent neural networks, memory-based architectures, up to the latest trends in Deep Learning such as attention mechanisms and Transformer architectures. Finally, the course also provides a solid introduction to autoencoding architectures, energy-based modeling, sampling methods and their connections to stochastic differential equations used deep generative models. Ultimately, the objective of the course is to help students develop a critical thinking related to Deep Learning, both to be able to properly understand and apply any new development that is proposed by the scientific community, and to be able to “use a grain of salt” when defining the modeling approach to be used in practical application scenarios. The course is organized around classical, frontal lectures where the theory is exposed and discussed. In addition, the course includes a group project, which has to deal with a real-life application, including real data, and clear objectives, where students are asked to use existing Deep Learning models, libraries and open-source project to solve the problem at hand.",
+        "plan": "The course is intended to expose students with the fundamentals and recent developments in Deep Learning. The content revolves around the following lectures: Deep Neural Networks: these two lectures cover the basics of deep neural networks, their mathematical description and interpretation, the definition of various layers (including normalization layers), the need for regularization and the various techniques to address overfitting, the concepts of computational graphs and automatic differentiation, stochastic optimization algorithms, their properties and variants, and advanced topics such as Deep model compression. Convolutional Neural Networks: these two lectures cover the details of the convolutional layers, their mathematical description and interpretation, and their interpretation as linear algebra operations that can be executed on modern parallel processing hardware. In addition, · these lectures introduce the field of Deep Learning for computer vision, popular architectures with a mathematical explanation of their principles, and several example applications including object detection, and image segmentation. Sequence Modeling: these two lectures focus on modeling sequential data, with a particular focus on natural language. The traditional design of recurrent neural networks is explained in detail and with mathematical rigor, and it is expanded to cover memory-based architecture such as LSTMs, the attention mechanisms and Transformer networks. The most prominent examples of language models, such as BERT, and GPT are also discussed. Energy-based Modeling: this lecture presents the idea of using a surrogate, parametric function to model data densities, such that both density estimation and generative modeling can be reduced to a regression problem. This is an advanced topic that requires the introduction of statistical sampling techniques, and the simulation of discrete versions of continuous, stochastic differential equations. These tools are then used to define advanced models that use the score of the data distribution to learn their latent representations. As such, the applications that are enabled by the theory and discussed in the lecture range from density estimation for anomaly detection, and synthetic generation of realistic data, including images and other modalities. Learning outcomes: To be able to understand the key fundamentals associated with Deep Learning and Deep Network architectures for Machine Learning To be able to understand new Deep Learning architectures proposed in the scientific literature To develop critical thinking when dealing with modeling choices To be able to define, train and use Deep Learning models",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/deeplearn-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "b2f4651e175416f1cc6efd8f663ba0ae9b2e555e232d71ce8b26cb3ab3f53619"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DigiCom",
+      "titre": "Digital communications",
+      "credits": 5,
+      "heures": "42 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/digicom-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Digital communications are the study of physical layer transmission and reception strategies in communications equipment such as mobile communication devices, high-speed ethernet, optical communications and subscriber-line communications. It comprises the areas: Statistical modeling of communication channels Design of coding and modulation systems for error resiliency Design of demodulation and decoding strategies and the associated methods for assessing their performance. In addition to providing an overview of communication channels and classical modulation strategies, this course takes a hands-on approach by focusing on the details of a few critical elements of digital communications about modern wireless transceivers, both coherent and non-coherent.",
+        "plan": "Elements of a digital communication system: Coding, Modulation, Communication channels, Maximum-Likelihood Receivers Basic mathematics required for the analysis and design of digital communication systems Definitions of Energy and Power signals (deterministic and random) Statistical characterization of noise processes Orthonormal Projections and Shannon Sampling Decision theory Common modulation formats and associated maximum-likelihood receivers Coherent reception Non-coherent reception OFDM transceivers Lab. Sessions: All lab sessions are carried out using signal acquisitions done during the lab sessions with the students using live 4G LTE signals transmitted in the vicinity of EURECOM. The students will be able to work with highly realistic digitized broadband radio signals to understand the difficulties of building a digital radio receiver. The receivers are built in an offline (i.e. non-real-time) MATLAB environment. Lab session A) Non-coherent reception of the 4G Primary Synchronization Signal. This lab session highlights time-domain non-coherent reception procedures for a ternary-modulated signal along with the basic procedures of time and frequency synchronization. Lab session B) quasi-coherent reception of the 4G Secondary Synchronization Signal. This lab session highlights frequency-domain OFDM deframing, channel estimation, and maximum-likelihood reception of a Mary waveform. Lab session C) Demodulation of the Physical Broadcast channel. This lab session highlights more complex frequency-domain OFDM deframing, channel estimation for multi-antenna transmission and maximum-likelihood reception of the Alamouti space-time code. Learning Outcomes: The students obtain a solid understanding of a modern OFDM (orthogonal frequency-division multiplexing) transmission and reception system; This should serve as a basis for understanding the jargon used in technical documents (e.g. standardization) about the transmission component of many current communication systems; For most, it will also serve as a first experience in modern digital transceiver design.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/digicom-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "b05da34bfe826e57a277bb236532f29c338a3ad55f55cdb9c0252e2ea7a704f4"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DigiCom2",
+      "titre": "Digital Communications for 3GPP Systems : Channel Coding",
+      "credits": 2.5,
+      "heures": "Nb Hours: 21",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/digicom2-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Scope This course builds on the contents of Digicom1 and adds three new lab sessions covering the coding formats used in 3GPP and their corresponding receiver structures and decoding algorithms. The first part deals with receivers for bit-interleaved coded-modulation (BICM) for multi-layer transmission and a corresponding lab session on receivers for BICM with a single-layer. The second component provides an introduction to polar coding and decoding with a corresponding lab session on the 3GPP polar decoder for the physical downlink broadcast channel. The third component deals with low-density parity-check coding (LDPC) and includes a lab-session on the 3GPP LDPC decoder for the downlink shared channel (DLSCH). Outline Bit-interleaved coded modulation for multi-layer transmission. Lab session on single-layer BICM reception of QAM signals Polar coding and the 3GPP Polar Code. Lab session on detection of the 3GPP PBCH (physical broadcast channel) LDPC coding and the 3GPP LDPC code. Lab session on detection of the 3GPP PDSCH/DLSCH.",
+        "plan": "- Bit-interleaved coded modulation for multi-layer transmission. Lab session on single-layer BICM reception of QAM signals - Polar coding and the 3GPP Polar Code. Lab session on detection of the 3GPP PBCH (physical broadcast channel) - LDPC coding and the 3GPP LDPC code. Lab session on detection of the 3GPP PDSCH/DLSCH. Learning Outcomes - Basic understanding of channel coding and decoding and their roles in an end-to-end 5G transceiver - Be able to realize a complete 5G receiver including the channel coding components",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/digicom2-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "57d2cc0fed8a705d5bae68dd28583ced0ee6abbdde09f19d1bb4674c7f545ba0"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DigiFor",
+      "titre": "Digital Forensics",
+      "credits": 2.5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/digifor-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course introduces the principles, challenges, and techniques related to computer forensics, with a focus on the investigation and analysis of digital evidence in the context of a forensic examination or an incident response case. In particular, students will learn how to collect, preserve, examine data (by using open source tools), and extract evidence from computers, mobile devices, and networks -- while maintaining forensic soundness and chain of custody. Key topics covered in the course include disks and file system analysis, memory forensics, network traffic inspection, and the analysis of Windows and Linux operating system artifacts. Tentative Schedule: - Introduction to digital forensics - Network traffic analysis - Disk and filesystem analysis - OS and software artifacts - Memory forensics - Forensics of mobile devices",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/digifor-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "a8d7d4271683fb0a41963820e4e634b435351ae80779a1c5729df736e3c930a0"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DigiPro",
+      "titre": "Discovery of the digital professions",
+      "credits": null,
+      "heures": "Nb hours: 20 hours",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/digipro-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The telecommunications industry, like any other industry sector, is made up of companies operating in various markets. Each company is therefore a player in this market with users and customers for its products. Every successful company must therefore have a vision for the world it wants to create for its users. Smart organizations build their strategy to meet this vision. The choice and design of products called corporate strategy, the focus of their R&D departments and the engineering resources they hire must be perfectly aligned to meet the vision. As young engineers leave school to work in these companies, awareness of these issues will help them to better integrate into their jobs in the industry. The aim of this series of lectures, case studies, and workshops is to introduce students to these concepts.",
+        "plan": "How do high-tech companies position themselves to serve their users and customers (markets)? Why can't the high-tech industry do without engineers and what are the engineering roles within these structures? How important is a strong academic background in corporate R&D departments? How do engineering careers evolve in the corporate world over the course of an engineer's working life and why is it necessary to train throughout one's career? What are start-ups and what skills are needed to launch one? Learning Outcomes: To understand the missions of an engineer in R&D roles in the industry, Understand the evolution of the role of an engineer in high-tech companies during his or her career.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/digipro-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "3cd4f1c92435fe639b8c2782ddbf4857e2a9cee370c936d336489fb3858e5771"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DigitalSystems",
+      "titre": "Digital systems, hardware - software integration",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/digitalsystems-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Implementing a data processing as a software running on a general purpose processor or on specialized processors like Graphics Processing Units (GPU) does not always provide the required level of efficiency. These solutions can be too slow, too expensive or too power hungry for a given application. In these cases, dedicated hardware accelerators are sometimes the right solution. They are not as flexible as software, they are frequently more difficult to design, but they are also usually orders of magnitude more efficient: they do only a limited number of things but they do them extremely well. Many computer systems around us, like our smartphones, embed hardware accelerators for wireless communications, speech, audio, image or video processing, cryptography, deep learning, etc. This course provides an overview of the specification, design, development, and validation of digital hardware accelerators for embedded systems. It also shows how to integrate them inside a microprocessor-based computer system, and how to use them from software applications.",
+        "plan": "· Digital hardware design, hardware description languages, simulation, logic synthesis and mapping on Field Programmable Gate Array (FPGA) circuits. · System integration, interfaces between components of a digital system, software drivers (GNU/Linux) of hardware peripherals, software applications using hardware peripherals. · A hands-on approach is taken, with the aid of state-of-the-art laboratory equipment. Most of the course is dedicated to the design of hardware/software mixed systems of increasing complexity, and their test on a mini PC-like prototyping board based on an ARM microprocessor and a FPGA fabric. · During the final project (21 hours) the students work in small groups to build a complete hardware and software prototype of a data processing system. Past projects were about retro-gaming, cryptography, real time video processing, pattern recognition, bitcoin mining, DES cracking, etc. Learning Outcomes · Be able to specify, design, develop and test a prototype system embedding one or several hardware accelerators for the processing and a microprocessor, plus its peripherals, for the control. · Be able to interface a dedicated digital hardware accelerator with a microprocessor system. Be able to design a simple GNU/Linux software driver to ease the access to the dedicated hardware accelerators from the software applications.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/digitalsystems-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "85a1b8089fd0aa151719d7f0833b0bef054307f71ec4d72434ed213238b17ec2"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "EmSim",
+      "titre": "Emulation and simulation methodologies",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/emsim-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "(Course for Post Master and International Masters students only). This module teaches the fundamentals of simulation and emulation methodologies guiding on how to design a performance evaluation campaign, set up a test scenario, select the appropriate models, level of granularity, metrics for statistical correctness, and discuss the differences between simulation and emulation platforms and how to use them for accurate performance evaluation of communications for ITS.",
+        "plan": "Discrete Event Simulations System under Test (SuT) modeling Models & State modeling Random Number Generations Pseudo-random generators Random Variable Generation Statistical Analysis Statistical Inference Confidence Intervals Hypothesis Testing Selected Simulation & Emulation Platform Network Simulators – ns3 Traffic Simulators – SUMO C-ITS Simulation Platform - iTETRIS C-ITS Experimentation Platform - Cohda Wireless MK5 Learning outcomes: To be able to design accurate methodologies for simulation and emulation studies. To be able to analyze results and draw statistically significant conclusions. To be able to use state-of-art C-ITS simulation, emulation or experimental platforms.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/emsim-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "ab53bf405c358c842a71424e204b33fb8b2fa9f81288ae34aaedd90a6410c40e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "FormalMet",
+      "titre": "FormalMethods-Formal specification and verification of systems",
+      "credits": 2.5,
+      "heures": "Nb hours: 21.00, at least 3 Lab sessions",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/formalmet-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course aims to provide students with tools that can help to design error-free software/hardware systems. The course gives both the theoretical foundations and the practical use of formal methods.",
+        "plan": "Modeling and formally analyzing systems: Students will learn the fundamentals of classical logic, deductive reasoning, theorem proving, automata theory, temporal logic and model checking. Practical application of formal methods: Students will learn how to use these methods, and apply them to build reliable systems in various domains. Learning outcomes: Be able to write unambiguous specifications and express properties of systems. Be able to reason about systems and to realise the demonstration of properties. Be able to use tools which integrate and automate the formal analysis.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/formalmet-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "036e04c4b5409638aedb7ead812ab58b25174fe8d0ab48421f940a3e92b62359"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "HWSec",
+      "titre": "Hardware Security",
+      "credits": 2.5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/hwsec-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course offers a survey of several well-known attacks targeting specific weaknesses of electronic devices (smart cards, computers, dedicated hardware cryptographic accelerators…) It shows how attackers can exploit the computation time, the power consumption, the electromagnetic emissions and other “side-channels” of a running system to retrieve embedded secrets like passwords or secret keys, that would otherwise remain inaccessible. It also presents attacks based on injecting faults (using lasers, voltage or clock spikes…) to force a system to compute erroneous results, and on exploiting these erroneous results to retrieve secrets. For each type of attack the conditions of success are explained and countermeasures are proposed.",
+        "plan": "· Side-channel attacks: how monitoring computation time or power consumption can reveal secrets. · Fault attacks: how erroneous results (accidental or purposely provoked) can reveal secrets. · Passive and active bus probing: how sniffing communications between hardware components can reveal secrets; how injecting forged data on these communication links can lead to privilege escalation and compromise a secured system. · The lectures and exercises are complemented by two lab sessions during which students experiment the efficiency of hardware attacks and try to protect the security target with appropriate countermeasures. Learning Outcomes · Understand how the statistical exploitation of data-dependent side channels (computation time, power consumption…) or of erroneous results can reveal secrets. · Be able to list the hypotheses that must hold for an attack to succeed, and to use this to design countermeasures. Be able to evaluate the efficiency of attacks (cost, time, probability of success) and countermeasures.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/hwsec-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "4379c917dae618623e276ed46b506eb65d363b4e31b6dfaecb3862059bf62271"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ImCod",
+      "titre": "Image & Video Compression",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/imcod-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Because multimedia data (in particular image and video) require efficient compression techniques to be stored and delivered, image and video compression is a crucial element of an effective communication system. This course covers the most popular lossless and lossy formats, introduces the key techniques used in source coding, as well as appropriate objective/subjective metrics for visual quality evaluation.",
+        "plan": "The course covers the following techniques, standards and metrics: Techniques: Entropic coding, Huffman Coding Run Length Encoding Dictionary data-based compression Predictive Coding Discrete Cosine Transform Block-matching Vector Quantization Wavelets Fractals. Standards: fax GIF, JPEG, JPEG2000 H.26x, MPEG-x (1, 2, 4); HEVC. Metrics: RMSE, PSNR wPSNR, SSIM Learning Outcomes: Become familiar with major image and video formats.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/imcod-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "516202e58ba2c99e9bb2ee374a405514834e0cae6517c047c646577ab024b03f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ImProc",
+      "titre": "Digital Image Processing",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/improc-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course aims at providing students with basic knowledge and practice about the use of computer algorithms to perform image processing on digital images. The two main objectives attached to Digital Image Processing (DIP) are to improve the visual quality of images and to automatically extract semantic information from visual data (e.g. object recognition).",
+        "plan": "The course includes a review of some important points of signal processing for digital images such as sampling, quantization, Fourier transform, filtering (noise reduction, edge detection), etc.; some key elements in human vision, color and image quality; the presentation of some popular image processing tools and techniques such as the Hough transform, mathematical morphology, optical flow and finally some basic notions in stereovision and 3D. Learning Outcomes: Discover the key techniques used in image and video processing. Become familiar with classical image processing tools and software.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/improc-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "8e392af48fa2a625db26ef49c6818352b1c54e894112113795200db2bf5afed8"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ImSecu",
+      "titre": "Imaging Security",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/imsecu-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Image & Video processing is part of many applications related to security: digital watermarking, steganography, image forensics, biometrics, and video surveillance. Digital Watermarking allows owners or providers to hide an invisible and robust message inside a digital Multimedia document, mainly for security purposes such an owner or content authentication. There is a complex trade-off between the different parameters: capacity, visibility and robustness. Steganography is the art and science of writing hidden messages (in a picture or a video) in such a way that no one apart from the sender and intended recipient even realizes there is a hidden message. Image Forensics includes two main objectives: To determine through which data acquisition device a given image is generated; To determine whether a given image has undergone any form of modification or processing. Biometrics: The security fields use three different types of authentication something you know, something you have, ore something you are: a biometric. Common physical biometrics includes fingerprints, hand geometry; and retina, iris or facial characteristics. Behavioural characters include signature, and voice. Ultimately, the technologies could find their strongest role as intertwined and complementary pieces of a multifactor authentication system. In the future biometrics is seen playing a key role in enhancing security, residing in smart cards and supporting personalized Web e-commerce services. Personalization through person authentication is also very appealing in the consumer product area. This course will focus on enabling technologies for Biometrics, with a particular emphasis on person verification and authentication based on or widely using image/video processing. Video surveillance is the monitoring of the behaviour, activities, or other changing information, usually of people to influence, manage, directing, or protecting. By default, for a better scene understanding, automatic image processing tools are used between acquisition/transmission and visualization or storage.",
+        "plan": "The course is composed of a series of six 3-hour sessions: Lecture on biometrics Lab. session on Eigenfaces Lecture on Digital watermarking, Steganography and Image Forensics Lab. session on Image Integrity Lecture on Video Surveillance Problem Session on past exams. Learning outcomes: Become familiar with major image and video processing tools and techniques for security applications.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/imsecu-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "d9984941da0f2d5d2b7af96e654703e641dea07d6f857486a045439af17fd2bf"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "InfoTheo_1",
+      "titre": "Information Theory 1",
+      "credits": 5,
+      "heures": "42 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/infotheo1-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Since 1948, the year of publication of Shannon’s landmark paper “A mathematical theory of communications”, Information theory has paved the ground for the most important developments of today’s information/communication world making it perhaps the most important theoretical tool to understand the fundamentals of information technologies. The main objective of this course is to provide an introductory-level coverage of Information Theory. Information theory studies the ultimate theoretical limits of source coding and data compression, channel coding, and reliable communications via channels, and provides the guidelines for the development of practical signal-processing and coding algorithms. The course is meant to provide an intuitive point of view and foundation for both research and practice.",
+        "plan": "We will cover the following topics from Cover and Thomas: An introduction to information theory Discrete entropy, joint entropy, mutual information, divergence The Asymptotic Equipartition Property Data compression, source coding: Huffman codes, universal data compression. Channel capacity and coding The channel coding theorem: communicating with zero probability of error Differential entropy and its properties Gaussian channel: Capacity of discrete-time Gaussian channels, correlated noise. Parallel Gaussian channels, multicarrier modulation via waterfalling Rate-distortion theory: Compression of Gaussian sources, vector quantization. Topics in network information theory: The multiple-access, the broadcast channel, and encoding of correlated sources.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/infotheo1-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "ee61909c5687aa9b180ce96118909883ddf897bfe360da18b8abb1b249881437"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "InfoTheo_2",
+      "titre": "Advanced Topics In Information Theory",
+      "credits": 2.5,
+      "heures": "Nb hours: 21 hours",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/infotheo2-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The purpose of this course is to introduce the student to new and exciting applications whose analysis and resolution will employ powerful yet simple information-theoretic tools. Such applications will be in the context of communications, distributed computing, compressive sensing as well as data science.",
+        "plan": "The basic structure of the course is as follows. First it will involve a basic study of various Information Theoretic Metrics, that include: Channel Capacity Degrees of Freedom e-Outage Capacity Reliability Metrics. Then the course will place emphasis on communication-related topics, by studying various Classical Channel Settings, such as: Multiple-Access Channels (Various performance regions) Class of Broadcast Channels Various Relay Channels (Capacity and outage results). Making the transition to data science, where indeed the nature of data is of crucial importance, the course will then involve the study of various Classical Source Settings, such as: The Slepian-Wolf approach Lossy Source Coding Semantic considerations. Subsequently the course will jointly explore communications and distributed computing by studying Advanced Network Information Theory, focusing on topics such as: Network Coding Index Coding and Caching Coded Distributed Computing. Finally, motivated by their sheer technological impact, the course will explore, time permitting, topics that involve various Information-theoretic Applications to Federated Learning and Compressed Sensing. Learning outcomes The main learning goal of this course will be to help the student employ simple mathematical tools stemming from information theory and statistics, in order to analyze and resolve various modern technological challenges in a variety of areas.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/infotheo2-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "2a69e5abf7a008efe427cb86dd653deb7e6ad74034f1d8c9c9d4acf82c6ead35"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "IntroAI",
+      "titre": "Introduction to Artificial Intelligence",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/introai-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course offers an introductory yet comprehensive survey of the foundational principles, methods, and applications of Artificial Intelligence (AI) for first-year engineering students. It traces the historical evolution of AI and builds an understanding of core learning paradigms, including predictive and generative modeling, decision-making systems, and modern large-scale architectures. Emphasis is placed on conceptual understanding, practical relevance, and critical thinking around the technological and societal implications of AI. A final practical component introduces students to the use of contemporary large language models and retrieval-based AI systems.",
+        "plan": "Foundations of AI – History, Concepts, and Architectures. Introduces the origins and evolution of AI, the shift from symbolic to data-driven methods, and the conceptual foundations of learning and deep neural architectures. Learning to Predict – Supervised Learning Concepts. Explains how AI systems infer input-output mappings from data using predictive models, highlighting key principles like training, generalization, loss minimization, and model complexity. Machines That Generate – Images, Text, and Creativity. Covers generative modeling approaches that produce new data, contrasting autoregressive and latent-based methods, and exploring how models learn to synthesize coherent content. Decision-Making AI. Presents agents that learn to act through interaction, introducing reinforcement learning, exploration-exploitation trade-offs, and preference-based feedback mechanisms. Engineering AI Systems – Hardware, Frameworks, and Pipelines. Surveys the computational infrastructure behind AI, including GPUs, software libraries, and model deployment workflows critical for training and inference. Ethics and Safety in AI. Examines societal and technical challenges of AI deployment, addressing issues like bias, transparency, control, and long-term safety. Practical AI – Using Large Language Models and Retrieval-Augmented Generation. Offers hands-on exposure to modern AI tools, showing how LLMs interact with structured knowledge via prompts and retrieval mechanisms. Learning Outcomes Describe the fundamental concepts of modern AI systems, including prediction, generation, and decision-making, and distinguish between the major learning paradigms that support them. Explain how AI models learn from data, including the roles of representation, supervision, evaluation, and system design in building effective learning systems. Identify and discuss key challenges in AI, including ethical risks, safety concerns, and the limitations of current technologies in real-world contexts.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/introai-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "afe670e9cb0d0e6e240cc858c84a797d61e7b023e962551c2a4c2a85c8cb8209"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "IntroArchi",
+      "titre": "Introduction to Computer architecture",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/introarchi-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course provides an overview of the architecture of microprocessor-based systems. It presents the main hardware and software components and the concept of Instruction Set Architecture (ISA) which can be considered as the hardware-software interface. It also shows how computer systems internally represent and process data. Its main goal is to explore the continuum between pure software concepts and the hardware components implementing them in the end. It is intended for students who never attended courses in computer architecture. Laboratory sessions allow students to discover the internal details of a computer system, and to observe the behavior during the execution of software applications..",
+        "plan": "· History of computers · Binary representation of data · Boolean logic, boolean logic gates, storage elements, registers · Combinatorial circuits, sequential circuits · Clock, clock frequency, the performance of microprocessors · Arithmetic and Logic Unit (ALU), Central Processing Unit (CPU) · Memory, addresses, load, store · Instructions, instruction set architectures · Assembly languages, assembler · High-level programming languages, compilation Labs on RISC-V architectures: observation of a processor during the execution of software applications, design of simple applications in assembly language. Learning Outcomes · Understanding of the structure of a computer system, its main hardware and software components, and their role. · Programming in assembly language. Understand how hardware and software interact.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/introarchi-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "d3d3e875aa5c07a10dabd529695586180ce684e4fb63deff2e29517b1f219b7b"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "IntroComp",
+      "titre": "Introduction to Computing",
+      "credits": null,
+      "heures": "Number of hours: 24h",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/introcomp-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course aims to provide first year students a set of practical and theoretical basic IT skills. We want to ensure that students have a good understanding of fundamental concepts that will be prerequisites for other IT-related courses, like Programming, Operating Systems and GIT project management. Students will learn how to use an UNIX operating system, from the shell usage to the most common commands. They will also be familiarized with the representation of numbers and data in Computer Science. They will be initiated to Bash scripting, and will learn to write small scripts to facilitate complex tasks. They will understand how to manage a project using GIT, from the project creation to its first release. Finally, they will be initiated to C programming, and learn how to use fundamental tools, like a compiler or a debugger.",
+        "plan": "The course will be divided into 8 sessions of 3 hours, covering 5 main topics: - UNIX basics: this session will introduce the most commonly used UNIX commands, the main mechanisms of Bash shell and some basic concepts of Computer Science (files, permissions, processes, users, …). - Data Representation: this session will cover the most common representations of numbers and data in memory. It will introduce conversions between various number bases (base 2, base 10, base 16), unsigned and signed integers, fixed point and floating point numbers and bitwise operators. - Programming Basics :this session will introduce some basic programming skills and terminology. It will familiarize students with Bash scripts, allowing them to automate basic tasks using an interpreted langage -GIT : this class aims to provide students a comprehensive overview of GIT tool, from the creation of a repository to branches management. It will provide the fundamental concepts to manage a project and work in team on a common codebase. - C Langage (4 sessions): This class will introduce basic concepts of C programming (e.g., variables, constants & types, arrays, conditions & loops, functions, pointers, structures & unions) and describe the use of tools like a compiler, a linker or a debugger. Learning Outcomes Manipulating the fundamentals of UNIX concepts and usage Understanding how numbers and data are represented in memory Learning basics of Bash scripting Understanding the main concepts of GIT and learning how to manage a project Learning fundamentals of C programming",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/introcomp-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "6673a4e5008db03c996e123d40eeec56f528bbb241272ae77c0b302e5c5f0fd9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "IntroNet_1",
+      "titre": "Introduction to Computer Networking and the Internet 1",
+      "credits": null,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/intronet1-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course provides a broad overview of computer networking, covering the application layer and transport layer. It covers basic concepts in computer networking as well as prominent Internet protocols. It is intended for students who have had no previous course in computer networking.",
+        "plan": "Overview of computer networks: Protocol layering, Internet, concepts of a communication network. Application layer: Web, E-mail, DNS, introduction to socket programming Transport layer: UDP, TCP, Principles of reliable transport, principles of congestion control Learning Outcomes: Mastering basic concepts of networking and the Internet; Develop an application communicating on top of a network; Analysis of DNS, TCP, and UDP traces (including experimental know-how with Wireshark).",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/intronet1-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "915bf25bb81373b32698c081339b1f4961bad8d0c6272bf3d129d7db0e96b937"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "IntroNet_2",
+      "titre": "Introduction to Computer Networking and the Internet 2",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/intronet2-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course provides a broad overview of computer networking, covering the Network layer, routing, and Link layer. It covers basic concepts in computer networking as well as the prominent lower layer of Internet protocols.",
+        "plan": "Network layer and routing: IPv4, addressing and CIDR, Link-state routing theory and OSPF, distance-vector routing theory and RIP Link layer: Error detection and correction techniques, multiple access protocols, LAN addressing and ARP, Ethernet, VLAN, Spanning Tree algorithm, WIFI. Learning Outcomes: Mastering basic concepts of the lower layers of networking and the Internet Analysis of IP traces (including experimental know-how with Wireshark) Able to set up a network using IP protocols.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/intronet2-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "57f7fe8b366b0e3492e98e78420263e82fbe33564dc69093a4c1a99bb7aa7891"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "IntroSec",
+      "titre": "Introduction to Cybersecurity",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/introsec-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course provides a comprehensive introduction to the fundamentals of cybersecurity, equipping students with the essential knowledge and skills to protect digital systems and information. Through seven focused lessons, the course covers the historical foundations of cybersecurity, modern techniques such as fuzzing and penetration testing, and key topics including cryptography, network security, malicious software, and phishing. Students will engage in practical exercises to identify vulnerabilities, secure systems, and respond to cyber threats. By the end of the course, participants will have a solid foundation in cybersecurity principles and practices, preparing them for further study or entry-level roles in the field..",
+        "plan": "Structure of the awareness raising Module 1 - History & Foundations(3hours) Overview of the evolution of cybersecurity. Key historical events and milestones in the field. Fundamental concepts: confidentiality, integrity, availability. Introduction to the cybersecurity threat landscape and defensive strategies. Module 2 - Fuzzing(3hours) Introduction to fuzzing as a software testing technique. Types of fuzzing: black-box, white-box, and grey-box. How fuzzing helps discover vulnerabilities. Tools and techniques commonly used for fuzzing. Module 3 - Cryptography(3hours) Basics of cryptography: encryption, decryption, keys. Symmetric vs. asymmetric cryptography. Common algorithms: AES, RSA, and hashing functions (SHA, MD5). Real-world applications of cryptography (e.g., HTTPS, email encryption). Module 4 - Network Security (3 hours) Module 5 - Malicious Software (3 hours) Module 6 - Penetration Testing (3 hours) Module 7 - Phishing (3 hours) Fundamentals of securing networks: firewalls, VPNs, IDS/IPS. Common network vulnerabilities and threats. Basics of secure network design and segmentation. Overview of Wi-Fi security and best practices. Types of malware: viruses, worms, ransomware, trojans. How malware spreads and impacts systems. Techniques for detecting and removing malware. Overview of modern anti-malware tools and solutions. Adversary Modeling The pen testing lifecycle Common tools: Metasploit and Nmap. Legal and ethical considerations in pen testing. Social engineering Understanding phishing and its variations (spear-phishing, vishing, etc.). Techniques used by attackers in phishing schemes. Recognizing and mitigating phishing attempts. Learning Outcomes: Understand the Historical and Conceptual Foundations of Cybersecurity Apply Fuzzing Techniques to Identify Vulnerabilities Demonstrate Knowledge of Cryptographic Principles and Applications Secure Network Systems Against Common Threats Differentiate between types of malware and their behaviors. Perform Basic Penetration Testing Detect and Prevent Phishing Attacks",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/introsec-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "d7bb80e9cf9fc1c1915ef434e78f10047c2c95ec2018f5828185f2aaded16586"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "IntroStat",
+      "titre": "Introduction to statistics",
+      "credits": 2.5,
+      "heures": "Nb hours: 21 hours",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/introstat-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Statistics is a methodology for inferences about a population from a finite sample. It is a basis for many areas of science and engineering, including data science, machine learning and artificial intelligence. This course teaches fundamental statistical concepts in a mathematically rigorous but self-contained way, emphasising its connections with other fields such as causal inference, design of experiments, information theory and machine learning.",
+        "plan": "The course starts with probability theory, defining random variables, probability distributions and other key concepts from a measure-theoretic viewpoint. It then teaches the basics of statistical estimation, focusing on the simple but illustrative example of estimating the mean of a population from a finite sample. The emphasis will be on the bias and variance of a statistical estimator and its consistency in estimating the true population mean for increasing sample sizes. How these concepts play key roles in fields such as causal inference and machine learning will also be explained. The course then introduces parametric models and maximum likelihood estimation (MLE). The emphasis will be on understanding conditions for MLE to consistently estimate the ``true parameter’’ as the sample size increases and on understanding what it means by ``true parameter.’’ For the latter, it will be shown that MLE is equivalent to minimising the Kullback-Leibler divergence between the true and model probability distributions. This equivalence enables understanding what MLE does when the true distribution is not realisable by the parametric model. These topics help one to understand more complex models in statistics and machine learning. Lastly, the course teaches hypothesis testing, starting from an illustrative example of Fisher’s ``tasting tea’’ experiment, where the hypothesis to be tested is that a person’s tasting ability to distinguish the two ways of pouring milk into a tea: tea first or milk first. Randomisation will be shown to be the key to testing the hypothesis. Similar hypotheses appear in various scientific and industrial contexts, such as when investigating the effectiveness of a new medical treatment in curing disease, the effectiveness of a new advertisement policy to increase revenue, and so on. The course explains key concepts such as null and alternative hypotheses, significance levels, p-values critical regions, type-1 and type-2 errors and the test power. Learning outcomes: Understanding mathematical definition of probability; key concepts in statistical estimation, such as consistency, bias and variance; maximum likelihood estimation, parametric models under model well-specification and misspecification, connection to Kullback-Leibler divergence; procedure of hypothesis testing, meaning of p-values and significance level, randomised experiments..",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/introstat-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "3fb647547648ce00c3e40ce67d0ecc0a7b06bf2de505b6511007e4b992691ae3"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MALCOM",
+      "titre": "Machine Learning for Communication systems",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/malcom-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course introduces fundamental concepts in machine learning with applications to networked systems and the Internet of Intelligent Things (IoT). Students will gain foundational knowledge of cutting-edge methods, including autoencoders, deep generative models, and reinforcement learning. They will also get familiar with fundamental information-theoretic frameworks (e.g., information bottleneck) and theoretical principles. We will also introduce large-scale distributed and decentralized learning over wireless networks, in particular under constraints (completion time, radio resources, computational efficiency, etc.). Finally, we highlight key theoretical and practical challenges, together with emerging topics, such as trustworthiness, fairness, and energy efficiency.",
+        "plan": "1. Machine Learning Techniques Preliminaries & Recap on ML basics Basic fundamentals of deep learning Autoencoders and End-to-End Communication Systems Deep Generative models (VAEs and GANs) Applications to autonomous networked systems and Internet of Intelligent Things (IoIT) 2. Theoretical Aspects Information theoretic measures Statistical distances Information bottleneck and rate distortion theory 3. Distributed Machine Learning over Networks Distributed optimization in resource-constrained systems Communication-Efficient Distributed Edge Learning Federated learning Decentralized learning Low-latency and on-device AI Large-scale optimization Learning outcomes: Understand the fundamentals of machine learning and deep learning Be able to apply learning algorithms to communication problems and networked systems Understand the communication aspects involved in distributed edge learning Be able to follow recent developments and emerging directions in ML theory and applications.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/malcom-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "8403e9cd58982cdd9046e570ccf21df6480ccef4a14ac33d4a8360e79f0d8b39"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MALIS",
+      "titre": "Machine Learning and Intelligent System",
+      "credits": 5,
+      "heures": "42 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/malis-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective of this course is to give students a solid background in Machine Learning (ML) techniques. ML techniques are used to build efficient models for problems for which an optimal solution is unknown. This course will introduce the basic theories of Machine Learning, together with the most common families of classifiers and predictors. It will identify the basic ideas underlying the mechanism of learning and will specify the practical problems that are encountered when applying these techniques, optimization, overfitting, and validation, together with possible solutions to manage those difficulties.",
+        "plan": "Introduction to learning Supervised learning: Linear methods for regression Linear methods for classification Support vector machines Decision trees Ensemble learning: Neural networks Learning theory, validation, overfitting and regularization Unsupervised learning: Clustering, K-means Dimensionality reduction, PCA Learning outcomes: Master the fundamentals of Machine Learning Understand the most common families of classifiers and predictors Be able to apply ML algorithms to practical problems",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/malis-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "713ab5a90989668b56b0143a0a822cd1f2aab69e0921801e50d2439821b07542"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MPC",
+      "titre": "Multiparty Computation and Blockchains",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/mpc-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The goal of this course is to introduce the students to the basic concepts of secure multiparty computation, the foundational MPC protocols and more advanced blockchains protocols.",
+        "plan": "The simulation paradigm, security models for MPC (semi-honest security, malicious security) Garbled Circuits and 2PC, Oblivious Transfer (semi-honest security, malicious security, malicious security with aborts), Commitment schemes Secret Sharing Schemes (SSS) (Additive Secret Sharing, Shamir’s Secret Sharing) Semi-honest MPC based on SSS (GMW; BGW) Cryptographic compilers (GMW compiler from semi-honest to malicious security), Zero-Knowledge Proofs, Coin-Tossing protocols Foundational concepts of Blockchains (permission-less vs permissioned, Sybil attack, Distributed Ledger, Chernoff Bound, Blockchain Backbone) Proof-of-work based Blockchains Proof-of-stake based Blockchains Learning Outcomes: The students will be able to reason about the security requirements of cryptographic protocols The studends will understand formal definitions of security The students will be able to design protocols that are secure. The students will be able to verify that a protocol is secure according to a formal definition. Have a basic knowledge of the most known MPC and Blockchains protocols",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/mpc-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "77ab992d82470380d843609dac21f22b0fd71f5ad47110e7ef083866e7c9a2f1"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MathEng",
+      "titre": "Essential Mathematical Methods for Engineers",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/matheng-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course aims to present a treatment of mathematical methods suitable for engineering students who are interested in the rapidly advancing areas of signal analysis, processing, filtering and estimation. Significant current applications related to, e.g., speech and audio, music, wired and wireless communications, instrumentation, multimedia, radar, sonar, control, biomedicine, transport and navigation. The course presents a study of linear algebra, probability, random variables, and analogue systems as a prerequisite to material relating to sampled-data systems. Time permitting, the final part of the course covers the concepts of random processes, the analysis of random signals, correlation and spectral density.",
+        "plan": "Linear algebra Probability and random variables Signal representation and system response Time domain description and convolution Transfer function and system characterization Sampled data systems and the z-transform The discrete Fourier transform Learning Outcomes: To provide students with knowledge of core mathematical methods which are essential for all engineers; To provide students with the necessary grounding for other technical courses at EURECOM; To assist the student in gaining confidence in the application of mathematical methods to solving practical problems.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/matheng-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "328e7ce1b9b2e8548601fc9912c525c6a23be4b8fe33086093336dc863f2e118"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MobCom",
+      "titre": "Mobile communication techniques",
+      "credits": 5,
+      "heures": "42 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/mobcom-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The goal of MOBCOM is to provide a fundamental understanding of mobile communication systems. The course will seek to describe the key aspects of channel characteristics/modeling, of communication techniques, and to describe the application of these techniques in wireless communication systems.",
+        "plan": "Physical channel modeling, input/output channel models, Time and frequency channel coherence Statistical channel modeling. Detection in fading channels, degrees of freedom, effects of channel uncertainty Diversity techniques (time/antenna/frequency diversity, space-time codes). OFDM, channel estimation. Capacity of AWGN and fading wireless channels Multi-user capacity and opportunistic communications, Uplink/downlink AWGN channel, uplink/downlink fading channel Multiuser diversity, multi-node networks. Learning Outcomes: To provide a fundamental understanding of mobile communication systems. The course will seek to describe the key aspects of channel characteristics/modeling, of communication techniques, and to describe the application of these techniques in wireless communication systems. The course will cover recent research developments, such as opportunistic communications, basic aspects of MIMO communications, and OFDMA. Specific topics will include basic properties of multipath fading, diversity techniques, multiple access and interference management, fundamental capacity exposition and opportunistic communications. Emphasis will also be paid on coding, and different classical and modern techniques that help us understand how some of the capacity results that we had can be achieved in practice. Emphasis will be given on classical and convolutional codes, and some aspects of other advanced codes will also be covered.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/mobcom-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "996594939239c710b85d604b57dd2637dc87982bd9719fec5b0b0f9bd7afc5ce"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MobMod",
+      "titre": "Mobility Modeling",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/mobmod-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "(Course for Post Master and International Master students only). The module teaches state-of-the-art of the ling techniques for vehicular mobility. The objectives are first to describe the challenges of close-to-reality random models for vehicular mobility, then to introduce the concepts of vehicular traffic flow models and Origin-Destination (O-D) Matrices for trip and path planning. Finally, it trains on best practices to apply these concepts for realistic vehicular traffic modeling on vehicular traffic simulators.",
+        "plan": "Random Mobility Modeling Random Waypoint Steady-State Distribution & Palm Theory Vehicular Flow Modeling Micro-, Meso-, Macro- Modeling Fundamental Flow Diagrams Vehicular Traffic Modeling Trip & Path Planning O-D matrices Advanced Topics: Analysis of Mobility Patterns & Impact on Communications Behavioral Mobility Models Pedestrian, Motorcycles, non-physical models… Learning outcome: To be able to analyze the basic properties of random mobility To be able to understand vehicular traffic flow modeling & vehicular trip planning To be able to apply these concepts for realistic scenario design and analysis on traffic simulators",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/mobmod-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "e87e5721d732d382443b73bc903291a241776f502176db3bd2d0389f827d88b8"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MobSys",
+      "titre": "Mobile communication systems",
+      "credits": 5,
+      "heures": "42 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/mobsys-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course presents a series of mobile systems in their entirety to synthetize the knowledge gained in more fundamental courses. It explores current and emerging standards and follows the evolution of various mobile services.",
+        "plan": "2G system: GSM overview The Circuit Switched approach: Global procedures to handle Mobility and Mobile phone Calls Radio Interface Architecture 4G systems: LTE Network Architecture 3GPP LTE Core Network, Mobility procedure, Radio Interface architecture and protocols, All IP architecture: IP Multimedia Subsystem (IMS) Learning Outcomes: be able to Identify the basic functions of a radio protocol stack, and the functions of the mobile core network be able to analyze GSM traces on the radio interface for the various procedures (location update, voice calls, handover, ...) be able to analyze LTE traces in the core network for the attachment procedures and handover.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/mobsys-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "1b37da0ce40cd09b03d5e32e419f58e5529363b1d7375342155194ccc2c5790e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MobWat",
+      "titre": "Wireless Access Technologies",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/mobwat-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This module addresses the access methods in Wireless Local Access Networks (WLAN). The basic contention and management mechanisms are detailed. Current and emerging standards of WLAN toward 5G are also presented.",
+        "plan": "Wireless Local Access Network Basics IEEE 802.11 Family of standards IEEE 802.11 MAC IEEE 802.11 PHY WLAN extensions Vehicular WiFi – IEEE 802.11p WiFi MIMO – IEEE 802.11n WiFi Giga – IEEE 802.11ac/ad Advanced Topics... WiFi OFDMA – IEEE 802.11ax WiFi-Direct 3GPP LTE D2D Learning Outcomes: To be able to identify the basic functions of the IEEE 802.11 WLAN as well as the basic function of a WIFI network. To be able to understand the challenge of the WLAN contention-based channel access methods.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/mobwat-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "aef7949c4f9cfbb33bcc4c15abf8de18ad9cd9bb49283d29960883af3b2aca2e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MobiCore",
+      "titre": "Next generation Mobile Core Network",
+      "credits": 2.5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/mobicore-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The core network is a key component of the next generation of mobile networks. It is in charge of many functions such as authentication, registration, mobility handling, session and user plane establishment and management. It has undergone several evolutions in the last decade, particularly with the advent of 5G and 6G. The latter has completely changed the architecture of the core network, embracing the Service-Based Architecture (SBA), which is well-known in Internet and TCP/IP networks. This evolution is mainly due to the evolution of 5G and 6G use cases that require high flexibility and scalability of the core network functions to adapt to the new requirements that they impose, such as low latency, high bandwidth, high number of subscribers, high mobility, etc. In this course, we will study the mobile network from the architectural perspective and the evolution from point-to-point model used in 4G to the SBA model of 5G and 6G. We will review the different Non-Access Stratum (NAS) procedures covering authentication, registration, mobility, and session management. We will also discuss how the user plane is established and data forwarding using the PFCP and GTP protocols. Finally, we review the evolution towards more intelligent core networks enabling Machine Learning (ML) through the NWDAF function. The course is a mix of theory and lab sessions.",
+        "plan": "4G Core Network: Point to point architecture 5G Service-Based Architecture: Architecture, Network Functions, Virtualization Non-Access Stratum: Authentication and Registration procedures, Mobility management, Session establishment User plane: PFCP, GTP 6G functions: NWDAF, CAPIF, etc.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/mobicore-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "061c7b809b06d1370a6810b4cf6785bd5aa2b894dfa2ad99db8d1d0e9294fe43"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MobiSec",
+      "titre": "Mobile Systems and Smartphone Security",
+      "credits": 5,
+      "heures": "42 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/mobisec-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course will discuss all relevant aspects related to mobile systems security. Mobile devices have revolutionized users' lives, and more than two billion mobile devices have been sold to date. Unfortunately, these devices, their operating systems, and the applications running on them are affected by security and privacy concerns. This course will be hands-on and will cover topics such as the mobile ecosystem, the design and architecture of mobile operating systems, rooting and jailbreaking, application analysis, malware reverse engineering, malware detection, vulnerability assessment, automatic static and dynamic analysis, and exploitation and mitigation techniques. While this course will mostly focus on Google's Android OS (its open nature makes it possible to have more interesting exercises and projects), it will also cover technical details about Apple's iOS as well.",
+        "plan": "Introduction to mobile devices and mobile security App development and Android framework API Android architecture and security design Attacking mobile devices: the attack surface Mobile malware App analysis and reverse engineering Static and dynamic analysis Malware analysis and detection Vulnerability detection and patching Research in mobile security Learning outcomes: Successful students will acquire a solid foundation, for both the theoretical and technical aspects, to independently understand and critically think about topics related to mobile security systems. Students will be able to independently perform malware analysis, reverse engineering of closed-source apps, vulnerability assessments, and develop simple program analysis tools. The students will also have a chance to tamper with the internal Android OS so that they can develop and run custom versions of the OS on their devices.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/mobisec-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "d146f41216eb7e30ed932f52838a1427106f3b61b117f1a952b4a5c484ba5262"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "Netsoft",
+      "titre": "NetWork Softwerization",
+      "credits": 5,
+      "heures": "Number of hours: 42 hours",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/netsoft-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The architectures of networks and service delivery platforms are subject to an unprecedented techno-economic transformation. This trend, often referred to as Network Softwarization, will yield significant benefits in terms of reducing expenditure and operational costs of next-generation networks. The key enablers are Network Function Virtualization (NFV), Software-Defined Networking (SDN), Cloud and Edge Computing. This course will cover the principle of Network Softwerization by introducing and detailing the concepts of SDN, NFV and Cloud Computing (focusing on the IaaS model and Edge Computing). Besides covering the theoretical aspects, the course will provide an overview of the enabling technologies, and how combining these concepts will allow building flexible and dynamic virtual networks tailored to services.",
+        "plan": "Software Defined Networking: Concepts, Network Operating System (NOS), Northbound API (ex. REST), Southbound API (ex. OpenFlow). Cloud Computing: IaaS, multi-tenancy, link and node virtualization, Open Vs witch (OVS), Edge Computing, containerization. Network Function Virtualization: ETSI architecture, Virtual Network Function (VNF) concept, Orchestrations, Cloud Native concept, Container Network Function (CNF). Learning Outcomes Be able to control a network using a NoS (SDN controller). Be able to deploy a virtual network architecture. Be able to configure and run a cloud native functions",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/netsoft-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "3d6d147670b82ee5f912b6b97a694593e790c4981269593a407e28a330f0793a"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "OS",
+      "titre": "Operating systems",
+      "credits": 5,
+      "heures": "42 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/os-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Would you like to investigate beyond the surface of Windows, MacOS, Linux, and Android? Fed up with not understanding the origin of segmentation faults, why you need to eject a USB key before physically removing it, or why/how your Android system can execute Pokemon Go and Snapchat at the same time? You want to delve into the details of the inner workings of the Linux kernel? Join us to discover the power of Operating Systems!",
+        "plan": "From basic to advanced concepts - BIOS, interrupts, scheduling, timers -, you will gradually enter into fundamental and practical elements of OS. In labs, you will experiment with advanced functions provided by Operating Systems, and also modify the Linux kernel. In the project, you will program real-time applications for robots running Linux, and compete against each other in an ultimate battle for OS supremacy. Don't panic, OS masters will assist you! Learning Outcomes: Fundamentals of Operating Systems: processes, threads, synchronization techniques, scheduling policies, management of memory, device drivers Fundamentals of Real-Time Operating Systems: real-time scheduling, timers, programming with POSIX, real-time programming with Linux Practical use of functions provided by Operating systems: use of system calls in different domains e.g. process management, input/output. Real-time programming of robots.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/os-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "c19db300dd97fada352d9f50c9906bcb42f7a0a2b5dc303a5536f736384c4491"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "Optim",
+      "titre": "Optimization Theory with Applications",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/optim-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course explores optimization techniques with a focus on convex, non-convex optimization, Stochastic Gradient Markov Chain Monte Carlo (SG-MCMC) methods, evolutionary algorithms, and reinforcement learning. The curriculum combines theoretical lectures with practical laboratories to equip students with both the knowledge and skills needed to apply optimization techniques in various fields.",
+        "plan": "Topics Breakdown: Introduction to Optimization Theory: Introduction of convex optimization. Common techniques for convex problems. Introduction to non-convex optimization: challenges. Laboratory: Introduction to python optimization software and tools. Solving basic convex optimization problems using numerical methods. (This is easy but shows how when you go non-convex life is harder) Stochastic Gradient Descent (SGD) and its Variants Theory: Review of SGD. Continuous time perspective: SGD as a stochastic differential equation. Variants of SGD: momentum, Nesterov acceleration, and Adam. Laboratory: Implementation of SGD and its variants. Empirical comparison of different optimization techniques on benchmark problems. Bayesian Optimization and Stochastic Gradient MCMC (SG-MCMC) Methods Theory: Fundamentals of Bayesian optimization. Continuous time Markov processes. Introduction to SG-MCMC methods. Applications of SG-MCMC in optimization. Laboratory: Implementing SG-MCMC methods. Practical applications of Bayesian optimization. Optimization \"Through the Void\" (Gradient-Free Methods) Theory: Introduction to gradient-free optimization methods. Subgradients: SGD variants Evolutionary algorithms: principles and applications. Perturbation-based parameter updates. Laboratory: Implementation of evolutionary algorithms. Case studies: optimizing functions without gradients. Reinforcement Learing applications to Optimization Theory: Lack of an available loss function Risks of optimizing for unintended outcomes. Methods to incorporate human feedback Laboratory: Practical implementation of RL with human feedback. Analyzing outcomes and potential biases in feedback-driven systems. Training vs. Testing Loss Landscapes in Machine Learning Theory: Understanding the differences between training and testing loss landscapes. Generalization and overfitting: causes and consequences. Techniques to mitigate overfitting: regularization, dropout, and cross-validation. Case studies: analyzing loss landscapes in real-world machine learning models. Laboratory: Visualization and analysis of training vs. testing loss landscapes. Implementing regularization techniques to improve generalization. Evaluating model performance on different datasets. Learning Outcomes: Distinguish between convex and non-convex problems, solving basic convex tasks via numerical tools. - Implement and tune stochastic gradient descent (SGD) variants, interpreting them through a continuous-time lens. - Deploy Bayesian optimization and SG-MCMC for black-box objectives, grasping theoretical foundations and applications. - Apply evolutionary algorithms and other gradient-free methods to non-differentiable tasks, comparing them with subgradients - Handle optimization scenarios lacking explicit loss functions in reinforcement learning, incorporating human feedback while mitigating unintended outcomes. - Differentiate training from testing loss landscapes, relate sharpness/flatness to overfitting, and employ regularization or visualization for better generalization.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/optim-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "8b19fdcfd1fbaf1b55e4265541aee067b38c996233e2cdb2223c0b406782e4a9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "PlanTP",
+      "titre": "Transportation Planning",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/plantp-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This module addresses mechanisms and strategies to model multi-modal transportation. The objectives are first to introduce concepts of population modeling. Second, it extends graph theory concepts for modeling heterogeneous transportation networks, in particular public transport networks. Mechanisms for activity and demand modeling for multimodal transportation will also be discussed. Finally, this lecture trains on best practices to apply these concepts for efficient multimodal transportation planning on vehicular traffic simulators.",
+        "plan": "Graph Theory Shortest Trip Planning Nearest Neighbor Planning Population Modeling and Analysis Multi-modal transport theory Activity-based Modeling Demand Modeling Public Transportation Planning Public network modeling Multi-modal mapping Advanced Topic in Transport Planning Learning outcomes: To be able to understand strategies and benefits of population modeling To be able to analyze heterogeneous transportation networks To be able to design activity-based modeling for multi-modal transportation To be able to apply these concepts for multimodal transport planning on traffic simulators",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/plantp-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "84b52413f1f46feb76a3980ab91b8dfcad7e12702e06cb11c3935aae5d7ae6a0"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ProtIOT",
+      "titre": "Iot Communication Protocols",
+      "credits": 2.5,
+      "heures": "25 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/protiot-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The Internet of Things (IoT) introduces unique challenges in achieving efficient, reliable, and scalable connectivity for resource-constrained devices, such as those requiring low power, long-range communication, and cost-effectiveness. This course explores Low Power Wide Area Networks (LPWANs), a family of technologies designed to connect a large number of devices under strict requirements for power consumption, distance, and indoor penetration. The course is structured around two key categories of LPWAN technologies: LPWAN for Unlicensed Spectrum: Protocols such as LoRa and SigFox, focusing on their architecture, operation, and use cases. Cellular LPWAN for Licensed Spectrum: Standards developed by 3GPP, including LTE-M and Narrowband IoT (NB-IoT), with emphasis on their spectrum usage, cost efficiency, and role in IoT applications. Additionally, the course introduces complementary IEEE 802.15.4-based technologies such as ZigBee, Wi-SUN, and 6LoWPAN, alongside emerging LPWAN protocols and IoT-specific network solutions like Thread and LoRaWAN. By blending theoretical insights with practical analysis, students will gain a deep understanding of LPWAN technologies and their applicability to IoT scenarios, preparing them to design and deploy energy-efficient, long-range IoT systems.",
+        "plan": "This course provides an in-depth exploration of Low Power Wide Area Network (LPWAN) technologies, which are designed to connect large numbers of IoT devices under constraints such as low power consumption, long-range communication, cost efficiency, and limited device complexity. The topics covered include: Introduction to IoT: A foundational overview of IoT concepts, lifecycle, and device categorization to set the stage for understanding LPWAN technologies. IEEE 802.15.4 and Related Protocols: Principles of the IEEE 802.15.4 stack, including its physical and MAC layers, frame formats, and channel access mechanisms (e.g., CSMA/CA). Extensions like 802.15.4e, which improve functionality through time-slotted channel hopping and enhanced scheduling. Introduction to ZigBee, including its architecture, profiles, and addressing schemes. 6LoWPAN: An adaptation of IPv6 for low-power networks, covering its architecture, compression mechanisms, and header management. Usage scenarios and challenges, such as neighbor discovery and forwarding mechanisms. LPWAN for Unlicensed Spectrum: Protocols such as LoRa and SigFox, focusing on their protocol stacks, coverage, use cases, and spectrum management. Detailed examination of physical layer technologies like chirp spread spectrum, duty cycle constraints, and adaptive data rates. Cellular LPWAN for Licensed Spectrum: Standards such as LTE-M and Narrowband IoT (NB-IoT), exploring their spectrum access, energy efficiency, and coexistence with legacy LTE networks. Other IoT Connectivity Solutions: Emerging protocols like Thread and Wi-SUN, and extensions of IEEE 802.15.4 such as Wi-Fi for IoT (802.11ah). By the end of the course, students will understand the principles, architectures, and practical applications of LPWAN technologies, enabling them to design and implement scalable, energy-efficient IoT networks. Learning outcomes: By the end of this course, students will be able to: Understand LPWAN Principles: Explain the key principles and characteristics of Low Power Wide Area Networks (LPWANs), including their design goals, trade-offs, and application scenarios. Analyze IEEE 802.15.4 and Related Protocols: Evaluate the architecture, components, and extensions of IEEE 802.15.4-based technologies (e.g., ZigBee, 6LoWPAN) and their role in enabling low-power IoT networks. Explore Unlicensed LPWAN Technologies: Understand the protocol stacks, physical layer techniques, and real-world applications of unlicensed LPWAN technologies such as LoRa and SigFox. Examine Cellular LPWAN Standards: Assess the features, benefits, and limitations of cellular-based LPWAN technologies like LTE-M and Narrowband IoT (NB-IoT) in IoT deployments. Compare and Contrast LPWAN Protocols: Identify the strengths and weaknesses of different LPWAN technologies, and recommend appropriate solutions for specific IoT use cases. Design and Evaluate IoT Networks: Apply the knowledge gained to design, analyze, and evaluate IoT networks using LPWAN technologies, considering factors like power consumption, scalability, and spectrum use. Gain Awareness of Emerging IoT Connectivity Solutions: Explore upcoming IoT network solutions such as Thread, Wi-SUN, and IEEE 802.11ah, and their potential impact on IoT ecosystems. Develop Problem-Solving Skills: Utilize theoretical and practical knowledge to solve real-world problems involving LPWAN technologies and IoT network design.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/protiot-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "fbfc7b4cc19bb353574d62bfb41e88b9eb93ca4fb3d223f94137174eefd7d22f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "QUANTIS",
+      "titre": "Quantum Information Science",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/quantis-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Interested in learning how to communicate using quantum bits? Curious about how quantum algorithms and quantum computers work? This is an introductory course to quantum communication, computation, and information processing. We will cover various aspects of quantum information science and systems, introducing in a simple manner key principles and concepts, which are often considered “hard” or mysterious. After a brief overview of quantum technology, the course starts with a concise introduction of key principles of quantum mechanics. Then, we cover fundamental aspects of quantum information, such as qubit, entanglement, Bell inequalities, and EPR (Einstein-Podolsky-Rosen) paradox, as well as of quantum communication (noise, quantum channels, decoherence, von Neumann entropy, Holevo capacity). We also present basic principles of quantum computing and study key quantum algorithms (e.g., Shor’s, Grover’s, quantum Fourier transform). Finally, we discuss potential applications and emerging topics, such as quantum AI and quantum/ post-quantum security. Previous exposure to quantum mechanics is not required. All necessary concepts and mathematical formalism are taught during the first lectures.",
+        "plan": "The course will cover the following topics: Introduction: history, overview, applications, challenges, and state-of-the-art implementations. Elements of Quantum Mechanics: state, measurement, spin, density operators, tensor products, unitary transformation, Hilbert spaces, Dirac and bracket notation. Foundational aspects: quantum information, qubits, entanglement, teleportation, Bell inequalities, Einstein–Podolsky–Rosen paradox, superdense coding, quantum Zeno effect. Quantum Communication: quantum noise and quantum channels, decoherence, no-cloning and no-communication theorems, quantum repeaters. Quantum Information Theory: information and entropy (classical and quantum), the capacity of quantum channels (Holevo-Schumacher-Westmoreland (HSW) and Lloyd-Shor-Devetak (LSD) coding theorems). Quantum algorithms: Shor’s factoring, Grover's search, quantum Fourier transform, Deutsch-Jozsa algorithm. Quantum computation: circuits and universal gates, complexity, challenges of scalable quantum computing. Special topics: quantum Internet, quantum AI, quantum security. Learning Outcomes: Understand the foundational concepts of quantum information science. Familiarize with the terminology, principles, and mathematical formalism of quantum systems. Understand the theoretical and algorithmic aspects of quantum communication and computation. Be able to follow recent developments in quantum technology and its applications.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/quantis-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "619dd7c9f8aa2ec9dbb55feb9c484231937a13c56b6c51b2a9dcb6d4210e9966"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "QuantiP",
+      "titre": "Quantum Information Processing",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/quantip-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Quantum information is shaping a new revolution in information processing. Indeed, a series of landmark findings over the last few decades have demonstrated that the unique behaviour of sub-atomic particles or qubits can be exploited to yield unparalleled advantages in security, computing, communication and control. In fact, security protocols such as QKD and the algorithms such as Shor’s factorization theorem accomplish tasks hitherto believed impossible. These suggest that we are at the cusp of a new age in information processing. The developed world is investing huge resources to get ahead in the quantum race. This has resulted in tremendous opportunities in research, birth of new new quantum computing divisions in established companies and spurt of new companies. All of this present a great opportunity to build successful research and technology-based careers in quantum information processing. Going further from (the Fall25 half-semester course) QUANTIS, QUANTIP will further discuss a broad range of new topics that expose the audience to greater depth and wider applications. QUANTIP will be self-contained and will present all the required preliminaries. Even if you have not taken QUANTIS for credit you will still be able to follow everything presented in QUANTIP and you will have no problem doing and understanding well in QUANTIP even if you did not sit through QUANTIS.",
+        "plan": "Similar to QUANTIS, QUANTIP will be contain security protocols, computing algorithms and communication techniques and will therefore be useful for all students irrespective of their major. The course contents will be divided into four modules. Module A (Basics): The first module will focus on the fundamentals. In QUANTIS, we presented the axioms in the pure state form. In this module, we will enhance our understanding by presenting the density operator formalism. The notions of purification, quantum evolutions will be presented. The next topic of interest will be distance measures which quantify the similarity/dissimilarity of quantum states. Module B (Computing): The Shor’s integer factorization algorithm is considered as one of the cornerstone of quantum computing. Our goal here is present the Shor’s factorization algorithm. We first describe the quantum computation classes and connect them to the classical models of computation. Analogous to P, NP, NP complete classes, we present the QP, BQP and other computation classes. Towards presenting the Shor’s factorization algorithm, we shall first discuss the quantum Fourier Transform. Followed by this, we discuss both Shor’s factorization and the discrete Logarithm problem. Module C (Security) : We will describe the main quantum security protocols based on BB84 protocol. Several variants of the BB84 protocol and a thorough analysis of the security It provides and bounds on information leakage will be discussed. Module D (Communication): The notion of quantum evolution and density operators discussed in Module A will lead us to the ubiquitous problem of decoherence. Quantum states are “fragile” and continually decohere. This is analogous to noise on classical channels. Just as we design classical error correcting codes like Hamming, LDPC and Turbo codes, protecting qubits from decohering entails designing quantum error correction codes (Q-codes). We shall present the different Q-Codes such as stabilizer codes, CSS codes and such. Quantum codes are used in all fields – computing, communication and security. Our next topic will involve communicating classical and quantum information on quantum channels. We shall develop the necessary ideas to discuss ways to communicate classical and quantum information on quantum channels.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/quantip-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "1ebc8983513d26309f07254d85d973a739a3be0e7922054261af67be4d2d9700"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "Radio",
+      "titre": "Radio engineering",
+      "credits": 5,
+      "heures": "42 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/radio-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course treats the subject of modern radio engineering, focusing on the design, analysis, and operation of modern RF systems. Topics include RF architectures for base-stations and mobile terminals, with an emphasis on amplifiers, noise figure, receiver sensitivity, and emission masks, as well as the non-linear characterization of RF components. Students will delve into propagation modeling and simulation, examining path loss, shadowing, multipath propagation, and statistical characterizations, alongside time and frequency-selective properties of radio transmission. The course also covers key aspects of cellular architectures, including link budget analysis, cellular coverage, duplexing strategies, multiple-access methods, network topologies, and handover strategies. Through a combination of theoretical foundations and practical applications, students will gain the skills to design and optimize radio communication systems for robust and efficient wireless connectivity. Three practical lab sessions using typical RF equipment and measurement tools are offered..",
+        "plan": "Introduction, history of mobile communications, technical requirements and limitations, and technical challenges. Definition and revision of some basic terms, such as thermal noise, amplifiers, noise figure, receiver sensitivity, fading margin, path loss, link budget Antennas and propagation Propagation Measurements, Modelling and Simulation: Models for path loss, shadowing, multipath propagation. Time, frequency, and spatial properties of radio channels (MIMO). Cellular Architectures : Link budget analysis, cellular coverage, duplexing strategies, multiple-access methods, network topologies, hand-over strategies. Three practical lab sessions analyzing real measurements A guest lecture on state-of-the art LTE network planning by Infovista, creator of the Mentum Planet tool is organized if possible Learning outcomes: To be able to do a simple link budget analysis and planning of a wireless system Know the technical limitations and possibilities when building a wireless system Ability to analyze and interpret channel measurements Know which channel model is adapted best to my requirements and how to implement it Understand basic cell planning tools",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/radio-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "951c7004e878ee75d64d5f7268b040f61a9008eeed25459fd5e0db6febfd5289"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ReLearn",
+      "titre": "Basics on reinforcement learning",
+      "credits": 2.5,
+      "heures": "Number of hours: 21 hours",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/relearn-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Reinforcement Learning (RL) has recently emerged as a powerful technique in modern machine learning, allowing a system to learn through a process of trial and error using feedback. It has been succesfully applied in many use-cases, including systems such as AlphaZero, that learnt to master the games of chess, Go and Shogi. The goal of this course is to introduce the students to basic concepts of RL such as, Markov decision processes, dynamic programming, model-free methods, approximation methods via value function and policy evaluation and many more useful tools. This is a theoretical course but we will provide examples of real-world applications to demonstrate the usefulness of RL.",
+        "plan": "Throughout this course, we will cover, basic tools that are widely used in RL both in theory and practice such as: Markov decision processes Dynamic programming Model-free prediction Model-free control Value function approximation Policy-gradient methods Integration of learning and planning Exploration and exploitation If the time permits, we will also cover some known case-studies of RL in games. Learning outcomes: After completion of this course, the students will Acquire basic knowledge of RL techniques Identify and cast a problem using RL techniques when these applied Formulate decision problems Set up and run computational experiments",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/relearn-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "00dbe470e7334495b68bc01ce5e81249b7c583e82a28ee22a1ca2980da386f1e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "RevMal",
+      "titre": "Reverse Engineering Malware",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/revmal-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Reverse Engineering Malware is a scientifically grounded course focused on the reverse engineering of Windows malware at the binary level. It combines rigorous theoretical foundations (covering compilation, computer architecture, operating system mechanisms, and instruction set architectures) with hands-on reverse engineering practice. Students learn how to analyze compiled programs, reconstruct high-level semantics from low-level code, and understand the techniques used by modern malware to evade analysis. The course emphasizes systematic reasoning, methodological analysis, and a research-driven approach to understanding modern malicious software.",
+        "plan": "This course provides a practical and structured journey into malware reverse engineering. Starting from software fundamentals, compilation, and computer architecture, students progressively explore operating system internals, executable formats, and the x86 instruction set. The course then focuses on hands-on static and dynamic analysis using industry-grade tools such as Ghidra and x64dbg, culminating in the study of obfuscation, anti-analysis techniques, and real malware behaviors. Emphasis is placed on understanding how malware works, how it hides, and how analysts can systematically uncover its functionality.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/revmal-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "6c32c263ae5bb58ae4908a1d4e0e0bd7b78df27f3de4be4ca84bc2a1da385188"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "SP4COM",
+      "titre": "Signal Processing for Communications",
+      "credits": 5,
+      "heures": "42 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/sp4com-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The subtitle of this course could be “Multi-Antenna Interference Handling for Multi-User Multi-Cell Systems”. Indeed the main focus is on the exploitation of multiple antennas to (more easily) handle inter-symbol and inter-user interference. Key concepts here are beamforming, MIMO (Multi-Input Multi-Output), Multi-User MIMO, and Massive MIMO. After a basic course in digital communications, a wide range of issues arises in the treatment of physical layer procedures in a wide variety of transmission technologies such as xDSL, gigabit Ethernet, powerline systems, DAB/DVB broadcasting and optical communication systems to name a few. These issues involve e.g. multi-rate echo cancellation for full duplex operation on twisted pair telephone lines, synchronization and equalization techniques in a variety of single and multi-carrier systems, impulsive noise in powerline and automotive systems etc. Even just wireless communications encompass a wide range of systems such as satellite, underwater, near-field communications, fixed wireless access, private systems, sensors, IoT, etc. and a wide range of aspects such as relaying, full duplex radio, cognitive radio, location estimation etc. Whereas these systems will be briefly mentioned, the main focus will be on cellular wireless and the use of multiple antennas at receivers and transmitters. Spatial filtering, spatiotemporal filtering, and multiuser detection for CDMA are all treated in a unified fashion.",
+        "plan": "Overview of wireline and wireless communication systems and particularities, review of linear modulation, beamforming basics, channel models Spatial Receiver Structures (TDMA) Spatio-Temporal Receiver Structures (TDMA) Spatio-Temporal Interference Cancellation (TDMA) CDMA Multi-User Detection/Interference Cancellation Downlink Processing, OFDM, SDMA, Transmit Diversity, MIMO Spatial Multiplexing Channel Estimation in OFDM systems Multi-cell multi-user systems: massive MIMO, interference alignment, utility optimization, partial channel knowledge at the transmitter (CSIT) Learning Outcomes: Understand and apply multi-antenna processing for beamforming, equalization and multi-user interference suppression Master the key concepts of MIMO and Multi-User MIMO Understand the basics of CDMA systems, channel estimation and utility optimization",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/sp4com-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "07eb3946032b068369b6c8f0bffe743869513a1d797d6f7fd1de212c00474bac"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "SSP",
+      "titre": "Statistical signal processing",
+      "credits": 5,
+      "heures": "42 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/ssp-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The proper treatment of modern communication systems requires the modelling of signals as random processes. Often the signal description will involve several parameters such as carrier frequency, timing, channel impulse response, noise variance, and interference spectrum. The values of these parameters are unknown and need to be estimated for the receiver to be able to proceed. Parameters may also occur in the description of other random analysis of communication networks, or in the descriptions of sounds and images, or other data, e.g. geolocation. This course introduces the basic techniques for estimation of a finite set of parameters, of a signal spectrum or of one complete signal based on a correlated signal (optimal filtering, Wiener and Kalman filtering). The techniques introduced in this course have a proven track record of many decades. They are complementary to the techniques introduced in the EURECOM course “Applied statistics” (AppStat). They are useful for other application branches such as machine learning, in the EURECOM courses “Machine Learning and Intelligent System” (MALIS) and “Advanced Statistical Inference” (ASI).",
+        "plan": "Parameter estimation: Random parameters, Bayesian estimation: minimum mean squared error estimation, orthogonality principle, maximum a posteriori estimation, performance bounds, linear estimation, the linear model. Deterministic unknown parameters: minimum variance estimation, bias, efficiency, consistency, Cramer-Rao lower bound, maximum likelihood estimation, EM algorithm, least-squares and BLUE methods, method of moments, and the linear model. Spectrum estimation: Non-parametric techniques: periodogram, windowing, spectral leakage and resolution. Parametric techniques: autoregressive processes, linear prediction, maximum entropy, Levinson and Schur algorithms, lattice filters. Time and frequency domain localization, short-time Fourier transform, wavelet transform, QMF, subbands, perfect reconstruction filter banks. Optimal filtering: Wiener filtering, non-causal, causal and FIR, application to channel equalization. Kalman filtering: time-varying and time-invariant state-space models. Application to channel tracking. Adaptive Filtering: Some elements from optimization theory, steepest-descent algorithm. The LMS (least mean Square) and RLS (Recursive Least-Squares) algorithms, performance analysis. Tracking time-varying parameters, and applications. Sinusoids in Noise: Maximum likelihood estimation, Cramer-Rao bounds, IQML algorithm and variations, subspace techniques, moment matching, MVDR filtering, Prony and Pisarenko techniques, Capon method, adaptive notch filtering. Learning Outcomes: Bayesian and deterministic parameter estimation methods; Non-parametric spectrum estimation, linear prediction and auto-regressive modeling; Wiener filtering; Adaptive filtering (in particular the LMS algorithm, the main stochastic gradient technique).",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/ssp-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "fd739c77334a24e9f089e70bdb68009a669a344c519d594db47cbf40639ccca6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "SecCom",
+      "titre": "Secure communications",
+      "credits": 5,
+      "heures": "42 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/seccom-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course provides a broad introduction to cryptography and communication security mechanisms based on cryptography. The course covers fundamental aspects such as security evaluation criteria and the mathematical constructs underlying cryptographic primitives as well as applied aspects like the design of major encryption and hashing algorithms, details of security mechanisms relying on cryptography such as data encryption, integrity, digital signature, authentication, key management, and public-key infrastructures.",
+        "plan": "Security requirements, services and security function placement in layered communication systems. Classical ciphers, security evaluation, perfect secrecy, computational secrecy, one-time pad. Symmetric algorithms, stream ciphers, block ciphers, Modes of operation (CBC, CFB, OFB, CTR, XTS), 3DES, AES. Asymmetric encryption algorithms, number theory, Diffie-Hellman, RSA, El Gamal, Elliptic Curve Cryptography. Hash functions and data integrity, MAC. Digital Signatures and Non-Repudiation. Authentication protocols, personal devices, key generation, symmetric key distribution, Kerberos, public-key certification and PKI systems. Learning Outcomes: Be able to Identify security services required by a computing system; Be able to design a secure communication system using cryptographic mechanisms; Be able to analyze the security of an existing communication system.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/seccom-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "dc7bdcba99fbc79c8808bdb34f5c7386b8be781228892e2e826d4f2b76c8eb86"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "SoftDev",
+      "titre": "Software development methodologies",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/softdev-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course covers a variety of topics, all related to the use and management of a Linux operating system. In particular, the course is divided into three parts dedicated respectively to the command line, to the Python programming language, and to maintaining, compiling, and installing applications.",
+        "plan": "Part 1: Unix history, GNU Linux environment, bash, grep, sed, awk, Vim, ... Part 2: GCC Makefiles, Autotools, Diff & merge Svn, Git Learning Outcomes: Quickly solve everyday problems in a Linux environment, how to use the command line and how to prototype a software application with a scripting language. Learn several basics of software development in the Linux environment, including SVN and GIT, developing Makefiles, and using the auto tool suite for compiling and installing a software application.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/softdev-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "c5ba592f6ce08bbfde142119d384e9bff87201d36f2c354c355a637c355568f3"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "SoundProc",
+      "titre": "Sound and Music Processing",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/soundproc-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of this course is to introduce students to physical and psychoacoustics, digital audio technologies, sound processing and synthesis techniques specific for live sound, audio and music applications. Special emphasis is placed on practice with the support of audio-specific software.",
+        "plan": "Topics covered: Physical and psychoacoustics; Fundamentals of digital audio; Techniques and technologies for sound analysis, processing and synthesis; Lab. sessions: Hands-on practice with dedicated audio deployment tools: Cycling74 Max / Pure Data; MATLAB et Simulink; Arduino; Raspberry PI. Learning Outcomes: Understand and identify the fundamental characteristics of sound for the physical and perceptual world; Understand the principles of the digital audio; Select and implement established signal processing and synthesis methods for sound and music signals; Develop and evaluate practical sound-based applications.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/soundproc-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "f5554f913dc6220e14dbcf2ecb96ef36f7df034b6e74a5488c0bc5fdf515ac2c"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "Speech",
+      "titre": "Speech and audio processing",
+      "credits": 2.5,
+      "heures": "Nb hours: 21 hours",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/speech-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course provides an introduction to the automatic processing of speech and audio signals. It starts with a treatment of the human speech production and perception mechanisms and looks at how our understanding of them has influenced attempts to process speech and audio signals automatically. The course then considers the analysis, coding and parameterisation of signals in the case of different speech and audio processing tasks. After an introduction to essential pattern recognition techniques, the course considers specific applications including speech recognition, speaker recognition and speaker diarization. The course also includes a treatment of speech and audio coding, noise compensation and speech enhancement.",
+        "plan": "Production, perception and analysis Towards modelling, classification and recognition Deterministic approaches to speech recognition Stochastic approaches to speech recognition Speaker recognition and diarization Speech and audio coding Noise compensation and speech enhancement Learning outcomes: to provide students with knowledge of the human speech production and perception mechanisms, the fundamentals of speech and audio signal processing and the essential, relevant techniques for pattern recognition; to apply these techniques to the automatic treatment of speech and audio signals; to implement, analyse and evaluate their performance in various speech and audio processing tasks.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/speech-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "faae76f49377f71952484bec9a74867a31dd4cee0c5c2245130a1714f7042e86"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "Stand",
+      "titre": "Standardization activities",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/stand-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "(Course for Post Master and International Masters students only). This module provides a global and coherent view of C-ITS standardization activities in major standard development organizations (SDOs) or industry consortia, such as the IEEE, the ETSI, the ISO, the IETF and the SAE. This module also illustrates the similarities and differences between different approaches in Europe, the US, and the rest of the world. This module finally details the standardization process related to different C-ITS technologies or information.",
+        "plan": "Connected Vehicle Technologies DSRC ITS-G5 American SDOs IEEE 1609.x (WAVE) Society of Automotive Engineers (SAE) European SDOs ETSI TC ITS CAR 2 CAR Communication Consortium CEN Global SDOs IETF ISO CALM 3GPP LTE V2X Learning Outcomes: To be able to understand the process of standardization in connected vehicles and C-ITS. To be able to know the key standard development organizations (SDO) involved in connected vehicles and C-ITS To be able to analyze a standard and its impact on connected vehicle a C-ITS technology.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/stand-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "1cd801fe9bf3b2c79d3bd24c593b89854a2fcbca4ddbe8f5c3b68900c933956f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "SysSec",
+      "titre": "System and Network Security",
+      "credits": 5,
+      "heures": "50 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/syssec-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course introduces practical security concepts. The goal is to understand common attacks and countermeasures in a range of topics. The course is practice-oriented, it describes real attacks and countermeasures. Students will practice attacks on a dedicated “challenges” server (similar to a Capture the Flag competition).",
+        "plan": "Computer security is an essential part of everyday life, and security issues often have major impact on our daily lives as well as global effects. Even though there is a considerable corpus of knowledge about tools and techniques to protect networks, information about what are the actual vulnerabilities and how they are exploited is often not well understood. The course aims to make the students gain a basic understanding of real-world security issues and countermeasures. Another of the goals of this course is to teach students to think as an attacker. This state of mind is a requirement for performing security audits and very useful to design secure systems and avoid common pitfalls. The course introduces the students to all the basic concepts of system security in the areas of operating system, network, and web security. The class has a very practical spin. A number of challenge-like homework assignments are used to force the student to practice the low-level aspects of the concepts presented during the lectures. Therefore, prior experience in basic programming (C, python) as well as knowledge of basic concepts in operating systems and networks is recommended. The course changes every year, but in general the following topics are covered in this course: System security history and general knowledge Memory Corruption, Exploitation and Modern Countermeasures Trusted Computing Windows and Unix Security Basics Race Conditions Network Security Telephony Fraud Product security certifications Malware, Embedded systems security Every year there are guest lectures on selected topics . All the above topics will be mostly covered at a high level (possibly covered in more details in other courses). A particular focus is put on the exploitation of memory vulnerabilities well as on web security.Learning Outcomes Students will have an overall understanding of security problems in systems and the basic countermeasures. They will be able to perform a range of attacks (code injection, etc). Students should be able to understand a vulnerability, how to read a security advisory, and how to handle them to either attack systems or defend against attacks.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/syssec-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "dd8769d95a8746d5204dcc4344144be418d1acd2b4969e57d37527d7b43b4ec9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "TelcoAI",
+      "titre": "Telco Automation & Intelligence.",
+      "credits": 2.5,
+      "heures": "Number of hours: 21 hours",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/telcoai-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Modern Mobile Communication Systems are growing in complexity due to the proliferation of 6G use cases, network slicing, and GenAI/AI. Operators must simultaneously meet diverse Service Level Agreements (SLAs) across slices (e.g. enhanced mobile broadband vs. ultra-reliable low-latency), optimize spectrum and power, and handle dynamic interference and traffic variations. Traditional approaches to network management rely on static configurations and specialized algorithms for each task (e.g. separate functions for handover optimization, slicing, interference mitigation). Even emerging network architectures (O-RAN, AI-RAN) use multiple specialized applications (e.g. xApp) for specific optimization tasks, leading to siloed solutions that lack a unified intelligence. This fragmented approach struggles to coordinate conflicting objectives (for instance, when different network slices compete for shared resources) and cannot easily adapt to unforeseen scenarios. In this course, we will study the next generation mobile network from the architectural perspective and its evolution from legacy networks toward autonomous networks with built-in network automation and intelligence. In particular, we will review how telecommunication networks are evolved with the emergence of GenAI/AI (e.g. DeepSeek and OpenAI) and cloud-native computing (e.g. Kubernetes) to significantly increase the efficacy and agility of network management and operations allowing operators to dynamically optimize networks based on the high-level objectives (e.g. reduce energy consumption). In this regard, we will design, build and deploy autonomous agents powered by Large Language Models (LLMs) for real-time decision-making on a live cloud-native 5G network. We will also discuss how future autonomous networks can self-synthesize themselves to compose new capabilities and knowledge and as a result evolve over time and space. Finally, we review real world scenarios in both public and private telecommunication networks and how they could benefit from autonomous networking. The course is a mix of theory and lab sessions. Learning outcomes: Be able to flexibly design a 5G network architecture. Be able to automate 5G network deployment. Be able to develop 5G network intelligence in a form of O-RAN xApp/rApps.",
+        "plan": "Outline 5G Radio Access and Core Network Architectures End-to-End Network Slicing Network Automation and Intelligence 101 Autonomous networks Autonomous LLM-based Agents Real-World scenarios in public and private telecommunication networks",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/telcoai-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "3212b2c9ea50105c2290818845a2943238a495b0c094a1b8c3e2c971cbf4ac5c"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "TraffEEc",
+      "titre": "Emission and Traffic Efficiency",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/traffeec-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This module addresses mechanisms and strategies to improve traffic efficiency and carbon footprint. The objectives are first to introduce the underlying theory such as Waldrop Equilibrium required for efficient path planning. Second, it describes concepts and theory behind the optimization of traffic lights to traffic conditions. Third, it provides guidelines and methodologies to model emissions and integrate them into efficient path planning. Finally, it trains on best practices to apply these concepts for efficient and green path planning on vehicular traffic simulators.",
+        "plan": "Graph Theory Shortest Path Planning Travelling Salesman Dynamic Traffic Equilibrium Waldrop Equilibria Dynamic Demand Assignment Traffic Light Control Static traffic light controller Actuated & Dynamic traffic light controllers Emission and Air Quality Pollutant classes (CO, CO2, NOx,...) HandBook on Emission Factors for Road Traffic (HBEFA) Advanced Topics Self-Organizing Traffic Light Controller Green Light Speed Advisory Floating Car Data Learning outcome: To be able to understand dynamic equilibria for vehicular path planning To be able to model efficient traffic light controllers To be able to analyze the impact of traffic on emissions and pollutants To be able to apply these concepts for efficient and green scenario design on traffic simulators Basic C++ and Bash / Python knowledge",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/traffeec-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "a02a699b8c9628d5b5b6f9444314673194f83f74cd1f35a2cf6c7f2758ed5c55"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "UMLEmb",
+      "titre": "Designing embedded systems with UML",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/umlemb-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Architects, tailors, and directors all use plans (or models) for their creation, and software engineers are no exception. Thus, it is a common practice for software project managers to rely on the UML language, or on SysML, to document their software projects and to perform modeling of the software itself.",
+        "plan": "The course tackles the use of UML (Unified Modeling Language) and SysML (System Modeling Language) in the context of embedded systems, specifically smart objects, in preparation for software design in the industry. This course addresses all development stages of an embedded system, i.e., requirement capture, analysis, design, validation, and automated code generation. Validation includes the simulation of a model and the formal/mathematical verification of properties, e.g., proving that reaching a given error state is not possible. The course is practice-oriented, including a modeling-based final exam performed in the lab room. \"Real-world\" case studies, such as those taken from avionic or automotive systems, are used in lab sessions. Learning Outcomes: Knowledge of UML/SysML in the scope of embedded systems (block diagrams, state machine diagrams, etc.); Practical use of UML/SysML for managing software-oriented projects (requirements, analysis, design, validation).",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/umlemb-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "0bd43f525d638b5a5b32d906d18650dca8bb586d8728e7df8c028652594f7297"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "WebInt",
+      "titre": "Interaction Design and Development of Modern Web Applications",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/webint-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Human-computer interaction (HCI) is the study of interaction between people (users) and computers, as the intersection of computer science, behavioral sciences, design and several other fields of study. This course aims to provide the basic concepts of user centered design when developing web applications. It will offer a deep dive presentation of modern web technologies: HTML5, CSS3 and Javascript. Finally, this course will provide techniques for evaluating user interfaces.",
+        "plan": "Learning outcomes: Learn and understand the role of sketching in design and its relation to creativity o Focus on interaction design for web applications o Get an overview of existing software tools that support sketching and learn Sketchify or Balsamiq · Practice and master new web technologies o Develop rich web interactive applications (HTML5, CSS3, javascript) o Learn advanced HTML5 APIs (web audio, media fragments, SEO and semantics) o Be aware of accessibility constraints and devices constraints (mobile phone) · Know how to evaluate user interfaces o Know your users through user centered design methods o Learn how to perform A/B tests, usability and ergonomics studies",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/webint-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "aac5d0c3d75b30f9a92d489e9327c26b71f4c7c302e5fdc114e7075057733952"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "WebSem",
+      "titre": "Semantic Web and Information Extraction Technologies",
+      "credits": 2.5,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/websem-2025fall",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The Semantic Web is an evolving extension of the World Wide Web in which the semantics of information and services on the web is defined. It derives from W3C director Sir Tim Berners-Lee's vision of the Web as a universal medium for data, information, and knowledge exchange. This course is a guided tour for a number of W3C recommendations allowing one to represent (RDF/S, SKOS, OWL) and query (SPARQL) knowledge on the web as well as the underlying logical formalisms of these languages, their syntax and semantics. We will present the problems of modeling ontologies and reconciling data on the web. Finally, we will explain how to extract knowledge from textual documents using natural language processing and information extraction technologies.",
+        "plan": "This course is a guided tour for several W3C recommendations allowing one to represent (RDF/S, SKOS, OWL) and query (SPARQL) knowledge on the web as well as the underlying logical formalisms of these languages, their syntax and semantics. We will present the problems of modeling ontologies and reconciling data on the web. Finally, we will explain how to extract knowledge from textual documents using natural language processing and information extraction technologies. Learning outcomes: Mastering the Semantic Web stack RDF: represent knowledge on the web RDFS, SKOS, OWL: build your own vocabulary SPARQL: query the web of data (federated queries) Information Extraction 101 Named Entity Recognition and Disambiguation Sentiment analysis Developing semantic web applications The Linked Data principles: RAW data now! Reconcile web data at scale using machine learning techniques Interact with the Web of Data: RDFa, microdata, JSON-LD",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/websem-2025fall",
+          "consulteLe": "2026-12-23",
+          "sha256": "ea32405a5a339f631882d25b2ec39351f081e91a57bdda6b853154fc1962446b"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "WiSec",
+      "titre": "Wireless Security",
+      "credits": 2.5,
+      "heures": "25 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.eurecom.fr/en/course/wisec-2026spring",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Wireless communications are pervasive and have been used for a century. They are used in a very large set of security applications (communications by security forces, car key remote, alarm systems, access control, drone command and control, and surveillance devices). However, day-to-day applications also require to be protected for privacy and personal security, such as WIFI or mobile communications (2G/3G/4G). At the same time several challenges are present in wireless communications security, for example, messages are broadcasted, making it possible to intercept them without being noticed. Wireless signals are subject to jamming, making them unavailable. This course will give a large perspective of the fundamental challenges in securing wireless communications, from the physical layer, and modulations to the application protocols. A special focus will be put on practice with hands-on exercises (using software-defined radios and WIFI dongles).",
+        "plan": "The course is made of 6 3-hours long lectures, 2 labs covering the following topics: Introduction to wireless security Reverse engineering radio protocols Software-defined radio lab Bluetooth security WIFI security Learning outcomes: Analyze the security of a wireless system Identify potential problems and perform pen tests using wireless communications. Participate in the design of secure wireless communications systems.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.eurecom.fr/en/course/wisec-2026spring",
+          "consulteLe": "2026-12-23",
+          "sha256": "75cfd10f9786c2b645703e3f93be185c376d3f9560a3d083aa39fc4735e6434e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    }
+  ]
+}
