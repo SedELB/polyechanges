@@ -11,7 +11,8 @@
       <p>
         <strong>2. Une relecture</strong>&nbsp;: une intelligence artificielle lit les deux descriptions sans voir le résultat du calcul.
         Son avis décide de l’ordre. Chaque équivalence proposée a été lue deux fois, et l’avis le plus sévère est gardé. À avis égal, un cours donné en 2026
-        passe avant un cours qui est seulement au catalogue.
+        passe avant un cours qui est seulement au catalogue. Sans aucun équivalent, le site montre le cours le plus proche, et dit que ce
+        n’en est pas un.
       </p>
       <p>
         <strong>Le %</strong> est la part des notions du cours de Poly que le calcul a repérées. Il est souvent bas quand la
@@ -93,6 +94,12 @@
                   <a class="bouton" routerLink="/equivalences" [queryParams]="{ cours: d.cours.sigle }">Voir où il a un équivalent</a>
                 }
               </div>
+              @if (d.proche; as p) {
+                <h3>Le plus proche, pas un équivalent</h3>
+                @for (x of [p]; track x.sigle + x.coursHote) {
+                  <ng-container [ngTemplateOutlet]="paire" [ngTemplateOutletContext]="{ $implicit: x, d }" />
+                }
+              }
             }
             @for (g of d.groupes; track g.cle) {
               <details class="groupe" [open]="g.ouvert">

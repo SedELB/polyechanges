@@ -3,9 +3,6 @@ import type { Apercu, CouvertureUniversite, CoursPolyResume, Equivalent, Fichier
 import { codeAffiche } from '../mvp/partenaires/coursHotes.js';
 import type { Base } from './construire.js';
 
-/** Pistes montrées quand un cours n'a aucun équivalent. */
-const NOMBRE_DE_PISTES = 5;
-
 interface LigneEquivalent extends Omit<Equivalent, 'langues' | 'horsListe'> {
   langues: string | null;
   horsListe: number;
@@ -36,17 +33,23 @@ const versEquivalent = ({ langues, horsListe, ...l }: LigneEquivalent): Equivale
   ...(horsListe === 1 && { horsListe: true as const }),
 });
 
-/** Un fichier par cours de Poly comparé. Sans équivalent, les cours les plus proches jugés faibles servent de pistes. */
+/** Un fichier par cours de Poly comparé : ses équivalents, puis le cours le plus proche de chaque université qui n'en a pas. */
 export function fichiersEquivalences(db: Base): FichierEquivalences[] {
   const equivalents = db.prepare(
     `SELECT ${COLONNES} ${JOINTURE} AND l.avis IN ('elevee', 'moyenne')
      ORDER BY l.avis = 'moyenne', l.hors_liste, l.pourcentage DESC, u.nom, c.code`,
   );
-  const pistes = db.prepare(`SELECT ${COLONNES} ${JOINTURE} AND l.avis = 'faible' ORDER BY l.pourcentage DESC, u.nom, c.code LIMIT ${NOMBRE_DE_PISTES}`);
+  // Le meilleur cours faible de l'université ; à défaut, le plus proche de ceux qui ne sont pas équivalents.
+  const pistes = db.prepare(
+    `SELECT ${COLONNES} ${JOINTURE} AND (l.avis = 'faible' OR l.plus_proche = 1)
+       AND NOT EXISTS (SELECT 1 FROM equivalents e WHERE e.sigle = l.sigle AND e.id_universite = u.id)
+     ORDER BY l.plus_proche, l.pourcentage DESC, u.nom, l.hors_liste, c.code`,
+  );
   const cours = db.prepare('SELECT sigle FROM cours_poly WHERE non_compare IS NULL ORDER BY sigle').all() as { sigle: string }[];
   return cours.map(({ sigle }) => {
-    const trouves = (equivalents.all(sigle) as LigneEquivalent[]).map(versEquivalent);
-    return { sigle, equivalents: trouves, pistes: trouves.length > 0 ? [] : (pistes.all(sigle) as LigneEquivalent[]).map(versEquivalent) };
+    const vues = new Set<string>();
+    const proches = (pistes.all(sigle) as LigneEquivalent[]).filter((p) => !vues.has(p.universite) && vues.add(p.universite));
+    return { sigle, equivalents: (equivalents.all(sigle) as LigneEquivalent[]).map(versEquivalent), pistes: proches.map(versEquivalent) };
   });
 }
 

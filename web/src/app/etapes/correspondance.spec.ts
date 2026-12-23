@@ -113,6 +113,24 @@ describe('EtapeCorrespondance', () => {
     expect(element.textContent).toContain('Raison d’exemple.');
   });
 
+  it('sans équivalent, montre le cours le plus proche sans le faire passer pour un équivalent', async () => {
+    const avis = { jugement: 'pas-equivalent' as const, raison: 'Autre matière.', relueLe: '2000-01-01' };
+    const correspondances = CORRESPONDANCES.correspondances.map((p) =>
+      p.sigle === 'EXM1000' ? { ...p, relecture: avis, ...(p.coursHote === 'h2' && { plusProche: true as const }) } : p,
+    );
+    const { element, premiere, groupes, liste } = await rendre({
+      aFaireEnEchange: ['EXM1000'],
+      fichiers: { ...FICHIERS_EXEMPLE, 'data/correspondances/exemple-aa.json': abrege({ ...CORRESPONDANCES, correspondances }) },
+    });
+    expect(liste()[0]).toEqual(['Tes cours en échange', ['EXM1000 Cours d’exemple 1 aucun équivalent trouvé']]);
+    expect(texte(element.querySelector('.col-detail > h3'))).toBe('Le plus proche, pas un équivalent');
+    expect(texte(premiere())).toContain('Pas équivalent Autre matière.');
+    expect(texte(premiere())).toContain('H2 Cours hôte d’exemple 2');
+    expect(premiere()?.querySelector('.actions .principal')).toBeNull();
+    // Il n'est pas répété parmi les écartés.
+    expect(groupes()).toEqual([['Écartés après relecture (1)', ['H1 Cours hôte d’exemple 1 écarté']]]);
+  });
+
   it('ne dit pas « aucun équivalent » d’un cours que Poly ne décrit pas : il n’est pas comparé', async () => {
     const cours = GRILLE.cours.map((c) => (c.sigle === 'EXM1000' ? { ...c, sansDescription: true as const } : c));
     const { liste, element } = await rendre({

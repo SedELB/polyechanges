@@ -39,7 +39,24 @@ describe('base des équivalences', () => {
     for (const { sigle, equivalents, pistes } of fichiers) {
       expect(equivalents.every((e) => (e.avis === 'elevee' || e.avis === 'moyenne') && e.raison), sigle).toBe(true);
       expect(equivalents.map((e) => e.avis), sigle).toEqual([...equivalents.map((e) => e.avis)].sort());
-      expect(pistes.every((e) => e.avis === 'faible') && (pistes.length === 0 || equivalents.length === 0), sigle).toBe(true);
+    }
+  });
+
+  it('donne au plus un cours proche par université sans équivalent, les faibles d’abord', () => {
+    for (const { sigle, equivalents, pistes } of fichiers) {
+      const avec = new Set(equivalents.map((e) => e.universite));
+      expect(pistes.filter((e) => avec.has(e.universite)), sigle).toEqual([]);
+      expect(new Set(pistes.map((e) => e.universite)).size, sigle).toBe(pistes.length);
+      expect(pistes.map((e) => e.avis), sigle).toEqual([...pistes.map((e) => e.avis)].sort());
+      expect(pistes.every((e) => (e.avis === 'faible' || e.avis === 'pas-equivalent') && e.raison), sigle).toBe(true);
+    }
+  });
+
+  it('ne laisse aucun cours de grille sans réponse dans une université comparée', () => {
+    const comparees = Object.entries(couverture).filter(([, c]) => c.cours > 0).map(([id]) => id).sort();
+    const deGrille = new Set(resume.filter((c) => c.origine === 'grille' && c.raison === null).map((c) => c.sigle));
+    for (const f of fichiers.filter((x) => deGrille.has(x.sigle))) {
+      expect([...new Set([...f.equivalents, ...f.pistes].map((e) => e.universite))].sort(), f.sigle).toEqual(comparees);
     }
   });
 

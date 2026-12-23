@@ -136,19 +136,33 @@
               </div>
             }
             @if (d.pistes.length > 0) {
-              <section aria-labelledby="pistes">
-                <h3 id="pistes">Les plus proches, jugés faibles</h3>
-                <ul class="pistes">
-                  @for (g of d.pistes; track g.id) {
-                    @for (e of g.cours; track $index) {
+              @for (sigle of [d.cours.sigle]; track sigle) {
+                <details [open]="d.total === 0">
+                  <summary>Pas de vrai équivalent dans {{ d.pistes.length }} université{{ d.pistes.length > 1 ? 's' : '' }}&nbsp;: leur cours le plus proche</summary>
+                  <ul class="pistes">
+                    @for (e of pistesVisibles(); track e.universite) {
                       <li>
-                        <p><strong>{{ e.code }}</strong> {{ e.titre }}, {{ g.nom }}</p>
+                        <h3>{{ e.nom }}, {{ nomPays(e.pays) }}</h3>
+                        <p>
+                          <strong>{{ e.code }}</strong> {{ e.titre }}
+                          <span class="avis" [class]="avis[e.avis].ton">{{ avis[e.avis].texte }}</span>
+                        </p>
                         <p class="petit secondaire">{{ e.raison }}</p>
+                        @if (e.lien) {
+                          <a class="petit" [href]="e.lien" target="_blank" rel="noopener"
+                            >Description officielle<span class="visuellement-cache"> de {{ e.code }}, {{ e.nom }} (nouvel onglet)</span></a
+                          >
+                        }
                       </li>
                     }
+                  </ul>
+                  @if (d.pistes.length > pistesVisibles().length) {
+                    <button type="button" class="bouton" (click)="toutesPistesPour.set(sigle)">
+                      Voir les {{ d.pistes.length - pistesVisibles().length }} autres universités
+                    </button>
                   }
-                </ul>
-              </section>
+                </details>
+              }
             }
           }
         }

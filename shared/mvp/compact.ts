@@ -10,6 +10,7 @@ interface PaireAbregee {
   /** Rang, dans `poly[sigle].notions`, des notions couvertes. */
   couvertes: number[];
   horsListe?: true;
+  plusProche?: true;
   relecture: Relecture | null;
 }
 
@@ -36,6 +37,7 @@ export function abreger(f: FichierCorrespondances, notionsDe: (sigle: string) =>
       coursHote: c.coursHote,
       couvertes: c.notionsCouvertes.map((n) => rang.get(n.id)!),
       ...(c.horsListe && { horsListe: c.horsListe }),
+      ...(c.plusProche && { plusProche: c.plusProche }),
       relecture: c.relecture,
     };
   });

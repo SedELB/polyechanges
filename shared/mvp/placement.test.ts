@@ -38,4 +38,8 @@ describe('publication d’une paire', () => {
       true, true, true, false, false,
     ]);
   });
+
+  it('sous 25 %, aussi quand c’est le cours le plus proche d’une université sans rien de mieux', () => {
+    expect(estPubliee({ ...paire(0, 'pas-equivalent'), plusProche: true })).toBe(true);
+  });
 });

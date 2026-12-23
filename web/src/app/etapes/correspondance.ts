@@ -105,11 +105,13 @@ export class EtapeCorrespondance {
     const { cours } = ligne;
     const { equivalentes, aPart, ecartees } = separerCorrespondances(toutes, [cours.sigle]);
     const raison = raisonNonCompare(cours);
+    const proche = ecartees.find((p) => p.plusProche) ?? null;
     return {
       cours,
       enEchange: l.mesCours.includes(ligne),
       raison: raison ? LIBELLES_NON_COMPARE[raison] : null,
       premiere: equivalentes[0] ?? null,
+      proche,
       groupes: [
         { titre: 'Autres équivalences possibles', explication: '', paires: equivalentes.slice(1), ouvert: true },
         {
@@ -122,7 +124,7 @@ export class EtapeCorrespondance {
           titre: 'Écartés après relecture',
           explication:
             'Le calcul leur trouvait des notions communes, mais la relecture les juge non équivalents. Ce n’est pas un avis de Poly.',
-          paires: ecartees,
+          paires: ecartees.filter((p) => p !== proche),
           ouvert: false,
         },
       ]

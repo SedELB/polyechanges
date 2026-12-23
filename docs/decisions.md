@@ -15,6 +15,24 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
 
 ## 23 décembre 2026 : l'Europe et les liens entre les cours
 
+### Une réponse dans chaque université, sans faux équivalent
+Demande : un équivalent pour chaque cours de Poly dans chaque université. Certaines n'enseignent pas le sujet : écrire
+« équivalent » serait inventer une donnée. Chaque case (un des 29 cours comparés des grilles × une des 76 universités comparées, soit
+2 204) montre donc un équivalent, ou un cours faible, ou « Le plus proche, pas un équivalent » avec ce qui lui manque.
+
+- **Le seuil de lecture de 0,50 était trop sévère** : il cachait « Operating systems » à EURECOM (INF2610), « Computer graphics » à
+  Turin (INF2705) ou « Database Design » à Comillas (INF3710). Les juges ont lu 1 917 paires de plus, choisies par
+  ressemblance, sans minimum, et par titre évocateur. Aucun des 84 témoins n'a passé.
+- **Résultat.** 697 cases ont un équivalent (609 avant), 736 un cours faible, 771 seulement le plus proche. 44 des 148 cours retenus
+  par un premier juge ont été refusés par le second.
+- **Le plus proche** est le cours dont la description entière ressemble le plus à celle de Poly. Il n'est montré que si les juges
+  l'ont lu (`pipeline/mvp/partenaires/plusProche.ts`). Son bouton « Retenir » n'est pas mis en avant.
+- Pour les 78 cours au choix, le seuil de 0,50 s'applique encore : 4 332 de leurs 5 928 cases restent vides.
+
+### Un avis ne se perd plus en silence
+Cinq paires jugées avaient disparu du site : la description du cours avait été nettoyée après la lecture, et l'empreinte ne
+correspondait plus. Elles ont été relues, et un test échoue maintenant si cela se reproduit.
+
 ### Partir d'un cours de Poly, pas d'une université
 La page « Équivalences » répond à une question que le parcours en cinq étapes ne posait pas : où ce cours a-t-il un
 équivalent ? Elle ne crée aucun nouvel avis : elle range autrement les paires déjà relues.
@@ -73,6 +91,8 @@ L'INSA Toulouse ne donne pas de code à ses cours. Le site écrit « Sans code �
 seulement comme identifiant.
 
 ### Moins de paires lues, aucune paire publiée sans lecture
+(Pour les cours des grilles, cette règle est remplacée le même jour : voir « Une réponse dans chaque université ».)
+
 - Une paire est lue si les deux descriptions entières se ressemblent à 0,50 ou plus, et si le calcul lui donne 25 % ou plus ou
   la place parmi les deux plus proches de l'université. Cette règle garde 441 des 491 équivalences trouvées avant, et divise
   la lecture par plus de deux. **Quelques équivalences peuvent donc manquer.**
