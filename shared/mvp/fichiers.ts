@@ -21,6 +21,8 @@ export const FICHIERS = {
   options: (programme: string): string => `options/${segment(programme)}.json`,
   universites: (): string => 'universites.json',
   coursHotes: (universite: string): string => `cours-hotes/${segment(universite)}.json`,
+  /** Toute l'offre d'une université, pour les cours libres ; existe si `FichierCoursHotes.coursLibres` est vrai. */
+  coursLibres: (universite: string): string => `cours-libres/${segment(universite)}.json`,
   /** Les paires des cours de grille : le parcours ne télécharge que celles-là. */
   correspondances: (universite: string): string => `correspondances/${segment(universite)}.json`,
   /** Les paires des cours au choix, qu'aucun écran du parcours ne montre. */

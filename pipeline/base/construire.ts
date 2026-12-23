@@ -1,6 +1,7 @@
 /**
  * Remplit la base SQL des liens (`schema.sql`) à partir des fichiers versionnés : données du site (`web/public/data`),
- * catalogues traduits et classés (`data/catalogue`) et cours collectés (`data/mvp/cours-hotes`).
+ * catalogues traduits et classés (`data/catalogue`), cours collectés (`data/mvp/cours-hotes`) et offres complètes
+ * (`data/offre`).
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,6 +18,8 @@ import { CATEGORIES, type CoursCatalogue } from '../catalogue/modele.js';
 import { lireCatalogue } from '../catalogue/titres.js';
 import { DOSSIER_COLLECTE_HOTES, DOSSIER_SORTIE, PROGRAMME_ACTIF } from '../mvp/config.js';
 import { lireCollecte, type CoursCollecte } from '../mvp/partenaires/coursHotes.js';
+import { lireOffre } from '../offre/modele.js';
+import { dejaConnus, ouvertEnEchange } from '../offre/publier.js';
 import { lirePubliees } from '../mvp/partenaires/publiees.js';
 
 export type Base = import('better-sqlite3').Database;
@@ -25,9 +28,8 @@ const lire = <T>(chemin: string): T => JSON.parse(readFileSync(join(DOSSIER_SORT
 const fichiersJson = (dossier: string): string[] =>
   readdirSync(join(DOSSIER_SORTIE, dossier), { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.json')).map((f) => join(dossier, f));
 
-/** Heures du catalogue, en texte (« 3 h de cours et 1 h de laboratoire par semaine »). */
-const heuresCatalogue = (h: CoursCatalogue['heures']): string | null =>
-  h && `${h.cours} h de cours et ${h.laboratoire} h de laboratoire par semaine`;
+/** « 3 h de cours et 1 h de laboratoire par semaine » */
+const heures = (cours: number, laboratoire: number): string => `${cours} h de cours et ${laboratoire} h de laboratoire par semaine`;
 
 function remplirPoly(db: Base): void {
   const ajouter = db.prepare(
@@ -88,13 +90,43 @@ function remplirCours(db: Base, universite: string): void {
       niveau: c.niveau,
       langues: null,
       credits: c.credits,
-      heures: heuresCatalogue(c.heures),
+      heures: c.heures && heures(c.heures.cours, c.heures.laboratoire),
       lien: c.description ? (c.sourceDescription ?? c.source).url : null,
       source: c.source.url,
       consulteLe: c.source.consulteLe,
       nonCompare: 'hors-du-site',
     });
     classer(lastInsertRowid, c);
+  }
+  // L'offre complète (KAIST) : les cours pas encore dans la base s'ajoutent, sans lien.
+  const offre = lireOffre(universite);
+  if (!offre) return;
+  const connus = db.prepare('SELECT id AS rang, code AS id, titre_publie AS titre FROM cours WHERE universite = ?').all(universite) as { rang: number; id: string; titre: string }[];
+  const rangs = new Map(connus.map((c) => [c.id, c.rang]));
+  const idConnu = dejaConnus(connus);
+  const ouvert = ouvertEnEchange(universite);
+  const decrire = db.prepare('INSERT INTO offre VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+  for (const c of offre.cours) {
+    const rang =
+      rangs.get(idConnu(c)) ??
+      ajouter.run({
+        universite,
+        code: c.id,
+        titre: c.titre,
+        titreFr: null,
+        titrePublie: c.titre,
+        descriptionFr: null,
+        descriptionEn: null,
+        niveau: c.niveau,
+        langues: c.anglais ? 'en' : null,
+        credits: c.credits,
+        heures: c.heures.some(Boolean) ? heures(...c.heures) : null,
+        lien: null,
+        source: offre.source.url,
+        consulteLe: offre.source.consulteLe,
+        nonCompare: 'hors-du-site',
+      }).lastInsertRowid;
+    decrire.run(rang, c.id, c.titreOriginal, c.departement, c.type, Number(c.deuxCycles), Number(c.anglais), c.sessions.join(','), Number(ouvert(c)));
   }
 }
 

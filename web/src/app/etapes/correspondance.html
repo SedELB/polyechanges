@@ -117,9 +117,10 @@
             <h2 #titreDetail tabindex="-1">{{ d.cours.libre ? 'Choisis ton ' + d.cours.sigle.toLowerCase() : 'Pour ' + d.cours.sigle + ', ' + d.cours.titre }}</h2>
             @if (d.cours.libre) {
               <p class="secondaire">
-                Tous les cours d’ici, sans ceux qui valent déjà un cours de ta grille. Vérifie que le tien se donne pendant ton échange.
+                {{ dossier.offre() ? 'Tous les cours d’ici ouverts aux étudiants de bac en échange' : 'Les cours d’ici que nous avons lus' }}, sans ceux qui
+                valent déjà un cours de ta grille. Vérifie que le tien se donne pendant ton échange.
               </p>
-              <app-cours-libres [cours]="coursLibres()" [retenu]="d.retenuLibre" (retenir)="retenirLibre(d.cours.sigle, $event)" />
+              <app-cours-libres [cours]="coursLibres()" [offre]="dossier.offre()" [retenu]="d.retenuLibre" (retenir)="retenirLibre(d.cours.sigle, $event)" />
             } @else if (d.premiere; as p) {
               @for (x of [p]; track x.sigle + x.coursHote) {
                 <ng-container [ngTemplateOutlet]="paire" [ngTemplateOutletContext]="{ $implicit: x, d }" />

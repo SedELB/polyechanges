@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import type { CoursPolyResume } from '@shared/mvp';
+import type { CoursOffert, CoursPolyResume, FichierCoursLibres } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
 import { abrege, CORRESPONDANCES, COURS_HOTES, GRILLE_A_REMPLIR, OPTIONS } from '../../testing/donnees-exemple';
 import { CLE_EXEMPLE, type Depart, monter, texte } from '../../testing/monter';
@@ -8,6 +8,7 @@ import { MessagesService } from '../commun/messages';
 import { EtapeBilan } from '../etapes/bilan';
 import { EtapeCorrespondance } from '../etapes/correspondance';
 import { EtapeGrille } from '../etapes/grille';
+import { DossierService } from '../parcours/dossier';
 import { CLE_CHOIX, ParcoursService } from '../parcours/parcours';
 
 const resume = (sigle: string, universites: number): CoursPolyResume => ({
@@ -334,6 +335,86 @@ describe('un cours choisi, dans la suite du parcours', () => {
     TestBed.resetTestingModule();
     const bilan = await monter(EtapeBilan, { ...depart, retenus: { 'Cours libre 1': 'h3' } });
     expect(texte(bilan.element.querySelector('.lignes li'))).toContain('Cours libre 1 Cours au choix 3 cr. à Poly vers Au choix H3 Cours hôte d’exemple 3');
+  });
+
+  describe('libre, dans une université qui publie toute son offre', () => {
+    const cours = (id: string, reste: Partial<CoursOffert> = {}): CoursOffert => ({
+      id, titre: `Titre ${id}`, credits: 3, heures: [3, 0], saisons: ['automne'], anglais: true, ...reste,
+    });
+    const OFFRE: FichierCoursLibres = {
+      universite: 'exemple-aa',
+      source: { url: 'https://example.org/liste', consulteLe: '2000-01-01T00:00:00.000Z' },
+      sessions: ['2026-1', '2026-3'],
+      departements: [
+        { nom: 'Arts', cours: [cours('ART.1', { anglais: undefined }), cours('ART.2', { saisons: ['printemps', 'automne'], superieur: true })] },
+        { nom: 'Maths', cours: [cours('MAT.1', { semblables: ['ABSENT', 'EXM2000'] }), cours('MAT.2', { credits: 1 })] },
+      ],
+    };
+    const [h1] = COURS_HOTES.cours;
+    const avecOffre: Record<string, unknown> = {
+      ...fichiers,
+      'data/cours-hotes/exemple-aa.json': { ...COURS_HOTES, cours: [h1, { ...h1, id: 'MAT.9', code: 'MAT.9', titre: 'Ancien cours' }], coursLibres: true },
+      'data/cours-libres/exemple-aa.json': OFFRE,
+    };
+    const depart: Depart = {
+      fichiers: avecOffre,
+      universite: 'exemple-aa',
+      aFaireEnEchange: ['EXM1000', 'Cours libre 1'],
+      auChoix: { [`${LIBRE}@`]: ['Cours libre 1'] },
+      adresse: 'cours=Cours libre 1',
+    };
+    const liste = (e: HTMLElement) => [...e.querySelectorAll('app-cours-libres li')].map(texte);
+
+    it('se choisit parmi tous les cours, ceux en anglais d’abord et ceux du même sujet que la grille en dernier', async () => {
+      const m = await monter(EtapeCorrespondance, depart);
+      expect(liste(m.element)).toEqual([
+        'ART.2 Titre ART.2 3 crédits là-bas · Cycles supérieurs, ouvert au bac · Donné en anglais, au printemps et à l’automne Retenir ART.2',
+        'MAT.2 Titre MAT.2 1 crédit là-bas · Donné en anglais, à l’automne Retenir MAT.2',
+        'ART.1 Titre ART.1 3 crédits là-bas · Donné à l’automne · Pas annoncé en anglais Retenir ART.1',
+        'MAT.9 Ancien cours Crédits : Non disponible · Absent de la liste officielle Retenir MAT.9',
+        'MAT.1 Titre MAT.1 3 crédits là-bas · Donné en anglais, à l’automne Même domaine que EXM2000, qui est dans ta grille Retenir MAT.1',
+      ]);
+      const lien = m.element.querySelector<HTMLAnchorElement>('app-cours-libres app-source a');
+      expect([lien?.href, texte(lien)]).toEqual(['https://example.org/liste', 'Liste officielle : printemps 2026, automne 2026 (nouvel onglet)']);
+    });
+
+    it('se filtre par département, y compris les cours que la liste officielle n’a plus', async () => {
+      const m = await monter(EtapeCorrespondance, depart);
+      const choix = m.element.querySelector<HTMLSelectElement>('#departement-libre')!;
+      expect([...choix.options].map((o) => o.text)).toEqual(['Tous', 'Arts', 'Maths']);
+      choix.value = 'Maths';
+      choix.dispatchEvent(new Event('change'));
+      await m.attendre();
+      expect(liste(m.element).map((l) => l.split(' ')[0])).toEqual(['MAT.2', 'MAT.9', 'MAT.1']);
+      expect(texte(m.element.querySelector('app-cours-libres [role="status"]'))).toBe('3 cours');
+      const recherche = m.element.querySelector<HTMLInputElement>('#recherche-libre')!;
+      recherche.value = 'physique';
+      recherche.dispatchEvent(new Event('input'));
+      await m.attendre();
+      expect(liste(m.element)).toEqual(['Aucun cours ne répond à cette recherche. La plupart des titres sont en anglais.']);
+    });
+
+    it('entre dans le bilan avec son titre et sa source', async () => {
+      const m = await monter(EtapeBilan, { ...depart, adresse: undefined, retenus: { 'Cours libre 1': 'MAT.2' } });
+      const ligne = m.element.querySelector('.lignes li');
+      expect(texte(ligne)).toContain('MAT.2 Titre MAT.2');
+      expect(ligne?.querySelector<HTMLAnchorElement>('app-source a')?.href).toBe('https://example.org/liste');
+    });
+
+    it('sans cours libre en échange, ne lit pas l’offre ; une lecture ratée se dit, et garde le cours retenu', async () => {
+      const panne: Record<string, unknown> = { ...avecOffre, 'data/cours-libres/exemple-aa.json': EN_PANNE };
+      const sans = await monter(EtapeCorrespondance, { ...depart, fichiers: panne, aFaireEnEchange: ['EXM1000'], auChoix: {}, adresse: undefined });
+      expect(texte(sans.element)).not.toContain('le chargement a échoué');
+      TestBed.resetTestingModule();
+      const m = await monter(EtapeCorrespondance, { ...depart, fichiers: panne, retenus: { 'Cours libre 1': 'MAT.2' } });
+      expect(texte(m.element)).toContain('Cours de l’université : le chargement a échoué');
+      expect(TestBed.inject(DossierService).nombreRetenus()).toBe(1);
+      panne['data/cours-libres/exemple-aa.json'] = OFFRE;
+      await m.cliquer(m.bouton('Réessayer'));
+      expect(texte(m.element.querySelector('app-cours-libres .choisi'))).toBe(
+        'Cours retenu MAT.2 Titre MAT.2 1 crédit là-bas, pour une case de 3 crédits : vérifie avec Poly. Enlever MAT.2',
+      );
+    });
   });
 
   it('recommandé, prend une case vide de la grille quand on retient son cours d’accueil', async () => {

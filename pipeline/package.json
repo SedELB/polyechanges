@@ -29,7 +29,8 @@
     "lire-europe": "cd .. && tsx pipeline/mvp/cli/lire-europe.ts",
     "donnees": "cd .. && tsx pipeline/mvp/cli/donnees.ts",
     "base": "cd .. && tsx pipeline/base/cli/base.ts",
-    "catalogue": "cd .. && tsx pipeline/catalogue/cli/catalogue.ts"
+    "catalogue": "cd .. && tsx pipeline/catalogue/cli/catalogue.ts",
+    "offre-kaist": "cd .. && tsx pipeline/offre/cli/offre-kaist.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

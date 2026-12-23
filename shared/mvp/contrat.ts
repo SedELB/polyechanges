@@ -269,6 +269,41 @@ export interface CoursHote {
 export interface FichierCoursHotes {
   universite: string;
   cours: CoursHote[];
+  /** Présent si l'université publie aussi toute son offre : `cours-libres/<universite>.json`. */
+  coursLibres?: true;
+}
+
+export type Saison = 'printemps' | 'automne';
+
+/**
+ * Un cours de n'importe quel département, pour un cours libre : ni description ni comparaison. S'il est aussi dans
+ * `cours-hotes`, il y a le même `id`.
+ */
+export interface CoursOffert {
+  /** Aussi son code. */
+  id: string;
+  /** Titre tel que publié. */
+  titre: string;
+  credits: number;
+  /** Heures par semaine : cours, laboratoire ; deux zéros si elles ne sont pas publiées. */
+  heures: [number, number];
+  /** Saisons où il est offert, dans les sessions du fichier. */
+  saisons: Saison[];
+  /** Annoncé en anglais. */
+  anglais?: true;
+  /** Cours de cycles supérieurs que l'université ouvre aussi aux étudiants de bac. */
+  superieur?: true;
+  /** Cours de Poly au même sujet, d'après le titre seulement. */
+  semblables?: string[];
+}
+
+/** Les cours qu'un étudiant de bac en échange peut prendre, par département. Fichier : `cours-libres/<universite>.json`. */
+export interface FichierCoursLibres {
+  universite: string;
+  source: Source;
+  /** « 2026-1 » : printemps 2026 ; « 2026-3 » : automne 2026. */
+  sessions: string[];
+  departements: { nom: string; cours: CoursOffert[] }[];
 }
 
 // ---------------------------------------------------------------------------------------------------------------

@@ -1,0 +1,61 @@
+/** L'offre de cours complète d'une université, tous départements confondus : `data/offre/<universite>.json`. */
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { z } from 'zod';
+
+export const DOSSIER_OFFRE = 'data/offre';
+
+export const coursOffre = z.strictObject({
+  /** Code, suivi du numéro de la variante d'un cours à sujet variable : « CS.49900(144) ». */
+  id: z.string().min(1),
+  /** Titre anglais publié. */
+  titre: z.string().min(1),
+  titreOriginal: z.string().min(1),
+  departement: z.string().min(1),
+  niveau: z.enum(['premier-cycle', 'cycles-superieurs']),
+  /** Ouvert aux deux cycles (« Y », cross-listed). */
+  deuxCycles: z.boolean(),
+  /** Type publié : « Major Elective », « Thesis Research(MA/phD) »… */
+  type: z.string().min(1),
+  credits: z.number(),
+  /** Heures par semaine : cours, laboratoire. */
+  heures: z.tuple([z.number(), z.number()]),
+  /** Sessions où il est offert, parmi celles du fichier. */
+  sessions: z.array(z.string()).min(1),
+  /** Annoncé en anglais dans au moins une session. */
+  anglais: z.boolean(),
+});
+export type CoursOffre = z.infer<typeof coursOffre>;
+
+export const fichierOffre = z.strictObject({
+  universite: z.string().min(1),
+  source: z.strictObject({ url: z.url(), consulteLe: z.iso.datetime() }),
+  /** « 2026-1 » : printemps ; « 2026-3 » : automne. */
+  sessions: z.array(z.string().regex(/^\d{4}-[13]$/)).min(1),
+  cours: z.array(coursOffre),
+});
+export type FichierOffre = z.infer<typeof fichierOffre>;
+
+/** Cours de l'offre au même sujet qu'un cours de Poly, d'après leur titre : `data/offre/<universite>.semblables.json`. */
+const semblables = z.strictObject({
+  methode: z.string().min(1),
+  relueLe: z.iso.date(),
+  /** Par code : le titre qui a été lu, et les cours de Poly du même sujet. */
+  cours: z.record(z.string(), z.strictObject({ titre: z.string().min(1), sigles: z.array(z.string()).min(1) })),
+});
+export type Semblables = z.infer<typeof semblables>;
+
+/** L'offre d'une université, ou `null` si elle n'est pas collectée. */
+export function lireOffre(universite: string): FichierOffre | null {
+  const chemin = join(DOSSIER_OFFRE, `${universite}.json`);
+  return existsSync(chemin) ? fichierOffre.parse(JSON.parse(readFileSync(chemin, 'utf8'))) : null;
+}
+
+export const lireSemblables = (universite: string): Semblables =>
+  semblables.parse(JSON.parse(readFileSync(join(DOSSIER_OFFRE, `${universite}.semblables.json`), 'utf8')));
+
+/** Un cours par ligne : une relecture du fichier montre ce qui a changé. */
+export function texteOffre({ cours, ...tete }: FichierOffre): string {
+  const debut = JSON.stringify(tete, null, 2).replace(/\n\}$/, '');
+  return `${debut},\n  "cours": [\n${cours.map((c) => `    ${JSON.stringify(c)}`).join(',\n')}\n  ]\n}\n`;
+}

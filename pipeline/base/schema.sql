@@ -48,6 +48,20 @@ CREATE TABLE cours (
   UNIQUE (universite, code)
 ) STRICT;
 
+-- Ce que dit en plus la liste officielle d'une université qui publie toute son offre (KAIST) : tous ses cours, de tous
+-- les départements et de tous les cycles. Un cours absent des sessions lues n'y est pas.
+CREATE TABLE offre (
+  cours          INTEGER PRIMARY KEY REFERENCES cours(id),
+  code_officiel  TEXT NOT NULL,        -- avec le numéro de variante de la liste officielle
+  titre_original TEXT NOT NULL,        -- en coréen
+  departement    TEXT NOT NULL,
+  type           TEXT NOT NULL,        -- « Major Elective », « Thesis Research(MA/phD) »…
+  deux_cycles    INTEGER NOT NULL,     -- 1 : ouvert au bac et aux cycles supérieurs (« Y »)
+  en_anglais     INTEGER NOT NULL,     -- 1 : annoncé en anglais dans au moins une session
+  sessions       TEXT NOT NULL,        -- « 2026-1,2026-3 » (1 : printemps, 3 : automne)
+  ouvert_echange INTEGER NOT NULL      -- 1 : proposé sur le site pour un cours libre
+) STRICT;
+
 CREATE TABLE categories (cle TEXT PRIMARY KEY, nom TEXT NOT NULL) STRICT;
 CREATE TABLE cours_categories (
   cours     INTEGER NOT NULL REFERENCES cours(id),

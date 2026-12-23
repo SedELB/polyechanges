@@ -34,6 +34,10 @@ export interface PoliteFetcherOptions {
   retries?: number;
   /** Taille maximale d'une réponse, en octets (défaut 50 Mo). */
   maxBytes?: number;
+  /** En-têtes ajoutés à chaque requête, sauf robots.txt. */
+  entetes?: Record<string, string>;
+  /** Garde les témoins (cookies) d'un hôte pendant la visite, pour les sites qui ouvrent une session. */
+  temoins?: boolean;
   now?: () => number;
   sleep?: (ms: number) => Promise<void>;
 }
@@ -74,6 +78,8 @@ export function createPoliteFetcher(opts: PoliteFetcherOptions = {}): PoliteFetc
   const now = opts.now ?? Date.now;
   const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
 
+  /** Témoins reçus, par hôte puis par nom. */
+  const temoins = new Map<string, Map<string, string>>();
   const lastRequestAt = new Map<string, number>();
   /** Délai propre à un hôte : max(minDelayMs, Crawl-delay de son robots.txt). */
   const delayByOrigin = new Map<string, number>();
@@ -97,6 +103,23 @@ export function createPoliteFetcher(opts: PoliteFetcherOptions = {}): PoliteFetc
     contentType: string;
     url: string;
     body: Buffer;
+  }
+
+  function entetesPour(origin: string, form: boolean, robots: boolean): Record<string, string> {
+    const recus = [...(temoins.get(origin) ?? [])].map(([nom, valeur]) => `${nom}=${valeur}`).join('; ');
+    return {
+      ...(!robots && opts.entetes),
+      ...(recus && { cookie: recus }),
+      ...(form && { 'content-type': 'application/x-www-form-urlencoded' }),
+      'user-agent': USER_AGENT,
+    };
+  }
+
+  function garderTemoins(origin: string, res: Response): void {
+    if (!opts.temoins) return;
+    const recus = temoins.get(origin) ?? new Map<string, string>();
+    for (const [, nom, valeur] of res.headers.getSetCookie().flatMap((c) => [/^([^=;]+)=([^;]*)/.exec(c) ?? []])) if (nom) recus.set(nom.trim(), valeur ?? '');
+    temoins.set(origin, recus);
   }
 
   /** Lit le corps en s'arrêtant dès que la taille maximale est dépassée. */
@@ -135,12 +158,11 @@ export function createPoliteFetcher(opts: PoliteFetcherOptions = {}): PoliteFetc
       try {
         const res = await fetch(url, {
           method: form ? 'POST' : 'GET',
-          headers: form
-            ? { 'user-agent': USER_AGENT, 'content-type': 'application/x-www-form-urlencoded' }
-            : { 'user-agent': USER_AGENT },
+          headers: entetesPour(origin, form !== undefined, url === `${origin}/robots.txt`),
           body: form ? new URLSearchParams(form).toString() : undefined,
           signal: AbortSignal.timeout(timeoutMs),
         });
+        garderTemoins(origin, res);
         const body = await readBody(res, url);
         if (isRetryable(res.status)) {
           const wait = retryAfterMs(res.headers.get('retry-after'), now());

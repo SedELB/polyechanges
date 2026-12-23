@@ -46,6 +46,11 @@ export async function startTestServer(options: TestServerOptions = {}): Promise<
         res.setHeader('content-type', 'text/plain');
         res.end(`${req.method} ${req.headers['content-type']} ${Buffer.concat(chunks).toString()}`);
       });
+    } else if (route === '/session') {
+      // Ouvre une session au premier passage ; ensuite, rend ce que le client envoie.
+      if (n === 1) res.setHeader('set-cookie', ['JSESSIONID=abc; Path=/; HttpOnly', 'route=n1']);
+      res.setHeader('content-type', 'text/plain');
+      res.end(`${req.headers.cookie ?? 'aucun témoin'} | ${req.headers.accept}`);
     } else if (route === '/catalogue') {
       res.setHeader('content-type', 'text/html; charset=utf-8');
       res.end('<html><body>catalogue</body></html>');

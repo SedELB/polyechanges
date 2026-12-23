@@ -1,6 +1,6 @@
 import { computed, Injectable, inject, signal } from '@angular/core';
-import { CHARGE_ECHANGE, type Correspondance, type CoursHote } from '@shared/mvp';
-import { donneesDe, type Lecture, lecture } from '../commun/lecture';
+import { CHARGE_ECHANGE, type Correspondance, type CoursHote, type CoursOffert, type FichierCoursLibres } from '@shared/mvp';
+import { donneesDe, ensemble, type Lecture, lecture } from '../commun/lecture';
 import { DonneesService } from '../donnees/donnees';
 import { casesDe, type CoursAffiche, type GrilleAffichee, grilleAvecChoix } from '../grille/auChoix';
 import { choixDansLaGrille, totalCredits } from '../grille/regles';
@@ -19,6 +19,21 @@ export interface LigneBilan {
 }
 
 const CLASSIQUE = 'classique';
+
+/** Un cours connu seulement par la liste officielle : ni description, ni comparaison. */
+const hoteDe = ({ id, titre, credits, heures: [cours, laboratoire], superieur, anglais }: CoursOffert, source: FichierCoursLibres['source']): CoursHote => ({
+  id,
+  code: id,
+  titre,
+  credits,
+  heures: cours || laboratoire ? `${cours} h de cours et ${laboratoire} h de laboratoire par semaine` : null,
+  lienDescription: null,
+  niveau: superieur ? 'cycles-superieurs' : 'premier-cycle',
+  ...(anglais && { langues: ['en'] }),
+  comparaison: 'description-absente',
+  descriptionGenerale: false,
+  source,
+});
 
 /** Nom français d'un pays (code ISO alpha-2), par le navigateur ; le code lui-même si le nom manque. */
 export function nomPays(code: string): string {
@@ -157,11 +172,29 @@ export class DossierService {
   /** Pourquoi les cours d'une université ne sont pas lus ; `null` si on ne le sait pas. */
   readonly raisonNonLue = (id: string): string | null => donneesDe(this.lectureCouverture())?.[id]?.raison ?? null;
 
-  readonly lectureCoursHotes = lecture(
+  private readonly lectureCompares = lecture(
     () => this.parcours.universite(),
     (id) => this.donnees.coursHotes(id),
   );
-  readonly coursHotes = computed(() => new Map((donneesDe(this.lectureCoursHotes())?.cours ?? []).map((c) => [c.id, c])));
+  /** Toute l'offre de l'université, si elle la publie : lue seulement avec un cours libre dans l'échange. */
+  private readonly cleOffre = computed(() => {
+    const f = donneesDe(this.lectureCompares());
+    return f?.coursLibres && this.enEchange().some((c) => c.libre) ? f.universite : null;
+  });
+  private readonly lectureOffre = lecture(this.cleOffre, (id) => this.donnees.coursLibres(id));
+  readonly offre = computed(() => donneesDe(this.lectureOffre()));
+  private readonly comparesEtOffre = ensemble(this.lectureCompares, this.lectureOffre);
+  /** Les cours d'accueil : ceux qui sont comparés et, s'il le faut, le reste de l'offre. */
+  readonly lectureCoursHotes: Lecture<unknown> = Object.assign(
+    computed(() => (this.cleOffre() ? this.comparesEtOffre() : this.lectureCompares())),
+    { recharger: () => this.comparesEtOffre.recharger() },
+  );
+  readonly coursHotes = computed(() => {
+    const hotes = new Map((donneesDe(this.lectureCompares())?.cours ?? []).map((c) => [c.id, c]));
+    const offre = this.offre();
+    for (const c of offre?.departements.flatMap((d) => d.cours) ?? []) if (!hotes.has(c.id)) hotes.set(c.id, hoteDe(c, offre!.source));
+    return hotes;
+  });
   private readonly recommandationsDemandees = signal(false);
   /** Les cours au choix servent dès qu'il y en a de choisis, ou à recommander. */
   private readonly avecChoix = computed(() => this.recommandationsDemandees() || this.casesRemplies());
@@ -198,7 +231,8 @@ export class DossierService {
       const coursHote = retenus[cours.sigle];
       const paire = paires.find((p) => p.sigle === cours.sigle && p.coursHote === coursHote) ?? null;
       // Un cours d'accueil disparu des données n'est plus retenu.
-      const valable = cours.libre ? !!coursHote && (hotes.size === 0 || hotes.has(coursHote)) : !!paire;
+      const lus = this.lectureCoursHotes()?.etat === 'ok';
+      const valable = cours.libre ? !!coursHote && (!lus || hotes.has(coursHote)) : !!paire;
       return { cours, retenu: valable ? { coursHote, paire, hote: hotes.get(coursHote) ?? null } : null };
     });
   });
