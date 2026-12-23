@@ -84,7 +84,7 @@ describe('EtapeGrille', () => {
       aFaireEnEchange: ['EXM1000', 'EXM3000'],
       fichiers: { ...FICHIERS_EXEMPLE, [FICHIER_GRILLE]: sansCredits },
     });
-    expect(carte('EXM3000')?.querySelector('.hors')?.textContent).toContain('Crédits : Non disponible');
+    expect(carte('EXM3000')?.querySelector('.hors')?.textContent).toContain('Cr. : Non disponible');
     expect(carte('EXM3000')?.querySelector('.credits')).toBeNull();
     expect(totaux()).toEqual(['0 cr.', '3 cr.', 'Moins de 12 crédits : Poly demande de 12 à 15', '1 cours sans crédits publiés']);
   });
