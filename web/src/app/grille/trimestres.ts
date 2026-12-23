@@ -17,7 +17,7 @@ import { SourceLien } from '../commun/source';
 import type { ChoixGrille, Mode } from '../parcours/parcours';
 import type { CoursAffiche, GrilleAffichee } from './auChoix';
 import { CaseARemplir } from './case';
-import { disposer, type SectionPlacee } from './disposition';
+import { nomTrimestre, trimestresDe } from './disposition';
 import type { Refus } from './graphe';
 import { type Avertissement, modeDe } from './regles';
 import { phraseExigences, texteAvertissement } from './textes';
@@ -43,26 +43,13 @@ export class Trimestres implements OnInit {
   readonly caseOuverte = input<string | null>(null);
   readonly casesAutres = input<ReadonlySet<string>>(new Set());
   readonly clic = output<string>();
+  readonly clicTrimestre = output<string[]>();
   readonly ouvrirCase = output<string>();
   readonly fermerRefus = output<void>();
 
-  protected readonly trimestres = computed(() => {
-    const d = disposer(this.grille());
-    return d.colonnes.map((c) => {
-      /** Dans l'ordre du plan : un cours choisi est juste avant la case qu'il remplit. */
-      const elements: ({ id: string; cours: CoursAffiche } | { id: string; place: SectionPlacee })[] = [];
-      let credits = 0;
-      for (const n of d.noeuds) {
-        if (n.x !== c.x) continue;
-        elements.push(n.genre === 'cours' ? { id: n.cours.sigle, cours: n.cours } : { id: n.cle, place: n });
-        // Les crédits d'un cours choisi sont déjà ceux de sa case.
-        if (n.genre === 'section') credits += n.section.credits ?? 0;
-        else if (!n.cours.case) credits += n.cours.credits ?? 0;
-      }
-      // « Automne 3 » situe déjà le trimestre ; un titre sans numéro a besoin de l'année.
-      return { titre: /\d/.test(c.titre) ? c.titre : `${c.titre}, année ${c.annee}`, elements, credits };
-    });
-  });
+  protected readonly trimestres = computed(() =>
+    trimestresDe(this.grille()).map((t) => ({ ...t, elements: t.elements.map((e) => ({ ...e, id: e.emplacement?.id ?? e.cours!.sigle })) })),
+  );
   protected readonly indice = signal(0);
   protected readonly trimestre = computed(() => this.trimestres()[Math.min(this.indice(), this.trimestres().length - 1)]);
   private readonly parAverti = computed(() => new Map(this.avertissements().map((a) => [a.cours.sigle, texteAvertissement(a)])));
@@ -88,7 +75,7 @@ export class Trimestres implements OnInit {
   /** S'ouvre sur le premier trimestre qui n'est pas entièrement complété. */
   ngOnInit(): void {
     const faits = new Set(this.choix().dejaCompletes);
-    const i = this.trimestres().findIndex((t) => t.elements.some((e) => 'cours' in e && !faits.has(e.cours.sigle)));
+    const i = this.trimestres().findIndex((t) => t.elements.some((e) => e.cours && !faits.has(e.cours.sigle)));
     this.indice.set(Math.max(0, i));
   }
 
@@ -106,8 +93,12 @@ export class Trimestres implements OnInit {
     return c.credits === null ? 'Crédits : Non disponible' : `${c.credits} cr.`;
   }
 
+  protected toutCoche(sigles: readonly string[]): boolean {
+    return sigles.length > 0 && sigles.every((s) => this.modeDe(s) === this.mode());
+  }
+
   protected details(c: CoursAffiche): string {
-    return [phraseExigences(c), jamaisAuContrat(c) ? 'Jamais admissible en échange' : ''].filter(Boolean).join('. ');
+    return [c.position.trimestre === 'ete' ? nomTrimestre({ ...c.position, libelle: null }) : '', phraseExigences(c), jamaisAuContrat(c) ? 'Jamais admissible en échange' : ''].filter(Boolean).join('. ');
   }
 
   protected avertissement(sigle: string): string | null {

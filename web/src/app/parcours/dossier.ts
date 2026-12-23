@@ -1,16 +1,18 @@
 import { computed, Injectable, inject, signal } from '@angular/core';
-import type { Correspondance, CoursHote } from '@shared/mvp';
+import { CHARGE_ECHANGE, type Correspondance, type CoursHote } from '@shared/mvp';
 import { donneesDe, type Lecture, lecture } from '../commun/lecture';
 import { DonneesService } from '../donnees/donnees';
 import { casesDe, type CoursAffiche, type GrilleAffichee, grilleAvecChoix } from '../grille/auChoix';
 import { choixDansLaGrille, totalCredits } from '../grille/regles';
-import { CHOIX_VIDE, ParcoursService } from './parcours';
+import { CHOIX_VIDE, concentrationRetiree, ParcoursService } from './parcours';
 
 /** Un cours « À faire en échange », avec le cours d'accueil retenu s'il y en a un. */
 export interface LigneBilan {
   cours: CoursAffiche;
   retenu: { paire: Correspondance; hote: CoursHote | null } | null;
 }
+
+const CLASSIQUE = 'classique';
 
 /** Nom français d'un pays (code ISO alpha-2), par le navigateur ; le code lui-même si le nom manque. */
 export function nomPays(code: string): string {
@@ -44,7 +46,10 @@ export class DossierService {
     () => this.programme()?.code ?? null,
     (code) => this.donnees.cohortes(code),
   );
-  readonly cohortes = computed(() => donneesDe(this.lectureCohortes()) ?? []);
+  /** Sans les concentrations retirées du site. */
+  readonly cohortes = computed(() =>
+    (donneesDe(this.lectureCohortes()) ?? []).map((c) => ({ ...c, concentrations: c.concentrations.filter((k) => !concentrationRetiree(k.id)) })),
+  );
   readonly cohorte = computed(() => this.cohortes().find((c) => c.id === this.parcours.profil().cohorte) ?? null);
   readonly concentration = computed(
     () => this.cohorte()?.concentrations.find((c) => c.id === this.parcours.profil().concentration) ?? null,
@@ -58,7 +63,18 @@ export class DossierService {
     },
   );
   /** Vrai si au moins une case de la grille a reçu un cours. */
-  private readonly casesRemplies = computed(() => Object.values(this.parcours.choix().auChoix ?? {}).some((l) => l.length > 0));
+  private readonly casesRemplies = computed(() => Object.values(this.parcours.choix().auChoix ?? {}).some((l) => l.some(Boolean)));
+  /** Vrai si le PDF de la concentration ne montre que ses trimestres à elle, et renvoie à la filière classique. */
+  private readonly pdfPartiel = computed(() => (this.parcours.profil().cohorte ?? '').slice(1, 5) < '2025');
+  private readonly lectureClassique = lecture(
+    () => {
+      const { programme, cohorte, concentration } = this.parcours.profil();
+      return this.pdfPartiel() && programme && cohorte && concentration !== CLASSIQUE ? `${programme}/${cohorte}` : null;
+    },
+    (cle) => this.donnees.grille(...(cle.split('/') as [string, string]), CLASSIQUE),
+  );
+  /** Le PDF de la filière classique, quand il faut l'ouvrir pour voir toute la grille. */
+  readonly pdfClassique = computed(() => donneesDe(this.lectureClassique())?.pdf ?? null);
   private readonly optionsDemandees = signal(false);
   /** Les cours au choix du programme : lus à l'ouverture d'une case, ou s'il y en a déjà de choisis. */
   readonly lectureOptions = lecture(
@@ -97,6 +113,8 @@ export class DossierService {
     const g = this.grille();
     return g ? totalCredits(g, this.choix(), 'echange') : 0;
   });
+  /** Vrai quand les cours en échange atteignent la charge que Poly demande : on peut choisir une université. */
+  readonly chargeAtteinte = computed(() => this.creditsEchange() >= CHARGE_ECHANGE.min);
   readonly creditsCompletes = computed(() => {
     const g = this.grille();
     return g ? totalCredits(g, this.choix(), 'complete') : 0;
@@ -128,21 +146,6 @@ export class DossierService {
       couverture.filter(([, c]) => c.cours > 0).map(([id, c]) => [id, c.sigles.filter((s) => !grille || (grille.has(s) && !faits.includes(s)))]),
     );
   });
-  /** L'université où le plus de cours « À faire en échange » ont un équivalent, si elle fait mieux que la choisie. */
-  readonly mieuxAilleurs = computed(() => {
-    const choisie = this.parcours.universite();
-    const voulus = this.enEchange().map((c) => c.sigle);
-    const parUniversite = this.equivalentsParUniversite();
-    const nombre = (id: string) => (parUniversite.get(id) ?? []).filter((s) => voulus.includes(s)).length;
-    if (!choisie || !parUniversite.has(choisie)) return null;
-    const [mieux] = this.universites()
-      .map((u) => ({ id: u.id, nom: u.nom, nombre: nombre(u.id), tous: parUniversite.get(u.id)?.length ?? 0 }))
-      .sort((a, b) => b.nombre - a.nombre || b.tous - a.tous || a.nom.localeCompare(b.nom, 'fr'));
-    const ici = nombre(choisie);
-    return mieux && mieux.nombre > ici ? { ...mieux, ici, voulus: voulus.length, adresse: `${choisie},${mieux.id}` } : null;
-  });
-  /** Tous les cours de Poly, au choix compris, qui ont un équivalent dans une université. */
-  readonly siglesCouverts = (id: string): readonly string[] => donneesDe(this.lectureCouverture())?.[id]?.sigles ?? [];
   /** Pourquoi les cours d'une université ne sont pas lus ; `null` si on ne le sait pas. */
   readonly raisonNonLue = (id: string): string | null => donneesDe(this.lectureCouverture())?.[id]?.raison ?? null;
 
@@ -151,24 +154,17 @@ export class DossierService {
     (id) => this.donnees.coursHotes(id),
   );
   readonly coursHotes = computed(() => new Map((donneesDe(this.lectureCoursHotes())?.cours ?? []).map((c) => [c.id, c])));
-  private readonly auChoixDemandes = signal(false);
-  private readonly avecAuChoix = computed(() => this.auChoixDemandes() || this.casesRemplies());
-  /** Les correspondances des cours de la grille, et celles des cours au choix s'il y en a de choisis ou si un écran les demande. */
+  /** Les correspondances des cours de la grille, et celles des cours au choix s'il y en a de choisis. */
   readonly lectureCorrespondances = lecture(
     // Un changement de clé relit : le fichier des cours au choix ne s'ajoute que s'ils servent.
-    () => this.parcours.universite() && `${this.parcours.universite()}${this.avecAuChoix() ? '+choix' : ''}`,
-    () => this.donnees.toutesCorrespondances(this.parcours.universite() ?? '', this.avecAuChoix()),
+    () => this.parcours.universite() && `${this.parcours.universite()}${this.casesRemplies() ? '+choix' : ''}`,
+    () => this.donnees.toutesCorrespondances(this.parcours.universite() ?? '', this.casesRemplies()),
   );
   readonly correspondances = computed(() => donneesDe(this.lectureCorrespondances()));
 
   /** À appeler à l'ouverture d'une case à remplir. */
   demanderOptions(): void {
     this.optionsDemandees.set(true);
-  }
-
-  /** À appeler par l'écran des cours au choix faisables à l'université. */
-  demanderCorrespondancesAuChoix(): void {
-    this.auChoixDemandes.set(true);
   }
 
   /** À appeler par un écran qui montre d'autres universités que la choisie. */
@@ -186,12 +182,31 @@ export class DossierService {
     });
   });
   readonly nombreRetenus = computed(() => this.lignes().filter((l) => l.retenu).length);
+  /** Les crédits de Poly des cours qui ont un cours d'accueil retenu : la charge réelle de l'échange. */
+  readonly creditsRetenus = computed(() => this.lignes().reduce((t, l) => (l.retenu ? t + (l.cours.credits ?? 0) : t), 0));
+
+  /** Ce qui manque avant de choisir une université, ou `null` (aussi pendant que la grille se charge). */
+  readonly avantUniversite = computed(() => {
+    if (!this.parcours.cleGrille())
+      return { titre: 'Commence par ta grille', phrase: 'Les universités se classent selon les cours que tu veux faire en échange.', vers: '/profil', libelle: 'Compléter mon profil' };
+    if (!this.grille() || this.chargeAtteinte()) return null;
+    const { min } = CHARGE_ECHANGE;
+    return {
+      titre: `Choisis d’abord ${min} crédits à faire en échange`,
+      phrase: `C’est le minimum que Poly demande. Il t’en manque ${min - this.creditsEchange()}.`,
+      vers: '/grille',
+      libelle: 'Ouvrir ma grille',
+    };
+  });
+
+  /** Les étapes qui attendent la grille : l'université se choisit avec assez de crédits à faire en échange. */
+  readonly fermees = computed<ReadonlySet<string>>(() => new Set(this.avantUniversite() ? ['universite'] : []));
 
   /** Les étapes déjà faites, par chemin. */
   readonly faites = computed<ReadonlySet<string>>(() => {
     const faites = new Set<string>();
     if (this.parcours.cleGrille()) faites.add('profil');
-    if (this.parcours.choix().aFaireEnEchange.length > 0) faites.add('grille');
+    if (this.chargeAtteinte()) faites.add('grille');
     if (this.parcours.universite()) faites.add('universite');
     if (Object.keys(this.parcours.retenus()).length > 0) faites.add('correspondance');
     return faites;

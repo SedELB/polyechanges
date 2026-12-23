@@ -28,11 +28,11 @@ export const AVIS: Record<JugementRelecture, Avis> = {
   elevee: { texte: 'Équivalence élevée', court: 'élevée', ton: 'succes', icone: 'valide' },
   moyenne: { texte: 'Équivalence moyenne', court: 'moyenne', ton: 'succes', icone: 'valide' },
   faible: { texte: 'Équivalence faible', court: 'faible', ton: 'alerte', icone: 'alerte' },
-  'pas-equivalent': { texte: 'Pas équivalent', court: 'écarté', ton: 'erreur', icone: 'fermer' },
+  'pas-equivalent': { texte: 'Équivalence très faible', court: 'très faible', ton: 'erreur', icone: 'alerte' },
 };
 const NON_RELU: Avis = { texte: 'Non relu', court: 'non relu', ton: 'secondaire', icone: 'aide' };
 
-/** Avis de la relecture (une intelligence artificielle, jamais Poly), ou « Non relu ». */
+/** Avis de la relecture, ou « Non relu ». */
 export const avisRelecture = (p: Correspondance): Avis => (p.relecture ? AVIS[p.relecture.jugement] : NON_RELU);
 export const avisCourt = (p: Correspondance): string => avisRelecture(p).court;
 
@@ -44,7 +44,7 @@ const nonPublie = (v: number | string | null): string => (v === null ? 'Non disp
 
 /**
  * Une correspondance, dessinée comme un trajet : du cours de Poly au cours d'accueil. Déplié, il a un arrêt par notion ;
- * celles que le calcul n'a pas repérées sont des arrêts non desservis. L'avis de la relecture est en tête, le % est un détail.
+ * celles que le calcul n'a pas repérées sont des arrêts non desservis. Comparé par le titre seulement, il n'en a pas. L'avis de la relecture est en tête, le % est un détail.
  */
 @Component({
   selector: 'app-paire',

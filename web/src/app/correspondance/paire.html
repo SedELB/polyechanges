@@ -6,9 +6,6 @@
     @if (p.relecture; as r) {
       <p>{{ r.raison }}</p>
     }
-    @if (p.relecture) {
-      <p class="petit secondaire">Avis d’une IA, pas de Poly.</p>
-    }
     @if (p.horsListe) {
       <p class="alerte avec-icone"><app-icone nom="alerte" />{{ horsListe }}</p>
     }
@@ -19,12 +16,14 @@
       <span class="code">{{ p.sigle }}</span>
       <span class="secondaire">{{ titre() }}, Polytechnique</span>
     </li>
-    <li class="resume">
-      <button type="button" class="lien" [attr.aria-expanded]="notionsOuvertes()" (click)="notionsOuvertes.set(!notionsOuvertes())">
-        {{ p.notionsCouvertes.length }} notion{{ p.notionsCouvertes.length > 1 ? 's' : '' }} repérée{{ p.notionsCouvertes.length > 1 ? 's' : '' }} sur
-        {{ total() }} ({{ pourcentage() }}) : {{ notionsOuvertes() ? 'masquer' : 'voir' }}
-      </button>
-    </li>
+    @if (!p.titreSeul) {
+      <li class="resume">
+        <button type="button" class="lien" [attr.aria-expanded]="notionsOuvertes()" (click)="notionsOuvertes.set(!notionsOuvertes())">
+          {{ p.notionsCouvertes.length }} notion{{ p.notionsCouvertes.length > 1 ? 's' : '' }} repérée{{ p.notionsCouvertes.length > 1 ? 's' : '' }} sur
+          {{ total() }} ({{ pourcentage() }}) : {{ notionsOuvertes() ? 'masquer' : 'voir' }}
+        </button>
+      </li>
+    }
     @if (notionsOuvertes()) {
       @for (n of p.notionsCouvertes; track n.id) {
         <li>{{ n.libelle }}</li>
@@ -59,7 +58,7 @@
         >Description officielle<app-icone nom="externe" [taille]="16" /><span class="visuellement-cache"> (nouvel onglet)</span></a
       >
     } @else {
-      <span class="non-disponible">Description Non disponible</span>
+      <span class="non-disponible">Description non disponible</span>
     }
     @if (note() && !retenu()) {
       <span class="petit secondaire">{{ note() }}</span>
@@ -91,10 +90,10 @@
       }
     </dl>
     @if (h?.titreOriginal; as original) {
-      <p>Titre original : <span lang="ko">{{ original }}</span>. Titre français traduit par une IA.</p>
+      <p>Titre original : <span lang="ko">{{ original }}</span></p>
     }
     @if (h?.descriptionTraduite) {
-      <p>La description n’est pas publiée en anglais&nbsp;: une IA l’a traduite pour le calcul des notions.</p>
+      <p>La description n’est pas publiée en anglais&nbsp;: elle a été traduite pour la comparaison.</p>
     }
     @if (h?.descriptionGenerale) {
       <p>Description générale du cours&nbsp;: le sujet de cette session peut différer.</p>

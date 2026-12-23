@@ -38,7 +38,9 @@ describe('relecture', () => {
     const avis = new Map(lireRelecture(RELECTURE).paires.map((p) => [`${p.universite}|${p.sigle}|${p.coursHote}`, p.avis.length]));
     for (const u of UNIVERSITES_RETENUES) {
       const { correspondances } = lirePubliees(u);
-      const insuffisantes = correspondances.filter(
+      // Les paires lues dans les titres ont leur propre fichier, et ne dépassent jamais « faible ».
+      expect(correspondances.filter((x) => x.titreSeul && placeDe(x) === 'equivalente'), u).toEqual([]);
+      const insuffisantes = correspondances.filter((x) => !x.titreSeul).filter(
         (x) => (avis.get(`${u}|${x.sigle}|${x.coursHote}`) ?? 0) < (placeDe(x) === 'equivalente' ? 2 : 1) || x.relecture === null,
       );
       expect(insuffisantes.map((x) => `${x.sigle} ${x.coursHote}`), u).toEqual([]);

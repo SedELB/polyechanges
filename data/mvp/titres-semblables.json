@@ -1,0 +1,352 @@
+{
+ "methode": "Cours rapprochés par leur titre seulement, faute de description publiée d'un côté ou de l'autre (demande de l'utilisateur, 23 déc. 2026) : titres lus un à un par Claude Opus et gardés quand ils annoncent le même sujet. L'avis publié est toujours « faible ». `sansDescription` : cours de Poly dont la page du programme ne publie pas la description, et le cours de Poly décrit qui porte le même titre ou l'a remplacé.",
+ "relueLe": "2026-12-23",
+ "sansDescription": {
+  "LOG1410": "LOG2400",
+  "LOG2810": "LOG1810",
+  "LOG8371E": "LOG8371",
+  "MTH1007": "MTH1008",
+  "MTH2302D": "MTH2304",
+  "INF4420A": "INF8085",
+  "INF2205": "INF1205",
+  "SSH3100": "SSH3101"
+ },
+ "paires": {
+  "ceske-vysoke-uceni-technicke-v-praze-cz": {
+   "BE4M35PAP": { "titre": "Advanced Computer Architectures", "sigles": ["INF1600"] },
+   "BE4M36MSU": { "titre": "Machine Learning Methods", "sigles": ["INF8245AE", "MTH3302"] },
+   "BE4M36PSU": { "titre": "Reinforcement Learning", "sigles": ["INF8250E"] },
+   "BE4M36ZKS": { "titre": "Software Quality Assurance", "sigles": ["LOG8371"] },
+   "BE4M36KOB": { "titre": "Causal Inference and Bayesian Networks", "sigles": ["INF8225"] },
+   "BE4M36NNO": { "titre": "Non-smooth non-convex optimization for training deep neural networks", "sigles": ["MTH8107"] },
+   "BIE-MA1.21": { "titre": "Mathematical Analysis 1", "sigles": ["MTH1101"] }
+  },
+  "chulalongkorn-university-th": {
+   "2301107": { "titre": "Calculus I", "sigles": ["MTH1101"] }
+  },
+  "cityu-hk": {
+   "CS1102": { "titre": "Introduction to Computer Studies", "sigles": ["INF1040"] },
+   "CS1302": { "titre": "Introduction to Computer Programming", "sigles": ["INF1007"] },
+   "CS2204": { "titre": "Fundamentals of Internet Applications Development", "sigles": ["LOG2440"] },
+   "CS2311": { "titre": "Computer Programming", "sigles": ["INF1007"] },
+   "CS2312": { "titre": "Problem Solving and Programming", "sigles": ["INF1007"] },
+   "CS2402": { "titre": "Introduction to Computational Probability Modeling", "sigles": ["MTH2304"] },
+   "CS2403": { "titre": "Data Management and Cloud Storage", "sigles": ["INF3710"] },
+   "CS2468": { "titre": "Data Structures and Data Management", "sigles": ["INF2010"] }
+  },
+  "ecole-nationale-superieure-de-techniques-avancees-fr": {
+   "APM_4RO21_TA": { "titre": "Introduction à la recherche opérationnelle FISEA2", "sigles": ["MTH8415", "MTH8414"] },
+   "CSC_4IA22_TA": { "titre": "Apprentissage statistique", "sigles": ["INF8245AE"] },
+   "CSC_4IA24_TA": { "titre": "Graphes et théorie des jeux", "sigles": ["LOG1810"] },
+   "CSC_4IA23_TA": { "titre": "Vision et apprentissage", "sigles": ["INF8725"] }
+  },
+  "ecole-polytechnique-fr": {
+   "APM_52445_EP": { "titre": "Optimization / Deep Learning", "sigles": ["MTH8107"] },
+   "FMA_1S005_EP": { "titre": "Integral and Differential Calculus", "sigles": ["MTH1101"] },
+   "FMA_3X061_EP": { "titre": "Introduction à l'analyse réelle", "sigles": ["MTH1101"] }
+  },
+  "indian-institute-of-technology-bombay-iit-bombay-in": {
+   "CS 377": { "titre": "Operating Systems Lab", "sigles": ["INF2610"] },
+   "CS 651": { "titre": "Advanced Microprocessor Systems", "sigles": ["INF1600"] },
+   "CS 674": { "titre": "Computer Vision Understanding", "sigles": ["INF8725"] },
+   "CS 6107": { "titre": "Combinatorial Optimization", "sigles": ["MTH8415"] }
+  },
+  "indian-institute-of-technology-delhi-iit-delhi-in": {
+   "MTL1001": { "titre": "Mathematics I Calculus", "sigles": ["MTH1101"] }
+  },
+  "indian-institute-of-technology-guwahati-iit-guwahati-in": {
+   "CS361": { "titre": "Machine Learning", "sigles": ["INF8245AE", "MTH3302"] },
+   "CS6399": { "titre": "Mathematics for ML", "sigles": ["MTH8107"] }
+  },
+  "korea-kr": {
+   "COSE102": { "titre": "COMPUTER PROGRAMMING II", "sigles": ["INF1007", "INF1015"] },
+   "COSE211": { "titre": "DISCRETE MATHEMATICS", "sigles": ["LOG1810"] },
+   "COSE212": { "titre": "PROGRAMMING LANGUAGE", "sigles": ["LOG3210"] },
+   "COSE213": { "titre": "DATA STRUCTURE", "sigles": ["INF2010"] },
+   "COSE214": { "titre": "ALGORITHMS", "sigles": ["INF2010", "INF8775"] },
+   "COSE215": { "titre": "THEORY OF COMPUTATION", "sigles": ["LOG1810"] },
+   "COSE221": { "titre": "DIGITAL LOGIC DESIGN", "sigles": ["INF1500"] },
+   "COSE222": { "titre": "COMPUTER ARCHITECTURE", "sigles": ["INF1600"] },
+   "COSE242": { "titre": "DATA COMMUNICATIONS", "sigles": ["INF3405"] },
+   "COSE312": { "titre": "COMPILER", "sigles": ["LOG3210"] },
+   "COSE321": { "titre": "COMPUTER SYSTEM DESIGN", "sigles": ["INF1600"] },
+   "COSE322": { "titre": "SYSTEM PROGRAMMING", "sigles": ["INF2610"] },
+   "COSE341": { "titre": "OPERATING SYSTEMS", "sigles": ["INF2610"] },
+   "COSE352": { "titre": "SOFTWARE ENGINEERING", "sigles": ["LOG3000", "LOG2400"] },
+   "COSE354": { "titre": "INFORMATION SECURITY", "sigles": ["INF8085"] },
+   "COSE361": { "titre": "ARTIFICIAL INTELLIGENCE", "sigles": ["INF8175", "INF8215"] },
+   "COSE362": { "titre": "MACHINE LEARNING", "sigles": ["INF8245AE", "MTH3302"] },
+   "COSE371": { "titre": "DATABASES", "sigles": ["INF3710"] },
+   "COSE419": { "titre": "SOFTWARE VERIFICATION", "sigles": ["LOG3430"] },
+   "COSE432": { "titre": "HUMAN COMPUTER INTERACTION", "sigles": ["LOG2420"] },
+   "COSE441": { "titre": "INTERNET PROTOCOLS", "sigles": ["INF3405"] },
+   "COSE451": { "titre": "SOFTWARE SECURITY", "sigles": ["INF8085"] },
+   "COSE461": { "titre": "NATURAL LANGUAGE PROCESSING", "sigles": ["INF8460"] },
+   "COSE474": { "titre": "DEEP LEARNING", "sigles": ["MTH8107"] },
+   "CSAI202": { "titre": "INTRODUCTION TO DEEP LEARNING", "sigles": ["MTH8107"] },
+   "KECE345": { "titre": "MACHINE LEARNING AND INTELLIGENCE FOR ELECTRICAL ENGINEERS", "sigles": ["INF8245AE"] },
+   "MATH212": { "titre": "ANALYSISⅡ WITH LAB", "sigles": ["MTH3400"] },
+   "MATH292": { "titre": "MATHEMATICS FOR AI", "sigles": ["MTH3302", "MTH8107"] },
+   "MATH491": { "titre": "THEORETICAL MACHINE LEARNING", "sigles": ["INF8245AE"] },
+   "MATH161": { "titre": "CALCULUS WITH LAB I", "sigles": ["MTH1101"] }
+  },
+  "kungliga-tekniska-hogskolan-kth-se": {
+   "SF1685": { "titre": "Calculus in One Variable", "sigles": ["MTH1101"] }
+  },
+  "mines-saint-etienne-fr": {
+   "ISMIN-432": { "titre": "Software Security & Certification", "sigles": ["INF8085"] },
+   "HACK": { "titre": "Hack the web", "sigles": ["INF8085"] },
+   "DIGSP": { "titre": "Digital Signal Processing", "sigles": ["INF8725"] },
+   "ISMIN-408": { "titre": "Implementation of Information Systems", "sigles": ["IND8211"] }
+  },
+  "nagoya-jp": {
+   "0061311": { "titre": "Calculus I", "sigles": ["MTH1101"] }
+  },
+  "nanyang-technological-university-sg": {
+   "MH1100": { "titre": "CALCULUS I", "sigles": ["MTH1101"] },
+   "MH1805": { "titre": "CALCULUS", "sigles": ["MTH1101"] }
+  },
+  "ntu-tw": {
+   "EE2012": { "titre": "Switching Circuit and Logic Design", "sigles": ["INF1500"] },
+   "MATH4006": { "titre": "CALCULUS (1)", "sigles": ["MTH1101"] }
+  },
+  "ntust-tw": {
+   "CS161A": { "titre": "Calculus (I)", "sigles": ["MTH1101"] },
+   "EC161A": { "titre": "Calculus (I)", "sigles": ["MTH1101"] },
+   "EE161A": { "titre": "Calculus (I)", "sigles": ["MTH1101"] },
+   "ET161A": { "titre": "Calculus (I)", "sigles": ["MTH1101"] },
+   "IC114A": { "titre": "Calculus (I)", "sigles": ["MTH1101"] }
+  },
+  "nycu-tw": {
+   "CSCS20007": { "titre": "Intro. to Artificial Intelligence", "sigles": ["INF8175", "INF8215"] },
+   "EECN30095": { "titre": "Digital Signal Processing", "sigles": ["INF8725"] },
+   "EEEC10014": { "titre": "Introduction to Computers and Programming", "sigles": ["INF1007"] },
+   "EEEC10025": { "titre": "Logic Design", "sigles": ["INF1500"] },
+   "EEEC20034": { "titre": "Introduction to Digital Signal Processing", "sigles": ["INF8725"] }
+  },
+  "politecnico-di-torino-it": {
+   "04KWQYE": { "titre": "Mathematical analysis I", "sigles": ["MTH1101"] }
+  },
+  "postech-kr": {
+   "MATH101": { "titre": "Calculus I", "sigles": ["MTH1101"] }
+  },
+  "sjtu-cn": {
+   "ECE4921J": { "titre": "Artificial Intelligence: Principles and Techniques", "sigles": ["INF8175", "INF8215"] },
+   "MATH1150J": { "titre": "Calculus I", "sigles": ["MTH1101"] }
+  },
+  "snu-kr": {
+   "F32.102": { "titre": "통계학", "sigles": ["MTH2304"] },
+   "M2608.001200": { "titre": "Introduction to Data Communication Networks", "sigles": ["INF3405"] },
+   "F31.108": { "titre": "미적분학의 첫걸음", "sigles": ["MTH1101"] }
+  },
+  "technische-universitat-munchen-tum-de": {
+   "IN2406": { "titre": "Fundamentals of Artificial Intelligence", "sigles": ["INF8175", "INF8215"] },
+   "CIT413053": { "titre": "Scheduling: Theory and Algorithms", "sigles": ["MTH8442"] },
+   "CIT5130001": { "titre": "Applied Statistics and Data Analysis (TUM School of Computation, Information and Technology [CIT] and TUM School of Life Sciences [SoLS])", "sigles": ["MTH2304"] },
+   "IN8019": { "titre": "Scientific Visualization", "sigles": ["INF8808"] },
+   "MA2409": { "titre": "Probability Theory", "sigles": ["MTH2304"] },
+   "MA4503": { "titre": "Modern Methods in Nonlinear Optimization", "sigles": ["MTH8408"] }
+  },
+  "technische-universiteit-eindhoven-nl": {
+   "JBI010": { "titre": "Programming", "sigles": ["INF1007"] },
+   "2AMC99": { "titre": "Data Science and Artificial Intelligence", "sigles": ["INF8175", "INF8111"] },
+   "2MBA40": { "titre": "Analysis 1", "sigles": ["MTH1101"] },
+   "2WBB0": { "titre": "Calculus Variant 2", "sigles": ["MTH1101"] }
+  },
+  "telecom-paris-fr": {
+   "APM_4MA10_TP": { "titre": "SAé MACS - Probabilités", "sigles": ["MTH2304"] },
+   "APM_5DS27_TP": { "titre": "An Introduction to Machine Learning Theory", "sigles": ["INF8245AE"] },
+   "CSC_4MI11_TP": { "titre": "Logique et théorie de la preuve", "sigles": ["LOG1810"] },
+   "CSC_53442_EP": { "titre": "Modern Software Architecture & Processes", "sigles": ["LOG8430", "LOG3000", "LOG2400"] },
+   "CSC_5CS04_TP": { "titre": "Forensics des systèmes et des réseaux", "sigles": ["INF8430"] },
+   "CSC_4TC31_TP": { "titre": "Digital System Security", "sigles": ["INF8085"] }
+  },
+  "telecom-sudparis-fr": {
+   "CSC 7203": { "titre": "Databases and Information Retrieval", "sigles": ["INF3710"] },
+   "CSC 7205": { "titre": "Image Processing", "sigles": ["INF8725"] },
+   "CSC 7209": { "titre": "Databases for Big Data", "sigles": ["INF3710"] },
+   "CSC7201": { "titre": "Machine Learning for Computer Networks and Services", "sigles": ["INF8245AE"] },
+   "CSC 7202": { "titre": "Bayesian Networks and Hidden Markov Models", "sigles": ["INF8225"] },
+   "CSC7223": { "titre": "Distributed Computing Systems", "sigles": ["INF8480"] },
+   "CSC7321": { "titre": "Middleware for distributed Applications", "sigles": ["INF8480"] },
+   "CSC7334": { "titre": "Software Model based Testing", "sigles": ["LOG3430"] },
+   "CSC7341": { "titre": "Algorithm analysis and Computational complexity", "sigles": ["INF8775", "INF2010"] },
+   "CSC7342": { "titre": "Virtualization: Concept and implementation", "sigles": ["INF8480"] },
+   "CSC7422": { "titre": "Introduction to Machine Learning", "sigles": ["INF8245AE", "MTH3302"] },
+   "CSC7426": { "titre": "Software and Data Engineering", "sigles": ["LOG3000"] },
+   "CSC7427": { "titre": "Principles of Relational Data Management", "sigles": ["INF3710"] },
+   "CSC7428": { "titre": "Low-level data management", "sigles": ["INF3710"] },
+   "CSC7430": { "titre": "Principles of Distributed Data Management", "sigles": ["INF3710", "INF8480"] },
+   "CSC7435": { "titre": "C Programming and Unix", "sigles": ["INF1007"] },
+   "MAT 7001": { "titre": "Fundamentals of Probability and Statistics", "sigles": ["MTH2304"] },
+   "MAT 7006": { "titre": "Optimization Methods", "sigles": ["MTH8408"] },
+   "MAT 7007": { "titre": "Application of Statistical Methods", "sigles": ["MTH2304"] },
+   "MAT7421": { "titre": "Probas & Stats", "sigles": ["MTH2304"] },
+   "NET 7007": { "titre": "Computing Network", "sigles": ["INF3405"] },
+   "NET 7202": { "titre": "Deep Learning", "sigles": ["MTH8107"] },
+   "NET 7334": { "titre": "Refresher Communication Networks", "sigles": ["INF3405"] },
+   "NET7321": { "titre": "Network Security and Privacy", "sigles": ["INF8402"] },
+   "NET7332": { "titre": "Formal System Testing", "sigles": ["LOG3430"] },
+   "NET7421": { "titre": "Networks", "sigles": ["INF3405"] },
+   "NET7422": { "titre": "Advanced data networks", "sigles": ["INF3405"] },
+   "NET7426": { "titre": "Network programming", "sigles": ["INF3405"] },
+   "NET7344": { "titre": "Software Defined Networks", "sigles": ["INF3405"] },
+   "NET7423": { "titre": "Optimization", "sigles": ["MTH8408"] },
+   "SIC 7002": { "titre": "Artificial Intelligence for Data Science", "sigles": ["INF8175", "INF8215"] },
+   "IMA 7221": { "titre": "Statistical Data Analysis", "sigles": ["MTH2304"] },
+   "INF551": { "titre": "Computational Logic", "sigles": ["LOG1810"] },
+   "SLRXX1": { "titre": "Algorithms for dynamic and reconfigurable distributed systems", "sigles": ["INF8480"] },
+   "SLRXX2": { "titre": "Formal Verification", "sigles": ["LOG3430"] }
+  },
+  "tongji-cn": {
+   "10071303": { "titre": "Principles andTechnology of Computer", "sigles": ["INF1600"] },
+   "10202004": { "titre": "Digital Electronic Technology", "sigles": ["INF1500"] },
+   "10225702": { "titre": "Computer Communication Networks", "sigles": ["INF3405"] },
+   "10501602": { "titre": "Digital Signal Processing", "sigles": ["INF8725"] },
+   "CST239702": { "titre": "Principles of Database and Applications", "sigles": ["INF3710"] },
+   "CST239801": { "titre": "Computer Network", "sigles": ["INF3405"] },
+   "CST348701": { "titre": "System Analysis and Design", "sigles": ["LOG2400", "LOG3420"] },
+   "CST349001": { "titre": "Software Test", "sigles": ["LOG3430"] },
+   "CST349102": { "titre": "Software Engineering Management and Economics", "sigles": ["LOG3000"] },
+   "CST349201": { "titre": "Java Enterprise Application Development", "sigles": ["LOG2440"] },
+   "CST352101": { "titre": "Software Engineering", "sigles": ["LOG3000", "LOG2400"] }
+  },
+  "universidad-de-malaga-es": {
+   "307": { "titre": "Web Application Development", "sigles": ["LOG2440"] },
+   "106": { "titre": "Calculus for Computing", "sigles": ["MTH1101"] }
+  },
+  "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-de-telecomunicacion-etsit-es": {
+   "93001369": { "titre": "STATISTICAL ANALYSIS FOR ARTIFICIAL INTELLIGENCE", "sigles": ["MTH3302"] },
+   "95000028": { "titre": "DIGITAL SIGNAL PROCESSING", "sigles": ["INF8725"] }
+  },
+  "universidad-pontificia-comillas-madrid-icai-school-of-engineering-es": {
+   "DMA-SAP-431": { "titre": "Applied Linear Algebra", "sigles": ["MTH1008"] },
+   "DOI-GITI-412": { "titre": "Operations Research", "sigles": ["MTH8414", "MTH8415"] },
+   "DOI-GITT-412": { "titre": "Operations Research", "sigles": ["MTH8414", "MTH8415"] },
+   "DOI-IMAT-314": { "titre": "Optimization and Simulation", "sigles": ["MTH8408"] },
+   "DOI-MII-616": { "titre": "Machine Learning", "sigles": ["INF8245AE", "MTH3302"] },
+   "DOI-OPT-614": { "titre": "Machine Learning for Engineers", "sigles": ["INF8245AE", "MTH3302"] },
+   "DOI-SAP-303": { "titre": "Engineering Statistics", "sigles": ["MTH2304"] },
+   "DTC-SAP-234": { "titre": "Introduction to Python Programming", "sigles": ["INF1007"] },
+   "DTC-SAP-333": { "titre": "Machine Learning and Artificial Intelligence with Python", "sigles": ["INF8245AE", "INF8175", "INF8215"] },
+   "DTC-SAP-374": { "titre": "Introduction to Algorithms and Models of Computation", "sigles": ["INF8775", "INF2010"] },
+   "DTC-OPT-621": { "titre": "Big Data for Engineers", "sigles": ["INF8111"] },
+   "DIE-OPT-613": { "titre": "Optimization Techniques for Electrical Engineering", "sigles": ["MTH8408"] }
+  },
+  "universitat-politecnica-de-catalunya-escola-d-enginyeria-de-barcelona-est-eebe-es": {
+   "295106": { "titre": "COMPUTER VISION", "sigles": ["INF8725"] },
+   "295102": { "titre": "DATA ANALYSIS AND PATTERN RECOGNITION", "sigles": ["INF8111"] },
+   "295921": { "titre": "FUNDAMENTALS OF MACHINE LEARNING", "sigles": ["INF8245AE", "MTH3302"] },
+   "295922": { "titre": "FOUNDATIONS OF BASIC DEEP LEARNING", "sigles": ["MTH8107"] },
+   "820006": { "titre": "INFORMATICS", "sigles": ["INF1007"] },
+   "820007": { "titre": "CALCULUS", "sigles": ["MTH1101"] },
+   "820008": { "titre": "ALGEBRA AND MULTIVARIABLE CALCULUS", "sigles": ["MTH1008"] },
+   "295103": { "titre": "SIMULATION & OPTIMIZATION", "sigles": ["MTH8408"] }
+  },
+  "universitat-politecnica-de-catalunya-escola-d-enginyeria-de-telecomunicacio-i-aeroespacial-de-castelldefels-eetac-es": {
+   "300022": { "titre": "DIGITAL CIRCUITS AND SYSTEMS", "sigles": ["INF1500"] },
+   "300028": { "titre": "OPERATING SYSTEMS", "sigles": ["INF2610"] },
+   "300092": { "titre": "MACHINE LEARNING", "sigles": ["INF8245AE", "MTH3302"] },
+   "300093": { "titre": "SOFTWARE ENGINEERING", "sigles": ["LOG3000", "LOG2400"] },
+   "300265": { "titre": "APPLIED IMAGE PROCESSING", "sigles": ["INF8725"] },
+   "300267": { "titre": "AUGMENTED REALITY & SMART OBJECTS", "sigles": ["LOG8704"] },
+   "300271": { "titre": "BIG DATA AND DATA MINING", "sigles": ["INF8111"] },
+   "300272": { "titre": "NETWORK SECURITY - AUTHENTICATION AND AUTHORIZA.", "sigles": ["INF8402"] },
+   "300476": { "titre": "OPTIMIZATION TECHNIQUES", "sigles": ["MTH8408"] },
+   "300257": { "titre": "OPTIMIZATION FOR APPLIED", "sigles": ["MTH8408"] },
+   "300258": { "titre": "NETWORK ENGINEERING", "sigles": ["INF3405"] },
+   "300261": { "titre": "ICT-BASED ENTREPENEURSHIP", "sigles": ["IND8137A"] },
+   "300270": { "titre": "CREATIVITY AND ENGINEERING", "sigles": ["IND8108"] }
+  },
+  "universitat-politecnica-de-catalunya-escola-tecnica-superior-d-enginyeria-de-telecomunicacio-de-barcelona-etsetb-es": {
+   "2301208": { "titre": "Innovation, Entrepreneurship and Leadership", "sigles": ["IND8137A"] },
+   "230617": { "titre": "Network Security", "sigles": ["INF8402"] },
+   "230714": { "titre": "Network Security: Authentication and Authorisation", "sigles": ["INF8402"] },
+   "230715": { "titre": "Cybersecurity Management", "sigles": ["INF8103"] },
+   "230711": { "titre": "Cybersecurity Use Cases", "sigles": ["INF8085"] },
+   "230993": { "titre": "Network Traffic Monitoring and Analysis", "sigles": ["INF8107"] },
+   "230995": { "titre": "Application Security", "sigles": ["INF8085", "LOG8100"] }
+  },
+  "universitat-politecnica-de-catalunya-facultat-d-informatica-de-barcelona-fib-es": {
+   "CSMAGT-MCYBERS": { "titre": "Cybersecurity Management", "sigles": ["INF8103"] },
+   "NS-MCYBERS": { "titre": "Network Security", "sigles": ["INF8402"] }
+  },
+  "universitat-politecnica-de-valencia-es": {
+   "11398": { "titre": "Statistics", "sigles": ["MTH2304"] },
+   "11539": { "titre": "Statistics", "sigles": ["MTH2304"] },
+   "11541": { "titre": "Introduction to Computer Science and Programming", "sigles": ["INF1007"] },
+   "11543": { "titre": "Programming", "sigles": ["INF1007"] },
+   "11545": { "titre": "Mathematical Analysis", "sigles": ["MTH3400", "MTH1101"] },
+   "11546": { "titre": "Algebra", "sigles": ["MTH1008"] },
+   "11547": { "titre": "Discrete Mathematics", "sigles": ["LOG1810"] },
+   "11548": { "titre": "Databases and information systems", "sigles": ["INF3710"] },
+   "11552": { "titre": "Computer Organization", "sigles": ["INF1600"] },
+   "11555": { "titre": "Software engineering", "sigles": ["LOG3000", "LOG2400"] },
+   "11556": { "titre": "Human-Computer Interfaces", "sigles": ["LOG2420"] },
+   "11557": { "titre": "Programming Languages, Technologies and Paradigms", "sigles": ["LOG3210"] },
+   "11560": { "titre": "Intelligent Systems", "sigles": ["INF8175", "INF8215"] },
+   "11561": { "titre": "Operating System Fundamentals", "sigles": ["INF2610"] },
+   "11562": { "titre": "Concurrency and Distributed Systems", "sigles": ["INF8480"] },
+   "11564": { "titre": "Automata Theory and Formal Languages", "sigles": ["LOG3210"] },
+   "11607": { "titre": "Design and configuration of local area networks", "sigles": ["INF3405"] },
+   "11650": { "titre": "Algorithms for Problem Solving", "sigles": ["INF8775", "INF2010"] },
+   "11678": { "titre": "Software Engineering", "sigles": ["LOG3000", "LOG2400"] },
+   "11740": { "titre": "Introduction to Statistics", "sigles": ["MTH2304"] },
+   "11873": { "titre": "Statistics", "sigles": ["MTH2304"] },
+   "12990": { "titre": "Computer Networks", "sigles": ["INF3405"] },
+   "14041": { "titre": "Web Data Analytics", "sigles": ["INF8111"] },
+   "33420": { "titre": "Data Science", "sigles": ["INF8111"] }
+  },
+  "universite-catholique-de-louvain-be": {
+   "LEPL1803": { "titre": "Economy", "sigles": ["SSH3201"] },
+   "LINFO1222": { "titre": "The social challenges of digital technology", "sigles": ["SSH3101"] },
+   "LSTAT2040": { "titre": "Statistical analysis", "sigles": ["MTH2304"] },
+   "LMAT2460": { "titre": "Finite mathematics and combinatorial structures", "sigles": ["LOG1810"] }
+  },
+  "universite-de-liege-be": {
+   "INFO0968-1": { "titre": "The role of computing in sustainability and transition", "sigles": ["DDI8001"] },
+   "MATH0002-4": { "titre": "Mathematical analysis 1, Theory and applications", "sigles": ["MTH1101"] }
+  },
+  "universite-de-technologie-de-compiegne-fr": {
+   "MT02": { "titre": "Analyse réelle I", "sigles": ["MTH1101"] }
+  },
+  "universite-libre-de-bruxelles-ecole-polytechnique-de-bruxelles-be": {
+   "ELEC-Y404": { "titre": "Operating systems and security", "sigles": ["INF2610", "INF8602"] },
+   "ELEC-Y430": { "titre": "Digital signal processing", "sigles": ["INF8725"] },
+   "ELEC-Y512": { "titre": "Computer vision", "sigles": ["INF8725"] },
+   "ELEC-Y546": { "titre": "Cryptography", "sigles": ["INF8085"] },
+   "ELEC-Y591": { "titre": "Machine Learning and Big Data Processing", "sigles": ["INF8245AE", "INF8111"] },
+   "INFO-F520": { "titre": "Advanced topics in Artificial Intelligence and Machine Learning", "sigles": ["INF8175", "INF8215"] },
+   "INFO-H519": { "titre": "Deep Learning for Multimedia", "sigles": ["MTH8107"] },
+   "INFO-Y004": { "titre": "Advanced Topics in Natural Language Processing", "sigles": ["INF8460"] },
+   "INFO-Y064": { "titre": "Operating Systems for Heterogeneous Computing", "sigles": ["INF2610"] },
+   "INFO-Y069": { "titre": "Software Quality Analysis", "sigles": ["LOG8371"] },
+   "INFO-Y082": { "titre": "Programming Distributed and Replicated Systems", "sigles": ["INF8480"] },
+   "INFO-Y068": { "titre": "Parallelism and Distribution", "sigles": ["INF8480"] },
+   "INFO-Y093": { "titre": "Image and video technology", "sigles": ["INF8770"] },
+   "INFO-Y098": { "titre": "Capita selecta multimedia", "sigles": ["INF8770"] },
+   "INFO-Y405": { "titre": "Big Data Management (BDM)", "sigles": ["INF8111"] },
+   "INFO-Y414": { "titre": "Natural Language Processing and Information Extraction (NLP)", "sigles": ["INF8460"] },
+   "INFO-Y432": { "titre": "Natural Language Processing and LLMs (NLPLLM)", "sigles": ["INF8460"] },
+   "INFO-Y433": { "titre": "Natural Language Processing and LLMs (NLPLLM)", "sigles": ["INF8460"] },
+   "INFO-Y420": { "titre": "Statistical Learning (StatLearn)", "sigles": ["INF8245AE", "MTH3302"] },
+   "INFO-Y421": { "titre": "Deep Learning and Human Data Analytics (DeepLearn)", "sigles": ["MTH8107"] },
+   "INFO-Y425": { "titre": "Stochastic Methods (StochMethod)", "sigles": ["MTH8303"] },
+   "INFO-Y431": { "titre": "Machine Learning Techniques and Applications (MLTA)", "sigles": ["INF8245AE"] },
+   "INFO-Y442": { "titre": "Computer Vision and Cognitive Systems (Vision)", "sigles": ["INF8725"] },
+   "INFO-Y443": { "titre": "Reinforcement Learning (RL)", "sigles": ["INF8250E"] },
+   "INFO-Y528": { "titre": "Information visualisation", "sigles": ["INF8808"] },
+   "INFO-Y586": { "titre": "Machine Learning (ML)", "sigles": ["INF8245AE", "MTH3302"] }
+  },
+  "uppsala-universitet-se": {
+   "1MD001": { "titre": "Advanced Interaction Design", "sigles": ["LOG2420"] }
+  },
+  "vilnius-gediminas-technical-university-lt": {
+   "FMISB21401": { "titre": "Software Engineering", "sigles": ["LOG3000", "LOG2400"] },
+   "FMMMB16115": { "titre": "Differential Calculus", "sigles": ["MTH1101"] }
+  },
+  "vinuniversity-vn": {
+   "MATH1010": { "titre": "Calculus I", "sigles": ["MTH1101"] }
+  }
+ }
+}

@@ -1,5 +1,14 @@
 @let d = disposition();
-<div class="defilement" #cadre (scroll)="mesurer()" role="region" aria-label="Plan des cours et de leurs préalables, défilement horizontal" tabindex="0">
+@let carte = mesures();
+<div
+  class="defilement"
+  #cadre
+  [class.serre]="carte.hauteur < 70"
+  (scroll)="mesurerDefilement()"
+  role="region"
+  aria-label="Plan des cours et de leurs préalables"
+  tabindex="0"
+>
   <div class="toile" [style.width.px]="d.largeur" [style.height.px]="d.hauteur">
     @for (z of zones(); track $index) {
       @if (z.teintee) {
@@ -13,29 +22,51 @@
     </svg>
 
     @for (col of d.colonnes; track col.annee + col.trimestre) {
-      <div class="colonne" [style.left.px]="col.x" [style.width.px]="carte.largeur">
-        <strong>{{ col.titre }}</strong>
-        Année {{ col.annee }}
-      </div>
+      @let tous = toutCoche(col.sigles);
+      <button
+        type="button"
+        class="colonne"
+        [style.left.px]="col.x"
+        [style.width.px]="carte.largeur"
+        [disabled]="col.sigles.length === 0"
+        [attr.aria-pressed]="tous"
+        [attr.title]="tous ? 'Décocher tout le trimestre' : 'Cocher tout le trimestre'"
+        (click)="clicTrimestre.emit(col.sigles)"
+      >
+        <span class="coche" [class.plein]="tous" [class.echange]="mode() === 'echange'">
+          @if (tous) {
+            <app-icone nom="valide" [taille]="16" />
+          }
+        </span>
+        <span>
+          <strong>{{ col.titre }}</strong>
+          {{ col.credits }} cr.<span class="visuellement-cache">, tout cocher</span>
+        </span>
+      </button>
     }
 
     @for (n of d.noeuds; track $index) {
-      @if (n.genre === 'cours') {
+      @if (n.cours) {
         @let m = modeDe(n.cours.sigle);
+        @let place = n.emplacement;
         <button
           type="button"
           class="cours"
+          [class.pose]="place"
+          [class.ouverte]="place && caseOuverte() === place.id"
           [attr.data-sigle]="n.cours.sigle"
+          [attr.data-case]="place?.id"
+          [attr.aria-expanded]="place ? caseOuverte() === place.id : null"
           [class.complete]="m === 'complete'"
           [class.echange]="m === 'echange'"
           [style.left.px]="n.x"
           [style.top.px]="n.y"
           [style.width.px]="carte.largeur"
           [style.height.px]="carte.hauteur"
-          [attr.aria-pressed]="m === mode()"
+          [attr.aria-pressed]="place ? null : m === mode()"
           [attr.aria-describedby]="'desc-' + n.cours.sigle"
           [attr.title]="n.cours.titre + '. ' + description(n.cours)"
-          (click)="clic.emit(n.cours.sigle)"
+          (click)="place ? ouvrirCase.emit(place.id) : clic.emit(n.cours.sigle)"
           (mouseenter)="actif.set(n.cours.sigle)"
           (mouseleave)="actif.set(null)"
           (focus)="actif.set(n.cours.sigle)"
@@ -57,9 +88,20 @@
               <app-icone class="secondaire" nom="cadenas" [taille]="16" />
             }
           </span>
-          <span class="titre">{{ n.cours.titre }}</span>
-          @if (texteBas(n.cours, n.texteHorsGraphe); as bas) {
-            <span class="hors">{{ bas }}</span>
+          <span class="titre">
+            @if (stage(n.cours)) {
+              <b>Été&nbsp;:</b>
+            }
+            {{ n.cours.titre }}
+          </span>
+          @let bas = texteBas(n.cours, n.texteHorsGraphe);
+          @if (bas || place) {
+            <span class="hors">
+              <span>{{ bas }}</span>
+              @if (place) {
+                <span class="action">Changer</span>
+              }
+            </span>
           }
           <span class="visuellement-cache">, {{ m ? nomMode[m] : 'non coché' }}</span>
           <span class="visuellement-cache" aria-hidden="true" [id]="'desc-' + n.cours.sigle">{{ description(n.cours) }}</span>
@@ -67,9 +109,9 @@
       } @else {
         <app-case
           class="section"
-          [place]="n"
-          [ouverte]="caseOuverte() === n.cle"
-          [autre]="casesAutres().has(n.cle)"
+          [place]="n.emplacement!"
+          [ouverte]="caseOuverte() === n.emplacement!.id"
+          [autre]="casesAutres().has(n.emplacement!.cle)"
           [style.left.px]="n.x"
           [style.top.px]="n.y"
           [style.width.px]="carte.largeur"

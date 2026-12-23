@@ -20,7 +20,9 @@ export class App {
   private readonly injecteur = inject(Injector);
   protected readonly etapes = ETAPES;
   protected readonly theme = inject(ThemeService);
-  protected readonly faites = inject(DossierService).faites;
+  private readonly dossier = inject(DossierService);
+  protected readonly faites = this.dossier.faites;
+  protected readonly fermees = this.dossier.fermees;
 
   private readonly chemin = signal<string | null>(null);
   protected readonly accueil = computed(() => (this.chemin() ?? '/') === '/');

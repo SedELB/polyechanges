@@ -42,6 +42,9 @@ const PROFIL_VIDE: Profil = { programme: null, cohorte: null, concentration: nul
 export const CHOIX_VIDE: ChoixGrille = { dejaCompletes: [], aFaireEnEchange: [] };
 const RETENUS_VIDES: Retenus = {};
 
+/** « Orientations thématiques », « Axes de spécialité »… : le site ne les propose plus. */
+export const concentrationRetiree = (id: string): boolean => id.startsWith('orientations-');
+
 const texteOuNull = (v: unknown): string | null => (typeof v === 'string' && v !== '' ? v : null);
 const sigles = (v: unknown): string[] => (Array.isArray(v) ? v.filter((s): s is string => typeof s === 'string') : []);
 
@@ -157,7 +160,12 @@ export class ParcoursService {
     const brut = this.lireJson(CLE_PROFIL);
     if (!brut || typeof brut !== 'object') return PROFIL_VIDE;
     const o = brut as Record<string, unknown>;
-    return { programme: texteOuNull(o['programme']), cohorte: texteOuNull(o['cohorte']), concentration: texteOuNull(o['concentration']) };
+    const concentration = texteOuNull(o['concentration']);
+    return {
+      programme: texteOuNull(o['programme']),
+      cohorte: texteOuNull(o['cohorte']),
+      concentration: concentration && concentrationRetiree(concentration) ? null : concentration,
+    };
   }
 
   private lireChoix(): Record<string, ChoixGrille> {

@@ -6,81 +6,103 @@
     </div>
   </div>
 
-  <app-etat-lecture [lecture]="dossier.lectureProgrammes" quoi="Programmes" forme="champs" />
+  <app-etat-lecture [lecture]="dossier.lectureProgrammes" quoi="Programmes" forme="deux" />
 
   @if (dossier.programmes().length > 0) {
-    <form class="carte" (submit)="$event.preventDefault()">
-      <ol class="trajet">
-        <li class="bout" [class.attente]="!dossier.programme()">
-          <div class="champ">
-            <label for="programme">Programme</label>
-            <select id="programme" #choixProgramme (change)="choisirProgramme(choixProgramme.value)">
-              <option value="" [selected]="!dossier.programme()">Choisir un programme</option>
-              @for (p of actifs(); track p.code) {
-                <option [value]="p.code" [selected]="p.code === dossier.programme()?.code">{{ p.nom }}</option>
-              }
-              @if (enConstruction().length > 0) {
-                <optgroup label="En construction">
-                  @for (p of enConstruction(); track p.code) {
-                    <option [value]="p.code" disabled>{{ p.nom }}</option>
-                  }
-                </optgroup>
-              }
-            </select>
-            @if (dossier.programme(); as p) {
-              <app-source [source]="p.source" />
-            }
-          </div>
-        </li>
-
-        @if (dossier.programme()) {
-          <li class="bout" [class.attente]="!dossier.cohorte()">
-            <app-etat-lecture [lecture]="dossier.lectureCohortes" quoi="Années d’admission" forme="champs" />
-            @if (dossier.cohortes().length > 0) {
-              <div class="champ">
-                <label for="cohorte">Année d’admission (cohorte)</label>
-                <select id="cohorte" #choixCohorte (change)="choisirCohorte(choixCohorte.value)">
-                  <option value="" [selected]="!dossier.cohorte()">Choisir une cohorte</option>
-                  @for (c of dossier.cohortes(); track c.id) {
-                    <option [value]="c.id" [selected]="c.id === dossier.cohorte()?.id">{{ c.libelle }}</option>
-                  }
-                </select>
-                @if (dossier.cohorte(); as c) {
-                  <app-source [source]="c.source" />
-                }
-              </div>
-            }
-          </li>
-        }
-
-        @if (dossier.cohorte(); as c) {
-          <li class="bout" [class.attente]="!dossier.concentration()">
+    <div class="choix">
+      <form class="carte" (submit)="$event.preventDefault()">
+        <ol class="trajet">
+          <li class="bout" [class.attente]="!dossier.programme()">
             <div class="champ">
-              <label for="concentration">Concentration</label>
-              @if (c.concentrations.length > 0) {
-                <select id="concentration" #choixConcentration (change)="choisirConcentration(choixConcentration.value)">
-                  <option value="" [selected]="!dossier.concentration()">Choisir une concentration</option>
-                  @for (k of c.concentrations; track k.id) {
-                    <option [value]="k.id" [selected]="k.id === dossier.concentration()?.id">{{ k.nom }}</option>
-                  }
-                </select>
-              } @else {
-                <p class="non-disponible">Non disponible</p>
-              }
+              <label for="programme">Programme</label>
+              <select id="programme" #choixProgramme (change)="choisirProgramme(choixProgramme.value)">
+                <option value="" [selected]="!dossier.programme()">Choisir un programme</option>
+                @for (p of actifs(); track p.code) {
+                  <option [value]="p.code" [selected]="p.code === dossier.programme()?.code">{{ p.nom }}</option>
+                }
+                @if (enConstruction().length > 0) {
+                  <optgroup label="En construction">
+                    @for (p of enConstruction(); track p.code) {
+                      <option [value]="p.code" disabled>{{ p.nom }}</option>
+                    }
+                  </optgroup>
+                }
+              </select>
             </div>
           </li>
+
+          <li class="bout" [class.attente]="!dossier.cohorte()">
+            <fieldset [disabled]="!dossier.programme()">
+              <legend>Année d’admission</legend>
+              @if (!dossier.programme()) {
+                <p class="secondaire petit">Choisis d’abord ton programme.</p>
+              }
+              <app-etat-lecture [lecture]="dossier.lectureCohortes" quoi="Années d’admission" forme="champs" />
+              @if (dossier.programme()) {
+                <div class="pilules">
+                  @for (c of dossier.cohortes(); track c.id) {
+                    <label class="pilule">
+                      <input type="radio" name="cohorte" [value]="c.id" [checked]="c.id === dossier.cohorte()?.id" (change)="choisirCohorte(c.id)" />
+                      {{ annees(c.id) }}
+                    </label>
+                  }
+                </div>
+              }
+            </fieldset>
+          </li>
+
+          <li class="bout" [class.attente]="!dossier.concentration()">
+            <fieldset [disabled]="!dossier.cohorte()">
+              <legend>Concentration</legend>
+              @if (dossier.cohorte(); as c) {
+                <div class="pilules">
+                  @for (k of c.concentrations; track k.id) {
+                    <label class="pilule">
+                      <input
+                        type="radio"
+                        name="concentration"
+                        [value]="k.id"
+                        [checked]="k.id === dossier.concentration()?.id"
+                        (change)="choisirConcentration(k.id)"
+                      />
+                      {{ k.nom }}
+                    </label>
+                  } @empty {
+                    <p class="non-disponible">Non disponible</p>
+                  }
+                </div>
+              } @else {
+                <p class="secondaire petit">Choisis d’abord ton année.</p>
+              }
+            </fieldset>
+          </li>
+        </ol>
+
+        <div class="suite">
+          @if (manque(); as m) {
+            <button type="button" class="bouton principal" disabled>Voir ma grille</button>
+            <span class="secondaire petit">Il reste à choisir {{ m }}.</span>
+          } @else {
+            <a class="bouton principal" routerLink="/grille">Voir ma grille</a>
+          }
+        </div>
+      </form>
+
+      <section class="carte apercu" aria-labelledby="titre-apercu">
+        <div class="tete">
+          <h2 id="titre-apercu">{{ titreApercu() }}</h2>
+          @if (grille()) {
+            <ul class="legende">
+              <li><span class="carre"></span>{{ plan.nombres().obligatoires }} cours obligatoires</li>
+              <li><span class="carre libre"></span>{{ plan.nombres().aChoisir }} à choisir</li>
+            </ul>
+          }
+        </div>
+        <app-apercu-grille #plan [grille]="grille()" />
+        @if (!grille()) {
+          <p class="secondaire">Ta grille se dessine ici à mesure que tu choisis.</p>
         }
-      </ol>
-    </form>
+      </section>
+    </div>
   }
 </div>
-
-@if (dossier.programmes().length > 0) {
-  <app-suite [vers]="manque() ? null : '/grille'" libelle="Voir ma grille">
-    @if (manque(); as m) {
-      Il reste à choisir <strong>{{ m }}</strong>.
-    } @else {
-      <strong>{{ dossier.cohorte()?.id }}</strong>, {{ dossier.concentration()?.nom }}
-    }
-  </app-suite>
-}

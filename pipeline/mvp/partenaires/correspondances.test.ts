@@ -78,16 +78,21 @@ describe('correspondances exportées (web/public/data/correspondances et corresp
   const dossier = 'web/public/data';
   const lire = (chemin: string) => JSON.parse(readFileSync(`${dossier}/${chemin}`, 'utf8'));
 
-  it('ne garde que des paires publiables vers des cours décrits, et aucun cours de cycles supérieurs fermé', () => {
+  it('ne garde que des paires publiables vers des cours décrits, sauf celles des titres, et aucun cours de cycles supérieurs fermé', () => {
     for (const u of UNIVERSITES_RETENUES) {
       const f = lirePubliees(u);
       const cours = new Map((lire(`cours-hotes/${u}.json`).cours as { id: string; lienDescription: string | null; niveau: string; comparaison: string }[]).map((c) => [c.id, c]));
       expect(f.critere).toBe(CRITERE);
       for (const c of f.correspondances) {
         const h = cours.get(c.coursHote);
+        expect(estPubliee(c), `${u} ${c.sigle} ${c.coursHote}`).toBe(true);
+        if (c.titreSeul) {
+          expect([c.pourcentage, c.notionsCouvertes, c.notionsManquantes], `${u} ${c.sigle} ${c.coursHote}`).toEqual([0, [], []]);
+          expect(c.relecture?.jugement).toMatch(/^(faible|pas-equivalent)$/);
+          continue;
+        }
         expect(h?.comparaison, `${u} ${c.coursHote}`).toBe('comparee');
         expect(h?.lienDescription, `${u} ${c.coursHote}`).not.toBeNull();
-        expect(estPubliee(c), `${u} ${c.sigle} ${c.coursHote}`).toBe(true);
         expect(c.pourcentage).toBeCloseTo((c.notionsCouvertes.length / (c.notionsCouvertes.length + c.notionsManquantes.length)) * 100, 6);
         if (u === 'kaist-kr' || u === 'korea-kr') expect(h?.niveau).toBe('premier-cycle');
       }

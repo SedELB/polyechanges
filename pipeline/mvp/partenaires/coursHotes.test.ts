@@ -1,9 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { FICHIERS } from '../../../shared/mvp/index.js';
+import { FICHIERS, type FichierCoursHotes } from '../../../shared/mvp/index.js';
 import { lireCatalogue, titresTraduits } from '../../catalogue/titres.js';
-import { CYCLES_SUP_FERMES, DOSSIER_COLLECTE_HOTES, DOSSIER_COPIES_HOTES, DOSSIER_SORTIE, LISTES_DE_SESSION, UNIVERSITES_COREE, UNIVERSITES_LUES_EUROPE, UNIVERSITES_REPRISES_EUROPE, UNIVERSITES_RETENUES, TRADUCTIONS } from '../config.js';
+import { CYCLES_SUP_FERMES, DOSSIER_COLLECTE_HOTES, DOSSIER_COPIES_HOTES, DOSSIER_SORTIE, LISTES_DE_SESSION, UNIVERSITES_COREE, UNIVERSITES_LUES_EUROPE, UNIVERSITES_REPRISES_EUROPE, UNIVERSITES_RETENUES, TRADUCTIONS, TRADUCTIONS_HORS_GIT } from '../config.js';
 import { ajouterCatalogue } from './ajoutCatalogue.js';
 import {
   codeAffiche,
@@ -12,6 +12,7 @@ import {
   lireCollecte,
   niveauPublie,
   relireCopiesBrutes,
+  sansCyclesSupAsie,
   versCoursHote,
   versFichierCoursHotes,
 } from './coursHotes.js';
@@ -467,14 +468,26 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
     expect(generales('kaist-kr')).toContain('EE.49901');
   });
 
-  it('web/public/data/cours-hotes est la traduction exacte de la collecte et des catalogues', () => {
-    const traductions = lireTraductions(TRADUCTIONS);
-    for (const c of collectes) {
-      const ecrit = JSON.parse(readFileSync(join(DOSSIER_SORTIE, FICHIERS.coursHotes(c.universite)), 'utf8'));
+  it('web/public/data/cours-hotes est la traduction exacte de la collecte et des catalogues', async () => {
+    const traductions = { ...lireTraductions(TRADUCTIONS), ...lireTraductions(TRADUCTIONS_HORS_GIT) };
+    for (const collecte of collectes) {
+      // Sans les copies brutes, les cours dont le texte est hors de git ne peuvent pas être refaits : on les laisse de côté.
+      const horsGit = new Set(copies ? [] : collecte.cours.filter((x) => x.description && x.description.texte === undefined).map((x) => x.code));
+      const c = copies ? await relireCopiesBrutes(collecte, DOSSIER_COPIES_HOTES) : collecte;
+      const ecrit = JSON.parse(readFileSync(join(DOSSIER_SORTIE, FICHIERS.coursHotes(c.universite)), 'utf8')) as FichierCoursHotes;
       const catalogue = lireCatalogue(c.universite);
-      const complete = ajouterTraductions(ajouterCatalogue(c, catalogue, LISTES_DE_SESSION.has(c.universite)), traductions);
-      expect(ecrit).toEqual(versFichierCoursHotes(complete, ferme(c.universite), titresTraduits(catalogue)));
+      const complete = ajouterTraductions(sansCyclesSupAsie(ajouterCatalogue(c, catalogue, LISTES_DE_SESSION.has(c.universite))), traductions);
+      const refait = versFichierCoursHotes(complete, ferme(c.universite), titresTraduits(catalogue));
+      const garder = (f: FichierCoursHotes): FichierCoursHotes => ({ ...f, cours: f.cours.filter((x) => !horsGit.has(x.id)) });
+      expect(garder(ecrit)).toEqual(garder(refait));
     }
+  });
+
+  it('ne publie aucun cours de cycles supérieurs d’Asie ; en Europe, la maîtrise reste', () => {
+    const cours = (cs: typeof collectes) =>
+      cs.flatMap((c) => (JSON.parse(readFileSync(join(DOSSIER_SORTIE, FICHIERS.coursHotes(c.universite)), 'utf8')) as FichierCoursHotes).cours);
+    expect(cours(asie).filter((x) => x.niveau === 'cycles-superieurs')).toEqual([]);
+    expect(cours(europe).some((x) => x.niveau === 'cycles-superieurs')).toBe(true);
   });
 
   it('écrit « Sans code » pour un cours publié sans code', () => {

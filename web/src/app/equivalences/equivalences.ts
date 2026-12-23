@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { type CoursPolyResume, type Equivalent, LIBELLES_NON_COMPARE } from '@shared/mvp';
 import { map } from 'rxjs';
+import { Combo } from '../commun/combo';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
 import { filtresAdresse } from '../commun/filtres-adresse';
@@ -30,7 +31,7 @@ const PREMIERES = 6;
 /** Pour chaque cours de Poly, les cours équivalents de toutes les universités, sans avoir à en choisir une d'abord. */
 @Component({
   selector: 'app-equivalences',
-  imports: [RouterLink, EtatLecture, Icone],
+  imports: [RouterLink, Combo, EtatLecture, Icone],
   templateUrl: './equivalences.html',
   styleUrl: './equivalences.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -53,7 +54,7 @@ export class Equivalences {
   protected readonly maGrille = computed(() => this.filtres.lire('grille') === '1');
   protected readonly enFrancais = computed(() => this.filtres.lire('fr') === '1');
   /** Le pays de l'adresse, s'il est dans la liste. */
-  protected readonly pays = computed(() => this.lesPays().find((p) => p.code === this.filtres.lire('pays'))?.code ?? null);
+  protected readonly pays = computed(() => this.lesPays().find((p) => p.valeur === this.filtres.lire('pays'))?.valeur ?? null);
 
   /** Un filtre sur les équivalents eux-mêmes : les nombres de la liste le suivent. */
   protected readonly filtre = computed(() => this.pays() !== null || this.enFrancais());
@@ -75,7 +76,7 @@ export class Equivalences {
   protected readonly charge = computed(() => this.tous().length > 0);
   protected readonly couverts = computed(() => this.tous().filter((c) => c.equivalents > 0).length);
   protected readonly lesPays = computed(() =>
-    [...new Set(this.tous().flatMap((c) => Object.keys(c.pays)))].map((code) => ({ code, nom: nomPays(code) })).sort((a, b) => a.nom.localeCompare(b.nom, 'fr')),
+    [...new Set(this.tous().flatMap((c) => Object.keys(c.pays)))].map((code) => ({ valeur: code, libelle: nomPays(code) })).sort((a, b) => a.libelle.localeCompare(b.libelle, 'fr')),
   );
   /** Les cours que le site ne compare pas, regroupés par raison. */
   protected readonly nonCompares = computed(() => {

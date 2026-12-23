@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import type { TexteSource, Universite } from '@shared/mvp';
 import { map } from 'rxjs';
+import { Combo, type OptionCombo } from '../commun/combo';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
 import { MessagesService } from '../commun/messages';
@@ -22,7 +23,7 @@ const LONG = 90;
  */
 @Component({
   selector: 'app-comparer',
-  imports: [RouterLink, EtatLecture, Icone, SourceLien],
+  imports: [RouterLink, Combo, EtatLecture, Icone, SourceLien],
   templateUrl: './comparer.html',
   styleUrl: './comparer.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -46,15 +47,15 @@ export class Comparer {
     return [...new Set(this.adresse().split(','))].flatMap((id) => parId.get(id) ?? []).slice(0, MAX_COMPAREES);
   });
 
-  /** Les universités à ajouter : celles dont les cours sont lus d'abord, avec leur nombre d'équivalents. */
-  protected readonly autres = computed(() => {
+  /** Les universités à ajouter, celles avec le plus d'équivalents d'abord ; se cherchent aussi par leur pays. */
+  protected readonly autres = computed<OptionCombo[]>(() => {
     const deja = new Set(this.comparees().map((u) => u.id));
     const nombre = (u: Universite) => this.equivalents(u.id)?.length ?? -1;
     return this.dossier
       .universites()
       .filter((u) => !deja.has(u.id))
-      .map((u) => ({ id: u.id, nom: u.nom, nombre: nombre(u) }))
-      .sort((a, b) => b.nombre - a.nombre || a.nom.localeCompare(b.nom, 'fr'));
+      .sort((a, b) => nombre(b) - nombre(a) || a.nom.localeCompare(b.nom, 'fr'))
+      .map((u) => ({ valeur: u.id, libelle: u.nom, detail: nomPays(u.pays) }));
   });
 
   /** Une ligne par fait de la fiche MoveOn. */
@@ -88,7 +89,7 @@ export class Comparer {
     return this.parcours.universite() === id;
   }
 
-  protected ajouter(id: string): void {
+  protected ajouter(id: string | null): void {
     if (id) this.aller([...this.comparees().map((u) => u.id), id]);
   }
 

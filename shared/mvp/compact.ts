@@ -11,6 +11,7 @@ interface PaireAbregee {
   couvertes: number[];
   horsListe?: true;
   plusProche?: true;
+  titreSeul?: true;
   relecture: Relecture | null;
 }
 
@@ -38,6 +39,7 @@ export function abreger(f: FichierCorrespondances, notionsDe: (sigle: string) =>
       couvertes: c.notionsCouvertes.map((n) => rang.get(n.id)!),
       ...(c.horsListe && { horsListe: c.horsListe }),
       ...(c.plusProche && { plusProche: c.plusProche }),
+      ...(c.titreSeul && { titreSeul: c.titreSeul }),
       relecture: c.relecture,
     };
   });
@@ -50,9 +52,9 @@ export function developper(f: FichierCorrespondancesAbrege): FichierCorrespondan
     const trouvees = new Set(couvertes);
     return {
       ...p,
-      pourcentage: (couvertes.length / notions.length) * 100,
+      pourcentage: p.titreSeul ? 0 : (couvertes.length / notions.length) * 100,
       notionsCouvertes: couvertes.map((i) => notions[i]),
-      notionsManquantes: notions.filter((_, i) => !trouvees.has(i)),
+      notionsManquantes: p.titreSeul ? [] : notions.filter((_, i) => !trouvees.has(i)),
       poly: charge,
       hote: f.hotes[p.coursHote],
     };

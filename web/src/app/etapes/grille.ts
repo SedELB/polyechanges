@@ -19,12 +19,10 @@ import { Icone } from '../commun/icone';
 import { MessagesService } from '../commun/messages';
 import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
-import { dAutreOrientation } from '../grille/auChoix';
-import { CaseARemplir } from '../grille/case';
-import { sectionsPlacees } from '../grille/disposition';
+import { dAutreOrientation, emplacementsDe } from '../grille/auChoix';
 import { GrapheGrille, type Refus } from '../grille/graphe';
 import { PanneauCase } from '../grille/panneau';
-import { avertissements, basculer, coursSansCredits, ecartDeCharge, modeDe, texteExigence } from '../grille/regles';
+import { avertissements, basculer, basculerTrimestre, ecartDeCharge, modeDe, texteExigence } from '../grille/regles';
 import { NOM_MODE, texteAvertissement } from '../grille/textes';
 import { Trimestres } from '../grille/trimestres';
 import { DossierService } from '../parcours/dossier';
@@ -33,7 +31,7 @@ import { type Mode, ParcoursService } from '../parcours/parcours';
 /** Étape 2 : grille de cheminement interactive. */
 @Component({
   selector: 'app-grille',
-  imports: [NgTemplateOutlet, RouterLink, Aide, EtatLecture, Icone, SourceLien, Suite, CaseARemplir, GrapheGrille, PanneauCase, Trimestres],
+  imports: [NgTemplateOutlet, RouterLink, Aide, EtatLecture, Icone, SourceLien, Suite, GrapheGrille, PanneauCase, Trimestres],
   templateUrl: './grille.html',
   styleUrl: './grille.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -56,26 +54,29 @@ export class EtapeGrille {
     return g ? avertissements(g, this.dossier.choix()) : [];
   });
   protected readonly ecart = computed(() => ecartDeCharge(this.dossier.creditsEchange()));
-  /** Cours cochés sans crédits publiés, par mode (non comptés dans les totaux). */
-  protected readonly sansCredits = computed(() => {
+  /**
+   * Les PDF officiels de la grille. Jusqu'en 2024, celui d'une concentration ne montre que ses trimestres à elle : la
+   * filière classique, dont les autres sont identiques, est donnée à côté.
+   */
+  protected readonly pdfs = computed(() => {
     const g = this.dossier.grille();
-    const choix = this.dossier.choix();
-    return g ? { complete: coursSansCredits(g, choix, 'complete'), echange: coursSansCredits(g, choix, 'echange') } : { complete: 0, echange: 0 };
+    const classique = this.dossier.pdfClassique();
+    if (!g) return [];
+    return classique
+      ? [
+          { source: classique, libelle: 'Grille officielle (PDF)' },
+          { source: g.pdf, libelle: `Partie ${this.dossier.concentration()?.nom ?? 'concentration'} (PDF)` },
+        ]
+      : [{ source: g.pdf, libelle: 'Grille officielle (PDF)' }];
   });
-  private readonly placees = computed(() => {
-    const g = this.dossier.grille();
-    return g ? sectionsPlacees(g) : [];
-  });
-  /** Les cases que le PDF ne place dans aucun trimestre, avec les cours choisis pour elles. */
-  protected readonly sansTrimestre = computed(() =>
-    this.placees()
-      .filter((p) => !p.section.position)
-      .map((place) => ({ place, cours: this.dossier.grille()?.cours.filter((c) => c.case === place.cle) ?? [] })),
-  );
 
-  /** La case dont le panneau montre les cours. */
+  /** L'emplacement dont le panneau montre les cours. */
   private readonly cleOuverte = signal<string | null>(null);
-  protected readonly caseOuverte = computed(() => this.placees().find((p) => p.cle === this.cleOuverte()) ?? null);
+  protected readonly caseOuverte = computed(() => {
+    const g = this.dossier.grille();
+    const id = this.cleOuverte();
+    return g && id ? (emplacementsDe(g).find((p) => p.id === id) ?? null) : null;
+  });
   /** Les cases d'une autre orientation que celle déjà commencée. */
   protected readonly casesAutres = computed(
     () => new Set(this.dossier.cases().filter((c) => dAutreOrientation(c, this.dossier.choix())).map((c) => c.cle)),
@@ -88,7 +89,6 @@ export class EtapeGrille {
 
   protected readonly nomMode = NOM_MODE;
   protected readonly texteAvertissement = texteAvertissement;
-  protected readonly modeDe = modeDe;
 
   /** Ouvre les cours d'une case ; un deuxième clic la referme. */
   protected ouvrirCase(cle: string): void {
@@ -113,6 +113,28 @@ export class EtapeGrille {
   protected choisirMode(mode: Mode): void {
     this.mode.set(mode);
     this.refus.set(null);
+  }
+
+  /** Coche tout un trimestre dans le mode choisi, ou le décoche s'il l'est déjà. */
+  protected basculerTrimestre(sigles: string[]): void {
+    const g = this.dossier.grille();
+    if (!g) return;
+    const avant = this.parcours.photo();
+    const mode = this.mode();
+    const r = basculerTrimestre(g, this.dossier.choix(), sigles, mode);
+    if (r.sigles.length === 0) {
+      // Rien n'a pu être coché : le premier cours refusé dit pourquoi.
+      const [premier] = r.refuses.length > 0 ? r.refuses : sigles;
+      if (premier) this.basculer(premier);
+      return;
+    }
+    this.refus.set(null);
+    this.parcours.majChoix(r.choix);
+    const n = r.sigles.length;
+    const s = n > 1 ? 's' : '';
+    const fait = r.coche ? (mode === 'complete' ? `marqué${s} complété${s}` : `ajouté${s} à l’échange`) : `décoché${s}`;
+    const reste = r.refuses.length > 0 ? `. Il manque un préalable à ${r.refuses.join(', ')}` : '';
+    this.messages.dire(`${n} cours ${fait}${reste}`, () => this.parcours.restaurer(avant));
   }
 
   protected basculer(sigle: string): void {

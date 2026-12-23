@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
+import { COHORTES } from '../../testing/donnees-exemple';
 import { FICHIERS_EXEMPLE } from '../../testing/servir';
 import { monter, texte } from '../../testing/monter';
 import { MessagesService } from '../commun/messages';
@@ -21,22 +22,45 @@ describe('EtapeProfil', () => {
       ['Programme d’exemple B', true],
     ]);
     expect(element.querySelector('#programme optgroup')?.getAttribute('label')).toBe('En construction');
-    expect(element.querySelector('#cohorte')).toBeNull();
+    expect(element.querySelector('.pilules')).toBeNull();
+    expect(texte(element)).toContain('Choisis d’abord ton programme.');
   });
 
   it('enchaîne programme, cohorte et concentration, dit ce qui manque, puis ouvre la grille', async () => {
     const { element, attendre } = await monter(EtapeProfil, { profil: false });
-    expect(texte(element.querySelector('app-suite'))).toContain('Il reste à choisir ton programme');
+    const suite = () => texte(element.querySelector('.suite'));
+    const pilule = async (nom: string) => {
+      [...element.querySelectorAll('.pilule')].find((p) => texte(p) === nom)!.querySelector('input')!.click();
+      await attendre();
+    };
+    expect(suite()).toContain('Il reste à choisir ton programme');
     choisir(element.querySelector('#programme'), 'EXA');
     await attendre();
-    choisir(element.querySelector('#cohorte'), 'A2000-H2001');
-    await attendre();
-    expect(texte(element.querySelector('app-suite'))).toContain('Il reste à choisir ta concentration');
-    expect(element.querySelector('app-suite a')).toBeNull();
-    choisir(element.querySelector('#concentration'), 'exemple');
-    await attendre();
+    await pilule('2000-2001');
+    expect(suite()).toContain('Il reste à choisir ta concentration');
+    expect(element.querySelector('.suite a')).toBeNull();
+    await pilule('Concentration d’exemple');
     expect(TestBed.inject(ParcoursService).cleGrille()).toBe('EXA/A2000-H2001/exemple');
-    expect(element.querySelector('app-suite a')?.getAttribute('href')).toContain('/grille');
+    expect(element.querySelector('.suite a')?.getAttribute('href')).toContain('/grille');
+  });
+
+  it('dessine la grille à côté des choix, sans lien de source', async () => {
+    const vide = await monter(EtapeProfil, { profil: false });
+    expect(vide.element.querySelector('.plan')?.classList).toContain('fantome');
+    TestBed.resetTestingModule();
+    const { element } = await monter(EtapeProfil);
+    expect(texte(element.querySelector('#titre-apercu'))).toBe('2000-2001, Concentration d’exemple');
+    expect(element.querySelector('.plan')?.getAttribute('aria-label')).toBe('Aperçu de la grille : 3 cours obligatoires, 1 à choisir');
+    expect([...element.querySelectorAll('.tuile')].map(texte)).toEqual(['EXM1000', 'EXM2000', 'EXM3000', 'Section d’exemple']);
+    expect(element.querySelector('app-source')).toBeNull();
+  });
+
+  it('ne propose plus les trois concentrations « orientation »', async () => {
+    const [cohorte] = COHORTES;
+    const retirees = ['orientations-thematiques', 'orientations-axes-de-specialite', 'orientations-de-specialite'];
+    const avec = { ...cohorte, concentrations: [...cohorte.concentrations, ...retirees.map((id) => ({ id, nom: id }))] };
+    const { element } = await monter(EtapeProfil, { fichiers: { ...FICHIERS_EXEMPLE, 'data/cohortes/EXA.json': [avec] } });
+    expect([...element.querySelectorAll<HTMLInputElement>('input[name="concentration"]')].map((i) => i.value)).toEqual(['exemple']);
   });
 
   it('annule un changement de profil', async () => {

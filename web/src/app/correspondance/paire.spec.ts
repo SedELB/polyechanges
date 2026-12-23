@@ -32,7 +32,6 @@ describe('PaireCours', () => {
     const element = rendre({ ...COURS_HOTES.cours[0], titre: 'Réseaux', titreOriginal: '전산망 개론' });
     expect(element.querySelector('.trajet .bout:last-child')?.textContent).toContain('Réseaux');
     expect(element.querySelector('[lang="ko"]')?.textContent).toBe('전산망 개론');
-    expect(element.textContent).toContain('Titre français traduit par une IA');
     expect(rendre(COURS_HOTES.cours[0]).textContent).not.toContain('Titre original');
   });
 
@@ -58,6 +57,21 @@ describe('PaireCours', () => {
     expect(texte(CORRESPONDANCES.correspondances[0])).not.toContain('2026');
   });
 
+  it('comparé par le titre seulement : ni notions ni %, et « Description non disponible » à la place du lien', () => {
+    const fixture = TestBed.createComponent(PaireCours);
+    fixture.componentRef.setInput('paire', { ...CORRESPONDANCES.correspondances[1], pourcentage: 0, notionsCouvertes: [], notionsManquantes: [], titreSeul: true });
+    fixture.componentRef.setInput('titre', 'Cours d’exemple 1');
+    fixture.componentRef.setInput('hote', COURS_HOTES.cours[1]);
+    fixture.componentRef.setInput('universite', 'U');
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('.avis')?.textContent).toContain('Équivalence faible');
+    expect(element.querySelectorAll('.trajet li')).toHaveLength(2);
+    expect(element.querySelector('.trajet')?.textContent).not.toMatch(/notion|%/);
+    expect(element.querySelector('.actions')?.textContent).toContain('Description non disponible');
+    expect(element.querySelector('.actions a')).toBeNull();
+  });
+
   it('ne dit rien quand la description est celle du cours', () => {
     const element = rendre(COURS_HOTES.cours[0]);
     expect(element.textContent).not.toContain('Description générale');
@@ -75,10 +89,9 @@ describe('PaireCours', () => {
     fixture.detectChanges();
     const nonRelue = (fixture.nativeElement as HTMLElement).querySelector('.haut')?.textContent;
     expect(nonRelue).toContain('Non relu');
-    expect(nonRelue).not.toContain('Avis d’une IA');
     const relue = rendre(COURS_HOTES.cours[0]).querySelector('.haut')?.textContent;
     expect(relue).toContain('Équivalence élevée');
     expect(relue).toContain('Raison d’exemple.');
-    expect(relue).toContain('Avis d’une IA, pas de Poly.');
+    expect(relue).not.toMatch(/\bIA\b/);
   });
 });

@@ -32,6 +32,10 @@
   --erreur: light-dark(#b3202c, #ff9c9c);
   --ombre: light-dark(#0f1f2e26, #00000080);
   --voile: light-dark(#0f1f2e99, #000000a6);
+  /* Le globe */
+  --mer: light-dark(#cfe0f0, #12283c);
+  --terre: light-dark(#fbfcfd, #2b4157);
+  --frontiere: light-dark(#a7b9c9, #54708a);
 
   /* Texte : rapport 1,25 (13, 16, 20, 25, 31, 39 px) */
   --police: 'Overpass', system-ui, sans-serif;
@@ -246,6 +250,11 @@ input {
   max-width: 90rem;
   margin-inline: auto;
   padding-inline: var(--marge);
+}
+
+/* Un plan prend toute la largeur de l'écran. */
+.page.large {
+  max-width: none;
 }
 
 /* Chaque écran remplit la hauteur : la barre du bas reste en bas, même sur une page courte. */

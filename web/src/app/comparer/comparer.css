@@ -7,8 +7,13 @@
   padding-bottom: var(--e7);
 }
 
-.intro .champ {
-  width: min(100%, 22rem);
+.intro app-combo {
+  width: min(100%, 24rem);
+}
+
+.retour {
+  max-width: 100%;
+  margin-bottom: var(--e3);
 }
 
 /* Trois colonnes ne tiennent pas toujours sur un téléphone : le tableau défile, le nom des lignes reste au-dessus. */

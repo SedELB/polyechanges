@@ -185,6 +185,10 @@ export const CRITERE = 'v2';
 export const RELECTURE = 'data/mvp/relecture-LOG.json';
 /** Descriptions qui ne sont pas publiées en anglais, traduites par une IA pour le calcul seulement. */
 export const TRADUCTIONS = 'data/mvp/traductions-descriptions.json';
+/** Cours rapprochés par leur titre seulement, faute de description publiée. */
+export const TITRES_SEMBLABLES = 'data/mvp/titres-semblables.json';
+/** Traductions des fiches de cours POSTECH : hors de git, comme les fiches. */
+export const TRADUCTIONS_HORS_GIT = `${DOSSIER_COPIES_HOTES}/traductions-postech.json`;
 
 /** Preuve des cours de grille sans notions (description absente de la page du programme). */
 export const PREUVE_NOTIONS = 'data/preuves/notions-cours-poly.md';

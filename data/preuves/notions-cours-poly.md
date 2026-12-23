@@ -3,8 +3,8 @@
 Produit par `npm run donnees`. Les notions d’un cours (méthode M) sont tirées de sa description officielle :
 la page du programme enregistrée (https://www.polymtl.ca/programmes/programmes/bc-logiciel, consultée le 2026-11-26, sha256 5a0055712ce6…)
 ou le critère v1. Les cours ci-dessous figurent dans au moins une grille transcrite mais la page ne publie pas leur
-description : ils n’ont pas de notions et aucune correspondance n’est calculée pour eux. polymtl.ca bloque les
-robots : leurs fiches ne peuvent être lues que si l’utilisateur les enregistre.
+description : ils n’ont pas de notions et ne sont comparés que par leur titre (data/mvp/titres-semblables.json).
+polymtl.ca bloque les robots : leurs fiches ne peuvent être lues que si l’utilisateur les enregistre.
 
 | Sigle | Sur la page du programme |
 | --- | --- |

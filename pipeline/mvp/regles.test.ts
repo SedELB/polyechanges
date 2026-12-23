@@ -23,11 +23,6 @@ describe('règles officielles', () => {
     expect(raisonNonCompare(cours('INF2010', 'Structures de données et algorithmes', null))).toBeNull();
   });
 
-  it('un cours dont Poly ne publie pas la description n’est pas comparé, sauf raison plus forte', () => {
-    expect(raisonNonCompare({ ...cours('LOG8371E', 'Soft. Quality Engineering', 3), sansDescription: true })).toBe('sans-description');
-    expect(raisonNonCompare({ ...cours('LOG3005A', 'Ateliers en CÉO', 0), sansDescription: true })).toBe('sans-credit');
-  });
-
   it('la charge vient de l’extrait cité', () => {
     expect(CHARGE_ECHANGE.texte).toContain(`${CHARGE_ECHANGE.min} et ${CHARGE_ECHANGE.max}`);
   });

@@ -9,22 +9,22 @@ describe('EtapeBilan', () => {
     expect(element.querySelector('.vide a')?.getAttribute('href')).toContain('/universite');
   });
 
-  it('réunit cours retenus, cours sans choix, crédits, sources et prochaine démarche', async () => {
+  it('ne compte que les cours retenus ; les autres sont à part', async () => {
     const { element } = await monter(EtapeBilan, {
       aFaireEnEchange: ['EXM1000', 'EXM2000'],
       universite: 'exemple-aa',
       retenus: { EXM1000: 'h1' },
     });
-    expect([...element.querySelectorAll('.totaux dd')].map(texte)).toEqual(['1 sur 2', '3 cr.']);
+    expect([...element.querySelectorAll('.totaux dd')].map(texte)).toEqual(['1', '3 cr.']);
     const ligne = texte(element.querySelector('.lignes li'));
     expect(ligne).toContain('EXM1000');
     expect(ligne).toContain('Équivalence élevée');
     expect(ligne).toContain('H1');
-    expect(ligne).toContain('Avis d’une IA, pas de Poly');
     expect([...element.querySelectorAll('.sans li strong')].map(texte)).toEqual(['EXM2000']);
-    expect(texte(element.querySelector('.cote'))).toContain('6 crédits, moins que demandé');
+    expect(texte(element.querySelector('.principale'))).toContain('Pas encore retenus Ces cours ne comptent pas dans ton plan.');
+    expect(texte(element.querySelector('.cote'))).toContain('3 crédits, moins que demandé');
     expect(texte(element.querySelector('.cote'))).toContain('contrat d’études');
-    expect(element.textContent).toContain('pas une équivalence officielle');
+    expect(element.textContent).not.toMatch(/\bIA\b/);
     expect(texte(element.querySelector('app-suite button'))).toBe('Imprimer ou garder en PDF');
   });
 
@@ -48,7 +48,7 @@ describe('EtapeBilan', () => {
     expect(catalogue).toContain('absent des listes de cours de 2026');
   });
 
-  it('copie le plan en texte, avec les liens et ce qui manque', async () => {
+  it('copie le plan en texte, avec les liens, sans les cours pas encore retenus', async () => {
     const ecrire = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal('navigator', { clipboard: { writeText: ecrire } });
     const { bouton, cliquer } = await monter(EtapeBilan, {
@@ -61,8 +61,8 @@ describe('EtapeBilan', () => {
     const copie = ecrire.mock.calls[0][0] as string;
     expect(copie).toMatch(/EXM1000 .* -> H1 /);
     expect(copie).toMatch(/\n {2}https:/);
-    expect(copie).toMatch(/EXM2000 .* -> aucun cours retenu/);
-    expect(copie).toContain('à faire valider par Polytechnique');
+    expect(copie).not.toContain('EXM2000');
+    expect(copie).not.toMatch(/\bIA\b/);
   });
 
   it('n’offre pas d’imprimer un bilan sans cours retenu', async () => {

@@ -109,13 +109,24 @@ export async function relireCopiesBrutes(collecte: CollecteHotes, dossier: strin
   return { ...collecte, cours };
 }
 
+const ASIE = new Set(['cn', 'hk', 'in', 'jp', 'kr', 'my', 'sg', 'th', 'tw', 'vn']);
+
+/**
+ * Sans les cours de cycles supérieurs des universités d'Asie : un étudiant de bac n'a pas le droit de les prendre (choix
+ * de l'utilisateur, 23 déc. 2026). En Europe, la maîtrise reste : la 4e année de Poly s'y compare.
+ */
+export function sansCyclesSupAsie(collecte: CollecteHotes): CollecteHotes {
+  if (!ASIE.has(collecte.universite.slice(-2))) return collecte;
+  return { ...collecte, cours: collecte.cours.filter((c) => c.niveau !== 'cycles-superieurs' && !c.fermeAuBac) };
+}
+
 /** Le cours est-il comparé ? Sinon, pourquoi (contrat : `CoursHote.comparaison`). */
 export function comparaison(c: CoursCollecte, cyclesSupFermes: boolean): ComparaisonCoursHote {
   if (c.fermeAuBac || (cyclesSupFermes && c.niveau === 'cycles-superieurs')) return 'cycles-superieurs-fermes';
   if (!c.description) return 'description-absente';
+  if (c.pourCalcul) return 'comparee';
   if (c.description.langue === 'ko') return 'description-coreen-seulement';
   if (c.description.langue === 'zh') return 'description-chinois-seulement';
-  if (c.pourCalcul) return 'comparee';
   if (c.description.langue === 'fr') return 'description-francais-seulement';
   if (c.description.langue === 'autre') return 'description-autre-langue';
   return 'comparee';

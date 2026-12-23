@@ -1,11 +1,52 @@
+/*
+ * Téléphone : filtres, globe et liste l'un sous l'autre, puis la fiche seule (`data-vue`). Écran moyen : la fiche passe sous
+ * le globe. Grand écran : liste, globe et fiche côte à côte, le globe haut comme l'écran.
+ */
+.titre {
+  margin-bottom: var(--e4);
+}
+
+.plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e4) var(--e5);
+  align-items: start;
+  padding-bottom: var(--e4);
+}
+
+app-globe {
+  height: 100vw;
+  max-height: 60dvh;
+}
+
 .filtres {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--e3);
 }
 
-.liste {
-  margin-top: var(--e3);
+.tete-liste {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+}
+
+.tete-liste h2 {
+  font-size: var(--t-corps);
+  white-space: nowrap;
+}
+
+.tete-liste select {
+  width: auto;
+  min-height: var(--cible);
+}
+
+/* Un très long nom s'arrête à deux lignes ; la fiche le montre en entier. */
+.col-liste .nom {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .compte {
@@ -17,13 +58,17 @@
 .sigles {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--e4);
+  gap: var(--e2);
+  margin-top: var(--e3);
 }
 
-.sigles a {
-  display: inline-flex;
+.sigles li {
+  display: flex;
   align-items: center;
-  min-height: var(--cible);
+  gap: var(--e1);
+  padding: var(--e1) var(--e3);
+  border: 1px solid currentcolor;
+  border-radius: var(--r-controle);
 }
 
 .choisie {
@@ -33,10 +78,6 @@
   gap: var(--e1);
   font-size: var(--t-petit);
   font-weight: 600;
-}
-
-h2:focus-visible {
-  outline-offset: var(--e1);
 }
 
 dl {
@@ -74,49 +115,81 @@ dd {
   line-height: inherit;
 }
 
+.col-liste {
+  gap: var(--e3);
+}
+
+h2:focus-visible {
+  outline-offset: var(--e1);
+}
+
+@media (max-width: 47.99em) {
+  /* Une fiche ouverte prend la place du titre, qui reste lu. */
+  .titre.replie {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .plan[data-vue='detail'] > :not(.col-detail),
+  .plan[data-vue='liste'] > .col-detail {
+    display: none;
+  }
+}
+
 @media (min-width: 48em) {
-  .col-detail {
-    position: sticky;
-    top: calc(var(--h-tete) + var(--e4));
-  }
-}
-
-@media (min-width: 64em) {
-  .deux {
-    grid-template-columns: 24rem minmax(0, 1fr);
-  }
-
-  dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--e6) var(--e5);
-  }
-}
-
-/* Liste, globe et fiche côte à côte dès qu'il y a la place. */
-@media (min-width: 80em) {
-  .deux {
-    grid-template-columns: 44rem minmax(0, 1fr);
+  .plan {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: 'filtres globe' 'liste globe' 'liste fiche';
   }
 
   .filtres {
-    grid-template-columns: minmax(0, 1fr);
+    grid-area: filtres;
   }
 
   .col-liste {
-    grid-template-columns: 18rem minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    column-gap: var(--e6);
+    grid-area: liste;
   }
 
-  .col-liste app-globe {
-    grid-area: 1 / 2 / 3 / 3;
-    align-self: start;
+  .col-detail {
+    grid-area: fiche;
+  }
+
+  app-globe {
+    grid-area: globe;
+    height: 60dvh;
+    max-height: none;
+  }
+
+  .retour {
+    display: none;
+  }
+}
+
+@media (min-width: 80em) {
+  .plan {
+    grid-template-columns: 19rem minmax(0, 1fr) 24rem;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'filtres globe fiche' 'liste globe fiche';
+  }
+
+  /* Sous l'en-tête, le fil et le titre, au-dessus de la barre du bas : le globe tient en entier à l'écran. */
+  app-globe {
     position: sticky;
     top: calc(var(--h-tete) + var(--e4));
+    height: calc(100dvh - 14.5rem);
+    min-height: 24rem;
   }
 
-  dl {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--e5);
+  .fiche {
+    padding: var(--e5);
+  }
+
+  /* Les deux boutons sur une ligne. */
+  .fiche .bouton {
+    padding-inline: var(--e4);
   }
 }

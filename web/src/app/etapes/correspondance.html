@@ -2,7 +2,7 @@
   <div class="intro" [class.replie]="coursAdresse() && listes()">
     <div>
       <h1>Choisis tes cours d’accueil</h1>
-      <p class="secondaire">L’avis affiché vient d’une intelligence artificielle&nbsp;: jamais une équivalence officielle.</p>
+      <p class="secondaire">Pour chacun de tes cours, retiens celui que tu veux suivre là-bas.</p>
     </div>
     <app-aide libelle="Comment ces cours sont-ils choisis ?">
       <p>
@@ -11,8 +11,12 @@
       <p>
         <strong>2. Une relecture</strong>&nbsp;: une intelligence artificielle lit les deux descriptions sans voir le résultat du calcul.
         Son avis décide de l’ordre. Chaque équivalence proposée a été lue deux fois, et l’avis le plus sévère est gardé. À avis égal, un cours donné en 2026
-        passe avant un cours qui est seulement au catalogue. Sans aucun équivalent, le site montre le cours le plus proche, et dit que ce
-        n’en est pas un.
+        passe avant un cours qui est seulement au catalogue.
+      </p>
+      <p>
+        <strong>Équivalence faible</strong>&nbsp;: même domaine, mais le contenu principal diffère. C’est aussi l’avis donné quand la description
+        d’un cours n’est pas disponible&nbsp;: seuls les titres sont comparés. <strong>Très faible</strong>&nbsp;: le cours le plus proche ici, avec ce
+        qui lui manque.
       </p>
       <p>
         <strong>Le %</strong> est la part des notions du cours de Poly que le calcul a repérées. Il est souvent bas quand la
@@ -43,33 +47,28 @@
       <div class="deux" [attr.data-vue]="coursAdresse() ? 'detail' : 'liste'">
         <div class="col-liste">
           <section aria-labelledby="mes-cours">
-            <h2 id="mes-cours">Tes cours en échange</h2>
+            <h2 id="mes-cours" #titreMesCours tabindex="-1">Tes cours en échange</h2>
             @if (l.mesCours.length > 0) {
               <ul class="liste">
                 @for (x of l.mesCours; track x.cours.sigle) {
-                  <li><ng-container [ngTemplateOutlet]="ligne" [ngTemplateOutletContext]="{ $implicit: x }" /></li>
+                  <li class="retirable">
+                    <ng-container [ngTemplateOutlet]="ligne" [ngTemplateOutletContext]="{ $implicit: x }" />
+                    <button
+                      type="button"
+                      class="bouton icone"
+                      title="Retirer de l’échange"
+                      [attr.aria-label]="'Retirer ' + x.cours.sigle + ' de l’échange'"
+                      (click)="retirer(x.cours.sigle)"
+                    >
+                      <app-icone nom="fermer" [taille]="20" />
+                    </button>
+                  </li>
                 }
               </ul>
-              @if (meilleurs().length > 1) {
-                <button type="button" class="bouton" (click)="retenirMeilleurs()">Retenir les {{ meilleurs().length }} meilleurs équivalents</button>
-              }
-              @if (dossier.mieuxAilleurs(); as a) {
-                <p class="petit secondaire ailleurs">
-                  Avec un équivalent&nbsp;: {{ a.ici }} sur {{ a.voulus }} ici, {{ a.nombre }} sur {{ a.voulus }} à {{ a.nom }}.
-                  <a routerLink="/comparer" [queryParams]="{ u: a.adresse }">Comparer les deux</a>
-                </p>
-              }
             } @else {
               <p class="aucun">Aucun pour l’instant. <a routerLink="/grille">Coche-les dans ta grille</a>, ou pars des cours ci-dessous.</p>
             }
           </section>
-          @if (auChoixFaisables(); as n) {
-            <section aria-labelledby="au-choix">
-              <h2 id="au-choix">Tes cours au choix</h2>
-              <p class="petit secondaire">Pour remplir les cases vides de ta grille.</p>
-              <a class="bouton au-choix" routerLink="/correspondance/au-choix">{{ n }} cours au choix faisable{{ n > 1 ? 's' : '' }} ici</a>
-            </section>
-          }
           @if (l.aEnvisager.length > 0) {
             <section aria-labelledby="a-envisager">
               <h2 id="a-envisager">À envisager aussi</h2>
@@ -93,20 +92,14 @@
               }
             } @else {
               <div class="vide">
-                <h3>{{ d.raison ?? 'Aucun équivalent trouvé ici' }}</h3>
+                <h3>{{ d.raison ?? 'Pas encore comparé ici' }}</h3>
                 @if (d.raison) {
                   <p>Aucune correspondance n’est calculée pour ce cours.</p>
                 } @else {
-                  <p>Tu peux garder ce cours pour Poly, ou regarder une autre université.</p>
+                  <p>Les descriptions des cours de cette université manquent encore pour ce cours.</p>
                   <a class="bouton" routerLink="/equivalences" [queryParams]="{ cours: d.cours.sigle }">Voir où il a un équivalent</a>
                 }
               </div>
-              @if (d.proche; as p) {
-                <h3>Le plus proche, pas un équivalent</h3>
-                @for (x of [p]; track x.sigle + x.coursHote) {
-                  <ng-container [ngTemplateOutlet]="paire" [ngTemplateOutletContext]="{ $implicit: x, d }" />
-                }
-              }
             }
             @for (g of d.groupes; track g.cle) {
               <details class="groupe" [open]="g.ouvert">
@@ -150,27 +143,14 @@
         </div>
       </div>
 
-      @if (nonComparees(); as nc) {
-        <details class="non-comparees">
-          <summary>{{ nc.resume }}</summary>
-          @for (g of nc.groupes; track g.raison) {
-            <h3>{{ g.libelle }} ({{ g.cours.length }})</h3>
-            <ul>
-              @for (c of g.cours; track c.id) {
-                <li><strong>{{ c.code }}</strong> {{ c.titre }}</li>
-              }
-            </ul>
-          }
-        </details>
-      }
     }
   }
 </div>
 
 @if (listes()) {
   <app-suite vers="/bilan" libelle="Voir mon bilan">
-    <strong>{{ dossier.nombreRetenus() }}</strong> cours retenu{{ dossier.nombreRetenus() > 1 ? 's' : '' }} sur
-    {{ dossier.enEchange().length }}
+    <strong>{{ dossier.nombreRetenus() }}</strong> cours retenu{{ dossier.nombreRetenus() > 1 ? 's' : '' }},
+    {{ dossier.creditsRetenus() }} crédits
   </app-suite>
 }
 
@@ -183,7 +163,7 @@
     <span class="resultat">
       @if (x.meilleur) {
         <span class="petit secondaire">équivalence</span>
-        <span class="valeur">{{ x.meilleur }}</span>
+        <span class="valeur" [class.basse]="!x.solide">{{ x.meilleur }}</span>
       } @else {
         <span class="valeur nulle">{{ x.sans }}</span>
       }

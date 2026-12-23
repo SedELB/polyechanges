@@ -1,14 +1,13 @@
-.carte {
-  max-width: 44rem;
-  margin-bottom: var(--e7);
+.choix {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e5);
+  align-items: start;
+  padding-bottom: var(--e6);
 }
 
 .trajet {
   --trait: var(--primaire);
-}
-
-.trajet > .bout:last-child {
-  padding-bottom: 0;
 }
 
 /* Un arrêt atteint est plein ; celui qui attend un choix reste ouvert. */
@@ -16,21 +15,144 @@
   background: var(--primaire);
 }
 
-.champ label {
+.champ {
+  gap: var(--e2);
+}
+
+.champ label,
+legend {
+  padding: 0;
+  font-weight: 600;
   line-height: 2rem;
 }
 
-.champ {
-  gap: var(--e1);
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-.trajet > li {
-  animation: parait var(--d-moyen) var(--entree);
+.pilules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+  padding-top: var(--e1);
 }
 
-@keyframes parait {
-  from {
-    opacity: 0;
-    transform: translateY(-0.5rem);
+.pilule {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  padding: var(--e1) var(--e4);
+  border: 1px solid var(--contour);
+  border-radius: var(--r-controle);
+  background: var(--surface);
+  line-height: var(--interligne-titre);
+  cursor: pointer;
+  transition:
+    background var(--d-court) var(--entree),
+    border-color var(--d-court) var(--entree);
+}
+
+.pilule:hover {
+  border-color: var(--encre);
+}
+
+.pilule:has(:checked) {
+  border-color: var(--primaire);
+  background: var(--primaire);
+  color: var(--sur-primaire);
+  font-weight: 600;
+}
+
+.pilule:has(:focus-visible) {
+  outline: 3px solid var(--primaire);
+  outline-offset: 2px;
+}
+
+.pilule input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Le bouton s'aligne sur les choix, juste en dessous. */
+.suite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e2) var(--e4);
+  padding-inline-start: calc(var(--e7) + var(--e1));
+}
+
+.suite .bouton:disabled {
+  border: 1px dashed var(--contour);
+  background: none;
+  color: var(--secondaire);
+  cursor: default;
+}
+
+.apercu {
+  align-content: start;
+}
+
+.tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e2) var(--e5);
+}
+
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e1) var(--e4);
+  color: var(--secondaire);
+  font-size: var(--t-petit);
+}
+
+.legende li {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+}
+
+.carre {
+  width: var(--e4);
+  height: var(--e4);
+  border: 1px solid var(--primaire);
+  border-radius: var(--e1);
+  background: color-mix(in srgb, var(--primaire) 12%, var(--surface));
+}
+
+.carre.libre {
+  border: 1px dashed var(--echange);
+  background: var(--echange-fond);
+}
+
+@media (min-width: 64em) {
+  .choix {
+    grid-template-columns: 24rem minmax(0, 1fr);
+  }
+
+  .carte {
+    padding: var(--e5);
+  }
+}
+
+@media (min-width: 80em) {
+  .choix {
+    grid-template-columns: 28rem minmax(0, 1fr);
+  }
+
+  .carte {
+    padding: var(--e6);
   }
 }

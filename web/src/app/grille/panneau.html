@@ -8,14 +8,33 @@
   <header>
     <div>
       <h2 #titreCase id="titre-case" tabindex="-1">{{ titre() }}</h2>
-      <p class="secondaire">{{ trimestre() }}</p>
+      <p class="secondaire">{{ trimestre() }}{{ place().credits === null ? '' : ', ' + place().credits + ' cr.' }}</p>
     </div>
     <button type="button" class="bouton" (click)="fermer.emit()">Fermer</button>
-    <app-jauge [poses]="place().poses" [credits]="place().section.credits" />
   </header>
 
   <div class="contenu" tabindex="-1">
     <app-etat-lecture [lecture]="lectures" quoi="Cours au choix" />
+    @if (place().cours; as cours) {
+      <section class="ton-choix" aria-labelledby="ton-choix">
+        <h3 id="ton-choix">Ton choix&nbsp;: {{ cours.sigle }}</h3>
+        <p>{{ cours.titre }}</p>
+        <fieldset>
+          <legend class="visuellement-cache">{{ cours.sigle }}, dans ta grille</legend>
+          @for (e of etats; track e.libelle) {
+            <label>
+              <input type="radio" name="etat-choix" [checked]="modeChoisi() === e.mode" [disabled]="e.mode === 'echange' && jamais(cours)" (change)="marquer(cours.sigle, e.mode)" />
+              {{ e.libelle }}
+            </label>
+          }
+        </fieldset>
+        @if (refus(); as r) {
+          <p class="alerte petit avec-icone" role="alert"><app-icone nom="alerte" [taille]="16" />{{ r }}</p>
+        }
+        <button type="button" class="bouton" (click)="retirer(cours.sigle)">Retirer<span class="visuellement-cache"> {{ cours.sigle }}</span></button>
+      </section>
+      <h3>Le remplacer par</h3>
+    }
     @if (laCase(); as c) {
       @if (autre(); as nom) {
         <p>Tu as commencé l’orientation <strong>{{ nom }}</strong>. Une seule à la fois compte.</p>
@@ -54,7 +73,9 @@
           <section>
             @if (b.libre) {
               <p class="petit">
-                Poly ne publie pas de liste pour cette case. Voici les {{ b.total }} cours au choix que ce site connaît. Poly en accepte d’autres&nbsp;:
+                Poly ne publie pas de liste pour cette case. Voici {{ b.total }} cours au choix que ce site connaît{{
+                  c.exclus.size > 0 ? ', sans ceux de ta concentration' : ''
+                }}. Poly en accepte d’autres&nbsp;:
               </p>
             } @else if (b.liste.intitule; as intitule) {
               <h3 class="regle">{{ intitule }}</h3>
@@ -87,11 +108,9 @@
                         type="button"
                         class="bouton"
                         [class.choisir]="l.etat.etat === 'possible'"
-                        [disabled]="l.etat.etat === 'pleine'"
                         (click)="l.etat.etat === 'choisi' ? retirer(l.cours.sigle) : choisir(l)"
                       >
-                        {{ l.etat.etat === 'choisi' ? 'Retirer' : l.etat.etat === 'pleine' ? 'Case pleine' : 'Choisir'
-                        }}<span class="visuellement-cache">&nbsp;: {{ l.cours.sigle }}</span>
+                        {{ l.etat.etat === 'choisi' ? 'Retirer' : 'Choisir' }}<span class="visuellement-cache">&nbsp;: {{ l.cours.sigle }}</span>
                       </button>
                     }
                   </div>
@@ -121,7 +140,6 @@
           @if (autreAnnee()) {
             <p>Celle de ton année d’admission peut être différente.</p>
           }
-          <p>Les équivalents viennent d’une intelligence artificielle, jamais de Poly.</p>
         </footer>
       }
     }

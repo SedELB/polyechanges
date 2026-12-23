@@ -1,61 +1,68 @@
 <div class="page">
-  <div class="intro" [class.replie]="ouverteAdresse()">
-    <div>
-      <h1>Choisis ton université</h1>
-      <p class="secondaire">Les places, le GPA et les tests viennent du répertoire MoveOn de Poly.</p>
+  <h1 class="titre" [class.replie]="ouverteAdresse()">Choisis ton université</h1>
+  @if (blocage(); as b) {
+    <div class="vide">
+      <h2>{{ b.titre }}</h2>
+      <p>{{ b.phrase }}</p>
+      <a class="bouton principal" [routerLink]="b.vers">{{ b.libelle }}</a>
     </div>
-  </div>
+  } @else {
+    <app-etat-lecture [lecture]="dossier.lectureGrille" quoi="Grille" forme="deux" />
+    @if (dossier.grille()) {
+      <app-etat-lecture [lecture]="dossier.lectureUniversites" quoi="Universités" forme="deux" />
+    }
+  }
+</div>
 
-  <app-etat-lecture [lecture]="dossier.lectureUniversites" quoi="Universités" forme="deux" />
+<div class="page large">
+  @if (dossier.universites().length > 0 && !blocage() && dossier.grille()) {
+    <div class="plan" [attr.data-vue]="ouverteAdresse() ? 'detail' : 'liste'">
+      <div class="filtres">
+        <app-combo
+          id="pays"
+          etiquette="Pays"
+          indice="Écris un pays"
+          [options]="optionsPays()"
+          [valeur]="pays()"
+          (choisie)="filtres.ecrire({ pays: $event })"
+        />
+        <app-combo
+          id="cours"
+          etiquette="Équivalent de"
+          indice="Écris un de tes cours"
+          [options]="optionsCours()"
+          [valeur]="coursVoulu()"
+          (choisie)="filtres.ecrire({ equivalent: $event })"
+        />
+      </div>
 
-  @if (dossier.universites().length > 0) {
-    <div class="deux" [attr.data-vue]="ouverteAdresse() ? 'detail' : 'liste'">
-      <div class="col-liste">
-        <div class="filtres">
-          <div class="champ">
-            <label for="pays">Pays</label>
-            <select id="pays" #choixPays (change)="filtres.ecrire({ pays: choixPays.value || null })">
-              <option value="" [selected]="!pays()">Tous les pays</option>
-              @for (p of lesPays(); track p.code) {
-                <option [value]="p.code" [selected]="p.code === pays()">{{ p.nom }}</option>
-              }
-            </select>
-          </div>
-          <div class="champ">
-            <label for="tri">Trier par</label>
-            <select id="tri" #choixTri (change)="filtres.ecrire({ tri: choixTri.value })">
-              @if (voulus() > 0) {
-                <option value="voulus" [selected]="tri() === 'voulus'">Cours à faire</option>
-              }
-              <option value="equivalents" [selected]="tri() === 'equivalents'">Équivalents</option>
-              <option value="nom" [selected]="tri() === 'nom'">Nom</option>
-            </select>
-          </div>
+      <app-globe [universites]="liste()" [ouverte]="fiche()?.id ?? null" [pays]="pays()" (choix)="ouvrir($event)" />
+
+      <section class="col-liste" aria-labelledby="titre-liste">
+        <div class="tete-liste">
+          <h2 id="titre-liste" aria-live="polite">{{ liste().length }} université{{ liste().length > 1 ? 's' : '' }}</h2>
+          <select aria-label="Trier par" #choixTri (change)="filtres.ecrire({ tri: choixTri.value })">
+            <option value="voulus" [selected]="tri() === 'voulus'">Cours à faire</option>
+            <option value="equivalents" [selected]="tri() === 'equivalents'">Équivalents</option>
+            <option value="nom" [selected]="tri() === 'nom'">Nom</option>
+          </select>
         </div>
-
-        <app-globe [universites]="dossier.universites()" [ouverte]="fiche()?.id ?? null" [pays]="pays()" (choix)="ouvrir($event)" />
-
-        <section aria-labelledby="titre-liste">
-          <h2 id="titre-liste">{{ liste().length }} {{ liste().length > 1 ? 'universités partenaires' : 'université partenaire' }}</h2>
+        @if (liste().length > 0) {
           <ul class="liste">
             @for (u of visibles(); track u.id) {
               <li>
                 <a routerLink="." [queryParams]="{ fiche: u.id }" queryParamsHandling="merge" [attr.aria-current]="fiche()?.id === u.id ? 'true' : null">
                   <span>
-                    <span class="nom">{{ u.nom }}</span>
-                    <span class="detail">{{ nomPays(u.pays) }}{{ u.coordonnees ? '' : ', sans position sur le globe' }}</span>
+                    <span class="nom" [title]="u.nom">{{ u.nom }}</span>
+                    <span class="detail">{{ nomPays(u.pays) }}{{ u.coordonnees ? '' : ', pas sur le globe' }}</span>
                   </span>
                   <span class="compte">
-                    @if (nombre(u.id); as n) {
-                      @if (n > 0 && tri() === 'voulus') {
-                        <span class="valeur">{{ voulusTrouves(u.id) }} sur {{ voulus() }}</span><span class="detail">cours à faire</span>
-                      } @else if (n > 0) {
-                        <span class="valeur">{{ n }}</span><span class="detail">cours équiv.</span>
-                      } @else {
-                        <span class="valeur nulle">non comparés</span>
-                      }
+                    @if (nombre(u.id) < 0) {
+                      <span class="valeur nulle">pas encore lue</span>
+                    } @else if (tri() === 'equivalents') {
+                      <span class="valeur">{{ nombre(u.id) }}</span><span class="detail">cours équiv.</span>
                     } @else {
-                      <span class="valeur nulle">0 cours équiv.</span>
+                      <span class="valeur">{{ voulusTrouves(u.id) }} sur {{ voulus() }}</span><span class="detail">cours à faire</span>
                     }
                     @if (choisie(u.id)) {
                       <span class="choisie succes"><app-icone nom="valide" [taille]="16" />Choisie</span>
@@ -65,13 +72,15 @@
               </li>
             }
           </ul>
-          @if (visibles().length < liste().length) {
-            <button type="button" class="bouton" (click)="complete.set(true)">
-              Voir les {{ liste().length - visibles().length }} autres universités
-            </button>
-          }
-        </section>
-      </div>
+        } @else {
+          <p class="secondaire">Aucune université ne répond à ces filtres.</p>
+        }
+        @if (liste().length > premieres) {
+          <button type="button" class="bouton" (click)="complete.set(!complete())">
+            {{ complete() ? 'Voir moins' : 'Voir les ' + (liste().length - visibles().length) + ' autres' }}
+          </button>
+        }
+      </section>
 
       <div class="col-detail">
         <a class="bouton retour" routerLink="." [queryParams]="{ fiche: null }" queryParamsHandling="merge"><app-icone nom="gauche" [taille]="20" />Toutes les universités</a>
@@ -81,25 +90,41 @@
               <h2 #titreFiche tabindex="-1">{{ u.nom }}</h2>
               <p class="secondaire">{{ nomPays(u.pays) }}</p>
             </div>
-            <section aria-labelledby="equivalents-ici">
-              <h3 id="equivalents-ici">Tes cours là-bas</h3>
-              @if (equivalents(); as e) {
-                @if (e.sigles.length > 0) {
-                  <p>
-                    <strong>{{ e.sigles.length }}</strong> cours de {{ dossier.grille() ? 'ta grille' : 'Poly' }}
-                    {{ e.sigles.length > 1 ? 'ont' : 'a' }} un équivalent ici{{ voulus() > 0 ? ', dont ' + e.voulusTrouves + ' sur ' + voulus() + ' à faire en échange' : '' }}.
-                  </p>
-                  <details>
-                    <summary>Voir lesquels</summary>
-                    <ul class="sigles">
-                      @for (s of e.sigles; track s) {
-                        <li><a routerLink="/equivalences" [queryParams]="{ cours: s }">{{ s }}</a></li>
-                      }
-                    </ul>
-                  </details>
+            <div class="actions">
+              <button
+                type="button"
+                class="bouton"
+                [class.principal]="!choisie(u.id)"
+                [class.retenu]="choisie(u.id)"
+                [attr.aria-pressed]="choisie(u.id)"
+                (click)="basculerChoix(u.id, u.nom)"
+              >
+                @if (choisie(u.id)) {
+                  <app-icone nom="valide" [taille]="20" />Université choisie
                 } @else {
-                  <p>Aucun équivalent trouvé pour {{ dossier.grille() ? 'ta grille' : 'les cours de Poly' }}.</p>
+                  Choisir cette université
                 }
+              </button>
+              <a class="bouton" routerLink="/comparer" [queryParams]="{ u: aComparer(u.id) }">Comparer</a>
+            </div>
+            <section aria-labelledby="equivalents-ici">
+              <h3 id="equivalents-ici">Tes cours à faire en échange</h3>
+              @if (equivalents(); as e) {
+                <p>
+                  <strong>{{ e.trouves }} sur {{ e.cours.length }}</strong> {{ e.trouves > 1 ? 'ont' : 'a' }} une bonne équivalence ici.
+                </p>
+                <ul class="sigles">
+                  @for (c of e.cours; track c.sigle) {
+                    <li [class.succes]="c.trouve" [class.secondaire]="!c.trouve">
+                      <strong>{{ c.sigle }}</strong>
+                      @if (c.trouve) {
+                        <app-icone nom="valide" [taille]="16" /><span class="visuellement-cache">bonne équivalence</span>
+                      } @else {
+                        <span class="petit">faible</span>
+                      }
+                    </li>
+                  }
+                </ul>
               } @else {
                 <p class="secondaire">{{ dossier.raisonNonLue(u.id) ?? 'Les cours de cette université ne sont pas encore lus, donc pas comparés.' }}</p>
               }
@@ -122,43 +147,26 @@
               }
             </dl>
             @if (sourceCommune(); as s) {
-              <app-source [source]="s" libelle="Fiche MoveOn" />
+              <app-source [source]="s" libelle="Répertoire MoveOn de Poly" />
             }
-            <div class="actions">
-              <button
-                type="button"
-                class="bouton"
-                [class.principal]="!choisie(u.id)"
-                [class.retenu]="choisie(u.id)"
-                [attr.aria-pressed]="choisie(u.id)"
-                (click)="basculerChoix(u.id, u.nom)"
-              >
-                @if (choisie(u.id)) {
-                  <app-icone nom="valide" [taille]="20" />Université choisie
-                } @else {
-                  Choisir cette université
-                }
-              </button>
-              <a class="bouton" routerLink="/comparer" [queryParams]="{ u: aComparer(u.id) }">Comparer</a>
-            </div>
           </article>
         } @else {
           <div class="vide">
             <h2>Aucune fiche ouverte</h2>
-            <p>Clique sur une université dans la liste ou sur le globe pour voir ses places et ses exigences.</p>
+            <p>Clique sur une université, dans la liste ou sur le globe, pour voir ses places et ses exigences.</p>
           </div>
           @if (meilleures().length > 0) {
             <section aria-labelledby="meilleures">
-              <h2 id="meilleures">Là où le plus de cours de {{ dossier.grille() ? 'ta grille' : 'Poly' }} ont un équivalent</h2>
+              <h2 id="meilleures">Le plus d’équivalents pour ta grille</h2>
               <ul class="liste">
                 @for (u of meilleures(); track u.id) {
                   <li>
-                    <a routerLink="." [queryParams]="{ fiche: u.id }">
+                    <a routerLink="." [queryParams]="{ fiche: u.id }" queryParamsHandling="merge">
                       <span>
                         <span class="nom">{{ u.nom }}</span>
                         <span class="detail">{{ nomPays(u.pays) }}</span>
                       </span>
-                      <span class="valeur">{{ nombre(u.id) }}</span>
+                      <span class="compte"><span class="valeur">{{ nombre(u.id) }}</span><span class="detail">cours équiv.</span></span>
                     </a>
                   </li>
                 }
@@ -171,7 +179,7 @@
   }
 </div>
 
-@if (dossier.universites().length > 0) {
+@if (dossier.universites().length > 0 && !blocage()) {
   <app-suite [vers]="dossier.universite() ? '/correspondance' : null" libelle="Voir les cours">
     @if (dossier.universite(); as u) {
       <strong>{{ u.nom }}</strong> choisie

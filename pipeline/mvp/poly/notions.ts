@@ -40,8 +40,8 @@ export function lireNotionsAjoutees(chemin: string): NotionsAjoutees {
 
 /**
  * Cours des grilles (cases au choix exclues : ce sont des sections, pas des cours) avec leurs notions : celles du
- * critère gelé, sinon celles ajoutées. Un cours sans notions, ou absent de la page du programme, n'est pas comparé ;
- * ni un projet, un stage ou un cours exclu du contrat d'études (`raisonNonCompare`).
+ * critère gelé, sinon celles ajoutées. Un cours sans notions, ou absent de la page du programme, n'est comparé que par
+ * son titre (`titresSeuls.ts`) ; un projet, un stage ou un cours exclu du contrat d'études ne l'est pas (`raisonNonCompare`).
  */
 export function coursDesGrilles(
   grilles: readonly Grille[],
@@ -53,8 +53,6 @@ export function coursDesGrilles(
   const nonCompares: { sigle: string; raison: RaisonNonCompare }[] = [];
   const sigles = [...new Set(cours.map((c) => c.sigle))].sort().filter((sigle) => {
     const raison = cours.filter((c) => c.sigle === sigle).map(raisonNonCompare).find((r) => r !== null);
-    // Sans description, un cours est aussi sans notions : il est listé là, avec sa preuve.
-    if (raison === 'sans-description') return true;
     if (raison) nonCompares.push({ sigle, raison });
     return !raison;
   });
@@ -77,8 +75,8 @@ export function preuveNotions(sansNotions: readonly string[], page: ReadonlyMap<
   l.push('Produit par `npm run donnees`. Les notions d’un cours (méthode M) sont tirées de sa description officielle :');
   l.push(`la page du programme enregistrée (${copie.url}, consultée le ${copie.consulteLe}, sha256 ${copie.sha256.slice(0, 12)}…)`);
   l.push('ou le critère v1. Les cours ci-dessous figurent dans au moins une grille transcrite mais la page ne publie pas leur');
-  l.push('description : ils n’ont pas de notions et aucune correspondance n’est calculée pour eux. polymtl.ca bloque les');
-  l.push('robots : leurs fiches ne peuvent être lues que si l’utilisateur les enregistre.');
+  l.push('description : ils n’ont pas de notions et ne sont comparés que par leur titre (data/mvp/titres-semblables.json).');
+  l.push('polymtl.ca bloque les robots : leurs fiches ne peuvent être lues que si l’utilisateur les enregistre.');
   l.push('');
   l.push('| Sigle | Sur la page du programme |');
   l.push('| --- | --- |');

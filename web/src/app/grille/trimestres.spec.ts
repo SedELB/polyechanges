@@ -6,13 +6,15 @@ import { avertissements } from './regles';
 import { Trimestres } from './trimestres';
 
 describe('Trimestres', () => {
-  function rendre(dejaCompletes: string[] = [], aFaireEnEchange: string[] = []) {
+  function rendre(dejaCompletes: string[] = [], aFaireEnEchange: string[] = [], grille = GRILLE) {
     const choix = { dejaCompletes, aFaireEnEchange };
     const fixture = TestBed.createComponent(Trimestres);
-    fixture.componentRef.setInput('grille', GRILLE);
+    fixture.componentRef.setInput('grille', grille);
     fixture.componentRef.setInput('choix', choix);
     fixture.componentRef.setInput('mode', 'complete');
-    fixture.componentRef.setInput('avertissements', avertissements(GRILLE, choix));
+    fixture.componentRef.setInput('avertissements', avertissements(grille, choix));
+    const clics: string[][] = [];
+    fixture.componentInstance.clicTrimestre.subscribe((s) => clics.push(s));
     fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
     const glisser = (de: [number, number], a: [number, number]) => {
@@ -24,6 +26,7 @@ describe('Trimestres', () => {
     };
     return {
       element,
+      clics,
       glisser,
       sigles: () => [...element.querySelectorAll('.fiches .sigle')].map(texte),
       fleche: (nom: string) => element.querySelector<HTMLButtonElement>(`button[aria-label="${nom}"]`),
@@ -32,7 +35,7 @@ describe('Trimestres', () => {
   }
 
   it('montre un trimestre à la fois ; les flèches s’arrêtent aux deux bouts', () => {
-    const { sigles, fleche, detecter } = rendre();
+    const { sigles, fleche, detecter, element } = rendre();
     expect(sigles()).toEqual(['EXM1000']);
     expect(fleche('Trimestre précédent')?.disabled).toBe(true);
     fleche('Trimestre suivant')?.click();
@@ -41,7 +44,25 @@ describe('Trimestres', () => {
     fleche('Trimestre suivant')?.click();
     detecter();
     expect(sigles()).toEqual(['EXM3000']);
+    // Le dernier n'a qu'une case à remplir.
+    fleche('Trimestre suivant')?.click();
+    detecter();
+    expect(sigles()).toEqual([]);
+    expect(texte(element.querySelector('app-case'))).toContain('Section d’exemple');
     expect(fleche('Trimestre suivant')?.disabled).toBe(true);
+  });
+
+  it('« Tout cocher » envoie tous les cours du trimestre, et devient « Tout décocher »', () => {
+    // Deux cours le même trimestre ; un seul cours n'a pas besoin du bouton.
+    const [premier, deuxieme] = GRILLE.cours;
+    const grille = { ...GRILLE, cours: [premier, { ...deuxieme, position: premier.position }] };
+    const { element, clics } = rendre([], [], grille);
+    const tout = element.querySelector<HTMLButtonElement>('button.tout');
+    expect(texte(tout)).toContain('Tout cocher');
+    tout?.click();
+    expect(clics).toEqual([['EXM1000', 'EXM2000']]);
+    expect(texte(rendre(['EXM1000', 'EXM2000'], [], { ...grille, sectionsVides: [] }).element.querySelector('button.tout'))).toContain('Tout décocher');
+    expect(rendre().element.querySelector('button.tout')).toBeNull();
   });
 
   it('s’ouvre sur le premier trimestre qui n’est pas complété', () => {

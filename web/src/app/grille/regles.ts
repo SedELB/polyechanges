@@ -45,12 +45,6 @@ export function totalCredits(grille: GrilleAffichee, choix: ChoixGrille, mode: M
   return grille.cours.reduce((total, c) => (coches.has(c.sigle) && c.credits !== null ? total + c.credits : total), 0);
 }
 
-/** Nombre de cours cochés dans `mode` dont la grille ne publie pas les crédits. */
-export function coursSansCredits(grille: GrilleAffichee, choix: ChoixGrille, mode: Mode): number {
-  const coches = new Set(mode === 'complete' ? choix.dejaCompletes : choix.aFaireEnEchange);
-  return grille.cours.filter((c) => coches.has(c.sigle) && c.credits === null).length;
-}
-
 /** Une exigence « cours » dont aucun sigle n'est dans la grille : affichée en texte, jamais vérifiée. */
 export function estHorsGrille(exigence: Exigence, grille: GrilleAffichee): boolean {
   return exigence.type === 'cours' && !exigence.sigles.some((s) => grille.cours.some((c) => c.sigle === s));
@@ -114,6 +108,44 @@ export function basculer(grille: GrilleAffichee, choix: ChoixGrille, sigle: stri
   }
   if (cours && jamaisAuContrat(cours)) return { accepte: false, raison: 'jamais-au-contrat' };
   return { accepte: true, choix: { ...sans, aFaireEnEchange: [...sans.aFaireEnEchange, sigle] } };
+}
+
+/** Le résultat d'un clic sur un trimestre : les cours cochés (ou décochés), et ceux qui ne peuvent pas l'être. */
+export interface BasculeTrimestre {
+  choix: ChoixGrille;
+  coche: boolean;
+  sigles: string[];
+  refuses: string[];
+}
+
+/**
+ * Coche tous les cours d'un trimestre dans `mode` ; s'ils le sont déjà tous, les décoche. Un cours refusé est retenté
+ * après les autres : son préalable est peut-être dans le même trimestre.
+ */
+export function basculerTrimestre(grille: GrilleAffichee, choix: ChoixGrille, sigles: readonly string[], mode: Mode): BasculeTrimestre {
+  const admis = sigles.filter((s) => mode === 'complete' || !grille.cours.some((c) => c.sigle === s && jamaisAuContrat(c)));
+  const aCocher = admis.filter((s) => modeDe(s, choix) !== mode);
+  const applique = (depart: ChoixGrille, liste: readonly string[]): BasculeTrimestre => {
+    let apres = depart;
+    const faits: string[] = [];
+    const reste = new Set(liste);
+    for (let avant = -1; reste.size > 0 && reste.size !== avant; ) {
+      avant = reste.size;
+      for (const s of reste) {
+        const r = basculer(grille, apres, s, mode);
+        if (!r.accepte) continue;
+        apres = r.choix;
+        faits.push(s);
+        reste.delete(s);
+      }
+    }
+    return { choix: apres, coche: true, sigles: faits, refuses: [...reste] };
+  };
+  const r = applique(choix, aCocher);
+  if (r.sigles.length > 0 || admis.length === 0) return r;
+  // Rien de plus à cocher : le clic décoche ce qui l'était.
+  const coches = admis.filter((s) => modeDe(s, choix) === mode);
+  return coches.length > 0 ? { ...applique(choix, coches), coche: false } : r;
 }
 
 /** Un cours coché dont des exigences ne sont pas respectées. */

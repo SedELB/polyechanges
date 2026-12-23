@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, signal, untracked, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import type { FicheMoveOn, Universite } from '@shared/mvp';
+import { type FicheMoveOn, jamaisAuContrat, type Universite } from '@shared/mvp';
 import { map } from 'rxjs';
+import { Combo, type OptionCombo } from '../commun/combo';
 import { EtatLecture } from '../commun/etat-lecture';
 import { filtresAdresse } from '../commun/filtres-adresse';
 import { Icone } from '../commun/icone';
@@ -18,12 +19,15 @@ const TRIS = ['voulus', 'equivalents', 'nom'] as const;
 type Tri = (typeof TRIS)[number];
 
 /** Universités affichées avant « Voir les autres ». */
-const PREMIERES = 20;
+const PREMIERES = 5;
 
-/** Étape 3 : choix de l'université (globe, sélecteur de pays et liste à gauche, fiche MoveOn à droite). */
+/**
+ * Étape 3 : choix de l'université. À gauche les filtres et la liste, au milieu le globe, à droite la fiche MoveOn. Elle
+ * ne s'ouvre qu'avec assez de crédits à faire en échange : c'est d'eux que dépend ce qui est recommandé.
+ */
 @Component({
   selector: 'app-universite',
-  imports: [RouterLink, EtatLecture, Icone, SourceLien, Suite, Globe],
+  imports: [RouterLink, Combo, EtatLecture, Icone, SourceLien, Suite, Globe],
   templateUrl: './universite.html',
   styleUrl: './universite.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -36,24 +40,43 @@ export class EtapeUniversite {
   protected readonly dossier = inject(DossierService);
 
   protected readonly filtres = filtresAdresse();
+  protected readonly premieres = PREMIERES;
+
+  protected readonly blocage = this.dossier.avantUniversite;
+
   /** Le pays de l'adresse, s'il est dans la liste. */
-  protected readonly pays = computed(() => this.lesPays().find((p) => p.code === this.filtres.lire('pays'))?.code ?? null);
-  protected readonly lesPays = computed(() =>
-    [...new Set(this.dossier.universites().map((u) => u.pays))]
-      .map((code) => ({ code, nom: nomPays(code) }))
-      .sort((a, b) => a.nom.localeCompare(b.nom, 'fr')),
-  );
+  protected readonly pays = computed(() => this.optionsPays().find((p) => p.valeur === this.filtres.lire('pays'))?.valeur ?? null);
+  protected readonly optionsPays = computed<OptionCombo[]>(() => {
+    const nombres = new Map<string, number>();
+    for (const u of this.dossier.universites()) nombres.set(u.pays, (nombres.get(u.pays) ?? 0) + 1);
+    return [...nombres]
+      .map(([code, n]) => ({ valeur: code, libelle: nomPays(code), detail: `${n} université${n > 1 ? 's' : ''}` }))
+      .sort((a, b) => a.libelle.localeCompare(b.libelle, 'fr'));
+  });
+  /** Tes cours pas encore faits qui ont une bonne équivalence quelque part : ceux de l'échange d'abord. */
+  protected readonly optionsCours = computed<OptionCombo[]>(() => {
+    const { dejaCompletes, aFaireEnEchange } = this.dossier.choix();
+    const enEchange = (sigle: string) => aFaireEnEchange.includes(sigle);
+    const couverts = new Set([...this.dossier.equivalentsParUniversite().values()].flat());
+    return (this.dossier.grille()?.cours ?? [])
+      .filter((c) => couverts.has(c.sigle) && !dejaCompletes.includes(c.sigle) && !jamaisAuContrat(c))
+      .map((c) => ({ valeur: c.sigle, libelle: `${c.sigle} ${c.titre}`, ...(enEchange(c.sigle) && { detail: 'en échange' }) }))
+      .sort((a, b) => Number(enEchange(b.valeur)) - Number(enEchange(a.valeur)));
+  });
+  /** Le cours dont on veut un équivalent, s'il est dans la liste. */
+  protected readonly coursVoulu = computed(() => this.optionsCours().find((c) => c.valeur === this.filtres.lire('equivalent'))?.valeur ?? null);
   protected readonly voulus = computed(() => this.dossier.enEchange().length);
   /** Sans choix : les cours que l'étudiant veut faire en échange, s'il en a coché ; sinon tous ses équivalents. */
   protected readonly tri = computed<Tri>(() => {
     const choisi = TRIS.find((t) => t === this.filtres.lire('tri') && (t !== 'voulus' || this.voulus() > 0));
     return choisi ?? (this.voulus() > 0 ? 'voulus' : 'equivalents');
   });
-  /** Les universités du pays choisi (toutes sans pays), dans l'ordre demandé. */
+  /** Les universités qui répondent aux filtres, dans l'ordre demandé. */
   protected readonly liste = computed(() =>
     this.dossier
       .universites()
       .filter((u) => !this.pays() || u.pays === this.pays())
+      .filter((u) => !this.coursVoulu() || this.dossier.equivalentsParUniversite().get(u.id)?.includes(this.coursVoulu()!))
       .sort((a, b) => (this.tri() === 'nom' ? 0 : this.plusDeCours(a, b)) || a.nom.localeCompare(b.nom, 'fr')),
   );
   /** Les premières de la liste ; toutes à la demande. L'université ouverte et la choisie restent visibles. */
@@ -69,11 +92,12 @@ export class EtapeUniversite {
       .sort((a, b) => this.plusDeCours(a, b) || a.nom.localeCompare(b.nom, 'fr'))
       .slice(0, 5),
   );
-  /** Les cours de l'étudiant qui ont un équivalent dans l'université ouverte ; `null` si ses cours ne sont pas lus. */
+  /** Chaque cours à faire en échange, et s'il a une bonne équivalence dans l'université ouverte ; `null` si elle n'est pas lue. */
   protected readonly equivalents = computed(() => {
     const sigles = this.dossier.equivalentsParUniversite().get(this.fiche()?.id ?? '');
     if (!sigles) return null;
-    return { sigles, voulusTrouves: this.voulusTrouves(this.fiche()!.id) };
+    const cours = this.dossier.enEchange().map(({ sigle }) => ({ sigle, trouve: sigles.includes(sigle) }));
+    return { cours, trouves: cours.filter((c) => c.trouve).length };
   });
 
   /** La fiche ouverte est dans l'adresse (`?fiche=`) : le bouton Retour du navigateur la referme. */

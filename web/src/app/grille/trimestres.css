@@ -84,15 +84,14 @@ button.fiche {
   color: inherit;
 }
 
-.fiches .section {
-  align-content: center;
-  border-style: dashed;
-  background: none;
-  color: var(--secondaire);
+.tout {
+  margin-bottom: var(--e3);
 }
 
-.section .titre {
-  grid-column: 1;
+.changer {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .refus {

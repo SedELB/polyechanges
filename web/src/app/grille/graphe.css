@@ -20,16 +20,62 @@
 
 .colonne {
   position: absolute;
-  top: var(--e4);
+  top: var(--e2);
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  height: var(--cible);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-bloc);
+  background: none;
   color: var(--secondaire);
   font-size: var(--t-petit);
-  line-height: 1.3;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.colonne:hover:enabled {
+  background: color-mix(in srgb, var(--encre) 7%, transparent);
+}
+
+.colonne:disabled {
+  cursor: default;
 }
 
 .colonne strong {
   display: block;
   color: var(--encre);
   font-size: var(--t-corps);
+  white-space: nowrap;
+}
+
+/* Une case carrée : elle coche tout le trimestre, là où une station coche un cours. */
+.coche {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--e5);
+  height: var(--e5);
+  border: 2px solid var(--contour);
+  border-radius: var(--e1);
+  background: var(--surface);
+}
+
+.coche.plein {
+  border-color: var(--primaire);
+  background: var(--primaire);
+  color: var(--sur-primaire);
+}
+
+.coche.plein.echange {
+  border-color: var(--echange);
+  background: var(--echange);
+}
+
+.colonne:disabled .coche {
+  visibility: hidden;
 }
 
 .lignes {
@@ -41,7 +87,7 @@
 .lignes path {
   fill: none;
   stroke: color-mix(in srgb, var(--contour) 45%, var(--surface));
-  stroke-width: 4;
+  stroke-width: 3;
   transition:
     stroke var(--d-court) var(--entree),
     opacity var(--d-court) var(--entree);
@@ -49,7 +95,7 @@
 
 .lignes path.co {
   stroke-width: 3;
-  stroke-dasharray: 1 7;
+  stroke-dasharray: 1 6;
   stroke-linecap: round;
 }
 
@@ -66,7 +112,7 @@
 }
 
 .focalise path.relie {
-  stroke-width: 6;
+  stroke-width: 5;
   opacity: 1;
 }
 
@@ -77,10 +123,10 @@
 .cours {
   position: absolute;
   display: grid;
-  grid-template-columns: 1.75rem minmax(0, 1fr);
+  grid-template-columns: var(--e5) minmax(0, 1fr);
   align-content: start;
   column-gap: var(--e2);
-  padding: var(--e1) var(--e1) 0 0;
+  padding: 0;
   border: 0;
   border-radius: var(--r-bloc);
   background: none;
@@ -99,9 +145,9 @@
   grid-row: 1 / 4;
   display: grid;
   place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border: 4px solid var(--contour);
+  width: var(--e5);
+  height: var(--e5);
+  border: 3px solid var(--contour);
   border-radius: 50%;
   background: var(--surface);
   transition:
@@ -123,15 +169,15 @@
 .echange .station {
   border-color: var(--echange);
   box-shadow:
-    0 0 0 3px var(--surface),
-    0 0 0 6px var(--echange);
+    inset 0 0 0 3px var(--surface),
+    inset 0 0 0 9px var(--echange);
 }
 
 .tete {
   display: flex;
   align-items: center;
   gap: var(--e1);
-  min-height: 1.75rem;
+  height: var(--e5);
 }
 
 .sigle {
@@ -165,13 +211,44 @@
   overflow: hidden;
 }
 
-/* Une donnée manquante et un préalable s'écrivent toujours en entier. */
-/* Trois lignes tiennent dans la carte sans toucher aux liens qui passent dessous. */
+/* Un écran bas : une ligne par texte, le reste au survol. */
+.serre .cours .titre {
+  display: block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .cours .hors {
-  min-height: min-content;
-  white-space: pre-line;
-  line-height: 1.1;
-  -webkit-line-clamp: 3;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--e2);
+  white-space: nowrap;
+}
+
+.hors > :first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Un cours choisi garde le cadre de sa case : il se change, les autres non. */
+.pose {
+  box-shadow:
+    0 0 0 4px var(--surface),
+    0 0 0 5px var(--contour);
+}
+
+.pose:hover,
+.pose.ouverte {
+  box-shadow:
+    0 0 0 4px var(--surface),
+    0 0 0 6px var(--primaire);
+}
+
+.action {
+  color: var(--primaire);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .section {

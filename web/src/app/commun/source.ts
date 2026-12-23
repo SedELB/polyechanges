@@ -1,12 +1,17 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import type { Source } from '@shared/mvp';
 
-/** Lien vers la source d'une donnée, avec sa date de consultation (cahier : chaque donnée garde sa source). */
+/** L'adresse que le site MoveOn interroge pour ses fiches : ouverte telle quelle, elle n'affiche que « 0 ». */
+const MOVEON_DONNEES = 'https://polymtl.adv-pub.moveonca.com/ap-dashboard/admin-ajax.php';
+/** La page publique qui montre ces mêmes fiches. */
+const MOVEON_REPERTOIRE = 'https://polymtl.adv-pub.moveonca.com/report-page-3030/';
+
+/** Lien vers la source d'une donnée ; sa date de consultation reste dans les données. */
 @Component({
   selector: 'app-source',
-  template: `<a [href]="source().url" target="_blank" rel="noopener"
+  template: `<a [href]="url()" target="_blank" rel="noopener"
       >{{ libelle() }}<span class="visuellement-cache"> (nouvel onglet)</span></a
-    ><span class="date">, consultée le {{ source().consulteLe.slice(0, 10) }}</span>`,
+    >`,
   styles: `
     :host {
       color: var(--secondaire);
@@ -31,4 +36,5 @@ import type { Source } from '@shared/mvp';
 export class SourceLien {
   readonly source = input.required<Source>();
   readonly libelle = input('Source');
+  protected readonly url = computed(() => (this.source().url === MOVEON_DONNEES ? MOVEON_REPERTOIRE : this.source().url));
 }

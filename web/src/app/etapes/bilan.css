@@ -122,7 +122,10 @@ section h2 {
   flex: none;
 }
 
+/* Sous le lien qui précède, jamais à côté. */
 .copier {
+  display: flex;
+  width: fit-content;
   margin-top: var(--e4);
 }
 
