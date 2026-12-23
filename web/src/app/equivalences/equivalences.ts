@@ -8,6 +8,7 @@ import { Icone } from '../commun/icone';
 import { filtresAdresse } from '../commun/filtres-adresse';
 import { donneesDe, lecture } from '../commun/lecture';
 import { MessagesService } from '../commun/messages';
+import { contient } from '../commun/texte';
 import { AVIS, HORS_LISTE, langueDuCours, NIVEAU, pourcent } from '../correspondance/paire';
 import { DonneesService } from '../donnees/donnees';
 import { DossierService, nomPays } from '../parcours/dossier';
@@ -25,13 +26,6 @@ interface GroupeUniversite {
 
 /** Universités montrées d'abord. */
 const PREMIERES = 6;
-
-/** Minuscules, sans accents : « Securite » trouve « Sécurité ». */
-const plat = (t: string): string =>
-  t
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
 
 /** Pour chaque cours de Poly, les cours équivalents de toutes les universités, sans avoir à en choisir une d'abord. */
 @Component({
@@ -66,11 +60,10 @@ export class Equivalences {
 
   /** Les cours comparés qui répondent à la recherche : avec un équivalent d'abord, et les cours de grille avant ceux au choix. */
   protected readonly liste = computed(() => {
-    const mots = plat(this.recherche()).split(/\s+/).filter(Boolean);
     const grille = this.maGrille() ? this.dossier.parSigle() : null;
     const filtre = this.filtre();
     return this.tous()
-      .filter((c) => c.raison === null && (!grille || grille.has(c.sigle)) && mots.every((m) => plat(`${c.sigle} ${c.titre}`).includes(m)))
+      .filter((c) => c.raison === null && (!grille || grille.has(c.sigle)) && contient(`${c.sigle} ${c.titre}`, this.recherche()))
       .filter((c) => !filtre || this.nombre(c) > 0)
       .sort(
         (a, b) =>

@@ -1,0 +1,199 @@
+:host {
+  display: block;
+}
+
+dialog {
+  position: sticky;
+  inset: auto;
+  top: calc(var(--h-tete) + var(--e8) + var(--e2));
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  /* Entre la barre des modes et celle du bas. */
+  height: calc(100dvh - var(--h-tete) - 2 * var(--e8) - var(--e5));
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--contour);
+  border-radius: var(--r-bloc);
+  background: var(--surface);
+  color: var(--encre);
+  box-shadow: var(--o-souleve);
+}
+
+dialog[open] {
+  display: flex;
+}
+
+header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--e2) var(--e3);
+  align-items: start;
+  padding: var(--e4) var(--e4) var(--e3);
+  border-bottom: 1px solid var(--ligne);
+}
+
+h2:focus {
+  outline: none;
+}
+
+.jauge {
+  grid-column: 1 / -1;
+}
+
+.barre {
+  height: var(--e2);
+  margin-top: var(--e1);
+  overflow: hidden;
+  border-radius: var(--e2);
+  background: var(--ligne);
+}
+
+.barre span {
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  background: var(--primaire);
+  transition: width var(--d-moyen) var(--entree);
+}
+
+.alerte .barre span {
+  background: var(--alerte);
+}
+
+.contenu {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  justify-items: start;
+  gap: var(--e3);
+  padding: var(--e4);
+  overflow: auto;
+}
+
+.contenu > :is(ul, section, footer, .orientation, app-etat-lecture) {
+  width: 100%;
+}
+
+section {
+  display: grid;
+  gap: var(--e3);
+}
+
+.regle {
+  color: var(--secondaire);
+  font-size: var(--t-petit);
+  font-weight: 600;
+}
+
+.autres {
+  display: grid;
+  gap: var(--e1);
+  padding-left: var(--e4);
+  list-style: disc;
+}
+
+.haut {
+  display: flex;
+  gap: var(--e3);
+  align-items: start;
+  justify-content: space-between;
+}
+
+.haut .bouton {
+  flex: none;
+}
+
+li.haut,
+.cours {
+  padding-block: var(--e3);
+  border-top: 1px solid var(--ligne);
+}
+
+.cours {
+  display: grid;
+  gap: var(--e1);
+  line-height: 1.35;
+}
+
+.cours p:empty {
+  display: none;
+}
+
+.cours.choisi {
+  margin-inline: calc(-1 * var(--e2));
+  padding-inline: var(--e2);
+  border-color: transparent;
+  border-radius: var(--r-bloc);
+  background: color-mix(in srgb, var(--primaire) 10%, transparent);
+}
+
+.choisir {
+  border-color: var(--primaire);
+  background: var(--primaire);
+  color: var(--sur-primaire);
+  font-weight: 600;
+}
+
+.choisir:hover {
+  background: color-mix(in srgb, var(--primaire) 86%, var(--encre));
+}
+
+.bouton:disabled {
+  border-style: dashed;
+  background: none;
+  color: var(--secondaire);
+  cursor: default;
+}
+
+.lien {
+  min-height: var(--cible);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primaire);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+footer {
+  display: grid;
+  gap: var(--e1);
+  padding-top: var(--e3);
+  border-top: 1px solid var(--ligne);
+}
+
+@media (max-width: 47.99em) {
+  :host {
+    display: contents;
+  }
+
+  /* Monte du bas, en laissant voir qu'il y a une page dessous. */
+  dialog {
+    position: fixed;
+    inset: auto 0 0;
+    height: calc(100dvh - var(--e7));
+    border: 0;
+    border-radius: var(--r-carte) var(--r-carte) 0 0;
+    animation: monte var(--d-moyen) var(--entree);
+  }
+
+  dialog::backdrop {
+    background: var(--voile);
+  }
+
+  .contenu {
+    padding-bottom: var(--e8);
+    overscroll-behavior: contain;
+  }
+}
+
+@keyframes monte {
+  from {
+    transform: translateY(100%);
+  }
+}

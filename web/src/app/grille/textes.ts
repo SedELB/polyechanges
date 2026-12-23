@@ -1,4 +1,4 @@
-import type { CoursGrille, Exigence } from '@shared/mvp';
+import type { Exigence } from '@shared/mvp';
 import type { Mode } from '../parcours/parcours';
 import { type Avertissement, type ExigenceManquante, texteExigence } from './regles';
 
@@ -8,7 +8,7 @@ const phrase = (nom: string, exigences: readonly Exigence[]): string =>
   exigences.length > 0 ? `${nom} : ${exigences.map(texteExigence).join(' et ')}` : '';
 
 /** Préalables et corequis en toutes lettres ; vide si le cours n'en a pas. */
-export function phraseExigences(cours: CoursGrille): string {
+export function phraseExigences(cours: { prealables: readonly Exigence[]; corequis: readonly Exigence[] }): string {
   return [phrase('Préalable', cours.prealables), phrase('Corequis', cours.corequis)].filter(Boolean).join('. ');
 }
 

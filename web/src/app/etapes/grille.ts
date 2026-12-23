@@ -1,5 +1,15 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  Injector,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CHARGE_ECHANGE, REGLE_JAMAIS_AU_CONTRAT } from '@shared/mvp';
 import { Aide } from '../commun/aide';
@@ -9,8 +19,11 @@ import { Icone } from '../commun/icone';
 import { MessagesService } from '../commun/messages';
 import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
-import { titreSection } from '../grille/disposition';
+import { dAutreOrientation } from '../grille/auChoix';
+import { CaseARemplir } from '../grille/case';
+import { sectionsPlacees } from '../grille/disposition';
 import { GrapheGrille, type Refus } from '../grille/graphe';
+import { PanneauCase } from '../grille/panneau';
 import { avertissements, basculer, coursSansCredits, ecartDeCharge, modeDe, texteExigence } from '../grille/regles';
 import { NOM_MODE, texteAvertissement } from '../grille/textes';
 import { Trimestres } from '../grille/trimestres';
@@ -20,7 +33,7 @@ import { type Mode, ParcoursService } from '../parcours/parcours';
 /** Étape 2 : grille de cheminement interactive. */
 @Component({
   selector: 'app-grille',
-  imports: [NgTemplateOutlet, RouterLink, Aide, EtatLecture, Icone, SourceLien, Suite, GrapheGrille, Trimestres],
+  imports: [NgTemplateOutlet, RouterLink, Aide, EtatLecture, Icone, SourceLien, Suite, CaseARemplir, GrapheGrille, PanneauCase, Trimestres],
   templateUrl: './grille.html',
   styleUrl: './grille.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -49,14 +62,53 @@ export class EtapeGrille {
     const choix = this.dossier.choix();
     return g ? { complete: coursSansCredits(g, choix, 'complete'), echange: coursSansCredits(g, choix, 'echange') } : { complete: 0, echange: 0 };
   });
-  protected readonly sectionsSansPlace = computed(() => this.dossier.grille()?.sectionsVides.filter((s) => !s.position) ?? []);
+  private readonly placees = computed(() => {
+    const g = this.dossier.grille();
+    return g ? sectionsPlacees(g) : [];
+  });
+  /** Les cases que le PDF ne place dans aucun trimestre, avec les cours choisis pour elles. */
+  protected readonly sansTrimestre = computed(() =>
+    this.placees()
+      .filter((p) => !p.section.position)
+      .map((place) => ({ place, cours: this.dossier.grille()?.cours.filter((c) => c.case === place.cle) ?? [] })),
+  );
+
+  /** La case dont le panneau montre les cours. */
+  private readonly cleOuverte = signal<string | null>(null);
+  protected readonly caseOuverte = computed(() => this.placees().find((p) => p.cle === this.cleOuverte()) ?? null);
+  /** Les cases d'une autre orientation que celle déjà commencée. */
+  protected readonly casesAutres = computed(
+    () => new Set(this.dossier.cases().filter((c) => dAutreOrientation(c, this.dossier.choix())).map((c) => c.cle)),
+  );
+  private readonly hote = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injecteur = inject(Injector);
 
   /** Dernier clic refusé, affiché sur le cours concerné jusqu'au clic suivant. */
   protected readonly refus = signal<Refus | null>(null);
 
   protected readonly nomMode = NOM_MODE;
   protected readonly texteAvertissement = texteAvertissement;
-  protected readonly titreSection = titreSection;
+  protected readonly modeDe = modeDe;
+
+  /** Ouvre les cours d'une case ; un deuxième clic la referme. */
+  protected ouvrirCase(cle: string): void {
+    if (this.cleOuverte() === cle) this.fermerCase();
+    else this.cleOuverte.set(cle);
+  }
+
+  /** Ferme le panneau et rend le focus à sa case. */
+  protected fermerCase(): void {
+    const cle = this.cleOuverte();
+    this.cleOuverte.set(null);
+    // Sur téléphone, rien ne prend le focus tant que le panneau couvre l'écran.
+    afterNextRender(
+      () => {
+        const cases = [...this.hote.nativeElement.querySelectorAll<HTMLElement>('[data-case]')];
+        cases.find((c) => c.dataset['case'] === cle)?.focus({ preventScroll: true });
+      },
+      { injector: this.injecteur },
+    );
+  }
 
   protected choisirMode(mode: Mode): void {
     this.mode.set(mode);

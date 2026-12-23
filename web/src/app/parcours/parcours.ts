@@ -11,10 +11,14 @@ export interface Profil {
 /** Les deux modes de la grille. */
 export type Mode = 'complete' | 'echange';
 
-/** Les cours cochés d'une grille, par mode (sigles). */
+/** Les cours cochés d'une grille, par mode (sigles), et ceux choisis pour remplir ses cases. */
 export interface ChoixGrille {
   dejaCompletes: string[];
   aFaireEnEchange: string[];
+  /** Case (`cleCase`) → sigles. */
+  auChoix?: Record<string, string[]>;
+  /** L'orientation commencée : une seule à la fois. */
+  orientation?: string | null;
 }
 
 /** Cours d'accueil retenu pour chaque cours de Poly (sigle → `CoursHote.id`), pour une grille et une université. */
@@ -163,7 +167,15 @@ export class ParcoursService {
     for (const [cle, valeur] of Object.entries(brut as Record<string, unknown>)) {
       if (!valeur || typeof valeur !== 'object') continue;
       const v = valeur as Record<string, unknown>;
-      resultat[cle] = { dejaCompletes: sigles(v['dejaCompletes']), aFaireEnEchange: sigles(v['aFaireEnEchange']) };
+      const auChoix = v['auChoix'];
+      resultat[cle] = {
+        dejaCompletes: sigles(v['dejaCompletes']),
+        aFaireEnEchange: sigles(v['aFaireEnEchange']),
+        ...(!!auChoix && typeof auChoix === 'object' && {
+          auChoix: Object.fromEntries(Object.entries(auChoix).map(([c, l]) => [c, sigles(l)])),
+          orientation: texteOuNull(v['orientation']),
+        }),
+      };
     }
     return resultat;
   }

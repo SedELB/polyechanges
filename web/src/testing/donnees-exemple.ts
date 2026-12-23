@@ -9,9 +9,12 @@ import type {
   Correspondance,
   FichierCorrespondances,
   FichierCorrespondancesAbrege,
+  CoursOption,
   FichierCoursHotes,
+  FichierOptions,
   Grille,
   JugementRelecture,
+  ListeCours,
   Programme,
   Source,
   Universite,
@@ -132,3 +135,59 @@ export const abrege = (f: FichierCorrespondances): FichierCorrespondancesAbrege 
     const p = f.correspondances.find((c) => c.sigle === sigle)!;
     return [...p.notionsCouvertes, ...p.notionsManquantes];
   });
+
+const option = (sigle: string, reste: Partial<CoursOption> = {}): CoursOption => ({
+  sigle, titre: `Cours au choix ${sigle}`, credits: 3, heures: null, prealables: [], corequis: [], exigencesNonLues: [],
+  lien: `https://example.org/${sigle}`, comparaison: 'comparee', ...reste,
+});
+const liste = (id: string, groupe: string, intitule: string | null, sigles: string[], autres: string[] = []): ListeCours => ({ id, groupe, intitule, sigles, autres });
+const hiver = { annee: 2, trimestre: 'hiver', libelle: 'Trimestre 4' } as const;
+
+/** La grille d'exemple, avec des cases à remplir : liste fermée, orientation (deux fois), choix libre, projet, et rien de publié. */
+export const GRILLE_A_REMPLIR: Grille = {
+  ...GRILLE,
+  sectionsVides: [
+    { type: 'specialises', libelle: 'Cours spécialisés — Suggestion : 6 cr.', credits: 6, position: hiver },
+    { type: 'orientations', libelle: 'Orientation — Suggestion : 3 / 6 cr.', credits: 3, position: { ...hiver, annee: 3 } },
+    { type: 'orientations', libelle: 'Orientation — Suggestion : 3 / 6 cr.', credits: 3, position: { ...hiver, annee: 4 } },
+    { type: 'orientations', libelle: 'Gestion — Cours obligatoires', credits: 3, position: { ...hiver, annee: 4 } },
+    { type: 'choix', libelle: '6 cr. au choix', credits: 6, position: null },
+    { type: 'projet-integrateur', libelle: 'Projet intégrateur final', credits: 6, position: { ...hiver, annee: 4 } },
+    { type: 'orientations', libelle: 'Maîtrise intégrée', credits: 12, position: null },
+  ],
+};
+
+export const OPTIONS: FichierOptions = {
+  programme: 'EXA',
+  annee: '2026-2027',
+  source: SOURCE,
+  listes: [
+    liste('spe', 'Cours spécialisés (15 crédits)', 'Cours au choix (6 crédits)', ['OPT1', 'OPT2', 'OPT3', 'EXM3000', 'OPT4']),
+    liste('perso', 'Orientation personnalisée (12 crédits)', null, [], ['cours du baccalauréat offerts à Polytechnique Montréal']),
+    liste('math-1', '3. Maths (12 crédits)', 'Cours communs', ['MAT1', 'MAT2']),
+    liste('gestion-1', '4. Gestion ( 12 crédits)', 'Cours obligatoires (6 crédits)', ['GES1', 'GES2'], ['Cours 4-084-95 (HEC)']),
+    liste('libre', 'Exemple (27 crédits)', 'Cours au choix (6 crédits)', [], ['cours du baccalauréat offerts à Polytechnique Montréal']),
+    liste('projet', 'Exemple (27 crédits)', '6 crédits parmi les suivants', ['PRO1', 'PRO2']),
+  ],
+  cours: [
+    option('OPT1', { prealables: [{ type: 'cours', sigles: ['EXM1000'] }, { type: 'credits', credits: 70 }] }),
+    option('OPT2'),
+    option('OPT3', { credits: 4, exigencesNonLues: ['MTH9999 ou l’équivalent'] }),
+    option('OPT4'),
+    option('EXM3000'),
+    option('MAT1'),
+    option('MAT2'),
+    option('GES1'),
+    option('GES2', { comparaison: 'orientation' }),
+    option('PRO1', { titre: 'Projet final d’exemple', credits: 6, comparaison: 'projet-ou-stage' }),
+    option('PRO2', { titre: 'Autre projet d’exemple', credits: 6, comparaison: 'projet-ou-stage' }),
+  ],
+  sections: [
+    { concentration: 'exemple', type: 'specialises', libelle: 'Cours spécialisés — Suggestion : 6 cr.', listes: ['spe'] },
+    { concentration: 'exemple', type: 'orientations', libelle: 'Orientation — Suggestion : 3 / 6 cr.', listes: ['perso', 'math-1', 'gestion-1'] },
+    { concentration: 'exemple', type: 'orientations', libelle: 'Gestion — Cours obligatoires', listes: ['gestion-1'] },
+    { concentration: 'exemple', type: 'choix', libelle: '6 cr. au choix', listes: ['libre'] },
+    { concentration: 'exemple', type: 'projet-integrateur', libelle: 'Projet intégrateur final', listes: ['projet'] },
+    { concentration: 'exemple', type: 'orientations', libelle: 'Maîtrise intégrée', listes: [] },
+  ],
+};

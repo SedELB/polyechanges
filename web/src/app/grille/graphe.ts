@@ -13,11 +13,13 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { type CoursGrille, type Grille, jamaisAuContrat, type Source } from '@shared/mvp';
+import { jamaisAuContrat, type Source } from '@shared/mvp';
 import { Icone } from '../commun/icone';
 import { SourceLien } from '../commun/source';
 import type { ChoixGrille, Mode } from '../parcours/parcours';
-import { type Arete, CARTE, disposer, titreSection } from './disposition';
+import type { CoursAffiche, GrilleAffichee } from './auChoix';
+import { CaseARemplir } from './case';
+import { type Arete, CARTE, disposer } from './disposition';
 import { type Avertissement, modeDe } from './regles';
 import { NOM_MODE, phraseExigences } from './textes';
 
@@ -36,18 +38,22 @@ const LARGEUR_REFUS = 288;
  */
 @Component({
   selector: 'app-graphe-grille',
-  imports: [Icone, SourceLien],
+  imports: [CaseARemplir, Icone, SourceLien],
   templateUrl: './graphe.html',
   styleUrl: './graphe.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GrapheGrille {
-  readonly grille = input.required<Grille>();
+  readonly grille = input.required<GrilleAffichee>();
   readonly choix = input.required<ChoixGrille>();
   readonly mode = input.required<Mode>();
   readonly avertissements = input.required<Avertissement[]>();
   readonly refus = input<Refus | null>(null);
+  /** La case dont les cours sont affichés à côté, et celles d'une autre orientation que la commencée. */
+  readonly caseOuverte = input<string | null>(null);
+  readonly casesAutres = input<ReadonlySet<string>>(new Set());
   readonly clic = output<string>();
+  readonly ouvrirCase = output<string>();
   readonly fermerRefus = output<void>();
 
   private readonly cadre = viewChild.required<ElementRef<HTMLElement>>('cadre');
@@ -89,7 +95,6 @@ export class GrapheGrille {
     return { ...r, x: Math.max(8, Math.min(n.x, d.largeur - LARGEUR_REFUS - 8)), y: n.y + 38 };
   });
 
-  protected readonly titreSection = titreSection;
   protected readonly jamais = jamaisAuContrat;
   protected readonly nomMode = NOM_MODE;
 
@@ -102,6 +107,13 @@ export class GrapheGrille {
       const observateur = new fenetre.ResizeObserver(() => this.mesurer());
       observateur.observe(this.cadre().nativeElement);
       destruction.onDestroy(() => observateur.disconnect());
+    });
+    // Le panneau rétrécit le plan : la case ouverte reste en vue.
+    afterRenderEffect(() => {
+      const cle = this.caseOuverte();
+      if (cle === null) return;
+      const cases = [...this.cadre().nativeElement.querySelectorAll<HTMLElement>('[data-case]')];
+      cases.find((c) => c.dataset['case'] === cle)?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
     });
     // Un refus au bord du plan se montre en entier.
     afterRenderEffect(() => {
@@ -132,7 +144,7 @@ export class GrapheGrille {
   }
 
   /** Lue après le nom du bouton (son texte visible, puis son état), et affichée au survol : exigences, avertissement, règle de l'échange. */
-  protected description(cours: CoursGrille): string {
+  protected description(cours: CoursAffiche): string {
     return [
       phraseExigences(cours) || 'Aucun préalable',
       this.averti().has(cours.sigle) ? 'Avertissement : exigence non respectée' : '',
@@ -143,7 +155,7 @@ export class GrapheGrille {
   }
 
   /** Sous le titre : crédits non publiés, puis ce que les lignes ne montrent pas. */
-  protected texteBas(cours: CoursGrille, horsGraphe: string | null): string | null {
+  protected texteBas(cours: CoursAffiche, horsGraphe: string | null): string | null {
     // Une ligne chacun, en abrégé : la carte n'a pas la place pour plus.
     const parties = [cours.credits === null ? 'Cr. : Non disponible' : null, horsGraphe?.replace(/ crédits/g, ' cr.')].filter(Boolean);
     return parties.length ? parties.join('\n') : null;

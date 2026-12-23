@@ -97,7 +97,7 @@ avant l'Europe, 46 en avaient au moins une dans les 24 universités d'Asie. Dans
   ces traductions.
 - Une paire de cours n'est lue que si les deux descriptions se ressemblent assez : quelques équivalences peuvent manquer.
 - Les catalogues officiels d'Universiti Malaya, d'UTM et de Chulalongkorn datent de 2020 à 2024 : un cours peut avoir changé.
-- Les cours au choix et les cours spécialisés des grilles ne sont pas encore proposés.
+- Les listes de cours au choix sont celles de 2026-2027 pour toutes les cohortes ; celle d'une autre année peut différer.
 - Les cours d'accueil décrits seulement en coréen ou en chinois, ou sans description, ne sont pas comparés.
 - Les grilles PDF n'ont pas de texte lisible : elles ont été transcrites de l'image, puis contrôlées avec la page
   officielle des cours ([écarts relevés](data/mvp/controle-grilles-LOG.md)).

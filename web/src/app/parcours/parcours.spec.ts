@@ -101,3 +101,27 @@ describe('ParcoursService', () => {
     expect(p.choix()).toEqual({ dejaCompletes: ['LOG1000'], aFaireEnEchange: [] });
   });
 });
+
+describe('les cours choisis pour les cases', () => {
+  const lire = (choix: unknown) => {
+    localStorage.clear();
+    localStorage.setItem(CLE_PROFIL, JSON.stringify({ programme: 'EXA', cohorte: 'C', concentration: 'x' }));
+    localStorage.setItem(CLE_CHOIX, JSON.stringify({ 'EXA/C/x': choix }));
+    TestBed.resetTestingModule();
+    return TestBed.inject(ParcoursService).choix();
+  };
+
+  it('relit un ancien choix tel quel, et les cases remplies', () => {
+    expect(lire({ dejaCompletes: ['A'], aFaireEnEchange: [] })).toEqual({ dejaCompletes: ['A'], aFaireEnEchange: [] });
+    const choix = { dejaCompletes: [], aFaireEnEchange: ['B'], auChoix: { 'case@4-hiver': ['B'] }, orientation: 'Maths' };
+    expect(lire(choix)).toEqual(choix);
+  });
+
+  it('ignore une valeur illisible', () => {
+    expect(lire({ dejaCompletes: [], aFaireEnEchange: [], auChoix: { a: 'B', c: [1, 'D'] }, orientation: 3 })).toMatchObject({
+      auChoix: { a: [], c: ['D'] },
+      orientation: null,
+    });
+    expect(lire({ dejaCompletes: [], aFaireEnEchange: [], auChoix: 'x' })).toEqual({ dejaCompletes: [], aFaireEnEchange: [] });
+  });
+});

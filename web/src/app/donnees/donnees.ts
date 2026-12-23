@@ -12,6 +12,7 @@ import {
   type FichierCorrespondancesAbrege,
   type FichierCoursHotes,
   type FichierEquivalences,
+  type FichierOptions,
   type Grille,
   type Programme,
   type Universite,
@@ -54,6 +55,11 @@ export class DonneesService {
     return this.lire(() => FICHIERS.grille(programme, cohorte, concentration));
   }
 
+  /** Les cours au choix d'un programme, et les listes officielles des cases de ses grilles. */
+  options(programme: string): Promise<Resultat<FichierOptions>> {
+    return this.lire(() => FICHIERS.options(programme));
+  }
+
   /** Toutes les universités partenaires, tous pays confondus. */
   universites(): Promise<Resultat<Universite[]>> {
     return this.lire(() => FICHIERS.universites());
@@ -91,9 +97,17 @@ export class DonneesService {
     return transformer(await this.lireCorrespondances(universite), (c) => recommandations(c, sigles, choix));
   }
 
-  /** Toutes les correspondances calculées pour une université (à filtrer avec `correspondances.ts`). */
-  toutesCorrespondances(universite: string): Promise<Resultat<Correspondance[]>> {
-    return this.lireCorrespondances(universite);
+  /**
+   * Toutes les correspondances calculées pour une université (à filtrer avec `correspondances.ts`) ; celles des cours au
+   * choix, dans un fichier à part, seulement si `avecChoix`.
+   */
+  async toutesCorrespondances(universite: string, avecChoix = false): Promise<Resultat<Correspondance[]>> {
+    const [grille, choix] = await Promise.all([
+      this.lireCorrespondances(universite),
+      avecChoix ? this.lireCorrespondances(universite, FICHIERS.correspondancesAuChoix) : null,
+    ]);
+    if (choix?.etat === 'erreur') return choix;
+    return transformer(grille, (paires) => (choix?.etat === 'ok' ? [...paires, ...choix.donnees] : paires));
   }
 
   /** Tous les cours de Poly, avec le nombre de leurs équivalents. */
@@ -116,8 +130,8 @@ export class DonneesService {
     return this.lire(() => FICHIERS.apercu());
   }
 
-  private async lireCorrespondances(universite: string): Promise<Resultat<Correspondance[]>> {
-    const fichier = await this.lire<FichierCorrespondancesAbrege>(() => FICHIERS.correspondances(universite));
+  private async lireCorrespondances(universite: string, chemin = FICHIERS.correspondances): Promise<Resultat<Correspondance[]>> {
+    const fichier = await this.lire<FichierCorrespondancesAbrege>(() => chemin(universite));
     return transformer(fichier, (f) => developper(f).correspondances);
   }
 

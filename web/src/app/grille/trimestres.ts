@@ -11,11 +11,13 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { type CoursGrille, type Grille, jamaisAuContrat, type SectionVide } from '@shared/mvp';
+import { jamaisAuContrat } from '@shared/mvp';
 import { Icone } from '../commun/icone';
 import { SourceLien } from '../commun/source';
 import type { ChoixGrille, Mode } from '../parcours/parcours';
-import { disposer, titreSection } from './disposition';
+import type { CoursAffiche, GrilleAffichee } from './auChoix';
+import { CaseARemplir } from './case';
+import { disposer, type SectionPlacee } from './disposition';
 import type { Refus } from './graphe';
 import { type Avertissement, modeDe } from './regles';
 import { phraseExigences, texteAvertissement } from './textes';
@@ -26,33 +28,39 @@ const GLISSEMENT = 60;
 /** La grille sur téléphone : un trimestre par écran, préalables écrits en toutes lettres. */
 @Component({
   selector: 'app-trimestres',
-  imports: [Icone, SourceLien],
+  imports: [CaseARemplir, Icone, SourceLien],
   templateUrl: './trimestres.html',
   styleUrl: './trimestres.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Trimestres implements OnInit {
-  readonly grille = input.required<Grille>();
+  readonly grille = input.required<GrilleAffichee>();
   readonly choix = input.required<ChoixGrille>();
   readonly mode = input.required<Mode>();
   readonly avertissements = input.required<Avertissement[]>();
   readonly refus = input<Refus | null>(null);
+  /** La case dont les cours sont affichés, et celles d'une autre orientation que la commencée. */
+  readonly caseOuverte = input<string | null>(null);
+  readonly casesAutres = input<ReadonlySet<string>>(new Set());
   readonly clic = output<string>();
+  readonly ouvrirCase = output<string>();
   readonly fermerRefus = output<void>();
 
   protected readonly trimestres = computed(() => {
     const d = disposer(this.grille());
     return d.colonnes.map((c) => {
-      const cours: CoursGrille[] = [];
-      const sections: SectionVide[] = [];
+      /** Dans l'ordre du plan : un cours choisi est juste avant la case qu'il remplit. */
+      const elements: ({ id: string; cours: CoursAffiche } | { id: string; place: SectionPlacee })[] = [];
+      let credits = 0;
       for (const n of d.noeuds) {
         if (n.x !== c.x) continue;
-        if (n.genre === 'cours') cours.push(n.cours);
-        else sections.push(n.section);
+        elements.push(n.genre === 'cours' ? { id: n.cours.sigle, cours: n.cours } : { id: n.cle, place: n });
+        // Les crédits d'un cours choisi sont déjà ceux de sa case.
+        if (n.genre === 'section') credits += n.section.credits ?? 0;
+        else if (!n.cours.case) credits += n.cours.credits ?? 0;
       }
-      const credits = [...cours, ...sections].reduce((t, x) => t + (x.credits ?? 0), 0);
       // « Automne 3 » situe déjà le trimestre ; un titre sans numéro a besoin de l'année.
-      return { titre: /\d/.test(c.titre) ? c.titre : `${c.titre}, année ${c.annee}`, cours, sections, credits };
+      return { titre: /\d/.test(c.titre) ? c.titre : `${c.titre}, année ${c.annee}`, elements, credits };
     });
   });
   protected readonly indice = signal(0);
@@ -62,7 +70,6 @@ export class Trimestres implements OnInit {
   private readonly hote = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly boiteRefus = viewChild<ElementRef<HTMLElement>>('boiteRefus');
 
-  protected readonly titreSection = titreSection;
   private depart: { x: number; y: number } | null = null;
 
   constructor() {
@@ -81,7 +88,7 @@ export class Trimestres implements OnInit {
   /** S'ouvre sur le premier trimestre qui n'est pas entièrement complété. */
   ngOnInit(): void {
     const faits = new Set(this.choix().dejaCompletes);
-    const i = this.trimestres().findIndex((t) => t.cours.some((c) => !faits.has(c.sigle)));
+    const i = this.trimestres().findIndex((t) => t.elements.some((e) => 'cours' in e && !faits.has(e.cours.sigle)));
     this.indice.set(Math.max(0, i));
   }
 
@@ -93,13 +100,13 @@ export class Trimestres implements OnInit {
     return modeDe(sigle, this.choix());
   }
 
-  protected etat(c: CoursGrille): string {
+  protected etat(c: CoursAffiche): string {
     const m = this.modeDe(c.sigle);
     if (m) return m === 'complete' ? 'Complété' : 'En échange';
     return c.credits === null ? 'Crédits : Non disponible' : `${c.credits} cr.`;
   }
 
-  protected details(c: CoursGrille): string {
+  protected details(c: CoursAffiche): string {
     return [phraseExigences(c), jamaisAuContrat(c) ? 'Jamais admissible en échange' : ''].filter(Boolean).join('. ');
   }
 
