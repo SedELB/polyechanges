@@ -39,8 +39,14 @@ export function reprendre(universite: string, cours: readonly CoursPremierSite[]
   };
 }
 
+/** Adresse d'une salle de cours en ligne (Google Meet, Zoom, Teams, Webex). */
+export const LIEN_DE_REUNION = /\s*https?:\/\/(?:[\w-]+\.)*(?:meet\.google\.com|zoom\.us|teams\.microsoft\.com|teams\.live\.com|webex\.com)\/\S*/gi;
+
+/** Retire les liens vers une salle de cours en ligne : n'importe qui pourrait y entrer. Le reste du texte ne change pas. */
+export const sansLienDeReunion = (texte: string): string => texte.replace(LIEN_DE_REUNION, '');
+
 function descriptionDe(c: CoursPremierSite, source: { url: string; consulteLe: string }): CoursCollecte['description'] {
-  const publie = c.description?.trim() ?? '';
+  const publie = sansLienDeReunion(c.description ?? '').trim();
   if (publie.length < 20) return null;
   const texte = partieAnglaise(publie) ?? publie;
   return { texte, plan: null, langue: langueDe(texte), source: { ...source, sha256: c.snapshotSha256 } };

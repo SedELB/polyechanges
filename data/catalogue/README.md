@@ -53,8 +53,8 @@ npm run catalogue -- snu-kr
 ```
 
 Pour la Corée du Sud (`kaist-kr`, `korea-kr`, `postech-kr`, `snu-kr`), la commande lit les pages publiques, une toutes les
-3 secondes. Pour les autres, elle reprend `data/mvp/cours-hotes/` : lance d'abord `npm run lire-asie` pour relire les
-catalogues. Elle liste ensuite les cours nouveaux, disparus ou modifiés. Avec `--hors-ligne`, elle relit les dernières copies
+3 secondes. Pour les autres, elle reprend `data/mvp/cours-hotes/` : lance d'abord `npm run lire-asie` (Singapour,
+Inde, Malaisie, Thaïlande, Vietnam) ou `npm run cours-asie` (les 11 listes du premier site, sans téléchargement). Elle liste ensuite les cours nouveaux, disparus ou modifiés. Avec `--hors-ligne`, elle relit les dernières copies
 gardées sur le poste (Corée seulement). Si l'université change un texte, l'ancienne traduction n'est plus utilisée : le cours est listé
 « à traduire et classer ».
 
@@ -82,6 +82,8 @@ session, listes d'échange. Leur `source.sha256` est `null`.
 - **Ailleurs en Asie** : le type de cours, les sessions, les préalables et le plan détaillé (32 cours de SUTD) ne sont pas
   repris : `type` et `sessions` sont `null`, `prealables` est vide, même quand l'université les publie.
 - **8 descriptions** (4 à NTU Taïwan, 3 à NYCU, 1 à Science Tokyo) nomment une personne : gardées hors du dépôt.
+- **2 descriptions de NYCU** (`CSIC30062`, `EEBM30034`) donnaient le lien Google Meet du cours : le lien est retiré, le reste
+  du texte est tel que publié.
 - **Tongji** : aucune description publiée. Ses cours sont classés d'après leur titre.
 
 ## Ce que contient un cours
