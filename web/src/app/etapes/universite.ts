@@ -136,6 +136,12 @@ export class EtapeUniversite {
     void this.routeur.navigate([], { relativeTo: this.route, queryParams: { fiche: id } });
   }
 
+  /** L'université choisie (si c'en est une autre), puis celle de la fiche : de quoi ouvrir la comparaison. */
+  protected aComparer(id: string): string {
+    const choisie = this.parcours.universite();
+    return choisie && choisie !== id ? `${choisie},${id}` : id;
+  }
+
   protected choisie(id: string): boolean {
     return this.parcours.universite() === id;
   }

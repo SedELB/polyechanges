@@ -122,6 +122,10 @@ section h2 {
   flex: none;
 }
 
+.copier {
+  margin-top: var(--e4);
+}
+
 .cote dl {
   display: grid;
   gap: var(--e4);
@@ -163,7 +167,7 @@ section h2 {
     display: inline-block;
     padding-inline: var(--e2);
     background: var(--surface);
-    font-size: var(--t-corps);
+    font-size: var(--t-petit);
     line-height: 2rem;
     white-space: nowrap;
   }

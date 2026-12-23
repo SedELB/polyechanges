@@ -101,8 +101,10 @@ export const UNIVERSITES_REPRISES_EUROPE = [
 /** Universités d'Europe lues dans leurs catalogues officiels depuis le 23 déc. 2026 : `npm run lire-europe`. */
 export const UNIVERSITES_LUES_EUROPE = [
   'centrale-mediterranee-ex-ecole-centrale-marseille-fr',
+  'centralesupelec-fr',
   'ceske-vysoke-uceni-technicke-v-praze-cz',
   'ecole-centrale-nantes-fr',
+  'ecole-polytechnique-fr',
   'eurecom-fr',
   'ghent-university-be',
   'grenoble-inp-ecole-d-ingenieurs-des-systemes-avances-et-des-reseaux-esisar-fr',
@@ -112,16 +114,28 @@ export const UNIVERSITES_LUES_EUROPE = [
   'katholieke-universiteit-leuven-ku-leuven-be',
   'lulea-tekniska-universitet-se',
   'lut-university-fi',
+  'norges-teknisk-naturvitenskapelige-universitet-no',
   'politecnico-di-torino-it',
+  'technische-universitat-clausthal-de',
+  'technische-universitat-darmstadt-de',
+  'technische-universitat-dresden-de',
   'technische-universitat-munchen-tum-de',
+  'technische-universiteit-eindhoven-nl',
   'tecnico-lisboa-ist-pt',
+  'telecom-paris-fr',
+  'telecom-sudparis-fr',
   'trinity-college-dublin-ie',
   'universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-de-telecomunicacion-etsit-es',
+  'universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-informaticos-etsiinf-es',
   'universita-di-bologna-it',
+  'universitat-politecnica-de-catalunya-escola-d-enginyeria-de-telecomunicacio-i-aeroespacial-de-castelldefels-eetac-es',
+  'universitat-politecnica-de-catalunya-escola-tecnica-superior-d-enginyeria-de-telecomunicacio-de-barcelona-etsetb-es',
   'universitat-politecnica-de-catalunya-facultat-d-informatica-de-barcelona-fib-es',
   'universite-catholique-de-louvain-be',
   'universite-de-liege-be',
   'universite-libre-de-bruxelles-ecole-polytechnique-de-bruxelles-be',
+  'vilnius-gediminas-technical-university-lt',
+  'wroclaw-university-of-science-and-technology-pl',
 ] as const;
 
 /**
@@ -153,6 +167,8 @@ export const CRITERE = 'v2';
 
 /** Relecture à l'aveugle des paires affichées (versionnée). */
 export const RELECTURE = 'data/mvp/relecture-LOG.json';
+/** Descriptions qui ne sont pas publiées en anglais, traduites par une IA pour le calcul seulement. */
+export const TRADUCTIONS = 'data/mvp/traductions-descriptions.json';
 
 /** Preuve des cours de grille sans notions (description absente de la page du programme). */
 export const PREUVE_NOTIONS = 'data/preuves/notions-cours-poly.md';

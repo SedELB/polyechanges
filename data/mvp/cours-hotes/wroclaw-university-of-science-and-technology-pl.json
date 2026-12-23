@@ -1,0 +1,1853 @@
+{
+  "universite": "wroclaw-university-of-science-and-technology-pl",
+  "cours": [
+    {
+      "code": "W04IST-SI4004G",
+      "titre": "Computer System Organization",
+      "credits": 3,
+      "heures": "30 h d’exercices au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Knowledge of ways of representing fixed-point numbers and the basics of arithmetic for these numbers. Understanding methods for simplifying Boolean expressions. Knowledge of simple combinational and sequential circuits. Acquiring basic knowledge in the field of designing simple digital circuits. relating to knowledge: PEU_W01 A student knows ways of representing numbers in fixed-point systems, methods of number conversion and ways of implementing arithmetic operations. PEU_W02 A student knows the basic methods for simplifying Boolean expressions, PEU_W03 A student knows basic combinational and sequential circuits, PEU_W04 A student knows the basic principles of designing the simplest digital circuits. relating to skills: PEU_U01 The student is able to design the simplest electronic circuit realizing the given logic function PEU_U02 The student is able to solve the task of converting between different number coding standards; he can perform basic arithmetic operations on these numbers PEU_U03 The student is able to simplify Boolean expressions using various methods relating to social competences: PEU_K01 A student is aware of the importance of non-technical aspects of the activity of the engineer-computer scientist; understands the need to ensure high quality and availability of IT systems, considering the needs of different user groups.",
+        "plan": "Introduction. Basic concepts. Structure and computer architecture. A brief history of computers – evolution, performance, and computer compatibility. Analog and digital signals; bit, byte, ; Number systems: binary, octal, hexadecimal, Natural Binary Code. ; Representation of natural numbers and integers, sign-module system, two's complement, number conversions. ; Arithmetic of integers (binary) – negation, addition and subtraction, multiplication, division. ; Arithmetic of integers (decimal) – negation, addition and subtraction, multiplication, division. ; Floating-point representation, IEEE 754-2008 Standard, Floating-point arithmetic. ; Boole's algebra, truth table, Boolean Algebraic Identities, De Morgan's laws, Boolean functions. ; Logic Gates. ; Minimization of combinational functions (logic) – A formal transformation method, Karnaugh map and Quine–McCluskey Method (prime implicants). ; Combinational Logic Circuits, Transistor Transistor Logic (TTL) Circuits ; Sequential Logic Circuits: definition, types of flip-flops, excitation table, state diagram ; Designing combinational circuits – a way to design a combinational system, static gambling. ; Designing synchronous sequential circuits – definition of a sequential circuit (Mealy and Moore Machines), additionally designing counters. ; Discussion of the organization and the program of activities. Introduction to the issues of exercises - basic arithmetic operations in positional numerical systems. ; Numerical conversion methods for various fixed-point number systems. ; Ways of coding numbers. Binary, BCD. ; Complements and complement codes. ; Fixed-point arithmetic of binary numbers and in the complement notation. ; Fixed-point arithmetic of BCD, EXCESS-3, and in the complement notation. ; Fixed-point arithmetic – multiplication and division of numbers. ; Booth's method of multiplying numbers. ; Floating-point arithmetic – adding, multiplying numbers. ; Basics of Boole's algebra. Minimizing functions using the simple implicants method. ; Karnaugh maps, drawing diagrams for simplified functions. ; Other issues e.g., detecting static hazard in digital systems, minimizing this phenomenon, improving patterns. Revision of the material. ; Revision of the material, performing selected tasks from previous exercises.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4005G",
+      "titre": "Logic for IT Specialists",
+      "credits": 5,
+      "heures": "30 h de cours, 30 h d’exercices au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Gaining knowledge of the set theory and the classical propositional and predicate calculi. Gaining knowledge about the usage of classical logic to formally define some elements of programming languages",
+        "plan": "Basic logical notions: truth and false, simple and compound propositions. Basic set-theoretical notions: a set, definitions of sets, operations on sets ; Cartesian product, relations and their properties, equivalence and ordering relations. ; Functions, composition of functions. Equinumerosity of sets, cardinal numbers. Sequences and operations on sequences. ; Graphs, formal languages, free-context grammars. ; Accepting finite automata, finite automata with outputs ; Syntax and semantics of propositional calculus. ; Zero-one method of formulas proving. Proving system based on semantic equivalence of formulas. ; Proving system for the propositional calculus based on Gentzen’s sequents. ; Complete sets of logical connectives. Meta-logical properties of the propositional calculus – decidability, consistency and completeness of proving systems. ; Syntax of the predicate calculus ; Semantics of the predicate calculus ; Proving system for the predicate calculus based on Gentzen’s sequents – its consistency and completeness ; Formulas in canonical forms. ; Proving system based on resolution rule ; Elements of programming in logic. ; Basic logical notions: truth and false, simple and compound propositions ; Methods of definitions of sets, operations on sets. ; Cartesian product, relations defining and checking their properties. ; Proving properties of equivalence and ordering relations. ; Checking equinumerosity of sets. Operations on sequences. ; Defining of exemplary formal languages. ; Many-sorted algebras as models for data types. ; Application of zero-one method and transformational method for formulas proving ; Application of Gentzen system for proposition formulas proving. ; Informal interpretation of predicate formulas. ; Application of resolution rule for formulas proving. ; Canonical forms of predicate formulas.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4006G",
+      "titre": "Discret Mathematics",
+      "credits": 5,
+      "heures": "30 h de cours, 30 h d’exercices au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "A student is supposed to obtain fundamental knowledge of discrete mathematics understood as a set of formal tools needed to define and solve simple problems in the areas of knowledge representation and processing, discrete optimization, and information retrieval in the context of computer science.",
+        "plan": "Introduction. Set, union and intersection of sets, relative and absolute complement of a set, symetric difference of sets. Set algebra laws. Power set. ; Cartesian product. Properties of cartesian product. Introduction to the mathematical theory of relations. Binary relations. ; Application of first-order predicate calculus to defining and verifying properties of binary relations. ; Basic tasks of knowledge processing in discrete universe of objects with macrostructure (representation choice, object grouping, object retrieval). ; The universe of binary relations ; Directed graphs and binary relations. Operations on binary relations. Transitive reduct and transitive completion. ; The universe of sets. ; The universe of equivalence relations. ; Approximation space and rough sets. ; Information system - basic concepts. Rough Sets Descriptions. Decision tables ; The universe of tolerance (similarity) relations and the universes of orders. ; Introduction to the theory of multisets. The theory of fuzzy sets. Linguistic variables. ; Discrete models of semantic relations in knowledge processing systems and wordnets. Classical and extended thesauri for information retrieval tasks. ; An overview of alternative universes of complex discrete objects.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4008W",
+      "titre": "IT Social and Professional Problems",
+      "credits": 2,
+      "heures": "30 h de cours au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Educating skills in solving social and legal problems related to Computer Science and the profession of Computer Science specialist. Education of competences in the field of copyright, related rights and patent law. Providing knowledge about the nature of copyright law, its subject and object part. The acquisition of practical knowledge in the field of personal and property copyright in relation to products of an information nature. To educate awareness of the importance and understanding of non-technical aspects and effects of the engineer-computer science, including its legal effects and impact on the environment, and the related responsibility for decisions",
+        "plan": "Basic concepts. Introduction. ; Preparation, design, manufacturing and exploitation of software in a social and legal context. ; Object and subject of copyright. Special legal regulations in the field of subjects and entities related to Computer Science. ; Authorship of individual and collective works. Personal copyright, protection method and scope of use. ; Personal copyright. Duration of personal copyrights. Attributes of personal copyright and the scope of their protection. ; Permitted use. Public use. Exclusions from protection. ; Copyright law in scientific and educational institutions. ; Creating software and documentation with respect for copyright. ; The right to protect industrial property. Definitions. The scope of application. ; Patents. Trademarks. Registration. Regulations regarding the protection of industrial property in Poland and Europe. Industrial property law and copyright law in an ethical and social context. ; Licenses. Collective management of copyright. Occupational risk. Reliability and legal security of the software.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4010G",
+      "titre": "Systems analysis and decision support methods",
+      "credits": 6,
+      "heures": "15 h d’exercices, 15 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Knowledge about methods of modelling static and dynamic systems. Acquisition of skills necessary to develop computer models of technical and non- technical processes. Learning how to formulate typical decision making problems and how to solve them. Learning how to use computer engineering software to develop decision making support systems and solve optimization tasks.",
+        "plan": "Model in systems research. Introduction – basic concept. ; Typical plant models – relations between descriptions. ; Elementary linear elements. ; Model building task based on experiment – identification problem. ; Identification of static plant. Deterministic problem – determination of the plant parameters. ; Noised measurements of the physical variables. ; Estimation of plant parameters with noisy measurements. ; Choice of the best model – probabilistic case. Regression functions. ; Determination of the regression functions based on the experimental data. ; Machine learning algorithm in decision support. ; Model based decision making (acceptable, satisfactory and optimal decisions). ; Analytical methods of unconstrained optimization for multivariable functions. ; Analytical methods of constrained optimization for multivariable functions. ; Numerical optimization methods – basic concepts. Numerical optimization methods for single variable function. ; Non gradient optimization methods for multivariable function wit out constraints. ; Gradient based optimization methods for multivariable function wit out constraints. ; Numerical optimization method for multivariable function with constraints. Random search. ; Linear programming. ; Discrete optimization – the branch and bound algorithm. ; Decision making in uncertain conditions. ; Game theory in decision making. ; Multi-criteria optimization. ; Multi-stage decision making, dynamical programming. ; Identification algorithm for static plant – deterministic case. ; Identification algorithm for static plant – probabilistic case. ; Machine learning algorithms ; Optimization problems formulations. Decision variables, performance index, constraints. ; Foundations of optimization. Convex sets and functions, quadratic form, gradient, the Hess matrix. ; Analytical methods for unconstrained and constrained optimization. Equality constraints and the Lagrange function. ; Analytical methods for unconstrained and constrained optimization. Inequality constraints and Kuhn-Tucker conditions. ; Integer programming. ; Instructions for OSH. Introduction for MATLAB. Basic commands, working with command window. ; Advanced functions in MATLAB for data processing. ; Dynamical processes modeling in Simulink. Simulation studies. ; Optimization method for one variable function. Implementation and graphical presentation of selected methods. ; Optimization method for multi variable function. Implementation and graphical presentation of selected methods. Report. ; Application of Matlab’s toolbox for advanced problems of modeling and optimization. ; Elaboration of student’s own project in Matlab environment. Report.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4015G",
+      "titre": "Data Structures and Algorithms",
+      "credits": 6,
+      "heures": "30 h de cours, 15 h d’exercices, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Gaining basic knowledge on abstract data types and dynamic data structures and their implementation. Knowledge of how to evaluate and compare algorithms and knowledge of basic algorithms from various application areas.",
+        "plan": "Complexity (1/4), iterators. ; Complexity (2/4), linked lists. ; Complexity (3/4), stack and FIFO queues. ; Complexity (4/4), problem solving techniques ; Comparators, simple sortings. ; Effective sorting. Binary Heap. ; Linear and binary searches, priority queues, hash tables. ; Dictionary, binary search tree (BST). ; Red black tree, B-Tree. ; Interval tree, binomial heap, forest of disjoint sets. ; GGraph algorithms. ; Pattern matching, the unification algorithm. ; Huffman codes, knapsack problems, selected geometrical algorithms. ; Complexity classes: P, NP,NPC ; Defining simple classes and interfaces. ; Iterators. ; Lists, heaps, queues. ; Iterative and recursive list processing. ; Sorting – algorithms analysis and comparison. ; BST tree and hash tables processing. ; B-trees and hash tables. ; Graphs. ; Creation and use of own iterators. ; An implementation using dynamic data structures – lists, heaps, ; Implementation and testing of selected sorting algorithms. ; Implementation and use of hash tables and binary trees. ; Implementation of binomial heap, forest of disjoint sets ; Implementation of graph algorithms. ; Implementation of pattern matching algorithms",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4016W",
+      "titre": "Computer Architecture",
+      "credits": 4,
+      "heures": "30 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquainting students with the architecture of modern computers, including the memory organization, and evaluation of their performance Acquisition of skills to design and construct simple combinational and sequential circuits Acquisition of programming skills in assembly language of selected processor at a basic level",
+        "plan": "Introduction to computer architecture, taxonomy of computer architectures, Harvard, Princeton and Harvard-Princeton architectures, Instruction Set Architecture (ISA). ; Data representation in computer systems, integer and floating point coding, IEEE 754 standard, Little and Big Endian. ; RISC vs CISC architecture, similarities, differences, exemplary realizations of them. Architecture and organization of the chosen RISC processor. ; Introduction to low-level programming. Compilation, assembling, linking. Program organization in assembler. ; Programming in assembly language I. ; Programming in assembly language II. ; Organization of the stack in RISC architecture. ; Advanced assembly programming techniques. ; Organization of RISC computers: pipeline processing, hardware control unit. Delay branches, branch prediction schemas. ; Security of computer architectures, buffer overflow attacks. Multiprocessor and multicomputer systems – distributed and shared memory, vector processors. ; Parallel systems evaluation: performance metrics, scalability of parallel system. ; Static and dynamic interconnection networks, used topologies, routing mechanisms. ; New trends in computer architecture. ; Introductory laboratory - the analysis of the chosen circuit. ; Designing of combinational circuits I. ; Designing of combinational circuits II. ; The analysis of systems with static hazard. ; The analysis of the synchronous circuit. ; The synthesis of the synchronous circuit. ; Introduction to the lab in assembly language programming, familiarization with the working environment. ; Implementation of a simple program in assembler, running it in different execution modes, observing the contents of the registers during program execution. ; Implementation of a program that uses conditional branches. ; Familiarization with the implementation of different iteration instructions in assembly language. ; Familiarization with arrays implementation in assembly language. ; Familiarization with procedures implementation in assembly language. ; Implementation of a program that used nested procedures. ; Implementation of a program with floating point operations.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4017W",
+      "titre": "Operating Systems",
+      "credits": 4,
+      "heures": "30 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "General knowledge about structure, mechanisms and applications of modern operating systems General knowledge about resource management in computer systems",
+        "plan": "Introduction. History of operating systems. Monitors, virtual machines, client-server architecture ; Process management. Resource allocation problems ; Process coordination, semaphores, critical sections, inter-process communication ; Synchronization. Deadlock avoidance and management ; Memory management. Memory allocation algorithms. Paging and segmentation ; Virtual memory ; Disk space allocation. ; File systems. Implementation and hardware requirements ; Protection in operating systems. Access control mechanisms ; Distributed systems. Hardware, software, communication ; Clock synchronization in distributed systems. Election algorithms. Transactions ; Process and processors management in distributed systems. Fault tolerance, resource allocation ; Distributed file systems ; Shared memory and distributed systems. Consistency models. Paging ; Operating systems in GRID architectures. Perspectives of operating systems ; UNIX shell, shell scripts ; Access control in Unix system ; CPU scheduling – methods and algorithms ; Memory management – methods and algorithms ; Resource management in distributed systems",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4020G",
+      "titre": "Programming Paradigms",
+      "credits": 5,
+      "heures": "30 h de cours, 15 h d’exercices au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Basic understanding of fundamental programming paradigms and programming-language constructs. Ability to use programming techniques typical of chosen programming paradigm. Ability to merge constructs from different paradigms in one program.",
+        "plan": "Introduction. Functional programming in interactive environment. ; Basics of functional programming: curried and uncurried form, tail recursion, pattern matching. ; Higher-order functions. Higher-order programming. ; Algebraic data types: definitions and usage. ; Computational effects. Imperative programming. ; Abstract data types, monads, functional programming summary. ; Object-oriented programming I. Reminder of known programming constructs. ; Object-oriented programming II. New programming constructs: traits, mixins, case classes and others. ; Variance properties and bounded polymorphism. ; Concurrent programming. Threads and shared memory. ; Reactive Programming and coroutines ; Handling events. GUI programming. ; Basics of logic programming. ; Introduction to programming paradigms. ; Curried and uncurried form, tail recursion, pattern matching. ; Higher-order functions and algebraic data types. ; Eager and lazy evaluation, computational effects ; Abstract data types and functional programming summary ; Object-oriented programming ; Concurrent programming ; Logic programming.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4020L",
+      "titre": "Programming Paradigms",
+      "credits": 2,
+      "heures": "30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ability to use programming techniques typical of chosen programming paradigm. Ability to merge constructs from different paradigms in one program.",
+        "plan": "Functional programming in interactive environment. ; Simple functions with pattern matching. ; Higher-order functions. ; Functions with algebraic data types (e.g. trees). ; Functions on lazy lists and/or trees. ; Functions with computational effects. ; Using modules. ; Object-oriented program with class hierarchy. ; Object-oriented program with traits and mixins. ; Object-oriented program with generic classes. Variance properties. ; Concurrent programming with threads. ; Program with event handling and reactive programing and coroutines.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4021G",
+      "titre": "Basics of Software Engineering",
+      "credits": 3,
+      "heures": "15 h de cours, 30 h d’exercices au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To obtain basic knowledge about primary notions in software engineering, including life-cycle models, modelling languages and software testing To gain practical skills in requirement specification, domain modeling and software testing.",
+        "plan": "Introduction do Software Engineering. Life-cycle models. ; Requirement specification. Introduction to UML. Use-case diagrams. User-stories. ; Use-case specifications. Activity diagrams. Acceptance-tests. GUI prototypes. ; Analysis. Class diagrams. ; OCL. ; Testing. ; Course introduction. ; Flowcharts and their transformation to a source code. ; Decision tables. Decision trees. ; Requirements specification: User-stories (epics) ; Requirements specification: Use-case diagrams. ; Textual use-case specifications. Activity diagrams. Acceptance-tests. ; Glossary. Class diagrams. Transformation to source code.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4021L",
+      "titre": "Basics of Software Engineering",
+      "credits": 1,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To gain practical skills in requirement specification, domain modeling and software testing.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4022W",
+      "titre": "Cybersecurity",
+      "credits": 5,
+      "heures": "30 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "C1Understanding the current problems related to data security and information systems Understanding the methods and examples of solutions related to guaranteeing a high level of security. Understanding the methods of security design for information systems.",
+        "plan": "Introduction to cybersecurity. Basic terms and notions. ; Basic problems related to cryptology ; Symmetrical encryption algorithms ; Elements of cryptanalysis ; Stream ciphers ; Asymmetric algorithms ; Cryptographic hash functions and electronic signature ; Authentication ; Vulnerabilities and threats in network communication ; Secure communication protocols ; Anonymity and privacy in the Internet ; Security in Web networks ; Security in IoT and mobile systems ; Cybersecurity in the electronic economy ; Current problems in cybersecurity and repetition ; Introduction. Requirements and the lab environment configuration. ; Historical ciphers ; Cryptanalysis of historical algorithms ; Modern symmetric algorithms ; Passwords security ; Secure communication –VPN ; Detection of security incidents - IDS systems ; Network traffic filters - firewall systems ; Detection of vulnerabilities in systems ; Operating system level security ; Security of web systems ; Open source intelligence ; Repetition and consolidation of knowledge acquired during the semester.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4023W",
+      "titre": "Software Engineering",
+      "credits": 6,
+      "heures": "30 h de cours, 30 h de projet au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Familiarity with basic concepts of software engineering Familiarity with requirements engineering priciples and techiques Familiarity with main aspects of modelling, design and testing of information systems",
+        "plan": "Introduction, Basic Terms and Definitions ; Requirements Engineering (Stakeholder Requirements Definition Process, Techniques of Requirements Elicitation, Semantics of Business Vocabulary and Business Rules, System Requirements Analysis Process, Requirements Classification, Requirements Diagrams, Use Case Diagram) ; Modelling and Design (Software Architecture, Behavioural Modelling, Structural Modelling, Database Design) ; Testing ; Elaboration of application concept (Aim of the Project, General Assumptions, Stakeholders Description, Gantt Chart, Use Case Diagram) ; Requirements specification (Functional Requirements Specification, Non- Functional Requirements, Requirement Matrix, Requirements Diagram, Dictionary and Business Rules) ; Design (Structural Model, Behavioral Model, Database Model, Software Architecture, User Interface Design) ; Construction and tests (Implementation, Tests)",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4024W",
+      "titre": "Artificial Intelligence",
+      "credits": 4,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquainting students with the field of artificial intelligence and its possibilities The ability to identify problems suitable for AI methods and select an appropriate approach to them",
+        "plan": "Introductory information to the course, discussion on artificial intelligence: understanding and defining AI, the state of development and prospects of AI in Poland ; Problem solving by searching - heuristic searching methods ; Constraint Satisfaction Problems (CSP) ; Adversarial search and game playing ; Knowledge representation, knowledge bases, logical inference ; Introduction to Machine Learning: the concept, paradigms, supervised ML, statistical learning, datasets and",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4029G",
+      "titre": "Structural and Object oriented Programming",
+      "credits": 5,
+      "heures": "30 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Knows the basics of Structured and Object Oriented Programming Knows the methodology of problem solving and decomposition",
+        "plan": "Introduction to computers, the concept of an algorithm, instruction, variables, heap, stack, one dimension arrays, compiler, simple program ; Principles of structured programming, basic data types, operators, rules for coding and naming ; Problem decomposition, functions, iteration, recursion and their comparison. ; Inheritance and aggregation ; Exceptions, assertions, program testing with JUnit ; Useful classes, stream processing, object serialization, properties, advanced enumerations ; Interfaces, Abstract classes ; Principles of GUI, event driven programming, layout managers, basic GUI components ; More on GUI components, implementation of MVG pattern ; Basic collections ; More on collection, pro and cons of generic collections ; Threads, sockets simple client-server application ; Good programming practices, Clear Code methodology ; Ways of conduct, first algorithms ; One dimension arrays, simple numeric argorithms ; Problem decomposition ; Recursive data structures: list and queues ; Recursive data structures: trees and sets ; Test1: Algorithms ; OOP paradigm ; Defining Hierarchy of classes ; Polymorphism ; GUI components, layout managers ; MVC programming pattern ; Basic Collections ; Advanced Collections ; Case study ; Ways of conduct, first algorithms, the Eclipse IDE ; Modifications of a simple program, debugging ; Standard input/output, simple numeric algorithms ; Dynamic data stuctures implementation ; Simple classes ; Inheritance and aggragation ; Program testing with JUnit ; File and folders processing ; Interfaces, Abstract Classes ; Basic GUI ; Advanced GUI ; Collections ; GUI for the implemented database",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4030G",
+      "titre": "Computer Networks",
+      "credits": 7,
+      "heures": "45 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquiring knowledge in the field of layered computer networks, construction and functionality of network protocols, principles of network protocols cooperation in the stacks. Acquiring knowledge in the field of architectures, operations, construction and services of computer networks. - Acquiring basic skills of network devices configuration, as well as analysis of their operation and detection of errors in computer networks.",
+        "plan": "Data link layer of the ISO-OSI model. Ethernet protocol. ; Network layer of the ISO-OSI model. IPv4 and IPv6 protocols. ; Network layer of the ISO-OSI model. Addressing, subnetting with fixed and variable mask length. ; The transport layer of the ISO-OSI model. TCP and UDP protocols. ; Network devices architecture. Introduction to the configuration of network devices. ; Introduction to administration in computer networks. Security, configuration management, network operating system management, connection encryption. ; Static routing. ; Basic operation and configuration of the switch. ; VLANs and trunk connections. ; Routing between VLANs. ; DHCP service in IPv4 and IPv6 networks. ; NAT and PAT service. ; Other services supporting the operation of computer networks. Traffic management. Basic access control lists. Directions of computer network development. New generations of computer networks. New concepts of management and network configuration. ; Physical media. Communication media. Sockets, terminals, patch panels, shielding. Making cables: straight, crossover, console. ; Data link layer: Types of interfaces. Laboratory topology. Basic IP configuration. Connection tests between computers. Wireshark application. Ethernet frame. Arp protocol. Additional: check for mac addresses table on the switch. ; Network layer: IPv4, IPv6 addressing. Special addresses. Subnetting with fixed mask. Subnetting with variable mask – VLSM. ; Network layer: IP configuration in Windows and Linux. Connections between computers. ICMP protocol. Tracking network path (tracert, traceroute, pathping). Analysis of response times. DNS address, nslookup command. ; Transport layer: TCP (FTP). UDP protocol (TFTP, DNS, DHCP). Wireshark. The netstat command. ; Architecture of active devices: Differentiation of interfaces. Console connection. Network connection. CLI interface. Basic configuration. IPv4 and IPv6 configuration. Communication tests. Remote configuration via telnet. ; Securing devices against unauthorized access, configuration management and operating system: Router protection. 2 Switch protection. Analysis of the telnet and SSH connection in Wireshark: Collecting information about the network. Configuration backup (Startup, TFTP, USB, Terminal). Password recovery procedure on the router. Password recovery procedure on the switch. ; Static routing: Deafult Gateway. Cisco IPv4 routers. Cisco IPv6 routers. Detection of configuration errors (troubleshooting). Additional: routing using Windows and Linux systems. ; Dynamic routing: RIPv1. RIPv2. Network summation, passive interfaces. RIPv2 IPv6. ; Configuration of advanced switch options: Protecting the switch. Change of the management VLAN. Port configuration and securing. ; VLAN networks: VLAN. Trunk (connection options). Routing between VLANs: Routing through dedicated ports. Routing using a trunk connection. Additional: Analysis of the 802.1Q Ethernet frame. ; Configuration of the DHCP server: DHCP on the local router. DHCP on the remote router. DHCP on the switch. DHCP IPv6: SLAAC, stateless (SLAAC + DHCPv6), statefull (DHCPv6). ; NAT: Static NAT. Dynamic NAT. PAT. ; Ancillary services: CDP, LLDP. NTP. Syslog.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4031G",
+      "titre": "Effective programming techniques",
+      "credits": 4,
+      "heures": "15 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To familiarize students with the object-oriented programming paradigm in languages that require manual memory management. To familiazize students with memory addressing techniques and the practical use of pointers. Acquiring the skill of writing programs with manual memory management. Acquiring the skills of addressing memory and practical use of indicators.",
+        "plan": "Object-oriented programming languages. Introduction to C ++, differences and benefits of using languages that allow you to manually manage your memory. ; Dynamic memory allocation and deallocation - basics, pointers, tables. ; Constructors and destructors, operator overloading, and memory management. ; Advanced methods of object oriented programming. Polymorphism in C ++, important features of the template mechanism in C ++. ; Advanced methods of object oriented programming. Inheritance and Multiply inheritance in C++. ; Advanced methods of object oriented programming. Exemption handling. ; Advanced methods of object oriented programming. Containers. ; Allocation and deallocation of simple types, pointers, multiple pointers. Introductory exercise. ; Static and dynamic allocation, constructors and destructors. Introductory exercise. ; Error handling. Introductory exercise. ; Relations between classes and objects, tree processing. Introductory exercise. ; Using templates in C ++. Introductory exercise. ; Implementation of smart pointer. Introductory exercise. ; Chosen extensions C ++ 11 and C ++ 14. Introductory exercise. ; Implementation of chosen classes that will be support a practical computational problem during following classes. A practical task. ; Implementation of the optimization method. A practical task. ; Program optimization – searching and removing the bottlenecks. The introductory exercise. ; Program optimization – searching and removing the bottlenecks. The extended program with modification. ; The use of object-oriented mechanisms and memory management to implement the program on a given topic.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4035G",
+      "titre": "Databases",
+      "credits": 7,
+      "heures": "30 h de cours, 15 h d’exercices, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Gaining the basic knowledge about databases, data models and their implementation in a DBMS Acquisition of the ability to define and process data stored in databases",
+        "plan": "Introduction, data vs information, relational model vs others, DBMS ; Conceptual modeling, UML Class Diagram ; Basic SQL, DDL ; Referential integrity. UML (conceptual) to DDL (physical) model transformation ; DML, DQL ; Subquery, aggregation, join, CTE ; Relational Data Model, functional dependencies, Armstrong’s Axioms ; Normalization. 1NF. 2NF ; 3NF, B-CNF, decomposition algorithm ; Decomposition (lossless, dependency-preserving) ; Advanced SQL: views, stored procedures, triggers, indices ; Relational Algebra. Query optimization. ; NoSQL: document model (MongoDB), CAP ; NoSQL: graph model (Neo4j) ; Transactions, ACID, Isolation levels ; Data modelling in UML ; Data model in Class Diagram ; Data model in Etity-Relationship Diagram ; Transformation to DDL ; Functional dependencies, Armstrong’s Axioms ; Normalization ; Relational Algebra. ; Query optimization. ; Analysis of exemplary databases ; Comparison of transformations from a conceptual model to different physical models ; DDL – creating a simple database ; DQL – simple querying ; DQL – querying with aggregations ; DQL – multi-table querying (joins) ; Advanced SQL – views ; Advanced SQL – CTE ; Advanced SQL – stored procedures ; Advanced SQL – triggers ; Advanced SQL – optimization with indexing",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4036W",
+      "titre": "Introduction to Internet of Things",
+      "credits": 5,
+      "heures": "30 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquiring basic knowledge about the theoretical foundations of the Internet of Things and programming devices functioning in it. Acquiring basic practical skills in the programming of Internet of Things devices.",
+        "plan": "Introduction to Internet of Things (IoT). Devices in Internet of Things: sensors, actuators, smart devices and embedded systems. ; High-level languages in programming IoT devices and microcontrollers. Introduction to programming of microcontrollers in IoT devices: architecture, programming interfaces (JTAG, etc.), CPU, memory and access to memory. ; Introduction to programming of microcontrollers in IoT devices: events, system clock, power management, startup and boot modes, system control and reset, watchdog timer (WDT), interrupts and programmable interrupt controllers, I/O ports, timers, real time counter (RTC). ; Introduction to programming of microcontrollers in IoT devices: cryptographic engine, cyclic redundancy check (CRC) generator, analog to digital converter (ADC), digital to analog converter (DAC), analog comparator, embedded sensors (temperature, etc.). ; Input and output devices: LED and LCD displays, programmable RGB LEDs, buttons, keyboard, potentiometers and quadrature encoders, etc. ; Sensors of light, motion, ultrasonic, temperature, humidity, real time clocks, etc. Signaling elements and actuators: servomechanisms, relays, electronic switching circuits, etc. ; Local communication interfaces and buses of Internet of Things devices: USB, UART, RS232, RS458, I2C, 1Wire, CAN, etc. ; Wireless technologies for Internet of Things: Bluetooth, IEEE 802.15.4, IEEE 1901.2a, IEEE 802.11ah, LoRaWAN, NB-IoT, etc. ; The IP protocol in the network layer of Internet of Things. ; Architecture and design of Internet of Things. ; Application protocols in Internet of Things. ; Acquiring, storing and analyzing large amounts of data generated by Internet of Things devices. ; Security and privacy in Internet of Things. ; Introduction to the laboratory. OSH training. ; Introduction to Arduino programming. ; - ; Selected input and output devices. Selected sensors, signaling and executive elements Communication using selected communication interfaces. 4 x ; Introduction to microcontroller programming in professional programming environments. 2 x2 ; Communication using computer networks based on the IP protocol (part I). ; Communication using computer networks based on the IP protocol (part II). ; Communication using wireless technology. ; Programming for Internet of Things - programming task (part I). ; Programming for Internet of Things - programming task (part II). ; Programming for Internet of Things - programming task (part III).",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4040W",
+      "titre": "Business Data Modelling and Analysis",
+      "credits": 4,
+      "heures": "330 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Has basic knowledge and skills on using SQL for business data analysis. Has basic knowledge and skills on transactional (OLTP) and analytical processing (OLAP) Has basic knowledge and skills on business data modelling. Has basic knowledge and skills on data understanding, profiling, extraction, cleaning, integration, and load. Has basic knowledge and skills on business data reporting, visualisation, and analysis.",
+        "plan": "Course details. Introduction to data modelling and analysis. ; SQL for business data analysis. ; Data domain, quality, and usability evaluation. ; Business data modelling – conceptual model. ; Business data modelling – logical model. ; Business data modelling – physical model. ; Data organisation forms: typical data architectures and models, metadata management. ; ETL process – basics. ; Business data visualisation: data presentation, infographics, reporting, dashboards. ; Business data analysis basics – data mining. ; Business data analysis basics – classification and clustering. ; Modern approaches in business data analysis. ; .. ; Class details. Safety procedures and rules. Pivot tables and charts. ; Data extraction and cleaning. ; Data integration. ; Data loading. Business data consumption: interpretation and understanding. ; Designing custom analytical data repository (source selection, interpretation, quality assesment). ; Designing analitycal data and ETL process models. ; Developing ETL proces solution. ; Design and development of data mining and visualisation solution. ; …",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4502G",
+      "titre": "Developing Web Applications with .NET",
+      "credits": 4,
+      "heures": "30 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquiring the ability to develop advanced web applications using the C# language, the basics of auxiliary languages HTML, CSS, JavaScript, the .NET platform and the Visual Studio environment",
+        "plan": "Introduction to the subject matter. A Brief Introduction to the front-end ; HTML5 Fundamentals. ; CSS3 Fundamentals. ; JavaScript and DOM Fundamentals ; C# Basics. ; C# Object-Oriented Elements. ; C# - Useful Non-Object Elements, Dependency Injection. ; Introduction to .Net Core Framework, MVC Pattern in ASP.NET, Annotations. ; Routing, controllers, dependency injection mechanism, data binding. Razor language and engine, Razor views. ; Mechanisms for CSHTML page views. Razor Pages. ; ADO .Net, Entity Framework, migrations, Fluent API fundamentals. ; Cookies, session, Identity module. Middleware. ; API Controller, Ajax, Blazor. ; Accessibility in web applications, selected specialist issues. ; .. ; Website with basic HTML5 elements and observation of HTTP communication. ; HTML5 web page with form, table, etc. ; Website using CSS3 ; Website using JavaScript. ; Console applications in C# with basic language constructs. ; Console applications in C# using object elements. ; Console applications in C# use useful mechanisms. ; Install VS Community, run a simple web application with the MVC pattern, and observe HTTP communication. ; A web application with data binding and its own routing. ; A web app with Razor views and custom page templates. ; A web application with Razor pages. ; A web application with a database using EF Code-First ; A web application with a database with permissions and a session. ; A web application with an API controller. Evaluation. ; …",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4503G",
+      "titre": "Mobile applications for Android platform",
+      "credits": 4,
+      "heures": "30 h de cours au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Obtaining basic knowledge of the architecture of mobile applications for the Android platform and methods to implement the functionality of typical applications. Acquiring practical skills in implementing mobile applications for the Android platform.",
+        "plan": "Presentation of the course organization and program. Introduction to subject matter. Presentation of the Android platform and development tools. ; Elements of the Android application architecture and the basics of application design. Life cycles of the discussed app components. ; Basics of application graphical interface - layouts, controls for handling interface input events. ; Triggering of actions and data transfer - intentions, interaction of activities, use of system activities. Configuration change support. ; Creating application menu items. ; Interface elements that require a content adapter. ; Fragments - operating principle, management, operating patterns. ; Persistent data support. Built-in database mechanism. ; Advanced interface support - bookmarks, scrolling views, etc. ; Streaming media support in Android. ; Sensor support and location mechanisms. ; Mobile application communication functions. ; Background tasks. Services. ; Applications for non-smartfon devices with the Android environment. ; Discussion of the organization and program of classes. OSH training. Presentation of",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4504G",
+      "titre": "Mobile Applications for IOS",
+      "credits": 4,
+      "heures": "30 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Transfer of knowledge about usage of Apple devices. Introduction to programming in Swift. Design and implementation of a mobile application in Swift.",
+        "plan": "Introduction. Review of selected mobile applications. Introduction to Apple devices and Mac OS. ; UI and UX. Interactions. Touch screens. Material design. Human Interface guidelines. Voice communication. Siri. ; Tools for multimedia processing. Gathering multimedia data. Copyright. ; Implementation rules in Xcode. The structure of application written in Swift. ; Libraries and frameworks supporting creation of multimedia applications. Short characteristics of Kotlin language. ; Applications of augmented reality. Code analysis of application with augmented reality mechanisms. ; Games review. Connections between games and the progress of algorithms and programming languages. ; Multimedia data compression. Compression formats. Video and audio streaming. ; Multimedia in mobile systems. Cameras. Recommended frameworks. ; Interaction mechanisms – review. New technologies and multimedia devices. ; Summary. Perspectives of multimedia techniqes. ; Introduction. Introduction to Android Studio. Animate program. Implementation of a puzzle game. ; Implementation of photo gallery with animation and audio effects in AS 3.0. ; Implementation of photo gallery with animation and audio effects in Swift and Xcode. ; Implementation of an interactive game with animations and audio in Android Studio (Swift UI). ; Design and implementation of a virtual museum. ; Demonstration of virtual museum implementation with the use of modern multimedia techniques.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4505G",
+      "titre": "Introduction to IT Projects Management",
+      "credits": 4,
+      "heures": "15 h de cours, 30 h de laboratoire, 15 h de séminaire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction to basic notions of management",
+        "plan": "Basic notions in project management. Feasibility study ; Project planning and scheduling techniques for plan driven methods ; Project planning and scheduling techniques for agile driven methods ; Project cost estimation techniques ; Project monitoring and tracking. Software quality. Software Quality Assurance methods and techniques. ; Methodologies of software project management- review (PRINCE2,DSDM,Scrum..) ; Introductory lab: safety regulation; introduction to MSProject 2016. ; Project scope definition; requirements specification; Project charter. ; Traditional project planning and scheduling ; Agile project planning and scheduling ; Project Resource definition and assignments ; Project cost estimation; ; Project task tracking ; Using Reports in MsProject 2016 ; Reports of own project planning results ; Introductory seminar; topics assignments ; Conceptualizing and Initializing the IT Project; Developing the Project Charter ; Developing the Project Plan and Schedule; Resource problems ; The Human Side of Project Management ; Managing Change, Resistance and Conflicts ; Progress monitoring, project control and reporting ; Software quality",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4506G",
+      "titre": "Support for IT Project Management",
+      "credits": 4,
+      "heures": "15 h de cours, 30 h de laboratoire, 15 h de séminaire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Familiarize students with basic methods for IT project management. Familiarize students with categories of software tools aiding IT project management. Gaining skills in work breakdown, planning, scheduling, cost estimation, and monitoring in IT projects. Gaining skills in utilizing software tools aiding IT project management. Gaining skills in working and cooperating with a team utilizing software tools aiding IT project management.",
+        "plan": "Introduction. Basic concepts. Life cycle of an IT project. ; Systematics of supporting software. ; Software size measurements - review of supporting tools. ; Support for planning and scheduling an IT project. ; Supporting the management of project teams. ; Supporting communication in an IT project. ; Introduction to the class. Division into teams. Task allocation. ; Utilizing software for business process modeling. ; Utilizing software for requirements management. ; Utilizing software for system modeling. ; Utilizing software for interface modeling. ; Utilizing software to create and maintain a RACI matrix. ; Utilizing software to schedule an IT project. ; Utilizing software to assign and account for tasks. ; Utilizing software to monitor project performance. ; Utilizing software to communicate within a group. ; Utilizing software to estimate the ; Utilizing software for risk management. ; Utilizing software for configuration management. ; Utilizing software integrated in cloud computing. ; Final report presentation.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4508G",
+      "titre": "Distributed computer systems",
+      "credits": 4,
+      "heures": "30 h de cours au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Obtaining basic knowledge in the field of architecture of distributed systems, as well as technologies and techniques used in distributed systems. Acquiring the ability to implement applications for selected distributed processing environments.",
+        "plan": "Presentation of the course organization and program. Introduction to the subject: basic features, purpose and design assumptions of multiprocessor and distributed systems. ; Middleware services - mechanisms and selected remote procedure call (RPC) techniques. ; Middleware services - distributed objects (DO). Selected implementation technique and universal worker model. ; Web Services - concepts of SOA, REST, Web API, AJAX. ; Application programming in the SOA concept. ; Application programming in the REST and Web API concept. ; Programming web clients of RIA type applications. ; Microservices and component services (SCA architecture). ; Streaming in distributed systems - selected application implementation techniques. ; Selected problems of distributed processing - point-to-point communication, collective communication and communication costs. ; Selected problems of distributed processing - coordination of processes in distributed systems. ; Selected problems of distributed processing - distributed transactions. ; Selected problems of distributed processing - reliability of processing in distributed systems. ; Peer-to-Peer (P2P) systems. ; Discussion of the organization and program of classes. OSH training. Presentation of",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4511G",
+      "titre": "Games programming",
+      "credits": 4,
+      "heures": "30 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1 Using existing engins for programming 2D and 3D video games",
+        "plan": "History and classification of video games ; Game engines. Introduction to Unity. First 2D game. ; 2D mechanics and animations ; Game prototyping. GDD ; Game level design ; Supporting tools, e.g. Blender ; Lighting, textures, materials. First 3D game. ; Artificial intelligence in games. ; Terrain modeling. Terrain generation. Blend trees. ; Loading/saving data. Network communication ; Designing games for different platforms. ; Virtual Reality, VR support in Unity ; Game testing ; First 2D game. ; 2D mechanics. ; Level design. ; 3D game. Graphics assets. ; 3D game. Navigation and character animation. Managing object states. Artificial intelligence. ; Loading/saving data. User authentication. Network communication ; Spare class",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4516G",
+      "titre": "Linux Server Administration",
+      "credits": 5,
+      "heures": "30 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquiring basic knowledge and practical skills in the Linux server and user's workstation administration. Acquiring basic knowledge and practical skills in the administration of network infrastructure and network services using the Linux system.",
+        "plan": "Distributions of the Linux system. System architecture. System installation. ; Text console: shells, basic commands, scripts. ; User and group account management. ; Disks and file system management. ; Data compression. Backup. Scheduling of administrative tasks. ; System update. Installing, updating and uninstalling additional software. Use of installation packages. ; Printing in Linux. Graphic environment - X Window. ; Managing network connections. Routing. ; Firewalls and network traffic management. ; Configuration and management of DHCP and DNS servers. ; Configuration and management of the file server (NFS, Samba, FTP). ; Configuration and management of the web server. Content management systems (CMS). ; Virtualization in Linux systems. ; Introduction to the laboratory. OSH training. ; Installation of the Linux system. ; Practical management of accounts and user groups. ; Practical disk and file system management. ; Performing data compression. Backing up and recovering data. Operations scheduling. ; System upgrade, installation, upgrade and uninstallation of additional software using installation packages and software repositories. ; Configure and run virtual machines on Linux systems. Securing the server. Remote system administration.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4518G",
+      "titre": "Web System Programming",
+      "credits": 4,
+      "heures": "30 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquiring the ability to develop advanced web applications using the C# language, the basics of auxiliary languages HTML, CSS, JavaScript and two selected platforms for back-end programming",
+        "plan": "Introduction to the subject. HTTP communication. A brief introduction to the front-end. ; HTML5 - fundamentals. ; HTML5 - advanced. ; CSS3 - fundamentals ; CSS3 - advanced. ; JavaScript and DOM – fundamentals. ; JavaScript and DOM – advanced. ; First framework for web development – fundamentals. ; First framework for web development – cooperation with database. ; First framework for web development – advanced ; Second framework for web development – fundamentals. ; Second framework for web development – cooperation with database ; Second framework for web development – advanced ; Accessibility in web applications, selected specialist issues. ; .. ; Website with basic HTML5 elements and observation of HTTP communication. ; HTML5 web page with fundamental elements. ; HTML5 web page with advanced elements. ; Web page with CSS3 fundamental elements. ; Web page with CSS3 advanced elements. ; Web page with JavaScript basic functions. ; Web page with JavaScript advanced functions. ; Simple web application using first framework. ; Web application using first framework and database. ; Web application using first framework and advanced elements. ; Simple web application using second framework. ; Web application using second framework and database. ; Web application using second framework and advanced elements. ; A web application with an API controller. Evaluation. ; …",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4521G",
+      "titre": "Database design",
+      "credits": 4,
+      "heures": "15 h de cours au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduce the methods of databases design and implementation to students Gather knowledge of available databases design and implementation tools Applying the acquired knowledge during the design of relational and object databases",
+        "plan": "Introduction to database system design methodology ; Selected elements of UML ; Entity-relationship schemas design ; Relational schemas design ; Conceptual model of a database ; Logical model of a database ; Physical model of a database ; An overview of available tools for database design ; Types and specification methods of integrity constraints ; Introduction to database design (Power Designer, Visio) ; Relational model: conceptual model of a database ; Relational model: logical model of database ; Relational model: physical model of database ; Relational model: integrity constraints ; Relational model: interface and report design, constraints ; Object model: class diagrams ; Object model: description of methods ; Implementation of a database schema 4 Proj 10 Implementation of integrity constraints 4 Proj 11 Implementation of an interface 4 Proj 12 Implementation of reports,",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4522G",
+      "titre": "Advanced Web Technologies",
+      "credits": 4,
+      "heures": "30 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The ability to develop advanced web applications using web frameworks",
+        "plan": "Single Page application principles ; Design patterns (MVC, MVP, MVVM) ; Overview of programming languages and usage of AJAX ; Frameworks overview ; Frontend, backend communication (REST) ; Prototyping ; Object-relational mapping Tools ; Django framework and architecture ; Case study of framework and architecture (II part ) ; Performance of web services ; Prediction in web services ; Web mining ; Define the functionality of web service Technology selection. ; Presenting of developing environment ; System design (UC Diagrams, DB Model, Mockups) ; Web application - basic version ; Web application applying data base ; Web application - functionality part I ; Web system with login ability ; Web application - functionality part II ; Web application - functionality part III ; Web application - functionality part IV ; Applying charts in web systems ; Bugs + Final application",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4523G",
+      "titre": "Computer Graphics",
+      "credits": 4,
+      "heures": "30 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The students should know and understand the methods of 2D image rendering and 3D visualization, deeply understand how they work and what are their features and limitations. The students should know how to use practically standard software components supporting 2D and 3D CG application development in Java environment The students should be able to select appropriate methods and software components according to the particular needs related to the CG application domain and build CG application that renders plain image or 3D scene view using these software components",
+        "plan": "Introduction, defining the scope of computer graphics, relation to other computer engineering domains, basic definitions and notions, raster graphics and vector graphics ; CG program architecture, components for GUI building in Java2D and Swing ; Color spaces in CG ; Transformations in homogenous coordinates, general principles and advantages, affine transformation, derivation of transformation matrices for scaling rotation and translation ; Bilinear interpolation of image attributes, application in image transformations, Gouraud shading ; Curves modeling in 2D, Lagrange and Bezier curves, piecewise defined curves, B-splines ; Introduction to 3D image synthesis, basic notions, scene description elements, lighting model, local and global illumination ; 3D scene geometry description, boundary representation, CSG, implicit surfaces, metaballs, volumetric representations, lighting models, Phong lighting model ; Rendering pipeline, geometric transformations in 3D, observer coordinate system, projections from 3D to 2D ; Visibility analysis methods, algorithms based on face sorting z-buffer algorithm, displaying transparent objects with z-buffer ; Providing geometry to OpenGL, defining geometric transformations, application of transformation matrix stack, defining observer parameters, analysis of exemplary programs ; Other 3D rendering component packages review: Direct3D and Java3D. ; Brief review of advanced 3D rendering methods, backward ray tracing, radiosity, photon mapping ; Procedural rendering of 2D patterns using BufferedImage class ; Vector graphics components usage in interactive graphics, simple animation using vector graphics components ; GUI implementation using Swing components ; Image composition using affine transformations ; Bilinear and bicubic color interpolation, application to image scaling ; Implementation of Gouraud shading - displaying polygons with Gouraud shading ; Simple rendering of 3D scenes with Phong lighting model ; 3D shape modeling by curve rotation and translation - conversion to triangle mesh, implementation of wireframe display of triangle meshes ; Scene rendering program based on OpenGL or java3D ; 3D visualization program with observer interactive setting",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4524G",
+      "titre": "Programming multimedia applications",
+      "credits": 4,
+      "heures": "30 h de cours, 20 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Transfer of knowledge about the application areas of modern multimedia techniqes Presentation of programming tools for multimedia processing. Design and implementation of a mobile application.",
+        "plan": "Introduction. Review of selected multimedia applications. ; UI and UX. Interactions. Touch screens. Material design. Human Interface guidelines. Voice communication. ; Tools for multimedia processing. Gathering multimedia data. Copyright. ; Implementation rules in Android Studio. The structure of android application. Implementation of user-interfce. ; Apple XCode environment. The structure of application written in Swift. Introduction to Swift language. ; 2D and 3D animations. Introduction to the 3ds Max and Maya programs. Implementation of animations in ActionScript 3.0 and Lingo. ; Scene planning. Non-linear assembly of video – Adobe Premiere, After Effects. ; Libraries and frameworks supporting creation of multimedia applications. Short characteristics of Kotlin language. ; Applications of augmented reality. Code analysis of application with augmented reality mechanisms. ; Games review. Connections between games and the progress of algorithms and programming languages. ; Multimedia data compression. Compression formats. Video and audio streaming. ; Multimedia in mobile systems. Cameras. Recommended frameworks. ; Interaction mechanisms – review. New technologies and multimedia devices. ; Summary. Perspectives of multimedia techniqes. ; Introduction. Introduction to Android Studio. Animate program. Implementation of a puzzle game. ; Implementation of photo gallery with animation and audio effects in AS 3.0. ; Implementation of photo gallery with animation and audio effects in Swift and Xcode. ; Implementation of an interactive game with animations and audio in Android Studio (Swift UI). ; Design and implementation of a virtual museum. ; Demonstration of virtual museum implementation with the use of modern multimedia techniqes.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4525G",
+      "titre": "Digital Media Processing Techniques",
+      "credits": 4,
+      "heures": "3030 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquiring knowledge on digitalization of analog multimedia information and methods of digital media processing for typical applications Acquiring skills of creating, processing and mixing digital media using specialized software.",
+        "plan": "Intorduction. Nature of sound. Parameters of accoustic wave. Basics of psychoacoustics. ; Digitalization of sound: steps, parameters, distortions: reasons, prevention and removing ; Basic methods of digital sound processing. ; Coding and compression of sound data: lossless methods, perceptual coding, MPEG compression ; Sound synthesis. Basics of the MIDI system ; Human perception of images. Models and color systems. Vector and raster images. Aquisition of digital images: steps, parameters and distortions ; Digital image processing: context free operations, their applications ; Digital image processing: context operations, linear and non linear filters, their applications ; Digital image processing: morphological operations ; Digital image processing: segmentation and thresholding, feature detection ; Digital image compression ; Foundations of 3D modelling ; - ; Computer animation ; , ; Audio processing: recording own voice, removing noise, format conversion, cutting, pasting and mixing recordings, volume adjustment ; Digital image processing using a graphics editor ; Modelling of 3D objects ; Creation of a computer animation",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4527G",
+      "titre": "Cloud programming",
+      "credits": 4,
+      "heures": "30 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To familiarize students with various models of cloud computing, offered services and learn about good practices of programming and implementing applications to the cloud.",
+        "plan": "Cloud security ; Basic AWS services ; Docker and Packer ; Infrastructure as Code tools ; Cloud service orchestration ; Cloud data storage ; Serverless architecture ; Design and implementation of a cloud application ; Continuous integration tools ; Good practices in cloud solutions ; Design and implementation of a web application - task 1 ; Design and implementation of a mobile application - task 2 ; Dockerization of designed applications - task 3 ; Implementation of the cloud infrastructure using Terraform - task 4 ; Orchestration of the designed application - task 5 ; Application implementation in serverless architecture - task 6 ; Summary and survey of laboratory classes; issuing grades",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4528G",
+      "titre": "Database programming",
+      "credits": 4,
+      "heures": "15 h de cours, 30 h de projet au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Gain basic knowledge of programming environment of the chosen relational database. Gain basic knowledge of SQL language. Gain basic knowledge about the advanced SQL queries. Gain basic knowledge of database programming language on server side. Gain basic knowledge of the object-oriented extensions of relational database. Acquiring basic programming skills in the use of the programming environment of the chosen relational database. Acquiring basic programming skills in the use of SQL language. Acquiring basic skills in the use of advanced SQL queries. Acquiring basic programming skills in the use of database programming language on the server side. C10. Acquiring basic programming skills in the use of relational database object-oriented extensions for the database schema and for the programming on the database server side.",
+        "plan": "Preliminary information on the chosen DBMS. ; SQL language – basic queries. ; SQL language - advanced queries. ; Programming language on the server side - commands and their syntax. ; Advanced mechanisms of programming language on the server side. ; Object-oriented extensions of the relational database. ; Security mechanisms of the relational database, query optimization and optimizers - materials provided by the teacher. ; Discussion and pass a project list No. 1 concerning the basic SQL queries. ; Consultation to the project list No. 1 and its implementation. ; Consulting to the project list No. 1, its implementation and reception. ; Discussion and pass a project list No. 2, concerning advanced SQL queries. ; Consultation to the project list No. 2 and its implementation. ; Consulting to the project list No. 2, its implementation and reception. ; Consultation to the project list No. 3 and its implementation. ; Consulting to the project list No. 3, its implementation and reception. ; Consultation to the project list No. 4 and its implementation. ; Consultation to the project list No. 4 and its implementation ; Consulting to the project list No. 4, its implementation and reception.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4533G",
+      "titre": "Managing IT infrastructure",
+      "credits": 5,
+      "heures": "30 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Gain knowledge on management of complex, distributed IT environment, including: 1 single machine administration 2 using directory services to centralize of administration tasks 3 administration of network services Develop the conscience of the value of lifelong self-learning.",
+        "plan": "Contemporary IT environment. System installation. ; Accounts and group management. ; Disk management. ; Printing ; Scripting administration tasks ; Directory services. ; Centralized management using directory services. ; Distributed environment with directory services. ; System monitoring. ; DHCP and DNS servers. ; Routing and remote access. ; PKI infrastructure. ; Securing network traffic. ; Web server configuration. ; Getting used to lab environment. Safety regulations. ; System installation. ; User accounts and groups administration. ; Disk resources management. ; Scripting administrative tasks. ; Directory services installation. Users and groups in directory. ; Environment administration using directory services. ; Directory services in distributed environment. ; DNS and DHCP servers configuration. ; Routing and remote access configuration. ; PKI infrastructure configuration. Web server configuration.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4534G",
+      "titre": "Routing and Switching in Computer Networks",
+      "credits": 5,
+      "heures": "30 h de cours, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquiring knowledge in the field of functionality and application of protocols operating in switched Ethernet networks. Acquiring knowledge in the field of functionality and the use of routing protocols intended for work inside and between autonomous areas of computer networks (IGP - Interior Gateway Routing Protocol, EGP - Exterior Gateway Routing Protocol). Acquiring knowledge in the field of functionality and application of protocols and services supporting the computer networks. Acquiring knowledge in the field of operation, management and configuration of network operating systems. Acquiring the ability to configure network devices (network operating systems) and protocols in the level of 2 and 3 layer od ISO-OSI model as well as the skills of monitoring , management and diagnostic of computer networks.",
+        "plan": "Protocols and services supporting switched networks. Explanation of the operation and application of the Spanning Tree Protocol (STP). ; Protocols and services supporting switched networks. Explanation of operation and application of the EtherChannel protocol. Explanation of the operation and application of the switch port monitoring protocol (port mirroring). SPAN (Switched Port Analyzer) service. ; Protocols that provide redundancy of the default gateway (FHRP - First Hop Redundancy Protocols). Description of the operation of HSRP (Hot Standby Router Protocol) and GLBP (Gateway Load Balancing Protocol) protocols. ; Parameterization of the EIGRP protocol in the IPv4 and IPv6 networks. ; Parameterization of the OSPF protocol in the IPv4 and IPv6 networks. ; Multi-area routing. Routing in a multi-access network. Information exchange between different routing protocols. ; PPP (Point To Point) protocol and its variations (PPPoE). ; Virtual networks and VPN tunnels. ; Access control in computer networks. Extended access control lists. ; Securing, monitoring and diagnostics of computer networks. Protocols and services (SNMP, syslog, netflow, others). ; Directions of computer network development. New generations of networks and ways to configure them. Software defined network SDN (Software Defined Network). ; Configuring and testing VTP (VLABN Trunking Protocol) and DTP (Dynamic Trunking Protocol) protocol operations. ; Configuring and testing the Spanning Tree Protocol (STP). ; Configuring and testing the various EtherChannel variants. Configuration and testing port mirroring protocol operation. ; Configuring and testing a group of protocols that create a redundant default gateways - FHRP (First Hop Redundancy Protocols). ; Basic configuration and testing of the EIGRP protocol in the IPv4 and IPv6 environment. ; Advanced configuration and testing of EIGRP in an IPv4 and IPv6 environment. ; Basic configuration and testing of the OSPF protocol in the IPv4 and IPv6 environment. ; Advanced configuration and testing of OSPF in an IPv4 and IPv6 environment. Parameterization of the protocol. ; Configuration and testing of OSPF protocol in an Ethernet multi-access network environment. Configuration and testing of OSPF in an environment that combines multiple areas managed by the OSPF protocol and other routing protocols. ; Configuration and testing of PPP protocol (EncapsuLabtion, PAP and CHAP authentication). Configuring and testing the PPPoE protocol. ; Configuration and testing virtual network connections - VPN tunnels (Virtual Private Network). Creation of GRE (Generic Routing EncapsuLabtion) tunnels. Configuration and application the BGP (Border Gateway Protocol) routing protocol. ; Configuration and use of extended access control lists (Extended ACLs) ; Network monitoring and diagnostics. Configuration and operation of the SNMP protocol. 2 Configuration and application of IP SLAB service (Service Level Agreements). Configuration and application of the Syslog service. ; Additional cLabsses devoted to the implementation of selected issues not done or finished during the semester.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4535G",
+      "titre": "Data Science",
+      "credits": 6,
+      "heures": "30 h de cours au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Students are familiarized with methods of design and development of advanced data analysis processes. Students are familiarized with methods and tools of statistical data analysis, data mining, machine learning. Students are familiarized with methods and tools to analyse large data sets, ensure and verify data quality and social media analysis.",
+        "plan": "Mathematical foundations of data processing 1. Representation of signals - classical approaches: time series and frequency responses - time-frequency representation 2. Signal analysis - data sources (sensors, google analytics) - sampling theorem ; Machine learning methods 1. Statistical foundations of machine learning - maximum likelihood method - the Bayes method - linear regression - k-NN classifier, linear classifier, neural classifier 2. Model selection - criteria AIC, BIC - cross-validation ; Computational Computational Network Science 1. Graph theory and basic concepts. Random graphs. Network models. Random walk. Scale-free networks. Small words. 2. Groups/communities in networks. Network motifs. 3. Applications ; Association rules generation – market basket analysis 1. Market basket analysis – introduction, the role of human-understandable knowledge in KDD processes, applications 2. Basic concepts 3. Frequent patterns and evaluation measures (support, confidence, lift, Conviction) 4. Apriori algorithm 5. Market basket analysis 6. Practical samples ; Social media analysis 1. Characteristics of social media: sample from basics to business values. 2. Social media systems, e.g. Wikipedia, Facebook, Opineo, Twitter 3. Methods of collecting and processing of social media data. ; Big data 1. Characteristics of big data vs traditional data bases 2. Storage and processing methods, Dedicated file systems. 3. Parallel processing. Map-Reduce model ; Data Quality 1. Data providing and validating (quality monitoring, data scoring). 2. Data integration and cleaning, aggregation and reduction, metadata 3. Data quality metrics 4. Detecting anomalies (outliers), inconsistency, error propagation, error detection and correction ; Invited lecture ; Mathematical foundations of data processing 1. The scipy.signal library 2. Signal analysis - period and non-period signals - noisy data ; Machine learning methods 1. Python fundamentals - the Scikit learn library 2. Regression and classification - fitting data with generalized linear models - classification using k-NN method ; Computational Network Science 1. Introduction to Python and R modules - NetworkX package - graph-tool package - igraph package 2. Generation of networks according to models - random networks, small world, power-law - networks based on real data 3 3. Working with real data sets - network creation and network properties analysis - visualization ; Association rules generation – market basket analysis 1. Introduction to PYTHON or R modules 2. Introduction to sample data and its preparation 3. Association rules generation with different minSupport and minConfidence values. 4. Visualization of results ; Social media analysis 1. Basics API for social platforms 2. Import of data and creation of data structures for processing, usage of Pandas module 3. Clustering, classification, prediction in graphs and social media data ; Data science in software engineering 1. Predictive models in R and their empirical evaluation - a case study Data science in software Engineering ; Big data 1. Setting up a testing environment for big data processing 2. Running sample project of data analyses 3. Developing adjustments to the sample project in Map-Reduce 4. Running, saving and",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4536G",
+      "titre": "NEURAL NETWORKS",
+      "credits": 6,
+      "heures": "330 h de cours, 45 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Knowledge in the neural network development Knowledge of various neural networks structures and the way of training. Skills in neural network development",
+        "plan": "Simple neural networks – simple perceptron, Adaline. Rules for training these models. Limitations. Simple network models and linear and logistic regression models. ; Architecture of multilayer networks. Backpropagation method. Principles of designing neural networks. Selection of architecture for a specific problem, methods of coding inputs and outputs. ; Good practices in neural networks - regularization, data normalization. The concept of autoencoder ; Basics of convolutional networks ; Recurent neural networks, LSTM i GRU networks ; .. ; Ex_1- characteristics of the dataset used for training the network. ; Ex_2 – building and training a simple model implementing logistic regression for the problem from ex_1. ; - ; Ex3. Own implementation of the MLP network implementing the problem from exercise 2. Selection of hyperparameters ; Ex_4. Implementation of exercise 3 in the selected library with default hyperparameters. Report 1. Comparison of the obtained results with the results from exercise 2. and 3 and 4 Analysis in the 10 context of the characteristics of the data set. Analysis of the results and comparison of the default hyperparameters and those obtained in your own implementation ; Ex_5 – MNIST hand-written numbers recognition using MLP network prepared based on ML library. ; Ex_ 6 – Convolutional network for the image classification problem. Hyperparameter search experiments ; Ex_7 – recurrent network for time sequence recognition ; Discussing reports, assigning grades, surveying classes. ; …",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4537G",
+      "titre": "Metaheuristics in Problems Solving",
+      "credits": 6,
+      "heures": "30 h de cours, 45 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To teach students about various approaches and metaheuristics used in machine learning tasks To get a skill of metaheuristics selection suitable to given task To get a skill of validation of metaheuristics in real world applications",
+        "plan": "Introduction to metaheuristics ; Introduction to Evolutionary Algorithms (EA) ; Solving problems and tasks using metaheuristics - research methodology ; Other metaheuristics: HillClimbing (HC), Tabu Search (TS), Simulated Annealing (SA) ; Introduction to EA specialization and extensions ; Specialization of EA: representation, fitness function and genetic operators ; Types and extensions of EA ; Hybrid metaheuristics ; Selected swarm-based metaheuristics: Ant Colony Optimization, Bee Colony Optimization, Particle Swarm Optimization ; Other selected metaheuristics ; Improving the effectiveness of metaheuristics ; Summary and recent directions ; .. ; Organization issues ; L1. Application of Evolutionary Algorithms to given problem A ; L2 Tabu Search (TS) usage to selected problem A 4,5 ; L3 Simulated Annealing (SA) application to selected problem A 4,5 ; L4 Comparison of EA, TS and SA implementation effectivency for selected problem A ; L5 Hybrids EA+SA and EA+TS used for solving problem A ; L6 Improving the effectiveness of metaheuristics – selected methods ; …",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SI4538G",
+      "titre": "Human-Computer Interaction",
+      "credits": 5,
+      "heures": "30 h de cours, 45 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquainting with practical knowledge in the area of Human-Computer Interaction. Getting practice in application of usability and User Experience (User Experience) methods. To familiarize students with the methodology of user-oriented design.",
+        "plan": "The problems of the research in Human-Computer Interaction area and the applications of the user interface ; Philosophy, psychology and ethics of User Experience (UX) ; Aesthetics and UX design ; User-oriented systems design ; Usability assurance methods used for requirements determination and system design ; Usability assurance methods used for prototyping and testing interactive systems ; Designing graphic interfaces ; Standards for the design of mobile interfaces ; Voice interfaces ; Organizational classes and introduction to the subject of the course ; Formulation of a project task, which will be the thematic axis for further exercises and the selection of tools ; Defining target users with Persona ; Defining the functionality of the system with the use of user stories and use cases ; Design sprint for selected views ; Development and testing of a paper user interface prototype ; Development and testing of the first version of a clickable user interface prototype using design patterns ; Presentation of the final version of the prototype and a report on the tests carried out ; Summary of classes and retrospection from the realized project task",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SM4003G",
+      "titre": "Advanced Topics in Artificial Intelligence",
+      "credits": 7,
+      "heures": "30 h de cours, 30 h de projet, 15 h de séminaire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Extend and deepen the knowledge of intelligent methods, their uses and methods of validation. The ability to select appropriate intelligent techniques and their validation to the task.",
+        "plan": "Introduction to the course. Recent trends: generative foundational models, Deep Learning, towards general AI. ; Data in AI: building datasets, annotation, quality evaluation, shared tasks. ; Vector-based representation – pretrained models ; Architectures and environments for AI ; Multi-label classification ; Deep Learning in classification tasks ; Natural Language Processing – contemporary methods ; Ensemble of classifiers and hybrid methods ; Representation Learning and Knowledge Bases ; Transfer learning, cross-lingual learning, Zero-shot and A Few Shot Learning ; Semantic Retrieval, Sparse and Dense Models in Knowledge Processing ; Reinforcement Learning and Deep Reinforcement Learning ; Generative Large Language Models like Chat GPT and Generative AI ; eXplainable AI (XAI) and Ethical Issues in AI ; Discussion about possible subjects of the project, teams, requirements ; Decision and consultation about the project subject, its scope, etc. ; Detailed plan of the project, consultation of used methods, approaches, etc. ; Projects plan and progress presentation ; Project realization and consultation ; Student presentations of the project results ; Summarization of the presented projects",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "f0a548dc5e1b5433f148c75e342016ab5b2fc6263cc3c4ad9a9c0e40a6760a6f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SM4018G",
+      "titre": "Advanced databases",
+      "credits": 6,
+      "heures": "30 h de cours, 30 h de projet au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To enhance students’ knowledge about advanced methods of data storage and processing. To learn how to practically apply modern data models of data storage and processing",
+        "plan": "Introduction. Architecture of modern DBMS ; Modern Database types and their usages: - Relational - noSQL - Cloud ; Efficient data storage ; Data access performance improvements: - Indexing - Partitioning ; Query processing: - Join algorithms ; Query optimization: - Cost based optimization - Query plans ; Transactional processing ; Columnar data storage and compression ; noSQL databases: - Disadvantages of classical databases - Feature review ; NoSQL data models - Key-Value - Graph - Document ; Data consistency in NoSQL databases: - CAP theorem ; Data storage in cloud ; Data processing in cloud ; Data security ; Introduction, Building of projects teams. ; Formulation of topic and scope of project and tools used. ; – ; Tests of enhanced data models (3 iterations, 6h each)",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "f0a548dc5e1b5433f148c75e342016ab5b2fc6263cc3c4ad9a9c0e40a6760a6f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SM4020W",
+      "titre": "Methods of planning and analysing experiments",
+      "credits": 1,
+      "heures": "15 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Presentation of the main principles related to the design of a statistical experiment. Transfer of knowledge on choosing appropriate descriptive analysis tools and statistical tests in order to analyze the experimental data. Transfer of knowledge on building and correct interpretation of basic statistical models.",
+        "plan": "Elementary concepts of statistics. Population and sample. Types of statistical variables. Basic principles of experimental design. ; Descriptive data analysis. Graphical presentation of data. Basic summary statistics and their properties. ; Data preparation for statistical analysis (subset selection, standardization, discretization, simple transformations). Data quality problem: missing and unusual observations. ; Theoretical foundations of statistical methods. Elements of probability theory. The most important discrete and continuous random variables and their distributions. Estimation of parameters. Fitting appropriate distribution to data. Confidence intervals. Determination of the sample size. ; Linear regression model. Simple linear regression: model assumptions and interpretation. Model fitting and diagnostics. Choosing the best model. Multiple regression. Variable selection in regression. Using fitted regression model for prediction. Limitations of linear regression models.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "f0a548dc5e1b5433f148c75e342016ab5b2fc6263cc3c4ad9a9c0e40a6760a6f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SM4026G",
+      "titre": "User Experience",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To get knowledge in the field of user experience design. To acquaint with the methods of testing usability of interactive systems. To design and implement interactive systems based on natural user interface. To verify usability and availability of implemented interactive systems.",
+        "plan": "Research area \"User Experience\" ; Interaction Design ; Interaction concept. Understanding user needs ; Design, prototyping, construction ; Testing and",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "f0a548dc5e1b5433f148c75e342016ab5b2fc6263cc3c4ad9a9c0e40a6760a6f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SM4030G",
+      "titre": "Research Methodology",
+      "credits": 4,
+      "heures": "30 h de cours, 15 h de séminaire, 30 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Providing the knowledge of definitions, characteristics and theories of research. Main components in research processes. Types of research. Research in computer science. Criteria for selecting problems for research. Analyzing and formulating the research problem. Literature collecting and review. Definition of the science objectives. Types of research methods. Phases in research process. Methods of measurement. Educating the abilities of organization of research, research report. Creation of science papers and science presentations. Acquiring competence in applying new research methods to contemporary computer engineering.",
+        "plan": "Introduction to philosophy of science and research methodology. Short history notes. ; Introduction to research. Definitions, characteristics and theories of research. Main components in research processes. Types of research. Research in computer science. ; Problem identification and topic selection. Literature collecting and review. Sources of information. Selecting, indexing and verification. ; nalyzing and formulating the research problem statement. Exploring and defining research objectives. ; Research Methods. Types of methods and their selection. Plans and documentation. Formulation of research hypothesis. ; Methods of measurement. Single and multi-item measures. Indexing and scaling. The special role of measurement in research. Strategies. Accuracy and precision of measurements. ; Models in scientific research. Model selection and verification. ; Data in research. Types of data. Data collection, data preparation, data processing, calculations and documentation. ; Statistical methods. Statistical calculations and hypotheses. Limitations of statistical methods. Verification of research hypothesis. ; Analytical methods. Mathematical models and their solution. ; Mathematical models and real data in scientific research. ; Software in scientific research. Reliability and accuracy of calculations. ; Reports and publications. Types. Preparation of publications. Academic style of writing papers. Presentations of research results. ; Applying new research methods to contemporary computer engineering. Ethics of scientific research. ; Research data. Acquisition, preparation, verification. ; Data processing and calculations in research. ; Presentation of data in research. ; Verification of research hypotheses.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "f0a548dc5e1b5433f148c75e342016ab5b2fc6263cc3c4ad9a9c0e40a6760a6f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SM4031G",
+      "titre": "Advanced Cybersecurity Issues",
+      "credits": 5,
+      "heures": "30 h de cours, 15 h de projet au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquiring knowledge about cybersecurity. Issues related to threats to system and web services, communication services, hardware and system communication infrastructure, information resources and databases. Learning about advanced methods of preventing attacks and minimizing the threats resulting from them. Acquiring the ability to detect security incidents in cyberspace and eliminate the effects and causes of these incidents. Basic principles of computer forensics.",
+        "plan": ", ; Basics of network and internet security. ; Legal and organizational foundations of cybersecurity in Poland and the EU ; Threats related to the improper use of cryptographic solutions. DevSecOps methodology, OWASP Top Ten ; Network and TCP/IP protocol security ; Security audit. Audit tools and systems. Auditing standards and norms. ; Basics of OT/IoT system security ; Security of systems based on Blockchain technology ; Computer forensics and post-incident analysis ; Responding to computer incidents ; Social engineering methods of attacks on users and IT infrastructure. ; Penetration testing ; Information security management ; Security related to artificial intelligence algorithms. ; Discussion of the project topic, presentation of evaluation rules and requirements. Scope of project preparation and the division of topics. ; Individual study on the assigned topic ; Discussion in the project group on the results obtained during work on the implementation of the project task.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "f0a548dc5e1b5433f148c75e342016ab5b2fc6263cc3c4ad9a9c0e40a6760a6f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SM4032G",
+      "titre": "Software System Development",
+      "credits": 6,
+      "heures": "30 h de cours, 30 h de projet, 15 h de séminaire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To familiarize students with modern software development processes To allow students to gain practical experience from application of a selected process (resulting with at least a minimal set of documents) to the development of a software system To develop students’ skills that will enable them to assess the quality of a software product at early stages of development",
+        "plan": "Introduction ; Project goals and objectives ; Stakeholders ; Information system domain ; Scope and context of the project ; Requirements management ; Project risk management ; Project time management ; Project costs estimation ; Overview of managerial activities ; The Unified Process ; Business process modelling ; Inception phase ; Elaboration phase – Requirements and analysis ; Elaboration phase – Design ; Elaboration phase – Implementation and tests ; Introduction, assignment presentation topics ; Presentation of topics by students",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "f0a548dc5e1b5433f148c75e342016ab5b2fc6263cc3c4ad9a9c0e40a6760a6f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SM4033G",
+      "titre": "Foundations of Knowledge Engineering",
+      "credits": 4,
+      "heures": "30 h de cours, 15 h d’exercices au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquiring understanding of issues related to using computers in solving engineering problems concerning knowledge. Developing skills in formulating mathematical models based on available knowledge and/or on collected data, in designing solution algorithms to analysis, diagnostic, and decision- making problems, and in application of existing software tools.",
+        "plan": "Introduction. Main problems of knowledge engineering. Classical mathematical models vs. knowledge representations (KRs). ; , ; Relational KR. ; Logical KR. Issues on computational complexity. ; Probabilistic uncertainty in logical KR – probabilistic reasoning and Bayesian networks. ; Validation and updating of a relational knowledge KR. ; Automated knowledge extraction from large data sets. Knowledge discovery in databases. Attributes' domains discretization and other data mining problems. ; Pattern Mining and Association rules. ; Decision trees ; Data clustering. ; – ; The teacher will provide topics related to the subject during the early meetings of the course. Students are required to select one of these topics to work in groups for their presentation. ; - ; Students collaborate in groups to deliver presentations.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "f0a548dc5e1b5433f148c75e342016ab5b2fc6263cc3c4ad9a9c0e40a6760a6f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SM4034G",
+      "titre": "Project Management",
+      "credits": 5,
+      "heures": "30 h de cours, 30 h de projet, 15 h de séminaire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Familiarize students with modern methods for software project management. Acquiring knowledge of risk management and project quality assurance. Acquiring knowledge of team management and communication in IT projects. Gaining skills in work breakdown, planning, scheduling, cost estimation, and monitoring in IT projects. Gaining skills in utilizing software tools supporting IT project management.",
+        "plan": "Introduction. Basic notions. Methodologies for IT project management ; Feasibility study ; Requirement management ; Project planning and scheduling ; IT project control and monitoring ; Risk management in IT project ; Project size estimation ; Project cost estimation ; Project quality management ; Project team management ; Communication in project team ; Soft skills of project team members ; IT service management ; Psychophysiological methods of user experience (UX) research ; Introduction. Division into project teams. Selecting IT projects to be managed. ; Working out feasibility study. ; Working out requirement specification. ; Working out Work Breakdown Structure. ; Planning and scheduling: Gantt and PERT chart construction. ; Workload optimization. ; Project duration shortening. ; Project monitoring: earned value method. Project accomplishment simulation. ; Working out final report.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "f0a548dc5e1b5433f148c75e342016ab5b2fc6263cc3c4ad9a9c0e40a6760a6f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SM4035G",
+      "titre": "Mobile and multimedia systems",
+      "credits": 4,
+      "heures": "30 h de projet au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquire the ability to design and program multimedia mobile systems using a variety of authoring environments. Acquire the ability to evaluate the time and cost of building a multimedia mobile system. Master the basics of marketing and operating mobile multimedia systems.",
+        "plan": "Organizational lecture. Presentation of the lecture idea. Basic concepts and definitions. ; Compression of media data. Compression formats used in mobile systems. Codecs. Surround sound systems - implementation in mobile devices. ; Sources of multimedia acquisition. Internet multimedia collections. Commercial collections of multimedia elements. Recording studios, film studios, multimedia studios, graphic design studios. ; How to reconcile design and functionality of mobile application interface ? Designing interface prototypes (mockap). Overview of programs for constructing interface prototypes. 2 Les 5 Mobile application interfaces. Interactive product presentation. Guidelines for constructing interfaces. Non-verbal guidelines. Recommendations - Material Design (Android) and Human User Interface (Apple) 2 Les 6 Basics of 2D and 3D computer animation. Discussion of basic animation mechanisms. Timeline. Modeling, texturing, setting up lights, camera selection, rendering, publishing animation. Interactive photorealistic visualization. ; A complete, detailed account of the design and programming of a mobile, multimedia m-commers category application with elements of interactive 3d product visualisation. ; Overview of libraries supporting mobile application programming on Android and Apple iOS platforms. Native programming in Kotlin (Android) and SWIFT UI (Apple) environments. Frameworks - overview and constructive analysis and comparison. ; Mobile games. UNITY. Game engine. Constructing worlds, programming character behavior, setting up lights and camera, simulating physical phenomena, sound and its integration into the game action. Overview of popular games for mobile devices. ; Review of selected multimedia applications. Modern TV - a high-speed graphics station, with its own operating system. Soundbar - a specialized sound processor. Built-in cameras in smartphones. 3D printers. Drones, as a transporter of specialized cameras. ; Augmented reality (augmented reality). Generation of virtual objects. Application in m-commerce applications for photorealistic presentation of objects, in education, in tourism. Discussion of the stages of designing and programming a mobile application with augmented reality elements. ; Directions of development of computer multimedia techniques. Summary. ; Organizational classes. Presentation of the idea of project classes. Leading topic - complete application of m-commers. ; Discussion of the type of products sold and how they are presented on the screen of a mobile device. Discussion of the problem of responsiveness. Design of the interface prototype (mockup). Design of the mechanism for interactive multimedia presentation of the product. Discussion of the project implementation schedule. ; Design and implementation of the m-commerce application interface in Adobe XD, FIGMA or other environment that allows for mockup design. ; Basics of using Autodesk 3ds MAX or BLENDER environment. Scene design, creating simple 3d models and embedding them in the scene. ; Modeling of the interior (scene) in which the objects will be presented. Modeling of objects. Camera selection. Animation of the camera along the set trajectory. ; Texturing of objects and scene. Selecting the type of lights. Rendering of a static scene. ; Prepare a storyboard and animation parameters (number of frames per second, animation length expressed in frames, resolution). Exporting the animation as a collection of files. ; Design of a mobile application that manages animation prepared in 3ds MAX environment in KOTLIN or SWIFT language. Implementation of interaction mechanisms. ; Adding interaction to selected objects - e.g. object rotation, color change, door opening, etc. Adding sound and ZOOM effect. ; Showcase of project",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "f0a548dc5e1b5433f148c75e342016ab5b2fc6263cc3c4ad9a9c0e40a6760a6f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SM4035S",
+      "titre": "Recent Advances in Computer Science",
+      "credits": 2,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Providing students with basic skills related to preparation and presentation of scientific texts, beginning from the choice of topic, selection of tasks to be performed, use of literature to the interpretation of the results. Preparing students to make a short presentation. Stimulate students to follow the latest trends in the development of information and telecommunication technologies.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "f0a548dc5e1b5433f148c75e342016ab5b2fc6263cc3c4ad9a9c0e40a6760a6f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SM4037G",
+      "titre": "Video Game Design",
+      "credits": 4,
+      "heures": "30 h de cours, 30 h de projet au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To acquaint students with basic issues of designing and developing video games. To introduce students to the problems of domain integration in video game development workflow. To provide practical skills of game design and prototyping using existing components and libraries.",
+        "plan": "History of video games ; Classification of video game genres and platforms ; Process of video game development (milestones) ; Roles in the process of development ; Games in Virtual Reality ; Mobile gaming ; GDD and prototyping ; Game feel ; Narrative design ; Gameplay design ; Level design principles and best practices ; Level editors ; Game hacking and mods ; Cooperation and MMORPG ; Indie games and video game trends ; Choosing project subject. ; Video game design. ; Project implementation – sprint 1 ; Project implementation – sprint 2 ; Project implementation – sprint 3 ; Project implementation – sprint 4 ; Project implementation – sprint 5 ; Project outcome presentation",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "f0a548dc5e1b5433f148c75e342016ab5b2fc6263cc3c4ad9a9c0e40a6760a6f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04IST-SM4038G",
+      "titre": "Analysis of Web-based Systems",
+      "credits": 5,
+      "heures": "30 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Familiarize students with current knowledge in the field of Web-based systems Presentation of Web-based systems performance prediction approaches and methods Familiarize students with web data mining methods Presentation of Web-based systems performance prediction approaches and methods Obtaining skills in the development and analysis of web performance data",
+        "plan": "Internet architecture and infrastructure ; TCP/IP protocol stack, Distance metrics. ; TCP transport, DNS ; HTTP - current and future developments ; Web traffic characteristics ; Web performance issues ; Web performance prediction. ; Web mining. Web performance mining ; Auction methods in the analysis of Web-based systems ; Working with the Orange tool, building prediction models for binary and numerical data. Prediction evaluation. ; Real-world data sets. Preprocessing process (data preparation/cleaning) ; A collection of mobile telephony logs for various operators. Preprocessing, data analysis, building predictive models,",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "f0a548dc5e1b5433f148c75e342016ab5b2fc6263cc3c4ad9a9c0e40a6760a6f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04ITE-SM4010",
+      "titre": "Computer Project Management",
+      "credits": 5,
+      "heures": "15 h de séminaire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Familiarization with methods of documenting requirements Familiarization with selected project management methods Acquiring the ability to acquire requirements and develop assumptions for the designed IT system Acquiring teamwork skills",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4252bad8049000aaac1b12ce5239573ea51147ff961923b22ac30e8efe92fe6e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04ITE-SM4013",
+      "titre": "Discrete Mathematics",
+      "credits": 5,
+      "heures": "30 h de cours, 30 h de projet au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To acquire advanced knowledge in the scope of mathematical tools used in computer science and engineering To acquire advanced knowledge in the scope of typical problems formulated in computer science and engineering and suitable solution methods Improvement of skillfulness in the scope of design, implementation, and evaluation of computer algorithms To acquire advanced knowledge in the scope of discrete optimization problems and algorithms To acquire advanced knowledge in the scope of using theoretical tools for the evaluation of efficiency of data structures, code generation, testing, data processing, optimization To acquire skillfulness in the scope of seeking and using international science literature",
+        "plan": "Discrete problems in computer engineering ; Computational complexity ; Combinatory ; Numbers theory ; Residual arithmetic ; Cryptography ; Graphs and graph algorithms ; Competitive analysis ; Differential calculus and discrete convolution ; Recursive equations, generating functions ; Linear programing ; Polynomials and matrices ; Hardware realization of discrete problems ; Selected topics of discrete optimization ; Algorithms for determining the maximum flow in the network Design, implementation and testing of selected online algorithms. ; Using optimization packages - Solver ; Using optimization packages5) – ILOG CPLEX ; Using optimization packages – Gurobi ; Design and implementation of classic, symmetric cryptographic algorithms ; Design and implementation of asymmetric cryptographic algorithms (RSA) ; Design and implementation of asymmetric cryptographic algorithms - continued (El Gamal) ; Implementation of algorithms for solving linear programming problems (Simplex) ; Implementation of algorithms for solving linear programming problems (Karmarkar Algorithm) ; Solving the task, designing and implementing an algorithm for selected problems in the area of discrete optimization (TSP, QAP, VRP)",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4252bad8049000aaac1b12ce5239573ea51147ff961923b22ac30e8efe92fe6e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04ITE-SM4017G",
+      "titre": "Optimization Methods: Theory and Applications",
+      "credits": 5,
+      "heures": "30 h de cours, 30 h de projet au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To gain knowledge and skills regarding optimization of linear, nonlinear and integer linear programming tasks To gain knowledge and skills regarding population-based metaheuristic To gain knowledge and skills regarding practical application of optimization methods",
+        "plan": "Linear programming – SIMPLEX ; Nonlinear programming – non-gradient methods ; Nonlinear programming – gradient methods ; Nonlinear programming – Lagrange multipliers ; Nonlinear programming – Kuhn-Tucker method ; Integer linear programming – branch and bound, branch and cut, dynamic programming ; Optimization in continuous spaces – basics and evolutionary strategies ; Genetic algorithms - introduction and Schema Theory ; Decomposition of problems ; The use of decomposition in evolutionary methods ; Multi-criteria optimization and multi-criteria optimization with a large number of criteria ; Metaheuristics - the most important types of optimizers ; Optimization in scheduling problems and the use of evolutionary methods ; Differential evolution ; Introduction, discussion of project topics, choosing a problem to optimize. ; Determining the basic features of the problem (method of coding solutions, possibility of accelerating optimization mechanisms) ; Simple optimization methods (greedy algorithm, random search) ; Advanced optimization methods (selectable: linear/non-linear programming, evolutionary methods, other optimizers, including Black-/Gray/White-box selection) ; Implementation of original ideas to improve the quality and efficiency of optimization",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4252bad8049000aaac1b12ce5239573ea51147ff961923b22ac30e8efe92fe6e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04ITE-SM4018G",
+      "titre": "IT Applications in Business and Commerce",
+      "credits": 5,
+      "heures": "30 h de cours, 30 h de projet au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquisition of knowledge on the application of modern information technologies in commerce and government structures, particularly the varied aspects of economic, regulatory and social requirements Acquisition of skills in preparing of a proposal and of a computer-based solution for a particular commercial or social application Acquiring and perfecting the skills in understanding the mechanisms occurring in the modern society, in the context of the profits and dangers of computerization",
+        "plan": "Introduction, e-business and e-business applications ; Web services and microservices architecture ; Implementation of Web services ; Virtualization and cloud computing ; Containerization and container orchestration ; Rules and mechanisms ensuring information security ; Secure communication – HTTPS ; Security of banking transactions ; Protocols improving the security of CNPT transactions (3D Secure, mobile authorization systems) ; Blockchain technology and cryptocurrencies – part I ; Blockchain technology and cryptocurrencies – part II ; Introduction to IT best industry practices ; Processes and functions of ITIL ; Service Management based on ITIL ; Project topics and requirements ; Management of a software project, schedule for completing the tasks and methods of risk management ; Complex information system specification ; Designing of a web based application for a specific commercial project ; Presentation of the completed application",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4252bad8049000aaac1b12ce5239573ea51147ff961923b22ac30e8efe92fe6e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04ITE-SM4019G",
+      "titre": "Information Systems Modeling",
+      "credits": 3,
+      "heures": "30 h de cours, 15 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To acquire knowledge and skills related to the use of design patterns in the analysis, design and programming of multi-tier information systems To acquire knowledge and skills related to the design and implementation of web services To acquire knowledge and skills related to the definition and use of classical and semantic data models",
+        "plan": "An overview of course content. The process of designing multi-layer IT systems, formalisms used, the role and place of design patterns. ; Methods for specifying requirements and documenting implementation (using SysML, UML diagrams and user interface mockups). ; Design and implementation of network service interfaces (design patterns and standards used, including OpenAPI). ; Basics of creating web applications using the Spring and SpringBoot frameworks of the Java platform. ; Basics of GUI implementation for web services (building a front-end using Angular and AngularJS). ; Construction of the persistence layer and its integration with the presentation layer (displaying and consuming data through the end-points). ; The role and use of aspect-oriented programming (AOP, AspecjJ). ; Business processes’ modeling and implementation (involving the use of BPMN language). ; XML in the implementation of web services (XML, XML Schema, WSDL, SOAP, code-first and contract-first approaches). ; Introduction to semantic web technologies: RDF, RDFS. ; Introduction to semantic web technologies: OWL/OWL2. ; Graph databases and the SPARQL query language. ; Semantic Internet, the idea of LOD linked data. ; Graph validation using SHACL (Shapes Constraint Language). ; Specification of requirements for a website using selected formalisms (SysML, UML languages). ; Modeling related processes using BPMN. ; Design and implementation of REST web services ensuring the implementation of functions specified in the requirements. ; Implementation of the persistence layer and the presentation layer. Integration of implemented layers (consuming data provided via the REST interface) ; Extending the website's functions by reporting selected activities using aspects. ; Designing custom ontology in RDF and building knowledge base with the of this ontology, loading the knowledge base into a graph database, designing queries to the knowledge base. ; Using RDFa and JSON-LD to publish metadata on the websites. ; Summary of classes.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4252bad8049000aaac1b12ce5239573ea51147ff961923b22ac30e8efe92fe6e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04ITE-SM4020G",
+      "titre": "Research Skills and Methodologies",
+      "credits": 3,
+      "heures": "15 h de cours, 30 h de séminaire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquiring knowledge in the field of new trends related to the subject of scientific research, algorithms and solving complex research problems. Acquiring the ability to prepare a multimedia computer presentation and to present it at the seminar",
+        "plan": "Principles of conducting simulation research. Computer simulation. Formulating research theses. Planning of multi-stage experiments. Comparative research on the effectiveness of algorithms - quality indicators. Multifaceted simulation research ; Analysis of the results of simulation experiments. Presentation of research results - the principles of creating reports and processing the results in the form of scientific articles. ; Presentation of new trends related to the subject of scientific research, algorithms and solving complex research problems",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4252bad8049000aaac1b12ce5239573ea51147ff961923b22ac30e8efe92fe6e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04ITE-SM4021G",
+      "titre": "Secure Systems and Networks",
+      "credits": 3,
+      "heures": "30 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Learning current problems regarding security of computer systems and networks Learning analysis skills for security-related problems Learning how to apply security solutions",
+        "plan": "File system access, programs with special privilleges, ; Memory access, Authentication and authorization methods, traditional 2 and one-time passwords ; System configuration errors, sniffing and spoofing ; Basics of cryptography ; Cryptographic protocols ; Security of computer networks in OSI layers 1-3 (TCP/IP) ; Security of network protocols – remote login. FTP, NFS, DNS, ; Security of network protocols – SMTP, HTTP, other ; Packet filtering and firewall systems ; Secure Sockets Layer (SSL) ; Malware: viruses, trojans, worms, etc. ; Security holes, systems configuration ; Safe programming. (shell scripts, system calls in applications) ; IDS systems, secure protocols, data integrity ; Network sniffing ; portscanning and pentesting ; SSL certificates and server configuration ; SSL programming ; Firewalls",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4252bad8049000aaac1b12ce5239573ea51147ff961923b22ac30e8efe92fe6e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04ITE-SM4112G",
+      "titre": "Application Programming - Mobile Computing",
+      "credits": 7,
+      "heures": "30 h de cours, 30 h de laboratoire, 15 h de séminaire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquisition of knowledge about: construction, use, and typical applications of mobile consumer devices (multimedia phones, smartphones, tablets). The acquisition of specific knowledge about: the design and mobile application software aspects: mobile user interface, mobile communications, mobile networks, mobile databases, multimedia, embedded operating systems, embedded sensors and mobile security. Acquiring the ability to create applications for the selection of most popular mobile platforms (Android and iOS). Acquiring the ability to carry out the full production cycle, of a distributed computer system, using mobile devices with the selected OS. Acquiring the ability of searching and self-studying the technical documentation of new systems and technologies in the field of mobile software.",
+        "plan": "Introduction. Types of mobility. Characteristic features and hardware limitations of mobile devices. The evolution of mobile devices, networks and services. Overview of mobile platforms, operating systems, architectures and typical applications. ; Android OS operating system and development environment. Open Handset Alliance. Android OS architecture. System versioning. Configuration of the Android Studio development environment and SDK. ; Android part II. Standard Android application components: Activity, Intent, Service, BroadcastReceiver, ContentProvider. Life cycle of mobile application and Activity objects. ; Android part III. User interface design and implementation (View, ViewGroup, XML Layouts, Widget components). Techniques of UI adaptation to various display orientations and technical configurations of devices. ; Android part IV. Data archiving: preferences, XML files, implementation of a mobile database using SQLite. Network communication and data transfer using: sockets, TCP/IP/HTTP and Telephony API protocols. ; Android Fragments and the use of Jetpack architectural components (ViewModel, LiveData, DataBinding, LifecycleObserver) ; Apple iOS operating system and environment. iOS system architecture, Xcode environment, Swift language. User interface design using Cocoa Touch, UIKIt and Foundation Framework. ; Programming applications for iOS part II. MVC architecture. Lifecycle of ViewController components and applications. Multi-window apps: Storyboard, Segues. ; Programming applications for iOS part III. Master-Detail pattern, UITableViewController. Procedures for preparing the publication of code and data via the AppStore. ; Programming iOS applications using SwiftUI ; Mobile databases. Systems of local data archiving in flash memory and on SD cards. Data synchronization. Overview of commercial solutions: SQLite, Sybase SQL Anywhere, IBM DB2 Everyplace ; Web services. Standards and protocols: SOAP, WSDL, UDDI. Tools and libraries supporting the creation of web services: JDeveloper, JAX-RPC, SOAP::Lite, gSOAP, Python/ZSI ; Security of mobile systems. Common threats, vulnerabilities and wireless attack scenarios. Security technologies for mobile systems and networks. ; Development trends in the field of mobile technologies. Alternative technologies for developing applications for mobile devices - selected cross-platform frameworks (ReactNative, Flutter, Xamarin) ; Android - introduction, Android Studio development environment, Android SDK and AVD configuration. Application testing with emulators and physical mobile devices. ; Android (2) - testing/debugging the activity lifecycle. Implementation of the \"Currency Converter\" demo application ; Android (3) – designing an responsive / adaptive user interface for different device screen sizes, resolutions and orientations. ; Android (4) - exercises in programming a multi-screen application consisting of several activities. Controlling the flow of the Activities using intentions and commands startActivity, startActivityForResult. ; Android (5) - exercises with applications utilizing celular communication: Telephony API, communication using SMS, MMS, Email, network data transmission and monitoring the status of the GSM module. ; Android (6) - exercises with applications using RecycleView and access to the SQLite database using SQLiteDatabase, SQLiteOpenHelper or Room ORM. ; Selection of a topic for individual project. Developing a concept for a project task that requires independent familiarization with a selected issue in the field of mobile technologies (mobile database, support for built-in sensors, network communication, 3D graphics or generating 2D animations) ; -11 Continuing the implementation of the selected individual project (from La8) ; Apple iOS - getting familiar with the iOS platform and the MacOS, Xcode development environment and the Swift programming language. Implementing simple application of a single-screen currency converter. ; iOS (3) – Implementation of a complex application using TableViewController and the Master-Detail pattern. ; iOS (4) – application development using SwiftUI",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4252bad8049000aaac1b12ce5239573ea51147ff961923b22ac30e8efe92fe6e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04ITE-SM4115",
+      "titre": "Multimedia and Computer Visualisation",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Learn the methods of acquisition, processing, compression and transmission of static images and film sequences. Acquire skills in software processing and compression of digital images. Learn to use a digital image editing and processing package. Acquire skills in the creation of digital films showing movement in 3D scenes.",
+        "plan": "Introduction, organisational matters. ; Basics of colour theory. Numerical models describing colour used in computer graphics and multimedia technologies. ; Digital images, image acquisition, mathematical models and numerical properties of images. ; Basics of television. ; Digital television. DVB standard. ; Compression of static images. JPEG algorithm. ; Compression of moving pictures. MPEG-2 algorithm. ; Compression of audiovisual scenes. H.264 / H.265 algorithm. ; Introduction, organisational matters. Discussion and assignment of project tasks. ; Develop, review and approve project assumptions. Preparation of a document specifying the accepted assumptions. ; Preparation of a written report documenting the work carried out. ; Prepare and give a presentation summarising the project.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4252bad8049000aaac1b12ce5239573ea51147ff961923b22ac30e8efe92fe6e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04ITE-SM4116",
+      "titre": "Application Programming - Java and XML Technologies",
+      "credits": 5,
+      "heures": "30 h de cours, 15 h d’exercices, 15 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquiring basic knowledge, including application aspects in the field of XML document processing Acquiring knowledge in the field of creating web applications using Java EE technology Acquiring practical skills in designing and processing XML documents Acquiring practical skills in creating simple applications using web services Acquiring the ability to present works (created structures, architectures) in a group forum",
+        "plan": "Fundamentals of XML and DTD ; XSLT i XPATH ; XML Schema ; XML Document Object Model ; Java API for XML Processing ; Java Architecture for XML Binding ; Java EE applications ; JAX-WS ; JAX-RS ; JavaScript and HTML DOM ; AJAX ; JSON ; RIA ; Organizational matters, introduction, definition of the problem, presentation of the exercise topics 2.5 ; Discussion of diagrams used in software engineering and their relationship to the XML description language and methodologies for translating these relationships into a Java application 2.5 ; Introduction, presentation of problems and issues concerning Java and XML technologies based on the given diagrams and scientific articles 2.5 ; Presentation and discussion of details of a specific project where XML and Java were the basis of the system architecture 2.5 ; Introduction, presentation of various frameworks related to Java or XML technology to expand the knowledge of possible solutions 2.5 ; Presentation of the complete architecture, specifics, and ideas of the implementation of a certain system (proposal of frameworks, architecture diagrams, XML or DTD diagrams for XML input-output documents, proposals for algorithms and modular connections) 2.5 ; XML documents and DTDs ; XSLT Transformation ; Document validation using XML Schema ; XML document processing in Java - XML DOM ; XML document processing in Java - SAX and STAX ; XML document processing in Java - JAXB ; XML - processing of large documents, study of computational complexity",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4252bad8049000aaac1b12ce5239573ea51147ff961923b22ac30e8efe92fe6e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04ITE-SM4119",
+      "titre": "Softcomputing",
+      "credits": 5,
+      "heures": "30 h de cours, 30 h de projet au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Knowledge of artificial neural networks in pattern recognition, digital signals, and data processing: topology of networks, influence of parameters for network behavior. Knowledge of genetic algorithms used for data pre- and postprocessing. Knowledge of expert systems – reasoning rules and knowledge base creation for different tasks. Skills in special environment usage for project phase, modeling, and simulation of softcomputing systems in case of different scientific problems.",
+        "plan": "The idea of intelligent processing ; Fuzzy sets and approximate reasoning ; Expert systems - knowledge base organization ; Expert systems - reasoning rules creation ; Expert systems: typical organization and applications ; Artificial neural networks: learning and retrieving algorithms ; Multilayer perceptron and related networks ; Self-organizing networks ; Associative networks ; GAN and RBF networks ; Artificial neural networks: applications ; Genetic algorithms: description and classification ; Genetic algorithms: basic mechanisms and solutions ; Genetic algorithms: classical applications ; Repetition",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4252bad8049000aaac1b12ce5239573ea51147ff961923b22ac30e8efe92fe6e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04ITE-SM4120G",
+      "titre": "Advanced databases",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Gain knowledge in design and development (including normalization) of relational databases and high availability database applications as well as development of complex and efficient SQL queries. Gain knowledge in design of relational databases that ensure integrity and security of data. Gain knowledge and basic skills in non-relational database management systems. Gain knowledge in state-of-the-art database management systems and technologies",
+        "plan": "Introduction to databases, discussion of issues and difficulties related to the representation of information in computer systems ; Designing database structures, entity relationship diagrams ; Mechanisms for ensuring the structural and semantic correctness of information stored in relational database management systems. Domain, entity, reference integrity. ; Mechanisms that automate the operation of databases - functions, stored procedures and triggers ; The relational model as a formal method of representing information. Relational algebra, decomposition, functional dependencies, candidate and primary keys, differences between the relational model and relational database management systems ; Normal forms and normalization - anomalies and the need for decomposition, decompositions without loss of data and dependencies, normal forms, normalization procedures. ; Query execution plans and rules for writing efficient SQL queries, indexes and rules for their creation. B/B+-trees, index management procedures, clustered and non-cluster indexes. ; Acess control in relational database systems. Formal access control models: MAC, DAC, Chinesse Wall, SeaView ; Introduction, case-study ; Ensuring semantical correctness of the data, ensuring business rules, development of sample SQL queries ; Evaluation and analysis of query execution plans, verification how indexes and database objects affect execution plan and performance ; Transactions, two-phase blocking, rowids, ensuring integrity of data in multiuser environment ; Encryption, access control, views and other methods to control user privileges. Impact on query performance and execution time ; Database management systems ensuring high availability – tools and comparison of results.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4252bad8049000aaac1b12ce5239573ea51147ff961923b22ac30e8efe92fe6e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04ITE-SM4121G",
+      "titre": "Application Programming - Data Mining and Data Warehousing",
+      "credits": 6,
+      "heures": "30 h de laboratoire, 15 h de projet au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The student who has completed the course should: Know application areas and design principles of OLAP (Online Analytical Processing) systems. Be able to design ETL (Extract-Transform-Load) processes, multidimensional databases, multidimensional cubes using a selected development platform (such as MS SQL Server Integration Services (SSIS) and Analysis Services (SSAS)). Know the purpose and application areas of the most prominent methods of data mining (such as predictive modelling, clustering, association rules mining, time series analysis) in business and scientific problems. Know the most important statistical and/or machine learning algorithms used in data mining Know the data mining methodology (such as CRISP-DM). Be able to implement the data mining process using a selected data mining tool (such as Python scikit-learn). Be able to fine-tune predictive models in order to meet the requirements in terms of sensitivity / specificity / precision / recall measures Be capable of self-managed learning of new developments in data mining / machine learning / business intelligence.",
+        "plan": "Purpose, application areas, important concepts, architecture of data warehouse / Online Analytical Processing (OLAP) systems, ETL processes ; Analytical database design – data warehouse schemes: relational (ROLAP), multidimensional (MOLAP), hybrid (HOLAP). Data aggregation in multidimensional databases (MDDB). MDX – multidimensional database query language ; Purpose and application areas of most important methods of data mining in business and science (methods of predictive modelling, clustering, association rules mining, time series analysis) ; Fundamentals of the statistical learning theory, Bayes classifier, Bayes error. Linear and quadratic discriminant analysis (LDA, QDA). Naïve Bayes, nonparametric classification ; Linear methods in classification: perceptron algorithm, MLP, B-P algorithm ; Linear regression, logistic regression. Regularization techniques, ridge regression, Lasso, Elastic-net ; Decision trees, learning algorithms ; Support Vector Machine classifier ; Measures of predictive performance (sensitivity, specificity, ROC curve, precision, recall). Model selection, cross-validation. Learning in high dimensional data, dimensionality reduction (wrapper, filter methods, multiple testing correction), PCA algorithm, RFE method ; Algorithms for association rules mining, applications ; Unsupervised learning - clustering algorithms: kNN, hierarchical algorithms, vector quantization, SOM, DBSCAN; applications in anomaly/outlier/novelty detection ; Open set classification, out-of-distribution detection in high dimensional representations. Learning from class-imbalanced data. ; Introduction to MS SQL Server Integration Services (SSIS) and Analysis Services (SSAS) ; Design and implementation of the ETL process in SSIS tool ; Design and implementation of the multidimensional model of data – fact and dimension tables, OLAP cubes – implementation in SSAS tool, deployment of the OLAP cubes in Analysis Services database engine. ; Introduction (tutorial) to selected machine learning / data mining system (Python scikit-learn, Jupyter lab) ; Implementation of the data mining process for the task of classification - baseline solutions using different classification algorithms (decision trees, random forest, neural networks, logistic regression, memory-based learning, etc.). Estimation of predictive performance– sensitivity, specificity, ROC curves. Model selection, fine-tuning model capacity ; Model selection – using dimensionality reduction / feature selection methods ; Model selection – using techniques for class-imbalanced data. Bagging, boosting ; Introduction to project tasks / requirements (supervised learning based on high- dimensional data and/or class-imbalanced data) ; Realization of project tasks ; Presentation / discussion of project results",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4252bad8049000aaac1b12ce5239573ea51147ff961923b22ac30e8efe92fe6e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04ITE-SM4248G",
+      "titre": "Information and Storage Management",
+      "credits": 2,
+      "heures": "15 h de cours, 15 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acqusition of knowledge, supported with theory, about methods, techniques, protocols and tools utilized in storage networking and information management Acqusition of skills related to the design of storage networking solutions and information management",
+        "plan": "Introduction to information storage ; Data Center Infrastructure ; Intelligent Storage Systems ; Block-based Storage System ; File-based, Object-based and Unified Storage System ; Software-defined Storage ; Fibre Channel SAN, Internet Protocol SAN ; Introduction to Business Continuity ; Backup, Archive and Replication ; Securing the Storage Infrastructure ; Managing the Storage Infrastructure ; Introduction to laboratory classes. Familiarization with laboratory equipment ; Storage system – installation, authentication configuration ; Storage system –NAS shares configuration ; SAN configuration ; Configuration of storage infrastructure elements ; Configuration of selected business continuity mechanisms",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4252bad8049000aaac1b12ce5239573ea51147ff961923b22ac30e8efe92fe6e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04ITE-SM4249G",
+      "titre": "Neural Networks",
+      "credits": 6,
+      "heures": "30 h de cours, 30 h de projet au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquiring knowledge of basic issues related to artificial neural networks and deep networks. Acquiring knowledge related to learning methods and selection of optimal structures of neural networks. Acquiring the ability to use neural networks in practical applications using the PyTorch library in the Python programming language.",
+        "plan": "Introduction and historical outline. ; Linear classifiers - logistic regression, gradient descent, and stochastic gradient. ; An artificial neural network as a classifier ensemble - artificial neuron, perceptron and a review of the most important architectures. ; Training multilayer unidirectional neural networks - hyperparameters of neural networks and backpropagation algorithm. ; Introduction to deep learning. ; Regularization techniques in deep learning. ; Recurrent neural networks - Long short-term memory architecture and its application using the PyTorch library. ; Convolutional neural networks and their application in the classification of the digital signals using the PyTorch library. ; Generative models and their application in data augmentation using the PyTorch library - Generative Adversarial Networks. ; Semi-supervised and self-supervised learning methods for deep learning. ; Current deep learning trends. ; Introduction. ; Selection of the scope and topic of the project. ; Conducting literature studies on a selected topic related to artificial neural networks. ; Establishing project set-up. ; Implementation of the experimental environment. ; Results and statistical analysis. ; The final version of the project and discussion.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4252bad8049000aaac1b12ce5239573ea51147ff961923b22ac30e8efe92fe6e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04ITE-SM4250G",
+      "titre": "Machine Learning",
+      "credits": 6,
+      "heures": "30 h de cours, 15 h de laboratoire, 15 h de projet au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquiring knowledge of the basic issues of machine learning. Acquiring knowledge about designing artificial intelligence systems with the use of machine learning algorithms. Acquiring knowledge and skills in the implementation and optimization of algorithms and recognition models. Mastering the ability to reliably conduct scientific research in the field of artificial intelligence.",
+        "plan": "Presentation of the rules, introducing basic terminology, taxonomy of pattern recognition methods and a historical outline of the field. ; Tools for conducting reliable experimental research in the field of machine learning. Cross-validation, learning process factors, hyperparameter optimization, statistical hypothesis testing. ; Data pre-processing methods. Normalization (interval, standard, quantile), spatial reduction of sets (selection and extraction of attributes), strategies for supplementing missing values. ; Clustering task based on the KMeans method. Metrics for assessing the quality of clustering models, auxiliary role of clustering in the classification task, semi-supervised learning. ; Review of pattern recognition algorithms. Decision trees, support vector machines, multilayer perceptron, NB classifier. ; Ensemble systems. Methods of diversifying the pool of classifiers, ensemble architecture, rules of pool integration. ; Classification of imbalanced data. 2 Lec 10 Incremental learning and data stream processing. The phenomenon of concept drift, accumulative learning, active learning. 4 Lec 11 Redaction of research papers in the field of machine learning. ; Presentation of the rules, familiarization with the laboratory environment, introductory script verifying compliance with the prerequisites of the course. ; Data loading, construction of recognition models, model quality reporting. ; Cross-validation and statistical hypothesis testing. ; Visualization of research results. ; Implementation of scikit-learn estimators. ; Construction of homogeneous classifier ensembles. ; Methods of processing imbalanced data. ; Presentation of the rules, establishing project groups, selection of a topic, familiarization with the project implementation schedule. ; Elements of a scientific article. ; How to reliably conduct literary studies? ; How to reliably describe the pattern recognition algorithm? ; How to reliably describe the data and the experimental protocol? ; How to reliably present research results? ; Final design work.",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4252bad8049000aaac1b12ce5239573ea51147ff961923b22ac30e8efe92fe6e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W04ITE-SM4251G",
+      "titre": "Introduction to Computer Vision in Quality Control",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Classification of cameras and their properties Gaining skills in selecting and creating algorithms and their sequences appropriate for solving a task. Gaining skills in writing computer codes for Collecting skills that are necessary for designing and creating simple applications for processing image sequences. Collecting knowledge on methods of object detection by thresholding. Collecting knowledge on methods of object detection by finding their contours. Collecting knowledge on standard image filters Collecting knowledge on control charts for quality monitoring of industrial processes and their applications together with image processing algorithms.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4252bad8049000aaac1b12ce5239573ea51147ff961923b22ac30e8efe92fe6e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W08IST-SI4002W",
+      "titre": "Basics of entrepreneurship.",
+      "credits": 2,
+      "heures": "30 h de cours au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquiring knowledge of entrepreneurship. Getting to know the instruments (strategies, models, methods) necessary for business management An acquaintance with principles of a business plan’s preparation and presentation.",
+        "plan": "Defining entrepreneurship and supporting institutions. Global Entrepreneurship Index. ; Types of entrepreneurship - nature of business. Characteristics of the entrepreneur ; Locations of entrepreneurship: households, administrative institutions and market. An exchange of information ; Analysis of the company's environment ; Business models and marketing strategy ; Sources of financing for entrepreneurial activities. Budget elements. ; Selection of taxation forms. Basic financial statements and factors. ; Insurance and social security in running a business ; Material and financial investments ; Business plan structure ; Business risk management ; Electronic business security ; Intellectual property protection",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W08IST-SI4007G",
+      "titre": "Theory of probabilistics and statistics",
+      "credits": 7,
+      "heures": "30 h de cours, 30 h d’exercices, 15 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquisition of basic knowledge of probability and increased knowledge of selected aspects of the theory of probability. Acquisition of basic knowledge of the reliability of systems. Acquisition of basic knowledge of mathematical statistics.",
+        "plan": "The essence of a random experience. The definition and the properties of probability. Calculation of the probability of the event. The definition of the probability space. ; Bayesian formula. ; Independence of events. Reliability of connections. ; Basic parameters of random variable. Interpretation of parameters. ; Limit theorems and their interpretation. Important inequalities of probability. ; Preliminary analysis of the data. ; The point estimate. ; Maximum likelihood estimators. ; Confidence intervals for the mean and variance of the normal distribution and the aspect ratio. ; Testing statistical hypotheses. Tests for the mean and variance for a normal 2 distribution and proportion. ; Analysis of variance. Simple linear regression. ; Repertory. ; Determination and calculation of the probability of events - accounting exercises. ; Basic parameters of the random variable and their interpretation - tutorials. ; Important inequalities in probability theory, limit theorems and their interpretation - tutorials. ; Point estimation - tutorials. ; Maximum likelihood estimators - tutorials. ; Confidence intervals for the mean and variance of the normal distribution and the aspect ratio. Classes. ; Compliance tests and chi-square independence - tutorials. ; Simple linear regression. ; The concepts of random sampling and population. Sample size and its impact on the reliability of results. Representativeness. Randomness. ; Descriptive statistics. Determining and interpreting results. Parameters of the distribution of a random variable and their interpretation. Types of random variables. ; Basic probability distributions for discrete random variables. ; Basic distributions of a continuous random variable. ; Determining the probability density function of the normal distribution. ; Determining quantiles, medians, and mode values of probability distributions for both discrete and continuous random variables. ; Point estimation. ; Estimators of maximum likelihood. ; Confidence intervals for the mean and variance of a normal distribution and t-Student distribution. ; Statistical hypothesis testing for parametric hypotheses. ; Chi-square, Kolmogorov, and Smirnov goodness-of-fit tests. ; Determining the correlation coefficient. ; Determining the regression line of the first and second kind. Linear regression model. ; Analysis of variance (ANOVA).",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/sGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFpOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5VVVdbOA/kpr_ist_si_en_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3986dab1ee6c9c51422860e9b3ef36d22f7f3c2794e43dc96875a242cbbc054"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W08IST-SM4017S",
+      "titre": "Ethics of new technologies",
+      "credits": 2,
+      "heures": "15 h de séminaire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Student acquires knowledge on ethical aspects of new and emerging technologies, including dilemmas related to technology assessment; Student is aware of the importance of ethical rules related to technology development and competent to initiate activities on behalf of the public interest. Student is aware of non-technical aspects of engineering and of social responsibility of an engineer.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/PGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVfOA/kpr_ist_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "f0a548dc5e1b5433f148c75e342016ab5b2fc6263cc3c4ad9a9c0e40a6760a6f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "W08W04-SM4006",
+      "titre": "Entrepreneurship",
+      "credits": 3,
+      "heures": "15 h de cours, 15 h de séminaire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Obtaining knowledge about strategic entrepreneurship Knowing instruments (strategies, models and methods), that support strategic entrepreneurship",
+        "plan": "Introduction to entrepreneurship ; Academic entrepreneurship ; Corporate entrepreneurship and SME entrepreneurship ; Regional entrepreneurship ; Social entrepreneurship ; Intellectual entrepreneurship ; Introduction to seminar ; Characteristic of innovative idea/ product ; Characteristic of customer client, competitor ; Innovative idea/ product strategy ; Financing innovation ; Business model ; Analyzing results of term work 2 ….",
+        "langue": "en",
+        "source": {
+          "url": "https://wit.pwr.edu.pl/d/FGBUKOTtQKxVvAU1oREFBPF0WUXJ-WFVOSylDC0QSFG9PFQk5Eht1FRMSWHoFPFgHFkhCfn5aXVVROA/kpr_ite_eng_sm_24.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "4252bad8049000aaac1b12ce5239573ea51147ff961923b22ac30e8efe92fe6e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    }
+  ]
+}

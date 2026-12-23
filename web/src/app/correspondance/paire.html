@@ -93,6 +93,9 @@
     @if (h?.titreOriginal; as original) {
       <p>Titre original : <span lang="ko">{{ original }}</span>. Titre français traduit par une IA.</p>
     }
+    @if (h?.descriptionTraduite) {
+      <p>La description n’est pas publiée en anglais&nbsp;: une IA l’a traduite pour le calcul des notions.</p>
+    }
     @if (h?.descriptionGenerale) {
       <p>Description générale du cours&nbsp;: le sujet de cette session peut différer.</p>
     }

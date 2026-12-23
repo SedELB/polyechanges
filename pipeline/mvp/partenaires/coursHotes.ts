@@ -7,6 +7,7 @@ import type { TitresTraduits } from '../../catalogue/titres.js';
 import { snapshotText } from '../../provenance/snapshotText.js';
 import { lireIndex } from './copies.js';
 import { langue, langueDe, lireFichePostech } from './descriptions.js';
+import type { TextesCalcul } from './traductions.js';
 
 /**
  * Cours des universités partenaires tels que collectés (fichier versionné `data/mvp/cours-hotes/<universite>.json`) :
@@ -52,8 +53,9 @@ export type DescriptionCollectee = z.infer<typeof description>;
 /**
  * `horsListe` peut aussi venir du catalogue (`ajouterCatalogue`).
  * `sourceHeures` : d'où viennent les heures quand elles sont prises au catalogue.
+ * `pourCalcul` : la description traduite en anglais, lue par le calcul seulement (`ajouterTraductions`).
  */
-export type CoursCollecte = z.infer<typeof cours> & { sourceHeures?: Source };
+export type CoursCollecte = z.infer<typeof cours> & { sourceHeures?: Source; pourCalcul?: TextesCalcul };
 export type CollecteHotes = Omit<z.infer<typeof schemaCollecte>, 'cours'> & { cours: CoursCollecte[] };
 
 export function lireCollecte(chemin: string): CollecteHotes {
@@ -113,6 +115,7 @@ export function comparaison(c: CoursCollecte, cyclesSupFermes: boolean): Compara
   if (!c.description) return 'description-absente';
   if (c.description.langue === 'ko') return 'description-coreen-seulement';
   if (c.description.langue === 'zh') return 'description-chinois-seulement';
+  if (c.pourCalcul) return 'comparee';
   if (c.description.langue === 'fr') return 'description-francais-seulement';
   if (c.description.langue === 'autre') return 'description-autre-langue';
   return 'comparee';
@@ -151,6 +154,7 @@ export function versCoursHote(c: CoursCollecte, cyclesSupFermes: boolean, titres
     ...(c.langues && { langues: c.langues }),
     comparaison: comparaison(c, cyclesSupFermes),
     descriptionGenerale: descriptionGenerale(c),
+    ...(c.pourCalcul && { descriptionTraduite: true as const }),
     source: { url: c.source.url, consulteLe: c.source.consulteLe } satisfies Source,
   };
 }

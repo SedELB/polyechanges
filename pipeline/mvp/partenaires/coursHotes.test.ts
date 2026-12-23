@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FICHIERS } from '../../../shared/mvp/index.js';
 import { lireCatalogue, titresTraduits } from '../../catalogue/titres.js';
-import { CYCLES_SUP_FERMES, DOSSIER_COLLECTE_HOTES, DOSSIER_COPIES_HOTES, DOSSIER_SORTIE, LISTES_DE_SESSION, UNIVERSITES_COREE, UNIVERSITES_LUES_EUROPE, UNIVERSITES_REPRISES_EUROPE, UNIVERSITES_RETENUES } from '../config.js';
+import { CYCLES_SUP_FERMES, DOSSIER_COLLECTE_HOTES, DOSSIER_COPIES_HOTES, DOSSIER_SORTIE, LISTES_DE_SESSION, UNIVERSITES_COREE, UNIVERSITES_LUES_EUROPE, UNIVERSITES_REPRISES_EUROPE, UNIVERSITES_RETENUES, TRADUCTIONS } from '../config.js';
 import { ajouterCatalogue } from './ajoutCatalogue.js';
 import {
   comparaison,
@@ -14,6 +14,7 @@ import {
   versCoursHote,
   versFichierCoursHotes,
 } from './coursHotes.js';
+import { ajouterTraductions, lireTraductions } from './traductions.js';
 
 const collectes = UNIVERSITES_RETENUES.map((u) => lireCollecte(join(DOSSIER_COLLECTE_HOTES, `${u}.json`)));
 const europe = collectes.filter((c) => ([...UNIVERSITES_REPRISES_EUROPE, ...UNIVERSITES_LUES_EUROPE] as readonly string[]).includes(c.universite));
@@ -190,6 +191,11 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           32,
         ],
         [
+          "centralesupelec-fr",
+          42,
+          41,
+        ],
+        [
           "ceske-vysoke-uceni-technicke-v-praze-cz",
           183,
           171,
@@ -198,6 +204,11 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           "ecole-centrale-nantes-fr",
           104,
           104,
+        ],
+        [
+          "ecole-polytechnique-fr",
+          145,
+          40,
         ],
         [
           "eurecom-fr",
@@ -245,9 +256,29 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           112,
         ],
         [
+          "norges-teknisk-naturvitenskapelige-universitet-no",
+          105,
+          105,
+        ],
+        [
           "politecnico-di-torino-it",
           147,
           147,
+        ],
+        [
+          "technische-universitat-clausthal-de",
+          22,
+          15,
+        ],
+        [
+          "technische-universitat-darmstadt-de",
+          42,
+          42,
+        ],
+        [
+          "technische-universitat-dresden-de",
+          25,
+          25,
         ],
         [
           "technische-universitat-munchen-tum-de",
@@ -255,9 +286,24 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           180,
         ],
         [
+          "technische-universiteit-eindhoven-nl",
+          78,
+          76,
+        ],
+        [
           "tecnico-lisboa-ist-pt",
           164,
           1,
+        ],
+        [
+          "telecom-paris-fr",
+          157,
+          30,
+        ],
+        [
+          "telecom-sudparis-fr",
+          80,
+          0,
         ],
         [
           "trinity-college-dublin-ie",
@@ -270,9 +316,24 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           59,
         ],
         [
+          "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-informaticos-etsiinf-es",
+          20,
+          20,
+        ],
+        [
           "universita-di-bologna-it",
           109,
           109,
+        ],
+        [
+          "universitat-politecnica-de-catalunya-escola-d-enginyeria-de-telecomunicacio-i-aeroespacial-de-castelldefels-eetac-es",
+          61,
+          0,
+        ],
+        [
+          "universitat-politecnica-de-catalunya-escola-tecnica-superior-d-enginyeria-de-telecomunicacio-de-barcelona-etsetb-es",
+          37,
+          0,
         ],
         [
           "universitat-politecnica-de-catalunya-facultat-d-informatica-de-barcelona-fib-es",
@@ -293,6 +354,16 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
           "universite-libre-de-bruxelles-ecole-polytechnique-de-bruxelles-be",
           144,
           76,
+        ],
+        [
+          "vilnius-gediminas-technical-university-lt",
+          178,
+          176,
+        ],
+        [
+          "wroclaw-university-of-science-and-technology-pl",
+          77,
+          77,
         ],
       ]
     `);
@@ -316,10 +387,11 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
   });
 
   it('web/public/data/cours-hotes est la traduction exacte de la collecte et des catalogues', () => {
+    const traductions = lireTraductions(TRADUCTIONS);
     for (const c of collectes) {
       const ecrit = JSON.parse(readFileSync(join(DOSSIER_SORTIE, FICHIERS.coursHotes(c.universite)), 'utf8'));
       const catalogue = lireCatalogue(c.universite);
-      const complete = ajouterCatalogue(c, catalogue, LISTES_DE_SESSION.has(c.universite));
+      const complete = ajouterTraductions(ajouterCatalogue(c, catalogue, LISTES_DE_SESSION.has(c.universite)), traductions);
       expect(ecrit).toEqual(versFichierCoursHotes(complete, ferme(c.universite), titresTraduits(catalogue)));
     }
   });

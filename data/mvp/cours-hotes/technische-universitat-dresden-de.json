@@ -1,0 +1,605 @@
+{
+  "universite": "technische-universitat-dresden-de",
+  "cours": [
+    {
+      "code": "CMS-COR-ML",
+      "titre": "Machine Learning",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers supervised machine learning as an optimization problem, regularized risk minimization, decision tree learning, logistic regression, neural networks, and the fundamentals of supervised deep learning, forward and backward propagation algorithms, semi-supervised and unsupervised machine learning as optimization problems, classification with more than two classes, correlation clustering, linear ordering, structural machine learning as an optimization problem, graphical models, factor graphs, the Gibbs distribution, and message-passing algorithms.",
+        "plan": "Students will be familiar with the problems of supervised, semi-supervised, unsupervised, and structural machine learning as formulated as mathematical optimization problems. They will understand the complexity of these problems and be able to prove this complexity themselves using methods from theoretical computer science. They are familiar with efficient local search algorithms for learning decision trees, logistic regression, correlation clustering, linear ordering, as well as for inference and learning in graphical models with factor graphs, and are able to implement and apply these algorithms themselves. Students are familiar with the structure of simple artificial neural networks as well as the forward and backward propagation algorithms, and are able to implement and apply these algorithms on their own. They can present research findings in English.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-COR-NUM",
+      "titre": "Basic Numerical Methods",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers floating-point arithmetic, rounding errors, cancellation, numerical interpolation using the Lagrange, Newton, Aitken-Neville, Hermite, and spline methods, numerical solution of linear and nonlinear equations and systems of equations, Taylor series expansions, finite differences and their approximation errors, explicit and implicit time integrators, numerical stability, direct and iterative algorithms for matrix inversion, numerical integration, discrete Fourier transforms, matrix decomposition, solvers for the Poisson equation, and fundamentals of numerical methods for partial differential equations.",
+        "plan": "Upon completion of the module, students will have mastered the fundamentals of numerical mathematics and numerical simulation methods. They will have a theoretical understanding of how a computer performs calculations using finite-precision floating-point numbers, the errors and inaccuracies that can arise in the process, and how to mitigate and control these. They will be familiar with fundamental numerical methods for solving and simulating mathematical models, models in linear algebra, and ordinary and partial differential equations. They will be able to estimate the approximation errors of these methods and determine their computational complexity, and will be capable of implementing the methods themselves, adapting them to specific applications, and optimizing them.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-COR-SAP",
+      "titre": "Stochastics and Probability",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers conditional probabilities, normal distributions and scale-free distributions, transformation of random variables, simulation of pseudo- and quasi-random numbers, Markov chains and their matrix representation, mixing times, Monte Carlo methods—in particular convergence, the law of large numbers, variance reduction, Rao-Blackwell, Importance sampling, Markov chain Monte Carlo using Metropolis-Hastings and Gibbs samplers, random processes and Brownian motion—in particular, properties in 1, 2, 3, and more dimensions—connection to the diffusion equation, stochastic differential equations—in particular, nonlinear transformations of Brownian motion, Ito calculus, Ornstein-Uhlenbeck process, and other solvable equations, numerical simulation of stochastic differential equations, in particular strong and weak error estimates, Euler-Maruyama scheme, Milstein scheme, stochastic optimization algorithms, and exact stochastic simulation algorithms for reaction networks.",
+        "plan": "Upon completion of the module, students will have mastered the fundamentals of stochastic modeling and simulation. They will be able to independently implement stochastic algorithms and formulate new ones.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-COR-VIZ",
+      "titre": "Data Visualization",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers the fundamentals of data visualization, focusing on the representation of different types of data as visual attributes and insights into human visual perception.",
+        "plan": "Students will master the fundamentals and practices of scientific visualization of measurement and experimental data as well as simulation results. They will understand the fundamentals of visual perception and its influence on the design of visualizations. Students will be able to confidently specify data by dimension, feature types, and structure, and select appropriate visual attributes for a given specification. They are familiar with the most important forms of visualization for two-, three-, and multidimensional observation spaces, as well as for scalar, vector, tensor, and multidimensional feature values. They are able to select appropriate techniques for the respective visualization task. Students are familiar with basic presentation and interaction techniques and can implement them at a fundamental level in an interactive visual analysis system. They are familiar with the most important visualization frameworks, have gained practical experience with them, and are able to select them appropriately for the task at hand.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-ABI",
+      "titre": "Applied Bioinformatics",
+      "credits": null,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers the fundamentals of sequence comparison, particularly algorithms such as the Levenshtein distance, dynamic programming, global and local alignment, substitution matrices, and multiple sequence alignment.",
+        "plan": "Students will master the methodological fundamentals of sequence analysis and other bioinformatics algorithms. They will be familiar with key algorithms and will be able to classify, analyze, and evaluate them in terms of their objectives and efficiency.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-APSS",
+      "titre": "Advanced Problem Solving and Search",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers uninformed and informed search, local search, stochastic hill climbing, simulated annealing, tabu search, constraint satisfaction problems, evolutionary and genetic algorithms, answer set programming, and structural decomposition techniques such as tree and hypertree decompositions.",
+        "plan": "Students will become familiar with scientific methods for addressing complex combinatorial and search problems relevant to applications in computer science. They will understand the formal modeling of these problems and be familiar with methods for solving them. They will be able to formally analyze the computational properties of these problems and associated algorithms.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-ARCCAM",
+      "titre": "Applied Robotics and Control for Cooperative and Autonomous Mobility",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers experimental learning with mobile robots in a full-scale laboratory, focusing in particular on the fundamentals of traffic phenomena as they relate to traffic safety, traffic congestion, and emissions; the state of the art in autonomous driving systems; the architecture of autonomous driving systems; key components such as sensors, control systems, and communication technologies; examples of Cooperative Adaptive Cruise Control (CACC), as well as programming and testing robot systems in a Miniature Connected, Cooperative, and Automated Mobility Lab (MiniCCAM). Additional topics include the fundamentals of cooperative control theory, particularly the implementation of a controller in a multi-robot system, performance testing of controllers, and the documentation of performance tests and controller evaluations.",
+        "plan": "Students will be familiar with fundamental theories of robotics and control engineering and will be able to identify and explain basic phenomena in traffic systems with regard to inefficiencies, risks, and environmental impacts; describe the architecture and functionality of key components of autonomous driving systems; apply robotics and control theories to program and test mobile robots in a miniature laboratory, design and implement a controller in a mobile robot to solve a traffic problem, and evaluate the performance of a controller.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-CAI",
+      "titre": "Conversational Artificial Intelligence",
+      "credits": 5,
+      "heures": "2 h de séminaire par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers methods in the field of dialogue-based artificial intelligence.",
+        "plan": "Students will be able to independently acquire knowledge of methods in the field of Conversational Artificial Intelligence from the literature and present this knowledge in English.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-CLC",
+      "titre": "Closed-Loop Control in Networked Control Systems",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers concepts, specific implementations, and methods for evaluating networked systems with control loops.",
+        "plan": "Students will become familiar with the concepts and specific designs of networked systems with control loops. They will be able to design such systems and evaluate their performance and characteristics.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-CV",
+      "titre": "Computer Vision",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers color spaces, elementary linear and nonlinear operators in image analysis, the problem of image classification, artificial neural networks, convolutional networks, forward and backward propagation algorithms, image segmentation as an optimization problem, local search algorithms for image segmentation, object detection as an optimization problem, local search algorithms for object detection, object tracking as an optimization problem, and local search algorithms for object tracking.",
+        "plan": "Students will become familiar with basic linear and nonlinear operators used in image analysis and will be able to implement and apply them independently. They will understand the problems of image classification, image segmentation, object detection, and object tracking in their mathematical formulations. They will be familiar with local search algorithms for these problems and will be able to implement them independently and apply them to image data. Students are familiar with and understand the mathematical concepts of artificial neural networks and convolutional networks. They are familiar with and understand the forward and backward propagation algorithms used in machine learning for deep artificial neural networks and are able to apply these algorithms to the problem of image classification. They can present subject-specific results in English.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-DCD",
+      "titre": "Digital Circuit Design",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers the analysis, sizing, and optimization of basic digital combinational and sequential elements based on current semiconductor technologies, such as CMOS and BiCMOS; the design of complex logic functions in the form of arithmetic-logic circuits, such as ALUs, shifters and multipliers; finite-state machines; flip-flop and oscillator circuits; digital architecture and system concepts such as register-transfer logic, memory architectures—in particular DRAM, SRAM, EPROM, and mixed-signal circuits, such as ADCs, DACs, and interfaces, as well as methodologies for designing complex digital and mixed-signal systems, such as behavioral description, optimization, and validation.",
+        "plan": "Students will understand the functioning and fundamental design principles of digital circuits. Building on their knowledge of active semiconductor device models, they will learn the systematic design and analysis of basic digital and mixed-signal circuits. They understand the architectural and system concepts of complex digital systems and are familiar with the circuit-level characteristics of nanoscale CMOS technologies, methods for reducing power dissipation, measures to increase processing speed in high-speed circuits and interfaces, and the consideration of statistical effects of manufacturing technologies.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-DDA",
+      "titre": "Digitization and Data Analytics",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers current approaches to analyzing large data sets (big data) for specific computer architectures, as well as processing in the context of high-performance computing (HPC); various data analytics approaches and their application in the HPC environment. Additional topics include data analytics frameworks, fundamentals of statistical analysis, machine learning methods, and selected applications.",
+        "plan": "Students will understand various concepts related to data storage and metadata collection and will be able to develop data management strategies for existing datasets. Students will be familiar with and understand various methods of data preprocessing, exploratory data analysis, and machine learning; they will be able to assess the strengths and weaknesses of these methods in relation to given data and apply them using current software frameworks both locally and on an HPC infrastructure.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-DLVFA",
+      "titre": "Deep Learning for Vision - Foundations and Applications",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers basic concepts of deep learning for image data, including fundamental architectures such as CNNs and ViTs, as well as training paradigms such as supervised and unsupervised learning. Additional topics include applications in various scientific disciplines and the practical implementation of these methods.",
+        "plan": "Students will learn about deep learning architectures for computer vision and become familiar with scientific applications such as object recognition, tracking, and segmentation. They will be able to implement and train deep learning models in order to apply modern methods specifically to their own image processing problems.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-FVR",
+      "titre": "Foundations of Virtual Reality",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers definitions and the history of immersive media and related concepts; the fundamentals of visual, auditory, haptic, and multisensory perception; head tracking and head-mounted displays; 3D tracking; spatial audio and haptic interfaces; embodiment; social presence; software architectures; and world models for immersive in-situ simulations.",
+        "plan": "Students will learn the fundamentals of virtual reality and immersive media technologies. This includes knowledge of the perceptual and psychological foundations of immersive media and a basic understanding of the technical challenges involved in developing immersive systems and experiences.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-GMA",
+      "titre": "Geometric Modeling and Animation",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers surface representations using point-based, implicit, and subdivision-based representations, 3D scans, including a discussion of scanning methods and scan processing algorithms; skeleton-based object representations using mathematical representations for rigid-body transformations; representations for articulated objects; fundamentals of inverse kinematics; and algorithms for extracting skeleton representations. Additional content includes character animation and various techniques for representing and animating virtual humans.",
+        "plan": "Students will gain an overview of the hardware and algorithms required to create an animatable digital representation of a human character. They will gain an overview of surface representations and become familiar with the basic algorithms used to analyze and visualize these surface representations. They will be able to assess which 3D scanning technology is best suited for a given application. They are familiar with the algorithms required to generate surface models from 3D scans. They understand the mathematical representations for rigid-body transformations and can apply them to the articulation of 3D models. They have an overview of character animation techniques and know how to convert a simulated surface into a character animation.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-IIV",
+      "titre": "Interactive Information Visualization",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers advanced techniques in information visualization and key concepts in the interactive visualization of multivariate data, as well as networks and hierarchies. The focus is on concepts for exploring and analyzing large data and information spaces, coordinated visualization views, zoomable user interfaces, focus-and-context techniques, and magic lenses. Additional topics include modern visualization environments with very large and very small displays— as well as combinations thereof—mobile devices, immersive mixedreality solutions, and physical data representations.",
+        "plan": "Students will acquire practical knowledge in the field of interactive information and data visualization and master key techniques and fundamental principles related to modern computer environments. They will be able to evaluate existing information visualization solutions and select or develop appropriate visualization and interaction techniques tailored to specific tasks and users. Students can apply modern information visualization techniques and implement various concrete interactive visualization techniques in accordance with the current state of research.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-PBG",
+      "titre": "Physics-Based Graphics",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers physical fundamentals such as the numerical solution of differential equations, global illumination, and physically based simulation. The section on global illumination includes the rendering equation, models for surface representation and light sources, as well as stochastic and cache-based solution methods for the rendering equation. In the area of physically based simulation, the module covers simulation techniques for rigid bodies, including collision handling, as well as selected topics from the fields of fluid simulation, clothing simulation, and soft-body simulation.",
+        "plan": "Students will gain an overview of the application of physics in computer graphics. They will be familiar with Newton’s axioms and the most important laws of motion. They will be able to derive equations of motion. They are familiar with the rendering equation in various forms, can explain its individual components in detail, and can derive the relationships between different forms. They are proficient in Monte Carlo and cache-based solution methods and can implement them and analyze them in terms of runtime, error, and bias. They are familiar with models for reflection off surfaces as well as for emission and can assess which materials and light sources can be approximated using these models. You are familiar with the fundamentals of physically based animation, can numerically solve ordinary differential equations, and know which phenomena are simulated using particles in computer graphics. You are familiar with rigid-body modeling in detail and know how to handle collisions. In fluid simulation, you are familiar with the Navier-Stokes equations as well as efficient solution methods for incompressible fluids that are suitable for fast simulation.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-PM",
+      "titre": "Particle Methods",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers particle methods for discrete systems, particle methods for continuous systems, time integration methods for particle methods, efficient data structures for particle methods, efficient neighborhood searches, discretization of differential operators using particles, and hybrid particle-grid methods.",
+        "plan": "Students will master the fundamentals of the particle methods algorithm class. They will be able to independently implement and use particle methods for simulations of both discrete and continuous models. They will understand the mathematical and numerical foundations of particle methods and will be able to implement them in computer programs using efficient data structures.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-RL",
+      "titre": "Robot Learning",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers the fundamentals of classical control theory, machine learning methods in robotics—such as optimization, supervised learning for robotics, and reinforcement learning—as well as problems and applications of machine learning methods in robotics, including navigation, manipulation, locomotion, and multi-agent systems.",
+        "plan": "Students will acquire in-depth knowledge of machine learning methods in the field of robotics and will be able to independently apply these methods. They will be able to mathematically describe machine learning problems in robotics, implement algorithms to solve these problems on their own, and empirically and quantitatively evaluate the application of these algorithms in the context of specific applications.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-Sim",
+      "titre": "Practical Aspects of Simulation",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h de laboratoire par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers the modeling of systems across multiple physical domains. In particular, the concept of flow and difference variables, the fundamentals of numerical time-step integration of systems of ordinary differential equations and systems of differential-algebraic equations, key aspects of real-time simulation of systems, the modeling of multibody systems using a commercial simulation tool, and the use of the simulation tool through the independent development of models, their simulation, and the interpretation of results.",
+        "plan": "Students will learn the fundamentals of coupled simulation of systems across multiple physical domains as well as real-time simulation. Furthermore, students will be able to use a commercial MKS simulation program, specifically to independently create models, perform simulation calculations, and analyze and interpret results.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-SysDyn",
+      "titre": "System Dynamics",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers the fundamental methods of theoretical modeling and the description of systems in the time and frequency domains using Fourier and Laplace transforms; the transfer characteristics of systems using the input-output model; the state-space formulation of dynamic systems; time-discrete methods; and the fundamentals of linear state-space control.",
+        "plan": "Students will acquire fundamental knowledge of system dynamics and will be able to describe the dynamics of mechanical systems and systems in other physical domains, as well as calculate and identify their behavior.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-TSP",
+      "titre": "Touch Sensing and Processing",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers the fundamentals of the psychology of the sense of touch, touch-sensing hardware, simulation of touch, touch sensing, touch processing, touch-based control, and applications of touch sensing, touch processing, and touch-based control.",
+        "plan": "Students will gain in-depth knowledge of touch-sensing and touchprocessing techniques. They will be able to independently implement these techniques algorithmically. They will be able to apply these algorithms in practice, on specific touch-sensing hardware, and to specific problems, and will be able to empirically and quantitatively evaluate the algorithms in relation to their application.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-UI1",
+      "titre": "User Interface Engineering",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h d’exercices par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers the development of innovative, more natural user interfaces—such as those based on gesture or eye tracking— and the associated requirements, development processes, and HCI techniques, with a focus on scenario-based design and user experience design. Additional content includes engineering-centered approaches as well as creative design phases. These phases involve the creation of sketches and early prototypes.",
+        "plan": "Students will become familiar with the requirements and techniques for developing innovative, natural user interfaces. In particular, they will master the techniques of scenario-based and user experience design. They will be able to apply the concepts and techniques for developing innovative user interfaces in practice.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-UI2",
+      "titre": "Advanced User Interfaces",
+      "credits": 5,
+      "heures": "2 h de cours, 2 h de séminaire par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers the development of so-called post-WIMP or natural user interfaces, which are based on real-world experiences. The focus is on gestural and tactile application control, interactive interfaces, and mixed-reality environments. Additional content includes technologies and interaction principles for various input modalities, including multitouch, freehand gestures, pen interaction, and eye tracking, each in relation to international research.",
+        "plan": "Students will acquire knowledge of fundamental hardware technologies, tracking methods, interaction principles, implementation options, and application examples for natural user interfaces. They will be able to conduct scientific research in the promising field of human-computer interaction. Students will be able to critically analyze the latest and most influential articles in the topics covered.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "CMS-TRK-VR",
+      "titre": "Virtual Reality",
+      "credits": 5,
+      "heures": "2 h de cours par semaine, 20 h de projet",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The module covers selected techniques, methods, and current technologies used in virtual reality, the role of AI in virtual reality, audio recording and playback technologies—in particular, binaural technology, stereophony, ambisonics, wavefield synthesis, and the implementation of room acoustic models—as well as sound synthesis methods, haptic devices, haptic perception, and visual output devices—in particular, VR headsets, head-mounted displays, and cave environments.",
+        "plan": "Students will gain knowledge and understanding of the technological foundations, basic principles, and technical terminology of virtual reality, particularly the design and functioning of virtual environments and the integration of virtual reality and artificial intelligence. They will be able to design acoustic, haptic, and visual sensors, actuators, and systems, and will be familiar with the development and application of VR systems in education, industry, telesurgery, teletherapy, and nursing. Students will be able to identify and understand problems in this field of application and develop solutions.",
+        "langue": "en",
+        "source": {
+          "url": "https://tu-dresden.de/ing/informatik/ressourcen/dateien/cms/ordnungen-1/ModuleDescriptions_EN.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "80123221d369de680238323bfd7dd8cd1e8bfde46f97336b829e4a5d385528e6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    }
+  ]
+}

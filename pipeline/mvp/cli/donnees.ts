@@ -31,6 +31,7 @@ import {
   PROGRAMME_ACTIF,
   REGISTRE_GRILLES,
   RELECTURE,
+  TRADUCTIONS,
   PARTENAIRES,
   UNIVERSITES,
   UNIVERSITES_RETENUES,
@@ -41,6 +42,7 @@ import { calculerCorrespondances, coursComparables, fermeturesCyclesSup } from '
 import { lireCollecte, relireCopiesBrutes, versFichierCoursHotes } from '../partenaires/coursHotes.js';
 import { rapportCorrespondances, type ResumeUniversite } from '../partenaires/rapportCorrespondances.js';
 import { ajouterRelectures, empreintePaire, lireRelecture } from '../partenaires/relecture.js';
+import { ajouterTraductions, lireTraductions } from '../partenaires/traductions.js';
 import { lireUniversites } from '../partenaires/universites.js';
 import { dernieresCohortes, lireCheminements, versCohortes } from '../poly/cheminements.js';
 import { rapportControle } from '../poly/controle.js';
@@ -78,10 +80,11 @@ async function main(): Promise<void> {
   // Cours des universités ; le texte des fiches POSTECH est relu dans data/raw (hors git).
   const fermetures = fermeturesCyclesSup(JSON.parse(readFileSync(UNIVERSITES, 'utf8')), CYCLES_SUP_FERMES);
   const ferme = (u: string): boolean => fermetures.some((f) => f.universite === u);
+  const traductions = lireTraductions(TRADUCTIONS);
   const collectes = await Promise.all(
     UNIVERSITES_RETENUES.map(async (u) => {
       const collecte = await relireCopiesBrutes(lireCollecte(join(DOSSIER_COLLECTE_HOTES, `${u}.json`)), DOSSIER_COPIES_HOTES);
-      return ajouterCatalogue(collecte, lireCatalogue(u), LISTES_DE_SESSION.has(u));
+      return ajouterTraductions(ajouterCatalogue(collecte, lireCatalogue(u), LISTES_DE_SESSION.has(u)), traductions);
     }),
   );
   for (const c of collectes) {

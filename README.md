@@ -14,13 +14,14 @@ Montréal, tu vois où partir et quels cours y faire, et chaque chiffre mène à
 3. **Université.** Un globe, puis une fiche : places, moyenne exigée, tests de langue, nombre de candidats.
 4. **Correspondance.** Pour chaque cours, les cours d'accueil qui lui ressemblent, les notions couvertes, celles qui
    manquent, et le lien vers la description officielle. Tu retiens celui que tu veux.
-5. **Bilan.** Ton plan d'échange : cours retenus, crédits, sources et prochaine démarche, à imprimer ou à enregistrer
-   en PDF.
+5. **Bilan.** Ton plan d'échange : cours retenus, crédits, sources et prochaine démarche, à imprimer, à enregistrer
+   en PDF ou à copier en texte.
 
 **Couvert aujourd'hui :** génie logiciel, 5 cohortes (28 grilles), 136 universités partenaires sur le globe, dont 24
-en Asie et 28 en Europe avec leurs cours. En Asie hors Corée du Sud, seuls les cours donnés en anglais sont repris ; en Europe,
+en Asie et 42 en Europe avec leurs cours. En Asie hors Corée du Sud, seuls les cours donnés en anglais sont repris ; en Europe,
 ceux donnés en anglais ou en français ([Asie](data/preuves/langue-asie.md), [Europe](data/preuves/langue-europe.md)). Des 107 cours
-de Poly comparés, 74 ont au moins un équivalent. La page « Équivalences » les donne tous, cours par cours.
+de Poly comparés, 76 ont au moins un équivalent. La page « Équivalences » les donne tous, cours par cours, et la page
+« Comparer » met jusqu'à trois universités côte à côte.
 
 ## Comment ça marche
 
@@ -89,7 +90,7 @@ très mal décrit peut rester caché.
 
 ## Limites
 
-- Un seul programme. Les cours d'accueil couvrent 52 partenaires en Asie et en Europe ; les 84 autres n'ont que leur fiche.
+- Un seul programme. Les cours d'accueil couvrent 66 partenaires en Asie et en Europe ; les 70 autres n'ont que leur fiche.
 - Une paire de cours n'est lue que si les deux descriptions se ressemblent assez : quelques équivalences peuvent manquer.
 - Les catalogues officiels d'Universiti Malaya, d'UTM et de Chulalongkorn datent de 2020 à 2024 : un cours peut avoir changé.
 - Les cours au choix et les cours spécialisés des grilles ne sont pas encore proposés.

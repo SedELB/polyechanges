@@ -48,11 +48,11 @@ export function fichiersEquivalences(db: Base): FichierEquivalences[] {
   });
 }
 
-/** Par université partenaire : cours lus et cours de Poly qui y ont un équivalent, ou la raison de l'absence de cours. */
+/** Par université partenaire : cours comparés et cours de Poly qui y ont un équivalent, ou pourquoi rien n'est comparé. */
 export function couvertureUniversites(db: Base, raisons: Record<string, string>): Record<string, CouvertureUniversite> {
   const lignes = db
     .prepare(
-      `SELECT u.id, (SELECT count(*) FROM cours c WHERE c.universite = u.id) AS cours,
+      `SELECT u.id, (SELECT count(*) FROM cours c WHERE c.universite = u.id AND c.non_compare IS NULL) AS cours,
               (SELECT group_concat(DISTINCT e.sigle) FROM equivalents e WHERE e.id_universite = u.id) AS sigles
        FROM universites u ORDER BY u.id`,
     )
