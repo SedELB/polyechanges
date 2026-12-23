@@ -16,7 +16,7 @@ const VIRAGE = 8;
 const VOIE = 6;
 
 const ORDRE_TRIMESTRE: Record<Trimestre, number> = { automne: 0, hiver: 1, ete: 2 };
-export const NOM_TRIMESTRE: Record<Trimestre, string> = { automne: 'Automne', hiver: 'Hiver', ete: 'Été' };
+const NOM_TRIMESTRE: Record<Trimestre, string> = { automne: 'Automne', hiver: 'Hiver', ete: 'Été' };
 
 export interface Colonne {
   annee: number;
@@ -208,6 +208,10 @@ function trace(a: Place, b: Place, voie: number): string {
     `Q${xm},${couloir} ${xm},${couloir + sens * VIRAGE}V${yb - sens * VIRAGE}Q${xm},${yb} ${xm + VIRAGE},${yb}H${b.x}`
   );
 }
+
+/** « Trimestre 7 », ou « Automne, année 4 » quand le PDF ne numérote pas ses trimestres. */
+export const nomTrimestre = (p: PositionGrille | null): string =>
+  p ? (p.libelle ?? `${NOM_TRIMESTRE[p.trimestre]}, année ${p.annee}`) : 'Sans trimestre précis';
 
 /** Titre d'une section à compléter, sans les crédits (affichés à part) ni la mention « Suggestion » du PDF. */
 export function titreSection(s: SectionVide): string {

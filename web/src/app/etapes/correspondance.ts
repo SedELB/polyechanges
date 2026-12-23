@@ -10,6 +10,7 @@ import { Icone } from '../commun/icone';
 import { donneesDe, ensemble } from '../commun/lecture';
 import { MessagesService } from '../commun/messages';
 import { Suite } from '../commun/suite';
+import { blocsFaisables, nombreFaisables } from '../correspondance/faisables';
 import { nonComparees } from '../correspondance/non-comparees';
 import { avisCourt, PaireCours } from '../correspondance/paire';
 import { recommandations, separerCorrespondances } from '../donnees/correspondances';
@@ -84,6 +85,15 @@ export class EtapeCorrespondance {
     };
   });
 
+  /** Combien de cours au choix, pour les cases de la grille, ont un équivalent ici. */
+  protected readonly auChoixFaisables = computed(() => {
+    const options = this.dossier.options();
+    const grille = this.dossier.grille();
+    if (!options || !grille) return 0;
+    const couverts = new Set(this.dossier.siglesCouverts(this.idUniversite() ?? ''));
+    return nombreFaisables(blocsFaisables(this.dossier.cases(), options, grille, couverts, this.dossier.choix()));
+  });
+
   /** Le meilleur équivalent de chaque cours en échange qui n'a rien de retenu ; un cours d'accueil ne sert qu'une fois. */
   protected readonly meilleurs = computed<Correspondance[]>(() => {
     const lignes = this.dossier.lignes();
@@ -156,6 +166,10 @@ export class EtapeCorrespondance {
 
   constructor() {
     this.dossier.demanderUniversites();
+    // Le nombre de cours au choix faisables arrive après les cours de la grille : il ne les retarde pas.
+    effect(() => {
+      if (this.listes()) untracked(() => this.dossier.demanderOptions());
+    });
     // Le cours ouvert par l'utilisateur reçoit le focus : il est lu, et visible sur téléphone.
     effect(() => {
       const sigle = this.coursAdresse();

@@ -82,7 +82,7 @@ describe('remplir une case de la grille', () => {
     await agir('OPT3');
     expect(ligne('OPT2')).toContain('Case pleine');
     expect(texte(laCase(SPE))).toContain('7 cr. sur 6 Changer');
-    expect(texte(panneau()?.querySelector('.jauge.alerte'))).toContain('7 cr. choisis sur 6');
+    expect(texte(panneau()?.querySelector('app-jauge .alerte'))).toContain('7 cr. choisis sur 6');
     await agir('OPT3');
     expect(ligne('OPT2')).toContain('Choisir');
     expect(element.querySelector('[data-sigle="OPT3"]')).toBeNull();

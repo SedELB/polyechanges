@@ -18,7 +18,7 @@ Mesures du 22 décembre 2026, site en local, données réelles (génie logiciel,
 
 Mesures du 23 décembre 2026, panneau des cours au choix ouvert : `axe-core` sans problème à 1280 px (clair et sombre) et à
 375 px (sombre) ; aucun défilement horizontal à 375, 768, 1024 et 1280 px ; ouverture, choix et fermeture au clavier, avec
-retour du focus à la case.
+retour du focus à la case. Mêmes mesures, même résultat, pour la page des cours au choix faisables à une université.
 
 | Critère | Ce qui est fait | Preuve | |
 |---|---|---|---|

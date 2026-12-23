@@ -10,7 +10,7 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { type CoursOption, LIBELLES_NON_COMPARE, type ListeCours, type PositionGrille } from '@shared/mvp';
+import { type CoursOption, LIBELLES_NON_COMPARE, type ListeCours } from '@shared/mvp';
 import { EcranService } from '../commun/ecran';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
@@ -34,7 +34,8 @@ import {
   poser,
   retirer,
 } from './auChoix';
-import { NOM_TRIMESTRE, type SectionPlacee, titreSection } from './disposition';
+import { nomTrimestre, type SectionPlacee, titreSection } from './disposition';
+import { Jauge } from './jauge';
 import { phraseExigences } from './textes';
 
 /** Un cours qu'on peut mettre dans la case. */
@@ -49,16 +50,13 @@ interface LigneOption {
 
 const universites = (n: number): string => `${n} université${n > 1 ? 's' : ''}`;
 
-const nomTrimestre = (p: PositionGrille | null): string =>
-  p ? (p.libelle ?? `${NOM_TRIMESTRE[p.trimestre]}, année ${p.annee}`) : 'Sans trimestre précis';
-
 /**
  * Les cours qui peuvent remplir une case de la grille, les mieux couverts à l'étranger d'abord. À côté de la grille sur
  * ordinateur, qui reste cliquable ; par-dessus sur téléphone.
  */
 @Component({
   selector: 'app-panneau-case',
-  imports: [EtatLecture, Icone, SourceLien, ZoneMessage],
+  imports: [EtatLecture, Icone, Jauge, SourceLien, ZoneMessage],
   templateUrl: './panneau.html',
   styleUrl: './panneau.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

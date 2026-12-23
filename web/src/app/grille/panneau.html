@@ -1,5 +1,3 @@
-@let credits = place().section.credits;
-@let poses = place().poses;
 <dialog
   #dialogue
   aria-labelledby="titre-case"
@@ -13,12 +11,7 @@
       <p class="secondaire">{{ trimestre() }}</p>
     </div>
     <button type="button" class="bouton" (click)="fermer.emit()">Fermer</button>
-    @if (credits !== null) {
-      <div class="jauge" [class.alerte]="poses > credits">
-        <p class="petit">{{ poses }} cr. choisis sur {{ credits }}</p>
-        <div class="barre" aria-hidden="true"><span [style.width.%]="(100 * poses) / credits"></span></div>
-      </div>
-    }
+    <app-jauge [poses]="place().poses" [credits]="place().section.credits" />
   </header>
 
   <div class="contenu" tabindex="-1">
