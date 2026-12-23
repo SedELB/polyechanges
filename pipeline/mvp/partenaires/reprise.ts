@@ -45,8 +45,14 @@ export const LIEN_DE_REUNION = /\s*https?:\/\/(?:[\w-]+\.)*(?:meet\.google\.com|
 /** Retire les liens vers une salle de cours en ligne : n'importe qui pourrait y entrer. Le reste du texte ne change pas. */
 export const sansLienDeReunion = (texte: string): string => texte.replace(LIEN_DE_REUNION, '');
 
+/** Une phrase qui contient une adresse courriel ; un point suivi d'une lettre ne finit pas la phrase. */
+const PHRASE_AVEC_COURRIEL = /(?:[^.!?\n@]|\.(?=\S))*[\w+-]@[\w-]+\.[a-z](?:[^.!?\n]|\.(?=\S))*[.!?]?/gi;
+
+/** Une description sans ses consignes pratiques : ni salle de cours en ligne, ni phrase qui donne un courriel. */
+export const sansAdresse = (texte: string): string => sansLienDeReunion(texte).replace(PHRASE_AVEC_COURRIEL, '');
+
 function descriptionDe(c: CoursPremierSite, source: { url: string; consulteLe: string }): CoursCollecte['description'] {
-  const publie = sansLienDeReunion(c.description ?? '').trim();
+  const publie = sansAdresse(c.description ?? '').trim();
   if (publie.length < 20) return null;
   const texte = partieAnglaise(publie) ?? publie;
   return { texte, plan: null, langue: langueDe(texte), source: { ...source, sha256: c.snapshotSha256 } };

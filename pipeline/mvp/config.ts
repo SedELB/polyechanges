@@ -66,7 +66,7 @@ export const UNIVERSITES_COREE = ['kaist-kr', 'korea-kr', 'postech-kr', 'snu-kr'
 
 /**
  * Universités d'Asie dont les listes de cours donnés en anglais (informatique, génie électrique, mathématiques) étaient
- * déjà lues par le premier site : reprises de la branche `nuit/partenaires` par `npm run cours-asie`.
+ * déjà lues par le premier site : reprises de la branche `nuit/partenaires` par `npm run cours-repris`.
  */
 export const UNIVERSITES_REPRISES = [
   'cityu-hk', 'doshisha-jp', 'nagoya-jp', 'ncku-tw', 'ntu-tw', 'ntust-tw', 'nycu-tw', 'sciencetokyo-jp', 'sjtu-cn', 'tohoku-jp', 'tongji-cn',
@@ -88,15 +88,36 @@ export const UNIVERSITES_LUES = [
   'vinuniversity-vn',
 ] as const;
 
+/** Universités d'Europe déjà lues par le premier site (cours donnés en anglais) : mêmes branche et commande que l'Asie. */
+export const UNIVERSITES_REPRISES_EUROPE = [
+  'aalto-university-fi',
+  'chalmers-tekniska-hogskola-se',
+  'ecole-polytechnique-federale-epf-lausanne-ch',
+  'kungliga-tekniska-hogskolan-kth-se',
+  'lunds-universitet-se',
+  'uppsala-universitet-se',
+] as const;
+
+/** Universités d'Europe lues dans leurs catalogues officiels depuis le 23 déc. 2026 : `npm run lire-europe`. */
+export const UNIVERSITES_LUES_EUROPE = [] as const;
+
 /**
  * Universités dont les cours sont comparés et affichés, une fois leurs paires relues à l'aveugle. Hors de Corée,
  * seulement les cours donnés en anglais (22 déc. 2026) ; preuves dans data/preuves/langue-asie.md.
  */
-export const UNIVERSITES_RETENUES = [...UNIVERSITES_COREE, ...UNIVERSITES_REPRISES, ...UNIVERSITES_LUES] as const;
+export const UNIVERSITES_RETENUES = [
+  ...UNIVERSITES_COREE,
+  ...UNIVERSITES_REPRISES,
+  ...UNIVERSITES_LUES,
+  ...UNIVERSITES_REPRISES_EUROPE,
+  ...UNIVERSITES_LUES_EUROPE,
+] as const;
 
 
 /** Copies brutes des pages officielles lues pour les cours des universités (non versionnées, comme data/raw). */
 export const DOSSIER_COPIES_HOTES = 'data/raw/mvp-cours-hotes';
+/** Vecteurs déjà calculés par le modèle (non versionnés) : `npm run donnees` ne lit que les textes nouveaux. */
+export const DOSSIER_VECTEURS = 'data/raw/vecteurs';
 
 /** Cours des universités tels que collectés, avec leurs descriptions (versionnés ; lus par `npm run donnees`). */
 export const DOSSIER_COLLECTE_HOTES = 'data/mvp/cours-hotes';
@@ -150,7 +171,11 @@ export const DESCRIPTIONS_NOMINATIVES: Record<string, string[]> = {
   'ntu-tw': ['CSIE5648', 'EE2011', 'EE5055', 'MATH5383'],
   'nycu-tw': ['EEIE30010', 'EEIE30089', 'IIAI30013'],
   'sciencetokyo-jp': ['EEE.D431'],
+  'ecole-polytechnique-federale-epf-lausanne-ch': ['CS-463', 'CS-727', 'EE-735'],
 };
 
-/** Texte des descriptions nominatives (non versionné, écrit par `npm run cours-hotes` et `npm run cours-asie`). */
+/** Texte des descriptions nominatives (non versionné, écrit par `npm run cours-hotes` et `npm run cours-repris`). */
 export const TEXTES_HORS_GIT = `${DOSSIER_COPIES_HOTES}/textes-hors-git.json`;
+
+/** Pourquoi les cours d'une université partenaire ne sont pas sur le site (vérifié, une phrase montrée à l'étudiant). */
+export const UNIVERSITES_NON_LUES = 'data/mvp/universites-non-lues.json';

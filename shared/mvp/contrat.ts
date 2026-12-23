@@ -216,6 +216,8 @@ export type ComparaisonCoursHote =
   | 'description-absente'
   | 'description-coreen-seulement'
   | 'description-chinois-seulement'
+  | 'description-francais-seulement'
+  | 'description-autre-langue'
   | 'cycles-superieurs-fermes';
 
 /** Un cours publié par une université partenaire. */
@@ -240,11 +242,14 @@ export interface CoursHote {
    * l'utilisateur, 14 déc. 2026).
    */
   niveau: 'premier-cycle' | 'cycles-superieurs' | null;
+  /** Langues d'enseignement telles que publiées, présentes pour l'Europe (cours donnés en anglais ou en français). */
+  langues?: ('en' | 'fr')[];
   /**
    * Le cours a-t-il été comparé aux cours des grilles ? `'comparee'`, sinon la raison (décisions du 14 et du
    * 15 déc. 2026) : `'description-absente'` (aucune page lue ne la publie), `'description-coreen-seulement'` (le
    * modèle du critère ne lit que l'anglais ; à afficher « Description en coréen seulement : non comparée »),
-   * `'description-chinois-seulement'` (même raison, universités de Taïwan),
+   * `'description-chinois-seulement'` (même raison, universités de Taïwan), `'description-francais-seulement'` et
+   * `'description-autre-langue'` (même raison, Europe),
    * `'cycles-superieurs-fermes'` (cours de cycles supérieurs d'une université qui les ferme aux étudiants de bac).
    */
   comparaison: ComparaisonCoursHote;
@@ -331,4 +336,61 @@ export interface FichierCorrespondances {
   critere: string;
   calculeLe: DateIso;
   correspondances: Correspondance[];
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Équivalences par cours de Poly, toutes universités confondues (tirées de la base SQL, `npm run base`)
+// ---------------------------------------------------------------------------------------------------------------
+
+/** Un cours de Poly et le nombre de ses équivalents. Fichier : `equivalences.json` (tableau). */
+export interface CoursPolyResume {
+  sigle: string;
+  titre: string;
+  credits: number | null;
+  /** Dans une grille de cheminement, ou seulement dans une liste de cours au choix. */
+  origine: 'grille' | 'choix';
+  /** Pourquoi le cours n'est pas comparé ; `null` s'il l'est. */
+  raison: RaisonNonCompare | 'orientation' | null;
+  /** Cours d'accueil dont la relecture juge l'équivalence élevée ou moyenne. */
+  equivalents: number;
+  elevees: number;
+  universites: number;
+  /** Codes de pays où il y a un équivalent. */
+  pays: string[];
+}
+
+/** Un cours d'accueil lié à un cours de Poly. */
+export interface Equivalent {
+  /** `Universite.id`. */
+  universite: string;
+  code: string;
+  titre: string;
+  credits: number | null;
+  heures: string | null;
+  niveau: CoursHote['niveau'];
+  langues?: ('en' | 'fr')[];
+  lien: string | null;
+  avis: JugementRelecture;
+  raison: string;
+  /** Notions couvertes, en % arrondi. */
+  pourcentage: number;
+  horsListe?: true;
+}
+
+/** Les équivalents d'un cours de Poly, du meilleur au moins bon. Fichier : `equivalences/<sigle>.json`. */
+export interface FichierEquivalences {
+  sigle: string;
+  equivalents: Equivalent[];
+  /** Sans aucun équivalent : les cours les plus proches, dont l'équivalence est jugée faible. */
+  pistes: Equivalent[];
+}
+
+/** Ce que le site sait des cours d'une université. Fichier : `couverture.json`, par identifiant d'université. */
+export interface CouvertureUniversite {
+  /** Nombre de cours lus dans son catalogue. */
+  cours: number;
+  /** Les cours de Poly qui y ont au moins un équivalent. */
+  sigles: string[];
+  /** Pourquoi aucun de ses cours n'est lu. */
+  raison?: string;
 }

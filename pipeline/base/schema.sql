@@ -1,0 +1,103 @@
+-- Base des liens entre les cours de Poly et ceux des universités partenaires (`npm run base`).
+-- Entièrement refaite à chaque fois à partir des fichiers versionnés : ne rien y écrire à la main.
+
+CREATE TABLE universites (
+  id    TEXT PRIMARY KEY,
+  nom   TEXT NOT NULL,
+  pays  TEXT NOT NULL,              -- code ISO, ex. « SE »
+  lat   REAL,
+  lng   REAL,
+  places TEXT,                      -- textes MoveOn, tels quels
+  gpa    TEXT,
+  tests  TEXT
+) STRICT;
+
+CREATE TABLE cours_poly (
+  sigle       TEXT PRIMARY KEY,
+  titre       TEXT NOT NULL,
+  credits     REAL,
+  heures      TEXT,
+  origine     TEXT NOT NULL CHECK (origine IN ('grille', 'choix')),
+  non_compare TEXT                  -- raison de ne pas comparer ; NULL si le cours est comparé
+) STRICT;
+
+CREATE TABLE notions (
+  sigle   TEXT NOT NULL REFERENCES cours_poly(sigle),
+  id      TEXT NOT NULL,
+  libelle TEXT NOT NULL,
+  PRIMARY KEY (sigle, id)
+) STRICT;
+
+CREATE TABLE cours (
+  id             INTEGER PRIMARY KEY,
+  universite     TEXT NOT NULL REFERENCES universites(id),
+  code           TEXT NOT NULL,
+  titre          TEXT NOT NULL,     -- titre affiché
+  titre_fr       TEXT,              -- notre traduction, quand le catalogue est traduit
+  titre_publie   TEXT NOT NULL,
+  description_fr TEXT,
+  description_en TEXT,
+  niveau         TEXT CHECK (niveau IN ('premier-cycle', 'cycles-superieurs')),
+  langues        TEXT,              -- « en », « fr » ou « en,fr » ; NULL si non dit
+  credits        REAL,
+  heures         TEXT,
+  lien           TEXT,              -- page officielle de la description
+  source         TEXT NOT NULL,
+  consulte_le    TEXT NOT NULL,
+  non_compare    TEXT,
+  UNIQUE (universite, code)
+) STRICT;
+
+CREATE TABLE categories (cle TEXT PRIMARY KEY, nom TEXT NOT NULL) STRICT;
+CREATE TABLE cours_categories (
+  cours     INTEGER NOT NULL REFERENCES cours(id),
+  categorie TEXT NOT NULL REFERENCES categories(cle),
+  rang      INTEGER NOT NULL,       -- 1 : la principale
+  PRIMARY KEY (cours, categorie)
+) STRICT;
+
+-- Un lien = un cours de Poly et un cours d'une université.
+CREATE TABLE liens (
+  sigle       TEXT NOT NULL REFERENCES cours_poly(sigle),
+  cours       INTEGER NOT NULL REFERENCES cours(id),
+  pourcentage REAL NOT NULL,        -- notions couvertes ÷ notions du cours de Poly
+  avis        TEXT CHECK (avis IN ('elevee', 'moyenne', 'faible', 'pas-equivalent')),  -- NULL : pas relu
+  raison      TEXT,
+  relu_le     TEXT,
+  hors_liste  INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (sigle, cours)
+) STRICT;
+CREATE INDEX liens_par_cours ON liens(cours);
+
+CREATE TABLE liens_notions (
+  sigle    TEXT NOT NULL,
+  cours    INTEGER NOT NULL,
+  notion   TEXT NOT NULL,
+  couverte INTEGER NOT NULL,
+  PRIMARY KEY (sigle, cours, notion),
+  FOREIGN KEY (sigle, cours) REFERENCES liens(sigle, cours),
+  FOREIGN KEY (sigle, notion) REFERENCES notions(sigle, id)
+) STRICT;
+
+-- Les équivalents d'un cours de Poly, du meilleur au moins bon : SELECT * FROM equivalents WHERE sigle = 'INF2010';
+CREATE VIEW equivalents AS
+SELECT l.sigle, p.titre AS titre_poly, u.pays, u.nom AS universite, u.id AS id_universite, c.code, c.titre,
+       c.credits, c.heures, c.niveau, c.langues, c.lien, l.avis, l.raison, l.pourcentage, l.hors_liste
+FROM liens l
+JOIN cours_poly p ON p.sigle = l.sigle
+JOIN cours c ON c.id = l.cours
+JOIN universites u ON u.id = c.universite
+WHERE l.avis IN ('elevee', 'moyenne')
+ORDER BY l.sigle, l.avis = 'moyenne', l.hors_liste, l.pourcentage DESC, u.nom, c.code;
+
+-- Combien d'équivalents a chaque cours de Poly, y compris ceux qui n'en ont aucun.
+CREATE VIEW couverture AS
+SELECT p.sigle, p.titre, p.credits, p.origine, p.non_compare,
+       count(e.code) AS equivalents,
+       count(CASE WHEN e.avis = 'elevee' THEN 1 END) AS elevees,
+       count(DISTINCT e.id_universite) AS universites,
+       count(DISTINCT e.pays) AS pays
+FROM cours_poly p
+LEFT JOIN equivalents e ON e.sigle = p.sigle
+GROUP BY p.sigle
+ORDER BY equivalents DESC, p.sigle;

@@ -5,7 +5,7 @@ import type { CoursLu } from './modele.js';
 
 /**
  * Universités d'Asie hors Corée : leurs cours donnés en anglais sont déjà lus dans `data/mvp/cours-hotes`
- * (`npm run cours-asie`, `npm run lire-asie`). Le catalogue les reprend sans rien télécharger.
+ * (`npm run cours-repris`, `npm run lire-asie`). Le catalogue les reprend sans rien télécharger.
  */
 export const UNIVERSITES_ASIE = [...UNIVERSITES_REPRISES, ...UNIVERSITES_LUES] as const;
 type Universite = (typeof UNIVERSITES_ASIE)[number];

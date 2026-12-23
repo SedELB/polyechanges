@@ -22,7 +22,8 @@ const description = z.object({
   texte: z.string().min(20).optional(),
   /** Programme des séances, s'il est publié à part (fiches de cours POSTECH). */
   plan: z.string().nullable().optional(),
-  langue: z.enum(['en', 'ko', 'zh']),
+  /** `autre` : ni en anglais ni en français (Europe). */
+  langue: z.enum(['en', 'fr', 'ko', 'zh', 'autre']),
   source: source.extend({ sha256: z.string().regex(/^[0-9a-f]{64}$/).nullable() }),
 });
 
@@ -36,6 +37,8 @@ const cours = z.object({
   description: description.nullable(),
   /** Au catalogue de l'université, mais absent des listes de cours donnés que le site a lues. */
   horsListe: z.literal(true).optional(),
+  /** Langues d'enseignement publiées (Europe : seulement les cours donnés en anglais ou en français). */
+  langues: z.array(z.enum(['en', 'fr'])).min(1).optional(),
   /** Fermé aux étudiants de bac par une règle officielle sur le code du cours (IIT Delhi, cours 5000 et 6000). */
   fermeAuBac: z.literal(true).optional(),
 });
@@ -110,6 +113,8 @@ export function comparaison(c: CoursCollecte, cyclesSupFermes: boolean): Compara
   if (!c.description) return 'description-absente';
   if (c.description.langue === 'ko') return 'description-coreen-seulement';
   if (c.description.langue === 'zh') return 'description-chinois-seulement';
+  if (c.description.langue === 'fr') return 'description-francais-seulement';
+  if (c.description.langue === 'autre') return 'description-autre-langue';
   return 'comparee';
 }
 
@@ -143,6 +148,7 @@ export function versCoursHote(c: CoursCollecte, cyclesSupFermes: boolean, titres
     ...(c.sourceHeures && { sourceHeures: c.sourceHeures }),
     lienDescription: c.description?.source.url ?? null,
     niveau: c.niveau,
+    ...(c.langues && { langues: c.langues }),
     comparaison: comparaison(c, cyclesSupFermes),
     descriptionGenerale: descriptionGenerale(c),
     source: { url: c.source.url, consulteLe: c.source.consulteLe } satisfies Source,

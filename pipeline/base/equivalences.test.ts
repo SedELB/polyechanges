@@ -1,0 +1,50 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import { type CoursPolyResume, FICHIERS, type FichierEquivalences, type Universite } from '../../shared/mvp/index.js';
+import { DOSSIER_SORTIE, UNIVERSITES_NON_LUES } from '../mvp/config.js';
+import { construireBase } from './construire.js';
+import { couvertureUniversites, fichiersEquivalences, resumeEquivalences } from './equivalences.js';
+
+const lire = <T>(chemin: string): T => JSON.parse(readFileSync(join(DOSSIER_SORTIE, chemin), 'utf8')) as T;
+const { raisons } = JSON.parse(readFileSync(UNIVERSITES_NON_LUES, 'utf8')) as { raisons: Record<string, string> };
+
+/** La base refaite en mémoire depuis les fichiers publiés : `npm run base` a bien été lancé après `npm run donnees`. */
+describe('base des équivalences', () => {
+  const db = construireBase(':memory:');
+  afterAll(() => void db.close());
+  const resume = resumeEquivalences(db);
+  const fichiers = fichiersEquivalences(db);
+  const couverture = couvertureUniversites(db, raisons);
+
+  it('les fichiers de la page « Équivalences » sont ceux que donne la base', () => {
+    expect(lire<CoursPolyResume[]>(FICHIERS.equivalences())).toEqual(resume);
+    expect(lire(FICHIERS.couverture())).toEqual(couverture);
+    expect(readdirSync(join(DOSSIER_SORTIE, 'equivalences')).sort()).toEqual(fichiers.map((f) => `${f.sigle}.json`).sort());
+    for (const f of fichiers) expect(lire<FichierEquivalences>(FICHIERS.equivalencesDe(f.sigle)), f.sigle).toEqual(f);
+  });
+
+  it('compte pour chaque cours de Poly ce que son fichier contient', () => {
+    const parSigle = new Map(fichiers.map((f) => [f.sigle, f]));
+    for (const c of resume) {
+      const f = parSigle.get(c.sigle);
+      expect(f === undefined, c.sigle).toBe(c.raison !== null);
+      expect(f?.equivalents.length ?? 0, c.sigle).toBe(c.equivalents);
+      expect(new Set(f?.equivalents.map((e) => e.universite)).size, c.sigle).toBe(c.universites);
+    }
+  });
+
+  it('ne donne comme équivalent qu’un cours jugé élevé ou moyen, du meilleur avis au moins bon, avec sa raison', () => {
+    for (const { sigle, equivalents, pistes } of fichiers) {
+      expect(equivalents.every((e) => (e.avis === 'elevee' || e.avis === 'moyenne') && e.raison), sigle).toBe(true);
+      expect(equivalents.map((e) => e.avis), sigle).toEqual([...equivalents.map((e) => e.avis)].sort());
+      expect(pistes.every((e) => e.avis === 'faible') && (pistes.length === 0 || equivalents.length === 0), sigle).toBe(true);
+    }
+  });
+
+  it('dit d’une université soit ses cours, soit pourquoi ils manquent, jamais les deux', () => {
+    const partenaires = new Set(lire<Universite[]>(FICHIERS.universites()).map((u) => u.id));
+    for (const id of Object.keys(raisons)) expect(partenaires.has(id), id).toBe(true);
+    for (const [id, c] of Object.entries(couverture)) expect(c.cours > 0, id).toBe(c.raison === undefined);
+  });
+});

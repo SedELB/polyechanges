@@ -7,11 +7,12 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { estPubliee, FICHIERS, type FichierCorrespondances, type FichierOptions } from '../../../shared/mvp/index.js';
+import { abreger, estPubliee, FICHIERS, type FichierCorrespondances, type FichierOptions, SEUIL_PUBLICATION } from '../../../shared/mvp/index.js';
 import { createLocalEmbedder } from '../../criterion/embedder.js';
 import { loadCriterion } from '../../criterion/loadCriterion.js';
+import { avecDisque } from '../../criterion/memoireVecteurs.js';
 import { modelsDir } from '../../criterion/modelsDir.js';
-import { ecrireJson, lireCopieEnregistree } from '../commun.js';
+import { ecrireJson, ecrireJsonCompact, lireCopieEnregistree } from '../commun.js';
 import {
   CONTROLE_GRILLES,
   CORRESPONDANCES_RESUME,
@@ -21,6 +22,7 @@ import {
   DOSSIER_COPIES_HOTES,
   DOSSIER_SORTIE,
   DOSSIER_TRANSCRIPTIONS,
+  DOSSIER_VECTEURS,
   LISTES_DE_SESSION,
   NOMBRE_COHORTES,
   NOTIONS_AJOUTEES,
@@ -35,7 +37,7 @@ import {
 } from '../config.js';
 import { lireCatalogue, titresTraduits } from '../../catalogue/titres.js';
 import { ajouterCatalogue } from '../partenaires/ajoutCatalogue.js';
-import { avecMemoire, calculerCorrespondances, coursComparables, fermeturesCyclesSup } from '../partenaires/correspondances.js';
+import { calculerCorrespondances, coursComparables, fermeturesCyclesSup } from '../partenaires/correspondances.js';
 import { lireCollecte, relireCopiesBrutes, versFichierCoursHotes } from '../partenaires/coursHotes.js';
 import { rapportCorrespondances, type ResumeUniversite } from '../partenaires/rapportCorrespondances.js';
 import { ajouterRelectures, empreintePaire, lireRelecture } from '../partenaires/relecture.js';
@@ -70,7 +72,7 @@ async function main(): Promise<void> {
   console.log(`grilles ${PROGRAMME_ACTIF} : ${grilles.length} transcrites, ${ecarts.length} écarts notés dans ${CONTROLE_GRILLES}`);
 
   const universites = lireUniversites(PARTENAIRES);
-  ecrireJson(sortie(FICHIERS.universites()), universites);
+  ecrireJsonCompact(sortie(FICHIERS.universites()), universites);
   console.log(`universités : ${universites.length} dans ${new Set(universites.map((u) => u.pays)).size} pays`);
 
   // Cours des universités ; le texte des fiches POSTECH est relu dans data/raw (hors git).
@@ -85,7 +87,7 @@ async function main(): Promise<void> {
   for (const c of collectes) {
     // Les titres traduits ne servent qu'à l'affichage : le calcul lit toujours les titres publiés.
     const fichier = versFichierCoursHotes(c, ferme(c.universite), titresTraduits(lireCatalogue(c.universite)));
-    ecrireJson(sortie(FICHIERS.coursHotes(c.universite)), fichier);
+    ecrireJsonCompact(sortie(FICHIERS.coursHotes(c.universite)), fichier);
   }
   console.log(`cours des universités : ${collectes.map((c) => `${c.universite} ${c.cours.length}`).join(', ')}`);
 
@@ -107,14 +109,15 @@ async function main(): Promise<void> {
     cours: options.cours,
     sections: listesDesSections(grilles, listes),
   };
-  ecrireJson(sortie(FICHIERS.options(PROGRAMME_ACTIF)), fichierOptions);
+  ecrireJsonCompact(sortie(FICHIERS.options(PROGRAMME_ACTIF)), fichierOptions);
   const deGrille = new Set(poly.map((p) => p.sigle));
   const auChoix = options.compares.filter((p) => !deGrille.has(p.sigle));
   console.log(`cours au choix : ${options.cours.length} dans ${listes.length} listes, ${auChoix.length} comparés en plus des cours de grille`);
 
   // Correspondances (méthode M, critère gelé) : chaque cours de grille ou au choix qui a des notions, contre chaque cours
   // de l'université dont la description est publiée (sans les cycles supérieurs là où ils sont fermés au bac).
-  const embedder = avecMemoire(await createLocalEmbedder(critere.params.model, modelsDir()));
+  const notionsDe = new Map([...poly, ...auChoix].map((p) => [p.sigle, p.notions.map((n) => ({ id: n.id, libelle: n.fr }))]));
+  const embedder = avecDisque(await createLocalEmbedder(critere.params.model, modelsDir()), DOSSIER_VECTEURS);
   const relecture = lireRelecture(RELECTURE);
   const calculeLe = new Date().toISOString().slice(0, 10);
   const resumes: ResumeUniversite[] = [];
@@ -131,11 +134,12 @@ async function main(): Promise<void> {
     const relues = ajouterRelectures(c.universite, calculees, relecture, (sigle, id) =>
       empreintePaire({ poly: pageCours.get(sigle)!.description ?? '', hote: hotes.get(id)! }),
     );
-    const correspondances = relues.filter(estPubliee);
+    const correspondances = relues.filter(estPubliee).filter((x) => x.relecture !== null);
+    const nonRelues = relues.filter(estPubliee).length - correspondances.length;
     const fichier: FichierCorrespondances = { universite: c.universite, critere: CRITERE, calculeLe, correspondances };
-    ecrireJson(sortie(FICHIERS.correspondances(c.universite)), fichier);
+    ecrireJsonCompact(sortie(FICHIERS.correspondances(c.universite)), abreger(fichier, (sigle) => notionsDe.get(sigle)!));
     resumes.push({ universite: c.universite, total: c.cours.length, ...comparables, correspondances });
-    console.log(`correspondances ${c.universite} : ${correspondances.length} paires (${comparables.cours.length} cours comparés)`);
+    console.log(`correspondances ${c.universite} : ${correspondances.length} paires (${comparables.cours.length} cours comparés)${nonRelues ? `, ${nonRelues} paires à ${SEUIL_PUBLICATION} % et plus laissées de côté : pas encore relues` : ''}`);
   }
   writeFileSync(CORRESPONDANCES_RESUME, rapportCorrespondances(resumes, poly, auChoix, sansNotions, nonCompares, fermetures, critere.params));
   console.log(`résumé : ${CORRESPONDANCES_RESUME}`);

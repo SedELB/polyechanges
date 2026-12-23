@@ -68,7 +68,7 @@ navigateur :
   de session.
 - `CoursHote.sourceHeures` : présent quand les heures par semaine ont été prises dans le catalogue de l'université, faute
   d'être dans la liste de cours (KAIST, POSTECH). Afficher ce lien avec les heures.
-- Asie hors Corée : seulement les cours donnés en anglais (`npm run cours-asie` pour les listes du premier site,
+- Asie hors Corée : seulement les cours donnés en anglais (`npm run cours-repris` pour les listes du premier site,
   `npm run lire-asie` pour les catalogues lus le 22 déc. 2026). Preuve de la langue, université par université, et ce qui n'a
   pas pu être lu : `data/preuves/langue-asie.md`.
 - `CoursHote.niveau` : `premier-cycle`, `cycles-superieurs`, ou `null` si l'université ne le publie pas.

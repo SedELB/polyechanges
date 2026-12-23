@@ -54,7 +54,7 @@ npm run catalogue -- snu-kr
 
 Pour la Corée du Sud (`kaist-kr`, `korea-kr`, `postech-kr`, `snu-kr`), la commande lit les pages publiques, une toutes les
 3 secondes. Pour les autres, elle reprend `data/mvp/cours-hotes/` : lance d'abord `npm run lire-asie` (Singapour,
-Inde, Malaisie, Thaïlande, Vietnam) ou `npm run cours-asie` (les 11 listes du premier site, sans téléchargement). Elle liste ensuite les cours nouveaux, disparus ou modifiés. Avec `--hors-ligne`, elle relit les dernières copies
+Inde, Malaisie, Thaïlande, Vietnam) ou `npm run cours-repris` (les 11 listes du premier site, sans téléchargement). Elle liste ensuite les cours nouveaux, disparus ou modifiés. Avec `--hors-ligne`, elle relit les dernières copies
 gardées sur le poste (Corée seulement). Si l'université change un texte, l'ancienne traduction n'est plus utilisée : le cours est listé
 « à traduire et classer ».
 
