@@ -20,51 +20,57 @@
 
 @for (t of [trimestre()]; track t.titre) {
   <ul class="fiches" (touchstart)="toucher($event)" (touchend)="lacher($event)">
-    @for (c of t.cours; track c.sigle) {
-      @let m = modeDe(c.sigle);
-      <li>
-        <button
-          type="button"
-          class="fiche"
-          [attr.data-sigle]="c.sigle"
-          [class.complete]="m === 'complete'"
-          [class.echange]="m === 'echange'"
-          [attr.aria-pressed]="m === mode()"
-          (click)="clic.emit(c.sigle)"
-        >
-          <span class="sigle">{{ c.sigle }}</span>
-          <span class="etat">
-            @if (m === 'complete') {
-              <app-icone nom="valide" [taille]="16" />
-            }
-            {{ etat(c) }}
-          </span>
-          <span class="titre">{{ c.titre }}</span>
-          @if (details(c); as d) {
-            <span class="details">{{ d }}</span>
-          }
-        </button>
-        @if (avertissement(c.sigle); as a) {
-          <p class="alerte petit avec-icone"><app-icone nom="alerte" [taille]="16" />{{ a }}</p>
-        }
-        @if (refus(); as r) {
-          @if (r.sigle === c.sigle) {
-            <div class="refus" role="alert" #boiteRefus>
-              <p>{{ r.message }}</p>
-              @if (r.source; as s) {
-                <app-source [source]="s" libelle="Règle du Registrariat" />
+    @for (e of t.elements; track e.id) {
+      @if ('cours' in e) {
+        @let c = e.cours;
+        @let m = modeDe(c.sigle);
+        <li>
+          <button
+            type="button"
+            class="fiche"
+            [attr.data-sigle]="c.sigle"
+            [class.complete]="m === 'complete'"
+            [class.echange]="m === 'echange'"
+            [attr.aria-pressed]="m === mode()"
+            (click)="clic.emit(c.sigle)"
+          >
+            <span class="sigle">{{ c.sigle }}</span>
+            <span class="etat">
+              @if (m === 'complete') {
+                <app-icone nom="valide" [taille]="16" />
               }
-              <button type="button" class="bouton" (click)="compris(c.sigle)">Compris</button>
-            </div>
+              {{ etat(c) }}
+            </span>
+            <span class="titre">{{ c.titre }}</span>
+            @if (details(c); as d) {
+              <span class="details">{{ d }}</span>
+            }
+          </button>
+          @if (avertissement(c.sigle); as a) {
+            <p class="alerte petit avec-icone"><app-icone nom="alerte" [taille]="16" />{{ a }}</p>
           }
-        }
-      </li>
-    }
-    @for (s of t.sections; track $index) {
-      <li class="fiche section">
-        <span class="titre">{{ titreSection(s) }}</span>
-        <span class="etat">{{ s.credits === null ? 'Crédits : Non disponible' : s.credits + ' cr. à choisir' }}</span>
-      </li>
+          @if (refus(); as r) {
+            @if (r.sigle === c.sigle) {
+              <div class="refus" role="alert" #boiteRefus>
+                <p>{{ r.message }}</p>
+                @if (r.source; as s) {
+                  <app-source [source]="s" libelle="Règle du Registrariat" />
+                }
+                <button type="button" class="bouton" (click)="compris(c.sigle)">Compris</button>
+              </div>
+            }
+          }
+        </li>
+      } @else {
+        <li>
+          <app-case
+            [place]="e.place"
+            [ouverte]="caseOuverte() === e.place.cle"
+            [autre]="casesAutres().has(e.place.cle)"
+            (ouvrir)="ouvrirCase.emit($event)"
+          />
+        </li>
+      }
     }
   </ul>
 }

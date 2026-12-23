@@ -12,8 +12,10 @@ export function lecture<T>(cle: () => string | null, lire: (cle: string) => Prom
   const resultat = signal<Resultat<T> | null>(null);
   const essai = signal(0);
   let jeton = 0;
+  // Une même clé recalculée ne relit rien.
+  const laCle = computed(cle);
   effect(() => {
-    const k = cle();
+    const k = laCle();
     essai();
     const mien = ++jeton;
     resultat.set(null);

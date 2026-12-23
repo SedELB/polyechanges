@@ -1,0 +1,208 @@
+import {
+  afterRenderEffect,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  input,
+  linkedSignal,
+  output,
+  viewChild,
+} from '@angular/core';
+import { type CoursOption, LIBELLES_NON_COMPARE, type ListeCours, type PositionGrille } from '@shared/mvp';
+import { EcranService } from '../commun/ecran';
+import { EtatLecture } from '../commun/etat-lecture';
+import { Icone } from '../commun/icone';
+import { donneesDe, ensemble, lecture } from '../commun/lecture';
+import { MessagesService, ZoneMessage } from '../commun/messages';
+import { SourceLien } from '../commun/source';
+import { contient } from '../commun/texte';
+import { DonneesService } from '../donnees/donnees';
+import { DossierService } from '../parcours/dossier';
+import { type ChoixGrille, ParcoursService } from '../parcours/parcours';
+import {
+  type CoursAffiche,
+  coursDe,
+  coursOrientation,
+  dAutreOrientation,
+  estLibre,
+  type EtatOption,
+  etatOption,
+  type Orientation,
+  orientationDe,
+  poser,
+  retirer,
+} from './auChoix';
+import { NOM_TRIMESTRE, type SectionPlacee, titreSection } from './disposition';
+import { phraseExigences } from './textes';
+
+/** Un cours qu'on peut mettre dans la case. */
+interface LigneOption {
+  cours: CoursOption;
+  etat: EtatOption;
+  /** Universités où il a un équivalent ; `null` s'il n'est pas comparé. */
+  universites: number | null;
+  couverture: string;
+  exigences: string;
+}
+
+const universites = (n: number): string => `${n} université${n > 1 ? 's' : ''}`;
+
+const nomTrimestre = (p: PositionGrille | null): string =>
+  p ? (p.libelle ?? `${NOM_TRIMESTRE[p.trimestre]}, année ${p.annee}`) : 'Sans trimestre précis';
+
+/**
+ * Les cours qui peuvent remplir une case de la grille, les mieux couverts à l'étranger d'abord. À côté de la grille sur
+ * ordinateur, qui reste cliquable ; par-dessus sur téléphone.
+ */
+@Component({
+  selector: 'app-panneau-case',
+  imports: [EtatLecture, Icone, SourceLien, ZoneMessage],
+  templateUrl: './panneau.html',
+  styleUrl: './panneau.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class PanneauCase {
+  private readonly donnees = inject(DonneesService);
+  private readonly parcours = inject(ParcoursService);
+  private readonly messages = inject(MessagesService);
+  protected readonly dossier = inject(DossierService);
+  protected readonly telephone = inject(EcranService).telephone;
+
+  readonly place = input.required<SectionPlacee>();
+  readonly fermer = output<void>();
+
+  private readonly lectureResumes = lecture(
+    () => 'equivalences',
+    () => this.donnees.equivalences(),
+  );
+  protected readonly lectures = ensemble(this.dossier.lectureOptions, this.lectureResumes);
+  private readonly resumes = computed(() => new Map((donneesDe(this.lectureResumes()) ?? []).map((c) => [c.sigle, c])));
+  /** La case et ses listes, une fois tout lu. */
+  protected readonly laCase = computed(() =>
+    this.lectures()?.etat === 'ok' ? (this.dossier.cases().find((c) => c.cle === this.place().cle) ?? null) : null,
+  );
+
+  /** Ne change qu'avec la case ; `place` change aussi à chaque cours choisi. */
+  private readonly cle = computed(() => this.place().cle);
+  /** Repartent de zéro quand une autre case s'ouvre. */
+  private readonly orientationVue = linkedSignal<string, string | null>({ source: this.cle, computation: () => null });
+  protected readonly recherche = linkedSignal<string, string>({ source: this.cle, computation: () => '' });
+
+  /** Les cours déjà choisis dans des cases d'orientation : en changer les retire. */
+  protected readonly dejaOrientation = computed(() => coursOrientation(this.dossier.cases(), this.dossier.choix()));
+  /** L'orientation commencée ailleurs, qui empêche de remplir cette case. */
+  protected readonly autre = computed(() => {
+    const c = this.laCase();
+    return c && dAutreOrientation(c, this.dossier.choix()) ? this.dossier.choix().orientation : null;
+  });
+  protected readonly orientation = computed(() => {
+    const c = this.laCase();
+    if (!c) return null;
+    return orientationDe(c, this.dossier.choix()) ?? c.orientations.find((o) => o.nom === this.orientationVue()) ?? null;
+  });
+
+  protected readonly blocs = computed(() =>
+    (this.orientation()?.listes ?? this.laCase()?.listes ?? []).map((liste) => {
+      const libre = estLibre(liste);
+      const lignes = this.lignes(liste);
+      return { liste, libre, total: lignes.length, lignes: libre ? lignes.filter((l) => contient(`${l.cours.sigle} ${l.cours.titre}`, this.recherche())) : lignes };
+    }),
+  );
+
+  protected readonly titre = computed(() => titreSection(this.place().section));
+  protected readonly trimestre = computed(() => nomTrimestre(this.place().section.position));
+  /** Vrai si la liste publiée est celle d'une autre année que la grille. */
+  protected readonly autreAnnee = computed(() => {
+    const annee = this.dossier.options()?.annee.slice(0, 4);
+    return !!annee && !this.parcours.profil().cohorte?.includes(`A${annee}`);
+  });
+
+  private readonly dialogue = viewChild.required<ElementRef<HTMLDialogElement>>('dialogue');
+  private readonly titreCase = viewChild.required<ElementRef<HTMLElement>>('titreCase');
+
+  constructor() {
+    this.dossier.demanderOptions();
+    // jsdom n'a ni `show` ni `showModal`.
+    afterRenderEffect(() => {
+      const d = this.dialogue().nativeElement;
+      const parDessus = this.telephone();
+      if (d.open) d.close?.();
+      if (parDessus) d.showModal?.();
+      else d.show?.();
+    });
+    afterRenderEffect(() => {
+      this.cle();
+      this.telephone();
+      this.versLeTitre();
+    });
+  }
+
+  protected texteAilleurs(c: CoursAffiche): string {
+    return `${c.case ? 'Déjà choisi' : 'Déjà dans ta grille'} : ${nomTrimestre(c.position)}`;
+  }
+
+  /** « 14 cours, 13 avec un équivalent. Le mieux couvert : MTH8408, 31 universités. » */
+  protected resumeOrientation(o: Orientation): string {
+    if (o.listes.some(estLibre)) return 'Poly ne publie pas de liste pour cette orientation.';
+    const lignes = o.listes.flatMap((l) => this.lignes(l));
+    const uniques = [...new Map(lignes.map((l) => [l.cours.sigle, l])).values()].sort((a, b) => (b.universites ?? -1) - (a.universites ?? -1));
+    const avec = uniques.filter((l) => l.universites).length;
+    const [mieux] = uniques;
+    return `${uniques.length} cours, ${avec} avec un équivalent.${mieux?.universites ? ` Le mieux couvert : ${mieux.cours.sigle}, ${universites(mieux.universites)}.` : ''}`;
+  }
+
+  protected voirOrientation(nom: string | null): void {
+    this.orientationVue.set(nom);
+    this.versLeTitre();
+  }
+
+  protected choisir({ cours }: LigneOption): void {
+    const c = this.laCase();
+    if (!c) return;
+    const choix = poser(this.dossier.choix(), c, cours, this.orientation()?.nom ?? null);
+    this.changer(choix, `${cours.sigle} choisi${choix.aFaireEnEchange.includes(cours.sigle) ? ' et ajouté à l’échange' : ''}`);
+  }
+
+  protected retirer(sigle: string): void {
+    // L'orientation vue reste ouverte, même quand son dernier cours s'en va.
+    this.orientationVue.set(this.orientation()?.nom ?? null);
+    this.changer(retirer(this.dossier.choix(), [sigle], this.dossier.cases()), `${sigle} retiré`);
+  }
+
+  protected changerOrientation(): void {
+    const sigles = this.dejaOrientation();
+    this.orientationVue.set(null);
+    this.changer(retirer(this.dossier.choix(), sigles, this.dossier.cases()), `${sigles.join(', ')} retiré${sigles.length > 1 ? 's' : ''}`);
+    this.versLeTitre();
+  }
+
+  private changer(choix: ChoixGrille, texte: string): void {
+    const avant = this.parcours.photo();
+    this.parcours.majChoix(choix);
+    this.messages.dire(texte, () => this.parcours.restaurer(avant));
+  }
+
+  private lignes(liste: ListeCours): LigneOption[] {
+    const options = this.dossier.options();
+    const grille = this.dossier.grille();
+    const c = this.laCase();
+    if (!options || !grille || !c) return [];
+    return coursDe(liste, options)
+      .map((cours) => ({ cours, etat: etatOption(cours.sigle, c, grille), exigences: phraseExigences(cours), ...this.couverture(cours) }))
+      .sort((a, b) => (b.universites ?? -1) - (a.universites ?? -1));
+  }
+
+  private couverture({ sigle, comparaison }: CoursOption): { universites: number | null; couverture: string } {
+    if (comparaison === 'orientation') return { universites: null, couverture: 'Non comparé' };
+    if (comparaison !== 'comparee') return { universites: null, couverture: LIBELLES_NON_COMPARE[comparaison] };
+    const n = this.resumes().get(sigle)?.universites;
+    if (n === undefined) return { universites: null, couverture: 'Équivalents : Non disponible' };
+    return { universites: n, couverture: n > 0 ? `${universites(n)} avec un équivalent` : 'Aucun équivalent trouvé' };
+  }
+
+  private versLeTitre(): void {
+    this.titreCase().nativeElement.focus({ preventScroll: true });
+  }
+}

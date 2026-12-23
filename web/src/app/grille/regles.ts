@@ -1,5 +1,6 @@
-import { CHARGE_ECHANGE, type CoursGrille, type Exigence, type Grille, jamaisAuContrat } from '@shared/mvp';
+import { CHARGE_ECHANGE, type Exigence, jamaisAuContrat } from '@shared/mvp';
 import type { ChoixGrille, Mode } from '../parcours/parcours';
+import type { CoursAffiche, GrilleAffichee } from './auChoix';
 
 /**
  * Règles de la grille (cahier, décisions du 14 déc. 2026) :
@@ -39,19 +40,19 @@ export function modeDe(sigle: string, choix: ChoixGrille): Mode | null {
 }
 
 /** Total des crédits connus des cours de la grille cochés dans `mode` (un cours aux crédits `null` ne compte pas). */
-export function totalCredits(grille: Grille, choix: ChoixGrille, mode: Mode): number {
+export function totalCredits(grille: GrilleAffichee, choix: ChoixGrille, mode: Mode): number {
   const coches = new Set(mode === 'complete' ? choix.dejaCompletes : choix.aFaireEnEchange);
   return grille.cours.reduce((total, c) => (coches.has(c.sigle) && c.credits !== null ? total + c.credits : total), 0);
 }
 
 /** Nombre de cours cochés dans `mode` dont la grille ne publie pas les crédits. */
-export function coursSansCredits(grille: Grille, choix: ChoixGrille, mode: Mode): number {
+export function coursSansCredits(grille: GrilleAffichee, choix: ChoixGrille, mode: Mode): number {
   const coches = new Set(mode === 'complete' ? choix.dejaCompletes : choix.aFaireEnEchange);
   return grille.cours.filter((c) => coches.has(c.sigle) && c.credits === null).length;
 }
 
 /** Une exigence « cours » dont aucun sigle n'est dans la grille : affichée en texte, jamais vérifiée. */
-export function estHorsGrille(exigence: Exigence, grille: Grille): boolean {
+export function estHorsGrille(exigence: Exigence, grille: GrilleAffichee): boolean {
   return exigence.type === 'cours' && !exigence.sigles.some((s) => grille.cours.some((c) => c.sigle === s));
 }
 
@@ -64,7 +65,7 @@ export function texteExigence(exigence: Exigence): string {
  * Les exigences non respectées de `cours` s'il était coché dans `mode`, avec les autres choix de `choix` (le cours
  * lui-même n'y compte pas). Les exigences hors grille sont ignorées.
  */
-export function exigencesManquantes(grille: Grille, cours: CoursGrille, mode: Mode, choix: ChoixGrille): ExigenceManquante[] {
+export function exigencesManquantes(grille: GrilleAffichee, cours: CoursAffiche, mode: Mode, choix: ChoixGrille): ExigenceManquante[] {
   const autres: ChoixGrille = {
     dejaCompletes: choix.dejaCompletes.filter((s) => s !== cours.sigle),
     aFaireEnEchange: choix.aFaireEnEchange.filter((s) => s !== cours.sigle),
@@ -97,8 +98,9 @@ export type ResultatBascule =
  * l'autre mode). En « Déjà complété », refusé tant qu'un préalable manque ; en « À faire en échange », refusé pour un
  * cours exclu du contrat d'études.
  */
-export function basculer(grille: Grille, choix: ChoixGrille, sigle: string, mode: Mode): ResultatBascule {
+export function basculer(grille: GrilleAffichee, choix: ChoixGrille, sigle: string, mode: Mode): ResultatBascule {
   const sans: ChoixGrille = {
+    ...choix,
     dejaCompletes: choix.dejaCompletes.filter((s) => s !== sigle),
     aFaireEnEchange: choix.aFaireEnEchange.filter((s) => s !== sigle),
   };
@@ -116,13 +118,13 @@ export function basculer(grille: Grille, choix: ChoixGrille, sigle: string, mode
 
 /** Un cours coché dont des exigences ne sont pas respectées. */
 export interface Avertissement {
-  cours: CoursGrille;
+  cours: CoursAffiche;
   mode: Mode;
   manquantes: ExigenceManquante[];
 }
 
 /** Les avertissements de tous les cours cochés (recalculés à chaque changement), dans l'ordre de la grille. */
-export function avertissements(grille: Grille, choix: ChoixGrille): Avertissement[] {
+export function avertissements(grille: GrilleAffichee, choix: ChoixGrille): Avertissement[] {
   const resultat: Avertissement[] = [];
   for (const cours of grille.cours) {
     const mode = modeDe(cours.sigle, choix);
@@ -137,10 +139,12 @@ export function avertissements(grille: Grille, choix: ChoixGrille): Avertissemen
  * Les choix limités aux sigles de la grille (une grille mise à jour peut avoir perdu un cours), sans les cours exclus du
  * contrat d'études en échange (un choix gardé d'avant cette règle).
  */
-export function choixDansLaGrille(grille: Grille, choix: ChoixGrille): ChoixGrille {
-  const sigles = new Set(grille.cours.map((c) => c.sigle));
+export function choixDansLaGrille(grille: GrilleAffichee, choix: ChoixGrille): ChoixGrille {
+  // Un cours choisi pour une case reste coché même si la liste des cours au choix n'a pas pu être lue.
+  const sigles = new Set([...grille.cours.map((c) => c.sigle), ...Object.values(choix.auChoix ?? {}).flat()]);
   const exclus = new Set(grille.cours.filter(jamaisAuContrat).map((c) => c.sigle));
   return {
+    ...choix,
     dejaCompletes: choix.dejaCompletes.filter((s) => sigles.has(s)),
     aFaireEnEchange: choix.aFaireEnEchange.filter((s) => sigles.has(s) && !exclus.has(s)),
   };

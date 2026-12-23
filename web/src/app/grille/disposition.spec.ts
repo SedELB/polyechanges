@@ -47,7 +47,7 @@ describe('disposer', () => {
     expect(ou['A2'][1]).toBeGreaterThan(ENTETE);
     expect(ou['H1']).toEqual([d.colonnes[1].x, ENTETE]);
     expect(ou['3 crédits au choix'][0]).toBe(d.colonnes[3].x);
-    expect(d.sectionsSansPlace.map((s) => s.libelle)).toEqual(['Projet intégrateur']);
+    expect(d.noeuds.some((n) => n.genre === 'section' && n.section.libelle === 'Projet intégrateur')).toBe(false);
   });
 
   it('trace une flèche par sigle présent dans la grille, PRE et CO', () => {

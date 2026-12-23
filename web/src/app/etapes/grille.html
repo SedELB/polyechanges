@@ -82,7 +82,7 @@
     </div>
   </div>
 
-  <div class="page contenu">
+  <div class="page contenu" [class.ouvert]="caseOuverte()">
     @if (telephone()) {
       <app-trimestres
         [grille]="g"
@@ -91,7 +91,10 @@
         [avertissements]="avertissements()"
         [refus]="refus()"
         (clic)="basculer($event)"
+        [caseOuverte]="caseOuverte()?.cle ?? null"
+        [casesAutres]="casesAutres()"
         (fermerRefus)="refus.set(null)"
+        (ouvrirCase)="ouvrirCase($event)"
       />
     } @else {
       <app-graphe-grille
@@ -101,8 +104,17 @@
         [avertissements]="avertissements()"
         [refus]="refus()"
         (clic)="basculer($event)"
+        [caseOuverte]="caseOuverte()?.cle ?? null"
+        [casesAutres]="casesAutres()"
         (fermerRefus)="refus.set(null)"
+        (ouvrirCase)="ouvrirCase($event)"
       />
+    }
+
+    @if (caseOuverte(); as p) {
+      <app-panneau-case [place]="p" (fermer)="fermerCase()" />
+    } @else if (dossier.lectureOptions()?.etat === 'erreur') {
+      <app-etat-lecture [lecture]="dossier.lectureOptions" quoi="Tes cours au choix" />
     }
 
     @if (avertissements().length > 0) {
@@ -121,16 +133,40 @@
       </section>
     }
 
-    @if (sectionsSansPlace().length > 0) {
+    @if (sansTrimestre().length > 0) {
       <section class="a-placer">
         <h2>À choisir, sans trimestre précis</h2>
-        <ul>
-          @for (s of sectionsSansPlace(); track $index) {
-            <li>
-              {{ titreSection(s) }} : <strong>{{ s.credits === null ? 'crédits Non disponible' : s.credits + ' crédits' }}</strong>
-            </li>
+        <div class="cases">
+          @for (s of sansTrimestre(); track s.place.cle) {
+            <div>
+              @for (c of s.cours; track c.sigle) {
+                @let m = modeDe(c.sigle, dossier.choix());
+                <button
+                  type="button"
+                  class="pose"
+                  [class.complete]="m === 'complete'"
+                  [class.echange]="m === 'echange'"
+                  [attr.aria-pressed]="m === mode()"
+                  (click)="basculer(c.sigle)"
+                >
+                  <strong>{{ c.sigle }}</strong> {{ c.titre }}
+                  <span class="petit">{{ m === 'complete' ? 'Complété' : m === 'echange' ? 'En échange' : c.credits + ' cr.' }}</span>
+                </button>
+                @if (refus(); as r) {
+                  @if (r.sigle === c.sigle) {
+                    <p class="alerte petit avec-icone" role="alert"><app-icone nom="alerte" [taille]="16" />{{ r.message }}</p>
+                  }
+                }
+              }
+              <app-case
+                [place]="s.place"
+                [ouverte]="caseOuverte()?.cle === s.place.cle"
+                [autre]="casesAutres().has(s.place.cle)"
+                (ouvrir)="ouvrirCase($event)"
+              />
+            </div>
           }
-        </ul>
+        </div>
       </section>
     }
   </div>
@@ -148,6 +184,7 @@
 <ng-template #aide>
   <app-aide libelle="Lire la grille">
     <p>Choisis ce que tu coches, puis clique sur un cours. Un deuxième clic le décoche.</p>
+    <p><strong>Case en pointillé&nbsp;:</strong> à remplir. Elle ouvre les cours que Poly permet d’y mettre.</p>
     <p><strong>Préalable (PRE)&nbsp;:</strong> à réussir avant le cours. Ligne pleine.</p>
     <p><strong>Corequis (CO)&nbsp;:</strong> à suivre avant le cours ou en même temps. Ligne pointillée.</p>
     <p><strong>Cadenas&nbsp;:</strong> cours que Poly n’accepte jamais en échange.</p>

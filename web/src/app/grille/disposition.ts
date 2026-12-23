@@ -1,4 +1,5 @@
-import type { CoursGrille, Grille, PositionGrille, SectionVide, Trimestre } from '@shared/mvp';
+import type { PositionGrille, SectionVide, Trimestre } from '@shared/mvp';
+import { cleCase, type CoursAffiche, creditsPoses, type GrilleAffichee } from './auChoix';
 import { estHorsGrille, texteExigence } from './regles';
 
 /** Géométrie du plan, en px : la place d'un cours, dont la station occupe le coin supérieur gauche. */
@@ -32,8 +33,15 @@ export interface Annee {
 }
 
 export type Noeud =
-  | { genre: 'cours'; cours: CoursGrille; x: number; y: number; texteHorsGraphe: string | null }
-  | { genre: 'section'; section: SectionVide; x: number; y: number };
+  | { genre: 'cours'; cours: CoursAffiche; x: number; y: number; texteHorsGraphe: string | null }
+  | ({ genre: 'section'; x: number; y: number } & SectionPlacee);
+
+/** Une section vide, sa clé et les crédits déjà choisis pour elle. */
+export interface SectionPlacee {
+  section: SectionVide;
+  cle: string;
+  poses: number;
+}
 
 export interface Arete {
   de: string;
@@ -50,8 +58,6 @@ export interface Disposition {
   colonnes: Colonne[];
   noeuds: Noeud[];
   aretes: Arete[];
-  /** Sections vides que le PDF ne place dans aucun trimestre (affichées sous le graphe). */
-  sectionsSansPlace: SectionVide[];
 }
 
 const cleColonne = (p: PositionGrille) => `${p.annee}-${p.trimestre}`;
@@ -60,16 +66,26 @@ const cleColonne = (p: PositionGrille) => `${p.annee}-${p.trimestre}`;
  * Ce que les flèches ne peuvent pas montrer, en texte : préalables en crédits et exigences dont aucun sigle n'est
  * dans la grille (ex. « PRE : 55 crédits · CO : MTH9999 »). `null` s'il n'y a rien.
  */
-export function texteHorsGraphe(cours: CoursGrille, grille: Grille): string | null {
+export function texteHorsGraphe(cours: CoursAffiche, grille: GrilleAffichee): string | null {
   const pre = cours.prealables.filter((e) => e.type === 'credits' || estHorsGrille(e, grille)).map(texteExigence);
   const co = cours.corequis.filter((e) => e.type === 'credits' || estHorsGrille(e, grille)).map(texteExigence);
   const parties = [pre.length ? `PRE : ${pre.join(' ; ')}` : '', co.length ? `CO : ${co.join(' ; ')}` : ''].filter(Boolean);
   return parties.length ? parties.join(' · ') : null;
 }
 
-/** Place chaque cours dans la colonne de son trimestre (ordre de la grille) et trace les lignes PRE et CO. */
-export function disposer(grille: Grille): Disposition {
-  const positions = [...grille.cours.map((c) => c.position), ...grille.sectionsVides.flatMap((s) => (s.position ? [s.position] : []))];
+/** Les sections vides, avec ce qui est déjà choisi pour elles. */
+export const sectionsPlacees = (grille: GrilleAffichee): SectionPlacee[] =>
+  grille.sectionsVides.map((section) => {
+    const cle = cleCase(section);
+    return { section, cle, poses: creditsPoses(grille, cle) };
+  });
+
+/**
+ * Place chaque cours dans la colonne de son trimestre (ordre de la grille) et trace les lignes PRE et CO. Un cours choisi
+ * se place juste avant la case qu'il remplit ; ce qui n'a pas de trimestre s'affiche ailleurs.
+ */
+export function disposer(grille: GrilleAffichee): Disposition {
+  const positions = [...grille.cours, ...grille.sectionsVides].flatMap((x) => (x.position ? [x.position] : []));
   const parCle = new Map<string, PositionGrille>();
   for (const p of positions) if (!parCle.has(cleColonne(p))) parCle.set(cleColonne(p), p);
   // L'intitulé du PDF d'une colonne : le premier qui en donne un.
@@ -98,15 +114,18 @@ export function disposer(grille: Grille): Disposition {
 
   const noeuds: Noeud[] = [];
   const ou = new Map<string, Place>();
-  for (const cours of grille.cours) {
+  const placerCours = (cours: CoursAffiche) => {
+    if (!cours.position) return;
     const p = placer(cours.position);
     ou.set(cours.sigle, p);
     noeuds.push({ genre: 'cours', cours, x: p.x, y: p.y, texteHorsGraphe: texteHorsGraphe(cours, grille) });
-  }
-  for (const section of grille.sectionsVides) {
-    if (!section.position) continue;
-    const p = placer(section.position);
-    noeuds.push({ genre: 'section', section, x: p.x, y: p.y });
+  };
+  for (const cours of grille.cours) if (!cours.case) placerCours(cours);
+  for (const s of sectionsPlacees(grille)) {
+    if (!s.section.position) continue;
+    for (const cours of grille.cours) if (cours.case === s.cle) placerCours(cours);
+    const p = placer(s.section.position);
+    noeuds.push({ genre: 'section', ...s, x: p.x, y: p.y });
   }
 
   const voieDe = (sigle: string) => {
@@ -150,7 +169,6 @@ export function disposer(grille: Grille): Disposition {
     colonnes,
     noeuds,
     aretes,
-    sectionsSansPlace: grille.sectionsVides.filter((s) => !s.position),
   };
 }
 

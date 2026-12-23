@@ -16,6 +16,10 @@ Mesures du 22 décembre 2026, site en local, données réelles (génie logiciel,
 - animations relevées à l'ouverture d'un cours : 150, 300 et 400 ms, tout est posé après 0,4 s. En mouvement réduit :
   0,01 ms partout.
 
+Mesures du 23 décembre 2026, panneau des cours au choix ouvert : `axe-core` sans problème à 1280 px (clair et sombre) et à
+375 px (sombre) ; aucun défilement horizontal à 375, 768, 1024 et 1280 px ; ouverture, choix et fermeture au clavier, avec
+retour du focus à la case.
+
 | Critère | Ce qui est fait | Preuve | |
 |---|---|---|---|
 | **Structure** | | | |

@@ -32,7 +32,7 @@ describe('EtapeGrille', () => {
     const { element } = await rendre();
     expect(texte(element.querySelector('a[href="https://example.org/exemple"]'))).toContain('Grille officielle (PDF)');
     expect(element.querySelectorAll('button.cours')).toHaveLength(3);
-    expect(texte(element.querySelector('.a-placer'))).toContain('Section d’exemple : crédits Non disponible');
+    expect(texte(element.querySelector('.a-placer'))).toContain('Section d’exemple Crédits : Non disponible');
   });
 
   it('refuse « Déjà complété » tant qu’un préalable manque et le dit sur le cours, puis coche et décoche', async () => {

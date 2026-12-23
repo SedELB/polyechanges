@@ -176,24 +176,6 @@
 
 .section {
   position: absolute;
-  display: grid;
-  align-content: space-between;
-  padding: var(--e2) var(--e3);
-  border: 1px dashed var(--contour);
-  border-radius: var(--r-bloc);
-  background: var(--surface);
-  color: var(--secondaire);
-  font-size: var(--t-petit);
-  line-height: 1.25;
-}
-
-.section .titre {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
-  color: var(--encre);
-  font-weight: 600;
 }
 
 .refus {

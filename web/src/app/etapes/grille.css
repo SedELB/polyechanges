@@ -123,12 +123,66 @@ section h2 {
   margin-bottom: var(--e3);
 }
 
+.cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--e4);
+  align-items: start;
+}
+
+.cases > div {
+  display: grid;
+  gap: var(--e2);
+}
+
+.pose {
+  min-height: var(--cible);
+  padding: var(--e2) var(--e3);
+  border: 1px solid var(--contour);
+  border-radius: var(--r-bloc);
+  background: var(--surface);
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pose span {
+  display: block;
+}
+
+.pose.complete {
+  border-color: var(--primaire);
+  background: var(--primaire);
+  color: var(--sur-primaire);
+}
+
+.pose.echange {
+  border: 3px solid var(--echange);
+  background: var(--echange-fond);
+  color: var(--sur-echange);
+}
+
 section ul {
   display: grid;
   gap: var(--e2);
 }
 
 @media (min-width: 48em) {
+  /* Le panneau d'une case se tient à droite de la grille, sur toute la hauteur. */
+  .contenu.ouvert {
+    grid-template-columns: minmax(0, 1fr) clamp(20rem, 34vw, 27rem);
+    column-gap: var(--e4);
+  }
+
+  .ouvert > * {
+    grid-column: 1;
+  }
+
+  .ouvert > app-panneau-case {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
+
   .totaux .nombre {
     font-size: var(--t-titre-2);
   }

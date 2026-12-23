@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, injec
 import { NgTemplateOutlet } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { type Correspondance, type CoursGrille, type CoursHote, LIBELLES_NON_COMPARE, raisonNonCompare } from '@shared/mvp';
+import { type Correspondance, type CoursHote, LIBELLES_NON_COMPARE, raisonNonCompare } from '@shared/mvp';
 import { map } from 'rxjs';
 import { Aide } from '../commun/aide';
 import { EtatLecture } from '../commun/etat-lecture';
@@ -13,13 +13,21 @@ import { Suite } from '../commun/suite';
 import { nonComparees } from '../correspondance/non-comparees';
 import { avisCourt, PaireCours } from '../correspondance/paire';
 import { recommandations, separerCorrespondances } from '../donnees/correspondances';
+import type { CoursAffiche } from '../grille/auChoix';
 import { basculer } from '../grille/regles';
 import { DossierService } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
 
+/** Pourquoi un cours de Poly n'est comparé à aucun cours, ou `null`. */
+function pourquoiNonCompare(cours: CoursAffiche): string | null {
+  if (cours.sansComparaison) return 'Cours d’orientation : non comparé';
+  const raison = raisonNonCompare(cours);
+  return raison && LIBELLES_NON_COMPARE[raison];
+}
+
 /** Un cours de Poly dans la liste de gauche. */
 interface Ligne {
-  cours: CoursGrille;
+  cours: CoursAffiche;
   /** Le meilleur avis (« élevée » ou « moyenne »), ou `null`. */
   meilleur: string | null;
   /** Ce qu'on lit quand rien n'est proposé. */
@@ -60,13 +68,13 @@ export class EtapeCorrespondance {
     if (!g || !toutes || this.dossier.lectureCoursHotes() === null) return null;
     const { equivalentes } = separerCorrespondances(toutes, this.dossier.enEchange().map((c) => c.sigle));
     const recos = recommandations(toutes, g.cours.map((c) => c.sigle), this.dossier.choix());
-    const ligne = (cours: CoursGrille, paires: readonly Correspondance[]): Ligne => {
+    const ligne = (cours: CoursAffiche, paires: readonly Correspondance[]): Ligne => {
       // Les paires sont triées : la première est la meilleure.
       const meilleure = paires.find((p) => p.sigle === cours.sigle);
       return {
         cours,
         meilleur: meilleure ? avisCourt(meilleure) : null,
-        sans: raisonNonCompare(cours) ? 'non comparé' : 'aucun équivalent trouvé',
+        sans: pourquoiNonCompare(cours) ? 'non comparé' : 'aucun équivalent trouvé',
         retenu: this.dossier.lignes().some((l) => l.cours.sigle === cours.sigle && l.retenu),
       };
     };
@@ -112,12 +120,11 @@ export class EtapeCorrespondance {
     if (!ligne) return null;
     const { cours } = ligne;
     const { equivalentes, aPart, ecartees } = separerCorrespondances(toutes, [cours.sigle]);
-    const raison = raisonNonCompare(cours);
     const proche = ecartees.find((p) => p.plusProche) ?? null;
     return {
       cours,
       enEchange: l.mesCours.includes(ligne),
-      raison: raison ? LIBELLES_NON_COMPARE[raison] : null,
+      raison: pourquoiNonCompare(cours),
       premiere: equivalentes[0] ?? null,
       proche,
       groupes: [

@@ -197,9 +197,17 @@ replié. Ces avis n'ont pas servi à régler le critère : ils donnent une mesur
 ### Cours au choix : les listes officielles de 2026-2027
 Chaque section vide des grilles est reliée à la liste que publie la page du programme. Les PDF des cohortes plus
 anciennes en nomment parfois d'autres : la liste de 2026-2027 sert pour toutes, et son année est gardée avec elle pour
-être affichée. Les cours d'orientation (gestion, énergie, mathématiques…) sont listés sans être comparés, faute de
-notions écrites. L'orientation « Technologies de l'information » n'y est pas : la page l'interdit aux étudiants de
-génie logiciel. L'écran de sélection n'existe pas encore.
+être affichée. Sur les 89 cours de ces listes, 82 sont comparés ; les 6 projets et SSH3402 ne le sont pas. L'orientation
+« Technologies de l'information » n'y est pas : la page l'interdit aux étudiants de génie logiciel.
+
+### Remplir les cases de la grille
+Une case vide ouvre ses cours à côté de la grille, les mieux couverts à l'étranger d'abord. Le cours choisi devient un
+cours comme les autres, et entre tout de suite dans l'échange ; un projet, jamais comparé, est seulement placé.
+- Une case pleine refuse un cours de plus. Pas encore pleine, elle accepte un cours trop gros et le dit : INF8245AE vaut
+  4 crédits et ne se combine à aucun autre sans dépasser.
+- Une seule orientation à la fois. En changer retire ses cours, et le bouton dit combien.
+- Sans liste publiée, la case montre les 89 cours connus et dit que Poly en accepte d'autres.
+- Le site ne vérifie pas les règles fines d'une orientation (minimum par axe, par exemple).
 
 ### Règles officielles de l'échange
 - LOG3005 et SSH3501 ne peuvent pas être cochés en échange : le guide du Registrariat les exclut du contrat d'études.

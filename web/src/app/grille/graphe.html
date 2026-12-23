@@ -65,17 +65,17 @@
           <span class="visuellement-cache" aria-hidden="true" [id]="'desc-' + n.cours.sigle">{{ description(n.cours) }}</span>
         </button>
       } @else {
-        <div
+        <app-case
           class="section"
+          [place]="n"
+          [ouverte]="caseOuverte() === n.cle"
+          [autre]="casesAutres().has(n.cle)"
           [style.left.px]="n.x"
           [style.top.px]="n.y"
           [style.width.px]="carte.largeur"
           [style.height.px]="carte.hauteur"
-          [attr.title]="n.section.libelle"
-        >
-          <span class="titre">{{ titreSection(n.section) }}</span>
-          <span>{{ n.section.credits === null ? 'Crédits : Non disponible' : n.section.credits + ' cr. à choisir' }}</span>
-        </div>
+          (ouvrir)="ouvrirCase.emit($event)"
+        />
       }
     }
 
