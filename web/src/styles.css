@@ -450,7 +450,17 @@ select {
   cursor: pointer;
 }
 
-select:hover {
+input[type='search'] {
+  width: 100%;
+  min-height: var(--e7);
+  padding: var(--e1) var(--e4);
+  border: 1px solid var(--contour);
+  border-radius: var(--r-controle);
+  background: var(--surface);
+}
+
+select:hover,
+input[type='search']:hover {
   border-color: var(--encre);
 }
 
@@ -616,6 +626,10 @@ details > summary:hover {
 
 .trajet > li.bout {
   padding-bottom: var(--e5);
+}
+
+.trajet > li.bout:last-child {
+  padding-bottom: 0;
 }
 
 .trajet > li.bout::after {

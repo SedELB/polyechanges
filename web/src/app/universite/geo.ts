@@ -17,7 +17,8 @@ export interface Groupe {
 
 /**
  * Regroupe les points à moins de `rayon` px du centre d'un groupe déjà formé (dans l'ordre reçu). Le centre d'un
- * groupe est la moyenne de ses points.
+ * groupe est la moyenne de ses points ; deux groupes dont les centres se sont trop rapprochés n'en font qu'un, pour
+ * qu'aucun marqueur n'en cache un autre.
  */
 export function regrouper(points: readonly PointEcran[], rayon: number): Groupe[] {
   const groupes: (Groupe & { sx: number; sy: number })[] = [];
@@ -32,6 +33,18 @@ export function regrouper(points: readonly PointEcran[], rayon: number): Groupe[
     } else {
       groupes.push({ ids: [p.id], x: p.x, y: p.y, sx: p.x, sy: p.y });
     }
+  }
+  for (let i = 0; i < groupes.length; i++) {
+    const g = groupes[i];
+    const j = groupes.findIndex((x, k) => k > i && Math.hypot(x.x - g.x, x.y - g.y) < rayon);
+    if (j < 0) continue;
+    const [voisin] = groupes.splice(j, 1);
+    g.ids.push(...voisin.ids);
+    g.sx += voisin.sx;
+    g.sy += voisin.sy;
+    g.x = g.sx / g.ids.length;
+    g.y = g.sy / g.ids.length;
+    i = -1; // le centre a bougé : tout revérifier
   }
   return groupes.map(({ ids, x, y }) => ({ ids, x, y }));
 }

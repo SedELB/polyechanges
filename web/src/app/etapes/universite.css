@@ -1,5 +1,29 @@
+.filtres {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e3);
+}
+
 .liste {
   margin-top: var(--e3);
+}
+
+.compte {
+  flex: none;
+  display: grid;
+  justify-items: end;
+}
+
+.sigles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--e4);
+}
+
+.sigles a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
 }
 
 .choisie {
@@ -60,6 +84,10 @@ dd {
 @media (min-width: 80em) {
   .deux {
     grid-template-columns: 44rem minmax(0, 1fr);
+  }
+
+  .filtres {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .col-liste {

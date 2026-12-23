@@ -81,7 +81,7 @@
                   <p>Aucune correspondance n’est calculée pour ce cours.</p>
                 } @else {
                   <p>Tu peux garder ce cours pour Poly, ou regarder une autre université.</p>
-                  <a class="bouton" routerLink="/universite">Voir les universités</a>
+                  <a class="bouton" routerLink="/equivalences" [queryParams]="{ cours: d.cours.sigle }">Voir où il a un équivalent</a>
                 }
               </div>
             }

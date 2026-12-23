@@ -19,6 +19,20 @@
   line-height: 2rem;
 }
 
+/* Le résumé des notions, à cheval sur la ligne : un bouton qui a l'air d'un lien. */
+.lien {
+  min-height: var(--cible);
+  margin-block: calc(-1 * var(--e2));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primaire);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
 /* La ligne se trace du départ vers l'arrivée : le lien entre les deux cours est le résultat de l'étape. */
 .trajet > li {
   animation: dessert var(--d-moyen) var(--entree) backwards;

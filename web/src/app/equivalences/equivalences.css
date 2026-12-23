@@ -1,0 +1,85 @@
+.filtres {
+  display: grid;
+  gap: var(--e3);
+  margin-bottom: var(--e5);
+}
+
+.case {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: var(--cible);
+}
+
+.liste {
+  margin-top: var(--e3);
+}
+
+.compte {
+  flex: none;
+  text-align: right;
+}
+
+.non-compares {
+  margin-top: var(--e5);
+}
+
+.non-compares h3 {
+  margin-block: var(--e3) var(--e1);
+  font-size: var(--t-corps);
+}
+
+h2:focus {
+  outline: none;
+}
+
+.col-detail {
+  gap: var(--e4);
+}
+
+.bloc {
+  padding-top: var(--e4);
+  border-top: 1px solid var(--ligne);
+}
+
+.universite {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--e3);
+}
+
+.universite .bouton {
+  flex: none;
+}
+
+.bloc li {
+  max-width: none;
+}
+
+.bloc details[open] {
+  padding-bottom: var(--e3);
+}
+
+.bloc details > :not(summary) {
+  margin-left: var(--e5);
+}
+
+.bloc summary {
+  font-weight: 400;
+}
+
+.titre {
+  flex: 1;
+  min-width: 0;
+}
+
+.avis {
+  font-weight: 700;
+}
+
+.pistes {
+  display: grid;
+  gap: var(--e3);
+  margin-top: var(--e3);
+}

@@ -1,0 +1,178 @@
+import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, signal, untracked, viewChild } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { type CoursPolyResume, type Equivalent, LIBELLES_NON_COMPARE } from '@shared/mvp';
+import { map } from 'rxjs';
+import { EtatLecture } from '../commun/etat-lecture';
+import { Icone } from '../commun/icone';
+import { donneesDe, lecture } from '../commun/lecture';
+import { MessagesService } from '../commun/messages';
+import { AVIS, HORS_LISTE, langueDuCours, NIVEAU, pourcent } from '../correspondance/paire';
+import { DonneesService } from '../donnees/donnees';
+import { DossierService, nomPays } from '../parcours/dossier';
+import { ParcoursService } from '../parcours/parcours';
+
+/** Les équivalents d'une même université. */
+interface GroupeUniversite {
+  /** Change avec le cours ouvert : ce qui était déplié pour l'un ne le reste pas pour l'autre. */
+  cle: string;
+  id: string;
+  nom: string;
+  pays: string;
+  cours: Equivalent[];
+}
+
+/** Universités montrées d'abord. */
+const PREMIERES = 6;
+
+/** Minuscules, sans accents : « Securite » trouve « Sécurité ». */
+const plat = (t: string): string =>
+  t
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+/** Pour chaque cours de Poly, les cours équivalents de toutes les universités, sans avoir à en choisir une d'abord. */
+@Component({
+  selector: 'app-equivalences',
+  imports: [RouterLink, EtatLecture, Icone],
+  templateUrl: './equivalences.html',
+  styleUrl: './equivalences.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class Equivalences {
+  private readonly donnees = inject(DonneesService);
+  private readonly parcours = inject(ParcoursService);
+  private readonly messages = inject(MessagesService);
+  private readonly routeur = inject(Router);
+  protected readonly dossier = inject(DossierService);
+
+  protected readonly lectureCours = lecture(
+    () => 'cours',
+    () => this.donnees.equivalences(),
+  );
+  private readonly tous = computed(() => donneesDe(this.lectureCours()) ?? []);
+
+  protected readonly recherche = signal('');
+  protected readonly maGrille = signal(false);
+  protected readonly pays = signal<string | null>(null);
+
+  /** Les cours comparés qui répondent à la recherche : avec un équivalent d'abord, et les cours de grille avant ceux au choix. */
+  protected readonly liste = computed(() => {
+    const mots = plat(this.recherche()).split(/\s+/).filter(Boolean);
+    const grille = this.maGrille() ? this.dossier.parSigle() : null;
+    const pays = this.pays();
+    return this.tous()
+      .filter((c) => c.raison === null && (!grille || grille.has(c.sigle)) && mots.every((m) => plat(`${c.sigle} ${c.titre}`).includes(m)))
+      .filter((c) => !pays || c.pays.includes(pays))
+      .sort(
+        (a, b) =>
+          Number(a.equivalents === 0) - Number(b.equivalents === 0) ||
+          Number(a.origine === 'choix') - Number(b.origine === 'choix') ||
+          (a.sigle < b.sigle ? -1 : 1),
+      );
+  });
+  protected readonly charge = computed(() => this.tous().length > 0);
+  protected readonly couverts = computed(() => this.tous().filter((c) => c.equivalents > 0).length);
+  protected readonly lesPays = computed(() =>
+    [...new Set(this.tous().flatMap((c) => c.pays))].map((code) => ({ code, nom: nomPays(code) })).sort((a, b) => a.nom.localeCompare(b.nom, 'fr')),
+  );
+  /** Les cours que le site ne compare pas, regroupés par raison. */
+  protected readonly nonCompares = computed(() => {
+    const parRaison = new Map<string, CoursPolyResume[]>();
+    for (const c of this.tous()) {
+      if (c.raison === null) continue;
+      const libelle = c.raison === 'orientation' ? 'Cours d’orientation pas encore comparé' : LIBELLES_NON_COMPARE[c.raison];
+      parRaison.set(libelle, [...(parRaison.get(libelle) ?? []), c]);
+    }
+    return [...parRaison].map(([libelle, cours]) => ({ libelle, cours }));
+  });
+
+  /** Le cours ouvert est dans l'adresse (`?cours=`) : le bouton Retour du navigateur revient à la liste. */
+  protected readonly coursAdresse = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((q) => q.get('cours'))), {
+    initialValue: null,
+  });
+  protected readonly ouvert = computed(() => {
+    const demande = this.tous().find((c) => c.sigle === this.coursAdresse() && c.raison === null);
+    return demande ?? this.liste().at(0) ?? null;
+  });
+  protected readonly lectureDetail = lecture(
+    () => this.ouvert()?.sigle ?? null,
+    (sigle) => this.donnees.equivalencesDe(sigle),
+  );
+  private readonly universites = computed(() => new Map(this.dossier.universites().map((u) => [u.id, u])));
+  protected readonly detail = computed(() => {
+    const cours = this.ouvert();
+    const fichier = donneesDe(this.lectureDetail());
+    if (!cours || !fichier || fichier.sigle !== cours.sigle) return null;
+    const dansLePays = (e: Equivalent): boolean => !this.pays() || this.universites().get(e.universite)?.pays === this.pays();
+    return { cours, groupes: this.grouper(cours.sigle, fichier.equivalents.filter(dansLePays)), pistes: this.grouper(cours.sigle, fichier.pistes), total: fichier.equivalents.length };
+  });
+
+  /** Le cours dont toutes les universités sont demandées ; sinon, les premières seulement. */
+  protected readonly tousPour = signal<string | null>(null);
+  protected readonly visibles = computed(() => {
+    const d = this.detail();
+    if (!d) return [];
+    // Une ou deux de plus tiennent sans bouton.
+    return this.tousPour() === d.cours.sigle || d.groupes.length <= PREMIERES + 2 ? d.groupes : d.groupes.slice(0, PREMIERES);
+  });
+
+  protected readonly avis = AVIS;
+  protected readonly horsListe = HORS_LISTE;
+  protected readonly nomPays = nomPays;
+  protected readonly pourcent = pourcent;
+  private readonly titreDetail = viewChild<ElementRef<HTMLElement>>('titreDetail');
+  private dernier: string | null = null;
+
+  constructor() {
+    // Le cours ouvert par l'utilisateur reçoit le focus : il est lu, et visible sur téléphone.
+    effect(() => {
+      const sigle = this.coursAdresse();
+      const titre = this.titreDetail();
+      untracked(() => {
+        if (!titre) return;
+        if (sigle && sigle !== this.dernier) titre.nativeElement.focus();
+        this.dernier = sigle;
+      });
+    });
+  }
+
+  /** Les équivalents arrivent du meilleur au moins bon : l'université du meilleur vient en premier. */
+  private grouper(sigle: string, cours: readonly Equivalent[]): GroupeUniversite[] {
+    const groupes = new Map<string, GroupeUniversite>();
+    for (const e of cours) {
+      const u = this.universites().get(e.universite);
+      const groupe = groupes.get(e.universite) ?? { cle: `${sigle}/${e.universite}`, id: e.universite, nom: u?.nom ?? e.universite, pays: u?.pays ?? '', cours: [] };
+      groupe.cours.push(e);
+      groupes.set(e.universite, groupe);
+    }
+    return [...groupes.values()];
+  }
+
+  protected precisions(e: Equivalent): string {
+    const langues = langueDuCours(e.langues);
+    return [
+      e.credits === null ? 'Crédits Non disponible' : `${String(e.credits).replace('.', ',')} crédits là-bas`,
+      e.niveau && NIVEAU[e.niveau],
+      langues && `Donné en ${langues}`,
+      e.heures,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+  }
+
+  protected choisie(id: string): boolean {
+    return this.parcours.universite() === id;
+  }
+
+  /** Choisit l'université, puis ouvre ce cours dans l'étape Correspondance. */
+  protected choisir(g: GroupeUniversite, sigle: string): void {
+    if (!this.choisie(g.id)) {
+      const avant = this.parcours.photo();
+      this.parcours.choisirUniversite(g.id);
+      this.messages.dire(`${g.nom} choisie`, () => this.parcours.restaurer(avant));
+    }
+    void this.routeur.navigate(['/correspondance'], { queryParams: { cours: sigle } });
+  }
+}

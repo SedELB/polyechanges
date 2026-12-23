@@ -33,13 +33,29 @@ export class EtapeUniversite {
       .map((code) => ({ code, nom: nomPays(code) }))
       .sort((a, b) => a.nom.localeCompare(b.nom, 'fr')),
   );
-  /** Les universités du pays choisi (toutes sans pays), par ordre alphabétique. */
+  protected readonly tri = signal<'equivalents' | 'nom'>('equivalents');
+  /** Les universités du pays choisi (toutes sans pays) : celles où le plus de cours ont un équivalent d'abord, ou par nom. */
   protected readonly liste = computed(() =>
     this.dossier
       .universites()
       .filter((u) => !this.pays() || u.pays === this.pays())
-      .sort((a, b) => a.nom.localeCompare(b.nom, 'fr')),
+      .sort((a, b) => (this.tri() === 'nom' ? 0 : this.nombre(b.id) - this.nombre(a.id)) || a.nom.localeCompare(b.nom, 'fr')),
   );
+  /** Les cinq universités où le plus de cours ont un équivalent. */
+  protected readonly meilleures = computed(() =>
+    this.dossier
+      .universites()
+      .filter((u) => this.nombre(u.id) > 0)
+      .sort((a, b) => this.nombre(b.id) - this.nombre(a.id) || a.nom.localeCompare(b.nom, 'fr'))
+      .slice(0, 5),
+  );
+  /** Les cours de l'étudiant qui ont un équivalent dans l'université ouverte ; `null` si ses cours ne sont pas lus. */
+  protected readonly equivalents = computed(() => {
+    const sigles = this.dossier.equivalentsParUniversite().get(this.fiche()?.id ?? '');
+    if (!sigles) return null;
+    const voulus = this.dossier.enEchange();
+    return { sigles, voulus: voulus.length, voulusTrouves: voulus.filter((c) => sigles.includes(c.sigle)).length };
+  });
 
   /** La fiche ouverte est dans l'adresse (`?fiche=`) : le bouton Retour du navigateur la referme. */
   protected readonly ouverteAdresse = toSignal(this.route.queryParamMap.pipe(map((q) => q.get('fiche'))), { initialValue: null });
@@ -63,6 +79,19 @@ export class EtapeUniversite {
       });
     });
   }
+
+  /** Cours qui ont un équivalent là-bas ; -1 quand les cours de l'université ne sont pas lus. */
+  protected nombre(id: string): number {
+    return this.dossier.equivalentsParUniversite().get(id)?.length ?? -1;
+  }
+
+  /** La source des faits de la fiche, quand c'est la même pour tous : elle n'est alors écrite qu'une fois. */
+  protected readonly sourceCommune = computed(() => {
+    const u = this.fiche();
+    const sources = u ? this.faits(u.moveOn).flatMap((f) => (f.valeur ? [f.valeur.source] : [])) : [];
+    const [premiere] = sources;
+    return premiere && sources.every((s) => s.url === premiere.url && s.consulteLe.slice(0, 10) === premiere.consulteLe.slice(0, 10)) ? premiere : null;
+  });
 
   /** Les quatre faits de la fiche, dans l'ordre du cahier. */
   protected faits(m: FicheMoveOn) {

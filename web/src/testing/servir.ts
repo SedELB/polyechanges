@@ -1,6 +1,6 @@
 import type { HttpTestingController } from '@angular/common/http/testing';
 import type { ComponentFixture } from '@angular/core/testing';
-import { COHORTES, CORRESPONDANCES, COURS_HOTES, GRILLE, PROGRAMMES, UNIVERSITES } from './donnees-exemple';
+import { abrege, COHORTES, CORRESPONDANCES, COURS_HOTES, GRILLE, PROGRAMMES, UNIVERSITES } from './donnees-exemple';
 import { stabiliser } from './stabiliser';
 
 /** Les fichiers d'exemple, à l'adresse où le site les lit. */
@@ -10,7 +10,7 @@ export const FICHIERS_EXEMPLE: Record<string, unknown> = {
   'data/grilles/EXA/A2000-H2001/exemple.json': GRILLE,
   'data/universites.json': UNIVERSITES,
   'data/cours-hotes/exemple-aa.json': COURS_HOTES,
-  'data/correspondances/exemple-aa.json': CORRESPONDANCES,
+  'data/correspondances/exemple-aa.json': abrege(CORRESPONDANCES),
 };
 
 /** Un fichier que le serveur ne peut pas donner (erreur 500). */

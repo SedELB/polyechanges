@@ -144,6 +144,21 @@ export class Globe {
         this.allerVers(cadre.centre, Math.min(ZOOM_MAX, Math.max(2, 1.3 / Math.max(cadre.etendue, 0.01))));
       });
     });
+
+    effect(() => {
+      const id = this.ouverte();
+      if (id && this.placees().length > 0) untracked(() => this.montrer(id));
+    });
+  }
+
+  /** Tourne vers l'université ouverte quand elle est derrière le globe, ou trop près du bord pour être cliquée. */
+  private montrer(id: string): void {
+    const c = this.placees().find((u) => u.id === id)?.coordonnees;
+    if (!c) return;
+    const [x, y] = this.projection()([c.lng, c.lat]) ?? [-1, -1];
+    const rayon = this.taille() / 2;
+    if (estVisible(this.rotation(), c.lng, c.lat) && Math.hypot(x - rayon, y - rayon) < rayon * 0.8) return;
+    this.allerVers([c.lng, c.lat], this.zoom());
   }
 
   /** Clic ou Entrée sur un marqueur : ouvre la fiche, ou zoome pour séparer un groupe. */

@@ -3,10 +3,12 @@
  * (elles ne sont pas dans `web/public/`). Typées par le contrat `shared/mvp` : un changement du contrat qui les
  * rend invalides fait échouer la compilation des tests.
  */
+import { abreger } from '@shared/mvp';
 import type {
   Cohorte,
   Correspondance,
   FichierCorrespondances,
+  FichierCorrespondancesAbrege,
   FichierCoursHotes,
   Grille,
   JugementRelecture,
@@ -117,9 +119,16 @@ export const CORRESPONDANCES: FichierCorrespondances = {
   calculeLe: '2000-01-01',
   correspondances: [
     paire('EXM1000', 'h1', 3, 1, 'elevee'), // 75 %
-    paire('EXM1000', 'h2', 1, 1, 'faible'), // 50 %
+    paire('EXM1000', 'h2', 2, 2, 'faible'), // 50 %
     paire('EXM2000', 'h1', 1, 3, 'moyenne'), // 25 %
     paire('EXM2000', 'h2', 4, 0, null), // 100 %
     { ...paire('EXM3000', 'h1', 2, 1, 'moyenne'), horsListe: true }, // 66,7 %
   ],
 };
+
+/** Le fichier que le site lit : la forme abrégée de ces correspondances. */
+export const abrege = (f: FichierCorrespondances): FichierCorrespondancesAbrege =>
+  abreger(f, (sigle) => {
+    const p = f.correspondances.find((c) => c.sigle === sigle)!;
+    return [...p.notionsCouvertes, ...p.notionsManquantes];
+  });

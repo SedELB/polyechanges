@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
-import { CORRESPONDANCES, GRILLE } from '../../testing/donnees-exemple';
+import { abrege, CORRESPONDANCES, GRILLE } from '../../testing/donnees-exemple';
 import { type Depart, monter, texte } from '../../testing/monter';
 import { EN_PANNE, FICHIERS_EXEMPLE } from '../../testing/servir';
 import { MessagesService } from '../commun/messages';
@@ -45,13 +45,17 @@ describe('EtapeCorrespondance', () => {
   it('propose d’abord l’équivalence, même à 25 %, et met à part ce qui est faible ou non relu', async () => {
     const { premiere, groupes } = await rendre({ aFaireEnEchange: ['EXM2000'], adresse: 'cours=EXM2000' });
     expect(texte(premiere()?.querySelector('.avis'))).toBe('Équivalence moyenne');
-    expect(texte(premiere()?.querySelector('.haut'))).toContain('Le calcul repère 1 notion sur 4 (25 %).');
+    expect(texte(premiere()?.querySelector('.trajet .resume'))).toBe('1 notion repérée sur 4 (25 %) : voir');
     expect(groupes()).toEqual([['Cours qui ressemblent un peu (1)', ['H2 Cours hôte d’exemple 2 non relu']]]);
   });
 
-  it('dessine les notions couvertes et manquantes, et donne la justification', async () => {
-    const { premiere } = await rendre({ aFaireEnEchange: ['EXM1000'] });
-    expect([...(premiere()?.querySelectorAll('.trajet li:not(.bout)') ?? [])].map(texte)).toEqual([
+  it('dessine à la demande les notions couvertes et manquantes', async () => {
+    const { premiere, cliquer, bouton } = await rendre({ aFaireEnEchange: ['EXM1000'] });
+    const arrets = () => [...(premiere()?.querySelectorAll('.trajet li:not(.bout)') ?? [])].map(texte);
+    expect(arrets()).toEqual(['3 notions repérées sur 4 (75 %) : voir']);
+    expect([...(premiere()?.querySelectorAll('.trajet .bout') ?? [])].map(texte)[1]).toContain('H1 Cours hôte d’exemple 1');
+    await cliquer(bouton('3 notions repérées sur 4 (75 %) : voir'));
+    expect(arrets().slice(1)).toEqual([
       'Notion d’exemple 0',
       'Notion d’exemple 1',
       'Notion d’exemple 2',
@@ -69,7 +73,7 @@ describe('EtapeCorrespondance', () => {
     );
     const { liste, groupes, element } = await rendre({
       aFaireEnEchange: ['EXM1000'],
-      fichiers: { ...FICHIERS_EXEMPLE, 'data/correspondances/exemple-aa.json': { ...CORRESPONDANCES, correspondances } },
+      fichiers: { ...FICHIERS_EXEMPLE, 'data/correspondances/exemple-aa.json': abrege({ ...CORRESPONDANCES, correspondances }) },
     });
     expect(liste()[0]).toEqual(['Tes cours en échange', ['EXM1000 Cours d’exemple 1 aucun équivalent trouvé']]);
     expect(groupes().at(-1)).toEqual(['Écartés après relecture (1)', ['H1 Cours hôte d’exemple 1 écarté']]);
@@ -83,7 +87,7 @@ describe('EtapeCorrespondance', () => {
       fichiers: {
         ...FICHIERS_EXEMPLE,
         'data/grilles/EXA/A2000-H2001/exemple.json': { ...GRILLE, cours },
-        'data/correspondances/exemple-aa.json': { ...CORRESPONDANCES, correspondances: [] },
+        'data/correspondances/exemple-aa.json': abrege({ ...CORRESPONDANCES, correspondances: [] }),
       },
     });
     expect(liste()[0][1]).toEqual(['EXM1000 Cours d’exemple 1 non comparé']);
@@ -126,7 +130,7 @@ describe('EtapeCorrespondance', () => {
     const fichiers: Record<string, unknown> = { ...FICHIERS_EXEMPLE, 'data/correspondances/exemple-aa.json': EN_PANNE };
     const { element, cliquer, bouton } = await rendre({ aFaireEnEchange: ['EXM1000'], fichiers });
     expect(texte(element.querySelector('[role="alert"]'))).toContain('Cours de l’université : le chargement a échoué');
-    fichiers['data/correspondances/exemple-aa.json'] = CORRESPONDANCES;
+    fichiers['data/correspondances/exemple-aa.json'] = abrege(CORRESPONDANCES);
     await cliquer(bouton('Réessayer'));
     expect(element.querySelector('[role="alert"]')).toBeNull();
     expect(element.querySelector('app-paire')).not.toBeNull();

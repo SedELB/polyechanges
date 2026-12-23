@@ -166,8 +166,10 @@
 }
 
 /* Une donnée manquante et un préalable s'écrivent toujours en entier. */
+/* Trois lignes tiennent dans la carte sans toucher aux liens qui passent dessous. */
 .cours .hors {
   min-height: min-content;
+  line-height: 1.1;
   -webkit-line-clamp: 3;
 }
 

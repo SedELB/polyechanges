@@ -11,14 +11,23 @@
   @if (dossier.universites().length > 0) {
     <div class="deux" [attr.data-vue]="ouverteAdresse() ? 'detail' : 'liste'">
       <div class="col-liste">
-        <div class="champ">
-          <label for="pays">Pays</label>
-          <select id="pays" #choixPays (change)="pays.set(choixPays.value || null)">
-            <option value="" [selected]="!pays()">Tous les pays</option>
-            @for (p of lesPays(); track p.code) {
-              <option [value]="p.code" [selected]="p.code === pays()">{{ p.nom }}</option>
-            }
-          </select>
+        <div class="filtres">
+          <div class="champ">
+            <label for="pays">Pays</label>
+            <select id="pays" #choixPays (change)="pays.set(choixPays.value || null)">
+              <option value="" [selected]="!pays()">Tous les pays</option>
+              @for (p of lesPays(); track p.code) {
+                <option [value]="p.code" [selected]="p.code === pays()">{{ p.nom }}</option>
+              }
+            </select>
+          </div>
+          <div class="champ">
+            <label for="tri">Trier par</label>
+            <select id="tri" #choixTri (change)="tri.set(choixTri.value === 'nom' ? 'nom' : 'equivalents')">
+              <option value="equivalents" [selected]="tri() === 'equivalents'">Équivalents</option>
+              <option value="nom" [selected]="tri() === 'nom'">Nom</option>
+            </select>
+          </div>
         </div>
 
         <app-globe [universites]="dossier.universites()" [ouverte]="fiche()?.id ?? null" [pays]="pays()" (choix)="ouvrir($event)" />
@@ -33,9 +42,20 @@
                     <span class="nom">{{ u.nom }}</span>
                     <span class="detail">{{ nomPays(u.pays) }}{{ u.coordonnees ? '' : ', sans position sur le globe' }}</span>
                   </span>
-                  @if (choisie(u.id)) {
-                    <span class="choisie succes"><app-icone nom="valide" [taille]="16" />Choisie</span>
-                  }
+                  <span class="compte">
+                    @if (nombre(u.id); as n) {
+                      @if (n > 0) {
+                        <span class="valeur">{{ n }}</span><span class="detail">cours équiv.</span>
+                      } @else {
+                        <span class="valeur nulle">cours non lus</span>
+                      }
+                    } @else {
+                      <span class="valeur nulle">0 cours équiv.</span>
+                    }
+                    @if (choisie(u.id)) {
+                      <span class="choisie succes"><app-icone nom="valide" [taille]="16" />Choisie</span>
+                    }
+                  </span>
                 </a>
               </li>
             }
@@ -51,6 +71,29 @@
               <h2 #titreFiche tabindex="-1">{{ u.nom }}</h2>
               <p class="secondaire">{{ nomPays(u.pays) }}</p>
             </div>
+            <section aria-labelledby="equivalents-ici">
+              <h3 id="equivalents-ici">Tes cours là-bas</h3>
+              @if (equivalents(); as e) {
+                @if (e.sigles.length > 0) {
+                  <p>
+                    <strong>{{ e.sigles.length }}</strong> cours de {{ dossier.grille() ? 'ta grille' : 'Poly' }}
+                    {{ e.sigles.length > 1 ? 'ont' : 'a' }} un équivalent ici{{ e.voulus > 0 ? ', dont ' + e.voulusTrouves + ' sur ' + e.voulus + ' à faire en échange' : '' }}.
+                  </p>
+                  <details>
+                    <summary>Voir lesquels</summary>
+                    <ul class="sigles">
+                      @for (s of e.sigles; track s) {
+                        <li><a routerLink="/equivalences" [queryParams]="{ cours: s }">{{ s }}</a></li>
+                      }
+                    </ul>
+                  </details>
+                } @else {
+                  <p>Aucun équivalent trouvé pour {{ dossier.grille() ? 'ta grille' : 'les cours de Poly' }}.</p>
+                }
+              } @else {
+                <p class="secondaire">{{ dossier.raisonNonLue(u.id) ?? 'Les cours de cette université ne sont pas encore lus.' }}</p>
+              }
+            </section>
             <dl>
               @for (f of faits(u.moveOn); track f.titre) {
                 <div>
@@ -58,7 +101,9 @@
                   @if (f.valeur; as v) {
                     <dd>
                       <span class="texte-moveon">{{ v.texte }}</span>
-                      <app-source [source]="v.source" />
+                      @if (!sourceCommune()) {
+                        <app-source [source]="v.source" />
+                      }
                     </dd>
                   } @else {
                     <dd class="non-disponible">Non disponible</dd>
@@ -66,6 +111,9 @@
                 </div>
               }
             </dl>
+            @if (sourceCommune(); as s) {
+              <app-source [source]="s" libelle="Fiche MoveOn" />
+            }
             <div class="actions">
               <button
                 type="button"
@@ -88,6 +136,24 @@
             <h2>Aucune fiche ouverte</h2>
             <p>Clique sur une université dans la liste ou sur le globe pour voir ses places et ses exigences.</p>
           </div>
+          @if (meilleures().length > 0) {
+            <section aria-labelledby="meilleures">
+              <h2 id="meilleures">Là où le plus de cours de {{ dossier.grille() ? 'ta grille' : 'Poly' }} ont un équivalent</h2>
+              <ul class="liste">
+                @for (u of meilleures(); track u.id) {
+                  <li>
+                    <a routerLink="." [queryParams]="{ fiche: u.id }">
+                      <span>
+                        <span class="nom">{{ u.nom }}</span>
+                        <span class="detail">{{ nomPays(u.pays) }}</span>
+                      </span>
+                      <span class="valeur">{{ nombre(u.id) }}</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            </section>
+          }
         }
       </div>
     </div>

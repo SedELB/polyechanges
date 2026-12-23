@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { COHORTES, CORRESPONDANCES, COURS_HOTES, GRILLE, PROGRAMMES, UNIVERSITES } from '../../testing/donnees-exemple';
+import { abrege, COHORTES, CORRESPONDANCES, COURS_HOTES, GRILLE, PROGRAMMES, UNIVERSITES } from '../../testing/donnees-exemple';
 import { DonneesService } from './donnees';
 
 describe('DonneesService', () => {
@@ -36,7 +36,7 @@ describe('DonneesService', () => {
       donnees: GRILLE,
     });
     expect(await servir(service.universites(), 'data/universites.json', UNIVERSITES)).toEqual({ etat: 'ok', donnees: UNIVERSITES });
-    expect(await servir(service.toutesCorrespondances('exemple-aa'), 'data/correspondances/exemple-aa.json', CORRESPONDANCES)).toEqual({
+    expect(await servir(service.toutesCorrespondances('exemple-aa'), 'data/correspondances/exemple-aa.json', abrege(CORRESPONDANCES))).toEqual({
       etat: 'ok',
       donnees: CORRESPONDANCES.correspondances,
     });
@@ -83,7 +83,7 @@ describe('DonneesService', () => {
   });
 
   it('sépare les correspondances des sigles choisis selon l’avis', async () => {
-    const r = await servir(service.correspondances('exemple-aa', ['EXM1000']), 'data/correspondances/exemple-aa.json', CORRESPONDANCES);
+    const r = await servir(service.correspondances('exemple-aa', ['EXM1000']), 'data/correspondances/exemple-aa.json', abrege(CORRESPONDANCES));
     expect(r.etat).toBe('ok');
     if (r.etat !== 'ok') return;
     expect(r.donnees.equivalentes.map((c) => c.coursHote)).toEqual(['h1']);
@@ -94,7 +94,7 @@ describe('DonneesService', () => {
     const r = await servir(
       service.recommandations('exemple-aa', GRILLE, { dejaCompletes: ['EXM1000'], aFaireEnEchange: ['EXM2000'] }),
       'data/correspondances/exemple-aa.json',
-      CORRESPONDANCES,
+      abrege(CORRESPONDANCES),
     );
     expect(r).toEqual({ etat: 'ok', donnees: [CORRESPONDANCES.correspondances[4]] });
   });

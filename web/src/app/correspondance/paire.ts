@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import type { Correspondance, CoursHote, JugementRelecture } from '@shared/mvp';
 import { Icone, type NomIcone } from '../commun/icone';
 import { SourceLien } from '../commun/source';
@@ -6,10 +6,14 @@ import { SourceLien } from '../commun/source';
 const POURCENT = new Intl.NumberFormat('fr-CA', { maximumFractionDigits: 0 });
 export const pourcent = (n: number): string => `${POURCENT.format(n)}\u00a0%`;
 
-const NIVEAU: Record<NonNullable<CoursHote['niveau']>, string> = {
+export const NIVEAU: Record<NonNullable<CoursHote['niveau']>, string> = {
   'premier-cycle': 'Premier cycle',
   'cycles-superieurs': 'Cycles supérieurs',
 };
+
+const LANGUES = { en: 'anglais', fr: 'français' } as const;
+/** « anglais ou français », ou `null` quand la page ne le dit pas. */
+export const langueDuCours = (langues: CoursHote['langues']): string | null => langues?.map((l) => LANGUES[l]).join(' ou ') ?? null;
 
 interface Avis {
   /** En tête d'une paire. */
@@ -20,7 +24,7 @@ interface Avis {
   icone: NomIcone;
 }
 
-const AVIS: Record<JugementRelecture, Avis> = {
+export const AVIS: Record<JugementRelecture, Avis> = {
   elevee: { texte: 'Équivalence élevée', court: 'élevée', ton: 'succes', icone: 'valide' },
   moyenne: { texte: 'Équivalence moyenne', court: 'moyenne', ton: 'succes', icone: 'valide' },
   faible: { texte: 'Équivalence faible', court: 'faible', ton: 'alerte', icone: 'alerte' },
@@ -39,8 +43,8 @@ export const HORS_LISTE =
 const nonPublie = (v: number | string | null): string => (v === null ? 'Non disponible' : String(v));
 
 /**
- * Une correspondance, dessinée comme un trajet : du cours de Poly au cours d'accueil, un arrêt par notion ; les notions
- * que le calcul n'a pas repérées sont des arrêts non desservis. L'avis de la relecture est en tête, le % est un détail.
+ * Une correspondance, dessinée comme un trajet : du cours de Poly au cours d'accueil. Déplié, il a un arrêt par notion ;
+ * celles que le calcul n'a pas repérées sont des arrêts non desservis. L'avis de la relecture est en tête, le % est un détail.
  */
 @Component({
   selector: 'app-paire',
@@ -61,6 +65,8 @@ export class PaireCours {
   /** Précision sous le bouton « Retenir » (ex. le cours sera ajouté à l'échange). */
   readonly note = input('');
   readonly retenir = output<void>();
+  /** Les notions, une par une, ne s'affichent qu'à la demande. */
+  protected readonly notionsOuvertes = signal(false);
 
   protected readonly pourcentage = computed(() => pourcent(this.paire().pourcentage));
   protected readonly total = computed(() => this.paire().notionsCouvertes.length + this.paire().notionsManquantes.length);
@@ -69,6 +75,7 @@ export class PaireCours {
     const n = this.hote()?.niveau;
     return n ? NIVEAU[n] : 'Non disponible';
   });
+  protected readonly langue = computed(() => langueDuCours(this.hote()?.langues));
   protected readonly valeur = nonPublie;
   protected readonly horsListe = HORS_LISTE;
 }

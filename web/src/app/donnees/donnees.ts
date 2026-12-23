@@ -2,11 +2,15 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import {
+  developper,
   type Cohorte,
   type Correspondance,
+  type CoursPolyResume,
+  type CouvertureUniversite,
   FICHIERS,
-  type FichierCorrespondances,
+  type FichierCorrespondancesAbrege,
   type FichierCoursHotes,
+  type FichierEquivalences,
   type Grille,
   type Programme,
   type Universite,
@@ -91,9 +95,24 @@ export class DonneesService {
     return this.lireCorrespondances(universite);
   }
 
+  /** Tous les cours de Poly, avec le nombre de leurs équivalents. */
+  equivalences(): Promise<Resultat<CoursPolyResume[]>> {
+    return this.lire(() => FICHIERS.equivalences());
+  }
+
+  /** Les équivalents d'un cours de Poly, toutes universités confondues. */
+  equivalencesDe(sigle: string): Promise<Resultat<FichierEquivalences>> {
+    return this.lire(() => FICHIERS.equivalencesDe(sigle));
+  }
+
+  /** Par université : cours lus, et cours de Poly qui y ont un équivalent. */
+  couverture(): Promise<Resultat<Record<string, CouvertureUniversite>>> {
+    return this.lire(() => FICHIERS.couverture());
+  }
+
   private async lireCorrespondances(universite: string): Promise<Resultat<Correspondance[]>> {
-    const fichier = await this.lire<FichierCorrespondances>(() => FICHIERS.correspondances(universite));
-    return transformer(fichier, (f) => f.correspondances);
+    const fichier = await this.lire<FichierCorrespondancesAbrege>(() => FICHIERS.correspondances(universite));
+    return transformer(fichier, (f) => developper(f).correspondances);
   }
 
   private lire<T>(cheminDe: () => string): Promise<Resultat<T>> {

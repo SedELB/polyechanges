@@ -6,16 +6,38 @@
     @if (p.relecture; as r) {
       <p>{{ r.raison }}</p>
     }
-    <p class="petit secondaire">
-      @if (p.relecture) {
-        Avis d’une IA, pas de Poly.
-      }
-      Le calcul repère {{ p.notionsCouvertes.length }} notion{{ p.notionsCouvertes.length > 1 ? 's' : '' }} sur {{ total() }} ({{ pourcentage() }}).
-    </p>
+    @if (p.relecture) {
+      <p class="petit secondaire">Avis d’une IA, pas de Poly.</p>
+    }
     @if (p.horsListe) {
       <p class="alerte avec-icone"><app-icone nom="alerte" />{{ horsListe }}</p>
     }
   </div>
+
+  <ol class="trajet">
+    <li class="bout">
+      <span class="code">{{ p.sigle }}</span>
+      <span class="secondaire">{{ titre() }}, Polytechnique</span>
+    </li>
+    <li class="resume">
+      <button type="button" class="lien" [attr.aria-expanded]="notionsOuvertes()" (click)="notionsOuvertes.set(!notionsOuvertes())">
+        {{ p.notionsCouvertes.length }} notion{{ p.notionsCouvertes.length > 1 ? 's' : '' }} repérée{{ p.notionsCouvertes.length > 1 ? 's' : '' }} sur
+        {{ total() }} ({{ pourcentage() }}) : {{ notionsOuvertes() ? 'masquer' : 'voir' }}
+      </button>
+    </li>
+    @if (notionsOuvertes()) {
+      @for (n of p.notionsCouvertes; track n.id) {
+        <li>{{ n.libelle }}</li>
+      }
+      @for (n of p.notionsManquantes; track n.id) {
+        <li class="manque">{{ n.libelle }} (non repérée)</li>
+      }
+    }
+    <li class="bout">
+      <span class="code">{{ h?.code ?? p.coursHote }}</span>
+      <span class="secondaire">{{ h?.titre ?? 'Titre Non disponible' }}, {{ universite() }}</span>
+    </li>
+  </ol>
 
   <div class="actions">
     <button
@@ -44,23 +66,6 @@
     }
   </div>
 
-  <ol class="trajet">
-    <li class="bout">
-      <span class="code">{{ p.sigle }}</span>
-      <span class="secondaire">{{ titre() }}, Polytechnique</span>
-    </li>
-    @for (n of p.notionsCouvertes; track n.id) {
-      <li>{{ n.libelle }}</li>
-    }
-    @for (n of p.notionsManquantes; track n.id) {
-      <li class="manque">{{ n.libelle }} (non repérée)</li>
-    }
-    <li class="bout">
-      <span class="code">{{ h?.code ?? p.coursHote }}</span>
-      <span class="secondaire">{{ h?.titre ?? 'Titre Non disponible' }}, {{ universite() }}</span>
-    </li>
-  </ol>
-
   <details>
     <summary>Crédits, heures et source</summary>
     <dl>
@@ -78,6 +83,12 @@
         <dt>Niveau</dt>
         <dd>{{ niveau() }}</dd>
       </div>
+      @if (langue(); as l) {
+        <div>
+          <dt>Langue</dt>
+          <dd>Donné en {{ l }}</dd>
+        </div>
+      }
     </dl>
     @if (h?.titreOriginal; as original) {
       <p>Titre original : <span lang="ko">{{ original }}</span>. Titre français traduit par une IA.</p>

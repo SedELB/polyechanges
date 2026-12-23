@@ -81,6 +81,25 @@ export class DossierService {
   readonly universites = computed(() => donneesDe(this.lectureUniversites()) ?? []);
   readonly universite = computed(() => this.universites().find((u) => u.id === this.parcours.universite()) ?? null);
 
+  private readonly lectureCouverture = lecture(
+    () => 'couverture',
+    () => this.donnees.couverture(),
+  );
+  /**
+   * Par université aux cours lus : ceux de tes cours qui y ont un équivalent. « Tes cours » : ceux de ta grille qui ne
+   * sont pas faits ; sans profil, tous les cours de Poly.
+   */
+  readonly equivalentsParUniversite = computed(() => {
+    const grille = this.grille() && this.parSigle();
+    const faits = this.choix().dejaCompletes;
+    const couverture = Object.entries(donneesDe(this.lectureCouverture()) ?? {});
+    return new Map(
+      couverture.filter(([, c]) => c.cours > 0).map(([id, c]) => [id, c.sigles.filter((s) => !grille || (grille.has(s) && !faits.includes(s)))]),
+    );
+  });
+  /** Pourquoi les cours d'une université ne sont pas lus ; `null` si on ne le sait pas. */
+  readonly raisonNonLue = (id: string): string | null => donneesDe(this.lectureCouverture())?.[id]?.raison ?? null;
+
   readonly lectureCoursHotes = lecture(
     () => this.parcours.universite(),
     (id) => this.donnees.coursHotes(id),

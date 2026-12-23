@@ -1,0 +1,155 @@
+<div class="page">
+  <div class="intro" [class.replie]="coursAdresse() && charge()">
+    <div>
+      <h1>Équivalences par cours</h1>
+      <p class="secondaire">
+        Pars d’un cours de Poly : voici ses équivalents dans toutes les universités lues. L’avis vient d’une intelligence artificielle,
+        jamais de Poly.
+      </p>
+    </div>
+  </div>
+
+  <app-etat-lecture [lecture]="lectureCours" quoi="Équivalences" forme="deux" />
+
+  @if (charge()) {
+    <div class="deux" [attr.data-vue]="coursAdresse() ? 'detail' : 'liste'">
+      <div class="col-liste">
+        <div class="filtres">
+          <div class="champ">
+            <label for="recherche">Sigle ou titre</label>
+            <input id="recherche" type="search" autocomplete="off" #r [value]="recherche()" (input)="recherche.set(r.value)" />
+          </div>
+          <div class="champ">
+            <label for="pays-equivalences">Pays</label>
+            <select id="pays-equivalences" #p (change)="pays.set(p.value || null)">
+              <option value="" [selected]="!pays()">Tous les pays</option>
+              @for (x of lesPays(); track x.code) {
+                <option [value]="x.code" [selected]="x.code === pays()">{{ x.nom }}</option>
+              }
+            </select>
+          </div>
+          @if (dossier.grille()) {
+            <label class="case"><input type="checkbox" #g [checked]="maGrille()" (change)="maGrille.set(g.checked)" />Seulement ma grille</label>
+          }
+        </div>
+
+        <section aria-labelledby="titre-cours">
+          <h2 id="titre-cours" aria-live="polite">{{ liste().length }} cours de Poly</h2>
+          @if (liste().length > 0) {
+            <ul class="liste">
+              @for (c of liste(); track c.sigle) {
+                <li>
+                  <a routerLink="." [queryParams]="{ cours: c.sigle }" [attr.aria-current]="ouvert()?.sigle === c.sigle ? 'true' : null">
+                    <span>
+                      <span class="nom">{{ c.sigle }}</span>
+                      <span class="detail">{{ c.titre }}</span>
+                    </span>
+                    @if (c.equivalents > 0) {
+                      <span class="compte"
+                        ><span class="valeur">{{ c.equivalents }}</span
+                        ><span class="detail">{{ c.universites }} univ.</span></span
+                      >
+                    } @else {
+                      <span class="valeur nulle">aucun trouvé</span>
+                    }
+                  </a>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="secondaire">Aucun cours ne répond à ces filtres.</p>
+          }
+        </section>
+
+        @if (nonCompares().length > 0) {
+          <details class="non-compares">
+            <summary>Cours de Poly non comparés</summary>
+            @for (n of nonCompares(); track n.libelle) {
+              <h3>{{ n.libelle }}</h3>
+              <ul>
+                @for (c of n.cours; track c.sigle) {
+                  <li><strong>{{ c.sigle }}</strong> {{ c.titre }}</li>
+                }
+              </ul>
+            }
+          </details>
+        }
+      </div>
+
+      <div class="col-detail">
+        <a class="bouton retour" routerLink="."><app-icone nom="gauche" [taille]="20" />Tous les cours</a>
+        @if (ouvert(); as c) {
+          <h2 #titreDetail tabindex="-1">{{ c.sigle }}, {{ c.titre }}</h2>
+          <app-etat-lecture [lecture]="lectureDetail" quoi="Équivalents" />
+          @if (detail(); as d) {
+            @if (d.groupes.length > 0) {
+              @for (g of visibles(); track g.cle) {
+                <section class="bloc" [attr.aria-label]="g.nom">
+                  <div class="universite">
+                    <div>
+                      <h3>{{ g.nom }}</h3>
+                      <p class="petit secondaire">{{ nomPays(g.pays) }}</p>
+                    </div>
+                    <button type="button" class="bouton" (click)="choisir(g, d.cours.sigle)">
+                      {{ choisie(g.id) ? 'Voir le détail' : 'Choisir' }}<span class="visuellement-cache"> : {{ g.nom }}</span>
+                    </button>
+                  </div>
+                  <ul>
+                    @for (e of g.cours; track e.code) {
+                      <li>
+                        <details>
+                          <summary>
+                            <span class="titre"><strong>{{ e.code }}</strong> {{ e.titre }}</span>
+                            <span class="avis succes">{{ avis[e.avis].court }}</span>
+                          </summary>
+                          <p>{{ e.raison }}</p>
+                          <p class="petit secondaire">{{ precisions(e) }} · {{ pourcent(e.pourcentage) }} des notions repérées</p>
+                          @if (e.horsListe) {
+                            <p class="petit alerte">{{ horsListe }}</p>
+                          }
+                          @if (e.lien) {
+                            <a [href]="e.lien" target="_blank" rel="noopener">Description officielle<span class="visuellement-cache"> (nouvel onglet)</span></a>
+                          }
+                        </details>
+                      </li>
+                    }
+                  </ul>
+                </section>
+              }
+              @if (d.groupes.length > visibles().length) {
+                <button type="button" class="bouton" (click)="tousPour.set(d.cours.sigle)">
+                  Voir les {{ d.groupes.length - visibles().length }} autres universités
+                </button>
+              }
+            } @else {
+              <div class="vide">
+                <h3>{{ d.total > 0 ? 'Aucun équivalent dans ce pays' : 'Aucun équivalent trouvé' }}</h3>
+                @if (d.total > 0) {
+                  <p>Il y en a {{ d.total }} ailleurs.</p>
+                  <button type="button" class="bouton" (click)="pays.set(null)">Voir tous les pays</button>
+                } @else {
+                  <p>Aucune université lue n’offre un cours assez proche. C’est un cours à garder pour Poly.</p>
+                }
+              </div>
+            }
+            @if (d.pistes.length > 0) {
+              <section aria-labelledby="pistes">
+                <h3 id="pistes">Les plus proches, jugés faibles</h3>
+                <ul class="pistes">
+                  @for (g of d.pistes; track g.id) {
+                    @for (e of g.cours; track e.code) {
+                      <li>
+                        <p><strong>{{ e.code }}</strong> {{ e.titre }}, {{ g.nom }}</p>
+                        <p class="petit secondaire">{{ e.raison }}</p>
+                      </li>
+                    }
+                  }
+                </ul>
+              </section>
+            }
+          }
+        }
+      </div>
+    </div>
+  }
+</div>
