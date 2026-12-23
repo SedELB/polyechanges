@@ -1,5 +1,5 @@
 {
- "methode": "Relecture à l'aveugle par une intelligence artificielle (cinq juges séparés, Claude Opus 5.6) : chaque juge a lu les deux descriptions, les crédits et les heures, sans le pourcentage ni le critère. Paires : toutes celles que le critère v1 affichait (114) et 26 témoins tirés au hasard parmi les paires écartées, mélangés. Les 15 paires de plus de 50 % et 15 autres ont été lues par un second juge ; l'avis le plus sévère est retenu. Ces avis n'ont servi à régler aucun critère. Second tour, même jour et mêmes consignes, cinq autres juges : les 114 paires des cours au choix que le critère v2 affiche et 26 nouveaux témoins ; second avis pour les 16 paires de plus de 50 % et 15 autres. Troisième tour, même jour et mêmes consignes, douze autres juges : pour chaque cours de Poly et chaque université, les deux cours les plus proches selon les notions et les deux plus proches selon la description entière, même sous 25 % (603 paires jamais relues), et 21 nouveaux témoins. Puis trois autres juges : second avis pour les 51 paires jugées élevées ou moyennes qui n'en avaient qu'un, mélangées à 21 paires faibles. Quatrième tour, même jour et mêmes consignes, huit autres juges : les paires des cours ajoutés depuis les catalogues des universités, choisies par la même règle (399 paires), et 17 nouveaux témoins. Puis deux autres juges : second avis pour les 36 paires jugées élevées ou moyennes, mélangées à 14 paires faibles. Un cours de Seoul National University (4190.676), publié avec la description d'un autre cours, a ensuite été retiré de la comparaison ; un dernier juge a lu la paire qui prend sa place, mélangée à 14 nouveaux témoins. Cinquième tour, mêmes consignes : 26 cours de POSTECH dont la fiche n'est qu'en coréen sont comparés avec la description anglaise du guide officiel de 2026. Un juge a lu leurs 6 paires choisies par la même règle, avec 14 nouveaux témoins ; un autre a donné un second avis pour les 2 jugées élevées ou moyennes, mélangées à 12 paires faibles des tours précédents. Sixième tour (Taïwan, Japon, Chine et Hong Kong, cours donnés en anglais) : même consigne, mais chaque description n'est écrite qu'une fois par dossier. Les paires choisies par la même règle ne sont lues que si les deux descriptions entières se ressemblent à 0,40 ou plus : dans les tours précédents, aucune équivalence n'était sous 0,43. Dix juges ont lu 709 paires et 50 témoins, tous écartés ; deux autres ont donné un second avis pour les 92 jugées élevées ou moyennes, mélangées à 37 paires faibles. Septième tour (Singapour, Inde, Malaisie, Thaïlande et Vietnam) : même consigne, même règle de choix. Dix-huit juges ont lu 1 676 paires et 90 témoins (89 écartés, 1 jugé faible) ; cinq autres ont donné un second avis pour les 341 jugées élevées ou moyennes, mélangées à 136 paires faibles. Huitième tour (six universités d'Europe : Aalto, Chalmers, EPFL, KTH, Lund et Uppsala ; et 49 cours d'orientation de Poly face aux universités d'Asie) : même consigne, autres juges (Claude Sonnet). Avant ce tour, un de ces juges a relu à l'aveugle 90 paires déjà jugées : même décision « équivalent ou non » pour 87 paires, et le même avis exact pour 80. À partir de ce tour, une paire n'est lue que si les deux descriptions entières se ressemblent à 0,50 ou plus : sur les 491 équivalences des tours précédents, 441 respectent cette règle, qui divise la lecture par plus de deux ; quelques équivalences peuvent donc manquer. Une paire à 25 % ou plus qui n'a pas été lue n'est pas publiée. Huit juges ont lu 705 paires et 40 témoins, tous écartés ; quatre autres ont donné un second avis pour les 218 jugées élevées ou moyennes, mélangées à 87 paires faibles. Neuvième tour (neuf universités d'Europe : EURECOM, Louvain, Liège, Bruxelles, Karlsruhe, Munich, Prague, Dublin et Turin) : même consigne et même règle qu'au huitième. Six juges ont lu 662 paires et 30 témoins, tous écartés ; trois autres ont donné un second avis pour les 249 jugées élevées ou moyennes, mélangées à 100 paires faibles : même avis exact pour 296 des 349, jamais plus d'un cran d'écart, et 19 ne sont plus proposées. Dixième tour (douze universités d'Europe : Marseille, Nantes, Gand, KU Leuven, LUT, UPC Barcelone (FIB), Ensimag, Esisar, Bologne, UPM Madrid (ETSIT), Luleå et Linz) : même consigne et même règle. Cinq juges ont lu 534 paires et 25 témoins, tous écartés ; trois autres ont donné un second avis pour les 208 jugées élevées ou moyennes, mélangées à 83 paires faibles. Onzième tour (quatre universités d'Europe : Eindhoven, Vilnius, Wroclaw et NTNU) : même consigne et même règle. Trois juges ont lu 301 paires et 15 témoins, tous écartés ; deux autres ont donné un second avis pour les 124 jugées élevées ou moyennes, mélangées à 50 paires faibles. Douzième tour (trois universités d'Europe : CentraleSupélec, Darmstadt et UPM Madrid (ETSIINF)) : même consigne et même règle. Un juge a lu 96 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 33 jugées élevées ou moyennes, mélangées à 13 paires faibles. Treizième tour (cours décrits en français ou en portugais : Lisbonne, Marseille et CentraleSupélec) : même consigne et même règle. Le calcul des notions lit une traduction en anglais faite par une IA (data/mvp/traductions-descriptions.json) ; les juges lisent le texte publié. Un juge a lu 120 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 39 jugées élevées ou moyennes, mélangées à 16 paires faibles. Quatorzième tour (Télécom Paris, École polytechnique, Dresde et Clausthal) : même consigne et même règle, avec la même traduction pour le calcul des cours décrits en français. Trois juges ont lu 153 paires et 15 témoins, tous écartés ; un autre a donné un second avis pour les 45 jugées élevées ou moyennes, mélangées à 18 paires faibles. Quinzième tour (Mines Saint-Étienne, Málaga, Séville et Comillas) : même consigne et même règle. Un juge a lu 68 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 22 jugées élevées ou moyennes, mélangées à 12 paires faibles. Seizième tour (INSA Toulouse, Compiègne et IMT Mines Alès, décrits en français) : même consigne et même règle. Deux juges ont lu 135 paires et 10 témoins, tous écartés ; un autre a donné un second avis pour les 48 jugées élevées ou moyennes, mélangées à 19 paires faibles. Dix-septième tour (cours ajoutés de LUT, NTNU et Vilnius : gestion, énergie, transport) : même consigne et même règle. Deux juges ont lu 137 paires et 10 témoins, tous écartés ; un autre a donné un second avis pour les 33 jugées élevées ou moyennes, mélangées à 13 paires faibles. Dix-huitième tour (ENSTA, IMT Mines Albi, UPM ETSII, et les cours ajoutés d'ETSIT et de Comillas) : même consigne et même règle. Un juge a lu 89 paires et 5 témoins, quatre écartés et un jugé faible (donc non proposé) ; un autre a donné un second avis pour les 27 jugées élevées ou moyennes, mélangées à 12 paires faibles. Dix-neuvième tour (Polytech Grenoble, Phelma, Génie industriel et ENSEEIHT) : même consigne et même règle. Deux juges ont lu 176 paires et 10 témoins, neuf écartés et un jugé faible (donc non proposé) ; un autre a donné un second avis pour les 51 jugées élevées ou moyennes, mélangées à 20 paires faibles. Vingtième tour (22 cours cherchés pour les cours de Poly sans équivalent : KTH, Luleå, TUM et Eindhoven) : même consigne et même règle. Un juge a lu 57 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 11 jugées élevées ou moyennes, mélangées à 12 paires faibles. Vingt et unième tour (les 29 cours des grilles, dans les 76 universités comparées) : même consigne, mais le seuil de 0,50 ne s'applique plus. Dans chaque université sans équivalent même faible, les juges ont lu le cours dont la description entière ressemble le plus à celle de Poly, quelle que soit cette ressemblance, le deuxième à partir de 0,40, le plus proche selon les notions à partir de 0,35, et jusqu'à trois cours au titre évocateur à partir de 0,33 ; dans celles qui n'avaient qu'un équivalent faible, jusqu'à trois cours au titre évocateur à partir de 0,37. Vingt et un juges ont lu 1917 paires et 84 témoins, tous écartés ; trois autres ont donné un second avis pour les 148 jugées élevées ou moyennes, mélangées à 59 paires faibles. Vingt-deuxième tour : cinq paires (Prague, UPM ETSIT et National Taiwan University) avaient perdu leurs avis, parce que la description du cours d'accueil a été nettoyée après leur lecture. Même consigne : un juge les a relues avec 4 témoins, tous écartés, et un autre a donné un second avis pour les cinq. Ces avis remplacent les anciens. Vingt-troisième tour (les 78 cours au choix comparés, dans les 76 universités comparées) : même consigne et même démarche qu'au vingt et unième tour, sans le seuil de 0,50. Dans chaque université sans équivalent même faible, les juges ont lu le cours dont la description entière ressemble le plus à celle de Poly, quelle que soit cette ressemblance, le deuxième à partir de 0,45, le plus proche selon les notions à partir de 0,40, et jusqu'à trois cours au titre évocateur à partir de 0,36 ; dans celles qui n'avaient qu'un équivalent faible, jusqu'à deux cours au titre évocateur à partir de 0,42. Quarante-huit juges ont lu 5733 paires et 192 témoins, dont aucun n'a été jugé équivalent (trois sont faibles) ; quatre autres ont donné un second avis pour les 199 jugées élevées ou moyennes, mélangées à 80 paires faibles. Vingt-quatrième tour : quatre cases des cours au choix restaient vides, parce que leur cours le plus proche était presque à égalité avec celui que les juges avaient lu. Même consigne : un juge a lu ces 4 paires et 4 témoins, tous écartés. Ajout du 23 déc. 2026, après le retrait des cours de cycles supérieurs d’Asie et la traduction des descriptions en français, en coréen, en chinois et en allemand : Claude Opus a lu les nouvelles paires à 25 % ou plus de ces cours traduits et les nouveaux cours les plus proches.",
+ "methode": "Relecture à l'aveugle par une intelligence artificielle (cinq juges séparés, Claude Opus 5.6) : chaque juge a lu les deux descriptions, les crédits et les heures, sans le pourcentage ni le critère. Paires : toutes celles que le critère v1 affichait (114) et 26 témoins tirés au hasard parmi les paires écartées, mélangés. Les 15 paires de plus de 50 % et 15 autres ont été lues par un second juge ; l'avis le plus sévère est retenu. Ces avis n'ont servi à régler aucun critère. Second tour, même jour et mêmes consignes, cinq autres juges : les 114 paires des cours au choix que le critère v2 affiche et 26 nouveaux témoins ; second avis pour les 16 paires de plus de 50 % et 15 autres. Troisième tour, même jour et mêmes consignes, douze autres juges : pour chaque cours de Poly et chaque université, les deux cours les plus proches selon les notions et les deux plus proches selon la description entière, même sous 25 % (603 paires jamais relues), et 21 nouveaux témoins. Puis trois autres juges : second avis pour les 51 paires jugées élevées ou moyennes qui n'en avaient qu'un, mélangées à 21 paires faibles. Quatrième tour, même jour et mêmes consignes, huit autres juges : les paires des cours ajoutés depuis les catalogues des universités, choisies par la même règle (399 paires), et 17 nouveaux témoins. Puis deux autres juges : second avis pour les 36 paires jugées élevées ou moyennes, mélangées à 14 paires faibles. Un cours de Seoul National University (4190.676), publié avec la description d'un autre cours, a ensuite été retiré de la comparaison ; un dernier juge a lu la paire qui prend sa place, mélangée à 14 nouveaux témoins. Cinquième tour, mêmes consignes : 26 cours de POSTECH dont la fiche n'est qu'en coréen sont comparés avec la description anglaise du guide officiel de 2026. Un juge a lu leurs 6 paires choisies par la même règle, avec 14 nouveaux témoins ; un autre a donné un second avis pour les 2 jugées élevées ou moyennes, mélangées à 12 paires faibles des tours précédents. Sixième tour (Taïwan, Japon, Chine et Hong Kong, cours donnés en anglais) : même consigne, mais chaque description n'est écrite qu'une fois par dossier. Les paires choisies par la même règle ne sont lues que si les deux descriptions entières se ressemblent à 0,40 ou plus : dans les tours précédents, aucune équivalence n'était sous 0,43. Dix juges ont lu 709 paires et 50 témoins, tous écartés ; deux autres ont donné un second avis pour les 92 jugées élevées ou moyennes, mélangées à 37 paires faibles. Septième tour (Singapour, Inde, Malaisie, Thaïlande et Vietnam) : même consigne, même règle de choix. Dix-huit juges ont lu 1 676 paires et 90 témoins (89 écartés, 1 jugé faible) ; cinq autres ont donné un second avis pour les 341 jugées élevées ou moyennes, mélangées à 136 paires faibles. Huitième tour (six universités d'Europe : Aalto, Chalmers, EPFL, KTH, Lund et Uppsala ; et 49 cours d'orientation de Poly face aux universités d'Asie) : même consigne, autres juges (Claude Sonnet). Avant ce tour, un de ces juges a relu à l'aveugle 90 paires déjà jugées : même décision « équivalent ou non » pour 87 paires, et le même avis exact pour 80. À partir de ce tour, une paire n'est lue que si les deux descriptions entières se ressemblent à 0,50 ou plus : sur les 491 équivalences des tours précédents, 441 respectent cette règle, qui divise la lecture par plus de deux ; quelques équivalences peuvent donc manquer. Une paire à 25 % ou plus qui n'a pas été lue n'est pas publiée. Huit juges ont lu 705 paires et 40 témoins, tous écartés ; quatre autres ont donné un second avis pour les 218 jugées élevées ou moyennes, mélangées à 87 paires faibles. Neuvième tour (neuf universités d'Europe : EURECOM, Louvain, Liège, Bruxelles, Karlsruhe, Munich, Prague, Dublin et Turin) : même consigne et même règle qu'au huitième. Six juges ont lu 662 paires et 30 témoins, tous écartés ; trois autres ont donné un second avis pour les 249 jugées élevées ou moyennes, mélangées à 100 paires faibles : même avis exact pour 296 des 349, jamais plus d'un cran d'écart, et 19 ne sont plus proposées. Dixième tour (douze universités d'Europe : Marseille, Nantes, Gand, KU Leuven, LUT, UPC Barcelone (FIB), Ensimag, Esisar, Bologne, UPM Madrid (ETSIT), Luleå et Linz) : même consigne et même règle. Cinq juges ont lu 534 paires et 25 témoins, tous écartés ; trois autres ont donné un second avis pour les 208 jugées élevées ou moyennes, mélangées à 83 paires faibles. Onzième tour (quatre universités d'Europe : Eindhoven, Vilnius, Wroclaw et NTNU) : même consigne et même règle. Trois juges ont lu 301 paires et 15 témoins, tous écartés ; deux autres ont donné un second avis pour les 124 jugées élevées ou moyennes, mélangées à 50 paires faibles. Douzième tour (trois universités d'Europe : CentraleSupélec, Darmstadt et UPM Madrid (ETSIINF)) : même consigne et même règle. Un juge a lu 96 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 33 jugées élevées ou moyennes, mélangées à 13 paires faibles. Treizième tour (cours décrits en français ou en portugais : Lisbonne, Marseille et CentraleSupélec) : même consigne et même règle. Le calcul des notions lit une traduction en anglais faite par une IA (data/mvp/traductions-descriptions.json) ; les juges lisent le texte publié. Un juge a lu 120 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 39 jugées élevées ou moyennes, mélangées à 16 paires faibles. Quatorzième tour (Télécom Paris, École polytechnique, Dresde et Clausthal) : même consigne et même règle, avec la même traduction pour le calcul des cours décrits en français. Trois juges ont lu 153 paires et 15 témoins, tous écartés ; un autre a donné un second avis pour les 45 jugées élevées ou moyennes, mélangées à 18 paires faibles. Quinzième tour (Mines Saint-Étienne, Málaga, Séville et Comillas) : même consigne et même règle. Un juge a lu 68 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 22 jugées élevées ou moyennes, mélangées à 12 paires faibles. Seizième tour (INSA Toulouse, Compiègne et IMT Mines Alès, décrits en français) : même consigne et même règle. Deux juges ont lu 135 paires et 10 témoins, tous écartés ; un autre a donné un second avis pour les 48 jugées élevées ou moyennes, mélangées à 19 paires faibles. Dix-septième tour (cours ajoutés de LUT, NTNU et Vilnius : gestion, énergie, transport) : même consigne et même règle. Deux juges ont lu 137 paires et 10 témoins, tous écartés ; un autre a donné un second avis pour les 33 jugées élevées ou moyennes, mélangées à 13 paires faibles. Dix-huitième tour (ENSTA, IMT Mines Albi, UPM ETSII, et les cours ajoutés d'ETSIT et de Comillas) : même consigne et même règle. Un juge a lu 89 paires et 5 témoins, quatre écartés et un jugé faible (donc non proposé) ; un autre a donné un second avis pour les 27 jugées élevées ou moyennes, mélangées à 12 paires faibles. Dix-neuvième tour (Polytech Grenoble, Phelma, Génie industriel et ENSEEIHT) : même consigne et même règle. Deux juges ont lu 176 paires et 10 témoins, neuf écartés et un jugé faible (donc non proposé) ; un autre a donné un second avis pour les 51 jugées élevées ou moyennes, mélangées à 20 paires faibles. Vingtième tour (22 cours cherchés pour les cours de Poly sans équivalent : KTH, Luleå, TUM et Eindhoven) : même consigne et même règle. Un juge a lu 57 paires et 5 témoins, tous écartés ; un autre a donné un second avis pour les 11 jugées élevées ou moyennes, mélangées à 12 paires faibles. Vingt et unième tour (les 29 cours des grilles, dans les 76 universités comparées) : même consigne, mais le seuil de 0,50 ne s'applique plus. Dans chaque université sans équivalent même faible, les juges ont lu le cours dont la description entière ressemble le plus à celle de Poly, quelle que soit cette ressemblance, le deuxième à partir de 0,40, le plus proche selon les notions à partir de 0,35, et jusqu'à trois cours au titre évocateur à partir de 0,33 ; dans celles qui n'avaient qu'un équivalent faible, jusqu'à trois cours au titre évocateur à partir de 0,37. Vingt et un juges ont lu 1917 paires et 84 témoins, tous écartés ; trois autres ont donné un second avis pour les 148 jugées élevées ou moyennes, mélangées à 59 paires faibles. Vingt-deuxième tour : cinq paires (Prague, UPM ETSIT et National Taiwan University) avaient perdu leurs avis, parce que la description du cours d'accueil a été nettoyée après leur lecture. Même consigne : un juge les a relues avec 4 témoins, tous écartés, et un autre a donné un second avis pour les cinq. Ces avis remplacent les anciens. Vingt-troisième tour (les 78 cours au choix comparés, dans les 76 universités comparées) : même consigne et même démarche qu'au vingt et unième tour, sans le seuil de 0,50. Dans chaque université sans équivalent même faible, les juges ont lu le cours dont la description entière ressemble le plus à celle de Poly, quelle que soit cette ressemblance, le deuxième à partir de 0,45, le plus proche selon les notions à partir de 0,40, et jusqu'à trois cours au titre évocateur à partir de 0,36 ; dans celles qui n'avaient qu'un équivalent faible, jusqu'à deux cours au titre évocateur à partir de 0,42. Quarante-huit juges ont lu 5733 paires et 192 témoins, dont aucun n'a été jugé équivalent (trois sont faibles) ; quatre autres ont donné un second avis pour les 199 jugées élevées ou moyennes, mélangées à 80 paires faibles. Vingt-quatrième tour : quatre cases des cours au choix restaient vides, parce que leur cours le plus proche était presque à égalité avec celui que les juges avaient lu. Même consigne : un juge a lu ces 4 paires et 4 témoins, tous écartés. Ajout du 23 déc. 2026, après le retrait des cours de cycles supérieurs d’Asie et la traduction des descriptions en français, en coréen, en chinois et en allemand : Claude Opus a lu les nouvelles paires à 25 % ou plus de ces cours traduits et les nouveaux cours les plus proches. Second ajout du 23 déc. 2026 : les 217 paires dont le cours d’accueil porte presque le même titre qu’un cours de la grille et que personne n’avait lues. Même consigne : Claude Opus a donné le premier avis ; un juge séparé, sans voir ce premier avis, a relu les 33 jugées élevées ou moyennes, mélangées à 17 autres. Il en a confirmé 26 ; l’avis le plus sévère est retenu.",
  "relueLe": "2026-12-22",
  "paires": [
   {
@@ -216395,6 +216395,3027 @@
     {
      "jugement": "pas-equivalent",
      "raison": "Impacts environnementaux du numérique et analyse de cycle de vie, sans énergie ni impacts environnementaux."
+    }
+   ]
+  },
+  {
+   "universite": "aalto-university-fi",
+   "sigle": "LOG3000",
+   "coursHote": "CS-E4925",
+   "empreinte": "c8cb3fb97fad8861",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Bilan d’études et préparation du mémoire ; aucun sujet sur les processus logiciels."
+    }
+   ]
+  },
+  {
+   "universite": "centralesupelec-fr",
+   "sigle": "INF3710",
+   "coursHote": "SPM-INF-018",
+   "empreinte": "199b185daf4f591a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Index et optimisation, puis NoSQL ; entité-association, algèbre relationnelle, SQL de base et formes normales absents."
+    }
+   ]
+  },
+  {
+   "universite": "ceske-vysoke-uceni-technicke-v-praze-cz",
+   "sigle": "INF2010",
+   "coursHote": "BIE-DAS",
+   "empreinte": "8011a03e5aee0581",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Arbres équilibrés, tas, hachage et recherche dans un texte ; listes, piles, files, tris et graphes absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Arbres équilibrés, monceaux et recherche de chaînes en commun, mais structures avancées ; listes, piles, files, tris et parcours de graphes absents."
+    }
+   ]
+  },
+  {
+   "universite": "ceske-vysoke-uceni-technicke-v-praze-cz",
+   "sigle": "INF2610",
+   "coursHote": "BIE-UOS.21",
+   "empreinte": "b18b2c5e1608ffdb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Processus, fils et fichiers vus par l’utilisateur d’Unix et les scripts ; synchronisation, ordonnancement et mémoire absents."
+    }
+   ]
+  },
+  {
+   "universite": "ceske-vysoke-uceni-technicke-v-praze-cz",
+   "sigle": "INF3710",
+   "coursHote": "BE4M36DS2",
+   "empreinte": "4860162aa9e79633",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "NoSQL, réplication et mégadonnées ; modèle relationnel, SQL et conception de schéma absents."
+    }
+   ]
+  },
+  {
+   "universite": "ceske-vysoke-uceni-technicke-v-praze-cz",
+   "sigle": "INF3710",
+   "coursHote": "BIE-AWD.21",
+   "empreinte": "d670e90ccaa4e9c8",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Administration d’un serveur PostgreSQL et d’un serveur Web ; modélisation, SQL et formes normales absents."
+    }
+   ]
+  },
+  {
+   "universite": "ceske-vysoke-uceni-technicke-v-praze-cz",
+   "sigle": "INF3405",
+   "coursHote": "BIE-TPS.21",
+   "empreinte": "643203e2f2676053",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Couche physique, fibre optique, Ethernet et sans-fil ; TCP/IP, routage, qualité de service et congestion absents."
+    }
+   ]
+  },
+  {
+   "universite": "ceske-vysoke-uceni-technicke-v-praze-cz",
+   "sigle": "INF3405",
+   "coursHote": "NIE-BPS",
+   "empreinte": "cdc5aca7ec8600e8",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Réseaux sans fil, accès au canal et routage ad hoc ; modèle par couches, TCP/IP, Ethernet et congestion absents."
+    }
+   ]
+  },
+  {
+   "universite": "ceske-vysoke-uceni-technicke-v-praze-cz",
+   "sigle": "INF3405",
+   "coursHote": "NIE-MPS",
+   "empreinte": "8bc63bab73413e77",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "IPv6 avancé, réseaux définis par logiciel et sécurité ; bases des couches, Ethernet, contrôle d’erreurs et TCP absents."
+    }
+   ]
+  },
+  {
+   "universite": "chalmers-tekniska-hogskola-se",
+   "sigle": "INF3405",
+   "coursHote": "EDA387",
+   "empreinte": "b0b24053d749fdd6",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Programmation réseau, tolérance aux pannes et protocoles ; Ethernet, adressage, routage et qualité de service non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "chalmers-tekniska-hogskola-se",
+   "sigle": "MTH2304",
+   "coursHote": "MVE188",
+   "empreinte": "2939dce5ebaaba9a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Réseaux bayésiens et calcul par simulation ; probabilités de base, tests et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "chalmers-tekniska-hogskola-se",
+   "sigle": "MTH2304",
+   "coursHote": "TMS016",
+   "empreinte": "a43221f28b703df8",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Statistique spatiale et images ; probabilités de base, estimation par intervalle, tests et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "chalmers-tekniska-hogskola-se",
+   "sigle": "INF2705",
+   "coursHote": "DAT205",
+   "empreinte": "5d0fc589700d4c93",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Rendu avancé : ombres, tracé de rayons et illumination globale ; transformations, projections, nuanceurs et splines absents."
+    }
+   ]
+  },
+  {
+   "universite": "chalmers-tekniska-hogskola-se",
+   "sigle": "LOG3000",
+   "coursHote": "DAT521",
+   "empreinte": "3f3fefd50405a0f9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Dynamique d’équipe et facteurs humains seulement ; cycle de vie, configurations et amélioration des processus absents."
+    }
+   ]
+  },
+  {
+   "universite": "chulalongkorn-university-th",
+   "sigle": "INF1007",
+   "coursHote": "2190151",
+   "empreinte": "4050597de22c36bf",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Laboratoire d’un crédit sur la programmation ; description trop générale pour vérifier Python, objets et représentation des données."
+    }
+   ]
+  },
+  {
+   "universite": "chulalongkorn-university-th",
+   "sigle": "INF3405",
+   "coursHote": "2190473",
+   "empreinte": "158efcda9caf1551",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Réseaux sans fil, capteurs et IPv6 ; modèle par couches, Ethernet, TCP, qualité de service et congestion absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-centrale-nantes-fr",
+   "sigle": "MTH2304",
+   "coursHote": "STASC",
+   "empreinte": "0efb2579ca48236b",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Apprentissage statistique, classification et forêts ; probabilités, estimation, tests et régression linéaire absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "MTH2304",
+   "coursHote": "APM_4MA01_TA",
+   "empreinte": "3b62deb5c2f82420",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Estimation ponctuelle et bayésienne, puis chaînes de Markov ; probabilités de base, tests et régression linéaire absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "MTH2304",
+   "coursHote": "APM_4STA4_TA",
+   "empreinte": "5907d55dc2818665",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Aucun sujet publié : la fiche renvoie à deux autres cours ; rien ne peut être vérifié."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+   "sigle": "MTH2304",
+   "coursHote": "APM_4STA6_TA",
+   "empreinte": "1ad34e233222729f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Intervalles de confiance et tests par rééchantillonnage ; probabilités, variables aléatoires et régression linéaire absentes."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-polytechnique-federale-epf-lausanne-ch",
+   "sigle": "INF1600",
+   "coursHote": "CS-470",
+   "empreinte": "9d8e81ab27b56ac9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Parallélisme d’instructions, accélérateurs et sécurité ; assembleur, périphériques, interruptions et représentation des données absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-polytechnique-federale-epf-lausanne-ch",
+   "sigle": "INF1600",
+   "coursHote": "CS-629",
+   "empreinte": "fc64d92d59c2b5f5",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Réalisation de processeurs à pipeline et multicœurs ; assembleur, périphériques, interruptions et représentation des données absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-polytechnique-fr",
+   "sigle": "INF1007",
+   "coursHote": "CSC_1S002_EP",
+   "empreinte": "b47f70074080eea7",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Suite d’un premier cours de Python ; description trop générale pour vérifier objets, fichiers et représentation des données."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Suite d’un premier cours de Python ; description trop générale, sans liste de sujets, pour vérifier les bases, l’objet, les fichiers ou les tests."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-polytechnique-fr",
+   "sigle": "INF2010",
+   "coursHote": "CSC_51071_EP",
+   "empreinte": "d6527302838b0383",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Piles et files partagées entre fils d’exécution, puis chaînes de blocs ; arbres, tris et graphes absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-polytechnique-fr",
+   "sigle": "INF3710",
+   "coursHote": "APM_50443_EP",
+   "empreinte": "ad12c50e64eb0cf4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "MapReduce, Hadoop et Spark ; modèle relationnel, SQL, transactions et index absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-polytechnique-fr",
+   "sigle": "MTH1008",
+   "coursHote": "APM_51435_EP",
+   "empreinte": "d1f7a97cf27b97ec",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Régression et apprentissage statistique ; espaces de vecteurs, factorisations, valeurs propres et orthogonalité absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-polytechnique-fr",
+   "sigle": "MTH2304",
+   "coursHote": "APM_3F004_EP",
+   "empreinte": "c4886eb692402fc4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Loi des grands nombres, théorème central limite, estimation, intervalles, tests et régression ; probabilités de base et vecteurs aléatoires absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Convergence, estimation, tests et régression traités à un niveau théorique avancé ; probabilités de base, variables aléatoires, lois classiques et statistique descriptive absentes."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-polytechnique-fr",
+   "sigle": "MTH2304",
+   "coursHote": "APM_3S005_EP",
+   "empreinte": "e71e75dded0758fa",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Chaînes de Markov seulement ; estimation, tests, statistique descriptive et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-polytechnique-fr",
+   "sigle": "MTH2304",
+   "coursHote": "APM_51056_EP",
+   "empreinte": "339cb73c6bf99c86",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Probabilités par la théorie de la mesure et Monte-Carlo ; estimation, tests, statistique descriptive et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-polytechnique-fr",
+   "sigle": "MTH2304",
+   "coursHote": "APM_51059_EP",
+   "empreinte": "587f3dee1a4a33c0",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Théorie de l’apprentissage ; probabilités de base, estimation par intervalle, tests et régression simple absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-polytechnique-fr",
+   "sigle": "MTH2304",
+   "coursHote": "APM_51175_EP",
+   "empreinte": "46b815a334dee3ef",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Probabilités avancées par la théorie de la mesure ; estimation, tests, statistique descriptive et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-polytechnique-fr",
+   "sigle": "MTH2304",
+   "coursHote": "APM_51430_EP",
+   "empreinte": "a4092e2724e3ee69",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Remise à niveau en probabilités, sans liste de sujets ; estimation, tests, statistique descriptive et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-polytechnique-fr",
+   "sigle": "MTH2304",
+   "coursHote": "APM_52065_EP",
+   "empreinte": "ed0eb335c2c26fd6",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Valeurs extrêmes, dépendances et processus ; probabilités de base, tests et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-polytechnique-fr",
+   "sigle": "MTH2304",
+   "coursHote": "APM_52066_EP",
+   "empreinte": "7bebc37483b78a9a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Statistique appliquée à des données réelles avec R ; description trop générale pour vérifier estimation, tests et régression, probabilités absentes."
+    }
+   ]
+  },
+  {
+   "universite": "ecole-polytechnique-fr",
+   "sigle": "LOG1810",
+   "coursHote": "APM_1S003_EP",
+   "empreinte": "bc8621719c4f4904",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Théorie des nombres, permutations et graphes, avec probabilités ; logique, preuves, relations et automates absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Théorie des nombres, permutations et graphes communs ; le reste porte sur groupes et probabilités, sans logique, relations, récurrences, langages ni automates."
+    }
+   ]
+  },
+  {
+   "universite": "eurecom-fr",
+   "sigle": "MTH2304",
+   "coursHote": "AppStat",
+   "empreinte": "6a4f52211cb11d07",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Erreur, régression et tests par rééchantillonnage ; probabilités, variables aléatoires et lois classiques absentes."
+    }
+   ]
+  },
+  {
+   "universite": "eurecom-fr",
+   "sigle": "INF1600",
+   "coursHote": "CompArch",
+   "empreinte": "df4aa9687f2358be",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Représentation des données, jeu d’instructions, pipeline, hiérarchie de mémoire, périphériques et interruptions ; programmation en assembleur peu détaillée."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Représentation des données, jeux d’instructions, pipeline, caches, périphériques, interruptions et lien logiciel-matériel couverts ; programmation en assembleur seulement implicite dans les laboratoires."
+    }
+   ]
+  },
+  {
+   "universite": "ghent-university-be",
+   "sigle": "MTH2304",
+   "coursHote": "E060240",
+   "empreinte": "66f062b1ad1809dc",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Intervalles, tests et régression rappelés, puis contrôle de la qualité et plans d’expériences ; toutes les probabilités sont absentes."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Cours avancé de contrôle de qualité et plans d’expériences ; tests et régression communs, mais probabilités et variables aléatoires supposées déjà acquises."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF2610",
+   "coursHote": "4PUIMCSE",
+   "empreinte": "b759c19d0a4b2f24",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Ordonnancement temps réel et partage de ressources sur microcontrôleur ; processus, mémoire et interblocage absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+   "sigle": "INF2610",
+   "coursHote": "4PUISEXP",
+   "empreinte": "95448f4d789153e6",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Services et programmation d’un système d’exploitation ; description trop générale pour vérifier synchronisation, mémoire et ordonnancement."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-des-systemes-avances-et-des-reseaux-esisar-fr",
+   "sigle": "INF2610",
+   "coursHote": "3AMOS302",
+   "empreinte": "d6ec6a2a3772f29f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Processus, signaux, synchronisation et mémoire partagée ; ordonnancement, gestion de la mémoire, interblocage et temps réel absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Processus, synchronisation et communication couverts dans un cours très court ; ordonnancement, threads, interblocage, gestion de la mémoire et temps réel manquent."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-des-systemes-avances-et-des-reseaux-esisar-fr",
+   "sigle": "INF2610",
+   "coursHote": "4AMOS430",
+   "empreinte": "921eec84d08f854d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Vulnérabilités, attaques et protections ; processus, synchronisation, mémoire et temps réel absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-d-ingenieurs-des-systemes-avances-et-des-reseaux-esisar-fr",
+   "sigle": "INF3405",
+   "coursHote": "5AMNE571",
+   "empreinte": "ca06d9a95d1d795f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Caches et réseaux de diffusion de contenu ; couches, Ethernet, adressage, routage et TCP absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr",
+   "sigle": "INF3405",
+   "coursHote": "WMM9MO58",
+   "empreinte": "40461b3bc51eb79a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Commutateurs, routage, congestion TCP et qualité de service ; modèle par couches, tramage, contrôle d’erreurs, sans-fil et IPv6 absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Routage, congestion TCP et qualité de service en commun, mais cours avancé sans tramage, contrôle d’erreurs, modèle en couches, adressage, sans-fil ni IPv6."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr",
+   "sigle": "MTH2304",
+   "coursHote": "4MMPSA1",
+   "empreinte": "35b7a49893d2f605",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Espérance conditionnelle, processus et estimation non paramétrique ; probabilités de base, tests et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr",
+   "sigle": "INF8480",
+   "coursHote": "5MMSDTD7",
+   "empreinte": "261894a522051626",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Projet de traitement réparti de données dans le nuage ; architectures, intergiciels, synchronisation et transactions absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "LOG1810",
+   "coursHote": "KAIN5M05",
+   "empreinte": "28f091a2f25269fb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Ensembles, fonctions, relations d’équivalence et langages ; logique, combinatoire, théorie des nombres et graphes absents."
+    }
+   ]
+  },
+  {
+   "universite": "grenoble-inp-polytech-grenoble-fr",
+   "sigle": "INF8480",
+   "coursHote": "KAIN9M05",
+   "empreinte": "90a6d3adcfb018b5",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Conception répartie et tolérance aux pannes par études de cas ; infonuagique, virtualisation, intergiciels et transactions absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-ales-fr",
+   "sigle": "LOG3000",
+   "coursHote": "INFRES_7_4_DL",
+   "empreinte": "64c6b66abe603e05",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Gestion des versions, tests et intégration continue ; cycle de vie, philosophies de processus et gestion de projet absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-ales-fr",
+   "sigle": "LOG3000",
+   "coursHote": "INFRES_9_3_DL",
+   "empreinte": "c6c3528961ea77f9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Gestion des dépendances et conception d’interfaces ; processus, cycle de vie et gestion de projet absents."
+    }
+   ]
+  },
+  {
+   "universite": "imt-mines-ales-fr",
+   "sigle": "LOG3000",
+   "coursHote": "INFRES_9_4_DL",
+   "empreinte": "a6c32bd3e89a0053",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Bases NoSQL et mégadonnées ; aucun sujet sur les processus logiciels."
+    }
+   ]
+  },
+  {
+   "universite": "indian-institute-of-technology-bombay-iit-bombay-in",
+   "sigle": "INF2010",
+   "coursHote": "CS 293",
+   "empreinte": "120faffbf1886648",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Laboratoire de structures de base et mesure de complexité ; description trop générale pour vérifier arbres, tris et graphes."
+    }
+   ]
+  },
+  {
+   "universite": "indian-institute-of-technology-bombay-iit-bombay-in",
+   "sigle": "INF3710",
+   "coursHote": "CS 387",
+   "empreinte": "a8ffab3703239a24",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "SQL et applications reliées à une base, en laboratoire ; entité-association, algèbre, formes normales et stockage absents."
+    }
+   ]
+  },
+  {
+   "universite": "indian-institute-of-technology-bombay-iit-bombay-in",
+   "sigle": "INF3710",
+   "coursHote": "CS 632",
+   "empreinte": "3e9deac3e66718c1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Articles de recherche sur l’exécution de requêtes et les vecteurs ; aucune des bases relationnelles du cours."
+    }
+   ]
+  },
+  {
+   "universite": "indian-institute-of-technology-bombay-iit-bombay-in",
+   "sigle": "INF3405",
+   "coursHote": "CS 252",
+   "empreinte": "46ec0cce7524d9a6",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Laboratoire d’observation des protocoles TCP/IP ; routage, qualité de service, congestion et réseaux locaux absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Laboratoire d’outils et de capture de paquets TCP/IP ; tramage, contrôle d’erreurs, routage, sans-fil, qualité de service et congestion ne sont pas enseignés."
+    }
+   ]
+  },
+  {
+   "universite": "indian-institute-of-technology-bombay-iit-bombay-in",
+   "sigle": "INF3405",
+   "coursHote": "CS 378",
+   "empreinte": "46ec0cce7524d9a6",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Laboratoire d’observation des protocoles TCP/IP ; routage, qualité de service, congestion et réseaux locaux absents."
+    }
+   ]
+  },
+  {
+   "universite": "indian-institute-of-technology-bombay-iit-bombay-in",
+   "sigle": "INF1600",
+   "coursHote": "CS 683",
+   "empreinte": "abf6439c8abfabd1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Pipelines, ordonnancement et réseaux d’interconnexion ; assembleur, périphériques, interruptions et représentation des données absents."
+    }
+   ]
+  },
+  {
+   "universite": "indian-institute-of-technology-bombay-iit-bombay-in",
+   "sigle": "INF1600",
+   "coursHote": "CS 773",
+   "empreinte": "fcb934d4c0adbd79",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Caches, mémoire et attaques sur la microarchitecture ; assembleur, périphériques, interruptions et représentation des données absents."
+    }
+   ]
+  },
+  {
+   "universite": "indian-institute-of-technology-guwahati-iit-guwahati-in",
+   "sigle": "INF2010",
+   "coursHote": "CS204",
+   "empreinte": "02d8f790640449bd",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Laboratoire de programmation lié à un autre cours ; aucun sujet publié pour vérifier arbres, tris et graphes."
+    }
+   ]
+  },
+  {
+   "universite": "indian-institute-of-technology-guwahati-iit-guwahati-in",
+   "sigle": "INF3710",
+   "coursHote": "CS246",
+   "empreinte": "5e6c54a9e57cd490",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "SQL, accès depuis une application, fichiers, index et accès concurrents, en laboratoire ; entité-association, algèbre et formes normales absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "SQL, accès depuis une application, organisation de fichiers, indexage et concurrence couverts ; modèle entité-association, algèbre relationnelle et formes normales manquent."
+    }
+   ]
+  },
+  {
+   "universite": "indian-institute-of-technology-guwahati-iit-guwahati-in",
+   "sigle": "INF3710",
+   "coursHote": "CS5194",
+   "empreinte": "4c86237681c71450",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Accès concurrents et transactions, surtout réparties ; modèle relationnel, SQL, conception et index absents."
+    }
+   ]
+  },
+  {
+   "universite": "indian-institute-of-technology-guwahati-iit-guwahati-in",
+   "sigle": "INF3405",
+   "coursHote": "CS342",
+   "empreinte": "a96b51e9dacaa62e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Laboratoire de mesure, de sockets et de simulation ; couches, routage, qualité de service et congestion absents."
+    }
+   ]
+  },
+  {
+   "universite": "indian-institute-of-technology-guwahati-iit-guwahati-in",
+   "sigle": "INF1600",
+   "coursHote": "CS5293",
+   "empreinte": "ed21e61fb3c8a304",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Multiprocesseurs et cohérence de caches ; assembleur, périphériques, interruptions et représentation des données absents."
+    }
+   ]
+  },
+  {
+   "universite": "institut-national-des-sciences-appliquees-de-toulouse-groupe-des-insa-fr",
+   "sigle": "INF3405",
+   "coursHote": "cloud-native-computing-and-networking",
+   "empreinte": "1f3e92a7ca3df4f9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "DevOps, services Web et microservices ; couches, Ethernet, adressage, routage et TCP absents."
+    }
+   ]
+  },
+  {
+   "universite": "institut-national-des-sciences-appliquees-de-toulouse-groupe-des-insa-fr",
+   "sigle": "MTH1008",
+   "coursHote": "algebre-lineaire-3",
+   "empreinte": "0384288a3d9a7274",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Espaces vectoriels, bases, applications linéaires, matrices, déterminants et diagonalisation ; factorisation LU, orthogonalité, moindres carrés et valeurs singulières absentes."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Espaces vectoriels, bases, rang, applications linéaires et diagonalisation couverts ; factorisation LU, orthogonalité, projections, moindres carrés et valeurs singulières manquent."
+    }
+   ]
+  },
+  {
+   "universite": "institut-national-des-sciences-appliquees-de-toulouse-groupe-des-insa-fr",
+   "sigle": "MTH2304",
+   "coursHote": "calcul-numerique-et-statistique",
+   "empreinte": "8fdf7c67ad400f75",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Espaces de probabilité et exemples de hasard ; description trop générale pour vérifier estimation, tests et régression."
+    }
+   ]
+  },
+  {
+   "universite": "institut-national-des-sciences-appliquees-de-toulouse-groupe-des-insa-fr",
+   "sigle": "MTH2304",
+   "coursHote": "elements-de-modelisation-statistique-3",
+   "empreinte": "6046235487b2a854",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Tests, régression et intervalles de prédiction avancés ; probabilités, variables aléatoires et théorèmes limites absents."
+    }
+   ]
+  },
+  {
+   "universite": "institut-national-des-sciences-appliquees-de-toulouse-groupe-des-insa-fr",
+   "sigle": "MTH2304",
+   "coursHote": "mesures-physiques-et-modelisation-statistique",
+   "empreinte": "6a8e28cea589a342",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Régression, intervalles de confiance et mesures physiques ; probabilités, variables aléatoires et tests absents."
+    }
+   ]
+  },
+  {
+   "universite": "institut-national-des-sciences-appliquees-de-toulouse-groupe-des-insa-fr",
+   "sigle": "MTH2304",
+   "coursHote": "probabilite-et-statistiques-2",
+   "empreinte": "addb4db664a783e7",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Probabilités, variables et vecteurs aléatoires, théorèmes limites, estimation et intervalles ; tests, statistique descriptive et régression absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Probabilités, variables et vecteurs aléatoires, théorèmes limites et estimation couverts ; tests d’hypothèses, régression linéaire et statistique descriptive manquent."
+    }
+   ]
+  },
+  {
+   "universite": "institut-national-des-sciences-appliquees-de-toulouse-groupe-des-insa-fr",
+   "sigle": "MTH2304",
+   "coursHote": "probabilites-avancees-martingales-algorithmes-stochastiques-et-monte-carlo-2",
+   "empreinte": "fdb11e3c52152663",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Martingales et algorithmes stochastiques ; probabilités de base, tests et régression simple absents."
+    }
+   ]
+  },
+  {
+   "universite": "institut-national-des-sciences-appliquees-de-toulouse-groupe-des-insa-fr",
+   "sigle": "MTH2304",
+   "coursHote": "probabilites-et-statistiques",
+   "empreinte": "d636dbe185ea4215",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Probabilités, variables et vecteurs aléatoires et théorèmes limites ; tests, statistique descriptive et régression absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Probabilités, variables et vecteurs aléatoires et théorèmes limites couverts ; estimation seulement dans les objectifs, tests, régression et statistique descriptive absents."
+    }
+   ]
+  },
+  {
+   "universite": "johannes-kepler-universitat-linz-at",
+   "sigle": "INF2610",
+   "coursHote": "921CGELAOSK21",
+   "empreinte": "66a20c0c31e8fdc2",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Modules du noyau Linux, fichiers et mémoire du noyau ; ordonnancement, interblocage et temps réel absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Axé sur les modules du noyau Linux et les systèmes de fichiers ; ordonnancement, interblocage, problèmes classiques de synchronisation et temps réel absents."
+    }
+   ]
+  },
+  {
+   "universite": "johannes-kepler-universitat-linz-at",
+   "sigle": "INF3405",
+   "coursHote": "521SYSTCNWV25",
+   "empreinte": "32b2568f80903d10",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Couches, tramage, contrôle d’erreurs, Ethernet, IPv4, IPv6, routage et TCP ; qualité de service, sans-fil et congestion absents."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Couches, tramage, contrôle d’erreurs, Ethernet, routage, TCP/IP, IPv6 et DNS couverts ; réseaux sans fil, congestion et mécanismes de qualité de service manquent."
+    }
+   ]
+  },
+  {
+   "universite": "johannes-kepler-universitat-linz-at",
+   "sigle": "MTH2304",
+   "coursHote": "201WTMSSP1V22",
+   "empreinte": "8b362dc97329e13f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Sujet spécial qui change ; aucun sujet publié, rien ne peut être vérifié."
+    }
+   ]
+  },
+  {
+   "universite": "johannes-kepler-universitat-linz-at",
+   "sigle": "MTH2304",
+   "coursHote": "201WTMSSP2V22",
+   "empreinte": "fc968cff2b0f9ddd",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Sujet spécial qui change ; aucun sujet publié, rien ne peut être vérifié."
+    }
+   ]
+  },
+  {
+   "universite": "johannes-kepler-universitat-linz-at",
+   "sigle": "MTH2304",
+   "coursHote": "921CGELST2K21",
+   "empreinte": "511b8617a56f56e4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Tests paramétriques et non paramétriques, puissance et corrélation ; probabilités, variables aléatoires et régression absentes."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF1007",
+   "coursHote": "CS.10001",
+   "empreinte": "37bd4243f5d089f6",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Structure de l’ordinateur, structures de contrôle, structures de données, entrées-sorties et modules ; Python, objets et bibliothèques non mentionnés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Contrôle, entrées-sorties, sous-programmes, structures de données et décomposition modulaire couverts ; objet, fichiers et bibliothèques scientifiques manquent, langage non précisé."
+    }
+   ]
+  },
+  {
+   "universite": "kaist-kr",
+   "sigle": "INF3710",
+   "coursHote": "EE.40077",
+   "empreinte": "346c61e1996a427f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Conception, utilisation et fonctionnement interne des bases, puis NoSQL ; description trop générale pour vérifier SQL, formes normales et index."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Conception, usage et fonctionnement interne des bases de données annoncés, mais description trop générale pour vérifier SQL, normalisation, transactions ou indexage."
+    }
+   ]
+  },
+  {
+   "universite": "karlsruher-institut-fur-technologie-de",
+   "sigle": "INF3405",
+   "coursHote": "M-INFO-105591",
+   "empreinte": "bb096874a213efe9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Menaces et protection des réseaux ; couches, Ethernet, adressage, routage et congestion absents."
+    }
+   ]
+  },
+  {
+   "universite": "karlsruher-institut-fur-technologie-de",
+   "sigle": "MTH2304",
+   "coursHote": "M-INFO-107168",
+   "empreinte": "cea7f7ebfc6178fb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Algorithmes randomisés et leur analyse ; estimation, tests et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "karlsruher-institut-fur-technologie-de",
+   "sigle": "LOG3000",
+   "coursHote": "M-ETIT-100537",
+   "empreinte": "376a0dd7e161cbe4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Cycles de vie, modèles de maturité, agile, exigences, modélisation et tests ; configurations, gestion de projet et métamodèle absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Modèles de cycle de vie, maturité, exigences, conception et tests couverts ; gestion des configurations, des projets et des équipes manque, accent sur l’embarqué."
+    }
+   ]
+  },
+  {
+   "universite": "karlsruher-institut-fur-technologie-de",
+   "sigle": "LOG3000",
+   "coursHote": "M-INFO-107685",
+   "empreinte": "ae784444143e6b13",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Analyse empirique et statistiques seulement ; cycle de vie, disciplines et gestion des processus absents."
+    }
+   ]
+  },
+  {
+   "universite": "katholieke-universiteit-leuven-ku-leuven-be",
+   "sigle": "INF8480",
+   "coursHote": "H04G7A",
+   "empreinte": "7dadc99e5a16a097",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Sujets de recherche qui changent chaque année ; aucun contenu fixe à comparer."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "MTH1008",
+   "coursHote": "MATH222",
+   "empreinte": "c35c1e9e6d2fb600",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Transformations orthogonales et unitaires, dualité et algèbre multilinéaire ; élimination, sous-espaces, moindres carrés et valeurs singulières absents."
+    }
+   ]
+  },
+  {
+   "universite": "korea-kr",
+   "sigle": "LOG1810",
+   "coursHote": "MATH203",
+   "empreinte": "ba09a0a650bade2a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Malgré son titre, topologie, continuité, séries et dérivées ; aucun sujet de mathématiques discrètes."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Malgré le titre, le contenu est de l’analyse : topologie, continuité, séries et différentiation, sans logique, graphes, combinatoire ni automates."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "INF2610",
+   "coursHote": "DD2529",
+   "empreinte": "8b193b718e7dad32",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Projet de protection des logiciels système ; processus, synchronisation, ordonnancement et temps réel absents."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Projet de sécurité logicielle sur les vulnérabilités, l’isolation mémoire et les compilateurs ; processus, ordonnancement, synchronisation et interblocage ne sont pas enseignés."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "INF3405",
+   "coursHote": "EQ2871",
+   "empreinte": "774066d0e4144f7a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Réseaux pour systèmes cyberphysiques ; description sans protocoles précis, TCP/IP, Ethernet et routage non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "INF3405",
+   "coursHote": "IK2215",
+   "empreinte": "78a3dbc0dd651179",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Mécanismes des protocoles TCP/IP comparés ; description trop générale pour vérifier Ethernet, routage, qualité de service et congestion."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Protocoles TCP/IP étudiés à un niveau avancé, mais description trop générale pour vérifier tramage, réseaux locaux, adressage, routage ou qualité de service."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "MTH2304",
+   "coursHote": "SF2955",
+   "empreinte": "0d9d03ce64dd2db9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Simulation Monte-Carlo avancée ; probabilités de base, tests et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "INF2705",
+   "coursHote": "DD2258",
+   "empreinte": "7a5521808e92b13c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Survol de la visualisation, des images et de la vidéo ; transformations, projections, nuanceurs et splines non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "INF2705",
+   "coursHote": "DD2470",
+   "empreinte": "c71b49a4d218f730",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Lecture d’articles de recherche ; aucun sujet d’infographie nommé."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "INF2705",
+   "coursHote": "DH2320",
+   "empreinte": "01b99cab837c32eb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Infographie et visualisation annoncées sans détail ; description trop générale pour vérifier projections, nuanceurs et splines."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "LOG3430",
+   "coursHote": "DD2482",
+   "empreinte": "8bdf2dc48530a380",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Tests, intégration et déploiement continus ; description trop générale pour vérifier tests fonctionnels, structurels et automates."
+    }
+   ]
+  },
+  {
+   "universite": "kungliga-tekniska-hogskolan-kth-se",
+   "sigle": "INF8480",
+   "coursHote": "ID2203",
+   "empreinte": "20266731ae9953d2",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Consensus, détection de pannes et diffusion fiable ; infonuagique, virtualisation, architectures et services absents."
+    }
+   ]
+  },
+  {
+   "universite": "lut-university-fi",
+   "sigle": "LOG3000",
+   "coursHote": "CT30A1200",
+   "empreinte": "e80f3e0cc0c6872f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Exigences, conception et tests pour le logiciel quantique ; philosophies, évaluation et amélioration des processus absentes."
+    }
+   ]
+  },
+  {
+   "universite": "mines-saint-etienne-fr",
+   "sigle": "INF3405",
+   "coursHote": "TB2-RES-ETHIP",
+   "empreinte": "deff65d965739626",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Configuration, HTTP, SMTP, DNS et sockets ; couches, Ethernet, routage, contrôle d’erreurs et qualité de service absents."
+    }
+   ]
+  },
+  {
+   "universite": "mines-saint-etienne-fr",
+   "sigle": "MTH2304",
+   "coursHote": "PROBA",
+   "empreinte": "fd025ad73580aa11",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Variables aléatoires, couples, intervalles, estimateurs et tests ; théorèmes limites, statistique descriptive et régression absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Variables aléatoires, couples, estimateurs, intervalles de confiance et tests couverts en très peu d’heures ; convergence, statistique descriptive et régression manquent."
+    }
+   ]
+  },
+  {
+   "universite": "mines-saint-etienne-fr",
+   "sigle": "INF1600",
+   "coursHote": "TC-INFO-ACP",
+   "empreinte": "00a43f6870844983",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Un peu d’architecture et de langage de bas niveau, puis surtout Java ; mémoire, interruptions et pipeline absents."
+    }
+   ]
+  },
+  {
+   "universite": "nanyang-technological-university-sg",
+   "sigle": "INF2010",
+   "coursHote": "SC1303",
+   "empreinte": "ead9a72deeab0e82",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Structures de données et algorithmes annoncés sans liste de sujets ; description trop générale pour vérifier arbres, tris et graphes."
+    }
+   ]
+  },
+  {
+   "universite": "nanyang-technological-university-sg",
+   "sigle": "INF3405",
+   "coursHote": "SC4031",
+   "empreinte": "eb40b0a50556db09",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Sans-fil, accès au canal et réseaux cellulaires pour objets connectés ; TCP/IP, Ethernet, routage et congestion absents."
+    }
+   ]
+  },
+  {
+   "universite": "nanyang-technological-university-sg",
+   "sigle": "MTH1008",
+   "coursHote": "MH1201",
+   "empreinte": "289668d55009276e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Espaces vectoriels abstraits et applications linéaires ; description trop générale pour vérifier valeurs propres, orthogonalité et factorisations."
+    }
+   ]
+  },
+  {
+   "universite": "nanyang-technological-university-sg",
+   "sigle": "MTH1008",
+   "coursHote": "MH2802",
+   "empreinte": "102bad002230d46f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Espaces vectoriels et algèbre linéaire annoncés sans détail ; description trop générale pour vérifier valeurs propres, orthogonalité et factorisations."
+    }
+   ]
+  },
+  {
+   "universite": "nanyang-technological-university-sg",
+   "sigle": "MTH1008",
+   "coursHote": "SC1004",
+   "empreinte": "c96ee2bb0f242096",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Algèbre linéaire et nombres complexes pour l’informatique ; description trop générale pour vérifier valeurs propres, orthogonalité et factorisations."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Algèbre linéaire et nombres complexes annoncés, mais description trop générale pour vérifier factorisations, orthogonalité, moindres carrés, valeurs propres ou valeurs singulières."
+    }
+   ]
+  },
+  {
+   "universite": "nanyang-technological-university-sg",
+   "sigle": "MTH2304",
+   "coursHote": "MH2510",
+   "empreinte": "b17063175468f57d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Analyse pratique de données, sans liste de sujets ; description trop générale pour vérifier probabilités, tests et régression."
+    }
+   ]
+  },
+  {
+   "universite": "nanyang-technological-university-sg",
+   "sigle": "MTH2304",
+   "coursHote": "MH3500",
+   "empreinte": "819379bb58325be5",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Estimation et tests vus par la théorie ; probabilités de base, statistique descriptive et régression absentes."
+    }
+   ]
+  },
+  {
+   "universite": "nanyang-technological-university-sg",
+   "sigle": "MTH2304",
+   "coursHote": "MH4520",
+   "empreinte": "7446d8aec6393207",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Probabilités en grande dimension ; bases, estimation, tests et régression absentes."
+    }
+   ]
+  },
+  {
+   "universite": "nanyang-technological-university-sg",
+   "sigle": "MTH2304",
+   "coursHote": "SC2000",
+   "empreinte": "a7a9a384437a76d4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Bases des probabilités et de la statistique pour l’informatique ; description trop générale pour vérifier estimation, tests et régression."
+    }
+   ]
+  },
+  {
+   "universite": "nanyang-technological-university-sg",
+   "sigle": "LOG1810",
+   "coursHote": "MH1301",
+   "empreinte": "c19346974f3005c4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Dénombrement, récurrences et graphes ; logique, preuves, relations, théorie des nombres et automates absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Seuls le dénombrement, les récurrences et les graphes sont communs ; logique, preuves, relations, théorie des nombres, langages et automates manquent."
+    }
+   ]
+  },
+  {
+   "universite": "nanyang-technological-university-sg",
+   "sigle": "INF1600",
+   "coursHote": "IE4756",
+   "empreinte": "5dc6f4590b390a25",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Notions de base et évaluation des performances ; description trop générale pour vérifier assembleur, interruptions et mémoire."
+    }
+   ]
+  },
+  {
+   "universite": "nanyang-technological-university-sg",
+   "sigle": "INF1600",
+   "coursHote": "SC1006",
+   "empreinte": "567844ff168a3422",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Architecture de base, périphériques, mémoire, instructions et lien avec le langage de haut niveau ; pipeline, interruptions et représentation des données non mentionnés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Organisation, périphériques, mémoire et lien entre instructions de bas niveau et langage évolué couverts ; interruptions, cache et pipeline ne sont pas précisés."
+    }
+   ]
+  },
+  {
+   "universite": "norges-teknisk-naturvitenskapelige-universitet-no",
+   "sigle": "MTH2304",
+   "coursHote": "TMA4250",
+   "empreinte": "914c45ff4045517e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Champs aléatoires et statistique spatiale ; probabilités de base, tests et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "norges-teknisk-naturvitenskapelige-universitet-no",
+   "sigle": "MTH2304",
+   "coursHote": "TMA4255",
+   "empreinte": "66632ad13a52f45c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Tests, régression et plans d’expériences ; probabilités, variables aléatoires, théorèmes limites et estimation absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Tests d’hypothèses et régression communs, mais probabilités, variables aléatoires, lois et convergence absentes ; accent sur plans d’expériences et analyse de variance."
+    }
+   ]
+  },
+  {
+   "universite": "norges-teknisk-naturvitenskapelige-universitet-no",
+   "sigle": "LOG3000",
+   "coursHote": "TDT4250",
+   "empreinte": "dbc71fa127e7369d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Métamodèles, conception et intégration continue ; cycle de vie, gestion de projet et amélioration des processus absents."
+    }
+   ]
+  },
+  {
+   "universite": "ntust-tw",
+   "sigle": "INF1007",
+   "coursHote": "EC1011",
+   "empreinte": "9ab7a960dd8ca6ee",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Notions d’ordinateur, contrôle, fonctions, classes, héritage et polymorphisme, mais en C++ ; Python, représentation des données et bibliothèques absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Contrôle, fonctions, tableaux, classes, objets et héritage couverts en C/C++ ; fichiers, représentation des données, bibliothèques scientifiques et méthodologie de tests manquent."
+    }
+   ]
+  },
+  {
+   "universite": "ntust-tw",
+   "sigle": "INF1007",
+   "coursHote": "ET3405",
+   "empreinte": "bd5df34ca70cf395",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Structures de contrôle, fonctions, tableaux, chaînes et conception descendante, mais en C ; Python, objets et représentation des données absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Structures de contrôle, fonctions, tableaux, chaînes et conception descendante couverts en C ; objet, fichiers, représentation des données et bibliothèques scientifiques manquent."
+    }
+   ]
+  },
+  {
+   "universite": "ntust-tw",
+   "sigle": "INF1007",
+   "coursHote": "IC1131",
+   "empreinte": "4244d4d446051d30",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Contrôle, fonctions, tableaux, chaînes et entrées-sorties, mais en C ; Python, objets et représentation des données absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Introduction à l’ordinateur, contrôle, fonctions, tableaux, chaînes et entrées-sorties couverts en C/C++ ; objet, fichiers et bibliothèques scientifiques manquent."
+    }
+   ]
+  },
+  {
+   "universite": "ntust-tw",
+   "sigle": "INF3405",
+   "coursHote": "CS3805",
+   "empreinte": "f323ef7943f0fd6a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Virtualisation des réseaux et qualité de service ; couches, Ethernet, adressage, routage et TCP absents."
+    }
+   ]
+  },
+  {
+   "universite": "ntust-tw",
+   "sigle": "INF3405",
+   "coursHote": "CS3806",
+   "empreinte": "92b44701aa1f3e4d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Travaux dirigés sur la virtualisation des réseaux ; couches, Ethernet, adressage, routage et TCP absents."
+    }
+   ]
+  },
+  {
+   "universite": "nycu-tw",
+   "sigle": "INF1600",
+   "coursHote": "CSIC30110",
+   "empreinte": "6ac1c859419d8723",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Architectures parallèles et spécialisées ; assembleur, périphériques, interruptions et représentation des données absents."
+    }
+   ]
+  },
+  {
+   "universite": "politecnico-di-torino-it",
+   "sigle": "INF2610",
+   "coursHote": "01WMQYG",
+   "empreinte": "765a3e6404737384",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Ordonnancement, services et architecture des systèmes embarqués, temps réel et études de cas ; synchronisation, interblocage et mémoire absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Ordonnancement et temps réel communs, mais accent sur l’embarqué, les pilotes et le débogage ; synchronisation, interblocage, threads et gestion de la mémoire absents."
+    }
+   ]
+  },
+  {
+   "universite": "politecnico-di-torino-it",
+   "sigle": "INF3405",
+   "coursHote": "01DSMWP",
+   "empreinte": "abd3196b4ea06b97",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Apprentissage automatique appliqué au trafic ; protocoles, routage, Ethernet et qualité de service absents."
+    }
+   ]
+  },
+  {
+   "universite": "politecnico-di-torino-it",
+   "sigle": "INF3405",
+   "coursHote": "01SQPYG",
+   "empreinte": "982130ce575a727b",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Réseaux programmables et pile réseau de Linux ; bases des couches, tramage, routage et congestion absentes."
+    }
+   ]
+  },
+  {
+   "universite": "politecnico-di-torino-it",
+   "sigle": "INF3405",
+   "coursHote": "01TVRYP",
+   "empreinte": "990f82ab13acadf3",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Protocoles des véhicules connectés ; TCP/IP, routage, qualité de service et congestion absents."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "INF3405",
+   "coursHote": "CSED416",
+   "empreinte": "802e69c2e57c8aba",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Réseaux pair-à-pair seulement ; couches, Ethernet, adressage, routage et congestion absents."
+    }
+   ]
+  },
+  {
+   "universite": "postech-kr",
+   "sigle": "MTH1008",
+   "coursHote": "MATH400",
+   "empreinte": "7abb58f03c820078",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Formes canoniques, déterminants et produits scalaires avancés ; élimination, factorisation LU, moindres carrés et valeurs singulières absents."
+    }
+   ]
+  },
+  {
+   "universite": "singapore-university-of-technology-and-design-sg",
+   "sigle": "LOG3000",
+   "coursHote": "51.503",
+   "empreinte": "d121235d5d36f388",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Exigences, conception, code et tests, vus par la sécurité ; processus, gestion de projet et amélioration absents."
+    }
+   ]
+  },
+  {
+   "universite": "sjtu-cn",
+   "sigle": "LOG3000",
+   "coursHote": "CS4810J",
+   "empreinte": "e82389b6e35e4c62",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Cycle en V, versions, tests et intégration continue en première partie ; gestion de projet, évaluation et modélisation des processus absentes."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF2010",
+   "coursHote": "430.217",
+   "empreinte": "3f079bfa278e7210",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Structures de données comparées par l’analyse et la pratique ; description trop générale pour vérifier arbres, tris et graphes."
+    }
+   ]
+  },
+  {
+   "universite": "snu-kr",
+   "sigle": "INF1600",
+   "coursHote": "430.322",
+   "empreinte": "63fcff845ba60b8d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Microarchitecture et jeu d’instructions, avec un langage de description matérielle ; assembleur, interruptions et hiérarchie de mémoire non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universitat-clausthal-de",
+   "sigle": "INF8480",
+   "coursHote": "S 1204",
+   "empreinte": "211693d248ebd608",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Graphes, théorie de l’information et commande ; architectures réparties, infonuagique et virtualisation absentes."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universitat-munchen-tum-de",
+   "sigle": "INF2010",
+   "coursHote": "IN2004",
+   "empreinte": "d7d09b8e51870b70",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Programmation linéaire et algorithmes d’approximation ; listes, arbres, tris et graphes absents."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universitat-munchen-tum-de",
+   "sigle": "INF3710",
+   "coursHote": "IN2118",
+   "empreinte": "55ccfc39a3ae595d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Bases en mémoire et caches du processeur ; modélisation, SQL, transactions et formes normales absents."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universitat-munchen-tum-de",
+   "sigle": "MTH1008",
+   "coursHote": "CIT413063",
+   "empreinte": "d6870c66460c8d31",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Tenseurs et algèbre multilinéaire ; élimination, sous-espaces, moindres carrés et valeurs propres absents."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universitat-munchen-tum-de",
+   "sigle": "MTH2304",
+   "coursHote": "IN0018",
+   "empreinte": "09888ddf0478298c",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Probabilités, variables et vecteurs aléatoires, Markov, Tchebychev, théorème central limite, estimation et tests ; statistique descriptive et régression absentes."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Probabilités, variables discrètes et continues, lois conjointes, théorèmes limites, estimation, intervalles et tests couverts ; régression linéaire et statistique descriptive manquent."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universitat-munchen-tum-de",
+   "sigle": "MTH2304",
+   "coursHote": "MA4406",
+   "empreinte": "9818ff11090c0406",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Marches aléatoires et percolation sur des graphes ; bases, estimation, tests et régression absentes."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universitat-munchen-tum-de",
+   "sigle": "LOG1810",
+   "coursHote": "CIT423021",
+   "empreinte": "edf147f449868fa1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Apprentissage profond sur des graphes et des symétries ; logique, preuves, combinatoire et automates absents."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universiteit-eindhoven-nl",
+   "sigle": "INF2010",
+   "coursHote": "2IL50",
+   "empreinte": "ff13874a13f4fe04",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Tris, tas, hachage, arbres de recherche équilibrés, représentation et parcours de graphes ; listes, piles et chaînes de caractères absentes."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Tris, monceaux, arbres de recherche équilibrés, graphes et leurs parcours couverts ; algorithmes sur les chaînes manquent, listes et piles seulement implicites."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universiteit-eindhoven-nl",
+   "sigle": "MTH2304",
+   "coursHote": "JBM060",
+   "empreinte": "15681ffc7a6ea46a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Titre du même sujet, mais aucun contenu publié : rien ne peut être vérifié."
+    }
+   ]
+  },
+  {
+   "universite": "technische-universiteit-eindhoven-nl",
+   "sigle": "INF2705",
+   "coursHote": "2IMV15",
+   "empreinte": "b764d58f92332b84",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Simulation physique de fluides, de tissus et de corps rigides ; pipeline graphique, illumination, couleurs et splines absents."
+    }
+   ]
+  },
+  {
+   "universite": "tecnico-lisboa-ist-pt",
+   "sigle": "MTH2304",
+   "coursHote": "Bioes",
+   "empreinte": "64cf6fdd3f65f765",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Tests et régression pour la santé, puis survie et essais cliniques ; probabilités et variables aléatoires absentes."
+    }
+   ]
+  },
+  {
+   "universite": "tecnico-lisboa-ist-pt",
+   "sigle": "MTH2304",
+   "coursHote": "EB",
+   "empreinte": "916f59b1eb6bc3d5",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Survie, essais cliniques et modèles généralisés ; probabilités, estimation de base et tests simples absents."
+    }
+   ]
+  },
+  {
+   "universite": "tecnico-lisboa-ist-pt",
+   "sigle": "MTH2304",
+   "coursHote": "EComp",
+   "empreinte": "ff5df27199091045",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Simulation, rééchantillonnage et chaînes de Markov ; probabilités de base, tests et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "tecnico-lisboa-ist-pt",
+   "sigle": "MTH2304",
+   "coursHote": "EEApl",
+   "empreinte": "943d0664a8e4f371",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Valeurs extrêmes seulement ; probabilités de base, tests et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "telecom-paris-fr",
+   "sigle": "MTH2304",
+   "coursHote": "APM_4AI08_TP",
+   "empreinte": "73abd9d02d57b00e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Modèles linéaires, estimation et tests ; probabilités, variables aléatoires et statistique descriptive absentes."
+    }
+   ]
+  },
+  {
+   "universite": "telecom-paris-fr",
+   "sigle": "MTH2304",
+   "coursHote": "APM_4AI09_TP",
+   "empreinte": "2e824ab226cd6f25",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Estimation non paramétrique avancée ; probabilités de base, tests et régression simple absents."
+    }
+   ]
+  },
+  {
+   "universite": "telecom-paris-fr",
+   "sigle": "MTH2304",
+   "coursHote": "APM_4MA03_TP",
+   "empreinte": "9357bf315bbab00e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Inégalités de concentration en grande dimension ; probabilités de base, tests et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "telecom-paris-fr",
+   "sigle": "MTH2304",
+   "coursHote": "APM_4MA08_TP",
+   "empreinte": "4d64cb76e6622b67",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Étude d’un article de recherche ; aucun sujet du cours nommé."
+    }
+   ]
+  },
+  {
+   "universite": "telecom-paris-fr",
+   "sigle": "MTH2304",
+   "coursHote": "APM_5AI04_TP",
+   "empreinte": "a4cc4e1e8109418b",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Concentration et garanties d’apprentissage ; probabilités de base, tests et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "telecom-paris-fr",
+   "sigle": "MTH2304",
+   "coursHote": "CSC_4EL07_TP",
+   "empreinte": "b4b18645191c0291",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Prolog et représentation des connaissances ; statistique, estimation, tests et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "trinity-college-dublin-ie",
+   "sigle": "INF1007",
+   "coursHote": "CSU11012",
+   "empreinte": "5f8718c94233ebb1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Bases de la programmation, résolution de problèmes et objets, mais en Java ; Python, représentation des données et bibliothèques absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Suite de cours centrée sur l’objet en Java, description générale ; bases de Python, représentation des données, fichiers et bibliothèques scientifiques absents."
+    }
+   ]
+  },
+  {
+   "universite": "trinity-college-dublin-ie",
+   "sigle": "INF2010",
+   "coursHote": "CSU33D05",
+   "empreinte": "bff8810e1eeebc21",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Projet logiciel en équipe et en Java ; aucune structure de données nommée."
+    }
+   ]
+  },
+  {
+   "universite": "trinity-college-dublin-ie",
+   "sigle": "INF3405",
+   "coursHote": "CSU33032",
+   "empreinte": "8876b0f30cb175b9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "TCP, congestion, HTTP et DNS, puis cryptographie ; Ethernet, sans-fil, adressage, routage et qualité de service absents."
+    }
+   ]
+  },
+  {
+   "universite": "trinity-college-dublin-ie",
+   "sigle": "MTH2304",
+   "coursHote": "STU22004",
+   "empreinte": "683a060201be0149",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Probabilités apprises par la simulation ; estimation, tests et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "trinity-college-dublin-ie",
+   "sigle": "MTH2304",
+   "coursHote": "STU22005",
+   "empreinte": "ad3de876bd142cd9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Idées de base de l’analyse statistique ; description trop générale pour vérifier estimation, tests et régression."
+    }
+   ]
+  },
+  {
+   "universite": "trinity-college-dublin-ie",
+   "sigle": "INF1600",
+   "coursHote": "CSU22022",
+   "empreinte": "a52da219fa0fb4c3",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Transferts entre registres et processeur d’instructions ; assembleur, périphériques, mémoire cache et pipeline absents."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-de-malaga-es",
+   "sigle": "INF2010",
+   "coursHote": "204",
+   "empreinte": "3a83df70b46562ab",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Listes, piles, files, ensembles, arbres équilibrés, files de priorité, hachage et parcours de graphes ; tris et chaînes de caractères absents."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Listes, piles, files, ensembles, files de priorité, arbres équilibrés et parcours de graphes couverts ; algorithmes de tri et traitement de chaînes manquent."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-de-malaga-es",
+   "sigle": "INF3710",
+   "coursHote": "306",
+   "empreinte": "1ed7870885e25615",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Suite d’un premier cours : procédures stockées, espace physique, accès concurrents et sécurité ; modèle relationnel, SQL de base et formes normales absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Cours de suite : administration, procédures stockées, sécurité et NoSQL ; seule la concurrence est commune, sans modèle entité-association, algèbre relationnelle ni normalisation."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-de-malaga-es",
+   "sigle": "LOG1810",
+   "coursHote": "104",
+   "empreinte": "15a832a8868481b9",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Théorie des nombres, ensembles, fonctions, dénombrement, récurrences, relations, graphes et logique ; langages, automates et arbres absents."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Ensembles, fonctions, relations, logique, théorie des nombres, dénombrement, récurrences et graphes couverts ; langages, grammaires et automates manquent."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-de-malaga-es",
+   "sigle": "INF1600",
+   "coursHote": "203",
+   "empreinte": "f22f5f904b572081",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Pipeline, hiérarchie de mémoire, entrées-sorties par scrutation et par interruption ; assembleur et représentation des données absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Pipeline, hiérarchie de mémoire, cache, entrées-sorties et interruptions couverts ; programmation en assembleur, représentation des données et encodage des instructions manquent."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-de-sevilla-es",
+   "sigle": "MTH2304",
+   "coursHote": "1990006",
+   "empreinte": "009a78db99ccfa20",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Statistique descriptive, probabilités, lois discrètes, continues et conjointes, convergence, estimation et tests ; régression linéaire absente."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Statistique descriptive, probabilités, lois conjointes, convergence, estimation, intervalles et tests couverts ; seule la régression linéaire simple manque."
+    }
+   ]
+  },
+  {
+   "universite": "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-informaticos-etsiinf-es",
+   "sigle": "LOG3000",
+   "coursHote": "103001022",
+   "empreinte": "ed5b247eeacd7e9f",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Apprentissage profond appliqué au code ; processus, cycle de vie et gestion absents."
+    }
+   ]
+  },
+  {
+   "universite": "universita-di-bologna-it",
+   "sigle": "INF2610",
+   "coursHote": "B5813",
+   "empreinte": "b0e1193a909bdff5",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Notions de base des systèmes d’exploitation à côté de Python ; description trop générale pour vérifier synchronisation, mémoire et temps réel."
+    }
+   ]
+  },
+  {
+   "universite": "universita-di-bologna-it",
+   "sigle": "MTH2304",
+   "coursHote": "87198",
+   "empreinte": "28e0dca133f036ea",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Apprentissage automatique et architectures pour mégadonnées ; probabilités, estimation et tests absents."
+    }
+   ]
+  },
+  {
+   "universite": "universita-di-bologna-it",
+   "sigle": "INF8480",
+   "coursHote": "B8410",
+   "empreinte": "d1e843dc6f6489e3",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Architectures réparties, appels à distance, virtualisation, infonuagique et orchestration ; synchronisation du temps, transactions et tolérance aux pannes absentes."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Architectures réparties, appels distants, virtualisation et infonuagique couverts ; synchronisation du temps, transactions et tolérance aux défaillances manquent, au profit de l’automatisation réseau."
+    }
+   ]
+  },
+  {
+   "universite": "universite-catholique-de-louvain-be",
+   "sigle": "INF3405",
+   "coursHote": "LINFO1341",
+   "empreinte": "4cef4b22c6c8bf86",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Modèle par couches, transport fiable, adressage, routage, Ethernet, WiFi, TCP et IP ; qualité de service et IPv6 absents."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Modèle en couches, transport fiable, adressage, routage, Ethernet, WiFi, TCP/IP et applications couverts ; qualité de service et IPv6 non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "universite-catholique-de-louvain-be",
+   "sigle": "INF3405",
+   "coursHote": "LINFO2142",
+   "empreinte": "8d9edab5e903f9dd",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Routage BGP, qualité de service et MPLS ; bases des couches, Ethernet, contrôle d’erreurs et TCP absentes."
+    }
+   ]
+  },
+  {
+   "universite": "universite-catholique-de-louvain-be",
+   "sigle": "MTH2304",
+   "coursHote": "LMAT1371",
+   "empreinte": "80cbcc7737103227",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Probabilités par la théorie de la mesure et convergences ; lois classiques, estimation, tests et régression absentes."
+    }
+   ]
+  },
+  {
+   "universite": "universite-catholique-de-louvain-be",
+   "sigle": "MTH2304",
+   "coursHote": "LSTAT2011",
+   "empreinte": "26bd189a98f556bd",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Rappels de combinatoire, de matrices et d’analyse ; probabilités, estimation, tests et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "universite-catholique-de-louvain-be",
+   "sigle": "MTH2304",
+   "coursHote": "LSTAT2014",
+   "empreinte": "ce014aa5bea622fe",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Notions clés de probabilités et d’inférence ; description trop générale pour vérifier vecteurs, tests et régression."
+    }
+   ]
+  },
+  {
+   "universite": "universite-catholique-de-louvain-be",
+   "sigle": "MTH2304",
+   "coursHote": "LSTAT2130",
+   "empreinte": "39ea14e981df3f24",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Estimation par l’approche bayésienne ; probabilités de base, tests classiques et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "universite-catholique-de-louvain-be",
+   "sigle": "MTH2304",
+   "coursHote": "LSTAT2140",
+   "empreinte": "aa811c31d57888eb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Tests non paramétriques seulement ; probabilités, variables aléatoires, estimation et régression absentes."
+    }
+   ]
+  },
+  {
+   "universite": "universite-catholique-de-louvain-be",
+   "sigle": "MTH2304",
+   "coursHote": "LSTAT2185",
+   "empreinte": "7231b48dd3ab6c79",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Optimisation numérique et simulation pour la statistique ; probabilités de base, tests et régression simple absents."
+    }
+   ]
+  },
+  {
+   "universite": "universite-catholique-de-louvain-be",
+   "sigle": "MTH2304",
+   "coursHote": "LSTAT2330",
+   "empreinte": "9431bd7743983811",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Essais cliniques et pharmacologie ; probabilités, estimation et régression absentes."
+    }
+   ]
+  },
+  {
+   "universite": "universite-catholique-de-louvain-be",
+   "sigle": "MTH2304",
+   "coursHote": "LSTAT2390",
+   "empreinte": "13f04860dec8450d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Séminaires d’invités ; aucun sujet fixe à comparer."
+    }
+   ]
+  },
+  {
+   "universite": "universite-catholique-de-louvain-be",
+   "sigle": "LOG1810",
+   "coursHote": "LINMA1691",
+   "empreinte": "dade4d8a32afbcae",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Théorie des graphes seulement ; logique, preuves, théorie des nombres, combinatoire et automates absents."
+    }
+   ]
+  },
+  {
+   "universite": "universite-catholique-de-louvain-be",
+   "sigle": "LOG1810",
+   "coursHote": "LINMA2111",
+   "empreinte": "7d7190a6af527390",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Algorithmes et classes de complexité ; logique, relations, combinatoire, graphes et automates absents."
+    }
+   ]
+  },
+  {
+   "universite": "universite-de-liege-be",
+   "sigle": "MTH2304",
+   "coursHote": "MATH2022-1",
+   "empreinte": "ac6b82e012a5e3bc",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Simulation Monte-Carlo ; probabilités de base, tests et régression absents."
+    }
+   ]
+  },
+  {
+   "universite": "universite-de-liege-be",
+   "sigle": "MTH2304",
+   "coursHote": "MATH7370-1",
+   "empreinte": "4bb067dfc92b08f1",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Statistique descriptive, corrélation et régression ; probabilités, estimation et tests absents."
+    }
+   ]
+  },
+  {
+   "universite": "universite-de-technologie-de-compiegne-fr",
+   "sigle": "MTH1008",
+   "coursHote": "MT03",
+   "empreinte": "b63926d3fef58c7a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Nombres complexes, systèmes linéaires et espaces vectoriels, avec équations différentielles ; valeurs propres, orthogonalité et factorisations absentes."
+    }
+   ]
+  },
+  {
+   "universite": "universite-de-technologie-de-compiegne-fr",
+   "sigle": "MTH1008",
+   "coursHote": "MT99",
+   "empreinte": "7deec75772731e98",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Espaces vectoriels, systèmes et valeurs propres, puis fonctions de plusieurs variables ; orthogonalité, moindres carrés et factorisations absents."
+    }
+   ]
+  },
+  {
+   "universite": "universite-de-technologie-de-compiegne-fr",
+   "sigle": "MTH2304",
+   "coursHote": "AOS1",
+   "empreinte": "d0b6c8bc2151a945",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Apprentissage automatique avancé ; probabilités, estimation, tests et régression simple absents."
+    }
+   ]
+  },
+  {
+   "universite": "universite-de-technologie-de-compiegne-fr",
+   "sigle": "MTH2304",
+   "coursHote": "SY98",
+   "empreinte": "85c678986a0ab996",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Variables aléatoires, lois, indépendance, convergences et théorèmes limites ; estimation, tests, statistique descriptive et régression absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Couvre probabilités, variables aléatoires et théorèmes limites, mais aucune statistique : ni estimation, ni tests, ni régression, ni statistique descriptive."
+    }
+   ]
+  },
+  {
+   "universite": "universite-libre-de-bruxelles-ecole-polytechnique-de-bruxelles-be",
+   "sigle": "INF3710",
+   "coursHote": "INFO-H415",
+   "empreinte": "e88f87d059fd6754",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Bases temporelles, objets, déductives et XML ; les bases relationnelles du cours sont absentes."
+    }
+   ]
+  },
+  {
+   "universite": "universiti-malaya-um-my",
+   "sigle": "INF3405",
+   "coursHote": "WIC3001",
+   "empreinte": "5f88f2be82e52f3e",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Files d’attente et graphes pour les réseaux ; protocoles, couches, Ethernet, routage et TCP absents."
+    }
+   ]
+  },
+  {
+   "universite": "universiti-malaya-um-my",
+   "sigle": "LOG3000",
+   "coursHote": "WIF3006",
+   "empreinte": "0f7b644872ba29ed",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Composants, réutilisation et intergiciels ; processus, cycle de vie et gestion absents."
+    }
+   ]
+  },
+  {
+   "universite": "universiti-teknologi-malaysia-utm-my",
+   "sigle": "INF3710",
+   "coursHote": "SECB3213",
+   "empreinte": "fb8477a93966b9cb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Bases de données biologiques à interroger ; conception, SQL, transactions et index absents."
+    }
+   ]
+  },
+  {
+   "universite": "universiti-teknologi-malaysia-utm-my",
+   "sigle": "INF3710",
+   "coursHote": "SECP3713",
+   "empreinte": "07cde6f75c69a0e5",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Administration, réglage et sauvegarde d’Oracle ; entité-association, SQL, algèbre et formes normales absents."
+    }
+   ]
+  },
+  {
+   "universite": "universiti-teknologi-malaysia-utm-my",
+   "sigle": "INF3405",
+   "coursHote": "SECR3032",
+   "empreinte": "192adeac57983fcc",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Première partie du projet de fin d’études ; aucun sujet de réseaux publié."
+    }
+   ]
+  },
+  {
+   "universite": "universiti-teknologi-malaysia-utm-my",
+   "sigle": "INF3405",
+   "coursHote": "SECR3242",
+   "empreinte": "528fa65fd52d8260",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Routage OSPF, réseaux étendus et qualité de service ; couches, tramage, contrôle d’erreurs, TCP et IPv6 absents."
+    }
+   ]
+  },
+  {
+   "universite": "universiti-teknologi-malaysia-utm-my",
+   "sigle": "INF3405",
+   "coursHote": "SECR4134",
+   "empreinte": "e56730babdee7d2a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Deuxième partie du projet de fin d’études ; aucun sujet de réseaux publié."
+    }
+   ]
+  },
+  {
+   "universite": "universiti-teknologi-malaysia-utm-my",
+   "sigle": "INF2705",
+   "coursHote": "SECV3123",
+   "empreinte": "762abea816815503",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Rendu en temps réel, caméra et ombrage ; projections, nuanceurs, couleurs et splines non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "universiti-teknologi-malaysia-utm-my",
+   "sigle": "LOG3000",
+   "coursHote": "SECJ3403",
+   "empreinte": "76b76c84045c1c81",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Cycle de vie cité, mais le cours porte sur des recherches récentes ; gestion et amélioration des processus absentes."
+    }
+   ]
+  },
+  {
+   "universite": "universiti-teknologi-malaysia-utm-my",
+   "sigle": "LOG3000",
+   "coursHote": "SECJ4423",
+   "empreinte": "dc899e4495743222",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Méthodes de développement pour l’embarqué temps réel ; philosophies, gestion et amélioration des processus absentes."
+    }
+   ]
+  },
+  {
+   "universite": "universiti-teknologi-malaysia-utm-my",
+   "sigle": "LOG3000",
+   "coursHote": "SECJ4463",
+   "empreinte": "a8074a9949072268",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Exigences et processus pour des systèmes d’agents ; cycle de vie général, gestion et amélioration des processus absents."
+    }
+   ]
+  },
+  {
+   "universite": "universiti-teknologi-malaysia-utm-my",
+   "sigle": "LOG3000",
+   "coursHote": "SECJ5013",
+   "empreinte": "53434bf5a4d28bc2",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Sécurité à chaque phase du développement ; philosophies de processus, gestion de projet et amélioration absentes."
+    }
+   ]
+  },
+  {
+   "universite": "uppsala-universitet-se",
+   "sigle": "INF2010",
+   "coursHote": "1DL481",
+   "empreinte": "1474cfd4a2ae8bce",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "NP-complétude, analyse amortie et recherche locale ; structures de base, tris et parcours de graphes absents."
+    },
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Algorithmique avancée : NP-complétude, analyse amortie et métaheuristiques ; listes, arbres, tris, files de priorité et parcours de graphes ne sont pas enseignés."
+    }
+   ]
+  },
+  {
+   "universite": "uppsala-universitet-se",
+   "sigle": "INF3710",
+   "coursHote": "1DL400",
+   "empreinte": "e95d393b91d74d31",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "SQL procédural, algèbre relationnelle et optimisation, puis bases réparties ; entité-association, formes normales et index absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Cours de suite : SQL procédural, déclencheurs, optimisation, entrepôts et bases réparties ; algèbre relationnelle commune, mais entité-association, normalisation et indexage absents."
+    }
+   ]
+  },
+  {
+   "universite": "uppsala-universitet-se",
+   "sigle": "INF1600",
+   "coursHote": "1DT024",
+   "empreinte": "bb4d9265d0148335",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Mémoire, multiprocesseurs et conception du processeur ; assembleur, périphériques, interruptions et représentation des données absents."
+    }
+   ]
+  },
+  {
+   "universite": "vilnius-gediminas-technical-university-lt",
+   "sigle": "INF3710",
+   "coursHote": "FMSAM24274",
+   "empreinte": "e6cb1218230461c4",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Créer, modifier et interroger des bases relationnelles et réparties ; description trop générale pour vérifier algèbre, formes normales et index."
+    }
+   ]
+  },
+  {
+   "universite": "vilnius-gediminas-technical-university-lt",
+   "sigle": "MTH1008",
+   "coursHote": "FMMMB16110",
+   "empreinte": "963e9af1b1214dfa",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Matrices, déterminants et systèmes linéaires, puis dérivées ; espaces de vecteurs, valeurs propres et orthogonalité absents."
+    }
+   ]
+  },
+  {
+   "universite": "vilnius-gediminas-technical-university-lt",
+   "sigle": "MTH1008",
+   "coursHote": "FMSAB16105",
+   "empreinte": "6078046dcdcb2cfb",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Matrices, déterminants et systèmes linéaires, puis calcul intégral ; espaces de vecteurs, valeurs propres et orthogonalité absents."
+    }
+   ]
+  },
+  {
+   "universite": "vilnius-gediminas-technical-university-lt",
+   "sigle": "MTH2304",
+   "coursHote": "FMMMB16310",
+   "empreinte": "63608d14d884d16b",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Analyse complexe, Fourier et Laplace, avec quelques éléments de probabilités ; estimation, tests et régression non mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "vilnius-gediminas-technical-university-lt",
+   "sigle": "MTH2304",
+   "coursHote": "FMMMB16406",
+   "empreinte": "5f03e68144c81791",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Tests, corrélation, régression et analyse multidimensionnelle ; probabilités, variables aléatoires et théorèmes limites absents."
+    }
+   ]
+  },
+  {
+   "universite": "vilnius-gediminas-technical-university-lt",
+   "sigle": "MTH2304",
+   "coursHote": "FMSAB16206",
+   "empreinte": "1c68740036930f0a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Probabilités, variables aléatoires, lois, estimation et tests ; vecteurs aléatoires, théorèmes limites et régression non mentionnés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Probabilités, variables aléatoires, lois, estimation et tests couverts ; vecteurs aléatoires, convergence et régression linéaire ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "vilnius-gediminas-technical-university-lt",
+   "sigle": "MTH2304",
+   "coursHote": "FMSAB16303",
+   "empreinte": "243f8c361c111b30",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Probabilités, variables aléatoires, lois, estimation et tests ; vecteurs aléatoires, théorèmes limites et régression non mentionnés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Probabilités, variables aléatoires, lois, estimation et tests couverts ; vecteurs aléatoires, convergence et régression linéaire ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "vilnius-gediminas-technical-university-lt",
+   "sigle": "MTH2304",
+   "coursHote": "FMSAB16310",
+   "empreinte": "cfe5e2542daea1aa",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "elevee",
+     "raison": "Probabilités, lois, estimation ponctuelle et par intervalle, tests, corrélation et régression ; vecteurs aléatoires et théorèmes limites peu détaillés."
+    },
+    {
+     "jugement": "elevee",
+     "raison": "Probabilités, lois, caractéristiques empiriques, estimation ponctuelle et par intervalle, tests et régression couverts ; vecteurs aléatoires et convergence non explicités."
+    }
+   ]
+  },
+  {
+   "universite": "vilnius-gediminas-technical-university-lt",
+   "sigle": "MTH2304",
+   "coursHote": "FMSAB19206",
+   "empreinte": "1c68740036930f0a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Probabilités, variables aléatoires, lois, estimation et tests ; vecteurs aléatoires, théorèmes limites et régression non mentionnés."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Probabilités, variables aléatoires, lois, estimation et tests couverts ; vecteurs aléatoires, convergence et régression linéaire ne sont pas mentionnés."
+    }
+   ]
+  },
+  {
+   "universite": "vilnius-gediminas-technical-university-lt",
+   "sigle": "MTH2304",
+   "coursHote": "FMSAM22272",
+   "empreinte": "eb12713f6224ff80",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Optimisation et simulation pour la statistique ; probabilités de base, tests et régression simple absents."
+    }
+   ]
+  },
+  {
+   "universite": "vilnius-gediminas-technical-university-lt",
+   "sigle": "MTH2304",
+   "coursHote": "FMSAM25101",
+   "empreinte": "eb6a46b5f4a77d6a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Échantillonnage pour la statistique officielle ; probabilités de base, tests et régression simple absents."
+    }
+   ]
+  },
+  {
+   "universite": "vilnius-gediminas-technical-university-lt",
+   "sigle": "MTH2304",
+   "coursHote": "FMSAM25155",
+   "empreinte": "5779e81e8484525d",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Séries chronologiques et indicateurs officiels ; probabilités de base, estimation et tests absents."
+    }
+   ]
+  },
+  {
+   "universite": "vilnius-gediminas-technical-university-lt",
+   "sigle": "INF1600",
+   "coursHote": "ELESB16403",
+   "empreinte": "d92a959d6030cf2a",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Numération et codage, jeu d’instructions, processeur et mémoire ; assembleur, interruptions et pipeline non mentionnés."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Numération, jeu d’instructions, processeur et mémoire évoqués très généralement ; assembleur, interruptions, cache et pipeline ne sont pas vérifiables."
+    }
+   ]
+  },
+  {
+   "universite": "vilnius-gediminas-technical-university-lt",
+   "sigle": "LOG3000",
+   "coursHote": "FMISB23500",
+   "empreinte": "494c6a6548d44123",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Processus de développement, principes et modélisation UML ; configurations, gestion de projet, évaluation et amélioration absentes."
+    }
+   ]
+  },
+  {
+   "universite": "vilnius-gediminas-technical-university-lt",
+   "sigle": "INF8480",
+   "coursHote": "FMSAM24274",
+   "empreinte": "fa65eab6bce8e214",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "pas-equivalent",
+     "raison": "Bases de données relationnelles et réparties ; infonuagique, virtualisation, intergiciels et architectures absents."
+    }
+   ]
+  },
+  {
+   "universite": "wroclaw-university-of-science-and-technology-pl",
+   "sigle": "INF3710",
+   "coursHote": "W04IST-SI4528G",
+   "empreinte": "83853e39aaa96367",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "SQL de base, avancé et programmation côté serveur ; entité-association, algèbre, formes normales, stockage et index absents."
+    },
+    {
+     "jugement": "faible",
+     "raison": "Centré sur SQL et la programmation côté serveur ; modèle entité-association, algèbre relationnelle, normalisation, transactions et indexage manquent."
+    }
+   ]
+  },
+  {
+   "universite": "wroclaw-university-of-science-and-technology-pl",
+   "sigle": "INF3710",
+   "coursHote": "W04IST-SM4018G",
+   "empreinte": "a63cf6ec75b46166",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Index, transactions et exécution de requêtes, puis NoSQL ; entité-association, SQL de base et formes normales absents."
+    }
+   ]
+  },
+  {
+   "universite": "wroclaw-university-of-science-and-technology-pl",
+   "sigle": "LOG1810",
+   "coursHote": "W04ITE-SM4013",
+   "empreinte": "0d8d9cca5f2275a6",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "moyenne",
+     "raison": "Combinatoire, théorie des nombres, cryptographie, graphes, récursivité et complexité ; logique, preuves, relations et automates absents."
+    },
+    {
+     "jugement": "moyenne",
+     "raison": "Combinatoire, théorie des nombres, cryptographie, récurrences et graphes couverts ; logique, preuves, relations, langages et automates manquent, remplacés par l’optimisation discrète."
+    }
+   ]
+  },
+  {
+   "universite": "wroclaw-university-of-science-and-technology-pl",
+   "sigle": "LOG3000",
+   "coursHote": "W04IST-SI4021L",
+   "empreinte": "84c6918514366315",
+   "temoin": false,
+   "avis": [
+    {
+     "jugement": "faible",
+     "raison": "Laboratoire d’exigences, de modélisation et de tests ; cycle de vie, gestion et amélioration des processus absents."
     }
    ]
   }
