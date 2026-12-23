@@ -14,6 +14,7 @@ export interface Depart {
   profil?: boolean;
   dejaCompletes?: string[];
   aFaireEnEchange?: string[];
+  auChoix?: Record<string, string[]>;
   universite?: string;
   retenus?: Record<string, string>;
   fichiers?: Record<string, unknown>;
@@ -28,7 +29,7 @@ export async function monter<T>(ecran: Type<T>, depart: Depart = {}) {
     localStorage.setItem(CLE_PROFIL, JSON.stringify({ programme: 'EXA', cohorte: 'A2000-H2001', concentration: 'exemple' }));
   localStorage.setItem(
     CLE_CHOIX,
-    JSON.stringify({ [CLE_EXEMPLE]: { dejaCompletes: depart.dejaCompletes ?? [], aFaireEnEchange: depart.aFaireEnEchange ?? [] } }),
+    JSON.stringify({ [CLE_EXEMPLE]: { dejaCompletes: depart.dejaCompletes ?? [], aFaireEnEchange: depart.aFaireEnEchange ?? [], auChoix: depart.auChoix } }),
   );
   if (depart.universite) localStorage.setItem(CLE_UNIVERSITE, depart.universite);
   if (depart.retenus) localStorage.setItem(CLE_RETENUS, JSON.stringify({ [`${CLE_EXEMPLE}/${depart.universite}`]: depart.retenus }));

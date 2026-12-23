@@ -20,7 +20,7 @@ Montréal, tu vois où partir et quels cours y faire, et chaque chiffre mène à
 
 **Couvert aujourd'hui :** génie logiciel, 5 cohortes (28 grilles), 136 universités partenaires sur le globe, dont 24
 en Asie et 58 en Europe avec leurs cours. En Asie hors Corée du Sud, seuls les cours donnés en anglais sont repris ; en Europe,
-ceux donnés en anglais ou en français ([Asie](data/preuves/langue-asie.md), [Europe](data/preuves/langue-europe.md)). Des 116 cours
+ceux donnés en anglais ou en français ([Asie](data/preuves/langue-asie.md), [Europe](data/preuves/langue-europe.md)). Des 115 cours
 de Poly comparés, 95 ont au moins une équivalence élevée ou moyenne. La page « Équivalences » les donne toutes, cours par cours, et
 la page « Comparer » met jusqu'à trois universités côte à côte. Quand une université n'a rien de proche, le site montre quand même
 son cours le plus ressemblant, marqué « Équivalence très faible ».

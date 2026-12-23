@@ -9,7 +9,13 @@ import { CHOIX_VIDE, concentrationRetiree, ParcoursService } from './parcours';
 /** Un cours « À faire en échange », avec le cours d'accueil retenu s'il y en a un. */
 export interface LigneBilan {
   cours: CoursAffiche;
-  retenu: { paire: Correspondance; hote: CoursHote | null } | null;
+  retenu: {
+    /** `CoursHote.id`. */
+    coursHote: string;
+    /** `null` pour un cours libre : il n'a pas à ressembler à un cours de Poly. */
+    paire: Correspondance | null;
+    hote: CoursHote | null;
+  } | null;
 }
 
 const CLASSIQUE = 'classique';
@@ -109,6 +115,8 @@ export class DossierService {
   });
   /** Les cours « À faire en échange », dans l'ordre de la grille. */
   readonly enEchange = computed(() => (this.grille()?.cours ?? []).filter((c) => this.choix().aFaireEnEchange.includes(c.sigle)));
+  /** Ceux qui ont besoin d'un équivalent : un cours libre se prend dans n'importe quelle université. */
+  readonly aComparer = computed(() => this.enEchange().filter((c) => !c.libre));
   readonly creditsEchange = computed(() => {
     const g = this.grille();
     return g ? totalCredits(g, this.choix(), 'echange') : 0;
@@ -154,17 +162,26 @@ export class DossierService {
     (id) => this.donnees.coursHotes(id),
   );
   readonly coursHotes = computed(() => new Map((donneesDe(this.lectureCoursHotes())?.cours ?? []).map((c) => [c.id, c])));
-  /** Les correspondances des cours de la grille, et celles des cours au choix s'il y en a de choisis. */
+  private readonly recommandationsDemandees = signal(false);
+  /** Les cours au choix servent dès qu'il y en a de choisis, ou à recommander. */
+  private readonly avecChoix = computed(() => this.recommandationsDemandees() || this.casesRemplies());
+  /** Les correspondances des cours de la grille, et celles des cours au choix s'ils servent. */
   readonly lectureCorrespondances = lecture(
     // Un changement de clé relit : le fichier des cours au choix ne s'ajoute que s'ils servent.
-    () => this.parcours.universite() && `${this.parcours.universite()}${this.casesRemplies() ? '+choix' : ''}`,
-    () => this.donnees.toutesCorrespondances(this.parcours.universite() ?? '', this.casesRemplies()),
+    () => this.parcours.universite() && `${this.parcours.universite()}${this.avecChoix() ? '+choix' : ''}`,
+    () => this.donnees.toutesCorrespondances(this.parcours.universite() ?? '', this.avecChoix()),
   );
   readonly correspondances = computed(() => donneesDe(this.lectureCorrespondances()));
 
   /** À appeler à l'ouverture d'une case à remplir. */
   demanderOptions(): void {
     this.optionsDemandees.set(true);
+  }
+
+  /** À appeler par l'écran qui recommande des cours au choix. */
+  demanderRecommandations(): void {
+    this.optionsDemandees.set(true);
+    this.recommandationsDemandees.set(true);
   }
 
   /** À appeler par un écran qui montre d'autres universités que la choisie. */
@@ -176,9 +193,13 @@ export class DossierService {
   readonly lignes = computed<LigneBilan[]>(() => {
     const retenus = this.parcours.retenus();
     const paires = this.correspondances() ?? [];
+    const hotes = this.coursHotes();
     return this.enEchange().map((cours) => {
-      const paire = paires.find((p) => p.sigle === cours.sigle && p.coursHote === retenus[cours.sigle]);
-      return { cours, retenu: paire ? { paire, hote: this.coursHotes().get(paire.coursHote) ?? null } : null };
+      const coursHote = retenus[cours.sigle];
+      const paire = paires.find((p) => p.sigle === cours.sigle && p.coursHote === coursHote) ?? null;
+      // Un cours d'accueil disparu des données n'est plus retenu.
+      const valable = cours.libre ? !!coursHote && (hotes.size === 0 || hotes.has(coursHote)) : !!paire;
+      return { cours, retenu: valable ? { coursHote, paire, hote: hotes.get(coursHote) ?? null } : null };
     });
   });
   readonly nombreRetenus = computed(() => this.lignes().filter((l) => l.retenu).length);

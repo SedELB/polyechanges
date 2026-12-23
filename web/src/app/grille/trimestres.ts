@@ -42,6 +42,8 @@ export class Trimestres implements OnInit {
   /** La case dont les cours sont affichés, et celles d'une autre orientation que la commencée. */
   readonly caseOuverte = input<string | null>(null);
   readonly casesAutres = input<ReadonlySet<string>>(new Set());
+  /** Les cases où un clic met un cours libre en échange. */
+  readonly casesLibres = input<ReadonlySet<string>>(new Set());
   readonly clic = output<string>();
   readonly clicTrimestre = output<string[]>();
   readonly ouvrirCase = output<string>();

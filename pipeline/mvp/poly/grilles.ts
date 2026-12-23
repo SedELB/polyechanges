@@ -5,6 +5,12 @@ import type { CoursPage } from './pageCours.js';
 import type { GrilleTelechargee } from './registreGrilles.js';
 import { lireTranscription, versGrille } from './transcription.js';
 
+/**
+ * Versions anglaises d'un cours, reliées par « OU » à la version française sur les grilles 2023 et 2024 (« LOG8371E OU
+ * LOG8371 ») : c'est le même cours, seule la française est publiée (choix de l'utilisateur, 23 déc. 2026).
+ */
+const VERSIONS_ANGLAISES: ReadonlySet<string> = new Set(['LOG8371E']);
+
 export interface GrillesTranscrites {
   grilles: Grille[];
   ecarts: Ecart[];
@@ -31,7 +37,9 @@ export function grillesTranscrites(
     }
     const grille = versGrille(t, registre, programme);
     // Un cours retiré de la page du programme n'a plus de description publiée : le site doit pouvoir le dire.
-    const cours = grille.cours.map((c) => (page.has(c.sigle) ? c : { ...c, sansDescription: true as const }));
+    const cours = grille.cours
+      .filter((c) => !VERSIONS_ANGLAISES.has(c.sigle))
+      .map((c) => (page.has(c.sigle) ? c : { ...c, sansDescription: true as const }));
     sortie.grilles.push({ ...grille, cours });
     sortie.ecarts.push(...controlerGrille(t, page));
     sortie.resume.push({ cohorte: t.cohorte, concentration: t.concentration, cours: t.cours.length });

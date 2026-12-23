@@ -65,19 +65,48 @@
                   </li>
                 }
               </ul>
-            } @else {
-              <p class="aucun">Aucun pour l’instant. <a routerLink="/grille">Coche-les dans ta grille</a>, ou pars des cours ci-dessous.</p>
             }
-          </section>
-          @if (l.aEnvisager.length > 0) {
-            <section aria-labelledby="a-envisager">
-              <h2 id="a-envisager">À envisager aussi</h2>
-              <p class="petit secondaire">D’autres cours de ta grille ont un cours proche ici.</p>
-              <ul class="liste">
-                @for (x of l.aEnvisager; track x.cours.sigle) {
-                  <li><ng-container [ngTemplateOutlet]="ligne" [ngTemplateOutletContext]="{ $implicit: x }" /></li>
+            @if (manque(); as m) {
+              <p class="manque">
+                Il te manque <strong>{{ m.credits }} crédits</strong>&nbsp;: Poly en demande au moins {{ charge.min }}.
+              </p>
+              <ul class="cases">
+                @for (n of m.cases; track n) {
+                  <li>
+                    <a routerLink="/grille" [queryParams]="{ mode: 'echange' }">
+                      <span>Choisir un autre cours<span class="visuellement-cache"> ({{ n }} sur {{ m.cases.length }})</span></span>
+                    </a>
+                  </li>
                 }
               </ul>
+            }
+          </section>
+          @if (l.recommandes.length > 0) {
+            <section aria-labelledby="recommandes">
+              <h2 id="recommandes">Recommandés ici</h2>
+              <p class="petit secondaire">Ces cours ont un bon équivalent à Poly, qui entre dans ta grille.</p>
+              <ul class="liste">
+                @for (r of recommandesVisibles(); track r.cours.sigle) {
+                  <li>
+                    <a routerLink="." [queryParams]="{ cours: r.cours.sigle }" [attr.aria-current]="detail()?.cours?.sigle === r.cours.sigle ? 'true' : null">
+                      <span>
+                        <span class="nom">{{ hote(r.paire.coursHote)?.code ?? r.paire.coursHote }}</span>
+                        <span class="detail">{{ hote(r.paire.coursHote)?.titre }}</span>
+                        <span class="detail pour">Pour <strong>{{ r.cours.sigle }}</strong>, {{ r.cours.titre }}</span>
+                      </span>
+                      <span class="resultat">
+                        <span class="petit secondaire">équivalence</span>
+                        <span class="valeur">{{ avisCourt(r.paire) }}</span>
+                      </span>
+                    </a>
+                  </li>
+                }
+              </ul>
+              @if (l.recommandes.length > recommandesVisibles().length) {
+                <button type="button" class="bouton autres" (click)="toutes.set(true)">
+                  Voir les {{ l.recommandes.length - recommandesVisibles().length }} autres
+                </button>
+              }
             </section>
           }
         </div>
@@ -85,8 +114,13 @@
         <div class="col-detail">
           <a class="bouton retour" routerLink="."><app-icone nom="gauche" [taille]="20" />Tous tes cours</a>
           @if (detail(); as d) {
-            <h2 #titreDetail tabindex="-1">Pour {{ d.cours.sigle }}, {{ d.cours.titre }}</h2>
-            @if (d.premiere; as p) {
+            <h2 #titreDetail tabindex="-1">{{ d.cours.libre ? 'Choisis ton ' + d.cours.sigle.toLowerCase() : 'Pour ' + d.cours.sigle + ', ' + d.cours.titre }}</h2>
+            @if (d.cours.libre) {
+              <p class="secondaire">
+                Tous les cours d’ici, sans ceux qui valent déjà un cours de ta grille. Vérifie que le tien se donne pendant ton échange.
+              </p>
+              <app-cours-libres [cours]="coursLibres()" [retenu]="d.retenuLibre" (retenir)="retenirLibre(d.cours.sigle, $event)" />
+            } @else if (d.premiere; as p) {
               @for (x of [p]; track x.sigle + x.coursHote) {
                 <ng-container [ngTemplateOutlet]="paire" [ngTemplateOutletContext]="{ $implicit: x, d }" />
               }
@@ -158,13 +192,13 @@
   <a routerLink="." [queryParams]="{ cours: x.cours.sigle }" [attr.aria-current]="detail()?.cours?.sigle === x.cours.sigle ? 'true' : null">
     <span>
       <span class="nom">{{ x.cours.sigle }}</span>
-      <span class="detail">{{ x.cours.titre }}</span>
+      <span class="detail">{{ x.titre }}</span>
     </span>
     <span class="resultat">
       @if (x.meilleur) {
         <span class="petit secondaire">équivalence</span>
         <span class="valeur" [class.basse]="!x.solide">{{ x.meilleur }}</span>
-      } @else {
+      } @else if (x.sans) {
         <span class="valeur nulle">{{ x.sans }}</span>
       }
       @if (x.retenu) {
@@ -181,7 +215,7 @@
     [hote]="hote(p.coursHote)"
     [universite]="nomUniversite()"
     [retenu]="estRetenu(p)"
-    [note]="d.enEchange ? '' : d.cours.sigle + ' sera ajouté à tes cours en échange.'"
+    [note]="d.note"
     (retenir)="retenir(p)"
   />
 </ng-template>

@@ -34,6 +34,7 @@ import {
   type Orientation,
   orientationDe,
   poser,
+  poserLibre,
   retirer,
 } from './auChoix';
 import { nomTrimestre, titreSection } from './disposition';
@@ -126,9 +127,10 @@ export class PanneauCase {
   protected readonly refus = signal('');
 
   protected readonly titre = computed(() => titreSection(this.place().section));
-  protected readonly trimestre = computed(() => {
-    const { position } = this.place().section;
-    return position && nomTrimestre(position);
+  /** « Trimestre 7, 3 cr. » ; sans trimestre quand la grille officielle n'en donne pas. */
+  protected readonly sousTitre = computed(() => {
+    const { section, credits } = this.place();
+    return [section.position && nomTrimestre(section.position), credits !== null && `${credits} cr.`].filter(Boolean).join(', ');
   });
   /** Vrai si la liste publiée est celle d'une autre année que la grille. */
   protected readonly autreAnnee = computed(() => {
@@ -182,6 +184,15 @@ export class PanneauCase {
     if (!c) return;
     const choix = poser(this.dossier.choix(), c, cours, this.orientation()?.nom ?? null, this.place().rang);
     this.changer(choix, `${cours.sigle} choisi${choix.aFaireEnEchange.includes(cours.sigle) ? ' et ajouté à l’échange' : ''}`);
+    this.fermer.emit();
+  }
+
+  /** N'importe quel cours de l'université d'accueil : il se choisit plus tard. */
+  protected choisirLibre(): void {
+    const grille = this.dossier.grille();
+    if (!grille) return;
+    const { sigle, choix } = poserLibre(this.dossier.choix(), this.dossier.cases(), grille, this.place());
+    this.changer(choix, `${sigle} ajouté à l’échange`);
     this.fermer.emit();
   }
 

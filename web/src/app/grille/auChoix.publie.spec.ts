@@ -53,6 +53,14 @@ describe('les grilles publiées', () => {
     }
   });
 
+  it.each(proposees)('%s : aucun cours en double sous un sigle anglais, et deux cours libres dans une concentration', (fichier) => {
+    const grille = lire<Grille>(`grilles/LOG/${fichier}`);
+    const sigles = grille.cours.map((c) => c.sigle);
+    expect(sigles.filter((s) => s.endsWith('E') && sigles.includes(s.slice(0, -1)))).toEqual([]);
+    const libres = casesDe(grille, options).filter((c) => c.libre).map((c) => c.cle);
+    expect(emplacementsDe(grille).filter((e) => libres.includes(e.cle))).toHaveLength(basename(fichier) === 'classique.json' ? 0 : 2);
+  });
+
   it.each(proposees)('%s : un cours de la concentration n’est pas proposé comme cours au choix', (fichier) => {
     const cases = casesDe(lire<Grille>(`grilles/LOG/${fichier}`), options);
     const concentration = cases.filter((c) => c.section.type === 'specialises').flatMap((c) => c.listes.flatMap((l) => l.sigles));

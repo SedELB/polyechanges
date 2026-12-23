@@ -77,6 +77,7 @@
             [place]="e.emplacement!"
             [ouverte]="caseOuverte() === e.emplacement!.id"
             [autre]="casesAutres().has(e.emplacement!.cle)"
+            [libre]="casesLibres().has(e.emplacement!.cle)"
             (ouvrir)="ouvrirCase.emit($event)"
           />
         </li>

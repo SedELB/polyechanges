@@ -79,7 +79,7 @@
           </span>
           <span class="tete">
             <span class="sigle">{{ n.cours.sigle }}</span>
-            @if (n.cours.credits !== null) {
+            @if (n.cours.credits !== null && !n.cours.libre) {
               <span class="credits">{{ n.cours.credits }} cr.</span>
             }
             @if (averti().has(n.cours.sigle)) {
@@ -112,6 +112,7 @@
           [place]="n.emplacement!"
           [ouverte]="caseOuverte() === n.emplacement!.id"
           [autre]="casesAutres().has(n.emplacement!.cle)"
+          [libre]="casesLibres().has(n.emplacement!.cle)"
           [style.left.px]="n.x"
           [style.top.px]="n.y"
           [style.width.px]="carte.largeur"

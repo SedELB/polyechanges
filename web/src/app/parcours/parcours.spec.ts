@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { CLE_CHOIX, CLE_PROFIL, CLE_UNIVERSITE, ParcoursService } from './parcours';
+import { CLE_CHOIX, CLE_PROFIL, CLE_RETENUS, CLE_UNIVERSITE, ParcoursService } from './parcours';
 
 describe('ParcoursService', () => {
   beforeEach(() => {
@@ -115,6 +115,15 @@ describe('les cours choisis pour les cases', () => {
     expect(lire({ dejaCompletes: ['A'], aFaireEnEchange: [] })).toEqual({ dejaCompletes: ['A'], aFaireEnEchange: [] });
     const choix = { dejaCompletes: [], aFaireEnEchange: ['B'], auChoix: { 'case@4-hiver': ['B'] }, orientation: 'Maths' };
     expect(lire(choix)).toEqual(choix);
+  });
+
+  it('suit un cours retiré des grilles vers celui qu’il doublait, avec son cours retenu', () => {
+    expect(lire({ dejaCompletes: ['A'], aFaireEnEchange: ['LOG8371E', 'LOG8371', 'B'] })).toEqual({ dejaCompletes: ['A'], aFaireEnEchange: ['LOG8371', 'B'] });
+    expect(lire({ dejaCompletes: ['LOG8371E'], aFaireEnEchange: ['LOG8371'] })).toEqual({ dejaCompletes: ['LOG8371'], aFaireEnEchange: [] });
+    localStorage.setItem(CLE_UNIVERSITE, 'u');
+    localStorage.setItem(CLE_RETENUS, JSON.stringify({ 'EXA/C/x/u': { LOG8371E: 'h1' } }));
+    TestBed.resetTestingModule();
+    expect(TestBed.inject(ParcoursService).retenus()).toEqual({ LOG8371: 'h1' });
   });
 
   it('ignore une valeur illisible', () => {

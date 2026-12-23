@@ -54,6 +54,8 @@ export class GrapheGrille {
   /** La case dont les cours sont affichés à côté, et celles d'une autre orientation que la commencée. */
   readonly caseOuverte = input<string | null>(null);
   readonly casesAutres = input<ReadonlySet<string>>(new Set());
+  /** Les cases où un clic met un cours libre en échange. */
+  readonly casesLibres = input<ReadonlySet<string>>(new Set());
   readonly clic = output<string>();
   /** Un clic sur le titre d'une colonne : les cours du trimestre. */
   readonly clicTrimestre = output<string[]>();
@@ -178,6 +180,7 @@ export class GrapheGrille {
 
   /** Lue après le nom du bouton (son texte visible, puis son état), et affichée au survol : exigences, avertissement, règle de l'échange. */
   protected description(cours: CoursAffiche): string {
+    if (cours.libre) return 'Tu choisiras ce cours à l’étape Correspondance';
     return [
       phraseExigences(cours) || 'Aucun préalable',
       this.averti().has(cours.sigle) ? 'Avertissement : exigence non respectée' : '',
@@ -189,6 +192,8 @@ export class GrapheGrille {
 
   /** Sous le titre : crédits non publiés, puis ce que les lignes ne montrent pas. */
   protected texteBas(cours: CoursAffiche, horsGraphe: string | null): string | null {
+    // Son nom est plus long qu'un sigle : ses crédits passent dessous.
+    if (cours.libre) return `${cours.credits} cr.`;
     // En abrégé, sur une ligne : le texte complet est au survol.
     const parties = [cours.credits === null ? 'Cr. : Non disponible' : null, horsGraphe?.replace(/ crédits/g, ' cr.')].filter(Boolean);
     return parties.length ? parties.join(' · ') : null;

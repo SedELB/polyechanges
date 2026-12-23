@@ -11,14 +11,14 @@ import { titreSection } from './disposition';
       type="button"
       [class.ouverte]="ouverte()"
       [attr.data-case]="p.id"
-      [attr.aria-expanded]="ouverte()"
+      [attr.aria-expanded]="libre() ? null : ouverte()"
       [attr.title]="p.section.libelle"
       (click)="ouvrir.emit(p.id)"
     >
       <span class="titre">{{ titre() }}</span>
       <span class="bas">
         <span>{{ p.credits === null ? 'Crédits : Non disponible' : p.credits + ' cr.' }}</span>
-        <span class="action">{{ autre() ? 'Autre orientation' : 'Choisir' }}</span>
+        <span class="action">{{ libre() ? 'Cocher' : autre() ? 'Autre orientation' : 'Choisir' }}</span>
       </span>
     </button>
   `,
@@ -87,6 +87,8 @@ export class CaseARemplir {
   readonly ouverte = input(false);
   /** Une autre orientation est commencée : cette case ne sert pas. */
   readonly autre = input(false);
+  /** Un clic y met un cours libre en échange, au lieu d'ouvrir ses cours. */
+  readonly libre = input(false);
   readonly ouvrir = output<string>();
 
   protected readonly titre = computed(() => titreSection(this.place().section));

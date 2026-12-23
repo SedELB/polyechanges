@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import type { CoursPolyResume } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
-import { abrege, CORRESPONDANCES, GRILLE_A_REMPLIR, OPTIONS } from '../../testing/donnees-exemple';
+import { abrege, CORRESPONDANCES, COURS_HOTES, GRILLE_A_REMPLIR, OPTIONS } from '../../testing/donnees-exemple';
 import { CLE_EXEMPLE, type Depart, monter, texte } from '../../testing/monter';
 import { EN_PANNE, FICHIERS_EXEMPLE } from '../../testing/servir';
 import { MessagesService } from '../commun/messages';
@@ -162,6 +162,36 @@ describe('remplir une case de la grille', () => {
     expect(laCase(LIBRE).dataset['sigle']).toBe('MAT1');
   });
 
+  it('en mode échange, un clic coche une case libre ; un autre clic permet d’en changer ou de l’enlever', async () => {
+    const { laCase, cliquer, ouvrir, panneau, garde, echange, dansLePanneau, element } = await rendre({ adresse: 'mode=echange' });
+    expect(element.querySelector<HTMLInputElement>('input[value="echange"]')?.checked).toBe(true);
+    expect(texte(laCase(LIBRE))).toContain('Cocher');
+    expect(texte(laCase(SPE))).toContain('Choisir');
+    document.body.append(element);
+    await cliquer(laCase(LIBRE));
+    expect(document.activeElement).toBe(laCase(LIBRE));
+    element.remove();
+    expect(panneau()).toBeNull();
+    expect(garde().aFaireEnEchange).toEqual(['Cours libre 1']);
+    expect(echange()).toContain('3 cr.');
+    await ouvrir(LIBRE);
+    expect(texte(panneau()?.querySelector('.ton-choix'))).toContain('Ton choix : Cours libre 1 N’importe quel cours de ton université d’accueil.');
+    expect(panneau()?.querySelector('fieldset')).toBeNull();
+    expect(panneau()?.querySelector('.libre')).toBeNull();
+    await dansLePanneau('Retirer');
+    expect(garde().aFaireEnEchange).toEqual([]);
+    expect(texte(laCase(LIBRE))).toContain('Cours au choix');
+  });
+
+  it('en mode « Déjà complété », le panneau propose d’abord le cours libre', async () => {
+    const { ouvrir, panneau, cliquer, garde, laCase } = await rendre();
+    await ouvrir(LIBRE, 1);
+    await cliquer(panneau()?.querySelector<HTMLElement>('.libre button'));
+    expect(garde()).toMatchObject({ aFaireEnEchange: ['Cours libre 2'] });
+    expect(texte(laCase(LIBRE, 1))).toContain('Cours libre 2');
+    expect(panneau()).toBeNull();
+  });
+
   it('dit « Non disponible » quand Poly ne publie aucune liste', async () => {
     const { ouvrir, panneau } = await rendre();
     await ouvrir('Maîtrise');
@@ -244,5 +274,43 @@ describe('un cours choisi, dans la suite du parcours', () => {
     const { element } = await rendre(EtapeBilan, ['OPT1'], { OPT1: 'h1' });
     expect(texte(element)).toContain('OPT1');
     expect(texte(element)).toContain('Cours hôte d’exemple 1');
+  });
+
+  it('libre, se choisit parmi les cours de l’université qui ne valent pas un cours de la grille', async () => {
+    const [h1] = COURS_HOTES.cours;
+    const hotes = { ...COURS_HOTES, cours: [...COURS_HOTES.cours, { ...h1, id: 'h3', code: 'H3', titre: 'Cours hôte d’exemple 3', credits: 6 }] };
+    const depart: Depart = {
+      fichiers: { ...fichiers, 'data/cours-hotes/exemple-aa.json': hotes },
+      universite: 'exemple-aa',
+      aFaireEnEchange: ['EXM1000', 'Cours libre 1'],
+      auChoix: { [`${LIBRE}@`]: ['Cours libre 1'] },
+    };
+    const m = await monter(EtapeCorrespondance, { ...depart, adresse: 'cours=Cours libre 1' });
+    const cours = () => [...m.element.querySelectorAll('app-cours-libres li')].map(texte);
+    // H1 vaut EXM1000 ; H2 en partage seulement le domaine : il vient en dernier.
+    expect(cours()).toEqual([
+      'H3 Cours hôte d’exemple 3 6 crédits là-bas Retenir H3',
+      'H2 Cours hôte d’exemple 2 Crédits : Non disponible Même domaine que EXM1000, qui est dans ta grille Retenir H2',
+    ]);
+    await m.cliquer(m.element.querySelector<HTMLElement>('app-cours-libres li button'));
+    expect(TestBed.inject(ParcoursService).retenus()).toEqual({ 'Cours libre 1': 'h3' });
+    expect(cours()).toHaveLength(1);
+    expect([...m.element.querySelectorAll('.retirable a')].map(texte)[1]).toBe('Cours libre 1 H3 Cours hôte d’exemple 3 Retenu');
+    await m.cliquer(m.element.querySelector<HTMLElement>('button[aria-label="Retirer Cours libre 1 de l’échange"]'));
+    expect(TestBed.inject(ParcoursService).choix()).toMatchObject({ aFaireEnEchange: ['EXM1000'], auChoix: { [`${LIBRE}@`]: [] } });
+    TestBed.resetTestingModule();
+    const bilan = await monter(EtapeBilan, { ...depart, retenus: { 'Cours libre 1': 'h3' } });
+    expect(texte(bilan.element.querySelector('.lignes li'))).toContain('Cours libre 1 Cours au choix 3 cr. à Poly vers Au choix H3 Cours hôte d’exemple 3');
+  });
+
+  it('recommandé, prend une case vide de la grille quand on retient son cours d’accueil', async () => {
+    const m = await monter(EtapeCorrespondance, { fichiers, universite: 'exemple-aa', aFaireEnEchange: ['EXM2000'], adresse: 'cours=OPT1' });
+    expect(texte(m.element.querySelector('.col-detail'))).toContain('OPT1 prendra une case « Cours de concentration » de ta grille, en échange.');
+    await m.cliquer(m.element.querySelector<HTMLElement>('.col-detail > app-paire .actions button'));
+    const parcours = TestBed.inject(ParcoursService);
+    const [cle] = Object.keys(parcours.choix().auChoix ?? {});
+    expect(cle).toMatch(/^Cours spécialisés/);
+    expect(parcours.choix()).toMatchObject({ aFaireEnEchange: ['EXM2000', 'OPT1'], auChoix: { [cle]: ['OPT1'] } });
+    expect(parcours.retenus()).toEqual({ OPT1: 'h1' });
   });
 });

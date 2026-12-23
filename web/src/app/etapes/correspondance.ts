@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, untracked, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, signal, untracked, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { comparerPaires, type Correspondance, type CoursHote, LIBELLES_NON_COMPARE, placeDe, raisonNonCompare } from '@shared/mvp';
+import { CHARGE_ECHANGE, comparerPaires, type Correspondance, type CoursHote, LIBELLES_NON_COMPARE, placeDe, raisonNonCompare } from '@shared/mvp';
 import { map } from 'rxjs';
 import { Aide } from '../commun/aide';
 import { EtatLecture } from '../commun/etat-lecture';
@@ -10,9 +10,12 @@ import { Icone } from '../commun/icone';
 import { ensemble } from '../commun/lecture';
 import { MessagesService } from '../commun/messages';
 import { Suite } from '../commun/suite';
+import { type CoursLibre, CoursLibres } from '../correspondance/libres';
 import { avisCourt, PaireCours } from '../correspondance/paire';
-import { recommandations, separerCorrespondances } from '../donnees/correspondances';
-import type { CoursAffiche } from '../grille/auChoix';
+import { coursRecommandes, type Recommande } from '../correspondance/recommandes';
+import { separerCorrespondances } from '../donnees/correspondances';
+import { type CoursAffiche, poser, retirer } from '../grille/auChoix';
+import { titreSection } from '../grille/disposition';
 import { basculer } from '../grille/regles';
 import { DossierService } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
@@ -24,6 +27,10 @@ function pourquoiNonCompare(cours: CoursAffiche): string | null {
   return raison && LIBELLES_NON_COMPARE[raison];
 }
 
+/** Les recommandations montrées d'abord, et les crédits d'un cours : une case « Choisir un autre cours » par cours manquant. */
+const PREMIERES = 6;
+const CREDITS_D_UN_COURS = 3;
+
 /** Un cours de Poly dans la liste de gauche. */
 interface Ligne {
   cours: CoursAffiche;
@@ -33,13 +40,18 @@ interface Ligne {
   solide: boolean;
   /** Ce qu'on lit sans aucun cours proposé. */
   sans: string;
+  /** Sous le sigle : le titre du cours, ou le cours d'accueil retenu pour un cours libre. */
+  titre: string;
   retenu: boolean;
 }
 
-/** Étape 4 : à gauche, les cours de Poly et leur meilleur résultat ; à droite, les cours d'accueil proposés. */
+/**
+ * Étape 4 : à gauche, les cours de Poly et leur meilleur résultat, puis les cours d'accueil recommandés ; à droite, les
+ * cours d'accueil proposés.
+ */
 @Component({
   selector: 'app-correspondance',
-  imports: [NgTemplateOutlet, RouterLink, Aide, EtatLecture, Icone, Suite, PaireCours],
+  imports: [NgTemplateOutlet, RouterLink, Aide, CoursLibres, EtatLecture, Icone, Suite, PaireCours],
   templateUrl: './correspondance.html',
   styleUrl: './correspondance.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -60,24 +72,53 @@ export class EtapeCorrespondance {
   protected readonly listes = computed(() => {
     const g = this.dossier.grille();
     const toutes = this.dossier.correspondances();
-    if (!g || !toutes || this.dossier.lectureCoursHotes() === null) return null;
+    if (!g || !toutes || this.dossier.lectureCoursHotes() === null || this.dossier.lectureOptions() === null) return null;
     const triees = [...toutes].sort(comparerPaires);
-    const recos = recommandations(toutes, g.cours.map((c) => c.sigle), this.dossier.choix());
-    const ligne = (cours: CoursAffiche, paires: readonly Correspondance[]): Ligne => {
+    const lignes = this.dossier.lignes();
+    const mesCours = lignes.map(({ cours, retenu }): Ligne => {
       // Les paires sont triées : la première est la meilleure.
-      const meilleure = pourquoiNonCompare(cours) ? undefined : paires.find((p) => p.sigle === cours.sigle);
+      const meilleure = pourquoiNonCompare(cours) ? undefined : triees.find((p) => p.sigle === cours.sigle);
       return {
         cours,
         meilleur: meilleure ? avisCourt(meilleure) : null,
         solide: !!meilleure && placeDe(meilleure) === 'equivalente',
-        sans: pourquoiNonCompare(cours) ? 'non comparé' : 'pas encore comparé',
-        retenu: this.dossier.lignes().some((l) => l.cours.sigle === cours.sigle && l.retenu),
+        sans: cours.libre ? '' : pourquoiNonCompare(cours) ? 'non comparé' : 'pas encore comparé',
+        titre: cours.libre && retenu ? `${retenu.hote?.code ?? retenu.coursHote} ${retenu.hote?.titre ?? ''}`.trim() : cours.titre,
+        retenu: !!retenu,
       };
-    };
-    return {
-      mesCours: this.dossier.enEchange().map((c) => ligne(c, triees)),
-      aEnvisager: g.cours.filter((c) => recos.some((p) => p.sigle === c.sigle)).map((c) => ligne(c, recos)),
-    };
+    });
+    const retenus = new Set(lignes.flatMap((l) => (l.retenu ? [l.retenu.coursHote] : [])));
+    return { mesCours, recommandes: coursRecommandes(toutes, g, this.dossier.choix(), this.dossier.cases(), this.dossier.options(), retenus) };
+  });
+
+  /** Toutes les recommandations, ou les premières et celle qui est ouverte. */
+  protected readonly toutes = signal(false);
+  protected readonly recommandesVisibles = computed(() =>
+    (this.listes()?.recommandes ?? []).filter((r, i) => this.toutes() || i < PREMIERES || r.cours.sigle === this.coursAdresse()),
+  );
+
+  /** Les crédits qui manquent pour partir, et une case par cours à choisir. */
+  protected readonly manque = computed(() => {
+    const credits = CHARGE_ECHANGE.min - this.dossier.creditsEchange();
+    return credits > 0 ? { credits, cases: Array.from({ length: Math.ceil(credits / CREDITS_D_UN_COURS) }, (_, i) => i + 1) } : null;
+  });
+  protected readonly charge = CHARGE_ECHANGE;
+
+  /**
+   * Pour un cours libre : les cours d'ici, sans ceux qui valent déjà un cours de la grille ni ceux déjà retenus. Ceux qui
+   * partagent seulement le domaine d'un cours de la grille viennent en dernier, et le disent.
+   */
+  protected readonly coursLibres = computed(() => {
+    const paires = (this.dossier.correspondances() ?? []).filter((p) => this.dossier.parSigle().has(p.sigle));
+    const pris = new Set([
+      ...paires.filter((p) => placeDe(p) === 'equivalente').map((p) => p.coursHote),
+      ...this.dossier.lignes().flatMap((l) => (l.retenu ? [l.retenu.coursHote] : [])),
+    ]);
+    const proches = new Map(paires.filter((p) => p.relecture?.jugement === 'faible').map((p) => [p.coursHote, p.sigle]));
+    return [...this.dossier.coursHotes().values()]
+      .filter((h) => h.comparaison !== 'cycles-superieurs-fermes' && !pris.has(h.id))
+      .map((hote): CoursLibre => ({ hote, proche: proches.get(hote.id) ?? null }))
+      .sort((a, b) => Number(!!a.proche) - Number(!!b.proche));
   });
 
   /** Le cours ouvert est dans l'adresse (`?cours=`) : le bouton Retour du navigateur revient à la liste. */
@@ -89,7 +130,7 @@ export class EtapeCorrespondance {
   protected readonly absent = computed(() => {
     const l = this.listes();
     const sigle = this.coursAdresse();
-    if (!l || !sigle || [...l.mesCours, ...l.aEnvisager].some((x) => x.cours.sigle === sigle)) return null;
+    if (!l || !sigle || [...l.mesCours, ...l.recommandes].some((x) => x.cours.sigle === sigle)) return null;
     return { sigle, dansLaGrille: this.dossier.parSigle().has(sigle) };
   });
 
@@ -98,10 +139,10 @@ export class EtapeCorrespondance {
     const l = this.listes();
     const toutes = this.dossier.correspondances();
     if (!l || !toutes || this.absent()) return null;
-    const lignes = [...l.mesCours, ...l.aEnvisager];
-    const ligne = lignes.find((x) => x.cours.sigle === this.coursAdresse()) ?? lignes[0];
-    if (!ligne) return null;
-    const { cours } = ligne;
+    const ouvert = (x: { cours: CoursAffiche }) => x.cours.sigle === this.coursAdresse();
+    const reco = l.recommandes.find(ouvert) ?? (l.mesCours.length === 0 ? l.recommandes[0] : undefined);
+    const cours = (l.mesCours.find(ouvert) ?? reco ?? l.mesCours[0])?.cours;
+    if (!cours) return null;
     const { equivalentes, aPart, ecartees } = separerCorrespondances(toutes, [cours.sigle]);
     // Le plus proche d'abord : c'est lui qu'on propose quand rien d'autre ne ressemble au cours.
     const tresFaibles = [...ecartees].sort((a, b) => Number(b.plusProche ?? false) - Number(a.plusProche ?? false));
@@ -110,7 +151,8 @@ export class EtapeCorrespondance {
     const [premiere, ...autres] = raison ? [] : [...equivalents, ...tresFaibles];
     return {
       cours,
-      enEchange: l.mesCours.includes(ligne),
+      retenuLibre: cours.libre ? (this.dossier.lignes().find((x) => x.cours.sigle === cours.sigle)?.retenu?.hote ?? null) : null,
+      note: reco ? this.noteDe(reco) : '',
       raison,
       premiere: premiere ?? null,
       groupes: [
@@ -137,6 +179,7 @@ export class EtapeCorrespondance {
 
   constructor() {
     this.dossier.demanderUniversites();
+    this.dossier.demanderRecommandations();
     // Le cours ouvert par l'utilisateur reçoit le focus : il est lu, et visible sur téléphone.
     effect(() => {
       const sigle = this.coursAdresse();
@@ -156,14 +199,27 @@ export class EtapeCorrespondance {
   }
 
   protected estRetenu(p: Correspondance): boolean {
-    return this.dossier.lignes().some((l) => l.retenu?.paire.sigle === p.sigle && l.retenu.paire.coursHote === p.coursHote);
+    return this.dossier.lignes().some((l) => l.cours.sigle === p.sigle && l.retenu?.coursHote === p.coursHote);
   }
 
-  /** Enlève un cours de l'échange, et le cours d'accueil retenu pour lui ; la case de la grille garde son cours. */
+  /** Ce que « Retenir » fait de plus pour un cours qui n'est pas encore dans l'échange. */
+  private noteDe({ cours, place }: Recommande): string {
+    return place
+      ? `${cours.sigle} prendra une case « ${titreSection(place.laCase.section)} » de ta grille, en échange.`
+      : `${cours.sigle} sera ajouté à tes cours en échange.`;
+  }
+
+  /**
+   * Enlève un cours de l'échange, et le cours d'accueil retenu pour lui ; la case de la grille garde son cours, sauf un
+   * cours libre, qui n'existe qu'en échange.
+   */
   protected retirer(sigle: string): void {
     const avant = this.parcours.photo();
     const choix = this.parcours.choix();
-    this.parcours.majChoix({ ...choix, aFaireEnEchange: choix.aFaireEnEchange.filter((s) => s !== sigle) });
+    const libre = this.dossier.parSigle().get(sigle)?.libre;
+    this.parcours.majChoix(
+      libre ? retirer(choix, [sigle], this.dossier.cases()) : { ...choix, aFaireEnEchange: choix.aFaireEnEchange.filter((s) => s !== sigle) },
+    );
     this.parcours.retenir(sigle, null);
     this.messages.dire(`${sigle} retiré de l’échange`, () => this.parcours.restaurer(avant));
     if (this.coursAdresse() === sigle) void this.routeur.navigate([], { queryParams: {} });
@@ -171,7 +227,18 @@ export class EtapeCorrespondance {
     this.titreMesCours()?.nativeElement.focus();
   }
 
-  /** Retient le cours d'accueil (ou l'enlève) ; un cours seulement « à envisager » entre d'abord dans l'échange. */
+  /** Retient un cours d'accueil pour un cours libre, ou enlève celui qui l'est. */
+  protected retenirLibre(sigle: string, id: string): void {
+    const avant = this.parcours.photo();
+    const enleve = this.parcours.retenus()[sigle] === id;
+    this.parcours.retenir(sigle, enleve ? null : id);
+    const code = this.hote(id)?.code ?? id;
+    this.messages.dire(enleve ? `${code} n’est plus retenu` : `${code} retenu pour ${sigle}`, () => this.parcours.restaurer(avant));
+    // Le bouton cliqué disparaît avec sa ligne : le focus reste dans le détail.
+    this.titreDetail()?.nativeElement.focus();
+  }
+
+  /** Retient le cours d'accueil (ou l'enlève) ; un cours recommandé entre d'abord dans l'échange, et dans sa case. */
   protected retenir(p: Correspondance): void {
     const g = this.dossier.grille();
     if (!g) return;
@@ -184,7 +251,10 @@ export class EtapeCorrespondance {
       return;
     }
     const choix = this.dossier.choix();
-    if (!choix.aFaireEnEchange.includes(p.sigle)) {
+    const place = this.listes()?.recommandes.find((r) => r.cours.sigle === p.sigle)?.place;
+    if (place) {
+      this.parcours.majChoix(poser(choix, place.laCase, place.option, place.orientation, place.emplacement.rang));
+    } else if (!choix.aFaireEnEchange.includes(p.sigle)) {
       const r = basculer(g, choix, p.sigle, 'echange');
       if (!r.accepte) return;
       this.parcours.majChoix(r.choix);

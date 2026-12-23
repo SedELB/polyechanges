@@ -45,6 +45,10 @@ const RETENUS_VIDES: Retenus = {};
 /** « Orientations thématiques », « Axes de spécialité »… : le site ne les propose plus. */
 export const concentrationRetiree = (id: string): boolean => id.startsWith('orientations-');
 
+/** Cours retirés des grilles parce qu'ils en doublent un autre : un choix gardé d'avant suit l'autre cours. */
+const REMPLACES: Readonly<Record<string, string>> = { LOG8371E: 'LOG8371' };
+const aJour = (sigle: string): string => REMPLACES[sigle] ?? sigle;
+
 const texteOuNull = (v: unknown): string | null => (typeof v === 'string' && v !== '' ? v : null);
 const sigles = (v: unknown): string[] => (Array.isArray(v) ? v.filter((s): s is string => typeof s === 'string') : []);
 
@@ -176,9 +180,10 @@ export class ParcoursService {
       if (!valeur || typeof valeur !== 'object') continue;
       const v = valeur as Record<string, unknown>;
       const auChoix = v['auChoix'];
+      const dejaCompletes = [...new Set(sigles(v['dejaCompletes']).map(aJour))];
       resultat[cle] = {
-        dejaCompletes: sigles(v['dejaCompletes']),
-        aFaireEnEchange: sigles(v['aFaireEnEchange']),
+        dejaCompletes,
+        aFaireEnEchange: [...new Set(sigles(v['aFaireEnEchange']).map(aJour))].filter((s) => !dejaCompletes.includes(s)),
         ...(!!auChoix && typeof auChoix === 'object' && {
           auChoix: Object.fromEntries(Object.entries(auChoix).map(([c, l]) => [c, sigles(l)])),
           orientation: texteOuNull(v['orientation']),
@@ -194,7 +199,9 @@ export class ParcoursService {
     const resultat: Record<string, Retenus> = {};
     for (const [cle, valeur] of Object.entries(brut as Record<string, unknown>)) {
       if (!valeur || typeof valeur !== 'object') continue;
-      resultat[cle] = Object.fromEntries(Object.entries(valeur).filter((e): e is [string, string] => typeof e[1] === 'string'));
+      const retenus = Object.entries(valeur).filter((e): e is [string, string] => typeof e[1] === 'string');
+      // Le choix fait pour le cours gardé l'emporte sur celui de son double.
+      resultat[cle] = { ...Object.fromEntries(retenus.map(([s, hote]) => [aJour(s), hote])), ...Object.fromEntries(retenus.filter(([s]) => aJour(s) === s)) };
     }
     return resultat;
   }
