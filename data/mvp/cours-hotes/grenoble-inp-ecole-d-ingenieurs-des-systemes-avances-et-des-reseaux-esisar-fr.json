@@ -1,0 +1,2117 @@
+{
+  "universite": "grenoble-inp-ecole-d-ingenieurs-des-systemes-avances-et-des-reseaux-esisar-fr",
+  "cours": [
+    {
+      "code": "3AMAC311",
+      "titre": "Analysis and control of linear systems (external representation)",
+      "credits": 2,
+      "heures": "9 h de cours, 9 h de travaux dirigés, 6 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/analysis-and-control-of-linear-systems-external-representation-3amac311-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction contrlled systems general structure systems modelisation with physical equations property and representations of linear systems elementary identifications of linear systems stability of linear systems robustness and sensitivity fonctions controlled loop synthesis linear controller synthesis PID synthesis Loop Shaping poles placement (RST controller)",
+        "plan": "to present the linear systems analysis tools to introduce the closed loop systems spécifications and performances (stability, accuracy and dynamics) to present the structure of linear controllers (PID and RST)",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/analysis-and-control-of-linear-systems-external-representation-3amac311-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "457583f2c49765d60ac44b74f4a10e3f8bf8fa46bad28584f61fb4fee473e81d"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMAC324",
+      "titre": "Feedback Control Systems with a state space representation",
+      "credits": 2.5,
+      "heures": "12 h de cours, 6 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/feedback-control-systems-with-a-state-space-representation-3amac324-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The full state feedback is a method employed in feedback control system theory to place the closed-loop poles of a plant in pre-determined locations in the s-plane. Placing poles is desirable because the location of the poles corresponds directly to the eigenvalues of the system, which control the characteristics of the response of the system. The course is decomposed as follow : Non linear Modelisation with the Euler Lagrange equation State space representation Study of the controllabilty and observability Stability analysis Disturbance attenuation Regulator/Observer design Proportional observer and Unknown input observer Study of the transfers functions S, T, loop",
+        "plan": "This course covers the fundamentals of control design and analysis using state-space methods. This includes both the practical and theoretical aspects of the topic. By the end of the course, the student should be able to design controllers using state-space methods and evaluate whether these controllers are robust.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/feedback-control-systems-with-a-state-space-representation-3amac324-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "4e956c2042656d3bb19ab03afea0fa1785081a88cb80c1a08b0ed3d77c35b23d"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMAC331",
+      "titre": "Discrete time analysis and command",
+      "credits": 3,
+      "heures": "12 h de cours, 6 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/discrete-time-analysis-and-command-3amac331-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1) Computer Controlled Systems - General structure - Sampling, discrete signals, Selection of sample period 2) Representation by transfer function of discrete-time linear systems - The z transform and its properties - Methods for calculating the approximate z transform - Stability of discrete time systems - Discrete time modelling of systems driven by computer - Implementation of a discrete time transfer function on a calculator 3) Controllers synthesis - Control Structures - Analysis feedback controlled systems and specifications - Saturation of integration term of controllers - Direct experimental determination of parameters of PID controllers - Controller synthesis by dominant pôles compensation - Controller synthesis by Open Loop Shaping using PID and phase lead controllers - Controller synthesis by closed-loop pôle placement - RST Structure Practical work: Use of computer-assisted synthesis and simulation softwares. Experimental identification of input/output transfer functions. Experimental implementation of the designed control laws on rapid prototyping system.",
+        "plan": "Give the main properties of linear dynamical systems with discrete time. Give the fundamentals of digital control of linear systems. Present different methods of synthesis of discrete-time controllers. Give an methodology for the implementation of discrete-time controllers on real-time calculators with the account of the aspects related to finite precision representation of numbers. At the end of the course, students should be able to implement digital control of dynamic system with desired specifications.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/discrete-time-analysis-and-command-3amac331-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "204322304865e6b2574bb08885d57e9140658a3295a0e074062e4fc9fda42fe2"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMAC360",
+      "titre": "Signal processing",
+      "credits": 2.5,
+      "heures": "12 h de cours, 12 h de travaux dirigés, 6 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/signal-processing-3amac360",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Chapters 1. Introduction to signal processing Issues, signals classification, practical examples of signal processing 2. Filtering and spectrum analysis Frequency filters and apodization 3. Sampling Shannon theorem Limits in practice and anti-aliasing filter 4. Introduction to digital filtering Z transform Finite impulse filters (FIR) Infinite impulse filters (IIR) Laboratory Session 1: Introduction to Matlab/Simulink Session 2: Spectrum observation and digital filter design",
+        "plan": "Skills to know at the end of the class: Basic understanding of signal theory and signal processing Ability to design and to characterize linear time invariant systems and continuous and discreet signals Ability to implement basic methods of processing like spectral analysis, sampling, filtering, correlation.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/signal-processing-3amac360",
+          "consulteLe": "2026-12-23",
+          "sha256": "ced71349e2bd96bc51a41b282f1649c98b7cad0154ecf16ba08e4e7475f2f0cd"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMCE312",
+      "titre": "Digital circuits",
+      "credits": 2,
+      "heures": "9 h de cours, 4,5 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/digital-circuits-3amce312",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "*\"support\" lessons (for CPGE students only)* *Fundamental of digital electronics **Binary numbers & arithmetic **Boolean algebra & logical components **Combinational logic & arithmetic circuits **Sequential logic & finite state machines Digital circuits design *#Introduction to VHDL *#VHDL basis *#Programmable components Laboratories Simulation and logical synthesis of simple functions written in VHDL",
+        "plan": "Design of simple digital system on programmable components (CPLD and FPGA) Understanding basic componentsof computer.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/digital-circuits-3amce312",
+          "consulteLe": "2026-12-23",
+          "sha256": "38dfdeb90f01d495d39e6956bfe44cb7fb5bb5074a59b0032d4ece0694278893"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMCE313",
+      "titre": "Microprocessor architecture",
+      "credits": 3,
+      "heures": "15 h de cours, 7,5 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/microprocessor-architecture-3amce313",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Processor Architecture Processors basics Processor Models Instruction Set Architectures Assembly Programming Interrupt Management Memory Management Cache Memory Virtual Memory",
+        "plan": "Understand basic components, architecture and use of computer. This course details the key concepts of modern processor architecture and its implications on software and hardware design",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/microprocessor-architecture-3amce313",
+          "consulteLe": "2026-12-23",
+          "sha256": "572a15aed20d40aea8f4afd9793d68b10b1acfbf5de9e21dc8db8f21a7d8a5e5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMCS312",
+      "titre": "Object Oriented Programming with Java",
+      "credits": 2.5,
+      "heures": "9 h de cours, 4,5 h de travaux dirigés, 12 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/object-oriented-programming-with-java-3amcs312-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Fundamentals of OO Objects and classes Interaction between objects Collections Simple class design Designing OO applications Unheritance Polymorphism Exceptions Designing GUI Advanced topics Internal classes Anonymous classes Preconditions and postconditions",
+        "plan": "Students should be able to implement an application corresponding to a set of predefind classes, using the basic concepts of object-oriented programming.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/object-oriented-programming-with-java-3amcs312-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "c7be7a05ee1dc752abf1c10a0671d8a9d5c7873f615281b7470d64e561769785"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMCS322",
+      "titre": "Informatique théorique",
+      "credits": 3,
+      "heures": "15 h de cours, 10,5 h de travaux dirigés au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/fr/formation/informatique-th-eacute-orique-3amcs322",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1) Langages et expressions régulières 2) Automates finis 3) Grammaire 4) Automates à piles 5) Machine de Turing",
+        "plan": "Etre capable de : - de maitriser les opérations sur les langages. - formaliser des calculs automatiques de comprendre les limites fondamentales de calculs des ordinateurs. - de justifier la typologie d'un langage. - de construire un arbre d'analyse.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/fr/formation/informatique-th-eacute-orique-3amcs322",
+          "consulteLe": "2026-12-23",
+          "sha256": "ddc9aef095a2c3327366bfb4475a59a75dee1fb0aecb937afbebf8b8f691e96a"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMCS351",
+      "titre": "Introduction to algorithmics - C programming",
+      "credits": 3,
+      "heures": "16,5 h de cours, 25,5 h de projet au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/introduction-to-algorithmics-c-programming-3amcs351-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Designing simple algorithms Expressions and types Statements, assignment Control statements Functions and procedures Data structures Arrays- records Stacks, lists Addresses and pointers Labs Implementing simple C programs Project",
+        "plan": "Students should be able to design simple programs, according to standard schemas, handling basic data structures such as stacks, queues ans lists. They should be able to implement these programs in C language using the basic concepts including pointers. An initiation to the LINUX system use is also provided.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/introduction-to-algorithmics-c-programming-3amcs351-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "ab6b5a5ce49ff884bc91ebfd2767c7a95a7bc8a9b1d4b876e6f76b126ea09f54"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMCS353",
+      "titre": "Algorithmic and data structures",
+      "credits": 5,
+      "heures": "18 h de cours, 18 h de travaux dirigés, 12 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/algorithmic-and-data-structures-3amcs353-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Algorithm design and analysis Data structures Binary Search Trees Hash tables Dynamic programming Greedy algorithms Basic algorithms on trees and graphs",
+        "plan": "This course teaches algorithms for solving real problems that arise frequently in computer applications. It emphasizes the importance of the algorithm analysis process: continuously re-evaluating, modifying, and perhaps rejecting algorithms until a satisfactory solution is attained.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/algorithmic-and-data-structures-3amcs353-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "0b7d8d45af6f8345aa77a10d7085b09100b667b5b38d6afa7331914ed254e59c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMEE310",
+      "titre": "General electronics (CPGE+ Prépa INP/Abidjan)",
+      "credits": 2.5,
+      "heures": "12 h de cours, 6 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/general-electronics-3amee310-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Foreword: electricity and its applications General laws of electricity in continuous basis Linear Circuits in sinusoidal basis Electronics components in commutation The diodes The commutation transistors Electronics components in amplification Transisors in amplification mode Operational amplifiers Transient analysis of first order linear circuits Power in sinusoidal mode Active Power Reactive Power Apparent Power",
+        "plan": "The purpose of this course is to acquire all the skills in analog electronics that will be required in your curriculum. This course will help to harmonize the general knowledge of electricity for new students of diverse origins.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/general-electronics-3amee310-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "db0ad6b65001904a437bf78631dc13cbafdd2e1ad14a80d033afa2112bd63e19"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMEE312",
+      "titre": "Analog Electronic Design",
+      "credits": 2.5,
+      "heures": "13,5 h de cours, 9 h de travaux dirigés, 6 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/analog-electronic-design-3amee312-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Two-port network (quadripole) Passive and active Electronic filter Classification frequeny responses (a low-pass, high-pass, band-pass, or band-stop) filter classes (Butterworth, Chebyshev, ...) Switched capacitor filter Linear electronic oscillator Barkhausen stability criterion Quartz Linear Amplifier *Power amplifier classes *Classe A analysis classe B – AB :Push-Pull analysis classe D : switched amplifier – Pulse With Modulation Digital Analog and Analog Digital Converter",
+        "plan": "• Knowledge of basical analog functions (low frequency). • Be able to design functional electronic blocks. • Ability to analyze complex analog blocks. • Ability to find the building blocks of a complex circuit. • Understanding of component data sheets",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/analog-electronic-design-3amee312-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "b53d01b9394ca84bf15608efe7ba4ab9dc51db26f2a8f211433bdf8a8f632706"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMEE360",
+      "titre": "Power electronics and inverters",
+      "credits": 2.5,
+      "heures": "12 h de cours, 6 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/power-electronics-and-inverters-3amee360-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction of Power Electronics Balanced Three-phases electrics : current, voltage, real power, reactive and apparent power (recall). Defintion of real supply voltage and current Definition of familly of static converter Static Converters AC/ DC Components : diode - thyristor Three-phase, half-wave circuit rectifier Three-phase, full-wave circuit rectifier DC/ DC Switched-mode conversion Continuous / Discontinuous mode Buck – Boost – Bridge Energy stored converter Flyback DC/AC Three-phase inverters Pulse-width modulation control DC motors Laboratory session Practical Work: Electrical switches Practical Work: Rectifier Practical Work: Chopper Practical Work: Inverter",
+        "plan": "Knowledge of the various families and structures of static power inverter. Knowledge of the basic model of the DC motor (in view of its use with inverters). NB: the objective is not to become an expert, but to be able to start the study of any structure with clear notions of the topic.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/power-electronics-and-inverters-3amee360-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "028409a3e268c66102dc44c7f168f83d4296732ba60d098866b9c367d7515a8b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMEP302",
+      "titre": "Epistémologie",
+      "credits": null,
+      "heures": "4,5 h de cours au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/fr/formation/epistemologie-3amep302",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Qu’est-ce que la science ? Science et vérité Naissance de la pensée scientifique",
+        "plan": "compléter la formation des élèves ingénieurs avec des connaissances générales relatives à l’histoire des sciences, à l’épistémologie et aux relations entre sciences, techniques, technologie et société leur permettre de mieux appréhender la nature dynamique de la pensée scientifique et la dialectique sciences/société développer la capacité des étudiants à débattre, les préparer à participer au débat public à la fois en tant que citoyen, mais aussi en tant que futur expert dans la mise en œuvre de certaines technologies",
+        "langue": "fr",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/fr/formation/epistemologie-3amep302",
+          "consulteLe": "2026-12-23",
+          "sha256": "a067d945f5ca9810ea0b2c2b597c6da060c2618682b7a8acdf1558898c86b8a4"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMIT399",
+      "titre": "Presentation of school IT",
+      "credits": null,
+      "heures": "1,5 h de travaux dirigés, 1,5 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/presentation-of-school-it-3amit399-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Reminders of the content of the charter for the use of IT resources 1 Distribution of computer accounts 2 Linux system (Debian) - 2.1 Connecting to a workstation under Debian - 2.2 Printing under Linux - 2.3 Proxy configuration (PROXY) - 2.4 Open Office office tool 3 Microsoft System - 3.1 Connection on a Windows workstation - 3.2 Using SSH to connect to the UNIX system - 3.2.1 SSH Tool - 3.2.2 SFTP tools - 3.3 How to print 4 Configure Firefox 5 User Help / FAQs 6 Useful links 7 Managing your profile 8 Wifi connection in the ESISAR 9 VPN connection to Ramses from outside ESISAR 10 Messaging at ESISAR 1 - The TD session is done in B120/A131, discovery of the network room.",
+        "plan": "Know the IT resources and services available at school",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/presentation-of-school-it-3amit399-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "d375763ed15f4005c2e6f48537c0bf12560d88accd1bcde7cf506d81b3248d9f"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMMA330",
+      "titre": "Probability",
+      "credits": 2,
+      "heures": "16,5 h de cours, 9 h de travaux dirigés au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/probability-3amma330-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Probability theory Combinatorics. Probability spaces. Random variables. Most common discrete distribution laws. Continuous random variables. Random vectors. Main convergence theorems. Statistics Statistical analysis: one variable. Statistical analysis: two variables. Point estimation, trust intervals. Hypothesis testing.",
+        "plan": "At the end of the course, the student should be able to: - understand basic notions; - model a problem using probabilistic tools - analyze the results of a poll",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/probability-3amma330-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "be4035d4c9e849612616c31a1538191865441e3f6d79cfcb058a201804183f14"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMMA331",
+      "titre": "Information theory",
+      "credits": 3,
+      "heures": "12 h de cours, 10,5 h de travaux dirigés, 3 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/information-theory-3amma331-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Information theory Information measure Sources, stateful and stateless sources, Markov sources, source extention, source rate Entropy, mutual entropy, conditional entropy Communication canals, transition matrices Lossless canals, deterministic, noiseless, binary, symetric Mutual information, canal capacity White noise additive canals, capacity Second Shannon theorem - canal coding Introduction to source coding Kraft inequality, Mac-Millan theorem Mean length, efficiency and redundancy of a source code First Shannon theorem Shannon-Fano and Huffman codes Lempel-Ziv codes Linear block codes Generation matrix, control matrix Hamming distance and weight Repetition code, parity code, Hamming code, extended Hamming code Syndrom, decoding Cyclical codes Polynomial representation Generating polynomial, control polynomial, generating matrix Coder and decoder principlse, Meggit decoder Code examples: BCH code, Golay code, Reed-Salomon code",
+        "plan": "At the end of the course, the student should be knowledgeable in the fundamentals of information theory, source coding (data compression) and channel coding (error detection and correction), in order to be able later to grasp the more recent techniques in the field.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/information-theory-3amma331-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "db302f219f0c5109c7803fcee9d83d19691a4cd9a7ba50f8614b3070b575514d"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMMA332",
+      "titre": "Modélisation stochastique",
+      "credits": 2.5,
+      "heures": "13,5 h de cours, 12 h de travaux dirigés au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/fr/formation/mod-eacute-lisation-stochastique-3amma332",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Processus de Poisson Chaînes de Markov à temps discret Chaînes de Markov à temps continu Files d'attentes simples Réseaux de files d'attentes",
+        "plan": "Etre capable de modéliser un processus stochastique à l'aide d'outils tels que les processus de Poisson, les Chaînes de Markov à temps discret ou à temps continu, les files d'attentes et les réseaux de files d'attente. Etre capable de reconnaître un phénomène markovien, de calculer sa matrice de transition et la distribution stationnaire de probabilité ; connaître et comprendre les notations de Kendall pour les files d'attente, être capable de calculer les paramètres de performance d'un réseau simple de files d'attente markoviennes.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/fr/formation/mod-eacute-lisation-stochastique-3amma332",
+          "consulteLe": "2026-12-23",
+          "sha256": "872937bbc3667f7885aa19a78bc2bed374e27eee96f43cc36719eafc0d68d827"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMMA351",
+      "titre": "Introduction à la théorie des graphes",
+      "credits": 2.5,
+      "heures": "13,5 h de cours, 12 h de travaux dirigés au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/fr/formation/introduction-agrave-la-th-eacute-orie-des-graphes-3amma351",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Graphes non-orientés: chaines, cycles; relations binaires; connexite; arbres; arbres couvrants de poids minimum. Graphes orientés: chemins, circuits; tris topologiques; accessibilité; plus courts chemins; certificats.",
+        "plan": "La notion de graphe permet de modéliser de nombreuses situations complexes. Elle est essentielle pour la formulation de certaines situations, en particulier pour les problèmes d'optimisation. A l'issue de ce cours, l'étudiant doit être capable de: mobiliser les graphes comme outil de modélisation; concevoir et comprendre des algorithmes sur les graphes; comprendre des preuves de correction sur des algorithmes simples.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/fr/formation/introduction-agrave-la-th-eacute-orie-des-graphes-3amma351",
+          "consulteLe": "2026-12-23",
+          "sha256": "df598d3ff828b118ce77f014c2cf52390d939eefe798d4954cf77e41d0d82584"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMMA360",
+      "titre": "Applied Mathematics",
+      "credits": 2.5,
+      "heures": "15 h de cours, 12 h de travaux dirigés au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/applied-mathematics-3amma360",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Mathematical operators for signal processing + Continuous probability. Mathematics for signal processing* Continuous probabilities ** Continuous random variables ** Pairs of random variables ** Convergence of sequences of random variables ** Estimation and confidence intervals",
+        "plan": "The Mathematics for Signal Processing section consists in mastering the mathematical tools that will be used in the AC360 course. The probability part is an introduction to the study of continuous random models and to the statistical description of populations. In the field of probability, the emphasis will be on formalizing and formulating problems (equations) in probabilistic form, using simple examples from everyday life or elementary technical problems. In statistics, the focus will be on defining the significant characteristics of a population of data (moments, confidence intervals, correlations, etc.) that allow an engineer to understand their meaning, to grasp their limits and to analyze them before making decisions. This course is common to both courses.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/applied-mathematics-3amma360",
+          "consulteLe": "2026-12-23",
+          "sha256": "2c5443fe530b1857954ce484f0eb08b5eab007e8de2cfb71254a6b9b02ebf522"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMMA362",
+      "titre": "Complex analysis",
+      "credits": 2.5,
+      "heures": "13,5 h de cours, 12 h de travaux dirigés au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/complex-analysis-3amma362-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1 Complex derivation 1.1 Limits, continuity 1.2 Complex derivation 1.3 Harmonical functions 2 Usual complex functions 2.1 Complex polynomial functions 2.2 N root 2.3 Exponential function, trigonometrical functions,complex logarithm 3.Complex integration 3.1 Line integrals 3.2 Cauchy theorem 3.3 Cauchy integral formula 3.4 Derivatives of a holomorphic function 3.5 Liouville theorem 4. Holomorphic functions analyticity 4.1 Analyticity definition 4.2 Equivalence between analyticity and holomorphic property 4.3 Laurent series 5 Residue theorem and application 5.1 Zeros and singularity 5.2 Residue theorem 5.3 Residue calculation 5.4 Integral calculations with the residue theorem",
+        "plan": "General goals To acquire a good knowledge of the complex plane properties and to discover the properties and the behaviour of complex variables functions. A particular stress is given to the results and notions frequently used in automatics courses and signal processing courses. Specific goals •to know how use complex functions •to calculate integrals with residue theorem and understand mathematical theories concerning complex fonctions.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/complex-analysis-3amma362-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "5410f39f2006a7cdac630d81c2aff909a95f5b37d5c070a39d29ebb77b798fb3"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMMB301",
+      "titre": "Professional Education Module",
+      "credits": 1,
+      "heures": "6 h de travaux dirigés au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/professional-education-module-3ammb301-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Presentation of the reflective process of the students on their skills, initiated as part of the use of PEC (portfolio of experience and skills) and workshop Students discover the: Panels about the engineer jobs \"dream job\" Workshop (\"I get to know me\") CV / Cover Letter Workshop International opening foreign students Workshop",
+        "plan": "To enable students to identify, capitalize and develop the skills acquired during training, and in their personal activities, through a reflective process and to build their career plans",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/professional-education-module-3ammb301-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "a21895b20d3b82f68ea8bd04df190b15c67b617fd758c0001483299e0432c7b8"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMMB335",
+      "titre": "Business strategy, management and marketing innovation",
+      "credits": 1.5,
+      "heures": "15 h de travaux dirigés au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/business-strategy-management-and-marketing-innovation-3ammb335",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Lectures : -presentation of the methods of investigation on technologies -presentation of the markets -how to conduct market research -analyze the results and analyze growth segments -develop a record product launch (4P) Exercices: case studies to put into practice the different techniques and to use the analytical tools.",
+        "plan": "Discover and adopt the following concepts and methods: development of methods of Marketing investigation for innovative products. methodology using the technical evaluation and functional technology approaches, consistent with their potential markets",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/business-strategy-management-and-marketing-innovation-3ammb335",
+          "consulteLe": "2026-12-23",
+          "sha256": "fe96ff35607b265e33f1e2bea6ef8fd4e18255531f5b5e8625d25cf03bad9a3d"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMMB345",
+      "titre": "Creativity - innovation",
+      "credits": 1,
+      "heures": "12 h de travaux dirigés au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/creativity-innovation-3ammb345-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "After an introduction on the economic environment and innovation thanks to the intervention or testimonials of businesses on the subject, students will work in groups on selected topics. Various methodologies will be used to boost groups creativity. Each group will have to present and defend his idea-product-service according to a scheme allowing them to explore certain fundamental (The idea will be related to the designs realized during the technical mini-project) : Quality of innovation State of the art Potential market Value for the user Quality of presentation Each group will present its idea schema and criteria.",
+        "plan": "This mini-project aims to spread the culture of innovation in the education of students with an analysis in terms of product design.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/creativity-innovation-3ammb345-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "e69a5248ec3b075d00728394be31bc3bd21850ef5a458a4b0ee9535e91f8bb4d"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMMB351",
+      "titre": "Gestion d’entreprise",
+      "credits": 1.5,
+      "heures": "15 h de travaux dirigés au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/fr/formation/gestion-d-entreprise-3ammb351",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "•Partie I : comptabilité générale –Introduction –Rôle de la comptabilité –Cadre juridique –Les documents de synthèse –Bilan et compte de résultat –Le formalisme comptable –Les opérations courantes –Les opérations de clôture •Partie II : Comptabilité analytique Introduction et présentation générale A) Le calcul des coûts complets –Principes généraux et définitions –La relation entre comptabilité analytique et comptabilité générale –L’organisation de l’analyse –La saisie des données – le coût de l’information –Les inconvénients des coûts complets B) Les méthodes fondées sur l’analyse de la variabilité –La variabilité des coûts -Part I: General Accounting -Introduction -Role of accounting -Legal framework -Summary documents -Balance sheet and income statement -Accounting formalism -Current operations -Closing operations -Part II: Cost accounting Introduction and general presentation A) Full costing -General principles and definitions -The relationship between cost accounting and general accounting -The organization of the analysis -Data entry - the cost of information -The disadvantages of full costing B) Methods based on variability analysis -Cost variability Translated with www.DeepL.com/Translator (free version)",
+        "plan": "•Deux composantes (2 parties) – comptabilité générale – comptabilité analytique –Objectif global –Permettre à des futurs ingénieurs de dialoguer efficacement avec les financiers, les comptables, les contrôleurs de gestion… –En donnant en un temps limité une connaissance suffisante des principes et des mécanismes comptables -Two components (2 parts) general accounting cost accounting -Overall objective -To enable future engineers to interact effectively with financiers, accountants, management controllers... -By giving in a limited time a sufficient knowledge of accounting principles and mechanisms",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/fr/formation/gestion-d-entreprise-3ammb351",
+          "consulteLe": "2026-12-23",
+          "sha256": "130196ea8206ae4e0e6291ce2150bcdbcd7da766568342f66ca4147b0e04fb58"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMNE302",
+      "titre": "Network project",
+      "credits": 2.5,
+      "heures": "30 h de projet au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/network-project-3amne302-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "RFC 'Request For Comments) understanding. Development of their implentation based on this specification. Unitary and integration tests with real hardware.",
+        "plan": "This network project have the following goals: Deep understanding of a network protocol specification. Capability to develop network applications. Capability to perform an oral presentation of their project.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/network-project-3amne302-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "1eee3db9eccb0ab3dbae7723fc6019a0e8023288b9e42e507c69d0fa37fe73ee"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMNE323",
+      "titre": "Local Area Networks",
+      "credits": 2.5,
+      "heures": "21 h de cours, 3 h de travaux dirigés, 6 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/local-area-networks-3amne323-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction Media access control protocole classification *# Statical protocols *# Dynamical protocols *# Classification, IEEE norms, applications USe case: Ethernet Differnet Physical layers (10baseT,100baseTx,1000baseT,etc) MAC layer- CSMA/CD Switched Ethernet Interaction with network layer IPv4 Address Resolution Protocol. DHCP, etc...",
+        "plan": "The goal of this course is to provide students with knowledge and skills in order to design and deploy basic local area networks architecture. The first part of this course explain media access control protocols, the second part explain current technologies (Ethernet, wifi, etc...)",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/local-area-networks-3amne323-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "79362547e4e15d7d4dcd4f3fcbe23160f70bebd019cf21bdd89e5185bd1780d0"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMNE372",
+      "titre": "Internet and services",
+      "credits": 2.5,
+      "heures": "18 h de cours, 9 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/internet-and-services-3amne372-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "OSI Model: Layer 2 : VLAN, Spanning Tree Layer 3 & 4 : IP adressing, Network Address Translation, Introduction to routing protocols. Internet History and architecture designs. Name resolution protocols : DNS. Mail architecture and Protocols : SMTP, MIME, POP, IMAP,... File Transfert Protocols : FTP & others Peer-To-Peer Applications Introduction to World-Wide-Web",
+        "plan": "This course explain internet architecture and the services available to users. Each service is studied, design, functionnalty and architecture issues. At the end of the course, student will be have a strong knowledge of internet services and will be able to design various scale network architecture.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/internet-and-services-3amne372-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "c4185e646ef65cdcf008a10950a3f42a441aa54cf50307f2d291f6eca97b99d5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMOS302",
+      "titre": "Systèmes d'exploitation",
+      "credits": 2.5,
+      "heures": "13,5 h de cours, 9 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/fr/formation/syst-egrave-mes-d-exploitation-3amos302",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "CM (7 séances) Processus Signaux Synchronisation et communication TD (2 séances) Processus et signaux Synchronisation et communication TP (8 TP courts) Processus Signaux Files de messages Ensemble de sémaphores Segments de mémoire partagée",
+        "plan": "Etre capable de comprendre la structure et le fonctionnement d'un système d'exploitation étudier et comprendre l'interface des applications avec le système Unix/Linux et utiliser les appels système fournis par cette interface",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/fr/formation/syst-egrave-mes-d-exploitation-3amos302",
+          "consulteLe": "2026-12-23",
+          "sha256": "ba0751f3608394e6a1187b3eb70fa245ba1be38e83cdb72fa58093443277792c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMOS320",
+      "titre": "Operating System administration",
+      "credits": 3,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/operating-system-administration-3amos320",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Storage : Disk, bootloader, RAID, LVM. File systems internals Use case: FAT, NTFS, ext2/ext3 User and Groups administration UNIX user rights, local user and group database. Posix ACL,. Logs Process Startup and shutdown of UNIX operating systems Networking (interface/routing/services) System Hardening IP stack tuning filtering (firewall, TCP wrappers, ...) Application execution (dynamic linker, ELF Format) Classical attacks and protection (buffer overflow, ASLR, ...)",
+        "plan": "This course is an introduction to system administration. An important goal of this course is to provide students with knowledge beyond operating system internals, including operating system administration. At the end of the course, students will have the foundation necessary to address the following points: Perform technology choices adapted to requested needs. Install, maintain and operate System, perform administration tasks, choose appropriate tools/systems. System Hardening in order to improve application and system security.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/operating-system-administration-3amos320",
+          "consulteLe": "2026-12-23",
+          "sha256": "b6f7c8c9a000ed012b51f18ea1bd545dc2dc189457dc5f479bcb9f8242c3c6e1"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMPH330",
+      "titre": "Introduction to electromagnetics",
+      "credits": 2.5,
+      "heures": "12 h de cours, 15 h de travaux dirigés au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/introduction-to-electromagnetics-3amph330-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1-General Introduction 2- Vector analysis Review: gradient, divergence and curl, line integral, surface integral, and volume integrals 3-Electrostatics Coulomb’s Law, Gauss’ Law, charge and current distributions, electric potential, conductors, dielectric media, electrostatic boundary conditions, capacitors and electric energy 4-Magnetostatics Magnetic forces, Biot-Savart Law, Ampere’s Law, magnetic vector potential, magnetic materials, magnetostatic boundary conditions, inductance and magnetic energy 5-Electrodymanics Lenz’s Law , Maxwell’s equation, Faraday’s Law, electrodymanics",
+        "plan": "This unit of study provides an introduction to electromagnetics. By the end of the course a successful student should: *be able to understand the concept of electric and magnetic fields *be familiar and with solution techniques in electrostatics and magnetostatics *understand the behavior of energy storage in dielectric and magnetic materials *understand Maxwell’s equations for time dependent electromagnetic fields",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/introduction-to-electromagnetics-3amph330-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "265330884e4204682cdd13bab5ac532e141c73a3a3b0986b1de33476949205ac"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMPX300",
+      "titre": "Opening module",
+      "credits": 2,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/opening-module-3ampx300-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This module covers all 3rd year students who do not follow the course of harmonization. Students work on projects in groups of 3 or 4 supervised by a tutor from the school. Suggested topics are varied and can be technical or scientific educational nature. Students will be required to return the content of their work towards a wider audience, for example in the form of a round table or at the science fair.",
+        "plan": "The aim is to work in a different context from that of the school. It should allow to acquire the following skills: Use technical and scientific knowledge. Implement a technical or scientific expertise to address an issue related to a \"broader context\" Developing the spirit of initiative, autonomy. Communicate and adapt to different audiences.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/opening-module-3ampx300-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "0b20c3610a78bc4c125c033cb8ae2ddc2aa1cf4aa363494467d5bd06bcd472f8"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMPX302",
+      "titre": "EIS Laboratory",
+      "credits": 3,
+      "heures": "3 h de projet, 30 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/eis-laboratory-3ampx302-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Labs are not necessarily multidisciplinary labs.",
+        "plan": "Individualized assessment of the practice in Electronics Engineering, Control Engineering and Embedded Systems. This tutorial aims to consolidate and evaluate the basic learning of EIS students in each of these fundamental disciplines.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/eis-laboratory-3ampx302-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "95330e11f074327630d324843af0232e5b60192bb667029c55882638c8426de3"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMSC311",
+      "titre": "Signal processing and medium for communication",
+      "credits": 2.5,
+      "heures": "12 h de cours, 6 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/signal-processing-and-medium-for-communication-3amsc311-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Random processes Presentation of the problem in communications theory Characteristics of the transmission medias: Plane and Spherical waves Transmission lines Optical Fibers Signal display baseband Analog modulations Digital modulations",
+        "plan": "Being able to describe baseband signals, to understand analog and digital modulations, to evaluate the performances of basic modulation techniques, to understand the concepts of communication channels, and to know the specific characteristics of different transmission media.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/signal-processing-and-medium-for-communication-3amsc311-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "ea99eb8a116c8ca4a70ad725fbed78925ee0c364f2aa7ad3aba48de8808cc9dd"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMSC312",
+      "titre": "Waves and signal propagation",
+      "credits": 2.5,
+      "heures": "12 h de cours, 6 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/waves-and-signal-propagation-3amsc312-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction Electromagnetic waves * Electromagnetic quantities, Maxwell's equations, constitutive equations, wave equation, general solution, properties of the electromagnetic plane wave in an homogeneous media, reflection / transmission at the limit of two dielectrics, Fresnel coefficients, TE and TM polarizations, waves in a metal, phase velocity, group velocity, normal and abnormal dispersions. Transmission Lines # Frequency Domain # * Complex notation, lossless lines, lines ended with a complex impedance, current, voltage, local impedance, reflection coefficient, transmission coefficient, TOS # Time Domain # * Usefull parameters in the time domain, propagation time, reflection coefficients, analytical model, multiple reflections Fiber Optics * Physical principle (ray theory), description of an optical fiber, fiber types: step-index or graded index, LP modes of a step index fiber, Helmholtz equation and its solutions, the dispersion relation, b-V curves, chromatic and modal dispersions, bandwidth and losses",
+        "plan": "To know how to use the basic concepts related to waves: propagation, reflection / refraction, energy attenuation. Being able to calculate the phase and amplitude of plane and spherical waves. Being able to calculate the phase and group velocities and of an electromagnetic wave in a given medium. To know how to use the concepts related to transmission lines. Being able to analyze a transmission line in the frequency domain and in the temporal domain. To know the concept of modes in an optical fiber. Being able to read the data sheets of an optical fiber. Being able to do a power balance of an optical link and to be able to calculate the dispersion in an optical fiber.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/waves-and-signal-propagation-3amsc312-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "a747e5e3793109d0f3a8a5c5a6d04f520eb1b1e50923911ca8a5d7688236f8d9"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMSC332",
+      "titre": "Telecommunication circuits and systems",
+      "credits": 2.5,
+      "heures": "12 h de cours, 6 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/telecommunication-circuits-and-systems-3amsc332-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction to telecommunication systems, Phase locked loop (PLL), Amplitude modulation : concepts and circuits, Angular modulations : concepts and circuits, Introduction to digital communications, Access techniques, Introduction to Software Defined Radio (SDR).",
+        "plan": "Know, analyze and implement circuits and systems dedicated to telecommunication devices.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/telecommunication-circuits-and-systems-3amsc332-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "0b7c6149882af582a8be906bc9180623ce4ef382d25731399da078d1f45087c1"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3AMSE304",
+      "titre": "Cyberweek",
+      "credits": null,
+      "heures": "30 h de projet au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/cyberweek-3amse304",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This week is dedicated to conferences, workshops and/or MOOCs",
+        "plan": "Our school is engaged in a process of strengthening cybersecurity skills and obtaining ANSSI labeling of training courses. The CYBERWEEK is a whole week dedicated to cybersecurity.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/cyberweek-3amse304",
+          "consulteLe": "2026-12-23",
+          "sha256": "970fbcb16544ce9f3f6ecba2d4216879cd9c4a6d24b8e2a7f44f2e1fd7fbcbed"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMAC431",
+      "titre": "feedforward and feedback optimal control for linear systems",
+      "credits": 2.5,
+      "heures": "12 h de cours, 6 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/feedforward-and-feedback-optimal-control-for-linear-systems-4amac431-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Minimization of Static Cost Functions Principles for Optimal Control Path Constraints and Numerical Optimization Stability of Dynamic Systems Linear-Quadratic Regulators Cost Functions and Controller Structures Linear-Quadratic Control System Design Linear-Optimal Estimation for Discrete-Time Systems Linear-Optimal Estimation for Continuous-Time Systems Linear-Quadratic-Gaussian Controllers",
+        "plan": "We study a different control design methodology, one which is based on optimization. Control design objectives are formulated in terms of a cost criterion. The optimal control law is the one which minimizes the cost criterion. One of the most remarkable results in linear control theory and design is that if the cost criterion is quadratic, and the optimization is over an infinite horizon, the resulting optimal control law has many nice properties (like the robust properties), including that of closed loop stability.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/feedforward-and-feedback-optimal-control-for-linear-systems-4amac431-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "5c5f0a8f98965ae519b2e5cd722f578584ebca3f0925e415ebc7b689f756d820"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMAC433",
+      "titre": "Motion planning and control of robotic systems",
+      "credits": 2.5,
+      "heures": "9 h de cours, 6 h de travaux dirigés, 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/motion-planning-and-control-of-robotic-systems-4amac433",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1 Challenges for robotic systems from a control theoretic perspective 1.1 Introduction to motion planning: examples of robotic systems 1.2 Coordinate system frames 1.3 Kinematics and dynamics 1.4 Path and trajectory planning 1.5 Model inversion through differential flatness 1.6 Trajectory generation 2 Control of robotic systems 2.1 PID with anti-windup 2.2 Feedback linearization 2.3 Computed-torque control 2.4 Model Predictive Control 3 Introduction to stability, robustness properties and estimation methods 3.1. Stability ingredients 3.2. Robustness 3.3. Estimation methods 4 Examples, simulations, benchmarks and applications 4.1. Path/trajectory generation for area coverage 4.2. System stabilization to a target position 4.3. Path/trajectory tracking",
+        "plan": "This course introduces various motion planning and control methods for robotic systems (robot arms, terrestrial, aerial, and aquatic drones). It starts with presenting the kinematics and dynamics of various robotic systems. Model inversion through differential flatness will be further used for reference trajectory generation. A large part of the course will delve into various control methods ranging from classical ones like PID with anti-windup, Computed Torque Control (CTC), Feedback linearization (FL) to more advanced ones like Model Predictive Control (MPC). Some insights on estimation procedures will also be given. The tools provided all along this course will help describe and solve various problems involving path/trajectory generation, robotic system stabilization and path/trajectory tracking. Laboratory work and an introduction to ROS (Robotic Operating System) will complete this course.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/motion-planning-and-control-of-robotic-systems-4amac433",
+          "consulteLe": "2026-12-23",
+          "sha256": "83f811fa42ac3e83d8d2123673d0b65400a4868f4f4239ed1fb4732abf14579c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMAC441",
+      "titre": "System identification theory",
+      "credits": 2.5,
+      "heures": "12 h de cours, 6 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/system-identification-theory-4amac441-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "steps in the pratical applications experimental tests signal analysis identification validation local identifications methods non parametrics methods parametrics methods model methods Global identification , validation protocols optimization",
+        "plan": "to introduce the theory and practice of physical systems identification to describe and compare the differents identifications methods(non parametrics, least mean square, models methods....)",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/system-identification-theory-4amac441-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "ce785264f68804e1059cf9367221a3b87338468528c71329b1e4c7d9db214e34"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMCE410",
+      "titre": "Hardware Architecture Design with FPGA",
+      "credits": 2.5,
+      "heures": "12 h de cours, 6 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/hardware-architecture-design-with-fpga-4amce410-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Lecture chapters Introduction Programmable components Context and issues Design flow Signal vs. variable Why to use programmable components ? Design of synchronous digital systems and GALS GALS design Metastability and signal transmission between clock domains Methods for RTL Synthesis Synthesis directives issues (ressources sharing, FSM coding...) Regular design Random design (FSM-based descriptions) RTL design : from flow chart to ASMD Digital Signal Processing with FPGA Laboratories RTL design application to Xlinx FPGA board (Spartan3E)",
+        "plan": "At the end of the lecture, the students will be able to design complex digital systems into programmable components (CPLD ou FPGA)",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/hardware-architecture-design-with-fpga-4amce410-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "0ad7d19a817c4b4830ab975e4b9b58e9ebee9a1862e3efabce515e0f8191171e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMCS440",
+      "titre": "Software Engineering",
+      "credits": 2.5,
+      "heures": "12 h de cours, 9 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/software-engineering-4amcs440-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Software requirements, requirements specification document. Software processes ans lifecycles, stages and activities. Introduction to UML (class diagrams, object diagrams, use cases, sequence diagrams, state diagrams...) Quality issus, veirification, test. Software architecture fundamentals.",
+        "plan": "Students should be able, during a software development project: To analyze the functional and non-functional requirements To elaborate a functional specification To design a software architecture To carry out test activities To choose an appropriate life-cycle for the development process To estimate the effort and duration of the different development stages.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/software-engineering-4amcs440-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "1ab24adad7b337235ea1cb0e44f47b3f8d9f3fa639dbf3914246b19721518fe2"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMCS441",
+      "titre": "Software engineering",
+      "credits": 2.5,
+      "heures": "9 h de cours, 9 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/software-engineering-4amcs441-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Software requirements, requirements specification document. Software processes ans lifecycles, stages and activities. Introduction to UML (class diagrams, object diagrams, use cases, sequence diagrams, state diagrams...) Transition from a UML model to a Java implementation. Database modeling and implementation. Project.",
+        "plan": "Students should be able, during an embedded software development project: To analyze the functional and non-functional requirements To elaborate a functional specification To design a software architecture based on adequate models To carry out test activities To choose an appropriate life-cycle for the development process To estimate the effort and duration of the different development stages.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/software-engineering-4amcs441-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "eb1e18343f10438b0fb432a037c6f81bf5e24cf00136ae562cf1525bcff57514"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMCS442",
+      "titre": "Synchronous programming of Real Time systems",
+      "credits": 2.5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/synchronous-programming-of-real-time-systems-4amcs442-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The SCADE suite (ANSYS SCADE suite) Introduction to PLC – Embedded systems - Reactive systems – Synchronous programming SCADE : Lustre language fundamentals (SCADE textual version), simulator, algorithmics, design testability Using SCADE. Failures. Advanced SCADE : clocks, arrays (map/fold) Lab : designing and implementing a SCADE application (including control and protection) Programmable automata (Crouzet automation) FBD language and associated software tools Automata inputs and outputs Exercices : counting, signal generation, logic functions Protection index, homologations, standards. Exercices : computing, heater control SFC (Grafcet). Exercices : display, speed counter. Exercices : project on an irrigation system.",
+        "plan": "Students should be able, from a requirements specification document: to identify the inputs and outputs of the system to identify its main components to identify the real-time constraints to implement the system using a synchronous language(e.g. Lustre/SCADE). to test the system on relevant scenarios.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/synchronous-programming-of-real-time-systems-4amcs442-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "edbd414941b8aa2c4cffe08888873432814d465aeed30655cfb5ba8c48dd4645"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMCS443",
+      "titre": "Information systems and design of databases",
+      "credits": 2.5,
+      "heures": "12 h de cours, 6 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/information-systems-and-design-of-databases-4amcs443-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Relational model and relational algebra Modeling a database SQL Data Manipulation Language Data Definition Language Transaction Management NoSQL Development methods (database driven, code-driven, ...)",
+        "plan": "At the end of the course, students will be able to design an application database in order to satisfy at best the needs of the end users. Students will be able to specify the model of the data and the data processing. Moreover, they will be able also to choose the most suitable system for the need (conventional bases or NoSQL , ...)",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/information-systems-and-design-of-databases-4amcs443-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "2a0c4896788f09c718684677a863c2135646ce4726ea15e472355707e5050602"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMCS444",
+      "titre": "Languages and compilation",
+      "credits": 5,
+      "heures": "13,5 h de cours, 12 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/languages-and-compilation-4amcs444-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Aim and architecture of a compiler Lexical analysis Grammars, derivations Syntactic analysis Semantic analysis Code generation Stack management",
+        "plan": "using a syntax analysis generation tool understanding complex error messages from compilers understanding programming languages beyond their syntactic structure identify what compilation techniques can do to enhance code safety",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/languages-and-compilation-4amcs444-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "109efbc551c6ee38630bd6b7d987e6f2c38813e98c844b8be6e973a9765c8ba3"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMEE410",
+      "titre": "Integrated systems design",
+      "credits": 2.5,
+      "heures": "12 h de cours, 30 h de projet au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/integrated-systems-design-4amee410-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction to microelectronic Context, trends and issues ASIC design flow Microelectronic principal actors ASIC technologies (pre-diffused, pre-characterized, full custom) Logic gate design in CMOS pre-characterized technology Transistor level schematic of CMOS digital gates Delay and metastability CMOS ASIC fabrication (photolithography) CMOS layout design TOP-DOWN design flow Principles of analog and mixed simulation Analog and mixed simulation VHDL-AMS language bases VHDL-AMS standard VHDL-AMS general writing VHDL-AMS new objects Simultaneous instructions Language attribute and kernel synchronization Solvability criterion Laboratories Architecture system exploration using VHDL-AMS language",
+        "plan": "At the end of the course, the students will be able to specify analog and digital system architectures in order to outsource design and manufacturing of integrated systems Specific objectives Microelectronics trends and physical limitations ASIC architecture exploration, specification, design and verification flows ASIC technologies",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/integrated-systems-design-4amee410-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "514a3ea1a22fbc8893c6af9eea724983af04c172a4d71259b7f8eae41a1288f6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMEE450",
+      "titre": "Circuit Board Design",
+      "credits": 2,
+      "heures": "12 h de cours, 6 h de travaux dirigés, 6 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/circuit-board-design-4amee450-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "From customer needs to functional block diagram Issue of association of functional blocks From Block Diagram to the printed circuit EMC Introduction to EMC The terminology The couplings The integration of electronic modules Presentation of the main EMC testing EMC Consideration on a design EMC recommendations in the product life Foundations of these recommendations Case study from a functional diagram Explanation of normative constraints and business issues related to electromagnetic compatibility. Theoretical explanations of EMC phenomena in courses, followed by practice critical analysis when working in heavy headed. Validation of learning by case studies",
+        "plan": "Provide the essential basis for engineers and technicians to study, design and manufacture new products Anticipate and understand EMC testing to reduce the cost of certification and CE marking Analyze electronic schematics to identify the critical points on the EMC plan Recommend appropriate technical solutions Describe the problem of a proper analysis \"EMC\" to meet the existing EMC Directive Conduct design reviews, oriented EMC for the phases of preliminary and detailed designs, as well as during the placement and routing of circuit boards",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/circuit-board-design-4amee450-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "0ed8e2b9d8786b87ed3b44582ee661a651d2adcc2277fc50a4c1f5dda8dc0327"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMEE470",
+      "titre": "Sensors and instrumentation",
+      "credits": 2.5,
+      "heures": "12 h de cours, 6 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/sensors-and-instrumentation-4amee470-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction Definition of a sensor Economical importance of sensors Classification of quantities to measures",
+        "plan": "Being able to implement industrial sensors. Being able to estimate the orders of magnitude of the different quantities encountered in the implementation of a sensor. To know the basic physical principles used to transform a physical quantity into an electrical signal and to be able to choose the most suitable sensor in a given situation. Being able to connect a sensor to an electronic circuit while preserving the quality of the signal. Being able to implement the most suitable electronics for passive sensors that minimizes perturbations.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/sensors-and-instrumentation-4amee470-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "d37cba19c095f7df66d454c583a5091710c286c3b7fb01778151c10702f0fb96"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMEP401",
+      "titre": "Epistemology",
+      "credits": null,
+      "heures": "4,5 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/epistemology-4amep401",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Technology and civilisation: the main steps Technology and civilisation: differential analysis A different subject chosen every year, e.g.: Mathematics: discovery or invention? Darwin, the evolution of species Space, time, matter, energy, cosmology and the question of the origin The digital revolution and artificial intelligence: impacts, limits, dangers How to conduct a citizen debate in relation to scientific knowledge Translated with www.DeepL.com/Translator (free version)",
+        "plan": "to complement the training of engineering students with general knowledge on the history of science, epistemology and the interactions between science, technology and society to provide some understanding of the dynamic nature of scientific thought and the science/society dialectic to develop students' capacity for debate, preparing them to participate in public debate both as citizens and as future experts in the implementation of certain technologies",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/epistemology-4amep401",
+          "consulteLe": "2026-12-23",
+          "sha256": "e65d2e2bebe794f4d2c060d1c87602ba643dcff27392ad682a83d9c485d694f5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMMA421",
+      "titre": "An introduction to Operations Research",
+      "credits": 2.5,
+      "heures": "12 h de cours, 6 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/4amma421-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Linear programming: models and modelling; usual LP forms; duality theory. Integer linear programming: models; introduction to cuts.",
+        "plan": "Operations Resarch is a set of tools and techniques for formulating and solving algorithmic optimization problems. After following this course, the student should be able to: use linear programming and integer linear programming models to formalize optimization problems; solve optimization problems with the help of adequate software; prove the optimality of solutions using duality theory.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/4amma421-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "51d8075dca6a014f070268d2e4ab820ac782672c6f203c8b3ffc334bacf93d16"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMMA431",
+      "titre": "Mathematics and data mining with applications in security",
+      "credits": 2.5,
+      "heures": "13,5 h de cours, 6 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/4amma431-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Principles of statistical tests Supervised and unsupervised learning, Linear and logistic regression, Data mining : Classification and Clustering, kNN, CAH, SVM, k-means, Dbscan, Applications in information security, PCA and curse of dimensionality",
+        "plan": "identify and use statisticals tests; choose and use the appropriate statistical test ; know algorithm like PCA and be aware of the curse of dimensionality; manipulate linear regression and logistic regression; introduce principles of data mining and algorithm of classification and clustering; be aware of applications in information security.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/4amma431-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "975a5c6048311c145a0661c889ac04020e446851e1b348ce3107501dbd29484b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMMA441",
+      "titre": "Scientific computing",
+      "credits": 2.5,
+      "heures": "18 h de cours, 9 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/scientific-computing-4amma441-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "*Computer arithmetics and round-off errors **Floating point arithmetics **Basic operations and round-off errors **Error propagation, conditioning and numerical stability *Iterative methods **Fixed point theorems **Order of convergence and convergence acceleration methods **Application to non linear equations *Numerical integration of ODEs **Existence and conditioning results **One-step methods **Multi-steps methods **Stiff problems",
+        "plan": "This course is an introduction to scientific computing and the specificities related with floating point arithmetics and calculus on computers. It aims at providing the students a working knowledge in the analysis of: *well-posedness or ill-conditioning *numerical stability or unstability of numerical algorithms *accuracy and complexity of numerical algorithms. Les étudiants sont amenés à évaluer These concepts are then illustrated on the following problems: *iterative methods for non linear algebraic equation *Numerical integration of ordinary differential equations (initial value problems)",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/scientific-computing-4amma441-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "62ba95ca60cc4dbe10b2a39c5a6df96632199985fc0fa0b164ddbc0a8d20edd5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMMB443",
+      "titre": "Project management",
+      "credits": 3,
+      "heures": "3 h de cours, 25,5 h de travaux dirigés, 6 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/project-management-4ammb443-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "During practical sessions, students simulate the management of a project with an on-line software (SimulTrain) Each participant learns to: Plan a project Drive a project Use the project management tools During exercises :",
+        "plan": "At the end of this module, students involved in their \"industrial project\" must be able to: Propose a project organization and explain their choices, Implement their approach using the necessary management tools, Mobilize the right resources (human and material) at the right time Monitor commitments through traceability and effective reporting",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/project-management-4ammb443-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "619abf09ab7318c54138667fa4a84bc4e7b26e2e8c1a514d23d435f142b51382"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMNE424",
+      "titre": "Réseaux longues distances",
+      "credits": 2,
+      "heures": "12 h de cours, 6 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/fr/formation/reseaux-longues-distances-4amne424",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "transmission de données codage et modulations interface de communication gestion de liaison multiplexage technologie ADSL commutation de circuits commutation de paquets en mode circuit virtuel",
+        "plan": "comprendre les caractéristiques des techniques mises en oeuvre pour les transmissions longues distances et les réseaux d'accès analyser et interpréter la performance de protocoles assurant la fiabilité mettre en place la connectivité IP sur un lien série",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/fr/formation/reseaux-longues-distances-4amne424",
+          "consulteLe": "2026-12-23",
+          "sha256": "1cd5ca01e70ab89028a09afa3288e99ceae0431617c06145f068bcb3ef4bafda"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMNE430",
+      "titre": "Transport and Network layers",
+      "credits": 2.5,
+      "heures": "12 h de cours, 15 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/transport-and-network-layers-4amne430-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "IP routing distance vector routing protocols (ex: RIP) Link state routing protocol (ex: OSPF) Inter AS IP routing (BGP4) IPv6 Congestion control protocol in TCP LABS: RIP architecture deployment on cisco routers or zebra OSPF architecture deployment on cisco routers or zebra TCP congestion study using simulator.",
+        "plan": "This course deal with Network and Transport OSI layer. At the end of the course, students will have the foundation necessary to address the following points: Specify, design or implement Intra AS routing protocols Design specific routing protocols based on known algorithms (distance vector or link state). Specify, design or implément efficient and secured network architectures using either IPv4 or IPv6.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/transport-and-network-layers-4amne430-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "bd109e65abf808c5df9457216b64ed95c3d6b8c085f4cf4e62fa3855e6756512"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMNE442",
+      "titre": "Distributed programming",
+      "credits": 2,
+      "heures": "13,5 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/distributed-programming-4amne442-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Overview of distributed architectures for embedded systems, client-server model Transport protocol: UDP and TCP sockets API Process, Threads, parallel servers Serialization Remote Procedure Call (RPC) Introduction to middleware, distributed objects, services, peer-to-peer architecture Labs (15h) Implementation of communication by sockets Implementation of a parallel server Serialization Establishment of remote method invocation with RMI",
+        "plan": "At the end of the course, students will be able to perform a choice of architecture to achieve a distributed application, to understand the basic mechanisms to develop distributed applications (sockets interface, remote method invocation ...)",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/distributed-programming-4amne442-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "9142a8e4880684050db124a287ec22aa372ea78a2d77cee937cc16ccebb19e4d"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMOS410",
+      "titre": "Real-Time Operating System Introduction",
+      "credits": 2.5,
+      "heures": "18 h de cours, 9 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/real-time-operating-system-introduction-4amos410-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction to real-time constraints and basic definitions. Architecture of a real time kernel (tasks, interrupts controller,...) Synchronisation and communication tools (mutex, semaphores, priority inversion issue (priority inheritance) Scheduling policies in real(time systems. LABS: Development of a real-time simple application on STM32 embedded target with FreeRTOS.",
+        "plan": "This course is an introduction to real-time operating system, at the end of this course students will be able to address: Real-time operating system internals (synchronization, communication tools, mutex, interrupt management) Real-time scheduling policies (Rate monotonic, Earliest deadline first, least laxity, etc...) Development of a real-time application.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/real-time-operating-system-introduction-4amos410-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "a35f10d91a86e14045da2bd35017e2df79bf9253939df016550c0a41815644e4"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMOS430",
+      "titre": "Hardware and Software Security Analysis for Operating Systems",
+      "credits": 2,
+      "heures": "15 h de cours, 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/4amos430-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Studying Hardware and software vulnerabilities, attacks and protections.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/4amos430-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "010eacb608d9be2387823bf84895930af4101b892738867f62045c37407bc137"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMSC410",
+      "titre": "Waveguides and antennas",
+      "credits": 2.5,
+      "heures": "12 h de cours, 6 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/waveguides-and-antennas-4amsc410-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1-Introduction Applications of electromagnetic fields and waves in industry and research. 2- Maxwell model Maxwell’s equations in integral and differential forms, Time-harmonic electromagnetic fields, Poynting vector, boundary conditions 3- Guided waves Guided waves in metal waveguides, TE and TM modes, dispersion characteristics and cut-off frequencies. 4- Antenna and Radiation *Retarded potentials, wave equations for vector and scalar potentials, near and far fields *Antenna radiation characteristics : antenna gain, directivity, radiation pattern, radiation resistance. *Elementary antennas Hertzian dipoles, linear wire antennas, short-dipole, half-wave dipole, wave dipole, wire loop antennas",
+        "plan": "This course provides in depth coverage of all aspects electromagnetics, with a focus on field and wave generation and propagation. The course will focus on the more practical aspects of E-M theory, with application examples. The specific subjects covered will be Maxwell’s equations, electromagnetic wave propagation, transmission lines, waveguides and antennas. Students completing this course should be able to : understand Maxwell’s equations and solve them for specific regular geometries *understand general electromagnetic wave propagation work out simplified solutions to waveguides example problems in regular geometries. understand antennas theory and both electrical and radiation characteristics",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/waveguides-and-antennas-4amsc410-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "c89c9060acaf69d8a23d150f5dc37c6b766904461638cf7dc7ce7870b8a14c56"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "4AMSC411",
+      "titre": "Basics of radiofrequency electronics",
+      "credits": 2.5,
+      "heures": "10,5 h de cours, 10,5 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/basics-of-radiofrequency-electronics-4amsc411-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction to RF electronics. Integrated transmission lines Microstrip and planar lines Distributed Rf devices Matching and tuning S matrix RF circuit measurement Power divider Couplers Passive filters Introduction to RF CAD.",
+        "plan": "This lecture is an introduction to the basics of radiofrequency electronics, in particular distributed devices and basic passive circuits. Introduction to RF analysis tools. Introduction to the measurement of RF devices. To be able to design, measure basics passive RF devices.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/basics-of-radiofrequency-electronics-4amsc411-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "e2f4593ff36bc81b6b1bc531dab4be6b48d1c40b3762791dfef5a5817edc2a52"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "5AMAC515",
+      "titre": "Fault diagnosis and robust control: vehicle application",
+      "credits": null,
+      "heures": "22,5 h de cours, 4,5 h de travaux dirigés, 15 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/fault-diagnosis-and-robust-control-vehicle-application-5amac515",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Content: Fault detection and isolation Parity space approach Observer-based approach Robust control Analysis of uncertain systems H?control Introduction to Linear Matrix Inequalities Diagnosis by H? synthesis",
+        "plan": "This course is an introduction to the detection and localisation of sensor and actuator faults for linear dynamic systems (vehicle, aircraft, DC motor,car shock absorber,tank...).We focus our attention about the Model-based Fault Detection and Isolation Techniques: parity space approach and observer based approach. A reliable fault diagnosis system should be able to distinguish faults from system disturbances, uncertain parameters and measurement noise. More precisely, the fault diagnosis system must be robust to the disturbances and uncertainties while remaining sensitive to faults. To ensure robust diagnosis and control of the system, we present different tools: H?, LMI, PI observer, observer bank, parity space....Each approach is illustrated by numerical example or real application.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/fault-diagnosis-and-robust-control-vehicle-application-5amac515",
+          "consulteLe": "2026-12-23",
+          "sha256": "e270fb474126e1d39f42b86435e38c9798f6f9d8923c5ef031d774f3f0b498fd"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "5AMAC552",
+      "titre": "Models and control for nonlinear systems",
+      "credits": null,
+      "heures": "30 h de cours, 6 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/models-and-control-for-nonlinear-systems-5amac552",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Non linear models Multiphysics (mechatronic) systems State space model generation Automated simulation and analysis Stability theory Lyapunov stability of equilibrium points Time-varying systems and trajectory tracking Input-output stability Passivity and stability Nonlinear control design Lyapunov direct approach Feedback linearization Backstepping Passivity-based control Nonlinear observers Sliding mode control",
+        "plan": "This course in an introduction to modelling, simulation and control of nonlinear systems. It will first provide the students with a mathematical modelling method to cope with complex nonlinear multi-domain (i.e. multiphysics or mechatronics) systems from macroscopic physics. The underlying structure of the derived models allows automated generation and simulation of the associated dynamical equations. It is therefore used by many non profit or commercial simulation softwares (AMEsim, 20-sim, Simscape for Simulink, Modelica/Dymola, …). Basic simulation and analysis principles behind these softwares will be explained. Once formal nonlinear models are obtained, nonlinear analysis and control design model-based tools may be used for the estimation and control of the considered plants. Among the fundamental concepts which are of great practical importance for this are Lyapunov stability and passivity analysis. They will be presented with details and then further applied in nonlinear feedback control design, either for regulation or tracking, using output feedback or dedicated observers. The students will acquire a more advanced knowledge and experience by developing small group projects and paper reviews. Papers and projects topics to be covered will reflect student interest.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/models-and-control-for-nonlinear-systems-5amac552",
+          "consulteLe": "2026-12-23",
+          "sha256": "4e5adae1e51dc3cf4db6ff5c654f9b641afd4551c3e69218a84267599c024947"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "5AMAC555",
+      "titre": "Decentralized control of complex systems",
+      "credits": null,
+      "heures": "18 h de cours, 6 h de travaux dirigés, 18 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/decentralized-control-of-complex-systems-5amac555",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1 An optimization-based approach for control of complex systems 1.1 Introduction to the control of complex systems 1.2 Optimization-based control 1.3 Generic prediction models 1.4 Generation of a reference trajectory/profile 1.5 Set-theoretic elements 1.6 Mixed-integer representations in control design 2 Challenges in decentralized control 2.1 Decentralization 2.2 Decomposition 2.3 Coupling constraints 2.4 Information exchange 3 Cooperative control of multi-agent dynamical systems 3.1 System description 3.2 Collision avoidance formulation 3.3 Area coverage for multi-agent systems in multi-obstacle environment 3.4 A tight configuration of multi-agent formation 3.5 Centralized MPC 3.6 Distributed MPC 3.7 Decentralized MPC 4 Stability and robustness analysis 4.1. Stability ingredients 4.2. Tube MPC introduction 5 Examples, simulations, benchmarks and applications 5.1 Flight control experiments of Unmanned Aerial Vehicles (UAVs) 5.2 Connectivity maintenance for Unmanned Surface Vehicles (USVs) 5.3 Hierarchical control for DC microgrid energy management 5.4 Decentralized supervision and control of water networks",
+        "plan": "This course reviews the past and present results in the area of decentralized control of complex dynamical systems. Elements from control theory and optimization are merged in order to provide useful tools which will be further applied to various problems involving multi-agent dynamical systems and interconnected systems in general. An emphasis is laid on centralized vs distributed vs decentralized approaches, decomposition, information structure constraints, the stabilization and the tracking performances of each agent, robustness. The presented theory answers the fundamental questions of how to break down a given control problem into manageable subproblems which are only weakly related to each other and can be solved independently. The tools the students will acquire during the course in optimization-based control (via distributed/hierarchical approaches) will be used for some application benchmarks like control and coordination of multiple (aerial, aquatic) drones, energy management in DC microgrid systems and water distribution networks.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/decentralized-control-of-complex-systems-5amac555",
+          "consulteLe": "2026-12-23",
+          "sha256": "b717cab56287be6b87a2fd35a01423dbaf33c7e815905feff7caf556b527c4cc"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "5AMAC562",
+      "titre": "Complex network systems",
+      "credits": null,
+      "heures": "27 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/complex-network-systems-5amac562",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Technological and information networks (internet, grids, information networks, www, etc.) • Social and biological networks (metabolic, genetic, neural, ecological) • Mathematics for complex networks (graphs, paths, components, connectivity, etc.) • Measures and metrics (centrality, communities, assortativity, degree distributions, etc.) • Algorithms for complex networks(graph generation, network analysis, storing network data, graphs algorithms, models of network formation, etc.) • Dynamical models defined on networks (cellular automata models, percolation, epidemics, voting models, evolutionary games, traffic models, market models, population models) • Mean field approaches, bifurcations and chaotic behaviours • Stability, instability and tipping points /early warnings • Observation, control and synchronization",
+        "plan": "This course in an introduction to complex dynamical systems defined on networks. It aims at bringing to the students an overview of existing technological, social and natural complex systems, together with related issues and problems. Then, the course will provide the students with basic tools for the analysis and deeper understanding of such networks. Students will be asked to gain an operational knowledge by solving periodically problem sets trough supervised work and computer simulations. They will acquire a more advanced knowledge and experience by developing small group projects and paper reviews. Papers and projects topics to be covered will reflect student interest.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/complex-network-systems-5amac562",
+          "consulteLe": "2026-12-23",
+          "sha256": "6a76f699a501a7533fd7736cc668fc0e9328185a14f43b6fa4ea333e415d3e56"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "5AMCE515",
+      "titre": "Advanced Processor Architecture and SoC Design",
+      "credits": null,
+      "heures": "6 h de cours, 36 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/advanced-processor-architecture-and-soc-design-5amce515",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction to System On Chip SOPC vs Embedded System Hardware Software Partitionning Processing Unit Choices (MCU vs DSP) System on Programmable Chip Architectures SOPC Design Flow Application Design Using SOPC Introduction to HLS Embedded Software Optimization Using Dedicated Co-Processor Introduction to NEON ARM Processors Classification Instruction Sets ARM Assembly NEON Engine Architecture Assembly Intrinsics Automatic Vectorization This course contains 2CM and 12TP and 1 Exam.",
+        "plan": "The objective of this course is give to each student the minimal knowledge to design or choose a processor for a targeted application. The students will learn the hardware architecture of a SOPC system and the associated software development to exploit the performance of these systems. This course is mainly divided into 2 parts. In the first one, the students will design a complex system composed of a main processor and different peripherals linked by a bus using a Xilinx Zync 7000 chip. The second part deals with the NEON engine located inside the main processor of the Zync 7000. This engine adds a new instruction set allowing to realize multiple operations in parallel.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/advanced-processor-architecture-and-soc-design-5amce515",
+          "consulteLe": "2026-12-23",
+          "sha256": "6d57897ba71283697512fa8f3b028960e59ba9b9e3bf6826762dd2ed2958b448"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "5AMCS512",
+      "titre": "Cloud computing",
+      "credits": 2.5,
+      "heures": "9 h de cours, 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/distributed-systems-and-applications-5amcs512-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction: what is « cloud computing »? Origins of cloud computing History Main actors Evolution of cloud computing Service offer: from VM to AI… Products and services Service deployment models Assets of cloud computing Overview of expected benefits Feedback, from theoretical benefits to reality Cloud limits Specific risks related to the cloud Potential impacts: social, environmental, complexity, cybersecurity Cloud security Blackbox by nature Standards and certifications (ISO 27000, ANSSI…) Feedback on specific cyberattacks: AWS and Microsoft Azur platforms Advanced cloud architectures Complex infrastructures Application architectures Cloud: the perfect resilience tool? What can the cloud bring in terms of high availability? Looking at DraaS Business continuity activity (ISO 22301) Legal aspects of the cloud French laws and regulations European regulations International laws and regulations (Patriot Act, and Cloud Act) Conclusion Lab. work:* TP1. AWS platform discovery TP2. Handling of the AZURE platform TP3. Advanced exercises on OVH / AI platform in the cloud AWS module TP4. Resilience of cloud application architectures",
+        "plan": "To be able to: Understand the characteristics, models and main technologies of cloud computing; Put into practice the approaches, models and technologies seen in class.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/distributed-systems-and-applications-5amcs512-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "218d324b43e944f1eaf3f35991489b10cb6ce55c52de8f3587a413d13dc16fa2"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "5AMCS515",
+      "titre": "Concepts avancés de programmation",
+      "credits": 2.5,
+      "heures": "15 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/fr/formation/concepts-avanc-eacute-s-de-programmation-5amcs515-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Partie 1 - Langage RUST Partie 2 - Langage JAVA",
+        "plan": "CM : À la fin de ce cours, les étudiants devront être capable de concevoir un logiciel industriel, en mettant en oeuvre : les concepts avancés de la technologie objet des langages orientés sécurité ceci afin d’améliorer les principaux facteurs de qualité du logiciel. TP : Mettre en oeuvre le langage RUST , et illustrer les principaux principes avancés de ce langage. Mettre en oeuvre les techniques avancées du langage Java (programmation fonctionnelle, programmation générique, stream) ATOUTS DE CET ENSEIGNEMENT : Apporter une vision « industrielle » sur un sujet technique de haut niveau Convaincre des bienfaits de la technologie objet « avancée »",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/fr/formation/concepts-avanc-eacute-s-de-programmation-5amcs515-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "ede5b77bf583bbe5b3451c32ff7ad259db890f9ce42dc0f28bddacf4e9ab6fb0"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "5AMCS529",
+      "titre": "Machine learning",
+      "credits": 3.5,
+      "heures": "15 h de cours, 6 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/machine-learning-5amcs529",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The history of AI and its various models neural networks: from formal neuron to deep learning unsupervised networks and self-organizing maps reinforcement learning robotics and developmental learning",
+        "plan": "Investigate the main models of Artificial Intelligence. The courses and practical work allow students to discover and create AI models by themselves, starting from elementary components (such as the formal neuron) towards the most complex models (such as deep neural networks). Unlike black-box approach, the course aims at understanding in detail how the models studied work.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/machine-learning-5amcs529",
+          "consulteLe": "2026-12-23",
+          "sha256": "dd18212ca355db0e8802fac9282cca17d0e3a720168e52bafdc2e36d8d4efffd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "5AMCS534",
+      "titre": "Distributed artificial intelligence and multi-agent systems",
+      "credits": 3.5,
+      "heures": "12 h de cours, 9 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/distributed-artificial-intelligence-and-multi-agent-systems-5amcs534",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Agent Communication Languages, Theory of Speech Acts Agent Interaction Protocols, Negotiation, Contract Net Protocol Coordination, collaboration and cooperation Organizations and self-organization Agent and environment, Agent software architectures Knowledge representation, reasoning and planning Agent Oriented Software Engineering, Multiagent lifecycle Distributed Problem Solving Test, Monitoring and safety in multi-agent systems Trust and reputation in decentralized artificial systems",
+        "plan": "This course gives an introduction to decentralized artificial intelligence and multiagent systems. It thus offers students an interest in \"intelligent systems\" in which several agents/ robots/things cooperate in order to collectively offer a complex service or solve a problem. The course will cover both theoretical and practical aspects of their analysis, design and deployment. Particular attention will be given to interaction models, organizational models and the articulation of individual and collective decision-making. An introduction to safety and trust management in decentralized and distributed systems will be provided.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/distributed-artificial-intelligence-and-multi-agent-systems-5amcs534",
+          "consulteLe": "2026-12-23",
+          "sha256": "c8935736a259e29211613013b29ab8be4ad31528fe8cc020774cd8d81c11f6d9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "5AMCS550",
+      "titre": "Applications for IoT",
+      "credits": null,
+      "heures": "18 h de cours, 18 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/applications-for-iot-5amcs550",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Data Persistance Microservice application, REST Web Services Web interfaces based on Vue.js framework Security concepts for IoT applications : authentication, authorization, Public Key Infrastructure, Identity and Access Management, JWT... Project management, design tools, development, tests Project: Web application to monitor data from IoT with security technologies",
+        "plan": "Being able to Understand the functioning of modern distributed systems with IoT Understand the integration of IoT in software systems Understand security concepts for IoT applications Develop IoT secured application using technologies addressed in class",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/applications-for-iot-5amcs550",
+          "consulteLe": "2026-12-23",
+          "sha256": "cdad67ba5fa1b84df86d130ff43c78b49203887e87d83b8e2ed3d67b75c2ea4f"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "5AMMB501",
+      "titre": "Job search and professional integration",
+      "credits": 1,
+      "heures": "1,5 h de cours, 4,5 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/job-search-and-professional-integration-5ammb501-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Feedback on PI, write a Resume, respond to an ad placement, post, write a letter",
+        "plan": "Step back on your experiences to enhance your resume and to be in line with your career plans",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/job-search-and-professional-integration-5ammb501-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "35490aa7c46714332aec894319e2e80bde326c3a144472727a1c3904d0da600e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "5AMMB524",
+      "titre": "Contract law",
+      "credits": 1,
+      "heures": "15 h de cours, 3 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/contract-law-5ammb524-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Knowing the main rules of business law Understand the legal risks in its future business Understand that the law is a management tool",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/contract-law-5ammb524-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "c687b23cbd1e313c4b9753897e9de356daf3f3e1834182aa0636df6fbdc2de50"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "5AMMB554",
+      "titre": "Financial management",
+      "credits": 2,
+      "heures": "9 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/financial-management-5ammb554-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "the investment cycle, simple and compound interest, amortization of a loan, an investment actuarisation, etc",
+        "plan": "Know the rules of the actuarisation, calculate the cost of borrowing, measure the profitability of a project",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/financial-management-5ammb554-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "40ed583bfb6f127018ba49e4622ab5129e4f4e6b3a698d824a0dcb4b668e1ffb"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "5AMNE571",
+      "titre": "Content networking: techniques, protocols, and infrastructures to make the web faster",
+      "credits": 2.5,
+      "heures": "18 h de cours, 9 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/5amne571-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "content networks - caches and proxies - local and global load balancing - content delivery networks (CDN) - peer to peer networks",
+        "plan": "choose a content distribution architecture from a requirements document setup a simple load load balancing solution diagnostic network problems involving transparent proxy, DNS redirection and other 'content networking' techniques",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/5amne571-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "761248928a8e4cbe6ac8d69f526a94a5da346dc42e1fbd7709d3dd36ae8e7c7a"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "5AMPX505",
+      "titre": "Innovation Project",
+      "credits": null,
+      "heures": "6 h de cours, 39 h de projet au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/innovation-project-5ampx505",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Groups consist of at least 4 students following different specialties. Subjects (open and multidisciplinary) are offered by responsible of 5th year module. The job is done by each group independently; groups have access to the SACCO platform and TP classrooms of the school.",
+        "plan": "Assess and enhance: Skills for the development of multidisciplinary systems Work in a multidisciplinary team The ability to innovate Autonomy",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/innovation-project-5ampx505",
+          "consulteLe": "2026-12-23",
+          "sha256": "9617addb762aa07b2119af431a5ed2e36cd3ac47c772ae9d2a25d536a66a1c94"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "5AMPX511",
+      "titre": "Cybersecurity conferences and project",
+      "credits": 2,
+      "heures": "27 h de projet, 7,5 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/cybersecurity-conferences-and-project-5ampx511",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Examples of topics: Analysis of various cloud architectures (private, hybrid, public) attacks, and presentation of main implemented solutions. \"Network diodes\" (\"data diodes\", \"unidirectional network\"). Acoustic cryptanalysis consists of analyzing the sounds emitted by some material to extract valuable information for the analyst. Connecting a completely harmless USB device (key, mouse, disk) is a major security risk. DNS cache poisoning attacks, and protection mechanisms. ABI of 64-bit processors, ASLR & Return Oriented Programming. How to contain the attacks of type XSS, CSRF, XEE and injections… Spring framework and security Application of principal component analysis for intrusion detection. Securing WEB applications against brute force password attack. Sniffing is not playing, what security for 802.15.x networks, how to listen to radio frames. Security of java applications in thick client mode.",
+        "plan": "The students carry out a research study on a given cybersecurity related topic, and must also carry out a demonstrator. The results of this study are presented in front of the whole promotion. The objective of these working sessions is to make the students: Autonomous is skills acquisition. Aware of the difficulties in defining the scope of a technological study (exhaustiveness, research and choice of documentary sources, etc.) Aware of the difficulties in estimating the difference between “paper” study and technical implementation. Work on the shape of this work restitution.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/cybersecurity-conferences-and-project-5ampx511",
+          "consulteLe": "2026-12-23",
+          "sha256": "0a37c7a4fabc7b5e9de9c83b8828694cfca4ff083b9ce05d0e84f0e5e98b303c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "5AMSC512",
+      "titre": "Antennas",
+      "credits": null,
+      "heures": "12 h de cours, 6 h de travaux dirigés, 3 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/antennas-5amsc512",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction / History of wireless communications Fundamental principles of electromagnetic radiation and basic notions antenna characteristics (impedance, directivity, Friis equation, etc.) Resonant antennas Classical basic antennas: Dipole Loop Slot Helix IFA PIFA Parabolic Yagi Wide*band Antennas Planar antennas Antenna Arrays Leaky-waveguide Antennas",
+        "plan": "Being able to understand and analyze a data sheet (data-sheet) of an antenna. Being able to design an antenna from a precise specification. Being able to choose one type of aerial part of large families seen in the course for a particular application. Being able to achieve a power balance of a radio link.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/antennas-5amsc512",
+          "consulteLe": "2026-12-23",
+          "sha256": "a1ff663f24bc23aed9f13d30802bc7a3699d1d2540fa718df991bdd1376372ef"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "5AMSC515",
+      "titre": "Modeling and Simulation Techniques for RF System Design",
+      "credits": null,
+      "heures": "15 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/modeling-and-simulation-techniques-for-rf-system-design-5amsc515",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Keywords: RF simulators and RF modeling, numerical methods for microwave devices, Finite Differences, Method of Moments, Finite elements, Practical use of a RF simulation software • Fundamental concepts • RF simulators • Analytical Methods • Finite Differences Methods • Variational Methods • Method of Moments (MoM) • Finite Elements Method. • Practical implementation of RF simulation software",
+        "plan": "“Modeling and Simulation Techniques for RF System Design” • To be able to make the connection between mathematical expressions (Maxwell's equations) and the use of commercial CAD RF software. • To be able to plot, represent with figures expressions that describe physical properties such as wave propagation, EM radiation from antennas. • To be able to use the main functions available in the common computational software (MATLAB) to address electromagnetic problems. Develop basic knowledge on MATLAB to solve partial differential equations that can be find in electromagnetic problems. • To be able to provide theoretical elements of comparison through the implementation of various numerical methods (finite differences, method of moment, finite elements ...). • To be able to show limitations (2D geometry problem, 2½ D, 3D, computation time, memory ...) that can result from using one method over another, that is to say, one commercial software compared to another. Allow students to choose the good way to solve EM problems. • To be able to correctly use commercial EM simulators (Ansoft Designer & HFSS).",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/modeling-and-simulation-techniques-for-rf-system-design-5amsc515",
+          "consulteLe": "2026-12-23",
+          "sha256": "db253459d10d3b4b449aaf4934fd96728ed78fdb246cafd86407743b908e049a"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "5AMSC536",
+      "titre": "UHF RFID Technology",
+      "credits": null,
+      "heures": "15 h de cours, 9 h de travaux dirigés, 18 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/uhf-rfid-technology-5amsc536",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction, history and usecase of the RFID technology basics of RFID : Reminder of radiation parameters of antennas and S parameters. RF concepts of UHF RFID : The physics behind the communication between a tag and a reader is detailed. The backscattered communication and the radar cross section is explained. UHF RFID reader (entire system including the antenna) UHF RFID tag (including antenna) : The important step to design an RFID Tag are introduced UHF RFID protocol : The ISO18000-6C standard is detailed. The mandatory command and the anti-collision algorithm is explained. Practical RFID usecases Lab : Design and charactrization of a UHF RFID tag.",
+        "plan": "At the end of the class the student will be able to : Use and to implement a UHF RFID system Realize a wireless communication system based on RFID using electronic elementary bloc Design a RFID tag do the link budget to evaluate the read range of a wireless system",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/uhf-rfid-technology-5amsc536",
+          "consulteLe": "2026-12-23",
+          "sha256": "fdb0c7b2d972b7c121340a4e29c8b4658c00e46642d3c01b47f96dfec10b6e97"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "5AMSE500",
+      "titre": "Introduction to cryptography",
+      "credits": 2.5,
+      "heures": "15 h de cours, 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/5amse500-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Models for security analysis. Shannon's theory, perfect security, Kerckhoff's principle. Symmetric cryptosystems: design, make-up, analysis. Other protocols and algorithms. Asymetric cryptosystems. Applications.",
+        "plan": "After the course, the student should be able to: analyze the security needs of a communication and/or computation system; use general knowledge about cryptographic primitives; analyse the fitness of a secure solution with regards to cost and use constraints.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/5amse500-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "16d24022c3cd81609e4fda3c2a9bd868841ed355347aba2c8c729d576d567b3c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "5AMSE501",
+      "titre": "System security",
+      "credits": 6,
+      "heures": "36 h de cours, 18 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/system-security-5amse501-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "I. « AAA » : Authentication, Autorisation, Accounting . Authentication Password Authentification Public Key Authentification PAM Authentification Monitoring B. Autorisations Users & groups File system autorization Device Autorization Service Autorisation C. Accounting trace : log usage, tools, architecture Logical integrity B. Advanced security : Analysis Reverse engineering Forensics SCADA Security",
+        "plan": "Design, deploy and manage Secured Infrastructure of systems",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/system-security-5amse501-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "d540cebc330a88127fce4e40a5accacebe329be87cfc9eafa73fc4179c1bad50"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "5AMSE502",
+      "titre": "Network security",
+      "credits": 3.5,
+      "heures": "4,5 h de cours, 15 h de projet au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/network-security-5amse502-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Architecture : FW, Proxies, DMZ 802.1x IDS Communication protection SSL, SSH, IPSec, MacSec Packet and communication analysis Applications (proxy : http, ftp, antivirus, …) Attacks Intrusion tests Spoofing, Sniffing Denial Of Service Injections…",
+        "plan": "Main goals are: Be able to design a secured infrastucture. Be able to recognize and use common basic network attacks.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/network-security-5amse502-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "3c73dc1bdea5ec47ff10285b0c6fd1d7815efab07e0064ccc2b3cb16704e7ce8"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "5AMSE503",
+      "titre": "Dependable and secure systems",
+      "credits": 2.5,
+      "heures": "12 h de cours, 6 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/dependable-and-secure-systems-5amse503-1",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "I. Dependability: Functional and structural redundancy. Structural redundancy techniques (hardware, temporal, information and software) Dependability evaluation techniques: combinatorial and Markov models. The FMEA analysis. II. Software Testing: Goals and limitations of testing Testing techniques based on the program structures or on specifications Regression testing, conformance testing",
+        "plan": "Students should be able to : - determine safety properties of computing systems; - implement appropriate fault tolerance approaches depending on the nature of studied systems; - evaluate dependability attributes using analytical approaches; - Improve system robustness by using fault detection and elimination techniques;",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/dependable-and-secure-systems-5amse503-1",
+          "consulteLe": "2026-12-23",
+          "sha256": "7ad6ccdb2ef071f74ce0e5500f55a64509b7a0082232e1ad0ed2e2f3043be4b5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "5AMSE508",
+      "titre": "Dependability and security of computing systems",
+      "credits": null,
+      "heures": "16,5 h de cours, 10,5 h de travaux dirigés, 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/dependability-and-security-of-computing-systems-5amse508",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Course content I. Introduction Terminology and basics II. Fault-tolerance: redundancy techniques Functional and structural redundancy Structural redundancy techniques III. Fault prediction: dependability evaluation techniques Combinatorial approaches Markov models The FMEA analysis. IV. Fault elimination: Software testing Goals and limitations of testing Testing techniques based on the program structures or on specifications Regression testing Conformance testing V. Introduction to software security: vulnerabilities and protections Software vulnerabilities (Buffer overflow, Stack-based overflow, Return oriented programming...) Protections (Safe C library, DEP, Canary, ASLR...) VI. Summary: safety and security Conflicts co-analysis and co-engineering Current standards Tutoriel content Redundancy techniques Evaluation of dependability attributes Software testing Lab works Reliability diagrams Fault trees and Markov chains Conformance testing Test tools",
+        "plan": "Students should be able to : determine safety properties for computing systems; implement appropriate fault tolerance approaches depending on the nature of studied systems; evaluate dependability attributes using analytical approaches; improve system robustness by using fault detection and elimination techniques; identify security requirements of a system; enhance the security of a system by using adequate security protection means; analyze safaty and security interplay.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/dependability-and-security-of-computing-systems-5amse508",
+          "consulteLe": "2026-12-23",
+          "sha256": "08d061697a1fa3be4e23358638fd9839f55c865df03e6889573d80761873c282"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "5AMSE517",
+      "titre": "Verification and test of safe and secure embedded systems",
+      "credits": null,
+      "heures": "24 h de cours, 18 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/verification-and-test-of-safe-and-secure-embedded-systems-5amse517",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "*I Introduction **A Context and Issues **B Verification vs Test **C Example of Aeronautical Standard DO-254 *II Hardware Verification **A Hardware Simulation ***a languages, simulators and levels of abstraction ***b black/white box verifications ***c qualification ***d robustness measurement by fault simulation ***e writing testbench in VHDL (behavioural) ***f assertions (assert, OVL, PSL) **B Formal verification ***a equivalence checking ***b property/model checking **C Hardware testing ***a failures and hardware fault models ***b design for test and self test (DfT & BIST) ***c boundary scan **C Security validation ***a fuzz testing ***b reuse of verification tools *III Hardware/Software System Co-Verification (HW/SW) **A Introduction **B Hardware/Software Partitioning ***a objectives ***b tools (hardware accelerators, high-level synthesis, system design flow) **C Hardware/software co-development ***a objectives and issues ***b solutions (co-simulation, FPGA prototyping, virtual prototyping) **D Hardware/Software Co-Verification ***a objectives and solutions Practical work Project 1 : VHDL simulation & PSL assertions with QuestaSim (Mentor GraphiCs) Project 2: Hardware/software co-verification based on virtual prototyping",
+        "plan": "At the end of the lecture, the students will be able to verify and to test digital secure or critical architectures, and to analyze the robustness of embedded systemes. General objectives: *To be able to verify the functionalities of a design *To be able to test its fabrication *To be able to analyze the safety and security vulnerabilities of embedded systems Specific objectives: *Functional verification techniques *Testbenches writing, qualification, assertions, emulation, prototyping, formal approaches for FPGA or ASIC design flows *Hardware testing *Fault modeling, test pattern generation, DfT, JTAG *On-line Printed Circuit Board (PCB) testing *Robustness and vulnerability analyses *To be able to choose the most adapted techniques for verification and test Advanced techniques for HardWare (HW) and SoftWare (SW) co-design and co-verification: Virtual Prototyping **High Level Modelling (TLM, BFM) **Assertions (PSL)",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/verification-and-test-of-safe-and-secure-embedded-systems-5amse517",
+          "consulteLe": "2026-12-23",
+          "sha256": "d23069472c1ddacc700e3d9aa3f2834479d4dd47da6c6f97d016f356d631af12"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "5AMSE518",
+      "titre": "Embedded Systems Security",
+      "credits": null,
+      "heures": "21 h de cours, 6 h de travaux dirigés, 6 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/embedded-systems-security-5amse518",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction to Embedded System Security Side Channel Attack (SCA) Attack Principles Practical Consideration and different types of SCA Designing practical Countermeasures against SCA Labs on SCA Fault Injection (FI) Attacks Objectives and Principles FI Means with their effect Case studies on HW and SW un FI Labs Trustworthy Hardware Trust Issues during the Integrated Circuit Life Cycle Test and Security Hardware Trojan Counterfeiting and Piracy Physical Unclonable Function (PUF) Principles Design, Integration and Evaluation of PUF System Level security based on PUF Labs Hardware Support for Trusted Computing Control Flow Integrity Memory Isolation Trusted Execution Environment System level integration of hardware based security",
+        "plan": "Educational Objectives: This course is aimed at giving understanding about embedded system security with a focus on the hardware role on the system security. The course offers a broad spectrum of hardware vulnerabilities and associated countermeasures (designed either at the hardware or software level). The course addresses also hardware-based security schemes focusing on their system level integration. The course is based on real life examples. Course Outcomes: At the end of the course, the students have understanding on basic terminology and concepts related to hardware vulnerabilities embedded system security and hardware support for system security. They are also exposed to basic cryptography, certification issues and vulnerability analysis methodology. In the end, the students put it all together in the form of a case study for designing and evaluating an embedded system.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/embedded-systems-security-5amse518",
+          "consulteLe": "2026-12-23",
+          "sha256": "000add1a234870a3538b7cce38f58376822be4c055452f3d17a1a28f9835378c"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "5AMSE520",
+      "titre": "Cryptography and secure protocols for embedded systems",
+      "credits": null,
+      "heures": "16,5 h de cours, 6 h de travaux dirigés, 15 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://esisar.grenoble-inp.fr/en/academics/cryptography-and-secure-protocols-for-embedded-systems-5amse520",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The need for cryptographic primitives and protocols; Symmetric cryptosystems: design, make-up, analysis; Security features of protocols; Security assessment of cryptographic protocols; Arithmetic for asymmetric cryptography; Examples of asymmetric cryptosystems; Implementations of cryptographic primitives.",
+        "plan": "After the course, the student should be able to: analyze the security needs of a communication and/or computation system at an algorithmic/informational level; find trivial flaws in (in)secure protocol proposals; grasp the design principles and security stakes of cryptographic primitives; implement a cryptographic primitive (hardware or embedded) knowing its specification.",
+        "langue": "en",
+        "source": {
+          "url": "https://esisar.grenoble-inp.fr/en/academics/cryptography-and-secure-protocols-for-embedded-systems-5amse520",
+          "consulteLe": "2026-12-23",
+          "sha256": "a720b0a0852732ffd3b13b59244169e34b44e7dd0fbf509d23479d1194d88704"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    }
+  ]
+}
