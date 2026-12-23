@@ -6,10 +6,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import Database from 'better-sqlite3';
 import {
-  developper,
   FICHIERS,
   raisonNonCompare,
-  type FichierCorrespondancesAbrege,
   type FichierCoursHotes,
   type FichierOptions,
   type Grille,
@@ -19,6 +17,7 @@ import { CATEGORIES, type CoursCatalogue } from '../catalogue/modele.js';
 import { lireCatalogue } from '../catalogue/titres.js';
 import { DOSSIER_COLLECTE_HOTES, DOSSIER_SORTIE, PROGRAMME_ACTIF } from '../mvp/config.js';
 import { lireCollecte, type CoursCollecte } from '../mvp/partenaires/coursHotes.js';
+import { lirePubliees } from '../mvp/partenaires/publiees.js';
 
 export type Base = import('better-sqlite3').Database;
 
@@ -106,7 +105,7 @@ function remplirLiens(db: Base, universite: string): void {
   const lien = db.prepare('INSERT INTO liens VALUES (@sigle, @cours, @pourcentage, @avis, @raison, @reluLe, @horsListe, @plusProche)');
   const notion = db.prepare('INSERT OR IGNORE INTO notions VALUES (?, ?, ?)');
   const lienNotion = db.prepare('INSERT INTO liens_notions VALUES (?, ?, ?, ?)');
-  for (const c of developper(lire<FichierCorrespondancesAbrege>(FICHIERS.correspondances(universite))).correspondances) {
+  for (const c of lirePubliees(universite).correspondances) {
     const id = cours.get(c.coursHote);
     if (id === undefined) throw new Error(`${universite} : la correspondance ${c.sigle} vise un cours absent (${c.coursHote})`);
     lien.run({

@@ -24,7 +24,8 @@ Le site est **statique** : pas d'API. Le pipeline écrit ici des fichiers JSON, 
 | `options/<programme>.json` | `FichierOptions` | Les cours au choix : listes officielles de la page du programme, fiche de chaque cours, et la ou les listes qui remplissent chaque section vide des grilles. Listes de 2026-2027 : une cohorte plus ancienne peut avoir la sienne, un peu différente. Pas encore affiché. |
 | `universites.json` | `Universite[]` | Toutes les universités partenaires retenues, tous pays confondus, avec les textes MoveOn tels quels. |
 | `cours-hotes/<universite>.json` | `FichierCoursHotes` | Les cours publiés par une université, chacun avec le lien vers sa description et sa source. Tirés de `data/mvp/cours-hotes/` (`npm run cours-hotes`) : listes de la base locale (KAIST, Korea University, POSTECH) ou, pour SNU, « telles que publiées le 2026-11-12 » (export de la branche `nuit/partenaires`, pages enregistrées absentes de ce poste) ; descriptions lues sur les pages officielles (copies brutes, sha256). Les descriptions introuvables : `data/preuves/descriptions-cours-hotes.md`. S'y ajoutent les cours décrits des catalogues complets (`data/catalogue/`). |
-| `correspondances/<universite>.json` | `FichierCorrespondances` | Le % calculé à l'avance pour chaque paire (cours de Poly, cours de l'université), notions couvertes et manquantes, crédits et heures des deux cours. Notions : critère v2 gelé (`data/criterion/v2/notions.json`, les mêmes que le v1) ou, pour les cours de grille qui n'y sont pas, `data/mvp/notions-ajoutees.json` (tirées de la description officielle, citée) ; cours sans notions : `data/preuves/notions-cours-poly.md`. Répartition des % : `data/mvp/correspondances-LOG.md`. |
+| `correspondances/<universite>.json` | `FichierCorrespondances` | Le % calculé à l'avance pour chaque paire (cours de grille de Poly, cours de l'université), notions couvertes et manquantes, crédits et heures des deux cours. Notions : critère v2 gelé (`data/criterion/v2/notions.json`, les mêmes que le v1) ou, pour les cours de grille qui n'y sont pas, `data/mvp/notions-ajoutees.json` (tirées de la description officielle, citée) ; cours sans notions : `data/preuves/notions-cours-poly.md`. Répartition des % : `data/mvp/correspondances-LOG.md`. |
+| `correspondances-choix/<universite>.json` | `FichierCorrespondances` | La même chose pour les cours au choix. Lu par `npm run base`, pas par les écrans du parcours. |
 
 ## Ce que le web en tire
 
@@ -56,8 +57,8 @@ navigateur :
   des recommandations ; elle reste dans le fichier, affichée à part.
 - `Grille.cours[].sansDescription` : présent quand la page du programme ne publie plus la description du cours. Il n'est
   alors comparé à rien, et l'interface l'écrit.
-- `correspondances/<universite>.json` ne garde que les paires à 25 % ou plus, et celles à qui la relecture trouve une
-  équivalence, même faible (`estPubliee`). Le pipeline ne calcule pas de
+- `correspondances/<universite>.json` et `correspondances-choix/<universite>.json` ne gardent que les paires à 25 % ou plus,
+  celles à qui la relecture trouve une équivalence, même faible, et le cours le plus proche quand il n'y en a aucune (`estPubliee`). Le pipeline ne calcule pas de
   correspondance pour un cours hôte sans description (il reste dans `cours-hotes/`, et l'interface affiche
   « Description non disponible »), ni pour un cours de cycles supérieurs quand l'université, selon une source
   citée, les ferme aux étudiants de bac.

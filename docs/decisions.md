@@ -17,17 +17,23 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
 
 ### Une réponse dans chaque université, sans faux équivalent
 Demande : un équivalent pour chaque cours de Poly dans chaque université. Certaines n'enseignent pas le sujet : écrire
-« équivalent » serait inventer une donnée. Chaque case (un des 29 cours comparés des grilles × une des 76 universités comparées, soit
-2 204) montre donc un équivalent, ou un cours faible, ou « Le plus proche, pas un équivalent » avec ce qui lui manque.
+« équivalent » serait inventer une donnée. Chaque case (un des 107 cours comparés × une des 76 universités comparées, soit 8 132)
+montre donc un équivalent, ou un cours faible, ou « Le plus proche, pas un équivalent » avec ce qui lui manque.
 
 - **Le seuil de lecture de 0,50 était trop sévère** : il cachait « Operating systems » à EURECOM (INF2610), « Computer graphics » à
-  Turin (INF2705) ou « Database Design » à Comillas (INF3710). Les juges ont lu 1 917 paires de plus, choisies par
-  ressemblance, sans minimum, et par titre évocateur. Aucun des 84 témoins n'a passé.
-- **Résultat.** 697 cases ont un équivalent (609 avant), 736 un cours faible, 771 seulement le plus proche. 44 des 148 cours retenus
-  par un premier juge ont été refusés par le second.
+  Turin (INF2705) ou « Database Design » à Comillas (INF3710). Les juges ont lu 7 654 paires de plus, choisies par
+  ressemblance, sans minimum, et par titre évocateur. Aucun des 280 témoins n'a été jugé équivalent.
+- **Résultat.** Le second juge a refusé 129 des 347 cours retenus par le premier.
+
+  | Cases | Équivalent | Cours faible | Le plus proche |
+  | --- | --- | --- | --- |
+  | 29 cours des grilles | 697 (609 avant) | 736 | 771 |
+  | 78 cours au choix | 641 (533 avant) | 2 012 | 3 275 |
+
 - **Le plus proche** est le cours dont la description entière ressemble le plus à celle de Poly. Il n'est montré que si les juges
   l'ont lu (`pipeline/mvp/partenaires/plusProche.ts`). Son bouton « Retenir » n'est pas mis en avant.
-- Pour les 78 cours au choix, le seuil de 0,50 s'applique encore : 4 332 de leurs 5 928 cases restent vides.
+- **Le parcours ne télécharge que les cours de grille.** Les paires des cours au choix sont dans
+  `correspondances-choix/<universite>.json`, que seule la base lit : sans cela, le fichier d'une université aurait doublé.
 
 ### Un avis ne se perd plus en silence
 Cinq paires jugées avaient disparu du site : la description du cours avait été nettoyée après la lecture, et l'empreinte ne
@@ -72,7 +78,7 @@ dit pourquoi aucun n'est comparé, au lieu de « 0 équivalent ». Les autres pa
 ### Aller plus loin que le logiciel
 Les cours d'orientation de Poly touchent la gestion, l'énergie et le transport, que les catalogues d'informatique ignorent. Les
 lecteurs de LUT, NTNU et Vilnius ont été élargis à ces domaines, puis 22 cours ont été cherchés un à un à KTH, Luleå, TUM et
-Eindhoven : 93 cours de Poly sur 107 ont un équivalent, contre 76 avant.
+Eindhoven : 93 cours de Poly sur 107 ont un équivalent, contre 76 avant (96 après la relecture des cours au choix).
 
 ### Dire quand une autre université couvre mieux tes cours
 L'étape Correspondance écrit « 1 sur 5 ici, 5 sur 5 à … » et mène à la comparaison des deux. Le compte ne regarde que les cours
@@ -91,7 +97,7 @@ L'INSA Toulouse ne donne pas de code à ses cours. Le site écrit « Sans code �
 seulement comme identifiant.
 
 ### Moins de paires lues, aucune paire publiée sans lecture
-(Pour les cours des grilles, cette règle est remplacée le même jour : voir « Une réponse dans chaque université ».)
+(Cette règle de lecture est remplacée le même jour : voir « Une réponse dans chaque université ».)
 
 - Une paire est lue si les deux descriptions entières se ressemblent à 0,50 ou plus, et si le calcul lui donne 25 % ou plus ou
   la place parmi les deux plus proches de l'université. Cette règle garde 441 des 491 équivalences trouvées avant, et divise
@@ -104,7 +110,8 @@ seulement comme identifiant.
 - Les fichiers de correspondances ne répètent plus les notions de chaque paire (`shared/mvp/compact.ts`) : 4,2 Mo deviennent
   1,4 Mo, sans perte (un test refait l'aller-retour).
 - Chaque écran ne se charge qu'à son ouverture : le premier téléchargement passe de 439 à 314 ko (116 à 86 ko compressés).
-- `npm run donnees` garde les vecteurs sur le disque : 51 secondes au lieu de 6 minutes, avec les mêmes fichiers à la fin.
+- `npm run donnees` garde les vecteurs sur le disque : une minute et demie, au lieu de 6 minutes pour bien moins de paires, avec les
+  mêmes fichiers à la fin.
 - Dans la comparaison de deux cours, les notions sont repliées : on voit d'abord l'avis, sa raison et le cours d'accueil.
 
 ### Les adresses courriel

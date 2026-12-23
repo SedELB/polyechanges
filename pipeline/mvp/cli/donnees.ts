@@ -7,7 +7,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { abreger, estPubliee, FICHIERS, type FichierCorrespondances, type FichierOptions, SEUIL_PUBLICATION } from '../../../shared/mvp/index.js';
+import { abreger, estPubliee, FICHIERS, type Correspondance, type FichierCorrespondances, type FichierOptions, SEUIL_PUBLICATION } from '../../../shared/mvp/index.js';
 import { createLocalEmbedder } from '../../criterion/embedder.js';
 import { loadCriterion } from '../../criterion/loadCriterion.js';
 import { avecDisque } from '../../criterion/memoireVecteurs.js';
@@ -141,8 +141,12 @@ async function main(): Promise<void> {
     const publiees = marquerPlusProches(relues, await proximites([...poly, ...auChoix], comparables.cours, embedder)).filter(estPubliee);
     const correspondances = publiees.filter((x) => x.relecture !== null);
     const nonRelues = publiees.length - correspondances.length;
-    const fichier: FichierCorrespondances = { universite: c.universite, critere: CRITERE, calculeLe, correspondances };
-    ecrireJsonCompact(sortie(FICHIERS.correspondances(c.universite)), abreger(fichier, (sigle) => notionsDe.get(sigle)!));
+    const ecrirePaires = (chemin: string, paires: Correspondance[]): void => {
+      const fichier: FichierCorrespondances = { universite: c.universite, critere: CRITERE, calculeLe, correspondances: paires };
+      ecrireJsonCompact(sortie(chemin), abreger(fichier, (sigle) => notionsDe.get(sigle)!));
+    };
+    ecrirePaires(FICHIERS.correspondances(c.universite), correspondances.filter((x) => deGrille.has(x.sigle)));
+    ecrirePaires(FICHIERS.correspondancesAuChoix(c.universite), correspondances.filter((x) => !deGrille.has(x.sigle)));
     resumes.push({ universite: c.universite, total: c.cours.length, ...comparables, correspondances });
     console.log(`correspondances ${c.universite} : ${correspondances.length} paires (${comparables.cours.length} cours comparés)${nonRelues ? `, ${nonRelues} paires à ${SEUIL_PUBLICATION} % et plus laissées de côté : pas encore relues` : ''}`);
   }

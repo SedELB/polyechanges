@@ -21,7 +21,10 @@ export const FICHIERS = {
   options: (programme: string): string => `options/${segment(programme)}.json`,
   universites: (): string => 'universites.json',
   coursHotes: (universite: string): string => `cours-hotes/${segment(universite)}.json`,
+  /** Les paires des cours de grille : le parcours ne télécharge que celles-là. */
   correspondances: (universite: string): string => `correspondances/${segment(universite)}.json`,
+  /** Les paires des cours au choix, qu'aucun écran du parcours ne montre. */
+  correspondancesAuChoix: (universite: string): string => `correspondances-choix/${segment(universite)}.json`,
   equivalences: (): string => 'equivalences.json',
   equivalencesDe: (sigle: string): string => `equivalences/${segment(sigle)}.json`,
   /** Par université : cours lus, et cours de Poly qui y ont un équivalent. */

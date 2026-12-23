@@ -52,10 +52,10 @@ describe('base des équivalences', () => {
     }
   });
 
-  it('ne laisse aucun cours de grille sans réponse dans une université comparée', () => {
+  it('ne laisse aucun cours comparé sans réponse dans une université comparée', () => {
     const comparees = Object.entries(couverture).filter(([, c]) => c.cours > 0).map(([id]) => id).sort();
-    const deGrille = new Set(resume.filter((c) => c.origine === 'grille' && c.raison === null).map((c) => c.sigle));
-    for (const f of fichiers.filter((x) => deGrille.has(x.sigle))) {
+    const compares = new Set(resume.filter((c) => c.raison === null).map((c) => c.sigle));
+    for (const f of fichiers.filter((x) => compares.has(x.sigle))) {
       expect([...new Set([...f.equivalents, ...f.pistes].map((e) => e.universite))].sort(), f.sigle).toEqual(comparees);
     }
   });

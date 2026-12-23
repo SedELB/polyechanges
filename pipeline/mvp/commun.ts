@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 /** Espace insécable → espace, espaces multiples → un seul, `trim`. */
@@ -21,17 +21,33 @@ export function identifiant(nom: string): string {
 
 export const sha256 = (contenu: Buffer | string): string => createHash('sha256').update(contenu).digest('hex');
 
+/**
+ * Écrit un fichier seulement si son contenu change. Sous Windows, le serveur de développement, qui surveille le dossier
+ * des données, bloque parfois un fichier un court instant : l'écriture est alors retentée.
+ */
+function ecrire(chemin: string, contenu: string): void {
+  mkdirSync(dirname(chemin), { recursive: true });
+  if (existsSync(chemin) && readFileSync(chemin, 'utf8') === contenu) return;
+  for (let essai = 1; ; essai++) {
+    try {
+      writeFileSync(chemin, contenu, 'utf8');
+      return;
+    } catch (e) {
+      if (essai === 20 || !['UNKNOWN', 'EBUSY', 'EPERM'].includes((e as NodeJS.ErrnoException).code ?? '')) throw e;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250);
+    }
+  }
+}
+
 /** JSON lisible et stable (deux espaces, fin de ligne), pour des fichiers versionnés aux différences lisibles. */
 export function ecrireJson(chemin: string, valeur: unknown): void {
-  mkdirSync(dirname(chemin), { recursive: true });
-  writeFileSync(chemin, `${JSON.stringify(valeur, null, 2)}\n`, 'utf8');
+  ecrire(chemin, `${JSON.stringify(valeur, null, 2)}\n`);
 }
 
 /** JSON sans espaces, pour un fichier que le site télécharge : une ligne par élément du premier niveau d'un tableau. */
 export function ecrireJsonCompact(chemin: string, valeur: unknown): void {
-  mkdirSync(dirname(chemin), { recursive: true });
   const texte = Array.isArray(valeur) ? `[\n${valeur.map((v) => JSON.stringify(v)).join(',\n')}\n]` : JSON.stringify(valeur);
-  writeFileSync(chemin, `${texte}\n`, 'utf8');
+  ecrire(chemin, `${texte}\n`);
 }
 
 /** Date ISO `AAAA-MM-JJ` d'un instant. */

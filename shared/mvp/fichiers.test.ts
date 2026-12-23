@@ -10,6 +10,7 @@ describe('FICHIERS', () => {
     expect(FICHIERS.universites()).toBe('universites.json');
     expect(FICHIERS.coursHotes('kaist-kr')).toBe('cours-hotes/kaist-kr.json');
     expect(FICHIERS.correspondances('kaist-kr')).toBe('correspondances/kaist-kr.json');
+    expect(FICHIERS.correspondancesAuChoix('kaist-kr')).toBe('correspondances-choix/kaist-kr.json');
   });
 
   it.each(['', '..', '.', 'a/b', 'a\\b', 'é', 'a b', '%2e%2e'])('refuse l’identifiant « %s »', (id) => {

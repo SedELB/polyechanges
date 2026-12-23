@@ -337,7 +337,10 @@ export interface Relecture {
   relueLe: DateIso;
 }
 
-/** Les correspondances calculées pour une université. Fichier : `correspondances/<universite>.json`. */
+/**
+ * Les correspondances calculées pour une université. Fichiers : `correspondances/<universite>.json` pour les cours de
+ * grille, `correspondances-choix/<universite>.json` pour les cours au choix.
+ */
 export interface FichierCorrespondances {
   universite: string;
   /** Version du critère utilisée (ex. « v1 »). */
