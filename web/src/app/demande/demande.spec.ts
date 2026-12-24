@@ -196,10 +196,9 @@ describe('le lien de partage', () => {
 describe('la demande gardée', () => {
   it('ignore ce qui est illisible', () => {
     expect(lireDemande(null)).toBe(DEMANDE_VIDE);
-    expect(lireDemande({ nom: 3, trimestre: 'hiver-1999', natures: { a: 'autre', b: 'orientation' }, sansLangue: true })).toEqual({
+    expect(lireDemande({ nom: 3, trimestre: 'hiver-1999', natures: { a: 'autre', b: 'orientation' } })).toEqual({
       ...DEMANDE_VIDE,
       natures: { b: 'orientation' },
-      sansLangue: true,
     });
   });
 });

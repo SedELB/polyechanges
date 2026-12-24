@@ -50,7 +50,7 @@ export function controler(id: IdFichier, lu: Lu, attendu: Attendu, empreinte?: s
         : controlerSignature(id, lu);
     case 'texte':
       return id === 'releve'
-        ? controlerReleve(lu.texte, { trimestre: attendu.releve, matricule: attendu.matricule })
+        ? controlerReleve(lu.texte, { trimestre: attendu.releve, matricule: attendu.matricule }, lu.image)
         : id === 'langue'
           ? controlerLangue(lu.texte, attendu.langue, attendu.jour)
           : [];

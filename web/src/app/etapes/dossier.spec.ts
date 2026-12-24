@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { COURS_HOTES } from '../../testing/donnees-exemple';
 import { FICHIERS_EXEMPLE } from '../../testing/servir';
 import { monter, texte } from '../../testing/monter';
 import { FichiersService } from '../demande/fichiers';
@@ -105,14 +106,19 @@ describe('EtapeDossier', () => {
     });
   });
 
-  it('la preuve de langue ne compte pas quand les cours sont en français', async () => {
-    const { element, attendre } = await monter(EtapeDossier, { ...PLAN, adresse: 'piece=langue' });
+  it('retire la preuve de langue quand tous les cours retenus sont donnés en français, sans rien demander', async () => {
+    const enFrancais = { ...COURS_HOTES, cours: COURS_HOTES.cours.map((c) => ({ ...c, langues: ['fr'] })) };
+    const { element } = await monter(EtapeDossier, { ...PLAN, adresse: 'piece=langue', fichiers: { ...FICHIERS_EXEMPLE, 'data/cours-hotes/exemple-aa.json': enFrancais } });
+    expect(lignes(element).some((l) => l.includes('Preuve de langue'))).toBe(false);
+    expect(texte(element.querySelector('app-suite'))).toContain('1 pièce prête sur 6');
+    expect(texte(element.querySelector('h2'))).not.toContain('Preuve de langue');
+  });
+
+  it('garde la preuve de langue sinon : Poly la demande, même quand l’université n’en dit rien', async () => {
+    const { element } = await monter(EtapeDossier, { ...PLAN, adresse: 'piece=langue' });
     expect(element.querySelector('.regles a')?.getAttribute('href')).toMatch(/^https:\/\/(www|etudiant)\.polymtl\.ca\//);
-    element.querySelector<HTMLInputElement>('.coche input')!.click();
-    await attendre();
-    expect(TestBed.inject(ParcoursService).demande().sansLangue).toBe(true);
-    expect(element.querySelector('app-depot-fichier')).toBeNull();
-    expect(texte(element.querySelector('app-suite'))).toContain('2 pièces prêtes sur 7');
+    expect(element.querySelector('app-depot-fichier')).not.toBeNull();
+    expect(element.querySelector('input[type=checkbox]')).toBeNull();
   });
 
   const mettre = (element: HTMLElement, fichier: File, rang = 0) => {
@@ -181,11 +187,10 @@ describe('EtapeDossier', () => {
     ecrire(element, 'c-prenom', 'Camille');
     ecrire(element, 'c-matricule', '1234567');
     ecrire(element, 'c-courriel', 'camille@exemple.ca');
-    TestBed.inject(ParcoursService).majDemande({ sansLangue: true });
     await attendre();
     const service = TestBed.inject(FichiersService);
     mettre(element, pdf('signe.pdf'));
-    for (const id of ['guide', 'releve', 'cv', 'lettre'] as const) await service.ajouter(id, id, pdf(`${id}.PDF`));
+    for (const id of ['guide', 'releve', 'cv', 'lettre', 'langue'] as const) await service.ajouter(id, id, pdf(`${id}.PDF`));
     await attendre();
     expect(texte(element.querySelector('app-suite'))).toContain('6 pièces prêtes sur 7');
     await service.ajouter('photo', 'photo', new File(['x'], 'moi.jpeg'));
@@ -208,7 +213,8 @@ describe('EtapeDossier', () => {
       '4-releve-de-notes.pdf',
       '5-cv.pdf',
       '6-lettre-de-motivation.pdf',
-      '7-photo.jpg',
+      '7-preuve-de-langue.pdf',
+      '8-photo.jpg',
     ]);
     expect(texte(element.querySelector('.suite'))).toContain('du 4 au 18 janvier 2027 Remplis la demande sur MoveON');
   });

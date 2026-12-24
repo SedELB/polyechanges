@@ -49,7 +49,7 @@ let numero = 0;
       }
       <div role="status" class="statut">
         @if (f && !f.lu) {
-          <p class="secondaire">Vérification…</p>
+          <p class="secondaire">Vérification, quelques secondes…</p>
         }
         @if (f && controles().length > 0) {
           <ul class="controles" [attr.aria-labelledby]="base + '-nom'">

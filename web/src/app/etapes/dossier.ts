@@ -19,6 +19,7 @@ import { empreinte } from '../demande/formulaire';
 import { FormulaireContrat } from '../demande/formulaire-contrat';
 import { coder, planDe } from '../demande/partage';
 import { controler } from '../demande/verifier/controler';
+import { preuveDemandee } from '../demande/verifier/langue';
 import { LIBELLES } from '../demande/verifier/lu';
 import { DossierService, nomPays } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
@@ -116,7 +117,8 @@ export class EtapeDossier {
       langue: this.dossier.universite()?.moveOn?.tests?.texte ?? null,
       empreinte: this.empreinte(),
     };
-    return PIECES.filter((p) => p.id !== 'projet' || projet).map((p) => {
+    const langue = preuveDemandee(c?.lignes.map((l) => l.hote.langues) ?? [], attendu.langue);
+    return PIECES.filter((p) => (p.id === 'projet' ? projet : p.id !== 'langue' || langue)).map((p) => {
       const fichiers = p.fichiers.map((id: IdFichier) => {
         const cle = cleFichier(id, universite);
         const joint = this.fichiers.tous()[cle];
@@ -124,20 +126,17 @@ export class EtapeDossier {
         return { id, cle, libelle: LIBELLES[id], joint, controles, bon: estBon(joint, controles) };
       });
       const aRemplir = p.id === 'contrat' ? Object.keys(reste).length > 0 : p.id === 'tableau' && (!c || 'nature' in reste);
-      const inutile = p.id === 'langue' && demande.sansLangue;
-      const prete = inutile || (!aRemplir && fichiers.every((f) => f.bon));
-      const etat = inutile
-        ? 'Pas besoin'
-        : prete
-          ? 'Prêt'
-          : fichiers.some((f) => f.joint && !f.bon)
-            ? 'À vérifier'
-            : aRemplir
-              ? 'À compléter'
-              : p.id === 'contrat' || p.id === 'guide'
-                ? 'À signer'
-                : 'À ajouter';
-      return { ...p, fichiers, aRemplir, inutile, prete, etat };
+      const prete = !aRemplir && fichiers.every((f) => f.bon);
+      const etat = prete
+        ? 'Prêt'
+        : fichiers.some((f) => f.joint && !f.bon)
+          ? 'À vérifier'
+          : aRemplir
+            ? 'À compléter'
+            : p.id === 'contrat' || p.id === 'guide'
+              ? 'À signer'
+              : 'À ajouter';
+      return { ...p, fichiers, aRemplir, prete, etat };
     });
   });
   protected readonly pretes = computed(() => this.pieces().filter((p) => p.prete).length);
@@ -198,9 +197,7 @@ export class EtapeDossier {
     if (!c || !this.complet() || this.occupe()) return;
     await this.enCours(async () => {
       const { empaqueter, nommer } = await import('../demande/paquet');
-      const joints = this.pieces()
-        .filter((p) => !p.inutile)
-        .flatMap((p) => p.fichiers.flatMap(({ id, joint }) => (joint ? [{ id, extension: extension(joint.nom), contenu: joint.contenu }] : [])));
+      const joints = this.pieces().flatMap((p) => p.fichiers.flatMap(({ id, joint }) => (joint ? [{ id, extension: extension(joint.nom), contenu: joint.contenu }] : [])));
       const paquet = nommer([...joints, { id: 'tableau', extension: 'pdf', contenu: await this.pdf('tableau', c) }]);
       const nom = `dossier-echange-${this.parcours.universite()}-${c.trimestre.id}.zip`;
       this.enregistrer(new Blob([await empaqueter(paquet)], { type: 'application/zip' }), nom);

@@ -1,14 +1,21 @@
+import { DOCUMENT } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import type { IdFichier } from '@shared/mvp';
+import type { PDFPageProxy } from 'pdfjs-dist';
 import { firstValueFrom } from 'rxjs';
 import type { Lu } from './lu';
 import { CONTRAT, GUIDE } from './modeles';
+import type { LecteurImages } from './ocr';
 import type { ChampsLus, Gris, Modele } from './signature';
 
 const VISAGES = 'modeles/visages.bin';
 /** Côté le plus long d'une image étudiée : assez pour voir une signature, assez peu pour un téléphone. */
 const COTE_MAX = 2200;
+/** Côté le plus long d'une page à lire : 200 points par pouce sur une feuille, assez pour un relevé. */
+const COTE_TEXTE = 2200;
+/** Une page qui a moins de lettres que ça est une image. */
+const TEXTE_MIN = 40;
 /** Pages d'un PDF où chercher la page signée, ou lire du texte. */
 const PAGES_MAX = 12;
 
@@ -18,6 +25,7 @@ const estPdf = (f: Blob): Promise<boolean> => f.slice(0, 1024).text().then((t) =
 @Injectable({ providedIn: 'root' })
 export class LecteurFichiers {
   private readonly http = inject(HttpClient);
+  private readonly document = inject(DOCUMENT);
 
   async lire(id: IdFichier, fichier: Blob): Promise<Lu> {
     if (id === 'cv' || id === 'lettre' || id === 'projet') return { genre: 'rien' };
@@ -25,7 +33,7 @@ export class LecteurFichiers {
       const pdf = await estPdf(fichier);
       if (id === 'contrat' || id === 'guide') return await this.signature(id, fichier, pdf);
       if (id === 'photo') return await this.photo(fichier);
-      return { genre: 'texte', texte: pdf ? await this.texte(fichier) : ((await dessiner(fichier, 64)), '') };
+      return await this.texte(fichier, pdf);
     } catch {
       return { genre: 'illisible' };
     }
@@ -53,14 +61,40 @@ export class LecteurFichiers {
     return { genre: 'photo', largeur, hauteur, visages: trouves };
   }
 
-  private async texte(fichier: Blob): Promise<string> {
-    const pdf = await ouvrir(fichier);
+  /** Le texte de chaque page. Une page sans texte est une image, comme le bulletin de Poly une fois imprimé en PDF : on la lit. */
+  private async texte(fichier: Blob, pdf: boolean): Promise<Lu> {
+    let lecteur: LecteurImages | null = null;
+    const lireImage = async (page: HTMLCanvasElement): Promise<string> => {
+      try {
+        lecteur ??= await (await import('./ocr')).ouvrirLecteur(this.document.baseURI);
+        return await lecteur.lire(page);
+      } catch {
+        // Le lecteur ne s'est pas chargé : l'étudiant regarde lui-même.
+        return '';
+      }
+    };
     try {
-      const pages: string[] = [];
-      for (let n = 1; n <= Math.min(pdf.numPages, PAGES_MAX); n++) pages.push(lignes((await (await pdf.getPage(n)).getTextContent()).items));
-      return pages.join('\n');
+      if (!pdf) return { genre: 'texte', texte: await lireImage((await dessiner(fichier, COTE_TEXTE)).toile), image: true };
+      const document = await ouvrir(fichier);
+      try {
+        const pages: string[] = [];
+        let image = false;
+        for (let n = 1; n <= Math.min(document.numPages, PAGES_MAX); n++) {
+          const page = await document.getPage(n);
+          const texte = lignes((await page.getTextContent()).items);
+          if (texte.length >= TEXTE_MIN) pages.push(texte);
+          else {
+            image = true;
+            pages.push(await lireImage(await dessinerPage(page, COTE_TEXTE)));
+          }
+        }
+        return { genre: 'texte', texte: pages.join('\f'), image };
+      } finally {
+        void document.destroy();
+      }
     } finally {
-      void pdf.destroy();
+      // Sans annotation, TypeScript croit que la fermeture n'a rien changé.
+      (lecteur as LecteurImages | null)?.fermer();
     }
   }
 }
@@ -98,17 +132,20 @@ function nouvelleToile(largeur: number, hauteur: number) {
   return { toile, dessin };
 }
 
+async function dessinerPage(page: PDFPageProxy, cote: number, agrandir = Infinity): Promise<HTMLCanvasElement> {
+  const nature = page.getViewport({ scale: 1 });
+  const viewport = page.getViewport({ scale: Math.min(agrandir, cote / Math.max(nature.width, nature.height)) });
+  const { toile, dessin } = nouvelleToile(viewport.width, viewport.height);
+  await page.render({ canvasContext: dessin, viewport }).promise;
+  return toile;
+}
+
 async function pagesEnGris(fichier: Blob): Promise<Gris[]> {
   const pdf = await ouvrir(fichier);
   try {
     const pages: Gris[] = [];
     for (let n = 1; n <= Math.min(pdf.numPages, PAGES_MAX); n++) {
-      const page = await pdf.getPage(n);
-      const nature = page.getViewport({ scale: 1 });
-      const viewport = page.getViewport({ scale: Math.min(2.2, COTE_MAX / Math.max(nature.width, nature.height)) });
-      const { toile, dessin } = nouvelleToile(viewport.width, viewport.height);
-      await page.render({ canvasContext: dessin, viewport }).promise;
-      pages.push(enGris({ toile }));
+      pages.push(enGris({ toile: await dessinerPage(await pdf.getPage(n), COTE_MAX, 2.2) }));
     }
     return pages;
   } finally {

@@ -10,6 +10,8 @@ export interface FichierJoint {
   contenu: Blob;
   /** `null` pendant la lecture. */
   lu: Lu | null;
+  /** La version du lecteur qui l'a lu (`LECTURE`). */
+  lecture?: number;
   /** Les alertes que l'étudiant a vues avant de garder ce fichier quand même ; une nouvelle alerte se montre de nouveau. */
   confirme: string | null;
   /** Pour un contrat signé : ce que le contrat disait quand il a été ajouté. */
@@ -59,6 +61,8 @@ export function taille(octets: number): string {
   return mo >= 1 ? `${String(Math.round(mo * 10) / 10).replace('.', ',')} Mo` : `${Math.max(1, Math.round(octets / 1024))} Ko`;
 }
 
+/** À augmenter quand le site apprend à lire autre chose : les fichiers déjà ajoutés sont relus. 2 : le texte des images. */
+const LECTURE = 2;
 const BASE = 'polyechanges';
 const TABLE = 'fichiers';
 
@@ -122,7 +126,7 @@ export class FichiersService {
     const lu = await this.lecteur.lire(id, joint.contenu);
     const courant = this.etat()[cle];
     // Retiré ou remplacé pendant la lecture : ce résultat ne sert plus.
-    if (courant?.contenu === joint.contenu) this.poser(cle, { ...courant, lu });
+    if (courant?.contenu === joint.contenu) this.poser(cle, { ...courant, lu, lecture: LECTURE });
   }
 
   private async relire(): Promise<void> {
@@ -131,7 +135,8 @@ export class FichiersService {
       if (!base) return;
       const table = base.transaction(TABLE).objectStore(TABLE);
       const [cles, valeurs] = await Promise.all([attendre(table.getAllKeys()), attendre(table.getAll())]);
-      const gardes = Object.fromEntries(cles.map((c, i) => [String(c), valeurs[i] as FichierJoint])) as Fichiers;
+      const aJour = (j: FichierJoint): FichierJoint => (j.lecture === LECTURE ? j : { ...j, lu: null });
+      const gardes = Object.fromEntries(cles.map((c, i) => [String(c), aJour(valeurs[i] as FichierJoint)])) as Fichiers;
       // Un fichier ajouté avant la fin de la relecture gagne sur l'ancien.
       this.etat.update((e) => ({ ...gardes, ...e }));
       for (const [cle, joint] of Object.entries(gardes) as [CleFichier, FichierJoint][]) if (!joint.lu) void this.lire(idDe(cle), cle, joint);

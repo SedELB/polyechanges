@@ -18,8 +18,6 @@ export interface Demande {
   unites: Record<string, string>;
   /** Cours d'accueil (`cleCours`) → ses crédits, quand l'université ne les publie pas là où le site a lu. */
   credits: Record<string, string>;
-  /** Les cours là-bas sont en français : aucune preuve de langue à joindre. */
-  sansLangue: boolean;
 }
 
 export const DEMANDE_VIDE: Demande = {
@@ -27,7 +25,6 @@ export const DEMANDE_VIDE: Demande = {
   trimestre: TRIMESTRES[0].id,
   sigleProgramme: '',
   natures: {}, unites: {}, credits: {},
-  sansLangue: false,
 };
 
 /** Un cours d'accueil parmi ceux de toutes les universités. */
@@ -55,6 +52,5 @@ export function lireDemande(brut: unknown): Demande {
     natures: textes(o['natures'], nature),
     unites: textes(o['unites'], tout),
     credits: textes(o['credits'], tout),
-    sansLangue: o['sansLangue'] === true,
   };
 }

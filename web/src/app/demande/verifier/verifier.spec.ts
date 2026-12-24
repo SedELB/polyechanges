@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { Universite } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
 import { type Attendu, controler } from './controler';
-import { controlerLangue, exigence } from './langue';
+import { controlerLangue, exigence, preuveDemandee } from './langue';
 import { lignes } from './lecteur';
 import type { Controle } from './lu';
 import { controlerPhoto } from './photo';
@@ -24,7 +24,7 @@ describe('relevé de notes', () => {
 
   it('accepte le dernier relevé, avec ses notes et le bon matricule', () => {
     expect(controlerReleve(RELEVE, attendu)).toEqual([
-      { etat: 'ok', texte: 'Tes notes de l’automne 2026 y sont.' },
+      { etat: 'ok', texte: 'Tes notes de l’automne 2026 y sont, pour 2 cours.' },
       { etat: 'ok', texte: 'C’est bien ton matricule.' },
     ]);
     expect(etats(controlerReleve(RELEVE.replace('1234567', '1 234 567'), attendu))).toEqual(['ok', 'ok']);
@@ -38,13 +38,61 @@ describe('relevé de notes', () => {
 
   it('voit qu’il manque les notes du dernier trimestre', () => {
     const sansNotes = RELEVE.replace('3 A\n', '3\n').replace('3 A*', '3');
-    expect(textes(controlerReleve(sansNotes, attendu))).toContain('mais sans notes');
+    expect(textes(controlerReleve(sansNotes, attendu))).toContain('mais pas encore tes notes');
   });
 
   it('refuse le relevé de quelqu’un d’autre, un autre document, une image', () => {
-    expect(textes(controlerReleve(RELEVE, { ...attendu, matricule: '7654321' }))).toContain('Le matricule n’est pas celui de ton contrat.');
+    expect(textes(controlerReleve(RELEVE, { ...attendu, matricule: '7654321' }))).toContain('le matricule 1234567, mais ton contrat dit 7654321');
     expect(textes(controlerReleve('Facture numéro 12, payable avant la fin du mois, merci de votre achat.', attendu))).toContain('ne ressemble pas à un relevé');
     expect(etats(controlerReleve('', attendu))).toEqual(['attention']);
+  });
+
+  // La mise en page du bulletin de Poly ; la personne et ses notes sont inventées.
+  const entete = (n: number) => `PAGE ${n} DE 2\nTREMBLAY, Camille   POLYTECHNIQUE   1234567\n1 rue Exemple   2004/01/02\nTREC02010400\nBULLETIN CUMULATIF\n`;
+  const pied = (date: string) => `\nSOMMAIRE\nMOYENNE CUMULATIVE : 3,28\nCOPIE NON-OFFICIELLE   Date d'émission: ${date}`;
+  const HIVER = "TRIMESTRE D'HIVER 2026\nINF3405 Réseaux informatiques   3   B   3,00   OB   3,15\nLOG3000 Processus du génie logiciel   3   A*   4,00   OB   3,37\nCRÉDITS ACQUIS: 6 SUR 6   MOYENNE: 3,50";
+  const inscrits = "\n- - - FIN DU RELEVÉ - - -\n***   CHOIX DE COURS   ***\nTRIMESTRE D'AUTOMNE 2026\nLOG3430 Méthodes de test et de validation du logiciel   3   OB\nLOG3005I Communication   0   OB";
+  const notees = "\nTRIMESTRE D'AUTOMNE 2026\nLOG3430 Méthodes de test et de validation du logiciel   3   c   2,00   oB   2,46\nLOG3005I Communication   0   P   oB\nCRÉDITS ACQUIS: 3 SUR 3   MOYENNE: 2,00\n- - FIN DU RELEVÉ - -\n*** CHOIX DE COURS ***\nTRIMESTRE D'HIVER 2027\nLOG3210 Éléments de langages   3   OB";
+  const bulletin = (p1: string, p2: string, date = '2026/09/03') => `${entete(1)}${p1}${pied(date)}\f${entete(2)}${p2}${pied(date)}`;
+
+  it('lit le bulletin de Poly : un cours sous « Choix de cours » n’a pas encore de note', () => {
+    expect(controlerReleve(bulletin(HIVER, inscrits), attendu, true)).toEqual([
+      {
+        etat: 'attention',
+        texte: 'Ce relevé date du 3 septembre 2026 : tes cours de l’automne 2026 y sont, mais pas encore tes notes. Reprends-le dans ton dossier étudiant quand tes notes sont sorties.',
+      },
+      { etat: 'ok', texte: 'C’est bien ton matricule.' },
+    ]);
+    expect(controlerReleve(bulletin(HIVER, notees, '2027/01/06'), attendu, true)).toEqual([
+      { etat: 'ok', texte: 'Tes notes de l’automne 2026 y sont, pour 2 cours.' },
+      { etat: 'ok', texte: 'C’est bien ton matricule.' },
+    ]);
+  });
+
+  it('nomme le cours qui n’a pas de note ; sur une image, sans bloquer', () => {
+    const trou = notees.replace('3   c   2,00   oB   2,46', '3   OB');
+    expect(controlerReleve(bulletin(HIVER, trou), attendu)[0]).toEqual({
+      etat: 'attention',
+      texte: 'Pour l’automne 2026, je ne vois pas de note à côté de LOG3430. Vérifie avant de l’envoyer.',
+    });
+    expect(controlerReleve(bulletin(HIVER, trou), attendu, true)[0].etat).toBe('info');
+    expect(textes(controlerReleve(bulletin(HIVER, trou.replace('LOG3430', 'LOG343')), attendu))).toContain('à côté de 1 cours');
+    // Un cours mal lu ne se compte pas : le total des crédits ne tombe plus juste.
+    expect(controlerReleve(bulletin(HIVER, notees.replace('LOG3430', '|0G3A30')), attendu, true)[0]).toEqual({ etat: 'ok', texte: 'Tes notes de l’automne 2026 y sont.' });
+  });
+
+  it('voit une page qui manque ou qui ne se lit pas, sans inventer la suite', () => {
+    const page1 = bulletin(HIVER, inscrits).split('\f')[0];
+    expect(controlerReleve(page1, attendu, true).map((c) => c.texte)).toEqual(['Il manque la page 2 : mets tout le relevé dans un seul PDF.', 'C’est bien ton matricule.']);
+    expect(controlerReleve(`${page1}\f`, attendu, true)[0].texte).toBe('Je n’arrive pas à lire la page 2. Vérifie que tes notes de l’automne 2026 y sont.');
+  });
+
+  it('ne s’affole pas d’un matricule mal lu une fois sur une photo', () => {
+    const mal = (p: string) => p.replace('1234567', '1284567');
+    const [p1, p2] = bulletin(HIVER, notees).split('\f');
+    expect(controlerReleve(`${mal(p1)}\f${p2}`, attendu, true)[1].etat).toBe('ok');
+    expect(controlerReleve(`${mal(p1)}\f${p2.replace('1234567', '')}`, attendu, true)[1]).toEqual({ etat: 'info', texte: 'Je lis mal le matricule sur cette image. Vérifie que c’est le tien.' });
+    expect(controlerReleve(`${mal(p1)}\f${mal(p2)}`, attendu, true)[1].etat).toBe('attention');
   });
 
   it('remet un tableau dans l’ordre des lignes imprimées', () => {
@@ -89,6 +137,35 @@ describe('preuve de langue', () => {
       'university-of-technology-sydney-au': [null, 6.5, null],
       'vinuniversity-vn': [79, 6.5, null],
     });
+  });
+
+  it('ne demande une preuve pour des cours en français que si l’université y tient, textes relus un par un', () => {
+    const francais = [['fr'], ['fr']];
+    const demandees = universites.filter((u) => ['FR', 'BE', 'CH', 'LU'].includes(u.pays) && preuveDemandee(francais, u.moveOn.tests?.texte ?? null)).map((u) => u.id);
+    expect(demandees).toEqual([
+      'agro-paris-tech-institut-des-sciences-et-industries-du-vivant-et-de-l-environnement-fr',
+      'ecole-nationale-superieure-de-techniques-avancees-fr',
+      'ecole-nationale-superieure-des-arts-et-metiers-ensam-fr',
+      'ecole-polytechnique-fr',
+      'eurecom-fr',
+      'ghent-university-be',
+      'grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr',
+      'inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr',
+      'telecom-paris-fr',
+      'telecom-sudparis-fr',
+      'universite-catholique-de-louvain-be',
+      'universite-de-liege-be',
+      'universite-du-luxembourg-lu',
+    ]);
+  });
+
+  it('en demande une dès qu’un cours n’est pas donné en français : c’est la règle de Poly', () => {
+    expect(preuveDemandee([['fr'], ['en']], 'Non')).toBe(true);
+    expect(preuveDemandee([['fr'], ['en', 'fr']], null)).toBe(true);
+    // Langue non publiée, ou aucun cours retenu : dans le doute, la carte reste.
+    expect(preuveDemandee([['fr'], null], null)).toBe(true);
+    expect(preuveDemandee([], null)).toBe(true);
+    expect(preuveDemandee([['fr']], null)).toBe(false);
   });
 
   const TOEFL = (note: number, date = 'June 12, 2026') => `TOEFL iBT Test Taker Score Report\nTest Date: ${date}\nReading 24\nTotal Score ${note} out of 120`;

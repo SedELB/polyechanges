@@ -27,7 +27,7 @@
               }
             ],
             "styles": ["src/styles.css"],
-            "allowedCommonJsDependencies": ["pako"]
+            "allowedCommonJsDependencies": ["pako", "regenerator-runtime", "tesseract.js"]
           },
           "configurations": {
             "production": {
