@@ -26,6 +26,7 @@
     "compare": "npm run compare -w pipeline --",
     "export": "npm run export -w pipeline --",
     "freeze": "npm run freeze -w pipeline --",
+    "regles": "npx --yes firebase-tools@16.0.1 emulators:exec --only firestore --project demo-polyechanges \"node --test web/regles.test.mjs\"",
     "test:model": "npm run test:model -w pipeline --",
     "accord": "npm run accord -w pipeline --",
     "donnees:grilles": "npm run donnees:grilles -w pipeline --",

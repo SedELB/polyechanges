@@ -4,6 +4,7 @@ import { QUI_DECIDE } from '@shared/mvp';
 import { MessagesService } from '../commun/messages';
 import { SourceLien } from '../commun/source';
 import { donneesDe, lecture } from '../commun/lecture';
+import { CompteService } from '../compte/compte';
 import { FichiersService } from '../demande/fichiers';
 import { DonneesService } from '../donnees/donnees';
 import { DossierService } from '../parcours/dossier';
@@ -24,6 +25,7 @@ export class EtapeAccueil {
   private readonly donnees = inject(DonneesService);
   private readonly fichiers = inject(FichiersService);
   protected readonly dossier = inject(DossierService);
+  protected readonly compte = inject(CompteService);
 
   protected readonly etapes = ETAPES;
   protected readonly quiDecide = QUI_DECIDE;

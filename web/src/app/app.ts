@@ -4,9 +4,12 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { Fil } from './commun/fil';
 import { Icone } from './commun/icone';
 import { ZoneMessage } from './commun/messages';
+import { CompteService } from './compte/compte';
 import { ETAPES } from './etapes/etapes';
 import { DossierService } from './parcours/dossier';
 import { ThemeService } from './theme/theme';
+
+const SANS_FIL = ['/', '/connexion', '/demandes', '/confidentialite'];
 
 @Component({
   selector: 'app-root',
@@ -20,12 +23,14 @@ export class App {
   private readonly injecteur = inject(Injector);
   protected readonly etapes = ETAPES;
   protected readonly theme = inject(ThemeService);
+  protected readonly compte = inject(CompteService);
   private readonly dossier = inject(DossierService);
   protected readonly faites = this.dossier.faites;
   protected readonly fermees = this.dossier.fermees;
 
   private readonly chemin = signal<string | null>(null);
-  protected readonly accueil = computed(() => (this.chemin() ?? '/') === '/');
+  /** Le rappel du plan ouvert : les pages du compte parlent de tous les plans. */
+  protected readonly avecFil = computed(() => !SANS_FIL.includes(this.chemin() ?? '/'));
 
   constructor() {
     const abonnement = inject(Router).events.subscribe((e) => {

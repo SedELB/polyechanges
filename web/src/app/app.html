@@ -37,11 +37,16 @@
     >
       <app-icone [nom]="theme.theme() === 'sombre' ? 'soleil' : 'lune'" />
     </button>
+    @if (compte.possible) {
+      <a class="bouton compte" [routerLink]="compte.ouvert() ? '/demandes' : '/connexion'" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <app-icone nom="profil" [taille]="20" /><span>{{ compte.ouvert() ? 'Mes demandes' : 'Se connecter' }}</span>
+      </a>
+    }
   </div>
 </header>
 
 <main id="contenu" tabindex="-1">
-  @if (!accueil()) {
+  @if (avecFil()) {
     <div class="page"><app-fil /></div>
   }
   <router-outlet />
