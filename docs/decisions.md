@@ -64,6 +64,16 @@ peut suivre, sur le site. KAIST seulement, pour commencer : ailleurs, la liste r
 
 Détail et règles : `data/offre/README.md`.
 
+## 24 décembre 2026 : tous les cours des autres universités
+
+Ce que KAIST avait déjà se fait partenaire par partenaire, dans l'ordre du guide : Corée, reste de l'Asie, Europe.
+- **Un petit lecteur par université**, une seule commande et les mêmes contrôles pour toutes. La règle d'échange et sa phrase officielle sont
+  dans le lecteur ; la commande refuse une phrase qui n'est pas dans sa page.
+- **Le français s'ajoute à l'anglais** : une bonne partie de l'Europe enseigne en français.
+- **Une année entière quand l'université ne dit pas le semestre** : le site écrit alors « Saison : Non disponible » au lieu d'en deviner une.
+- Écarté : deviner la langue d'après le titre du cours, ou le cycle d'après un numéro sans règle publiée.
+- Une université impossible à lire reste comme avant, avec les adresses essayées et la raison dans `data/offre/README.md`.
+
 ## 23 décembre 2026 : deuxième essai du site
 
 ### LOG8371E est LOG8371

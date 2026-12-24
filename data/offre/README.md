@@ -7,6 +7,8 @@ Tous les cours qu'une université annonce, de tous ses départements : de quoi c
 | Université | Fichier | Cours | Proposés sur le site |
 |---|---|---:|---:|
 | KAIST | `kaist-kr.json` | 2 240 | 1 279 |
+| Korea University College of Engineering | `korea-kr.json` | 3 337 | 1 857 |
+| Pohang University of Science and Technology | `postech-kr.json` | 1 042 | 883 |
 <!-- fin tableau -->
 
 Les titres, les crédits, la langue et la saison sont ceux que l'université publie. Personne ne les a comparés aux cours de Poly.
@@ -42,11 +44,21 @@ sujet est le même.
 ## Les autres universités
 
 <!-- universites : écrit par npm run offre -->
+### Korea University College of Engineering
+Classeurs officiels du bureau des échanges : le catalogue complet de l’automne 2026 (1er cycle et cycles supérieurs, campus de Séoul) et la liste du printemps 2026 (surtout les cours en anglais et les cours de coréen). [Liste officielle](https://gsc.korea.ac.kr/gsc/ExchangeVisitingProgram/Notice/Notice.do?mode=view&articleNo=1587482) : printemps 2026, automne 2026 ; lue le 24 décembre 2026.
+- **Qui peut les prendre :** « Medicine, Nursing, Pharmacy, Law, Teacher Education, Cyber Defense, Art & Design, Smart Mobility, Communications Engineering, Semiconductor Engineering, and all courses at Sejong Campus are NOT AVAILABLE to exchange students. » ([page officielle](https://gsc.korea.ac.kr/gsc/ExchangeVisitingProgram/Notice/Notice.do?mode=download&articleNo=1586044&attachNo=323613&totalNoticeYn=&totalBoardNo=), lue le 24 décembre 2026).
+- **Ce qui manque :** La liste du printemps 2027 n’est annoncée que pour la mi-janvier 2027, et celle du printemps 2026 ne contient pas les cours donnés en coréen. Les classeurs ne disent pas quels cours sont marqués « X » (ouverts à l’échange) sur le site d’inscription, et des cours peuvent être fermés en plus de ceux de la règle.
 
+### Pohang University of Science and Technology
+La liste publique des cours de POSTECH, tous les départements et les deux cycles, pour l'automne 2026 et le printemps 2027. Les titres anglais, les crédits, la langue et la catégorie viennent de cette liste. [Liste officielle](https://plms.postech.ac.kr/local/ubion/course/lists.php?lang=en) : automne 2026, printemps 2027 ; lue le 24 décembre 2026.
+- **Qui peut les prendre :** « Subject to completion of pre-requisite courses, POSTECH does not have any restriction between cross-faculty or cross-level » ([page officielle](https://international.postech.ac.kr/user/admission/exchange/html/03.do), lue le 24 décembre 2026).
+- **Ce qui manque :** Les préalables s'appliquent et ne sont pas lus. La liste ne dit pas les places offertes aux étudiants en échange ; les cours donnés en coréen sont compris, marqués comme n'étant pas en anglais. Un cours manque : « ST: Engineering ethics and communication » (CITE700B, automne 2026), qui porte le même code et le même groupe qu'un autre.
 <!-- fin universites -->
 
 ## Celles qui n'ont pas pu être lues
 
 <!-- impossibles : écrit par npm run offre -->
-Aucune pour l’instant.
+| Université | Ce qui bloque | Adresses essayées |
+|---|---|---|
+| Seoul National University | La seule liste complète est la recherche de cours du système d'inscription. Une file d'attente la précède, et notre lecteur ne la contourne pas. Un étudiant peut exporter toute la recherche en Excel depuis son navigateur : un lecteur pourra alors lire ce fichier (24 décembre 2026) | <https://sugang.snu.ac.kr/sugang/cc/cc100InterfaceSrch.action> <https://sugang.snu.ac.kr/sugang/co/co010.action> <https://en.snu.ac.kr/academics/resources/course_catalog> <https://oga.snu.ac.kr/students/incoming/exchange-program/> <https://likesnu.snu.ac.kr/usr/course/courseDetail.do> |
 <!-- fin impossibles -->

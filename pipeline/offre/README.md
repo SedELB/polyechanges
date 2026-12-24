@@ -22,8 +22,8 @@ Si tu es une IA et qu'on t'a demandé de suivre ce guide, voici ta mission. Fais
    une branche `offre/<nom-court>`. Vérifie que `npm test` passe **avant** de commencer.
 2. **Choisis l'université.** Celle qu'on t'a nommée ; sinon, la première de la [section 8](#8-les-universités-à-faire) qui n'a pas de fichier
    `data/offre/<identifiant>.json` et qui n'est pas notée comme impossible dans `data/offre/README.md`. **Une seule à la fois.**
-3. **Lis avant d'écrire :** `pipeline/offre/kaist.ts`, `pipeline/offre/cli/offre-kaist.ts`, `pipeline/offre/modele.ts` et `pipeline/offre/offre.test.ts`.
-4. **Suis les étapes 1 à 8** de la [section 4](#4-ajouter-une-université-pas-à-pas), dans l'ordre. Les règles de la
+3. **Lis avant d'écrire :** `pipeline/offre/lecteur.ts`, `pipeline/offre/modele.ts` et un ou deux lecteurs de `pipeline/offre/universites/`.
+4. **Suis les étapes 1 à 6** de la [section 4](#4-ajouter-une-université-pas-à-pas), dans l'ordre. Les règles de la
    [section 2](#2-les-règles-à-respecter) passent avant tout, même avant la réussite de la mission.
 5. **Ouvre vraiment les pages.** N'écris jamais de mémoire une adresse, un code de cours, un nombre de crédits ou une règle d'échange : chaque valeur
    vient d'une page que tu as lue pendant cette mission.
@@ -38,8 +38,7 @@ Si tu es une IA et qu'on t'a demandé de suivre ce guide, voici ta mission. Fais
    - la question : « Est-ce que j'envoie la branche et j'ouvre la demande de fusion ? »
 
 **Arrête-toi et demande** seulement si : la page est bloquée et tu n'as trouvé aucune autre source officielle ; la règle d'échange est
-introuvable ou contradictoire ; il faudrait changer le format des données (`modele.ts`, `shared/`) ou le site (`web/`) ; ou l'université
-est en Europe (voir la note de la section 8).
+contradictoire ; ou il faudrait changer le format des données (`modele.ts`, `shared/`) ou le site (`web/`).
 
 **Ne fais jamais :** inventer ou deviner une donnée, contourner un blocage, écrire un nom de professeur dans git, modifier à la main
 `data/offre/*.json` ou `web/public/data/`, affaiblir un test pour qu'il passe, ou toucher à une autre université.
@@ -91,8 +90,8 @@ Elles valent pour toutes les données du projet. Un ajout qui en brise une sera 
    session.
 2. **Une source officielle seulement.** Le site de l'université, jamais un blogue, un forum ou un site d'étudiants. Garde l'adresse
    et la date de lecture.
-3. **Lire poliment.** Passe toujours par `createPoliteFetcher` : il respecte `robots.txt` et attend entre deux pages. N'utilise ni
-   `fetch` ni `curl` dans une boucle.
+3. **Lire poliment.** Passe toujours par `acces` (`pipeline/offre/lecteur.ts`) : il respecte `robots.txt`, attend entre deux pages et ne lit
+   chaque page qu'une fois. N'utilise ni `fetch` ni `curl` dans une boucle.
 4. **Ne contourner aucun blocage.** Captcha, mur anti-robot, page réservée aux étudiants, `robots.txt` qui refuse : on s'arrête, et on
    l'écrit ([section 6](#6-quand-ça-bloque)).
 5. **Aucun nom de personne.** Les listes nomment souvent les professeurs : ces noms, leurs courriels et leurs téléphones n'entrent
@@ -113,18 +112,14 @@ flowchart LR
 
 | Fichier | Rôle | Tu y touches ? |
 |---|---|---|
-| `pipeline/offre/kaist.ts` | Le lecteur de KAIST : **ton modèle** | Non |
-| `pipeline/offre/cli/offre-kaist.ts` | La commande qui le lance | Non |
-| `pipeline/offre/ma-fac.ts` | Ton lecteur | **À créer** |
-| `pipeline/offre/cli/offre-ma-fac.ts` | Ta commande | **À créer** |
-| `pipeline/offre/ma-fac.test.ts` | Le test de ton lecteur | **À créer** |
-| `pipeline/offre/publier.ts` | La règle « qui a le droit de prendre ce cours » | **Une ligne à ajouter** |
-| `package.json` et `pipeline/package.json` | Le nom de ta commande | **Une ligne chacun** |
-| `data/offre/README.md` | Ce qui a été lu, et ce qui manque | **Une ligne et un paragraphe** |
+| `pipeline/offre/universites/ID.ts` | Ton lecteur : où sont les cours, et qui peut les prendre | **À créer** |
+| `pipeline/offre/universites/ID.test.ts` | Le test de ton lecteur | **À créer** |
+| `pipeline/offre/lecteur.ts` | La forme d'un lecteur, et ce qui est commun à tous | Non |
+| `pipeline/offre/controle.ts` | Les contrôles faits à chaque lecture | Non |
 | `pipeline/offre/modele.ts` | Le format des données | Non |
-| `data/offre/`, `web/public/data/` | Les données | Jamais à la main : les commandes les écrivent |
+| `data/offre/`, `web/public/data/` | Les données et leur documentation | Jamais à la main : les commandes les écrivent |
 
-Le site et la base trouvent ta liste tout seuls : il n'y a rien à changer dans `web/`.
+La commande, le site, la base et la documentation trouvent ton lecteur tout seuls : il n'y a rien à déclarer ailleurs.
 
 ## 4. Ajouter une université, pas à pas
 
@@ -139,11 +134,11 @@ très utiles.
 
 Pour savoir comment la page charge ses cours, ouvre les outils du navigateur (F12), onglet **Réseau**, puis lance une recherche :
 
-- une requête renvoie du **JSON** : c'est le plus simple, comme KAIST ;
+- une requête renvoie du **JSON** : c'est le plus simple ;
 - la page contient un **tableau HTML** : lis-le avec `cheerio`, comme dans l'étape 3 ;
-- c'est un **fichier Excel ou PDF** : voir `pipeline/mvp/partenaires/xlsx.ts` et `snapshotText` dans `pipeline/provenance/snapshotText.ts`.
+- c'est un **fichier Excel ou PDF** : voir `pipeline/mvp/partenaires/xlsx.ts` et `snapshotText`, exporté par `lecteur.ts`.
 
-Prends les deux ou trois sessions les plus récentes : au moins une d'automne et une de printemps.
+Prends les sessions les plus récentes : au moins une d'automne et une de printemps.
 
 ### Étape 2. Trouver qui a le droit de prendre ces cours
 
@@ -153,185 +148,109 @@ phrase exacte qui répond à ces questions :
 - Un étudiant de bac en échange peut-il prendre des cours de cycles supérieurs ?
 - Des facultés sont-elles fermées aux étudiants en échange ? (Souvent la médecine, le droit ou la gestion.)
 
-Sans règle publiée, propose seulement les cours de bac, et écris-le dans `data/offre/README.md`.
+Sans règle publiée, écris `regle: null` et propose seulement les cours de bac.
 
 ### Étape 3. Écrire le lecteur
 
-Crée `pipeline/offre/ma-fac.ts` (remplace `ma-fac` par un nom court, comme `snu`). Voici un point de départ pour un tableau HTML ; pour du
-JSON, pars plutôt de `kaist.ts`. Adapte les colonnes et les adresses.
+Crée `pipeline/offre/universites/ID.ts` (l'identifiant de la section 8). Voici un point de départ pour un tableau HTML ; adapte les colonnes et
+les adresses. Les lecteurs déjà écrits dans ce dossier montrent d'autres cas : JSON, Excel, une page par département.
 
-<!-- pipeline/offre/ma-fac.ts -->
 ```ts
-/** Offre de cours de <université> : <nom de la page officielle>, tous départements. */
+/** <Université> : <nom de la page officielle>, tous départements. */
 import * as cheerio from 'cheerio';
-import type { CoursOffre, FichierOffre } from './modele.js';
+import { type CoursOffre, coursOffert, type LecteurOffre, net, nombre } from '../lecteur.js';
 
-const UNIVERSITE = 'identifiant-de-la-section-8';
-/** La page qu'un étudiant peut ouvrir : le site en donne le lien. */
-const PAGE = 'https://www.exemple.edu/courses';
 /** Une adresse par session : « -1 » pour le printemps, « -3 » pour l'automne. */
-export const SESSIONS: Record<string, string> = {
+const SESSIONS: Record<string, string> = {
   '2026-3': 'https://www.exemple.edu/courses?term=fall-2026',
   '2027-1': 'https://www.exemple.edu/courses?term=spring-2027',
 };
-
 const NIVEAUX: Record<string, CoursOffre['niveau']> = { Undergraduate: 'premier-cycle', Graduate: 'cycles-superieurs' };
 
-/** Les cours d'une session. Colonnes : code, titre, département, cycle, crédits, langue. */
+/** Colonnes : code, titre, département, cycle, crédits, langue. */
 export function lireListe(html: string, session: string): CoursOffre[] {
   const $ = cheerio.load(html);
-  const cours = $('table tbody tr').get().map((tr): CoursOffre => {
-    const cases = $(tr).find('td').get().map((td) => $(td).text().replace(/\s+/g, ' ').trim());
-    const [code = '', titre = '', departement = '', cycle = '', credits = '', langue = ''] = cases;
+  return $('table tbody tr').get().map((tr) => {
+    const [id = '', titre = '', departement = '', cycle = '', credits = '', langue = ''] = $(tr).find('td').get().map((td) => net($(td).text()));
     const niveau = NIVEAUX[cycle];
     // Une valeur inconnue arrête tout : mieux vaut une erreur qu'une donnée fausse.
-    if (!niveau) throw new Error(`${session}, ${code} : cycle inconnu (${cycle})`);
-    return {
-      id: code,
-      titre,
-      titreOriginal: titre,
-      departement,
-      niveau,
-      deuxCycles: false,
-      type: null,
-      credits: credits === '' ? null : Number(credits),
-      heures: [0, 0],
-      sessions: [session],
-      anglais: langue === 'English',
-    };
+    if (!niveau) throw new Error(`${session}, ${id} : cycle inconnu (${cycle})`);
+    return coursOffert({ id, titre, departement, niveau, credits: nombre(credits), sessions: [session], anglais: langue === 'English' });
   });
-  if (cours.length === 0) throw new Error(`${session} : aucun cours lu, la page a peut-être changé`);
-  return cours;
 }
 
-/** Réunit les groupes et les sessions d'un même cours. */
-export function lireOffreMaFac(listes: readonly CoursOffre[][], consulteLe: string): FichierOffre {
-  const parId = new Map<string, CoursOffre>();
-  for (const c of listes.flat()) {
-    const avant = parId.get(c.id);
-    parId.set(c.id, {
-      ...c,
-      sessions: [...new Set([...(avant?.sessions ?? []), ...c.sessions])].sort(),
-      anglais: c.anglais || (avant?.anglais ?? false),
-    });
-  }
-  const cours = [...parId.values()].sort((a, b) => (a.id < b.id ? -1 : 1));
-  return { universite: UNIVERSITE, source: { url: PAGE, consulteLe }, sessions: Object.keys(SESSIONS).sort(), cours };
-}
-
-/** « <la phrase exacte de la fiche d'échange> » (<adresse>, lue le <date>). */
-export const ouvertEchangeMaFac = (c: CoursOffre): boolean => c.niveau === 'premier-cycle' && c.credits !== 0;
-```
-
-### Étape 4. Écrire la commande
-
-Crée `pipeline/offre/cli/offre-ma-fac.ts` :
-
-<!-- pipeline/offre/cli/offre-ma-fac.ts -->
-```ts
-// Offre de cours complète de <université> : `npm run offre-ma-fac`. Les pages brutes, qui peuvent nommer des professeurs, restent
-// dans data/raw (hors git) ; une page déjà rangée n'est pas téléchargée de nouveau.
-import { writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { createPoliteFetcher } from '../../fetch/politeFetch.js';
-import { copieDe } from '../../mvp/partenaires/copies.js';
-import { lireListe, lireOffreMaFac, ouvertEchangeMaFac, SESSIONS } from '../ma-fac.js';
-import { type CoursOffre, DOSSIER_OFFRE, fichierOffre, texteOffre } from '../modele.js';
-
-const fetcher = createPoliteFetcher({ minDelayMs: 3000 });
-const listes: CoursOffre[][] = [];
-let consulteLe = '';
-for (const [session, url] of Object.entries(SESSIONS)) {
-  const { copie, corps } = await copieDe(url, 'data/raw/offre-ma-fac', fetcher);
-  listes.push(lireListe(corps.toString('utf8'), session));
-  consulteLe = copie.consulteLe;
-  console.log(`${session} : ${listes.at(-1)!.length} cours`);
-}
-const offre = fichierOffre.parse(lireOffreMaFac(listes, consulteLe));
-writeFileSync(join(DOSSIER_OFFRE, `${offre.universite}.json`), texteOffre(offre));
-console.log(`${offre.cours.length} cours, dont ${offre.cours.filter(ouvertEchangeMaFac).length} ouverts à un étudiant de bac en échange`);
-```
-
-Ajoute son nom à côté de `offre-kaist`, dans les deux fichiers :
-
-```jsonc
-// package.json
-"offre-ma-fac": "npm run offre-ma-fac -w pipeline --",
-// pipeline/package.json
-"offre-ma-fac": "cd .. && tsx pipeline/offre/cli/offre-ma-fac.ts",
-```
-
-### Étape 5. Déclarer la règle
-
-Dans `pipeline/offre/publier.ts`, importe ta règle et ajoute ton université à `OUVERTS`. **Sans cette ligne, aucun cours n'est proposé.**
-
-```ts
-import { ouvertEchangeMaFac } from './ma-fac.js';
-
-const OUVERTS: Readonly<Record<string, (c: CoursOffre) => boolean>> = {
-  'kaist-kr': ouvertEchangeKaist,
-  'identifiant-de-la-section-8': ouvertEchangeMaFac,
+const lecteur: LecteurOffre = {
+  universite: 'ID',
+  page: 'https://www.exemple.edu/courses', // la page qu'un étudiant peut ouvrir : le site en donne le lien
+  sessions: Object.keys(SESSIONS),
+  regle: { texte: 'Exchange students may take all undergraduate courses', url: 'https://www.exemple.edu/exchange' },
+  portee: 'Tous les cours de la recherche publique, toutes facultés, pour l’automne 2026 et le printemps 2027.',
+  manque: 'La page ne donne pas les heures par semaine.',
+  collecter: async (acces) => {
+    const lus: CoursOffre[] = [];
+    for (const [session, url] of Object.entries(SESSIONS)) lus.push(...lireListe((await acces.lire(url)).texte, session));
+    return lus;
+  },
+  ouvert: (c) => c.niveau === 'premier-cycle' && c.credits !== 0,
 };
+export default lecteur;
 ```
 
-### Étape 6. Tester le lecteur
+- `acces.lire(url)` télécharge une page, `acces.envoyer(url, champs)` envoie un formulaire et `acces.demander(url, corps)` une requête JSON. Chaque page est
+  gardée dans `data/raw/` : une deuxième lecture ne la retélécharge pas.
+- Donne une entrée par ligne de la page, même si un cours revient dans plusieurs groupes ou sessions : la commande les réunit.
+- `regle.texte` est la phrase officielle, **mot pour mot**. Remplace un passage retiré par `[…]`. La commande refuse une phrase qui n'est pas dans la page.
+- `ouvert` traduit cette règle. **S'il est trop sévère, le site ne propose rien ; trop large, il propose des cours interdits.**
+- Si tous les cours se donnent dans une langue et que la liste ne le dit pas, ajoute `langue: { texte, url }` avec la phrase qui le prouve.
 
-Crée `pipeline/offre/ma-fac.test.ts` avec un petit extrait de la page, **dont tu as remplacé les noms de personnes** :
+### Étape 4. Lancer et contrôler
 
-<!-- pipeline/offre/ma-fac.test.ts -->
+```sh
+npm run lire-offre -- ID   # lit l'université, écrit data/offre/ID.json et affiche un contrôle
+```
+
+**Lis vraiment le contrôle.** Il montre ce qu'aucun test ne peut juger à ta place :
+
+- **le nombre de cours** : une université entière en a souvent plus de 1 000. S'il y en a peu, une page ou une faculté manque ;
+- **« déjà sur le site »** : combien des cours déjà publiés sont retrouvés par leur code. Près de zéro, tes codes ne s'écrivent pas comme ceux du site
+  (`CS 101` au lieu de `CS101`, par exemple) et le même cours apparaîtrait deux fois. Quelques absents sont normaux ;
+- **« plusieurs titres pour un code »** : des cours à sujet variable (voir la section 5) ou un code mal lu ;
+- **« suspects »** : une balise, un courriel ou un nom de professeur s'est glissé dans un titre ;
+- **les cinq cours au hasard** : compare chacun à la page officielle (code, titre, crédits, langue, saison).
+
+### Étape 5. Tester le lecteur
+
+Crée `pipeline/offre/universites/ID.test.ts` avec un petit extrait inventé, au format de la page, **sans aucun vrai nom de personne** :
+
 ```ts
 import { describe, expect, it } from 'vitest';
-import { lireListe, lireOffreMaFac, ouvertEchangeMaFac } from './ma-fac.js';
+import lecteur, { lireListe } from './ID.js';
 
-const page = (...lignes: string[][]): string =>
-  `<table><tbody>${lignes.map((l) => `<tr>${l.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const page = (...cases: string[]): string => `<table><tbody><tr>${cases.map((c) => `<td>${c}</td>`).join('')}</tr></tbody></table>`;
 
-describe('lecture de l’offre de <université>', () => {
-  it('réunit les sessions d’un cours', () => {
-    const optique = ['PH101', ' Optics\n I', 'Physics', 'Undergraduate', '3', 'English'];
-    const offre = lireOffreMaFac([lireListe(page(optique), '2026-3'), lireListe(page(optique), '2027-1')], '2026-12-23T00:00:00.000Z');
-    expect(offre.cours).toHaveLength(1);
-    expect(offre.cours[0]).toMatchObject({ id: 'PH101', titre: 'Optics I', credits: 3, anglais: true, sessions: ['2026-3', '2027-1'] });
+describe('offre de <université>', () => {
+  it('lit un cours et laisse vide ce qui n’est pas publié', () => {
+    const [cours] = lireListe(page('PH101', ' Optics\n I', 'Physics', 'Undergraduate', '', 'English'), '2026-3');
+    expect(cours).toMatchObject({ id: 'PH101', titre: 'Optics I', credits: null, anglais: true, sessions: ['2026-3'] });
+    expect(lecteur.ouvert(cours!)).toBe(true);
   });
 
-  it('laisse vides les crédits non publiés, et refuse un cycle inconnu', () => {
-    const [cours] = lireListe(page(['PH1', 'Optics', 'Physics', 'Graduate', '', 'Korean']), '2026-3');
-    expect(cours).toMatchObject({ credits: null, anglais: false });
-    expect(ouvertEchangeMaFac(cours!)).toBe(false);
-    expect(() => lireListe(page(['PH1', 'Optics', 'Physics', 'Other', '3', '']), '2026-3')).toThrow('cycle inconnu');
+  it('refuse un cycle inconnu', () => {
+    expect(() => lireListe(page('PH1', 'Optics', 'Physics', 'Other', '3', ''), '2026-3')).toThrow('cycle inconnu');
   });
 });
 ```
 
-Les données enregistrées, elles, sont vérifiées automatiquement par `offre.test.ts` : codes en double, sessions inconnues, courriels,
-règle oubliée.
+Les données, elles, sont vérifiées par `offre.test.ts` : codes en double, sessions inconnues, courriels, règle et source.
 
-### Étape 7. Lancer, publier, regarder
+### Étape 6. Publier et regarder
 
 ```sh
-npm run offre-ma-fac       # lit l'université et écrit data/offre/ID.json
-npm run offre              # publie toutes les listes sur le site
+npm run offre              # publie toutes les listes sur le site et met à jour data/offre/README.md
 npm run base               # refait la base SQL (facultatif : elle n'est pas dans git)
 ```
 
-`npm run offre` dit combien de cours déjà sur le site sont retrouvés dans ta liste :
-
-```
-kaist-kr : 2240 cours, 1279 proposés dans 50 départements
-  89 des 149 cours déjà sur le site retrouvés par leur code
-```
-
-**Regarde bien ce chiffre.** S'il est proche de zéro, tes codes ne s'écrivent pas comme ceux du site (`CS 101` au lieu de `CS101`, par
-exemple) : le même cours apparaîtrait deux fois. Corrige `id` dans ton lecteur. Quelques absents sont normaux : un cours peut ne pas se
-donner dans ces sessions. À KAIST, 60 manquent.
-
-Ouvre ensuite le site, choisis ton université et vérifie **cinq cours au hasard** contre la page officielle : code, titre, crédits,
-langue, saison.
-
-### Étape 8. Documenter
-
-Dans [`data/offre/README.md`](../../data/offre/README.md), ajoute une ligne au tableau et un paragraphe : la page lue, les sessions, la règle
-d'échange avec son adresse, et ce qui manque. Ajoute aussi ta commande au tableau du [`README.md`](../../README.md) principal.
+Ouvre ensuite le site, choisis ton université et regarde la liste d'un cours libre.
 
 ## 5. Le format d'un cours
 
@@ -348,8 +267,9 @@ Le format exact est dans [`modele.ts`](modele.ts). Une donnée mal formée arrê
 | `type` | Le type publié (« Elective », « Thesis »…) | `null` |
 | `credits` | Les crédits **de là-bas**, sans conversion | `null`, jamais 0 |
 | `heures` | `[cours, laboratoire]` par semaine | `[0, 0]` : le site n'affiche rien |
-| `sessions` | `['2026-3', '2027-1']` | Le cours ne peut pas entrer |
+| `sessions` | `['2026-3', '2027-1']` | `['2026-2027']`, l'année du catalogue : le site écrit « Saison : Non disponible » |
 | `anglais` | `true` seulement si la page le dit | `false` : le site écrit « Pas annoncé en anglais » |
+| `francais` | `true` seulement si la page le dit | Ne pas l'écrire |
 
 **Les sessions.** `AAAA-1` commence entre janvier et avril (printemps), `AAAA-3` entre juillet et octobre (automne). Les sessions d'été et
 d'hiver ne sont pas prises en charge.
@@ -358,7 +278,7 @@ d'hiver ne sont pas prises en charge.
 〈Graph Theory〉 ».
 
 **Mets tous les cours dans `data/offre/`**, même ceux qu'un étudiant en échange ne peut pas prendre et ceux qui ne sont pas en anglais.
-C'est la règle de l'étape 5 qui choisit ce que le site propose.
+C'est `ouvert`, dans ton lecteur, qui choisit ce que le site propose.
 
 **Le fichier `ID.semblables.json`** existe pour KAIST seulement. Il dit quels cours portent sur le même sujet qu'un cours de Poly, pour
 les placer à la fin de la liste. Il est facultatif : n'en crée pas.
@@ -370,22 +290,23 @@ les placer à la fin de la liste. Il est facultatif : n'en crée pas.
 | `robots.txt interdit l'accès` | Cherche une autre page officielle (PDF, Excel, fiche pour les étudiants en échange). Sinon, arrête-toi |
 | Captcha, erreur 403 ou connexion demandée | Même chose. Ne change pas l'identité du lecteur pour passer |
 | La liste est vide avec le lecteur, mais pleine dans le navigateur | La page charge ses cours avec une autre requête : regarde l'onglet Réseau (F12) |
-| La page demande d'abord une session (cookie) | `createPoliteFetcher({ temoins: true })`, comme dans `offre-kaist.ts` |
+| La page demande d'abord une session (cookie) | `acces.ouvrir(url)` avant le premier envoi |
 | La liste existe, mais seulement par département | Lis d'abord la liste des départements, puis une page par département |
 | Aucune liste complète n'existe | Prends celle des cours ouverts aux étudiants en échange, et écris-le |
 | `npm run donnees` échoue (`programme-LOG.html`) | Normal : cette commande demande des fichiers qui ne sont pas dans git. **Utilise `npm run offre`** |
-| Un test dit « aucun cours proposé » | Il manque la ligne de l'étape 5 |
+| « Cette phrase n'est pas dans… » | Recopie la phrase officielle mot pour mot, ou corrige son adresse |
+| Un test dit « aucun cours proposé » | `ouvert` refuse tout : regarde les niveaux et les crédits lus |
 | Un test compare `cours-libres` et échoue | Tu as changé `data/offre/` sans relancer `npm run offre` |
 
-Si une université est impossible à lire, **c'est un résultat valable** : ajoute dans `data/offre/README.md` son nom, l'adresse essayée,
-la date et la raison. La personne suivante ne perdra pas son temps.
+Si une université est impossible à lire, **c'est un résultat valable** : ajoute-la dans `data/offre/impossibles.json` (identifiant, adresses
+essayées, date, raison), puis lance `npm run offre`. La personne suivante ne perdra pas son temps.
 
 ## 7. Avant d'envoyer ton travail
 
 - [ ] Les cinq cours vérifiés à la main sont exacts.
 - [ ] `git status` ne montre rien de `data/raw/`.
 - [ ] Aucun nom de professeur ni courriel dans les fichiers ajoutés, tests compris.
-- [ ] `data/offre/README.md` donne la source, la règle d'échange et ce qui manque.
+- [ ] `data/offre/README.md`, écrit par `npm run offre`, donne la source, la règle d'échange et ce qui manque.
 - [ ] Ces trois commandes passent :
 
 ```sh
@@ -460,8 +381,8 @@ aussi ce qui a été lu et ce qui manque. Des lecteurs existent déjà dans `pip
 
 ### Europe
 
-En Europe, beaucoup de cours se donnent en français, et le site ne sait dire que « en anglais » ou « pas annoncé en anglais » pour un cours
-libre. **Demande avant de commencer l'Europe** : il faudra d'abord ajouter le français au format.
+Beaucoup de cours s'y donnent en français : mets `francais: true` quand la page le dit. Beaucoup de partenaires sont des écoles, avec une
+centaine de cours : une seule page de programme suffit parfois.
 
 | Université | Identifiant | Cours déjà sur le site | Site déjà lu |
 |---|---|---:|---|
