@@ -21,6 +21,7 @@ L'étudiant recopiait son plan à la main dans le contrat d'études. L'étape «
 - **La liste des pièces**, avec le contrat ouvert à côté. Gardé pour plus tard : un parcours guidé, une question à la fois.
 - **Tout se fait dans le navigateur** : les coordonnées n'en sortent pas. La bibliothèque PDF (164 ko compressés) n'est lue
   qu'au téléchargement.
+- **L'unité de mesure du contrat vient du pays d'accueil** (ECTS ou crédit) : l'étudiant ne la choisit pas, donc le site ne la demande plus.
 - **Ce que le site ne sait pas reste vide** : crédits non publiés, sigle du programme pour « ING500x », nature d'un cours libre.
 - **Le lien de partage** porte le plan, jamais les coordonnées ni les cours déjà faits.
 - Le contrat prend le titre anglais publié par l'université, et le titre complet de Poly quand la grille l'abrège.
