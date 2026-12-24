@@ -1,7 +1,7 @@
 # Offre complète d'une université
 
 Tous les cours qu'une université annonce, de tous ses départements : de quoi choisir un cours libre. Une seule est lue
-pour l'instant.
+pour l'instant ; le guide [Ajouter tous les cours d'une université](../../pipeline/offre/README.md) explique comment faire les autres.
 
 | Université | Fichier | Cours | Proposés sur le site |
 |---|---|---:|---:|

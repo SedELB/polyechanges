@@ -53,9 +53,9 @@ CREATE TABLE cours (
 CREATE TABLE offre (
   cours          INTEGER PRIMARY KEY REFERENCES cours(id),
   code_officiel  TEXT NOT NULL,        -- avec le numéro de variante de la liste officielle
-  titre_original TEXT NOT NULL,        -- en coréen
+  titre_original TEXT NOT NULL,        -- dans la langue du pays
   departement    TEXT NOT NULL,
-  type           TEXT NOT NULL,        -- « Major Elective », « Thesis Research(MA/phD) »…
+  type           TEXT,                 -- « Major Elective », « Thesis Research(MA/phD) »…
   deux_cycles    INTEGER NOT NULL,     -- 1 : ouvert au bac et aux cycles supérieurs (« Y »)
   en_anglais     INTEGER NOT NULL,     -- 1 : annoncé en anglais dans au moins une session
   sessions       TEXT NOT NULL,        -- « 2026-1,2026-3 » (1 : printemps, 3 : automne)

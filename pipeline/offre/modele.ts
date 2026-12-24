@@ -1,5 +1,5 @@
 /** L'offre de cours complète d'une université, tous départements confondus : `data/offre/<universite>.json`. */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
 
@@ -15,10 +15,11 @@ export const coursOffre = z.strictObject({
   niveau: z.enum(['premier-cycle', 'cycles-superieurs']),
   /** Ouvert aux deux cycles (« Y », cross-listed). */
   deuxCycles: z.boolean(),
-  /** Type publié : « Major Elective », « Thesis Research(MA/phD) »… */
-  type: z.string().min(1),
-  credits: z.number(),
-  /** Heures par semaine : cours, laboratoire. */
+  /** Type publié : « Major Elective », « Thesis Research(MA/phD) »… ; `null` s'il n'y en a pas. */
+  type: z.string().min(1).nullable(),
+  /** `null` si la liste n'en publie pas. */
+  credits: z.number().nullable(),
+  /** Heures par semaine : cours, laboratoire ; deux zéros si elles ne sont pas publiées. */
   heures: z.tuple([z.number(), z.number()]),
   /** Sessions où il est offert, parmi celles du fichier. */
   sessions: z.array(z.string()).min(1),
@@ -51,8 +52,15 @@ export function lireOffre(universite: string): FichierOffre | null {
   return existsSync(chemin) ? fichierOffre.parse(JSON.parse(readFileSync(chemin, 'utf8'))) : null;
 }
 
-export const lireSemblables = (universite: string): Semblables =>
-  semblables.parse(JSON.parse(readFileSync(join(DOSSIER_OFFRE, `${universite}.semblables.json`), 'utf8')));
+/** Les titres rapprochés d'une université, ou `null` si personne ne les a lus. */
+export function lireSemblables(universite: string): Semblables | null {
+  const chemin = join(DOSSIER_OFFRE, `${universite}.semblables.json`);
+  return existsSync(chemin) ? semblables.parse(JSON.parse(readFileSync(chemin, 'utf8'))) : null;
+}
+
+/** Les universités dont l'offre est collectée. */
+export const universitesOffre = (): string[] =>
+  readdirSync(DOSSIER_OFFRE).flatMap((f) => /^([a-z0-9-]+)\.json$/.exec(f)?.[1] ?? []).sort();
 
 /** Un cours par ligne : une relecture du fichier montre ce qui a changé. */
 export function texteOffre({ cours, ...tete }: FichierOffre): string {

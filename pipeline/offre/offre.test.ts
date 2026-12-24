@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { type CoursPolyResume, FICHIERS, type FichierCoursHotes, type FichierCoursLibres } from '../../shared/mvp/index.js';
 import { DOSSIER_SORTIE } from '../mvp/config.js';
 import { demandeAnglais, demandeListe, lireOffreKaist, lireReponse, ouvertEchangeKaist, titreKaist } from './kaist.js';
-import { type CoursOffre, DOSSIER_OFFRE, lireOffre, lireSemblables, texteOffre } from './modele.js';
-import { versCoursLibres } from './publier.js';
+import { type CoursOffre, DOSSIER_OFFRE, lireOffre, lireSemblables, texteOffre, universitesOffre } from './modele.js';
+import { ouvertEnEchange, versCoursLibres } from './publier.js';
 
 const publie = <T>(chemin: string): T => JSON.parse(readFileSync(join(DOSSIER_SORTIE, chemin), 'utf8')) as T;
 
@@ -128,35 +128,38 @@ describe('cours ouverts à un étudiant de bac en échange', () => {
   });
 });
 
-describe('offre de KAIST enregistrée', () => {
-  const offre = lireOffre('kaist-kr')!;
+describe.each(universitesOffre())('offre enregistrée de %s', (universite) => {
+  const offre = lireOffre(universite)!;
+  const ouvert = ouvertEnEchange(universite);
   const parId = new Map(offre.cours.map((c) => [c.id, c]));
-  const lus = lireSemblables('kaist-kr');
-  const libres = publie<FichierCoursLibres>(FICHIERS.coursLibres('kaist-kr'));
+  const lus = lireSemblables(universite);
+  const libres = publie<FichierCoursLibres>(FICHIERS.coursLibres(universite));
   const offerts = libres.departements.flatMap((d) => d.cours);
 
-  it('a un identifiant par cours, un cours par ligne, et aucun nom de professeur', () => {
-    const texte = readFileSync(join(DOSSIER_OFFRE, 'kaist-kr.json'), 'utf8');
+  it('a un identifiant par cours, un cours par ligne, des sessions annoncées, et ni courriel ni champ de professeur', () => {
+    const texte = readFileSync(join(DOSSIER_OFFRE, `${universite}.json`), 'utf8');
+    expect(offre.universite).toBe(universite);
     expect(parId.size).toBe(offre.cours.length);
-    expect(offre.cours.length).toBeGreaterThan(2000);
     expect(texte).toBe(texteOffre(offre));
-    expect(texte).not.toMatch(/chrgInstr|professor/i);
+    expect(offre.cours.flatMap((c) => c.sessions).filter((s) => !offre.sessions.includes(s))).toEqual([]);
+    expect(texte).not.toMatch(/chrgInstr|professor|\S@\S/i);
   });
 
   it('ne rapproche d’un cours de Poly que des cours proposés, au titre lu', () => {
     const poly = new Set(publie<CoursPolyResume[]>(FICHIERS.equivalences()).map((c) => c.sigle));
-    for (const [id, { titre, sigles }] of Object.entries(lus.cours)) {
+    for (const [id, { titre, sigles }] of Object.entries(lus?.cours ?? {})) {
       expect(parId.get(id)?.titre, id).toBe(titre);
-      expect(ouvertEchangeKaist(parId.get(id)!), id).toBe(true);
+      expect(ouvert(parId.get(id)!), id).toBe(true);
       expect(sigles.filter((s) => !poly.has(s)), id).toEqual([]);
     }
   });
 
   it('est publiée en entier, une fois par cours, sans changer les cours déjà comparés', () => {
-    const { cours, coursLibres } = publie<FichierCoursHotes>(FICHIERS.coursHotes('kaist-kr'));
+    const { cours, coursLibres } = publie<FichierCoursHotes>(FICHIERS.coursHotes(universite));
     expect(coursLibres).toBe(true);
     expect(libres).toEqual(versCoursLibres(offre, cours, lus));
-    expect(offerts).toHaveLength(offre.cours.filter(ouvertEchangeKaist).length);
+    expect(offerts.length, 'aucun cours proposé : la règle manque dans publier.ts').toBeGreaterThan(0);
+    expect(offerts).toHaveLength(offre.cours.filter(ouvert).length);
     expect(new Set(offerts.map((c) => c.id)).size).toBe(offerts.length);
   });
 });

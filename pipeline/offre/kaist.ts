@@ -88,4 +88,4 @@ const FERMES = /^(MSE|BIZ|BME)\./;
 
 /** Un étudiant de bac en échange peut-il le prendre ? Cours de bac, ou de cycles supérieurs marqué « Y ». */
 export const ouvertEchangeKaist = (c: CoursOffre): boolean =>
-  (c.niveau === 'premier-cycle' || c.deuxCycles) && c.credits > 0 && !PAS_UN_COURS.test(c.type) && !FERMES.test(c.id);
+  (c.niveau === 'premier-cycle' || c.deuxCycles) && (c.credits ?? 0) > 0 && !PAS_UN_COURS.test(c.type ?? '') && !FERMES.test(c.id);
