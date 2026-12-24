@@ -99,9 +99,10 @@ avant l'Europe, 46 en avaient au moins une dans les 24 universités d'Asie. Dans
 - Cinq universités d'Europe listent leurs cours sans description lisible : aucun n'y est comparé, et la fiche le dit.
 - 846 descriptions dans d'autres langues que l'anglais sont traduites par une IA pour le calcul seulement. Personne n'a relu ces
   traductions.
-- Les cours d'autres départements (physique, mécanique…) ne sont pas encore comparés : un cours comme PHS1101 n'a presque rien. À
-  KAIST, ils sont proposés pour un cours libre, avec leur titre seulement ([détail](data/offre/README.md)). Pour en faire autant
-  ailleurs, suis le guide [Ajouter tous les cours d'une université](pipeline/offre/README.md).
+- Les cours d'autres départements (physique, mécanique…) ne sont pas encore comparés : un cours comme PHS1101 n'a presque rien. Là
+  où toute l'offre a été lue, ils sont proposés pour un cours libre, avec leur titre seulement ([universités et
+  détail](data/offre/README.md)). Pour en ajouter une, suis le guide [Ajouter tous les cours d'une
+  université](pipeline/offre/README.md).
 - Une paire de cours n'est lue que si les deux descriptions se ressemblent assez : quelques équivalences peuvent manquer.
 - Les catalogues officiels d'Universiti Malaya, d'UTM et de Chulalongkorn datent de 2020 à 2024 : un cours peut avoir changé.
 - Les listes de cours au choix sont celles de 2026-2027 pour toutes les cohortes ; celle d'une autre année peut différer.
@@ -127,8 +128,8 @@ npm run dev        # http://localhost:4200
 | `npm run accord` | Mesure l'accord du critère avec les paires jugées |
 | `npm run donnees` | Recalcule les données (demande le modèle et les copies brutes, non versionnés) |
 | `npm run base` | Refait la base SQL des liens entre les cours (`data/base/polyechanges.sqlite`) et la page « Équivalences » |
-| `npm run offre-kaist` | Relit toute l'offre de cours de KAIST, poliment |
-| `npm run offre` | Publie sur le site les offres complètes de `data/offre/`, sans rien télécharger |
+| `npm run lire-offre -- <universite>` | Relit toute l'offre de cours d'une université, poliment (KAIST : `npm run offre-kaist`) |
+| `npm run offre` | Publie sur le site les offres complètes de `data/offre/` et met leur documentation à jour, sans rien télécharger |
 | `npm run lire-europe -- <universite>` | Relit le catalogue officiel d'une université d'Europe, poliment |
 
 ## Où regarder

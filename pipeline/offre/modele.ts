@@ -71,7 +71,7 @@ export function lireSemblables(universite: string): Semblables | null {
 
 /** Les universités dont l'offre est collectée. */
 export const universitesOffre = (): string[] =>
-  readdirSync(DOSSIER_OFFRE).flatMap((f) => /^([a-z0-9-]+)\.json$/.exec(f)?.[1] ?? []).sort();
+  readdirSync(DOSSIER_OFFRE).flatMap((f) => /^([a-z0-9-]+-[a-z]{2})\.json$/.exec(f)?.[1] ?? []).sort();
 
 /** Un cours par ligne : une relecture du fichier montre ce qui a changé. */
 export function texteOffre({ cours, ...tete }: FichierOffre): string {
