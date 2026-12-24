@@ -3,7 +3,7 @@ import { MAX_HORS_GENIE, REGLES_CONTRAT, TRIMESTRES } from '@shared/mvp';
 import { SourceLien } from '../commun/source';
 import { DossierService } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
-import { type ChampRequis, type Contrat, erreurs, UNITES } from './contrat';
+import { type ChampRequis, type Contrat, erreurs } from './contrat';
 import type { Demande, NatureLibre } from './demande';
 
 type Coordonnee = 'nom' | 'prenom' | 'matricule' | 'courriel';
@@ -102,7 +102,7 @@ const COORDONNEES: readonly { cle: Coordonnee; libelle: string; type: 'text' | '
     }
     @for (l of sansUnites(); track l.cle) {
       <div class="champ">
-        <label [for]="'c-unites-' + $index">{{ l.hote.sigle || l.hote.titre }}, nombre de {{ contrat().unite === 'ECTS' ? 'crédits ECTS' : contrat().unite + 's' }}</label>
+        <label [for]="'c-unites-' + $index">{{ l.hote.sigle || l.hote.titre }}, nombre de {{ contrat().unite === 'ECTS' ? 'crédits ECTS' : 'crédits' }}</label>
         <input
           class="saisie"
           [id]="'c-unites-' + $index"
@@ -118,14 +118,6 @@ const COORDONNEES: readonly { cle: Coordonnee; libelle: string; type: 'text' | '
         </p>
       </div>
     }
-    <div class="champ">
-      <label for="c-unite">Unité des crédits là-bas</label>
-      <select id="c-unite" (change)="unite($any($event.target).value)">
-        @for (u of unites; track u) {
-          <option [value]="u" [selected]="u === contrat().unite">{{ u }}</option>
-        }
-      </select>
-    </div>
     <p class="petit secondaire">Tes coordonnées restent dans ce navigateur.</p>
   `,
   styles: `
@@ -150,7 +142,6 @@ export class FormulaireContrat {
 
   protected readonly coordonnees = COORDONNEES;
   protected readonly trimestres = TRIMESTRES;
-  protected readonly unites = UNITES;
   protected readonly maxHorsGenie = MAX_HORS_GENIE;
   protected readonly regleHorsGenie = REGLES_CONTRAT.horsGenie;
   protected readonly regleOrientation = REGLES_CONTRAT.orientation;
@@ -195,11 +186,6 @@ export class FormulaireContrat {
 
   protected credits(cle: string, valeur: string): void {
     this.parcours.majDemande({ credits: { ...this.parcours.demande().credits, [cle]: valeur } });
-  }
-
-  protected unite(valeur: string): void {
-    const u = this.parcours.universite();
-    if (u) this.parcours.majDemande({ unites: { ...this.parcours.demande().unites, [u]: valeur } });
   }
 
   /** Montre toutes les erreurs et place le curseur sur la première. */

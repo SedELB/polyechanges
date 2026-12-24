@@ -6,7 +6,6 @@ import { lettres } from './lettres';
 
 /** Les pays dont les universités comptent en ECTS : ceux de l'Espace européen de l'enseignement supérieur où Poly a des partenaires. */
 const PAYS_ECTS = new Set('AT BE CH CZ DE DK EE ES FI FR GR HR HU IE IS IT LT LU LV NL NO PL PT RO SE SI SK'.split(' '));
-export const UNITES = ['ECTS', 'crédit', 'heure'] as const;
 export const LIGNES_MAX = 11;
 
 /** Un cours du contrat : celui de l'université d'accueil, et celui de Poly qu'il remplace. */
@@ -51,7 +50,8 @@ export function lireNombre(t: string): number | null {
   return t.trim() !== '' && Number.isFinite(n) && n > 0 && n <= 60 ? n : null;
 }
 
-export const uniteParDefaut = (pays: string): string => (PAYS_ECTS.has(pays) ? 'ECTS' : 'crédit');
+/** L'unité de mesure du contrat : celle de l'université d'accueil, que l'étudiant ne choisit pas. */
+export const uniteDe = (pays: string): 'ECTS' | 'crédit' => (PAYS_ECTS.has(pays) ? 'ECTS' : 'crédit');
 
 function polyLibre(ligne: LigneBilan, cle: string, demande: Demande): { sigle: string; titre: string } {
   const x = nombre(ligne.cours.credits) || '_';
@@ -118,7 +118,7 @@ export function preparerContrat({ universite, nomPays, programme, lignes, demand
     universite: universite.nom,
     pays: nomPays,
     trimestre: TRIMESTRES.find((t) => t.id === demande.trimestre) ?? TRIMESTRES[0],
-    unite: demande.unites[universite.id] ?? uniteParDefaut(universite.pays),
+    unite: uniteDe(universite.pays),
     date,
     version: '1',
     lignes: cours,

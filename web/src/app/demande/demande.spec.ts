@@ -62,6 +62,10 @@ describe('le contrat d’études', () => {
     expect(avis(contrat(QUATRE.slice(0, 2)))).toEqual(['6 crédits de Poly : il en faut au moins 12.']);
   });
 
+  it('écrit l’unité de l’université d’accueil, sans la demander', () => {
+    expect(['KR', 'JP', 'FR', 'SE'].map((pays) => contrat(QUATRE, {}, pays).unite)).toEqual(['crédit', 'crédit', 'ECTS', 'ECTS']);
+  });
+
   it('en Europe, vérifie deux ECTS par crédit, à 15 % près', () => {
     const ects = (n: number) => avis(contrat(QUATRE.map((l, i) => ({ ...l, retenu: { coursHote: `E${i}`, paire: null, hote: hote(`E${i}`, { credits: n }) } })), {}, 'FR'));
     expect(ects(6)).toEqual([]);
@@ -196,7 +200,7 @@ describe('le lien de partage', () => {
 describe('la demande gardée', () => {
   it('ignore ce qui est illisible', () => {
     expect(lireDemande(null)).toBe(DEMANDE_VIDE);
-    expect(lireDemande({ nom: 3, trimestre: 'hiver-1999', natures: { a: 'autre', b: 'orientation' } })).toEqual({
+    expect(lireDemande({ nom: 3, trimestre: 'hiver-1999', natures: { a: 'autre', b: 'orientation' }, unites: { 'u-1': 'heure' } })).toEqual({
       ...DEMANDE_VIDE,
       natures: { b: 'orientation' },
     });

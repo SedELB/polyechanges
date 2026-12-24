@@ -14,8 +14,6 @@ export interface Demande {
   sigleProgramme: string;
   /** Cours libre (`cleCours`) → comment il compte. */
   natures: Record<string, NatureLibre>;
-  /** Université → unité de mesure de ses crédits, si l'étudiant l'a changée. */
-  unites: Record<string, string>;
   /** Cours d'accueil (`cleCours`) → ses crédits, quand l'université ne les publie pas là où le site a lu. */
   credits: Record<string, string>;
 }
@@ -24,7 +22,7 @@ export const DEMANDE_VIDE: Demande = {
   nom: '', prenom: '', matricule: '', courriel: '',
   trimestre: TRIMESTRES[0].id,
   sigleProgramme: '',
-  natures: {}, unites: {}, credits: {},
+  natures: {}, credits: {},
 };
 
 /** Un cours d'accueil parmi ceux de toutes les universités. */
@@ -50,7 +48,6 @@ export function lireDemande(brut: unknown): Demande {
     trimestre: TRIMESTRES.find((t) => t.id === o['trimestre'])?.id ?? DEMANDE_VIDE.trimestre,
     sigleProgramme: texte(o['sigleProgramme']),
     natures: textes(o['natures'], nature),
-    unites: textes(o['unites'], tout),
     credits: textes(o['credits'], tout),
   };
 }
