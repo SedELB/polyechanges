@@ -25,14 +25,25 @@ export const coursOffre = z.strictObject({
   sessions: z.array(z.string()).min(1),
   /** Annoncé en anglais dans au moins une session. */
   anglais: z.boolean(),
+  /** Annoncé en français dans au moins une session. */
+  francais: z.literal(true).optional(),
 });
 export type CoursOffre = z.infer<typeof coursOffre>;
 
+const source = z.strictObject({ url: z.url(), consulteLe: z.iso.datetime() });
+/** Une phrase officielle, telle qu'écrite dans la page. */
+const preuve = source.extend({ texte: z.string().min(1) });
+export type Preuve = z.infer<typeof preuve>;
+
 export const fichierOffre = z.strictObject({
   universite: z.string().min(1),
-  source: z.strictObject({ url: z.url(), consulteLe: z.iso.datetime() }),
-  /** « 2026-1 » : printemps ; « 2026-3 » : automne. */
-  sessions: z.array(z.string().regex(/^\d{4}-[13]$/)).min(1),
+  source,
+  /** Qui, parmi les étudiants en échange, a le droit de prendre ces cours. */
+  regle: preuve.optional(),
+  /** Ce qui dit la langue des cours, quand la liste ne la donne pas cours par cours. */
+  langue: preuve.optional(),
+  /** « 2026-1 » : printemps ; « 2026-3 » : automne ; « 2026-2027 » : l'année, sans dire quand chaque cours se donne. */
+  sessions: z.array(z.string().regex(/^\d{4}-(?:[13]|\d{4})$/)).min(1),
   cours: z.array(coursOffre),
 });
 export type FichierOffre = z.infer<typeof fichierOffre>;

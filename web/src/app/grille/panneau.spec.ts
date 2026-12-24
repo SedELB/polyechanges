@@ -391,7 +391,22 @@ describe('un cours choisi, dans la suite du parcours', () => {
       recherche.value = 'physique';
       recherche.dispatchEvent(new Event('input'));
       await m.attendre();
-      expect(liste(m.element)).toEqual(['Aucun cours ne répond à cette recherche. La plupart des titres sont en anglais.']);
+      expect(liste(m.element)).toEqual(['Aucun cours ne répond à cette recherche. Les titres sont ceux de la liste officielle, souvent en anglais.']);
+    });
+
+    it('dit la langue française et la saison inconnue d’un catalogue annuel', async () => {
+      const annuelle = {
+        ...OFFRE,
+        sessions: ['2026-2027'],
+        departements: [{ nom: 'Arts', cours: [cours('ART.1', { anglais: undefined, saisons: [] }), cours('ART.2', { anglais: undefined, francais: true }), cours('ART.3', { francais: true, saisons: [] })] }],
+      };
+      const m = await monter(EtapeCorrespondance, { ...depart, fichiers: { ...avecOffre, 'data/cours-libres/exemple-aa.json': annuelle } });
+      expect(liste(m.element).slice(0, 3)).toEqual([
+        'ART.2 Titre ART.2 3 crédits là-bas · Donné en français, à l’automne Retenir ART.2',
+        'ART.3 Titre ART.3 3 crédits là-bas · Donné en anglais ou français · Saison : Non disponible Retenir ART.3',
+        'ART.1 Titre ART.1 3 crédits là-bas · Pas annoncé en anglais ni en français · Saison : Non disponible Retenir ART.1',
+      ]);
+      expect(texte(m.element.querySelector('app-cours-libres app-source a'))).toBe('Liste officielle : année 2026-2027 (nouvel onglet)');
     });
 
     it('entre dans le bilan avec son titre et sa source', async () => {

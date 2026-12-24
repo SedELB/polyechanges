@@ -3,7 +3,7 @@ import type { CoursHote, CoursOffert, FichierCoursLibres, Saison } from '@shared
 import { Icone } from '../commun/icone';
 import { SourceLien } from '../commun/source';
 import { contient } from '../commun/texte';
-import { langueDuCours, NIVEAU } from './paire';
+import { languesOffertes, langueDuCours, NIVEAU } from './paire';
 
 /** Un cours qu'on peut prendre librement, et le cours de la grille dont il partage le domaine, s'il y en a un. */
 export interface CoursLibre {
@@ -17,6 +17,10 @@ export interface CoursLibre {
 /** Une longue liste ne montre d'abord que ses premiers cours, puis une suite à la fois. */
 const PREMIERS = 30;
 const SUITE = 100;
+
+/** « 2026-1 », « 2026-3 », ou l'année entière : « 2026-2027 ». */
+const nomSession = (s: string): string =>
+  s.endsWith('-1') ? `printemps ${s.slice(0, 4)}` : s.endsWith('-3') ? `automne ${s.slice(0, 4)}` : `année ${s}`;
 
 const SAISONS: Record<Saison, string> = { printemps: 'au printemps', automne: 'à l’automne' };
 
@@ -79,7 +83,7 @@ const SAISONS: Record<Saison, string> = { printemps: 'au printemps', automne: '�
           <button type="button" class="bouton" (click)="retenir.emit(c.id)">Retenir<span class="visuellement-cache"> {{ c.code }}</span></button>
         </li>
       } @empty {
-        <li>Aucun cours ne répond à cette recherche.{{ offre() ? ' La plupart des titres sont en anglais.' : '' }}</li>
+        <li>Aucun cours ne répond à cette recherche.{{ offre() ? ' Les titres sont ceux de la liste officielle, souvent en anglais.' : '' }}</li>
       }
     </ul>
     @if (trouves().length > visibles().length) {
@@ -170,10 +174,13 @@ export class CoursLibres {
   protected readonly visibles = computed(() => this.trouves().slice(0, this.limite()));
   protected readonly reste = computed(() => this.trouves().length - this.visibles().length);
   protected readonly suite = computed(() => Math.min(SUITE, this.reste()));
-  /** « printemps 2026, automne 2026 » */
+  /** « printemps 2026, automne 2026 », ou « année 2026-2027 » */
   protected readonly sessions = computed(() =>
-    this.offre()?.sessions.map((s) => `${s.endsWith('-1') ? 'printemps' : 'automne'} ${s.slice(0, 4)}`).join(', '),
+    this.offre()?.sessions.map(nomSession).join(', '),
   );
+
+  /** L'université annonce aussi des cours en français. */
+  private readonly enFrancais = computed(() => this.offre()?.departements.some((d) => d.cours.some((c) => c.francais)) ?? false);
 
   protected chercher(texte: string): void {
     this.recherche.set(texte);
@@ -189,13 +196,15 @@ export class CoursLibres {
 
   /** « 3 crédits là-bas · Donné en anglais, à l’automne » */
   protected details({ hote: c, offert }: CoursLibre): string {
-    const langue = offert ? (offert.anglais ? 'en anglais, ' : '') : c.langues && `en ${langueDuCours(c.langues)}`;
+    const langues = offert ? languesOffertes(offert) : (c.langues ?? []);
+    const langue = langues.length ? `en ${langueDuCours(langues)}` : '';
     const saisons = offert?.saisons.map((s) => SAISONS[s]).join(' et ') ?? '';
     return [
       c.credits === null ? 'Crédits : Non disponible' : this.credits(c),
       c.niveau === 'cycles-superieurs' ? (offert ? 'Cycles supérieurs, ouvert au bac' : NIVEAU[c.niveau]) : '',
-      langue || saisons ? `Donné ${langue ?? ''}${saisons}` : '',
-      offert && !offert.anglais ? 'Pas annoncé en anglais' : '',
+      langue || saisons ? `Donné ${[langue, saisons].filter(Boolean).join(', ')}` : '',
+      offert && !langue ? `Pas annoncé en anglais${this.enFrancais() ? ' ni en français' : ''}` : '',
+      offert && !saisons ? 'Saison : Non disponible' : '',
       this.offre() && !offert ? 'Absent de la liste officielle' : '',
     ]
       .filter(Boolean)

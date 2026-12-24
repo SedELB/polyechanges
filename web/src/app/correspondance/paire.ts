@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import type { Correspondance, CoursHote, JugementRelecture } from '@shared/mvp';
+import type { Correspondance, CoursHote, CoursOffert, JugementRelecture } from '@shared/mvp';
 import { Icone, type NomIcone } from '../commun/icone';
 import { SourceLien } from '../commun/source';
 
@@ -13,6 +13,11 @@ export const NIVEAU: Record<NonNullable<CoursHote['niveau']>, string> = {
 
 const LANGUES = { en: 'anglais', fr: 'français' } as const;
 /** « anglais ou français », ou `null` quand la page ne le dit pas. */
+/** Les langues annoncées d'un cours de la liste officielle. */
+export const languesOffertes = ({ anglais, francais }: Pick<CoursOffert, 'anglais' | 'francais'>): NonNullable<CoursHote['langues']> => [
+  ...(anglais ? (['en'] as const) : []),
+  ...(francais ? (['fr'] as const) : []),
+];
 export const langueDuCours = (langues: CoursHote['langues']): string | null => langues?.map((l) => LANGUES[l]).join(' ou ') ?? null;
 
 interface Avis {

@@ -118,7 +118,7 @@ function remplirCours(db: Base, universite: string): void {
         descriptionFr: null,
         descriptionEn: null,
         niveau: c.niveau,
-        langues: c.anglais ? 'en' : null,
+        langues: [c.anglais && 'en', c.francais && 'fr'].filter(Boolean).join(',') || null,
         credits: c.credits,
         heures: c.heures.some(Boolean) ? heures(...c.heures) : null,
         lien: null,

@@ -28,6 +28,17 @@ export interface PoliteFetcher {
   post(url: string, form: Record<string, string>): Promise<FetchResult>;
 }
 
+export interface PoliteFetcherJson extends PoliteFetcher {
+  /** Envoie une requête JSON, comme le font certaines pages, avec les mêmes règles que `get`. */
+  postJson(url: string, corps: unknown): Promise<FetchResult>;
+}
+
+/** Le corps d'un envoi, tel qu'il part. */
+interface Envoi {
+  type: string;
+  corps: string;
+}
+
 export interface PoliteFetcherOptions {
   minDelayMs?: number;
   timeoutMs?: number;
@@ -70,7 +81,7 @@ const isRetryable = (status: number) => status === 429 || status >= 500;
 // Les types du paquet (CommonJS) ne décrivent pas l'import par défaut sous NodeNext.
 const robotsParser = robotsModule as unknown as (url: string, robotsTxt: string) => Robots;
 
-export function createPoliteFetcher(opts: PoliteFetcherOptions = {}): PoliteFetcher {
+export function createPoliteFetcher(opts: PoliteFetcherOptions = {}): PoliteFetcherJson {
   const minDelayMs = opts.minDelayMs ?? 3000;
   const timeoutMs = opts.timeoutMs ?? 30000;
   const retries = opts.retries ?? 2;
@@ -105,12 +116,12 @@ export function createPoliteFetcher(opts: PoliteFetcherOptions = {}): PoliteFetc
     body: Buffer;
   }
 
-  function entetesPour(origin: string, form: boolean, robots: boolean): Record<string, string> {
+  function entetesPour(origin: string, type: string | undefined, robots: boolean): Record<string, string> {
     const recus = [...(temoins.get(origin) ?? [])].map(([nom, valeur]) => `${nom}=${valeur}`).join('; ');
     return {
       ...(!robots && opts.entetes),
       ...(recus && { cookie: recus }),
-      ...(form && { 'content-type': 'application/x-www-form-urlencoded' }),
+      ...(type && { 'content-type': type }),
       'user-agent': USER_AGENT,
     };
   }
@@ -150,16 +161,16 @@ export function createPoliteFetcher(opts: PoliteFetcherOptions = {}): PoliteFetc
    * Une requête vers l'hôte, lecture du corps comprise, avec délai et nouvelles tentatives (429, 5xx, erreur réseau,
    * délai dépassé). Un 429 ou un 503 avec `Retry-After` repousse la tentative suivante d'autant (60 s au plus).
    */
-  async function request(url: string, form?: Record<string, string>): Promise<Fetched> {
+  async function request(url: string, envoi?: Envoi): Promise<Fetched> {
     const origin = new URL(url).origin;
     let lastError: unknown;
     for (let attempt = 0; attempt <= retries; attempt++) {
       await waitTurn(origin);
       try {
         const res = await fetch(url, {
-          method: form ? 'POST' : 'GET',
-          headers: entetesPour(origin, form !== undefined, url === `${origin}/robots.txt`),
-          body: form ? new URLSearchParams(form).toString() : undefined,
+          method: envoi ? 'POST' : 'GET',
+          headers: entetesPour(origin, envoi?.type, url === `${origin}/robots.txt`),
+          body: envoi?.corps,
           signal: AbortSignal.timeout(timeoutMs),
         });
         garderTemoins(origin, res);
@@ -207,16 +218,17 @@ export function createPoliteFetcher(opts: PoliteFetcherOptions = {}): PoliteFetc
     return cached;
   }
 
-  async function polite(url: string, form?: Record<string, string>): Promise<FetchResult> {
+  async function polite(url: string, envoi?: Envoi): Promise<FetchResult> {
     const robots = await getRobots(new URL(url).origin);
     if (robots && robots.isAllowed(url, USER_AGENT) === false) throw new RobotsDisallowedError(url);
-    const res = await request(url, form);
+    const res = await request(url, envoi);
     if (!res.ok) throw new Error(`HTTP ${res.status} pour ${url}`);
     return { body: res.body, contentType: res.contentType, url: res.url };
   }
 
   return {
     get: (url) => polite(url),
-    post: (url, form) => polite(url, form),
+    post: (url, form) => polite(url, { type: 'application/x-www-form-urlencoded', corps: new URLSearchParams(form).toString() }),
+    postJson: (url, corps) => polite(url, { type: 'application/json', corps: JSON.stringify(corps) }),
   };
 }

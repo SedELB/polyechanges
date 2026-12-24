@@ -1,6 +1,7 @@
 import { computed, Injectable, inject, signal } from '@angular/core';
 import { CHARGE_ECHANGE, type Correspondance, type CoursHote, type CoursOffert, type FichierCoursLibres } from '@shared/mvp';
 import { donneesDe, ensemble, type Lecture, lecture } from '../commun/lecture';
+import { languesOffertes } from '../correspondance/paire';
 import { DonneesService } from '../donnees/donnees';
 import { casesDe, type CoursAffiche, type GrilleAffichee, grilleAvecChoix } from '../grille/auChoix';
 import { choixDansLaGrille, totalCredits } from '../grille/regles';
@@ -21,7 +22,7 @@ export interface LigneBilan {
 const CLASSIQUE = 'classique';
 
 /** Un cours connu seulement par la liste officielle : ni description, ni comparaison. */
-const hoteDe = ({ id, titre, credits, heures: [cours, laboratoire], superieur, anglais }: CoursOffert, source: FichierCoursLibres['source']): CoursHote => ({
+const hoteDe = ({ id, titre, credits, heures: [cours, laboratoire], superieur, ...langues }: CoursOffert, source: FichierCoursLibres['source']): CoursHote => ({
   id,
   code: id,
   titre,
@@ -29,7 +30,7 @@ const hoteDe = ({ id, titre, credits, heures: [cours, laboratoire], superieur, a
   heures: cours || laboratoire ? `${cours} h de cours et ${laboratoire} h de laboratoire par semaine` : null,
   lienDescription: null,
   niveau: superieur ? 'cycles-superieurs' : 'premier-cycle',
-  ...(anglais && { langues: ['en'] }),
+  ...((langues.anglais || langues.francais) && { langues: languesOffertes(langues) }),
   comparaison: 'description-absente',
   descriptionGenerale: false,
   source,

@@ -30,6 +30,7 @@
     "donnees": "cd .. && tsx pipeline/mvp/cli/donnees.ts",
     "base": "cd .. && tsx pipeline/base/cli/base.ts",
     "catalogue": "cd .. && tsx pipeline/catalogue/cli/catalogue.ts",
+    "lire-offre": "cd .. && tsx pipeline/offre/cli/lire-offre.ts",
     "offre": "cd .. && tsx pipeline/offre/cli/offre.ts",
     "offre-kaist": "cd .. && tsx pipeline/offre/cli/offre-kaist.ts"
   },

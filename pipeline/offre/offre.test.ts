@@ -6,6 +6,9 @@ import { DOSSIER_SORTIE } from '../mvp/config.js';
 import { demandeAnglais, demandeListe, lireOffreKaist, lireReponse, ouvertEchangeKaist, titreKaist } from './kaist.js';
 import { type CoursOffre, DOSSIER_OFFRE, lireOffre, lireSemblables, texteOffre, universitesOffre } from './modele.js';
 import { ouvertEnEchange, versCoursLibres } from './publier.js';
+import { RAPPORT, rapportAJour } from './rapport.js';
+import { estLecteur } from './lecteur.js';
+import { UNIVERSITES } from './universites/index.js';
 
 const publie = <T>(chemin: string): T => JSON.parse(readFileSync(join(DOSSIER_SORTIE, chemin), 'utf8')) as T;
 
@@ -136,6 +139,16 @@ describe.each(universitesOffre())('offre enregistrée de %s', (universite) => {
   const libres = publie<FichierCoursLibres>(FICHIERS.coursLibres(universite));
   const offerts = libres.departements.flatMap((d) => d.cours);
 
+  it('dit qui peut prendre ces cours, et d’où vient chaque phrase', () => {
+    const u = UNIVERSITES[universite];
+    if (!estLecteur(u)) return;
+    expect(offre.source.url).toBe(u.page);
+    expect(offre.regle?.url).toBe(u.regle?.url);
+    expect(offre.langue?.url).toBe(u.langue?.url);
+    expect(offre.sessions).toEqual([...u.sessions].sort());
+    expect(u.portee.length && u.manque.length).toBeGreaterThan(20);
+  });
+
   it('a un identifiant par cours, un cours par ligne, des sessions annoncées, et ni courriel ni champ de professeur', () => {
     const texte = readFileSync(join(DOSSIER_OFFRE, `${universite}.json`), 'utf8');
     expect(offre.universite).toBe(universite);
@@ -162,4 +175,9 @@ describe.each(universitesOffre())('offre enregistrée de %s', (universite) => {
     expect(offerts).toHaveLength(offre.cours.filter(ouvert).length);
     expect(new Set(offerts.map((c) => c.id)).size).toBe(offerts.length);
   });
+});
+
+it('le rapport suit les données (npm run offre)', () => {
+  const texte = readFileSync(RAPPORT, 'utf8').replace(/\r\n/g, '\n');
+  expect(rapportAJour(texte)).toBe(texte);
 });
