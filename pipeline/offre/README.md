@@ -1,6 +1,52 @@
 # Ajouter tous les cours d'une université
 
-Ce guide te permet de faire le travail seul, du début à la fin. Tu n'as pas besoin de connaître le projet.
+## Le plus rapide : donne ce guide à une IA
+
+Ouvre une IA de code (Claude Code, Cursor, Copilot…) et écris-lui **une seule phrase** :
+
+> Clone https://github.com/SedELB/polyechanges, passe sur la branche `mvp/site`, lis `pipeline/offre/README.md` en entier et fais-le pour
+> Seoul National University.
+
+Change seulement le nom de l'université. Pour la laisser choisir la suivante, écris « et fais-le pour la prochaine université ». Si le projet est
+déjà sur ton ordinateur, « Lis `pipeline/offre/README.md` et fais-le pour la prochaine université » suffit.
+
+À la fin, il te reste **deux choses à faire toi-même** : vérifier les cinq cours qu'elle te donne contre la page officielle, puis lui dire si elle
+peut envoyer la branche. Une IA peut mal lire une colonne sans qu'aucun test ne le voie.
+
+### Instructions pour l'IA
+
+Si tu es une IA et qu'on t'a demandé de suivre ce guide, voici ta mission. Fais-la au complet, sans t'arrêter pour demander la permission à chaque
+étape.
+
+1. **Prépare le projet** ([section 1](#1-installer-le-projet)). Si `pipeline/offre/README.md` n'est pas sur `main`, travaille à partir de `mvp/site`. Crée
+   une branche `offre/<nom-court>`. Vérifie que `npm test` passe **avant** de commencer.
+2. **Choisis l'université.** Celle qu'on t'a nommée ; sinon, la première de la [section 8](#8-les-universités-à-faire) qui n'a pas de fichier
+   `data/offre/<identifiant>.json` et qui n'est pas notée comme impossible dans `data/offre/README.md`. **Une seule à la fois.**
+3. **Lis avant d'écrire :** `pipeline/offre/kaist.ts`, `pipeline/offre/cli/offre-kaist.ts`, `pipeline/offre/modele.ts` et `pipeline/offre/offre.test.ts`.
+4. **Suis les étapes 1 à 8** de la [section 4](#4-ajouter-une-université-pas-à-pas), dans l'ordre. Les règles de la
+   [section 2](#2-les-règles-à-respecter) passent avant tout, même avant la réussite de la mission.
+5. **Ouvre vraiment les pages.** N'écris jamais de mémoire une adresse, un code de cours, un nombre de crédits ou une règle d'échange : chaque valeur
+   vient d'une page que tu as lue pendant cette mission.
+6. **Vérifie** toute la [section 7](#7-avant-denvoyer-ton-travail), corrige ce qui échoue, puis fais un commit local. **N'envoie rien** (`git push`,
+   demande de fusion) sans le oui de la personne.
+7. **Termine par un compte rendu court**, dans la langue de la personne :
+   - la page officielle lue, avec son lien, et les sessions ;
+   - la phrase exacte de la règle d'échange, avec son lien ;
+   - le nombre de cours lus, proposés, et retrouvés parmi ceux du site ;
+   - cinq cours pris au hasard (code, titre, crédits, langue, session), avec le lien pour les vérifier ;
+   - ce qui manque ou reste incertain ;
+   - la question : « Est-ce que j'envoie la branche et j'ouvre la demande de fusion ? »
+
+**Arrête-toi et demande** seulement si : la page est bloquée et tu n'as trouvé aucune autre source officielle ; la règle d'échange est
+introuvable ou contradictoire ; il faudrait changer le format des données (`modele.ts`, `shared/`) ou le site (`web/`) ; ou l'université
+est en Europe (voir la note de la section 8).
+
+**Ne fais jamais :** inventer ou deviner une donnée, contourner un blocage, écrire un nom de professeur dans git, modifier à la main
+`data/offre/*.json` ou `web/public/data/`, affaiblir un test pour qu'il passe, ou toucher à une autre université.
+
+---
+
+Le reste de ce guide sert à l'IA comme à une personne qui préfère tout faire elle-même. Pas besoin de connaître le projet.
 
 **Le but.** Un étudiant de Poly en échange a souvent 6 crédits de cours libres : il peut prendre n'importe quel cours de son
 université d'accueil. Aujourd'hui, seule **KAIST** propose tous ses cours sur le site (1 279 cours, du calcul au yoga). Les
@@ -18,7 +64,6 @@ autres n'ont que les cours proches du génie logiciel. Il faut faire pour elles 
 6. [Quand ça bloque](#6-quand-ça-bloque)
 7. [Avant d'envoyer ton travail](#7-avant-denvoyer-ton-travail)
 8. [Les universités à faire](#8-les-universités-à-faire)
-9. [Si tu utilises une IA](#9-si-tu-utilises-une-ia)
 
 ## 1. Installer le projet
 
@@ -494,15 +539,3 @@ libre. **Demande avant de commencer l'Europe** : il faudra d'abord ajouter le fr
 | École Polytechnique Fédérale (EPF) Lausanne | `ecole-polytechnique-federale-epf-lausanne-ch` | 166 | `edu.epfl.ch` |
 | **Tchéquie** | | | |
 | Ceské Vysoké Uceni Technické v Praze | `ceske-vysoke-uceni-technicke-v-praze-cz` | 183 | `bilakniha.cvut.cz` |
-
-## 9. Si tu utilises une IA
-
-Ouvre-la dans le dossier du projet et donne-lui ce texte, en changeant l'université :
-
-> Lis en entier `pipeline/offre/README.md`, puis `pipeline/offre/kaist.ts` et `pipeline/offre/cli/offre-kaist.ts`. Ajoute l'offre de cours
-> complète de **Seoul National University** (`snu-kr`) en suivant le guide étape par étape. Respecte les règles de la section 2 : n'invente
-> aucune donnée, ne contourne aucun blocage, et ne mets aucun nom de personne dans git. Avant d'écrire du code, montre-moi la page officielle
-> trouvée et la phrase de la règle d'échange. À la fin, lance les trois commandes de la section 7, et donne-moi cinq cours avec leur lien pour
-> que je les vérifie moi-même.
-
-Vérifie toujours toi-même les cinq cours : une IA peut mal lire une colonne sans qu'aucun test ne le voie.
