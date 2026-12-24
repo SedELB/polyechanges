@@ -5,8 +5,10 @@ import { provideRouter, Router, withHashLocation } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { GRILLE_LOURDE } from '../testing/donnees-exemple';
 import { FICHIERS_EXEMPLE, servir } from '../testing/servir';
+import { FausseBase } from '../testing/fausse-base';
 import { App } from './app';
 import { routes } from './app.routes';
+import { OUVRIR_BASE } from './compte/base';
 import { CLE_CHOIX, CLE_PROFIL, CLE_UNIVERSITE } from './parcours/parcours';
 
 const ECRANS = [
@@ -105,5 +107,32 @@ describe('App', () => {
     bouton?.click();
     await fixture.whenStable();
     expect(bouton?.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('ne parle pas de comptes tant que le site n’en a pas', async () => {
+    TestBed.overrideProvider(OUVRIR_BASE, { useValue: null });
+    const { element, aller } = await rendre();
+    expect(element.querySelector('header .compte')).toBeNull();
+    expect(texte(element.querySelector('.limites'))).toContain('Pas de compte');
+    await aller('/connexion');
+    expect(element.querySelector('main h1')?.textContent).toBe('Trouve quels cours faire en échange');
+  });
+
+  it('mène à la connexion, puis aux demandes', async () => {
+    const base = new FausseBase();
+    TestBed.overrideProvider(OUVRIR_BASE, { useValue: async () => base });
+    const { element, aller } = await rendre();
+    const lien = () => element.querySelector('header .compte');
+    expect(texte(lien())).toBe('Se connecter');
+    expect(texte(element.querySelector('.limites'))).toContain('Sans compte, tes choix restent dans ce navigateur');
+    await aller('/demandes');
+    expect(element.querySelector('main h1')?.textContent).toBe('Se connecter');
+    base.entrer();
+    await aller('/connexion');
+    await aller('/demandes');
+    expect(element.querySelector('main h1')?.textContent).toBe('Mes demandes');
+    expect(texte(lien())).toBe('Mes demandes');
+    expect(lien()?.getAttribute('href')).toBe('#/demandes');
+    expect(element.querySelector('app-fil')).toBeNull();
   });
 });

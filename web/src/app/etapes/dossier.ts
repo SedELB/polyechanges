@@ -7,6 +7,7 @@ import { APRES_DEPOT, COORDONNATEURS, COURRIEL_CONTRATS, COURRIEL_ECHANGES, type
 import { firstValueFrom, map } from 'rxjs';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
+import { aujourdhui, enClair } from '../commun/jour';
 import { MessagesService } from '../commun/messages';
 import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
@@ -25,16 +26,6 @@ import { DossierService, nomPays } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
 
 const FORMULAIRE_VIERGE = 'documents/contrat-etudes-hors-quebec.pdf';
-
-/** Aujourd'hui à l'heure de l'étudiant, AAAA-MM-JJ. */
-function aujourdhui(): string {
-  const d = new Date();
-  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
-}
-
-const jourMois = new Intl.DateTimeFormat('fr-CA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-/** « 31 mai 2027 », « 1er novembre 2027 ». */
-const enClair = (jour: string): string => jourMois.format(new Date(jour)).replace(/^1 /, '1er ');
 
 /** Étape 6 : les pièces de la demande d'échange, et celles que le site remplit. */
 @Component({

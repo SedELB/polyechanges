@@ -1,5 +1,10 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { type CanActivateFn, Router, Routes } from '@angular/router';
+import { CompteService } from './compte/compte';
 import { EtapeAccueil } from './etapes/accueil';
+
+/** Sans projet Firebase, le site n'a pas de comptes. */
+const avecComptes: CanActivateFn = () => inject(CompteService).possible || inject(Router).parseUrl('/');
 
 // Chaque écran est un fichier à part, téléchargé quand on l'ouvre : l'accueil reste léger.
 export const routes: Routes = [
@@ -13,5 +18,8 @@ export const routes: Routes = [
   { path: 'partage', loadComponent: () => import('./etapes/partage').then((m) => m.EtapePartage), title: 'Plan partagé · Polyéchanges' },
   { path: 'equivalences', loadComponent: () => import('./equivalences/equivalences').then((m) => m.Equivalences), title: 'Équivalences · Polyéchanges' },
   { path: 'comparer', loadComponent: () => import('./comparer/comparer').then((m) => m.Comparer), title: 'Comparer · Polyéchanges' },
+  { path: 'connexion', canActivate: [avecComptes], loadComponent: () => import('./compte/connexion').then((m) => m.Connexion), title: 'Connexion · Polyéchanges' },
+  { path: 'demandes', canActivate: [avecComptes], loadComponent: () => import('./compte/demandes').then((m) => m.Demandes), title: 'Mes demandes · Polyéchanges' },
+  { path: 'confidentialite', canActivate: [avecComptes], loadComponent: () => import('./compte/confidentialite').then((m) => m.Confidentialite), title: 'Ce qui est gardé · Polyéchanges' },
   { path: '**', redirectTo: '' },
 ];
