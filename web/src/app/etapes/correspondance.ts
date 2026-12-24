@@ -118,7 +118,7 @@ export class EtapeCorrespondance {
     const offerts = new Map(this.dossier.offre()?.departements.flatMap((d) => d.cours.map((offert) => [offert.id, { offert, departement: d.nom }])));
     // Un cours que la liste officielle n'a plus garde le département de ses voisins : « CS. » pour l'informatique.
     const prefixes = new Map([...offerts].map(([id, o]) => [id.split('.')[0], o.departement]));
-    const rang = (c: CoursLibre): number => (c.proche ? 3 : !offerts.size || c.offert?.anglais ? 0 : c.offert ? 1 : 2);
+    const rang = (c: CoursLibre): number => (c.proche ? 3 : !offerts.size || c.offert?.anglais || c.offert?.francais ? 0 : c.offert ? 1 : 2);
     return [...this.dossier.coursHotes().values()]
       .filter((h) => h.comparaison !== 'cycles-superieurs-fermes' && !pris.has(h.id))
       .map((hote): CoursLibre => {

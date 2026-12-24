@@ -294,10 +294,12 @@ export interface CoursOffert {
   credits: number | null;
   /** Heures par semaine : cours, laboratoire ; deux zéros si elles ne sont pas publiées. */
   heures: [number, number];
-  /** Saisons où il est offert, dans les sessions du fichier. */
+  /** Saisons où il est offert, dans les sessions du fichier ; vide si l'université ne le dit pas. */
   saisons: Saison[];
   /** Annoncé en anglais. */
   anglais?: true;
+  /** Annoncé en français. */
+  francais?: true;
   /** Cours de cycles supérieurs que l'université ouvre aussi aux étudiants de bac. */
   superieur?: true;
   /** Cours de Poly au même sujet, d'après le titre seulement. */
@@ -308,7 +310,7 @@ export interface CoursOffert {
 export interface FichierCoursLibres {
   universite: string;
   source: Source;
-  /** « 2026-1 » : printemps 2026 ; « 2026-3 » : automne 2026. */
+  /** « 2026-1 » : printemps 2026 ; « 2026-3 » : automne 2026 ; « 2026-2027 » : l'année, sans dire quand chaque cours se donne. */
   sessions: string[];
   departements: { nom: string; cours: CoursOffert[] }[];
 }

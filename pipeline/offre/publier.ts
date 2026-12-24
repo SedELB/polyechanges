@@ -1,9 +1,7 @@
 /** Ce que le site lit de l'offre d'une université : les cours qu'un étudiant de bac en échange peut prendre. */
 import type { CoursHote, CoursOffert, FichierCoursLibres, Saison } from '../../shared/mvp/index.js';
-import { ouvertEchangeKaist } from './kaist.js';
 import type { CoursOffre, FichierOffre, Semblables } from './modele.js';
-
-const OUVERTS: Readonly<Record<string, (c: CoursOffre) => boolean>> = { 'kaist-kr': ouvertEchangeKaist };
+import { OUVERTS } from './universites/index.js';
 
 /** La règle d'une université dont l'offre est collectée ; sans règle, rien n'est proposé. */
 export const ouvertEnEchange = (universite: string): ((c: CoursOffre) => boolean) => OUVERTS[universite] ?? (() => false);
@@ -25,7 +23,8 @@ export function dejaConnus(connus: Iterable<{ id: string; titre: string }>): (c:
   return (c) => (ids.has(c.id) ? c.id : (parCle.get(cle(c.id, c.titre)) ?? c.id));
 }
 
-const SAISONS: Record<string, Saison> = { 1: 'printemps', 3: 'automne' };
+/** « 2026-2027 » : l'année entière, donc aucune saison. */
+const SAISONS: Readonly<Record<string, Saison>> = { 1: 'printemps', 3: 'automne' };
 
 export function versCoursLibres(offre: FichierOffre, site: readonly CoursHote[], semblables: Semblables | null): FichierCoursLibres {
   const idDuSite = dejaConnus(site.map((c) => ({ id: c.id, titre: c.titreOriginal ?? c.titre })));
@@ -39,8 +38,9 @@ export function versCoursLibres(offre: FichierOffre, site: readonly CoursHote[],
       titre: c.titre,
       credits: c.credits,
       heures: c.heures,
-      saisons: [...new Set(c.sessions.map((s) => SAISONS[s.slice(-1)]!))],
+      saisons: [...new Set(c.sessions.flatMap((s) => SAISONS[s.slice(5)] ?? []))],
       ...(c.anglais && { anglais: true as const }),
+      ...(c.francais && { francais: true as const }),
       ...(c.niveau === 'cycles-superieurs' && { superieur: true as const }),
       ...(lu?.titre === c.titre && { semblables: lu.sigles }),
     };
