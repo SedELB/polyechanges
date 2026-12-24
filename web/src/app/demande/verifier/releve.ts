@@ -5,9 +5,12 @@ type Trimestre = number;
 
 const SAISONS: Record<string, number> = { hiver: 1, winter: 1, h: 1, ete: 2, summer: 2, e: 2, automne: 3, fall: 3, autumn: 3, a: 3 };
 const NOMS = ['', 'l’hiver', 'l’été', 'l’automne'];
-/** Une note de Poly, seule dans sa colonne. */
-const NOTE = /(?:^|\s)(A\*|[ABCD]\+?|F|S|R|Y|EX)(?=\s|$)/;
-const SIGLE = /\b[A-Z]{2,4}\s?\d{3,4}[A-Z]{0,2}\b/;
+/** Une note de Poly, seule dans sa colonne ; un « C » se lit parfois « c » sur une image. */
+const NOTE = /(?:^|\s)(A\*|[ABCDc]\+?|F|S|R|P|Y|EX)(?=\s|$)/;
+/** Un cours, en début de ligne. Sur une image, un chiffre du sigle peut manquer : la ligne compte, le sigle ne se montre pas. */
+const COURS = /^\W*([A-Z]{2,4}\s?\d{3,4}[A-Z]{0,2})\b(.*)$/;
+const SIGLE_SUR = /^[A-Z]{2,3}\d{4}[A-Z]{0,2}$/;
+const ecrireDate = new Intl.DateTimeFormat('fr-CA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const sansAccents = (t: string): string => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const nommer = (t: Trimestre): string => `${NOMS[t % 10]} ${Math.floor(t / 10)}`;
@@ -19,7 +22,8 @@ export function trimestres(texte: string): { quand: Trimestre; debut: number; fi
   const t = sansAccents(texte).toLowerCase();
   const mots = 'automne|hiver|ete|fall|autumn|winter|summer';
   const formes: [RegExp, (m: RegExpMatchArray) => [string, string]][] = [
-    [new RegExp(`\\b(${mots})\\s*[-:,]?\\s*(20\\d\\d)\\b`, 'g'), (m) => [m[2], String(SAISONS[m[1]])]],
+    // « Trimestre d'automne 2026 » : l'apostrophe se perd parfois sur une image.
+    [new RegExp(`\\b(?:d\\W?\\s?)?(${mots})\\s*[-:,]?\\s*(20\\d\\d)\\b`, 'g'), (m) => [m[2], String(SAISONS[m[1]])]],
     [new RegExp(`\\b(20\\d\\d)\\s*[-:,]?\\s*(${mots})\\b`, 'g'), (m) => [m[1], String(SAISONS[m[2]])]],
     [/\b([ahe])\s?-?(20\d\d)\b/g, (m) => [m[2], String(SAISONS[m[1]])]],
     [/\b(20[123]\d)([123])\b/g, (m) => [m[1], m[2]]],
@@ -29,21 +33,64 @@ export function trimestres(texte: string): { quand: Trimestre; debut: number; fi
     .sort((a, b) => a.debut - b.debut);
 }
 
-/** Le trimestre a-t-il des notes ? `null` si la mise en page ne permet pas de le dire. */
-function notes(texte: string, quand: Trimestre): boolean | null {
-  const lignes = sansAccents(texte).split('\n');
-  let dedans = false;
-  let cours = 0;
-  let notees = 0;
-  for (const ligne of lignes) {
-    const ici = trimestres(ligne);
-    if (ici.length > 0) dedans = ici.some((x) => x.quand === quand);
-    if (!dedans || !SIGLE.test(ligne)) continue;
-    cours++;
-    if (NOTE.test(ligne.replace(SIGLE, ' '))) notees++;
-  }
-  return cours === 0 ? null : notees > 0;
+interface CoursLu {
+  /** `null` quand il se lit mal. */
+  sigle: string | null;
+  credits: number;
+  note: boolean;
 }
+
+interface TrimestreLu {
+  /** Seulement sous « Choix de cours », où Poly met les cours qui n'ont pas encore de note. */
+  inscrit: boolean;
+  cours: CoursLu[];
+  /** Les crédits lus font le total imprimé (« 12 sur 15 ») : aucun cours n'a échappé à la lecture. */
+  tousLus: boolean;
+}
+
+/** Ce que le relevé dit d'un trimestre. */
+function lireTrimestre(texte: string, quand: Trimestre): TrimestreLu {
+  const cours: CoursLu[] = [];
+  let total = -1;
+  let choix = false;
+  let dedans = false;
+  let avecNotes = false;
+  for (const ligne of sansAccents(texte).split(/[\n\f]/)) {
+    if (/choix de cours/i.test(ligne)) choix = true;
+    const ici = trimestres(ligne);
+    if (ici.length > 0) {
+      dedans = ici.some((x) => x.quand === quand);
+      if (dedans && !choix) avecNotes = true;
+    }
+    if (!dedans) continue;
+    total = Number(/credits acquis\D*\d+\s+sur\s+(\d+)/i.exec(ligne)?.[1] ?? total);
+    const [, sigle, reste] = COURS.exec(ligne) ?? [];
+    if (!sigle) continue;
+    // Crédits, note, valeur, lien, moyenne du groupe : deux nombres à virgule, c'est un cours noté, même si la lettre se lit mal.
+    const note = NOTE.test(reste) || (reste.match(/\d[.,]\d\d\b/g) ?? []).length > 1;
+    cours.push({ sigle: SIGLE_SUR.test(sigle) ? sigle : null, credits: Number(/\s(\d{1,2})(?=\s|$)/.exec(reste)?.[1] ?? 0), note });
+  }
+  return { inscrit: choix && !avecNotes, cours, tousLus: cours.reduce((t, c) => t + c.credits, 0) === total };
+}
+
+/** « 3 septembre 2026 », la date d'émission du relevé, si elle se lit. */
+function emission(texte: string): string | null {
+  const [, annee, mois, jour] = /emission\W{0,4}(20\d\d)\s?[/-]\s?(\d\d)\s?[/-]\s?(\d\d)(?!\d)/i.exec(sansAccents(texte)) ?? [];
+  const date = new Date(`${annee}-${mois}-${jour}`);
+  return Number.isNaN(date.getTime()) ? null : ecrireDate.format(date);
+}
+
+/** La page qui manque, quand le relevé annonce « page 1 de 2 » et que le fichier est plus court. */
+function pageManquante(texte: string): string | null {
+  const vues = [...texte.matchAll(/\bpage\s+(\d)\s+(?:de|sur|of)\s+(\d)\b/gi)].map((m) => [Number(m[1]), Number(m[2])]);
+  const total = Math.max(0, ...vues.filter(([n, t]) => n >= 1 && n <= t).map(([, t]) => t));
+  if (total <= texte.split('\f').length) return null;
+  const absentes = Array.from({ length: total }, (_, i) => i + 1).filter((n) => !vues.some(([v]) => v === n));
+  return absentes.length === 1 ? `la page ${absentes[0]}` : 'des pages';
+}
+
+const majuscule = (t: string): string => t[0].toUpperCase() + t.slice(1);
+const liste = (t: string[]): string => t.join(', ').replace(/, ([^,]*)$/, ' et $1');
 
 export interface AttenduReleve {
   /** « l’automne 2026 », ou `null` s'il n'y a plus de dépôt à venir. */
@@ -51,40 +98,59 @@ export interface AttenduReleve {
   matricule: string;
 }
 
-/** Est-ce le bon relevé : un relevé de notes, à jour pour ce dépôt, à ce matricule. */
-export function controlerReleve(texte: string, attendu: AttenduReleve): Controle[] {
+/** Est-ce le bon relevé : complet, à jour pour ce dépôt, à ce matricule. `image` : lu sur un scan ou une photo, où un chiffre peut se lire mal. */
+export function controlerReleve(texte: string, attendu: AttenduReleve, image = false): Controle[] {
   if (texte.trim().length < 40)
-    return [{ etat: 'attention', texte: 'C’est une image : je ne peux pas la lire. Ajoute plutôt le PDF de ton dossier étudiant, ou vérifie toi-même qu’il est à jour.' }];
+    return [{ etat: 'attention', texte: 'Je n’arrive pas à lire cette image. Reprends-la bien droite et bien éclairée, ou ajoute le PDF de ton dossier étudiant.' }];
   const vus = trimestres(texte).map((t) => t.quand);
   if (vus.length === 0 || !/releve|bulletin|transcript|notes?\b|grades?\b|moyenne/i.test(sansAccents(texte)))
     return [{ etat: 'attention', texte: 'Ça ne ressemble pas à un relevé de notes : je n’y trouve ni notes ni trimestres.' }];
 
-  const controles: Controle[] = [];
+  const manque = pageManquante(texte);
+  const illisibles = texte.split('\f').flatMap((p, i) => (p.trim() === '' ? [i + 1] : []));
   const voulu = attendu.trimestre;
-  if (voulu) {
-    const quand = trimestreDe(voulu);
-    if (!vus.includes(quand)) {
-      const dernier = Math.max(...vus.filter((v) => v <= quand), 0);
-      controles.push({
-        etat: 'attention',
-        texte: `${voulu[0].toUpperCase()}${voulu.slice(1)} n’y est pas${dernier ? ` : il s’arrête à ${nommer(dernier)}` : ''}. Reprends-le quand tes notes sont sorties.`,
-      });
-    } else {
-      const lues = notes(texte, quand);
-      controles.push(
-        lues === true
-          ? { etat: 'ok', texte: `Tes notes de ${voulu} y sont.` }
-          : lues === false
-            ? { etat: 'attention', texte: `Tes cours de ${voulu} y sont, mais sans notes. Reprends-le quand elles sont sorties.` }
-            : { etat: 'ok', texte: `Il va jusqu’à ${voulu}.` },
-      );
-    }
+  // Ce qu'on cherche est peut-être sur la page qui manque, ou sur celle qui ne se lit pas.
+  const ailleurs = (!!manque || illisibles.length > 0) && !!voulu && !vus.includes(trimestreDe(voulu));
+  return [
+    ...(manque ? [{ etat: 'attention' as const, texte: `Il manque ${manque} : mets tout le relevé dans un seul PDF.` }] : []),
+    ...(illisibles.length > 0 && ailleurs
+      ? [{ etat: 'attention' as const, texte: `Je n’arrive pas à lire la page ${liste(illisibles.map(String))}. Vérifie que tes notes de ${voulu} y sont.` }]
+      : []),
+    ...(voulu && !ailleurs ? controlerTrimestre(texte, voulu, vus, image) : []),
+    ...controlerMatricule(texte, attendu.matricule.replace(/\s/g, ''), image),
+  ];
+}
+
+function controlerTrimestre(texte: string, voulu: string, vus: Trimestre[], image: boolean): Controle[] {
+  const quand = trimestreDe(voulu);
+  const emis = emission(texte);
+  const reprendre = 'Reprends-le dans ton dossier étudiant quand tes notes sont sorties.';
+  if (!vus.includes(quand)) {
+    const dernier = Math.max(...vus.filter((v) => v <= quand), 0);
+    return [{ etat: 'attention', texte: `${majuscule(voulu)} n’y est pas${dernier ? ` : il s’arrête à ${nommer(dernier)}` : ''}. ${reprendre}` }];
   }
-  const matricule = attendu.matricule.replace(/\s/g, '');
-  if (/^\d{5,9}$/.test(matricule)) {
-    const colle = texte.replace(/(?<=\d)[ \u00a0-](?=\d)/g, '');
-    if (colle.includes(matricule)) controles.push({ etat: 'ok', texte: 'C’est bien ton matricule.' });
-    else if (/matricule/i.test(texte)) controles.push({ etat: 'attention', texte: 'Le matricule n’est pas celui de ton contrat.' });
+  const { inscrit, cours, tousLus } = lireTrimestre(texte, quand);
+  const sansNote = cours.filter((c) => !c.note);
+  if (inscrit || (!image && cours.length > 0 && sansNote.length === cours.length))
+    return [{ etat: 'attention', texte: `${emis ? `Ce relevé date du ${emis} : tes` : 'Tes'} cours de ${voulu} y sont, mais pas encore tes notes. ${reprendre}` }];
+  if (sansNote.length === cours.length) return [{ etat: 'info', texte: `${majuscule(voulu)} y est, mais je n’arrive pas à lire tes notes. Vérifie qu’elles y sont.` }];
+  if (sansNote.length > 0) {
+    const sigles = sansNote.map((c) => c.sigle);
+    const lesquels = sigles.every((x) => x !== null) ? liste(sigles) : `${sansNote.length} cours`;
+    // Sur une image, c'est plus souvent une lettre mal lue qu'une note absente.
+    return [{ etat: image ? 'info' : 'attention', texte: `Pour ${voulu}, je ne vois pas de note à côté de ${lesquels}. Vérifie avant de l’envoyer.` }];
   }
-  return controles;
+  return [{ etat: 'ok', texte: `Tes notes de ${voulu} y sont${image && !tousLus ? '' : `, pour ${cours.length} cours`}.` }];
+}
+
+function controlerMatricule(texte: string, matricule: string, image: boolean): Controle[] {
+  if (!/^\d{5,9}$/.test(matricule)) return [];
+  if (texte.replace(/(?<=\d)[ \u00a0-](?=\d)/g, '').includes(matricule)) return [{ etat: 'ok', texte: 'C’est bien ton matricule.' }];
+  // Le bulletin de Poly n'écrit pas « matricule » : c'est son seul nombre de sept chiffres, répété sur chaque page.
+  const lus = [...texte.matchAll(/(?<![\d/.,-])\d{7}(?![\d/.,-])/g)].map((m) => m[0]);
+  if (!lus[0]) return [];
+  const sur = !image || lus.filter((l) => l === lus[0]).length > 1;
+  return sur
+    ? [{ etat: 'attention', texte: `Ce relevé porte le matricule ${lus[0]}, mais ton contrat dit ${matricule}.` }]
+    : [{ etat: 'info', texte: 'Je lis mal le matricule sur cette image. Vérifie que c’est le tien.' }];
 }

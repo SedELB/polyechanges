@@ -18,3 +18,5 @@ data/saved/
 # Documentation du projet (versionnée) ; le reste de docs/ demeure local
 !docs/interface.md
 !docs/decisions.md
+# Le lecteur de texte des images, copié de node_modules avant chaque lancement (web/copier-lecture.mjs)
+web/public/lecture/

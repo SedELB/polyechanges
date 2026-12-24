@@ -31,12 +31,19 @@ L'étudiant recopiait son plan à la main dans le contrat d'études. L'étape «
   l'étudiant peut confirmer lui-même. Un fichier qui ne s'ouvre pas est le seul refusé.
   - Signature : la page vierge est superposée au scan ou à la photo, et l'encre en trop est comptée dans chaque champ. Le site ne
     juge pas si c'est la bonne signature. Une photo très penchée n'est pas reconnue, et il le dit.
-  - Relevé : le trimestre attendu suit la date du jour et la période de dépôt. Un scan sans texte ne se lit pas.
+  - Relevé : le trimestre attendu suit la date du jour et la période de dépôt. Le bulletin de Poly, imprimé en PDF, est une image :
+    le site lit donc le texte des images. Poly y met sous « Choix de cours » les cours qui n'ont pas encore de note. Une lettre mal
+    lue sur une photo donne un avis, pas une alerte.
   - Langue : la note est comparée au texte de MoveOn seulement quand les deux se lisent sans ambiguïté.
   - Photo : un seul visage de face, format et taille. Aucune reconnaissance de personne.
 - **Bibliothèques ajoutées** : `pdfjs-dist` (lire les PDF) et `fflate` (ZIP), chargées au premier usage. Le modèle de visage vient de
   pico (Nenad Markuš, licence MIT, dans `web/public/modeles/`). Écarté : un service de reconnaissance en ligne, qui aurait reçu
   les documents personnels.
+- **Lecture des images** : `tesseract.js` et son modèle français (licences Apache 2.0 et MIT), servis par le site et copiés de
+  `node_modules` par `web/copier-lecture.mjs`. Environ 2 Mo compressés, au premier scan seulement. Écarté : `scribe.js` (AGPL).
+- **La preuve de langue s'affiche seulement si elle est demandée**, sans rien demander à l'étudiant. Poly la veut dès que les cours
+  ne sont pas donnés en français ; la carte disparaît donc quand tous les cours retenus sont publiés comme donnés en français et que
+  l'université n'exige rien. Une université qui n'en demande pas ne suffit pas : la règle de Poly reste (choix de l'utilisateur).
 - **Signature faite à l'ordinateur** : les pages de Poly n'en parlent pas ; le site conseille de signer à la main et de scanner.
 
 Sources : `data/preuves/contrat-etudes.md`.

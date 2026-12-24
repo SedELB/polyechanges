@@ -8,8 +8,8 @@ export type Lu =
   | { genre: 'illisible' }
   /** Une page à signer. `champs` : `null` si la page n'est pas reconnue, ou trop brouillée pour voir ce qui est écrit. */
   | { genre: 'signature'; reconnue: boolean; champs: Record<string, boolean> | null }
-  /** Le texte d'un PDF ; vide pour un scan ou une photo. */
-  | { genre: 'texte'; texte: string }
+  /** Le texte d'un document, pages séparées par `\f`. `image` : lu sur un scan ou une photo ; vide si rien ne s'y lit. */
+  | { genre: 'texte'; texte: string; image?: boolean }
   | { genre: 'photo'; largeur: number; hauteur: number; /** Hauteur de chaque visage, en part de la photo ; `null` si la recherche a échoué. */ visages: number[] | null };
 
 export interface Controle {

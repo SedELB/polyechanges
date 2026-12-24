@@ -29,6 +29,26 @@ export function exigence(texte: string, test: Test): number | null {
   return null;
 }
 
+/** Ce que dit une université qui n'attend pas de preuve d'un étudiant dont tous les cours sont en français. */
+const SANS_PREUVE = [
+  /^\s*(?:non|aucune?)\b/i,
+  /aucun certificat|pas de test|no certificate/i,
+  // Une demande pour les seuls cours en anglais.
+  /(?:cours|programmes?)\b[^.]*(?:en anglais|taught in english)|english[- ]taught/i,
+];
+const conseille = (t: string): boolean => /recomm[ae]nd/i.test(t) && !/exig|mandatory|requis|required|minimum/i.test(t);
+
+/**
+ * Faut-il une preuve de langue ? Poly la demande dès que les cours ne sont pas donnés en français, et l'université peut la
+ * demander en plus. Au moindre doute, oui : une pièce de trop vaut mieux qu'un dossier incomplet.
+ * `langues` : celles de chaque cours retenu, telles que publiées.
+ */
+export function preuveDemandee(langues: readonly (readonly string[] | null)[], demande: string | null): boolean {
+  const enFrancais = langues.length > 0 && langues.every((l) => l?.length === 1 && l[0] === 'fr');
+  if (!enFrancais) return true;
+  return demande !== null && !SANS_PREUVE.some((forme) => forme.test(demande)) && !conseille(demande);
+}
+
 /** L'université refuse-t-elle les tests de plus de deux ans ? */
 const deuxAns = (texte: string): boolean => /(?:2|two)\s+(?:ans|years?)/i.test(texte);
 
@@ -64,7 +84,7 @@ const ecrire = (test: string, n: number): string => (test === 'IELTS' ? n.toFixe
 
 /** Compare une attestation à ce que l'université demande. Tout ce qui ne se lit pas clairement est dit, pas deviné. */
 export function controlerLangue(texte: string, demande: string | null, jour: string): Controle[] {
-  if (texte.trim().length < 40) return [{ etat: 'info', texte: 'C’est une image : je ne peux pas lire la note. Compare-la à ce que l’université demande.' }];
+  if (texte.trim().length < 40) return [{ etat: 'info', texte: 'Je n’arrive pas à lire cette image. Compare ta note à ce que l’université demande.' }];
   const test = TESTS.find(([forme]) => forme.test(texte))?.[1];
   if (!test)
     return [{ etat: 'info', texte: 'Je n’y vois pas de test connu. Un relevé de cours de langue ou une lettre va aussi, mais une attestation officielle compte plus.' }];

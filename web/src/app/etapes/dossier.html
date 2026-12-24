@@ -191,18 +191,7 @@
                       <p><strong>{{ c.universite }} demande :</strong> {{ t.texte }} <app-source [source]="t.source" libelle="Répertoire MoveOn" /></p>
                     }
                   }
-                  @if (p.id === 'langue') {
-                    <label class="coche"
-                      ><input
-                        type="checkbox"
-                        [checked]="parcours.demande().sansLangue"
-                        (change)="parcours.majDemande({ sansLangue: $any($event.target).checked })"
-                      />Mes cours là-bas sont en français : rien à joindre</label
-                    >
-                  }
-                  @if (!p.inutile) {
-                    <ng-container [ngTemplateOutlet]="depots" [ngTemplateOutletContext]="{ $implicit: p }" />
-                  }
+                  <ng-container [ngTemplateOutlet]="depots" [ngTemplateOutletContext]="{ $implicit: p }" />
                   @if (p.id === 'guide') {
                     <ng-container [ngTemplateOutlet]="signer" />
                   }

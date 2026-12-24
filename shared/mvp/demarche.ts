@@ -94,7 +94,7 @@ export const PIECES: readonly Piece[] = [
   {
     id: 'langue',
     titre: 'Preuve de langue',
-    resume: 'Si les cours ne sont pas en français',
+    resume: 'Attestation, relevé de cours ou lettre',
     fichiers: ['langue'],
     faits: [
       preparer('Si la langue d’enseignement de l’établissement d’accueil est autre que le français, joignez à votre demande l’une ou l’autre des pièces suivantes (en ordre de préférence) :'),
