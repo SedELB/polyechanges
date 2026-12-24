@@ -95,8 +95,8 @@ async function main(): Promise<void> {
   );
   for (const c of collectes) {
     // Les titres traduits ne servent qu'à l'affichage : le calcul lit toujours les titres publiés.
-    const fichier = versFichierCoursHotes(c, ferme(c.universite), titresTraduits(lireCatalogue(c.universite)));
     const offre = lireOffre(c.universite);
+    const fichier = versFichierCoursHotes(c, ferme(c.universite), titresTraduits(lireCatalogue(c.universite), offre));
     ecrireJsonCompact(sortie(FICHIERS.coursHotes(c.universite)), offre ? { ...fichier, coursLibres: true } : fichier);
     if (offre) ecrireJsonCompact(sortie(FICHIERS.coursLibres(c.universite)), versCoursLibres(offre, fichier.cours, lireSemblables(c.universite)));
   }

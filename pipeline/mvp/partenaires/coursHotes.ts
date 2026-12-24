@@ -160,7 +160,7 @@ export function versCoursHote(c: CoursCollecte, cyclesSupFermes: boolean, titres
     id: c.code,
     code: codeAffiche(c.code),
     titre: traduit?.fr ?? c.titre,
-    ...(traduit && { titreOriginal: traduit.original }),
+    ...(traduit && { titreOriginal: traduit.original, ...(traduit.en && { titreAnglais: traduit.en }) }),
     credits: c.credits,
     heures: c.heures,
     ...(c.sourceHeures && { sourceHeures: c.sourceHeures }),

@@ -478,7 +478,7 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
       const ecrit = JSON.parse(readFileSync(join(DOSSIER_SORTIE, FICHIERS.coursHotes(c.universite)), 'utf8')) as FichierCoursHotes;
       const catalogue = lireCatalogue(c.universite);
       const complete = ajouterTraductions(sansCyclesSupAsie(ajouterCatalogue(c, catalogue, LISTES_DE_SESSION.has(c.universite))), traductions);
-      const refait = versFichierCoursHotes(complete, ferme(c.universite), titresTraduits(catalogue));
+      const refait = versFichierCoursHotes(complete, ferme(c.universite), titresTraduits(catalogue, lireOffre(c.universite)));
       const garder = (f: FichierCoursHotes): FichierCoursHotes => ({ ...f, cours: f.cours.filter((x) => !horsGit.has(x.id)) });
       expect(garder(ecrit)).toEqual(garder(lireOffre(c.universite) ? { ...refait, coursLibres: true } : refait));
     }
@@ -504,7 +504,7 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
   });
 
   it('affiche les titres coréens de KAIST en français, avec le titre publié à côté', () => {
-    const titres = titresTraduits(lireCatalogue('kaist-kr'));
+    const titres = titresTraduits(lireCatalogue('kaist-kr'), lireOffre('kaist-kr'));
     const { cours } = versFichierCoursHotes(de('kaist-kr'), true, titres);
     expect(cours.filter((c) => /\p{Script=Hangul}/u.test(c.titre))).toEqual([]);
     const algo = de('kaist-kr').cours.find((c) => c.code === 'CS.30000')!;
@@ -515,5 +515,17 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
     const infonuagique = cours.find((c) => c.code === 'EE.30024')!;
     expect(infonuagique.titre).toBe('Introduction to Cloud Computing');
     expect(infonuagique).not.toHaveProperty('titreOriginal');
+  });
+
+  it('garde le titre anglais que l’université publie, jamais notre propre traduction anglaise', () => {
+    const kaist = titresTraduits(lireCatalogue('kaist-kr'), lireOffre('kaist-kr'));
+    const ecrit = versFichierCoursHotes(de('kaist-kr'), true, kaist).cours.find((c) => c.code === 'CS.30800')!;
+    expect(ecrit).toMatchObject({ titreOriginal: '컴퓨터 그래픽스 개론', titreAnglais: 'Introduction to Computer Graphics' });
+    // Sans la liste officielle, le catalogue de KAIST n'a que notre traduction : elle ne passe pas pour un titre publié.
+    expect(titresTraduits(lireCatalogue('kaist-kr')).get('CS.30800')).not.toHaveProperty('en');
+    const snu = lireCatalogue('snu-kr');
+    const publies = snu.filter((c) => c.titre.langueOriginale !== 'en' && c.titre.enPublie);
+    expect(publies.length).toBeGreaterThan(0);
+    for (const c of publies) expect(titresTraduits(snu).get(c.code)?.en).toBe(c.titre.en);
   });
 });

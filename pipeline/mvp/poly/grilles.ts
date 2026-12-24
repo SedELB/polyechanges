@@ -18,6 +18,15 @@ export interface GrillesTranscrites {
   resume: { cohorte: string; concentration: string; cours: number }[];
 }
 
+/** Les mots coupés par un point (« Struct. de donn. »). */
+const coupes = (titre: string): number => titre.match(/\p{L}\.(?=\s|$)/gu)?.length ?? 0;
+
+/** Le titre de la page du programme en dit-il plus que celui de la grille ? Il lui arrive d'être le plus abrégé des deux. */
+export function plusComplet(page: string, grille: string): boolean {
+  const ecart = coupes(page) - coupes(grille);
+  return ecart < 0 || (ecart === 0 && page.length > grille.length);
+}
+
 /**
  * Lit la transcription de chaque grille du registre (`<dossier>/<cohorte>/<concentration>.json`), la convertit au
  * format du contrat et la contrôle avec la page officielle des cours. Une grille du registre sans transcription est
@@ -39,7 +48,15 @@ export function grillesTranscrites(
     // Un cours retiré de la page du programme n'a plus de description publiée : le site doit pouvoir le dire.
     const cours = grille.cours
       .filter((c) => !VERSIONS_ANGLAISES.has(c.sigle))
-      .map((c) => (page.has(c.sigle) ? c : { ...c, sansDescription: true as const }));
+      .map((c) => {
+        const p = page.get(c.sigle);
+        if (!p) return { ...c, sansDescription: true as const };
+        return {
+          ...c,
+          ...(p.lien.includes('/programmes/cours/') && { lien: p.lien }),
+          ...(plusComplet(p.titre, c.titre) && { titreComplet: p.titre }),
+        };
+      });
     sortie.grilles.push({ ...grille, cours });
     sortie.ecarts.push(...controlerGrille(t, page));
     sortie.resume.push({ cohorte: t.cohorte, concentration: t.concentration, cours: t.cours.length });
