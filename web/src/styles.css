@@ -447,6 +447,23 @@ main app-suite {
   font-weight: 600;
 }
 
+/* Un bouton qui se lit comme un lien : une action secondaire */
+.bouton-lien {
+  min-height: var(--cible);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primaire);
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.bouton-lien:hover {
+  text-decoration-thickness: 2px;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -581,6 +598,42 @@ input[type='search']:hover,
   color: var(--secondaire);
   font-size: var(--t-petit);
   font-weight: 400;
+}
+
+/* Fenêtre de confirmation */
+.confirmation {
+  max-width: min(30rem, calc(100vw - 2 * var(--e4)));
+  padding: var(--e5);
+  border: 0;
+  border-radius: var(--r-carte);
+  background: var(--surface);
+  color: var(--encre);
+  box-shadow: var(--o-dessus);
+}
+
+.confirmation::backdrop {
+  background: var(--voile);
+}
+
+.confirmation form {
+  display: grid;
+  gap: var(--e4);
+}
+
+.confirmation[open] {
+  animation: ouvre var(--d-moyen) var(--entree);
+}
+
+.bouton.danger {
+  border-color: var(--erreur);
+  color: var(--erreur);
+}
+
+@keyframes ouvre {
+  from {
+    opacity: 0;
+    transform: translateY(var(--e4));
+  }
 }
 
 /* Contenu ouvert à la demande */

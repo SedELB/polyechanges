@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, signal } from '@angular/core';
 import { MAX_HORS_GENIE, REGLES_CONTRAT, TRIMESTRES } from '@shared/mvp';
 import { SourceLien } from '../commun/source';
+import { CompteService } from '../compte/compte';
 import { DossierService } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
 import { type ChampRequis, type Contrat, erreurs } from './contrat';
@@ -118,7 +119,7 @@ const COORDONNEES: readonly { cle: Coordonnee; libelle: string; type: 'text' | '
         </p>
       </div>
     }
-    <p class="petit secondaire">Tes coordonnées restent dans ce navigateur.</p>
+    <p class="petit secondaire">{{ compte.ouvert() ? 'Tes coordonnées sont gardées dans ton compte.' : 'Tes coordonnées restent dans ce navigateur.' }}</p>
   `,
   styles: `
     :host {
@@ -135,6 +136,7 @@ const COORDONNEES: readonly { cle: Coordonnee; libelle: string; type: 'text' | '
 })
 export class FormulaireContrat {
   protected readonly parcours = inject(ParcoursService);
+  protected readonly compte = inject(CompteService);
   private readonly dossier = inject(DossierService);
   private readonly racine = inject<ElementRef<HTMLElement>>(ElementRef);
 

@@ -9,10 +9,29 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
   `data/preuves/` : adresses essayées et réponses obtenues.
 - **Télécharger poliment** : `robots.txt`, délai par hôte, aucun contournement de captcha ou de mur anti-robot.
   `polymtl.ca` bloque les robots : ses pages sont enregistrées à la main depuis un navigateur.
-- **Technologies gratuites**, site statique, sans compte.
+- **Technologies gratuites**, site statique. Le compte est facultatif.
 - **Rien de nominatif** : ni contact, ni courriel.
 - **Rien qui imite Polytechnique** : ni logo, ni rouge de Poly, sauf dans le contrat d'études, qui est son formulaire. La mention « Projet étudiant non officiel » est dans le README ;
   elle a quitté le site le 23 décembre 2026, à la demande de l'utilisateur.
+
+## 24 décembre 2026 : les comptes et le suivi des demandes
+
+Un étudiant prépare souvent plus d'une demande, sur plus d'un appareil. Un compte les garde ; sans compte, le site marche comme avant.
+- **Firebase, formule gratuite** : le site reste statique, et Google tient la connexion et la base. Écartés : MongoDB (il faut un serveur),
+  Supabase (la base gratuite s'arrête après 7 jours sans visite).
+- **Les fichiers ne vont jamais dans le compte** (relevé, CV, photo…) : ils restent dans le navigateur.
+- **Une demande = un dépôt à Poly** : un trimestre et jusqu'à trois universités en ordre, comme le formulaire de MoveON.
+- **Le site ne lit pas MoveON** : l'étudiant note lui-même qu'il a déposé, reçu une place ou fait approuver son contrat. Tout s'annule.
+- **La demande ouverte est le plan des six étapes** : rien d'autre n'a changé dans ces étapes. Les cours déjà faits et les coordonnées
+  servent à toutes les demandes.
+- **Le navigateur garde une copie** : le site s'ouvre sans attendre la base, et un changement fait hors ligne part plus tard. Entre deux
+  appareils, le dernier changement d'une demande gagne.
+- **Un compte par courriel n'envoie rien avant d'avoir confirmé son adresse** : on ne peut pas ouvrir un compte au nom d'un autre.
+- **Les règles de `firestore.rules` sont la seule protection de la base** : chacun chez soi, champs et tailles limités, dix demandes.
+  Elles ont leurs tests, avec l'émulateur de Firebase (`npm run regles`) ; GitHub ne les lance pas encore.
+- **Les demandes sont à Montréal, la connexion est traitée aux États-Unis** : Google n'offre pas d'autre lieu pour elle. La page « Ce qui
+  est gardé » le dit.
+- **Firebase (57 ko compressés) ne se télécharge que sur la page de connexion, ou pour quelqu'un qui est connecté.**
 
 ## 23 décembre 2026 : le dossier d'échange
 
