@@ -37,7 +37,7 @@ async function lireUniversite(id: string): Promise<void> {
 }
 
 const demandees = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-if (demandees.length === 0) throw new Error('Donne au moins un identifiant : npm run lire-offre -- snu-kr');
+if (demandees.length === 0) throw new Error('Donne au moins un identifiant : npm run lire-offre -- ncku-tw');
 const resultats = await Promise.allSettled(demandees.map(lireUniversite));
 resultats.forEach((r, i) => {
   if (r.status === 'rejected') console.error(`${demandees[i]} : ${r.reason instanceof Error ? r.reason.message.slice(0, 1500) : String(r.reason)}`);
