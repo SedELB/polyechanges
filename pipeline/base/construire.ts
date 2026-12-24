@@ -98,7 +98,7 @@ function remplirCours(db: Base, universite: string): void {
     });
     classer(lastInsertRowid, c);
   }
-  // L'offre complète (KAIST) : les cours pas encore dans la base s'ajoutent, sans lien.
+  // L'offre complète, si elle est collectée : les cours pas encore dans la base s'ajoutent, sans lien.
   const offre = lireOffre(universite);
   if (!offre) return;
   const connus = db.prepare('SELECT id AS rang, code AS id, titre_publie AS titre FROM cours WHERE universite = ?').all(universite) as { rang: number; id: string; titre: string }[];

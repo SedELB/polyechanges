@@ -27,13 +27,13 @@ export function dejaConnus(connus: Iterable<{ id: string; titre: string }>): (c:
 
 const SAISONS: Record<string, Saison> = { 1: 'printemps', 3: 'automne' };
 
-export function versCoursLibres(offre: FichierOffre, site: readonly CoursHote[], semblables: Semblables): FichierCoursLibres {
+export function versCoursLibres(offre: FichierOffre, site: readonly CoursHote[], semblables: Semblables | null): FichierCoursLibres {
   const idDuSite = dejaConnus(site.map((c) => ({ id: c.id, titre: c.titreOriginal ?? c.titre })));
   const parDepartement = new Map<string, CoursOffert[]>();
   for (const c of offre.cours.filter(ouvertEnEchange(offre.universite))) {
     // KAIST écrit « Physics » mais « Department of Mathematical Sciences » : sans ce début, la liste se trie bien.
     const nom = c.departement.replace(/^Department of /, '');
-    const lu = semblables.cours[c.id];
+    const lu = semblables?.cours[c.id];
     const publie: CoursOffert = {
       id: idDuSite(c),
       titre: c.titre,

@@ -284,7 +284,8 @@ export interface CoursOffert {
   id: string;
   /** Titre tel que publié. */
   titre: string;
-  credits: number;
+  /** `null` : non publiés. */
+  credits: number | null;
   /** Heures par semaine : cours, laboratoire ; deux zéros si elles ne sont pas publiées. */
   heures: [number, number];
   /** Saisons où il est offert, dans les sessions du fichier. */
