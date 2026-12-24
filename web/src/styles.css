@@ -463,7 +463,8 @@ select {
   cursor: pointer;
 }
 
-input[type='search'] {
+input[type='search'],
+.saisie {
   width: 100%;
   min-height: var(--e7);
   padding: var(--e1) var(--e4);
@@ -473,8 +474,13 @@ input[type='search'] {
 }
 
 select:hover,
-input[type='search']:hover {
+input[type='search']:hover,
+.saisie:hover {
   border-color: var(--encre);
+}
+
+[aria-invalid='true'] {
+  border: 2px solid var(--erreur);
 }
 
 /* Blocs ---------------------------------------------------------------------------------------------------- */

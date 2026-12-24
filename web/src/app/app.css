@@ -135,7 +135,7 @@ main:focus {
   bottom: 0;
   z-index: 16;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   border-top: 1px solid var(--ligne);
   background: var(--surface);
   padding-bottom: env(safe-area-inset-bottom);
@@ -166,11 +166,17 @@ main:focus {
   }
 
   .tete .page {
+    gap: var(--e2);
     min-height: var(--h-tete);
   }
 
   .etapes {
     display: block;
+  }
+
+  /* Six étapes tiennent sur une tablette. */
+  .etapes a {
+    font-size: var(--t-petit);
   }
 
   .barre {
@@ -180,10 +186,20 @@ main:focus {
 
 @media (min-width: 64em) {
   .etapes a {
-    padding-inline: var(--e3);
+    font-size: inherit;
   }
 
   .numero {
     display: grid;
+  }
+}
+
+@media (min-width: 80em) {
+  .tete .page {
+    gap: var(--e4);
+  }
+
+  .etapes a {
+    padding-inline: var(--e3);
   }
 }

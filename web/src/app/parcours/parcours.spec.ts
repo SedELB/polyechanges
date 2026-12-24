@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { CLE_CHOIX, CLE_PROFIL, CLE_RETENUS, CLE_UNIVERSITE, ParcoursService } from './parcours';
+import { CLE_CHOIX, CLE_DEMANDE, CLE_PROFIL, CLE_RETENUS, CLE_UNIVERSITE, ParcoursService } from './parcours';
 
 describe('ParcoursService', () => {
   beforeEach(() => {
@@ -132,5 +132,61 @@ describe('les cours choisis pour les cases', () => {
       orientation: null,
     });
     expect(lire({ dejaCompletes: [], aFaireEnEchange: [], auChoix: 'x' })).toEqual({ dejaCompletes: [], aFaireEnEchange: [] });
+  });
+});
+
+describe('le dossier et le plan reçu par lien', () => {
+  const CLE = 'LOG/A/x';
+  const PLAN = {
+    profil: { programme: 'LOG', cohorte: 'A', concentration: 'x' },
+    aFaireEnEchange: ['LOG3000', 'OPT1'],
+    auChoix: { 'section-1': ['OPT1'] },
+    orientation: null,
+    universite: 'kaist-kr',
+    retenus: { LOG3000: 'c1' },
+  };
+
+  beforeEach(() => {
+    localStorage.clear();
+    TestBed.resetTestingModule();
+  });
+
+  it('garde les réponses du dossier entre deux visites, et les efface avec le reste', () => {
+    TestBed.inject(ParcoursService).majDemande({ nom: 'Tremblay', trimestre: 'hiver-2028' });
+    TestBed.resetTestingModule();
+    const p = TestBed.inject(ParcoursService);
+    expect(p.demande()).toMatchObject({ nom: 'Tremblay', prenom: '', trimestre: 'hiver-2028' });
+    p.recommencer();
+    expect(p.demande().nom).toBe('');
+    expect(localStorage.getItem(CLE_DEMANDE)).toBeNull();
+  });
+
+  it('connaît les universités où un cours est retenu, pour cette grille seulement', () => {
+    localStorage.setItem(CLE_PROFIL, JSON.stringify(PLAN.profil));
+    localStorage.setItem(CLE_RETENUS, JSON.stringify({ [`${CLE}/kaist-kr`]: { A: 'c1' }, [`${CLE}/snu-kr`]: {}, 'LOG/B/x/postech-kr': { A: 'c1' } }));
+    expect(TestBed.inject(ParcoursService).universitesRetenues()).toEqual(['kaist-kr']);
+  });
+
+  it('ouvre un plan reçu sans toucher aux cours complétés, aux autres universités ni aux coordonnées, et s’annule', () => {
+    localStorage.setItem(CLE_PROFIL, JSON.stringify(PLAN.profil));
+    localStorage.setItem(CLE_UNIVERSITE, 'snu-kr');
+    localStorage.setItem(
+      CLE_CHOIX,
+      JSON.stringify({ [CLE]: { dejaCompletes: ['LOG1000', 'LOG3000'], aFaireEnEchange: ['LOG2000'], auChoix: { 'section-1': ['OPT9', 'OPT8'] } } }),
+    );
+    localStorage.setItem(CLE_RETENUS, JSON.stringify({ [`${CLE}/snu-kr`]: { LOG2000: 's1' } }));
+    const p = TestBed.inject(ParcoursService);
+    p.majDemande({ nom: 'Tremblay' });
+    const avant = p.photo();
+    p.ouvrirPlan(PLAN);
+    expect(p.choix().dejaCompletes).toEqual(['LOG1000']);
+    expect(p.choix().aFaireEnEchange).toEqual(['LOG3000', 'OPT1']);
+    expect(p.choix().auChoix).toEqual({ 'section-1': ['OPT1', 'OPT8'] });
+    expect(p.universite()).toBe('kaist-kr');
+    expect(p.retenus()).toEqual({ LOG3000: 'c1' });
+    expect(p.universitesRetenues()).toEqual(['snu-kr', 'kaist-kr']);
+    expect(p.demande().nom).toBe('Tremblay');
+    p.restaurer(avant);
+    expect(p.photo()).toEqual(avant);
   });
 });

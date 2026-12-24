@@ -17,6 +17,9 @@ Montréal, tu vois où partir et quels cours y faire, et chaque chiffre mène à
    notions couvertes, celles qui manquent, et le lien vers la description officielle. Tu retiens celui que tu veux.
 5. **Bilan.** Ton plan d'échange : cours retenus, crédits, sources et prochaine démarche, à imprimer, à enregistrer
    en PDF ou à copier en texte.
+6. **Dossier.** Le contrat d'études officiel de Poly rempli en PDF, le tableau des descriptifs de cours, les autres pièces à
+   joindre avec la règle de Poly, les dates pour ton calendrier et un lien pour partager ton plan. Tes coordonnées restent dans
+   ton navigateur ([preuves](data/preuves/contrat-etudes.md)).
 
 **Couvert aujourd'hui :** génie logiciel, 5 cohortes (28 grilles), 136 universités partenaires sur le globe, dont 24
 en Asie et 58 en Europe avec leurs cours. En Asie hors Corée du Sud, seuls les cours donnés en anglais sont repris ; en Europe,

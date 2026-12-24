@@ -147,7 +147,8 @@
 </div>
 
 @if (!manque() && dossier.correspondances() && retenus().length > 0) {
-  <app-suite [agit]="true" libelle="Imprimer ou garder en PDF" (action)="imprimer()">
+  <app-suite vers="/dossier" libelle="Préparer mon dossier">
     <strong>{{ retenus().length }}</strong> cours retenu{{ retenus().length > 1 ? 's' : '' }}
+    <button cote type="button" class="bouton" (click)="imprimer()">Imprimer</button>
   </app-suite>
 }

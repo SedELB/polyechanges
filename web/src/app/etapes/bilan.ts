@@ -10,7 +10,6 @@ import { Suite } from '../commun/suite';
 import { avisRelecture, HORS_LISTE } from '../correspondance/paire';
 import { ecartDeCharge } from '../grille/regles';
 import { DossierService, nomPays } from '../parcours/dossier';
-import { ParcoursService } from '../parcours/parcours';
 
 /** Étape 5 : le plan d'échange, à garder ou à imprimer. */
 @Component({
@@ -21,7 +20,6 @@ import { ParcoursService } from '../parcours/parcours';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EtapeBilan {
-  private readonly parcours = inject(ParcoursService);
   private readonly fenetre = inject(DOCUMENT).defaultView;
   private readonly messages = inject(MessagesService);
   protected readonly dossier = inject(DossierService);
@@ -33,13 +31,7 @@ export class EtapeBilan {
   protected readonly ecart = computed(() => ecartDeCharge(this.dossier.creditsRetenus()));
 
   /** Ce qui manque avant de pouvoir faire un bilan, ou `null`. */
-  protected readonly manque = computed(() => {
-    if (!this.parcours.cleGrille()) return { phrase: 'Commence par ton profil : il donne ta grille.', vers: '/profil', libelle: 'Compléter mon profil' };
-    if (!this.parcours.universite()) return { phrase: 'Il manque l’université où tu veux aller.', vers: '/universite', libelle: 'Choisir une université' };
-    if (this.dossier.grille() && this.dossier.enEchange().length === 0)
-      return { phrase: 'Coche au moins un cours « À faire en échange ».', vers: '/grille', libelle: 'Ouvrir ma grille' };
-    return null;
-  });
+  protected readonly manque = this.dossier.avantBilan;
 
   protected readonly retenus = computed(() =>
     this.dossier.lignes().flatMap(({ cours, retenu }) =>

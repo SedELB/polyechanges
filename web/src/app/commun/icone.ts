@@ -18,6 +18,7 @@ const TRACES = {
   universite: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
   cours: 'M4 8h13l-3-3M20 16H7l3 3',
   bilan: 'M6 3h9l4 4v14H6zM9 13l2 2 4-4',
+  dossier: 'M3 6h7l2 2h9v11H3z',
 } as const;
 
 export type NomIcone = keyof typeof TRACES;

@@ -15,6 +15,7 @@ const ECRANS = [
   ['universite', 'Choisis ton université', 'Université'],
   ['correspondance', 'Choisis tes cours d’accueil', 'Correspondance'],
   ['bilan', 'Ton plan d’échange', 'Bilan'],
+  ['dossier', 'Ton dossier d’échange', 'Dossier'],
 ];
 
 describe('App', () => {
@@ -38,7 +39,7 @@ describe('App', () => {
   }
   const texte = (e: Element | null | undefined) => e?.textContent?.replace(/\s+/g, ' ').trim();
 
-  it('montre les cinq étapes dans l’ordre, dans l’en-tête et dans la barre du bas', async () => {
+  it('montre les six étapes dans l’ordre, dans l’en-tête et dans la barre du bas', async () => {
     const { element } = await rendre();
     expect([...element.querySelectorAll('nav.etapes a')].map(texte)).toEqual([
       '1 Profil',
@@ -46,8 +47,9 @@ describe('App', () => {
       'Université (après 12 crédits à faire en échange)',
       '4 Correspondance',
       '5 Bilan',
+      '6 Dossier',
     ]);
-    expect([...element.querySelectorAll('nav.barre a')].map(texte)).toEqual(['Profil', 'Grille', 'Université', 'Cours', 'Bilan']);
+    expect([...element.querySelectorAll('nav.barre a')].map(texte)).toEqual(['Profil', 'Grille', 'Université', 'Cours', 'Bilan', 'Dossier']);
   });
 
   it('mène à chaque étape, marque l’étape courante et met le focus sur son titre', async () => {
