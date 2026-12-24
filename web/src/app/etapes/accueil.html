@@ -8,7 +8,11 @@
     <div class="actions">
       <a class="bouton principal" [routerLink]="'/' + prochaine().chemin">{{ entame() ? 'Reprendre' : 'Commencer' }}</a>
       @if (entame()) {
-        <button type="button" class="bouton" (click)="demander()">Recommencer</button>
+        @if (compte.ouvert()) {
+          <a class="bouton" routerLink="/demandes">Mes demandes</a>
+        } @else {
+          <button type="button" class="bouton" (click)="demander()">Recommencer</button>
+        }
         <span class="secondaire">Prochaine étape : {{ prochaine().titre }}</span>
       }
     </div>
@@ -44,8 +48,15 @@
         <p>{{ programmes() || 'Programmes : Non disponible' }}. {{ etendue() ?? 'Universités : Non disponible' }}.</p>
       </li>
       <li>
-        <h3>Tes choix restent chez toi</h3>
-        <p>Pas de compte&nbsp;: ils sont gardés dans ce navigateur seulement.</p>
+        @if (compte.possible) {
+          <h3>Avec ou sans compte</h3>
+          <p>
+            Sans compte, tes choix restent dans ce navigateur seulement. <a routerLink="/confidentialite">Avec un compte, voici ce qui est gardé</a>.
+          </p>
+        } @else {
+          <h3>Tes choix restent chez toi</h3>
+          <p>Pas de compte&nbsp;: ils sont gardés dans ce navigateur seulement.</p>
+        }
       </li>
     </ul>
   </section>

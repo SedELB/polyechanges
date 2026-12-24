@@ -1,0 +1,53 @@
+rules_version = '2';
+
+// Chacun lit et écrit seulement son compte et ses demandes, une fois son courriel confirmé. Tout le reste est refusé.
+// Ces règles sont la seule protection de la base : le site n'a pas de serveur. Leurs tests : web/regles.test.mjs.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function proprietaire(uid) {
+      return request.auth != null && request.auth.uid == uid && request.auth.token.email_verified == true;
+    }
+
+    function court(v) {
+      return v is string && v.size() <= 200;
+    }
+
+    function courtOuNul(v) {
+      return v == null || court(v);
+    }
+
+    function compteValide(d) {
+      return d.keys().hasOnly(['nom', 'prenom', 'matricule', 'courriel', 'sigleProgramme', 'programme', 'cohorte', 'concentration', 'faits', 'modifieLe'])
+        && court(d.nom) && court(d.prenom) && court(d.matricule) && court(d.courriel) && court(d.sigleProgramme)
+        && courtOuNul(d.programme) && courtOuNul(d.cohorte) && courtOuNul(d.concentration)
+        && d.faits is string && d.faits.size() <= 50000
+        && d.modifieLe is number;
+    }
+
+    function choixValides(c) {
+      return c is list && c.size() <= 3
+        && (c.size() < 1 || court(c[0])) && (c.size() < 2 || court(c[1])) && (c.size() < 3 || court(c[2]));
+    }
+
+    function demandeValide(d) {
+      return d.keys().hasOnly(['trimestre', 'choix', 'etape', 'prise', 'deposeLe', 'plan', 'creeLe', 'modifieLe'])
+        && court(d.trimestre)
+        && choixValides(d.choix)
+        && d.etape in ['preparation', 'deposee', 'place', 'refusee', 'approuvee']
+        && courtOuNul(d.prise) && courtOuNul(d.deposeLe)
+        && d.plan is string && d.plan.size() <= 100000
+        && d.creeLe is number && d.modifieLe is number;
+    }
+
+    match /comptes/{uid} {
+      allow get, delete: if proprietaire(uid);
+      allow create, update: if proprietaire(uid) && compteValide(request.resource.data);
+
+      // Dix demandes au plus : elles sont numérotées de 1 à 10.
+      match /demandes/{numero} {
+        allow read, delete: if proprietaire(uid);
+        allow create, update: if proprietaire(uid) && numero.matches('^([1-9]|10)$') && demandeValide(request.resource.data);
+      }
+    }
+  }
+}

@@ -43,7 +43,7 @@ export const CLE_RETENUS = 'polyechanges.retenus';
 /** Coordonnées et réponses du dossier : dans ce navigateur seulement. */
 export const CLE_DEMANDE = 'polyechanges.demande';
 
-const PROFIL_VIDE: Profil = { programme: null, cohorte: null, concentration: null };
+export const PROFIL_VIDE: Profil = { programme: null, cohorte: null, concentration: null };
 export const CHOIX_VIDE: ChoixGrille = { dejaCompletes: [], aFaireEnEchange: [] };
 const RETENUS_VIDES: Retenus = {};
 
@@ -57,6 +57,61 @@ const aJour = (sigle: string): string => REMPLACES[sigle] ?? sigle;
 const texteOuNull = (v: unknown): string | null => (typeof v === 'string' && v !== '' ? v : null);
 const sigles = (v: unknown): string[] => (Array.isArray(v) ? v.filter((s): s is string => typeof s === 'string') : []);
 
+/** Clé de la grille d'un profil (`programme/cohorte/concentration`), `null` s'il est incomplet. */
+export const cleDe = ({ programme, cohorte, concentration }: Profil): string | null =>
+  programme && cohorte && concentration ? `${programme}/${cohorte}/${concentration}` : null;
+
+/** Les universités où au moins un cours est retenu pour une grille. */
+export function universitesDe(cleGrille: string | null, retenus: Record<string, Retenus>): string[] {
+  const debut = `${cleGrille}/`;
+  return Object.entries(retenus).flatMap(([cle, r]) => (cle.startsWith(debut) && Object.keys(r).length > 0 ? [cle.slice(debut.length)] : []));
+}
+
+/* Relire des choix gardés (dans le navigateur ou dans le compte) : ce qui est illisible est ignoré. */
+
+export function lireProfil(brut: unknown): Profil {
+  if (!brut || typeof brut !== 'object') return PROFIL_VIDE;
+  const o = brut as Record<string, unknown>;
+  const concentration = texteOuNull(o['concentration']);
+  return {
+    programme: texteOuNull(o['programme']),
+    cohorte: texteOuNull(o['cohorte']),
+    concentration: concentration && concentrationRetiree(concentration) ? null : concentration,
+  };
+}
+
+export function lireChoix(brut: unknown): Record<string, ChoixGrille> {
+  if (!brut || typeof brut !== 'object' || Array.isArray(brut)) return {};
+  const resultat: Record<string, ChoixGrille> = {};
+  for (const [cle, valeur] of Object.entries(brut as Record<string, unknown>)) {
+    if (!valeur || typeof valeur !== 'object') continue;
+    const v = valeur as Record<string, unknown>;
+    const auChoix = v['auChoix'];
+    const dejaCompletes = [...new Set(sigles(v['dejaCompletes']).map(aJour))];
+    resultat[cle] = {
+      dejaCompletes,
+      aFaireEnEchange: [...new Set(sigles(v['aFaireEnEchange']).map(aJour))].filter((s) => !dejaCompletes.includes(s)),
+      ...(!!auChoix && typeof auChoix === 'object' && {
+        auChoix: Object.fromEntries(Object.entries(auChoix).map(([c, l]) => [c, sigles(l)])),
+        orientation: texteOuNull(v['orientation']),
+      }),
+    };
+  }
+  return resultat;
+}
+
+export function lireRetenus(brut: unknown): Record<string, Retenus> {
+  if (!brut || typeof brut !== 'object' || Array.isArray(brut)) return {};
+  const resultat: Record<string, Retenus> = {};
+  for (const [cle, valeur] of Object.entries(brut as Record<string, unknown>)) {
+    if (!valeur || typeof valeur !== 'object') continue;
+    const retenus = Object.entries(valeur).filter((e): e is [string, string] => typeof e[1] === 'string');
+    // Le choix fait pour le cours gardé l'emporte sur celui de son double.
+    resultat[cle] = { ...Object.fromEntries(retenus.map(([s, hote]) => [aJour(s), hote])), ...Object.fromEntries(retenus.filter(([s]) => aJour(s) === s)) };
+  }
+  return resultat;
+}
+
 /**
  * Le parcours de l'étudiant : profil, cours cochés (une liste par grille), université choisie pour la correspondance et
  * cours retenus (par grille et par université). Chaque changement est gardé en localStorage ; une valeur illisible est ignorée.
@@ -65,11 +120,11 @@ const sigles = (v: unknown): string[] => (Array.isArray(v) ? v.filter((s): s is 
 export class ParcoursService {
   private readonly stockage = inject(DOCUMENT).defaultView?.localStorage ?? null;
 
-  private readonly profilEtat = signal<Profil>(this.lireProfil());
-  private readonly choixEtat = signal<Record<string, ChoixGrille>>(this.lireChoix());
+  private readonly profilEtat = signal<Profil>(lireProfil(this.lireJson(CLE_PROFIL)));
+  private readonly choixEtat = signal<Record<string, ChoixGrille>>(lireChoix(this.lireJson(CLE_CHOIX)));
   private readonly universiteEtat = signal<string | null>(texteOuNull(this.lire(CLE_UNIVERSITE)));
 
-  private readonly retenusEtat = signal<Record<string, Retenus>>(this.lireRetenus());
+  private readonly retenusEtat = signal<Record<string, Retenus>>(lireRetenus(this.lireJson(CLE_RETENUS)));
 
   private readonly demandeEtat = signal<Demande>(lireDemande(this.lireJson(CLE_DEMANDE)));
 
@@ -78,10 +133,7 @@ export class ParcoursService {
   readonly demande = this.demandeEtat.asReadonly();
 
   /** Clé de la grille du profil (`programme/cohorte/concentration`), `null` si le profil est incomplet. */
-  readonly cleGrille = computed(() => {
-    const { programme, cohorte, concentration } = this.profilEtat();
-    return programme && cohorte && concentration ? `${programme}/${cohorte}/${concentration}` : null;
-  });
+  readonly cleGrille = computed(() => cleDe(this.profilEtat()));
 
   /** Les cours cochés dans la grille du profil. */
   readonly choix = computed<ChoixGrille>(() => {
@@ -102,10 +154,7 @@ export class ParcoursService {
   });
 
   /** Les universités où au moins un cours est retenu pour cette grille : un contrat d'études chacune. */
-  readonly universitesRetenues = computed(() => {
-    const debut = `${this.cleGrille()}/`;
-    return Object.entries(this.retenusEtat()).flatMap(([cle, r]) => (cle.startsWith(debut) && Object.keys(r).length > 0 ? [cle.slice(debut.length)] : []));
-  });
+  readonly universitesRetenues = computed(() => universitesDe(this.cleGrille(), this.retenusEtat()));
 
   /** Photo des choix, à redonner à `restaurer` pour annuler ce qui a suivi. */
   photo(): EtatParcours {
@@ -215,52 +264,6 @@ export class ParcoursService {
   private majProfil(profil: Profil): void {
     this.profilEtat.set(profil);
     this.ecrire(CLE_PROFIL, JSON.stringify(profil));
-  }
-
-  private lireProfil(): Profil {
-    const brut = this.lireJson(CLE_PROFIL);
-    if (!brut || typeof brut !== 'object') return PROFIL_VIDE;
-    const o = brut as Record<string, unknown>;
-    const concentration = texteOuNull(o['concentration']);
-    return {
-      programme: texteOuNull(o['programme']),
-      cohorte: texteOuNull(o['cohorte']),
-      concentration: concentration && concentrationRetiree(concentration) ? null : concentration,
-    };
-  }
-
-  private lireChoix(): Record<string, ChoixGrille> {
-    const brut = this.lireJson(CLE_CHOIX);
-    if (!brut || typeof brut !== 'object' || Array.isArray(brut)) return {};
-    const resultat: Record<string, ChoixGrille> = {};
-    for (const [cle, valeur] of Object.entries(brut as Record<string, unknown>)) {
-      if (!valeur || typeof valeur !== 'object') continue;
-      const v = valeur as Record<string, unknown>;
-      const auChoix = v['auChoix'];
-      const dejaCompletes = [...new Set(sigles(v['dejaCompletes']).map(aJour))];
-      resultat[cle] = {
-        dejaCompletes,
-        aFaireEnEchange: [...new Set(sigles(v['aFaireEnEchange']).map(aJour))].filter((s) => !dejaCompletes.includes(s)),
-        ...(!!auChoix && typeof auChoix === 'object' && {
-          auChoix: Object.fromEntries(Object.entries(auChoix).map(([c, l]) => [c, sigles(l)])),
-          orientation: texteOuNull(v['orientation']),
-        }),
-      };
-    }
-    return resultat;
-  }
-
-  private lireRetenus(): Record<string, Retenus> {
-    const brut = this.lireJson(CLE_RETENUS);
-    if (!brut || typeof brut !== 'object' || Array.isArray(brut)) return {};
-    const resultat: Record<string, Retenus> = {};
-    for (const [cle, valeur] of Object.entries(brut as Record<string, unknown>)) {
-      if (!valeur || typeof valeur !== 'object') continue;
-      const retenus = Object.entries(valeur).filter((e): e is [string, string] => typeof e[1] === 'string');
-      // Le choix fait pour le cours gardé l'emporte sur celui de son double.
-      resultat[cle] = { ...Object.fromEntries(retenus.map(([s, hote]) => [aJour(s), hote])), ...Object.fromEntries(retenus.filter(([s]) => aJour(s) === s)) };
-    }
-    return resultat;
   }
 
   private lireJson(cle: string): unknown {

@@ -19,7 +19,10 @@ Montréal, tu vois où partir et quels cours y faire, et chaque chiffre mène à
    en PDF ou à copier en texte.
 6. **Dossier.** Le contrat d'études officiel de Poly et le tableau des descriptifs, déjà remplis. Tu ajoutes le reste (pages
    signées, relevé, CV, lettre, preuve de langue, photo) ; le site vérifie chaque fichier, réunit tout dans un ZIP, puis montre la
-   suite. Tes coordonnées et tes fichiers restent dans ton navigateur ([preuves](data/preuves/contrat-etudes.md)).
+   suite. Tes fichiers restent dans ton navigateur ([preuves](data/preuves/contrat-etudes.md)).
+
+**Un compte, si tu veux.** Il garde ton plan d'un appareil à l'autre, permet de préparer plusieurs demandes (jusqu'à trois universités
+chacune, en ordre) et de noter où en est chacune, du dépôt au contrat approuvé. Sans compte, rien n'est envoyé.
 
 **Couvert aujourd'hui :** génie logiciel, 5 cohortes (28 grilles), 136 universités partenaires sur le globe, dont 24
 en Asie et 58 en Europe avec leurs cours. En Asie hors Corée du Sud, seuls les cours donnés en anglais sont repris ; en Europe,
@@ -39,7 +42,8 @@ flowchart LR
   E --> F[web/<br>site Angular statique]
 ```
 
-- **Aucun serveur, aucun compte.** Tout est calculé à l'avance et publié en JSON. Les choix restent dans le navigateur.
+- **Aucun serveur à tenir.** Tout est calculé à l'avance et publié en JSON. Sans compte, les choix restent dans le navigateur ; avec un
+  compte, ils vont chez Firebase, protégés par [`firestore.rules`](firestore.rules).
 - **Un contrat commun.** Les types de `shared/mvp/` servent au calcul et au site.
 - **Rien d'inventé.** Chaque donnée garde son adresse et sa date de consultation. Une donnée introuvable s'affiche
   « Non disponible », avec la preuve de la recherche dans [`data/preuves/`](data/preuves).
@@ -130,6 +134,27 @@ npm run dev        # http://localhost:4200
 | `npm run offre-kaist` | Relit toute l'offre de cours de KAIST, poliment |
 | `npm run offre` | Publie sur le site les offres complètes de `data/offre/`, sans rien télécharger |
 | `npm run lire-europe -- <universite>` | Relit le catalogue officiel d'une université d'Europe, poliment |
+| `npm run regles` | Attaque les règles de sécurité des comptes dans l'émulateur de Firebase (demande Java 25 ou plus) |
+
+## Ouvrir les comptes
+
+Les comptes sont fermés tant que [`web/src/app/compte/config.ts`](web/src/app/compte/config.ts) dit `null` : le bouton « Se connecter »
+n'apparaît pas. Pour les ouvrir, une seule fois, dans la [console Firebase](https://console.firebase.google.com) (formule Spark, sans carte) :
+
+1. Crée un projet, sans Google Analytics. L'adresse de contact du projet se voit dans la fenêtre de Google : prends-en une du projet.
+2. **Authentication** : active « Adresse e-mail/Mot de passe » et « Google ». Dans les paramètres, demande 12 caractères au moins et ajoute
+   l'adresse du site (`sedelb.github.io`) aux domaines autorisés.
+3. **Firestore** : crée la base à Montréal (`northamerica-northeast1`, définitif), en mode production. Colle le contenu de `firestore.rules`
+   dans l'onglet « Règles », puis publie-le.
+4. Ajoute une application Web, et copie sa configuration dans `config.ts` : `{ projet: { apiKey: '…', authDomain: '…', projectId: '…', appId: '…' } }`.
+   Elle est publique par nature ; ce sont les règles qui protègent les données.
+
+Pour essayer les comptes sans projet, sur ton ordinateur seulement (demande Java 25 ou plus) :
+
+```sh
+npx firebase-tools@16.0.1 emulators:start --project demo-polyechanges
+npm run start -w web -- --configuration emulateur
+```
 
 ## Où regarder
 

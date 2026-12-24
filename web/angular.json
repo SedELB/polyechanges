@@ -49,6 +49,9 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "emulateur": {
+              "fileReplacements": [{ "replace": "src/app/compte/config.ts", "with": "src/app/compte/config.emulateur.ts" }]
             }
           },
           "defaultConfiguration": "production"
@@ -61,6 +64,9 @@
             },
             "development": {
               "buildTarget": "web:build:development"
+            },
+            "emulateur": {
+              "buildTarget": "web:build:development,emulateur"
             }
           },
           "defaultConfiguration": "development"
