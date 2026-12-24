@@ -2,14 +2,23 @@ import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FICHIERS_EXEMPLE } from '../../testing/servir';
 import { monter, texte } from '../../testing/monter';
+import { FichiersService } from '../demande/fichiers';
 import { decoder } from '../demande/partage';
+import { LecteurFichiers } from '../demande/verifier/lecteur';
+import type { Lu } from '../demande/verifier/lu';
 import { ParcoursService } from '../parcours/parcours';
 import { EtapeDossier } from './dossier';
 
 const PLAN = { aFaireEnEchange: ['EXM1000', 'EXM2000'], universite: 'exemple-aa', retenus: { EXM1000: 'h1' } };
 
 describe('EtapeDossier', () => {
-  beforeEach(() => vi.useFakeTimers({ now: new Date('2027-01-05T12:00:00'), toFake: ['Date'] }));
+  /** Ce que le lecteur rend : dessiner un PDF demande un vrai navigateur. */
+  let lire: (id: string) => Lu;
+  beforeEach(() => {
+    vi.useFakeTimers({ now: new Date('2027-01-05T12:00:00'), toFake: ['Date'] });
+    lire = () => ({ genre: 'rien' });
+    vi.spyOn(LecteurFichiers.prototype, 'lire').mockImplementation(async (id) => lire(id));
+  });
   afterEach(() => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
@@ -73,7 +82,7 @@ describe('EtapeDossier', () => {
     await attendre();
     const apercu = [...element.querySelectorAll('app-apercu-contrat text')].map(texte);
     expect(apercu).toEqual(expect.arrayContaining(['Tremblay', 'Camille', '1234567', 'H1', 'EXM1000', '6']));
-    expect(lignes(element)[0]).toContain('Prêt');
+    expect(lignes(element)[0]).toContain('À signer');
     expect(TestBed.inject(ParcoursService).demande()).toMatchObject({ nom: 'Tremblay', credits: { 'exemple-aa/h1': '6' } });
 
     const fichiers = telechargements();
@@ -96,13 +105,112 @@ describe('EtapeDossier', () => {
     });
   });
 
-  it('coche une pièce à joindre, et donne la règle de Poly avec sa source', async () => {
-    const { element, attendre } = await monter(EtapeDossier, { ...PLAN, adresse: 'piece=photo' });
+  it('la preuve de langue ne compte pas quand les cours sont en français', async () => {
+    const { element, attendre } = await monter(EtapeDossier, { ...PLAN, adresse: 'piece=langue' });
     expect(element.querySelector('.regles a')?.getAttribute('href')).toMatch(/^https:\/\/(www|etudiant)\.polymtl\.ca\//);
-    element.querySelector<HTMLInputElement>('.case input')!.click();
+    element.querySelector<HTMLInputElement>('.coche input')!.click();
     await attendre();
-    expect(TestBed.inject(ParcoursService).demande().pretes).toEqual(['photo']);
+    expect(TestBed.inject(ParcoursService).demande().sansLangue).toBe(true);
+    expect(element.querySelector('app-depot-fichier')).toBeNull();
     expect(texte(element.querySelector('app-suite'))).toContain('2 pièces prêtes sur 7');
+  });
+
+  const mettre = (element: HTMLElement, fichier: File, rang = 0) => {
+    const champ = element.querySelectorAll<HTMLInputElement>('app-depot-fichier input[type=file]')[rang];
+    Object.defineProperty(champ, 'files', { value: [fichier], configurable: true });
+    champ.dispatchEvent(new Event('change'));
+  };
+  const pdf = (nom: string) => new File(['%PDF-1.7'], nom, { type: 'application/pdf' });
+
+  it('refuse un mauvais format, et dit lequel prendre', async () => {
+    const { element, attendre } = await monter(EtapeDossier, { ...PLAN, adresse: 'piece=photo' });
+    mettre(element, new File(['x'], 'moi.heic'));
+    await attendre();
+    expect(texte(element.querySelector('app-depot-fichier .erreur'))).toBe('Ce format ne va pas : choisis un fichier JPG ou PNG.');
+    expect(TestBed.inject(FichiersService).tous()).toEqual({});
+  });
+
+  it('un relevé sans le dernier trimestre reste à vérifier, jusqu’à ce que l’étudiant le confirme', async () => {
+    lire = () => ({ genre: 'texte', texte: 'Relevé de notes\nHiver 2026\nINF1005C Programmation 3 A' });
+    const { element, attendre } = await monter(EtapeDossier, { ...PLAN, adresse: 'piece=releve' });
+    mettre(element, pdf('releve.pdf'));
+    await vi.waitFor(async () => {
+      await attendre();
+      expect(texte(element.querySelector('.controles'))).toContain('L’automne 2026 n’y est pas : il s’arrête à l’hiver 2026.');
+    });
+    expect(lignes(element)[3]).toContain('À vérifier');
+    element.querySelector<HTMLInputElement>('app-depot-fichier .coche input')!.click();
+    await attendre();
+    expect(lignes(element)[3]).toContain('Prêt');
+    const { retirer } = { retirer: [...element.querySelectorAll('button')].find((b) => texte(b).startsWith('Retirer'))! };
+    retirer.click();
+    await attendre();
+    expect(lignes(element)[3]).toContain('À ajouter');
+  });
+
+  it('un contrat signé avant un changement de plan est à refaire', async () => {
+    lire = () => ({ genre: 'signature', reconnue: true, champs: { signature: true, date: true } });
+    const { element, attendre } = await monter(EtapeDossier, PLAN);
+    ecrire(element, 'c-nom', 'Tremblay');
+    ecrire(element, 'c-prenom', 'Camille');
+    ecrire(element, 'c-matricule', '1234567');
+    ecrire(element, 'c-courriel', 'camille@exemple.ca');
+    await attendre();
+    mettre(element, pdf('signe.pdf'));
+    await vi.waitFor(async () => {
+      await attendre();
+      expect(lignes(element)[0]).toContain('Prêt');
+    });
+    ecrire(element, 'c-matricule', '7654321');
+    await attendre();
+    expect(texte(element.querySelector('.controles'))).toContain('Ton plan a changé depuis ce contrat');
+    expect(lignes(element)[0]).toContain('À vérifier');
+  });
+
+  it('quand tout est là, télécharge un ZIP bien nommé puis montre la suite', async () => {
+    lire = (id) =>
+      id === 'contrat' || id === 'guide'
+        ? { genre: 'signature', reconnue: true, champs: { signature: true, date: true, moins15: true, plus15: false } }
+        : id === 'releve'
+          ? { genre: 'texte', texte: 'Relevé de notes, matricule 1234567\nAutomne 2026\nINF2010 Structures de données 3 A' }
+          : id === 'photo'
+            ? { genre: 'photo', largeur: 600, hauteur: 800, visages: [0.5] }
+            : { genre: 'rien' };
+    const { element, attendre, cliquer, bouton } = await monter(EtapeDossier, PLAN);
+    ecrire(element, 'c-nom', 'Tremblay');
+    ecrire(element, 'c-prenom', 'Camille');
+    ecrire(element, 'c-matricule', '1234567');
+    ecrire(element, 'c-courriel', 'camille@exemple.ca');
+    TestBed.inject(ParcoursService).majDemande({ sansLangue: true });
+    await attendre();
+    const service = TestBed.inject(FichiersService);
+    mettre(element, pdf('signe.pdf'));
+    for (const id of ['guide', 'releve', 'cv', 'lettre'] as const) await service.ajouter(id, id, pdf(`${id}.PDF`));
+    await attendre();
+    expect(texte(element.querySelector('app-suite'))).toContain('6 pièces prêtes sur 7');
+    await service.ajouter('photo', 'photo', new File(['x'], 'moi.jpeg'));
+    await attendre();
+    expect(texte(element.querySelector('app-suite'))).toContain('7 pièces prêtes sur 7');
+
+    const contenus: Blob[] = [];
+    const fichiers = telechargements(contenus);
+    await cliquer(bouton('Télécharger mon dossier'));
+    await vi.waitFor(async () => {
+      await attendre();
+      expect(fichiers).toEqual([['dossier-echange-exemple-aa-automne-2027.zip', 'application/zip']]);
+      expect(texte(element.querySelector('#titre-apres'))).toBe('Après le dépôt');
+    });
+    const { unzipSync } = await import('fflate');
+    expect(Object.keys(unzipSync(new Uint8Array(await contenus[0].arrayBuffer())))).toEqual([
+      '1-contrat-etudes-signe.pdf',
+      '2-tableau-descriptif-cours.pdf',
+      '3-guide-contrats-page-2-signee.pdf',
+      '4-releve-de-notes.pdf',
+      '5-cv.pdf',
+      '6-lettre-de-motivation.pdf',
+      '7-photo.jpg',
+    ]);
+    expect(texte(element.querySelector('.suite'))).toContain('du 4 au 18 janvier 2027 Remplis la demande sur MoveON');
   });
 
   it('copie un lien du plan sans les coordonnées', async () => {
@@ -118,10 +226,10 @@ describe('EtapeDossier', () => {
   });
 
   /** Garde ce que le site fait télécharger : nom et type. */
-  function telechargements(): string[][] {
+  function telechargements(contenus: Blob[] = []): string[][] {
     const pris: string[][] = [];
     let type = '';
-    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: (b: Blob) => ((type = b.type), 'blob:x'), revokeObjectURL: () => undefined }));
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: (b: Blob) => (contenus.push(b), (type = b.type), 'blob:x'), revokeObjectURL: () => undefined }));
     vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
       pris.push([this.download, type]);
     });

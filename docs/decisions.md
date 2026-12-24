@@ -25,6 +25,20 @@ L'étudiant recopiait son plan à la main dans le contrat d'études. L'étape «
 - **Le lien de partage** porte le plan, jamais les coordonnées ni les cours déjà faits.
 - Le contrat prend le titre anglais publié par l'université, et le titre complet de Poly quand la grille l'abrège.
 
+- **L'étudiant ajoute ses fichiers** (contrat signé, page 2 du guide, relevé, CV, lettre, preuve de langue, photo) ; ils restent
+  dans son navigateur (IndexedDB). Quand tout est prêt, le site en fait un seul ZIP et montre la suite.
+- **Chaque fichier est vérifié, sans jamais bloquer** : le site dit ce qu'il a vu, ce qui manque, ou qu'il ne peut pas le dire ;
+  l'étudiant peut confirmer lui-même. Un fichier qui ne s'ouvre pas est le seul refusé.
+  - Signature : la page vierge est superposée au scan ou à la photo, et l'encre en trop est comptée dans chaque champ. Le site ne
+    juge pas si c'est la bonne signature. Une photo très penchée n'est pas reconnue, et il le dit.
+  - Relevé : le trimestre attendu suit la date du jour et la période de dépôt. Un scan sans texte ne se lit pas.
+  - Langue : la note est comparée au texte de MoveOn seulement quand les deux se lisent sans ambiguïté.
+  - Photo : un seul visage de face, format et taille. Aucune reconnaissance de personne.
+- **Bibliothèques ajoutées** : `pdfjs-dist` (lire les PDF) et `fflate` (ZIP), chargées au premier usage. Le modèle de visage vient de
+  pico (Nenad Markuš, licence MIT, dans `web/public/modeles/`). Écarté : un service de reconnaissance en ligne, qui aurait reçu
+  les documents personnels.
+- **Signature faite à l'ordinateur** : les pages de Poly n'en parlent pas ; le site conseille de signer à la main et de scanner.
+
 Sources : `data/preuves/contrat-etudes.md`.
 
 ## 23 décembre 2026 : tous les cours de KAIST

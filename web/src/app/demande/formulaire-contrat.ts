@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, signal } from '@angular/core';
-import { REGLES_CONTRAT, TRIMESTRES } from '@shared/mvp';
+import { MAX_HORS_GENIE, REGLES_CONTRAT, TRIMESTRES } from '@shared/mvp';
 import { SourceLien } from '../commun/source';
 import { DossierService } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
@@ -60,21 +60,27 @@ const COORDONNEES: readonly { cle: Coordonnee; libelle: string; type: 'text' | '
     </div>
     @for (l of libres(); track l.cle) {
       <div class="champ">
-        <label [for]="'c-nature-' + $index">{{ l.hote.sigle || l.hote.titre }} compte comme</label>
+        <label [for]="'c-nature-' + $index">Genre de {{ l.hote.sigle || l.hote.titre }}</label>
         <select
           [id]="'c-nature-' + $index"
           [attr.aria-invalid]="natureManque(l.cle) ? 'true' : null"
-          [attr.aria-describedby]="natureManque(l.cle) ? 'e-nature-' + $index : null"
+          [attr.aria-describedby]="natureManque(l.cle) ? 'e-nature-' + $index + ' a-nature' : 'a-nature'"
           (change)="nature(l.cle, $any($event.target).value)"
         >
           <option value="" [selected]="!parcours.demande().natures[l.cle]">À choisir</option>
           <option value="hors-genie" [selected]="parcours.demande().natures[l.cle] === 'hors-genie'">Hors génie</option>
-          <option value="orientation" [selected]="parcours.demande().natures[l.cle] === 'orientation'">Orientation personnalisée</option>
+          <option value="orientation" [selected]="parcours.demande().natures[l.cle] === 'orientation'">Génie ou informatique</option>
         </select>
         @if (natureManque(l.cle)) {
           <p class="petit erreur" [id]="'e-nature-' + $index">{{ lues().nature }}</p>
         }
       </div>
+    }
+    @if (libres().length > 0) {
+      <p class="petit secondaire" id="a-nature">
+        Les deux peuvent compter dans tes crédits au choix, si la personne responsable des échanges est d’accord. Hors génie (langue, gestion, histoire…) : {{ maxHorsGenie }} crédits au plus.
+        <app-source [source]="regleHorsGenie.source" libelle="Guide des contrats" />
+      </p>
     }
     @if (orientation()) {
       <div class="champ">
@@ -145,6 +151,8 @@ export class FormulaireContrat {
   protected readonly coordonnees = COORDONNEES;
   protected readonly trimestres = TRIMESTRES;
   protected readonly unites = UNITES;
+  protected readonly maxHorsGenie = MAX_HORS_GENIE;
+  protected readonly regleHorsGenie = REGLES_CONTRAT.horsGenie;
   protected readonly regleOrientation = REGLES_CONTRAT.orientation;
 
   /** Les champs déjà quittés : une erreur ne se montre pas avant. */

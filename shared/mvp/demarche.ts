@@ -28,14 +28,16 @@ export interface FaitDemarche {
 }
 
 export type IdPiece = 'contrat' | 'tableau' | 'guide' | 'releve' | 'lettre' | 'langue' | 'photo' | 'projet';
+/** Un fichier que l'étudiant ajoute lui-même. */
+export type IdFichier = 'contrat' | 'guide' | 'releve' | 'cv' | 'lettre' | 'langue' | 'photo' | 'projet';
 
 export interface Piece {
   id: IdPiece;
   titre: string;
   /** Ce qu'elle demande, en quelques mots. */
   resume: string;
-  /** Le site la produit : elle est prête quand il a tout ce qu'il lui faut. Les autres se cochent. */
-  produite: boolean;
+  /** Les fichiers à ajouter pour qu'elle soit prête ; aucun quand le site la fait tout seul. */
+  fichiers: readonly IdFichier[];
   faits: FaitDemarche[];
   /** Le document à remplir, s'il y en a un. */
   document?: { libelle: string; source: Source };
@@ -50,14 +52,14 @@ export const PIECES: readonly Piece[] = [
     id: 'contrat',
     titre: 'Contrat d’études',
     resume: 'Un par université choisie, à signer',
-    produite: true,
+    fichiers: ['contrat'],
     faits: [preparer('Vous devez compléter un contrat d’études pour chacun de vos choix de destination.')],
   },
   {
     id: 'tableau',
     titre: 'Tableau des descriptifs',
-    resume: 'À remettre avec le contrat',
-    produite: true,
+    resume: 'Rempli par le site, à vérifier',
+    fichiers: [],
     faits: [
       guide('remet la proposition de contrat, les descriptifs de cours et les charges de travail associées au coordonnateur'),
       preparer('La liste des cours, leur description et la charge de travail associée sont normalement disponibles sur le site Internet des établissements.'),
@@ -67,7 +69,7 @@ export const PIECES: readonly Piece[] = [
     id: 'guide',
     titre: 'Page 2 du guide des contrats',
     resume: 'À lire et à signer',
-    produite: false,
+    fichiers: ['guide'],
     faits: [preparer('Vous devez lire et signez la deuxième page du Guide pour les contrats d’études')],
     document: { libelle: 'Ouvrir le guide (PDF)', source: GUIDE_CONTRATS },
   },
@@ -75,14 +77,14 @@ export const PIECES: readonly Piece[] = [
     id: 'releve',
     titre: 'Relevé de notes',
     resume: 'Le plus récent',
-    produite: false,
+    fichiers: ['releve'],
     faits: [preparer('Vous devez inclure le relevé de notes le plus récent (la copie tirée du dossier étudiant est acceptée).')],
   },
   {
     id: 'lettre',
     titre: 'CV et lettre de motivation',
     resume: 'Dans la langue de ton 1er choix',
-    produite: false,
+    fichiers: ['cv', 'lettre'],
     faits: [
       preparer('Une lettre de motivation et un CV doivent être soumis dans la langue d’enseignement de votre 1er choix d’établissement d’accueil.'),
       preparer('Si les documents sont rédigés dans une langue autre que le français ou l\'anglais, une traduction vers le français est nécessaire.'),
@@ -93,7 +95,7 @@ export const PIECES: readonly Piece[] = [
     id: 'langue',
     titre: 'Preuve de langue',
     resume: 'Si les cours ne sont pas en français',
-    produite: false,
+    fichiers: ['langue'],
     faits: [
       preparer('Si la langue d’enseignement de l’établissement d’accueil est autre que le français, joignez à votre demande l’une ou l’autre des pièces suivantes (en ordre de préférence) :'),
       preparer('Une attestation officielle de votre niveau de langue'),
@@ -105,14 +107,14 @@ export const PIECES: readonly Piece[] = [
     id: 'photo',
     titre: 'Photo de type passeport',
     resume: 'Visage clairement visible',
-    produite: false,
+    fichiers: ['photo'],
     faits: [preparer('taille de 1 ½ par 2 pouces environ, visage clairement visible.')],
   },
   {
     id: 'projet',
     titre: 'Formulaire de projet intégrateur',
     resume: 'Parce que tu le fais en échange',
-    produite: false,
+    fichiers: ['projet'],
     faits: [
       guide('Tout cours « projet intégrateur » de 6 crédits prévu en quatrième année doit être supervisé par un professeur ingénieur de Polytechnique.'),
       preparer('doivent joindre le formulaire de projet intégrateur 4 au moment de déposer leur demande de participation.'),
@@ -190,6 +192,15 @@ export const COORDONNATEURS: Source = {
   consulteLe: '2026-11-25',
 };
 export const COURRIEL_CONTRATS = 'contrat.echange@polymtl.ca';
+
+export const COURRIEL_ECHANGES = 'etudiant.echange@polymtl.ca';
+
+/** Où et sous quelle forme les documents se remettent. */
+export const REMISE = {
+  scans: guide('des copies électroniques (scans) de ces documents signés pourront être envoyées à l’adresse courriel'),
+  portail: preparer('Vous devrez remplir le formulaire de demande de participation sur le portail MoveON et joindre les pièces requises.'),
+  complementaire: preparer('Vous pouvez inclure tout document complémentaire et pertinent à votre candidature.'),
+} as const;
 
 /** Ce qui suit le dépôt de la demande. */
 export const APRES_DEPOT = {

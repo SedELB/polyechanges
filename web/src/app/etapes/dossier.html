@@ -58,11 +58,15 @@
               </a>
             </li>
           </ul>
+          <p class="petit secondaire">Tes fichiers restent dans ce navigateur : rien n’est envoyé.</p>
           <div class="outils">
             @if (dates().length > 0) {
-              <button type="button" class="bouton" (click)="exporterDates()">Dates dans mon calendrier</button>
+              <button type="button" class="bouton" (click)="exporterDates()">Ajouter les dates à mon calendrier</button>
             }
-            <button type="button" class="bouton" (click)="copierLien()">Copier le lien de mon plan</button>
+            <div>
+              <button type="button" class="bouton" aria-describedby="a-lien" (click)="copierLien()">Copier le lien de mon plan</button>
+              <p class="petit secondaire" id="a-lien">Pour revoir tes cours sur un autre appareil ou les montrer à quelqu’un. Il ne contient ni tes coordonnées ni tes fichiers.</p>
+            </div>
           </div>
         </div>
 
@@ -94,6 +98,15 @@
                       </ul>
                     }
                     <app-apercu-contrat [contrat]="c" />
+                    <div class="consigne" #signe>
+                      <h3>Le contrat signé</h3>
+                      <p>Télécharge le contrat, signe-le et date-le, puis ajoute-le ici.</p>
+                      <ng-container [ngTemplateOutlet]="depots" [ngTemplateOutletContext]="{ $implicit: p }" />
+                    </div>
+                    <ng-container [ngTemplateOutlet]="signer" />
+                    @if (p.prete) {
+                      <button type="button" class="bouton" [disabled]="occupe()" (click)="telecharger('contrat')">Télécharger le contrat (PDF)</button>
+                    }
                     <p class="petit secondaire">
                       Poly demande un contrat par université, jusqu’à trois. <a routerLink="/universite">Préparer une autre université</a>
                     </p>
@@ -103,7 +116,14 @@
               @case ('tableau') {
                 <section>
                   <h2 id="titre-tableau">Tableau des descriptifs</h2>
-                  <p class="secondaire">Il permet à Poly de vérifier chaque cours et sa charge de travail.</p>
+                  <div class="consigne">
+                    <p>Poly compare chaque cours là-bas avec le sien : son contenu et ses heures. Ce tableau lui montre les deux, et le site l’a déjà rempli.</p>
+                    <p>
+                      <strong>À faire :</strong> ouvre la page de chaque cours, vérifie les heures et les crédits, et cherche ce qui est marqué « Non disponible ». Rien à
+                      signer : il part dans ton ZIP avec le contrat.
+                    </p>
+                    <button type="button" class="bouton" [disabled]="occupe()" (click)="telecharger('tableau')">Télécharger le tableau (PDF)</button>
+                  </div>
                   <div class="defile" tabindex="0" role="region" aria-labelledby="titre-tableau">
                     <table>
                       <thead>
@@ -158,9 +178,12 @@
                       >{{ doc.libelle }}<app-icone nom="externe" [taille]="20" /><span class="visuellement-cache"> (nouvel onglet)</span></a
                     >
                   }
+                  @if (p.id === 'guide') {
+                    <p>Sur la page 2 : coche une des deux cases, signe et mets la date. Puis ajoute-la ici.</p>
+                  }
                   @if (p.id === 'releve') {
                     @if (depot(); as d) {
-                      <p>Pour ce dépôt, il doit montrer {{ d.releve }}.</p>
+                      <p>Pour ce dépôt, il doit montrer tes notes de {{ d.releve }}. Prends le PDF de ton dossier étudiant.</p>
                     }
                   }
                   @if (p.id === 'langue') {
@@ -168,9 +191,21 @@
                       <p><strong>{{ c.universite }} demande :</strong> {{ t.texte }} <app-source [source]="t.source" libelle="Répertoire MoveOn" /></p>
                     }
                   }
-                  <label class="case"
-                    ><input type="checkbox" [checked]="p.prete" (change)="cocher(p.id, $any($event.target).checked)" />C’est prêt</label
-                  >
+                  @if (p.id === 'langue') {
+                    <label class="coche"
+                      ><input
+                        type="checkbox"
+                        [checked]="parcours.demande().sansLangue"
+                        (change)="parcours.majDemande({ sansLangue: $any($event.target).checked })"
+                      />Mes cours là-bas sont en français : rien à joindre</label
+                    >
+                  }
+                  @if (!p.inutile) {
+                    <ng-container [ngTemplateOutlet]="depots" [ngTemplateOutletContext]="{ $implicit: p }" />
+                  }
+                  @if (p.id === 'guide') {
+                    <ng-container [ngTemplateOutlet]="signer" />
+                  }
                 </section>
               }
             }
@@ -187,7 +222,27 @@
           } @else {
             <section aria-labelledby="titre-apres">
               <h2 id="titre-apres">Après le dépôt</h2>
+              @if (complet()) {
+                <p class="avec-icone complet"><app-icone nom="valide" /><strong>Ton dossier est complet.</strong></p>
+              } @else {
+                <p class="manque">
+                  <strong>Avant de déposer, il manque :</strong>&ngsp;
+                  @for (p of restantes(); track p.id; let fin = $last) {
+                    <a routerLink="." [queryParams]="{ piece: p.id }">{{ p.titre }}</a
+                    >{{ fin ? '.' : ', ' }}
+                  }
+                </p>
+              }
               <ol class="suite">
+                @if (depot(); as d) {
+                  <li>
+                    <strong>{{ d.libelle }}</strong>
+                    <span
+                      >Remplis la demande sur MoveON et joins les fichiers de ton ZIP, un par un. Le tableau peut aller dans « Document complémentaire ».
+                      <app-source [source]="remise.portail.source" libelle="Ouvrir MoveON depuis la page de Poly"
+                    /></span>
+                  </li>
+                }
                 @if (depot(); as d) {
                   <li>
                     <strong>{{ d.places }}</strong>
@@ -226,10 +281,26 @@
 
 @if (!manque() && contrat()) {
   <app-suite
-    [agit]="!occupe()"
-    [libelle]="occupe() ? 'Préparation du PDF…' : ouverte()?.id === 'tableau' ? 'Télécharger le tableau (PDF)' : 'Télécharger le contrat (PDF)'"
-    (action)="telecharger()"
+    [agit]="suite().faire !== null"
+    [libelle]="suite().libelle"
+    (action)="suite().faire?.()"
   >
     <strong>{{ pretes() }}</strong> pièce{{ pretes() > 1 ? 's' : '' }} prête{{ pretes() > 1 ? 's' : '' }} sur {{ pieces().length }}
   </app-suite>
 }
+
+<ng-template #depots let-p>
+  <div class="depots">
+    @for (f of p.fichiers; track f.cle) {
+      <app-depot-fichier [id]="f.id" [cle]="f.cle" [libelle]="f.libelle" [controles]="f.controles" [empreinte]="f.id === 'contrat' ? empreinte() : undefined" />
+    }
+  </div>
+</ng-template>
+
+<ng-template #signer>
+  <p class="petit secondaire">
+    Signe à la main, puis scanne ou photographie la page : Poly accepte les scans. Pour une signature faite à l’ordinateur, ses pages ne disent rien : demande à
+    <a [href]="'mailto:' + courrielEchanges">{{ courrielEchanges }}</a
+    >. <app-source [source]="remise.scans.source" libelle="Guide des contrats (PDF)" />
+  </p>
+</ng-template>

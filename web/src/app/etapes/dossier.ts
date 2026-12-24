@@ -1,9 +1,9 @@
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { afterNextRender, ChangeDetectionStrategy, Component, computed, inject, Injector, signal, viewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, Injector, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { APRES_DEPOT, COORDONNATEURS, COURRIEL_CONTRATS, type IdPiece, PIECES, PREPARER, prochainDepot } from '@shared/mvp';
+import { APRES_DEPOT, COORDONNATEURS, COURRIEL_CONTRATS, COURRIEL_ECHANGES, type IdFichier, PIECES, PREPARER, prochainDepot, REMISE } from '@shared/mvp';
 import { firstValueFrom, map } from 'rxjs';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
@@ -12,9 +12,14 @@ import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
 import { ApercuContrat } from '../demande/apercu';
 import { calendrier, evenements } from '../demande/calendrier';
-import { avis, erreurs, nombre, preparerContrat } from '../demande/contrat';
+import { avis, type Contrat, erreurs, nombre, preparerContrat } from '../demande/contrat';
+import { DepotFichier } from '../demande/depot-fichier';
+import { cleFichier, estBon, extension, FichiersService } from '../demande/fichiers';
+import { empreinte } from '../demande/formulaire';
 import { FormulaireContrat } from '../demande/formulaire-contrat';
 import { coder, planDe } from '../demande/partage';
+import { controler } from '../demande/verifier/controler';
+import { LIBELLES } from '../demande/verifier/lu';
 import { DossierService, nomPays } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
 
@@ -33,7 +38,7 @@ const enClair = (jour: string): string => jourMois.format(new Date(jour)).replac
 /** Étape 6 : les pièces de la demande d'échange, et celles que le site remplit. */
 @Component({
   selector: 'app-dossier',
-  imports: [RouterLink, ApercuContrat, EtatLecture, FormulaireContrat, Icone, SourceLien, Suite],
+  imports: [RouterLink, ApercuContrat, DepotFichier, EtatLecture, FormulaireContrat, Icone, NgTemplateOutlet, SourceLien, Suite],
   templateUrl: './dossier.html',
   styleUrl: './dossier.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,6 +46,7 @@ const enClair = (jour: string): string => jourMois.format(new Date(jour)).replac
 export class EtapeDossier {
   protected readonly parcours = inject(ParcoursService);
   protected readonly dossier = inject(DossierService);
+  protected readonly fichiers = inject(FichiersService);
   private readonly messages = inject(MessagesService);
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
@@ -50,6 +56,8 @@ export class EtapeDossier {
   protected readonly preparer = PREPARER;
   protected readonly coordonnateurs = COORDONNATEURS;
   protected readonly courriel = COURRIEL_CONTRATS;
+  protected readonly courrielEchanges = COURRIEL_ECHANGES;
+  protected readonly remise = REMISE;
   protected readonly apres = APRES_DEPOT;
   protected readonly enClair = enClair;
   protected readonly nombre = nombre;
@@ -88,64 +96,143 @@ export class EtapeDossier {
     return c ? evenements(c.trimestre, this.jour) : [];
   });
 
-  /** Les pièces à réunir, et où en est chacune. */
+  /** Le contrat tel qu'il s'imprimerait maintenant : un contrat signé avant un changement n'est plus le bon. */
+  protected readonly empreinte = computed(() => {
+    const c = this.contrat();
+    return c ? empreinte(c) : '';
+  });
+
+  /** Les pièces à réunir, leurs fichiers vérifiés, et où en est chacune. */
   protected readonly pieces = computed(() => {
     const c = this.contrat();
+    const universite = this.parcours.universite() ?? '';
+    const demande = this.parcours.demande();
     const reste = c ? erreurs(c) : { nom: '' };
     const projet = c?.lignes.some((l) => /^projet intégrateur/i.test(l.poly.titre) && l.poly.credits === 6) ?? false;
-    const pret: Partial<Record<IdPiece, boolean>> = { contrat: Object.keys(reste).length === 0, tableau: !!c && !('nature' in reste) };
+    const attendu = {
+      jour: this.jour,
+      releve: this.depot()?.releve ?? null,
+      matricule: demande.matricule,
+      langue: this.dossier.universite()?.moveOn?.tests?.texte ?? null,
+      empreinte: this.empreinte(),
+    };
     return PIECES.filter((p) => p.id !== 'projet' || projet).map((p) => {
-      const prete = p.produite ? pret[p.id] === true : this.parcours.demande().pretes.includes(p.id);
-      const etat = prete ? 'Prêt' : p.id === 'guide' ? 'À signer' : p.produite ? 'À compléter' : 'À joindre';
-      return { ...p, prete, etat };
+      const fichiers = p.fichiers.map((id: IdFichier) => {
+        const cle = cleFichier(id, universite);
+        const joint = this.fichiers.tous()[cle];
+        const controles = joint?.lu ? controler(id, joint.lu, attendu, joint.empreinte) : [];
+        return { id, cle, libelle: LIBELLES[id], joint, controles, bon: estBon(joint, controles) };
+      });
+      const aRemplir = p.id === 'contrat' ? Object.keys(reste).length > 0 : p.id === 'tableau' && (!c || 'nature' in reste);
+      const inutile = p.id === 'langue' && demande.sansLangue;
+      const prete = inutile || (!aRemplir && fichiers.every((f) => f.bon));
+      const etat = inutile
+        ? 'Pas besoin'
+        : prete
+          ? 'Prêt'
+          : fichiers.some((f) => f.joint && !f.bon)
+            ? 'À vérifier'
+            : aRemplir
+              ? 'À compléter'
+              : p.id === 'contrat' || p.id === 'guide'
+                ? 'À signer'
+                : 'À ajouter';
+      return { ...p, fichiers, aRemplir, inutile, prete, etat };
     });
   });
   protected readonly pretes = computed(() => this.pieces().filter((p) => p.prete).length);
+  protected readonly restantes = computed(() => this.pieces().filter((p) => !p.prete));
+  protected readonly complet = computed(() => this.restantes().length === 0);
 
   /** La pièce ouverte est dans l'adresse (`?piece=`) : sur téléphone, le bouton Retour revient à la liste. */
   protected readonly adresse = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((q) => q.get('piece'))), { initialValue: null });
   protected readonly ouverte = computed(() => (this.adresse() === 'apres' ? null : (this.pieces().find((p) => p.id === this.adresse()) ?? this.pieces()[0])));
 
   private readonly formulaire = viewChild(FormulaireContrat);
+  /** L'endroit où le contrat revient, une fois signé. */
+  private readonly signe = viewChild<ElementRef<HTMLElement>>('signe');
   protected readonly occupe = signal(false);
 
-  protected cocher(id: IdPiece, prete: boolean): void {
-    const autres = this.parcours.demande().pretes.filter((p) => p !== id);
-    this.parcours.majDemande({ pretes: prete ? [...autres, id] : autres });
+  /** L'action du bas de l'écran : le contrat à signer, puis chaque pièce qui manque, puis tout le dossier. */
+  protected readonly suite = computed(() => {
+    const ouverte = this.ouverte();
+    if (this.occupe()) return { libelle: 'Préparation…', faire: null };
+    if (this.complet()) return { libelle: 'Télécharger mon dossier (ZIP)', faire: () => this.telechargerDossier() };
+    if (ouverte?.id === 'contrat' && !ouverte.prete) return { libelle: 'Télécharger le contrat (PDF)', faire: () => this.telecharger('contrat') };
+    const restantes = this.restantes();
+    const rang = this.pieces().findIndex((p) => p.id === ouverte?.id);
+    const suivante = restantes.find((p) => this.pieces().indexOf(p) > rang) ?? restantes[0];
+    return suivante.id === ouverte?.id
+      ? { libelle: '', faire: null }
+      : { libelle: `Suivant : ${suivante.titre}`, faire: () => this.ouvrir(suivante.id) };
+  });
+
+  private async ouvrir(piece: string): Promise<void> {
+    await this.router.navigate(['/dossier'], { queryParams: { piece } });
+    this.document.documentElement.scrollTop = 0;
   }
 
-  protected async telecharger(): Promise<void> {
+  protected async telecharger(quoi: 'contrat' | 'tableau'): Promise<void> {
     const c = this.contrat();
     if (!c || this.occupe()) return;
-    const tableau = this.ouverte()?.id === 'tableau';
-    const reste = erreurs(c);
-    if (tableau ? 'nature' in reste : Object.keys(reste).length > 0) {
-      await this.router.navigate(['/dossier'], { queryParams: { piece: 'contrat' } });
+    if (this.pieces().find((p) => p.id === quoi)?.aRemplir) {
+      await this.ouvrir('contrat');
       afterNextRender(() => this.formulaire()?.montrerErreurs(), { injector: this.injecteur });
       this.messages.dire('Il manque des réponses au contrat');
       return;
     }
+    await this.enCours(async () => {
+      const suffixe = `${this.parcours.universite()}-${c.trimestre.id}.pdf`;
+      if (quoi === 'tableau') this.enregistrer(await this.pdf('tableau', c), `tableau-descriptif-${suffixe}`);
+      else {
+        this.enregistrer(await this.pdf('contrat', c), `contrat-etudes-${suffixe}`);
+        this.signe()?.nativeElement.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+      }
+      this.messages.dire(quoi === 'tableau' ? 'Tableau téléchargé' : 'Contrat téléchargé : signe-le, puis ajoute-le ici');
+    });
+  }
+
+  /** Tout le dossier dans un seul ZIP, puis ce qu'il reste à faire. */
+  protected async telechargerDossier(): Promise<void> {
+    const c = this.contrat();
+    if (!c || !this.complet() || this.occupe()) return;
+    await this.enCours(async () => {
+      const { empaqueter, nommer } = await import('../demande/paquet');
+      const joints = this.pieces()
+        .filter((p) => !p.inutile)
+        .flatMap((p) => p.fichiers.flatMap(({ id, joint }) => (joint ? [{ id, extension: extension(joint.nom), contenu: joint.contenu }] : [])));
+      const paquet = nommer([...joints, { id: 'tableau', extension: 'pdf', contenu: await this.pdf('tableau', c) }]);
+      const nom = `dossier-echange-${this.parcours.universite()}-${c.trimestre.id}.zip`;
+      this.enregistrer(new Blob([await empaqueter(paquet)], { type: 'application/zip' }), nom);
+      this.messages.dire(`Dossier téléchargé : ${paquet.length} fichiers dans ton ZIP`);
+      await this.ouvrir('apres');
+    });
+  }
+
+  private async enCours(faire: () => Promise<void>): Promise<void> {
     this.occupe.set(true);
     try {
-      // La bibliothèque PDF et le formulaire vierge ne se chargent qu'ici.
-      const { remplirContrat, tableauDescriptif } = await import('../demande/pdf');
-      const suffixe = `${this.parcours.universite()}-${c.trimestre.id}.pdf`;
-      if (tableau) this.enregistrer(await tableauDescriptif(c), 'application/pdf', `tableau-descriptif-${suffixe}`);
-      else {
-        const vierge = await firstValueFrom(this.http.get(FORMULAIRE_VIERGE, { responseType: 'arraybuffer' }));
-        this.enregistrer(await remplirContrat(vierge, c), 'application/pdf', `contrat-etudes-${suffixe}`);
-      }
-      this.messages.dire(tableau ? 'Tableau téléchargé' : 'Contrat téléchargé : il reste à le signer');
+      await faire();
     } catch {
-      this.messages.dire('Le PDF n’a pas pu être fait. Vérifie ta connexion, puis réessaie.');
+      this.messages.dire('Le fichier n’a pas pu être fait. Vérifie ta connexion, puis réessaie.');
     } finally {
       this.occupe.set(false);
     }
   }
 
+  /** La bibliothèque PDF et le formulaire vierge ne se chargent qu'ici. */
+  private async pdf(quoi: 'contrat' | 'tableau', c: Contrat): Promise<Blob> {
+    const { remplirContrat, tableauDescriptif } = await import('../demande/pdf');
+    const contenu =
+      quoi === 'tableau'
+        ? await tableauDescriptif(c)
+        : await remplirContrat(await firstValueFrom(this.http.get(FORMULAIRE_VIERGE, { responseType: 'arraybuffer' })), c);
+    return new Blob([contenu], { type: 'application/pdf' });
+  }
+
   protected exporterDates(): void {
     const dates = this.dates();
-    this.enregistrer(calendrier(dates, new Date()), 'text/calendar', 'dates-echange.ics');
+    this.enregistrer(new Blob([calendrier(dates, new Date())], { type: 'text/calendar' }), 'dates-echange.ics');
     this.messages.dire(`${dates.length} date${dates.length > 1 ? 's' : ''} : ouvre le fichier pour les ajouter à ton calendrier`);
   }
 
@@ -156,14 +243,14 @@ export class EtapeDossier {
     const { origin, pathname } = fenetre.location;
     try {
       await fenetre.navigator.clipboard.writeText(`${origin}${pathname}#/partage?plan=${coder(plan)}`);
-      this.messages.dire('Lien copié, sans tes coordonnées');
+      this.messages.dire('Lien copié : envoie-le, ou ouvre-le sur un autre appareil');
     } catch {
       this.messages.dire('La copie a échoué : ton navigateur la bloque');
     }
   }
 
-  private enregistrer(contenu: BlobPart, type: string, nom: string): void {
-    const url = URL.createObjectURL(new Blob([contenu], { type }));
+  private enregistrer(contenu: Blob, nom: string): void {
+    const url = URL.createObjectURL(contenu);
     const lien = this.document.createElement('a');
     lien.href = url;
     lien.download = nom;

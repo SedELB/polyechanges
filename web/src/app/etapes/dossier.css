@@ -86,19 +86,30 @@ section > h2 {
   margin-bottom: 0;
 }
 
-.case {
-  display: inline-flex;
-  align-items: center;
+.depots,
+.consigne {
+  display: grid;
   gap: var(--e3);
-  min-height: var(--cible);
-  font-weight: 600;
-  cursor: pointer;
+  width: 100%;
 }
 
-.case input {
-  width: var(--e5);
-  height: var(--e5);
-  accent-color: var(--primaire);
+.consigne {
+  justify-items: start;
+}
+
+.outils > div {
+  display: grid;
+  gap: var(--e1);
+  justify-items: start;
+}
+
+.complet app-icone {
+  color: var(--succes);
+}
+
+.complet,
+.manque {
+  margin-bottom: var(--e4);
 }
 
 .regles h3 {
@@ -163,14 +174,12 @@ tbody th > span {
   font-weight: 400;
 }
 
-@media (min-width: 48em) {
+@media (min-width: 64em) {
   .suite li {
     grid-template-columns: 14rem minmax(0, 1fr);
     gap: var(--e4);
   }
-}
 
-@media (min-width: 64em) {
   .contrat {
     grid-template-columns: 15rem minmax(0, 1fr);
     gap: var(--e6);
