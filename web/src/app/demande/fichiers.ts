@@ -1,0 +1,168 @@
+import { inject, Injectable, signal } from '@angular/core';
+import type { IdFichier } from '@shared/mvp';
+import { LecteurFichiers } from './verifier/lecteur';
+import type { Controle, Lu } from './verifier/lu';
+
+/** Un fichier ajouté par l'étudiant, et ce que le site y a lu. */
+export interface FichierJoint {
+  nom: string;
+  taille: number;
+  contenu: Blob;
+  /** `null` pendant la lecture. */
+  lu: Lu | null;
+  /** Les alertes que l'étudiant a vues avant de garder ce fichier quand même ; une nouvelle alerte se montre de nouveau. */
+  confirme: string | null;
+  /** Pour un contrat signé : ce que le contrat disait quand il a été ajouté. */
+  empreinte?: string;
+}
+
+/** Les alertes d'un fichier, d'un seul tenant ; vide s'il n'y en a pas. */
+export const alertes = (controles: readonly Controle[]): string => controles.filter((c) => c.etat === 'attention').map((c) => c.texte).join('\n');
+/** Un fichier lu, sans alerte ou gardé malgré elles. Personne ne peut garder un fichier qui ne s'ouvre pas : Poly ne l'ouvrirait pas non plus. */
+export const estBon = (joint: FichierJoint | undefined, controles: readonly Controle[]): boolean =>
+  !!joint?.lu && joint.lu.genre !== 'illisible' && (alertes(controles) === '' || joint.confirme === alertes(controles));
+
+/** Le contrat change avec l'université ; les autres pièces servent à toutes. */
+export type CleFichier = Exclude<IdFichier, 'contrat'> | `contrat/${string}`;
+export const cleFichier = (id: IdFichier, universite: string): CleFichier => (id === 'contrat' ? `contrat/${universite}` : id);
+const idDe = (cle: CleFichier): IdFichier => cle.split('/')[0] as IdFichier;
+
+export type Fichiers = Partial<Record<CleFichier, FichierJoint>>;
+
+export const TAILLE_MAX = 20 * 1024 * 1024;
+const IMAGES = ['pdf', 'jpg', 'jpeg', 'png'];
+/** Les fichiers acceptés pour chaque pièce, par extension. */
+export const EXTENSIONS: Record<IdFichier, readonly string[]> = {
+  contrat: IMAGES, guide: IMAGES, releve: IMAGES, langue: IMAGES, projet: IMAGES,
+  cv: ['pdf', 'doc', 'docx'], lettre: ['pdf', 'doc', 'docx'],
+  photo: ['jpg', 'jpeg', 'png'],
+};
+export const extension = (nom: string): string => /\.([a-z0-9]+)$/i.exec(nom)?.[1].toLowerCase() ?? '';
+
+/** « PDF, JPG ou PNG ». */
+export function formats(id: IdFichier): string {
+  const noms = EXTENSIONS[id].filter((e) => e !== 'jpeg' && e !== 'doc').map((e) => (e === 'docx' ? 'Word' : e.toUpperCase()));
+  return noms.join(', ').replace(/, ([^,]*)$/, ' ou $1');
+}
+
+/** Pourquoi un fichier ne peut pas être ajouté, et quoi faire. */
+export function refus(id: IdFichier, fichier: File): string | null {
+  if (!EXTENSIONS[id].includes(extension(fichier.name))) return `Ce format ne va pas : choisis un fichier ${formats(id)}.`;
+  if (fichier.size === 0) return 'Ce fichier est vide : choisis-en un autre.';
+  if (fichier.size > TAILLE_MAX) return `Ce fichier fait ${taille(fichier.size)} : choisis-en un de moins de ${taille(TAILLE_MAX)}.`;
+  return null;
+}
+
+/** « 240 Ko », « 1,8 Mo ». */
+export function taille(octets: number): string {
+  const mo = octets / 1024 / 1024;
+  return mo >= 1 ? `${String(Math.round(mo * 10) / 10).replace('.', ',')} Mo` : `${Math.max(1, Math.round(octets / 1024))} Ko`;
+}
+
+const BASE = 'polyechanges';
+const TABLE = 'fichiers';
+
+const attendre = <T>(r: IDBRequest<T>): Promise<T> =>
+  new Promise((resolve, reject) => {
+    r.onsuccess = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+  });
+
+/**
+ * Les fichiers du dossier. Ils restent dans ce navigateur (IndexedDB), jamais envoyés ; sans stockage (navigation privée), ils
+ * durent le temps de la visite.
+ */
+@Injectable({ providedIn: 'root' })
+export class FichiersService {
+  private readonly lecteur = inject(LecteurFichiers);
+  private readonly etat = signal<Fichiers>({});
+  readonly tous = this.etat.asReadonly();
+  private base: Promise<IDBDatabase | null> | null = null;
+  /** Les gestes s'écrivent dans l'ordre où ils sont faits. */
+  private file: Promise<unknown> = Promise.resolve();
+  readonly pret: Promise<void>;
+
+  constructor() {
+    this.pret = this.relire();
+  }
+
+  /** Ajoute un fichier, puis le lit ; la promesse finit quand il est lu. */
+  async ajouter(id: IdFichier, cle: CleFichier, fichier: File, empreinte?: string): Promise<void> {
+    const joint: FichierJoint = { nom: fichier.name, taille: fichier.size, contenu: fichier, lu: null, confirme: null, empreinte };
+    this.poser(cle, joint);
+    await this.lire(id, cle, joint);
+  }
+
+  confirmer(cle: CleFichier, confirme: string | null): void {
+    const joint = this.etat()[cle];
+    if (joint) this.poser(cle, { ...joint, confirme });
+  }
+
+  retirer(cle: CleFichier): void {
+    const { [cle]: _retire, ...autres } = this.etat();
+    this.etat.set(autres);
+    this.ecrire((t) => t.delete(cle));
+  }
+
+  /** Remplace tout : `{}` efface le dossier, et l'ancienne valeur de `tous()` le remet. */
+  remplacer(fichiers: Fichiers): void {
+    this.etat.set(fichiers);
+    this.ecrire((t) => {
+      t.clear();
+      for (const [cle, joint] of Object.entries(fichiers)) t.put(joint, cle);
+    });
+  }
+
+  private poser(cle: CleFichier, joint: FichierJoint): void {
+    this.etat.update((e) => ({ ...e, [cle]: joint }));
+    this.ecrire((t) => t.put(joint, cle));
+  }
+
+  private async lire(id: IdFichier, cle: CleFichier, joint: FichierJoint): Promise<void> {
+    const lu = await this.lecteur.lire(id, joint.contenu);
+    const courant = this.etat()[cle];
+    // Retiré ou remplacé pendant la lecture : ce résultat ne sert plus.
+    if (courant?.contenu === joint.contenu) this.poser(cle, { ...courant, lu });
+  }
+
+  private async relire(): Promise<void> {
+    try {
+      const base = await this.ouvrir();
+      if (!base) return;
+      const table = base.transaction(TABLE).objectStore(TABLE);
+      const [cles, valeurs] = await Promise.all([attendre(table.getAllKeys()), attendre(table.getAll())]);
+      const gardes = Object.fromEntries(cles.map((c, i) => [String(c), valeurs[i] as FichierJoint])) as Fichiers;
+      // Un fichier ajouté avant la fin de la relecture gagne sur l'ancien.
+      this.etat.update((e) => ({ ...gardes, ...e }));
+      for (const [cle, joint] of Object.entries(gardes) as [CleFichier, FichierJoint][]) if (!joint.lu) void this.lire(idDe(cle), cle, joint);
+    } catch {
+      // Stockage illisible : le dossier repart à vide.
+    }
+  }
+
+  private ouvrir(): Promise<IDBDatabase | null> {
+    return (this.base ??= new Promise((resolve) => {
+      if (typeof indexedDB === 'undefined') return resolve(null);
+      const demande = indexedDB.open(BASE, 1);
+      demande.onupgradeneeded = () => demande.result.createObjectStore(TABLE);
+      demande.onsuccess = () => resolve(demande.result);
+      demande.onerror = () => resolve(null);
+      demande.onblocked = () => resolve(null);
+    }));
+  }
+
+  private ecrire(geste: (table: IDBObjectStore) => void): void {
+    this.file = this.file
+      .then(() => this.ouvrir())
+      .then(
+        (base) =>
+          base &&
+          new Promise<void>((resolve) => {
+            const t = base.transaction(TABLE, 'readwrite');
+            t.oncomplete = t.onerror = t.onabort = () => resolve();
+            geste(t.objectStore(TABLE));
+          }),
+      )
+      .catch(() => undefined);
+  }
+}

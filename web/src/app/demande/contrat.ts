@@ -136,7 +136,7 @@ export function erreurs(c: Contrat): Partial<Record<ChampRequis, string>> {
     prenom: nom(c.prenom, 'prénom'),
     matricule: /^\d{5,9}$/.test(c.matricule.replace(/\s/g, '')) ? null : 'Écris ton matricule de Poly, en chiffres seulement.',
     courriel: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.courriel) ? null : 'Écris ton courriel au complet, comme prenom.nom@polymtl.ca.',
-    nature: c.lignes.some((l) => l.libre && l.poly.sigle === '') ? 'Dis comment ce cours compte à Poly.' : null,
+    nature: c.lignes.some((l) => l.libre && l.poly.sigle === '') ? 'Choisis le genre de ce cours.' : null,
   };
   return Object.fromEntries(Object.entries(lus).filter(([, m]) => m !== null));
 }

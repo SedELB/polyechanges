@@ -18,6 +18,10 @@ Montréal. Il n’écrit que des réponses dans les cases : aucun mot du formula
 2. La page est recopiée dans un PDF neuf : les métadonnées du fichier d’origine contenaient le nom d’une personne.
 3. Le résultat est `web/public/documents/contrat-etudes-hors-quebec.pdf` ; l’image `.webp` à côté sert d’aperçu à l’écran.
 
+`web/public/documents/guide-contrats-page-2.webp` est l'image de la deuxième page du guide (révision 09-2026). Elle ne s'affiche
+pas : le site la compare à la page signée. Les champs à remplir sont dans `web/src/app/demande/verifier/modeles.ts` ; si Poly
+change le guide ou le formulaire, refaire les images et ces positions.
+
 `pipeline/interface/formulaireContrat.test.ts` vérifie que les étiquettes du formulaire sont là où le site écrit. Le logo de
 Poly n’apparaît que dans ce document.
 
@@ -32,3 +36,9 @@ de ces pages ; `shared/mvp/demarche.test.ts` retrouve chaque extrait dans la cop
 - Il ne devine pas le sigle du programme demandé pour « ING500x » : l’étudiant l’écrit.
 - Des crédits que l’université ne publie pas restent vides.
 - Il n’envoie rien : les coordonnées restent dans le navigateur, et le dépôt se fait sur MoveON.
+
+## Ce que Poly ne dit pas
+
+Consulté le 23 décembre 2026 : ni le guide, ni la page « Préparer la demande de participation » ne disent si une signature faite à
+l'ordinateur est acceptée. Le guide accepte « des copies électroniques (scans) de ces documents signés ». Deux recherches sur
+polymtl.ca n'ont rien donné de plus.

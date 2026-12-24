@@ -1,5 +1,4 @@
-import type { IdPiece, IdTrimestre } from '@shared/mvp';
-import { PIECES, TRIMESTRES } from '@shared/mvp';
+import { type IdTrimestre, TRIMESTRES } from '@shared/mvp';
 
 /** Comment un cours libre compte à Poly : hors génie (« SSH500x ») ou orientation personnalisée (« ING500x »). */
 export type NatureLibre = 'hors-genie' | 'orientation';
@@ -19,8 +18,8 @@ export interface Demande {
   unites: Record<string, string>;
   /** Cours d'accueil (`cleCours`) → ses crédits, quand l'université ne les publie pas là où le site a lu. */
   credits: Record<string, string>;
-  /** Les pièces cochées. */
-  pretes: IdPiece[];
+  /** Les cours là-bas sont en français : aucune preuve de langue à joindre. */
+  sansLangue: boolean;
 }
 
 export const DEMANDE_VIDE: Demande = {
@@ -28,7 +27,7 @@ export const DEMANDE_VIDE: Demande = {
   trimestre: TRIMESTRES[0].id,
   sigleProgramme: '',
   natures: {}, unites: {}, credits: {},
-  pretes: [],
+  sansLangue: false,
 };
 
 /** Un cours d'accueil parmi ceux de toutes les universités. */
@@ -56,6 +55,6 @@ export function lireDemande(brut: unknown): Demande {
     natures: textes(o['natures'], nature),
     unites: textes(o['unites'], tout),
     credits: textes(o['credits'], tout),
-    pretes: PIECES.filter((p) => !p.produite && Array.isArray(o['pretes']) && o['pretes'].includes(p.id)).map((p) => p.id),
+    sansLangue: o['sansLangue'] === true,
   };
 }

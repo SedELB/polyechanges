@@ -71,3 +71,6 @@ export function textesDuContrat(c: Contrat): TexteForm[] {
     ...uneLigne(colonneCredits, total, c.lignes.length > 0 ? nombre(c.totalCredits) : '', 15, true),
   ];
 }
+
+/** Ce que dit un contrat, sans le jour où il est imprimé : s'il change, un contrat déjà signé n'est plus le bon. */
+export const empreinte = (c: Contrat): string => textesDuContrat({ ...c, date: '' }).map((t) => t.texte).join('\n');

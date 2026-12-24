@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { APRES_DEPOT, DEPOTS, GUIDE_CONTRATS, PIECES, prochainDepot, REGLES_CONTRAT, TRIMESTRES } from './demarche.js';
+import { APRES_DEPOT, DEPOTS, GUIDE_CONTRATS, PIECES, prochainDepot, REGLES_CONTRAT, REMISE, TRIMESTRES } from './demarche.js';
 
 /** Copies hors de git : ces tests ne tournent que sur l'ordinateur qui les a. */
 const PAGE = 'data/raw/_recherche/etudiant-polymtl/3-preparer-la-demande-de-participation.txt';
@@ -9,7 +9,7 @@ const copies = existsSync(PAGE) && existsSync(GUIDE);
 /** Sans mise en page : espaces, traits d'union invisibles et tirets de fraction réduits. */
 const aPlat = (t: string): string => t.replace(/[\u00ad\u200b]/g, '').replace(/\s+/g, ' ');
 
-const faits = [...PIECES.flatMap((p) => p.faits), ...DEPOTS, ...Object.values(APRES_DEPOT), ...Object.values(REGLES_CONTRAT)];
+const faits = [...PIECES.flatMap((p) => p.faits), ...DEPOTS, ...Object.values(REMISE), ...Object.values(APRES_DEPOT), ...Object.values(REGLES_CONTRAT)];
 
 describe('la démarche de Poly', () => {
   it.skipIf(!copies)('chaque extrait est écrit tel quel dans sa source', () => {

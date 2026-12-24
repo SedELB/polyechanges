@@ -4,6 +4,7 @@ import { QUI_DECIDE } from '@shared/mvp';
 import { MessagesService } from '../commun/messages';
 import { SourceLien } from '../commun/source';
 import { donneesDe, lecture } from '../commun/lecture';
+import { FichiersService } from '../demande/fichiers';
 import { DonneesService } from '../donnees/donnees';
 import { DossierService } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
@@ -21,6 +22,7 @@ export class EtapeAccueil {
   private readonly parcours = inject(ParcoursService);
   private readonly messages = inject(MessagesService);
   private readonly donnees = inject(DonneesService);
+  private readonly fichiers = inject(FichiersService);
   protected readonly dossier = inject(DossierService);
 
   protected readonly etapes = ETAPES;
@@ -53,7 +55,12 @@ export class EtapeAccueil {
 
   protected recommencer(): void {
     const avant = this.parcours.photo();
+    const fichiers = this.fichiers.tous();
     this.parcours.recommencer();
-    this.messages.dire('Choix effacés', () => this.parcours.restaurer(avant));
+    this.fichiers.remplacer({});
+    this.messages.dire('Choix effacés', () => {
+      this.parcours.restaurer(avant);
+      this.fichiers.remplacer(fichiers);
+    });
   }
 }

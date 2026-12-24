@@ -242,6 +242,22 @@ input {
   gap: var(--e2);
 }
 
+.coche {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e3);
+  min-height: var(--cible);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.coche input {
+  flex: none;
+  width: var(--e5);
+  height: var(--e5);
+  accent-color: var(--primaire);
+}
+
 /* Mise en page --------------------------------------------------------------------------------------------- */
 
 .page {

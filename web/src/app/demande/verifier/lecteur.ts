@@ -1,0 +1,147 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import type { IdFichier } from '@shared/mvp';
+import { firstValueFrom } from 'rxjs';
+import type { Lu } from './lu';
+import { CONTRAT, GUIDE } from './modeles';
+import type { ChampsLus, Gris, Modele } from './signature';
+
+const VISAGES = 'modeles/visages.bin';
+/** Côté le plus long d'une image étudiée : assez pour voir une signature, assez peu pour un téléphone. */
+const COTE_MAX = 2200;
+/** Pages d'un PDF où chercher la page signée, ou lire du texte. */
+const PAGES_MAX = 12;
+
+const estPdf = (f: Blob): Promise<boolean> => f.slice(0, 1024).text().then((t) => t.includes('%PDF-'));
+
+/** Lit un fichier ajouté, dans le navigateur : rien n'est envoyé. Tout ce qui sert à lire ne se charge qu'au premier fichier. */
+@Injectable({ providedIn: 'root' })
+export class LecteurFichiers {
+  private readonly http = inject(HttpClient);
+
+  async lire(id: IdFichier, fichier: Blob): Promise<Lu> {
+    if (id === 'cv' || id === 'lettre' || id === 'projet') return { genre: 'rien' };
+    try {
+      const pdf = await estPdf(fichier);
+      if (id === 'contrat' || id === 'guide') return await this.signature(id, fichier, pdf);
+      if (id === 'photo') return await this.photo(fichier);
+      return { genre: 'texte', texte: pdf ? await this.texte(fichier) : ((await dessiner(fichier, 64)), '') };
+    } catch {
+      return { genre: 'illisible' };
+    }
+  }
+
+  private async signature(id: 'contrat' | 'guide', fichier: Blob, pdf: boolean): Promise<Lu> {
+    const page = id === 'guide' ? GUIDE : CONTRAT;
+    const [pages, vierge] = await Promise.all([
+      pdf ? pagesEnGris(fichier) : dessiner(fichier, COTE_MAX).then((t) => [enGris(t)]),
+      firstValueFrom(this.http.get(page.fichier, { responseType: 'blob' })).then((b) => dessiner(b, COTE_MAX)),
+    ]);
+    const lu = await caler(pages, { ...page, image: enGris(vierge) }, !pdf || pages.some((p) => p.largeur > p.hauteur));
+    return { genre: 'signature', reconnue: lu !== null, champs: lu?.remplis ?? null };
+  }
+
+  private async photo(fichier: Blob): Promise<Lu> {
+    const { width: largeur, height: hauteur, toile } = await dessiner(fichier, 480);
+    let trouves: number[] | null = null;
+    try {
+      const [{ visages }, modele] = await Promise.all([import('./visage'), firstValueFrom(this.http.get(VISAGES, { responseType: 'arraybuffer' }))]);
+      trouves = visages(enGris({ toile }), modele);
+    } catch {
+      // Sans le modèle, l'étudiant regarde lui-même.
+    }
+    return { genre: 'photo', largeur, hauteur, visages: trouves };
+  }
+
+  private async texte(fichier: Blob): Promise<string> {
+    const pdf = await ouvrir(fichier);
+    try {
+      const pages: string[] = [];
+      for (let n = 1; n <= Math.min(pdf.numPages, PAGES_MAX); n++) pages.push(lignes((await (await pdf.getPage(n)).getTextContent()).items));
+      return pages.join('\n');
+    } finally {
+      void pdf.destroy();
+    }
+  }
+}
+
+/** Le texte d'une page, une ligne par ligne imprimée : un relevé est un tableau, et ses colonnes n'arrivent pas dans l'ordre. */
+export function lignes(morceaux: readonly unknown[]): string {
+  const mots = morceaux.flatMap((m) => {
+    const { str, transform } = m as { str?: string; transform?: number[] };
+    return str?.trim() && transform ? [{ texte: str.trim(), x: transform[4], y: transform[5] }] : [];
+  });
+  mots.sort((a, b) => b.y - a.y);
+  const rangs: { y: number; mots: typeof mots }[] = [];
+  for (const mot of mots) {
+    const rang = rangs.at(-1);
+    if (rang && Math.abs(rang.y - mot.y) < 3) rang.mots.push(mot);
+    else rangs.push({ y: mot.y, mots: [mot] });
+  }
+  return rangs.map((r) => r.mots.sort((a, b) => a.x - b.x).map((m) => m.texte).join(' ')).join('\n');
+}
+
+async function ouvrir(fichier: Blob) {
+  const { getDocument, GlobalWorkerOptions } = await import('pdfjs-dist');
+  GlobalWorkerOptions.workerPort ??= new Worker(new URL('./pdf.worker', import.meta.url), { type: 'module' });
+  return getDocument({ data: await fichier.arrayBuffer(), isEvalSupported: false }).promise;
+}
+
+function nouvelleToile(largeur: number, hauteur: number) {
+  const toile = document.createElement('canvas');
+  toile.width = Math.max(1, Math.round(largeur));
+  toile.height = Math.max(1, Math.round(hauteur));
+  const dessin = toile.getContext('2d', { willReadFrequently: true });
+  if (!dessin) throw new Error('canvas indisponible');
+  dessin.fillStyle = '#fff';
+  dessin.fillRect(0, 0, toile.width, toile.height);
+  return { toile, dessin };
+}
+
+async function pagesEnGris(fichier: Blob): Promise<Gris[]> {
+  const pdf = await ouvrir(fichier);
+  try {
+    const pages: Gris[] = [];
+    for (let n = 1; n <= Math.min(pdf.numPages, PAGES_MAX); n++) {
+      const page = await pdf.getPage(n);
+      const nature = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: Math.min(2.2, COTE_MAX / Math.max(nature.width, nature.height)) });
+      const { toile, dessin } = nouvelleToile(viewport.width, viewport.height);
+      await page.render({ canvasContext: dessin, viewport }).promise;
+      pages.push(enGris({ toile }));
+    }
+    return pages;
+  } finally {
+    void pdf.destroy();
+  }
+}
+
+/** Dessine une image, réduite à `cote` pixels au plus ; `width` et `height` restent ceux de l'original, dans le sens où il se lit. */
+async function dessiner(fichier: Blob, cote: number) {
+  const image = await createImageBitmap(fichier);
+  const { width, height } = image;
+  const k = Math.min(1, cote / Math.max(width, height));
+  const { toile, dessin } = nouvelleToile(width * k, height * k);
+  dessin.imageSmoothingQuality = 'high';
+  dessin.drawImage(image, 0, 0, toile.width, toile.height);
+  image.close();
+  return { width, height, toile };
+}
+
+function enGris({ toile }: { toile: HTMLCanvasElement }): Gris {
+  const { width: largeur, height: hauteur } = toile;
+  const { data } = toile.getContext('2d')!.getImageData(0, 0, largeur, hauteur);
+  const pixels = new Uint8ClampedArray(largeur * hauteur);
+  for (let i = 0; i < pixels.length; i++) pixels[i] = 0.299 * data[4 * i] + 0.587 * data[4 * i + 1] + 0.114 * data[4 * i + 2];
+  return { largeur, hauteur, pixels };
+}
+
+function caler(pages: Gris[], modele: Modele, photo: boolean): Promise<ChampsLus | null> {
+  return new Promise((resolve, reject) => {
+    const ouvrier = new Worker(new URL('./signature.worker', import.meta.url), { type: 'module' });
+    const finir = (suite: () => void) => (ouvrier.terminate(), suite());
+    ouvrier.onmessage = ({ data }: MessageEvent<ChampsLus | null>) => finir(() => resolve(data));
+    ouvrier.onerror = (e) => finir(() => reject(new Error(e.message)));
+    ouvrier.postMessage({ pages, modele, photo });
+  });
+}
