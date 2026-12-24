@@ -16,6 +16,24 @@ describe('offre de National Taiwan University', () => {
     expect(cours.map(lecteur.ouvert)).toEqual([true, false]);
   });
 
+  it('ferme les unités et les programmes que la règle ferme, pas un programme qui mène à un diplôme', () => {
+    const [base] = lirePage(`<table>${rangee('DEPARTMENT OF PHYSICS', 'Phys5010', 'Optics', '222 U0010')}</table>`, '2026-3').cours;
+    const ouvert = (id: string, departement: string, titre = 'Robotics') => lecteur.ouvert({ ...base!, id, departement, titre });
+    expect(ouvert('Phys5010', 'Department of Physics')).toBe(true);
+    expect(ouvert('CIE3001', 'English-Taught Intelligent Engineering and Technology Undergraduate Program')).toBe(true);
+    expect(ouvert('ChemE3001', 'Department of Chemical Engineering', 'Unit Operations Lab')).toBe(true);
+    for (const [id, departement, titre] of [
+      ['GenEdu5023', 'Common Courses'],
+      ['Prog1001', 'Department of Physical Therapy'],
+      ['MGT1001', 'College of Design and Innovation'],
+      ['Forest3001', 'Biodiversity Prorgram'],
+      ['FL3001', 'European Studies Program'],
+      ['Chem1001', 'Common Courses', 'General Chemistry Lab'],
+      ['LAW3001', 'Department of Law', 'Legal Practicum'],
+    ] as const)
+      expect(ouvert(id, departement, titre), id).toBe(false);
+  });
+
   it('refuse un numéro sans cycle publié', () => {
     expect(() => cycleDe('Phys', '222 00010')).toThrow('numéro de cours inconnu');
   });
