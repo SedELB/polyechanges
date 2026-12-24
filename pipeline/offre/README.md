@@ -201,6 +201,8 @@ export default lecteur;
 - Donne une entrée par ligne de la page, même si un cours revient dans plusieurs groupes ou sessions : la commande les réunit.
 - `regle.texte` est la phrase officielle, **mot pour mot**. Remplace un passage retiré par `[…]`. La commande refuse une phrase qui n'est pas dans la page.
 - `ouvert` traduit cette règle. **S'il est trop sévère, le site ne propose rien ; trop large, il propose des cours interdits.**
+- **Ne devine pas une unité fermée d'après son nom.** Prends la liste officielle des unités, avec leurs codes, et regarde aussi le début du
+  code des cours : à National Taiwan University, `GenEdu5023` était rangé dans « Common Courses », alors que son centre est fermé.
 - Si tous les cours se donnent dans une langue et que la liste ne le dit pas, ajoute `langue: { texte, url }` avec la phrase qui le prouve.
 
 ### Étape 4. Lancer et contrôler
