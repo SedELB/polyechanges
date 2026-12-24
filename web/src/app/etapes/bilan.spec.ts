@@ -25,7 +25,8 @@ describe('EtapeBilan', () => {
     expect(texte(element.querySelector('.cote'))).toContain('3 crédits, moins que demandé');
     expect(texte(element.querySelector('.cote'))).toContain('contrat d’études');
     expect(element.textContent).not.toMatch(/\bIA\b/);
-    expect(texte(element.querySelector('app-suite button'))).toBe('Imprimer ou garder en PDF');
+    expect(texte(element.querySelector('app-suite button'))).toBe('Imprimer');
+    expect(element.querySelector('app-suite a')?.getAttribute('href')).toContain('/dossier');
   });
 
   it('signale un cours d’accueil retenu pour deux cours de Poly', async () => {

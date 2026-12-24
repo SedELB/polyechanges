@@ -11,8 +11,21 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
   `polymtl.ca` bloque les robots : ses pages sont enregistrées à la main depuis un navigateur.
 - **Technologies gratuites**, site statique, sans compte.
 - **Rien de nominatif** : ni contact, ni courriel.
-- **Rien qui imite Polytechnique** : ni logo, ni rouge de Poly. La mention « Projet étudiant non officiel » est dans le README ;
+- **Rien qui imite Polytechnique** : ni logo, ni rouge de Poly, sauf dans le contrat d'études, qui est son formulaire. La mention « Projet étudiant non officiel » est dans le README ;
   elle a quitté le site le 23 décembre 2026, à la demande de l'utilisateur.
+
+## 23 décembre 2026 : le dossier d'échange
+
+L'étudiant recopiait son plan à la main dans le contrat d'études. L'étape « Dossier » l'écrit pour lui.
+- **Le vrai formulaire de Poly** (ECP.02F), avec les réponses par-dessus, et non un document qui lui ressemble.
+- **La liste des pièces**, avec le contrat ouvert à côté. Gardé pour plus tard : un parcours guidé, une question à la fois.
+- **Tout se fait dans le navigateur** : les coordonnées n'en sortent pas. La bibliothèque PDF (164 ko compressés) n'est lue
+  qu'au téléchargement.
+- **Ce que le site ne sait pas reste vide** : crédits non publiés, sigle du programme pour « ING500x », nature d'un cours libre.
+- **Le lien de partage** porte le plan, jamais les coordonnées ni les cours déjà faits.
+- Le contrat prend le titre anglais publié par l'université, et le titre complet de Poly quand la grille l'abrège.
+
+Sources : `data/preuves/contrat-etudes.md`.
 
 ## 23 décembre 2026 : tous les cours de KAIST
 

@@ -9,6 +9,8 @@ export const routes: Routes = [
   { path: 'universite', loadComponent: () => import('./etapes/universite').then((m) => m.EtapeUniversite), title: 'Université · Polyéchanges' },
   { path: 'correspondance', loadComponent: () => import('./etapes/correspondance').then((m) => m.EtapeCorrespondance), title: 'Correspondance · Polyéchanges' },
   { path: 'bilan', loadComponent: () => import('./etapes/bilan').then((m) => m.EtapeBilan), title: 'Bilan · Polyéchanges' },
+  { path: 'dossier', loadComponent: () => import('./etapes/dossier').then((m) => m.EtapeDossier), title: 'Dossier · Polyéchanges' },
+  { path: 'partage', loadComponent: () => import('./etapes/partage').then((m) => m.EtapePartage), title: 'Plan partagé · Polyéchanges' },
   { path: 'equivalences', loadComponent: () => import('./equivalences/equivalences').then((m) => m.Equivalences), title: 'Équivalences · Polyéchanges' },
   { path: 'comparer', loadComponent: () => import('./comparer/comparer').then((m) => m.Comparer), title: 'Comparer · Polyéchanges' },
   { path: '**', redirectTo: '' },

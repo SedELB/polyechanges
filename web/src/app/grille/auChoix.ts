@@ -253,6 +253,7 @@ export function enCoursAffiche(o: CoursOption, options: Pick<FichierOptions, 'so
     sigle, titre, credits, heures, prealables, corequis,
     position: positionDe(section, rang),
     source: { url: o.lien, consulteLe: options.source.consulteLe },
+    lien: o.lien,
     case: cleCase(section),
     rang,
     ...(o.comparaison === 'orientation' && { sansComparaison: true as const }),

@@ -13,7 +13,7 @@ describe('EtapeAccueil', () => {
     const actions = element.querySelector('.presentation .actions');
     expect(texte(actions)).toBe('Commencer');
     expect(actions?.querySelector('a')?.getAttribute('href')).toContain('/profil');
-    expect(element.querySelectorAll('.plan li')).toHaveLength(5);
+    expect(element.querySelectorAll('.plan li')).toHaveLength(6);
   });
 
   it('dit ce qui est couvert d’après les données, et que Poly décide', async () => {

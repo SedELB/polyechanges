@@ -16,7 +16,7 @@
   </section>
 
   <section aria-labelledby="etapes">
-    <h2 id="etapes">Le trajet, en cinq arrêts</h2>
+    <h2 id="etapes">Le trajet, en six arrêts</h2>
     <ol class="plan">
       @for (e of etapes; track e.chemin; let i = $index) {
         <li [class.fait]="dossier.faites().has(e.chemin)" [class.arrivee]="$last">
@@ -54,7 +54,7 @@
 <dialog #dialogue class="confirmation" aria-labelledby="titre-dialogue" closedby="any">
   <form method="dialog">
     <h2 id="titre-dialogue">Effacer tous tes choix&nbsp;?</h2>
-    <p>Ton profil, tes cours cochés, ton université et tes cours retenus seront effacés de ce navigateur.</p>
+    <p>Ton profil, tes cours cochés, ton université, tes cours retenus et ton dossier seront effacés de ce navigateur.</p>
     <div class="actions">
       <button class="bouton" autofocus>Garder mes choix</button>
       <button class="bouton danger" (click)="recommencer()">Tout effacer</button>

@@ -1,5 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { computed, Injectable, inject, signal } from '@angular/core';
+import { type Demande, DEMANDE_VIDE, lireDemande } from '../demande/demande';
+import type { Plan } from '../demande/partage';
 
 /** Le profil choisi à l'étape 1 ; chaque champ vaut `null` tant qu'il n'est pas choisi. */
 export interface Profil {
@@ -30,6 +32,7 @@ export interface EtatParcours {
   choix: Record<string, ChoixGrille>;
   universite: string | null;
   retenus: Record<string, Retenus>;
+  demande: Demande;
 }
 
 /** Clés localStorage (cahier : profil, choix de la grille et université choisie gardés entre deux visites). */
@@ -37,6 +40,8 @@ export const CLE_PROFIL = 'polyechanges.profil';
 export const CLE_CHOIX = 'polyechanges.choix';
 export const CLE_UNIVERSITE = 'polyechanges.universite';
 export const CLE_RETENUS = 'polyechanges.retenus';
+/** Coordonnées et réponses du dossier : dans ce navigateur seulement. */
+export const CLE_DEMANDE = 'polyechanges.demande';
 
 const PROFIL_VIDE: Profil = { programme: null, cohorte: null, concentration: null };
 export const CHOIX_VIDE: ChoixGrille = { dejaCompletes: [], aFaireEnEchange: [] };
@@ -66,8 +71,11 @@ export class ParcoursService {
 
   private readonly retenusEtat = signal<Record<string, Retenus>>(this.lireRetenus());
 
+  private readonly demandeEtat = signal<Demande>(lireDemande(this.lireJson(CLE_DEMANDE)));
+
   readonly profil = this.profilEtat.asReadonly();
   readonly universite = this.universiteEtat.asReadonly();
+  readonly demande = this.demandeEtat.asReadonly();
 
   /** Clé de la grille du profil (`programme/cohorte/concentration`), `null` si le profil est incomplet. */
   readonly cleGrille = computed(() => {
@@ -93,9 +101,15 @@ export class ParcoursService {
     return (cle && this.retenusEtat()[cle]) || RETENUS_VIDES;
   });
 
+  /** Les universités où au moins un cours est retenu pour cette grille : un contrat d'études chacune. */
+  readonly universitesRetenues = computed(() => {
+    const debut = `${this.cleGrille()}/`;
+    return Object.entries(this.retenusEtat()).flatMap(([cle, r]) => (cle.startsWith(debut) && Object.keys(r).length > 0 ? [cle.slice(debut.length)] : []));
+  });
+
   /** Photo des choix, à redonner à `restaurer` pour annuler ce qui a suivi. */
   photo(): EtatParcours {
-    return { profil: this.profilEtat(), choix: this.choixEtat(), universite: this.universiteEtat(), retenus: this.retenusEtat() };
+    return { profil: this.profilEtat(), choix: this.choixEtat(), universite: this.universiteEtat(), retenus: this.retenusEtat(), demande: this.demandeEtat() };
   }
 
   restaurer(e: EtatParcours): void {
@@ -105,11 +119,54 @@ export class ParcoursService {
     this.choisirUniversite(e.universite);
     this.retenusEtat.set(e.retenus);
     this.ecrire(CLE_RETENUS, JSON.stringify(e.retenus));
+    this.demandeEtat.set(e.demande);
+    this.ecrire(CLE_DEMANDE, e.demande === DEMANDE_VIDE ? null : JSON.stringify(e.demande));
   }
 
   /** Efface tous les choix gardés. */
   recommencer(): void {
-    this.restaurer({ profil: PROFIL_VIDE, choix: {}, universite: null, retenus: {} });
+    this.restaurer({ profil: PROFIL_VIDE, choix: {}, universite: null, retenus: {}, demande: DEMANDE_VIDE });
+  }
+
+  /** Change une ou plusieurs réponses du dossier. */
+  majDemande(champs: Partial<Demande>): void {
+    this.demandeEtat.update((d) => ({ ...d, ...champs }));
+    this.ecrire(CLE_DEMANDE, JSON.stringify(this.demandeEtat()));
+  }
+
+  /**
+   * Ouvre un plan reçu par lien. Il remplace les cours en échange de sa grille et les cours retenus de son université ; les
+   * cours déjà complétés, les autres grilles, les autres universités et les coordonnées restent.
+   */
+  ouvrirPlan(plan: Plan): void {
+    const { programme, cohorte, concentration } = plan.profil;
+    const cle = `${programme}/${cohorte}/${concentration}`;
+    const avant = this.choixEtat()[cle] ?? CHOIX_VIDE;
+    const duPlan = new Set(plan.aFaireEnEchange);
+    const cases = new Set([...Object.keys(plan.auChoix), ...Object.keys(avant.auChoix ?? {})]);
+    const auChoix = Object.fromEntries(
+      [...cases].map((c) => {
+        const mien = (avant.auChoix?.[c] ?? []).map((s) => (duPlan.has(s) ? '' : s));
+        const sien = plan.auChoix[c] ?? [];
+        return [c, Array.from({ length: Math.max(mien.length, sien.length) }, (_, i) => sien[i] || mien[i] || '')];
+      }),
+    );
+    const { demande } = this.photo();
+    this.restaurer({
+      profil: plan.profil,
+      choix: {
+        ...this.choixEtat(),
+        [cle]: {
+          dejaCompletes: avant.dejaCompletes.filter((s) => !duPlan.has(s)),
+          aFaireEnEchange: plan.aFaireEnEchange,
+          auChoix,
+          orientation: plan.orientation ?? avant.orientation ?? null,
+        },
+      },
+      universite: plan.universite,
+      retenus: { ...this.retenusEtat(), [`${cle}/${plan.universite}`]: plan.retenus },
+      demande,
+    });
   }
 
   /** Retient un cours d'accueil pour un cours de Poly (un seul par cours), ou aucun (`null`). */

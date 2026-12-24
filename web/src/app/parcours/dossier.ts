@@ -254,6 +254,15 @@ export class DossierService {
     };
   });
 
+  /** Ce qui manque avant de pouvoir faire un bilan, ou `null`. */
+  readonly avantBilan = computed(() => {
+    if (!this.parcours.cleGrille()) return { phrase: 'Commence par ton profil : il donne ta grille.', vers: '/profil', libelle: 'Compléter mon profil' };
+    if (!this.parcours.universite()) return { phrase: 'Il manque l’université où tu veux aller.', vers: '/universite', libelle: 'Choisir une université' };
+    if (this.grille() && this.enEchange().length === 0)
+      return { phrase: 'Coche au moins un cours « À faire en échange ».', vers: '/grille', libelle: 'Ouvrir ma grille' };
+    return null;
+  });
+
   /** Les étapes qui attendent la grille : l'université se choisit avec assez de crédits à faire en échange. */
   readonly fermees = computed<ReadonlySet<string>>(() => new Set(this.avantUniversite() ? ['universite'] : []));
 

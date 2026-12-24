@@ -58,7 +58,7 @@ Mesures du 23 décembre 2026, après l'essai du site par l'utilisateur, avec les
 | Textes alternatifs | Globe et plan décrits, doublés d'une liste ou de texte | `axe-core` | ✔ |
 | **Navigation** | | | |
 | Fil d'Ariane | Programme, cohorte et université, chacun mène où le changer | `app.spec.ts` | ✔ |
-| En-tête fixe et barre du bas | En-tête sur ordinateur, barre des 5 étapes sur téléphone | Captures à 375 et 1440 px | ✔ |
+| En-tête fixe et barre du bas | En-tête sur ordinateur, barre des 6 étapes sur téléphone | Captures à 375 et 1440 px | ✔ |
 | Patrons nommés | Étapes, liste et détail, cartes | Captures | ◐ |
 | Seuils d'écran | 320 d'abord, puis 768, 1024 et 1280 px, en `em` | Mesure de débordement | ✔ |
 | Loi de Jakob | Contrôles natifs, liens soulignés, bouton Retour du navigateur respecté | L'adresse garde le cours et la fiche ouverts | ✔ |
