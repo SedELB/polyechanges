@@ -9,6 +9,7 @@ Tous les cours qu'une université annonce, de tous ses départements : de quoi c
 | Indian Institute of Technology Delhi (IIT Delhi) | `indian-institute-of-technology-delhi-iit-delhi-in.json` | 1 721 | 215 |
 | KAIST | `kaist-kr.json` | 2 240 | 1 279 |
 | Korea University College of Engineering | `korea-kr.json` | 3 337 | 1 857 |
+| National Taiwan University of Science and Technology (Taiwan Tech) | `ntust-tw.json` | 2 358 | 2 147 |
 | Pohang University of Science and Technology | `postech-kr.json` | 1 042 | 883 |
 | VinUniversity | `vinuniversity-vn.json` | 301 | 292 |
 <!-- fin tableau -->
@@ -56,6 +57,11 @@ Les cours de tous les départements, centres et écoles, dans le catalogue « 20
 Classeurs officiels du bureau des échanges : le catalogue complet de l’automne 2026 (1er cycle et cycles supérieurs, campus de Séoul) et la liste du printemps 2026 (surtout les cours en anglais et les cours de coréen). [Liste officielle](https://gsc.korea.ac.kr/gsc/ExchangeVisitingProgram/Notice/Notice.do?mode=view&articleNo=1587482) : printemps 2026, automne 2026 ; lue le 24 décembre 2026.
 - **Qui peut les prendre :** « Medicine, Nursing, Pharmacy, Law, Teacher Education, Cyber Defense, Art & Design, Smart Mobility, Communications Engineering, Semiconductor Engineering, and all courses at Sejong Campus are NOT AVAILABLE to exchange students. » ([page officielle](https://gsc.korea.ac.kr/gsc/ExchangeVisitingProgram/Notice/Notice.do?mode=download&articleNo=1586044&attachNo=323613&totalNoticeYn=&totalBoardNo=), lue le 24 décembre 2026).
 - **Ce qui manque :** La liste du printemps 2027 n’est annoncée que pour la mi-janvier 2027, et celle du printemps 2026 ne contient pas les cours donnés en coréen. Les classeurs ne disent pas quels cours sont marqués « X » (ouverts à l’échange) sur le site d’inscription, et des cours peuvent être fermés en plus de ceux de la règle.
+
+### National Taiwan University of Science and Technology (Taiwan Tech)
+La recherche publique de cours, tous départements, pour l’automne 2026 et le printemps 2027. Les groupes d’un même cours sont réunis. [Liste officielle](https://querycourse.ntust.edu.tw/querycourse/) : automne 2026, printemps 2027 ; lue le 24 décembre 2026.
+- **Qui peut les prendre :** « Bachelor: 9 credits. Students in the last year of bachelor’s level are allowed to take courses at the Master’s level. Master: 1 course. Students could take courses in different departments. » ([page officielle](https://www.oia.ntust.edu.tw/var/file/60/1060/img/TaiwanTechExchangeInfoSheet2026-2027(updatedApril1,2026).pdf), lue le 24 décembre 2026).
+- **Ce qui manque :** Les cours de maîtrise sont ouverts à la dernière année du bac seulement : le site les propose et les marque « Cycles supérieurs ». Les numéros 7000 et plus, au-delà de la maîtrise, ne sont pas proposés.
 
 ### Pohang University of Science and Technology
 La liste publique des cours de POSTECH, tous les départements et les deux cycles, pour l'automne 2026 et le printemps 2027. Les titres anglais, les crédits, la langue et la catégorie viennent de cette liste. [Liste officielle](https://plms.postech.ac.kr/local/ubion/course/lists.php?lang=en) : automne 2026, printemps 2027 ; lue le 24 décembre 2026.
