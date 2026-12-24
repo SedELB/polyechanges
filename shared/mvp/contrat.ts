@@ -107,6 +107,10 @@ export interface CoursGrille {
   source: Source;
   /** Présent quand la page du programme ne publie pas la description du cours : il n'est comparé que par son titre. */
   sansDescription?: true;
+  /** Page officielle du cours, quand la page du programme en donne une. */
+  lien?: string;
+  /** Le titre au complet sur la page du programme, quand la grille l'abrège. */
+  titreComplet?: string;
 }
 
 /** Sections que la grille laisse sans liste de cours pour l'instant (cahier : « vides pour l'instant »). */
@@ -228,6 +232,8 @@ export interface CoursHote {
   titre: string;
   /** Titre tel que publié, présent seulement quand `titre` est notre traduction (faite par une IA). */
   titreOriginal?: string;
+  /** Titre anglais publié par l'université, présent seulement avec `titreOriginal` : c'est lui qu'on écrit au contrat d'études. */
+  titreAnglais?: string;
   /** Crédits tels que publiés par l'université ; `null` si non publiés. */
   credits: number | null;
   /** Heures telles que publiées (texte), `null` si non publiées. */

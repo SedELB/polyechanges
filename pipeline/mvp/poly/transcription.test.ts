@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { DOSSIER_TRANSCRIPTIONS, PROGRAMME_ACTIF, REGISTRE_GRILLES } from '../config.js';
 import { controlerGrille } from './controle.js';
 import { coursPageLog } from './fixtures/pageLog.js';
-import { grillesTranscrites } from './grilles.js';
+import { grillesTranscrites, plusComplet } from './grilles.js';
 import { lireRegistre } from './registreGrilles.js';
 import { ecartsDeTotaux, heuresContrat, lireTranscription, METHODE, versGrille } from './transcription.js';
 
@@ -93,5 +93,15 @@ describe('controlerGrille', () => {
 
   it('ne contrôle pas deux fois un cours repris d’une autre grille', () => {
     expect(controlerGrille(transcription('A2024-H2025', 'securite-et-mobilite-en-logiciel'), page)).toEqual([]);
+  });
+});
+
+describe('le titre complet d’un cours', () => {
+  it('vient de la page du programme, sauf quand elle abrège plus que la grille', () => {
+    expect(plusComplet('Fichiers et bases de données', 'Fichiers et bases de donn.')).toBe(true);
+    expect(plusComplet('Anal. et conc. des interfaces utilisateurs', 'Conc. des interfaces utilisat.')).toBe(true);
+    expect(plusComplet('Méthod. de dévelop. et conc. d’applic. Web', 'Méth. développ. conception applications Web')).toBe(false);
+    expect(plusComplet('Ateliers en CÉO', 'Ateliers de communication écrite et orale')).toBe(false);
+    expect(plusComplet('Infographie', 'Infographie')).toBe(false);
   });
 });
