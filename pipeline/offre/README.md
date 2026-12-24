@@ -5,7 +5,7 @@
 Ouvre une IA de code (Claude Code, Cursor, Copilot…) et écris-lui **une seule phrase** :
 
 > Clone https://github.com/SedELB/polyechanges, passe sur la branche `mvp/site`, lis `pipeline/offre/README.md` en entier et fais-le pour
-> Seoul National University.
+> National Cheng Kung University.
 
 Change seulement le nom de l'université. Pour la laisser choisir la suivante, écris « et fais-le pour la prochaine université ». Si le projet est
 déjà sur ton ordinateur, « Lis `pipeline/offre/README.md` et fais-le pour la prochaine université » suffit.
@@ -48,8 +48,8 @@ contradictoire ; ou il faudrait changer le format des données (`modele.ts`, `sh
 Le reste de ce guide sert à l'IA comme à une personne qui préfère tout faire elle-même. Pas besoin de connaître le projet.
 
 **Le but.** Un étudiant de Poly en échange a souvent 6 crédits de cours libres : il peut prendre n'importe quel cours de son
-université d'accueil. Aujourd'hui, seule **KAIST** propose tous ses cours sur le site (1 279 cours, du calcul au yoga). Les
-autres n'ont que les cours proches du génie logiciel. Il faut faire pour elles ce qui est déjà fait pour KAIST.
+université d'accueil. Aujourd'hui, **7 universités** proposent tous leurs cours sur le site ([la liste](../../data/offre/README.md)). Les
+autres n'ont que les cours proches du génie logiciel : il faut faire pour elles la même chose.
 
 **Ce que tu n'as pas à faire.** Comparer ces cours à ceux de Poly, traduire les titres ou chercher les descriptions.
 
@@ -73,7 +73,7 @@ clone le tien.
 git clone https://github.com/SedELB/polyechanges.git
 cd polyechanges
 git switch mvp/site        # seulement si la demande de fusion nº 2 n'est pas encore fusionnée ; sinon, reste sur main
-git switch -c offre/snu    # ta branche : une par université
+git switch -c offre/ncku    # ta branche : une par université
 npm ci
 npm test                   # tout doit passer ; environ 28 tests sautés, c'est normal
 npm run dev                # le site, sur http://localhost:4200
@@ -108,7 +108,7 @@ flowchart LR
   B -->|npm run base| E[Base SQL]
 ```
 
-`ID` est l'identifiant de l'université, par exemple `snu-kr`. Ils sont tous dans la [section 8](#8-les-universités-à-faire).
+`ID` est l'identifiant de l'université, par exemple `ncku-tw`. Ils sont tous dans la [section 8](#8-les-universités-à-faire).
 
 | Fichier | Rôle | Tu y touches ? |
 |---|---|---|
@@ -319,8 +319,8 @@ Envoie ensuite ta branche :
 
 ```sh
 git add -A
-git commit -m "SNU : toute l'offre de cours, au choix pour un cours libre"
-git push -u origin offre/snu
+git commit -m "NCKU : toute l'offre de cours, au choix pour un cours libre"
+git push -u origin offre/ncku
 ```
 
 Ouvre une demande de fusion **vers la branche d'où tu es parti** (`mvp/site` ou `main`), une par université : c'est plus facile à relire. GitHub
@@ -330,23 +330,15 @@ Ton courriel est visible dans chaque commit. Pour le cacher, utilise l'adresse `
 
 ## 8. Les universités à faire
 
-Il en reste **81**. Commence par la Corée, puis le reste de l'Asie, puis l'Europe.
+Il en reste **74**. Commence par l'Asie, puis l'Europe. Celles qui sont lues, et celles qui n'ont pas pu l'être, sont dans
+[`data/offre/README.md`](../../data/offre/README.md).
 
 La colonne « Site déjà lu » donne le site d'où viennent les cours actuels. Pour l'Asie,
 [`langue-asie.md`](../../data/preuves/langue-asie.md) donne les adresses ; pour l'Europe, [`langue-europe.md`](../../data/preuves/langue-europe.md) dit
 aussi ce qui a été lu et ce qui manque. Des lecteurs existent déjà dans `pipeline/mvp/partenaires/lecteursAsie.ts` et
 `pipeline/mvp/partenaires/europe/` : ils sont limités à l'informatique, mais montrent comment lire chaque site.
 
-### Corée du Sud
-
-| Université | Identifiant | Cours déjà sur le site | Site déjà lu |
-|---|---|---:|---|
-| **Corée du Sud** | | | |
-| Korea University College of Engineering | `korea-kr` | 129 | `gsc.korea.ac.kr` |
-| Pohang University of Science and Technology | `postech-kr` | 159 | `plms.postech.ac.kr` |
-| Seoul National University | `snu-kr` | 112 | `sugang.snu.ac.kr` |
-
-### Reste de l'Asie
+### Asie
 
 | Université | Identifiant | Cours déjà sur le site | Site déjà lu |
 |---|---|---:|---|
@@ -357,8 +349,6 @@ aussi ce qui a été lu et ce qui manque. Des lecteurs existent déjà dans `pip
 | Tohoku University | `tohoku-jp` | 5 | `www.insc.tohoku.ac.jp` |
 | **Taïwan** | | | |
 | National Cheng Kung University | `ncku-tw` | 15 | `class-qry.acad.ncku.edu.tw` |
-| National Taiwan University | `ntu-tw` | 38 | `nol.ntu.edu.tw` |
-| National Taiwan University of Science and Technology (Taiwan Tech) | `ntust-tw` | 79 | `querycourse.ntust.edu.tw` |
 | National Yang Ming Chiao Tung University | `nycu-tw` | 61 | `timetable.nycu.edu.tw` |
 | **Chine et Hong Kong** | | | |
 | City University of Hong Kong | `cityu-hk` | 14 | `www.cs.cityu.edu.hk` |
@@ -369,15 +359,12 @@ aussi ce qui a été lu et ce qui manque. Des lecteurs existent déjà dans `pip
 | Singapore University of Technology and Design | `singapore-university-of-technology-and-design-sg` | 57 | `www.sutd.edu.sg` |
 | **Inde** | | | |
 | Indian Institute of Technology Bombay (IIT Bombay) | `indian-institute-of-technology-bombay-iit-bombay-in` | 158 | `www.cse.iitb.ac.in` |
-| Indian Institute of Technology Delhi (IIT Delhi) | `indian-institute-of-technology-delhi-iit-delhi-in` | 53 | `curriculum.iitd.ac.in` |
 | Indian Institute of Technology Guwahati (IIT Guwahati) | `indian-institute-of-technology-guwahati-iit-guwahati-in` | 103 | `www.iitg.ac.in` |
 | **Malaisie** | | | |
 | Universiti Malaya (UM) | `universiti-malaya-um-my` | 91 | `fsktm.um.edu.my` |
 | Universiti Teknologi Malaysia (UTM) | `universiti-teknologi-malaysia-utm-my` | 120 | `comp.utm.my` |
 | **Thaïlande** | | | |
 | Chulalongkorn University | `chulalongkorn-university-th` | 63 | `ee.eng.chula.ac.th` |
-| **Vietnam** | | | |
-| VinUniversity | `vinuniversity-vn` | 42 | `vinuni.edu.vn` |
 
 ### Europe
 

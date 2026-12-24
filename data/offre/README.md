@@ -9,6 +9,7 @@ Tous les cours qu'une université annonce, de tous ses départements : de quoi c
 | Indian Institute of Technology Delhi (IIT Delhi) | `indian-institute-of-technology-delhi-iit-delhi-in.json` | 1 721 | 215 |
 | KAIST | `kaist-kr.json` | 2 240 | 1 279 |
 | Korea University College of Engineering | `korea-kr.json` | 3 337 | 1 857 |
+| National Taiwan University | `ntu-tw.json` | 8 540 | 4 276 |
 | National Taiwan University of Science and Technology (Taiwan Tech) | `ntust-tw.json` | 2 358 | 2 147 |
 | Pohang University of Science and Technology | `postech-kr.json` | 1 042 | 883 |
 | VinUniversity | `vinuniversity-vn.json` | 301 | 292 |
@@ -57,6 +58,11 @@ Les cours de tous les départements, centres et écoles, dans le catalogue « 20
 Classeurs officiels du bureau des échanges : le catalogue complet de l’automne 2026 (1er cycle et cycles supérieurs, campus de Séoul) et la liste du printemps 2026 (surtout les cours en anglais et les cours de coréen). [Liste officielle](https://gsc.korea.ac.kr/gsc/ExchangeVisitingProgram/Notice/Notice.do?mode=view&articleNo=1587482) : printemps 2026, automne 2026 ; lue le 24 décembre 2026.
 - **Qui peut les prendre :** « Medicine, Nursing, Pharmacy, Law, Teacher Education, Cyber Defense, Art & Design, Smart Mobility, Communications Engineering, Semiconductor Engineering, and all courses at Sejong Campus are NOT AVAILABLE to exchange students. » ([page officielle](https://gsc.korea.ac.kr/gsc/ExchangeVisitingProgram/Notice/Notice.do?mode=download&articleNo=1586044&attachNo=323613&totalNoticeYn=&totalBoardNo=), lue le 24 décembre 2026).
 - **Ce qui manque :** La liste du printemps 2027 n’est annoncée que pour la mi-janvier 2027, et celle du printemps 2026 ne contient pas les cours donnés en coréen. Les classeurs ne disent pas quels cours sont marqués « X » (ouverts à l’échange) sur le site d’inscription, et des cours peuvent être fermés en plus de ceux de la règle.
+
+### National Taiwan University
+Toute la recherche publique de cours, tous départements, pour le printemps et l’automne 2026. Les groupes d’un même cours sont réunis. [Liste officielle](https://nol.ntu.edu.tw/nol/guest/index.php?lang=EN) : printemps 2026, automne 2026 ; lue le 24 décembre 2026.
+- **Qui peut les prendre :** « exchange students cannot enroll in the Department of Dentistry. […] The following courses are not open to exchange/visiting students: - Practicum courses offered by all departments - Practice courses offered by the Department of Chemistry - All GMBA required/core courses - All EMBA and EIMBA courses - Courses offered by Center for Teaching Education and all Academic Programs […] International College, D-School, School of Political Science and Economics and Center for General Education are not open for the exchange students to apply. » ([page officielle](https://isss.ntu.edu.tw/wp-content/uploads/2025/12/Fact-Sheet-2025-2026_1119.pdf), lue le 24 décembre 2026).
+- **Ce qui manque :** Le printemps 2027 n’est pas encore publié. Les titres chinois ne sont pas lus, ni les lignes sans numéro de cours reconnu (activités étudiantes, « Undefined Curriculum Number »). Un cours peut avoir une limite de places ou d’année, écrite dans sa colonne « Limits ».
 
 ### National Taiwan University of Science and Technology (Taiwan Tech)
 La recherche publique de cours, tous départements, pour l’automne 2026 et le printemps 2027. Les groupes d’un même cours sont réunis. [Liste officielle](https://querycourse.ntust.edu.tw/querycourse/) : automne 2026, printemps 2027 ; lue le 24 décembre 2026.
