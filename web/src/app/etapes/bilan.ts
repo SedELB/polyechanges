@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { CHARGE_ECHANGE, QUI_DECIDE } from '@shared/mvp';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, untracked } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { CHARGE_ECHANGE, QUI_DECIDE, type Universite } from '@shared/mvp';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
 import { MessagesService } from '../commun/messages';
@@ -9,82 +9,135 @@ import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
 import { avisRelecture, HORS_LISTE } from '../correspondance/paire';
 import { ecartDeCharge } from '../grille/regles';
-import { Compteur } from '../mouvement/compteur';
-import { DossierService, nomPays } from '../parcours/dossier';
+import { creditsRetenus, DossierService, type LigneBilan, nomPays } from '../parcours/dossier';
+import { GuideService } from '../parcours/guide';
+import { ParcoursService } from '../parcours/parcours';
+import { PlansService } from '../parcours/plans';
 
-/** Étape 5 : le plan d'échange, à garder ou à imprimer. */
+/** Les cours retenus d'un choix, avec l'avis de la relecture. */
+const retenusDe = (lignes: readonly LigneBilan[]) =>
+  lignes.flatMap(({ cours, retenu }) =>
+    retenu ? [{ cours, ...retenu, titre: cours.libre ? 'Cours au choix' : cours.titre, avis: retenu.paire && avisRelecture(retenu.paire) }] : [],
+  );
+type Retenu = ReturnType<typeof retenusDe>[number];
+
+/** Cours d'accueil retenus pour plusieurs cours de Poly. */
+function doublonsDe(retenus: readonly Retenu[]): { id: string; code: string; sigles: string }[] {
+  const pour = new Map<string, Retenu[]>();
+  for (const r of retenus) pour.set(r.coursHote, [...(pour.get(r.coursHote) ?? []), r]);
+  return [...pour]
+    .filter(([, r]) => r.length > 1)
+    .map(([id, r]) => {
+      const { hote } = r[0];
+      return { id, code: hote?.code === 'Sans code' ? hote.titre : (hote?.code ?? id), sigles: r.map((x) => x.cours.sigle).join(' et ') };
+    });
+}
+
+/** La fiche MoveOn : une seule source pour ses quatre faits. */
+const sourceMoveOn = ({ moveOn: m }: Universite) => (m.places ?? m.gpa ?? m.tests ?? m.candidats)?.source ?? null;
+
+/** Étape 5 : le plan de chaque choix, à garder ou à imprimer. */
 @Component({
   selector: 'app-bilan',
-  imports: [Compteur, RouterLink, EtatLecture, Icone, SourceLien, Suite],
+  imports: [RouterLink, EtatLecture, Icone, SourceLien, Suite],
   templateUrl: './bilan.html',
   styleUrl: './bilan.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EtapeBilan {
-  private readonly fenetre = inject(DOCUMENT).defaultView;
+  private readonly document = inject(DOCUMENT);
+  private readonly fenetre = this.document.defaultView;
   private readonly messages = inject(MessagesService);
+  private readonly routeur = inject(Router);
+  private readonly guide = inject(GuideService);
+  private readonly parcours = inject(ParcoursService);
   protected readonly dossier = inject(DossierService);
+  protected readonly service = inject(PlansService);
 
   protected readonly charge = CHARGE_ECHANGE;
   protected readonly quiDecide = QUI_DECIDE;
   protected readonly horsListe = HORS_LISTE;
-  protected readonly ecart = computed(() => ecartDeCharge(this.dossier.creditsRetenus()));
 
   /** Ce qui manque avant de pouvoir faire un bilan, ou `null`. */
   protected readonly manque = this.dossier.avantBilan;
 
-  protected readonly retenus = computed(() =>
-    this.dossier.lignes().flatMap(({ cours, retenu }) =>
-      retenu ? [{ cours, ...retenu, titre: cours.libre ? 'Cours au choix' : cours.titre, avis: retenu.paire && avisRelecture(retenu.paire) }] : [],
-    ),
+  /** Un plan par choix ; l'université à l'essai, hors des choix, vient en dernier. */
+  protected readonly plans = computed(() =>
+    (this.service.plans() ?? []).map(({ id, rang, universite, lignes }) => {
+      const retenus = retenusDe(lignes);
+      const credits = creditsRetenus(lignes);
+      return {
+        id,
+        rang,
+        titre: rang ? `${rang} choix` : 'À l’essai',
+        universite,
+        lieu: nomPays(universite.pays),
+        retenus,
+        sans: lignes.filter((l) => !l.retenu),
+        doublons: doublonsDe(retenus),
+        credits,
+        manque: rang ? this.guide.manqueDe(id, credits) : 0,
+        ecart: ecartDeCharge(credits),
+        sourceMoveOn: sourceMoveOn(universite),
+      };
+    }),
   );
-  protected readonly sans = computed(() => this.dossier.lignes().filter((l) => !l.retenu));
+  /** Le premier choix où il manque des crédits : le dossier l'attend. */
+  protected readonly aCompleter = computed(() => this.plans().find((p) => p.manque > 0) ?? null);
+  protected readonly nombreRetenus = computed(() => this.plans().reduce((t, p) => t + p.retenus.length, 0));
 
-  /** Cours d'accueil retenus pour plusieurs cours de Poly. */
-  protected readonly doublons = computed(() => {
-    const pour = new Map<string, string[]>();
-    for (const r of this.retenus()) {
-      const { coursHote } = r;
-      pour.set(coursHote, [...(pour.get(coursHote) ?? []), r.cours.sigle]);
-    }
-    const nom = (id: string) => this.retenus().find((r) => r.coursHote === id)?.hote ?? null;
-    return [...pour]
-      .filter(([, sigles]) => sigles.length > 1)
-      .map(([id, sigles]) => ({ id, code: nom(id)?.code === 'Sans code' ? nom(id)!.titre : (nom(id)?.code ?? id), sigles: sigles.join(' et ') }));
-  });
+  constructor() {
+    this.service.demander();
+    // Un autre choix ouvert depuis le rappel du haut : sa section vient à l'écran.
+    let avant = this.parcours.universite();
+    effect(() => {
+      const id = this.parcours.universite();
+      if (id && id !== avant) untracked(() => this.montrer(id));
+      avant = id;
+    });
+  }
 
-  /** La fiche MoveOn : une seule source pour ses quatre faits. */
-  protected readonly sourceMoveOn = computed(() => {
-    const m = this.dossier.universite()?.moveOn;
-    return (m?.places ?? m?.gpa ?? m?.tests ?? m?.candidats)?.source ?? null;
-  });
+  protected montrer(id: string): void {
+    const section = this.document.getElementById(`choix-${id}`);
+    section?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    section?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+  }
 
-  protected readonly nomPays = nomPays;
-  protected readonly nomUniversite = computed(() => {
-    const u = this.dossier.universite();
-    return u && `${u.nom}, ${nomPays(u.pays)}`;
-  });
+  /** Ouvre les cours d'un choix ; « Suivant » ramènera ici. */
+  protected async ouvrir(id: string, cours?: string): Promise<void> {
+    this.parcours.choisirUniversite(id);
+    await this.routeur.navigate(['/correspondance'], { queryParams: cours ? { cours } : {} });
+  }
 
-  /** Le plan en texte simple, à coller dans un courriel ou une demande. */
+  protected retirer(id: string, nom: string): void {
+    const annuler = this.guide.retirer(id);
+    this.messages.dire(`${nom} retirée`, annuler);
+  }
+
+  /** Les plans en texte simple, à coller dans un courriel ou une demande. */
   private readonly texte = computed(() => {
-    const u = this.dossier.universite();
     const d = this.dossier;
     return [
-      `Plan d’échange : ${u ? `${u.nom}, ${nomPays(u.pays)}` : 'université non choisie'}`,
+      'Plan d’échange',
       `${d.programme()?.nom}, ${d.cohorte()?.id}, ${d.concentration()?.nom}`,
-      '',
-      ...this.retenus().map((r) => {
-        const credits = r.cours.credits === null ? '' : ` (${r.cours.credits} cr.)`;
-        const hote = `${r.hote?.code ?? r.coursHote} ${r.hote?.titre ?? ''}`.trim();
-        return `${r.cours.sigle} ${r.titre}${credits} -> ${hote}${r.hote ? `\n  ${r.hote.lienDescription ?? r.hote.source.url}` : ''}`;
-      }),
+      ...this.plans().flatMap((p) => [
+        '',
+        `${p.titre} : ${p.universite.nom}, ${p.lieu} (${p.credits} crédits de Poly)`,
+        ...p.retenus.map((r) => {
+          const credits = r.cours.credits === null ? '' : ` (${r.cours.credits} cr.)`;
+          const hote = `${r.hote?.code ?? r.coursHote} ${r.hote?.titre ?? ''}`.trim();
+          return `${r.cours.sigle} ${r.titre}${credits} -> ${hote}${r.hote ? `\n  ${r.hote.lienDescription ?? r.hote.source.url}` : ''}`;
+        }),
+        ...(p.retenus.length === 0 ? ['Aucun cours retenu'] : []),
+      ]),
     ].join('\n');
   });
 
   protected async copier(): Promise<void> {
+    const n = this.plans().length;
     try {
       await this.fenetre!.navigator.clipboard.writeText(this.texte());
-      this.messages.dire('Plan copié');
+      this.messages.dire(n > 1 ? `Plan copié, avec tes ${n} choix` : 'Plan copié');
     } catch {
       this.messages.dire('La copie a échoué : ton navigateur la bloque');
     }

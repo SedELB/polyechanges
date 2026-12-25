@@ -1,18 +1,7 @@
-.totaux {
-  display: flex;
-  gap: var(--e6);
-}
-
 dt {
   color: var(--secondaire);
   font-size: var(--t-petit);
   font-weight: 400;
-}
-
-.totaux .nombre {
-  font-size: var(--t-titre-3);
-  font-weight: 700;
-  line-height: var(--interligne-titre);
 }
 
 .colonnes,
@@ -29,8 +18,75 @@ dt {
   padding-bottom: var(--e7);
 }
 
-.principale > section > h2 {
-  margin-bottom: var(--e3);
+/* Un choix : sa station numérotée, son nom, ses crédits, puis ses cours. Les choix arrivent l'un après l'autre. */
+.choix {
+  gap: var(--e6);
+  scroll-margin-top: calc(var(--h-tete) + var(--e6));
+  --rang: 0;
+
+  animation: monte var(--d-long) calc(var(--rang) * 3 * var(--pas)) var(--arrivee) backwards;
+}
+
+.choix header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--e2) var(--e4);
+  align-items: center;
+}
+
+.choix h2 {
+  line-height: var(--interligne-titre);
+}
+
+.rond {
+  display: grid;
+  place-items: center;
+  width: var(--e7);
+  height: var(--e7);
+  border-radius: 50%;
+  background: var(--echange);
+  color: var(--surface);
+  font-size: var(--t-sous-titre);
+  font-weight: 700;
+}
+
+.charge {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--e2);
+  align-items: baseline;
+}
+
+.charge strong {
+  font-size: var(--t-sous-titre);
+}
+
+.gestes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e3);
+}
+
+.lien {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primaire);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.resume {
+  padding-bottom: var(--e4);
+  border-bottom: 1px solid var(--ligne);
+}
+
+.resume .lien {
+  font-weight: 700;
 }
 
 .cote .carte {
@@ -127,30 +183,16 @@ dt {
   line-height: 2rem;
 }
 
-.sans {
-  border-bottom: 1px solid var(--ligne);
-}
-
-.sans li {
-  transition: background var(--d-court) var(--entree);
+.sans,
+.sans ul {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--e4);
-  max-width: none;
-  padding-block: var(--e2);
-  border-top: 1px solid var(--ligne);
+  flex-wrap: wrap;
+  gap: var(--e1) var(--e3);
 }
 
-.sans .bouton {
-  flex: none;
-}
-
-/* Sous le lien qui précède, jamais à côté. */
-.copier {
-  display: flex;
-  width: fit-content;
-  margin-top: var(--e4);
+.sans .lien {
+  min-height: var(--e6);
+  font-weight: 700;
 }
 
 /* Sur téléphone, la barre garde ses boutons : le compte est déjà en haut de la page. */
@@ -166,8 +208,14 @@ dt {
 }
 
 @media (min-width: 48em) {
-  .totaux .nombre {
-    font-size: var(--t-titre-2);
+  .choix header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .charge {
+    grid-column: auto;
+    display: grid;
+    justify-items: end;
   }
 
   .lignes li {
@@ -213,6 +261,14 @@ dt {
   .colonnes {
     grid-template-columns: minmax(0, 1fr) 20rem;
   }
+
+  /* Le résumé des choix reste à l'écran pendant qu'on lit leurs cours. */
+  .cote {
+    position: sticky;
+    top: calc(var(--h-tete) + var(--e4));
+    max-height: calc(100dvh - var(--h-tete) - var(--e8) - var(--e6));
+    overflow-y: auto;
+  }
 }
 
 @media print {
@@ -222,5 +278,15 @@ dt {
 
   .cote .carte {
     padding: 0;
+  }
+
+  .cote {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .choix {
+    break-inside: avoid;
   }
 }

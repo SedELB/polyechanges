@@ -138,7 +138,7 @@
     }
   </div>
 
-  <app-suite retour="/profil" [vers]="dossier.chargeAtteinte() ? '/universite' : null" libelle="Suivant : université">
+  <app-suite retour="/profil" [vers]="dossier.chargeAtteinte() ? guide.apresGrille().vers : null" [params]="guide.apresGrille().params" [libelle]="guide.apresGrille().libelle">
     @if (dossier.chargeAtteinte()) {
       <strong>{{ dossier.enEchange().length }} cours</strong> en échange, {{ dossier.creditsEchange() }} cr.
     } @else {

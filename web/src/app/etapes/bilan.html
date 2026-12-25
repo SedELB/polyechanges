@@ -2,21 +2,14 @@
   <div class="intro">
     <div>
       <h1>Ton plan d’échange</h1>
-      @if (nomUniversite(); as n) {
-        <p class="secondaire">{{ n }}</p>
+      @if (plans().length > 1) {
+        <p class="secondaire">Tes {{ plans().length }} choix, en ordre de préférence.</p>
       }
     </div>
-    @if (!manque() && dossier.correspondances()) {
-      <dl class="totaux">
-        <div>
-          <dt>Cours retenus</dt>
-          <dd class="nombre"><app-compteur [valeur]="retenus().length" /></dd>
-        </div>
-        <div>
-          <dt>Crédits retenus</dt>
-          <dd class="nombre"><app-compteur [valeur]="dossier.creditsRetenus()" /> cr.</dd>
-        </div>
-      </dl>
+    @if (nombreRetenus() > 0) {
+      <button type="button" class="bouton ecran-seulement" (click)="copier()">
+        {{ plans().length > 1 ? 'Copier mes ' + plans().length + ' choix en texte' : 'Copier mon plan en texte' }}
+      </button>
     }
   </div>
 
@@ -29,68 +22,90 @@
   } @else {
     <app-etat-lecture [lecture]="dossier.lectureGrille" quoi="Grille" forme="carte" />
     @if (dossier.grille()) {
-      <app-etat-lecture [lecture]="dossier.lectureCorrespondances" quoi="Correspondances" forme="carte" />
+      <app-etat-lecture [lecture]="service.lecture" quoi="Correspondances" forme="carte" />
     }
 
-    @if (dossier.grille() && dossier.correspondances()) {
+    @if (plans().length > 0) {
       <div class="colonnes">
         <div class="principale">
-          @if (retenus().length > 0) {
-            <section class="carte" aria-labelledby="retenus">
-              <h2 id="retenus">Cours retenus</h2>
-              <ul class="lignes">
-                @for (r of retenus(); track r.cours.sigle) {
-                  <li [style.--i]="$index">
-                    <div class="depart">
-                      <span class="code">{{ r.cours.sigle }}</span>
-                      <span>{{ r.titre }}</span>
-                      <span class="petit secondaire">{{ r.cours.credits ?? 'Non disponible' }} cr. à Poly</span>
-                    </div>
-                    <div class="entre">
-                      <span class="visuellement-cache">vers</span>
-                      @if (r.avis; as avis) {
-                        <span class="avis" [class]="avis.ton">{{ avis.texte }}</span>
-                      } @else {
-                        <span class="avis secondaire">Au choix</span>
-                      }
-                    </div>
-                    <div class="arrivee">
-                      <span class="code">{{ r.hote?.code ?? r.coursHote }}</span>
-                      <span>{{ r.hote?.titre ?? 'Titre Non disponible' }}</span>
-                      @if (r.hote?.titreOriginal; as original) {
-                        <span class="petit secondaire">Titre original : <span lang="ko">{{ original }}</span></span>
-                      }
-                      @if (r.paire?.horsListe) {
-                        <span class="petit alerte">{{ horsListe }}</span>
-                      }
-                      @if (r.hote; as h) {
-                        <app-source [source]="h.source" libelle="Source du cours" />
-                      }
-                    </div>
-                  </li>
-                }
-              </ul>
-              @for (d of doublons(); track d.id) {
+          @for (p of plans(); track p.id) {
+            <section class="carte choix" [id]="'choix-' + p.id" [attr.aria-labelledby]="'titre-' + p.id" [style.--rang]="$index">
+              <header>
+                <span class="rond" aria-hidden="true">{{ p.rang ? $index + 1 : '' }}</span>
+                <div>
+                  <p class="petit secondaire">{{ p.titre }}</p>
+                  <h2 [id]="'titre-' + p.id" tabindex="-1">{{ p.universite.nom }}</h2>
+                  <p class="secondaire">{{ p.lieu }}</p>
+                </div>
+                <p class="charge" [class.alerte]="p.ecart">
+                  <strong>{{ p.credits }} crédits</strong>
+                  <span class="petit">{{
+                    p.manque > 0 ? 'il en manque ' + p.manque : p.ecart === 'au-dessus' ? 'plus que demandé' : p.ecart === 'sous' ? 'moins que demandé' : p.retenus.length + ' cours'
+                  }}</span>
+                </p>
+              </header>
+
+              @if (p.retenus.length > 0) {
+                <ul class="lignes" [attr.aria-label]="'Cours retenus, ' + p.titre">
+                  @for (r of p.retenus; track r.cours.sigle) {
+                    <li [style.--i]="$index">
+                      <div class="depart">
+                        <span class="code">{{ r.cours.sigle }}</span>
+                        <span>{{ r.titre }}</span>
+                        <span class="petit secondaire">{{ r.cours.credits ?? 'Non disponible' }} cr. à Poly</span>
+                      </div>
+                      <div class="entre">
+                        <span class="visuellement-cache">vers</span>
+                        @if (r.avis; as avis) {
+                          <span class="avis" [class]="avis.ton">{{ avis.texte }}</span>
+                        } @else {
+                          <span class="avis secondaire">Au choix</span>
+                        }
+                      </div>
+                      <div class="arrivee">
+                        <span class="code">{{ r.hote?.code ?? r.coursHote }}</span>
+                        <span>{{ r.hote?.titre ?? 'Titre Non disponible' }}</span>
+                        @if (r.hote?.titreOriginal; as original) {
+                          <span class="petit secondaire">Titre original : <span lang="ko">{{ original }}</span></span>
+                        }
+                        @if (r.paire?.horsListe) {
+                          <span class="petit alerte">{{ horsListe }}</span>
+                        }
+                        @if (r.hote; as h) {
+                          <app-source [source]="h.source" libelle="Source du cours" />
+                        }
+                      </div>
+                    </li>
+                  }
+                </ul>
+              }
+              @for (d of p.doublons; track d.id) {
                 <p class="alerte avec-icone">
                   <app-icone nom="alerte" />{{ d.code }} est retenu pour {{ d.sigles }}. Vérifie avec Poly s’il peut compter pour les deux.
                 </p>
               }
-            </section>
-          }
-
-          @if (sans().length > 0) {
-            <section aria-labelledby="sans">
-              <h2 id="sans">{{ retenus().length > 0 ? 'Pas encore retenus' : 'Aucun cours retenu pour l’instant' }}</h2>
-              <ul class="sans">
-                @for (l of sans(); track l.cours.sigle) {
-                  <li>
-                    <span><strong>{{ l.cours.sigle }}</strong> {{ l.cours.titre }}</span>
-                    <a class="bouton ecran-seulement" routerLink="/correspondance" [queryParams]="{ cours: l.cours.sigle }"
-                      >Choisir<span class="visuellement-cache"> un cours pour {{ l.cours.sigle }}</span></a
-                    >
-                  </li>
+              @if (p.sans.length > 0) {
+                <div class="sans">
+                  <p>Sans cours là-bas :</p>
+                  <ul>
+                    @for (l of p.sans; track l.cours.sigle) {
+                      <li>
+                        <button type="button" class="lien" (click)="ouvrir(p.id, l.cours.sigle)">
+                          {{ l.cours.sigle }}<span class="visuellement-cache"> : choisir un cours à {{ p.universite.nom }}</span>
+                        </button>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              }
+              <div class="gestes ecran-seulement">
+                <button type="button" class="bouton" [class.principal]="p.manque > 0" (click)="ouvrir(p.id, p.manque > 0 ? p.sans[0]?.cours?.sigle : undefined)">
+                  {{ p.manque > 0 ? 'Compléter ce choix' : 'Changer ses cours' }}<span class="visuellement-cache"> : {{ p.universite.nom }}</span>
+                </button>
+                @if (p.manque > 0 && plans().length > 1) {
+                  <button type="button" class="bouton" (click)="retirer(p.id, p.universite.nom)">Retirer ce choix<span class="visuellement-cache"> : {{ p.universite.nom }}</span></button>
                 }
-              </ul>
+              </div>
             </section>
           }
         </div>
@@ -99,6 +114,21 @@
           <section class="carte" aria-labelledby="dossier">
             <h2 id="dossier">Ton dossier</h2>
             <dl>
+              @for (p of plans(); track p.id) {
+                <div class="resume">
+                  <dt>{{ p.titre }}</dt>
+                  <dd><button type="button" class="lien" (click)="montrer(p.id)">{{ p.universite.nom }}</button></dd>
+                  <dd>{{ p.lieu }}</dd>
+                  <dd class="avec-icone" [class.alerte]="p.ecart" [class.succes]="!p.ecart">
+                    <app-icone [nom]="p.ecart ? 'alerte' : 'valide'" [taille]="16" />{{ p.credits }} crédits{{ p.manque > 0 ? ', il en manque ' + p.manque : '' }}
+                  </dd>
+                  <dd>Places : {{ p.universite.moveOn.places?.texte ?? 'Non disponible' }}</dd>
+                  <dd>GPA minimum : {{ p.universite.moveOn.gpa?.texte ?? 'Non disponible' }}</dd>
+                  @if (p.sourceMoveOn; as s) {
+                    <dd><app-source [source]="s" libelle="Répertoire MoveOn" /></dd>
+                  }
+                </div>
+              }
               <div>
                 <dt>Grille</dt>
                 <dd>{{ dossier.programme()?.nom }}, {{ dossier.cohorte()?.id }}, {{ dossier.concentration()?.nom }}</dd>
@@ -108,42 +138,29 @@
                   }
                 </dd>
               </div>
-              @if (dossier.universite(); as u) {
-                <div>
-                  <dt>Université</dt>
-                  <dd>{{ u.nom }}, {{ nomPays(u.pays) }}</dd>
-                  <dd>Places : {{ u.moveOn.places?.texte ?? 'Non disponible' }}</dd>
-                  <dd>GPA minimum : {{ u.moveOn.gpa?.texte ?? 'Non disponible' }}</dd>
-                  @if (sourceMoveOn(); as s) {
-                    <dd><app-source [source]="s" libelle="Répertoire MoveOn" /></dd>
-                  }
-                </div>
-              }
               <div>
-                <dt>Charge en échange</dt>
-                <dd [class.alerte]="ecart()">
-                  {{ dossier.creditsRetenus() }} crédits{{
-                    ecart() === 'sous' ? ', moins que demandé' : ecart() === 'au-dessus' ? ', plus que demandé' : ''
-                  }}
-                </dd>
-                <dd>Poly demande « {{ charge.texte }} ». <app-source [source]="charge.source" /></dd>
+                <dt>Charge demandée par Poly</dt>
+                <dd>« {{ charge.texte }} » <app-source [source]="charge.source" /></dd>
               </div>
             </dl>
           </section>
 
           <p class="petit secondaire">Poly a le dernier mot sur chaque équivalence. <app-source [source]="quiDecide.source" /></p>
-          @if (retenus().length > 0) {
-            <button type="button" class="bouton ecran-seulement copier" (click)="copier()">Copier mon plan en texte</button>
-          }
         </div>
       </div>
     }
   }
 </div>
 
-@if (!manque() && dossier.correspondances() && retenus().length > 0) {
-  <app-suite retour="/correspondance" vers="/dossier" libelle="Suivant : dossier">
-    <span class="bas"><strong>{{ retenus().length }}</strong> cours retenu{{ retenus().length > 1 ? 's' : '' }}</span>
-    <button cote type="button" class="bouton" (click)="imprimer()">Imprimer</button>
-  </app-suite>
+@if (!manque() && plans().length > 0) {
+  @if (aCompleter(); as p) {
+    <app-suite retour="/correspondance" [agit]="true" [libelle]="plans().length > 1 ? 'Compléter le ' + p.rang + ' choix' : 'Compléter'" (action)="ouvrir(p.id, p.sans[0]?.cours?.sigle)">
+      <strong class="alerte">Il manque {{ p.manque }} crédits</strong><span class="bas">{{ plans().length > 1 ? ' au ' + p.rang + ' choix' : '' }}</span>
+    </app-suite>
+  } @else {
+    <app-suite retour="/correspondance" vers="/dossier" libelle="Suivant : dossier">
+      <span class="bas"><strong>{{ plans().length }}</strong> choix prêt{{ plans().length > 1 ? 's' : '' }}</span>
+      <button cote type="button" class="bouton" (click)="imprimer()">Imprimer</button>
+    </app-suite>
+  }
 }

@@ -53,8 +53,11 @@
               </ul>
             }
             @if (manque(); as m) {
-              <p class="manque">
-                Il te manque <strong>{{ m.credits }} crédits</strong>&nbsp;: Poly en demande au moins {{ charge.min }}.
+              <p class="manque" #blocManque tabindex="-1">
+                Il te manque <strong>{{ m.credits }} crédits{{ m.ici ? ' ici' : '' }}</strong>&nbsp;: Poly en demande au moins {{ charge.min }}.
+                @if (m.ici) {
+                  {{ l.recommandes.length > 0 ? 'Prends un cours recommandé plus bas, ou ajoute-en un de ta grille.' : 'Ajoute un cours de ta grille, ou change d’université.' }}
+                }
               </p>
               <ul class="cases">
                 @for (n of m.cases; track n) {
@@ -159,13 +162,20 @@
 </div>
 
 @if (listes()) {
-  <app-suite retour="/universite" [agit]="dossier.nombreRetenus() > 0" [libelle]="guide.apresCours().libelle" (action)="guide.continuer()">
-    @if (dossier.nombreRetenus() > 0) {
-      <strong><app-compteur [valeur]="dossier.nombreRetenus()" /></strong> cours retenu{{ dossier.nombreRetenus() > 1 ? 's' : '' }}, {{ dossier.creditsRetenus() }} crédits
+  <app-suite
+    retour="/universite"
+    [agit]="dossier.nombreRetenus() > 0"
+    [libelle]="dossier.nombreRetenus() > 0 && manqueIci() > 0 ? 'Compléter' : guide.apresCours().libelle"
+    (action)="manqueIci() > 0 ? completer() : guide.continuer()"
+  >
+    @if (dossier.nombreRetenus() === 0) {
+      <span class="secondaire">Retiens au moins {{ charge.min }} crédits de cours</span>
+    } @else if (manqueIci() > 0) {
+      <strong class="alerte"><app-compteur [valeur]="dossier.creditsRetenus()" /> crédits sur {{ charge.min }}</strong> : il en manque {{ manqueIci() }}
     } @else {
-      <span class="secondaire">Retiens au moins un cours</span>
+      <strong><app-compteur [valeur]="dossier.nombreRetenus()" /></strong> cours retenu{{ dossier.nombreRetenus() > 1 ? 's' : '' }}, {{ dossier.creditsRetenus() }} crédits
     }
-    @if (dossier.nombreRetenus() > 0 && guide.apresCours().vers !== '/bilan') {
+    @if (dossier.nombreRetenus() > 0 && manqueIci() === 0 && guide.apresCours().vers === '/universite') {
       <a cote class="bouton bilan" routerLink="/bilan">Passer au bilan</a>
     }
   </app-suite>

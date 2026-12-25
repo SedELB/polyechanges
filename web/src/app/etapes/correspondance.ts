@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, signal, untracked, viewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Injector, signal, untracked, viewChild } from '@angular/core';
 import { Bulle } from '../commun/bulle';
 import { NgTemplateOutlet } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -104,10 +104,17 @@ export class EtapeCorrespondance {
     (this.listes()?.recommandes ?? []).filter((r, i) => this.toutes() || i < PREMIERES || r.cours.sigle === this.coursAdresse()),
   );
 
-  /** Les crédits qui manquent pour partir, et une case par cours à choisir. */
+  /** Les crédits qui manquent ici pour partir, d'après les cours déjà retenus. */
+  protected readonly manqueIci = computed(() => this.guide.manqueDe(this.idUniversite() ?? ''));
+  /**
+   * Les crédits qui manqueront même en choisissant un cours d'accueil pour chacun de ses cours, et une case par cours à
+   * ajouter. `ici` : la grille en a assez, c'est cette université qui n'a rien pour certains.
+   */
   protected readonly manque = computed(() => {
-    const credits = CHARGE_ECHANGE.min - this.dossier.creditsEchange();
-    return credits > 0 ? { credits, cases: Array.from({ length: Math.ceil(credits / CREDITS_D_UN_COURS) }, (_, i) => i + 1) } : null;
+    const aVenir = (this.listes()?.mesCours ?? []).reduce((t, l) => t + (this.seChoisit(l) ? (l.cours.credits ?? 0) : 0), 0);
+    const auPlan = CHARGE_ECHANGE.min - this.dossier.creditsEchange();
+    const credits = Math.max(auPlan, this.manqueIci() - aVenir);
+    return credits > 0 ? { credits, ici: auPlan <= 0, cases: Array.from({ length: Math.ceil(credits / CREDITS_D_UN_COURS) }, (_, i) => i + 1) } : null;
   });
   protected readonly charge = CHARGE_ECHANGE;
 
@@ -193,6 +200,8 @@ export class EtapeCorrespondance {
   private readonly routeur = inject(Router);
   private readonly titreMesCours = viewChild<ElementRef<HTMLElement>>('titreMesCours');
   private readonly titreDetail = viewChild<ElementRef<HTMLElement>>('titreDetail');
+  private readonly blocManque = viewChild<ElementRef<HTMLElement>>('blocManque');
+  private readonly injecteur = inject(Injector);
   private dernier: string | null = null;
   private dernierTitre: HTMLElement | null = null;
 
@@ -247,7 +256,26 @@ export class EtapeCorrespondance {
   }
 
   /** Les cours qui attendent un cours d'accueil et peuvent en recevoir un ici. */
-  private readonly aChoisir = computed(() => (this.listes()?.mesCours ?? []).filter((l) => !l.retenu && (l.cours.libre || l.meilleur !== null)).map((l) => l.cours.sigle));
+  private readonly aChoisir = computed(() => (this.listes()?.mesCours ?? []).filter((l) => this.seChoisit(l)).map((l) => l.cours.sigle));
+
+  private seChoisit(l: Ligne): boolean {
+    return !l.retenu && (!!l.cours.libre || l.meilleur !== null);
+  }
+
+  /** Sous les 12 crédits : ouvre le prochain cours à choisir ou, s'il n'y en a plus, montre comment en ajouter. */
+  protected async completer(): Promise<void> {
+    const suivant = this.aChoisir().find((s) => s !== this.detail()?.cours.sigle) ?? this.aChoisir()[0];
+    await this.routeur.navigate([], { queryParams: suivant ? { cours: suivant } : {} });
+    if (suivant) return;
+    afterNextRender(
+      () => {
+        const bloc = this.blocManque()?.nativeElement;
+        bloc?.focus({ preventScroll: true });
+        bloc?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+      },
+      { injector: this.injecteur },
+    );
+  }
 
   /**
    * Retient un cours d'accueil, puis ouvre le cours suivant de la liste ; après le dernier, passe au prochain choix d'université
@@ -270,7 +298,8 @@ export class EtapeCorrespondance {
     }
     const suivant = restent.find((s) => ordre.indexOf(s) > ordre.indexOf(sigle)) ?? restent[0];
     if (!change && suivant) await this.routeur.navigate([], { queryParams: { cours: suivant } });
-    else if (!change && this.dossier.chargeAtteinte()) {
+    else if (!change && this.manqueIci() > 0) await this.completer();
+    else if (!change) {
       await this.guide.continuer();
       this.messages.dire(`${nom} : tes cours sont choisis`, annuler);
       return;

@@ -36,6 +36,7 @@ import { NOM_MODE, texteAvertissement } from '../grille/textes';
 import { Trimestres } from '../grille/trimestres';
 import { Compteur } from '../mouvement/compteur';
 import { DossierService } from '../parcours/dossier';
+import { GuideService } from '../parcours/guide';
 import { type Mode, ParcoursService } from '../parcours/parcours';
 
 /** Étape 2 : grille de cheminement interactive. */
@@ -50,6 +51,7 @@ export class EtapeGrille {
   private readonly parcours = inject(ParcoursService);
   private readonly messages = inject(MessagesService);
   protected readonly dossier = inject(DossierService);
+  protected readonly guide = inject(GuideService);
   protected readonly telephone = inject(EcranService).telephone;
 
   /** Le plan (absent sur téléphone), pour le faire défiler depuis la barre. */
