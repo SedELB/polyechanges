@@ -6,6 +6,8 @@ import { Icone } from './commun/icone';
 import { ZoneMessage } from './commun/messages';
 import { CompteService } from './compte/compte';
 import { ETAPES } from './etapes/etapes';
+import { EffetsPointeur } from './mouvement/pointeur';
+import { Progres } from './mouvement/progres';
 import { DossierService } from './parcours/dossier';
 import { ThemeService } from './theme/theme';
 
@@ -13,7 +15,7 @@ const SANS_FIL = ['/', '/connexion', '/demandes', '/confidentialite'];
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Fil, Icone, ZoneMessage],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Fil, Icone, Progres, ZoneMessage],
   templateUrl: './app.html',
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,6 +35,7 @@ export class App {
   protected readonly avecFil = computed(() => !SANS_FIL.includes(this.chemin() ?? '/'));
 
   constructor() {
+    inject(EffetsPointeur).demarrer();
     const abonnement = inject(Router).events.subscribe((e) => {
       if (!(e instanceof NavigationEnd)) return;
       const chemin = e.urlAfterRedirects.split('?')[0];

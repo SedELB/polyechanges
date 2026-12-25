@@ -1,5 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { computed, Injectable, inject, signal } from '@angular/core';
+import { MouvementService } from '../mouvement/mouvement';
+import { etendreDepuis } from '../mouvement/passage';
 
 export type Theme = 'clair' | 'sombre';
 
@@ -14,6 +16,7 @@ export const CLE_THEME = 'polyechanges.theme';
 export class ThemeService {
   private readonly document = inject(DOCUMENT);
   private readonly fenetre = this.document.defaultView;
+  private readonly mouvement = inject(MouvementService);
   private readonly requeteSysteme =
     typeof this.fenetre?.matchMedia === 'function' ? this.fenetre.matchMedia('(prefers-color-scheme: dark)') : null;
 
@@ -29,8 +32,10 @@ export class ThemeService {
 
   basculer(): void {
     const theme: Theme = this.theme() === 'sombre' ? 'clair' : 'sombre';
-    this.choix.set(theme);
-    this.document.documentElement.dataset['theme'] = theme;
+    etendreDepuis(this.document, this.mouvement.reduit(), () => {
+      this.choix.set(theme);
+      this.document.documentElement.dataset['theme'] = theme;
+    });
     try {
       this.fenetre?.localStorage.setItem(CLE_THEME, theme);
     } catch {

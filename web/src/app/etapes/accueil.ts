@@ -1,12 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { QUI_DECIDE } from '@shared/mvp';
+import { Icone } from '../commun/icone';
 import { MessagesService } from '../commun/messages';
 import { SourceLien } from '../commun/source';
 import { donneesDe, lecture } from '../commun/lecture';
 import { CompteService } from '../compte/compte';
 import { FichiersService } from '../demande/fichiers';
 import { DonneesService } from '../donnees/donnees';
+import { Reseau } from '../mouvement/reseau';
 import { DossierService } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
 import { ETAPES } from './etapes';
@@ -14,7 +16,7 @@ import { ETAPES } from './etapes';
 /** Page d'accueil : ce que fait l'outil, ses limites, et « Commencer » ou « Reprendre ». */
 @Component({
   selector: 'app-accueil',
-  imports: [RouterLink, SourceLien],
+  imports: [RouterLink, Icone, Reseau, SourceLien],
   templateUrl: './accueil.html',
   styleUrl: './accueil.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

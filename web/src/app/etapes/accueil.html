@@ -1,5 +1,6 @@
 <div class="page">
-  <section class="presentation">
+  <section class="presentation" data-relief>
+    <div class="annonce">
     <h1>Trouve quels cours faire en échange</h1>
     <p class="chapeau">
       Pars de ta grille de Polytechnique, choisis une université et vois quels cours ressemblent aux tiens. Chaque chiffre mène à sa
@@ -17,13 +18,16 @@
       }
     </div>
     <p>Tu as déjà un cours en tête&nbsp;? <a routerLink="/equivalences">Vois ses équivalents dans toutes les universités</a>.</p>
+    </div>
+    <app-reseau />
   </section>
 
   <section aria-labelledby="etapes">
     <h2 id="etapes">Le trajet, en six arrêts</h2>
     <ol class="plan">
       @for (e of etapes; track e.chemin; let i = $index) {
-        <li [class.fait]="dossier.faites().has(e.chemin)" [class.arrivee]="$last">
+        <li [class.fait]="dossier.faites().has(e.chemin)" [class.prochaine]="e.chemin === prochaine().chemin" [class.arrivee]="$last" [style.--i]="i">
+          <span class="arret"><app-icone [nom]="dossier.faites().has(e.chemin) ? 'valide' : e.icone" [taille]="20" /></span>
           <a [routerLink]="'/' + e.chemin">{{ e.titre }}</a>
           <span class="secondaire">{{ e.but }}</span>
           @if (dossier.faites().has(e.chemin)) {
@@ -34,20 +38,20 @@
     </ol>
   </section>
 
-  <section aria-labelledby="limites">
+  <section class="revele" aria-labelledby="limites">
     <h2 id="limites">À savoir</h2>
     <ul class="limites">
-      <li>
+      <li class="carte">
         <h3>Poly a le dernier mot</h3>
         <p>
           Les équivalences affichées sont des estimations. « {{ quiDecide.texte }} ». <app-source [source]="quiDecide.source" />
         </p>
       </li>
-      <li>
+      <li class="carte">
         <h3>Ce qui est couvert aujourd’hui</h3>
         <p>{{ programmes() || 'Programmes : Non disponible' }}. {{ etendue() ?? 'Universités : Non disponible' }}.</p>
       </li>
-      <li>
+      <li class="carte">
         @if (compte.possible) {
           <h3>Avec ou sans compte</h3>
           <p>
