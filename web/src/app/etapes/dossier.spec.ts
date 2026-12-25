@@ -114,8 +114,9 @@ describe('EtapeDossier', () => {
     await vi.waitFor(async () => {
       await attendre();
       expect(fichiers).toEqual([['contrat-etudes-exemple-aa-automne-2027.pdf', 'application/pdf']]);
-    });
-  });
+    }, 10_000);
+    // Le premier à charger la vraie bibliothèque PDF : plus de 5 s quand l'ordinateur est occupé.
+  }, 20_000);
 
   it('montre le tableau des descriptifs, et le télécharge quand il est ouvert', async () => {
     const { element, attendre, cliquer, bouton } = await monter(EtapeDossier, { ...PLAN, adresse: 'piece=tableau' });

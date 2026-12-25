@@ -1,6 +1,6 @@
 import type { Feature, Polygon } from 'geojson';
 import { describe, expect, it } from 'vitest';
-import { cadrePays, centre, etendue, lieuxDe, nomCourt, paysContenant, placerNoms, produit, regrouper, versLngLat, versVecteur } from './geo';
+import { cadrePays, centre, dansLeCadre, etendue, lieuxDe, nomCourt, paysContenant, placerNoms, produit, regrouper, versLngLat, versVecteur } from './geo';
 
 const RAD = Math.PI / 180;
 
@@ -100,5 +100,14 @@ describe('géographie', () => {
     const c = cadrePays(carre);
     expect(c.centre[0]).toBeCloseTo(125, 0);
     expect(c.etendue).toBeGreaterThan(0.1);
+  });
+});
+
+describe('dansLeCadre', () => {
+  it('laisse un nom qui tient, et remonte celui qui serait coupé au bord', () => {
+    const r = { x: 100, y: 89, l: 150, h: 26 };
+    expect(dansLeCadre(r, 100, 400)).toBe(r);
+    expect(dansLeCadre(r, 100, 200)).toEqual({ x: 46, y: 62, l: 150, h: 26 });
+    expect(dansLeCadre({ ...r, x: -10 }, 100, 400).x).toBe(4);
   });
 });

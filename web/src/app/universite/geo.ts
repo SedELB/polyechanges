@@ -140,3 +140,9 @@ export function cadrePays(pays: Feature<Geometry>): { centre: [number, number]; 
   const [[o, s], [e, n]] = geoBounds(pays);
   return { centre: geoCentroid(pays) as [number, number], etendue: geoDistance([o, s], [e, n]) };
 }
+
+/** Un nom qui sortirait d'un cadre de largeur `largeur` revient dedans, au-dessus de son repère (à la hauteur `y`) pour ne pas le cacher. */
+export function dansLeCadre(r: Rectangle, y: number, largeur: number): Rectangle {
+  const x = Math.max(4, Math.min(r.x, largeur - r.l - 4));
+  return x === r.x ? r : { ...r, x, y: y - 12 - r.h };
+}
