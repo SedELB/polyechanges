@@ -21,12 +21,12 @@ describe('EtapeBilan', () => {
     expect(ligne).toContain('Équivalence élevée');
     expect(ligne).toContain('H1');
     expect([...element.querySelectorAll('.sans li strong')].map(texte)).toEqual(['EXM2000']);
-    expect(texte(element.querySelector('.principale'))).toContain('Pas encore retenus Ces cours ne comptent pas dans ton plan.');
+    expect(texte(element.querySelector('.principale'))).toContain('Pas encore retenus');
     expect(texte(element.querySelector('.cote'))).toContain('3 crédits, moins que demandé');
-    expect(texte(element.querySelector('.cote'))).toContain('contrat d’études');
+    expect(texte(element.querySelector('.cote'))).toContain('Poly a le dernier mot');
     expect(element.textContent).not.toMatch(/\bIA\b/);
-    expect(texte(element.querySelector('app-suite button'))).toBe('Imprimer');
-    expect(element.querySelector('app-suite a')?.getAttribute('href')).toContain('/dossier');
+    expect([...element.querySelectorAll('app-suite button')].map(texte)).toEqual(['Imprimer', 'Enregistrer et quitter']);
+    expect(element.querySelector('app-suite a.principal')?.getAttribute('href')).toContain('/dossier');
   });
 
   it('signale un cours d’accueil retenu pour deux cours de Poly', async () => {

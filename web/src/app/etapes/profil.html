@@ -2,7 +2,6 @@
   <div class="intro">
     <div>
       <h1>Quelle grille suis-tu&nbsp;?</h1>
-      <p class="secondaire">Elle dépend de ton année d’admission et de ta concentration.</p>
     </div>
   </div>
 
@@ -10,7 +9,7 @@
 
   @if (dossier.programmes().length > 0) {
     <div class="choix">
-      <form class="carte" (submit)="$event.preventDefault()">
+      <form class="carte" (submit)="$event.preventDefault()" (pointerdown)="auDoigt = true" (keydown)="auDoigt = false">
         <ol class="trajet">
           <li class="bout" [class.attente]="!dossier.programme()">
             <div class="champ">
@@ -34,9 +33,6 @@
           <li class="bout" [class.attente]="!dossier.cohorte()">
             <fieldset [disabled]="!dossier.programme()">
               <legend>Année d’admission</legend>
-              @if (!dossier.programme()) {
-                <p class="secondaire petit">Choisis d’abord ton programme.</p>
-              }
               <app-etat-lecture [lecture]="dossier.lectureCohortes" quoi="Années d’admission" forme="champs" />
               @if (dossier.programme()) {
                 <div class="pilules">
@@ -71,21 +67,11 @@
                     <p class="non-disponible">Non disponible</p>
                   }
                 </div>
-              } @else {
-                <p class="secondaire petit">Choisis d’abord ton année.</p>
               }
             </fieldset>
           </li>
         </ol>
 
-        <div class="suite">
-          @if (manque(); as m) {
-            <button type="button" class="bouton principal" disabled>Voir ma grille</button>
-            <span class="secondaire petit">Il reste à choisir {{ m }}.</span>
-          } @else {
-            <a class="bouton principal" routerLink="/grille">Voir ma grille</a>
-          }
-        </div>
       </form>
 
       <section class="carte apercu" aria-labelledby="titre-apercu">
@@ -100,9 +86,19 @@
         </div>
         <app-apercu-grille #plan [grille]="grille()" />
         @if (!grille()) {
-          <p class="secondaire">Ta grille se dessine ici à mesure que tu choisis.</p>
+          <p class="secondaire">Elle se dessine ici.</p>
         }
       </section>
     </div>
   }
 </div>
+
+@if (dossier.programmes().length > 0) {
+  <app-suite retour="/" [vers]="manque() ? null : '/grille'" libelle="Suivant : grille">
+    @if (manque(); as m) {
+      <span class="secondaire">Choisis {{ m }}</span>
+    } @else {
+      <strong>{{ titreApercu() }}</strong>
+    }
+  </app-suite>
+}

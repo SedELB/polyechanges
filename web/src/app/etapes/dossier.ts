@@ -1,9 +1,9 @@
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, Injector, signal, viewChild } from '@angular/core';
+import { afterNextRender, ApplicationRef, ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject, Injector, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { APRES_DEPOT, COORDONNATEURS, COURRIEL_CONTRATS, COURRIEL_ECHANGES, type IdFichier, PIECES, PREPARER, prochainDepot, REMISE } from '@shared/mvp';
+import { APRES_DEPOT, COORDONNATEURS, COURRIEL_CONTRATS, type IdFichier, PIECES, PREPARER, prochainDepot, REMISE } from '@shared/mvp';
 import { firstValueFrom, map } from 'rxjs';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
@@ -18,14 +18,18 @@ import { DepotFichier } from '../demande/depot-fichier';
 import { cleFichier, estBon, estVerifie, extension, FichiersService } from '../demande/fichiers';
 import { empreinte } from '../demande/formulaire';
 import { FormulaireContrat } from '../demande/formulaire-contrat';
+import type { PieceAEmpaqueter } from '../demande/paquet';
 import { coder, planDe } from '../demande/partage';
 import { controler } from '../demande/verifier/controler';
 import { langueCommune, preuveDemandee } from '../demande/verifier/langue';
 import { LIBELLES } from '../demande/verifier/lu';
 import { DossierService, nomPays } from '../parcours/dossier';
+import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 
 const FORMULAIRE_VIERGE = 'documents/contrat-etudes-hors-quebec.pdf';
+/** Le temps de lire « Vérifié » avant que la pièce suivante s'ouvre. */
+export const DELAI_SUITE = 1200;
 
 /** Étape 6 : les pièces de la demande d'échange, et celles que le site remplit. */
 @Component({
@@ -39,16 +43,17 @@ export class EtapeDossier {
   protected readonly parcours = inject(ParcoursService);
   protected readonly dossier = inject(DossierService);
   protected readonly fichiers = inject(FichiersService);
+  protected readonly guide = inject(GuideService);
   private readonly messages = inject(MessagesService);
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
   private readonly injecteur = inject(Injector);
   private readonly document = inject(DOCUMENT);
+  private readonly application = inject(ApplicationRef);
 
   protected readonly preparer = PREPARER;
   protected readonly coordonnateurs = COORDONNATEURS;
   protected readonly courriel = COURRIEL_CONTRATS;
-  protected readonly courrielEchanges = COURRIEL_ECHANGES;
   protected readonly remise = REMISE;
   protected readonly apres = APRES_DEPOT;
   protected readonly enClair = enClair;
@@ -94,11 +99,21 @@ export class EtapeDossier {
     return c ? empreinte(c) : '';
   });
 
-  /** L'université à qui la lettre s'adresse : la première où un cours est retenu. */
+  /** L'université à qui la lettre s'adresse. */
   private readonly premierChoix = computed(() => {
-    const id = this.parcours.universitesRetenues()[0] ?? this.parcours.universite();
+    const id = this.guide.choix()[0] ?? this.parcours.universite();
     return this.dossier.universites().find((u) => u.id === id) ?? null;
   });
+  /** Les universités à qui il faut un contrat : celle qui est ouverte, et tes autres choix où un cours est retenu. */
+  protected readonly aContrat = computed(() => {
+    const retenues = this.parcours.universitesRetenues();
+    const ouverte = this.parcours.universite();
+    const choix = this.guide.choix().filter((id) => retenues.includes(id));
+    return ouverte && !choix.includes(ouverte) ? [...choix, ouverte] : choix;
+  });
+
+  /** Ce que le contrat dit aujourd'hui, à garder avec le fichier signé. */
+  protected readonly contratDuJour = computed(() => ({ empreinte: this.empreinte(), retenus: JSON.stringify(this.parcours.retenus()) }));
 
   /** Les pièces à réunir, leurs fichiers vérifiés, et où en est chacune. */
   protected readonly pieces = computed(() => {
@@ -116,20 +131,26 @@ export class EtapeDossier {
       universite: c?.universite ?? '',
       sigles: c?.lignes.map((l) => l.hote.sigle) ?? [],
       premierChoix: this.premierChoix(),
-      langueCours: langueCommune(c?.lignes.map((l) => l.hote.langues) ?? []),
+      langueCours: this.premierChoix()?.id === universite ? langueCommune(c?.lignes.map((l) => l.hote.langues) ?? []) : null,
       langue: this.dossier.universite()?.moveOn?.tests?.texte ?? null,
       empreinte: this.empreinte(),
     };
     const langue = preuveDemandee(c?.lignes.map((l) => l.hote.langues) ?? [], attendu.langue);
     return PIECES.filter((p) => (p.id === 'projet' ? projet : p.id !== 'langue' || langue)).map((p) => {
-      const fichiers = p.fichiers.map((id: IdFichier) => {
-        const cle = cleFichier(id, universite);
+      const cases = p.fichiers.flatMap((id): { id: IdFichier; pour: string }[] => (id === 'contrat' ? this.aContrat().map((u) => ({ id, pour: u })) : [{ id, pour: universite }]));
+      const fichiers = cases.map(({ id, pour }) => {
+        const cle = cleFichier(id, pour);
         const joint = this.fichiers.tous()[cle];
-        const controles = joint?.lu ? controler(id, joint.lu, attendu, joint.empreinte) : [];
-        return { id, cle, libelle: LIBELLES[id], joint, controles, bon: estBon(joint, controles), verifie: estVerifie(joint, controles) };
+        // Le contrat d'un autre choix : ses cours ne sont pas chargés ici, mais on sait s'ils ont changé.
+        const ailleurs = id === 'contrat' && pour !== universite;
+        const change = ailleurs && joint?.retenus !== undefined && joint.retenus !== JSON.stringify(this.parcours.retenusDe(pour));
+        const vu = ailleurs ? { ...attendu, sigles: [], empreinte: change ? '' : (joint?.empreinte ?? '') } : attendu;
+        const controles = joint?.lu ? controler(id, joint.lu, vu, joint.empreinte) : [];
+        return { id, cle, pour, libelle: LIBELLES[id], joint, controles, bon: estBon(joint, controles), verifie: estVerifie(joint, controles) };
       });
       const aRemplir = p.id === 'contrat' ? Object.keys(reste).length > 0 : p.id === 'tableau' && (!c || 'nature' in reste);
       const prete = !aRemplir && fichiers.every((f) => f.bon);
+      const signes = fichiers.filter((f) => f.bon).length;
       const etat = prete
         ? fichiers.length === 0
           ? 'Prêt'
@@ -138,6 +159,8 @@ export class EtapeDossier {
             : 'Gardé par toi'
         : fichiers.some((f) => f.joint && !f.bon)
           ? 'À vérifier'
+          : p.id === 'contrat' && signes > 0
+            ? `${signes} sur ${fichiers.length}`
           : aRemplir
             ? 'À compléter'
             : p.id === 'contrat' || p.id === 'guide'
@@ -159,12 +182,17 @@ export class EtapeDossier {
   private readonly signe = viewChild<ElementRef<HTMLElement>>('signe');
   protected readonly occupe = signal(false);
 
-  /** L'action du bas de l'écran : le contrat à signer, puis chaque pièce qui manque, puis tout le dossier. */
+  /** La case du contrat de l'université ouverte ; les autres se remplissent en changeant d'université. */
+  protected readonly contratIci = computed(() => this.pieces()[0].fichiers.find((f) => f.pour === this.parcours.universite()) ?? null);
+
+  /** L'action du bas de l'écran : le contrat à signer pour chaque choix, puis chaque pièce qui manque, puis tout le dossier. */
   protected readonly suite = computed(() => {
     const ouverte = this.ouverte();
     if (this.occupe()) return { libelle: 'Préparation…', faire: null };
     if (this.complet()) return { libelle: 'Télécharger mon dossier (ZIP)', faire: () => this.telechargerDossier() };
-    if (ouverte?.id === 'contrat' && !ouverte.prete) return { libelle: 'Télécharger le contrat (PDF)', faire: () => this.telecharger('contrat') };
+    if (ouverte?.id === 'contrat' && !this.contratIci()?.bon) return { libelle: 'Télécharger le contrat (PDF)', faire: () => this.telecharger('contrat') };
+    const autre = this.pieces()[0].fichiers.find((f) => !f.bon && f.pour !== this.parcours.universite());
+    if (ouverte?.id === 'contrat' && autre) return { libelle: `Suivant : contrat du ${this.guide.rang(autre.pour) ?? 'prochain'} choix`, faire: () => this.changerDeChoix(autre.pour) };
     const restantes = this.restantes();
     const rang = this.pieces().findIndex((p) => p.id === ouverte?.id);
     const suivante = restantes.find((p) => this.pieces().indexOf(p) > rang) ?? restantes[0];
@@ -172,6 +200,42 @@ export class EtapeDossier {
       ? { libelle: '', faire: null }
       : { libelle: `Suivant : ${suivante.titre}`, faire: () => this.ouvrir(suivante.id) };
   });
+
+  private minuterie: ReturnType<typeof setTimeout> | undefined;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.minuterie));
+  }
+
+  /** Un fichier vient d'être vérifié : si la pièce ouverte est finie, la suivante s'ouvre toute seule. */
+  protected apresFichier(): void {
+    clearTimeout(this.minuterie);
+    const ouverte = this.ouverte();
+    const finie = ouverte?.id === 'contrat' ? this.contratIci()?.bon : ouverte?.prete;
+    if (!ouverte || !finie) return;
+    if (this.complet()) {
+      this.messages.dire('Tout est là : télécharge ton dossier');
+      return;
+    }
+    const [piece, universite] = [ouverte.id, this.parcours.universite()];
+    this.minuterie = setTimeout(() => {
+      if (this.ouverte()?.id !== piece || this.parcours.universite() !== universite) return;
+      void this.suite().faire?.();
+      this.messages.dire(
+        `${ouverte.titre} : c’est fait`,
+        () => {
+          this.parcours.choisirUniversite(universite);
+          void this.ouvrir(piece);
+        },
+        'Revenir',
+      );
+    }, DELAI_SUITE);
+  }
+
+  private changerDeChoix(universite: string): void {
+    this.parcours.choisirUniversite(universite);
+    this.document.documentElement.scrollTop = 0;
+  }
 
   private async ouvrir(piece: string): Promise<void> {
     await this.router.navigate(['/dossier'], { queryParams: { piece } });
@@ -204,13 +268,45 @@ export class EtapeDossier {
     if (!c || !this.complet() || this.occupe()) return;
     await this.enCours(async () => {
       const { empaqueter, nommer } = await import('../demande/paquet');
-      const joints = this.pieces().flatMap((p) => p.fichiers.flatMap(({ id, joint }) => (joint ? [{ id, extension: extension(joint.nom), contenu: joint.contenu }] : [])));
-      const paquet = nommer([...joints, { id: 'tableau', extension: 'pdf', contenu: await this.pdf('tableau', c) }]);
-      const nom = `dossier-echange-${this.parcours.universite()}-${c.trimestre.id}.zip`;
+      const plusieurs = this.aContrat().length > 1;
+      const joints = this.pieces().flatMap((p) =>
+        p.fichiers.flatMap(({ id, joint, pour }) => (joint ? [{ id, extension: extension(joint.nom), contenu: joint.contenu, ...(plusieurs && id === 'contrat' && { pour }) }] : [])),
+      );
+      const paquet = nommer([...joints, ...(await this.tableaux(c))]);
+      const nom = `dossier-echange-${plusieurs ? '' : `${this.parcours.universite()}-`}${c.trimestre.id}.zip`;
       this.enregistrer(new Blob([await empaqueter(paquet)], { type: 'application/zip' }), nom);
       this.messages.dire(`Dossier téléchargé : ${paquet.length} fichiers dans ton ZIP`);
       await this.ouvrir('apres');
     });
+  }
+
+  /** Un tableau par université : chacune s'ouvre le temps de lire ses cours, puis on revient à celle d'avant. */
+  private async tableaux(ici: Contrat): Promise<PieceAEmpaqueter[]> {
+    const tous = this.aContrat();
+    if (tous.length < 2) return [{ id: 'tableau', extension: 'pdf', contenu: await this.pdf('tableau', ici) }];
+    const ouverte = this.parcours.universite();
+    const faits: PieceAEmpaqueter[] = [];
+    try {
+      for (const pour of tous) {
+        this.parcours.choisirUniversite(pour);
+        faits.push({ id: 'tableau', extension: 'pdf', contenu: await this.pdf('tableau', await this.contratCharge()), pour });
+      }
+    } finally {
+      this.parcours.choisirUniversite(ouverte);
+    }
+    return faits;
+  }
+
+  /** Le contrat de l'université qui vient de s'ouvrir, une fois ses cours lus. */
+  private async contratCharge(): Promise<Contrat> {
+    // Les lectures repartent tout de suite : le contrat de l'université d'avant ne passe pas pour celui-ci.
+    this.application.tick();
+    for (let essai = 0; essai < 200; essai++) {
+      const c = this.contrat();
+      if (c) return c;
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    throw new Error('cours de l’université illisibles');
   }
 
   private async enCours(faire: () => Promise<void>): Promise<void> {

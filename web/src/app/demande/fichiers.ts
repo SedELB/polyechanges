@@ -16,6 +16,8 @@ export interface FichierJoint {
   confirme: string | null;
   /** Pour un contrat signé : ce que le contrat disait quand il a été ajouté. */
   empreinte?: string;
+  /** Pour un contrat signé : les cours retenus dans son université, à ce moment-là. */
+  retenus?: string;
 }
 
 /** Ce que l'étudiant doit regarder lui-même, d'un seul tenant : les alertes, ou tout si rien n'a pu être vérifié. Vide si le fichier est vérifié. */
@@ -98,8 +100,8 @@ export class FichiersService {
   }
 
   /** Ajoute un fichier, puis le lit ; la promesse finit quand il est lu. */
-  async ajouter(id: IdFichier, cle: CleFichier, fichier: File, empreinte?: string): Promise<void> {
-    const joint: FichierJoint = { nom: fichier.name, taille: fichier.size, contenu: fichier, lu: null, confirme: null, empreinte };
+  async ajouter(id: IdFichier, cle: CleFichier, fichier: File, contrat?: Pick<FichierJoint, 'empreinte' | 'retenus'>): Promise<void> {
+    const joint: FichierJoint = { nom: fichier.name, taille: fichier.size, contenu: fichier, lu: null, confirme: null, ...contrat };
     this.poser(cle, joint);
     await this.lire(id, cle, joint);
   }

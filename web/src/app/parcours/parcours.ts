@@ -261,6 +261,18 @@ export class ParcoursService {
     this.ecrire(CLE_UNIVERSITE, id);
   }
 
+  /** Les cours retenus dans une autre université, pour la grille choisie. */
+  retenusDe(id: string): Retenus {
+    return this.retenusEtat()[`${this.cleGrille()}/${id}`] ?? RETENUS_VIDES;
+  }
+
+  /** Oublie les cours retenus d'une université, pour la grille choisie. */
+  oublierUniversite(id: string): void {
+    const { [`${this.cleGrille()}/${id}`]: _oubliee, ...autres } = this.retenusEtat();
+    this.retenusEtat.set(autres);
+    this.ecrire(CLE_RETENUS, JSON.stringify(autres));
+  }
+
   private majProfil(profil: Profil): void {
     this.profilEtat.set(profil);
     this.ecrire(CLE_PROFIL, JSON.stringify(profil));

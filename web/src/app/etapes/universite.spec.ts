@@ -145,18 +145,18 @@ describe('EtapeUniversite', () => {
   it('sans fiche ouverte, invite à en ouvrir une', async () => {
     const { element } = await rendre();
     expect(element.querySelector('.fiche')).toBeNull();
-    expect(texte(element.querySelector('.col-detail .vide'))).toContain('Aucune fiche ouverte');
+    expect(texte(element.querySelector('.col-detail .vide'))).toContain('Choisis dans la liste ou sur le globe');
     expect(texte(element.querySelector('app-suite'))).toContain('Aucune université choisie');
   });
 
-  it('choisit puis retire l’université, la garde, et « Annuler » la remet', async () => {
-    const { element, cliquer, attendre } = await rendre({ universite: 'exemple-aa' });
+  it('retire l’université choisie, et « Annuler » la remet', async () => {
+    const { element, cliquer, attendre, bouton } = await rendre({ universite: 'exemple-aa' });
     expect(texte(element.querySelector('.fiche h2'))).toBe('Université d’exemple AA');
     expect(texte(element.querySelector('.fiche .texte-moveon'))).toBe('Texte d’exemple');
     const source = [...element.querySelectorAll('.fiche app-source a')].find((a) => texte(a).startsWith('Répertoire MoveOn de Poly'));
     expect(source?.getAttribute('href')).toBe('https://example.org/exemple');
-    expect(element.querySelector('app-suite a')?.getAttribute('href')).toContain('/correspondance');
-    await cliquer(element.querySelector<HTMLElement>('.fiche button'));
+    expect(element.querySelector('app-suite a.principal')?.getAttribute('href')).toContain('/correspondance');
+    await cliquer(bouton('Retirer de mes choix'));
     expect(localStorage.getItem(CLE_UNIVERSITE)).toBeNull();
     TestBed.inject(MessagesService).annuler();
     await attendre();

@@ -58,15 +58,12 @@
               </a>
             </li>
           </ul>
-          <p class="petit secondaire">Tes fichiers restent dans ce navigateur : ils ne sont jamais envoyés.</p>
+          <p class="petit secondaire">Tes fichiers restent dans ce navigateur.</p>
           <div class="outils">
             @if (dates().length > 0) {
               <button type="button" class="bouton" (click)="exporterDates()">Ajouter les dates à mon calendrier</button>
             }
-            <div>
-              <button type="button" class="bouton" aria-describedby="a-lien" (click)="copierLien()">Copier le lien de mon plan</button>
-              <p class="petit secondaire" id="a-lien">Pour revoir tes cours sur un autre appareil ou les montrer à quelqu’un. Il ne contient ni tes coordonnées ni tes fichiers.</p>
-            </div>
+            <button type="button" class="bouton" (click)="copierLien()">Copier le lien de mon plan</button>
           </div>
         </div>
 
@@ -100,16 +97,15 @@
                     <app-apercu-contrat [contrat]="c" />
                     <div class="consigne" #signe>
                       <h3>Le contrat signé</h3>
-                      <p>Télécharge le contrat, signe-le et date-le, puis ajoute-le ici.</p>
-                      <ng-container [ngTemplateOutlet]="depots" [ngTemplateOutletContext]="{ $implicit: p }" />
+                      <p>Signe-le, date-le, puis ajoute-le ici.</p>
+                      @if (contratIci(); as f) {
+                        <ng-container [ngTemplateOutlet]="depots" [ngTemplateOutletContext]="{ $implicit: { fichiers: [f] } }" />
+                      }
                     </div>
                     <ng-container [ngTemplateOutlet]="signer" />
-                    @if (p.prete) {
+                    @if (contratIci()?.bon) {
                       <button type="button" class="bouton" [disabled]="occupe()" (click)="telecharger('contrat')">Télécharger le contrat (PDF)</button>
                     }
-                    <p class="petit secondaire">
-                      Poly demande un contrat par université, jusqu’à trois. <a routerLink="/universite">Préparer une autre université</a>
-                    </p>
                   </div>
                 </div>
               }
@@ -117,11 +113,7 @@
                 <section>
                   <h2 id="titre-tableau">Tableau des descriptifs</h2>
                   <div class="consigne">
-                    <p>Poly compare chaque cours là-bas avec le sien : son contenu et ses heures. Ce tableau lui montre les deux, et le site l’a déjà rempli.</p>
-                    <p>
-                      <strong>À faire :</strong> ouvre la page de chaque cours, vérifie les heures et les crédits, et cherche ce qui est marqué « Non disponible ». Rien à
-                      signer : il part dans ton ZIP avec le contrat.
-                    </p>
+                    <p>Déjà rempli : vérifie les heures et les crédits sur la page de chaque cours. Rien à signer.</p>
                     <button type="button" class="bouton" [disabled]="occupe()" (click)="telecharger('tableau')">Télécharger le tableau (PDF)</button>
                   </div>
                   <div class="defile" tabindex="0" role="region" aria-labelledby="titre-tableau">
@@ -179,11 +171,11 @@
                     >
                   }
                   @if (p.id === 'guide') {
-                    <p>Sur la page 2 : coche une des deux cases, signe et mets la date. Puis ajoute-la ici.</p>
+                    <p>Page 2 : coche une case, signe, date, puis ajoute-la ici.</p>
                   }
                   @if (p.id === 'releve') {
                     @if (depot(); as d) {
-                      <p>Pour ce dépôt, il doit montrer tes notes de {{ d.releve }}. Prends le PDF de ton dossier étudiant.</p>
+                      <p>Avec tes notes de {{ d.releve }} : le PDF de ton dossier étudiant.</p>
                     }
                   }
                   @if (p.id === 'langue') {
@@ -199,14 +191,14 @@
               }
             }
             @if (p.id !== 'contrat') {
-              <section class="regles" aria-labelledby="titre-regles">
-                <h3 id="titre-regles">Ce que Poly demande</h3>
+              <details class="regles">
+                <summary>Ce que Poly demande</summary>
                 <ul>
                   @for (f of p.faits; track f.extrait) {
                     <li>« {{ f.extrait }} » <app-source [source]="f.source" /></li>
                   }
                 </ul>
-              </section>
+              </details>
             }
           } @else {
             <section aria-labelledby="titre-apres">
@@ -227,7 +219,7 @@
                   <li>
                     <strong>{{ d.libelle }}</strong>
                     <span
-                      >Remplis la demande sur MoveON et joins les fichiers de ton ZIP, un par un. Le tableau peut aller dans « Document complémentaire ».
+                      >Remplis la demande sur MoveON et joins les fichiers de ton ZIP. Le tableau va dans « Document complémentaire ».
                       <app-source [source]="remise.portail.source" libelle="Ouvrir MoveON depuis la page de Poly"
                     /></span>
                   </li>
@@ -270,6 +262,7 @@
 
 @if (!manque() && contrat()) {
   <app-suite
+    retour="/bilan"
     [agit]="suite().faire !== null"
     [libelle]="suite().libelle"
     (action)="suite().faire?.()"
@@ -281,15 +274,13 @@
 <ng-template #depots let-p>
   <div class="depots">
     @for (f of p.fichiers; track f.cle) {
-      <app-depot-fichier [id]="f.id" [cle]="f.cle" [libelle]="f.libelle" [controles]="f.controles" [empreinte]="f.id === 'contrat' ? empreinte() : undefined" />
+      <app-depot-fichier [id]="f.id" [cle]="f.cle" [libelle]="f.libelle" [controles]="f.controles" [contrat]="f.id === 'contrat' ? contratDuJour() : undefined" (fini)="apresFichier()" />
     }
   </div>
 </ng-template>
 
 <ng-template #signer>
   <p class="petit secondaire">
-    Signe à la main, puis scanne ou photographie la page : Poly accepte les scans. Pour une signature faite à l’ordinateur, ses pages ne disent rien : demande à
-    <a [href]="'mailto:' + courrielEchanges">{{ courrielEchanges }}</a
-    >. <app-source [source]="remise.scans.source" libelle="Guide des contrats (PDF)" />
+    Signe à la main, puis scanne ou photographie la page. <app-source [source]="remise.scans.source" libelle="Guide des contrats (PDF)" />
   </p>
 </ng-template>
