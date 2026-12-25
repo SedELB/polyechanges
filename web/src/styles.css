@@ -38,6 +38,9 @@
   --lueur-poly: light-dark(#1151a314, #8cbbff1f);
   --lueur-echange: light-dark(#a3195b0f, #ff8fc017);
   --voile: light-dark(#0f1f2e99, #000000a6);
+  /* Ce qui s'ouvre par-dessus la page (menus, listes, aide) : la surface teintée de bleu */
+  --panneau: color-mix(in srgb, var(--primaire) 11%, var(--surface));
+  --bord-panneau: color-mix(in srgb, var(--primaire) 45%, var(--surface));
   /* Le globe */
   --mer: light-dark(#cfe0f0, #12283c);
   --terre: light-dark(#fbfcfd, #2b4157);
@@ -85,6 +88,7 @@
   --d-moyen: 300ms;
   --d-long: 400ms;
   --d-attente: 1600ms;
+  --d-message: 3000ms;
   --entree: cubic-bezier(0, 0, 0.2, 1);
   --sortie: cubic-bezier(0.4, 0, 1, 1);
   /*
@@ -543,6 +547,92 @@ input[type='search']:hover,
   border: 2px solid var(--erreur);
 }
 
+/* Ce qui s'ouvre par-dessus la page -------------------------------------------------------------------------- */
+
+.panneau {
+  border: 1px solid var(--bord-panneau);
+  border-radius: var(--r-bloc);
+  background: var(--panneau);
+  color: var(--encre);
+}
+
+/* Infobulle : voir commun/bulle.ts */
+.bulle {
+  inset: auto;
+  max-width: min(20rem, calc(100vw - 2 * var(--e4)));
+  margin: 0;
+  padding: var(--e2) var(--e3);
+  border: 0;
+  border-radius: var(--e3);
+  background: var(--primaire);
+  color: var(--sur-primaire);
+  font-size: var(--t-petit);
+  line-height: 1.4;
+  box-shadow: var(--o-souleve);
+  pointer-events: none;
+}
+
+.bulle:popover-open {
+  animation: bulle var(--d-court) var(--entree);
+}
+
+@keyframes bulle {
+  from {
+    opacity: 0;
+    transform: translateY(var(--e1));
+  }
+}
+
+/* La liste ouverte d'un menu déroulant, là où le navigateur permet de la dessiner ; ailleurs, elle garde son allure. */
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+
+  select {
+    align-items: center;
+  }
+
+  select::picker-icon {
+    display: none;
+  }
+
+  ::picker(select) {
+    max-height: 20rem;
+    margin-block: var(--e1);
+    padding: var(--e1);
+    border: 1px solid var(--bord-panneau);
+    border-radius: var(--r-bloc);
+    background: var(--panneau);
+    color: var(--encre);
+    box-shadow: var(--o-dessus);
+  }
+
+  option {
+    min-height: var(--cible);
+    padding: var(--e1) var(--e3);
+    border-radius: var(--e3);
+    line-height: var(--interligne-titre);
+  }
+
+  option:checked {
+    font-weight: 600;
+  }
+
+  option::checkmark {
+    color: var(--primaire);
+  }
+
+  option:not(:disabled):is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--primaire) 14%, var(--panneau));
+  }
+
+  option:disabled {
+    color: var(--secondaire);
+  }
+}
+
 /* Blocs ---------------------------------------------------------------------------------------------------- */
 
 .carte {
@@ -631,9 +721,9 @@ input[type='search']:hover,
 .confirmation {
   max-width: min(30rem, calc(100vw - 2 * var(--e4)));
   padding: var(--e5);
-  border: 0;
+  border: 1px solid var(--bord-panneau);
   border-radius: var(--r-carte);
-  background: var(--surface);
+  background: var(--panneau);
   color: var(--encre);
   box-shadow: var(--o-dessus);
 }

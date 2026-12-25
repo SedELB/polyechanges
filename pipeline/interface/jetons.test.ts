@@ -131,6 +131,7 @@ describe.each(THEMES)('contrastes, thème %s', (theme) => {
     ['surface', c('surface')],
     ['bande de la grille', melange(c('primaire'), 0.06, c('surface'))],
     ['survol', melange(c('encre'), 0.08, c('surface'))],
+    ['panneau', melange(c('primaire'), 0.11, c('surface'))],
   ];
 
   it.each(['encre', 'secondaire', 'primaire', 'echange', 'succes', 'alerte', 'erreur'])('texte %s : 4,5 partout', (nom) => {

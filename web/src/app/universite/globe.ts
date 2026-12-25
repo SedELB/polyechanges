@@ -13,6 +13,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { Bulle } from '../commun/bulle';
 import type { Universite } from '@shared/mvp';
 import { geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo';
 import type { Feature, Geometry } from 'geojson';
@@ -65,7 +66,7 @@ const ZOOM_LUMIERE = 8;
 
 type Point = [number, number];
 type Couleurs = Record<
-  'mer' | 'terre' | 'frontiere' | 'primaire' | 'echange' | 'surface' | 'encre' | 'surPrimaire' | 'atmosphere' | 'jour' | 'nuit',
+  'mer' | 'terre' | 'frontiere' | 'primaire' | 'echange' | 'surface' | 'encre' | 'surPrimaire' | 'panneau' | 'bordPanneau' | 'atmosphere' | 'jour' | 'nuit',
   string
 >;
 
@@ -100,7 +101,7 @@ const borner = (v: number, min: number, max: number): number => Math.max(min, Ma
  */
 @Component({
   selector: 'app-globe',
-  imports: [Icone],
+  imports: [Bulle, Icone],
   templateUrl: './globe.html',
   styleUrl: './globe.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -591,6 +592,8 @@ export class Globe {
       atmosphere: lire('atmosphere'),
       jour: lire('jour'),
       nuit: lire('nuit'),
+      panneau: lire('panneau'),
+      bordPanneau: lire('bord-panneau'),
     };
   }
 
@@ -914,7 +917,7 @@ export class Globe {
 
   /** Les noms des universités d'un endroit, l'un sous l'autre ; chacun s'ouvre au clic. */
   private pile(ctx: CanvasRenderingContext2D, c: Couleurs, groupe: Groupe, r: Rectangle, ids: readonly string[], cliquable: boolean): void {
-    this.bulle(ctx, c.surface, c.frontiere, r);
+    this.bulle(ctx, c.panneau, c.bordPanneau, r);
     ids.forEach((id, i) => {
       const y = r.y + 2 + i * LIGNE_NOM;
       const survole = cliquable && this.vise?.ids.length === 1 && this.vise.ids[0] === id;

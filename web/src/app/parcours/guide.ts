@@ -5,6 +5,7 @@ import { MessagesService } from '../commun/messages';
 import { CompteService } from '../compte/compte';
 import { MAX_CHOIX } from '../compte/modele';
 import { ETAPES } from '../etapes/etapes';
+import { DossierService } from './dossier';
 import { ParcoursService } from './parcours';
 
 export const CLE_ETAPE = 'polyechanges.etape';
@@ -22,6 +23,7 @@ const estEtape = (url: string): boolean => ETAPES.some((e) => `/${e.chemin}` ===
 @Injectable({ providedIn: 'root' })
 export class GuideService {
   private readonly parcours = inject(ParcoursService);
+  private readonly dossier = inject(DossierService);
   private readonly compte = inject(CompteService);
   private readonly messages = inject(MessagesService);
   private readonly routeur = inject(Router);
@@ -40,6 +42,17 @@ export class GuideService {
   readonly place = computed(() => this.modifiable() && this.choix().length < MAX_CHOIX);
   /** « 2e », ou `null` si l'université n'est pas un des choix. */
   readonly rang = (id: string): string | null => RANGS[this.choix().indexOf(id)] ?? null;
+
+  /** Les choix en ordre, puis l'université ouverte si elle n'en est pas un. Vide tant que leurs noms ne sont pas lus. */
+  readonly universites = computed(() => {
+    const ouverte = this.parcours.universite();
+    const choix = this.choix();
+    const lues = new Map(this.dossier.universites().map((u) => [u.id, u]));
+    return (ouverte && !choix.includes(ouverte) ? [...choix, ouverte] : choix).flatMap((id) => {
+      const u = lues.get(id);
+      return u ? [{ id, nom: u.nom, pays: u.pays, rang: this.rang(id) }] : [];
+    });
+  });
 
   /** Ce qui vient après les cours d'une université : un choix sans cours, un nouveau choix, puis le bilan. */
   readonly apresCours = computed((): { libelle: string; vers: string; params: Record<string, string>; universite?: string } => {

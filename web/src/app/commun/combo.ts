@@ -142,9 +142,9 @@ const MAX_VISIBLES = 60;
       max-height: 20rem;
       padding: var(--e1);
       overflow-y: auto;
-      border: 1px solid var(--ligne);
+      border: 1px solid var(--bord-panneau);
       border-radius: var(--r-bloc);
-      background: var(--surface);
+      background: var(--panneau);
       box-shadow: var(--o-dessus);
       transform-origin: top;
       transition:
@@ -183,7 +183,7 @@ const MAX_VISIBLES = 60;
     }
 
     li.active {
-      background: color-mix(in srgb, var(--encre) 8%, var(--surface));
+      background: color-mix(in srgb, var(--primaire) 14%, var(--panneau));
     }
 
     li[aria-selected='true'] {

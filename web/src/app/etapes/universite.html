@@ -53,7 +53,7 @@
               <li (mouseenter)="visee.set(u.id)" (mouseleave)="visee.set(null)" (focusin)="visee.set(u.id)" (focusout)="visee.set(null)">
                 <a routerLink="." [queryParams]="{ fiche: u.id }" queryParamsHandling="merge" [attr.aria-current]="fiche()?.id === u.id ? 'true' : null">
                   <span>
-                    <span class="nom" [title]="u.nom">{{ u.nom }}</span>
+                    <span class="nom">{{ u.nom }}</span>
                     <span class="detail">{{ nomPays(u.pays) }}{{ u.coordonnees ? '' : ', pas sur le globe' }}</span>
                   </span>
                   <span class="compte">

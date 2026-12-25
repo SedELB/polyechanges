@@ -23,6 +23,8 @@ export class ThemeService {
   private readonly choix = signal<Theme | null>(this.lireChoix());
   private readonly systemeSombre = signal(this.requeteSysteme?.matches ?? false);
 
+  /** Le thème choisi, ou `null` pour suivre l'appareil. */
+  readonly prefere = this.choix.asReadonly();
   /** Le thème affiché. */
   readonly theme = computed<Theme>(() => this.choix() ?? (this.systemeSombre() ? 'sombre' : 'clair'));
 
@@ -31,13 +33,18 @@ export class ThemeService {
   }
 
   basculer(): void {
-    const theme: Theme = this.theme() === 'sombre' ? 'clair' : 'sombre';
+    this.choisir(this.theme() === 'sombre' ? 'clair' : 'sombre');
+  }
+
+  choisir(theme: Theme | null): void {
     etendreDepuis(this.document, this.mouvement.reduit(), () => {
       this.choix.set(theme);
-      this.document.documentElement.dataset['theme'] = theme;
+      if (theme) this.document.documentElement.dataset['theme'] = theme;
+      else delete this.document.documentElement.dataset['theme'];
     });
     try {
-      this.fenetre?.localStorage.setItem(CLE_THEME, theme);
+      if (theme) this.fenetre?.localStorage.setItem(CLE_THEME, theme);
+      else this.fenetre?.localStorage.removeItem(CLE_THEME);
     } catch {
       // Stockage indisponible (navigation privée stricte) : le choix vaut pour cette visite seulement.
     }

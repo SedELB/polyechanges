@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Injectable, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, Injectable, inject, signal } from '@angular/core';
 
 export interface Message {
   texte: string;
@@ -56,8 +56,8 @@ export class MessagesService {
       (focusin)="messages.suspendre()"
       (focusout)="messages.reprendre()"
     >
-      @if (messages.courant(); as m) {
-        <div class="message">
+      @for (m of visibles(); track m) {
+        <div class="message" animate.leave="part">
           <span>{{ m.texte }}</span>
           @if (m.annuler) {
             <button type="button" aria-keyshortcuts="Control+Z" (click)="messages.annuler()">{{ m.bouton }}</button>
@@ -70,6 +70,8 @@ export class MessagesService {
   `,
   styles: `
     .zone {
+      display: grid;
+      justify-items: end;
       position: fixed;
       top: calc(var(--h-tete) + var(--e3) + env(safe-area-inset-top));
       right: var(--marge);
@@ -79,19 +81,40 @@ export class MessagesService {
     }
 
     .message {
+      grid-area: 1 / 1;
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       gap: var(--e2);
       padding: 0 var(--e1) 0 var(--e4);
-      border: 1px solid var(--contour);
-      border-left: 4px solid var(--primaire);
       border-radius: var(--r-controle);
-      background: var(--surface);
-      color: var(--encre);
+      background: var(--primaire);
+      color: var(--sur-primaire);
       font-size: var(--t-petit);
       box-shadow: var(--o-dessus);
       pointer-events: auto;
-      animation: descend var(--d-moyen) var(--entree);
+      animation: entre var(--d-ressort) var(--ressort-doux);
+    }
+
+    .message.part {
+      pointer-events: none;
+      animation: sort var(--d-court) var(--sortie) forwards;
+    }
+
+    /* Le temps qu'il reste pour annuler ; plein tant que le message est survolé ou touché. */
+    .message::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 0.1875rem;
+      background: color-mix(in srgb, currentcolor 55%, transparent);
+      transform-origin: left;
+      animation: temps var(--d-message) linear forwards;
+    }
+
+    .zone:is(:hover, :focus-within) .message::after {
+      animation: none;
     }
 
     button {
@@ -101,6 +124,7 @@ export class MessagesService {
       border: 0;
       border-radius: var(--r-controle);
       background: none;
+      color: inherit;
       font-weight: 600;
       text-decoration: underline;
       text-underline-offset: 3px;
@@ -108,17 +132,35 @@ export class MessagesService {
     }
 
     button:hover {
-      background: color-mix(in srgb, var(--encre) 8%, transparent);
+      background: color-mix(in srgb, var(--sur-primaire) 16%, transparent);
     }
 
     button:focus-visible {
+      outline-color: currentcolor;
       outline-offset: -4px;
     }
 
-    @keyframes descend {
+    @keyframes entre {
       from {
         opacity: 0;
-        transform: translateY(-0.5rem);
+        translate: var(--e6) 0;
+      }
+
+      40% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes sort {
+      to {
+        opacity: 0;
+        translate: var(--e5) 0;
+      }
+    }
+
+    @keyframes temps {
+      to {
+        transform: scaleX(0);
       }
     }
   `,
@@ -127,6 +169,8 @@ export class MessagesService {
 })
 export class ZoneMessage {
   protected readonly messages = inject(MessagesService);
+  /** Un message en remplace un autre : l'ancien s'en va, le nouveau arrive et recommence son temps. */
+  protected readonly visibles = computed(() => [this.messages.courant()].filter((m) => m !== null));
 
   /** Ctrl+Z (ou ⌘Z) annule tant que le message est affiché, sans devoir s'y rendre au clavier. */
   protected touche(e: KeyboardEvent): void {

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, signal, untracked, viewChild } from '@angular/core';
+import { Bulle } from '../commun/bulle';
 import { NgTemplateOutlet } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -57,7 +58,7 @@ interface Ligne {
  */
 @Component({
   selector: 'app-correspondance',
-  imports: [Compteur, Fluide, NgTemplateOutlet, RouterLink, Aide, CoursLibres, EtatLecture, Icone, Suite, PaireCours],
+  imports: [Aide, Bulle, Compteur, CoursLibres, EtatLecture, Fluide, Icone, NgTemplateOutlet, PaireCours, RouterLink, Suite],
   templateUrl: './correspondance.html',
   styleUrl: './correspondance.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

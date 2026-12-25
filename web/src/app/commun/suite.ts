@@ -38,7 +38,8 @@ import { Icone } from './icone';
       z-index: 15;
       display: block;
       border-top: 1px solid var(--ligne);
-      background: var(--surface);
+      background: var(--verre);
+      backdrop-filter: var(--flou);
     }
 
     .page {
