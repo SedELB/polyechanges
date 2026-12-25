@@ -18,19 +18,20 @@
       <dl class="totaux" aria-live="polite">
         <div>
           <dt>Déjà complété</dt>
-          <dd class="nombre">{{ dossier.creditsCompletes() }} cr.</dd>
+          <dd class="nombre"><span><app-compteur [valeur]="dossier.creditsCompletes()" /> cr.</span></dd>
         </div>
-        <div>
+        <div class="vers-charge">
           <dt>À faire en échange</dt>
           <dd class="nombre" [class.alerte]="ecart() === 'au-dessus'">
-            {{ dossier.creditsEchange() }} cr.
+            <span><app-compteur [valeur]="dossier.creditsEchange()" /> cr.</span>
             @if (ecart() === 'au-dessus') {
               <span class="mention">plus que {{ charge.max }}</span>
             } @else if (dossier.chargeAtteinte()) {
-              <span class="mention succes avec-icone"><app-icone nom="valide" [taille]="16" />minimum atteint</span>
+              <span class="mention succes avec-icone valide-anime"><app-icone nom="valide" [taille]="16" />minimum atteint</span>
             } @else {
               <span class="mention secondaire">sur {{ charge.min }} au moins</span>
             }
+            <span class="jauge" aria-hidden="true" [style.--part]="partCharge()" [class.atteinte]="dossier.chargeAtteinte()"></span>
           </dd>
         </div>
       </dl>
@@ -120,7 +121,7 @@
     }
 
     @if (caseOuverte(); as p) {
-      <app-panneau-case [place]="p" (fermer)="fermerCase()" />
+      <app-panneau-case animate.leave="quitte" [place]="p" (fermer)="fermerCase()" />
     } @else if (dossier.lectureOptions()?.etat === 'erreur') {
       <app-etat-lecture [lecture]="dossier.lectureOptions" quoi="Tes cours au choix" />
     }

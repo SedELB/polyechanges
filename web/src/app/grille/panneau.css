@@ -123,6 +123,12 @@ li.haut,
   display: grid;
   gap: var(--e1);
   line-height: 1.35;
+  transition: background var(--d-moyen) var(--entree);
+}
+
+/* Une seule arrivée, courte : au-delà des premières lignes, tout est déjà là. */
+.contenu > :is(ul, section) {
+  animation: monte var(--d-long) var(--arrivee) backwards;
 }
 
 .cours p:empty {
@@ -145,6 +151,7 @@ li.haut,
 }
 
 .choisir:hover {
+  border-color: var(--primaire);
   background: color-mix(in srgb, var(--primaire) 86%, var(--encre));
 }
 
@@ -187,11 +194,12 @@ footer {
     height: calc(100dvh - var(--e7));
     border: 0;
     border-radius: var(--r-carte) var(--r-carte) 0 0;
-    animation: monte var(--d-moyen) var(--entree);
+    animation: monte-du-bas var(--d-ressort) var(--ressort-doux);
   }
 
   dialog::backdrop {
     background: var(--voile);
+    animation: paraitre var(--d-moyen) var(--entree);
   }
 
   .contenu {
@@ -200,8 +208,8 @@ footer {
   }
 }
 
-@keyframes monte {
+@keyframes monte-du-bas {
   from {
-    transform: translateY(100%);
+    translate: 0 100%;
   }
 }

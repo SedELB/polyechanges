@@ -53,6 +53,8 @@ export class Trimestres implements OnInit {
     trimestresDe(this.grille()).map((t) => ({ ...t, elements: t.elements.map((e) => ({ ...e, id: e.emplacement?.id ?? e.cours!.sigle })) })),
   );
   protected readonly indice = signal(0);
+  /** Les fiches arrivent du côté où l'on va : 1 vers la fin, -1 vers le début. */
+  protected readonly sens = signal<1 | -1>(1);
   protected readonly trimestre = computed(() => this.trimestres()[Math.min(this.indice(), this.trimestres().length - 1)]);
   private readonly parAverti = computed(() => new Map(this.avertissements().map((a) => [a.cours.sigle, texteAvertissement(a)])));
 
@@ -82,7 +84,14 @@ export class Trimestres implements OnInit {
   }
 
   protected aller(i: number): void {
-    if (i >= 0 && i < this.trimestres().length) this.indice.set(i);
+    if (i < 0 || i >= this.trimestres().length) return;
+    this.sens.set(i < this.indice() ? -1 : 1);
+    this.indice.set(i);
+  }
+
+  /** Tous les cours du trimestre sont pris, d'une façon ou de l'autre. */
+  protected fait(sigles: readonly string[]): boolean {
+    return sigles.length > 0 && sigles.every((s) => this.modeDe(s) !== null);
   }
 
   protected modeDe(sigle: string): Mode | null {

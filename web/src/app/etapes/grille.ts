@@ -33,13 +33,14 @@ import { PanneauCase } from '../grille/panneau';
 import { avertissements, basculer, basculerTrimestre, ecartDeCharge, modeDe, texteExigence } from '../grille/regles';
 import { NOM_MODE, texteAvertissement } from '../grille/textes';
 import { Trimestres } from '../grille/trimestres';
+import { Compteur } from '../mouvement/compteur';
 import { DossierService } from '../parcours/dossier';
 import { type Mode, ParcoursService } from '../parcours/parcours';
 
 /** Étape 2 : grille de cheminement interactive. */
 @Component({
   selector: 'app-grille',
-  imports: [NgTemplateOutlet, RouterLink, Aide, EtatLecture, Icone, SourceLien, Suite, GrapheGrille, PanneauCase, Trimestres],
+  imports: [NgTemplateOutlet, RouterLink, Aide, Compteur, EtatLecture, Icone, SourceLien, Suite, GrapheGrille, PanneauCase, Trimestres],
   templateUrl: './grille.html',
   styleUrl: './grille.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -63,6 +64,8 @@ export class EtapeGrille {
     return g ? avertissements(g, this.dossier.choix()) : [];
   });
   protected readonly ecart = computed(() => ecartDeCharge(this.dossier.creditsEchange()));
+  /** Le chemin fait vers la charge minimale, de 0 à 1. */
+  protected readonly partCharge = computed(() => Math.min(1, this.dossier.creditsEchange() / this.charge.min));
   /**
    * Les PDF officiels de la grille. Jusqu'en 2024, celui d'une concentration ne montre que ses trimestres à elle : la
    * filière classique, dont les autres sont identiques, est donnée à côté.

@@ -18,13 +18,19 @@
   </button>
 </div>
 
+<div class="arrets" aria-hidden="true">
+  @for (t of trimestres(); track $index) {
+    <span [class.ici]="$index === indice()" [class.fait]="fait(t.sigles)"></span>
+  }
+</div>
+
 @for (t of [trimestre()]; track t.titre) {
   @if (t.sigles.length > 1) {
     <button type="button" class="bouton tout" (click)="clicTrimestre.emit(t.sigles)">
       {{ toutCoche(t.sigles) ? 'Tout décocher' : 'Tout cocher' }}<span class="visuellement-cache"> : {{ t.titre }}</span>
     </button>
   }
-  <ul class="fiches" (touchstart)="toucher($event)" (touchend)="lacher($event)">
+  <ul class="fiches" [style.--sens]="sens()" (touchstart)="toucher($event)" (touchend)="lacher($event)">
     @for (e of t.elements; track e.id) {
       @if (e.cours; as c) {
         @let m = modeDe(c.sigle);

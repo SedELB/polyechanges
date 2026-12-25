@@ -37,8 +37,8 @@
               @if (!dossier.programme()) {
                 <p class="secondaire petit">Choisis d’abord ton programme.</p>
               }
-              <app-etat-lecture [lecture]="dossier.lectureCohortes" quoi="Années d’admission" forme="champs" />
               @if (dossier.programme()) {
+                <app-etat-lecture [lecture]="dossier.lectureCohortes" quoi="Années d’admission" forme="champs" />
                 <div class="pilules">
                   @for (c of dossier.cohortes(); track c.id) {
                     <label class="pilule">
@@ -83,7 +83,7 @@
             <button type="button" class="bouton principal" disabled>Voir ma grille</button>
             <span class="secondaire petit">Il reste à choisir {{ m }}.</span>
           } @else {
-            <a class="bouton principal" routerLink="/grille">Voir ma grille</a>
+            <a class="bouton principal pret" routerLink="/grille">Voir ma grille</a>
           }
         </div>
       </form>

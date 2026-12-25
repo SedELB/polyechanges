@@ -8,16 +8,19 @@ const FANTOME = [6, 6, 5, 5, 5, 6, 5, 4];
 /** Une tuile est étroite : « Cours de concentration » s'y lit « Concentration ». */
 const court = (titre: string): string => (/concentration/i.test(titre) ? 'Concentration' : /^Projet/.test(titre) ? 'Projet' : titre.replace(/^Cours (?:au|à|de) /, (m) => (m === 'Cours au ' ? 'Au ' : m === 'Cours à ' ? 'À ' : '')));
 
-/** La grille en miniature : un bloc par cours, les blocs à choisir en pointillé ; un dessin vide sans grille. */
+/**
+ * La grille en miniature : une ligne par trimestre, une station par cours, en pointillé quand le cours reste à choisir.
+ * Elle se retrace à chaque profil ; sans grille, les lignes attendent, en gris.
+ */
 @Component({
   selector: 'app-apercu-grille',
   template: `
     <div class="plan" [class.fantome]="!grille()" [attr.role]="grille() ? 'img' : null" [attr.aria-label]="grille() ? resume() : null" [attr.aria-hidden]="!grille()">
       @for (c of colonnes(); track $index) {
-        <div class="colonne">
+        <div class="colonne" [style.--c]="$index">
           <span class="titre">{{ c.titre }}</span>
           @for (t of c.tuiles; track $index) {
-            <span class="tuile" [class.libre]="t.libre" [style.animation-delay.ms]="$index * 20">{{ t.texte }}</span>
+            <span class="tuile" [class.libre]="t.libre" [style.--i]="$index">{{ t.texte }}</span>
           }
         </div>
       }
@@ -32,14 +35,33 @@ const court = (titre: string): string => (/concentration/i.test(titre) ? 'Concen
     .plan {
       display: grid;
       grid-template-columns: repeat(8, minmax(0, 1fr));
-      gap: var(--e1);
+      gap: var(--e3) var(--e1);
+      align-items: start;
     }
 
     .colonne {
+      --c: 0;
+      --trait: var(--primaire);
+
+      position: relative;
       display: grid;
       align-content: start;
-      gap: var(--e1);
+      gap: var(--e2);
       min-width: 0;
+    }
+
+    /* La ligne du trimestre, tracée de haut en bas derrière ses stations. */
+    .colonne::before {
+      content: '';
+      position: absolute;
+      top: var(--e2);
+      bottom: var(--e2);
+      left: calc(50% - 0.125rem);
+      width: 0.25rem;
+      border-radius: var(--r-coche);
+      background: color-mix(in srgb, var(--trait) 40%, var(--surface));
+      transform-origin: top;
+      animation: descend var(--d-trace) calc(var(--c) * var(--pas)) var(--arrivee) backwards;
     }
 
     .titre {
@@ -54,34 +76,59 @@ const court = (titre: string): string => (/concentration/i.test(titre) ? 'Concen
     }
 
     .tuile {
+      --i: 0;
+
+      position: relative;
       height: var(--e4);
       overflow: hidden;
-      border: 1px solid var(--primaire);
-      border-radius: var(--e1);
-      background: color-mix(in srgb, var(--primaire) 12%, var(--surface));
       color: transparent;
       font-size: var(--t-petit);
       font-weight: 600;
+      line-height: var(--e4);
       text-overflow: ellipsis;
       white-space: nowrap;
-      animation: pose var(--d-moyen) var(--entree) backwards;
+      animation: paraitre var(--d-moyen) calc((var(--c) + var(--i) * 1.5) * var(--pas)) var(--entree) backwards;
+    }
+
+    .tuile::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: calc(50% - var(--e2));
+      width: var(--e4);
+      height: var(--e4);
+      border: 4px solid var(--trait);
+      border-radius: 50%;
+      background: var(--surface);
+      animation: pose var(--d-ressort) calc((var(--c) + var(--i) * 1.5) * var(--pas)) var(--ressort) backwards;
     }
 
     .tuile.libre {
-      border: 1px dashed var(--echange);
-      background: var(--echange-fond);
       font-weight: 400;
     }
 
-    .fantome .tuile {
-      border-color: var(--ligne);
-      background: none;
+    .tuile.libre::before {
+      border: 2px dashed var(--echange);
+    }
+
+    .fantome .colonne {
+      --trait: var(--contour);
+
+      opacity: 0.45;
     }
 
     @media (min-width: 64em) {
-      .plan,
-      .colonne {
+      .plan {
         gap: var(--e2);
+      }
+
+      .colonne {
+        gap: var(--e4);
+      }
+
+      .colonne::before {
+        top: var(--e7);
+        left: 0.375rem;
       }
 
       .titre {
@@ -89,18 +136,15 @@ const court = (titre: string): string => (/concentration/i.test(titre) ? 'Concen
       }
 
       .tuile {
-        height: var(--e6);
-        padding-inline: var(--e1);
-        border-radius: var(--e2);
+        height: var(--e5);
+        padding-left: var(--e5);
         color: var(--encre);
-        line-height: 1.875rem;
+        line-height: var(--e5);
       }
-    }
 
-    @keyframes pose {
-      from {
-        opacity: 0;
-        transform: translateY(-0.5rem);
+      .tuile::before {
+        top: var(--e1);
+        left: 0;
       }
     }
   `,

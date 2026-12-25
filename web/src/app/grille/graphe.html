@@ -9,15 +9,32 @@
   aria-label="Plan des cours et de leurs préalables"
   tabindex="0"
 >
-  <div class="toile" [style.width.px]="d.largeur" [style.height.px]="d.hauteur">
+  <div
+    class="toile"
+    #toile
+    [class.entree]="entree()"
+    [class.vers-echange]="mode() === 'echange'"
+    [style.width.px]="d.largeur"
+    [style.height.px]="d.hauteur"
+  >
     @for (z of zones(); track $index) {
       @if (z.teintee) {
         <div class="zone" [style.left.px]="z.x" [style.width.px]="z.largeur"></div>
       }
     }
     <svg class="lignes" [attr.width]="d.largeur" [attr.height]="d.hauteur" aria-hidden="true" [class.focalise]="actif() !== null">
-      @for (a of lignes(); track a.de + a.vers + a.type) {
-        <path [attr.d]="a.chemin" [class]="a.type + ' ' + a.etat" [class.relie]="relie(a.de, a.vers)" />
+      @for (a of d.aretes; track a.de + a.vers + a.type) {
+        <path [attr.d]="a.chemin" [class]="a.type" [class.relie]="relie(a.de, a.vers)" />
+      }
+      @for (etat of ['faite', 'echange']; track etat) {
+        @for (a of prises()[etat]; track a.de + a.vers + a.type) {
+          <path [attr.d]="a.chemin" [class]="a.type + ' prise ' + etat" [class.relie]="relie(a.de, a.vers)" [style.--c]="rang(a.vers)" [attr.pathLength]="a.type === 'co' ? null : 1" />
+        }
+      }
+      @for (a of d.aretes; track a.de + a.vers + a.type) {
+        @if (relie(a.de, a.vers)) {
+          <path [attr.d]="a.chemin" class="train" pathLength="1" />
+        }
       }
     </svg>
 
@@ -26,6 +43,7 @@
       <button
         type="button"
         class="colonne"
+        [style.--c]="$index"
         [style.left.px]="col.x"
         [style.width.px]="carte.largeur"
         [disabled]="col.sigles.length === 0"
@@ -58,6 +76,9 @@
           [class.ouverte]="place && caseOuverte() === place.id"
           [class.une]="titre <= 1"
           [class.basse]="titre === 0"
+          [class.voisin]="voisins().has(n.cours.sigle)"
+          [class.refuse]="refus()?.sigle === n.cours.sigle"
+          [style.--c]="rang(n.cours.sigle)"
           [attr.data-sigle]="n.cours.sigle"
           [attr.data-case]="place?.id"
           [class.complete]="m === 'complete'"
@@ -133,7 +154,7 @@
     }
 
     @if (bulle(); as b) {
-      <div #boiteRefus class="refus" role="alert" [style.left.px]="b.x" [style.top.px]="b.y">
+      <div #boiteRefus class="refus" animate.leave="part" role="alert" [style.left.px]="b.x" [style.top.px]="b.y">
         <p>{{ b.message }}</p>
         @if (b.source; as s) {
           <app-source [source]="s" libelle="Règle du Registrariat" />

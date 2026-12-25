@@ -38,7 +38,7 @@ export type NomIcone = keyof typeof TRACES;
     aria-hidden="true"
     focusable="false"
   >
-    <path [attr.d]="trace()" />
+    <path [attr.d]="trace()" pathLength="1" />
   </svg>`,
   styles: `
     :host {
