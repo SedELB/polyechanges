@@ -51,7 +51,7 @@ const PRATIQUES: Source = { url: 'https://firebase.google.com/support/privacy', 
       <section aria-labelledby="effacer">
         <h2 id="effacer">Tout effacer</h2>
         <p>
-          « Supprimer mon compte », en bas de <a routerLink="/demandes">Mes demandes</a>, efface tes demandes et ton compte tout de suite. Google retire
+          « Supprimer mon compte », dans <a routerLink="/moi">Mes informations</a>, efface tes demandes et ton compte tout de suite. Google retire
           ensuite ses copies de sauvegarde de ta connexion, en 180 jours au plus.
         </p>
       </section>

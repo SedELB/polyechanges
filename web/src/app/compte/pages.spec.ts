@@ -1,4 +1,6 @@
+import type { Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FausseBase } from '../../testing/fausse-base';
 import { CLE_EXEMPLE, type Depart, monter, texte } from '../../testing/monter';
@@ -9,6 +11,7 @@ import { CompteService } from './compte';
 import { Connexion } from './connexion';
 import { Demandes } from './demandes';
 import { type DemandeGardee, demandeVersBase, nouvelleDemande } from './modele';
+import { Moi } from './moi';
 import { manqueMotDePasse } from './mot-de-passe';
 
 let base: FausseBase;
@@ -117,13 +120,13 @@ describe('Connexion', () => {
   });
 });
 
-describe('Demandes', () => {
+describe('Demandes et départ', () => {
   const demande = (d: Partial<DemandeGardee>): DemandeGardee => ({ ...nouvelleDemande([], 1), ...d });
-  async function ouvrir(d: Partial<DemandeGardee>, depart: Depart = { profil: false }) {
+  async function ouvrir(d: Partial<DemandeGardee>, depart: Depart = { profil: false }, ecran: Type<unknown> = Demandes) {
     base = new FausseBase({});
     base.demandes.set('camille', { 1: demandeVersBase(demande(d)) });
     base.comptes.set('camille', { nom: 'Tremblay', programme: 'EXA', cohorte: 'A2000-H2001', concentration: 'exemple', faits: '{}', modifieLe: 1 });
-    const m = await monter(Demandes, depart);
+    const m = await monter(ecran, depart);
     await TestBed.inject(CompteService).ouvrir();
     await m.attendre();
     const dire = () => texte(m.element.querySelector('.a-faire'));
@@ -203,9 +206,9 @@ describe('Demandes', () => {
   });
 
   it('avertit avant de partir avec des changements pas encore envoyés', async () => {
-    const { element, bouton, cliquer, compte } = await ouvrir({ choix: ['a'], plan });
+    const { element, bouton, cliquer, compte } = await ouvrir({ choix: ['a'], plan }, undefined, Moi);
     base.enPanne = true;
-    await cliquer(bouton('Je l’ai déposée'));
+    compte.suivre({ etape: 'deposee' });
     await cliquer(bouton('Se déconnecter'));
     const sortir = () => element.querySelector<HTMLElement>('dialog button:last-child');
     await cliquer(sortir());
@@ -216,8 +219,14 @@ describe('Demandes', () => {
     expect(TestBed.inject(ParcoursService).cleGrille()).toBeNull();
   });
 
+  it('« Se déconnecter », dans le menu, ouvre la question une seule fois', async () => {
+    await ouvrir({}, { profil: false, adresse: 'sortie=1' }, Moi);
+    expect(HTMLDialogElement.prototype.showModal).toHaveBeenCalledTimes(1);
+    expect(TestBed.inject(Router).url).toBe('/moi');
+  });
+
   it('supprime le compte avec le bon mot de passe, et dit ce qui ne va pas sinon', async () => {
-    const { element, bouton, cliquer, compte } = await ouvrir({ choix: ['a'], plan });
+    const { element, bouton, cliquer, compte } = await ouvrir({ choix: ['a'], plan }, undefined, Moi);
     await cliquer(bouton('Supprimer mon compte'));
     const tout = () => cliquer(bouton('Tout supprimer'));
     await tout();

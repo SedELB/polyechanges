@@ -127,17 +127,22 @@ export function preparerContrat({ universite, nomPays, programme, lignes, demand
   };
 }
 
-export type ChampRequis = 'nom' | 'prenom' | 'matricule' | 'courriel' | 'nature';
+export type Coordonnee = 'nom' | 'prenom' | 'matricule' | 'courriel';
+export type ChampRequis = Coordonnee | 'nature';
 
 /** Ce qu'il faut corriger avant de télécharger : le champ, et comment faire. */
 export function erreurs(c: Contrat): Partial<Record<ChampRequis, string>> {
+  return { ...erreursCoordonnees(c), ...(c.lignes.some((l) => l.libre && l.poly.sigle === '') && { nature: 'Choisis le genre de ce cours.' }) };
+}
+
+/** Ce qui ne va pas dans les coordonnées, champ par champ. */
+export function erreursCoordonnees(c: Record<Coordonnee, string>): Partial<Record<Coordonnee, string>> {
   const nom = (v: string, quoi: string) => (v === '' ? `Écris ton ${quoi}.` : lettres(v).trim() === '' ? `Écris ton ${quoi} en lettres latines, comme dans ton dossier étudiant.` : null);
-  const lus: Record<ChampRequis, string | null> = {
-    nom: nom(c.nom, 'nom'),
-    prenom: nom(c.prenom, 'prénom'),
+  const lus: Record<Coordonnee, string | null> = {
+    nom: nom(c.nom.trim(), 'nom'),
+    prenom: nom(c.prenom.trim(), 'prénom'),
     matricule: /^\d{5,9}$/.test(c.matricule.replace(/\s/g, '')) ? null : 'Écris ton matricule de Poly, en chiffres seulement.',
-    courriel: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.courriel) ? null : 'Écris ton courriel au complet, comme prenom.nom@polymtl.ca.',
-    nature: c.lignes.some((l) => l.libre && l.poly.sigle === '') ? 'Choisis le genre de ce cours.' : null,
+    courriel: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.courriel.trim()) ? null : 'Écris ton courriel au complet, comme prenom.nom@polymtl.ca.',
   };
   return Object.fromEntries(Object.entries(lus).filter(([, m]) => m !== null));
 }

@@ -4,17 +4,17 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { Fil } from './commun/fil';
 import { Icone } from './commun/icone';
 import { ZoneMessage } from './commun/messages';
-import { CompteService } from './compte/compte';
+import { MenuProfil } from './compte/menu';
 import { ETAPES } from './etapes/etapes';
 import { DossierService } from './parcours/dossier';
 import { GuideService } from './parcours/guide';
 import { ThemeService } from './theme/theme';
 
-const SANS_FIL = ['/', '/connexion', '/demandes', '/confidentialite'];
+const SANS_FIL = ['/', '/connexion', '/demandes', '/moi', '/confidentialite'];
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Fil, Icone, ZoneMessage],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Fil, Icone, MenuProfil, ZoneMessage],
   templateUrl: './app.html',
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,7 +24,6 @@ export class App {
   private readonly injecteur = inject(Injector);
   protected readonly etapes = ETAPES;
   protected readonly theme = inject(ThemeService);
-  protected readonly compte = inject(CompteService);
   private readonly dossier = inject(DossierService);
   protected readonly faites = this.dossier.faites;
   protected readonly fermees = this.dossier.fermees;

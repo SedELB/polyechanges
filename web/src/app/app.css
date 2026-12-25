@@ -67,40 +67,15 @@ main:focus {
   text-decoration-color: var(--echange);
 }
 
-.compte {
-  flex: none;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.compte.active {
-  border-color: var(--echange);
-  box-shadow: inset 0 0 0 1px var(--echange);
-}
-
-/* L'icône seule tant que les six étapes prennent la place ; le nom reste lu. */
-@media not all and (min-width: 80em) {
-  .compte {
-    width: var(--cible);
-    padding: 0;
-  }
-
-  /* Les six étapes, la page des équivalences et trois boutons tiennent sur une tablette. */
-  .tete:has(.compte) .etapes a {
-    padding-inline: var(--e1);
-  }
-
-  .compte span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-}
-
 .marque:hover {
   text-decoration: underline;
+}
+
+/* Sur téléphone, le thème se change dans le menu du profil : l'en-tête garde sa place. */
+@media not all and (min-width: 48em) {
+  .bascule-theme {
+    display: none;
+  }
 }
 
 .etapes {
@@ -206,8 +181,9 @@ main:focus {
     display: block;
   }
 
-  /* Six étapes tiennent sur une tablette. */
+  /* Six étapes, la page des équivalences et deux boutons tiennent sur une tablette. */
   .etapes a {
+    padding-inline: var(--e1);
     font-size: var(--t-petit);
   }
 
@@ -218,6 +194,7 @@ main:focus {
 
 @media (min-width: 64em) {
   .etapes a {
+    padding-inline: var(--e1);
     font-size: inherit;
   }
 
