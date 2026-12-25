@@ -1,5 +1,5 @@
 <div class="page">
-  <div class="intro" [class.replie]="coursAdresse() && charge()">
+  <div class="intro" [class.replie]="(coursAdresse() || voir()) && charge()">
     <div>
       <h1>Équivalences par cours</h1>
     </div>
@@ -8,7 +8,7 @@
   <app-etat-lecture [lecture]="lectureCours" quoi="Équivalences" forme="deux" />
 
   @if (charge()) {
-    <div class="deux" [attr.data-vue]="coursAdresse() ? 'detail' : 'liste'">
+    <div class="deux" [attr.data-vue]="coursAdresse() || voir() ? 'detail' : 'liste'">
       <div class="col-liste">
         <div class="filtres">
           <div class="champ">
@@ -33,11 +33,13 @@
 
         <section aria-labelledby="titre-cours">
           <h2 id="titre-cours" aria-live="polite"><app-compteur [valeur]="liste().length" /> cours de Poly</h2>
+          <p class="petit secondaire">Coche plusieurs cours pour voir où les faire ensemble.</p>
           @if (liste().length > 0) {
             <ul class="liste" appFluide>
               @for (c of liste(); track c.sigle) {
-                <li>
-                  <a routerLink="." [queryParams]="{ cours: c.sigle }" queryParamsHandling="merge" [attr.aria-current]="ouvert()?.sigle === c.sigle ? 'true' : null">
+                <li class="cochable">
+                  <label><input type="checkbox" [checked]="estCoche().has(c.sigle)" (change)="cocher(c.sigle, true)" /><span class="visuellement-cache">Cocher {{ c.sigle }}</span></label>
+                  <a routerLink="." [queryParams]="{ cours: c.sigle, voir: null }" queryParamsHandling="merge" [attr.aria-current]="ouvert()?.sigle === c.sigle ? 'true' : null">
                     <span>
                       <span class="nom">{{ c.sigle }}</span>
                       <span class="detail">{{ c.titre }}</span>
@@ -75,7 +77,20 @@
       </div>
 
       <div class="col-detail">
-        <a class="bouton retour" routerLink="." [queryParams]="{ cours: null }" queryParamsHandling="merge"><app-icone nom="gauche" [taille]="20" />Tous les cours</a>
+        <a class="bouton retour" routerLink="." [queryParams]="{ cours: null, voir: null }" queryParamsHandling="merge"><app-icone nom="gauche" [taille]="20" />Tous les cours</a>
+        @if (ensemble()) {
+          <app-plusieurs
+            [cours]="coches()"
+            [pays]="pays()"
+            [enFrancais]="enFrancais()"
+            [choisie]="universite()"
+            [suite]="libelleSuite()"
+            (retirer)="cocher($event)"
+            (choisir)="choisir($event, versParcours())"
+          />
+        } @else if (coches().length > 1) {
+          <a class="bouton ensemble" routerLink="." [queryParams]="{ cours: null, voir: 1 }" queryParamsHandling="merge">Voir mes {{ coches().length }} cours ensemble</a>
+        }
         @if (ouvert(); as c) {
           <h2 #titreDetail tabindex="-1">{{ c.sigle }}, {{ c.titre }}</h2>
           <app-etat-lecture [lecture]="lectureDetail" quoi="Équivalents" />
@@ -170,3 +185,10 @@
     </div>
   }
 </div>
+
+@if (coches().length > 0 && !voir()) {
+  <app-suite [agit]="coches().length > 1" libelle="Voir où les faire" (action)="voirEnsemble()">
+    <strong>{{ coches().length > 1 ? coches().length + ' cours' : '1 cours : coches-en un autre' }}</strong>
+    <button cote type="button" class="bouton" [hidden]="coches().length < 2" (click)="filtres.ecrire({ avec: null })">Décocher</button>
+  </app-suite>
+}

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input
 import type { IdFichier } from '@shared/mvp';
 import { Icone } from '../commun/icone';
 import { MessagesService } from '../commun/messages';
-import { aRegarder, type CleFichier, type FichierJoint, EXTENSIONS, FichiersService, formats, refus, taille } from './fichiers';
+import { aRegarder, type CleFichier, dejaVu, EXTENSIONS, FichiersService, formats, refus, taille } from './fichiers';
 import type { Controle } from './verifier/lu';
 
 let numero = 0;
@@ -74,7 +74,7 @@ let numero = 0;
       </div>
       @if (f && f.lu?.genre !== 'illisible' && aConfirmer()) {
         <label class="coche garde" [style.--i]="controles().length"
-          ><input type="checkbox" [checked]="f.confirme === aConfirmer()" (change)="garder($any($event.target).checked)" />Garder quand même</label
+          ><input type="checkbox" [checked]="dejaVu(f, aConfirmer())" (change)="garder($any($event.target).checked)" />Garder quand même</label
         >
       }
     </div>
@@ -225,12 +225,13 @@ export class DepotFichier {
   readonly libelle = input.required<string>();
   readonly controles = input.required<Controle[]>();
   /** Pour un contrat : ce qu'il dit aujourd'hui, à garder avec le fichier signé. */
-  readonly contrat = input<Pick<FichierJoint, 'empreinte' | 'retenus'>>();
+  readonly empreinte = input<string>();
   /** Un fichier vient d'être lu, ou gardé quand même malgré ses alertes. */
   readonly fini = output<'lu' | 'garde'>();
 
   protected readonly base = `depot-${numero++}`;
   protected readonly taille = taille;
+  protected readonly dejaVu = dejaVu;
   protected readonly survol = signal(false);
   protected readonly erreur = signal<string | null>(null);
   protected readonly joint = computed(() => this.fichiers.tous()[this.cle()]);
@@ -250,7 +251,7 @@ export class DepotFichier {
     if (!fichier) return;
     const probleme = refus(this.id(), fichier);
     this.erreur.set(probleme && (this.joint() ? `${probleme} Ton fichier d’avant est resté.` : probleme));
-    if (!probleme) void this.fichiers.ajouter(this.id(), this.cle(), fichier, this.contrat()).then(() => this.fini.emit('lu'));
+    if (!probleme) void this.fichiers.ajouter(this.id(), this.cle(), fichier, this.empreinte()).then(() => this.fini.emit('lu'));
   }
 
   protected garder(oui: boolean): void {

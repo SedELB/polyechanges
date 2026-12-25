@@ -1,33 +1,58 @@
 <div class="page">
-  <section class="presentation" data-relief>
+  @let f = fini();
+  <section class="presentation" [class.fin]="f" data-relief>
     <div class="annonce">
-      <h1>Trouve quels cours faire en échange</h1>
-      <p class="chapeau">Pars de ta grille de Poly, choisis une université, et vois quels cours ressemblent aux tiens.</p>
-      <div class="actions">
-        <a class="bouton principal" [routerLink]="depart().vers">{{ entame() ? 'Reprendre' : 'Commencer' }}</a>
-        @if (entame()) {
-          @if (compte.ouvert()) {
-            <a class="bouton" routerLink="/demandes">Mes demandes</a>
-          } @else {
-            <button type="button" class="bouton" (click)="demander()">Recommencer</button>
+      <h1>{{ f ? 'C’est fini, ton dossier est prêt' : 'Trouve quels cours faire en échange' }}</h1>
+      @if (f) {
+        <p class="chapeau">{{ f.depot ? 'Télécharge-le, puis dépose-le sur MoveON.' : 'Le dépôt pour ce trimestre est terminé.' }}</p>
+        <div class="actions">
+          <button type="button" class="bouton principal" [disabled]="occupe()" [attr.aria-busy]="occupe() ? 'true' : null" (click)="telecharger()">
+            {{ occupe() ? 'Préparation…' : 'Télécharger mon dossier (ZIP)' }}
+          </button>
+          <a class="bouton" routerLink="/dossier" [queryParams]="{ piece: 'apres' }">Comment le déposer</a>
+          <ng-container [ngTemplateOutlet]="autre" />
+        </div>
+      } @else {
+        <p class="chapeau">Pars de ta grille de Poly, choisis une université, et vois quels cours ressemblent aux tiens.</p>
+        <div class="actions">
+          <a class="bouton principal" [routerLink]="depart().vers">{{ entame() ? 'Reprendre' : 'Commencer' }}</a>
+          @if (entame()) {
+            <ng-container [ngTemplateOutlet]="autre" />
+            <span class="secondaire">Tu en es à l’étape {{ depart().titre }}</span>
           }
-          <span class="secondaire">Tu en es à l’étape {{ depart().titre }}</span>
-        }
-      </div>
-      <p><a routerLink="/equivalences">Chercher les équivalents d’un cours</a></p>
+        </div>
+        <p><a routerLink="/equivalences">Chercher les équivalents d’un cours</a></p>
+      }
     </div>
-    <app-reseau />
+    @if (f) {
+      <ol class="plan vertical" aria-label="Tes dossiers">
+        @for (d of f.choix; track d.id; let i = $index) {
+          <li class="fait" [style.--i]="i">
+            <span class="arret"><app-icone nom="valide" [taille]="20" /></span>
+            <strong>{{ d.nom }}</strong>
+            <span class="secondaire">{{ d.choix }}, dossier complet</span>
+          </li>
+        }
+        <li class="prochaine arrivee" [style.--i]="f.choix.length">
+          <span class="arret"><app-icone nom="dossier" [taille]="20" /></span>
+          <strong>Dépôt sur MoveON</strong>
+          <span class="secondaire">{{ f.depot?.libelle ?? 'Prochaines dates sur la page de Poly' }}</span>
+        </li>
+      </ol>
+    } @else {
+      <app-reseau />
+    }
   </section>
 
   <section aria-labelledby="etapes">
     <h2 id="etapes">Le trajet, en six arrêts</h2>
     <ol class="plan">
       @for (e of etapes; track e.chemin; let i = $index) {
-        <li [class.fait]="dossier.faites().has(e.chemin)" [class.prochaine]="e.titre === depart().titre" [class.arrivee]="$last" [style.--i]="i">
-          <span class="arret"><app-icone [nom]="dossier.faites().has(e.chemin) ? 'valide' : e.icone" [taille]="20" /></span>
+        <li [class.fait]="faites().has(e.chemin)" [class.prochaine]="!fini() && e.titre === depart().titre" [class.arrivee]="$last" [style.--i]="i">
+          <span class="arret"><app-icone [nom]="faites().has(e.chemin) ? 'valide' : e.icone" [taille]="20" /></span>
           <a [routerLink]="'/' + e.chemin">{{ e.titre }}</a>
           <span class="secondaire">{{ e.but }}</span>
-          @if (dossier.faites().has(e.chemin)) {
+          @if (faites().has(e.chemin)) {
             <span class="petit succes">Fait</span>
           }
         </li>
@@ -48,11 +73,34 @@
 
 <dialog #dialogue class="confirmation" aria-labelledby="titre-dialogue" closedby="any">
   <form method="dialog">
-    <h2 id="titre-dialogue">Effacer tous tes choix&nbsp;?</h2>
-    <p>Ton plan, ton dossier et ses fichiers seront effacés de ce navigateur.</p>
+    <h2 id="titre-dialogue">{{ f ? 'Commencer une nouvelle demande' : 'Effacer tous tes choix' }}&nbsp;?</h2>
+    <p aria-live="polite">
+      {{ garde() ? 'Tes universités, leurs cours et leurs contrats seront effacés de ce navigateur.' : 'Ton plan, ton dossier et ses fichiers seront effacés de ce navigateur.' }}
+      @if (f) {
+        Télécharge ton ZIP avant.
+      }
+    </p>
+    <label class="coche">
+      <input type="checkbox" [checked]="garde()" (change)="garde.set(!garde())" />
+      <span>Garder mon profil, mes cours faits et mes autres pièces</span>
+    </label>
+    @if (f && compte.possible) {
+      <p class="petit"><a routerLink="/connexion">Avec un compte, tu gardes les deux demandes</a></p>
+    }
     <div class="actions">
-      <button class="bouton" autofocus>Garder mes choix</button>
-      <button class="bouton danger" (click)="recommencer()">Tout effacer</button>
+      <button class="bouton" autofocus>{{ f ? 'Garder celle-ci' : 'Garder mes choix' }}</button>
+      <button class="bouton danger" (click)="recommencer()">{{ garde() ? 'Commencer' : 'Tout effacer' }}</button>
     </div>
   </form>
 </dialog>
+
+<ng-template #autre>
+  @if (compte.ouvert()) {
+    @if (fini() && compte.peutEnCreer()) {
+      <button type="button" class="bouton" (click)="creer()">Nouvelle demande</button>
+    }
+    <a class="bouton" routerLink="/demandes">Mes demandes</a>
+  } @else {
+    <button type="button" class="bouton" (click)="demander()">{{ fini() ? 'Nouvelle demande' : 'Recommencer' }}</button>
+  }
+</ng-template>

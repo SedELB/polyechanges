@@ -42,6 +42,9 @@ Mesures du 25 décembre 2026, voyage entre deux étapes et « Mon trajet », dan
 - `axe-core` sur « Mon trajet », à 1440 px (clair) et 375 px (sombre) : aucun problème ; ses textes font au moins 13 px sur un ordinateur ;
 - aucun défilement horizontal de 320 à 1440 px. Le plan entre en entier dans 1440 × 900 et 375 × 812 ; plus bas, il défile ;
 - 244 images en 3,6 s pendant un voyage ; 118 avec un processeur quatre fois plus lent ;
+- trois dossiers de suite (contrat téléchargé, remis, gardé, puis le suivant), à 1440 px et 375 px : un seul sens, puis le ZIP. `axe-core` sur
+  le bilan, le dossier, le trajet et les réglages, à 375, 820 et 1440 px : une seule remarque, un lien à moitié sous la barre du bas ;
+- le globe tourne encore après 50 s, avec ou sans université choisie ; immobile quand les animations sont coupées ;
 - passé au clic, à Entrée et à Échap ; bouton Précédent pendant le train, puis pendant le titre : la bonne page s'ouvre, rien ne reste dessus.
 
 | Critère | Ce qui est fait | Preuve | |
@@ -73,7 +76,7 @@ Mesures du 25 décembre 2026, voyage entre deux étapes et « Mon trajet », dan
 | Cibles | 44 px, y compris les liens de source (zone élargie) et les repères du globe vu de loin ; de près, 26 px entre deux repères | Mesure de chaque contrôle | ✔ |
 | Clavier | Tout le parcours ; focus jamais caché | Essai avec de vraies touches et mesure automatique | ✔ |
 | ARIA | HTML natif d'abord ; focus sur le titre à chaque étape ; changements annoncés | `app.spec.ts`, `axe-core` | ✔ |
-| Mouvement réduit | Toutes les animations coupées, selon l'appareil ou le réglage du site | Durée maximale mesurée : 0,01 ms ; `mouvement.spec.ts` | ✔ |
+| Mouvement réduit | Animations actives à l'arrivée, à la demande de l'utilisateur ; un message propose de les couper, et le menu du profil offre Toujours, Jamais ou Comme mon appareil. Coupées, elles le sont toutes | Durée maximale mesurée : 0,01 ms ; `mouvement.spec.ts` | ✔ |
 | Textes alternatifs | Globe et plan décrits, doublés d'une liste ou de texte | `axe-core` | ✔ |
 | **Navigation** | | | |
 | Fil d'Ariane | Programme, cohorte et université, chacun mène où le changer | `app.spec.ts` | ✔ |
@@ -92,7 +95,7 @@ Mesures du 25 décembre 2026, voyage entre deux étapes et « Mon trajet », dan
 | Courbes | Ralentissement à l'entrée, accélération à la sortie | `jetons.test.ts` | ✔ |
 | Durées | 150, 300 et 400 ms pour répondre ; 700 ms pour un ressort, 900 ms pour une ligne qui se trace | `jetons.test.ts` | ✔ |
 | Vocabulaire | Une ligne se trace, une station se pose, un écran arrive du côté d'où l'on vient | `mouvement.spec.ts`, captures | ✔ |
-| Animation utile | Rien ne boucle, sauf un chargement ; un appel (« Visite », prochain arrêt) s'arrête après trois fois | Revue du code | ◐ |
+| Animation utile | Rien ne boucle, sauf un chargement et le globe, qui s'arrête sous la main ; un appel (« Visite », prochain arrêt) s'arrête après trois fois | Revue du code | ◐ |
 | Voyage | À chaque étape finie, le train roule jusqu'à la suivante ; il se passe d'un clic ou d'une touche | `plan.spec.ts`, `voyage.spec.ts` | ✔ |
 | **Aide** | | | |
 | Visite guidée | « Visite » sur Grille, Université, Correspondance et Dossier ; 2 à 5 arrêts, une phrase chacun ; Échap la ferme | `visite.spec.ts`, essai au clavier | ✔ |
@@ -108,10 +111,13 @@ Mesures du 25 décembre 2026, voyage entre deux étapes et « Mon trajet », dan
   Il l'écrit aussi sur la page (`<html data-mouvement>`) : les feuilles de style lisent ce mot, jamais `prefers-reduced-motion`.
 - `GuideService.laisserVoir` laisse voir un choix avant d'ouvrir la suite. Si la personne part ailleurs, change ses choix ou ouvre une
   fenêtre pendant ce temps, la suite ne s'ouvre pas.
-- `web/src/app/voyage/` : `plan.ts` (les dix arrêts, ce qui est fait, qui mène où), `geometrie.ts` (le tracé, large ou étroit),
+- `web/src/app/voyage/` : `plan.ts` (les douze arrêts, dont un dossier par choix ; ce qui est fait, qui mène où), `geometrie.ts` (le tracé, large ou étroit),
   `dessin.ts` (le plan), `carte.ts` (la caméra et « Mon trajet »), `voyage.ts` (quand partir). Une navigation qui finit une étape porte
   `info: AVANCE` ; la garde `voyager` retient la page le temps du trajet. Pendant ce temps, `<html data-voyage>` arrête les animations de
   la page qui arrive : elles jouent quand on la voit. Un message à dire ensuite attend `VoyageService.fini()`.
+- `web/src/app/demande/dossiers.ts` : `DossiersService` juge les sept pièces de chaque choix, ouvert ou non. La page Dossier, le bilan et le
+  trajet lisent la même réponse : lequel est complet, lequel attend, lequel vient ensuite. L'accueil ne le charge que si tous les contrats
+  sont ajoutés (`GuideService.fini`). `telechargement.ts` fait le contrat, le tableau et le ZIP pour ces écrans.
 - Un `view-transition-name` ne va qu'à un seul élément : porté deux fois, le navigateur annule tout le passage.
 - Une zone qui défile et dont le code mesure la taille coupe ce qui bouge (`overflow: clip`). Sinon, une barre de défilement va et vient,
   et la mesure recommence sans fin. À essayer avec de vraies barres : un navigateur sans fenêtre peut les cacher.

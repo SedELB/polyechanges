@@ -35,7 +35,7 @@ export class App {
   protected readonly theme = inject(ThemeService);
   protected readonly voyage = inject(VoyageService);
   private readonly dossier = inject(DossierService);
-  protected readonly faites = this.dossier.faites;
+  protected readonly faites = inject(GuideService).faites;
   protected readonly fermees = this.dossier.fermees;
 
   protected readonly chemin = signal<string | null>(null);
@@ -46,7 +46,7 @@ export class App {
     inject(EffetsPointeur).demarrer();
     const mouvement = inject(MouvementService);
     const messages = inject(MessagesService);
-    if (mouvement.aSignaler()) messages.dire('Ton appareil coupe les animations', () => mouvement.choisir(true), 'Les activer', DUREE_AVIS);
+    if (mouvement.aSignaler()) messages.dire('Ce site est animé', () => mouvement.choisir(false), 'Couper les animations', DUREE_AVIS);
     const guide = inject(GuideService);
     const abonnement = inject(Router).events.subscribe((e) => {
       if (!(e instanceof NavigationEnd)) return;

@@ -1,9 +1,11 @@
 import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
-import { COURS_HOTES } from '../../testing/donnees-exemple';
+import { abrege, CORRESPONDANCES, COURS_HOTES } from '../../testing/donnees-exemple';
 import { FICHIERS_LOURDS } from '../../testing/servir';
 import { monter, texte } from '../../testing/monter';
 import { MessagesService } from '../commun/messages';
+import { DossiersService } from '../demande/dossiers';
 import { FichiersService } from '../demande/fichiers';
 import { decoder } from '../demande/partage';
 import { LecteurFichiers } from '../demande/verifier/lecteur';
@@ -12,8 +14,19 @@ import { ParcoursService } from '../parcours/parcours';
 import { DELAI_SUITE, EtapeDossier } from './dossier';
 
 const PLAN = { aFaireEnEchange: ['EXM1000', 'EXM2000'], universite: 'exemple-aa', retenus: { EXM1000: 'h1' }, fichiers: FICHIERS_LOURDS };
-/** Le même, avec un 2e choix. */
-const DEUX_CHOIX = { ...PLAN, ailleurs: { 'exemple-bb': { EXM1000: 'x9' } } };
+/** Le même, avec un 2e choix. Les sigles d'accueil sont assez longs pour être cherchés dans le contrat signé. */
+const HOTES = { ...COURS_HOTES, cours: COURS_HOTES.cours.map((c) => ({ ...c, code: `HOTE10${c.id.slice(1)}` })) };
+const DEUX_CHOIX = {
+  ...PLAN,
+  aFaireEnEchange: ['EXM1000'],
+  ailleurs: { 'exemple-bb': { EXM1000: 'h2' } },
+  fichiers: {
+    ...FICHIERS_LOURDS,
+    'data/cours-hotes/exemple-aa.json': HOTES,
+    'data/cours-hotes/exemple-bb.json': { ...HOTES, universite: 'exemple-bb' },
+    'data/correspondances/exemple-bb.json': abrege({ ...CORRESPONDANCES, universite: 'exemple-bb' }),
+  },
+};
 
 /** Un document inventé par pièce, au nom de l'étudiant de l'exemple. */
 const bulletin = (trimestre: string) =>
@@ -215,39 +228,149 @@ describe('EtapeDossier', () => {
   });
 
   describe('avec deux choix', () => {
+    const signe = { signature: true, date: true, moins15: true, plus15: false };
+    /** Un contrat où aucun cours du plan ne se lit : il faut le garder quand même. */
+    const ILLISIBLE = 'CONTRAT D’ÉTUDES HORS QUÉBEC '.repeat(20);
+    const lireTout = (contrat: string) => (id: string): Lu =>
+      id === 'contrat' || id === 'guide'
+        ? { genre: 'signature', reconnue: true, champs: signe, texte: contrat }
+        : id === 'photo'
+          ? { genre: 'photo', largeur: 600, hauteur: 800, visages: [0.5] }
+          : { genre: 'texte', texte: ECRITS[id] };
     const remplir = async (element: HTMLElement, attendre: () => Promise<void>) => {
       for (const [id, valeur] of [['c-nom', 'Tremblay'], ['c-prenom', 'Camille'], ['c-matricule', '1234567'], ['c-courriel', 'camille@exemple.ca']]) ecrire(element, id, valeur);
       await attendre();
     };
-    const contrats = (element: HTMLElement) => [...element.querySelectorAll('app-contrats li')].map(texte);
-
-    it('un contrat gardé quand même reste à l’écran ; le suivant s’ouvre seulement au clic', async () => {
-      lire = () => ({ genre: 'signature', reconnue: false, champs: null });
-      const { element, attendre, cliquer, bouton } = await monter(EtapeDossier, DEUX_CHOIX);
-      await remplir(element, attendre);
-      expect(contrats(element)).toEqual(['1er choix Université d’exemple AA À signer', '2e choix Université d’exemple BB À signer']);
-      mettre(element, pdf('autre.pdf'));
+    const dossiers = (element: HTMLElement) => [...element.querySelectorAll('app-dossiers li')].map(texte);
+    const ouvert = () => TestBed.inject(ParcoursService).universite();
+    /** Ajoute le contrat signé du dossier à l'écran, et le garde malgré l'alerte. */
+    const garderContrat = async (element: HTMLElement, attendre: () => Promise<void>) => {
+      mettre(element, pdf('signe.pdf'));
       await vi.waitFor(async () => {
         await attendre();
         expect(element.querySelector('app-depot-fichier .coche input')).not.toBeNull();
       });
-      vi.useFakeTimers({ toFake: ['setTimeout'] });
       element.querySelector<HTMLInputElement>('app-depot-fichier .coche input')!.click();
-      vi.advanceTimersByTime(10 * DELAI_SUITE);
-      vi.useRealTimers();
       await attendre();
-      expect(TestBed.inject(ParcoursService).universite()).toBe('exemple-aa');
-      expect(contrats(element)[0]).toContain('Gardé par toi');
-      expect(texte(element.querySelector('.passage'))).toContain('Il reste celui du 2e choix, Université d’exemple BB.');
-      await cliquer(bouton('Passer au contrat du 2e choix'));
-      expect(TestBed.inject(ParcoursService).universite()).toBe('exemple-bb');
-      expect(TestBed.inject(MessagesService).courant()?.texte).toBe('Contrat du 2e choix : Université d’exemple BB');
+    };
+    const ajouterLeReste = async (attendre: () => Promise<void>) => {
+      const service = TestBed.inject(FichiersService);
+      for (const id of ['guide', 'releve', 'cv', 'lettre', 'langue'] as const) await service.ajouter(id, id, pdf(`${id}.pdf`));
+      await service.ajouter('photo', 'photo', new File(['x'], 'moi.jpg'));
+      await attendre();
+    };
+
+    it('le 2e dossier attend que le 1er soit complet, même si on l’ouvre d’ailleurs', async () => {
+      const { element, attendre } = await monter(EtapeDossier, DEUX_CHOIX);
+      expect(dossiers(element)).toEqual(['1er choix Université d’exemple AA 1 sur 7', '2e choix Université d’exemple BB Après le 1er choix']);
+      expect(element.querySelectorAll('app-dossiers button')).toHaveLength(1);
+      TestBed.inject(ParcoursService).choisirUniversite('exemple-bb');
+      await attendre();
+      expect(ouvert()).toBe('exemple-aa');
+      expect(TestBed.inject(MessagesService).courant()?.texte).toBe('Finis d’abord le dossier du 1er choix');
     });
 
-    it('un choix sous 12 crédits se voit dans la liste des contrats', async () => {
-      const { element } = await monter(EtapeDossier, { ...PLAN, ailleurs: { 'exemple-bb': { EXM9999: 'x9' } } });
-      expect(contrats(element)[1]).toContain('Il manque des crédits');
-      expect(lignes(element)[0]).not.toContain('Vérifié');
+    it('s’ouvre sur le premier dossier à finir, même si on arrive des cours du 2e choix', async () => {
+      // `exemple-bb` est gardé en premier : c'est lui, le 1er choix.
+      await monter(EtapeDossier, { ...DEUX_CHOIX, universite: 'exemple-aa', retenus: undefined, ailleurs: { 'exemple-bb': { EXM1000: 'h2' }, 'exemple-aa': { EXM1000: 'h1' } } });
+      expect(ouvert()).toBe('exemple-bb');
+      expect(TestBed.inject(MessagesService).courant()).toBeNull();
+    });
+
+    it('finit un dossier puis passe au suivant, sans jamais revenir au contrat d’avant', async () => {
+      lire = lireTout(ILLISIBLE);
+      const { element, attendre, cliquer, bouton } = await monter(EtapeDossier, DEUX_CHOIX);
+      await remplir(element, attendre);
+      await garderContrat(element, attendre);
+      expect(lignes(element)[0]).toContain('Gardé par toi');
+      // Le contrat est prêt : on continue le même dossier, pas le contrat de l'autre université.
+      expect(texte(element.querySelector('app-suite .principal'))).toBe('Suivant : Page 2 du guide des contrats');
+      expect(element.querySelector('.passage')).toBeNull();
+
+      await ajouterLeReste(attendre);
+      expect(texte(element.querySelector('.passage'))).toContain('Ton dossier du 1er choix est complet.');
+      expect(texte(element.querySelector('app-suite .principal'))).toBe('Suivant : 2e dossier');
+      await cliquer(bouton('Passer au dossier du 2e choix'));
+      expect(ouvert()).toBe('exemple-bb');
+      expect(TestBed.inject(MessagesService).courant()?.texte).toBe('Dossier du 2e choix : Université d’exemple BB');
+      expect(dossiers(element)).toEqual(['1er choix Université d’exemple AA Complet', '2e choix Université d’exemple BB 6 sur 7']);
+      expect(lignes(element)[3]).toContain('Déjà dans ton 1er dossier');
+
+      await garderContrat(element, attendre);
+      expect(dossiers(element)).toEqual(['1er choix Université d’exemple AA Complet', '2e choix Université d’exemple BB Complet']);
+      // Tout est là : on le voit, puis l'accueil dit que c'est fini.
+      expect(texte(element.querySelector('.passage'))).toBe('Tes 2 dossiers sont complets. Terminer');
+      expect(texte(element.querySelector('app-suite .principal'))).toBe('Terminer');
+      const partir = vi.spyOn(TestBed.inject(Router), 'navigate');
+      await vi.waitFor(() => expect(partir).toHaveBeenCalledWith(['/']), DELAI_SUITE + 2000);
+
+      const contenus: Blob[] = [];
+      const fichiers = telechargements(contenus);
+      await TestBed.inject(Router).navigate([], { queryParams: { piece: 'apres' } });
+      await vi.waitFor(async () => {
+        await attendre();
+        expect(bouton('Télécharger mon dossier')).not.toBeNull();
+      });
+      await cliquer(bouton('Télécharger mon dossier'));
+      await vi.waitFor(async () => {
+        await attendre();
+        expect(fichiers).toEqual([['dossier-echange-automne-2027.zip', 'application/zip']]);
+      }, 10_000);
+      const { unzipSync } = await import('fflate');
+      const noms = Object.keys(unzipSync(new Uint8Array(await contenus[0].arrayBuffer())));
+      expect(noms).toHaveLength(10);
+      expect(noms.slice(0, 5)).toEqual([
+        '1-contrat-etudes-signe-exemple-aa.pdf',
+        '2-contrat-etudes-signe-exemple-bb.pdf',
+        '3-tableau-descriptif-cours-exemple-aa.pdf',
+        '4-tableau-descriptif-cours-exemple-bb.pdf',
+        '5-guide-contrats-page-2-signee.pdf',
+      ]);
+    }, 20_000);
+
+    it('changer d’avis sur le dernier fichier annule le départ vers l’accueil', async () => {
+      lire = lireTout(ILLISIBLE);
+      const { element, attendre, cliquer, bouton } = await monter(EtapeDossier, DEUX_CHOIX);
+      await remplir(element, attendre);
+      await garderContrat(element, attendre);
+      await ajouterLeReste(attendre);
+      await cliquer(bouton('Passer au dossier du 2e choix'));
+      await garderContrat(element, attendre);
+      const partir = vi.spyOn(TestBed.inject(Router), 'navigate');
+      element.querySelector<HTMLInputElement>('app-depot-fichier .coche input')!.click();
+      await attendre();
+      expect(element.querySelector('.passage')).toBeNull();
+      await new Promise((ok) => setTimeout(ok, DELAI_SUITE + 200));
+      expect(partir).not.toHaveBeenCalled();
+    });
+
+    it('un courriel corrigé dans le 2e dossier rend le 1er contrat à refaire, sans quitter l’écran', async () => {
+      lire = lireTout(ILLISIBLE);
+      const { element, attendre, cliquer, bouton } = await monter(EtapeDossier, DEUX_CHOIX);
+      await remplir(element, attendre);
+      await garderContrat(element, attendre);
+      await ajouterLeReste(attendre);
+      await cliquer(bouton('Passer au dossier du 2e choix'));
+      ecrire(element, 'c-courriel', 'autre@exemple.ca');
+      await attendre();
+      expect(ouvert()).toBe('exemple-bb');
+      expect(dossiers(element)[0]).toContain('6 sur 7');
+      await garderContrat(element, attendre);
+      expect(texte(element.querySelector('app-suite .principal'))).toBe('Suivant : 1er dossier');
+      await cliquer(bouton('Suivant : 1er dossier'));
+      await garderContrat(element, attendre);
+      expect(TestBed.inject(DossiersService).complet()).toBe(true);
+    });
+
+    it('un choix sous 12 crédits arrête la suite : il faut le compléter', async () => {
+      lire = lireTout(ILLISIBLE);
+      const { element, attendre, cliquer, bouton } = await monter(EtapeDossier, { ...DEUX_CHOIX, ailleurs: { 'exemple-bb': { EXM1000: 'x9' } } });
+      await remplir(element, attendre);
+      await garderContrat(element, attendre);
+      await ajouterLeReste(attendre);
+      await cliquer(bouton('Passer au dossier du 2e choix'));
+      expect(texte(element.querySelector('.vide h2'))).toBe('Aucun cours choisi pour Université d’exemple BB');
+      expect(dossiers(element)).toHaveLength(2);
     });
   });
 
@@ -292,8 +415,15 @@ describe('EtapeDossier', () => {
     await attendre();
     expect(texte(element.querySelector('app-suite'))).toContain('7 sur 7 prêtes');
 
+    expect(texte(element.querySelector('.passage'))).toContain('Ton dossier est complet');
+
     const contenus: Blob[] = [];
     const fichiers = telechargements(contenus);
+    await TestBed.inject(Router).navigate([], { queryParams: { piece: 'apres' } });
+    await vi.waitFor(async () => {
+      await attendre();
+      expect(bouton('Télécharger mon dossier')).not.toBeNull();
+    });
     await cliquer(bouton('Télécharger mon dossier'));
     await vi.waitFor(async () => {
       await attendre();

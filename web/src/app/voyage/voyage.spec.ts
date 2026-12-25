@@ -1,5 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router, withHashLocation } from '@angular/router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -17,6 +18,7 @@ class FausseCarte implements Carte {
   trajet: Trajet | null = null;
   arrivees = 0;
   fermetures = 0;
+  readonly dossiers = signal(null);
   terminer = (): void => undefined;
   decouvrir = (): void => undefined;
   partir(trajet: Trajet): Promise<void> {
@@ -86,6 +88,15 @@ describe('le voyage d’une étape à la suivante', () => {
     expect(voyage.trajet('/correspondance', '/universite?choix=2')).toMatchObject({ voie: '3-4', faites: ['0-1', '1-2', '2-3'], titre: 'Choisis ta 2e université' });
     expect(voyage.trajet('/universite?choix=2', '/bilan')).toMatchObject({ voie: '3-8', titre: 'Vérifie ton bilan' });
     expect(voyage.trajet('/correspondance', '/grille')).toBeNull();
+    expect(voyage.trajet('/bilan', '/dossier')).toMatchObject({ voie: '8-9', titre: 'Prépare ton dossier pour Université d’exemple AA' });
+  });
+
+  it('passe d’un dossier au suivant, sans montrer sa branche avant d’y arriver', async () => {
+    const { voyage } = await ouvrir('/dossier', { universite: 'exemple-aa', retenus: { 'exemple-aa': { EXM1000: 'h1' }, 'exemple-bb': { EXM1000: 'h1' } } });
+    const trajet = voyage.trajet('/dossier?piece=photo', '/dossier?choix=2')!;
+    expect(trajet).toMatchObject({ voie: '9-10', vers: 10, titre: 'Prépare ton dossier pour Université d’exemple BB' });
+    expect(trajet.faites).not.toContain('8-10');
+    expect(trajet.apres[10].etat).toBe('ici');
   });
 
   it('ne se montre pas pour un lien de l’en-tête, un retour, ou sans animations', async () => {
@@ -156,7 +167,7 @@ describe('la carte du voyage', () => {
       ['Ses cours 1 cours, 12 crédits, 1er choix', '#/correspondance'],
     ]);
     expect(liens.map((a) => a.getAttribute('aria-current'))).toEqual([null, null, null, 'step']);
-    expect([...m.element.querySelectorAll('dialog .nom')].map(texte)).toHaveLength(10);
+    expect([...m.element.querySelectorAll('dialog .nom')].map(texte)).toHaveLength(12);
     await m.cliquer(m.bouton('Fermer'));
     expect(voyage.ouvert()).toBe(false);
     expect(m.element.querySelector('dialog svg')).toBeNull();

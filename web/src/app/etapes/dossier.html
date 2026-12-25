@@ -16,6 +16,10 @@
     </div>
   </div>
 
+  @if (plusieurs() && ici(); as d) {
+    <app-dossiers [class.detail]="adresse() && !manque()" [dossiers]="dossiers.tous()!" [ouvert]="d.id" (ouvrir)="changer($event)" />
+  }
+
   @if (manque(); as m) {
     <div class="vide">
       <h2>{{ m.titre }}</h2>
@@ -25,13 +29,11 @@
   } @else {
     <app-etat-lecture [lecture]="dossier.lectureGrille" quoi="Grille" forme="deux" />
     @if (dossier.grille()) {
-      <app-etat-lecture [lecture]="dossier.lectureCorrespondances" quoi="Correspondances" forme="deux" />
-      @if (dossier.correspondances()) {
-        <app-etat-lecture [lecture]="dossier.lectureCoursHotes" quoi="Cours de l’université" forme="deux" />
-      }
+      <app-etat-lecture [lecture]="dossiers.lecture" quoi="Cours de tes choix" forme="deux" />
     }
 
-    @if (contrat(); as c) {
+    @if (ici(); as d) {
+      @let c = d.contrat;
       <div class="deux" [attr.data-vue]="adresse() ? 'detail' : 'liste'">
         <div class="col-liste">
           <ul class="liste arrets" aria-label="Pièces du dossier">
@@ -72,25 +74,22 @@
           @if (ouverte(); as p) {
             @switch (p.id) {
               @case ('contrat') {
-                @if (contrats().length > 0) {
-                  <app-contrats [contrats]="contrats()" (ouvrir)="changerDeChoix($event)" />
-                }
                 <div class="contrat cascade">
                   <section aria-labelledby="titre-contrat">
                     <h2 id="titre-contrat">Contrat pour {{ c.universite }}</h2>
                     <app-formulaire-contrat [contrat]="c" />
                   </section>
                   <div class="feuille">
-                    @if (avis().length > 0 || sansCours().length > 0) {
+                    @if (avis().length > 0 || d.sansCours.length > 0) {
                       <ul class="avis" aria-label="À vérifier">
                         @for (a of avis(); track a) {
                           <li class="avec-icone" [style.--i]="$index"><app-icone nom="alerte" [taille]="20" />{{ a }}</li>
                         }
-                        @if (sansCours().length > 0) {
+                        @if (d.sansCours.length > 0) {
                           <li class="avec-icone" [style.--i]="avis().length">
                             <app-icone nom="alerte" [taille]="20" />
                             <span
-                              >{{ sansCours().join(', ') }} : pas encore de cours là-bas, donc pas au contrat.
+                              >{{ d.sansCours.join(', ') }} : pas encore de cours là-bas, donc pas au contrat.
                               <a routerLink="/correspondance">Choisir</a></span
                             >
                           </li>
@@ -101,19 +100,10 @@
                     <div class="consigne" #signe>
                       <h3>Le contrat signé</h3>
                       <p>Signe-le, date-le, puis ajoute-le ici.</p>
-                      @if (contratIci(); as f) {
-                        <ng-container [ngTemplateOutlet]="depots" [ngTemplateOutletContext]="{ $implicit: { fichiers: [f] } }" />
-                        @if (f.bon && autreContrat(); as a) {
-                          <div class="passage" role="status" #passage>
-                            <p class="avec-icone valide-anime"><app-icone nom="valide" /><strong>Ce contrat est prêt.</strong></p>
-                            <p>Il reste celui du {{ a.choix }}, {{ a.nom }}. Ton nom et ton matricule y sont déjà.</p>
-                            <button type="button" class="bouton principal" (click)="changerDeChoix(a.id)">Passer au contrat du {{ a.choix }}</button>
-                          </div>
-                        }
-                      }
+                      <ng-container [ngTemplateOutlet]="depots" [ngTemplateOutletContext]="{ $implicit: p }" />
                     </div>
                     <ng-container [ngTemplateOutlet]="signer" />
-                    @if (contratIci()?.bon) {
+                    @if (contratSigne()) {
                       <button type="button" class="bouton" [disabled]="occupe()" (click)="telecharger('contrat')">Télécharger le contrat (PDF)</button>
                     }
                   </div>
@@ -189,7 +179,7 @@
                     }
                   }
                   @if (p.id === 'langue') {
-                    @if (dossier.universite()?.moveOn?.tests; as t) {
+                    @if (d.universite.moveOn.tests; as t) {
                       <p><strong>{{ c.universite }} demande :</strong> {{ t.texte }} <app-source [source]="t.source" libelle="Répertoire MoveOn" /></p>
                     }
                   }
@@ -199,6 +189,18 @@
                   }
                 </section>
               }
+            }
+            @if (suivant(); as s) {
+              <div class="passage" role="status" #passage>
+                <p class="avec-icone valide-anime"><app-icone nom="valide" /><strong>Ton dossier du {{ d.choix }} est complet.</strong></p>
+                <button type="button" class="bouton principal" (click)="passer(s)">Passer au dossier du {{ s.choix }}</button>
+              </div>
+            } @else if (dossiers.fini()) {
+              @let combien = dossiers.tous()!.length;
+              <div class="passage" role="status" #passage>
+                <p class="avec-icone valide-anime"><app-icone nom="valide" /><strong>{{ combien > 1 ? 'Tes ' + combien + ' dossiers sont complets' : 'Ton dossier est complet' }}.</strong></p>
+                <button type="button" class="bouton principal" (click)="terminer()">Terminer</button>
+              </div>
             }
             @if (p.id !== 'contrat') {
               <details class="regles">
@@ -213,18 +215,21 @@
           } @else {
             <section class="cascade" aria-labelledby="titre-apres">
               <h2 id="titre-apres">Après le dépôt</h2>
-              @if (complet()) {
+              @if (dossiers.complet()) {
                 <p class="avec-icone complet valide-anime"><app-icone nom="valide" /><strong>Ton dossier est complet.</strong></p>
               } @else {
                 <p class="manque">
-                  <strong>Avant de déposer, il manque :</strong>&ngsp;
+                  <strong>Avant de déposer, il manque{{ plusieurs() && !d.complet ? ' au ' + d.choix : '' }} :</strong>&ngsp;
                   @for (p of restantes(); track p.id; let fin = $last) {
                     <a routerLink="." [queryParams]="{ piece: p.id }">{{ p.titre }}</a
                     >{{ fin ? '.' : ', ' }}
                   }
+                  @if (suivant(); as s) {
+                    le dossier du {{ s.choix }}.
+                  }
                 </p>
               }
-              <ol class="suite" [class.ouverte]="complet()">
+              <ol class="suite" [class.ouverte]="dossiers.complet()">
                 @if (depot(); as d) {
                   <li>
                     <strong>{{ d.libelle }}</strong>
@@ -270,7 +275,7 @@
   }
 </div>
 
-@if (!manque() && contrat()) {
+@if (!manque() && ici(); as d) {
   <app-suite
     retour="/bilan"
     [agit]="suite().faire !== null"
@@ -278,14 +283,14 @@
     [libelle]="suite().libelle"
     (action)="suite().faire?.()"
   >
-    <strong><app-compteur [valeur]="pretes()" />&nbsp;sur&nbsp;{{ pieces().length }}</strong><span class="mots"> prête{{ pretes() > 1 ? 's' : '' }}</span>
+    <strong><app-compteur [valeur]="d.pretes" />&nbsp;sur&nbsp;{{ d.pieces.length }}</strong><span class="mots"> prête{{ d.pretes > 1 ? 's' : '' }}{{ plusieurs() ? ' au ' + d.choix : '' }}</span>
   </app-suite>
 }
 
 <ng-template #depots let-p>
   <div class="depots">
     @for (f of p.fichiers; track f.cle) {
-      <app-depot-fichier [id]="f.id" [cle]="f.cle" [libelle]="f.libelle" [controles]="f.controles" [contrat]="f.id === 'contrat' ? contratDuJour() : undefined" (fini)="apresFichier($event)" />
+      <app-depot-fichier [id]="f.id" [cle]="f.cle" [libelle]="f.libelle" [controles]="f.controles" [empreinte]="f.id === 'contrat' ? ici()?.empreinte : undefined" (fini)="apresFichier($event)" />
     }
   </div>
 </ng-template>

@@ -194,9 +194,9 @@ export class Moi {
   protected readonly themes = inject(ThemeService);
   protected readonly mouvement = inject(MouvementService);
   protected readonly choixMouvement = [
-    { id: '', anime: null, nom: 'Comme mon appareil' },
     { id: 'oui', anime: true, nom: 'Toujours' },
     { id: 'non', anime: false, nom: 'Jamais' },
+    { id: 'appareil', anime: null, nom: 'Comme mon appareil' },
   ] as const;
   protected readonly couleurs = COULEURS;
   protected readonly choixTheme: readonly { id: Theme | null; nom: string }[] = [

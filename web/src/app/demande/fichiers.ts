@@ -13,12 +13,10 @@ export interface FichierJoint {
   lu: Lu | null;
   /** La version du lecteur qui l'a lu (`LECTURE`). */
   lecture?: number;
-  /** Les alertes que l'étudiant a vues avant de garder ce fichier quand même ; une nouvelle alerte se montre de nouveau. */
+  /** Les alertes que l'étudiant a vues avant de garder ce fichier quand même, une par ligne ; une nouvelle alerte se montre de nouveau. */
   confirme: string | null;
   /** Pour un contrat signé : ce que le contrat disait quand il a été ajouté. */
   empreinte?: string;
-  /** Pour un contrat signé : les cours retenus dans son université, à ce moment-là. */
-  retenus?: string;
 }
 
 /** Ce que l'étudiant doit regarder lui-même, d'un seul tenant : les alertes, ou tout si rien n'a pu être vérifié. Vide si le fichier est vérifié. */
@@ -27,16 +25,22 @@ export const aRegarder = (controles: readonly Controle[]): string => {
   const reste = alertes.length > 0 ? alertes : controles.some((c) => c.etat === 'ok') ? [] : controles;
   return reste.map((c) => c.texte).join('\n');
 };
+/** L'étudiant a déjà gardé ce fichier malgré ces alertes. Une même preuve de langue sert à trois universités, qui n'alertent pas toutes pareil. */
+export const dejaVu = (joint: FichierJoint, alertes: string): boolean => {
+  const vues = joint.confirme?.split('\n');
+  return !!vues && alertes.split('\n').every((a) => vues.includes(a));
+};
 /** Un fichier vérifié : au moins une chose confirmée, et aucune alerte. */
 export const estVerifie = (joint: FichierJoint | undefined, controles: readonly Controle[]): boolean =>
   !!joint?.lu && joint.lu.genre !== 'illisible' && controles.some((c) => c.etat === 'ok') && aRegarder(controles) === '';
 /** Vérifié, ou gardé malgré les alertes. Personne ne peut garder un fichier qui ne s'ouvre pas : Poly ne l'ouvrirait pas non plus. */
 export const estBon = (joint: FichierJoint | undefined, controles: readonly Controle[]): boolean =>
-  estVerifie(joint, controles) || (!!joint?.lu && joint.lu.genre !== 'illisible' && controles.length > 0 && joint.confirme === aRegarder(controles));
+  estVerifie(joint, controles) || (!!joint?.lu && joint.lu.genre !== 'illisible' && controles.length > 0 && dejaVu(joint, aRegarder(controles)));
 
-/** Le contrat change avec l'université ; les autres pièces servent à toutes. */
+/** Le contrat change avec l'université, et avec la demande dès la deuxième d'un compte ; les autres pièces servent à toutes. */
 export type CleFichier = Exclude<IdFichier, 'contrat'> | `contrat/${string}`;
-export const cleFichier = (id: IdFichier, universite: string): CleFichier => (id === 'contrat' ? `contrat/${universite}` : id);
+export const cleFichier = (id: IdFichier, universite: string, demande: string | null): CleFichier =>
+  id !== 'contrat' ? id : demande === null || demande === '1' ? `contrat/${universite}` : `contrat/${universite}/${demande}`;
 const idDe = (cle: CleFichier): IdFichier => cle.split('/')[0] as IdFichier;
 
 export type Fichiers = Partial<Record<CleFichier, FichierJoint>>;
@@ -107,21 +111,31 @@ export class FichiersService {
   }
 
   /** Ajoute un fichier, puis le lit ; la promesse finit quand il est lu. */
-  async ajouter(id: IdFichier, cle: CleFichier, fichier: File, contrat?: Pick<FichierJoint, 'empreinte' | 'retenus'>): Promise<void> {
-    const joint: FichierJoint = { nom: fichier.name, taille: fichier.size, contenu: fichier, lu: null, confirme: null, ...contrat };
+  async ajouter(id: IdFichier, cle: CleFichier, fichier: File, empreinte?: string): Promise<void> {
+    const joint: FichierJoint = { nom: fichier.name, taille: fichier.size, contenu: fichier, lu: null, confirme: null, ...(empreinte !== undefined && { empreinte }) };
     this.poser(cle, joint);
     await this.lire(id, cle, joint);
   }
 
-  confirmer(cle: CleFichier, confirme: string | null): void {
+  /** Garde un fichier malgré ces alertes, en plus de celles déjà vues ; `null` : il est à regarder de nouveau. */
+  confirmer(cle: CleFichier, alertes: string | null): void {
     const joint = this.etat()[cle];
-    if (joint) this.poser(cle, { ...joint, confirme });
+    if (joint) this.poser(cle, { ...joint, confirme: alertes && [...new Set([...(joint.confirme?.split('\n') ?? []), ...alertes.split('\n')])].join('\n') });
   }
 
   retirer(cle: CleFichier): void {
     const { [cle]: _retire, ...autres } = this.etat();
     this.etat.set(autres);
     this.ecrire((t) => t.delete(cle));
+  }
+
+  /** Un plan fait sans compte entre dans la demande `numero` : ses contrats signés le suivent. */
+  suivreDemande(universites: readonly string[], numero: string): void {
+    for (const universite of universites) {
+      const joint = this.etat()[cleFichier('contrat', universite, null)];
+      const cle = cleFichier('contrat', universite, numero);
+      if (joint && !this.etat()[cle]) this.poser(cle, joint);
+    }
   }
 
   /** Remplace tout : `{}` efface le dossier, et l'ancienne valeur de `tous()` le remet. */

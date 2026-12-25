@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, ElementRef, input, output
 import { RouterLink } from '@angular/router';
 import { nomCourt } from '../universite/geo';
 import type { Geometrie } from './geometrie';
-import { type Arret, arretCours, choixDe } from './plan';
+import { type Arret, arretCours, BILAN, choixDe, rangDe } from './plan';
 
 /** Les détours qui passent à côté des choix laissés vides : on ne les voit que s'ils servent. */
 const DETOURS = ['3-8', '5-8'];
@@ -16,7 +16,7 @@ const DETOURS = ['3-8', '5-8'];
     <svg #cadre>
       <g #monde>
         @for (e of g().etages; track e.nom) {
-          <rect class="etage" [attr.x]="g().bande.x" [attr.y]="e.y" [attr.width]="g().bande.largeur" [attr.height]="g().bande.hauteur" rx="40" />
+          <rect class="etage" [attr.x]="g().bande.x" [attr.y]="e.y" [attr.width]="g().bande.largeur" [attr.height]="e.hauteur" rx="40" />
           <text class="nom-etage" [attr.x]="e.x" [attr.y]="e.base" [attr.text-anchor]="e.ancre" [attr.font-size]="g().texte.etage">{{ e.nom }}</text>
         }
         @for (v of prevues(); track v) {
@@ -34,8 +34,9 @@ const DETOURS = ['3-8', '5-8'];
             <circle class="disque" r="19" />
             <path class="coche" d="M-8 .7l5.4 5.6L8.8-6" />
           </g>
-          <text class="nom" text-anchor="middle" [attr.y]="g().texte.lignes[0]" [attr.font-size]="g().texte.nom">{{ a.titre + ' ' }}</text>
-          <text class="detail" text-anchor="middle" [attr.y]="g().texte.lignes[1]" [attr.font-size]="g().texte.detail">{{ court(a.detail) }}</text>
+          @let ou = place(a);
+          <text class="nom" [attr.text-anchor]="ou.ancre" [attr.x]="ou.x" [attr.y]="ou.lignes[0]" [attr.font-size]="g().texte.nom">{{ a.titre + ' ' }}</text>
+          <text class="detail" [attr.text-anchor]="ou.ancre" [attr.x]="ou.x" [attr.y]="ou.lignes[1]" [attr.font-size]="g().texte.detail">{{ court(a) }}</text>
         </ng-template>
         @for (a of arrets(); track a.rang) {
           @if (liens() && a.vers) {
@@ -242,7 +243,8 @@ export class DessinTrajet {
   private readonly train = viewChild<ElementRef<SVGRectElement>>('train');
   private taille = { l: 0, h: 0 };
 
-  protected readonly prevues = computed(() => Object.keys(this.g().voies).filter((v) => !DETOURS.includes(v)));
+  /** Tout le chemin en pointillé, sauf les détours et ce que le train refait en arrière d'une branche à l'autre. */
+  protected readonly prevues = computed(() => Object.keys(this.g().voies).filter((v) => !DETOURS.includes(v) && Number(v.split('-')[0]) <= BILAN));
 
   /** À appeler une fois affiché, et quand la fenêtre change de taille ; redonne la place disponible. */
   mesurer(): { l: number; h: number } {
@@ -274,8 +276,14 @@ export class DessinTrajet {
     return `translate(${this.g().arrets[a.rang].join(' ')})`;
   }
 
-  protected court(detail: string): string {
-    return nomCourt(detail, this.g().texte.max);
+  /** Où s'écrit le nom d'un arrêt : dessous, ou à droite au bout d'une branche. */
+  protected place(a: Arret): { ancre: 'middle' | 'start'; x: number; lignes: readonly [number, number]; max: number } {
+    const { texte, cote } = this.g();
+    return a.rang > BILAN ? { ancre: 'start', ...cote } : { ancre: 'middle', x: 0, lignes: texte.lignes, max: texte.max };
+  }
+
+  protected court(a: Arret): string {
+    return nomCourt(a.detail, this.place(a).max);
   }
 
   protected classe(a: Arret): string {
@@ -290,7 +298,7 @@ export class DessinTrajet {
   /** Le nom lu : ce qui est écrit, puis ce que seul le dessin montre. */
   protected nomDe(a: Arret): string {
     const n = choixDe(a.rang);
-    const choix = n !== null && a.rang === arretCours(n) ? `, ${n === 0 ? '1er' : `${n + 1}e`} choix` : '';
-    return `${a.titre} ${this.court(a.detail)}`.trim() + choix + (a.etat === 'fait' ? ' (fait)' : '');
+    const choix = n !== null && a.rang === arretCours(n) ? `, ${rangDe(n)} choix` : '';
+    return `${a.titre} ${this.court(a)}`.trim() + choix + (a.etat === 'fait' ? ' (fait)' : '');
   }
 }

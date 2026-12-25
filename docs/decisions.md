@@ -14,6 +14,28 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
 - **Rien qui imite Polytechnique** : ni logo, ni rouge de Poly, sauf dans le contrat d'études, qui est son formulaire. La mention « Projet étudiant non officiel » est dans le README ;
   elle a quitté le site le 23 décembre 2026, à la demande de l'utilisateur.
 
+## 25 décembre 2026 : un dossier complet par choix, l'un après l'autre
+
+- **Le dossier d'un choix se finit avant d'ouvrir le suivant** : les sept pièces du 1er choix, puis celles du 2e, puis celles du 3e. Un dossier
+  qui attend montre un cadenas et « Après le 1er choix ». Les pièces communes (relevé, CV, photo…) ne se redonnent pas.
+- **Chaque dossier est jugé de la même façon, ouvert ou non.** Le contrat d'un dossier fermé était relu sans ses cours : il redevenait
+  « à vérifier », et le site renvoyait d'un contrat à l'autre sans fin.
+- **Le trajet finit par trois branches**, une par dossier. Le train passe de l'une à l'autre quand un dossier est complet.
+- **La fin se voit.** Quand le dernier dossier est complet, la page le dit, puis l'accueil s'ouvre après 2,6 s : « C'est fini, ton dossier est
+  prêt », une station par université, le ZIP et la date du dépôt. Changer d'avis sur le dernier fichier annule ce départ. L'accueil reste sur
+  cette fin tant que rien n'est déposé ni changé.
+- **Une nouvelle demande part de l'écran de fin.** Sans compte, le navigateur n'en garde qu'une : une fenêtre le dit, et laisse
+  garder le profil, les cours faits et les pièces communes (seuls les universités, leurs cours et leurs contrats partent). Avec un
+  compte, la nouvelle s'ajoute dans « Mes demandes », et chaque demande a ses propres contrats signés, même pour la même université.
+- **Plusieurs cours à la fois dans « Équivalences »**, à la demande de l'utilisateur, pour choisir avant de commencer. Les cours
+  cochés sont dans l'adresse (`?avec=A,B`) ; les universités qui en couvrent le plus viennent d'abord. Un même cours d'accueil ne
+  compte que pour un seul cours de Poly : sinon « 3 sur 3 » serait faux.
+- **Les animations jouent dès l'arrivée**, à la demande de l'utilisateur, même sur un appareil qui les coupe. Le site le dit une fois, avec un
+  bouton pour les couper ; le menu du profil propose Toujours, Jamais ou Comme mon appareil. Cette décision remplace celle du même jour.
+- **Le globe tourne sans arrêt.** Il s'arrête sous la main, pour un pays ou une fiche à découvrir, puis repart. L'université choisie montre sa
+  ligne cinq secondes ; avant, sa fiche ouverte d'office retenait le globe pour toujours.
+- **Le côté du bilan défile avec la page** : il n'a plus sa propre barre de défilement.
+
 ## 25 décembre 2026 : après l'essai du site
 
 - **Un voyage entre deux étapes.** Trois maquettes comparées : A, le réseau ; B, la ligne sous l'en-tête ; C, le voyage. C est choisie, à

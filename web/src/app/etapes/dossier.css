@@ -134,6 +134,7 @@ section > h2 {
 }
 
 .passage {
+  margin-top: var(--e4);
   display: grid;
   gap: var(--e3);
   justify-items: start;
@@ -308,13 +309,24 @@ tbody th > span {
     gap: var(--e4);
   }
 
+  .col-detail {
+    --formulaire: 15rem;
+  }
+
   .contrat {
-    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-columns: var(--formulaire) minmax(0, 1fr);
     gap: var(--e6);
   }
 
   .feuille {
     max-width: 34rem;
+  }
+
+  /* Sous le contrat signé, pas sous le formulaire. */
+  .contrat ~ .passage {
+    width: auto;
+    max-width: 34rem;
+    margin-left: calc(var(--formulaire) + var(--e6));
   }
 }
 

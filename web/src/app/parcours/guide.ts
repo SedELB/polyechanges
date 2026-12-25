@@ -1,10 +1,11 @@
 import { DOCUMENT } from '@angular/common';
-import { computed, Injectable, inject, signal } from '@angular/core';
+import { computed, effect, Injectable, inject, signal, untracked } from '@angular/core';
 import { type CanActivateFn, NavigationStart, Router } from '@angular/router';
 import { CHARGE_ECHANGE } from '@shared/mvp';
 import { MessagesService } from '../commun/messages';
 import { CompteService } from '../compte/compte';
 import { MAX_CHOIX } from '../compte/modele';
+import type { DossiersService } from '../demande/dossiers';
 import { ETAPES } from '../etapes/etapes';
 import { MouvementService } from '../mouvement/mouvement';
 import { AVANCE } from '../voyage/plan';
@@ -47,7 +48,7 @@ export class GuideService {
   private readonly stockage = this.document.defaultView?.localStorage ?? null;
 
   /** Une fois la demande déposée, ses choix sont ceux que Poly a reçus. */
-  private readonly modifiable = computed(() => (this.compte.demande()?.etape ?? 'preparation') === 'preparation');
+  readonly modifiable = computed(() => (this.compte.demande()?.etape ?? 'preparation') === 'preparation');
   private readonly gardes = computed(() => this.compte.demande()?.choix ?? this.parcours.universitesRetenues().slice(0, MAX_CHOIX));
   /** Les choix en ordre ; l'université ouverte en est un dès qu'elle est choisie, s'il reste de la place. */
   readonly choix = computed<readonly string[]>(() => {
@@ -74,6 +75,13 @@ export class GuideService {
   /** Les crédits qui manquent à un choix pour partir ; 0 tant que la grille n'est pas lue, ou une fois la demande déposée. */
   readonly manqueDe = (id: string, credits = this.dossier.creditsDe(id)): number =>
     this.dossier.grille() && this.modifiable() ? Math.max(0, CHARGE_ECHANGE.min - credits) : 0;
+
+  /** Les dossiers de chaque choix, une fois qu'un écran les a lus : leur code ne se charge pas à la première visite. */
+  readonly dossiers = signal<DossiersService | null>(null);
+  /** Tout est prêt, et rien n'est encore déposé. */
+  readonly fini = computed(() => this.dossiers()?.fini() ?? false);
+  /** Les étapes faites ; toutes, quand tous les dossiers sont prêts. */
+  readonly faites = computed(() => (this.fini() ? new Set(ETAPES.map((e) => e.chemin)) : this.dossier.faites()));
 
   /** L'étape la plus avancée que l'étudiant a quittée pour revenir corriger quelque chose. */
   private readonly quittee = signal<string | null>(null);
@@ -110,6 +118,15 @@ export class GuideService {
   /** La dernière étape ouverte, avec ce qui y était ouvert ; `null` à la première visite. */
   readonly reprise = this.derniere.asReadonly();
 
+  constructor() {
+    let avant = this.compte.ouverte();
+    effect(() => {
+      const ouverte = this.compte.ouverte();
+      if (avant && ouverte && avant !== ouverte) untracked(() => this.repartir());
+      avant = ouverte;
+    });
+  }
+
   /** Retient où l'étudiant en est, pour « Reprendre ». */
   noter(url: string): void {
     const avant = this.derniere();
@@ -123,6 +140,17 @@ export class GuideService {
       this.stockage?.setItem(CLE_ETAPE, url);
     } catch {
       // Stockage indisponible : « Reprendre » mènera à la première étape à faire.
+    }
+  }
+
+  /** Une autre demande commence ou s'ouvre : l'endroit où l'on était dans celle d'avant ne compte plus. */
+  repartir(): void {
+    this.quittee.set(null);
+    this.derniere.set(null);
+    try {
+      this.stockage?.removeItem(CLE_ETAPE);
+    } catch {
+      // Stockage indisponible : rien n'y était gardé.
     }
   }
 

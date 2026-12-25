@@ -1,0 +1,164 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e4);
+  justify-items: start;
+}
+
+h2:focus {
+  outline: none;
+}
+
+.choisis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+
+.choisis li {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--contour);
+  border-radius: var(--r-controle);
+  background: var(--surface);
+  animation: pose var(--d-ressort) var(--ressort) backwards;
+}
+
+.choisis a {
+  display: flex;
+  align-items: center;
+  min-height: var(--cible);
+  padding-left: var(--e4);
+  color: var(--encre);
+  font-weight: 600;
+}
+
+.choisis button {
+  display: grid;
+  place-items: center;
+  width: var(--cible);
+  height: var(--cible);
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--secondaire);
+  cursor: pointer;
+}
+
+.choisis button:hover {
+  color: var(--encre);
+}
+
+.reponse {
+  font-size: var(--t-sous-titre);
+  font-weight: 600;
+}
+
+.universites {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e4);
+  width: 100%;
+}
+
+.universites > li {
+  --i: 0;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e3);
+  justify-items: start;
+  max-width: none;
+  animation: arrive var(--d-long) calc(min(var(--i), 8) * var(--pas)) var(--arrivee) backwards;
+}
+
+.tete {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--e3);
+  width: 100%;
+}
+
+.compte {
+  flex: none;
+  font-size: var(--t-sous-titre);
+  font-variant-numeric: tabular-nums;
+}
+
+/* L'université est une ligne, chaque cours un arrêt : plein s'il s'y fait, vide sinon. */
+.ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e2);
+  width: 100%;
+}
+
+.ligne > li {
+  position: relative;
+  max-width: none;
+  padding-left: var(--e6);
+}
+
+.ligne > li::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: 1.375rem;
+  bottom: calc(-1.375rem - var(--e2));
+  width: 0.25rem;
+  background: color-mix(in srgb, var(--echange) 28%, var(--surface));
+}
+
+.ligne > li:last-child::before {
+  display: none;
+}
+
+.ligne > li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.75rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 4px solid var(--echange);
+  border-radius: 50%;
+  background: var(--surface);
+  transition: background var(--d-court) var(--entree);
+}
+
+.ligne > .plein::after {
+  background: var(--echange);
+}
+
+summary {
+  font-weight: 400;
+}
+
+details[open] {
+  padding-bottom: var(--e3);
+}
+
+details > :not(summary) {
+  margin-left: var(--e5);
+}
+
+.titre {
+  flex: 1;
+  min-width: 0;
+}
+
+.poly {
+  display: block;
+  color: var(--secondaire);
+  font-size: var(--t-petit);
+}
+
+.avis {
+  font-weight: 700;
+  text-align: end;
+}
+
+.sans {
+  padding-block: var(--e2);
+}
