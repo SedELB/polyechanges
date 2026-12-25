@@ -21,6 +21,30 @@
   margin-top: var(--e3);
 }
 
+/* La case coche le cours, la ligne l'ouvre. */
+.cochable {
+  display: flex;
+  align-items: stretch;
+}
+
+.cochable label {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--cible);
+  cursor: pointer;
+}
+
+.cochable a {
+  flex: 1;
+  min-width: 0;
+  padding-inline-start: var(--e2);
+}
+
+.ensemble {
+  justify-self: start;
+}
+
 .compte {
   flex: none;
   text-align: right;
