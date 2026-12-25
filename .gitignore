@@ -1,10 +1,24 @@
 .superpowers/
-docs/
+docs/*
 *.md
+!README.md
 node_modules/
 data/raw/
 data/models/
 data/*.sqlite*
+data/base/
 site/dist/
 data/manual/poly/
 data/saved/
+
+# Preuves des données introuvables (versionnées)
+!data/preuves/*.md
+# Contrôle des grilles transcrites (versionné)
+!data/mvp/*.md
+# Documentation du projet (versionnée) ; le reste de docs/ demeure local
+!docs/interface.md
+!docs/decisions.md
+# Le lecteur de texte des images, copié de node_modules avant chaque lancement (web/copier-lecture.mjs)
+web/public/lecture/
+# Journaux de l'émulateur de Firebase
+*-debug.log

@@ -99,7 +99,7 @@ describe('base de données', () => {
       old.close();
 
       const db = openDb(path);
-      expect(db.pragma('user_version', { simple: true })).toBe(3);
+      expect(db.pragma('user_version', { simple: true })).toBe(6);
       expect(db.prepare('SELECT * FROM sources').all()).toEqual([
         { id: 'ntu-tw', university_id: 'ntu-tw', kind: 'html', url: 'https://example.org/a', reader: 'ntu-tw' },
       ]);
@@ -156,7 +156,7 @@ describe('base de données', () => {
   }
 
   function expectKept(db: ReturnType<typeof openDb>): void {
-    expect(db.pragma('user_version', { simple: true })).toBe(3);
+    expect(db.pragma('user_version', { simple: true })).toBe(6);
     expect(db.prepare('SELECT id, provenance_json FROM universities').all()).toEqual([{ id: 'ntu-tw', provenance_json: '{}' }]);
     expect(db.prepare('SELECT code, snapshot_id, source_page, source_line FROM host_courses').all()).toEqual([
       { code: 'CSIE1000', snapshot_id: 7, source_page: null, source_line: null },
@@ -181,12 +181,12 @@ describe('base de données', () => {
     }
   });
 
-  it('passe une base de la version 2 à la 3 sans perte', () => {
+  it('passe une base de la version 2 à la dernière sans perte', () => {
     const dir = mkdtempSync(join(tmpdir(), 'polyechanges-'));
     try {
       const path = join(dir, 'v2.sqlite');
       seedOld(path, 1);
-      openDb(path).close(); // version 3
+      openDb(path).close(); // dernière version
       const mid = new Database(path);
       mid.exec(`
         ALTER TABLE universities DROP COLUMN provenance_json;
@@ -223,5 +223,30 @@ describe('base de données', () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+  it('migration 4 : tout pays en code ISO 2, système de crédits et coordonnées non publiés', () => {
+    const db = openDb(':memory:');
+    const stellenbosch: University = {
+      ...ntuFixture,
+      id: 'stellenbosch-university-za',
+      countryCode: 'ZA',
+      creditSystem: null,
+      lat: null,
+      lng: null,
+    };
+    upsertUniversity(db, stellenbosch);
+    expect(getUniversity(db, stellenbosch.id)).toEqual(stellenbosch);
+    const insert = (country: string, lat: number | null, lng: number | null) => () =>
+      db
+        .prepare(
+          `INSERT INTO universities (id, name, move_on_name, country_code, city, lat, lng, website, credit_system,
+             terms_json, catalog_public) VALUES (?, 'n', 'n', ?, '', ?, ?, '', NULL, '{}', 0)`,
+        )
+        .run(`x-${country}-${String(lat)}-${String(lng)}`, country, lat, lng);
+    expect(insert('fr', null, null)).toThrow(/CHECK/);
+    expect(insert('FRA', null, null)).toThrow(/CHECK/);
+    expect(insert('FR', 48.8, null)).toThrow(/CHECK/);
+    expect(insert('FR', 48.8, 2.3)).not.toThrow();
+    db.close();
   });
 });

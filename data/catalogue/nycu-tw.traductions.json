@@ -1,0 +1,1545 @@
+{
+  "par": "IA (Claude Sonnet 5.6)",
+  "le": "2026-12-22",
+  "cours": {
+    "nycu-tw:CSCS10001": {
+      "empreinte": "c6104e21b5f6e9d1",
+      "titre": {
+        "fr": "Introduction aux systèmes d'exploitation"
+      },
+      "description": {
+        "fr": "Ce cours offre une introduction approfondie aux trois architectures et technologies de base du système d'exploitation, qui comprennent principalement les processus, la mémoire et le stockage. En plus de l'explication des concepts de base à l'aide de diapositives, les étudiants apprendront aussi à analyser et à implémenter le code du système d'exploitation par la réalisation concrète de NachOS."
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "nycu-tw:CSCS10005": {
+      "empreinte": "90f29e724bd7369a",
+      "titre": {
+        "fr": "Conception de circuits numériques"
+      },
+      "description": {
+        "fr": "Ce cours couvre la théorie et la pratique de la conception logique numérique."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "nycu-tw:CSCS10006": {
+      "empreinte": "5cd0fb5ee807e8fd",
+      "titre": {
+        "fr": "Laboratoire de circuits numériques"
+      },
+      "description": {
+        "fr": "S'exercer à la conception de circuits numériques (c.-à-d. la conception logique) ->Circuits combinatoires ->Circuits séquentiels synchrones S'exercer au langage de description matérielle Verilog Apprendre les outils EDA pour la conception sur FPGA Apprendre la conception sur FPGA"
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "nycu-tw:CSCS10007": {
+      "empreinte": "540c2f5d46799dfa",
+      "titre": {
+        "fr": "Probabilités"
+      },
+      "description": {
+        "fr": "À la fin de ce cours, les étudiants seront capables de… 1. Appliquer les règles de base des probabilités, les méthodes de dénombrement et la probabilité conditionnelle pour calculer des probabilités et mettre à jour des croyances à partir d'observations, tout en reconnaissant les erreurs de raisonnement courantes. 2. Appliquer les lois de probabilité discrètes et continues pour calculer l'espérance, la variance et les probabilités de variables aléatoires du monde réel. 3. Évaluer le comportement conjoint de plusieurs variables aléatoires, le comportement des sommes de variables aléatoires sur un grand nombre d'essais, et la façon de modéliser des systèmes évoluant étape par étape à l'aide de processus stochastiques. 4. Choisir, construire et justifier un modèle probabiliste adapté à une nouvelle situation du monde réel ou en informatique et en IA, à l'aide des outils appris durant le cours. 5. Expliquer un raisonnement probabiliste de façon claire et correcte, vérifier les résultats par une méthode différente ou un cas extrême, et juger avec soin si un argument ou une solution probabiliste est correct."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:CSCS10009": {
+      "empreinte": "aabdb6181207851c",
+      "titre": {
+        "fr": "Introduction aux algorithmes"
+      },
+      "description": {
+        "fr": "Connaître la façon de concevoir des algorithmes efficaces et d'analyser leur complexité en temps et en espace. Certaines structures de données avancées nécessaires à la conception d'algorithmes efficaces. Présenter quelques algorithmes sur les graphes. Pour un problème de calcul, est-il traitable (NP)? Ou à quelle vitesse peut-on le résoudre (borne inférieure). Le cours couvrira 1. Une introduction, les algorithmes de tri, les notations asymptotiques, la récursivité, 2 à 3 semaines. 2. Borne inférieure \\Omega(n log n) pour les algorithmes de tri, pourquoi certains algorithmes de tri battent cette borne inférieure. 1 semaine, 3. La sélection, un problème de calcul semblable au tri, mais plus facile. 4. Revue des façons de concevoir des algorithmes : itération, diviser pour régner, randomisation, élagage et recherche. 5. Variables aléatoires et analyse du tri rapide. 6. Arbre équilibré, arbre rouge-noir, 7. Autres façons de concevoir des algorithmes efficaces : approche gloutonne, programmation dynamique, analyse amortie, 8. Structures de tas, tas binomial, tas de Fibonacci 9. Opérations Union/Find, fonctions qui croissent très vite ou très lentement. 10. Algorithmes sur les graphes, arbre couvrant minimal, BFS, DFS, applications du DFS. 11. Certains algorithmes sur les graphes ne sont pas traitables, NP 12. si possible, un peu de géométrie algorithmique, algorithmes parallèles, FFT, programmation linéaire, ..."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "nycu-tw:CSCS10011": {
+      "empreinte": "e68cafd6362faeec",
+      "titre": {
+        "fr": "Algèbre linéaire"
+      },
+      "description": {
+        "fr": "Ce cours présente les concepts et les méthodes fondamentaux de l'algèbre linéaire, en mettant l'accent sur les sujets qui fournissent les fondements mathématiques de l'informatique. Le cours couvre les systèmes d'équations linéaires, le calcul matriciel, les espaces vectoriels, l'indépendance linéaire, les bases et la dimension, les applications linéaires, les déterminants, les valeurs propres et les vecteurs propres, la diagonalisation, l'orthogonalité, les problèmes de moindres carrés, les matrices symétriques et la décomposition en valeurs singulières (SVD). À la fin du cours, les étudiants devraient être capables d'effectuer les calculs courants d'algèbre linéaire, de comprendre les structures mathématiques sous-jacentes, de relier différentes représentations de problèmes linéaires et d'appliquer les techniques d'algèbre linéaire à des problèmes choisis en informatique et en analyse de données."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:CSCS10014": {
+      "empreinte": "db0fc98a2a7f220f",
+      "titre": {
+        "fr": "Organisation des ordinateurs"
+      },
+      "description": {
+        "fr": "Ce cours vise à présenter l'organisation des ordinateurs, qui comprend le processeur (CPU), la mémoire et l'antémémoire. Les résultats d'apprentissage visés (ILOs) sont indiqués ci-dessous. 1. Apprendre les grandes idées de la conception et de l'implémentation des ordinateurs 2. Apprendre la conception et les formats du jeu d'instructions RISC-V 3. Comprendre en détail l'organisation d'un processeur CPU à pipeline 4. Présenter les hiérarchies de mémoire (DRAM et antémémoire) 5. Implémenter une architecture simple de processeur RISC-V"
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "nycu-tw:CSCS10015": {
+      "empreinte": "358833a408b5d850",
+      "titre": {
+        "fr": "Introduction aux ordinateurs et à la programmation"
+      },
+      "description": {
+        "fr": "1. Description du cours Ce cours présente les concepts fondamentaux de l'informatique et de la programmation à l'aide du langage de programmation C. Les étudiants acquerront des compétences essentielles en programmation, la pensée informatique, des aptitudes à la résolution de problèmes et une compréhension de la façon dont le logiciel interagit avec le matériel informatique. Le cours couvre les fonctionnalités de base et avancées du C, dont les types de données, les structures de contrôle, les fonctions, les tableaux, les pointeurs, les chaînes de caractères, les structures, la gestion de la mémoire et la programmation modulaire. En plus des notions fondamentales de programmation, le cours présente les pratiques modernes de développement logiciel, dont **la gestion de versions avec Git, la gestion de dépôts GitHub, la documentation du code, le débogage et le développement logiciel collaboratif**. Les étudiants apprendront à organiser leurs travaux et projets de programmation avec GitHub, à tenir des historiques de versions et à adopter de bonnes pratiques de programmation. Grâce aux cours magistraux, aux exercices pratiques de programmation et aux travaux sur GitHub, les étudiants acquerront les connaissances de base requises pour les cours avancés comme les structures de données, l'architecture des ordinateurs, les systèmes d'exploitation et le génie logiciel. 2. Objectifs du cours et résultats d'apprentissage Après avoir réussi ce cours, les étudiants seront capables de : 1. Notions fondamentales de programmation :** Comprendre et appliquer les concepts fondamentaux de la programmation en C, dont les variables, les types de données, les expressions, les structures de contrôle, les tableaux et les fonctions. 2. Pensée informatique :** Analyser des problèmes de calcul et élaborer des algorithmes structurés et des solutions de programmation efficaces. 3. Programmation C avancée :** Appliquer les pointeurs, les chaînes de caractères, les structures, l'allocation dynamique de mémoire et les techniques de programmation modulaire pour résoudre des problèmes pratiques. 4. Compréhension des systèmes informatiques :** Expliquer les relations de base entre le code source, la compilation, les programmes exécutables, la mémoire et le matériel informatique. 5. Compétences en développement logiciel :** Développer, compiler, exécuter, tester, déboguer et documenter des programmes C à l'aide d'outils de développement standards. 6. Gestion de projets avec Git et GitHub :** Utiliser Git et GitHub pour la gestion de versions, l'organisation des dépôts, la remise des travaux, la documentation des projets et le suivi de l'avancement du développement. 7. Programmation collaborative :** Appliquer les pratiques de base du développement collaboratif, dont les branches, les commits, les demandes de tirage (pull requests) et les revues de code. 8. Apprentissage autonome et résolution de problèmes :** Développer la capacité d'apprendre de façon autonome des techniques de programmation, de repérer les erreurs et d'améliorer la qualité des programmes. 3. Contenu du cours Partie I. Fonctionnalités de base de la programmation en C 1. Introduction à l'informatique et à la programmation en C - Aperçu des systèmes informatiques et des langages de programmation - Algorithmes et pensée informatique - Environnement de développement C et processus de compilation 2. Notions fondamentales du C - Variables, constantes, identificateurs et types de données - Structure et syntaxe de base d'un programme 3. Entrées et sorties formatées - `printf`, `scanf` et entrées/sorties standards 4. Expressions et opérateurs - Opérateurs arithmétiques, relationnels, logiques et d'affectation - Priorité des opérateurs et conversion de types 5. Instructions de sélection - `if`, `if-else` et `switch` 6. Itération et boucles - `for`, `while` et `do-while` - Boucles imbriquées et contrôle des boucles 7. Types de données de base et représentations - Entiers, nombres à virgule flottante et caractères - Représentations binaire et hexadécimale de base 8. Tableaux - Tableaux unidimensionnels et multidimensionnels - Traitement des tableaux et algorithmes de base 9. Fonctions - Déclaration, définition et appel de fonctions - Paramètres, valeurs de retour et portée des variables 10. Organisation d'un programme - Fichiers d'en-tête et fichiers sources - Programmation modulaire de base Partie II. Fonctionnalités avancées de la programmation en C 1. Pointeurs et adresses mémoire - Déclaration et déréférencement de pointeurs - Adresses mémoire et opérations sur les pointeurs 2. Pointeurs et tableaux - Relations entre tableaux et pointeurs - Passage de tableaux aux fonctions 3. Chaînes et traitement des caractères - Tableaux de caractères et opérations sur les chaînes - Fonctions de la bibliothèque standard pour les chaînes 4. Structures et types de données définis par l'utilisateur - Structures, structures imbriquées et `typedef` 5. Applications avancées des pointeurs - Allocation dynamique de mémoire - `malloc`, `calloc`, `realloc` et `free` 6. Conception de programmes et résolution de problèmes - Décomposition de programmes et conception modulaire - Implémentation d'algorithmes et débogage 7. Concepts de programmation de bas niveau - Organisation de la mémoire et représentation des données - Opérations bit à bit et programmation liée au matériel 8. Entrées et sorties sur fichiers - Opérations sur les fichiers et traitement des données 9. Organisation de grands programmes (facultatif) - Plusieurs fichiers sources et modules réutilisables 10. Préprocesseur et déclarations avancées (facultatif) - Macros, compilation conditionnelle et déclarations Partie III. Pratiques de développement logiciel et gestion de projets avec GitHub 1. Introduction à la gestion de versions - Concepts de base de Git et de la gestion de versions - Installation et configuration de Git 2. Gestion de dépôts GitHub - Création et organisation de dépôts - Structure des dépôts et documentation README - Gestion du code source et des fichiers de projet 3. Flux de développement basé sur Git - `git clone`, `git add`, `git commit`, `git push` et `git pull` - Suivi des modifications et tenue des historiques de versions 4. Remise des travaux par GitHub - Tenue de dépôts de programmation individuels - Remise des travaux par GitHub - Rédaction de messages de commit significatifs 5. Gestion de projet et collaboration - GitHub Issues pour le suivi des tâches - Branches et demandes de tirage - Revue de code de base et développement collaboratif 6. Qualité logicielle et documentation - Lisibilité du code et normes de codage - Débogage et tests de base - Fichiers README et documentation de projet 4. Méthodes d'enseignement Le cours combine des cours magistraux, des démonstrations de programmation, des exercices pratiques et l'apprentissage par projet. Les étudiants réaliseront régulièrement des travaux de programmation en C et tiendront leur code source à l'aide de Git et GitHub. Certains travaux peuvent comporter du développement collaboratif et des pratiques de base de gestion de projet. 5. Travaux de programmation et exigences GitHub Les étudiants doivent : 1. Créer et tenir à jour un dépôt GitHub pour les travaux et les projets de programmation du cours. 2. Remettre les travaux de programmation au moyen du flux de travail GitHub désigné. 3. Tenir des historiques de commits significatifs qui reflètent l'avancement de la programmation. 4. Fournir une documentation appropriée du code source et des fichiers README. 5. Respecter les normes de codage de base et les directives d'organisation des dépôts. 6. Utiliser GitHub Issues, les branches et les demandes de tirage pour les travaux de projet désignés. 7. Faire preuve de compétences autonomes en programmation, en débogage et en résolution de problèmes. 6. Résultats d'apprentissage attendus À la fin du trimestre, les étudiants devraient être capables de développer de façon autonome des programmes C, de comprendre les concepts fondamentaux de l'exécution des programmes et de la mémoire, et d'utiliser GitHub pour gérer le code source et les projets de programmation. Le cours établit une base pour la poursuite des études en structures de données, en algorithmes, en architecture des ordinateurs, en systèmes d'exploitation et en génie logiciel."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "nycu-tw:CSCS10016": {
+      "empreinte": "15fee89215ef3731",
+      "titre": {
+        "fr": "Introduction aux réseaux informatiques"
+      },
+      "description": {
+        "fr": "- Apprendre les principes et la pratique des réseaux informatiques - Architecture et protocoles d'Internet comme étude de cas - Aperçus de l'avenir des réseaux"
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "nycu-tw:CSCS10017": {
+      "empreinte": "3951b76e6723fbc3",
+      "titre": {
+        "fr": "Signaux et systèmes"
+      },
+      "description": null,
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:CSCS10018": {
+      "empreinte": "a25b875b66d0df3a",
+      "titre": {
+        "fr": "Projets en informatique et en génie I"
+      },
+      "description": {
+        "fr": "Ce cours forme les étudiants à la présentation orale, au travail d'équipe dans les projets thématiques et aux capacités de base en recherche.",
+        "en": "This course will train students in presentation skills, teamwork on topic projects, and basic research abilities."
+      },
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "nycu-tw:CSCS10019": {
+      "empreinte": "d2a63c52361a2291",
+      "titre": {
+        "fr": "Projets en informatique et en génie II"
+      },
+      "description": {
+        "fr": "Les étudiants forment des groupes pour travailler avec différents professeurs à divers projets. L'objectif est de former nos étudiants pour qu'ils soient capables de mener une recherche autonome."
+      },
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "nycu-tw:CSCS10021": {
+      "empreinte": "14f6f741ad41be98",
+      "titre": {
+        "fr": "Structures de données et programmation orientée objet"
+      },
+      "description": {
+        "fr": "Ce cours comporte trois grands thèmes. Ce sont 1) comprendre la programmation orientée objet; 2) implémenter des programmes C++ pour résoudre des problèmes; et 3) apprendre et utiliser la bibliothèque de modèles standard (Standard Template Library). Après avoir suivi ce cours, vous devriez avoir acquis les compétences suivantes : 1) concevoir un système à l'aide de classes à partir de sa spécification; 2) suivre l'exécution d'un programme C++ en C++; 3) apprendre à gérer des objets de différentes classes; 4) adopter une approche ascendante ou descendante pour implémenter un système; et 4) améliorer la lisibilité et la souplesse des programmes. Nous étudierons les sujets suivants : * Du C au C++ * Fonctions et portées en C++ * Pointeurs et références * Classes et objets * Partage des données et fonctions membres * Surcharge d'opérateurs * Héritage * Polymorphisme et fonctions virtuelles * Flux et entrées/sorties sur fichiers * Structures de données + modèles (templates) et STL"
+      },
+      "categories": [
+        "programmation",
+        "algorithmes"
+      ]
+    },
+    "nycu-tw:CSCS20006": {
+      "empreinte": "32c62fc0801fb56f",
+      "titre": {
+        "fr": "Projet de fin d'études en intelligence artificielle"
+      },
+      "description": {
+        "fr": "Bienvenue au projet de fin d'études en IA du printemps 2026! Ces dernières années, nous avons été témoins de percées remarquables en intelligence artificielle, de ChatGPT qui transforme la façon dont les humains interagissent avec le langage à Google Veo 3.1 qui repousse les frontières de la génération vidéo. À mesure que le domaine évolue, l'attention se tourne maintenant vers l'IA agentique, où les systèmes ne sont plus seulement réactifs, mais capables d'une prise de décision autonome et orientée vers des buts. Pourtant, la prochaine grande frontière dépasse l'écran. Nous entrons dans l'ère de l'IA physique, où l'intelligence passe du monde numérique au monde physique. L'IA physique désigne les systèmes d'IA capables de percevoir, de raisonner et d'agir dans des environnements réels, en captant leur environnement au moyen de caméras, de microphones et d'autres capteurs, et en interagissant avec le monde au moyen de moteurs, de bras robotisés, de roues ou d'autres actionneurs. Dans ce projet de fin d'études en IA, l'IA physique est la perspective centrale dans laquelle s'inscrivent tous les projets et toutes les discussions. Les étudiants exploreront comment les modèles d'IA modernes sont intégrés à des systèmes réels comme les robots, les maisons intelligentes et les véhicules autonomes, et comment l'intelligence, l'incarnation et l'environnement façonnent conjointement le comportement des systèmes. Alors que les systèmes d'IA sont de plus en plus présents autour de nous au quotidien, des questions cruciales se posent : comment ces systèmes fonctionnent-ils en conditions réelles? Comment assurer leur fiabilité, leur sûreté et leur alignement avec les valeurs humaines? Et quels nouveaux défis surgissent quand l'IA est déployée dans des environnements ouverts et dynamiques? Si ces questions vous inspirent, ce cours est conçu pour vous. Résultats d'apprentissage visés : 1. Expliquer la définition, la portée et l'importance de l'IA physique, et la distinguer des systèmes d'IA purement numériques et agentiques. 2. Décrire les concepts fondamentaux, les architectures de systèmes et les principales technologies habilitantes qui sous-tendent l'IA physique, dont la détection, la perception, le raisonnement, la planification et la commande. 3. Analyser et appliquer les techniques fondamentales de l'IA physique à des problèmes réels, en tenant compte de la dynamique de l'environnement, de l'incarnation et des contraintes du système. 4. Déterminer et évaluer les principaux domaines d'application et les cas d'utilisation représentatifs de l'IA physique, comme la robotique, les environnements intelligents et les systèmes autonomes. 5. Concevoir, implémenter et prototyper une solution d'IA physique qui démontre l'utilisation intégrée de la perception, de la prise de décision et de l'action physique. Remarque : les cours de la semaine du 12 au 14 seront coenseignés avec Chun-yien Chang, candidat au doctorat au département d'informatique de la National Yang Ming Chiao Tung University. Chun-yien traitera de l'ingénierie des ontologies et de l'évaluation fondée sur les ontologies."
+      },
+      "categories": [
+        "ia",
+        "robotique"
+      ]
+    },
+    "nycu-tw:CSCS20007": {
+      "empreinte": "e0615185bb402382",
+      "titre": {
+        "fr": "Introduction à l'intelligence artificielle"
+      },
+      "description": null,
+      "categories": [
+        "ia"
+      ]
+    },
+    "nycu-tw:CSCS20018": {
+      "empreinte": "bca3c25f98be9a5c",
+      "titre": {
+        "fr": "Équations différentielles"
+      },
+      "description": {
+        "fr": "Apprendre différents types d'équations différentielles. Apprendre les méthodes de résolution des équations différentielles. Les principaux sujets sont les suivants. Introduction aux équations différentielles Équations différentielles du premier ordre Équations différentielles d'ordre supérieur Modélisation à l'aide d'équations différentielles d'ordre supérieur La transformée de Laplace Systèmes d'équations différentielles linéaires du premier ordre Méthodes par séries entières Méthodes par séries de Fourier Équations aux dérivées partielles"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:CSCS20024": {
+      "empreinte": "5da41c9d45a8787e",
+      "titre": {
+        "fr": "Introduction à l'apprentissage automatique"
+      },
+      "description": {
+        "fr": "Je présenterai plusieurs algorithmes représentatifs d'apprentissage automatique, dont les modèles linéaires, les réseaux de neurones, les méthodes d'ensemble, les méthodes à noyaux, les réseaux de neurones convolutifs, les transformeurs, mamba et les modèles génératifs."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "nycu-tw:CSCS20037": {
+      "empreinte": "3803cfb78ab6edf9",
+      "titre": {
+        "fr": "Statistique"
+      },
+      "description": {
+        "fr": "Le domaine de la statistique traite de la collecte, de la présentation, de l'analyse et de l'utilisation des données pour 1) prendre des décisions; 2) résoudre des problèmes; 3) concevoir des produits et des procédés. La statistique est aussi une composante intrinsèquement nécessaire de la science des données. Après avoir suivi ce cours, les étudiants seront capables de : 1. Définir la statistique et son importance dans l'analyse des données 2. Utiliser des méthodes statistiques pour explorer et interpréter des données 3. Communiquer efficacement les résultats d'analyses au moyen de visualisations et de résumés 4. Appliquer des techniques statistiques pour résoudre des problèmes pratiques portant sur divers jeux de données 5. Employer des outils logiciels d'analyse statistique et de visualisation des données"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:CSCS20047": {
+      "empreinte": "50546d0c08e00e76",
+      "titre": {
+        "fr": "Principes des communications et des réseaux sans fil"
+      },
+      "description": {
+        "fr": "- Étudier les technologies et les normes sans fil en évolution - Apprendre les concepts de base des technologies des couches MAC et PHY. - Comprendre les architectures de diverses technologies d'accès comme la 5G, le WiFi, Bluetooth, etc. - Connaître les applications possibles des réseaux sans fil."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "nycu-tw:CSCS20049": {
+      "empreinte": "6e44e2adca9df3b2",
+      "titre": {
+        "fr": "Projet de fin d'études en sécurité informatique"
+      },
+      "description": {
+        "fr": "Ce cours offre une introduction à divers sujets de la sécurité informatique aux étudiants de troisième et de quatrième année en informatique. Il couvre quatre parties : (1) les technologies et les principes de la sécurité informatique (cryptographie, authentification, contrôle d'accès, sécurité des bases de données, DoS, logiciels malveillants, détection d'intrusions, pare-feu, etc.); (2) la sécurité logicielle et les systèmes de confiance (débordement de tampon, sécurité logicielle, sécurité des systèmes d'exploitation, etc.); (3) la sécurité des réseaux (protocoles de sécurité d'Internet, application d'authentification, etc.); (4) la recherche de pointe en sécurité."
+      },
+      "categories": [
+        "securite"
+      ]
+    },
+    "nycu-tw:CSDS30002": {
+      "empreinte": "99bb9dfaf15588f5",
+      "titre": {
+        "fr": "Techniques et applications de l'analytique des mégadonnées"
+      },
+      "description": {
+        "fr": "Ce cours sera donné en anglais et présentera les concepts fondamentaux et les techniques modernes de l'analyse des mégadonnées. Les sujets comprennent les algorithmes classiques, les modèles enrichis par les graphes, les modèles génératifs et des discussions sur des applications réelles. Des travaux, des discussions d'articles et la réalisation d'un projet sont aussi prévus pour aider à acquérir des connaissances de base."
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "nycu-tw:CSDS30003": {
+      "empreinte": "12ef8d3fddaf0d0a",
+      "titre": {
+        "fr": "Développement de logiciels numériques"
+      },
+      "description": {
+        "fr": "Ce cours présente l'art de construire des logiciels numériques, c'est-à-dire des programmes informatiques qui appliquent des méthodes numériques pour résoudre des problèmes mathématiques, scientifiques ou d'ingénierie. Nous utiliserons Python, C++ et d'autres outils (bash, git, make, etc.) pour montrer le processus de développement. Vous apprendrez : * le développement logiciel en pratique en lançant un projet à code source libre * des applications réelles du C++ * le génie logiciel pour le calcul scientifique et le calcul de haute performance * l'essentiel du développement logiciel professionnel"
+      },
+      "categories": [
+        "genie-logiciel",
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:CSDS30009": {
+      "empreinte": "4d4217a302728e7e",
+      "titre": {
+        "fr": "Fouille de données"
+      },
+      "description": {
+        "fr": "Ce cours présente les principes de base et les techniques modernes de la fouille de données, en couvrant des applications réelles et les techniques d'implémentation. Des discussions d'articles et la réalisation d'un projet sont aussi prévues pour aider à acquérir des connaissances de base."
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "nycu-tw:CSIC30001": {
+      "empreinte": "2f1af8fee3d1453a",
+      "titre": {
+        "fr": "Programmation de jeux 3D"
+      },
+      "description": {
+        "fr": "Le contenu du cours combine la théorie, la technologie, la pratique et l'implémentation de systèmes. Il couvre la programmation nécessaire pour concevoir et produire un jeu 3D. En plus d'apprendre la théorie et la technologie, les étudiants doivent réaliser un projet de session et ajouter leurs propres modules de programme à un moteur de jeu 3D pour concevoir un jeu 3D. Résultats d'apprentissage visés (ILOs) Après avoir suivi ce cours, les étudiants devraient être capables de + Décrire le processus de développement d'un jeu + Expliquer les architectures des systèmes de jeu + Décrire les techniques de base des jeux + Intégrer les techniques de base dans des systèmes complets + Cerner les problèmes du développement de jeux + Appliquer des techniques pour résoudre des problèmes + Analyser les architectures de systèmes + Évaluer la performance d'un jeu + Créer un jeu à l'aide de diverses techniques + Appliquer Scrum au développement de logiciels de jeu Les étudiants devraient renforcer ou améliorer les compétences suivantes : 1) la programmation, 2) la lecture et la compréhension de code source, 3) la rédaction de rapports, 4) le travail d'équipe et la présentation orale. Moteur de jeu : nous utiliserons une version stable de Unity pour apprendre les compétences de base en programmation de jeux. Plateforme : Visual Studio ou d'autres éditeurs. Les étudiants devraient connaître Unity et la programmation en C#. Les étudiants apprendront à implémenter certains concepts de jeu dans Unity."
+      },
+      "categories": [
+        "images",
+        "genie-logiciel"
+      ]
+    },
+    "nycu-tw:CSIC30013": {
+      "empreinte": "6918e14bbb3df8c2",
+      "titre": {
+        "fr": "Intelligence artificielle"
+      },
+      "description": {
+        "fr": "Acquérir une compréhension fondamentale de la façon dont l'intelligence artificielle est développée."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "nycu-tw:CSIC30015": {
+      "empreinte": "b4f05033880e07b7",
+      "titre": {
+        "fr": "Systèmes d'exploitation"
+      },
+      "description": {
+        "fr": "Ce cours est une version avancée du cours de premier cycle « Introduction to Operating System ». De façon générale, la plupart des sujets sont les mêmes que ceux du cours de premier cycle, mais nous irons plus en profondeur pour explorer comment ces sujets sont implémentés dans Linux et quelle est la tendance ou le défi pour chacun. Pour chaque sujet, nous reverrons les concepts clés présentés dans le cours de systèmes d'exploitation du premier cycle, puis nous passerons aux sujets avancés, tirés principalement d'articles choisis. Nous aurons aussi quelques projets pratiques sur Linux, comme expérimenter avec les appels système du noyau et l'ordonnancement du processeur."
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "nycu-tw:CSIC30016": {
+      "empreinte": "6696d485726e3469",
+      "titre": {
+        "fr": "Projet de fin d'études en systèmes d'exploitation"
+      },
+      "description": {
+        "fr": "Nous expliquons les détails de la conception et de l'implémentation des systèmes d'exploitation à partir du code source de Linux. Les étudiants doivent réaliser un certain nombre d'exercices pratiques portant notamment sur la gestion des processus, la gestion de la mémoire, les pilotes de périphériques d'entrée-sortie, etc., et peuvent ainsi acquérir une riche expérience des programmes de niveau système et du développement de programmes à grande échelle."
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "nycu-tw:CSIC30030": {
+      "empreinte": "168330e236aad03c",
+      "titre": {
+        "fr": "Rendu en temps réel"
+      },
+      "description": {
+        "fr": "Ce cours traite de la génération rapide, par ordinateur, d'images très réalistes à partir de scènes 3D définies par l'utilisateur. Les étudiants apprendront des techniques de rendu très réaliste et s'exerceront à la programmation de nuanceurs en temps réel."
+      },
+      "categories": [
+        "images"
+      ]
+    },
+    "nycu-tw:CSIC30034": {
+      "empreinte": "7891ab6b2f5d1a15",
+      "titre": {
+        "fr": "Reconnaissance de formes"
+      },
+      "description": {
+        "fr": "Ce cours explore la reconnaissance de formes sous l'angle des espaces géométriques et de l'apprentissage de représentations. Au-delà des algorithmes statiques, les étudiants examinent comment les ordinateurs structurent des données brutes de grande dimension en une géométrie porteuse de sens, ce qui couvre l'ingénierie des métriques, le déroulement non linéaire de variétés, les champs de densité latente probabilistes et la mécanique mathématique servant à auditer les plongements des modèles de fondation autosupervisés modernes. Il s'agit d'une conception révisée qui s'éloigne des approches traditionnelles centrées sur les méthodes de classification ou les réseaux de neurones, dans le but que les étudiants acquièrent une compréhension plus unifiée plutôt qu'une simple boîte à outils d'algorithmes ou de modèles."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "nycu-tw:CSIC30035": {
+      "empreinte": "2105acc09b7c23fe",
+      "titre": {
+        "fr": "Sujets choisis en reconnaissance visuelle par apprentissage profond"
+      },
+      "description": {
+        "fr": "La vision par ordinateur vise à doter les ordinateurs de la capacité de « voir », c'est-à-dire de percevoir, de comprendre et d'interpréter le monde visuel un peu comme le font les humains. L'apprentissage profond s'est imposé comme le moteur de la révolution actuelle en vision par ordinateur. La disponibilité de jeux de données massifs et annotés, conjuguée à l'accessibilité de puissants GPUs, a permis d'entraîner des modèles complexes d'apprentissage profond. Ces modèles, qui comptent des centaines de couches et des millions de paramètres, ont considérablement amélioré la performance de nombreuses applications de vision par ordinateur. Dans ce cours, nous commencerons par explorer les principales architectures d'apprentissage profond essentielles à la recherche en vision par ordinateur. Cela comprendra une étude approfondie de concepts fondamentaux comme les réseaux de neurones profonds, les réseaux de neurones convolutifs (CNNs), les transformeurs et les modèles de diffusion par débruitage. Ensuite, nous nous pencherons sur plusieurs applications importantes de la vision par ordinateur, dont la reconnaissance, la détection et la segmentation d'objets, la vision de bas niveau et la vision 3D. Pour chaque application, nous examinerons les algorithmes d'apprentissage profond de pointe qui font progresser ce domaine."
+      },
+      "categories": [
+        "images",
+        "ia"
+      ]
+    },
+    "nycu-tw:CSIC30036": {
+      "empreinte": "23124b77e68f0b9d",
+      "titre": {
+        "fr": "Réseaux 4G/LTE et 5G infonuagiques et applications"
+      },
+      "description": {
+        "fr": "Objectif du cours Ce cours vise à former des talents d'élite en programmation de réseaux de communication 5G/6G. En tant que « cerveau » des télécommunications, le réseau cœur joue un rôle indispensable. Le développement d'éléments de réseau modernes exige une solide maîtrise de connaissances spécialisées du domaine, dont les réseaux définis par logiciel (SDN), la conteneurisation et la programmation réseau. Conçu pour faire le pont entre la théorie et la pratique, ce cours couvre un large éventail de technologies avancées selon une approche pratique, étape par étape, qui permet aux étudiants de vivre le cycle de vie complet du développement et de l'application du réseau cœur. Le programme est centré sur free5GC, le logiciel de réseau cœur à code source libre de calibre mondial développé par le département d'informatique de NYCU. En particulier, le 16 septembre 2024, free5GC s'est officiellement joint à la Linux Foundation, chef de file mondial des organisations à code source libre."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "nycu-tw:CSIC30042": {
+      "empreinte": "d0323a647ceec219",
+      "titre": {
+        "fr": "Systèmes temps réel et embarqués"
+      },
+      "description": {
+        "fr": "Calendrier du cours 202*6* https://docs.google.com/spreadsheets/d/1qCfk52VupEikdUHYd3H54fkFCsHap5TACpGUfw0FrSM/edit?gid=0#gid=0 Les systèmes temps réel et embarqués sont orientés vers une mission, et leur logiciel et leur matériel sont souvent conçus de façon étroitement intégrée. En plus d'être fonctionnellement correct, le système doit aussi respecter des exigences temporelles, c'est-à-dire répondre avant l'expiration de l'échéance. Les réseaux de capteurs sans fil (WSN), les appareils de l'Internet des objets (IdO), les systèmes automobiles, les robots, les appareils de santé intelligents et les téléphones intelligents (iOS et Android) sont des exemples de systèmes temps réel et embarqués. Plutôt que sur la conception d'applications, ce cours est centré sur l'analyse approfondie des noyaux de systèmes d'exploitation temps réel et embarqués (RTOS) et sur les raisons pour lesquelles ils sont conçus ainsi. L'enseignement comportera deux parties : 1) l'analyse ligne par ligne, instruction par instruction, du code source de noyaux temps réel populaires et 2) les fondements théoriques des algorithmes utilisés dans les systèmes d'exploitation temps réel. Autrement dit, ce cours couvre à la fois la théorie et la pratique des enjeux de niveau système des systèmes embarqués temps réel. Contrairement aux noyaux des systèmes d'exploitation grand public (Linux et Windows), les noyaux RTOS sont compacts et petits. Autrement dit, vous aurez l'occasion de suivre le code source d'un noyau RTOS et d'en améliorer les fonctionnalités. Plus précisément, ce cours couvrira les sujets suivants *Architecture des processeurs embarqués Conception des registres du CPU, mode d'adressage mémoire, organisation de la mémoire, matériel de minuterie et mécanisme de traitement des interruptions *Conception de noyaux RTOS Algorithmes d'ordonnancement du CPU, algorithmes d'allocation de mémoire, gestion des priorités, protocole de synchronisation des ressources, traitement des échéances, gestion des processus et structures de données du noyau. Ce cours couvrira deux RTOS, soit uC/OS-2 et FreeRTOS *Théorie de l'ordonnancement temps réel Ordonnancement à priorités fixes, ordonnancement selon les échéances, analyse d'ordonnançabilité, ordonnancement de tâches périodiques et apériodiques, serveurs de bande passante, protocoles de synchronisation des ressources, gestion de l'inversion de priorité, algorithmes d'ordonnancement multiprocesseur et études de cas."
+      },
+      "categories": [
+        "systemes",
+        "architecture"
+      ]
+    },
+    "nycu-tw:CSIC30046": {
+      "empreinte": "43934d30f61023ed",
+      "titre": {
+        "fr": "Apprentissage par renforcement"
+      },
+      "description": {
+        "fr": "- Apprendre à modéliser des tâches sous forme de problèmes de RL. - Comprendre le RL d'un point de vue théorique - Apprendre à résoudre systématiquement des problèmes de RL à l'aide de divers algorithmes de RL et analyser ces algorithmes - Apprendre à implémenter des algorithmes de RL profond à l'aide de bibliothèques logicielles (p. ex. Tensorflow et Pytorch) dans le cadre de projets d'équipe"
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "nycu-tw:CSIC30049": {
+      "empreinte": "ad398a7429a4e357",
+      "titre": {
+        "fr": "Techniques de manipulation d'images et effets visuels"
+      },
+      "description": {
+        "fr": "Les techniques de manipulation numérique sont aujourd'hui couramment utilisées pour générer des images saisissantes, plausibles ou exagérées à des fins de retouche photo ou d'effets visuels. Dans ce cours, nous présenterons des techniques modernes d'analyse et de synthèse d'images, p. ex. le détourage d'images (matting), la segmentation, la déformation, la composition, la retouche par remplissage (inpainting), le transfert de style, etc. Les étudiants apprendront les algorithmes sous-jacents, comme l'optimisation d'une fonction objectif et l'apprentissage profond. Les étudiants développeront des outils d'édition intelligents dans le cadre de leurs projets."
+      },
+      "categories": [
+        "images"
+      ]
+    },
+    "nycu-tw:CSIC30059": {
+      "empreinte": "121cfe1234ccc489",
+      "titre": {
+        "fr": "Génie logiciel avec SOA"
+      },
+      "description": null,
+      "categories": [
+        "genie-logiciel"
+      ]
+    },
+    "nycu-tw:CSIC30062": {
+      "empreinte": "f41b795735fe22b6",
+      "titre": {
+        "fr": "Apprentissage automatique"
+      },
+      "description": {
+        "fr": "* Remarque : en raison de la COVID19, veuillez utiliser ce lien pour le cours en ligne avant d'être inscrit au cours : (1) Se construire une vue d'ensemble du domaine de l'apprentissage automatique et acquérir la capacité d'implémenter des techniques d'apprentissage automatique. Ce cours présentera la théorie qui sous-tend les techniques; beaucoup de temps sera donc consacré aux fondements mathématiques. (2) Comprendre les propriétés de différents algorithmes d'apprentissage et apprendre comment les utiliser, quand les utiliser et lesquels utiliser, selon différents scénarios."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "nycu-tw:CSIC30066": {
+      "empreinte": "79868c7bdb8ad79a",
+      "titre": {
+        "fr": "Architectures d'accélérateurs pour l'apprentissage automatique"
+      },
+      "description": {
+        "fr": "L'apprentissage automatique a remporté d'immenses succès dans la résolution de problèmes d'apprentissage difficiles. Les accélérateurs matériels poursuivent des gains continus de performance et d'efficacité énergétique pour répondre aux calculs intensifs des applications d'apprentissage automatique. Ce cours explore les principales approches qui s'attaquent aux défis de calcul de l'apprentissage automatique et qui ont émergé de la recherche industrielle et universitaire. Ce cours vise à donner aux étudiants une base pour comprendre la programmation et les fonctions architecturales des accélérateurs. Ce cours commence par les bases fondamentales des réseaux de neurones profonds (DNN). La deuxième portion de ce cours présente aux étudiants les architectures matérielles d'accélérateurs conçues pour les charges de travail d'apprentissage automatique. Ce cours abordera les processeurs graphiques (GPUs), largement utilisés pour l'entraînement des réseaux de neurones, et les accélérateurs spécialisés en apprentissage automatique comme les unités de traitement tensoriel (TPUs). La dernière partie de ce cours traite des défis de la conception d'architectures d'accélérateurs pour les applications d'apprentissage automatique et présente les architectures d'accélérateurs émergentes. Ce cours comprend des travaux de programmation faisant appel au simulateur d'architecture des ordinateurs, la lecture d'articles de recherche et un projet de cours pour mettre en œuvre des idées qui améliorent la conception d'architectures d'accélérateurs."
+      },
+      "categories": [
+        "architecture",
+        "ia"
+      ]
+    },
+    "nycu-tw:CSIC30068": {
+      "empreinte": "9a4eb2514edf3193",
+      "titre": {
+        "fr": "Langages formels et théorie du calcul"
+      },
+      "description": {
+        "fr": "La question ultime : qu'est-ce qui rend, par nature, certains problèmes faciles à calculer alors que d'autres demeurent désespérément difficiles? Malgré cinq décennies de recherche intense, les informaticiens n'ont toujours pas de réponse définitive à cette question. Cette quête a toutefois produit une percée majeure : un élégant cadre de classification qui catégorise les problèmes selon leur difficulté intrinsèque. Ce plan théorique a directement révolutionné l'ancien domaine de la cryptographie. En bâtissant délibérément des systèmes de sécurité autour de ces problèmes certifiés « difficiles », les cryptographes ont réussi à concevoir des codes entièrement nouveaux et ultrasécurisés."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "nycu-tw:CSIC30072": {
+      "empreinte": "9ec603ebef403806",
+      "titre": {
+        "fr": "Algorithmes"
+      },
+      "description": {
+        "fr": "Connaître la façon de concevoir des algorithmes efficaces et d'analyser leur complexité en temps et en espace. Certaines structures de données avancées nécessaires à la conception d'algorithmes efficaces. Présenter quelques algorithmes sur les graphes. Pour un problème de calcul, est-il traitable (NP)? Ou à quelle vitesse peut-on le résoudre (borne inférieure). Le cours couvrira 1. Une introduction, les algorithmes de tri, les notations asymptotiques, la récursivité, 2 à 3 semaines. 2. Borne inférieure \\Omega(n log n) pour les algorithmes de tri, pourquoi certains algorithmes de tri battent cette borne inférieure. 1 semaine, 3. La sélection, un problème de calcul semblable au tri, mais plus facile. 4. Revue des façons de concevoir des algorithmes : itération, diviser pour régner, randomisation, élagage et recherche. 5. Variables aléatoires et analyse du tri rapide. 6. Arbre équilibré, arbre rouge-noir, 7. Autres façons de concevoir des algorithmes efficaces : approche gloutonne, programmation dynamique, analyse amortie, 8. Structures de tas, tas binomial, tas de Fibonacci 9. Opérations Union/Find, fonctions qui croissent très vite ou très lentement. 10. Algorithmes sur les graphes, arbre couvrant minimal, BFS, DFS, applications du DFS. 11. Certains algorithmes sur les graphes ne sont pas traitables, NP 12. si possible, un peu de géométrie algorithmique, algorithmes parallèles, FFT, programmation linéaire, ..."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "nycu-tw:CSIC30093": {
+      "empreinte": "343774057333e830",
+      "titre": {
+        "fr": "Sécurité des réseaux"
+      },
+      "description": {
+        "fr": "Il s'agit du premier cours pour tous les étudiants qui s'intéressent à la sécurité des réseaux. Les étudiants peuvent y apprendre la théorie et la pratique fondamentales de la sécurité des réseaux."
+      },
+      "categories": [
+        "securite"
+      ]
+    },
+    "nycu-tw:CSIC30098": {
+      "empreinte": "606907fca15a5e75",
+      "titre": {
+        "fr": "Conception de compilateurs"
+      },
+      "description": {
+        "fr": "Ce cours vise à explorer les principales idées et techniques de la construction de compilateurs. Les sujets comprennent l'analyse lexicale, l'analyse syntaxique, dont les analyseurs LL et LR, la vérification des types, les environnements d'exécution, les tables des symboles, la génération de code et les outils de construction de compilateurs. Certaines techniques d'optimisation des compilateurs seront aussi abordées. Ce cours vise à vous donner de solides bases dans la théorie de la construction de compilateurs ainsi que l'expérience de la construction d'un compilateur. Une grande partie de ce que vous avez appris sur les algorithmes et les structures de données sera mise à contribution à mesure que vous étudierez et implémenterez les diverses composantes d'un compilateur. En un sens, la construction de compilateurs est une vitrine pour beaucoup d'autres disciplines de l'informatique. Objectifs du cours : (1) Apprendre la structure des compilateurs. (2) Apprendre les techniques utilisées dans la construction de compilateurs, comme l'analyse lexicale, l'analyse syntaxique descendante et ascendante, l'analyse contextuelle, la génération de code intermédiaire et l'optimisation de code. (3) Apprendre les structures de données de base utilisées dans la construction de compilateurs, comme les arbres syntaxiques abstraits, les tables des symboles, le code à trois adresses et les machines à pile. (4) Apprendre les outils logiciels utilisés dans la construction de compilateurs, comme les générateurs d'analyseurs lexicaux (Lex) et les générateurs d'analyseurs syntaxiques (Yacc). (5) Construire un compilateur pour un petit langage à l'aide des techniques et des outils ci-dessus."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "nycu-tw:CSIC30100": {
+      "empreinte": "50ba02d6f1473b78",
+      "titre": {
+        "fr": "Interface cerveau-ordinateur"
+      },
+      "description": {
+        "fr": "Plan du cours : ce cours explore les méthodes de pointe de captation de l'activité cérébrale et leur application aux neurosciences, à la neurologie et à l'interaction humain-machine. Des exposés porteront sur les sujets pertinents, dont les notions de base sur le fonctionnement du cerveau, les technologies de captation, le traitement du signal, les méthodes d'apprentissage automatique et les applications des interfaces cerveau-ordinateur (BCI) dans divers domaines. Objectifs du cours : 1. Comprendre les notions de base pour mener des recherches en neurosurveillance et en BCI. 2. Comprendre la littérature du domaine des BCI. 3. Comprendre et utiliser les approches d'ingénierie en BCI. 4. Être capable d'appliquer les outils requis pour les systèmes BCI en temps réel. 5. Comprendre les domaines et les contextes dans lesquels les BCI sont efficaces. 6. Comprendre les questions ouvertes et les défis des applications réelles des BCI."
+      },
+      "categories": [
+        "interfaces",
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:CSIC30109": {
+      "empreinte": "16638664790e6f68",
+      "titre": {
+        "fr": "Réseaux informatiques"
+      },
+      "description": {
+        "fr": "Le cours couvre des concepts de réseautique, dont la commutation de paquets; le routage dans Internet; l'adressage IPv4 et IPv6; la 5G, la conception de routeurs, de commutateurs et de boîtiers intermédiaires (middlebox); les réseaux de diffusion de contenu; les réseaux sans fil; les réseaux de centres de données; la sécurité des réseaux; les réseaux définis par logiciel;."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "nycu-tw:CSIC30110": {
+      "empreinte": "72536b4cf806d542",
+      "titre": {
+        "fr": "Architecture des ordinateurs"
+      },
+      "description": {
+        "fr": "Le ralentissement de la miniaturisation des transistors a entraîné des gains de performance de plus en plus faibles dans les systèmes informatiques standards. Avec la perte de la croissance exponentielle des ressources que procurait la miniaturisation des semi-conducteurs, les architectes d'ordinateurs font face à des défis importants pour maintenir la croissance de la puissance de calcul. Ce cours commence par une introduction à des sujets avancés de l'architecture des ordinateurs conventionnelle, puis explore les tendances découlant de la fin de la loi de Dennard et de la loi de Moore. Ces tendances comprennent le virage vers les architectures et les systèmes parallèles, l'intégration de composants spécialisés et hétérogènes, et l'émergence de nouveaux systèmes matériels et logiciels."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "nycu-tw:CSIC30115": {
+      "empreinte": "736a884767c7548a",
+      "titre": {
+        "fr": "Séminaires"
+      },
+      "description": {
+        "fr": "Ce cours de type séminaire consiste en une série de conférences sur invitation données par des chercheurs et des développeurs d'universités, d'instituts de recherche et d'entreprises. Les conférences portent essentiellement sur les technologies de réseau de pointe, dont le réseau mobile à large bande 5G (5G), l'Internet des objets (IdO), les mégadonnées, les réseaux définis par logiciel (SDN), l'informatique en brouillard et en périphérie, et l'apprentissage automatique (ML)."
+      },
+      "categories": [
+        "projets-recherche",
+        "reseaux"
+      ]
+    },
+    "nycu-tw:CSIC30122": {
+      "empreinte": "a0b7c6392bc79a8e",
+      "titre": {
+        "fr": "Théorie des jeux et ses applications"
+      },
+      "description": {
+        "fr": "1. Acquérir des connaissances sur les types de jeux de base (jeux coopératifs, jeux non coopératifs, enchères et théorie de l'appariement). 2. Être capable de formuler sous forme de jeux des problèmes des réseaux et des systèmes répartis (dont l'allocation de ressources de calcul ou de réseau, la contention pour la bande passante ou les canaux, et d'autres problèmes impliquant une concurrence ou une coopération mutuelle) 3. Être capable de concevoir des approches réparties, adaptatives et autonomes pour des problèmes connexes à partir de modèles de jeux."
+      },
+      "categories": [
+        "algorithmes",
+        "reseaux"
+      ]
+    },
+    "nycu-tw:CSIC30140": {
+      "empreinte": "49d56d799617112b",
+      "titre": {
+        "fr": "Vision par ordinateur"
+      },
+      "description": {
+        "fr": "L'objectif de ce cours est de présenter les concepts et les techniques essentiels de la vision par ordinateur, depuis les modèles de caméra et l'extraction de caractéristiques jusqu'aux applications de haut niveau. Les avancées récentes en vision par ordinateur fondées sur l'apprentissage profond seront aussi décrites."
+      },
+      "categories": [
+        "images"
+      ]
+    },
+    "nycu-tw:CSIC30153": {
+      "empreinte": "5dc13e4ee40b0424",
+      "titre": {
+        "fr": "Apprentissage profond"
+      },
+      "description": {
+        "fr": "1. Apprendre les mathématiques des techniques d'apprentissage profond 2. Se familiariser avec les outils d'apprentissage profond, comme PyTorch ou TensorFlow 3. Acquérir une solide compréhension des derniers développements et des applications des techniques d'apprentissage profond 4. Développer des systèmes pratiques d'apprentissage profond"
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "nycu-tw:CSIC30154": {
+      "empreinte": "222fbe4e143b9cf6",
+      "titre": {
+        "fr": "Laboratoires d'apprentissage profond"
+      },
+      "description": {
+        "fr": "1. Apprendre les mathématiques des techniques d'apprentissage profond 2. Se familiariser avec les outils d'apprentissage profond, comme PyTorch ou TensorFlow 3. Acquérir une solide compréhension des derniers développements et des applications des techniques d'apprentissage profond 4. Développer des systèmes pratiques d'apprentissage profond"
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "nycu-tw:CSIC30155": {
+      "empreinte": "e7d05a86345af3ae",
+      "titre": {
+        "fr": "Systèmes de mémoire et de stockage"
+      },
+      "description": {
+        "fr": "Les mouvements de données entre les unités de calcul et les périphériques d'entrée-sortie deviennent des goulots d'étranglement de la performance lors de l'exécution d'applications à forte intensité de données, comme l'analyse de mégadonnées et les réseaux de neurones. Ce cours présentera de nouvelles technologies de mémoire et de stockage pour éliminer ce goulot d'étranglement. Nous aborderons plusieurs sujets intéressants, comme la mémoire non volatile de nouvelle génération, la conception conjointe des applications et des périphériques et le calcul à proximité des données."
+      },
+      "categories": [
+        "systemes",
+        "architecture"
+      ]
+    },
+    "nycu-tw:CSIC30161": {
+      "empreinte": "15b36e393a87621a",
+      "titre": {
+        "fr": "Développement de chaînes de blocs et technologies financières"
+      },
+      "description": {
+        "fr": "Responsable des relations avec les développeurs et ingénieur de recherche principal chez Quantstamp La technologie des chaînes de blocs permet l'existence d'un registre publiquement vérifiable par-dessus Internet. Née d'un mouvement populaire de cryptographes, elle est devenue une infrastructure valable pour les actifs financiers. Dans ce cours, nous parcourons rapidement l'histoire et les concepts de base de la chaîne de blocs, puis nous plongeons dans le développement de contrats intelligents sur l'EVM, l'environnement d'exécution de contrats intelligents dominant qui a été adopté par la plupart des chaînes. En cours de route, nous discuterons de différentes infrastructures financières qui ont été bâties et de la façon dont elles ont été attaquées. Enfin, nous aborderons des concepts hors du développement de contrats intelligents, comme la MEV, la couche 2 et la confidentialité, que l'industrie des chaînes de blocs met de l'avant."
+      },
+      "categories": [
+        "securite",
+        "programmation"
+      ]
+    },
+    "nycu-tw:CSIC30164": {
+      "empreinte": "2f543c13c6169971",
+      "titre": {
+        "fr": "Sécurité des réseaux mobiles"
+      },
+      "description": {
+        "fr": "Ce cours présente les bases et les applications de la cybersécurité de la 5G, ainsi que les travaux de recherche à son sujet. Les sujets comprennent les bases et la sécurité des anciennes générations 3G/4G, les bases de la 5G, la sécurité de la 5G (modèle de confiance, authentification, SBA, vie privée, hiérarchie des clés, etc.), la sécurité des technologies essentielles de la 5G (IdO, MEC, IMS, etc.) et les travaux de recherche sur la sécurité de la 5G présentés dans les grandes conférences."
+      },
+      "categories": [
+        "securite",
+        "reseaux"
+      ]
+    },
+    "nycu-tw:CSIC30168": {
+      "empreinte": "2915d4ac92f84d54",
+      "titre": {
+        "fr": "Traitement d'images médicales"
+      },
+      "description": {
+        "fr": "Ce cours enseigne principalement les méthodes de traitement liées à l'imagerie médicale et les connaissances de base. À partir de différents types réels d'images médicales, comme des images radiographiques, des images CT, des images endoscopiques et des images de pathologie, il amène les étudiants à comprendre les problèmes propres aux images médicales et les difficultés cliniques, puis à utiliser les techniques apprises pour développer des méthodes de traitement d'images médicales qui aident les médecins à diagnostiquer le cancer, les lésions précancéreuses et certaines maladies, afin de résoudre des problèmes pratiques de traitement d'images médicales.",
+        "en": "This course mainly teaches processing methods and background knowledge related to medical imaging. Using actual medical images of different types, such as X-ray images, CT images, endoscopic images and pathology images, it guides students to understand the unique problems of medical images and the clinical difficulties, and to use the techniques learned to develop medical image processing methods that help physicians diagnose cancer, precancerous lesions and specific diseases, in order to solve practical problems in medical image processing."
+      },
+      "categories": [
+        "images"
+      ]
+    },
+    "nycu-tw:CSIC30190": {
+      "empreinte": "788930712d9d3c1f",
+      "titre": {
+        "fr": "Optimisation et implémentation des systèmes de mémoire et de stockage"
+      },
+      "description": {
+        "fr": "Avec l'essor de l'analyse des systèmes de mégadonnées et des applications de réseaux de neurones, l'accès aux systèmes de mémoire et de stockage devient un goulot d'étranglement de la performance. Ce cours aborde l'évolution de l'architecture des ordinateurs (dont les unités de calcul, les dispositifs de mémoire et les dispositifs de stockage) et des systèmes d'exploitation, et explore la relation entre la conception des deux. Il se concentre sur les enjeux d'intégration des diverses architectures et applications actuellement dominantes dans l'industrie et le milieu universitaire et, au moyen de discussions en petits groupes, aide les étudiants à comprendre les différences entre ces architectures.",
+        "en": "With the prevalence of big data system analytics and neural network applications, access to memory and storage systems has become a performance bottleneck. This course starts from the evolution of computer architecture (including computing units, memory devices and storage devices) and of operating systems, and explores the relationship between the design of the two. It focuses on the issues of integrating the various architectures and applications currently mainstream in industry and academia, and uses group discussions to help students understand the differences between these architectures."
+      },
+      "categories": [
+        "systemes",
+        "architecture"
+      ]
+    },
+    "nycu-tw:CSIC30193": {
+      "empreinte": "14f438fc4589fc12",
+      "titre": {
+        "fr": "Systèmes de fichiers avancés"
+      },
+      "description": {
+        "fr": "Ce cours explorera les principes de fonctionnement et la philosophie de conception des systèmes de fichiers et des magasins clé-valeur, en mettant principalement l'accent sur : (1) les périphériques d'entrée-sortie, (2) les bases et la conception des systèmes de fichiers, (3) l'optimisation de la performance et de la fiabilité des systèmes de fichiers, (4) la cohérence des systèmes de fichiers et les mécanismes de reprise après panne, (5) la conception et la gestion des systèmes de fichiers répartis, (6) la conception et les applications des magasins clé-valeur, (7) la sécurité et le contrôle d'accès des systèmes de fichiers, et (8) la virtualisation des systèmes de fichiers et les applications de la conteneurisation. Les étudiants doivent posséder des connaissances de base des systèmes d'exploitation, maîtriser le langage C et connaître les commandes Linux de base. De plus, le cours présentera les tendances de recherche contemporaines et traitera de sujets avancés sur les périphériques de stockage, les systèmes de fichiers ainsi que l'implémentation et les applications des magasins clé-valeur, en particulier dans le contexte d'une gestion des mégadonnées extensible et fiable."
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "nycu-tw:CSIC30194": {
+      "empreinte": "71e93103ecb886bc",
+      "titre": {
+        "fr": "IA physique"
+      },
+      "description": {
+        "fr": "Ces dernières années ont été marquées par des percées remarquables en intelligence artificielle, des grands modèles de langage qui transforment la façon dont les humains interagissent avec l'information aux modèles génératifs capables de créer des images, des vidéos et des mondes virtuels de plus en plus réalistes. Alors que l'IA continue de progresser, la prochaine grande frontière s'étend au-delà du monde numérique : l'IA physique, où des systèmes intelligents perçoivent, raisonnent, prennent des décisions et agissent dans le monde physique. Contrairement aux systèmes d'IA qui fonctionnent principalement dans des espaces numériques, l'IA physique doit affronter la complexité et l'incertitude du monde physique : observations incomplètes, environnements changeants, contraintes d'incarnation, défaillances de capteurs et d'actionneurs, interactions avec les personnes et conséquences associées aux actions physiques. Ce cours présente les fondements et les avancées récentes de l'IA physique sous l'angle du développement, de l'évaluation et du déploiement dans le monde réel. En particulier, à mesure que l'IA s'installe dans le monde physique, nous devons continuellement nous demander : quels défis surgissent quand le système quitte le banc d'essai et entre dans le monde réel? Comment évaluer un système d'IA physique au-delà des métriques prédéfinies et de la performance de pointe? Comment l'évaluation peut-elle révéler les limites d'un système et, surtout, guider l'inférence, l'amélioration du système et les développements futurs? Résultats d'apprentissage visés : - Expliquer les avancées récentes de l'IA physique - Appliquer le paradigme Sense-Plan-Act (percevoir, planifier, agir) à la navigation et à la manipulation robotiques - Cerner les défis réels du développement et du déploiement de systèmes d'IA physique au-delà des bancs d'essai prédéfinis - Reconnaître le rôle essentiel d'une évaluation qui va au-delà des métriques prédéfinies et de la performance de pointe sur les bancs d'essai - Appliquer les enseignements de l'évaluation pour guider l'inférence et l'amélioration du système, en tirant parti des échecs, des limites et des conditions d'exploitation observés pour raffiner la conception et le comportement du système"
+      },
+      "categories": [
+        "robotique",
+        "ia"
+      ]
+    },
+    "nycu-tw:CSIC30196": {
+      "empreinte": "427c3af03ceed637",
+      "titre": {
+        "fr": "Informatique sociale et conception de médias sociaux"
+      },
+      "description": {
+        "fr": "(Veuillez consulter le site Web du cours pour le plan de cours et l'horaire à jour : https://bit.ly/nycu-social-computing-1142) Ce cours examine le vaste espace de conception des technologies et des systèmes logiciels qui visent à favoriser l'interaction sociale au-delà de l'individu. Le paysage moderne de la technologie sociale s'est élargi pour soutenir la communication et l'interaction entre des personnes avec qui nous entretenons divers types de relations : famille, amis, collègues, connaissances, jusqu'à de parfaits inconnus, des gens aux intérêts et aux opinions communs ou différents. De plus, presque toute notre collaboration et notre coopération liées au travail passent par la technologie. Les technologies qui facilitent les liens sociaux comprennent les plateformes de médias sociaux et les applications de messagerie, comme Facebook, BeReal, Threads, Discord, Slack et Dcard. Ces applications ont adopté différents éléments de conception, dont des systèmes de recommandation algorithmique, des fonctions de réaction (p. ex., aimer, commenter, republier, remixer) et de gestion de l'auditoire (p. ex., « amis proches »), et la prise en charge de différentes modalités de contenu (p. ex., texte, image, vidéo). Il y a aussi une tendance croissante des applications traditionnellement axées sur des besoins instrumentaux, comme le suivi des activités physiques, la gestion des finances et des transactions ou l'écoute de musique, à intégrer des fonctions sociales conçues pour des objectifs d'engagement et de soutien social. Les technologies sociales ayant changé notre façon d'interagir et de créer des liens avec les autres, ces avancées ont apporté à la fois des occasions et des défis, comme les enjeux de vie privée et les préjudices en ligne. Comment concevoir des systèmes d'informatique sociale efficaces et responsables? Ce cours couvre des sujets émergents liés au paysage moderne de la conception des systèmes d'informatique sociale, dont les espaces de conception des applications et des plateformes, et les connaissances de base en sciences sociales et techniques qui les sous-tendent. Vous participerez à des activités pour apprendre les concepts fondamentaux, les mettre en pratique et les appliquer à travers des devoirs et un projet de groupe conçus pour vous aider à acquérir une expérience pratique permettant de comprendre les enjeux actuels du domaine. À la fin de ce cours, vous devriez être capables de : - Relier des concepts de sciences sociales et de technologie à la conception de systèmes d'informatique sociale - Décrire les programmes intellectuels canoniques du CSCW et de l'informatique sociale, et expliquer comment un nouvel article du domaine contribue à un ou plusieurs de ces programmes. - Déterminer comment la conception des systèmes d'informatique sociale peut engendrer des bénéfices et des préjudices sociaux potentiels. - Apporter une contribution savante au domaine du CSCW et de l'informatique sociale, et relier le sujet à vos propres intérêts de recherche."
+      },
+      "categories": [
+        "interfaces"
+      ]
+    },
+    "nycu-tw:CSIC30217": {
+      "empreinte": "632ebdc1e8b325ef",
+      "titre": {
+        "fr": "Recherche sur la cybersécurité et l'IA"
+      },
+      "description": {
+        "fr": "Dans le domaine de la sécurité de l'information, l'arrivée de l'IA augmente les capacités tant de l'équipe bleue, en défense, que de l'équipe rouge, en attaque. Pour l'équipe bleue, l'IA rend la détection plus souple et plus générale; pour l'équipe rouge, l'IA rend le choix des techniques et des chemins d'attaque plus proche de celui d'un humain, voire supérieur. D'un côté comme de l'autre, ne pas utiliser l'IA pour résoudre les problèmes de sécurité place dans une situation d'armes inégales. Au cours de son utilisation, l'IA devient elle-même une surface d'attaque et doit donc aussi être protégée. Ces dernières années, le développement de l'IA a mené à une architecture où le modèle est en arrière-plan et l'agent en avant-plan; les deux peuvent être attaqués, et des modes d'attaque comme l'injection d'invite (prompt injection), semblable à l'injection SQL, sont apparus. Les deux groupes de recherche ci-dessus sont des sujets en vogue en sécurité et en IA. À travers quatre modules (sécurité, IA, IA pour la sécurité et sécurité de l'IA) et un recueil d'articles très pertinents des deux dernières années, ce cours guide les étudiants dans l'élaboration de la proposition (proposal) de leur propre mémoire de maîtrise ou thèse de doctorat. À la mi-session, les étudiants présentent une préproposition assez simple, comprenant le problème, des pistes de solution et une étude comparative, afin de filtrer une première fois les sujets inadéquats; après un changement ou une modification de sujet, celui-ci est arrêté. À la fin de la session, ils présentent une proposition plus détaillée, comprenant la motivation, le contexte, les enjeux, l'énoncé du problème, l'état de l'art, la solution, le plan de réalisation, le plan d'expérimentation, le calendrier et les références, pour ancrer l'étape la plus importante du mémoire ou de la thèse, celle de la proposition. En plus des connaissances et des compétences dans ces quatre domaines, les étudiants apprennent surtout la méthodologie de recherche : comment dégager l'espace des problèmes d'un domaine, classer et comparer les recherches existantes dans cet espace, chercher s'il reste une place suffisante pour une contribution, comparer son travail aux recherches existantes quant aux problèmes et aux orientations de solution, définir et décrire précisément le problème, mettre en valeur et décrire la solution, planifier la réalisation et les expériences, formuler les questions auxquelles répondre, etc.",
+        "en": "With the introduction of AI into the field of information security, both the defending blue team and the attacking red team gain capability. For the blue team, AI makes detection more flexible and general; for the red team, AI makes the choice of techniques and attack paths more human-like, or even better than human. For either side, not using AI to solve security problems leads to a situation of unequal weapons. In the course of using AI, AI itself also becomes an attack surface and therefore also needs to be protected. In recent years, AI development has produced an architecture with the model in the back end and the agent in the front end; both may be attacked, and attack patterns such as prompt injection, similar to SQL injection, have emerged. Research on both of the above is a popular topic in the security and AI fields. Through four units (security, AI, AI for security, and security of AI) and a collection of highly relevant papers from the past two years, this course guides students in developing the proposal for their own master's thesis or doctoral dissertation. At midterm, students give a simpler pre-proposal report, containing the problem, solution ideas, and a comparative survey, to make a first screening of unsuitable topics; after changing or revising the topic, it is finalized. At the end of the term, they give a more detailed proposal report, containing motivation, background, issues, problem statement, survey, solution, implementation plan, experiment plan, schedule, and references, to anchor the most important proposal stage of the thesis. Besides the knowledge and skills of these four fields, students learn research methods, including how to identify the problem space of a field, classify and compare existing research in that space, find out whether there is enough room for a contribution, compare their own work with existing research in problem and solution direction, precisely define and describe the problem, emphasize and describe the solution, plan implementation and experiments, and set the questions to be answered."
+      },
+      "categories": [
+        "securite",
+        "ia"
+      ]
+    },
+    "nycu-tw:EEAC30001": {
+      "empreinte": "4e0fba285f043d1b",
+      "titre": {
+        "fr": "Pratique de l'entrepreneuriat"
+      },
+      "description": {
+        "fr": "Ce cours est conçu pour les étudiants qui pourraient avoir envie de lancer une entreprise maintenant ou plus tard. Nous vous guiderons dans la rédaction d'une proposition d'affaires qui pourra servir à de futures levées de fonds ou à mieux comprendre votre entreprise."
+      },
+      "categories": []
+    },
+    "nycu-tw:EEBM30008": {
+      "empreinte": "08f698d83359c3ac",
+      "titre": {
+        "fr": "Systèmes de microanalyse biomédicale"
+      },
+      "description": {
+        "fr": "Le biolaboratoire sur puce (Bio-LOC) est un dispositif qui intègre plusieurs fonctions de laboratoire sur une seule puce; il traite la manipulation de volumes de fluide extrêmement petits. Le Bio-LOC est étroitement lié à la microfluidique, et la recoupe; celle-ci décrit principalement la physique, la manipulation et l'étude de quantités infimes de fluides. Ces dispositifs sont un sous-ensemble des dispositifs MEMS et sont aussi souvent désignés par « Micro Total Analysis Systems » (μTAS). Plusieurs sujets précis seront enseignés dans ce cours, notamment : 1. Dispositifs microfluidiques, 2. Puces à ADN, 3. Puces à protéines, 4. Nanobiocapteur, 5. Séquençage d'un seul DAN, et al. Le domaine de ce cours couvre la chimie de base, la biochimie, la nanotechnologie, la technologie des semi-conducteurs et les applications de ces sciences multidisciplinaires."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "nycu-tw:EEBM30021": {
+      "empreinte": "25ab1b69aa3037a4",
+      "titre": {
+        "fr": "Prothèses neuronales"
+      },
+      "description": {
+        "fr": "Ce cours présentera les prothèses neuronales, les neurostimulateurs et les techniques de modélisation des prothèses neuronales et des neurostimulateurs. Il présentera aussi des techniques de modélisation de la réponse neuronale. Ce cours couvrira les sujets suivants : (0) Introduction au cerveau et au système nerveux (1) Implants neuronaux et électronique. (2) Introduction aux prothèses neuronales et aux dispositifs de neurostimulation - Implants cochléaires, électrodes, traitement du signal et programmation - Stimulation cérébrale profonde (DBS), chirurgie DBS et programmation - Implants rétiniens - Implants BIONS (neurones bioniques) - Stimulation électrique fonctionnelle - Électrodes à manchon, électrodes neuronales à interface plate (FINE) - Dispositifs divers (si le temps le permet) (3) Introduction aux méthodes de neurosciences computationnelles - Circuits RC - Modèle du câble - Modèle de Hodgkin-Huxley du potentiel d'action - Fonctions d'activation (4) Introduction à la méthode des éléments finis pour étudier la distribution du potentiel électrique dans les neurones et les tissus - Modèles 2D/3D. - Génération du maillage. - Propriétés des matériaux. - Conditions aux limites. - Modèle d'interface électrode-tissu (5) Applications aux problèmes électromagnétiques, de conduction électrique, piézoélectriques, thermiques et d'écoulement des fluides (si le temps le permet) (6) Problèmes de couplage (si le temps le permet) (7) Introduction aux circuits équivalents (si le temps le permet) - Calcul des résistances, condensateurs et inductances équivalents. - Utilisation du programme SPICES. (8) Conception optimale par algorithmes génétiques fondée sur la méthode des éléments finis et les techniques de neurosciences computationnelles (si le temps le permet)."
+      },
+      "categories": []
+    },
+    "nycu-tw:EEBM30022": {
+      "empreinte": "0f6a21b02c9d3ab9",
+      "titre": {
+        "fr": "Techniques de microcontrôle pour les neurosciences"
+      },
+      "description": {
+        "fr": "Le but de ce cours est de faire comprendre aux étudiants les applications actuelles de l'optogénétique, de la chimiogénétique, de la magnétogénétique, de la sonogénétique et de l'imagerie calcique en neurosciences. Il s'agit d'un cours d'introduction à l'optogénétique. Après ce cours, les étudiants seront capables 1) d'illustrer le développement actuel de l'optogénétique, de la chimiogénétique et de la magnétogénétique. 1) de lire et d'analyser la technologie d'imagerie calcique 1) de porter un regard critique sur le développement actuel des technologies de microcontrôle"
+      },
+      "categories": []
+    },
+    "nycu-tw:EEBM30024": {
+      "empreinte": "2cf416a50333ea35",
+      "titre": {
+        "fr": "Introduction aux ultrasons et à leurs applications"
+      },
+      "description": {
+        "fr": "Ce cours couvrira la physique des ultrasons et ses applications biomédicales. En partant de leur génération et de leur propagation, le cours examinera ensuite diverses applications biomédicales des ultrasons."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "nycu-tw:EEBM30026": {
+      "empreinte": "031d2e5601d023fb",
+      "titre": {
+        "fr": "Bioélectricité moderne"
+      },
+      "description": {
+        "fr": "La salle de cours est changée pour EF553A. Il s'agit d'un cours d'introduction à l'électrophysiologie. Il couvre l'origine, la propagation, la mesure et l'analyse de la bioélectricité selon un cadre quantitatif d'ingénierie, et s'étend brièvement à l'électrophysiologie cardiaque et neuronale clinique. L'objectif est de donner aux étudiants en génie une compréhension fondamentale de la bioélectricité en vue de travaux futurs."
+      },
+      "categories": []
+    },
+    "nycu-tw:EEBM30034": {
+      "empreinte": "b4eea40095865284",
+      "titre": {
+        "fr": "Détection biomédicale avancée et médecine gériatrique"
+      },
+      "description": {
+        "fr": "Les cours de cette session seront donnés en ligne (09:30～12:00). Lien : 1. Ce cours porte sur l'ensemble des principes de détection, la conception et la fabrication des capteurs médicaux, et leurs diverses applications. 2. Permettre aux étudiants d'analyser et de concevoir la stratégie et les méthodes de détection de molécules et de matériaux biomédicaux. 3. Comprendre la composition, la conception et le développement des capteurs et de la thérapie des tumeurs. 4. Renforcer le lien et l'intégration entre la théorie, la conception et la fabrication des biocapteurs et l'oncologie au moyen d'une présentation orale et d'un rapport sur article portant sur un sujet spécial en capteurs et en oncologie."
+      },
+      "categories": []
+    },
+    "nycu-tw:EECM30018": {
+      "empreinte": "02f4d61fcbdb36b5",
+      "titre": {
+        "fr": "Théorie des antennes"
+      },
+      "description": null,
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "nycu-tw:EECM30045": {
+      "empreinte": "a7e64385c46005e3",
+      "titre": {
+        "fr": "Traitement numérique du signal"
+      },
+      "description": {
+        "fr": "Les notions fondamentales du traitement des signaux à temps discret (numériques) seront présentées dans ce cours. Les étudiants apprendront à représenter les signaux et les systèmes à temps discret et à les analyser à l'aide d'outils mathématiques, dont la transformée de Fourier à temps discret, la transformée en z et la transformée de Fourier discrète. Des aspects pratiques comme les structures ou les réalisations des systèmes à temps discret, les méthodes de conception de filtres et la transformée de Fourier rapide seront aussi couverts."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:EECM30060": {
+      "empreinte": "7abf299ac3400178",
+      "titre": {
+        "fr": "Apprentissage automatique"
+      },
+      "description": {
+        "fr": "Ce cours offre une introduction complète aux concepts et aux méthodes fondamentaux de l'apprentissage automatique, couvrant : (i) les principes de base de l'apprentissage automatique, comme la théorie biais-variance; (ii) les méthodes d'apprentissage non supervisé, dont le regroupement, l'extraction de règles d'association, la détection d'anomalies et l'analyse en composantes principales (PCA); (iii) les techniques d'apprentissage supervisé, dont les arbres de décision, la régression, les machines à vecteurs de support et les réseaux de neurones; (iv) les méthodes d'apprentissage d'ensemble, dont les ensembles par bagging et par boosting; et (v) les paradigmes d'apprentissage modernes, dont l'apprentissage autosupervisé, l'architecture Transformer, le préentraînement à grande échelle et les stratégies de postentraînement comme l'ajustement fin et l'ajustement par instructions."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "nycu-tw:EECM30064": {
+      "empreinte": "f6afe402a6c50594",
+      "titre": {
+        "fr": "Apprentissage profond"
+      },
+      "description": {
+        "fr": "L'apprentissage profond est une branche de l'apprentissage automatique qui reçoit depuis peu beaucoup d'attention en raison de ses performances à la fine pointe. L'apprentissage profond a été largement appliqué à de nombreux domaines comme la vision par ordinateur, la reconnaissance de la parole, le traitement du langage naturel, la bio-informatique et les réseaux sans fil. Dans ce cours, nous présenterons diverses architectures et techniques d'apprentissage profond, et discuterons des avancées du domaine au moyen de présentations d'articles (par les étudiants). Les étudiants ont l'occasion de s'exercer à mettre en œuvre l'apprentissage profond en faisant des devoirs de programmation et en l'appliquant à des problèmes réels dans un projet final."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "nycu-tw:EECM30066": {
+      "empreinte": "ec70464db936fc06",
+      "titre": {
+        "fr": "Communications sans fil"
+      },
+      "description": {
+        "fr": "Ce cours présente les bases de la conception et de l'analyse des systèmes de communication sans fil. Les sujets vont du canal de propagation sans fil à la conception et à l'analyse des communications numériques, aux méthodes d'accès multiple, à la planification cellulaire, au MIMO, au NOMA, etc. Les étudiants qui suivent ce cours devraient en particulier apprendre (i) les propriétés de base des canaux sans fil, comme l'évanouissement et la dispersion temporelle; (ii) les communications numériques de base pour les systèmes sans fil, comme l'analyse du BER dans les canaux à évanouissement; (iii) les méthodes qui aident à relever les défis du sans-fil, comme la diversité; (iv) les systèmes sans fil multiusagers et multicellulaires; (v) les techniques sans fil avancées, comme les communications MIMO et D2D; (vi) la capacité d'étudier et d'examiner les systèmes de communication sans fil de pointe, comme les systèmes 5G et 6G."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "nycu-tw:EECM30075": {
+      "empreinte": "9f99b3600729c111",
+      "titre": {
+        "fr": "Mécanique statistique"
+      },
+      "description": {
+        "fr": "Ce cours porte sur la mécanique statistique quantique. Mécanique quantique (535366) et Mécanique statistique (535368) sont des cours combinés pour enseigner la physique quantique. Comme on le sait, la physique quantique est le savoir de base de la science et des technologies modernes. Il peut être difficile pour quiconque d'être un chef de file en nanotechnologies sans une connaissance précise de la physique quantique. Cependant, ce qui est « quantique » paraît bien étrange aux débutants. Ce cours est donc une introduction à la physique quantique pour les étudiants en génie. En particulier, nous nous attaquerons à ce que beaucoup de gens comprennent mal en physique quantique. Par exemple, résoudre l'équation de Schrodinger diffère de connaître la physique quantique. Cela correspond justement à l'essence de la physique quantique. En mécanique quantique (535366), nous traiterons surtout des systèmes à une particule quantique (p. ex., un électron). En mécanique statistique (535368), nous traiterons des systèmes à plusieurs particules quantiques. REMARQUE : il est fortement recommandé de suivre aussi Mécanique statistique (535366). J'illustre : 1) la relation entre la mécanique quantique et l'ingénierie des dispositifs, 2) ce qu'est la fonction d'onde. 3) ce que signifie résoudre l'équation de Schrodinger.--- ce qu'est l'observation. 4) plusieurs méthodes de résolution de l'équation de Schrodinger."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "nycu-tw:EECM30114": {
+      "empreinte": "20a1a22c3351436e",
+      "titre": {
+        "fr": "Traitement adaptatif du signal"
+      },
+      "description": null,
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:EECM30116": {
+      "empreinte": "8c165c8b251f9218",
+      "titre": {
+        "fr": "Mécanique quantique"
+      },
+      "description": {
+        "fr": "Mécanique quantique (535366) et Mécanique statistique (535368) sont des cours combinés pour enseigner la mécanique quantique. Dans ce cours, j'enseignerai la partie d'introduction de la mécanique quantique. J'enseignerai l'autre partie dans Mécanique statistique (535368). Comme on le sait, la physique quantique est le savoir de base de la science et des technologies modernes. Il peut être difficile pour quiconque d'être un chef de file en nanotechnologies sans une connaissance précise de la physique quantique. Cependant, ce qui est « quantique » paraît bien étrange aux débutants. Ce cours est donc une introduction à la physique quantique pour les étudiants en génie. En particulier, nous nous attaquerons à ce que beaucoup de gens comprennent mal en physique quantique. Par exemple, résoudre l'équation de Schrodinger diffère de connaître la physique quantique. Cela correspond justement à l'essence de la physique quantique. En mécanique quantique (535366), nous traiterons surtout des systèmes à une particule quantique (p. ex., un électron). En mécanique statistique (535368), nous traiterons des systèmes à plusieurs particules quantiques. REMARQUE : il est fortement recommandé de suivre aussi Mécanique statistique (535368), pour apprendre les autres 50 %. J'illustre : 1) la relation entre la mécanique quantique et l'ingénierie des dispositifs, 2) ce qu'est la fonction d'onde. 3) ce que signifie résoudre l'équation de Schrodinger.--- ce qu'est l'observation. 4) plusieurs méthodes de résolution de l'équation de Schrodinger."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "nycu-tw:EECM30118": {
+      "empreinte": "f97417d7a28b5d19",
+      "titre": {
+        "fr": "Processus stochastiques"
+      },
+      "description": {
+        "fr": "Transmettre aux étudiants des connaissances sur les processus stochastiques et leurs applications aux communications sans fil et au traitement du signal"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:EECM30144": {
+      "empreinte": "21287c1c62077fa6",
+      "titre": {
+        "fr": "Science et ingénierie des plasmas"
+      },
+      "description": null,
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "nycu-tw:EECM30146": {
+      "empreinte": "0cd77a0f528d5576",
+      "titre": {
+        "fr": "Nanotechnologie verte"
+      },
+      "description": null,
+      "categories": []
+    },
+    "nycu-tw:EECN30095": {
+      "empreinte": "057fbb984e5dbab3",
+      "titre": {
+        "fr": "Traitement numérique du signal"
+      },
+      "description": null,
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:EECN30193": {
+      "empreinte": "89bcd17430ab48ec",
+      "titre": {
+        "fr": "Conception et applications des systèmes VLSI"
+      },
+      "description": {
+        "fr": "Donner aux étudiants des connaissances et des compétences fondamentales en VLSI."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "nycu-tw:EECN30256": {
+      "empreinte": "5830349243122814",
+      "titre": {
+        "fr": "Génie biomédical"
+      },
+      "description": {
+        "fr": "Le but de ce cours est d'étudier diverses orientations et divers domaines de recherche liés au génie biomédical. Nous utiliserons des outils de simulation par ordinateur ou des logiciels de programmation, comme Python, pour nous aider à créer des modèles qui peuvent être utiles à la compréhension de phénomènes biomédicaux et biologiques."
+      },
+      "categories": []
+    },
+    "nycu-tw:EEEC10003": {
+      "empreinte": "9d55c6583478e9a2",
+      "titre": {
+        "fr": "Équations différentielles"
+      },
+      "description": {
+        "fr": "Les équations différentielles sont le langage des sciences quantitatives et de l'ingénierie. Dans ce cours, nous traiterons des équations différentielles du premier ordre et d'ordre supérieur et de leurs applications à la résolution de problèmes pratiques. Des techniques précises faisant appel à l'algèbre linéaire, à l'arithmétique matricielle, aux séries de Fourier et à la transformée de Laplace seront présentées à cette fin."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:EEEC10007": {
+      "empreinte": "bf3fe9baab87b86a",
+      "titre": {
+        "fr": "Probabilités"
+      },
+      "description": {
+        "fr": "Enseigner la théorie et les applications de la théorie des probabilités fondée sur le calcul différentiel et intégral. Les applications de la théorie des probabilités comprennent, sans s'y limiter, les systèmes de communication sans fil, les réseaux informatiques et l'apprentissage automatique."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:EEEC10011": {
+      "empreinte": "84be1d7f585fdef1",
+      "titre": {
+        "fr": "Algèbre linéaire"
+      },
+      "description": {
+        "fr": "Après avoir terminé ce cours, les étudiants seront capables de reconnaître et de résoudre des systèmes faisant intervenir les équations linéaires, les espaces vectoriels, les transformations linéaires, la représentation matricielle des transformations linéaires, les opérateurs linéaires, les valeurs propres et les vecteurs propres, les invariants de similitude et les formes canoniques. Des applications à des problèmes rencontrés en génie électrique seront données tout au long du cours. Préalable : algèbre de base. Contrairement aux années précédentes, le cours magistral de cette session sera COMPLÉTÉ par des vidéos accessibles sur le site Web du cours. Les cours réguliers seront quand même donnés en classe le vendredi. Les travaux seront faits en classe et en groupes formés avant le premier travail. Les travaux seront faits pendant les séances du mercredi."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:EEEC10014": {
+      "empreinte": "6ab58d4d94df4916",
+      "titre": {
+        "fr": "Introduction aux ordinateurs et à la programmation"
+      },
+      "description": null,
+      "categories": [
+        "programmation"
+      ]
+    },
+    "nycu-tw:EEEC10017": {
+      "empreinte": "90fd1bf700a831e5",
+      "titre": {
+        "fr": "Signaux et systèmes"
+      },
+      "description": {
+        "fr": "Ce cours offre une introduction complète aux fondements mathématiques des signaux et des systèmes. Le cours fait le pont entre les abstractions théoriques et les applications pratiques."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:EEEC10025": {
+      "empreinte": "23606c0012c2ee67",
+      "titre": {
+        "fr": "Conception logique"
+      },
+      "description": null,
+      "categories": [
+        "architecture"
+      ]
+    },
+    "nycu-tw:EEEC10035": {
+      "empreinte": "407f311be80e9396",
+      "titre": {
+        "fr": "Électromagnétisme"
+      },
+      "description": {
+        "fr": "La théorie électromagnétique est l'étude des champs et des signaux électriques et magnétiques dans l'espace et le temps. Elle est essentielle à diverses applications du génie électrique. Ce cours présentera une approche unifiée de la théorie électromagnétique fondée sur des postulats. L'accent est mis sur le concept de champ (distribution spatiale de grandeurs physiques) et sur les outils mathématiques importants. Les champs électrostatiques et magnétostatiques dans l'espace sont ensuite étudiés. Les champs variables dans le temps, les équations de Maxwell et les concepts d'ondes électromagnétiques seront présentés à la fin de la session. Ce cours sera divisé en deux modules enseignés respectivement par deux professeurs. Toutes les classes auront le même matériel, le même calendrier et le même barème. Un logiciel (Matlab) pourra être utilisé dans le cours pour améliorer l'apprentissage."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "nycu-tw:EEEC10039": {
+      "empreinte": "7e5033b027bc851c",
+      "titre": {
+        "fr": "Théorie des circuits"
+      },
+      "description": null,
+      "categories": [
+        "circuits"
+      ]
+    },
+    "nycu-tw:EEEC10040": {
+      "empreinte": "03c69bd19db3f017",
+      "titre": {
+        "fr": "Principes de génie biomédical"
+      },
+      "description": {
+        "fr": "Ce cours offre un survol d'introduction au domaine multidisciplinaire du génie biomédical. Les ingénieurs biomédicaux issus du génie électrique doivent comprendre le large éventail de sujets couverts dans ce cours, dont l'anatomie et la physiologie, le génie électrique, le traitement des biosignaux et la bio-instrumentation, la biomécanique, la science des biomatériaux et le génie tissulaire, l'imagerie médicale par rayonnement, ainsi que les questions morales et éthiques. Il vise à faciliter la compréhension par l'étudiant de tous les domaines du génie biomédical afin qu'il puisse apprécier la nature collaborative du domaine. Objectifs du cours : 1. Explorer l'introduction au domaine du génie biomédical et en avoir un aperçu. 2. Comprendre le large éventail de sujets du génie biomédical."
+      },
+      "categories": []
+    },
+    "nycu-tw:EEEC20034": {
+      "empreinte": "82b8715bab5adb35",
+      "titre": {
+        "fr": "Introduction au traitement numérique du signal"
+      },
+      "description": null,
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:EEEC20050": {
+      "empreinte": "3b3811ab85dcd4ea",
+      "titre": {
+        "fr": "Laboratoire de génie biomédical"
+      },
+      "description": null,
+      "categories": []
+    },
+    "nycu-tw:EEEC20082": {
+      "empreinte": "c71f99267e50c323",
+      "titre": {
+        "fr": "Mathématiques discrètes"
+      },
+      "description": {
+        "fr": "Description du cours : Ce cours offre une introduction complète aux mathématiques discrètes, le langage fondamental de l'informatique et du génie de l'information. Contrairement au calcul différentiel et intégral, qui traite des données continues, les mathématiques discrètes portent sur des structures distinctes et séparables. Le programme guide les étudiants à travers la logique et les preuves, l'induction, la théorie des nombres, les relations, la théorie des graphes, les techniques de dénombrement et les automates finis. Les étudiants apprendront à modéliser des problèmes du monde réel à l'aide de structures mathématiques discrètes et à appliquer un raisonnement rigoureux pour résoudre des problèmes de calcul. Objectifs du cours : 1. Rigueur logique : maîtriser le raisonnement logique et diverses techniques de preuve, dont l'induction mathématique, comme base de la pensée algorithmique. 2. Modélisation structurelle : comprendre et appliquer les structures discrètes fondamentales comme les ensembles, les fonctions et les relations. 3. Théorie des nombres : explorer les propriétés des entiers et l'arithmétique modulaire, en particulier leurs applications en cryptographie et en sécurité des réseaux. 4. Théorie des graphes : analyser les réseaux et les arbres, et les appliquer à la résolution de problèmes d'optimisation et de connectivité. 5. Combinatoire : développer des compétences de dénombrement systématique pour analyser la complexité et les probabilités dans les systèmes discrets. 6. Théorie du calcul : présenter les bases de la théorie des automates et des machines à états finis déterministes."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "nycu-tw:EEEC20102": {
+      "empreinte": "3efa3be9222a53bf",
+      "titre": {
+        "fr": "Laboratoire Python pour la science des données et l'apprentissage automatique"
+      },
+      "description": {
+        "fr": "--Entièrement en ligne — aucune rencontre en personne requise — --Les cours sont enregistrés et disponibles sur YouTube (à regarder en tout temps) YouTube --Toutes les deux semaines, vous travaillerez sur un défi de groupe et présenterez vos résultats. --Chaque semaine comprend environ 20 minutes de cours magistral; le reste est consacré aux présentations des étudiants. 20 Description du cours : Ce cours laisse de côté les cours magistraux et les devoirs traditionnels pour se concentrer sur trois choses qui comptent vraiment quand on travaille en apprentissage automatique : le travail d'équipe, l'autoapprentissage et la maîtrise des outils d'IA générative. Toutes les deux semaines, vous recevrez un défi de calcul numérique lié à l'apprentissage automatique, à l'optimisation, à la factorisation de matrices, à la modélisation probabiliste, etc. Vous travaillerez en groupe pour le résoudre et présenterez votre solution en classe. Les tâches sont difficiles exprès. Vous ne pouvez pas les accomplir seuls --&gt; vous devrez compter sur vos coéquipiers et explorer le sujet de façon autonome. Les outils d'IA générative sont encouragés. Ils sont nouveaux, en évolution, et il n'existe pas de mode d'emploi. Ce cours est votre chance de comprendre ce qu'ils peuvent et ne peuvent pas faire. Les étudiants terminent habituellement ce cours avec deux constats : --(1) le travail de groupe est difficile --(2) l'apprentissage automatique dans le monde réel consiste à coder, à déboguer et à résoudre des problèmes que personne n'a résolus pour vous. N'hésitez pas à consulter la liste de lecture de l'an dernier--&gt; lien : https://youtube.com/playlist?list=PLb1V9aVV3FkHNpORbJzpNM_nciM_RxVnp&amp;si=0IU-Pe-nA0wX89Sm !!IMPORTANT!! Occasion de bénévolat : nous avons besoin que 20 % de la classe se porte volontaire comme chefs de groupe. Ils sont essentiels à la réussite de nos projets collaboratifs et, pour encourager la participation, nous offrons un boni ajouté à votre note finale. Si vous souhaitez vous porter volontaire, veuillez m'envoyer un message privé sur Slack ou manifester votre intérêt au premier cours."
+      },
+      "categories": [
+        "ia",
+        "programmation"
+      ]
+    },
+    "nycu-tw:EEEC20112": {
+      "empreinte": "8042d6416010edcd",
+      "titre": {
+        "fr": "Laboratoire Python pour l'apprentissage profond"
+      },
+      "description": {
+        "fr": "📘 ARRÊTEZ DE MAGASINER ET INSCRIVEZ-VOUS À CE COURS! C'est le cours qu'il vous faut! 💻 Entièrement en ligne — aucune rencontre en personne requise 🎥 Les cours sont enregistrés et disponibles sur YouTube (à regarder en tout temps) 🧠 Toutes les deux semaines, vous travaillerez sur un défi de groupe et présenterez vos résultats ❌ Aucun examen final, aucun examen de mi-session, aucun devoir ⏱️ Un engagement de seulement 2 heures par semaine 🗣️ Chaque semaine comprend environ 20 minutes de cours magistral; le reste est consacré aux présentations des étudiants 📘 Description du cours : Ce cours ne repose pas sur l'enseignement traditionnel : il n'y a ni cours magistraux, ni examens, ni devoirs au sens habituel. Il se concentre plutôt sur trois compétences de base dont vous aurez besoin dans le monde réel : travailler en équipe, apprendre par soi-même et utiliser efficacement les outils d'IA générative. Toutes les deux semaines, vous recevrez un défi d'apprentissage profond accompagné d'un encadrement minimal. Vous travaillerez en groupe pour le résoudre et présenterez vos résultats. Quand la tâche est difficile — et elle le sera toujours — la réussite dépend de la collaboration, de l'autonomie et d'une communication claire. De plus, nous encourageons fortement l'utilisation des outils d'IA générative. Il n'y a pas encore de façon standard de les utiliser, et ils évoluent vite. Ce cours vous donne l'espace pour explorer leur potentiel et leurs limites à travers des tâches réelles. Sur le plan technique, le cours couvre tout l'essentiel : DNNs, CNNs, LSTMs, transformeurs, NLP… — tout ce qu'il vous faut pour débuter en apprentissage profond. Vous l'apprendrez en programmant en Python. Les étudiants disent souvent que la plus grande chose qu'ils retiennent du cours est à quel point le travail de groupe est réellement difficile — et à quel point il compte. Consultez la liste de lecture YouTube du cours de l'an dernier https://www.youtube.com/playlist?list=PLb1V9aVV3FkHNpORbJzpNM_nciM_RxVnp"
+      },
+      "categories": [
+        "ia",
+        "programmation"
+      ]
+    },
+    "nycu-tw:EEEC20116": {
+      "empreinte": "43e91be14ab67913",
+      "titre": {
+        "fr": "Introduction à la conception VLSI"
+      },
+      "description": {
+        "fr": "Ce cours vise à transmettre aux étudiants de génie électrique de premier cycle avancé des techniques d'analyse et de conception de systèmes au moyen de la technologie VLSI et des outils de CAO. En partant de la technologie des procédés VLSI et du comportement du transistor, une étude approfondie couvrant la conception des circuits, de la logique et des sous-systèmes sera présentée. À la fin du cours, l'étudiant sera capable de concevoir un circuit intégré au niveau système (SLIC) à partir de la technologie VLSI et des outils de CAO disponibles. Il pourra ainsi travailler au sein d'une équipe de concepteurs ou seul pour respecter des spécifications au niveau système. Le cours offre une introduction complète mais accessible aux modèles de diaphonie et à leur optimisation. Il couvre la réduction de la consommation d'énergie à tous les niveaux d'abstraction, des circuits à l'architecture, et de nouvelles perspectives sur les techniques de conception pour la testabilité (DFT) qui maximisent la qualité malgré des délais plus courts. Il présente aussi en détail les algorithmes qui sous-tendent les logiciels contemporains de conception assistée par ordinateur (CAD) pour le VLSI, afin que les concepteurs puissent comprendre leurs outils, quels que soient ceux qu'ils choisissent. Ce cours comporte principalement 4 sujets essentiels à la pratique de la conception VLSI en tant que discipline de conception de systèmes. Ils sont donnés ci-dessous et seront traités plus en détail pendant les cours et les discussions. 1. Modélisation des transistors et contraintes de conception physique 2. Conception des circuits et de la logique de base 3. Conception des chemins de données et des sous-systèmes 4. Méthodologie de conception pour l'optimisation de l'architecture, les tests et la basse consommation"
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "nycu-tw:EEEC20120": {
+      "empreinte": "beda059e9055ab3c",
+      "titre": {
+        "fr": "Introduction aux communications numériques"
+      },
+      "description": {
+        "fr": "L'objectif principal du cours Introduction aux communications numériques est de donner aux étudiants une solide compréhension des principes fondamentaux qui régissent le fonctionnement et la conception des systèmes de communication numérique. À la fin du cours, on s'attend à ce que les étudiants comprennent les concepts essentiels à la base des systèmes et des normes modernes de communication numérique. De plus, nous visons à ce que les étudiants acquièrent les compétences d'analyse et de conception nécessaires pour évaluer et développer des systèmes de communication numérique."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "nycu-tw:EEEC20121": {
+      "empreinte": "c58e426f21217c5e",
+      "titre": {
+        "fr": "Méthodes numériques pour l'apprentissage automatique"
+      },
+      "description": {
+        "fr": "📘 ARRÊTEZ DE MAGASINER ET INSCRIVEZ-VOUS À CE COURS! C'est le cours qu'il vous faut! 💻 Entièrement en ligne — aucune rencontre en personne requise 🎥 Les cours sont enregistrés et disponibles sur YouTube (à regarder en tout temps) 🧠 Toutes les deux semaines, vous travaillerez sur un défi de groupe et présenterez vos résultats ❌ Aucun examen final, aucun examen de mi-session, aucun devoir ⏱️ Un engagement de seulement 2 heures par semaine 🗣️ Chaque semaine comprend environ 20 minutes de cours magistral; le reste est consacré aux présentations des étudiants 📘 Description du cours : Ce cours laisse de côté les cours magistraux et les devoirs traditionnels pour se concentrer sur trois choses qui comptent vraiment quand on travaille en apprentissage automatique : le travail d'équipe, l'autoapprentissage et la maîtrise des outils d'IA générative. Toutes les deux semaines, vous recevrez un défi de calcul numérique lié à l'apprentissage automatique — optimisation, factorisation de matrices, modélisation probabiliste, etc. Vous travaillerez en groupe pour le résoudre et présenterez votre solution en classe. Les tâches sont difficiles exprès. Vous ne pouvez pas les accomplir seuls — vous devrez compter sur vos coéquipiers et explorer le sujet de façon autonome. Les outils d'IA générative sont encouragés. Ils sont nouveaux, en évolution, et il n'existe pas de mode d'emploi. Ce cours est votre chance de comprendre ce qu'ils peuvent et ne peuvent pas faire. Les étudiants terminent habituellement ce cours avec deux constats : (1) le travail de groupe est difficile, et (2) l'apprentissage automatique dans le monde réel consiste à coder, à déboguer et à résoudre des problèmes que personne n'a résolus pour vous. Consultez la liste de lecture YouTube du cours de la session dernière https://www.youtube.com/playlist?list=PLb1V9aVV3FkHNpORbJzpNM_nciM_RxVnp"
+      },
+      "categories": [
+        "ia",
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:EEEE30005": {
+      "empreinte": "da85f4778cf19201",
+      "titre": {
+        "fr": "Théorie et modélisation des nanostructures à semi-conducteurs"
+      },
+      "description": {
+        "fr": "Nous faisons face à un grand défi en électronique à l'échelle nanométrique. 1) Les technologies des dispositifs électroniques passent des FIN-FET aux NS-FET. Par conséquent, les effets de la mécanique quantique deviennent plus notables dans la physique des dispositifs, en raison du changement de structure et du changement de dimensions. 2) La base actuelle de l'électronique est le modèle de dérive-diffusion, qui a été formulé en supposant des jonctions PN. Jusqu'à quand pourrons-nous nous fier au modèle de dérive-diffusion? 3) Les nouveaux matériaux à adopter dans les transistors avancés nous obligent à avoir davantage de connaissances de base en science des matériaux. 4) La loi de Moore peut-elle se poursuivre? Nous discutons de ces sujets pour les comparer aux technologies actuelles, avec des revues suffisantes."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "nycu-tw:EEEE30026": {
+      "empreinte": "a8afff312effaa0c",
+      "titre": {
+        "fr": "Science des données"
+      },
+      "description": {
+        "fr": "Ce cours offre une introduction complète à la science des données, couvrant : • Traitement du langage naturel (NLP) : une revue de l'évolution du traitement de texte, des notions fondamentales de linguistique à la modélisation moderne du langage. • Fondements mathématiques : une revue des notions essentielles de probabilités et d'algèbre linéaire nécessaires pour comprendre les données de grande dimension et les algorithmes d'apprentissage automatique. • Apprentissage avec des graphes : exploration des méthodes d'apprentissage fondées sur les graphes pour repérer des motifs et faire de l'analyse prédictive sur des données en réseau. • Structures de données et algorithmes évolutifs : étude de la gestion efficace des données au moyen du hachage et du traitement des flux de données. • Mise en œuvre pratique : expérience concrète au moyen de devoirs de programmation qui traduisent les concepts théoriques en code fonctionnel. • Projet de recherche : développement de compétences professionnelles en recherche au moyen d'un projet de groupe collaboratif et apprentissage d'une présentation de recherche formelle."
+      },
+      "categories": [
+        "donnees",
+        "ia"
+      ]
+    },
+    "nycu-tw:EEEE30049": {
+      "empreinte": "79ca976a6679a2d3",
+      "titre": {
+        "fr": "Gouvernance et intelligence artificielle digne de confiance"
+      },
+      "description": {
+        "fr": "Ce cours présente le cadre de gouvernance des systèmes d'intelligence artificielle et les principes de conception digne de confiance, en soulignant les effets des données, des modèles et des décisions des systèmes, à différentes étapes, sur l'équité, la transparence, la vie privée et la sécurité. Le contenu du cours comprend la gouvernance de l'intelligence artificielle (AI Governance), la conception responsable, l'analyse de l'équité et des biais, la transparence et l'explicabilité des modèles, la protection de la vie privée et la sécurité des systèmes. Les étudiants apprendront à évaluer et à concevoir des systèmes d'intelligence artificielle présentant des caractéristiques dignes de confiance, et comprendront en profondeur, par la mise en pratique, comment les choix techniques influencent la confiance des utilisateurs et les effets sur la société.",
+        "en": "This course introduces the governance framework of artificial intelligence systems and the principles of trustworthy design, emphasizing how data, models, and system decisions at different stages affect fairness, transparency, privacy, and security. Course content includes topics such as AI Governance, responsibility-oriented design, fairness and bias analysis, model transparency and explainability, privacy protection, and system security. Students will learn how to evaluate and design artificial intelligence systems with trustworthy properties, and through hands-on work gain a deep understanding of how technical choices affect user trust and social impact."
+      },
+      "categories": [
+        "ia",
+        "securite"
+      ]
+    },
+    "nycu-tw:EEEE30050": {
+      "empreinte": "efac80d4bb9f6af2",
+      "titre": {
+        "fr": "Instrumentation médicale : applications et conception"
+      },
+      "description": {
+        "fr": "Ce cours présente les concepts fondamentaux applicables aux systèmes d'instrumentation biomédicale. Les sujets comprennent les caractéristiques statiques et dynamiques des systèmes de mesure, le processus de conception en ingénierie, les voies de développement commercial, les classifications réglementaires et les normes de sécurité électrique des appareils médicaux. Le cours met l'accent sur les principes pratiques de conception, permettant aux étudiants ayant peu de bagage en électronique de développer des instruments qui ne sont peut-être pas offerts sur le marché. Les étudiants apprendront les principes à la base de divers mécanismes de capteurs, le traitement analogique du signal (dont la conception d'amplificateurs et de filtres), ainsi que l'acquisition, le traitement, le stockage et l'affichage de données numériques à l'aide de microcontrôleurs. Les applications couvertes comprennent les mesures cardiovasculaires et respiratoires, les biocapteurs, l'instrumentation de laboratoire clinique, les systèmes d'imagerie médicale, ainsi que certains dispositifs thérapeutiques et prothétiques. Objectifs du cours : 1. Mettre l'accent sur les principes de conception en ingénierie pour permettre aux étudiants de développer des systèmes d'instrumentation médicale. 2. Offrir une couverture à jour des technologies modernes de capteurs et des techniques de traitement du signal. 3. Présenter les applications contemporaines des microcontrôleurs en instrumentation biomédicale. 4. Présenter des chapitres, des descriptions et des références révisés et à jour reflétant les avancées actuelles. 5. Renforcer les compétences d'analyse et de résolution de problèmes au moyen d'exemples résolus complets. 6. Fournir du matériel d'apprentissage complémentaire sur une page Web d'accompagnement. 7. Offrir un manuel de solutions contenant les solutions complètes de tous les problèmes comme soutien à l'enseignement."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "nycu-tw:EEEO30050": {
+      "empreinte": "25fc2b988f147e38",
+      "titre": {
+        "fr": "Optique géométrique"
+      },
+      "description": {
+        "fr": "Le but de ce cours est de présenter les bases de l'optique géométrique et de faire comprendre son rôle dans les instruments optiques et les systèmes physiques. La première moitié du cours couvre principalement le concept fondamental de l'optique géométrique et ses applications à quelques instruments optiques simples, comme les lentilles et les miroirs. La seconde moitié du cours porte sur les équations des rayons et leurs applications à des instruments optiques plus avancés."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "nycu-tw:EEEO30057": {
+      "empreinte": "318a5ee0e2b38d44",
+      "titre": {
+        "fr": "Propriétés optiques des matériaux"
+      },
+      "description": {
+        "fr": "Ce cours vise à étudier les propriétés optiques des matériaux. Il commence par la description classique de la transmission et de la réflexion optiques, suivie de la description par la mécanique quantique de l'absorption et de l'émission optiques dans les matériaux et de l'effet des excitons. Les matériaux mentionnés tout au long du cours comprennent les semi-conducteurs, les métaux, les matériaux de basse dimension et les matériaux organiques. L'objectif de ce cours est donc d'amener l'étudiant à comprendre le traitement classique de la propagation optique dans les matériaux solides, le traitement quantique de l'absorption et de l'émission dans les matériaux, l'importance de l'exciton dans les matériaux et l'origine des effets optiques non linéaires dans les cristaux."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "nycu-tw:EEEO30100": {
+      "empreinte": "373f16099b6406ae",
+      "titre": {
+        "fr": "Introduction à l'optique quantique"
+      },
+      "description": {
+        "fr": "1. Présenter la théorie quantique de la lumière et de l'interaction lumière-matière. 2. Présenter les mathématiques et la physique nécessaires pour commencer la recherche en optique quantique 3. Discuter des recherches et des technologies actuelles utilisant l'optique quantique. Objectifs : a. Décrire les propriétés quantiques de la lumière et repérer les différences entre la lumière classique et la lumière quantique b. Connaître et savoir calculer les quantités qui mesurent le caractère quantique c. Connaître les avantages de l'optique quantique et ses applications potentielles d. Explorer les recherches récentes en optique quantique"
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "nycu-tw:EEEO30122": {
+      "empreinte": "d18e2a7fb8cb7c39",
+      "titre": {
+        "fr": "Circuits électroniques pour l'affichage"
+      },
+      "description": {
+        "fr": "Faire comprendre aux étudiants les principes de base des circuits électroniques des écrans TFT LCD",
+        "en": "To give students an understanding of the basic electronic circuit principles of TFT LCD displays."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "nycu-tw:EEEO30133": {
+      "empreinte": "b108cf95e608d055",
+      "titre": {
+        "fr": "Méthodes modernes de spectroscopie optique"
+      },
+      "description": {
+        "fr": "La spectroscopie, soit la mesure de l'interaction entre la lumière et la matière, a joué un rôle essentiel dans de vastes applications de notre vie quotidienne. Les avancées dans ce domaine ont contribué au développement des lasers, de la détection de gaz, des capteurs à molécule unique, des télescopes pour la découverte d'exoplanètes, des appareils médicaux, etc. De plus, en tirant parti de la photonique récemment développée, certaines méthodes modernes de spectroscopie optique ont mené à des percées majeures en sciences de l'atmosphère, en télédétection, en miniaturisation des instruments et dans l'exploration de Mars. Pour chaque sujet de ce cours, en plus des concepts théoriques et des techniques expérimentales, nous discuterons aussi d'applications intéressantes. À la fin de ce cours, les étudiants devraient avoir une connaissance de base du domaine, une idée du fonctionnement de la plupart des instruments de spectroscopie et savoir comment lire un article. J'espère aussi que ce cours réunira des étudiants aux intérêts variés ou provenant de parcours différents, et nous nous exercerons à communiquer entre disciplines à partir de notre compréhension de la spectroscopie optique. Ce cours encouragera les étudiants à utiliser l'IA et à exercer leur esprit critique. Avec l'aide de l'IA, les étudiants chercheront la meilleure solution ou l'explication la plus convaincante.https://www.youtube.com/watch?v=vZ1kAuU_ogw"
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "nycu-tw:EEIE30010": {
+      "empreinte": "7d88f4f6028ee3b4",
+      "titre": {
+        "fr": "Physique et dispositifs des semi-conducteurs (I)"
+      },
+      "description": null,
+      "categories": [
+        "circuits"
+      ]
+    },
+    "nycu-tw:EEIE30019": {
+      "empreinte": "1c88f364bfc6326d",
+      "titre": {
+        "fr": "Dispositifs électroniques à l'échelle nanométrique"
+      },
+      "description": {
+        "fr": "Apprendre les dispositifs nanoélectroniques : HBM pour l'IA, CFET vertical empilé jusqu'au nœud 5A, Full Wafer Engine, calcul en mémoire numérique révolutionnaire, etc."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "nycu-tw:EEIE30030": {
+      "empreinte": "f374dcd7448ff0f9",
+      "titre": {
+        "fr": "Systèmes intelligents d'informatique en brouillard et conception"
+      },
+      "description": null,
+      "categories": [
+        "systemes"
+      ]
+    },
+    "nycu-tw:EEIE30032": {
+      "empreinte": "49bb28e0db5a763f",
+      "titre": {
+        "fr": "Théorie de l'optimisation et applications"
+      },
+      "description": {
+        "fr": "Ce cours portera sur l'optimisation convexe, qui a été utilisée pour résoudre efficacement de nombreux problèmes de traitement du signal et de communications, grâce au développement de la méthode des points intérieurs (IPM), en particulier l'algorithme IP primal-dual. Le cours comprendra à la fois 1) la modélisation (formulation) des problèmes, c'est-à-dire reconnaître si un problème est convexe et, si possible, transformer un problème en apparence non convexe en un problème convexe, et 2) l'apprentissage des algorithmes, principalement l'IPM et ses variantes, qui peuvent résoudre efficacement le problème. En raison de la grande quantité de contenu à couvrir, une partie de la matière sera enseignée hors classe par vidéo. Nous ne couvrirons PAS la programmation convexe en nombres entiers ni mixte, ni les problèmes faisant intervenir des fonctions non différentiables, qui peuvent nécessiter le recours aux sous-gradients et aux méthodes de sous-gradient. Des discussions individuelles peuvent toutefois avoir lieu selon les besoins de recherche de l'étudiant. Contrairement aux années précédentes, le cours magistral de cette session sera COMPLÉTÉ par des vidéos accessibles sur le site Web du cours. Les cours réguliers seront quand même donnés en classe le vendredi. Les travaux seront faits en classe et en groupes formés avant le premier travail. Les travaux seront faits pendant les séances du mercredi."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:EEIE30034": {
+      "empreinte": "0f2c097bf2338a03",
+      "titre": {
+        "fr": "Détection et estimation"
+      },
+      "description": {
+        "fr": "Ce cours est considéré comme un cours fondamental en traitement statistique du signal. Les sujets couverts comprendront l'estimation classique et bayésienne. Tests d'hypothèses : théorème de Neyman-Pearson, approche bayésienne et GLRT (si possible)."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:EEIE30037": {
+      "empreinte": "cc9c2d7d78f8e169",
+      "titre": {
+        "fr": "Circuits et systèmes biomédicaux"
+      },
+      "description": {
+        "fr": "Ce cours de cycles supérieurs porte sur l'électronique biomédicale émergente, qui devrait créer des solutions novatrices aux problèmes de santé actuels et poser à la communauté du génie électronique de nouveaux défis pour bâtir de nouveaux ponts aux frontières du génie biomédical. Ce cours s'adresse aux étudiants qui souhaitent se familiariser avec l'électronique biomédicale et qui pourraient ensuite s'engager dans la recherche en électronique et instrumentation biomédicales, ou travailler dans l'industrie de l'électronique biomédicale."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "nycu-tw:EEIE30041": {
+      "empreinte": "e76446942dc6cba4",
+      "titre": {
+        "fr": "Laboratoire de conception de circuits intégrés"
+      },
+      "description": {
+        "fr": "Ce cours vise à transmettre aux étudiants de génie électrique de fin de premier cycle et de cycles supérieurs des techniques de conception de puces VLSI à l'aide d'outils de CAO à la fine pointe. En plus de l'apprentissage des outils de CAO pour la conception de CI axée sur la performance et le coût, un flot de conception descendant et l'environnement associé seront aussi abordés. À la fin du cours, l'étudiant sera capable de concevoir des circuits et des systèmes intégrés selon les approches par bibliothèque de cellules standards et par implantation entièrement sur mesure. Il pourra ainsi travailler au sein d'une équipe de concepteurs ou seul. Le cours commence par les spécifications de conception du système d'une application qui exige de développer du matériel spécifique, des circuits intégrés propres à une application (ASIC) ou des processeurs d'application. Puis, après la présentation de propositions architecturales, une architecture optimale menant à une réalisation performante et économique peut être établie à partir de la fréquence d'échantillonnage et de la fréquence d'horloge du système. Avec l'aide de Verilog-HDL, les concepteurs peuvent décrire leurs conceptions au niveau comportemental ou au niveau structurel. Avant de descendre à la conception de plus bas niveau, il faut faire un plan d'implantation initial pour estimer le style de routage et le rapport de forme des modules, qui fournissent des contraintes de surface pour les conceptions ultérieures. Les blocs partitionnés peuvent ensuite être réalisés de façon hiérarchique et, avec l'aide des outils de synthèse et de placement-routage (P&R), l'implantation physique peut être facilement obtenue si l'on exploite l'approche de conception à base de cellules. Enfin, par la vérification de l'implantation et la simulation après implantation, la conception peut être vérifiée avant la fabrication."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "nycu-tw:EEIE30048": {
+      "empreinte": "253d425b978de36f",
+      "titre": {
+        "fr": "Architecture des ordinateurs"
+      },
+      "description": {
+        "fr": "Ce cours vise à donner aux étudiants une compréhension complète de l'architecture fondamentale des systèmes informatiques modernes. Les étudiants apprendront la structure des modules de base d'un ordinateur et la façon dont ils interagissent. Les compromis de conception, l'évaluation des performances et les tendances futures des systèmes informatiques modernes seront aussi abordés."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "nycu-tw:EEIE30072": {
+      "empreinte": "cc1f8c61b8c1e77f",
+      "titre": {
+        "fr": "Photonique sur silicium"
+      },
+      "description": {
+        "fr": "La photonique sur silicium est un domaine novateur qui unit la photonique et l'électronique pour manipuler la lumière sur une puce photonique. En exploitant les propriétés optiques du silicium, cette technologie permet d'intégrer des composants optiques comme des guides d'ondes, des modulateurs et des détecteurs directement sur des puces de silicium. Cette intégration permet des vitesses de transmission et de traitement des données plus élevées, une consommation d'énergie réduite et des dispositifs compacts. Ce cours vise à donner aux étudiants une compréhension fondamentale de la photonique sur silicium, couvrant des sujets clés comme les applications, les propriétés des dispositifs et les procédés de fabrication. Les étudiants acquerront aussi une expérience pratique en réalisant les fonctions optiques de guides d'ondes au moyen de simulations numériques."
+      },
+      "categories": [
+        "ondes-energie"
+      ]
+    },
+    "nycu-tw:EEIE30075": {
+      "empreinte": "ecb43d65910b57e6",
+      "titre": {
+        "fr": "Conception de puces intelligentes pour l'apprentissage automatique"
+      },
+      "description": {
+        "fr": "La puce d'apprentissage automatique a été largement appliquée ces dernières années à diverses applications de l'informatique en périphérie. C'est une branche des systèmes multiprocesseurs sur puce (MPSoC). Ce cours permettra aux étudiants d'utiliser SystemC pour comprendre et évaluer les mécanismes de fonctionnement des MPSoC. Le cours couvrira d'abord les bases des méthodes de conception de puces d'apprentissage automatique. Il présentera ensuite l'architecture en réseau systolique et l'architecture de réseau sur puce (NoC). Enfin, le cours explorera l'architecture MPSoC et son flot de fonctionnement, afin d'aider les étudiants à comprendre le mécanisme de fonctionnement complet d'un MPSoC d'apprentissage automatique et à le mettre en œuvre avec SystemC."
+      },
+      "categories": [
+        "architecture",
+        "ia"
+      ]
+    },
+    "nycu-tw:EEIE30089": {
+      "empreinte": "62a6cc756d69d1d6",
+      "titre": {
+        "fr": "Fiabilité et physique des défaillances des dispositifs à semi-conducteurs"
+      },
+      "description": null,
+      "categories": [
+        "circuits"
+      ]
+    },
+    "nycu-tw:EEIE30098": {
+      "empreinte": "e5f3ec38bb769415",
+      "titre": {
+        "fr": "Circuits et systèmes de mémoire"
+      },
+      "description": {
+        "fr": "Ce cours a pour but d'apprendre les circuits de mémoire fondamentaux et d'acquérir une compréhension de base de la méthodologie de conception des systèmes de mémoire hiérarchique. La première partie du cours porte sur la conception des circuits de mémoire embarquée, des bascules, des bancs de registres, de la SRAM et de la CAM jusqu'à la DRAM embarquée et à la mémoire non volatile embarquée. Nous discutons ensuite des défis et des techniques de conception de la SRAM à haute performance dans les technologies CMOS nanométriques. Les effets de la miniaturisation, comme la perte de signal due aux fuites et la dégradation de la marge de bruit due à la dispersion de Vt, sont abordés. Les orientations de conception et les techniques de circuits SRAM tolérants aux fuites, à la variation et à la dégradation, pour atténuer diverses contraintes de performance et de fiabilité, sont discutées, des exemples sont donnés et leurs mérites sont examinés. Structures de cellules de rechange pour la SRAM à basse tension. Certains enjeux et possibilités de conception dans les technologies avancées sont illustrés. La deuxième partie du cours couvre les bases de la DRAM et de la NVRAM embarquée. Elle vise à présenter aux étudiants l'idée de base, la structure des cellules et les méthodes de lecture de ces mémoires. La troisième partie du cours traite du système de mémoire hiérarchique sous l'angle des applications, dont l'interface mémoire, la mémoire 3D, la cohérence de la mémoire et le calcul en mémoire."
+      },
+      "categories": [
+        "circuits",
+        "architecture"
+      ]
+    },
+    "nycu-tw:EEIG30001": {
+      "empreinte": "8ce4b13cc5e8411b",
+      "titre": {
+        "fr": "Étude individuelle"
+      },
+      "description": {
+        "fr": "Les étudiants étrangers inscrits aux programmes internationaux de MAÎTRISE de l'EECS DOIVENT suivre ce cours à chaque session. La performance dans l'étude individuelle est évaluée par le directeur de mémoire. Chaque étudiant doit réussir au moins deux cours d'étude individuelle avant l'obtention du diplôme. Les crédits du cours d'étude individuelle ne comptent pas dans les exigences de scolarité."
+      },
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "nycu-tw:EEIG30002": {
+      "empreinte": "28789342ebb86831",
+      "titre": {
+        "fr": "Séminaire"
+      },
+      "description": {
+        "fr": "Ce cours est spécialement conçu pour les étudiants étrangers de cycles supérieurs (maîtrise et doctorat) inscrits aux collèges ECE et CS de la NYCU. TOUTES les présentations de ce cours seront faites en anglais."
+      },
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "nycu-tw:IIAI30013": {
+      "empreinte": "c4018067b6c07072",
+      "titre": {
+        "fr": "Vision par ordinateur"
+      },
+      "description": null,
+      "categories": [
+        "images"
+      ]
+    },
+    "nycu-tw:IIPS30017": {
+      "empreinte": "9722981df6abdc3b",
+      "titre": {
+        "fr": "Introduction aux technologies avancées de fabrication de dispositifs (2)"
+      },
+      "description": {
+        "fr": "Ce cours du deuxième trimestre portera sur les dispositifs émergents (dispositifs à semi-conducteurs d'oxyde, dispositifs 2D, dispositifs à pente abrupte et dispositifs cryogéniques) et les technologies de mémoire (mémoires émergentes et technologies de mémoire 3D)"
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "nycu-tw:IIPS30025": {
+      "empreinte": "2d4f40202166682a",
+      "titre": {
+        "fr": "Dispositifs de mémoire et technologie des procédés"
+      },
+      "description": {
+        "fr": "Aperçu du cours : la mémoire à semi-conducteurs est un composant central des circuits intégrés modernes, largement utilisé dans les systèmes informatiques et les produits électroniques de toutes sortes. Selon leurs caractéristiques de stockage, les mémoires se divisent en mémoires volatiles (Volatile Memory) et en mémoires non volatiles (Non-Volatile Memory). Les mémoires volatiles, comme la mémoire vive statique (Static Random Access Memory, SRAM) et la mémoire vive dynamique (Dynamic Random Access Memory, DRAM), servent principalement au stockage temporaire des données et offrent un accès immédiat très performant pendant le fonctionnement du système. Les mémoires non volatiles, elles, peuvent conserver les données à long terme sans alimentation électrique, grâce à leurs dispositifs à semi-conducteurs et à leurs mécanismes physiques particuliers (comme le stockage de charges dans la grille flottante d'une mémoire flash). Les mémoires non volatiles courantes comprennent les cartes mémoire, les clés USB, la mémoire flash (Flash Memory) et la mémoire morte (Read-Only Memory, ROM). Ce cours présentera en détail la SRAM et la DRAM parmi les mémoires volatiles, ainsi que la ROM et la Flash parmi les mémoires non volatiles, en couvrant surtout leurs principes de fonctionnement, la structure des cellules mémoires de base et les techniques de fabrication, la conception des amplificateurs de lecture, l'architecture des matrices, les procédés et leurs défis. Le cours présentera aussi des technologies de mémoire d'avant-garde (comme la mémoire à changement de phase PCM, la mémoire résistive RRAM, la mémoire magnétique à couple de transfert de spin MRAM, la mémoire ferroélectrique FeRAM, etc.) et examinera et évaluera en profondeur leurs principes de fonctionnement, leurs caractéristiques, leurs structures et leurs applications potentielles. Objectifs : ce cours vise à aider les étudiants à maîtriser les applications et l'évolution technologique des dispositifs de mémoire actuels et futurs; en retraçant l'évolution des technologies de mémoire et les défis de la miniaturisation, il les amène à comprendre en profondeur les principes de base, la conception des structures, les procédés, les avantages et les inconvénients ainsi que les sujets de recherche en vogue des diverses technologies de mémoire émergentes. Ce cours s'adresse aux étudiants intéressés par les tendances de développement des dispositifs de mémoire à l'état solide, en particulier les étudiants des cycles supérieurs ou de quatrième année qui possèdent déjà des bases en physique et en ingénierie des dispositifs à semi-conducteurs.",
+        "en": "Course overview: Semiconductor memory is a core component of modern integrated circuits, widely used in computer systems and all kinds of electronic products. According to their data storage characteristics, memories can be divided into volatile memory and non-volatile memory. Volatile memories such as Static Random Access Memory (SRAM) and Dynamic Random Access Memory (DRAM) are mainly used for temporary data storage, providing high-performance immediate access while the system is running. Non-volatile memory, in contrast, can retain data for a long time without a power supply, thanks to its special semiconductor devices and physical mechanisms (such as charge storage in the floating gate of flash memory). Common non-volatile memories include memory cards, USB flash drives, flash memory, and Read-Only Memory (ROM). This course will introduce in detail SRAM and DRAM among volatile memories, and ROM and Flash among non-volatile memories, focusing on their operating principles, basic memory cell structures and manufacturing technology, sense amplifier design, array architecture, process technology and challenges. The course will also introduce forward-looking memory technologies (such as phase-change memory PCM, resistive memory RRAM, spin-transfer torque magnetic memory MRAM, ferroelectric memory FeRAM) and examine and evaluate in depth their operating principles, characteristics, structures, and potential applications. Objectives: This course aims to help students master the applications and technical development of current and future memory devices; by reviewing the evolution of memory technology and the challenges of scaling, it guides students to understand in depth the basic principles, structural design, process technology, advantages and disadvantages, and current research hot spots of various emerging memory technologies. The course is suitable for students interested in development trends of solid-state memory devices, especially graduate or fourth-year students who already have a foundation in semiconductor device physics and engineering."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "nycu-tw:SCMA10006": {
+      "empreinte": "c3e47b946a9fc58e",
+      "titre": {
+        "fr": "Calcul vectoriel"
+      },
+      "description": {
+        "fr": "Dans ce cours, nous présentons les champs de vecteurs et examinons les théorèmes intégraux en dimensions 2 et 3. Le but de ce cours est d'établir un lien solide entre le calcul différentiel et intégral et les autres cours d'analyse."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:SCMA20015": {
+      "empreinte": "e97e1ecb4f54ffa9",
+      "titre": {
+        "fr": "Théorie fondamentale des graphes"
+      },
+      "description": {
+        "fr": "Il s'agit d'un cours d'introduction à la théorie des graphes. Les concepts de base, les sujets et théorèmes essentiels et les applications à d'autres domaines (dont l'optimisation) seront abordés. On attend des étudiants qu'ils acquièrent une compréhension de base de la théorie des graphes et qu'ils apprennent à modéliser et à résoudre à l'aide de celle-ci des problèmes d'autres disciplines."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "nycu-tw:SCMA20018": {
+      "empreinte": "63090f844269b3a5",
+      "titre": {
+        "fr": "Introduction à l'analyse réelle"
+      },
+      "description": {
+        "fr": "Ce cours offre une introduction à la théorie de la mesure et à l'intégration de Lebesgue, en mettant l'accent à la fois sur la théorie concrète dans les espaces euclidiens et sur la théorie abstraite des espaces mesurés. Les sujets comprennent la mesure de Lebesgue, les fonctions mesurables, l'intégrale de Lebesgue, les théorèmes de convergence, les espaces mesurés abstraits, les modes de convergence, les mesures produits et le théorème de Fubini-Tonelli. Des sujets choisis de la théorie de la différentiation pourront aussi être couverts si le temps le permet. Les principaux objectifs sont de développer une compréhension rigoureuse de la mesure et de l'intégration, d'apprendre les outils standards de l'analyse réelle moderne et de préparer les étudiants à des études plus poussées en analyse, en équations aux dérivées partielles, en probabilités et en analyse fonctionnelle."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:SCMA30036": {
+      "empreinte": "c54404bd19889745",
+      "titre": {
+        "fr": "Introduction à la combinatoire"
+      },
+      "description": {
+        "fr": "Il s'agit d'un cours d'introduction à la combinatoire de niveau des cycles supérieurs, qui est un cours obligatoire du programme de cycles supérieurs en combinatoire et comprend la moitié du programme de l'examen de qualification de doctorat en combinatoire (l'autre moitié provenant de « Théorie des graphes »). Les sujets comprennent la combinatoire énumérative, la combinatoire extrémale et plusieurs structures combinatoires fondamentales. Si le temps le permet, des méthodes d'autres domaines comme les probabilités, l'algèbre (linéaire) et la géométrie/topologie discrètes sont aussi abordées."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "nycu-tw:SCMA30050": {
+      "empreinte": "cac0ff51eb7ddde6",
+      "titre": {
+        "fr": "Processus stochastiques"
+      },
+      "description": {
+        "fr": "Les processus stochastiques apparaissent largement dans une partie des sciences, de la finance et des sciences sociales. Le but de ce cours est de comprendre les processus stochastiques d'un point de vue théorique et de se familiariser avec la façon de les manipuler au niveau de base. Le cours sera considéré comme une application de la théorie des probabilités et de la théorie avancée des probabilités. Nous supposons donc que les étudiants sont déjà familiers avec la théorie des probabilités fondée sur la théorie de la mesure."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:SCMA30066": {
+      "empreinte": "b7c1d6d1257c794c",
+      "titre": {
+        "fr": "Sujets en mathématiques discrètes"
+      },
+      "description": {
+        "fr": "Le but de ce cours est d'améliorer la capacité de lecture en anglais des étudiants et de développer leurs compétences de présentation en anglais."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "nycu-tw:SCMA30075": {
+      "empreinte": "5ecf72c87819299a",
+      "titre": {
+        "fr": "EDP elliptiques et paraboliques dégénérées"
+      },
+      "description": {
+        "fr": "Le but du cours est de se familiariser avec une partie de la théorie liée aux EDP non linéaires elliptiques et paraboliques dégénérées. Nous nous concentrerons sur le p-laplacien dans le cas elliptique et sur l'équation des milieux poreux dans le cas parabolique."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "nycu-tw:SCMA30084": {
+      "empreinte": "1941e81ace37b628",
+      "titre": {
+        "fr": "Python et algorithmes d'apprentissage automatique"
+      },
+      "description": {
+        "fr": "L'apprentissage automatique s'est montré puissant sur de nombreux problèmes précis. Bien qu'il existe de nombreux progiciels pour accomplir diverses tâches d'apprentissage automatique, nous devons comprendre les relations entre les paramètres et le résultat. Ce cours commence par un survol de l'algèbre linéaire, qui est le fondement de nombreux algorithmes d'apprentissage automatique. Vous apprendrez ensuite la théorie derrière chaque algorithme et la façon de les implémenter à partir de zéro (ce qui devrait être amusant!). Grâce à cette compréhension, vous aurez plus d'assurance pour choisir les modèles, ajuster les hyperparamètres et même concevoir de nouveaux algorithmes."
+      },
+      "categories": [
+        "ia",
+        "programmation"
+      ]
+    }
+  }
+}

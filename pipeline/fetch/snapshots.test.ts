@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { openDb, type Db } from '../db/open.js';
 import { createPoliteFetcher } from './politeFetch.js';
-import { readSnapshot, takeSnapshot } from './snapshots.js';
+import { readSnapshot, savedFileType, takeSnapshot } from './snapshots.js';
 import { startTestServer, type TestServer } from './testServer.js';
 
 let server: TestServer;
@@ -54,9 +54,22 @@ describe('takeSnapshot', () => {
     expect(readSnapshot(s, tmp).toString()).toContain('catalogue');
   });
 
+  it('demande la page en POST quand un formulaire est donné', async () => {
+    const s = await takeSnapshot(db, fetcher, 'ntu-catalogue', `${server.base}/echo`, tmp, { action: 'liste', 'a[b]': '10' });
+    expect(readSnapshot(s, tmp).toString()).toBe('POST application/x-www-form-urlencoded action=liste&a%5Bb%5D=10');
+    expect(s.url).toBe(`${server.base}/echo`);
+  });
+
   it("utilise l'extension pdf pour un contenu PDF", async () => {
     const s = await takeSnapshot(db, fetcher, 'ntu-pdf', `${server.base}/pdf`, tmp);
     expect(s.path).toBe(`ntu-pdf/${s.sha256}.pdf`);
     expect(readSnapshot(s, tmp).toString()).toContain('%PDF');
+  });
+});
+
+describe('savedFileType', () => {
+  it('accepte une copie JSON enregistrée et refuse une extension inconnue', () => {
+    expect(savedFileType('data/saved/x/liste.JSON')).toEqual({ contentType: 'application/json', ext: 'json' });
+    expect(() => savedFileType('liste.xml')).toThrow(/\.json/);
   });
 });

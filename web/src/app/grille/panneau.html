@@ -1,0 +1,163 @@
+<dialog
+  #dialogue
+  aria-labelledby="titre-case"
+  [attr.closedby]="telephone() ? 'any' : null"
+  (cancel)="$event.preventDefault(); fermer.emit()"
+  (keydown.escape)="$event.preventDefault(); fermer.emit()"
+>
+  <header>
+    <div>
+      <h2 #titreCase id="titre-case" tabindex="-1">{{ titre() }}</h2>
+      <p class="secondaire">{{ sousTitre() }}</p>
+    </div>
+    <button type="button" class="bouton" (click)="fermer.emit()">Fermer</button>
+  </header>
+
+  <div class="contenu" tabindex="-1">
+    <app-etat-lecture [lecture]="lectures" quoi="Cours au choix" />
+    @if (place().cours; as cours) {
+      <section class="ton-choix" aria-labelledby="ton-choix">
+        <h3 id="ton-choix">Ton choix&nbsp;: {{ cours.sigle }}</h3>
+        <p>{{ cours.libre ? 'N’importe quel cours de ton université d’accueil.' : cours.titre }}</p>
+        @if (!cours.sansCours) {
+          <fieldset>
+            <legend class="visuellement-cache">{{ cours.sigle }}, dans ta grille</legend>
+            @for (e of etats; track e.libelle) {
+              <label>
+                <input type="radio" name="etat-choix" [checked]="modeChoisi() === e.mode" [disabled]="e.mode === 'echange' && jamais(cours)" (change)="marquer(cours.sigle, e.mode)" />
+                {{ e.libelle }}
+              </label>
+            }
+          </fieldset>
+        }
+        @if (refus(); as r) {
+          <p class="alerte petit avec-icone" role="alert"><app-icone nom="alerte" [taille]="16" />{{ r }}</p>
+        }
+        <button type="button" class="bouton" (click)="retirer(cours.sigle)">Retirer<span class="visuellement-cache"> {{ cours.sigle }}</span></button>
+      </section>
+      <h3>Le remplacer par</h3>
+    }
+    @if (laCase(); as c) {
+      @if (c.libre && !place().cours?.libre) {
+        <section class="libre">
+          <div class="haut">
+            <div>
+              <h3>Cours libre, en échange</h3>
+              <p class="petit secondaire">N’importe quel cours de ton université d’accueil.</p>
+            </div>
+            <button type="button" class="bouton choisir" (click)="choisirLibre()">
+              Choisir<span class="visuellement-cache">&nbsp;: un cours libre</span>
+            </button>
+          </div>
+        </section>
+      }
+      @if (autre(); as nom) {
+        <p>Ton orientation&nbsp;: <strong>{{ nom }}</strong>. Une seule compte.</p>
+        <button type="button" class="bouton" (click)="changerOrientation()">
+          Changer d’orientation (retire {{ dejaOrientation().length }} cours)
+        </button>
+      } @else if (c.orientations.length > 0 && !orientation()) {
+        <p class="petit secondaire">Une seule orientation pour toutes tes cases.</p>
+        <ul>
+          @for (o of c.orientations; track o.nom) {
+            <li class="haut">
+              <div>
+                <strong>{{ o.nom }}</strong>
+                <p class="petit secondaire">{{ resumeOrientation(o) }}</p>
+              </div>
+              <button type="button" class="bouton" (click)="voirOrientation(o.nom)">
+                Voir<span class="visuellement-cache">&nbsp;: {{ o.nom }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      } @else {
+        @if (orientation(); as o) {
+          <div class="orientation">
+            <h3>{{ o.nom }}</h3>
+            @if (dejaOrientation().length > 0) {
+              <button type="button" class="lien" (click)="changerOrientation()">
+                Changer d’orientation (retire {{ dejaOrientation().length }} cours)
+              </button>
+            } @else if (c.orientations.length > 1) {
+              <button type="button" class="lien" (click)="voirOrientation(null)">Toutes les orientations</button>
+            }
+          </div>
+        }
+        @for (b of blocs(); track b.liste.id) {
+          <section>
+            @if (b.libre) {
+              <p class="petit">
+                Pas de liste officielle&nbsp;: voici {{ b.total }} cours connus{{ c.exclus.size > 0 ? ', sans ceux de ta concentration' : '' }}. Poly en accepte d’autres.
+              </p>
+            } @else if (b.liste.intitule; as intitule) {
+              <h3 class="regle">{{ intitule }}</h3>
+            }
+            @if (b.liste.autres.length > 0) {
+              <ul class="autres petit secondaire">
+                @for (a of b.liste.autres; track a) {
+                  <li>{{ a }}</li>
+                }
+              </ul>
+            }
+            @if (b.libre) {
+              <div class="champ">
+                <label for="recherche-case">Sigle ou titre</label>
+                <input id="recherche-case" type="search" autocomplete="off" #r [value]="recherche()" (input)="recherche.set(r.value)" />
+              </div>
+              <p class="visuellement-cache" role="status">{{ b.lignes.length }} cours</p>
+            }
+            <ul>
+              @for (l of b.lignes; track l.cours.sigle) {
+                <li class="cours" [class.choisi]="l.etat.etat === 'choisi'">
+                  <div class="haut">
+                    <div>
+                      <strong>{{ l.cours.sigle }}</strong>&ngsp;
+                      <span class="petit secondaire">{{ l.cours.credits === null ? 'Crédits : Non disponible' : l.cours.credits + ' cr.' }}</span>
+                      <p>{{ l.cours.titre }}</p>
+                    </div>
+                    @if (l.etat.etat !== 'ailleurs') {
+                      <button
+                        type="button"
+                        class="bouton"
+                        [class.choisir]="l.etat.etat === 'possible'"
+                        (click)="l.etat.etat === 'choisi' ? retirer(l.cours.sigle) : choisir(l)"
+                      >
+                        {{ l.etat.etat === 'choisi' ? 'Retirer' : 'Choisir' }}<span class="visuellement-cache">&nbsp;: {{ l.cours.sigle }}</span>
+                      </button>
+                    }
+                  </div>
+                  @if (l.etat.etat === 'ailleurs') {
+                    <p class="petit avec-icone"><app-icone nom="valide" [taille]="16" />{{ texteAilleurs(l.etat.cours) }}</p>
+                  }
+                  <p class="petit" [class.succes]="l.universites" [class.secondaire]="!l.universites">{{ l.couverture }}</p>
+                  <p class="petit secondaire">{{ l.exigences || (l.cours.exigencesNonLues.length ? '' : 'Aucun préalable') }}</p>
+                  @for (e of l.cours.exigencesNonLues; track e) {
+                    <p class="petit secondaire">Exigence écrite par Poly&nbsp;: «&nbsp;{{ e }}&nbsp;»</p>
+                  }
+                </li>
+              } @empty {
+                @if (b.libre) {
+                  <li>Aucun cours au choix connu ne répond à cette recherche.</li>
+                }
+              }
+            </ul>
+          </section>
+        } @empty {
+          <p class="non-disponible">Liste : Non disponible</p>
+        }
+      }
+      @if (dossier.options(); as o) {
+        <footer class="petit secondaire">
+          <app-source [source]="o.source" [libelle]="'Liste officielle de Poly, ' + o.annee" />
+          @if (autreAnnee()) {
+            <p>Celle de ton année d’admission peut être différente.</p>
+          }
+        </footer>
+      }
+    }
+  </div>
+  @if (telephone()) {
+    <app-message />
+  }
+</dialog>

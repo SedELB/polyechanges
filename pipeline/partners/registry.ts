@@ -33,18 +33,32 @@ const universitySchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
   moveOnName: z.string().min(1),
-  countryCode: z.enum(['CN', 'JP', 'KR', 'TW']),
+  countryCode: z.string().regex(/^[A-Z]{2}$/u, 'code de pays ISO 3166-1 alpha-2 en majuscules'),
   city: z.string(),
-  lat: z.number(),
-  lng: z.number(),
+  lat: z.number().min(-90).max(90).nullable(),
+  lng: z.number().min(-180).max(180).nullable(),
   website: z.string(),
   catalogUrl: z.string().nullable(),
-  creditSystem: z.enum(['ECTS', 'local']),
+  creditSystem: z.enum(['ECTS', 'local']).nullable(),
   contactHoursPerCredit: z.number().nullable(),
   terms: z.object({ fall: termDatesSchema.nullable(), spring: termDatesSchema.nullable() }),
   restrictions: z.string().nullable(),
   exchangeContact: z.string().nullable(),
   catalogPublic: z.boolean(),
+  exchange: z
+    .object({
+      places: z.string().min(1).nullable(),
+      applications: z.string().min(1).nullable(),
+      gpa: z.string().min(1).nullable(),
+      languages: z.string().min(1).nullable(),
+      programs: z.string().min(1).nullable(),
+      languageRequirements: z.string().min(1).nullable().optional(),
+      housing: z.string().min(1).nullable().optional(),
+      fallTerm: z.string().min(1).nullable().optional(),
+      winterTerm: z.string().min(1).nullable().optional(),
+      comments: z.string().min(1).nullable().optional(),
+    })
+    .optional(),
   /** Facultatif dans le fichier : absent = aucune source. */
   provenance: z.partialRecord(z.enum(UNIVERSITY_FACTS), provenanceSchema).default({}),
 });
@@ -55,6 +69,9 @@ export function parseUniversities(raw: unknown): University[] {
   for (const u of list) {
     if (ids.has(u.id)) throw new Error(`Identifiant d'université en double : ${u.id}`);
     ids.add(u.id);
+    if ((u.lat === null) !== (u.lng === null)) {
+      throw new Error(`Coordonnées incomplètes pour ${u.id} : latitude et longitude sont toutes deux connues ou toutes deux null`);
+    }
   }
   return list.map((u) => ({ ...u, moveOnName: normalizeName(u.moveOnName) }));
 }

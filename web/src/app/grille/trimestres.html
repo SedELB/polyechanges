@@ -1,0 +1,117 @@
+<div class="choix">
+  <button type="button" class="bouton fleche" aria-label="Trimestre précédent" [disabled]="indice() === 0" (click)="aller(indice() - 1)">
+    <app-icone nom="gauche" />
+  </button>
+  <select #liste aria-label="Trimestre" (change)="aller(+liste.value)">
+    @for (t of trimestres(); track $index) {
+      <option [value]="$index" [selected]="$index === indice()">{{ t.titre }} ({{ t.credits }} cr.)</option>
+    }
+  </select>
+  <button
+    type="button"
+    class="bouton fleche"
+    aria-label="Trimestre suivant"
+    [disabled]="indice() === trimestres().length - 1"
+    (click)="aller(indice() + 1)"
+  >
+    <app-icone nom="droite" />
+  </button>
+</div>
+
+<div class="arrets" aria-hidden="true">
+  @for (t of trimestres(); track $index) {
+    <span [class.ici]="$index === indice()" [class.fait]="fait(t.sigles)"></span>
+  }
+</div>
+
+@for (t of [trimestre()]; track t.titre) {
+  @if (t.sigles.length > 1) {
+    <button type="button" class="bouton tout" (click)="clicTrimestre.emit(t.sigles)">
+      {{ toutCoche(t.sigles) ? 'Tout décocher' : 'Tout cocher' }}<span class="visuellement-cache"> : {{ t.titre }}</span>
+    </button>
+  }
+  <ul class="fiches" [style.--sens]="sens()" (touchstart)="toucher($event)" (touchend)="lacher($event)">
+    @for (e of t.elements; track e.id) {
+      @if (e.cours; as c) {
+        @let m = modeDe(c.sigle);
+        @let place = e.emplacement;
+        <li>
+          <button
+            type="button"
+            class="fiche"
+            [attr.data-sigle]="c.sigle"
+            [class.complete]="m === 'complete'"
+            [class.echange]="m === 'echange'"
+            [attr.data-case]="place?.id"
+            [attr.aria-pressed]="place ? true : m === mode()"
+            (click)="clic.emit(c.sigle)"
+          >
+            <span class="sigle">{{ c.sigle }}</span>
+            <span class="etat">
+              @if (m === 'complete') {
+                <app-icone nom="valide" [taille]="16" />
+              }
+              {{ etat(c) }}
+            </span>
+            <span class="titre">{{ c.titre }}</span>
+            @if (details(c); as d) {
+              <span class="details">{{ d }}</span>
+            }
+            @if (place) {
+              <span class="details">Touche-le pour le retirer</span>
+            }
+          </button>
+          @if (place && !c.sansCours) {
+            <button type="button" class="bouton" [attr.aria-expanded]="caseOuverte() === place.id" (click)="ouvrirCase.emit(place.id)">
+              Changer de cours<span class="visuellement-cache"> : {{ c.sigle }}</span>
+            </button>
+          }
+          @if (avertissement(c.sigle); as a) {
+            <p class="alerte petit avec-icone"><app-icone nom="alerte" [taille]="16" />{{ a }}</p>
+          }
+          @if (refus(); as r) {
+            @if (r.sigle === c.sigle) {
+              <div class="refus" role="alert" #boiteRefus>
+                <p>{{ r.message }}</p>
+                @if (r.source; as s) {
+                  <app-source [source]="s" libelle="Règle du Registrariat" />
+                }
+                <button type="button" class="bouton" (click)="compris(c.sigle)">Compris</button>
+              </div>
+            }
+          }
+        </li>
+      } @else if (seCoche(e.emplacement!.section)) {
+        @let vide = e.emplacement!;
+        @let direct = casesLibres().has(vide.id);
+        <li>
+          <button
+            type="button"
+            class="fiche"
+            [attr.data-case]="vide.id"
+            [attr.aria-pressed]="direct ? false : null"
+            [attr.aria-expanded]="direct ? null : caseOuverte() === vide.id"
+            (click)="ouvrirCase.emit(vide.id)"
+          >
+            <span class="sigle">{{ nomCase(vide) }}</span>
+            @if (vide.credits !== null) {
+              <span class="details">{{ vide.credits }} cr.</span>
+            }
+            @if (!direct) {
+              <span class="titre">Voir les cours possibles</span>
+            }
+          </button>
+        </li>
+      } @else {
+        <li>
+          <app-case
+            [place]="e.emplacement!"
+            [ouverte]="caseOuverte() === e.emplacement!.id"
+            [autre]="casesAutres().has(e.emplacement!.cle)"
+            (ouvrir)="ouvrirCase.emit($event)"
+          />
+        </li>
+      }
+    }
+  </ul>
+}

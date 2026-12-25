@@ -1,0 +1,1284 @@
+{
+  "universite": "centrale-mediterranee-ex-ecole-centrale-marseille-fr",
+  "cours": [
+    {
+      "code": "L3EH2D8K",
+      "titre": "Mathematics - Computer Science - Economics",
+      "credits": null,
+      "heures": "54 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/in-depth-studies-L3K5C0VG/mathematics-computer-science-economics-L3EH2D8K.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The major course unit Mathematics-Computer Science-Economics (MIE) is divided into 3 periods, each period is equal to 4 weeks (18h et 6h d’autonomie). For each period, the student must choose one subcourse offered in one of the following fields: Mathematics, Computer Science or Economics. There is one constraint for the student's choices (except for international credit mobility students such as Erasmus+ students): at the end of the semester the student must have studied subcourses in at least two different fields among Mathematics, Computer Science and Economics. Choice of a course among Mathematics, Computer Science or Economics at each period Period 1 (Temps 1) Period 2 (Temps 2) Period 3 (Temps 3) Mathematics Probability & statistics Variational methods for PDEs and finite elements Introduction to the theory of optimal transport Computer Science Coding and developing in Python Optimization algorithms Scientific Python Economics Applied macroeconomics Economics of bankink: banks role and related risks Business strategy: competition and the market Mathématiques M1 : Probability and statistics Conditional probability and conditional expectation: definition, conditional probability distribution, properties, Bayes formula, martingales Inferential statistics: parametric estimation (maximum likelihood, moment method, regular model and Fisher information, confidence interval, parametric tests (likelihood ratio test) and nonparametric tests (chi-square) M2 : Variational methods for PDEs and finite elements Distributions : definition, convergence, derivative Hilbert space, Sobolev spaces, inequalities (Cauchy-Schwarz, Minkowski), Green formula, semi-norm Variational methods: Lax-Milgram theorem, Galerkin methode (definition, convergence and order). Finite elements: definition, approximation space, convergences for the local approximation and for the global approximation, convergence theorem for the Lagrange finite-element method M3 : Introduction to the theory of optimal transport Monge and Kantorovitch formulations, Kantorovitch duality, c-concave functions, applications in economics: matching equilibrium Wasserstein distance, generalized Wassertsein distance (unbalanced optimal transport) Computational methods: Sinkhorn algorithm, entropic regularization, Benamou-Brenier formulation Computer Science I1 : Coding and developing in Python IT project development methods: code management, test-driven development Advanced object-oriented programming (Python) I2 : Optimization algorithms Linear programming and continuous methods for Operational Research Multi-criteria optimization Combinatorial optimization and approximate solution methods (Monte Carlo, simulated annealing, genetic algorithms, etc.) I3 : Scientific Python Data manipulation and data analysis with Python: libraries Numpy and Scipy Graphs in Python: library Matplotlib Dataframe manipulation and representation: libraries Pandas and Seaborn Image processing: library Scikit-image Economics E1 : Applied macroeconomics Growth, Inflation and Unemployment Economic Fluctuations Modeling of Economic Fluctuations Budgetary Policy and Public Debt Dynamics Monetary Policy E2 : Economics of banking: banks role and related risks Role of banks in the economy Financial intermediation in the face of information asymmetries Bank and banking system fragility Bank regulation: capital, sustainability and central banks E3 : Business strategy: competition and the market Market Ssructures: monopoly, duopoly, and oligopoly Competition: price vs. quantity Price discrimination and the development of effective business strategies to cope with the competition Firm behavior when facing non-fully rational or boundedly rational customers",
+        "plan": "Apply a field of applied mathematics (Probability-Statistics, Finite Elements, Optimal Transport) to applications Design a computer program by implementing the necessary steps with the adequate tools: modeling, algorithms, programming environment in Python Understand advanced economic concepts related to strategic behavior and information asymmetries, particularly as they apply to financial intermediation and macroeconomic policies",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/in-depth-studies-L3K5C0VG/mathematics-computer-science-economics-L3EH2D8K.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "387c24039cd5303dc3cd416eae1050122a4fd89b057f672bf082cc545ade55c3"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3EHZ5PN",
+      "titre": "Telecommunications",
+      "credits": null,
+      "heures": "24 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/elective-courses-L3K5F1AL/menu-1-L3EHOAC5/telecommunications-L3EHZ5PN.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Technological requirements and economic pressure have led telecommunications systems to develop and use the most advanced methods for their design, operation and maintenance. The common objective is the transmission and processing of information: these systems come in many forms more or less close to the end user. The information flow has taken the main place in this field, whose visible face is the development of the Internet and the very high speed, but to which we must add the new generations of data base backup systems. The main goal of this course is to deepen several aspects (information theory, estimation, detection...) related to telecommunications and their evolution. This course will allow students to understand the fundamental mechanisms of telecommunications: to know the best systems and devices available for emitting, transmitting and receiving a signal or information, to choose the signal or information processing techniques that optimize these operations, and to know how to integrate these methods into reliable and economical hardware architectures.",
+        "plan": "At the end of this course, students will be able to understand the concepts of information and their usefulness for coding and telecom, to master the basic principles of processing optimization for telecommunications, to learn to question the choice of system, methods and architecture and to know how to integrate processing methods into reliable and economical hardware architectures. They will also be able to develop a strategic vision and know how to implement it.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/elective-courses-L3K5F1AL/menu-1-L3EHOAC5/telecommunications-L3EHZ5PN.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "e3abd7207e608bd2f102762a07f705a94c863bb96c03014df70726eac3f12c1e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3EI1CHN",
+      "titre": "Analysis and processing of biomedical signals",
+      "credits": null,
+      "heures": "24 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/elective-courses-L3K5F1AL/menu-2-L3EI0L9I/analysis-and-processing-of-biomedical-signals-L3EI1CHN.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The study of biomedical signals and images is a particular field of signal processing. Biomedical signal processing is a discipline that has undergone significant development in recent years. Diagnostic support using signal processing tools plays a key role in the progress of medicine. This course will cover the fundamental aspects of extraction, processing and representation of information contained in signals. The aim is to discover some basic techniques used for the modeling and analysis of biological signals and images, from concrete examples of application of these techniques to the needs of the medical field (electroencephalogram, electrocardiogram, magnetic resonance imaging, nuclear imaging...). To use, but also to adapt different techniques, such as filtering, spectral analysis, time-frequency analysis, estimation, pattern recognition, etc., in order to make the best use of them for the desired applications. Directed work sessions on the use of simulation and analysis software will aim to illustrate the theoretical content of the course by using real and/or simulated data.",
+        "plan": "To enable the general engineer to identify the problems that may arise in signal and image processing for biomedical purposes, and to provide him or her with the essential elements for the extraction, processing and representation of information. Acquire the principles of a scientific approach and new and specific techniques for biomedical signal processing. Master the techniques of processing, analysis and interpretation.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/elective-courses-L3K5F1AL/menu-2-L3EI0L9I/analysis-and-processing-of-biomedical-signals-L3EI1CHN.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "6de75db7fc6287e27c478e31ed678b75eb024d84e1739b1c7c599f5911a09af1"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3EI1MV7",
+      "titre": "Digital control system",
+      "credits": null,
+      "heures": "12 h de cours, 12 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/elective-courses-L3K5F1AL/menu-2-L3EI0L9I/digital-control-system-L3EI1MV7.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Presentation of the methods of synthesis of numerical control laws ensuring the dynamic and static behavior of a system in accordance with the constraints described in a specification. Polynomial methods: methodologies and implementation on a computer. The 3 parts developed are the following: - General concepts and mathematical tools - Methods for studying stability and precision - Methods for the synthesis of digital controllers. The theoretical concepts will be illustrated in TL by the implementation and simulation of multi-physics systems and their associated control.",
+        "plan": "In addition to the electronics and linear automation courses, this course deals with the study of systems and their digital control. Students will be able to participate in the elaboration of specifications and the design of control systems aiming at controlling processes (mechanical, electronic, chemical, ..) by implementing an algorithm in a computer.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/elective-courses-L3K5F1AL/menu-2-L3EI0L9I/digital-control-system-L3EI1MV7.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "5321a54b870bac8c4b8fb30020c2a1df0a1ed1e4d13ba009463a48e1b92879bc"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3EI3UXS",
+      "titre": "Introduction to stochastic process",
+      "credits": null,
+      "heures": "14 h de cours, 6 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/elective-courses-L3K5F1AL/menu-2-L3EI0L9I/introduction-to-stochastic-process-L3EI3UXS.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The goal of this course is to prepare students for advanced courses in probability such as a course in stochastic calculus which is the foundation of financial mathematics or a course in stochastic algorithms which are very present in Statistics, Data Science and Machine Learning. This 30-hour course is broken down into - 7 CM (2h each) = 14h - 5 TD (2h each) = 10h - 3 practical sessions (2h each) under Python = 6h The program treated in this course is the following 1. Conditional expectation, conditional law 2. Filtering, stopping time, player's ruin, Wald identity 3. Martingales in discrete time, stopping theorems, convergence theorems for martingales (Lp, almost surely) 4. Markov chains on countable state spaces, strong Markov property, recurrence, positive recurrence, ergodicity 5. Poisson process: construction, strong Markov property, characterization 6. Markovian processes of jumps: definitions",
+        "plan": "The student will know how to use conditional expectation in different branches of probability. 2. The student will be able to model a number of phenomena by appropriate stochastic processes. 3. The student will be able to recognize the main stochastic processes in discrete time and exploit their properties to give qualitative or quantitative evidence about their behavior in long time.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/elective-courses-L3K5F1AL/menu-2-L3EI0L9I/introduction-to-stochastic-process-L3EI3UXS.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "26afa2947e2f16d73e0e33489a218a57289d603fc39243d77fd7f47cce9b6b0c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3EI8N0L",
+      "titre": "Microcontrollers and their environment",
+      "credits": null,
+      "heures": "14 h de cours, 8 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/elective-courses-L3K5F1AL/menu-3-L3EI4OYI/microcontrollers-and-their-environment-L3EI8N0L.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "You will understand the architecture of a microcontroller system and be able to write a program in assembly or advanced language to implement a microcontroller. You will understand the different functions such as signal acquisition, creation of analog signals for system control, signal transmission under different protocols, ... in various applications such as robotics, control of automated systems, home automation, automotive, aeronautics, ... We will explain how to drive a microcontroller within your real electronic systems such as in robotics, control of acquisition system, 3D printer, automatisms. We will link this course to all the other courses of the training and really implement a signal acquisition and system control. To be really complete, the course will include a part on the design of microcontrollers and the different technologies used to create them. The option will be articulated around courses, and essentially practical applications of design and control of cards on subjects that you can choose and which can come from your associative or personal projects. You will carry out the programming of an embedded system on a kit that you will choose based on Arduino, Raspberry components... At the end of the course you will be able to describe, understand, choose and program a microcontroller hardware and implement it within a system and a specific application.",
+        "plan": "The objective of this option is to introduce you to and familiarise you with the operation and use of microcontrollers, which have now become essential electronic components in electronic and automated systems, particularly embedded systems. The aim is to understand a complex system of sensors and actuators for the Internet of Things (IoT).",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/elective-courses-L3K5F1AL/menu-3-L3EI4OYI/microcontrollers-and-their-environment-L3EI8N0L.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "0b06a22ba387872869c7b10a644fa1e711c6ebbf62dae4b365b218852dcbe861"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3IETAM2",
+      "titre": "Electronic Energy Electrical Automatic",
+      "credits": null,
+      "heures": "26 h de cours, 8 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/electronic-energy-electrical-automatic-L3IETAM2.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Analog electronics: - Linear systems and signals. - Filtering, representation. - Input/output/gain impedances. -Notion of quadrupoles, parameterization, and associations. - Real operational amplifiers. Automation of linear systems: - Introduction to the position of automation in the engineering profession. - Modelling of systems: knowledge model, driving model for systems of order higher than two, identification. - Analysis of the behaviour of looped systems. -Stability study: Algebraic method, Evans locus, frequency method. - Accuracy. - Synthesis of a control from a specification. Digital electronics: - Digital and embedded electronics. - Comparative characteristics of analogue and digital signals. - Design of circuits based on combinational logic, sequential logic and state machine elements. - Memories and microprocessors. - A/D and D/A converters. Electrical power: - Single and three phase, balanced and unbalanced electrical circuits. -Operation and characteristic mechanisms of power electronics components in switching. - Electrical power conversion systems. Microcontrollers: - Basic system architect. - Programming / instruction set. - Microprocessors, microcontrollers and DSP.",
+        "plan": "The E3A core curriculum allows students to acquire and master methods of analysis and synthesis of electronic systems in the broadest sense of the term, enabling them to grasp complex and transdisciplinary problems. In particular, the student will be able to : - master the concepts allowing to establish a specification and to synthesize an assembly by using the appropriate tools. - understand, analyse and design a filtering and amplification system for a real analogue signal, source or sensor. - master the basic tools of Automatic Control, be able to associate the temporal behaviour of a system with a model. - To master the circuits specific to digital electronics, and to be able to put into practice the methods of synthesis of sequential functioning assemblies using memories, finite state machines, and Arithmetic and Logic units. - to know the architecture of a basic system and to present elements of a simple microprocessor-based system. - evaluate the criteria for choosing a D/A and A/D conversion system according to the type of application. - acquire the basic knowledge necessary to understand electrical energy conversion systems by mastering the various functions that make up these systems.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/electronic-energy-electrical-automatic-L3IETAM2.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "966f44a495750bf52467bbb1d1d161bacec51e8d9a1c11e4039dd62f1215a3cb"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3WNMT9S",
+      "titre": "Informatique",
+      "credits": null,
+      "heures": "14 h de cours, 20 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/informatique-L3WNMT9S.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This teaching unit covers: ⁃ The notion of complexity (worst case, average, minimum) ⁃ Graph-like data and associated algorithms (traversal, shortest path, coloring...) ⁃ Tree-like data and associated algorithms (search...) ⁃ Text data and associated algorithms (search, comparison...) ⁃ Dynamic programming ⁃ Data storage and indexing ⁃ Relational algebra ⁃ SQL-type databases ⁃ Basics of programming ⁃ Introduction to object-oriented programming The teaching is divided between lectures, tutorials focused on algorithmic notions and practical work for the implementation with the python language.",
+        "plan": "This course is an introduction to algorithms (trees, graphs, texts), complexity, indexing and databases, which are essential tools for a general engineer. The aim is in particular to bring the students to be able to analyse / model a given problem, to imagine an algorithm allowing to solve it, to question its efficiency, and to implement it concretely by making relevant choices of programming and by using adapted data structures.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/informatique-L3WNMT9S.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "cb48ab956d1b79a6d4e8f809d6cca793f4bb19fd84d1f348c6c9eab099fa8e89"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3WU48J9",
+      "titre": "Mathematics",
+      "credits": null,
+      "heures": "36 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/mathematics-L3WU48J9.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The cours is divided into three distinct parts.The first part addresses the bases of theoretical mathematical analysis, the second part concerns scientific calculus and the last part aims to introduce the bases of probability and basic statistics. Theoretical Mathematical Analysis Differential calculus Optimisation, Lebesgue Integration Fourier transforms Hilbert Space Numerical Analysis Iterative Methods Polynomial Approximation Numerical Integration, Numerical approximation of ordinary differential equations Finite difference method for partial derivative equations Probability and Statistics Basis of probability theory, Real random variables and their distributions (caracteristic function, moment generating function, generating function), moments, Random variable pair and random vectors, independence Random variable sequence and types of convergence, Law of Large Numbers, Centrale Limit Theorem, Statistics : point estimation, estimation by intervals.",
+        "plan": "Know how to mobilize and use basic mathematical approaches in other scientific disciplines Know how to implement numerical methods adapted to a problem Know how to recognize a situation involving randomness and be able to model it, be able to estimate the underlying parameters in simple cases",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/mathematics-L3WU48J9.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "af479f8c9296d30c3f46ed0c07012abf05b91470261d9dfe450e0d4d550446a5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3WU4MVR",
+      "titre": "Waves and Signal",
+      "credits": null,
+      "heures": "34 h de cours, 12 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/waves-and-signal-L3WU4MVR.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "WAVES: This course begins with an introduction to some of the most common equations in Physics, including the wave, diffusion and continuity equations. The study of optical waves then follows from studying Maxwell's equations, first in free space and then in a linear medium. The main properties of electromagnetic wave propagation are described, including polarization, dispersion, refraction and reflection, and diffraction. These concepts are then used to present applications such as waveguides (used for sensors or telecommunications) and imaging systems. The course follows four main blocks: - mathematical background: Fourier theory and the equations of physics ; - Electromagnetic plane waves in free space and polarization; - Material response to electromagnetic waves: dispersion, refraction, reflection and guided waves; - 3D spatial propagation: diffraction and lenses. SIGNAL: This course allows the identification of problems that may be related to signal processing and provides the basic elements of this field. This field is one of the foundations of digital technologies. It presents the principles of a new and specific scientific and technical approach, whose industrial and societal applications are in full expansion. The main concepts covered are - representation of linear systems ; - temporal and spectral representation of deterministic and random signals ; - linear filtering ; - signal digitization and digital signal processing methods.",
+        "plan": "WAVES: - Gain insight into fundamental aspects of wave phenomena, such as the composition of wave packets by Fourier superpositions, the uncertainty relation, and causality. - Understand the physics behind the response of material media to electromagnetic waves and the resulting optical properties of these media. - Be able to describe optical polarization and the physical phenomena that modify it. - Understand the concept of waveguides and their applications, as well as the dispersion effects caused by both their configuration and material properties. - Understand the phenomenon of diffraction in the paraxial regime through the use of the Fresnel propagation formula - Be able to model simple optical systems. SIGNAL: - Know the physical nature of signals and the processes of their digitization. - Know and know how to implement the basic methods of signal processing. - To approach the notion of optimal processing and to master some optimal filtering techniques in the presence of noise. - To carry out a work related to signal processing. - To take advantage of the lessons given in the case of a multidisciplinary project or an autonomous work related to signals.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/waves-and-signal-L3WU4MVR.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "bec2ef48a5bb48b5eac89bbafc2fd4055d4764b4d104f6d79c22548bd541a154"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3X4QJ8H",
+      "titre": "Imagerie et Thérapies par les Ondes",
+      "credits": null,
+      "heures": "36 h de cours, 10 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/parcours-L3X4F0FV/bio-ingenierie-bio-L3X4LKA7/imagerie-et-therapies-par-les-ondes-L3X4QJ8H.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "L'imagerie médicale fait l'objet d'enjeux multiples. Dans le domaine de la santé, l'observation non invasive du corps apporte des informations morphologiques, métaboliques et fonctionnelles, conduisant à des progrès importants en termes de soins et de santé (dépistage) publique. D’un point de vue industriel, le développement de nouvelles modalités a pour conséquence la fabrication d'appareillages de plus en plus sophistiqués et à spécificité accrue. Parcourant une large dynamique (de l’échelle cellulaire à l’échelle macroscopique), nous décrivons les modèles d’interactions ondes-tissus ainsi que leur utilisation en imagerie et en thérapie. Les différentes modalités d'imagerie, des plus conventionnelles aux plus avancées, et les thérapies associées sont mises en perspective. L’objectif est une formation sur les méthodes les plus avancées en imagerie en considérant les fondements physiques afin d’être en mesure d’offrir le meilleur potentiel d’innovation à finalité médicale. Cette Unité d’enseignement se décompose ainsi en deux parties : « Microscopie cellulaire, subcellulaire et imageries optiques » ; « Imagerie médicale et thérapie » ; Contenu détaillé des enseignements dans la documentation en ligne sur le site web de l’école (en français et en anglais).",
+        "plan": "A l’issue de cette Unité d’Enseignement, les élèves auront une bonne connaissance des fondements et des possibilités offertes par l'imagerie médicale (de l’interaction ondes-matière au traitement des données). Compréhension approfondie, d'une part des propriétés physiologiques et des métabolismes ciblés par les différentes modalités, et d’autre part des techniques numériques mises en œuvre, propres à chaque modalité. Ce socle de compétences permettra de répondre efficacement aux besoins diagnostiques et thérapeutiques, avec une appréciation des contraintes médicales.",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/parcours-L3X4F0FV/bio-ingenierie-bio-L3X4LKA7/imagerie-et-therapies-par-les-ondes-L3X4QJ8H.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "d1fb18dc0585586321f055ba568ae8c51478e4d8ff09517939dc32a049850a45"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "L3X4WG4U",
+      "titre": "Mathematical and statistical modeling of complex systems",
+      "credits": null,
+      "heures": "25 h de cours, 21 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/parcours-L3X4F0FV/dynamique-mutations-crises-dmc-L3X4U46G/mathematical-and-statistical-modeling-of-complex-systems-L3X4WG4U.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Mathematical Modeling of Complex Systems I and II (30 hrs: 9-7-14-0) Discrete models, continuous dynamical systems, associated numerical methods; partial differential equations, numerical methods and examples of applications in biology. The Lorenz system: a simple model in meteorology (15 hrs : 10-5-0-0) General introduction (meteorology, Lorenz discovery, Rayleigh-Benard convection and the Lorenz system); Rayleigh-Benard instability (linear stability theory; fundamental equations and Boussinesq approximation; basic flow and linearization of equations; dimensionless equations: Rayleigh and Prandtl numbers; transition from conduction to convection); chaos (notion of attractors and sensitivity to initial conditions; study of the Lorenz system. Numerical simulations of the Lorenz system). Extreme values (19 h : 6-6-7-0) Extreme values, order statistics, domains of attraction of a distribution of extreme values, Hill estimator, Pickands estimator, tails of distribution, behavior of excesses, Pareto law, Gumbel law, Weibull law. Use of R or Matlab software.",
+        "plan": "- Know the theory of discrete and continuous time dynamical systems. - Know the theory of stability. - Know the theory of differential equations. - Know the theory of estimation and detection for extreme phenomena. - Be able to choose the appropriate tools for modeling a phenomenon. - Be able to implement a model with evaluation of the parameters and to illustrate the different behaviors through simulations. - Know how to use or develop appropriate numerical methods to efficiently solve a problem. - Master the computer tools necessary for the numerical implementation of models.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/parcours-L3X4F0FV/dynamique-mutations-crises-dmc-L3X4U46G/mathematical-and-statistical-modeling-of-complex-systems-L3X4WG4U.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "f965a6eac997c8358ae97a961cc00cf4fc4512468e1478ff840b281423b75042"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3X4Z2ZF",
+      "titre": "Economic modeling: growth and sustainable development",
+      "credits": null,
+      "heures": "36 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/parcours-L3X4F0FV/dynamique-mutations-crises-dmc-L3X4U46G/economic-modeling-growth-and-sustainable-development-L3X4Z2ZF.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Part I: Environmental and Resource Economics I. Introduction II. Optimal management of a non-renewable resource stock III. Population models IV. Fishery dynamics V. Environmental policy needs and instruments VI. Management of a stock pollutant, theoretical and numerical analysis Part II: Growth and economic crises I. Introduction: empirical regularities and stylized facts of economic growth II. Exogenous growth models III. introduction to endogenous growth models",
+        "plan": "Part I: Environmental, Resource, and Population Economics This course provides an introduction to the problems of environmental and natural resource economics. Using the dynamic optimization tools studied in the other courses of the course, we cover a set of usual problems in the field: the problem of the manager of a mine, prey-predator models, fisheries models. In addition, a more \"static\" part of the course focuses on the need for regulation (and the tools available) to correct externalities. Part II: Growth and economic crises This course aims to introduce students to the main factors explaining a country's economic growth in the long run. The presentation of these factors is done through empirical evidence and stylized facts, which are used to establish the elements of reflection mobilized during the theoretical modeling of economic growth.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/parcours-L3X4F0FV/dynamique-mutations-crises-dmc-L3X4U46G/economic-modeling-growth-and-sustainable-development-L3X4Z2ZF.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad28e7e42e72f0d5bb4f3a10330ac6ffd83c3cc5f25cfc07ce21b932e6cc3895"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3X4ZJZQ",
+      "titre": "Beyond the model",
+      "credits": null,
+      "heures": "15 h de cours, 10 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/parcours-L3X4F0FV/dynamique-mutations-crises-dmc-L3X4U46G/beyond-the-model-L3X4ZJZQ.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Trend modeling, uncertainty quantification and sensitivity analysis (10 hrs : 5-3-2-0) - Multiple regression: linear and nonparametric methods - Trend modeling: Holt-Winters, ARMA, ARIMA, ... - Quantification of uncertainties: parametric and non-parametric methods, small samples (quick mention of Bayesian methods, Wilks, ...) - Sensitivity analysis: local methods, global methods (GSA) monotonic, non-monotonic, qualitative/quantitative (screening, variance decomposition). Fuzzy control (16 h : 6-2-8-0) The modeling approach and its use to control a system can be difficult to implement if the system is too complex: the aim is therefore to present an alternative approach and, possibly, to compare them. In view of the examples of applications considered in S8, an approach based on fuzzy logic (absence of model of the complex system) is proposed to control the behavior of a complex system. Limits of modeling. Scientific and technical, philosophical, cultural and political aspects (4 h : 4-0-0-0) This module aims to highlight - from several multidisciplinary aspects - the limits of modeling and the always partial character of a model. This module is imagined as lectures given by experts from outside the School. Its exact content will depend on the invited speakers.",
+        "plan": "- Understand and analyze the inherent limitations of each model. - Be able to detect situations in which a model no longer seems to be appropriate. - Know how to analyze and control a complex system without using a model At a more general level, this UE aims to provide students with the skills and knowledge to become aware of the limits of modeling complex systems.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/parcours-L3X4F0FV/dynamique-mutations-crises-dmc-L3X4U46G/beyond-the-model-L3X4ZJZQ.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "84f2600d5f8bfa48a51593a2845fc75d5ae4b19d7348cc919b50c916dd1c056d"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3X5OES9",
+      "titre": "Energie solaire et optimisation thermique des bâtiments",
+      "credits": null,
+      "heures": "34 h de cours, 2 h de TD au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/parcours-L3X4F0FV/energie-durable-ene-L3X56DEJ/energie-solaire-et-optimisation-thermique-des-batiments-L3X5OES9.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Parmi les énergies durables disponibles, l'énergie issue du rayonnement solaire est très abondante et renouvelable. Cette ressource peut être utilisée directement sous forme de chaleur (solaire thermique) ou transformée en électricité (centrales thermiques ou transformation directe en électricité par effet photovoltaïque). En raison de son abondance, l'énergie solaire prend une part de plus en plus importante dans les ressources mondiales. Dans ce cours, nous étudierons les caractéristiques de cette ressource et les technologies qui lui sont associées afin de disposer de tous les outils nécessaires pour concevoir des installations électriques et thermiques. Les connaissances apportées tout au long du cours visent également à comprendre les enjeux socio-économiques et scientifiques actuels. Cette UE se situe au carrefour de plusieurs disciplines : électronique, optique, optronique, physique, thermique. Introduction générale : Enjeux sociétaux Problèmes économiques et techniques, défis Gisement solaire : Aspects physiques Principe du rayonnement solaire, absorption atmosphérique et dépendance locale, temporelle et spectrale de l'irradiance, photométrie. Optimisation de l'irradiance : concentrateurs solaires. Efficacité énergétique (énergie solaire reçue, rayonnement thermique, effet de serre). 3. Capteurs photovoltaïques ** Principe de fonctionnement : Calcul d’une installation photovoltaïque, semi-conducteurs, diodes et effet photovoltaïques ; cellules ; matrices de cellules, adaptation d’impédance, défis à relever (coût, rendement, stockage) ** Filières technologiques : - Silicium Cristallin : mono et polycristallin (Mono-Si, Poly-Si) - cellules en couches minces minérales : a-Si :H, CdTe, CIS, SIGS, a-Si :H, µ-Si, HIT, GaAs. - Cellules organiques et hybrides: principes des cellules organiques, particularité des cellules à pérovskites ** Concepts avancés : Structure de surface, cristaux photoniques, plasmonique, structures quantiques, concentration, … Conclusions et perspectives sur le photovoltaïque : quels espoirs, quels usages futurs ? 4. Thermique ** Capteurs solaires thermiques - Le capteur plan : structure, performances, norme d’essai - Les capteurs sous vide : fonctionnement, durée de vie, applications - Autres capteurs : sans vitrage, applications courantes - Capteurs à concentration : calcul du facteur de concentration, suivi du soleil, température chaudière, rendement, les différents types de centrales thermiques à concentration dans le monde actuel et leur capacité de production d’électricité ** Caractérisation thermique d’un bâtiment et optimisation - Définition et évaluation de la conductance thermique d’un bâtiment - Calcul des consommations de chauffage et d’ECS et positionnement d’un bâtiment dans le cadre du DPE énergétique - Dispositifs économiseurs (, isolation thermique, échangeurs récupérateurs, installations solaires pour le chauffage et/ou l’ECS, matériaux biosourcés, …)",
+        "plan": "A la fin du cours, l'étudiant sera capable de : * calculer le rayonnement solaire sur un point de référence terrestre. * argumenter et choisir une technologie photovoltaïque en fonction du contexte * définir un pré-dimensionnement d'une installation photovoltaïque (centrale solaire ou installation individuelle) * Calculer le rendement d'un capteur plan thermique en fonction de l'application. * Définir les besoins en énergie thermique d'un bâtiment et pré-dimensionner une solution de chauffage et de production d’ECS * Proposer des solutions pour économiser l’énergie et diminuer la production de CO2 du bâtiment",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/parcours-L3X4F0FV/energie-durable-ene-L3X56DEJ/energie-solaire-et-optimisation-thermique-des-batiments-L3X5OES9.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "1106ce558fcdc789c1322a407a51ce3349dfa6059809c29ec5a195a7e15ed0c6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3X602ND",
+      "titre": "Digital Society: Issues and Regulation",
+      "credits": null,
+      "heures": "10 h de cours, 23 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/parcours-L3X4F0FV/sciences-de-l-information-et-societe-numerique-sis-L3X5YQ8W/digital-society-issues-and-regulation-L3X602ND.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This UE is deployed through a study project conducted through teamwork and chosen in consultation with the teaching team. ETHICS : * Research and analysis of the problems and issues raised by the technology * Identification of the actors (companies, institutions, associations, groups...) * Immersion in the work of the identified actors to understand their points of view, their actions and their effects * Reflection/conclusion on the ethical issues highlighted SOCIOLOGY : General framing of the digital society, its genesis and its contemporary dynamics. * Genesis of the Internet and the Web: mapping of actors, their values, and their ideals * Study of the contemporary stakes of the Internet and the Web for democracy * Illectronism and digital inequalities LAW * Regulation of digital actors: intellectual property, protection of privacy, regulation of contracts * Legal regulation of issues related to digital content and flows In addition, the teaching team provides keys to understanding the specific subjects dealt with by the student teams",
+        "plan": "* Understand the emergence of the Internet and the Web as a socio-historical construction. * Understand the complexity of the issues raised by digital technologies in their ethical, social, political and legal dimensions, at the national and international levels. * Identify the actors and the conflicts of norms associated with digital technologies. * Know how to collect and analyze information with logic and method * Understand the environmental issues associated with digital technologies",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/parcours-L3X4F0FV/sciences-de-l-information-et-societe-numerique-sis-L3X5YQ8W/digital-society-issues-and-regulation-L3X602ND.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "00b3c251c717a7045741304cf043ec11bc6ea421a554a261c6558c5cea4e32ce"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3X60F3K",
+      "titre": "Strategic Digital Issues",
+      "credits": null,
+      "heures": "40 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/parcours-L3X4F0FV/sciences-de-l-information-et-societe-numerique-sis-L3X5YQ8W/strategic-digital-issues-L3X60F3K.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Randomness and determinism in science and technology Review of the introduction of randomness in 20th century physics, its consequences and discussion of its role in information processing technologies. Learning and Deep Learning The strategic issues of deep-learning and learning are presented. Computational Neuroscience An introductory course presenting the main issues related to the modeling of information processing in the brain. Human visual perception What are the factors that explain our perception of the world around us? Different aspects will be studied: anatomical, psychological, cognitive. Cryptography Technical and historical overview. Problems of knowledge representation Working on symbolic representations of knowledge and using the notion of heuristics, artificial intelligence (AI) systems allow a correspondence with the real world. Material processing of information Faced with the extremely rapid evolution of electronic components and their technology, every engineer must have a general culture in this field that allows him/her to anticipate and adapt to technological changes. Seminars: External",
+        "plan": "This module draws on different disciplines to present the strategic issues of digital technology. The aim of this teaching is to give students a good knowledge of the stakes, the orders of magnitude, the evolution and the performances in digital and industrial computing. The representation and modeling of knowledge and reasoning are also studied as they are very much used in particular in AI.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/parcours-L3X4F0FV/sciences-de-l-information-et-societe-numerique-sis-L3X5YQ8W/strategic-digital-issues-L3X60F3K.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "04bf07e2bb1ba35a2a3b91b14e0be555c8aa8001239c6d99a97da6eacd3a6804"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3X60WKL",
+      "titre": "Telecommunications, Learning and Information Technology",
+      "credits": null,
+      "heures": "40 h de cours, 6 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/parcours-L3X4F0FV/sciences-de-l-information-et-societe-numerique-sis-L3X5YQ8W/telecommunications-learning-and-information-technology-L3X60WKL.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Digital Microelectronics (6H CM, 4H TD) In a context of continuous evolution of microelectronic technologies, the study of information processing architectures, whatever their origin, is an important aspect of engineering important aspect of engineering training. Information Theory - Applications (14H CM) The goal of this course is to implement the main concepts of information theory by considering some applications such as data compression, data transmission, data storage and processing. A review of the various advanced applications of information theory in telecommunication will also be presented. Telecommunications - Fiber optic telecommunications (4H CM). Network capacity and physical effects during propagation (distortion, noise). - Telecommunications networks (8H CM). Wireless networks (mobile telephony; local, personal and wide area networks; wireless optics) and wired networks (ADSL, PLC); smart grids; Internet of Things for smart-city and smart-home. Display systems (6H CM) Presentation of the essential notions on the science and technology of displays. Learning and neural networks (2H CM, 6H TP: Th. Artières). This module introduces the general principles of statistical learning and neural networks (multi-layer perceptron and convolutional models) for supervised classification and data generation.",
+        "plan": "The objective of this module is to present applications, advanced technologies of processing, analysis, transmission and display of digital data in the broadest sense and the general principles of statistical learning and neural networks. The aim is therefore to present in a transverse vision of the main technologies of components and systems, statistical learning techniques and concrete applications of information theory in the field of digital and telecommunications. The practical and conceptual consequences in other fields of science and in particular in physics will also be discussed (propagation, transmission,..).",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/parcours-L3X4F0FV/sciences-de-l-information-et-societe-numerique-sis-L3X5YQ8W/telecommunications-learning-and-information-technology-L3X60WKL.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "d4bef6d06d310f9e768e3d43a831b807daee1bd7c9fa7b269f9f883c992dca35"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3X617TD",
+      "titre": "Statistical Analysis of Information",
+      "credits": null,
+      "heures": "36 h de cours, 16 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/parcours-L3X4F0FV/sciences-de-l-information-et-societe-numerique-sis-L3X5YQ8W/statistical-analysis-of-information-L3X617TD.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Physical and statistical information extraction. Statistical techniques are particularly well suited for information extraction. Particular attention is paid to numerical data and physical quantities. The topics covered are based on in-depth studies of applied probability, statistics and adapted optimization methods. Techniques for characterizing fluctuations, estimating and analyzing data are covered both in their foundations and their applications. Foundations of information theory and classification. Information theory provides a quantitative measure of the notion of information brought by a message or an observation. The fundamental elements of information theory will be presented not only for its applications in the field of information processing but also by showing the links with other scientific fields and in particular with those of data classification, physics and, more generally, statistics. Notions related to entropy, information, complexity will thus be addressed in a broad perspective. Statistical pattern recognition. The objective of this module is to present the problematic of statistical decision around the objectives of detection, classification with or without a priori probabilistic model. This teaching is structured around practical work to illustrate from examples how the analysis of performances allows to choose among different techniques.",
+        "plan": "The objective is to enable students to acquire the foundations of information theory, physical and statistical information analysis methods, and classification techniques (supervised and unsupervised). The fields of application are those of numerical, physical and pattern recognition.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/parcours-L3X4F0FV/sciences-de-l-information-et-societe-numerique-sis-L3X5YQ8W/statistical-analysis-of-information-L3X617TD.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "749a740b37b46e5230a3cac5b1c4835bbb894c7edcd7451a2d725bfc6e6dacf6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3X61IIU",
+      "titre": "Coding and Retrieval of Information",
+      "credits": null,
+      "heures": "24 h de cours, 16 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/parcours-L3X4F0FV/sciences-de-l-information-et-societe-numerique-sis-L3X5YQ8W/coding-and-retrieval-of-information-L3X61IIU.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Images (4H CM + 8H TP). Human visual perception and TP in image watermarking and image quality using human vision. Quantum Information (6H CM) Quantum Information theory is the result of the mixing of two major theories of the XXth century, namely quantum theory and information theory. The goal of this course is to give a brief overview of this new discipline and to make the difference between theoretical utopias and practical The aim of the course is to give a brief overview of this new discipline and to distinguish between theoretical utopias and practical realizations & thus to apprehend new concepts & a non-classical vision of information. Cryptography (6H CM, 2H CM) Since its invention in antiquity, cryptography has been in constant evolution. It has even recently undergone a profound paradigm shift paradigm shift with the introduction of public key methods. This course is a continuation of the cryptography course of the EU ESN, where an overview of different overview of different techniques. Language C (6H CM, 8H TP) This module aims at giving students an experimental methodology in numerical sciences: - Quality, validity and efficiency in programming (application in C), - Introduction and awareness of numerical computation problems",
+        "plan": "The coding and retrieval of information consists in setting up a system capable of retrieving information (structured, textual, visual, sound.) in order to meet a user's expressed need. The aim of this course is to introduce students to the main methods of searching, recognizing, extracting, formatting, and routing information, while being able to model, choose, and implement the entire system for obtaining relevant information.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/parcours-L3X4F0FV/sciences-de-l-information-et-societe-numerique-sis-L3X5YQ8W/coding-and-retrieval-of-information-L3X61IIU.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "179a42a32c0dc691997d70185b456cacdfe5e36dd0adf31fd2448478da35efea"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3Y980QR",
+      "titre": "Fundamentals of Photonics",
+      "credits": null,
+      "heures": "80 h de cours, 20 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/advanced-options-L3Y97D3S/photonics-images-communicaion-signal-sciences-of-light-picsel-L459G73K/temps-1-L459H0O6/fundamentals-of-photonics-L3Y980QR.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Light generation: This theme will be mainly devoted to the study of Lasers, which are an omnipresent instrument in the industry of the XXIst century. The teaching will begin with the fundamental aspects of laser emission and will conclude with the intervention of industrialists (Thales, Leukos, Amplitude-Systèmes...) on the latest technical developments in pulsed power lasers or white supercontinuum light... Other recent sources (nano-antennas, quantum boxes, nano-diamonds, fluorescent markers) which are useful in a wide variety of fields such as biomedical imaging, quantum cryptography or nanotechnologies... will also be studied. Light propagation : This part will start with a reminder of the fundamental concepts of wave optics (interferometry, diffraction) and electromagnetism (plane waves, polarization, dispersion and causality) in order to study more specific fields such as polarimetry, media (dielectric, chiral, conductive or magnetic) and nonlinear optics. Teaching structure: The lectures/DD will be complemented by experimental lab work: Assembly and adjustment of a pulsed laser, generation of a 2nd harmonic, study of a laser diode, electro- or acousto-optic modulations, polarization and spectroscopy.",
+        "plan": "This course is designed for students who wish to strengthen their knowledge in the fields of photonics, optics and electromagnetism. There are many job opportunities in large corporations as well as in small and medium-sized companies, for jobs ranging from design offices to R&D, in the defense, aeronautics or biomedical sectors... The teaching will be divided into two main themes: (1) the generation and (2) the propagation of light.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/advanced-options-L3Y97D3S/photonics-images-communicaion-signal-sciences-of-light-picsel-L459G73K/temps-1-L459H0O6/fundamentals-of-photonics-L3Y980QR.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "829c57c98136be424e6b67208a986fbc4bf4ef1c594c2a92bddd3bd2d2895606"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "code": "L3Y98EOL",
+      "titre": "Smarts Systems",
+      "credits": null,
+      "heures": "70 h de cours, 14 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/advanced-options-L3Y97D3S/photonics-images-communicaion-signal-sciences-of-light-picsel-L459G73K/temps-1-L459H0O6/smarts-systems-L3Y98EOL.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Intelligent systems are now part of our daily lives as evidenced by the existence of many applications that rely on the paradigms of artificial intelligence (AI). Intelligent systems are systems that include processes, based on several theories to reproduce some human behavior, to perform a task or a set of tasks. This course aims to provide an overview and introduction to the growing and increasingly strategic field of intelligent systems integration. These systems are becoming ubiquitous and can be present in all domains. This course will provide the main fundamentals and technologies of intelligent systems and their integration. Intelligent systems combine the processing of often massive and/or heterogeneous data (Big Data) with sensing, actuation and communication, and are capable of analyzing complex situations, making autonomous decisions, and being predictive and secure. The miniaturization of these systems makes them very energy efficient or even energy autonomous and can communicate with other systems.The course will also describe advances in academia and industry using examples from various industrial sectors. In industry, integrated intelligent system solutions are fundamental elements of the Industry 5.0 ecosystem. The underlying techniques enabling such systems will be described alongside the processes used to create these technologies.",
+        "plan": "- Know the fundamentals of intelligent systems - Know and know how to implement detection, communication and analysis methods - To approach the technologies and master some data processing techniques - Carry out a project related to intelligent systems - Take advantage of the lessons taught in the case of a multidisciplinary project",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/advanced-options-L3Y97D3S/photonics-images-communicaion-signal-sciences-of-light-picsel-L459G73K/temps-1-L459H0O6/smarts-systems-L3Y98EOL.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "ae5f62282bb37faaf063418a69caf9dcffb63e69fcc0c063cf650956bead105c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L3Y9AFQA",
+      "titre": "Telecom et IoT",
+      "credits": null,
+      "heures": "50 h de cours, 30 h de TD, 10 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/photonique-images-communication-signal-sciences-de-la-lumiere-picsel-L459G73K/temps-1-L459H0O6/telecom-et-iot-L3Y9AFQA.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module donne aux élèves les fondements des télécommunications et une bonne compréhension des systèmes, en mettant l’accent sur les applications, ce qui leur permet d’acquérir des compétences solides constituants des systèmes de transmissions numériques, en particulier sans-fil. Outre les systèmes classiques déployés massivement à ce jour, seront abordés les systèmes avancés de communication qui sont considérés comme des niches technologies, notamment en lien avec les applications relevant de l’IoT, et les principaux défis pour le déploiement de ces systèmes. Transmissions numériques : Traitement de l’information pour les systèmes de télécoms; Techniques d’émission et de réception; Milieu (canal) de transmission et les perturbations associées; Protocoles de transmission; Systèmes multi-utilisateurs; Radio intelligente, antennes intelligentes et systèmes MIMO; Consommation énergétique de systèmes/réseaux; Protocoles quantiques de transmission et cryptographie quantique; Sécurité de transmission; Futurs réseaux 6G et Internet tactile; Réseaux non-terrestres : par satellites (Starlink, Oneweb, etc.), HAPs et drones; Communications sous-marines; Étude de marketing, marché des télécoms Applications : Transmissions sans-fil : Téléphonie mobile (en particulier les réseaux 4G, 4G+, 5G et 5G+), réseaux locaux (Wi-Fi), étendus (WiMAX, LPWAN ) et personnels (Bluetooth, Zigbee…); Réseaux de capteurs, réseaux « smart grids »,…; Transmissions filaires : ADSL, courant porteur,...; Communications satellitaires; Communications optiques par fibre, optique sans fil (communications laser, Li-Fi, éclairage intelligent...); IoT industriel et IoT pour les environnements intelligents (smart city et smart home, e-health, usines du futur); WebService et interface avec le Cloud ; Fog networking…",
+        "plan": "L'ingénierie des systèmes de télécommunications sans-fil et d’Internet des objets (IoT) est une expertise qui permet aux futurs diplômés de s’insérer dans ce secteur économique en plein essor notamment avec l’émergence des objets connectés massifs et le déploiement des réseaux 5G. A l'issu de ce cours, les étudiants auront acquis le savoir-faire nécessaire pour mettre en œuvre les technologies de la nouvelle génération des réseaux avec une grande efficacité énergétique et spectrale. Ils pourront faire valoir leurs connaissances dans de nombreuses applications émergentes, en particulier celles relevant des futurs smart-cities et smart-homes. Aussi ils pourront jouer le rôle du conseil pour la mise en place des nouveaux réseaux et sur les technologies à choisir pour interconnecter des devices pour les clients de l’IoT.",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/photonique-images-communication-signal-sciences-de-la-lumiere-picsel-L459G73K/temps-1-L459H0O6/telecom-et-iot-L3Y9AFQA.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "6c91a90b29e45c83fe2a57a1471b39bc07413738c21803a475e59c94d843ebfc"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "code": "L3Y9APNJ",
+      "titre": "Advanced Imaging for Biomedical Applications",
+      "credits": null,
+      "heures": "70 h de cours, 10 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/advanced-options-L3Y97D3S/photonics-images-communicaion-signal-sciences-of-light-picsel-L459G73K/temps-2-L459MQT2/advanced-imaging-for-biomedical-applications-L3Y9APNJ.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction: medical imaging: - Spectral domains, image quality, image formation, x-ray imaging, nuclear imaging, optical imaging (the OCT), laser therapy Basics of IT (Image Processing): - Digital image, filtering, segmentation, restoration and inverse problems. Tomography: 3D image reconstruction Multidimensional image processing : - machine learning and deep learning for classification Geometric optics basic notions of geometrical optics, application to microscopes Physical principles of the organization of a living cell - terms defining living organisms, the interactions involved, the notion of physico-chemical compartmentalization of the cell, its spatio-temporal organization dynamics. - Understand the parameters describing the complexity of living organisms thanks to the instruments (electron microscopy and photonic microscopy) Imaging biological systems : - Cell imaging: The optical Microscope, Fluorescence microscopy, Vibrational microscopies, Superresolution techniques. Advanced optical microscopy techniques, applications - Tissue imaging and biomedical applications: Introduction to biological tissue optics, contrasts, (absorption, fluorescence, scattering), Model of light propagation, Instrumentation and imaging/diagnostic setups examples Biomedical ultrasound imaging Basic principle of ultrasound, quantitative ultrasound imaging, tissue microstructures, principle of elastography, biomarkers, contrast imaging Biophotonic sensors: - Principle of surface and volume plasmon resonance - application to microfluidic imaging and pathogen detection MRI: Magnetic Resonance Imaging - Cerimed (visit) - Basics of MRI: magnetic properties, polarization, resonance, relaxation, image reconstruction - From theory to medical applications through equipment",
+        "plan": "To know the basics of imaging for biomedical and biological applications, from the interaction between waves and matter to the processing of the images obtained. To know different imaging techniques including both the acquisition and the restitution of the image at all scales of life, in vivo or in vitro for applications in biology or medicine. Have an overview of the current and future problems and needs in the sector.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/advanced-options-L3Y97D3S/photonics-images-communicaion-signal-sciences-of-light-picsel-L459G73K/temps-2-L459MQT2/advanced-imaging-for-biomedical-applications-L3Y9APNJ.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "550a6dec14f0c95f6f26d887e4936a26929bdfafba1560e0868d4203ee0c52f4"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "code": "L3Y9AZLK",
+      "titre": "Images: Formation, Perception & Representation",
+      "credits": null,
+      "heures": "70 h de cours, 28 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/advanced-options-L3Y97D3S/photonics-images-communicaion-signal-sciences-of-light-picsel-L459G73K/temps-2-L459MQT2/images-formation-perception-representation-L3Y9AZLK.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Whether in the industrial, medical or scientific fields or in our daily lives, images are at the heart of many systems and applications: - Medical imaging, which plays a key role in the diagnosis, monitoring and treatment of human diseases - Augmented reality and 3D display technologies that transform the way humans interact with their environment - Autonomous systems based on the integration of artificial intelligence and data processing algorithms with vision systems - Observation, risk prevention, and environmental monitoring sources from on-board (UAV) or satellite imagery - Industrial vision for quality control, observation in hostile environments, robotics... The course is structured in several parts: - Physical basis of imaging - Image sensors - Visual perception - Display systems - Noise, estimation and learning, -Image processing The courses will be complemented by practical work, experimental on the Photonics platform, and digital on PC.",
+        "plan": "The objective of this module is to present the essential links of an imaging chain: from the fundamentals of image formation to the hardware technologies to acquire and then restore the image to humans, through the processing and analysis of images by a machine to extract information. It will provide the basic knowledge of each of the technological bricks of this chain and the fundamental elements concerning human and machine vision. This knowledge can be used to understand, dimension, develop and integrate applications in the field of imaging.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/advanced-options-L3Y97D3S/photonics-images-communicaion-signal-sciences-of-light-picsel-L459G73K/temps-2-L459MQT2/images-formation-perception-representation-L3Y9AZLK.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "9f1055cbf23ef152d3b530b476d91dbba3890a0db8532fa2d116881e1cc3930f"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L43RJY56",
+      "titre": "Waves in mechanics",
+      "credits": null,
+      "heures": "8 h de cours, 8 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/advanced-options-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/parcours-modelisation-mecanique-des-materiaux-et-des-structures-m3s-L45ADYBX/temps-1-L45AEJO2/waves-in-mechanics-L43RJY56.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Lecture review and introduction to wave and vibration phenomena in different media • Introduction of the time dimension in continuum mechanics and consequences -- Notion of wave -- Wave formalism -- Different types of wave equations and solutions • Introduction of boundary conditions -- Standing waves, vibrations -- Eigenmodes • Tools and methods -- Buckingham's Pi theorem and applications -- Fourier transform, DFT, Shannon criterion -- CFL condition • Introduction to nonlinear acoustics -- Constitutive equations in the nonlinear non-viscous case -- Constitutive equations in the viscous nonlinear case -- Applications of nonlinear acoustics",
+        "plan": "• Discover the wide range of common phenomena related to waves and vibrations • Be able to understand dynamic phenomena in mechanics (solid, fluid and acoustic) • Know how to distinguish between the notions of wave and vibration and know the formalisms involved • Master the basic theoretical tools related to these notions • Know how to use numerical tools to solve different types of problems",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/advanced-options-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/parcours-modelisation-mecanique-des-materiaux-et-des-structures-m3s-L45ADYBX/temps-1-L45AEJO2/waves-in-mechanics-L43RJY56.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "40dce202ef2101d8dc4c7eedaf7db0ef3189f736e1e14d33f6e20a92eac4cc1a"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L43RW01F",
+      "titre": "Outils numériques pour l'hydromécanique et corrosion",
+      "credits": null,
+      "heures": "16 h de cours, 8 h de TD au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/parcours-genie-mer-gm-L45A36X0/temps-2-L45A7LEO/outils-numeriques-pour-l-hydromecanique-et-corrosion-L43RW01F.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Parcours - Mécanisme de marée - Réfraction de la houle par un fond à faible pente - Résolution du problème de diffraction-radiation - équation de Berkhoff - Vagues longues d'amplitude infinitésimale sur un fond à forte pente - Excitation des eaux portuaires par l'arrivée de vagues longues - Théorie non linéaire des ondes longues en eaux peu profondes - Courant induit par le déferlement des vagues - Cours et travaux dirigés Travaux dirigés en salle informatique - Initiation au mailleur BLUEKENUE. - Exemple de calcul sur le code de propagation spectrale TOMAWAC - Exemple de calcul sur le code de Saint-Venant TELEMAC - Mini projet en classe de conception d'un port pour le calcul de l'agitation dans ARTEMIS - Introduction au logiciel de post-traitement FUDAA-PREPRO",
+        "plan": "Présenter les différentes théories et équations qui servent de base aux codes numériques utilisés dans le génie côtier et donner leurs domaines de validité et leurs limites. Initiation à l'utilisation d'une suite logicielle TELEMAC développée par le laboratoire de recherche d'EDF pour calculer la propagation des vagues et l'agitation qui en résulte dans les zones côtières.",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/parcours-genie-mer-gm-L45A36X0/temps-2-L45A7LEO/outils-numeriques-pour-l-hydromecanique-et-corrosion-L43RW01F.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "c778327d26599a9ad687ebe06f6dfd74117fa2626ed7bdcda288817eeda9eb3f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "L43SA8Y5",
+      "titre": "Structures minces et instabilités",
+      "credits": null,
+      "heures": "16 h de cours, 8 h de TD, 8 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/parcours-modelisation-mecanique-des-materiaux-et-des-structures-m3s-L45ADYBX/temps-1-L45AEJO2/structures-minces-et-instabilites-L43SA8Y5.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Rappels d'élastodynamique tridimensionnelle (cinématique, sthénique, loi de Hooke, équations locales, formulations intégrales) • Modèles de poutres : -- Hypothèses d'Euler-Navier-Bernoulli et de Timoshenko -- Etablissement des modèles -- Théorèmes énergétiques (Ménabréa et Castigliano) -- Dimensionnement en élasticité • Modèles de plaques (Kirchoff-Love et Reissner-Mindlin) • Instabilités des structures minces en compression sous rotations modérées (flambement d'Euler, modèle de von-Karmann).",
+        "plan": "Acquérir les connaissances nécessaires à la compréhension des modèles de structures (hypothèses et cadre d'application), ainsi que les méthodes de dimensionnement associées : • Savoir modéliser et analyser les structures à base de poutres et de plaques • Maîtriser les méthodes de dimensionnement en élasticité linéaire et en flambement",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/parcours-modelisation-mecanique-des-materiaux-et-des-structures-m3s-L45ADYBX/temps-1-L45AEJO2/structures-minces-et-instabilites-L43SA8Y5.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "42c2bbb60514241c37996a5606eaf00372900ed89490d5d213bed6102a972f34"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L43SAKX9",
+      "titre": "Comportement des matériaux - Plasticité",
+      "credits": null,
+      "heures": "14 h de cours, 8 h de TD, 4 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/parcours-modelisation-mecanique-des-materiaux-et-des-structures-m3s-L45ADYBX/temps-1-L45AEJO2/comportement-des-materiaux-plasticite-L43SAKX9.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Mise en évidence sur essais de traction simple • Thermodynamique des processus irréversibles comme cadre d’écriture des modèles de comportement • Trois exemples de modèles d’élasto(visco)-plasticité • Un exemple de modèle d’élasticité-endommagement",
+        "plan": "Dépasser le cadre de l’élasticité linéaire sous hypothèse des petites perturbations : • Découvrir les principaux types de comportements non linéaires des matériaux • Connaître le cadre thermodynamique dans lequel les modèles généraux doivent s’inscrire • Maîtriser plusieurs modèles de comportement",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/parcours-modelisation-mecanique-des-materiaux-et-des-structures-m3s-L45ADYBX/temps-1-L45AEJO2/comportement-des-materiaux-plasticite-L43SAKX9.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "9574254d80fe743efb15c9b8598706b4aab6f05f3b4aad7d02c4b4df1dc11b98"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L43SBG63",
+      "titre": "Outils logiciels en mécanique - Bases",
+      "credits": null,
+      "heures": "8 h de cours, 2 h de TD, 14 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/parcours-modelisation-mecanique-des-materiaux-et-des-structures-m3s-L45ADYBX/temps-1-L45AEJO2/outils-logiciels-en-mecanique-bases-L43SBG63.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Rappels théoriques sur la MEF • Présentation et prise en main du logiciel Abaqus • Traitement de différents problèmes simples (3D volumique, élasticité linéaire) sous forme de TP et d'un Mini-Projet (1 séance avec enseignant et 1 séance en autonomie) • Utilisation d'éléments structuraux (poutres, plaques et coques), en lien avec le cours SMIN",
+        "plan": "L'objectif de cette UE est de maîtriser la méthode des éléments-finis pour résoudre des problèmes simples (matériaux au comportement élastique linéaire, statique) : • Acquérir une vision large des outils logiciels utilisant la méthode des éléments finis en mécanique des solides • Connaître les fondements théoriques de la méthode • Connaître et savoir utiliser la méthode des éléments finis dans un cadre logiciel -- Savoir définir un problème dans un cadre logiciel -- Savoir construire les étapes de la résolution d’un problème dans un cadre logiciel • Savoir analyser et critiquer un résultat de calcul • Connaître les possibilités et limites de la simulation numérique et de ses modèles Les éléments de modélisation et calcul avancés seront abordés dans le cours Outils logiciels en mécanique - Avancé.",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/parcours-modelisation-mecanique-des-materiaux-et-des-structures-m3s-L45ADYBX/temps-1-L45AEJO2/outils-logiciels-en-mecanique-bases-L43SBG63.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "157967f2962b1dae07de67e3e895d9e0826b155cdeffe12325f01e0829f673e3"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L43SH2N3",
+      "titre": "Dynamique des structures",
+      "credits": null,
+      "heures": "16 h de cours, 2 h de TD, 6 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/parcours-modelisation-mecanique-des-materiaux-et-des-structures-m3s-L45ADYBX/temps-3-LWYPX18B/dynamique-des-structures-L43SH2N3.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Modes propres : définition et application aux cas des solides élastiques linéaires, modes acoustiques, modes de ballottement des fluides • Réponses forcées : introduction d'amortissement, calcul de réponses forcées, réduction de modèle par troncature et sous-structuration • Quelques problèmes pratiques : vibrations des rotors, absorbeurs dynamiques • Instabilités dynamiques induites par les écoulements ou le frottement : présentation des mécanismes de divergence, de flottement, de galop • Vibrations non-linéaires : limites de la linéarisation, dépendance fréquence-amplitude, stabilité",
+        "plan": "Acquérir les notions fondamentales autour des oscillations dans les milieux continus (solides et fluides) et les utiliser pour résoudre des problèmes industriels : • Savoir déterminer et exploiter les modes propres d'un milieu continu linéarisé • Savoir calculer des niveaux vibratoires pour des structures de grandes tailles • Connaître les principaux modes d'instabilités dynamiques",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/parcours-modelisation-mecanique-des-materiaux-et-des-structures-m3s-L45ADYBX/temps-3-LWYPX18B/dynamique-des-structures-L43SH2N3.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "5848208c8c1a22a168f395bcd2ab49365ad55617078d3ce032b93b6dd4db1c55"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L43SHHOW",
+      "titre": "Comportement des matériaux - Grandes déformations",
+      "credits": null,
+      "heures": "12 h de cours, 8 h de TD, 4 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/parcours-modelisation-mecanique-des-materiaux-et-des-structures-m3s-L45ADYBX/temps-3-LWYPX18B/comportement-des-materiaux-grandes-deformations-L43SHHOW.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Définition de la cinématique et de la sthénique en grandes déformations • Équations d’équilibre • Réécriture du cadre thermodynamique dans les différentes configurations • Élasticité non linéaire • Modèles hyperélastiques, cas particuliers de l’isotropie et de l’incompressibilité • Quelques exemples de modèles dissipatifs, notions d’états intermédiaires et application aux élastomères",
+        "plan": "Savoir traiter des problèmes en grandes déformations : • Maîtriser les notions de configuration et de mesure de contraintes et de déformations vues en première année adaptées au cadre des grandes déformations • Savoir formuler des lois de comportements en grandes déformations • Savoir mettre en œuvre ces notions dans le cadre d’un logiciel de calcul",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/parcours-modelisation-mecanique-des-materiaux-et-des-structures-m3s-L45ADYBX/temps-3-LWYPX18B/comportement-des-materiaux-grandes-deformations-L43SHHOW.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "5a7b7aeae244e933f1923d4f3886bcdf815ad89f9c51cb56e9fb387ca1ced66e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L43SHV18",
+      "titre": "Outils logiciels en mécanique - Avancé",
+      "credits": null,
+      "heures": "4 h de cours, 20 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/parcours-modelisation-mecanique-des-materiaux-et-des-structures-m3s-L45ADYBX/temps-3-LWYPX18B/outils-logiciels-en-mecanique-avance-L43SHV18.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Gestion avancée des contacts (avec frottement, prise/perte de contact, …) • Mise en œuvre de la plasticité, en lien avec le cours de plasticité • Mise en œuvre des grande déformations, en lien avec le cours sur les grandes déformations • Mise en œuvre de calculs dynamiques, en lien avec le cours de dynamique des structures • Mini-Projet (2 séances avec enseignant et 2 séances en autonomie)",
+        "plan": "Cette UE complète l'UE Outils logiciels en mécanique - Bases. Son objectif est d'amener l'étudiant à maîtriser la méthode des éléments-finis pour résoudre la plupart des problèmes mécaniques qu'il pourra rencontrer par la suite : • Savoir choisir la modélisation appropriée (3D/éléments structuraux, représentation des contacts, comportements des matériaux, ...) • Savoir la mettre en pratique dans un cadre logiciel • Maîtriser les méthodes de résolution d’un problème non linéaire dans ce cadre • Connaître les possibilités et limites de la simulation numérique et de ses modèles • Savoir analyser, critiquer et présenter un résultat de calcul",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/parcours-modelisation-mecanique-des-materiaux-et-des-structures-m3s-L45ADYBX/temps-3-LWYPX18B/outils-logiciels-en-mecanique-avance-L43SHV18.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "7c829ab2a3c3eba018ce479dde62b13555eff0a551dc4fe12add051a699a1a00"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L445NF7D",
+      "titre": "Optimization of structures",
+      "credits": null,
+      "heures": "16 h de cours, 8 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/advanced-options-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/electifs-L45AR9BU/menu-3-L45AY6JF/optimization-of-structures-L445NF7D.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Issues in structure optimization • The main classes of problems • Introduction to the basic theoretical notions of differentiable optimization in finite dimension and to the algorithmic principles of numerical optimization • Introduction to optimal control • Parametric optimization • Geometric optimization • Topological optimization (SIMP, homogenization, penalization) • Handling and parameterization of an industrial code (OptiStruct) • Other methods (level lines, genetic algorithms...) and new trends",
+        "plan": "• Acquire the theoretical bases necessary for the formulation of an optimization problem in structural mechanics • Know and know how to implement the main classes of design problems -- through simple and academic examples; -- through a number of industrial applications by learning a professional optimization software (OptiStruct). • Discover the methods being developed in the field of optimization",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/advanced-options-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/electifs-L45AR9BU/menu-3-L45AY6JF/optimization-of-structures-L445NF7D.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "a5e3d1fdacfb3d82dadad203a621f7576fabafc6f580a995c692f72783a95ec5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L445VKZM",
+      "titre": "Models and decisions",
+      "credits": null,
+      "heures": "72 h de cours, 6 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/advanced-options-L3Y97D3S/data-and-economic-and-financial-decision-making-ddefi-L3Y9ZBK3/temps-1-tronc-commun-L4436G44/models-and-decisions-L445VKZM.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course unit consists of three courses Risk and decision, Statistics and decisions, and Corporate finance, of 24 hours each, and is complemented by the first part of the data project (12 hours course and 9 hours project) devoted to business issues. Risk and decision Risk and expected utility Introduction: diversification and mutualization Risk measure Expected utility Behavioral decision making Decision under risk Decision under uncertainty Time preferences Introduction to financial risk management Statistics and decisions Stochastic processes in discrete and continuous time ARIMA process : definition, existence, characteristics (autocovariance, partial autocovariance) Estimation of ARIMA processes : identification, parameters estimation and validation Extensions : SARIMA, ARCH and GARCH processes Corporate finance The Corporation Introduction to Financial Statements Analysis Financial Decision Making and the Law of One Price The Time Value of Money Interest Rates Investment Decision Rules Capital Markets and The Pricing of Risk Optimal Portfolio Choice and the Capital Asset Pricing Model Capital Structure in a Perfect Market Financial Distress, Managerial Incentives, and Information Raising Equity Capital Data science projects: business issues Evolution and current stakes of Data Science in the economic world Lifecycle of data science project Business and legal constraints in data science projects Data Science and Entrepreneurship",
+        "plan": "Understand how a decision maker can assess risk Know how to model decision making under uncertainty Learn various ways to compare risky situations, their advantages and drawbacks Know the various biases that can impact decision making and how to measure them Learn how to model, estimate and predict time series Understand how capital structure affects the value of the firm Know how to conduct and present the financial analysis of a company Understand the workflow of a data science project in a business context",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/advanced-options-L3Y97D3S/data-and-economic-and-financial-decision-making-ddefi-L3Y9ZBK3/temps-1-tronc-commun-L4436G44/models-and-decisions-L445VKZM.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "e371112e7d4875bee637410987276aff6abea4a4aa396e3547a7741304dfc4ff"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "code": "L446BHYB",
+      "titre": "Finance track",
+      "credits": null,
+      "heures": "81 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/advanced-options-L3Y97D3S/data-and-economic-and-financial-decision-making-ddefi-L3Y9ZBK3/temps-2-un-parcours-au-choix-L45B4OB0/finance-track-L446BHYB.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course unit consists of three courses: Portfolio management, Applied finance and Financial risk management, of 24 hours each, and is complemented by the second part of the data project (9 hours course and 12 hours project) devoted to data issues. Portfolio management Introduction to portfolio management Equity Investing and investment process Fixed Income Investing - basics Fixed Income Investing - advanced Alternative asset classes and Performance Measurement Asset management trends Project: Portfolio construction Applied finance Applied corporate finance – From startup to IPO… and LBO Introduction / Presentation Application areas of Accounting Basic Methods Valuation methods We know how to value a company. Now what? Different types of operation Introduction to Fintech and start-up ecosystem Applied market finance – Options: Pricing, Hedging & Risk Management Market finance: players and products Future and forward: pricing & hedging Options: replication and pricing Sensitivity of options: the greeks Volatility and stress tests Financial risk management Introduction: bonds and OTC transactions Modelling defaults: structural models and ratings Banking regulation on credit risk; market and counterparty credit risk Overview of the VaR methodologies and pros/cons for each Monte Carlo techniques applied in Finance Data science projects: data issues Starting a data science project The constraints of data science projects Finding data Acquiring information Playing with data",
+        "plan": "Understand the similarities in the concepts of market finance and corporate finance Understand how finance products can be used to manage risk Know how to organize and manage an investment process Know the various risks of banking and how banks are regulated Understand the definition, measurement and pricing of financial risks Understand the basic approach of data engineering in data science projects",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/advanced-options-L3Y97D3S/data-and-economic-and-financial-decision-making-ddefi-L3Y9ZBK3/temps-2-un-parcours-au-choix-L45B4OB0/finance-track-L446BHYB.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "2748413d1544c747ec66b2b85a777a20f4625ac43d282b6ea3c14cb68dc111b1"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "L446XGLG",
+      "titre": "Data and decision track",
+      "credits": null,
+      "heures": "81 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/advanced-options-L3Y97D3S/data-and-economic-and-financial-decision-making-ddefi-L3Y9ZBK3/temps-2-un-parcours-au-choix-L45B4OB0/data-and-decision-track-L446XGLG.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course unit consists of three courses: Statistical learning, Python for data science and Data-driven decision making, of 24 hours each, and is complemented by the second part of the data science projects (9 hours course and 12 hours project) devoted to data issues. Statistical learning Introduction Classical problems: regression, classification Supervised, unsupervised and semi-supervised learning Curse of dimensionality Regression Multiple linear regression, OLS method Shrinkage-type methods (LASSO, Ridge) k-nearest neighbors Classification Logistic regression k-nearest neighbors SVM Rosenblatt perceptron and neuronal networks Python for data science Dataframe: data exploration and data description Spotting patterns using factor Principal Component Analysis Correspondence analysis Prediction using trend analysis Linear regression Logistic regression Data classification Classification using partitions Hierarchical methods Data-driven decision making What is data? How do we take decision? Data governance and data quality How to develop data-based decision making? Data platform and data architecture Data science projects: data issues Starting a data science project The constraints of data science projects Finding data Acquiring information Playing with data",
+        "plan": "Know how to acquire, aggregate and manipulate data. Know how to model standard regression and classification problems and program their solutions with an adequate programming language. Know how to use data to take decisions Understand the importance of data governance and data quality Understand the basic approach of data engineering in data science projects",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/advanced-options-L3Y97D3S/data-and-economic-and-financial-decision-making-ddefi-L3Y9ZBK3/temps-2-un-parcours-au-choix-L45B4OB0/data-and-decision-track-L446XGLG.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "75d0970ac6dcabf1c46c5defada260e1e0280b439e407d806f479e28918855a2"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L447FLW5",
+      "titre": "Efficacité énergétique et contrôle des émissions",
+      "credits": null,
+      "heures": "40 h de cours, 22 h de TD, 4 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/chimie-et-procedes-durables-green-L3YA1Y76/temps-2-tronc-commun-1-electif-au-choix-L447DNTX/efficacite-energetique-et-controle-des-emissions-L447FLW5.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Enjeux de réduction des émissions, changement climatique, efficacité énergétique… Les principaux procédés de traitement (phases gaz, liquide, solide) Procédés choisis détaillés du traitement d’une phase gazeuse (absorption, réduction, perméation gazeuse, adsorption et matériaux poreux) TT et échangeurs (récupération d’énergie) Prosim Simulation et gestion des flux Traitement d’une phase liquide par reconnaissance de molécules en solution",
+        "plan": "Il s’agit d’acquérir la connaissance des principaux polluants et des différentes méthodes de traitement les plus usuellement mises en œuvre. Aussi il est important d’acquérir une expertise sur le choix du procédé le plus approprié en termes d’efficacité énergétique et de coût.",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/chimie-et-procedes-durables-green-L3YA1Y76/temps-2-tronc-commun-1-electif-au-choix-L447DNTX/efficacite-energetique-et-controle-des-emissions-L447FLW5.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "7c5ba5a8ef997f8955ed081715c15c45ec2c7772a1651e493e1e0d43f4bdd274"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L448DPUV",
+      "titre": "Science des données et apprentissage statistique",
+      "credits": null,
+      "heures": "44 h de cours, 14 h de TD, 22 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/photonique-images-communication-signal-sciences-de-la-lumiere-picsel-L459G73K/temps-2-L459MQT2/science-des-donnees-et-apprentissage-statistique-L448DPUV.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Modélisation des données et des incertitudes, Techniques d'estimation et d’apprentissage, Techniques de décision (probabilistes, bayésiennes, réseaux de neurones artificiels), Modèles corrélés (analyse et techniques markoviennes), Grandes déviations et événements rares, Apprentissage non-supervisé et estimation non-paramétrique.",
+        "plan": "Acquérir les connaissances et les savoir-faire essentiels sur les méthodes de traitement des données et d’apprentissage pour les sciences de l’ingénieur (physique appliquée, qualité, conseil, gestion des risques, ingénierie des systèmes complexes, logistique, etc). Un large éventail de méthodes est présenté avec une attention particulière apportée sur leur fondement, leur mise en œuvre et leurs limites. Ces méthodes sont illustrées par des exemples tirés de divers domaines d’applications.",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/photonique-images-communication-signal-sciences-de-la-lumiere-picsel-L459G73K/temps-2-L459MQT2/science-des-donnees-et-apprentissage-statistique-L448DPUV.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "d1882ac50163cd940abed39176b4b67872c216a4ba23b4bef8a3e3b5b2cb01c0"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L44A20RY",
+      "titre": "Ingénierie Quantique et Technologies Emergentes",
+      "credits": null,
+      "heures": "56 h de cours, 24 h de TD, 10 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/photonique-images-communication-signal-sciences-de-la-lumiere-picsel-L459G73K/temps-3-LWYR94N9/ingenierie-quantique-et-technologies-emergentes-L44A20RY.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Cours et Travaux Dirigés. --Cours mutualisé Europhotonics d'introduction a l'optique quantique (corps noir, quadratures, etats comprimes, Hong Ou Mandel, TD et BS) et l'information quantique (qubits intrication decoherence no signaling no cloning cryptographie communication quantique: teleportation, codage dense et troc d'intrication TD) -Cohérence et distribution de Wigner classique et quantique (MA), -Tomographie quantique et applications du groupe de Heisenberg-Weyl (TD), -Métrologie quantique à base d'atomes froids/ions piégés, avec description de protocoles concernent l’algorithmique quantique et les capteurs quantiques et les horloges, se basant sur l'interaction lumière-matière; ce cours contient outre des cours theoriques TD de simulations numériques et travaux pratiques reposant sur des dispositifs très proches des dispositifs de recherche (), -Calcul et algorithmique quantiques (AK), -Disorder and Q information; Q cryptography (JF) -Génération d’états comprimés du champs ; Application à l’imagerie et à la détection des ondes gravitationnelles (BS), -Thermodynamique quantique et effets collectifs en physique quantique, introduction (MH) TP/Projets -projet bibliographique (20 h) -Remise a niveau dans une approche de type train'ing avec des CM, des TD, des TP numeriques (approche de type boite noire MH) et des TP experimentaux dans le cadre de la plateforme quantique developpee avec le soutien du Plan Quantique (projet Quantedu); 4 modules: qubits, cryptographie quantique, intrication et effaceur quantique (TD + Nicolas Sandeau +Vincent Lacombe).",
+        "plan": "Ce module vise à présenter les bases théoriques nécessaires à la compréhension des technologies émergentes issues du domaine de la physique quantique, et à fournir un panorama actuel des domaines d’application de l’ingénierie quantique.",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/photonique-images-communication-signal-sciences-de-la-lumiere-picsel-L459G73K/temps-3-LWYR94N9/ingenierie-quantique-et-technologies-emergentes-L44A20RY.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "f1201d47b78e3fe0bb9a5e23d74722c2408c9947c0eddc5f78dbaebe73e3a0a5"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "code": "L44A2H2A",
+      "titre": "Systèmes embarqués",
+      "credits": null,
+      "heures": "40 h de cours, 20 h de TD, 40 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/photonique-images-communication-signal-sciences-de-la-lumiere-picsel-L459G73K/temps-3-LWYR94N9/systemes-embarques-L44A2H2A.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Une nouvelle génération de systèmes riches en capteurs et massivement distribués est en train d'émerger, ce qui va avoir un impact économique et environnemental très important. On peut citer de nombreuses applications concernées, notamment des voitures autonomes, des drones aériens et sous-marins, des systèmes d'automatisation dans les usines, des environnements intelligents, des réseaux de capteurs, des sondes spatiales, etc. Dans la plupart de ces applications, on a besoin des systèmes intégrés reconfigurables qui fonctionneront de manière autonome pendant des années dans des environnements difficiles et incertains, atteignant des niveaux de compétences et de robustesse sans précédent. La conception et la réalisation de ces systèmes embarqués intelligents nécessite une révolution logicielle qui rassemble un ensemble varié de méthodes de calcul allant de l'intelligence artificielle, du génie logiciel, de la recherche opérationnelle et du contrôle. Les matières abordées dans ce module sont: Principes des systèmes embarqués intelligents : Contraintes en CPU, énergie, mémoire, I/O et coût; Capteurs et acquisition de données; Sécurité des systèmes embarqués, stratégies d’attaques ciblant les parties logicielles et matérielles; Connectivité des systèmes embarqués Conception et réalisation : Conception modulaire et abstraction; Langage C; Systèmes de calcul numérique parallèle (CPU, GPU); Programmation en VHDL et prototypage par FPGA; Prototypage avec microcontrôleur, Raspberry, Arduino, …; Interfaçage et bus électroniques, standards de transmission; Acquisition de données et conception avec Labview / Matlab Travaux Pratiques: TPs programmation en C; TP programmation en VHDL avec les outils CAO associés (ModelSim, Quartus, etc.); configuration de FPGA avec des design-kits Altera/Xilinx; TP Programmation Python et commande d’un robot avec Raspberry Pi; TP programmation Arduino et Node MCU; TP programmation en Nodejs Mini-projets: Exemples concrets d’application et configuration des cartes Arduino, Raspberry, …",
+        "plan": "CONTENU ET OBJECTIFS : Ce module porte sur les principes des systèmes embarqués et les méthodes de conception, prototypage et réalisation de tels systèmes. Outres les aspects physiques, le module offre aux élèves un ensemble des outils de conception dont la maîtrise est indispensable pour le prototypage et la réalisation des systèmes embarqués dans un large éventail d’applications. DÉBOUCHÉES ET PERSPECTIVES D'EMPLOI : Les progrès considérables et constants de l'électronique en performances, flexibilité, programmabilité et réduction de coût, créent d’importantes opportunités d'innovation dans ce domaine. Dans le même temps, l’industrie a des difficultés à trouver des compétences dans ce domaine et fait face à des défis majeurs en matière de l'intégration des aspects logiciel (software) et matériel (hardware). Les employeurs sont en particulier des entreprises qui développent des composants électroniques et des systèmes embarqués dans différents domaines.",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/photonique-images-communication-signal-sciences-de-la-lumiere-picsel-L459G73K/temps-3-LWYR94N9/systemes-embarques-L44A2H2A.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "c1e84f348c52ee666efb73b680a619a5cf811f002646198524ebae131310bfe7"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "code": "L44A2T2J",
+      "titre": "Technologies Spatiales",
+      "credits": null,
+      "heures": "70 h de cours, 10 h de TD, 20 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/photonique-images-communication-signal-sciences-de-la-lumiere-picsel-L459G73K/temps-3-LWYR94N9/technologies-spatiales-L44A2T2J.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Après une présentation du contexte et des bases de la préparation d’une mission spatiale, notamment en termes de Phasage, de Niveau de Maturité (TRL) et de Qualité ainsi que la déclinaison des contraintes spécifiques au spatial sur les techniques et technologies associées, le programme développé sera le suivant : Ingénierie Système : présentation des aspects importants dans l'analyse et la conception d'un système opto-mécanique spatial, depuis l'établissement de spécifications jusqu'à l'établissement d'un budget d'erreur et l'estimation des performances Techniques d’analyse spectrale : Ce module a pour but de faire découvrir les différentes techniques d’analyse spectrale utilisées en astrophysique, mais que l’on rencontre aussi pour certaines dans d’autres domaines y compris dans l’industrie. Maitrise du front d’onde : présentation des différentes techniques permettant de contrôler et maintenir la qualité du front d’onde d’un télescope ou d’un instrument spatial (optique active/adaptative spatiale) Opto-mécanique spatiale : conception d’un système opto-mécanique spatial, depuis sa définition, en passant par sa modélisation thermomécanique et l’insertion de systèmes d’actionnement et de mesure, jusqu’à la préparation des tests fonctionnels. Assemblage, intégration, tests/validation : Ce module abordera la phase de qualification d’un instrument ou système spatial, notamment les différents tests en environnements (Vide, Thermique, Vibrations) réalisés au cours de l’intégration puis de la validation du système. Gestion des données spatiales (nouveauté 2022, description à venir)",
+        "plan": "La conception, la réalisation, la validation et l’exploitation d’instruments spatiaux, que ce soit pour l’Observation de la Terre ou les Sciences de l’Univers, requièrent la mise en œuvre de technologies et de techniques bien particulières, à toutes les étapes d’un projet spatial. Celles-ci permettent de réaliser des instruments non seulement adaptés à l’environnement sévère mais répondant également à l’exigence de fiabilité qui en découle. Ces techniques spécifiques, ainsi que les technologies de pointes associées, seront présentées en prenant comme exemple la conception et la réalisation d’un instrument d’observation pour l’astrophysique, tout en présentant, quand cela est possible la déclinaison de celles-ci pour des missions d’observation de la Terre ou pour des domaines industriels autres.",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/photonique-images-communication-signal-sciences-de-la-lumiere-picsel-L459G73K/temps-3-LWYR94N9/technologies-spatiales-L44A2T2J.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "60a1696c0700ab34e2051059d835d6684265773722a640f0e3138f858c86ed3a"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L45749FK",
+      "titre": "Méthodes numériques en mécanique",
+      "credits": null,
+      "heures": "10 h de cours, 6 h de TD, 8 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/parcours-fluides-energie-transports-environnement-sante-fetes-L459T0NV/temps-3-LWYNM3P6/methodes-numeriques-en-mecanique-L45749FK.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "On insistera sur les spécificités des problèmes rencontrés en mécanique des solides, en mécanique des fluides et en acoustique, et on justifiera les différentes approches utilisées. Les particularités liées aux simulations numériques de problèmes non linéaires seront abordées. On mettra en évidence les difficultés liées au paramétrage d’outils de calcul industriels. Huit heures seront dédiées à une initiation à un logiciel multiphysique. • Considérations générales -- Tendances actuelles sur les moyens de calcul, vers le massivement parallèle -- Principes généraux des schémas de discrétisation en temps et espaces, convergence-stabilité-consistance, schémas implicites et explicites -- Généralités sur différences finies, éléments finis, méthodes spectrales, volumes finis, éléments de bord • Méthodes numériques en mécanique : une introduction à la CFD -- Techniques volumes finis et technique éléments finis en fluide -- Le problème de l’incompressibilité en fluides -- Application à la résolution des équations de Navier-Stokes pour un fluide incompressible -- Méthodes stabilisées -- Simulation de la turbulence en fluide -- Vers une utilisation éclairée des codes de calcul industriels en fluide : le cas Ansys-Fluent • Méthodes numériques en mécanique : une introduction au calcul des solides et des structures -- Code éléments finis, techniques éléments finis, cadre algorithmique -- Au-delà de l’élasticité : schémas en temps, problèmes non linéaires (pas de temps, itérations) approche lagrangienne totale • Méthodes numériques en mécanique : une introduction à l’acoustique -- Éléments finis en acoustique -- Méthodes aux intégrales de bord • De la CAO au calcul : vers une approche intégrée de la conception à la simulation ; application de la méthode isogéométrique aux fluides et solides • Applications pratiques sous COMSOL Multiphysics : travaux pratiques sur machines (8h)",
+        "plan": "• Sensibiliser aux enjeux de la simulation numérique contemporaine aussi bien en termes de moyens de calcul que des spécificités des modèles d’équations rencontrés en fluides, solides ou acoustiques. • Faire le lien avec des notions générales et de bases vues en mathématiques d’un point de vue théorique et les appliquer dans le contexte métier de la mécanique. • Apporter une vision globale des méthodes numériques utilisées en mécanique (solides, fluides) : -- être capable de paramétrer basiquement un code de calcul basé sur des méthodes de discrétisation classiques (éléments finis, volumes finis) -- être capable d’appréhender les méthodes spécifiques rencontrées dans les codes de calcul pour paramétrage en fluide et solides.",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/materiaux-et-structures-fluides-mer-meca-L459RL00/parcours-fluides-energie-transports-environnement-sante-fetes-L459T0NV/temps-3-LWYNM3P6/methodes-numeriques-en-mecanique-L45749FK.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "c168eee3734d95927d09291ea976402ba7158449b919f92044c7ab1de5439050"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L457H525",
+      "titre": "Spécialité : Mathématiques financières",
+      "credits": null,
+      "heures": "81 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/donnees-et-decisions-economiques-et-financieres-ddefi-L3Y9ZBK3/temps-3-une-specialite-au-choix-LWUI7L8M/parcours-finance-LWUIKGMJ/specialite-mathematiques-financieres-L457H525.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course unit consists of three courses: Stochastic calculus, Interest rate models, and Volatility modeling, of 24h each and is complemented by the third part of the data science projects (9 hours course and 12 hours project) devoted to models and their validation. Stochastic calculus Gaussian variable and stochastic processes Brownian motions Stochastic integration and semi-martingales Stochastic differential equations Parabolic partial differential equations and semigroups Measure change and Girsanov theoremIntroduction to financial mathematics Interest rate models A Mathematical Toolkit Interest rates, swaps and options One-factor Short-Rates Models Two-factor Short-Rates Models The Health-Jarrow-Morton (HJM) Model The change of numeraire Derivatives Pricing under the Libor Market Model Volatility models Elementary financial mathematics notions PDE: Black Scholes and risk neutral measure Dupire’s local volatility: advantages and drawbacks Stochastic volatility (Heston and SABR) Tutorial: discretization of the Heston’s model Data science projects: models and their validation Projects and models The Bias-Variance tradeoff Feature Selection Feature Engineering Defining a metric Models and applications Regressions (linear, polynomial, penalized et logistic) Decision trees (random forest and gradient boosting) Focus on Natural Language Processing (NLP)",
+        "plan": "Appliquer le calcul stochastique pour évaluer le prix de produits financiers tels que les options. Connaître les modèles standards utilisés en mathématiques financières. Connaître les principaux modèles des sciences de données et leur utilité.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/donnees-et-decisions-economiques-et-financieres-ddefi-L3Y9ZBK3/temps-3-une-specialite-au-choix-LWUI7L8M/parcours-finance-LWUIKGMJ/specialite-mathematiques-financieres-L457H525.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "c7c5715ce15e8b698d9a8bd391d16fbca50563dece5f0a6600e76ec234104972"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "L4CCTU7C",
+      "titre": "Spécialité : Actuariat",
+      "credits": null,
+      "heures": "81 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/donnees-et-decisions-economiques-et-financieres-ddefi-L3Y9ZBK3/temps-3-une-specialite-au-choix-LWUI7L8M/parcours-donnees-et-decision-LWUJAXU2/specialite-actuariat-L4CCTU7C.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This unit is composed of three courses: Economics of insurance, Actuarial science 1, Actuarial science 2, of 24 hours each, and is complemented by the third part of the data science projects (9 hours course and 12 hours project) devoted to models and their validation. Economics of insurance Introduction: Risk attitude and preferences The single risk model Product differentiation Unobservable criteria Moral hazard Extensions and exercises Topic: Duration models and life tables Actuarial science 1 Introduction to actuarial science Life insurance model: fair premiums and prudent pricing Non-life specificities: provisioning and variability of non-life risks Life Insurance, saving products, and accounting Introduction on Mathematical Reserves Saving contracts and performance distribution mechanisms Performance indicators for an insurance company Non-Life Insurance Mechanisms of Non-Life Insurance Loss experience and reserving Introduction to Non-Life Reinsurance Actuarial science 2 Valuing an insurance portfolio Asset-liability management in insurance Accounting and financial communication of insurance companies The current regulation: IFRS17 CAT risk and CAT reinsurance Focus on long-term care Data science projects: models and their validation Projects and models The Bias-Variance tradeoff Feature Selection Feature Engineering Defining a metric Models and applications Regressions (linear, polynomial, penalized et logistic) Decision trees (random forest and gradient boosting) Focus on Natural Language Processing (NLP)",
+        "plan": "Savoir comment les comportement individuels sont agrégés sur le marché de l'assurance et comment les prix se forment. Connaître les principes gouvernant la tarification des produits d'assurance et savoir les appliquer à des produits simples. Comprendre le besoin de provisionner en assurance et connaitre les principales méthodes servant à calculer des provisions. Savoir choisir un modèle de tarification en fonction des risques et des problématiques d'un assureur. Connaître la réglementation actuelle et comprendre son impact sur la tarification et le provisionnement. Savoir évaluer un portefeuille d'assurance. Connaître les principaux modèles des sciences de données et leur utilité.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/donnees-et-decisions-economiques-et-financieres-ddefi-L3Y9ZBK3/temps-3-une-specialite-au-choix-LWUI7L8M/parcours-donnees-et-decision-LWUJAXU2/specialite-actuariat-L4CCTU7C.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "0bb52fdaed839bf4fe841d43bfd413159be8d1d3009b78d981bb72774208376c"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "L4CCUHVC",
+      "titre": "Spécialité : Analyse et données",
+      "credits": null,
+      "heures": "80 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/donnees-et-decisions-economiques-et-financieres-ddefi-L3Y9ZBK3/temps-3-une-specialite-au-choix-LWUI7L8M/parcours-donnees-et-decision-LWUJAXU2/specialite-analyse-et-donnees-L4CCUHVC.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This unit is composed of three courses: Quantitative marketing, Data and macroeconomics, Applied data science, of 24 hours each, and is complemented by the third part of the data science projects (9 hours course and 12 hours project) devoted to models and their validation. Quantitative marketing Data processing Data: a matter of representation Data in business From segmentation to dynamic targeting Marketing from a Data Scientist point of view Context: the data world Scoring Statistics Correlations Automatic learning Supervised classification Perspectives Data and public policies This course aims at giving a broad view of macroeconomic data. It is structured around three questions: Can we measure everything? Can we sum everything? Can we compare everything? These questions will allow to tackle multiple sources for macroeconomic data, their methodology, their limits, and to discuss their common applications. At the end of the course, students should have acquired enough hindsight to use pertinent macroeconomic data to answer a practical question. Applied data science Introduction to prescriptive analytics Interpretability and maching learning Application to revenue management Application to predictive maintenance Data science projects: models and their validation Projects and models The Bias-Variance tradeoff Feature Selection Feature Engineering Defining a metric Models and applications Regressions (linear, polynomial, penalized and logistic) Decision trees (random forest and gradient boosting) Focus on Natural Language Processing (NLP)",
+        "plan": "Savoir utiliser les données dans une approche stratégique Savoir présenter un modèle, ses résultats et ses perspectives Appréhender la pertinence de données pour répondre à un problème spéficique Savoir combiner des données et des modèles pour prendre des décisions de tarification Comprendre l'importance des choix méthodologiques dans la construction d'indicateurs",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/donnees-et-decisions-economiques-et-financieres-ddefi-L3Y9ZBK3/temps-3-une-specialite-au-choix-LWUI7L8M/parcours-donnees-et-decision-LWUJAXU2/specialite-analyse-et-donnees-L4CCUHVC.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "f9032ad26f7b1d38de017c75128eea05d2403b90c79e6f1169184384bee05af8"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L4CCV83Q",
+      "titre": "Spécialité : Finance d'entreprise",
+      "credits": null,
+      "heures": "70 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/donnees-et-decisions-economiques-et-financieres-ddefi-L3Y9ZBK3/temps-3-une-specialite-au-choix-LWUI7L8M/parcours-finance-LWUIKGMJ/specialite-finance-d-entreprise-L4CCV83Q.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This unit is composed of three courses: Structured finance, Project finance, and Workshop in corporate finance, of 24 hours each, and is complemented by the third part of the data science projects (9 hours course and 12 hours project) devoted to models and their validation. Structured finance Main market players and rationale for using structured finance Promoters Credits Understanding the Promoter's logic Understanding Credit Risk Assessing the risks for the banker Investor Credit Conceptualization Leverage and Loan to Value (LTV) Debt Service Cover Ratio (DSCR) and Interest Cover Ratio (ICR) Slicing of Debt Due diligence and points of vigilance of the banker Leases and Rental Conditions Valuation Report Other operations Perspectives on Market Finance (Securitization) Project finance The main steps of project finance Tender Structuring Optimization Financial modelling The issue of circularity Internal rate of return and gearing ratio Case study The case of renewable energy projects Prices and costs of renewables Bank vs funds How to set the price of a project? Workshop in corporate finance Financial modelling using Excel The specificities of Transaction Services Advisory Advising start-ups (on their business model and in making them viable) Projects with real start-ups Data science projects: models and their validation Projects and models The Bias-Variance tradeoff Feature Selection Feature Engineering Defining a metric Models and applications Regressions (linear, polynomial, penalized et logistic) Decision trees (random forest and gradient boosting) Focus on Natural Language Processing (NLP)",
+        "plan": "Savoir construire un modèle financier et remettre en cause ses hypothèses Savoir produire et interpréter de l'information financière Comprendre comme un banque gère son risque en utilisant des financement structurés Connaître les spécificité du financement et de l'accompagnement de start-up Connaître les principaux modèles des sciences de données et leur utilité.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/options-d-approfondissement-L3Y97D3S/donnees-et-decisions-economiques-et-financieres-ddefi-L3Y9ZBK3/temps-3-une-specialite-au-choix-LWUI7L8M/parcours-finance-LWUIKGMJ/specialite-finance-d-entreprise-L4CCV83Q.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "eac2ce7a4ccc8e102263a0feca206cfd37d508a55b9e433de9a1831c02e357e2"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "L4QT40X0",
+      "titre": "Theoretical Computer Science",
+      "credits": null,
+      "heures": "20 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/elective-courses-L3K5F1AL/menu-2-L3EI0L9I/theoretical-computer-science-L4QT40X0.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Language theory (regular languages, algebraic languages, decidable languages, recognizable languages) Turing machines, finite automata, stack automata, bounded automata, computability. Complexity theory (time complexity, space complexity, probabilistic complexity classes, Kolmogorov complexity)",
+        "plan": "To have an overview of the theoretical aspects of Computer Science.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/en/formation/formation-d-ingenieur-centralien-FI/engineering-degree-of-ecole-centrale-de-marseille-L3VLIMES/elective-courses-L3K5F1AL/menu-2-L3EI0L9I/theoretical-computer-science-L4QT40X0.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "17de3b0366b7f91dfc33a2a64cbb38c82d9cfe405a7f8d7f66c7e9b2677fbf90"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "L4QT7IOO",
+      "titre": "Développement web",
+      "credits": null,
+      "heures": "30 h de cours au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/electifs-L3K5F1AL/menu-2-L3EI0L9I/developpement-web-L4QT7IOO.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Quasiment entièrement en mode projet, cett UE doit vous permettre, selon vos envies et votre niveau, de vous initier à un modèle de développement particulier. Par exemple : - la base du web avec des fichiers css, html et js - création d'un serveur web avec node/express Cette UE n’est pas réservée aux férus d’informatique, même s’il faut ne rien avoir contre écrire un peu de code. Toute personne intéressée par le sujet pourra y développer ses compétences en informatique en général et dans le web en particulier. A l’issue de cette UE, que vous soyez débutant ou développeur amateur, vous aurez compris ce qu’est le développement web et serez en mesure de construire vos propres sites en trouvant et comprenant les ressources adaptées sur le net.",
+        "plan": "Cet électif vise à la découverte du monde de la création web, côté informatique. Vous y apprendrez ce qu’est un site web, un serveur web et comment les créer. Après cours introductifs vous permettant d’appréhender le domaine, l’UE sera entièrement réalisée en mode projet avec des points d’avancement régulier. A l'issue de ce cours vous aurez de bonnes connaissances en web front (html, css, js) et back (gestion de données via une API, routes, node et express).",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/electifs-L3K5F1AL/menu-2-L3EI0L9I/developpement-web-L4QT7IOO.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "a218d7d91c0e906aa0e3de203c41733feb5cd71728691424f57888c8f6898259"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "LWRGK9LE",
+      "titre": "Méthodes Numériques Probabilistes",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/electifs-L3K5F1AL/menu-1-L3EHOAC5/methodes-numeriques-probabilistes-LWRGK9LE.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Simulation et méthodes de Monte Carlo : génération de v.a, méthode de rejet, échantillonnage préférentiel, méthode de réduction de variance; Algorithmes stochastiques d'optimisation : recuit simulé, gradient stochastique, algorithmes génétiques; Comparaison des méthodes d’optimisation : déterministe et aléatoire; Mouvement brownien: définition, simulation, méthode de Cholesky, développement de Karhunen-Loeve, pont brownien, méthode incrémentale; Discrétisation de l'équation de la chaleur/laplacien: méthodes déterministes ou probabilistes",
+        "plan": "Il est essentiel pour un ingénieur de maîtriser les outils de la modélisation mathématique et de la simulation numérique, notamment pour la résolution des équations aux dérivées partielles et des problèmes d’optimisation. Les domaines d'application peuvent être aussi divers que la physique, la mécanique des fluides, l’électromagnétisme, l'imagerie, le signal, la fiabilité, la finance, les assurances, les sciences du vivant, les sciences de l'environnement et la santé… Dans ce but, nous présentons dans ce cours différentes approches aussi bien déterministes que probabilistes. L'objectif de ce cours est d'acquérir les outils nécessaires pour pouvoir, in fine, concevoir, analyser, mettre en œuvre et valider des modèles mathématiques et des solutions numériques pour des problèmes concrets d’ingénierie dans les domaines de l'industrie et des services (mécanique des fluides, aéronautique, environnement...) et pour les nouvelles applications du domaine de la santé, biologie et l'environnement.",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/electifs-L3K5F1AL/menu-1-L3EHOAC5/methodes-numeriques-probabilistes-LWRGK9LE.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "e55457951c9016d2776d110ab726b784cf53df3d18289ce0b65bd01cbe5c1f22"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "LWRGLMJ7",
+      "titre": "Neurosciences computationnelles",
+      "credits": null,
+      "heures": "8 h de cours, 10 h de TD, 12 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/electifs-L3K5F1AL/menu-1-L3EHOAC5/neurosciences-computationnelles-LWRGLMJ7.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1. Bases des neurosciences a. Neurones et synapses b. Réseaux de neurones c. Plasticité et apprentissage 2. Codage et information a. Codage binaire b. Codage fréquentiel c. Codage par événements (spikes) 3. Théorie de la décision a. Théorie bayésienne de la décision b. Apprentissage par renforcement c. Inférence active 4. Neurosciences et Intelligence Artificielle a. Théorie(s) du perceptron b. Réseaux à attracteurs c. Auto-encodeurs et réseaux génératifs 5. Décodage et interprétation des données en neurosciences",
+        "plan": "À la fin de ce cours, les étudiants devraient être capables de : 1. Comprendre les principes fondamentaux des neurosciences computationnelles 2. Modéliser des neurones individuels et des réseaux de neurones 3. Appliquer des concepts de neurosciences computationnelles pour résoudre des problèmes en ingénierie et en intelligence artificielle",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/electifs-L3K5F1AL/menu-1-L3EHOAC5/neurosciences-computationnelles-LWRGLMJ7.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "d68ac1eb4757476b9b0c3cb40cf466293684513db9c0683ae101d594ba1b9b52"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "LWRGX7WL",
+      "titre": "Simulation et Modélisation de Procédés Avancés (SIMPA)",
+      "credits": null,
+      "heures": "8 h de cours, 10 h de TD, 12 h de TP au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/electifs-L3K5F1AL/menu-2-L3EI0L9I/simulation-et-modelisation-de-procedes-avances-simpa-LWRGX7WL.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Approche générale de la simulation de procédés (2 h) Prise en main d’un logiciel de simulation (8 h) Calculs des propriétés physico-chimiques & des équilibres de phases Création de simulations simples Automatisme/régulation Gestion des scénarii Utilisation/manipulation des opérations unitaires courantes (8 h) Réacteurs, réactions et cinétiques Colonne d’absorption, de distillation, d’extraction liquide-liquide Simulation d’une unité de production industrielle (12 h)",
+        "plan": "L’objectif principal est de comprendre les étapes permettant la simulation d’un procédé industriel Maîtriser les éléments caractéristiques d’un logiciel de simulation de procédé Identiﬁer/définir les éléments constitutifs du procédé Identiﬁer/définir les objectifs de la simulation Connaître le fonctionnement des opérations unitaires standards Identifier les modèles thermodynamiques à utiliser Mettre en place des scénarii de simulation Analyser les résultats d’une simulation",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/electifs-L3K5F1AL/menu-2-L3EI0L9I/simulation-et-modelisation-de-procedes-avances-simpa-LWRGX7WL.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "eaf22ea00c92512391d45de219171d6c2eb4693d54daf98bcde0baed03e90e45"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "code": "MANKYXJL",
+      "titre": "Bioinformatique & Traitement de données",
+      "credits": null,
+      "heures": "36 h de cours, 16 h de TD au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/parcours-L3X4F0FV/bio-ingenierie-bio-L3X4LKA7/bioinformatique-traitement-de-donnees-MANKYXJL.html",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Le contenu pédagogique de cette UE s'articule en trois parties: Une introduction à la bioinformatique: incluant les bases de la bioinformatique en génomique et génomique fonctionnelle, la modélisation de systèmes & réseaux complexes, et enfin l'intelligence artificielle et apprentissage automatique (réseaux de neurones, deep learning). Le traitement des images numériques est une étape clé pour l’aide au diagnostic et le contrôle thérapeutique. En particulier, sont abordées : les notions de qualité d’images, l'analyse des données, la poursuite d'objets dans des séquences et l'aide à la décision. L'acquisition et le traitement de signaux biomédicaux est un support pédagogique particulièrement adapté pour toucher du doigts les enjeux de la médecine connectée, du traitement de données, et de l'interfaçage d'instruments: au travers d'un TP motivant sur des matériels pédagogiques permettant d'acquérir des signaux physiologiques réels, les étudiants seront amenés à conduire la chaîne d'acquisition/traitement dans son ensemble. Contenu détaillé des enseignements dans la documentation en ligne sur le site web de l’école (en français et en anglais).",
+        "plan": "A l’issue de cette Unité d’Enseignement, les élèves auront une bonne connaissance des fondements du traitement de données et d'images pour la bioingénierie. Ils auront également acquis les notions de base de la bioinformatique, incluant une introduction aux méthodes d'apprentissage profond (réseaux neuronaux, deep learning). Ce socle de compétences permettra de répondre efficacement aux besoins accrus dans l'industrie autour de ces enjeux de la gestion des données biomédicales.",
+        "langue": "fr",
+        "source": {
+          "url": "https://syllabus.centrale-med.fr/fr/formations/formation-d-ingenieur-centralien-FI/formation-d-ingenieur-centralien-L3VLIMES/parcours-L3X4F0FV/bio-ingenierie-bio-L3X4LKA7/bioinformatique-traitement-de-donnees-MANKYXJL.html",
+          "consulteLe": "2026-12-23",
+          "sha256": "7d0c9fe00fb4a06964265c09b2a32ee4c54fb63525b561882f230861574025fb"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    }
+  ]
+}

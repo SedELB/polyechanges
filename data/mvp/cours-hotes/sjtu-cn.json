@@ -1,0 +1,2510 @@
+{
+  "universite": "sjtu-cn",
+  "cours": [
+    {
+      "code": "CS2810J",
+      "titre": "Data Structures and Algorithms",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=73561",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Introduction to asymptotic algorithm analysis and big-O notation; Searching and sorting algorithms; Fundamental data structures including priority queues, hash tables, binary trees, binary search trees, balanced search trees, and graphs; Basic graph algorithms; Introduction to dynamic programming.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=73561",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "747b36cc7ee1fdd82eeaa9025948787f26ae72f4ecd892b217e8d85b07e28ccf"
+        }
+      }
+    },
+    {
+      "code": "CS3620J",
+      "titre": "Mathematical Principles for Artificial Intelligence",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=85957",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course introduces the mathematical underpinnings of AI: uncertainty and information; optimization; reinforcement learning from multi‑armed bandits through Markov decision processes, Bellman equations, temporal‑difference learning, policy gradient theorem, to actor‑critic methods; and function approximation.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=85957",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "deb117c986b0a2d96c73265198fb36e5211f24bd9c9bded358aa8978c14accda"
+        }
+      }
+    },
+    {
+      "code": "CS4440J",
+      "titre": "Networks",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75331",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course serves as an introduction to a broad class of networks, including social networks, computer networks, trading networks, etc. Specifically, we introduce how these networks are connected, how they form, how processes and transactions take place on them, and how they are being transformed and interconnected in the modern world. Students will learn how to develop and apply mathematical models and tools from graph theory, probability and game theory in order to analyze network processes such as how opinions and fads spread on networks, how sponsored advertisements are developed, how web content is displayed, how recommendation systems work, etc.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75331",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "8744a66bc185ce98f9c0e6dfb5408887b9a568f9c3a0de9882b3d7d6fa90926f"
+        }
+      }
+    },
+    {
+      "code": "CS4450J",
+      "titre": "Introduction to Machine Learning",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=74734",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course aims to provide an introduction to machine learning with some practical applications in R. The perspective to be taken is more statistical rather than computational. Both classic supervised and unsupervised learning techniques will be covered but more emphasis will be put on variants of regression. By taking this course, the students are supposed to acquire the basic mathematical insights behind the common machine learning methodologies. Besides, the students will learn to program in R and solve real-life problems.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=74734",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "148d31e59bd5212a13a4f83bb59eab8d47e12167765187e42d7989e9d9d9890c"
+        }
+      }
+    },
+    {
+      "code": "CS4620J",
+      "titre": "Reinforcement Learning",
+      "credits": 3,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=85956",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Reinforcement learning (RL) is a key machine learning paradigm in which autonomous agents learn optimal behavior through interaction with an environment—without labeled supervision, using reward signals as feedback. Unlike supervised deep learning, RL targets sequential decision-making under uncertainty. This course introduces core RL theory and practice: Markov decision processes, dynamic programming, Monte Carlo and temporal-difference methods, Q-learning, deep Q-networks, and policy gradient algorithms. Students implement standard algorithms in Python and apply them to benchmark control tasks. Applications in robotics, game AI, natural language processing, and intelligent decision systems are discussed throughout.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=85956",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "c736e4cc92cc3d0631f88c15fcb60a3174868a8e0dcd758888326cee6efe42cb"
+        }
+      }
+    },
+    {
+      "code": "CS4650J",
+      "titre": "Large Language Model",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=85958",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course introduces large language models as both scientific artefacts and engineering systems. Students study the full lifecycle of modern LLMs, from tokenization and Transformer architectures to pre-training, post-training, supervised fine-tuning, preference alignment, evaluation, retrieval-augmented generation, agents, and multimodal generation. The course emphasises small-scale, reproducible experiments that help students understand how these systems work in practice, what they do well, where they fail, and how they should be evaluated and governed responsibly.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=85958",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "e579ca2db71023c0a74da2e72a39edca96e6a33f642bd5e2ba432d26fbfd5cfc"
+        }
+      }
+    },
+    {
+      "code": "CS4750J",
+      "titre": "Introduction to Cryptography",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=441",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The focus of this course will be the understanding of Cryptology, that is the study of techniques for securing digital information, transactions, or computations. This course is built around a simple idea: one is more likely to be secure after understanding the “why” rather than the “how”. Therefore, to best prepare students to the fast changing security landscape, this course emphasizes the key principles underlying Cryptology. As a result, the lectures as well as the assignments and the exams will feature a fair, yet reasonable, amount of mathematical content.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=441",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "e25996d0cb7034280feb906f2d14b1f3a3b349345236e5008656e389dfe49182"
+        }
+      }
+    },
+    {
+      "code": "CS4770J",
+      "titre": "Introduction to Algorithms",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=442",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "In this course our aim to understand Algorithms, that is study common techniques for systematically solving computational problems. Our goal is not to present a long list of algorithms, but rather to brainstorm on their design and evaluation. Throughout the semester we will encounter various types of computational problems, and after ensuring we fully understand them, we will design appropriate methods whose correctness and efficiency will be thoroughly evaluated. At the end of the course, students should have gained knowledge not only on algorithms themselves, but more importantly on how to think in order to develop new effective and efficient methods to solve computational problems.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=442",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "d74f082cb09de6460ed54d6fd3ea2b97cd78634ac5a7150189966c2106145ea5"
+        }
+      }
+    },
+    {
+      "code": "CS4800J",
+      "titre": "Software Engineering",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77555",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Focus on the process of group-based software development of a large, complex software system for some social good. Pragmatic aspects of production of software systems, dealing with structuring principles, design methodologies and formal / informal analysis. Significant amount of project documentation is required. Team-based projects required.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77555",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "7fb655df3be147e1594ea6aaaeb33768f572283c7a614432fb4de4d0b048ce22"
+        }
+      }
+    },
+    {
+      "code": "CS4810J",
+      "titre": "Agentic Software Engineering",
+      "credits": 3,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=85955",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course introduces a dual perspective of software engineering, which translate human intention into runnable software systems. On one hand, we introduce software engineering from classical lens, i.e., how can human software engineers build complex software system, including techniques such as V model, version control, software testing and debugging, as well as CI/CD, which lays foundation for the civilization of modern IT infrastructure; On the other hand, we introduce how AI agents can automate the SE (Software Engineering) practice to accelerate the building process while keeping model’s inherent hallucination in control. We expect that the students can build their agentic solution for constructing and maintaining complex software after the course.\nThis course includes lectures and experiments. The students are continuously evaluated by their course projects.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=85955",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "d5854b969281d80d332195f320faf55b82a6b44098fbbc3e29852a194dc82e59"
+        }
+      }
+    },
+    {
+      "code": "CS4820J",
+      "titre": "Introduction to Operating Systems",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=444",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course is built around the design and development of Operating Systems (OS). After focusing on inter-process communication and multi-threading, we investigate how to handle memory, hardware, file systems, and security. While the lectures focus on the theoretical design of an OS, the homework, labs, and project provide students with more hands-on practice. Linux is used as the reference OS, with various tasks being performed at the kernel level (modules or source code) as well as through eBPF technology. Students can choose to either enroll in CS4820 only or concurrently in both CS4820 and CS4821.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=444",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "9af4de6e43e7467527a9bffd573c614d335eb20d8681a2560ddbf1e059f3af33"
+        }
+      }
+    },
+    {
+      "code": "CS4821J",
+      "titre": "Introduction to Operating Systems-Attached Lab",
+      "credits": 1,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75337",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This is a project and lab based course where students complete more advanced tasks than in CS4820. The purpose of this course is to provide students with a deeper understanding of the concepts developed in CS4820 . Students planning to further their studies in fields such as Systems, or Software development should highly benefit from that supplemental content. This course must be taken concurrently with CS4820.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75337",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "dcc7f551d6e4eee8361652ef57b2a20e2bb290b7b6c41e5ed2e10460011dd487"
+        }
+      }
+    },
+    {
+      "code": "CS4830J",
+      "titre": "Compiler Construction",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=445",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Introduction to compiling techniques including parsing algorithms, semantic processing and optimization. Students implement a compiler for a substantial programming language using a compiler generating system.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=445",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "41f91ccc02a387e4f36aee331b907dc75b68aeca49dbc657127f59443dfc4e7d"
+        }
+      }
+    },
+    {
+      "code": "CS4840J",
+      "titre": "Database Systems",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=85959",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course introduces the principles, design, and implementation of relational database systems. Students learn entity-relationship data modelling and its mapping to relational schemas, relational database theory including functional dependencies and normalisation, SQL for defining and querying databases, and database application programming with PL/pgSQL and Python. They also gain a conceptual understanding of query processing, transactions, and concurrency, and are introduced to modern database systems such as NoSQL and vector databases. All practical work uses the PostgreSQL DBMS.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=85959",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "ddb338ecf0119dedb78f35b7cde0244d0e26dca94b37b003bd3bd2604319202a"
+        }
+      }
+    },
+    {
+      "code": "CS4880J",
+      "titre": "Computer Vision",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75339",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course introduces the foundations and modern practice of computer vision. Students learn core tasks—image classification, object detection, image segmentation, video understanding, and 3D vision—alongside the deep learning models that power them, including CNNs, RNNs, attention mechanisms, and Transformers. The class blends classical approaches with state-of-the-art techniques, with hands-on labs and a semester-long team project that emphasize practical implementation and evaluation using PyTorch.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75339",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "ba00c1b116b03fc2e2c0d1ba5ef271cd9587616d539e520557d739d23ba0116d"
+        }
+      }
+    },
+    {
+      "code": "CS4890J",
+      "titre": "Computer Networks",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=449",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course covers basic system architecture, protocol stack, and algorithms and protocols of computer communication networks. Students will get the basic knowledge of computer network architectures, services, applications, and protocol models; study protocols in different layers including physical, data link, network, and transport layers; understand transmission media, switching, multiple access arbitration, network routing, congestion control, flow contro, multicast, and security; and learn the detailed Internet architecture.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=449",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "b5d0413a1db78e431de6249a33334fa87f7bac5b5d8d226e77d8e30c4aec6520"
+        }
+      }
+    },
+    {
+      "code": "CS4920J",
+      "titre": "Introduction to Artificial Intelligence",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=451",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course offers an overview and introduction to Artificial Intelligence: building blocks of intelligent systems (search, reasoning under certainty and uncertainty, decision-making, learning), some key algorithms, and their applications.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=451",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "ffd54d22ec6216e8fb01491f78adcca226eb202702e80da0324de21e3a96021b"
+        }
+      }
+    },
+    {
+      "code": "DS4720J",
+      "titre": "Methods and Tools for Big Data",
+      "credits": 3,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75334",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Lying at the cross-road of Computer Science, Data Science, and Computer Engineering, this course focuses on the understanding of the common tools and methods for processing Big Data, that is data far too large to fit on a single computer even if it features the largest disk space available to date. In particular, we start with a thorough introduction to the design of distributed systems for big data, before investigating the usage of advanced methods developed to run across big data clusters. At the end of this course, students obtain both a theoretical and practical understanding of modern data analysis algorithms as well as of the most cutting-edge big data technologies and frameworks. Along the semester, they learn how to design, deploy, and develop software for crunching big data.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75334",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "5a0da812be2d63073c068890c210c6ce225868bdf8a4dbbdbab62baff124ec6d"
+        }
+      }
+    },
+    {
+      "code": "DS4721J",
+      "titre": "Methods and Tools for Big Data",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77554",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course provides an introduction to big data analytics. The focus of this course will be the understanding of big data algorithms and big data technologies and frameworks.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77554",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "e21639153c475d2c878d79bf0acdc0d79a75f9ff44f0fac85891d4b35422ab9c"
+        }
+      }
+    },
+    {
+      "code": "DS4760J",
+      "titre": "Data Mining",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=446",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Data mining, graph data, kernel methods, dimensionality reduction, sequence mining, clustering, representative-based clustering, hierarchical clustering, density-based clustering, spectral clustering, classification, decision trees, linear discriminant analysis, support vector machines, principal component analysis, singular value decomposition, search engines, recommender systems, high-dimensional data, large-scale data.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=446",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "ecceb59bf8b5a9d6148583775396916538031181ad400eb08839d9eed6831e36"
+        }
+      }
+    },
+    {
+      "code": "DS4761J",
+      "titre": "Data Mining and Machine Learning",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=448",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The course covers data mining and machine learning algorithms for analyzing modern datasets. The emphasis will be on statistical (eg. model bias, overfitting, and interpreting results) and computational issues (eg. computational complexity, efficient implementations) that arise in contemporary applications.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=448",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "1917198d334bd36116b41fdb797b90be1d372317e86a384ee5993fce990e6b82"
+        }
+      }
+    },
+    {
+      "code": "ECE2150J",
+      "titre": "Introduction to Circuits",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=242",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course provides a foundational treatment of electrical circuit analysis, introducing the fundamental laws and techniques for analyzing both DC and dynamic circuits. Students learn to apply network theorems, design basic op-amp circuits, and characterize the time- and frequency-domain behavior of RLC networks. The concepts are reinforced through a co-requisite laboratory.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=242",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "d57272b0568f0d95f399f5b2f64229ed7fec30a1141dfad42635b50e1e20e0c0"
+        }
+      }
+    },
+    {
+      "code": "ECE2160J",
+      "titre": "Introduction to Signals and Systems",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=243",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course introduces students to basic concepts in continuous-time linear system theory. The analysis of continuous-time systems is considered in both the time and frequency domains. Topics include linearity, impulse response, convolution, frequency response, filtering, Fourier series, Fourier transforms, sampling theorem, relationship between continuous-time and discrete-time systems (as time perm its), Laplace transforms, system transfer function, poles and zeros, stability. Applications of these techniques will be discussed using examples from circuits, signal processing, communication and control. Weekly recitations and hardware and software laboratories will also be included in this course.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=243",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "00dae8fcd581583e5a0427a7e3ed48b03273cec6f369553d66a3fb5ccc23030f"
+        }
+      }
+    },
+    {
+      "code": "ECE2300J",
+      "titre": "Electromagnetics I",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=244",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course is designed to cover basic concepts of electromagnetics. Specifically, students will learn the basic principles of electrostatics and magnetostatics. Besides, students will also learn Maxwell’s equations and electromagnetic waves.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=244",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "847803b66767eb002341d6cfeb270b6561be65f0cbe61438ca32252390344ab9"
+        }
+      }
+    },
+    {
+      "code": "ECE2700J",
+      "titre": "Introduction to Logic Design",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=245",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Binary and non-binary systems, Boolean algebra, digital design techniques, logic gates, logic minimization, standard combinational circuits, sequential circuits, flip-flops, synthesis of synchronous sequential circuits, PLAs, ROMs, RAMs, arithmetic circuits, computer-aided design. Laboratory includes design and CAD experiments.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=245",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "cc36ee0d04bbf763a8895a8f18a51ae3fea39cbc289d3b711b98a8e726c85140"
+        }
+      }
+    },
+    {
+      "code": "ECE2800J",
+      "titre": "Programming and Introductory Data Structures",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=246",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Techniques for algorithm development and effective programming; Testing and program correctness; Program language syntax and static and runtime semantics; Procedure abstraction, recursion, and parameter passing methods; Abstract data type, inheritance, template, and polymorphism; Structured data types, pointers, arrays, linked data structures, stacks, and queues.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=246",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "007bcb1934209306c31dded445a5550f2c89cbde3cefb492c4ca55e08fd99a2d"
+        }
+      }
+    },
+    {
+      "code": "ECE3110J",
+      "titre": "Electronic Circuits",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=387",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course covers the analysis and design of analog electronic circuits using nonlinear semiconductor devices and their application in fundamental circuits such as single-stage amplifiers, differential pairs and current mirrors. Analysis techniques combine theoretical modeling with computer simulation. Students employ device models and approximations for manual circuit analysis and then use simulation tools to verify their results. The course includes a laboratory component where students build, measure, and characterize circuits, providing practical validation of theoretical concepts.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=387",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "c54a9f9ca4417f808740f9c1316f14cd0d947cfd0ff1cc183778138d224aa528"
+        }
+      }
+    },
+    {
+      "code": "ECE3120J",
+      "titre": "Digital Integrated Circuits",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=388",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course is designed to introduce the principles and concepts for CMOS integrated circuits. The course will start with device principles of p-n junction diodes and metal-oxide-semiconductor field effect transistors (MOSFET). The course is then developed to introduce the digital circuit building block— an CMOS inverter for converting “0” to “1” and “1” to “0”. The time-delay, power consumption and layout area will be analyzed and optimized. More complicated circuits such as combinational logics, registers and memories will be discussed in the end. After the course, the students are expected to design and layout large-scale static logic integrated circuits independently such as calculators, multipliers and finite state machines. Labs and projects are specially designed to facilitate students to develop skills for software circuit design using Cadance.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=388",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "1112b8e30b15a1de3429a043298f15c8dc610aad8958016be072ad5366f8d033"
+        }
+      }
+    },
+    {
+      "code": "ECE3200J",
+      "titre": "Introduction to Semiconductor Devices",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=389",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course is designed to introduce the principles and concepts for CMOS integrated circuits. The course will start with device principles of p-n junction diodes and metal-oxide-semiconductor field effect transistors (MOSFET). The course is then developed to introduce the digital circuit building block— an CMOS inverter for converting “0” to “1” and “1” to “0”. The time-delay, power consumption and layout area will be analyzed and optimized. More complicated circuits such as combinational logics, registers and memories will be discussed in the end. After the course, the students are expected to design and layout large-scale static logic integrated circuits independently such as calculators, multipliers and finite state machines. Labs and projects are specially designed to facilitate students to develop skills for software circuit design using Cadance.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=389",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "598f2b58622734c649f665cc0bc3493d3f6f003057e1503dbac036929d4df9fb"
+        }
+      }
+    },
+    {
+      "code": "ECE3300J",
+      "titre": "Electromagnetics II",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=390",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Time-varying electromagnetic fields and Maxwell’s equations. Plane-wave propagation, reflection, and transmission. Geometric optics. Radiation and antennas. System applications of electromagnetic waves. Laboratory segment consists of experiments involving microwave and optical measurements and the design of practical systems.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=390",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "ba0fa5deb1c754ce00fd3da01da381ea36b176600f584d028e00e2be066d2164"
+        }
+      }
+    },
+    {
+      "code": "ECE3340J",
+      "titre": "Principles of Optics",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=391",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course introduces basic principles of optics. Topics include light sources and propagation of light,geometrical optics, lenses and imaging,ray tracing and lens aberrations; interference of light waves, coherent and incoherent light beams,Fresnel and Fraunhofer diffraction,and other selected topics on modern optics.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=391",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "0370548c616a4141fb3f9ee870fd26b079dcf24d19fcd3a2d7fc9200ddcbd68f"
+        }
+      }
+    },
+    {
+      "code": "ECE3510J",
+      "titre": "Digital Signal Processing and Analysis",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75318",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course covers fundamental principles and applications of digital signal processing. Preliminary discussion focuses on linear time-invariant discrete time systems and includes all three representations using impulse response, difference equation, and Fourier transform. Some practical topics like sampling and quantization are also covered. On the computational side, the discrete Fourier transform (DFT) is discussed in detail and efficient algorithms are presented. The z-transform and its application to linear discrete-time systems analysis is studied. To facilitate real applications, the design of digital filters are examined in all aspects including windowing, equiripple, impulse invariance, and bilinear transformation. The use of MATLAB and other coding platforms are encouraged to complete the homework and project.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75318",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "0e4f3b03132dc2546bfb1e38e9fff03fcf5db041889f67f573032692ec920aa0"
+        }
+      }
+    },
+    {
+      "code": "ECE3700J",
+      "titre": "Introduction to Computer Organization",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=393",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course is designed to cover basic concepts of computer organization and hardware. Instructions executed by a processor and how to use these instructions in simple assembly-language programs. Stored-program concept. Datapath and control for multiple implementations of a processor. Performance evaluation, pipelining, caches, virtual memory, input/output.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=393",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "9afa837bbf88e40d1e1988540e30fab0f9833426b56564c6b3929b63f5f3f610"
+        }
+      }
+    },
+    {
+      "code": "ECE3730J",
+      "titre": "Design of Microprocessor Based Systems",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=394",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course is designed to cover??different aspects of microprocessor-based system, and consists of both lecture and laboratory sessions. Topics include microprocessor memory map, software development, simulation, debugging and testing; hardware and software interfacing; principles of interrupts; peripheral configuration and control for Timers, UART, ADC, PWM, I2C, and other external devices. Experiments with specially designed laboratory facilities will help students to develop skills for embedded software development using assembly and C programming languages.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=394",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "6c797ca96d11ecbf4bd3a236bc888ecbd85bfb632cf72a0c73a98aedef63d1fb"
+        }
+      }
+    },
+    {
+      "code": "ECE4010J",
+      "titre": "Probabilistic Methods in Engineering",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=422",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This first course in probability and statistics gives a broad introduction to the field. The focus is on conveying fundamental concepts that will prepare students for more advanced courses in statistics (Bayesian statistics, advanced regression) as well as in applied fields (data analytics, machine learning, financial mathematics). The course emphasizes rigorous mathematics (a solid background in multivariable calculus and familiarity with matrices, determinants, eigenvalues etc. is assumed), a deep understanding of the relevant concepts, and the meaning and interpretation of mathematical results in statistics in real life.\nThe first one-third of the course is devoted to an introduction to probability theory, while the latter two-thirds focus on statistical methods.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=422",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "13d19f87fe3783c103b894980eeddd00cd7492241e3eecad235f63d0ddfd7560"
+        }
+      }
+    },
+    {
+      "code": "ECE4110J",
+      "titre": "Microwave Circuits I",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=424",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Transmission-line theory, microstrip and coplanar lines, S-parameters, signal-flow graphs, matching networks, directional couplers, low-pass and band-pass filters, diode detectors. Design, fabrication and measurements (1-10GHz) of microwave",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=424",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "31c2d8c800618fd5828bec13d8023fcd49b32d8a728d057a5cb236917ef9290c"
+        }
+      }
+    },
+    {
+      "code": "ECE4130J",
+      "titre": "Monolithic Amplifier Circuits",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=425",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Working principles and design considerations of CMOS circuits, particularly operational amplifiers with or without feedback. Main topics include: frequency response, negative feedback, operational amplifiers and stability of operational amplifiers. On the project side, as??a major-design-experience (MDE) course, this course allows students to go through a complete circuit design process, from the inception of a concept, to simulation, to breadboard testing, to PCB layout and finally the demonstration of functions designed.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=425",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "2588253393e21e752658288274bdeefb747c8577f785cf6fefbc406a745e2850"
+        }
+      }
+    },
+    {
+      "code": "ECE4140J",
+      "titre": "Introduction to MEMS",
+      "credits": 3,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=427",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Micro-electro-mechanical systems (MEMS), devices, and technologies. Micro-machining and microfabrication techniques, including planar thin-film processing, silicon etching, wafer bonding, photolithography, deposition, and etching. Transduction mechanisms and modeling in different energy domains. Analysis of micromachined capacitive, piezoresistive, and thermal sensors/actuators and applications.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=427",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "1d38aed2275aabc12faf0458038f17cfa66748dd191dd5b679a5c6ceb783dae8"
+        }
+      }
+    },
+    {
+      "code": "ECE4200J",
+      "titre": "Physical Principles Underlying Smart Devices",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=428",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course provides a general introduction to the underlying physics behind solid state devices. General topics include: Introduction to Quantum Mechanics; Low dimensional conductors; Electronic band structure; Ballistic transport; Carrier generation-recombination; Minority carrier diffusion and drifting process; Light absorption and emission; Magnetic effects; Low dimensional optoelectronic devices and CMOS transistors. In addition to studying these topics, students are expected to have a reasonably good understanding of today’s advanced research topics in the related fields by reading research articles in top journals.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=428",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "90ab696115b9a5f815c8f909b156ce76defc93d258616f3ce08492b8d1c08e6f"
+        }
+      }
+    },
+    {
+      "code": "ECE4210J",
+      "titre": "Properties of Transistors",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75319",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course provides an exploration of semiconductor device physics, connecting the underlying operational principles to modern electronic applications. It begins with fundamental PN junction diodes and advances to an analysis of BJTs and FETs, including JFETs and HEMTs. The curriculum extends to state-of-the-art technologies such as MOSFETs and thin-film transistors (TFTs) for displays, and multi-gate architectures, FinFET and beyond. The course aims to build a robust physical understanding that can be applied to both current and future semiconductor devices.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75319",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "8b49d0831a54a05d5be16ec30515b946d5f318b3586ea69af9a36d356b7ec001"
+        }
+      }
+    },
+    {
+      "code": "ECE4230J",
+      "titre": "Solid-State Device Laboratory",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75320",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course will cover basic principles of the fabrication processes for modern semiconductor devices and integrated circuits, and offer hands-on experience for semiconductor device fabrication and measurements.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75320",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "aa7f98ca88b0db4bacd1f739564e9903afe898191725c4fd8e92ffddffc695d8"
+        }
+      }
+    },
+    {
+      "code": "ECE4270J",
+      "titre": "VLSI Design I",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=429",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Lectures and lab assignments to introduce the students to the implementation of mask-level integrated systems, with emphasis on architectural and system-level synthesis. Topics include ASIC flow of combinational logic, finite state machines, sequential logic, ??microprocessors, I/O, memory blocks, parallelism, clock and power distribution, and advanced design topics such as highspeed and neural network systems.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=429",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "e631d3616d2948437383a4fb88a6fcbedbb966ee58daa43a36592abe089c287b"
+        }
+      }
+    },
+    {
+      "code": "ECE4310J",
+      "titre": "Engineering Optics",
+      "credits": 3,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=85326",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course covers the electromagnetic principles of light and its interaction with advanced materials. Instruction is delivered through theoretical lectures and computational projects focused on inverse design. Assessment is based on comprehensive exams and technical reports. Emphasis is placed on connecting theoretical optics to contemporary photonic research.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=85326",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "b53b947ce667d9b7b3d53781ce2f2b5c7e3e4d26bf8ac5b74ca6ed3adc7cc293"
+        }
+      }
+    },
+    {
+      "code": "ECE4340J",
+      "titre": "Principles of Photonics",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=430",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Introduction to the fundamental concepts in lightwave propagation, confinement and resonance, and semiconductor optoelectronic devices. Selected topics on applications and frontier research will be discussed, e.g. imaging, photonic integrated circuits, fiber-optic communication, display, solar cells and LEDs, and nanophotonics. One lab session on fiber-optic sensors.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=430",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "6a3fbdea5186ab9255dd72568dce4b87dec1fdf0ca8f3436e4e68874077958ac"
+        }
+      }
+    },
+    {
+      "code": "ECE4380J",
+      "titre": "Advanced Lasers and Optics Laboratory",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=431",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Construction and design of optics, lasers; nonlinear optics; fiber optics; detectors; optical communication; display; spectroscopy. Project requires the design and set-up of a practical optical system.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=431",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "3af8f411729008dc8b74614288225da1c4e74fcfe1b705bc7a615544a9a8e233"
+        }
+      }
+    },
+    {
+      "code": "ECE4410J",
+      "titre": "App Development for Entrepreneurs",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75328",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Best practices in the software engineering of apps and best practices of software entrepreneurs in the design, production and marketing of apps. Students will engage in the hands-on practice of entrepreneurship by actually inventing, building and marketing their own mobile apps.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75328",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "b1ebd91e074b1c944597bea45b9199b4ecf415f43a1c0e1e1dc7439ef83fd2d0"
+        }
+      }
+    },
+    {
+      "code": "ECE4411J",
+      "titre": "Mobile Applications for Entrepreneurs",
+      "credits": 3,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=432",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course focusses on the holistic approach to entrepreneurial service development using apps on Android, iOS, VR, AR, car, drone, IoT, etc. The course will discuss best practices in the software engineering of mobile applications and best practices of software entrepreneurs in the design, production and marketing of mobile apps. Students will engage in the hands-on practice of entrepreneurship by actually inventing, building and marketing their own mobile apps. The course does not teach students how to program a mobile device, students are expected to learn that on their own.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=432",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "a082bc69750eec05852452f8f68b070c819412f2ede6140febfe8c14d2598c0b"
+        }
+      }
+    },
+    {
+      "code": "ECE4500J",
+      "titre": "Capstone Design",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=433",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This is the Capstone Design course for ECE major. The educational goal of this course is to give each student a deep understanding of how to approach open ended challenges by process, and to learn how to innovate and apply the seemingly fragmented engineering knowledge acquired at JI to the design and manufacturing of real mechanical, mechatronic or electrical/computer systems.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=433",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "9ac277a9f54fc40e2ad491fc2d302ad3d8e05cb5e8b7db8b2eeef07b1b98d52a"
+        }
+      }
+    },
+    {
+      "code": "ECE4530J",
+      "titre": "Decision Making in Smart Cities",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75332",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Introduction to key applications in smart cities and relevant decision-making problems. Concepts of connected and autonomous vehicles, intelligent transportation systems, smart grid, smart living, smart environment, smart economy, smart governance.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75332",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "0896117cea25fdf9cfc3ab721e5a6521cf5b9bc4a78f270029772bf7779ee91f"
+        }
+      }
+    },
+    {
+      "code": "ECE4550J",
+      "titre": "Digital Communication Signals and Systems",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=436",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Digital transmission techniques in data communications, with application to computer and space communications; design and detection of digital signals for low error rate; forward and feedback transmission techniques; matched filters; modems, block and convolutional coding; Viterbi decoding.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=436",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "0697e92aa3cbfc1f244dc0b87451dde33496d149d803d2360af82c17d909552c"
+        }
+      }
+    },
+    {
+      "code": "ECE4580J",
+      "titre": "Biomedical Instrumentation and Design",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=437",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Students design and construct functioning biomedical instruments. Hardware includes instrumentation amplifiers and active filters constructed using operational amplifiers. Signal acquisition, processing analysis and display are performed. Project modules include measurement or respiratory volume and flow rates, biopotentials (electrocardiogram), and optical analysis of arterial blood oxygen saturation (pulse-oximetry).",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=437",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "8ae3115e097f240fcb928941bb7d8a8f2a5a909edacb8970112002f3ed1c46e5"
+        }
+      }
+    },
+    {
+      "code": "ECE4600J",
+      "titre": "Control Systems Analysis and Design",
+      "credits": 3,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=438",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Ve460 is an entry level undergraduate course on feedback control. It covers most of the fundamental topics in classical control, including block diagram simplification, stability, time-domain response, root locus, and frequency-domain techniques. We discuss many control analysis and design techniques in classroom, and the students can further sharpen their skills through carefully selected homework assignments. The students will learn basic knowledge and gain engineering intuitions in automatic control so that in future career when they face the challenge from feedback control, they are well prepared and can get the job done promptly.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=438",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "9be806f445bcef2b43bce2f597f39a4efb37ab4c1aa92519b59b15e0de2de2f2"
+        }
+      }
+    },
+    {
+      "code": "ECE4620J",
+      "titre": "Wireless Communication Technologies",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=85325",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Lectures provide students with a focus on the core analytical material in the course, together with qualitative, alternative explanations to aid their understanding. Laboratory sections allow students to use the knowledge they learn in the lectures to solve real-world problems, and also provide students with practical construction, measurement and debugging skills. Topics include signal processing for wireless communications, synchronization, wireless channel modeling, modulation techniques, and machine learning for wireless communications.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=85325",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "64299f1c2c457255ff9e444349366faeaddb3499753c6d220e7274544172080e"
+        }
+      }
+    },
+    {
+      "code": "ECE4700J",
+      "titre": "Computer Architecture",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=440",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course serves as an alternative to ECE4500J and can be taken as a capstone (MDE) course. It provides senior students with a comprehensive understanding of modern processor design, highlighting architectural trade-offs in advanced processors, memory systems, and their interactions. The course emphasizes hands-on learning through design and verification of a processor or its subsystems using standard approaches such as HDL, HLS or other popular computer architecture simulators, integrating relevant knowledge gained throughout their studies at GC.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=440",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "50911eb1612a463c5c780fee2383b1f67e73d4f8fcb98c3d19e87764b959418c"
+        }
+      }
+    },
+    {
+      "code": "ECE4710J",
+      "titre": "Introduction to Data Science",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77553",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The course will cover concepts and skills to tackle real-world data analysis problems. We will introduce concepts in probability, statistical inference, and machine learning. By working on real datasets, you will develop skills in programing and scientific computation (R and Python). In the course, you will learn how to build data-driven models from scratch to inform decision making.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77553",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "e24ddaa574b193c708ffdff082c57b90baebf0be7441c0ef1b447ac5277c8ffc"
+        }
+      }
+    },
+    {
+      "code": "ECE4711J",
+      "titre": "Applied Parallel Programming with GPUs",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75333",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This class aims to teach parallel computing and developing applications for GPUs. The course focuses on computational thinking, forms of parallelism, programming models, mapping parallel computations to hardware, efficient data structures, paradigms for efficient parallel algorithms, and application case studies.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75333",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "979c5e0159d661b0a183bdf8d9181023773500fa084338f4693a5d74166366be"
+        }
+      }
+    },
+    {
+      "code": "ECE4730J",
+      "titre": "Advanced Embedded System",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75335",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Lectures, experiments, and projects are designed to introduce the student to the basics hardware, software and algorithms of embedded systems.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75335",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "a51ce6ab9c73abd2ce246e3daf6ebd9f272e1f249240471bb0d16c2bb0ccf1df"
+        }
+      }
+    },
+    {
+      "code": "ECE4810J",
+      "titre": "System-on-Chip Design",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75336",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course will introduce motivation, design and use of modern System-on-a-Chip (SoC) architectures and systems. It provides hands-on coverage of the breadth of computer engineering within the context of SoC platforms from concepts to silicon, including design decision making, tradeoffs, hardware-software codesign and all steps of SoC system design (RTL to GDSII). Major SoC components such as on-chip memories and communication networks, and major interfaces such as security interfaces, multimedia interfaces, power interfaces, sensor interfaces will be discussed. Modern heterogeneous SoC platforms that are widely used in industry such as Xilinx FPGA, ARM SoC, Intel FPGAs, AI accelerators and more will be presented. Students will get opportunities to work with some of the most popular SoC platforms and gain practical design experiences through labs, projects and exercises.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75336",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "d787bf1feecbe82df65c9f5bcc51ae60d42693d64450971cfab58e81f020bf45"
+        }
+      }
+    },
+    {
+      "code": "ECE4850J",
+      "titre": "Optimization in Machine Learning",
+      "credits": 3,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75338",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Optimization in Machine Learning is a fundamental course for graduated students in Control Theory and Applications. In this course, optimization method, especially convex optimization, will be introduced, including theory and algorithm design. It will become the research basis for machine learning and other topics in both control and mathematics.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=75338",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "1774911a3a54156039657772f05a1c782e4dc80bf4173f1db1cedaffefa6d35f"
+        }
+      }
+    },
+    {
+      "code": "ECE4870J",
+      "titre": "Interactive Computer Graphics",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=447",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Computer graphics hardware, line drawing, rasterization, anti-aliasing, graphical user interface (GUI), affine geometry, projective geometry, geometric transformation, polygons, curves, splines, solid models, lighting and shading, image rendering, ray tracing, radiosity, hidden surface removal, texture mapping, animation, virtual reality, and scientific visualization.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=447",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "37dd4c1a2324848ac0a97c28751d7914594418c52c56e7e9f4ad29d01c651d6b"
+        }
+      }
+    },
+    {
+      "code": "ECE4900J",
+      "titre": "Undergraduate Research",
+      "credits": 3,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=450",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The Undergraduate Research Courses provide undergraduate students opportunities to work with individual faculty members on their research projects. The course allows students to engage in scientific research early during their undergraduate study, and to get prepared for their future academic career in selected engineering fields.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=450",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "2647003c3f01d39670f3135d1452afd361cdaf5c972009754d4cc53782f224bb"
+        }
+      }
+    },
+    {
+      "code": "ECE4921J",
+      "titre": "Artificial Intelligence: Principles and Techniques",
+      "credits": 3,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77557",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": null
+    },
+    {
+      "code": "ECE6101J",
+      "titre": "High-frequency Circuits",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77236",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course focuses on the fundamental circuit building blocks in high-frequency wireless communication. Passive and active circuits components will be discussed in the course. Students will learn the physics as well as simulation tools associated with advanced circuit and electromagnetic design tools.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77236",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "e18e601e8f25fb8260655d6f3385b6080ef55d2af9a0d5fdd451dd24adb09680"
+        }
+      }
+    },
+    {
+      "code": "ECE6201J",
+      "titre": "Semiconductor Physics",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=298",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The main objective of this course is to convey insight into why semiconductors are peculiar compared to metals and insulators. In this respect, Starting with these two extreme materials is of fundamental importance to understanding semiconductors. There will be some overlap with Ve504 and because the course covers several aspects of solid states physics, I believe it is very useful offering the students different points of view about the same concepts, which are neither trivial nor intuitive.\nIn this course I attempt to establish a bridge between two different and often separated conceptions of material science, the engineering and physics approaches.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=298",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "8109450daa10bae97f4f3834ffc4c96df0408fe5cce62ebc19eff3800acd5384"
+        }
+      }
+    },
+    {
+      "code": "ECE6202J",
+      "titre": "Solid State Physics",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=294",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Introduction\nIntroduction to quantum mechanics and statistical mechanics, crystal\nstructure, reciprocal lattice, chemical bonding\nThermal properties\nLattice vibration, lattice dynamics, phonon, heat capacity, thermal\nconductivity, introduction to lattice dynamics, phonon Boltzmann Transport Equation\nElectrical properties\nFree electron gas, tight-binding, band structure, semiconductors,\nintroduction to ab initio calculation\nOptical properties\nLight-matter interaction, mechanisms and models",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=294",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "cad16ea1669818332a1ab92244e1f28a70de9a1c6985b16e92ffe04df74efbdd"
+        }
+      }
+    },
+    {
+      "code": "ECE6203J",
+      "titre": "Applied Quantum Mechanics I",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=315",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The course introduces the formalism of quantum mechanics in a standard approach based on the\nconcept of the wave function and its probabilistic interpretation. The postulates of quantum\nmechanics are formulated and applied to discuss one- and three-dimensional problems, with an\nemphasis on those relevant to applications in atomic and solid state physics/optics. A range of\napproximate methods of quantum mechanics is introduced and illustrated",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=315",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "32ffe59a85585721cb2f659ae317820e465d0b1722d95228c114e58424096c0a"
+        }
+      }
+    },
+    {
+      "code": "ECE6209J",
+      "titre": "Principles of Semiconductor Devices",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=33988",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course is offered to graduate students to present an in-depth overview of the principles of semiconductor devices, such as PN junctions, MOSFETs, and emerging nanoelectronic devices. It will also introduce techniques used in the fabrication of modern semiconductor devices and nanoelectronic devices as well as the principles behind them. The course covers the physics of major semiconductor devices and key processing techniques in modern semiconductor device and integrated circuits, thus equipping students with the knowledge required for engineers and scientists in the semiconductor industry. The course will also describe how recent developments in nanotechnology have enabled advanced semiconductor electronic devices. If appropriate, the course will include lab sessions or projects for the students to realize their own design of semiconductor devices.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=33988",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "af52e45647578fa94c1aab540d269aa00b13f4d640d243ba5899550718b8352b"
+        }
+      }
+    },
+    {
+      "code": "ECE6301J",
+      "titre": "Nonlinear & Ultrafast Optics",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=297",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The course covers the two entangled topics in advanced optics: nonlinear optics & ultrafast optics. Students can gain the fundamental ideas about the modern optical technology through the course. Nonlinear optics is the study of phenomena that occur as a consequence of　the modification of the optical properties of a material system by the presence　of light. Typically, only laser light is sufficiently intense to modify the optical properties of a material system. One approach is to utilize ultrafast laser pulsed which is compressed in time domain to reach ultrahigh peak power in order to excite the optical nonlinearity. Nonlinear optical phenomena are “nonlinear” in　the sense that they occur when the response of a material system to an applied　optical field depends in a nonlinear manner on the strength of the optical　field. This course is intended as an introduction to the wide field of phenomena and applications encountered in nonlinear optics and ultrafast optics. The theoretical foundation of nonlinear interaction between light and matter will be reviewed first, then related applications will be introduced.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=297",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "55514c473c663639dad224d81aec15553eea65e80d616e5386bb2e08ce52afe2"
+        }
+      }
+    },
+    {
+      "code": "ECE6302J",
+      "titre": "Electromagnetic Theory I",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=308",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Maxwell’s equations, constitutive relations and boundary conditions. Potentials and the representation of electromagnetic fields. Uniqueness, duality, equivalence, reciprocity and Babinet’s theorems. Plane, cylindrical, and spherical waves, Dyadic Green’s function. Waveguides and elementary antennas.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=308",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "2c347d623ae01e6f8d335e5ac043df5079982321c4a88aeb1903928c59706d6a"
+        }
+      }
+    },
+    {
+      "code": "ECE6303J",
+      "titre": "Optics and Photonics",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=310",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The topics include a review of electromagnetics, rays and optical beams, guided wave optics and surface plasmons, resonators, waveguide coupling, wave propagation in periodic media, FDTD, and scattering in nanophotonics.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=310",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "eb1d67b1a4bf11417889d1bb1e8800382d3d8f42ed868d7376d584aaf891e72f"
+        }
+      }
+    },
+    {
+      "code": "ECE6305J",
+      "titre": "Optical Waves in Crystals",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=313",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Gaussian beam propagation, ABCD law; Crystal characteristics, dielectric tensor; Birefringence; Optical activity; Electro-optics and devices; Acousto-optics and devices; Introduction to nonlinear optics: harmonic wave generation, optical rectification, four-wave mixing, self-focusing, and self-phase modulation.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=313",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "672d2dcc2c6160357a51f6580cb5f18c096d73d627ccdf1dc2dce7737961505a"
+        }
+      }
+    },
+    {
+      "code": "ECE6306J",
+      "titre": "Lasers",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=314",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The course covers the fundamental physical processes of lasers, introduces relevant engineering and explores a variety of specific laser based applications. Students can gain the fundamental theoretical background in the concept of laser operation as well as related optoelectronics. From quantum mechanics to classical description of laser operations, many physical and materials aspects of laser devices will be fully explored. This course is intended as an introduction to the wide field of phenomena and applications encountered in laser and optics. The theoretical foundation of nonlinear interaction between light and matter will be reviewed first, related applications will also be introduced.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=314",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "f8ee82b18e215226c0f34b97a7b1f35d64dafbc71df3b7bccec52b75fab1ff03"
+        }
+      }
+    },
+    {
+      "code": "ECE6307J",
+      "titre": "Fiber Optics and Biomedical Optics",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=319",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course covers the basics of fibers and applications including light propagation, dispersion and loss, fiber technologies, nonlinearities in fibers, applications in communication and in biomedicine. This course also provides students with an understanding of current research in biomedical optics, including fundamental theoretical principles of tissue optics, computational approaches to light transport in tissues, biomedical optical imaging modalities.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=319",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "daa3c4dbbb99ccb9138d5f47136088a0d39812c31fe828a312796e8707e991d5"
+        }
+      }
+    },
+    {
+      "code": "ECE6308J",
+      "titre": "Modern Optics Laboratory",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77238",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "One mature engineering school requires course training in both theoretical and practical knowledge. Given the interdisciplinary nature of JI’s research, there’s an increasing demand of using optical instruments for metrology (Peisen Huang), precision measurement (Lei Shao), optoelectronics (Yaping Dan), optical sensing (Xuyang Lu), imaging (Sung-Liang Chen) and photonic device (Wenjie Wan). This new lab course fills the need for JI‘s fresh EE graduate students as well as ME’s to gain introductory and hands-on knowledge and experience in optics, electromagnetism technology, and their applications. The new course offers an introduction to laboratory optics, optical principles, and optical devices and systems. This course covers a wide range of topics, including polarization, coherence, diffraction, holography, imaging, optical communication, display, adaptive optics, etc.\nThe course will be delivered both in lecture and laboratory. Most optical systems in the lab involve the use of many of the principles and components we will study in the lecture. The goal is to help the student develop a thorough understanding of the underlying physical principles of modern optical devices and systems through hands-on learning. In general, there is one lecture and one laboratory period each week. Lectures are supplemented with weekly laboratory exercises, problem sets, and a final laboratory project or final exam of the student’s choosing.\nNote that: there’s a similar undergraduate course: VE 438, which is restricted to undergraduates and has an additional MDE project requirement. For the urgent and strong demand from the graduate students, we have decided to separate the new course out solely for the graduate student’s training. We can mainly utilize all the equipment purchased for VE438.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77238",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "e1cb556ed47aa1378f28de022c420d3a22f2032639f1cc9a41a3c902c6bd4489"
+        }
+      }
+    },
+    {
+      "code": "ECE6340J",
+      "titre": "Optical Information Processing",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=311",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course will review the physics of image formation, and image inversion algorithms with emphasis on the use of sparsity priors (compressive imaging.) Basic concepts from statistics and signal processing will be required, as well as basic geometrical and Fourier optics (e.g. Ve 334.)",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=311",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "a603a5a8731c122ec1b6a95ec9fd15f131b5f760cb41a0321441c451e1ba3120"
+        }
+      }
+    },
+    {
+      "code": "ECE6601J",
+      "titre": "Probability and Random Processes",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=292",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The goal of this course it to learn how to work with probabilistic models of random experiments, as needed for\nsubsequent graduate courses and research. The course covers several ways of describing such experiments\n(probability models, random variables, random vectors, and random processes) and several ways of describing their\nprobability distribution (probability measures: distribution, mass and density functions). Much of the course is\nconcerned with how to compute various probabilistic quantities (e.g. event probabilities, expected values, correlations,\nbest estimates, frequency spectra) from other probabilistic quantities (e.g. density functions). The course topics are\nsimilar to those covered in Ve401, but a deeper level of understanding is expected, more attention is paid to\nmathematical formulation, and there is more coverage of random processes.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=292",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "aa2bdb0b7c916ed821b59461659c32342a2b21e8d33312f7dd49bc2f6eac1cf8"
+        }
+      }
+    },
+    {
+      "code": "ECE6602J",
+      "titre": "Linear Systems",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=482",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Master the fundamental knowledge and the analytic methods of linear system. theory, be able to describe the system by the state space Representation and establish the state space Representation according to the differential equation of the system. Master the methods to obtain the characteristic Roots of the system, the solution to the inhomogeneous equation in linear time-invariant and linear time-variant system, and two methods to solve the state equation in the DISCRETE time system. Master the definition of controllability and observability and its respective criteria is Master the methods to analyze the stability of a system by the Lyapunov first method and the Lyapunov second method. Master the Basic design methods of the state feedback and state observers. Master the fundamentals of the frequency the domain theory. Have a general understanding of the new development in the linear system theory.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=482",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "0612b3ca9cd5372fcbcf4186f19d89663f5c9b1fdf558e11ae500bf6a40b089e"
+        }
+      }
+    },
+    {
+      "code": "ECE6603J",
+      "titre": "Information Theory",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=317",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course introduces information theory, the mathematical theory of communications. This is primarily a theoretical course that gives insight into the fundamental limits of communication systems. Topics include the mathematical definition and properties of information, asymptotic equipartition principle, entropy rates of a stochastic process, data compression, channel capacity, differential entropy, Gaussian channel, and rate distortion theory.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=317",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "63d0b2ce6a7a4a8b633fbe598b456af33c49b6bba746d88a0a20cff0e55ef93b"
+        }
+      }
+    },
+    {
+      "code": "ECE6604J",
+      "titre": "Introduction to Digital Communication and Coding",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=320",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course will cover basic concepts and theories of digital communications. The topics include: Introduce basic information theory; Study basic source coding theory and algorithms; Study scalar and vector quantization theory and approaches; Understand basic modulation schemes and theories; Understand demodulation and detection theories; Study basic channel coding theory and schemes; Study optimal receivers under AWGN and band-limited channels.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=320",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "a89c16df513ba5587b4a2297e8f18056900b324ddc51ec0a791d66f66f4b23a1"
+        }
+      }
+    },
+    {
+      "code": "ECE6605J",
+      "titre": "Image Processing",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=322",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course covers the fundamentals of imaging and image processing. Topics includes image formation, sampling, interpolation, representation, enhancement, restoration, analysis, and compression. The topics above are the applications; much of the course will focus on the methods: Fourier transforms, filtering, sampling, wavelets, random processes, etc. Rather than attempting to cover as many methods for image processing as is possible, this course discusses the fundamentals in each of the above topics in sufficient depth to facilitate subsequent independent reading of the image processing literature.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=322",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "abdfb3c769dbda14b19f42e5f52c50d034d35bbe82cc487deed6e206cbba0577"
+        }
+      }
+    },
+    {
+      "code": "ECE6607J",
+      "titre": "Nonlinear Systems and Control",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=325",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Graduate course in nonlinear systems and control.\nIntroduction to nonlinear phenomena: multiple equilibria, limit cycles, bifurcations, complex dynamical behavior. Planar dynamical systems, analysis using phase plane techniques. Input-output analysis and stability. Lyapunov stability theory. Circle and Popov criterion. Feedback linearization, sliding mode control.\n• Introduction to Nonlinear Phenomena: Complexity in nonlinear dynamics, Classical examples, Multiple Equilibria, Limit Cycles, Complex Dynamics, Bifurcations\n• Second-Order Nonlinear Systems: Phase Plane Techniques, Limit Cycles Poincare-Bendixson Theory, Index Theory\n• Input-output analysis and stability: Small Gain Theorem, Passivity, Describing Functions\n• Lyapunov Stability Theory: Basic stability and instability theorems, LaSalles theorem, Indirect method of Lyapunov\n• Nonlinear Control: Linearization by State Feedback for SISO and MIMO systems,Involutivity, Lie Brackets, FrobeniusTheorem, Zero Dynamics, Inversion, Tracking, Stabilization",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=325",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "e6593908e218534f4a28cb5802e7255814e15ee63e24dc1698c65888687a14b8"
+        }
+      }
+    },
+    {
+      "code": "ECE6608J",
+      "titre": "Statistical Signal Processing",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=33990",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This is a graduate-level introduction to the fundamentals of detection and estimation theory involving signal and system models in which the technical arguments are statistical. The material in this course constitutes a common foundation for work in the statistical signal processing, communication, and control areas. The goal of this course is to get you to develop new ways of thinking about signals and systems and solving problems that involve randomness. You will learn how to model real life problems to include both uncertainties and prior knowledge, and come up with efficient algorithms based on particular optimality criteria.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=33990",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "757df9e21684739b4d0fa0ae5e4820e4bacc7ab44a1d6d615720de036e37e95e"
+        }
+      }
+    },
+    {
+      "code": "ECE6609J",
+      "titre": "Matrix Methods for Signal Processing, Data Analysis and Machine Learning",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=318",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Theory and application of matrix methods to signal processing, data analysis and machine learning. Theoretical topics include subspaces, eigenvalue and singular value decomposition, projection theorem, constrained, regularized and unconstrained least squares techniques and iterative algorithms. Applications such as image deblurring, ranking of webpages, image segmentation and compression, social networks, circuit analysis, recommender systems and handwritten digit recognition.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=318",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "ef189970dc323fd18d5f2c4e4d4a347e7f8e8235d3799bfc18d60cde8b89634d"
+        }
+      }
+    },
+    {
+      "code": "ECE6701J",
+      "titre": "Methods and Tools for Big Data",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=328",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The objective of this course is to introduce students to the basics of big data methods and tools.???? The course begins with a broad and practical introduction to topics in data visualization, data analysis, machine learning and data mining. The course then examine and discuss the current big data ecosystem/infrastructural technologies. Students are expected to obtain a good knowledge of the statistical programming language R and the most cutting-edge big data technologies and frameworks, such as Hadoop, Spark and Drill.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=328",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "561600758262abf5d0ba629f61ead8d7962e361b99dff864c3edd438e08a96a2"
+        }
+      }
+    },
+    {
+      "code": "ECE6702J",
+      "titre": "Problem Solving with AI Techniques",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=337",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course presents a selection of artificial intelligence techniques that have proved to be efficient to solve\ngeneral problems (notably reasoning/planning, learning or decision-making). Although the emphasis is on\nhow to use those tools, relevant theoretical aspects are also overviewed to provide a solid foundation for their\neffective applications.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=337",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "1b4e20bbf807865da0b656c9e50639a000cc31ead9b25f96f1a03731db5e2488"
+        }
+      }
+    },
+    {
+      "code": "ECE6703J",
+      "titre": "Computer-Aided Design of Integrated Circuits",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=307",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The course focuses on the fundamental mathematics, data structures, and algorithms that enable the automatic design of modern very large scale integrated circuits. The content includes: Introduction to computational Boolean algebra such as binary decision diagram and satisfiability; Two-level and multi-level logic synthesis; Technology mapping; Physical design including placement and routing; Timing analysis; Large-scale optimization heuristics such as simulated annealing.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=307",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "b24298facfa8bf7988db2260ff729aa8ffed0c258c19bf15dd85cd8b488f360b"
+        }
+      }
+    },
+    {
+      "code": "ECE6704J",
+      "titre": "Advanced Computer Networks",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=333",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This is a graduate level course on computer networking, which will cover topics including network protocols, network measurement, network security, wireless networks, and etc. For each topic, we will first learn the fundamentals and then read related research papers. Students will work on assignments to practice what they have learned, and present and review several selected papers. Meanwhile, students will form groups to work on a research project related to computer networks and report their progresses in the form of presentations and technical papers.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=333",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "6719dfd8451df1d66bbac42a3d7a10461c00b2a2e8581615f34df01a1896b546"
+        }
+      }
+    },
+    {
+      "code": "ECE6705J",
+      "titre": "Deep Reinforcement Learning",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=33992",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Reinforcement learning (RL) is a generic artificial intelligence approach for autonomously learning from trials and error. Deep RL is the integration of deep learning and reinforcement learning. This course will cover the main recent algorithms and approaches in deep RL and illustrate them on various applications (traffic light control, video games, robotics…).\nThis course provides a presentation of deep RL, with a focus on its recent developments. Topics include RL basics, deep Q-learning, policy gradients, actor-critic algorithms, model-based RL, imitation learning, inverse RL, hierarchical RL, and multi-agent RL.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=33992",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "d3d7905d405b8f7c19c9b57bf65092632151901d4f0ed859303f4c1614852903"
+        }
+      }
+    },
+    {
+      "code": "ECE6706J",
+      "titre": "Unsupervised Learning for Science",
+      "credits": 2,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77243",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Unsupervised learning algorithms are methods for transforming and finding structure in datasets without the benefit of labeled examples to guide them. Students will learn the theory behind unsupervised machine learning models as well as a plethora of optimization algorithms. Students will also learn how unsupervised machine learning is related to single cell multi-omics analytics and recent advancements in both unsupervised learning as well as their applications in single cell multi-omics analytics. Unsupervised learning and single cell multi-omics analytics is an essential part of modern bioinformatics education program. In single-cell multi-omics, whch has been branded “method of the year” by Nature Methods in 2013, 2018 and 2019, rarely are datasets curated. Together with the high-uncertainty, high-dimensional and heavily-heterogeneous nature of single-cell multi-omics data, unsupervised learning has been the primary tool in single cell multi-omics analytics.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77243",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "dc55e6a8364a977b057ebfea47622887a6128b200ba538232284e4ef8658463a"
+        }
+      }
+    },
+    {
+      "code": "ECE6707J",
+      "titre": "Modern Digital VLSI Design",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77234",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This graduate-level course offers an in-depth exploration of modern digital Very Large Scale Integration (VLSI) design. It covers the principles, methodologies, and tools essential for the design and analysis of complex digital integrated circuits. The course is structured to provide both theoretical knowledge and practical skills, preparing students to tackle real-world VLSI design challenges. To expose students to the modern aspects of the digital VLSI world, emerging progresses will be covered alongside each main topic. In addition to walking through the key elements and design approaches that enable today’s large-scale complex chips, this course also emphasizes critical thinking approaches for analyzing trade-offs, which serve an essential role in engineering research.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77234",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "91968debbf7a80d51fb073b1209006f14f3c93f0f4b3c444c4faeb473799c96f"
+        }
+      }
+    },
+    {
+      "code": "ECE6901J",
+      "titre": "Convolutional Neural Networks for Visual Recognition",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77558",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": null
+    },
+    {
+      "code": "ECE6902J",
+      "titre": "Introduction to Information Geometry",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77241",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": null
+    },
+    {
+      "code": "ECE6903J",
+      "titre": "Distributed Machine Learning Systems",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77233",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Machine learning (ML) techniques are enjoying rapidly increasing adoption in various industrial verticals. However, designing the systems that support ML models in real-world deployments and applying appropriate ML models to solve practical system problems remain a significant obstacle. Machine learning systems emerge as an inter-disciplinary research area at the intersection of traditional systems and artificial intelligence. This course is a high-level research-oriented course that introduces a wide range of applications, problems, techniques, and solutions in the machine learning systems field. The content covers two complementary and equally important directions in machine learning systems: ML for systems, and systems for ML. Topics include distributed training, compression, edge computing, federated learning, and promising applications, like video streaming, and task scheduling. Students will get in contact with the latest development in this field, learn how to design efficient machine learning algorithms to handle practical system constraints, and how to model the real-world problems and solve them through the lens of machine learning.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77233",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "d98d699fa4d75d70025a9e2a58e2560f73079a6f1fedd6d6357b9ba8928488de"
+        }
+      }
+    },
+    {
+      "code": "ECE6904J",
+      "titre": "Battery Modeling, Simulation, and Management",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77237",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The course will cover the basic modeling, simulation, and management of lithium-ion batteries, which consist of several series- and/or parallel connected elementary battery cells. The course will cover:\nan overview of the battery technologies with special regard to electric vehicles and to microgrids,\nvarious BMS functions with corresponding modeling and simulation.\nthe battery state concepts including the State of Charge (SOC), State of Health (SOH) and State of Function (SOF)\nthe estimation the remaining energy stored in the battery, its ability to power a load, and diagnosis and prognosis considerations.\nMatlab/Simulink will be used extensively to help students learn the modeling techniques such as the battery circuit equivalent models, the limitation of models, and the approaches to estimate SOC, SOH and SOF of the battery. The course has a mid-term project, a final project, and several in class short quizzes.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77237",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "e9be6aade79a542fda5d5c8eca8fd411f89a10c9dad67b19afed10773ac48003"
+        }
+      }
+    },
+    {
+      "code": "ECE7601J",
+      "titre": "Wireless Networks",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=496",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "In the first part of the course, you will learn fundamentals in wireless networks ranging from physical layer to\napplication layer for different wireless networks, e.g., wireless local area networks, wireless personal networks,\ncellular networks. In the second part of the course, we will discuss research challenges and state-of-art approaches in\ndifferent detail research topics. Through class lectures, paper reading, and presentation, you will gain a broad\nunderstanding of the current technology and research efforts in wireless networking, as well as further developing\nskill for oral presentation and writing research critiques. In addition, students are expected to accomplish a welldefined research project by yourself or in pairs to obtain experience in designing and evaluating protocols and/or\ntechniques for wireless networks.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=496",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "6222ebd01475036581af5b2bba29d980655b01c1145d3f515744d5e737b27314"
+        }
+      }
+    },
+    {
+      "code": "ECE7603J",
+      "titre": "Millimeter-wave and Terahertz Wireless Communications",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=495",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Millimeter-wave (mmWave) communication systems (30–300 GHz) have been officially adopted in\nfifth generation (5G) cellular systems, and several mmWave sub-bands have been allocated for\nlicensed communications. While the trend for higher carrier frequencies is clear, the total consecutive\navailable bandwidth for mmWave systems is still less than 10 GHz, which makes it difficult to\nsupport terabit per second data rates. In this context, Terahertz band (0.1–10 THz) communication is\nenvisioned as a key wireless technology to satisfy the future demands within 5G and beyond. This\nclass will focus on the state-of-the-art transceiver and antenna technologies, electromagnetic wave\npropagation, physical layer technologies (including modulation, massive MIMO, etc.), link and\nnetwork layer design (including medium access control, network discovery and association,\ninterference, resource allocation, etc.), and key applications and outreach directions (including space\ncommunications, secure and military communications, localization, nanonetworks, etc.)",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=495",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "6a321aaea6c7034aeed6178af6aee9b42feb9d315aa1717a19933ad20c35f55b"
+        }
+      }
+    },
+    {
+      "code": "ECE7604J",
+      "titre": "Advanced Topics in Controls",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=493",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "In this course, we will introduce basic ideas in several advanced topics in control theory, including nonlinear system control, system identification and parameter estimation for both linear and nonlinear systems, adaptive control, and active disturbance rejection control. These are all topics at the center of various control applications, and many of them can be an independent course by its own right. Due to the time limits, we will introduce the most important results from these areas. We will also discuss the utilization of these theories to real world applications such as motion control and process control. We expect that the students can gain in-depth knowledge in theory as well as some hands-on experiences in the applications of these theories.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=493",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "09d17fe34dcd3bce458cddd90360e3496bdc8af50e75cb6941de2c0332aa422d"
+        }
+      }
+    },
+    {
+      "code": "ECE7605J",
+      "titre": "Advanced topics in control II",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=494",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course will focus on the advanced topics in control and optimization. Based on the knowledge of linear algebra and differential geometry developed in earlier courses Ve 560 Linear Systems and Ve562 Nonlinear Systems and Control, we will apply those linear and nonlinear control techniques to various interesting physical systems such as complex industrial systems, multi-agent systems, and quantum mechanical systems. We will discuss analysis, design and optimization tools in implementing controls in these systems.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=494",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "652421fbd18de1e910a3a5834400a61fe93ecdd23d7ac53619d137f488202e1e"
+        }
+      }
+    },
+    {
+      "code": "ECE7606J",
+      "titre": "Stochastic Control and Reinforcement Learning",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=33989",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Control and optimization of discrete-time and continuous-time Markov processes. Learning-based methods with exact or approximate solutions. Probability model, convergence of random variables. Countable-state Markov chains, continuous-state Markov chains, Foster-Lyapunov stability theory, Markov decision processes, dynamic programming. Continuous-time Markov processes, Poisson processes, queuing theory, infinitesimal generator, piecewise-deterministic Markov processes. Monte-Carlo method, temporal-difference method, approximate dynamic programming, Q learning, learning-based adaptive control. Applications include connected and autonomous vehicles, intelligent transportation systems, computer and communication systems, social networks, epidemics, and finance.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=33989",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "6990308702be54eeffc33752bc1786db154f311bb11ed8bedab0df2619e2f970"
+        }
+      }
+    },
+    {
+      "code": "ECE7607J",
+      "titre": "Compressed Sensing Theory and Its Applications",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77235",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This is a graduate-level introduction to the fundamentals of compressed sensing and their applications. In the theory part, the basic ideas behind random dimension reduction and ill-posed inverse problems will be covered. In particular, the concept of random measure concentration and some basic tools from high-dimensional probability will be introduced to help understand the use of random sampling. Some common structural regularizations and algorithms will be discussed along with some simplified analyses. In the application part, this course will cover the most important practical scenarios including computational imaging, wireless communication, radar, and data analysis. This course will present the widely used algorithms and their variants in those applications.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77235",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "5cfaf5f92af859660ba5906c7c16f5348a5ec878a7defc5ab5edb917eeecbd86"
+        }
+      }
+    },
+    {
+      "code": "ECE7608J",
+      "titre": "Data Networks",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=336",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": null
+    },
+    {
+      "code": "ECE7609J",
+      "titre": "Principles of Imaging Science",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77244",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Imaging science is an interdisciplinary field that extensively investigates the ways of evaluating and optimizing imaging systems and the ways of drawing inferences from image data. This course will introduce the basic principles of imaging science and its applications in medical imaging. The course will cover the fundamentals of image formation and image quality assessment. Topics include mathematical descriptions of imaging systems, inverse problems, model observers, and visual perception. Five common medical imaging modalities and selected applications of artificial intelligence\n(AI) in medical imaging will also be covered.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=77244",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "7f893d81167e66e4b7b47a65f00172d268e284c5ee0dea46be702529c74e702d"
+        }
+      }
+    },
+    {
+      "code": "ENGR1010J",
+      "titre": "Introduction to Computers and Programming",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=74",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "This course introduces students in Engineering to basic algorithmic method and specific languages including MATLAB and C/C++. This course focuses on the development of algorithms to solve problems of relevance in engineering practice and on the implementation of these algorithms using MATLAB and C/C++.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=74",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "18a526855ef70c8e7bd42c7ecd0a352599b752b63706523161951151a62cce4b"
+        }
+      }
+    },
+    {
+      "code": "MATH1150J",
+      "titre": "Calculus I",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=230",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The present course covers the calculus of functions of a single real variable. Mathematical background knowledge will be reviewed as needed.Topics include properties of rational, real and complex numbers; sequences, convergence; functions, convergence and continuity; polynomial, rational, trigonometric, exponential and inverse functions; the derivative and applications; extrema, monotonicity, convexity, asymptotes and curve sketching; series and power series, Taylor expansions.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=230",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "7bbe0de1284a855b83cef6dca8161ac11a0231deeb430151833c1f013cf15369"
+        }
+      }
+    },
+    {
+      "code": "MATH1160J",
+      "titre": "Calculus II",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=231",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The present course covers the calculus of functions of a single real variable. Mathematical background knowledge will be reviewed as needed.Course topics include the Riemann/Darboux integral, the fundamental theorem of calculus, the substitution rule, integration by parts, improper integrals, applications of integration, areas and lengths of curves; series and power series, absolute and conditional convergence, root and ratio tests, radius of convergence, Taylor’s theorem with integral remainder term, Taylor series and applications. As time permits, other topics, such as a brief introduction to differential equations and simple modeling, may be included.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=231",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "612677f3828e9e52a71705623e9d56bb34ba9ebfdf06e90c1d22928cd0a7cfa7"
+        }
+      }
+    },
+    {
+      "code": "MATH1560J",
+      "titre": "Honors Calculus II",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=232",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Review of trigonometry, complex numbers and functions; sequences and convergence; functions and continuity; the derivative and applications; the Riemann integral; applications of integration; series and power series; curves (as time permits).",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=232",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "4684389d5ad3631db0cc0817daae215654caa4195f0934daa9fb0badd092a640"
+        }
+      }
+    },
+    {
+      "code": "MATH1860J",
+      "titre": "Honors Mathematics II",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=233",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The Honors Mathematics sequence is an introduction to calculus at the honors level. New concepts are often introduced in an abstract context, so that they can be applied in more general settings later. Most theorems are proven and new ideas are shown to evolve from previously established theory. Initially, there are fewer applications, as the emphasis is on first establishing a solid mathematical background before proceeding to the analysis of complex models.\nThe present course builds a strong mathematical foundation and covers the calculus of functions of a single real variable.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=233",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "af09904da948e1003ff8322b1cdd1eaae6d8cadefeae6159bb4a08a802731ca3"
+        }
+      }
+    },
+    {
+      "code": "MATH2030J",
+      "titre": "Discrete Mathematics",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=241",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The present course is different from typical math courses in that it does not give an in-depth look at any one topic. Instead, we visit several different mathematical fields that are loosely grouped together under the heading “discrete mathematics”. These fields have in common that they deal with problems related to integers (as opposed to the real numbers fundamental to calculus). Hence, the questions can often be formulated in quite elementary terms. Many of these problems are classical, having been analyzed by natural philosophers and scientists for centuries or (in some cases) millennia.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=241",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "610661e503eb77e05854688055903f454943b0ebb61fdb3d491f55da84fe04f0"
+        }
+      }
+    },
+    {
+      "code": "MATH2140J",
+      "titre": "Linear Algebra",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=281",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The focus of this Sophomore course is Linear Algebra, the study of the branch of mathematics related to linear equations. Starting from the simple definition of a Vector Space, we build all the tools necessary to develop spectral theory and perform block diagonalization of matrices and endomorphism. For many students this is their first course introducing abstract mathematical concepts. It is also a unique course in the sense that it starts without assuming any previous mathematical knowledge and all results are thoroughly proved and chained together. Although having no prerequisites, this course is targeting sophomore students who have already completed MATH2(1|5|8)5.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=281",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "c15b55f8b12306d1042aabffc10b74c0389d9a235814e94afdbc4ac2855e96d4"
+        }
+      }
+    },
+    {
+      "code": "MATH2150J",
+      "titre": "Calculus III",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=282",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Course topics include elements of linear algebra in Rn; functions of multiple variable; curves in R3; curvilinear coordinates; vector fields and potential functions; volume integrals in R2??and R3; parametrized surfaces in R3; Theorems of Green, Gau?? (divergence theorem) and Stokes.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=282",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "6d436af94a5e748fa79cdd0a9005206581324644e0bdd06de98c95fc486f48fb"
+        }
+      }
+    },
+    {
+      "code": "MATH2160J",
+      "titre": "Calculus IV",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=283",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Course topics include single, first-order differential equations; the eigenvalue problem and diagonalization of symmetric matrices; linear systems of first-order equations with constant coefficients; single, second-order, linear differential equations with constant coefficients; the Laplace transform; Fourier series; series method for solving ODEs; basic separation of variables for PDEs",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=283",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "85f84aff10eb17ff99edd12cd2f58315f1dad6a7d5886553138b69f8a4a68f02"
+        }
+      }
+    },
+    {
+      "code": "MATH2550J",
+      "titre": "Honors Calculus III",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=284",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Topics include Euclidean linear spaces; vectors, matrix algebra, inverse and determinant; dot and cross products in 2D and 3D; lines, planes, and vector-valued functions (derivatives and integrals, arc length and curvature); functions of several variables (continuity, partial derivatives, differentiability, the chain rule, directional derivatives and the gradient, extreme values, Lagrange multipliers); multivariable integrals; vector fields, line integrals, Green’s theorem, curl and divergence; surface integrals, Stokes’s theorem, divergence theorem",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=284",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "b9fe5e6abfd3a68e8523947cc9be7c39762d62c21c31904a6de647b712fb78a8"
+        }
+      }
+    },
+    {
+      "code": "MATH2560J",
+      "titre": "Honors Calculus IV",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=285",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Topics include mathematical models and single first-order ODEs (separable, linear, homogeneous, Bernoulli, Riccati, exact), intervals of existence and autonomous equations; implicit first order ODEs and singular solutions; normed linear spaces and elements of linear algebra (systems of linear equations, eigenvalue problem, diagonalization); normal systems of ODEs, proof of the existence theorem, higher-order ODEs, linear homogeneous equations with constant coefficients, vibrations; linear systems of ODEs with constant coefficients; Bessel’s equation and series solutions; the Laplace transform; inner product and orthogonality, real and exponential Fourier trigonometric series; boundary-value problems for PDEs, Sturm-Liouville eigenvalue problems; autonomous Systems of ODEs; phase portraits and stability",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=285",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "52b1352344cc8947e91e21df90a3d8659e1d51566bbda4a9144ad27e5d28a0de"
+        }
+      }
+    },
+    {
+      "code": "MATH2850J",
+      "titre": "Honors Mathematics III",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=286",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The Honors Mathematics sequence is an introduction to calculus at the honors level. New concepts are often introduced in an abstract context, so that they can be applied in more general settings later. Most theorems are proven and new ideas are shown to evolve from previously established theory. Initially, there are fewer applications, as the emphasis is on first establishing a solid mathematical background before proceeding to the analysis of complex models.\nThe present course gives an introduction to linear algebra of finite-dimensional spaces and applies these results to the theory of functions of several variables. A strong emphasis is based on concepts that play an important role in physics and engineering applications, such as line and surface integrals and vector fields.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=286",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "1a63395a15fcee6feb9946d3ad15b9edfc79ab233ca7ee816db2d0981a5009cb"
+        }
+      }
+    },
+    {
+      "code": "MATH2860J",
+      "titre": "Honors Mathematics IV",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=287",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The Honors Mathematics sequence is an introduction to calculus at the honors level. New concepts are often introduced in an abstract context, so that they can be applied in more general settings later. Most theorems are proven and new ideas are shown to evolve from previously established theory. Initially, there are fewer applications, as the emphasis is on first establishing a solid mathematical background before proceeding to the analysis of complex models.\nThe present course focuses on the analytic theory of differential equations and introduces a selection of tools from linear algebra and complex analysis for their solution.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=287",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "ecd4bd1370d19f9cfb50bcd5be8299a8140a0520f818dd586b7be58b3875908f"
+        }
+      }
+    },
+    {
+      "code": "MATH4170J",
+      "titre": "Linear Algebra",
+      "credits": 4,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=475",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Many problems in science, and engineering, and statistics are best formulated in terms of matrices. This course is a discussion of linear algebra, with emphasis on the properties of and operations on matrices. Diversity rather than depth of applications is stressed.\nAlternatives: Vv214",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=475",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "9b63e2494133d0ddee89a1dfba474c6b0237b145d12c628a8ead451ced87a391"
+        }
+      }
+    },
+    {
+      "code": "MATH4540J",
+      "titre": "Boundary Value Problems for Partial Differential Equations",
+      "credits": null,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=476",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "Conservation laws and the derivation of PDEs from physical models; quasilinear first-order PDEs and\nthe method of characteristics; Burgers’s equation and weak solutions; shock waves; the eikonal equation and other\nnonlinear first-order PDEs; classification of quasilinear second-order PDEs and their transformation into normal\nform; boundary value problems of various kinds; the wave equation on an infinite string and d’Alembert’s method;\nthe heat equation in a finite bar and its solution through separation of variables; Fourier-Euler series and their\nconvergence; spaces of weighted square-integrable functions and the problem of best approximation; Sturm-\nLiouville boundary value problems; separation of variables for nonhomogeneous one-dimensional evolution\nequations; problems on infinite and semi-infinite bars and the Fourier transform; dispersive solutions; analysis of\nthe telegraph equation; separation of variables in higher dimensions; Bessel functions and Legendre polynomials;\nmultipole expansions in electromagnetics; the Poisson equation and properties of harmonic functions.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=476",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "675e7de8ca5e2048b4a0ebe3fcbf057979534bedad18cf8cf04d610be628e41e"
+        }
+      }
+    },
+    {
+      "code": "MATH4710J",
+      "titre": "Introduction to Numerical Methods",
+      "credits": 3,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=477",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The focus of this course is the understanding of Numerical Methods, that is the study of techniques for solving problems from mathematical analysis using numerical approximations. It surveys basic numerical methods that are used to solve scientific and engineering problems. The emphasis is evenly divided between the design and analysis of the methods and their practical applications.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=477",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "477a4bb92815f6214303e0209b9a3ba4da8a34bc3eb355b72e4ddfcccf971f4d"
+        }
+      }
+    },
+    {
+      "code": "MATH6001J",
+      "titre": "Methods of Applied Mathematics I",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=489",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "In the first part, notions of linear algebra are reviewed and extended to infinite-dimensional vector spaces. This includes concepts such as scalar products, norms and (Schauder-) bases. As an application, Legendre polynomials, introduced as an orthonormalization of the monomials on the interval [-1,1] are introduced, and their role in multipole expansions is explored. Next, Hilbert spaces are introduced, leading to spaces of square-integrable functions and Fourier series. A look back and comparison of the obtained results with the finite-dimensional cases of linear algebra concludes this part.\nThe second part focuses on bounded linear maps on (infinite-dimensional) spaces, introducing the matrix elements of such operators and using these to define Hilbert-Schmidt operators for square-summable sequences and square-integrable functions. The notions of inverses and adjoints of bounded linear operators are discussed and the spectrum of such operators is introduced. Compact operators are introduced and, motivated by a question from the theory of partial differential equations, the spectral theorem for compact operators is established.\nThe last part is dedicated to applications of the spectral theory, including the Rayleigh-Ritz method (applied specifically to Sturm-Liouville eigenvalue problems) and the polar and singular value decompositions of compact operators, which of course includes these decompositions for matrices.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=489",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "d55ad8cba1370fc07065b9cebfa612ab884e98c98e512bc68c4d8cd7d02e8181"
+        }
+      }
+    },
+    {
+      "code": "MATH6002J",
+      "titre": "Methods of Applied Mathematics II",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=490",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The course revolves around solving differential equations through methods inspired by the treatment of point sources (charges, masses, forces, etc.). Examples from mechanical as well as electrical engineering will be used throughout.\nOur initial motivation is the desire to understand the treatment of point sources. Starting from the Dirac delta function as a formal symbol to denote a point source, we begin a formal treatment of generalized functions (distributions), including principal value integrals, notions of convergence and delta families, the distributional Fourier transform and solutions of distributional equations.\nWe will then apply the theory of distributions to ordinary differential equations (ODEs). Strong, weak and distributional solutions are introduced and general solution formulas obtained. The main focus is then on obtaining Green’s functions for boundary value problems (BVPs) for ODEs, leading to a brief discussion of solvability and modified Green’s functions for ODEs.\nThe final part of the course extends the ODE methods to PDEs. Green’s formulas for boundary value problems of the first, second and third kind are derived. Subsequently, methods for finding Green’s functions are explored, including that of full and partial eigenfunction expansions and the method of images. To round off the topic, a short introduction to the use of Green’s functions for the Laplace equation in the boundary element method (BEM) is presented.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=490",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "507cb7ae51cf98163b4c59a65edde22e93c2f0f4b9af6f23af0d3010482b5368"
+        }
+      }
+    },
+    {
+      "code": "MATH6003J",
+      "titre": "Introduction to Engineering Numerical Analysis",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=491",
+        "consulteLe": "2026-11-26T06:38:21.127Z"
+      },
+      "description": {
+        "texte": "The course gives an introduction to the wide range of basic and advanced numerical approaches that might be used to solve engineering problems related to differential equations. The explanation of relevance, limitations and possible modifications of numerical methods is the primary focus of the course. Some convergence theorems and error estimates are discussed and proved. In the last part of the course we will work with recent results in the field of numerical approximations, students will read and discuss various articles and possibly extend some of the existing results if interested. The course also provides practice in computer programming using MATLAB/Maple.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://gc.sjtu.edu.cn/academics/courses/courses-by-number/course-info/?id=491",
+          "consulteLe": "2026-11-26T06:38:21.127Z",
+          "sha256": "7002d72276eb81fb2696d16277bcdc4706be1b35764d4afb1cd701d2fac987fd"
+        }
+      }
+    }
+  ]
+}

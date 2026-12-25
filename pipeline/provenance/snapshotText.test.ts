@@ -130,3 +130,35 @@ describe('texte brut UTF-16', () => {
     expect(decodeText(Buffer.from('é'))).toBe('é');
   });
 });
+
+describe('JSON', () => {
+  it('met chaque valeur sur une ligne « chemin = valeur », dans l’ordre du fichier', async () => {
+    const json = JSON.stringify({
+      labelvalue: [
+        { universityname: 'Université de  Lyon', country: 'FR', latitude: 45.7, ok: true, vide: '', rien: null },
+        { universityname: 'TU München', tags: ['a', 'b'] },
+      ],
+    });
+    expect(await snapshotText(Buffer.from(json), 'application/json')).toEqual([
+      [
+        'labelvalue[0].universityname = Université de Lyon',
+        'labelvalue[0].country = FR',
+        'labelvalue[0].latitude = 45.7',
+        'labelvalue[0].ok = true',
+        'labelvalue[1].universityname = TU München',
+        'labelvalue[1].tags[0] = a',
+        'labelvalue[1].tags[1] = b',
+      ],
+    ]);
+  });
+
+  it('ramène les sauts de ligne d’une valeur à une espace et tolère une valeur racine', async () => {
+    expect(await snapshotText(Buffer.from(JSON.stringify({ a: 'un\ndeux' })), 'application/json; charset=utf-8')).toEqual([['a = un deux']]);
+    expect(await snapshotText(Buffer.from('"seul"'), 'application/json')).toEqual([['= seul']]);
+  });
+
+  it('retrouve un extrait dans les lignes JSON', async () => {
+    const pages = await snapshotText(Buffer.from('{"places":"4"}'), 'application/json');
+    expect(findQuote(pages, 'places = 4')).toEqual([{ page: 1, line: 1 }]);
+  });
+});

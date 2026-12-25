@@ -1,0 +1,815 @@
+/*
+ * Le mouvement du site, partagé par tous les écrans. Trois gestes, tirés du plan de métro :
+ * - une ligne se TRACE (résultat, progression) ;
+ * - une station se POSE avec un ressort (un choix est pris) ;
+ * - un contenu ARRIVE par le côté d'où l'on vient (on avance dans le trajet : par la droite ; on recule : par la gauche).
+ * Tout passe par `transform`, `opacity` et `stroke-dashoffset`. `data-mouvement='non'` coupe tout (bas du fichier).
+ */
+
+/* Images clés partagées --------------------------------------------------------------------------------------- */
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: calc(var(--sens, 1) * var(--e4)) 0;
+  }
+}
+
+@keyframes part {
+  to {
+    opacity: 0;
+    translate: calc(var(--sens, 1) * var(--e4)) 0;
+  }
+}
+
+@keyframes monte {
+  from {
+    opacity: 0;
+    translate: 0 var(--e4);
+  }
+}
+
+@keyframes paraitre {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Une station se pose. */
+@keyframes pose {
+  from {
+    scale: 0.4;
+  }
+}
+
+/* L'onde qui part d'une station au moment où elle est prise. */
+@keyframes onde {
+  from {
+    opacity: 0.7;
+    scale: 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 2.4;
+  }
+}
+
+/* Une ligne se trace ; le tracé porte `pathLength="1"`. */
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes allonge {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes descend {
+  from {
+    scale: 1 0;
+  }
+}
+
+/* Refus : un petit non de la tête. */
+@keyframes refuse {
+  20%,
+  60% {
+    translate: calc(-1 * var(--e1)) 0;
+  }
+
+  40%,
+  80% {
+    translate: var(--e1) 0;
+  }
+}
+
+/* Un train passe une fois sur sa ligne (`offset-path` donné par le composant). */
+@keyframes roule {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+
+  8%,
+  92% {
+    opacity: 1;
+  }
+
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+/* Rang dans une liste : au-delà du huitième, tout arrive ensemble. */
+.cascade > *,
+.liste > li {
+  --i: 8;
+  animation: arrive var(--d-long) calc(var(--i) * var(--pas)) var(--arrivee) backwards;
+}
+
+.cascade > :nth-child(1),
+.liste > li:nth-child(1) {
+  --i: 0;
+}
+
+.cascade > :nth-child(2),
+.liste > li:nth-child(2) {
+  --i: 1;
+}
+
+.cascade > :nth-child(3),
+.liste > li:nth-child(3) {
+  --i: 2;
+}
+
+.cascade > :nth-child(4),
+.liste > li:nth-child(4) {
+  --i: 3;
+}
+
+.cascade > :nth-child(5),
+.liste > li:nth-child(5) {
+  --i: 4;
+}
+
+.cascade > :nth-child(6),
+.liste > li:nth-child(6) {
+  --i: 5;
+}
+
+.cascade > :nth-child(7),
+.liste > li:nth-child(7) {
+  --i: 6;
+}
+
+.cascade > :nth-child(8),
+.liste > li:nth-child(8) {
+  --i: 7;
+}
+
+/* Une ligne retirée s'en va avant que les autres prennent sa place (`animate.leave`). */
+.s-en-va {
+  animation: part var(--d-moyen) var(--sortie) forwards;
+  pointer-events: none;
+}
+
+/* Un bloc qui se montre quand le défilement l'amène ; sans prise en charge, il est simplement là. */
+@supports (animation-timeline: view()) {
+  .revele {
+    animation: monte linear both;
+    animation-timeline: view();
+    animation-range: entry 5% entry 70%;
+  }
+}
+
+/* Un contenu qui arrive de côté n'élargit pas la page. */
+main {
+  overflow-x: clip;
+}
+
+/* Passage d'un écran à l'autre --------------------------------------------------------------------------------- */
+
+:root {
+  --sens: 1;
+  /* Le curseur dans l'élément survolé, et l'endroit d'où le thème s'étend : écrits par `pointeur.ts` et `passage.ts`. */
+  --mx: 50%;
+  --my: 0%;
+  --px: 0;
+  --py: 0;
+  --bx: 50%;
+  --by: 0%;
+  --br: 150vmax;
+}
+
+:root[data-sens='arriere'] {
+  --sens: -1;
+}
+
+/*
+ * Les barres restent en place pendant que l'écran change. Un nom porté deux fois annule tout le passage : ces règles ne visent
+ * que l'en-tête et la barre de l'application, pas les éléments du même nom dans un écran.
+ */
+app-root > .tete {
+  view-transition-name: tete;
+}
+
+app-root > .barre {
+  view-transition-name: barre;
+}
+
+app-suite {
+  view-transition-name: suite;
+}
+
+::view-transition {
+  background: var(--fond);
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--d-long);
+  animation-timing-function: var(--ressort-doux);
+}
+
+::view-transition-group(tete),
+::view-transition-group(suite),
+::view-transition-group(barre) {
+  z-index: 1;
+}
+
+/* L'en-tête et la barre des étapes restent vivants : leur train roule jusqu'à la nouvelle étape. */
+::view-transition-old(tete),
+::view-transition-old(barre) {
+  display: none;
+}
+
+::view-transition-new(tete),
+::view-transition-new(barre) {
+  animation: none;
+}
+
+/* La barre du bas change de boutons d'un coup, sans mélanger deux textes. */
+::view-transition-old(suite):not(:only-child) {
+  display: none;
+}
+
+::view-transition-new(suite):not(:only-child) {
+  animation: none;
+}
+
+::view-transition-old(root) {
+  animation: ecran-part var(--d-moyen) var(--sortie) both;
+}
+
+::view-transition-new(root) {
+  animation: ecran-arrive var(--d-page) var(--d-court) var(--arrivee) both;
+}
+
+@keyframes ecran-part {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--sens) * -3rem)) scale(0.98);
+  }
+}
+
+@keyframes ecran-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--sens) * 6rem));
+  }
+}
+
+/* Le thème change en s'étendant depuis le bouton touché. */
+:root[data-bascule] * {
+  view-transition-name: none !important;
+}
+
+:root[data-bascule]::view-transition-old(root) {
+  animation: none;
+}
+
+:root[data-bascule]::view-transition-new(root) {
+  animation: eclaire var(--d-ressort) var(--course) both;
+}
+
+@keyframes eclaire {
+  from {
+    clip-path: circle(0 at var(--bx) var(--by));
+  }
+
+  to {
+    clip-path: circle(var(--br) at var(--bx) var(--by));
+  }
+}
+
+/* Contrôles ----------------------------------------------------------------------------------------------------- */
+
+/* Le focus se referme sur ce qu'il vise. */
+:focus-visible {
+  animation: vise var(--d-court) var(--entree);
+}
+
+@keyframes vise {
+  from {
+    outline-color: transparent;
+    outline-offset: var(--e2);
+  }
+}
+
+.bouton {
+  transition:
+    background var(--d-court) var(--entree),
+    border-color var(--d-court) var(--entree),
+    box-shadow var(--d-court) var(--entree),
+    color var(--d-court) var(--entree),
+    scale var(--d-ressort) var(--ressort),
+    translate var(--d-long) var(--ressort-doux);
+}
+
+.bouton:active:enabled,
+a.bouton:active,
+label.bouton:active {
+  scale: 0.95;
+  transform: none;
+  transition-duration: var(--d-court);
+}
+
+/* L'action de l'écran : un aplat éclairé qui suit le curseur (`--mx`, `--my`) et s'en approche (`translate`, posé par `pointeur.ts`). */
+.bouton.principal:not(:disabled) {
+  position: relative;
+  border-color: transparent;
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--sur-primaire) 22%, transparent), transparent 65%) border-box,
+    linear-gradient(180deg, color-mix(in srgb, var(--primaire) 90%, var(--reflet)), var(--primaire)) border-box;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--primaire) 28%, transparent);
+}
+
+.bouton.principal:not(:disabled):hover {
+  box-shadow: 0 0 0 var(--e1) color-mix(in srgb, var(--primaire) 22%, transparent);
+}
+
+/* L'icône d'un bouton avance dans son sens. */
+.bouton > app-icone {
+  transition: translate var(--d-long) var(--ressort-doux);
+}
+
+.bouton.retour:hover > app-icone:first-child {
+  translate: calc(-1 * var(--e1)) 0;
+}
+
+/* Un choix est pris : le bouton se pose, sa coche se dessine. */
+.bouton.retenu,
+.bouton.retenu app-icone svg {
+  animation: pose var(--d-ressort) var(--ressort);
+}
+
+app-icone.trace-icone path,
+.retenu app-icone path,
+.valide-anime path {
+  stroke-dasharray: 1;
+  animation: trace var(--d-long) var(--d-court) var(--course) backwards;
+}
+
+/* Un travail en cours : un train va et vient sous le texte, le temps qu'il faut. */
+.en-route,
+.bouton[aria-busy='true'] {
+  position: relative;
+  overflow: hidden;
+}
+
+.en-route::after,
+.bouton[aria-busy='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 30%;
+  height: 0.25rem;
+  border-radius: var(--r-coche);
+  background: var(--echange);
+  animation: navette var(--d-attente) var(--course) infinite alternate;
+}
+
+@keyframes navette {
+  to {
+    translate: 233% 0;
+  }
+}
+
+.saisie,
+input[type='search'],
+input[type='text'],
+input[role='combobox'],
+select {
+  transition:
+    border-color var(--d-court) var(--entree),
+    box-shadow var(--d-court) var(--entree);
+}
+
+:is(.saisie, input[type='search'], input[type='text'], select):focus-visible {
+  border-color: var(--primaire);
+  outline: 2px solid var(--primaire);
+  outline-offset: -1px;
+  box-shadow: 0 0 0 0.3125rem color-mix(in srgb, var(--primaire) 18%, transparent);
+  animation: none;
+}
+
+[aria-invalid='true'] {
+  animation: refuse var(--d-long) var(--entree);
+}
+
+[role='alert'] > .erreur,
+.erreur[role='alert'],
+.champ > .erreur {
+  animation: arrive var(--d-moyen) var(--arrivee);
+}
+
+/* Cases à cocher : la coche se dessine. */
+@media not (forced-colors: active) {
+  input[type='checkbox'] {
+    flex: none;
+    display: inline-grid;
+    place-content: center;
+    width: var(--e5);
+    height: var(--e5);
+    margin: 0;
+    border: 2px solid var(--contour);
+    border-radius: var(--r-coche);
+    background: var(--surface);
+    appearance: none;
+    cursor: pointer;
+    transition:
+      background var(--d-court) var(--entree),
+      border-color var(--d-court) var(--entree);
+  }
+
+  input[type='checkbox']::before {
+    content: '';
+    width: 0.875rem;
+    height: 0.875rem;
+    background: var(--sur-primaire);
+    clip-path: polygon(12% 48%, 0 62%, 38% 100%, 100% 22%, 87% 9%, 37% 72%);
+    scale: 0;
+    transition: scale var(--d-court) var(--sortie);
+  }
+
+  input[type='checkbox']:hover {
+    border-color: var(--primaire);
+  }
+
+  input[type='checkbox']:checked {
+    border-color: var(--primaire);
+    background: var(--primaire);
+  }
+
+  input[type='checkbox']:checked::before {
+    scale: 1;
+    transition: scale var(--d-ressort) var(--ressort);
+  }
+}
+
+/* Listes déroulantes du navigateur, dessinées comme le reste là où c'est possible ; ailleurs, la liste native. */
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+
+  select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: var(--e4);
+    background: var(--surface);
+  }
+
+  select::picker-icon {
+    content: '';
+    display: block;
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline-start: var(--e3);
+    border: solid var(--secondaire);
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+    translate: 0 -0.125rem;
+    transition: rotate var(--d-long) var(--ressort-doux);
+  }
+
+  select:open::picker-icon {
+    rotate: 225deg;
+    translate: 0 0.125rem;
+  }
+
+  ::picker(select) {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--e2));
+    transition:
+      opacity var(--d-court) var(--entree),
+      translate var(--d-long) var(--ressort-doux),
+      display var(--d-court) allow-discrete,
+      overlay var(--d-court) allow-discrete;
+  }
+
+  ::picker(select):popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    ::picker(select):popover-open {
+      opacity: 0;
+      translate: 0 calc(-1 * var(--e2));
+    }
+  }
+
+  option {
+    align-items: center;
+    transition: background var(--d-court) var(--entree);
+  }
+
+  option:is(:hover, :focus-visible) {
+    outline: none;
+  }
+}
+
+/* Contenu ouvert à la demande : il se déplie au lieu de sauter. */
+@supports selector(::details-content) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      height var(--d-moyen) var(--arrivee),
+      opacity var(--d-moyen) var(--entree),
+      content-visibility var(--d-moyen) allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+
+details > summary::before {
+  transition: transform var(--d-long) var(--ressort-doux);
+}
+
+/* Un panneau (menu du profil, aide) descend de son bouton, et y retourne ; ses lignes suivent. */
+.panneau[popover] {
+  opacity: 0;
+  translate: 0 calc(-1 * var(--e3));
+  scale: 0.97;
+  transform-origin: 100% 0;
+  transition:
+    opacity var(--d-court) var(--entree),
+    translate var(--d-long) var(--ressort-doux),
+    scale var(--d-long) var(--ressort-doux),
+    display var(--d-moyen) allow-discrete,
+    overlay var(--d-moyen) allow-discrete;
+}
+
+.panneau[popover]:popover-open {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+@starting-style {
+  .panneau[popover]:popover-open {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--e3));
+    scale: 0.97;
+  }
+}
+
+/* Une infobulle sort de ce qu'elle nomme. */
+.bulle:popover-open {
+  transform-origin: 50% 100%;
+  animation: bulle-sort var(--d-ressort) var(--ressort);
+}
+
+.bulle.dessous:popover-open {
+  transform-origin: 50% 0;
+}
+
+@keyframes bulle-sort {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+
+  30% {
+    opacity: 1;
+  }
+}
+
+/* Fenêtres : elles montent en place, et repartent. */
+.confirmation {
+  opacity: 0;
+  translate: 0 var(--e5);
+  scale: 0.97;
+  transition:
+    opacity var(--d-court) var(--entree),
+    translate var(--d-long) var(--ressort-doux),
+    scale var(--d-long) var(--ressort-doux),
+    display var(--d-long) allow-discrete,
+    overlay var(--d-long) allow-discrete;
+}
+
+.confirmation[open] {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  animation: none;
+}
+
+.confirmation::backdrop {
+  opacity: 0;
+  backdrop-filter: blur(4px);
+  transition:
+    opacity var(--d-moyen) var(--entree),
+    display var(--d-moyen) allow-discrete,
+    overlay var(--d-moyen) allow-discrete;
+}
+
+.confirmation[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .confirmation[open] {
+    opacity: 0;
+    translate: 0 var(--e5);
+    scale: 0.97;
+  }
+
+  .confirmation[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Surfaces ------------------------------------------------------------------------------------------------------ */
+
+/* L'air autour du plan : deux lueurs très faibles, fixes. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60rem 40rem at 0% -10%, var(--lueur-poly), transparent 70%),
+    radial-gradient(50rem 40rem at 100% 110%, var(--lueur-echange), transparent 70%);
+  pointer-events: none;
+}
+
+.carte {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--ligne) 70%, transparent);
+  box-shadow: var(--o-pose);
+}
+
+/* Le bord d'une carte s'éclaire près du curseur. */
+.carte::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  padding: var(--trait-fin);
+  border-radius: inherit;
+  background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 50%), var(--primaire), transparent 70%);
+  mask:
+    linear-gradient(var(--encre) 0 0) content-box exclude,
+    linear-gradient(var(--encre) 0 0);
+  opacity: 0;
+  transition: opacity var(--d-moyen) var(--entree);
+  pointer-events: none;
+}
+
+.carte[data-lueur]::before {
+  opacity: 0.7;
+}
+
+.liste > li > a {
+  position: relative;
+  transition:
+    background var(--d-court) var(--entree),
+    box-shadow var(--d-moyen) var(--entree),
+    padding var(--d-long) var(--ressort-doux),
+    scale var(--d-ressort) var(--ressort);
+}
+
+.liste > li > a:active {
+  scale: 0.985;
+  transition-duration: var(--d-court);
+}
+
+/* L'arrêt où l'on est : un segment de la ligne de l'échange, qui s'étire en place. */
+.liste > li > a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 0.25rem;
+  border-radius: var(--r-coche);
+  background: var(--echange);
+  scale: 1 0;
+  transition: scale var(--d-long) var(--ressort-doux);
+}
+
+.liste > li > a:hover::before {
+  scale: 1 0.45;
+}
+
+.liste > li > a[aria-current='true'] {
+  background: var(--surface);
+  box-shadow: var(--o-pose);
+}
+
+.liste > li > a[aria-current='true']::before {
+  scale: 1 1;
+}
+
+/* Rien ici pour l'instant : une ligne qui n'est pas encore ouverte. */
+.vide {
+  position: relative;
+  padding-top: calc(var(--e6) + var(--e7));
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  animation: monte var(--d-long) var(--arrivee) backwards;
+}
+
+.vide::before {
+  content: '';
+  position: absolute;
+  top: var(--e5);
+  left: var(--e5);
+  width: 11rem;
+  height: 2rem;
+  background:
+    radial-gradient(circle at 1rem 50%, var(--fond) 0 0.4375rem, var(--primaire) 0.5rem 0.8125rem, transparent 0.875rem),
+    radial-gradient(circle at calc(100% - 1rem) 50%, var(--fond) 0 0.4375rem, var(--contour) 0.5rem 0.6875rem, transparent 0.75rem),
+    repeating-linear-gradient(90deg, var(--contour) 0 0.5rem, transparent 0.5rem 1rem) 1.875rem 50% / calc(100% - 3.75rem) 0.25rem no-repeat;
+  animation: ouvre-ligne var(--d-trace) var(--d-court) var(--arrivee) backwards;
+}
+
+@keyframes ouvre-ligne {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* Trajet vertical (choix du profil, notions d'un cours) : la ligne avance, l'arrêt se remplit. */
+.trajet > li::after {
+  transition:
+    background var(--d-moyen) var(--entree),
+    scale var(--d-ressort) var(--ressort);
+}
+
+/* Le plan du trajet couvre l'écran (voyage.ts) : la page qui arrive attend d'être visible pour s'animer. */
+:root[data-voyage] main *,
+:root[data-voyage] main *::before,
+:root[data-voyage] main *::after {
+  animation-play-state: paused !important;
+}
+
+/* « Mon trajet » prend tout l'écran : la page dessous ne défile plus. */
+:root:has(app-voyage dialog[open]) {
+  overflow: hidden;
+}
+
+/* Moins de mouvement : tout est là, tout de suite. --------------------------------------------------------------- */
+:root[data-mouvement='non'] *,
+:root[data-mouvement='non'] *::before,
+:root[data-mouvement='non'] *::after {
+  animation-delay: var(--zero) !important;
+  transition-delay: var(--zero) !important;
+}
+
+:root[data-mouvement='non'] .revele {
+  animation: none;
+}
+
+:root[data-mouvement='non']::view-transition-group(*),
+:root[data-mouvement='non']::view-transition-old(*),
+:root[data-mouvement='non']::view-transition-new(*) {
+  animation: none !important;
+}
+
+:root[data-mouvement='non'] details::details-content {
+  transition: none;
+}
+
+:root[data-mouvement='non'] ::picker(select) {
+  transition: none;
+}
+
+@media print {
+  .carte {
+    border: 0;
+    box-shadow: none;
+  }
+
+  .revele,
+  .cascade > *,
+  .liste > li {
+    animation: none;
+  }
+}

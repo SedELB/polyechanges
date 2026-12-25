@@ -25,3 +25,8 @@ v1 - 2026-11-12
   Un critère qui répondrait « pas équivalent » partout obtiendrait 0.708. La barre fixée pour geler était 0.858 (0.80, et 0.15 de plus que ce critère trivial) : aucun candidat ne l'atteint.
   Choix des étudiants : all-MiniLM-L6-v2 (0.817, kappa 0.539) plutôt que Qwen3-Embedding 0.6B (0.842). L'écart est de 3 paires sur 120, et MiniLM est bien plus léger pour les cohortes suivantes : 91 Mo et moins d'une minute de calcul, contre 2,4 Go et 34 minutes. Aucune paire jugée « faible » ou « pas équivalent » ne sort « élevée » avec MiniLM.
   Résultats sur la base au gel (62 280 paires) : élevée 11, moyenne 114, faible 346, sans niveau 61 809 (v0 : élevée 5, moyenne 55, faible 165, sans niveau 62 055).
+
+v2 - 2026-12-22
+  Même modèle, mêmes notions et mêmes seuils que v1, avec une règle de plus : deux notions d'un même cours qui se ressemblent à 0.70 ou plus exigent 0.70 au lieu de 0.55. Une expression vague ne couvre plus toutes les notions voisines.
+  Accord inchangé sur les 120 paires jugées : 0.817 (kappa 0.539). Les 5 bonnes paires de plus de 50 % sont gardées ; CSED232 (POSTECH) passe de 90 à 30 % pour LOG3420.
+  Règles essayées, mesure indépendante et pertes : data/criterion/v2/COMPARAISON.md. Mesure : npm run accord.

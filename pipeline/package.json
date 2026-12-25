@@ -1,0 +1,53 @@
+{
+  "name": "@polyechanges/pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Collecte et calcul des données du site (lancé depuis la racine du dépôt : les chemins data/ sont relatifs à la racine).",
+  "scripts": {
+    "test": "cd .. && vitest run",
+    "typecheck": "cd .. && tsc --noEmit",
+    "collect": "cd .. && tsx pipeline/cli/collect.ts",
+    "partners:init": "cd .. && tsx pipeline/cli/partners.ts init",
+    "partners:check": "cd .. && tsx pipeline/cli/partners.ts check",
+    "partners:moveon": "cd .. && tsx pipeline/cli/partners.ts moveon",
+    "source:add": "cd .. && tsx pipeline/cli/sources.ts add",
+    "source:find": "cd .. && tsx pipeline/cli/sources.ts find",
+    "verify-sources": "cd .. && tsx pipeline/cli/sources.ts verify",
+    "refresh-sources": "cd .. && tsx pipeline/cli/sources.ts refresh",
+    "refresh": "cd .. && tsx pipeline/cli/refresh.ts",
+    "saved:xls-to-txt": "cd .. && tsx pipeline/cli/xlsToTxt.ts",
+    "compare": "cd .. && tsx pipeline/cli/compare.ts",
+    "export": "cd .. && tsx pipeline/cli/export.ts",
+    "freeze": "cd .. && tsx pipeline/cli/freeze.ts",
+    "test:model": "cd .. && cross-env RUN_MODEL_TESTS=1 vitest run pipeline/compare/determinism.model.test.ts",
+    "accord": "cd .. && tsx pipeline/cli/accord.ts",
+    "donnees:grilles": "cd .. && tsx pipeline/mvp/cli/telechargerGrilles.ts",
+    "cours-hotes": "cd .. && tsx pipeline/mvp/cli/cours-hotes.ts",
+    "cours-repris": "cd .. && tsx pipeline/mvp/cli/cours-repris.ts",
+    "lire-asie": "cd .. && tsx pipeline/mvp/cli/lire-asie.ts",
+    "lire-europe": "cd .. && tsx pipeline/mvp/cli/lire-europe.ts",
+    "donnees": "cd .. && tsx pipeline/mvp/cli/donnees.ts",
+    "base": "cd .. && tsx pipeline/base/cli/base.ts",
+    "catalogue": "cd .. && tsx pipeline/catalogue/cli/catalogue.ts",
+    "lire-offre": "cd .. && tsx pipeline/offre/cli/lire-offre.ts",
+    "offre": "cd .. && tsx pipeline/offre/cli/offre.ts",
+    "offre-kaist": "cd .. && tsx pipeline/offre/cli/offre-kaist.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "better-sqlite3": "^13.0.3",
+    "cheerio": "^1.2.0",
+    "robots-parser": "^3.0.1",
+    "unpdf": "^1.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.6",
+    "cross-env": "^10.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  }
+}

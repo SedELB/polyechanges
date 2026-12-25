@@ -1,0 +1,325 @@
+.liste > li > a {
+  justify-content: start;
+}
+
+.texte {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Chaque pièce est un arrêt ; la ligne se remplit de l'une à l'autre quand elles sont prêtes. */
+.arrets {
+  gap: 0;
+}
+
+.arrets > li {
+  position: relative;
+}
+
+.arrets > li:not(.apres)::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--e4) + 0.625rem);
+  top: 50%;
+  width: 0.25rem;
+  height: 100%;
+  background:
+    linear-gradient(var(--echange), var(--echange)) top / 100% 0 no-repeat,
+    color-mix(in srgb, var(--echange) 28%, var(--fond));
+  transition: background-size var(--d-long) var(--d-moyen) var(--course);
+  pointer-events: none;
+}
+
+.arrets > .prise::after {
+  background-size: 100% 100%, auto;
+}
+
+.arrets > li:nth-last-child(2)::after {
+  display: none;
+}
+
+.arrets > li > a::before {
+  display: none;
+}
+
+.rond {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--e5);
+  height: var(--e5);
+  border: 3px solid var(--echange);
+  border-radius: 50%;
+  outline: var(--e1) solid transparent;
+  background: var(--surface);
+  transition:
+    background var(--d-court) var(--entree),
+    outline-color var(--d-moyen) var(--entree),
+    scale var(--d-ressort) var(--ressort);
+}
+
+.rond.prete {
+  background: var(--echange);
+  color: var(--surface);
+  animation: pose var(--d-ressort) var(--ressort);
+}
+
+.arrets a:hover .rond,
+.arrets a[aria-current='true'] .rond {
+  outline-color: color-mix(in srgb, var(--echange) 26%, transparent);
+  scale: 1.08;
+}
+
+.etat {
+  flex: none;
+  color: var(--secondaire);
+}
+
+.etat.succes {
+  color: var(--succes);
+  font-weight: 600;
+}
+
+.liste > .apres {
+  margin-top: var(--e1);
+  border-top: 1px solid var(--ligne);
+}
+
+.liste > .apres > a {
+  min-height: var(--cible);
+}
+
+.outils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+
+section > h2 {
+  margin-bottom: var(--e3);
+}
+
+.contrat,
+.feuille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e5);
+  align-content: start;
+}
+
+.feuille {
+  gap: var(--e3);
+}
+
+.avis {
+  display: grid;
+  gap: var(--e2);
+  padding: var(--e3) var(--e4);
+  border-radius: var(--r-bloc);
+  background: var(--surface);
+}
+
+.avis app-icone {
+  color: var(--alerte);
+}
+
+/* Les alertes arrivent l'une après l'autre ; une nouvelle n'apparaît pas d'un coup. */
+.avis li {
+  --i: 0;
+
+  animation: monte var(--d-ressort) calc(var(--i) * 6 * var(--pas)) var(--arrivee) backwards;
+}
+
+.passage {
+  display: grid;
+  gap: var(--e3);
+  justify-items: start;
+  width: 100%;
+  max-width: 40rem;
+  padding: var(--e4);
+  border-radius: var(--r-bloc);
+  background: color-mix(in srgb, var(--succes) 12%, var(--surface));
+  animation: monte var(--d-ressort) var(--d-long) var(--arrivee) backwards;
+}
+
+.passage app-icone {
+  color: var(--succes);
+}
+
+.piece {
+  display: grid;
+  gap: var(--e4);
+  justify-items: start;
+}
+
+.piece > h2 {
+  margin-bottom: 0;
+}
+
+.depots,
+.consigne {
+  display: grid;
+  gap: var(--e3);
+  width: 100%;
+}
+
+.consigne {
+  justify-items: start;
+}
+
+.outils > div {
+  display: grid;
+  gap: var(--e1);
+  justify-items: start;
+}
+
+.complet {
+  color: var(--succes);
+  font-size: var(--t-sous-titre);
+}
+
+.mots {
+  white-space: pre;
+}
+
+@media (max-width: 47.99em) {
+  .mots {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.complet,
+.manque {
+  margin-bottom: var(--e4);
+}
+
+.regles ul {
+  display: grid;
+  gap: var(--e3);
+}
+
+/* Les étapes d'après, sur la même ligne ; elle s'ouvre quand le dossier est complet. */
+.suite {
+  display: grid;
+}
+
+.suite li {
+  position: relative;
+  display: grid;
+  gap: var(--e1);
+  padding: 0 0 var(--e5) var(--e6);
+}
+
+.suite li::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: 0.75rem;
+  bottom: -0.75rem;
+  width: 0.25rem;
+  background: var(--echange);
+  transform-origin: top;
+  animation: descend var(--d-trace) var(--course) backwards;
+}
+
+.suite li:last-child::before {
+  display: none;
+}
+
+.suite li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.125rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 4px solid var(--echange);
+  border-radius: 50%;
+  background: var(--fond);
+  animation: pose var(--d-ressort) var(--ressort) backwards;
+}
+
+.ouverte li:first-child::after {
+  background: var(--echange);
+  box-shadow: 0 0 0 var(--e1) color-mix(in srgb, var(--echange) 26%, transparent);
+}
+
+.suite strong::first-letter {
+  text-transform: uppercase;
+}
+
+.defile {
+  /* Garde à l'intérieur les textes cachés, placés en absolu. */
+  position: relative;
+  overflow-x: auto;
+  margin-top: var(--e4);
+  border-radius: var(--r-bloc);
+  background: var(--surface);
+}
+
+tbody tr {
+  transition: background var(--d-court) var(--entree);
+}
+
+tbody tr:hover {
+  background: color-mix(in srgb, var(--encre) 4%, transparent);
+}
+
+table {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: var(--e3) var(--e4);
+  border-bottom: 1px solid var(--ligne);
+  vertical-align: top;
+}
+
+thead th {
+  color: var(--secondaire);
+  font-size: var(--t-petit);
+  font-weight: 600;
+}
+
+tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+td > span,
+tbody th > span {
+  display: block;
+  font-weight: 400;
+}
+
+@media (min-width: 64em) {
+  .suite li {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: var(--e4);
+  }
+
+  .contrat {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--e6);
+  }
+
+  .feuille {
+    max-width: 34rem;
+  }
+}
+
+@media (min-width: 80em) {
+  .deux {
+    grid-template-columns: 24rem minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,103 @@
+<div class="page">
+  <div class="intro">
+    <div>
+      <h1>Quelle grille suis-tu&nbsp;?</h1>
+    </div>
+  </div>
+
+  <app-etat-lecture [lecture]="dossier.lectureProgrammes" quoi="Programmes" forme="deux" />
+
+  @if (dossier.programmes().length > 0) {
+    <div class="choix">
+      <form class="carte" (submit)="$event.preventDefault()" (pointerdown)="auDoigt = true" (keydown)="auDoigt = false">
+        <ol class="trajet">
+          <li class="bout" [class.attente]="!dossier.programme()">
+            <div class="champ">
+              <label for="programme">Programme</label>
+              <select id="programme" #choixProgramme (change)="choisirProgramme(choixProgramme.value)">
+                <option value="" [selected]="!dossier.programme()">Choisir un programme</option>
+                @for (p of actifs(); track p.code) {
+                  <option [value]="p.code" [selected]="p.code === dossier.programme()?.code">{{ p.nom }}</option>
+                }
+                @if (enConstruction().length > 0) {
+                  <optgroup label="En construction">
+                    @for (p of enConstruction(); track p.code) {
+                      <option [value]="p.code" disabled>{{ p.nom }}</option>
+                    }
+                  </optgroup>
+                }
+              </select>
+            </div>
+          </li>
+
+          <li class="bout" [class.attente]="!dossier.cohorte()">
+            <fieldset [disabled]="!dossier.programme()">
+              <legend>Année d’admission</legend>
+              @if (dossier.programme()) {
+                <app-etat-lecture [lecture]="dossier.lectureCohortes" quoi="Années d’admission" forme="champs" />
+                <div class="pilules">
+                  @for (c of dossier.cohortes(); track c.id) {
+                    <label class="pilule">
+                      <input type="radio" name="cohorte" [value]="c.id" [checked]="c.id === dossier.cohorte()?.id" (change)="choisirCohorte(c.id)" />
+                      {{ annees(c.id) }}
+                    </label>
+                  }
+                </div>
+              }
+            </fieldset>
+          </li>
+
+          <li class="bout" [class.attente]="!dossier.concentration()">
+            <fieldset [disabled]="!dossier.cohorte()">
+              <legend>Concentration</legend>
+              @if (dossier.cohorte(); as c) {
+                <div class="pilules">
+                  @for (k of c.concentrations; track k.id) {
+                    <label class="pilule">
+                      <input
+                        type="radio"
+                        name="concentration"
+                        [value]="k.id"
+                        [checked]="k.id === dossier.concentration()?.id"
+                        (change)="choisirConcentration(k.id)"
+                      />
+                      {{ k.nom }}
+                    </label>
+                  } @empty {
+                    <p class="non-disponible">Non disponible</p>
+                  }
+                </div>
+              }
+            </fieldset>
+          </li>
+        </ol>
+      </form>
+
+      <section class="carte apercu" aria-labelledby="titre-apercu">
+        <div class="tete">
+          <h2 id="titre-apercu">{{ titreApercu() }}</h2>
+          @if (grille()) {
+            <ul class="legende">
+              <li><span class="carre"></span>{{ plan.nombres().obligatoires }} cours obligatoires</li>
+              <li><span class="carre libre"></span>{{ plan.nombres().aChoisir }} à choisir</li>
+            </ul>
+          }
+        </div>
+        <app-apercu-grille #plan [grille]="grille()" />
+        @if (!grille()) {
+          <p class="secondaire">Elle se dessine ici.</p>
+        }
+      </section>
+    </div>
+  }
+</div>
+
+@if (dossier.programmes().length > 0) {
+  <app-suite retour="/" [vers]="manque() ? null : '/grille'" libelle="Suivant : grille">
+    @if (manque(); as m) {
+      <span class="secondaire">Choisis {{ m }}</span>
+    } @else {
+      <strong>{{ titreApercu() }}</strong>
+    }
+  </app-suite>
+}

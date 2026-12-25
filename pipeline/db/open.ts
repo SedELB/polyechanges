@@ -41,6 +41,56 @@ const migrations: ((db: Db) => void)[] = [
       ALTER TABLE poly_courses ADD COLUMN source_locator_json TEXT;
     `);
   },
+  // 4 : pays ouverts (code ISO 3166-1 alpha-2 en majuscules), système de crédits et coordonnées facultatifs
+  //     (« non publié » plutôt qu'une valeur inventée ; MoveOn n'a pas de coordonnées pour 13 universités)
+  (db) => {
+    db.exec(`
+      CREATE TABLE universities_new (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        move_on_name TEXT NOT NULL,
+        country_code TEXT NOT NULL CHECK (length(country_code) = 2 AND country_code GLOB '[A-Z][A-Z]'),
+        city TEXT NOT NULL,
+        lat REAL,
+        lng REAL,
+        website TEXT NOT NULL,
+        catalog_url TEXT,
+        credit_system TEXT CHECK (credit_system IS NULL OR credit_system IN ('ECTS','local')),
+        contact_hours_per_credit REAL,
+        terms_json TEXT NOT NULL,
+        restrictions TEXT,
+        exchange_contact TEXT,
+        catalog_public INTEGER NOT NULL,
+        provenance_json TEXT NOT NULL DEFAULT '{}',
+        CHECK ((lat IS NULL) = (lng IS NULL))
+      );
+      INSERT INTO universities_new SELECT id, name, move_on_name, country_code, city, lat, lng, website, catalog_url,
+        credit_system, contact_hours_per_credit, terms_json, restrictions, exchange_contact, catalog_public, provenance_json
+        FROM universities;
+      DROP TABLE universities;
+      ALTER TABLE universities_new RENAME TO universities;
+    `);
+  },
+  // 5 : faits de l'entente publiés par MoveOn (places, candidatures, moyenne, langues, programmes), en JSON ; NULL = non publié
+  (db) => {
+    db.exec('ALTER TABLE universities ADD COLUMN exchange_json TEXT');
+  },
+  // 6 : type `published` (cours relus tels que publiés par le site, quand les pages enregistrées manquent)
+  (db) => {
+    db.exec(`
+      CREATE TABLE sources_new (
+        id TEXT PRIMARY KEY,
+        university_id TEXT REFERENCES universities(id),
+        kind TEXT NOT NULL CHECK (kind IN ('html','pdf','manual','saved','published')),
+        url TEXT NOT NULL,
+        reader TEXT NOT NULL
+      );
+      INSERT INTO sources_new (id, university_id, kind, url, reader)
+        SELECT id, university_id, kind, url, reader FROM sources;
+      DROP TABLE sources;
+      ALTER TABLE sources_new RENAME TO sources;
+    `);
+  },
 ];
 
 function migrate(db: Db): void {

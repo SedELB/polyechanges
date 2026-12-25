@@ -1,0 +1,194 @@
+/* Nombre d'universités comparées, donné par la page. */
+:host {
+  --colonnes: 1;
+}
+
+.page {
+  padding-bottom: var(--e7);
+}
+
+.intro app-combo {
+  width: min(100%, 24rem);
+}
+
+.retour {
+  max-width: 100%;
+  margin-bottom: var(--e3);
+}
+
+/* Trois colonnes ne tiennent pas toujours sur un téléphone : le tableau défile, le nom des lignes reste au-dessus. */
+.cadre {
+  /* Les textes cachés des boutons restent dans le cadre qui défile. */
+  position: relative;
+  padding: 0;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: calc(var(--colonnes) * 9.5rem);
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th,
+td {
+  padding: var(--e3) var(--e4);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  display: table-cell;
+  font-size: var(--t-corps);
+  line-height: var(--interligne-titre);
+}
+
+th > .petit {
+  display: block;
+  margin-top: var(--e1);
+  font-weight: 400;
+}
+
+tbody th {
+  font-weight: 600;
+}
+
+.valeur {
+  font-size: var(--t-sous-titre);
+}
+
+/* La longueur dit d'un coup d'œil qui offre le plus. */
+.mesure {
+  --part: 0;
+
+  display: block;
+  height: 0.5rem;
+  margin-top: var(--e1);
+  border-radius: var(--r-coche);
+  background: linear-gradient(var(--echange), var(--echange)) left / calc(var(--part) * 100%) 100% no-repeat, color-mix(in srgb, var(--echange) 18%, transparent);
+  transform-origin: left;
+  animation: allonge var(--d-trace) var(--course) backwards;
+}
+
+/* Une université est une ligne, chaque cours un arrêt : plein s'il a une bonne équivalence, vide sinon. */
+.arret {
+  --i: 0;
+
+  position: relative;
+  padding-left: calc(var(--e6) + var(--e3));
+}
+
+.arret::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--e4) + 0.5rem);
+  top: -1px;
+  bottom: 0;
+  width: 0.25rem;
+  background: color-mix(in srgb, var(--echange) 28%, var(--surface));
+  transform-origin: top;
+  animation: descend var(--d-moyen) calc(var(--i) * 2 * var(--pas)) var(--entree) backwards;
+}
+
+.arret::after {
+  content: '';
+  position: absolute;
+  left: var(--e4);
+  top: 0.875rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 4px solid var(--echange);
+  border-radius: 50%;
+  background: var(--surface);
+  animation: pose var(--d-ressort) calc(var(--i) * 2 * var(--pas)) var(--ressort) backwards;
+}
+
+.desservi::after {
+  background: var(--echange);
+}
+
+.arret.ferme::before,
+.arret.ferme::after {
+  display: none;
+}
+
+.arret.ferme {
+  padding-left: var(--e4);
+}
+
+thead th {
+  animation: monte var(--d-long) var(--arrivee) backwards;
+}
+
+tbody tr {
+  transition: background var(--d-court) var(--entree);
+}
+
+tbody tr:hover {
+  background: color-mix(in srgb, var(--encre) 4%, transparent);
+}
+
+.moveon {
+  white-space: pre-line;
+}
+
+.gestes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e2);
+}
+
+.conseil {
+  margin-top: var(--e4);
+}
+
+/* Étroit : le nom de la ligne passe au-dessus de ses valeurs. */
+@media (max-width: 47.99em) {
+  thead td,
+  tfoot td:first-child {
+    display: none;
+  }
+
+  tr {
+    display: grid;
+    grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr));
+    border-top: 1px solid var(--ligne);
+  }
+
+  thead tr {
+    border-top: 0;
+  }
+
+  thead th {
+    display: block;
+  }
+
+  tbody th {
+    position: sticky;
+    left: 0;
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding-bottom: 0;
+    color: var(--secondaire);
+    font-size: var(--t-petit);
+  }
+
+  tbody th > .petit {
+    display: inline;
+    margin-inline-start: var(--e2);
+  }
+}
+
+@media (min-width: 48em) {
+  tr > :first-child {
+    width: 24%;
+  }
+
+  tbody tr,
+  tfoot tr {
+    border-top: 1px solid var(--ligne);
+  }
+}

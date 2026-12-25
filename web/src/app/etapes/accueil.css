@@ -1,0 +1,205 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e7);
+  padding-block: var(--e6) var(--e7);
+}
+
+.presentation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e6);
+  align-items: center;
+}
+
+.annonce {
+  display: grid;
+  gap: var(--e4);
+}
+
+.annonce > * {
+  animation: monte var(--d-ressort) calc(var(--i, 0) * 2 * var(--pas)) var(--arrivee) backwards;
+}
+
+.annonce > :nth-child(2) {
+  --i: 1;
+}
+
+.annonce > :nth-child(3) {
+  --i: 2;
+}
+
+.annonce > :nth-child(4) {
+  --i: 3;
+}
+
+.presentation h1 {
+  max-width: 12ch;
+  font-size: var(--t-affiche);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.chapeau {
+  max-width: 44ch;
+  color: var(--secondaire);
+  font-size: var(--t-sous-titre);
+}
+
+.presentation .actions {
+  margin-top: var(--e2);
+}
+
+section > h2 {
+  margin-bottom: var(--e5);
+  font-size: var(--t-titre-3);
+}
+
+/* Le plan : vertical sur téléphone, horizontal dès qu'il y a la place. Un arrêt fait est plein. */
+.plan {
+  --trait: var(--primaire);
+  display: grid;
+}
+
+.plan li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  min-height: 5.5rem;
+  padding: 0 0 var(--e4) var(--e8);
+}
+
+/* La ligne à parcourir, pâle ; sa partie déjà faite, pleine. */
+.plan li::before {
+  content: '';
+  position: absolute;
+  left: 1.125rem;
+  top: 1.25rem;
+  bottom: -1.25rem;
+  width: 0.5rem;
+  background: color-mix(in srgb, var(--trait) 26%, var(--fond));
+  transform-origin: top;
+  animation: descend var(--d-long) calc(var(--i) * 3 * var(--pas)) var(--course) backwards;
+}
+
+.plan li.fait::before {
+  background: var(--trait);
+}
+
+.plan li:last-child::before {
+  display: none;
+}
+
+.arret {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 4px solid var(--trait);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--trait);
+  animation: eclot var(--d-ressort) calc(var(--i) * 3 * var(--pas)) var(--ressort) backwards;
+  transition:
+    background var(--d-court) var(--entree),
+    color var(--d-court) var(--entree),
+    scale var(--d-ressort) var(--ressort);
+}
+
+.fait .arret,
+.plan li:hover .arret {
+  background: var(--trait);
+  color: var(--surface);
+}
+
+.plan li:hover .arret {
+  scale: 1.12;
+}
+
+.plan li:has(a:active) .arret {
+  scale: 0.94;
+}
+
+/* Le prochain arrêt appelle, deux fois. */
+.prochaine .arret::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  border: 3px solid var(--trait);
+  border-radius: 50%;
+  opacity: 0;
+  animation: onde var(--d-attente) var(--d-trace) var(--entree) 3;
+}
+
+.plan li.arrivee {
+  --trait: var(--echange);
+}
+
+.plan a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--cible);
+  color: var(--encre);
+  font-size: var(--t-sous-titre);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Tout l'arrêt mène à son étape. */
+.plan a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.plan a:hover {
+  text-decoration: underline;
+}
+
+.limites {
+  max-width: 75ch;
+}
+
+@keyframes eclot {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+@media (min-width: 64em) {
+  .page {
+    padding-top: var(--e7);
+  }
+
+  .presentation {
+    grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+    gap: var(--e7);
+    min-height: calc(100dvh - var(--h-tete) - 12rem);
+  }
+
+  .plan {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .plan li {
+    padding: calc(var(--e7) + var(--e2)) var(--e4) 0 0;
+  }
+
+  .plan li::before {
+    left: 1.25rem;
+    right: -1.25rem;
+    top: 1.125rem;
+    bottom: auto;
+    width: auto;
+    height: 0.5rem;
+    transform-origin: left;
+    animation-name: allonge;
+  }
+}

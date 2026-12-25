@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createPoliteFetcher, ResponseTooLargeError, RobotsDisallowedError } from './politeFetch.js';
+import { createPoliteFetcher, MAX_RETRY_AFTER_MS, ResponseTooLargeError, retryAfterMs, RobotsDisallowedError } from './politeFetch.js';
 import { startTestServer, type TestServer } from './testServer.js';
 
 let server: TestServer;
@@ -49,6 +49,15 @@ describe('createPoliteFetcher', () => {
     for (const ua of server.userAgents) {
       expect(ua).toBe('polyechanges-collecteur/1.0 (projet etudiant non officiel)');
     }
+  });
+
+  it('garde la session d’un site et envoie les en-têtes demandés, seulement si on le demande', async () => {
+    const fetcher = createPoliteFetcher({ minDelayMs: 0, temoins: true, entetes: { accept: 'application/json' } });
+    expect((await fetcher.get(`${server.base}/session`)).body.toString()).toBe('aucun témoin | application/json');
+    expect((await fetcher.post(`${server.base}/session`, {})).body.toString()).toBe('JSESSIONID=abc; route=n1 | application/json');
+    const ordinaire = createPoliteFetcher({ minDelayMs: 0 });
+    await ordinaire.get(`${server.base}/session?a`);
+    expect((await ordinaire.get(`${server.base}/session?a`)).body.toString()).toBe('aucun témoin | */*');
   });
 
   it('réessaie sur 5xx puis réussit', async () => {
@@ -183,5 +192,97 @@ describe('taille maximale des réponses', () => {
   it('accepte une réponse sous le maximum', async () => {
     const fetcher = createPoliteFetcher({ minDelayMs: 0, maxBytes: 2000 });
     expect((await fetcher.get(`${server.base}/gros-continu`)).body.length).toBe(1200);
+  });
+});
+
+/** Horloge factice : chaque attente avance le temps et est notée. */
+function fakeClock() {
+  let t = 1_000_000;
+  const sleeps: number[] = [];
+  return {
+    sleeps,
+    now: () => t,
+    sleep: async (ms: number) => {
+      sleeps.push(ms);
+      t += ms;
+    },
+  };
+}
+
+describe('createPoliteFetcher : Crawl-delay, 429 et Retry-After', () => {
+  it.each([
+    ['plus long que le délai minimal', 10, 10_000],
+    ['plus court que le délai minimal', 1, 3000],
+  ])('respecte un Crawl-delay %s', async (_, crawlDelay, expected) => {
+    const host = await startTestServer({ robotsTxt: `User-agent: *\nCrawl-delay: ${crawlDelay}\n` });
+    try {
+      const clock = fakeClock();
+      const fetcher = createPoliteFetcher({ now: clock.now, sleep: clock.sleep });
+      await fetcher.get(`${host.base}/catalogue`);
+      await fetcher.get(`${host.base}/catalogue`);
+      expect(clock.sleeps).toEqual([expected, expected]);
+    } finally {
+      await host.close();
+    }
+  });
+
+  it('réessaie un 429 après le Retry-After demandé', async () => {
+    const clock = fakeClock();
+    const fetcher = createPoliteFetcher({ minDelayMs: 0, now: clock.now, sleep: clock.sleep });
+    const r = await fetcher.get(`${server.base}/trop-vite?k=a`);
+    expect(r.body.toString()).toBe('servi');
+    expect(clock.sleeps).toEqual([2000]);
+  });
+
+  it(`plafonne le Retry-After à ${MAX_RETRY_AFTER_MS / 1000} s`, async () => {
+    const clock = fakeClock();
+    const fetcher = createPoliteFetcher({ minDelayMs: 0, now: clock.now, sleep: clock.sleep });
+    await fetcher.get(`${server.base}/trop-vite-long?k=a`);
+    expect(clock.sleeps).toEqual([MAX_RETRY_AFTER_MS]);
+  });
+
+  it('échoue après les nouvelles tentatives sur un 429 persistant', async () => {
+    const fetcher = createPoliteFetcher({ minDelayMs: 0, retries: 2 });
+    server.hits.length = 0;
+    await expect(fetcher.get(`${server.base}/toujours429`)).rejects.toThrow(/429/);
+    expect(server.hits.filter((h) => h === '/toujours429')).toHaveLength(3);
+  });
+
+  it('un 429 sur robots.txt ne vaut pas « tout permis » : la page n’est pas demandée', async () => {
+    const host = await startTestServer({ robotsStatus: 429 });
+    try {
+      const fetcher = createPoliteFetcher({ minDelayMs: 0, retries: 1 });
+      await expect(fetcher.get(`${host.base}/catalogue`)).rejects.toThrow(/429/);
+      expect(host.hits).not.toContain('/catalogue');
+    } finally {
+      await host.close();
+    }
+  });
+
+  it('un robots.txt revenu après un 429 est lu normalement', async () => {
+    const host = await startTestServer({ robotsStatus: 429, robotsFailures: 1 });
+    try {
+      const fetcher = createPoliteFetcher({ minDelayMs: 0, retries: 1 });
+      await expect(fetcher.get(`${host.base}/prive/x`)).rejects.toBeInstanceOf(RobotsDisallowedError);
+      expect((await fetcher.get(`${host.base}/catalogue`)).body.toString()).toContain('catalogue');
+    } finally {
+      await host.close();
+    }
+  });
+});
+
+describe('retryAfterMs', () => {
+  const now = Date.parse('2026-11-25T12:00:00Z');
+  it.each([
+    [null, 0],
+    ['', 0],
+    ['5', 5000],
+    ['0', 0],
+    ['3600', MAX_RETRY_AFTER_MS],
+    ['Wed, 25 Nov 2026 12:00:30 GMT', 30_000],
+    ['Wed, 25 Nov 2026 11:00:00 GMT', 0],
+    ['n’importe quoi', 0],
+  ])('%s → %i ms', (header, expected) => {
+    expect(retryAfterMs(header, now)).toBe(expected);
   });
 });

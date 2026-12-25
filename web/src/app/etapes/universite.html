@@ -1,0 +1,184 @@
+<div class="page">
+  <h1 class="titre" [class.replie]="ouverteAdresse()">{{ titre() }}</h1>
+  @if (blocage(); as b) {
+    <div class="vide">
+      <h2>{{ b.titre }}</h2>
+      <p>{{ b.phrase }}</p>
+      <a class="bouton principal" [routerLink]="b.vers">{{ b.libelle }}</a>
+    </div>
+  } @else {
+    <app-etat-lecture [lecture]="dossier.lectureGrille" quoi="Grille" forme="deux" />
+    @if (dossier.grille()) {
+      <app-etat-lecture [lecture]="dossier.lectureUniversites" quoi="Universités" forme="deux" />
+    }
+  }
+</div>
+
+<div class="page large">
+  @if (dossier.universites().length > 0 && !blocage() && dossier.grille()) {
+    <div class="plan" [attr.data-vue]="ouverteAdresse() ? 'detail' : 'liste'">
+      <div class="filtres">
+        <app-combo
+          id="pays"
+          etiquette="Pays"
+          indice="Écris un pays"
+          [options]="optionsPays()"
+          [valeur]="pays()"
+          (choisie)="filtres.ecrire({ pays: $event })"
+        />
+        <app-combo
+          id="cours"
+          etiquette="Équivalent de"
+          indice="Écris un de tes cours"
+          [options]="optionsCours()"
+          [valeur]="coursVoulu()"
+          (choisie)="filtres.ecrire({ equivalent: $event })"
+        />
+      </div>
+
+      <app-globe [universites]="liste()" [ouverte]="fiche()?.id ?? null" [pays]="pays()" [choisies]="guide.choix()" [visee]="visee()" (choix)="ouvrir($event)" />
+
+      <section class="col-liste" aria-labelledby="titre-liste">
+        <h2 id="titre-liste" aria-live="polite"><app-compteur [valeur]="liste().length" /> université{{ liste().length > 1 ? 's' : '' }}</h2>
+        @if (liste().length > 0) {
+          <ul class="liste" appFluide>
+            @for (u of visibles(); track u.id) {
+              <li (mouseenter)="visee.set(u.id)" (mouseleave)="visee.set(null)" (focusin)="visee.set(u.id)" (focusout)="visee.set(null)">
+                <a routerLink="." [queryParams]="{ fiche: u.id }" queryParamsHandling="merge" [attr.aria-current]="fiche()?.id === u.id ? 'true' : null">
+                  <span>
+                    <span class="nom">{{ u.nom }}</span>
+                    <span class="detail">{{ nomPays(u.pays) }}{{ u.coordonnees ? '' : ', pas sur le globe' }}</span>
+                  </span>
+                  <span class="compte">
+                    @if (nombre(u.id) < 0) {
+                      <span class="detail">pas encore lue</span>
+                    } @else {
+                      <!-- Un point par cours à faire en échange, plein là où un cours d'ici lui ressemble assez. -->
+                      <span class="points" aria-hidden="true">
+                        @for (c of voulusIci(u.id); track c.sigle) {
+                          <i [class.plein]="c.trouve"></i>
+                        }
+                      </span>
+                      <span class="detail">{{ phraseVoulus(u.id) }}</span>
+                    }
+                    @if (guide.rang(u.id); as r) {
+                      <span class="choisie succes"><app-icone nom="valide" [taille]="16" />{{ r }} choix</span>
+                    }
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="secondaire">Aucune université ne répond à ces filtres.</p>
+        }
+        @if (liste().length > premieres) {
+          <button type="button" class="bouton" (click)="complete.set(!complete())">
+            {{ complete() ? 'Voir moins' : 'Voir les ' + (liste().length - visibles().length) + ' autres' }}
+          </button>
+        }
+      </section>
+
+      <div class="col-detail">
+        <a class="bouton retour" routerLink="." [queryParams]="{ fiche: null }" queryParamsHandling="merge"><app-icone nom="gauche" [taille]="20" />Toutes les universités</a>
+        @for (u of fiches(); track u.id) {
+          <article class="carte fiche cascade" [attr.aria-label]="'Fiche : ' + u.nom">
+            <div>
+              <h2 #titreFiche tabindex="-1">{{ u.nom }}</h2>
+              <p class="secondaire">{{ nomPays(u.pays) }}</p>
+            </div>
+            <div class="actions">
+              @if (choisie(u.id)) {
+                <button type="button" class="bouton principal" (click)="voirCours(u.id)">Voir les cours</button>
+                <button type="button" class="bouton" (click)="retirer(u.id, u.nom)">Retirer de mes choix</button>
+              } @else {
+                <button type="button" class="bouton principal" (click)="choisir(u.id, u.nom)">{{ guide.place() ? 'Choisir cette université' : 'Essayer cette université' }}</button>
+              }
+              <a class="bouton" routerLink="/comparer" [queryParams]="{ u: aComparer(u.id) }">Comparer</a>
+            </div>
+            <section aria-labelledby="equivalents-ici">
+              <h3 id="equivalents-ici">Tes cours à faire en échange</h3>
+              @if (equivalents(); as e) {
+                <p>
+                  <strong>{{ e.trouves }} sur {{ e.cours.length }}</strong> {{ e.trouves > 1 ? 'ont' : 'a' }} une bonne équivalence ici.
+                </p>
+                <ul class="sigles">
+                  @for (c of e.cours; track c.sigle) {
+                    <li [class.trouve]="c.trouve" [style.--i]="$index">
+                      <strong>{{ c.sigle }}</strong>
+                      @if (c.trouve) {
+                        <span class="visuellement-cache">bonne équivalence</span>
+                      } @else {
+                        <span class="petit">faible</span>
+                      }
+                    </li>
+                  }
+                </ul>
+              } @else {
+                <p class="secondaire">{{ dossier.raisonNonLue(u.id) ?? 'Les cours de cette université ne sont pas encore lus, donc pas comparés.' }}</p>
+              }
+            </section>
+            <dl>
+              @for (f of faits(u.moveOn); track f.titre) {
+                <div [class.long]="(f.valeur?.texte?.length ?? 0) > 80">
+                  <dt>{{ f.titre }}</dt>
+                  @if (f.valeur; as v) {
+                    <dd>
+                      <span class="texte-moveon">{{ v.texte }}</span>
+                      @if (!sourceCommune()) {
+                        <app-source [source]="v.source" />
+                      }
+                    </dd>
+                  } @else {
+                    <dd class="non-disponible">Non disponible</dd>
+                  }
+                </div>
+              }
+            </dl>
+            @if (sourceCommune(); as s) {
+              <app-source [source]="s" libelle="Répertoire MoveOn de Poly" />
+            }
+          </article>
+        } @empty {
+          <div class="vide">
+            <h2>Choisis dans la liste ou sur le globe</h2>
+          </div>
+          @if (meilleures().length > 0) {
+            <section aria-labelledby="meilleures">
+              <h2 id="meilleures">Le plus d’équivalents pour ta grille</h2>
+              <ul class="liste">
+                @for (u of meilleures(); track u.id) {
+                  <li>
+                    <a routerLink="." [queryParams]="{ fiche: u.id }" queryParamsHandling="merge">
+                      <span>
+                        <span class="nom">{{ u.nom }}</span>
+                        <span class="detail">{{ nomPays(u.pays) }}</span>
+                      </span>
+                      <span class="compte"><span class="valeur">{{ nombre(u.id) }}</span><span class="detail">cours équiv.</span></span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+        }
+      </div>
+    </div>
+  }
+</div>
+
+@if (dossier.universites().length > 0 && !blocage()) {
+  @if (nouveau()) {
+    <app-suite retour="/correspondance" vers="/bilan" libelle="Passer au bilan">
+      <strong>{{ guide.choix().length }}</strong> choix sur 3
+    </app-suite>
+  } @else {
+    <app-suite retour="/grille" [vers]="dossier.universite() ? '/correspondance' : null" libelle="Suivant : cours">
+      @if (dossier.universite(); as u) {
+        <strong>{{ u.nom }}</strong>
+      } @else {
+        <span class="secondaire">Aucune université choisie</span>
+      }
+    </app-suite>
+  }
+}

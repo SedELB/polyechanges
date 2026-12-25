@@ -1,0 +1,194 @@
+:host {
+  display: grid;
+  gap: var(--e3);
+  min-width: 0;
+}
+
+/* La hauteur est réservée avant que les données arrivent : rien ne saute. */
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  translate: calc(var(--px, 0) * -0.375rem) calc(var(--py, 0) * -0.375rem);
+  transition: translate var(--d-ressort) var(--ressort-doux);
+}
+
+path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.poly {
+  stroke: var(--primaire);
+  stroke-width: 10;
+  stroke-dasharray: 1;
+  animation: trace var(--d-long) var(--course) backwards;
+}
+
+.touche {
+  stroke: transparent;
+  stroke-width: 26;
+}
+
+.ligne {
+  stroke: var(--echange);
+  stroke-dasharray: 1;
+  animation: trace var(--d-trace) calc(var(--d-moyen) + var(--i) * var(--pas)) var(--course) backwards;
+  transition:
+    stroke-width var(--d-long) var(--ressort-doux),
+    opacity var(--d-court) var(--entree);
+}
+
+.quai {
+  fill: var(--fond);
+  stroke: var(--encre);
+  stroke-width: 5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pose var(--d-ressort) var(--d-court) var(--ressort) backwards;
+}
+
+.arret {
+  fill: var(--fond);
+  stroke: var(--echange);
+  stroke-width: 5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eclot var(--d-ressort) calc(var(--d-trace) + var(--i) * var(--pas)) var(--ressort) backwards;
+  transition:
+    fill var(--d-court) var(--entree),
+    scale var(--d-ressort) var(--ressort);
+}
+
+/* Un train par ligne, une seule fois. */
+.train {
+  fill: var(--encre);
+  stroke: var(--fond);
+  stroke-width: 2;
+  opacity: 0;
+  animation: roule var(--d-train) calc(var(--d-trace) + var(--i) * 3 * var(--pas)) var(--course) backwards;
+}
+
+text {
+  fill: var(--encre);
+  font-size: var(--t-corps);
+  font-weight: 600;
+  animation: paraitre var(--d-moyen) calc(var(--d-trace) + var(--i, 0) * var(--pas)) var(--entree) backwards;
+}
+
+.nombre {
+  fill: var(--secondaire);
+  font-size: var(--t-petit);
+  font-weight: 400;
+}
+
+.sigle {
+  font-size: var(--t-sous-titre);
+  font-weight: 700;
+  text-anchor: end;
+  animation-delay: var(--d-court);
+}
+
+.sigle.dessus {
+  text-anchor: start;
+}
+
+/* Un pays visé : sa ligne reste, les autres s'effacent, un train repart. */
+svg:has(.branche:is(:hover, :focus-visible)) .branche:not(:hover, :focus-visible) {
+  opacity: 0.28;
+}
+
+.branche {
+  transition: opacity var(--d-court) var(--entree);
+}
+
+.branche:is(:hover, :focus-visible) .arret {
+  fill: var(--echange);
+  scale: 1.25;
+}
+
+.branche:is(:hover, :focus-visible) .train {
+  animation: repart var(--d-train) var(--course);
+}
+
+.branche:is(:hover, :focus-visible) text:not(.nombre) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sort {
+  animation: efface var(--d-court) var(--sortie) forwards;
+}
+
+.cours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e1) var(--e2);
+}
+
+.cours button {
+  min-height: var(--cible);
+  padding: 0 var(--e3);
+  border: 1px solid transparent;
+  border-radius: var(--r-controle);
+  background: none;
+  color: var(--secondaire);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background var(--d-court) var(--entree),
+    color var(--d-court) var(--entree),
+    scale var(--d-ressort) var(--ressort);
+}
+
+.cours button:hover {
+  color: var(--encre);
+  background: color-mix(in srgb, var(--encre) 7%, transparent);
+}
+
+.cours button:active {
+  scale: 0.94;
+}
+
+.cours button[aria-pressed='true'] {
+  background: var(--primaire);
+  color: var(--sur-primaire);
+}
+
+@keyframes eclot {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+/* Les mêmes images que `roule`, sous un autre nom : le train repart à chaque survol. */
+@keyframes repart {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+
+  8%,
+  92% {
+    opacity: 1;
+  }
+
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes efface {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 64em) {
+  .cours {
+    justify-content: end;
+  }
+}

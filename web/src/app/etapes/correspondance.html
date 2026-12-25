@@ -1,0 +1,214 @@
+<div class="page">
+  <div class="intro" [class.replie]="coursAdresse() && listes()">
+    <div>
+      <h1>Choisis tes cours d’accueil</h1>
+    </div>
+    <app-aide libelle="Comment ces cours sont-ils choisis ?">
+      <p><strong>Un calcul</strong> trouve les descriptions les plus proches des tiennes.</p>
+      <p><strong>Une intelligence artificielle</strong> relit chaque paire deux fois&nbsp;; l’avis le plus sévère est gardé.</p>
+      <p><strong>Faible</strong>&nbsp;: même domaine, autre contenu, ou pas de description. <strong>Très faible</strong>&nbsp;: presque rien en commun.</p>
+      <p><strong>Le %</strong>&nbsp;: la part des notions de ton cours que le calcul a repérées.</p>
+    </app-aide>
+  </div>
+
+  @if (!cle()) {
+    <div class="vide">
+      <h2>Les correspondances partent de ta grille</h2>
+      <p>Choisis d’abord ton programme, ton année d’admission et ta concentration.</p>
+      <a class="bouton principal" routerLink="/profil">Compléter mon profil</a>
+    </div>
+  } @else if (!idUniversite()) {
+    <div class="vide">
+      <h2>Il manque une université</h2>
+      <p>Choisis où tu veux aller pour voir les cours qui ressemblent aux tiens.</p>
+      <a class="bouton principal" routerLink="/universite">Choisir une université</a>
+    </div>
+  } @else {
+    <app-etat-lecture [lecture]="dossier.lectureGrille" quoi="Grille" forme="deux" />
+    @if (dossier.grille()) {
+      <app-etat-lecture [lecture]="lectureCours" quoi="Cours de l’université" forme="deux" />
+    }
+
+    @if (listes(); as l) {
+      <div class="deux" [attr.data-vue]="coursAdresse() ? 'detail' : 'liste'">
+        <div class="col-liste">
+          <section aria-labelledby="mes-cours">
+            <h2 id="mes-cours" #titreMesCours tabindex="-1">Tes cours en échange</h2>
+            @if (l.mesCours.length > 0) {
+              <ul class="liste ligne" appFluide>
+                @for (x of l.mesCours; track x.cours.sigle) {
+                  <li class="retirable" [class.prise]="x.retenu" animate.leave="s-en-va">
+                    <ng-container [ngTemplateOutlet]="ligne" [ngTemplateOutletContext]="{ $implicit: x }" />
+                    <button
+                      type="button"
+                      class="bouton icone"
+                      appBulle="Retirer de l’échange"
+                      [attr.aria-label]="'Retirer ' + x.cours.sigle + ' de l’échange'"
+                      (click)="retirer(x.cours.sigle)"
+                    >
+                      <app-icone nom="fermer" [taille]="20" />
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+            @if (manque(); as m) {
+              <p class="manque" #blocManque tabindex="-1">
+                Il te manque <strong>{{ m.credits }} crédits{{ m.ici ? ' ici' : '' }}</strong>&nbsp;: Poly en demande au moins {{ charge.min }}.
+                @if (m.ici) {
+                  {{ l.recommandes.length > 0 ? 'Prends un cours recommandé plus bas, ou ajoute-en un de ta grille.' : 'Ajoute un cours de ta grille, ou change d’université.' }}
+                }
+              </p>
+              <ul class="cases">
+                @for (n of m.cases; track n) {
+                  <li>
+                    <a routerLink="/grille" [queryParams]="{ mode: 'echange' }">
+                      <span>Choisir un autre cours<span class="visuellement-cache"> ({{ n }} sur {{ m.cases.length }})</span></span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            }
+          </section>
+          @if (l.recommandes.length > 0) {
+            <section aria-labelledby="recommandes">
+              <h2 id="recommandes">Recommandés ici</h2>
+              <ul class="liste">
+                @for (r of recommandesVisibles(); track r.cours.sigle) {
+                  <li>
+                    <a routerLink="." [queryParams]="{ cours: r.cours.sigle }" [attr.aria-current]="detail()?.cours?.sigle === r.cours.sigle ? 'true' : null">
+                      <span>
+                        <span class="nom">{{ hote(r.paire.coursHote)?.code ?? r.paire.coursHote }}</span>
+                        <span class="detail">{{ hote(r.paire.coursHote)?.titre }}</span>
+                        <span class="detail pour">Pour <strong>{{ r.cours.sigle }}</strong>, {{ r.cours.titre }}</span>
+                      </span>
+                      <span class="resultat">
+                        <span class="petit secondaire">équivalence</span>
+                        <span class="valeur">{{ avisCourt(r.paire) }}</span>
+                      </span>
+                    </a>
+                  </li>
+                }
+              </ul>
+              @if (l.recommandes.length > recommandesVisibles().length) {
+                <button type="button" class="bouton autres" (click)="toutes.set(true)">
+                  Voir les {{ l.recommandes.length - recommandesVisibles().length }} autres
+                </button>
+              }
+            </section>
+          }
+        </div>
+
+        <div class="col-detail">
+          <a class="bouton retour" routerLink="."><app-icone nom="gauche" [taille]="20" />Tous tes cours</a>
+          @if (detail(); as d) {
+            <h2 #titreDetail tabindex="-1">{{ d.cours.libre ? 'Choisis ton ' + d.cours.sigle.toLowerCase() : 'Pour ' + d.cours.sigle + ', ' + d.cours.titre }}</h2>
+            @if (d.cours.libre) {
+              <p class="secondaire">Vérifie qu’il se donne pendant ton échange.</p>
+              <app-cours-libres [cours]="coursLibres()" [offre]="dossier.offre()" [retenu]="d.retenuLibre" (retenir)="retenirLibre(d.cours.sigle, $event)" />
+            } @else if (d.premiere; as p) {
+              @for (x of [p]; track x.sigle + x.coursHote) {
+                <ng-container [ngTemplateOutlet]="paire" [ngTemplateOutletContext]="{ $implicit: x, d }" />
+              }
+            } @else {
+              <div class="vide">
+                <h3>{{ d.raison ?? 'Pas encore comparé ici' }}</h3>
+                @if (!d.raison) {
+                  <a class="bouton" routerLink="/equivalences" [queryParams]="{ cours: d.cours.sigle }">Voir où il a un équivalent</a>
+                }
+              </div>
+            }
+            @for (g of d.groupes; track g.cle) {
+              <details class="groupe" [open]="g.ouvert">
+                <summary>{{ g.titre }} ({{ g.paires.length }})</summary>
+                <ul>
+                  @for (p of g.paires; track p.coursHote) {
+                    <li>
+                      <details class="autre">
+                        <summary>
+                          <span class="nom"><strong>{{ hote(p.coursHote)?.code ?? p.coursHote }}</strong> {{ hote(p.coursHote)?.titre }}</span>
+                          @if (estRetenu(p)) {
+                            <span class="succes petit">Retenu</span>
+                          }
+                          <span class="avis">{{ avisCourt(p) }}</span>
+                        </summary>
+                        <ng-container [ngTemplateOutlet]="paire" [ngTemplateOutletContext]="{ $implicit: p, d }" />
+                      </details>
+                    </li>
+                  }
+                </ul>
+              </details>
+            }
+          } @else if (absent(); as a) {
+            <div class="vide">
+              <h2 #titreDetail tabindex="-1">{{ a.sigle }} n’est pas dans {{ a.dansLaGrille ? 'tes cours en échange' : 'ta grille' }}</h2>
+              <p>
+                {{ a.dansLaGrille ? 'Coche-le « À faire en échange » dans ta grille pour choisir un cours d’accueil.' : 'Cette étape ne montre que les cours de ta grille.' }}
+              </p>
+              <a class="bouton" routerLink="/equivalences" [queryParams]="{ cours: a.sigle }">Voir ses équivalents</a>
+            </div>
+          } @else {
+            <div class="vide">
+              <h2>Aucun cours à comparer</h2>
+              <p>Coche au moins un cours « À faire en échange » dans ta grille.</p>
+              <a class="bouton principal" routerLink="/grille">Ouvrir ma grille</a>
+            </div>
+          }
+        </div>
+      </div>
+
+    }
+  }
+</div>
+
+@if (listes()) {
+  <app-suite
+    retour="/universite"
+    [agit]="dossier.nombreRetenus() > 0"
+    [libelle]="dossier.nombreRetenus() > 0 && manqueIci() > 0 ? 'Compléter' : guide.apresCours().libelle"
+    (action)="manqueIci() > 0 ? completer() : guide.continuer()"
+  >
+    @if (dossier.nombreRetenus() === 0) {
+      <span class="secondaire">Retiens au moins {{ charge.min }} crédits de cours</span>
+    } @else if (manqueIci() > 0) {
+      <strong class="alerte"><app-compteur [valeur]="dossier.creditsRetenus()" /> crédits sur {{ charge.min }}</strong> : il en manque {{ manqueIci() }}
+    } @else {
+      <strong><app-compteur [valeur]="dossier.nombreRetenus()" /></strong> cours retenu{{ dossier.nombreRetenus() > 1 ? 's' : '' }}, {{ dossier.creditsRetenus() }} crédits
+    }
+    @if (dossier.nombreRetenus() > 0 && manqueIci() === 0 && guide.apresCours().vers === '/universite') {
+      <a cote class="bouton bilan" routerLink="/bilan">Passer au bilan</a>
+    }
+  </app-suite>
+}
+
+<ng-template #ligne let-x>
+  <a routerLink="." [queryParams]="{ cours: x.cours.sigle }" [attr.aria-current]="detail()?.cours?.sigle === x.cours.sigle ? 'true' : null">
+    <span>
+      <span class="nom">{{ x.cours.sigle }}</span>
+      <span class="detail">{{ x.titre }}</span>
+    </span>
+    <span class="resultat">
+      @if (x.meilleur) {
+        <span class="petit secondaire">équivalence</span>
+        <span class="valeur" [class.basse]="!x.solide">{{ x.meilleur }}</span>
+      } @else if (x.sans) {
+        <span class="valeur nulle">{{ x.sans }}</span>
+      }
+      @if (x.retenu) {
+        <span class="succes petit"><app-icone nom="valide" [taille]="16" />Retenu</span>
+      }
+    </span>
+  </a>
+</ng-template>
+
+<ng-template #paire let-p let-d="d">
+  <app-paire
+    [paire]="p"
+    [titre]="d.cours.titre"
+    [hote]="hote(p.coursHote)"
+    [universite]="nomUniversite()"
+    [retenu]="estRetenu(p)"
+    [note]="d.note"
+    (retenir)="retenir(p)"
+  />
+</ng-template>

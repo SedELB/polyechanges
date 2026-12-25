@@ -1,0 +1,82 @@
+/** Tire de la base SQL ce que lit la page « Équivalences » : tous les cours de Poly, et les équivalents de chacun. */
+import type { Apercu, CouvertureUniversite, CoursPolyResume, Equivalent, FichierEquivalences, Universite } from '../../shared/mvp/index.js';
+import { codeAffiche } from '../mvp/partenaires/coursHotes.js';
+import type { Base } from './construire.js';
+
+interface LigneEquivalent extends Omit<Equivalent, 'langues' | 'horsListe' | 'titreSeul'> {
+  langues: string | null;
+  horsListe: number;
+  titreSeul: number;
+}
+
+export function resumeEquivalences(db: Base): CoursPolyResume[] {
+  const lignes = db
+    .prepare('SELECT sigle, titre, credits, origine, non_compare AS raison, equivalents, elevees, universites FROM couverture ORDER BY sigle')
+    .all() as Omit<CoursPolyResume, 'pays'>[];
+  const parPays = db.prepare(
+    `SELECT pays, count(*) AS tous, count(CASE WHEN langues LIKE '%fr%' THEN 1 END) AS enFrancais
+     FROM equivalents WHERE sigle = ? GROUP BY pays ORDER BY pays`,
+  );
+  return lignes.map((l) => ({
+    ...l,
+    pays: Object.fromEntries((parPays.all(l.sigle) as { pays: string; tous: number; enFrancais: number }[]).map((p) => [p.pays, [p.tous, p.enFrancais]])),
+  }));
+}
+
+const COLONNES = `u.id AS universite, c.code, c.titre, c.credits, c.heures, c.niveau, c.langues, c.lien, l.avis, l.raison,
+  round(l.pourcentage) AS pourcentage, l.hors_liste AS horsListe, l.titre_seul AS titreSeul`;
+const JOINTURE = 'FROM liens l JOIN cours c ON c.id = l.cours JOIN universites u ON u.id = c.universite WHERE l.sigle = ?';
+
+const versEquivalent = ({ langues, horsListe, titreSeul, ...l }: LigneEquivalent): Equivalent => ({
+  ...l,
+  code: codeAffiche(l.code),
+  ...(langues && { langues: langues.split(',') as ('en' | 'fr')[] }),
+  ...(horsListe === 1 && { horsListe: true as const }),
+  ...(titreSeul === 1 && { titreSeul: true as const }),
+});
+
+/** Un fichier par cours de Poly comparé : ses équivalents, puis le cours le plus proche de chaque université qui n'en a pas. */
+export function fichiersEquivalences(db: Base): FichierEquivalences[] {
+  const equivalents = db.prepare(
+    `SELECT ${COLONNES} ${JOINTURE} AND l.avis IN ('elevee', 'moyenne')
+     ORDER BY l.avis = 'moyenne', l.hors_liste, l.pourcentage DESC, u.nom, c.code`,
+  );
+  // Le meilleur cours faible de l'université ; à défaut, le plus proche de ceux qui ne sont pas équivalents.
+  const pistes = db.prepare(
+    `SELECT ${COLONNES} ${JOINTURE} AND (l.avis = 'faible' OR l.plus_proche = 1)
+       AND NOT EXISTS (SELECT 1 FROM equivalents e WHERE e.sigle = l.sigle AND e.id_universite = u.id)
+     ORDER BY l.plus_proche, l.titre_seul, l.pourcentage DESC, u.nom, l.hors_liste, c.code`,
+  );
+  const cours = db.prepare('SELECT sigle FROM cours_poly WHERE non_compare IS NULL ORDER BY sigle').all() as { sigle: string }[];
+  return cours.map(({ sigle }) => {
+    const vues = new Set<string>();
+    const proches = (pistes.all(sigle) as LigneEquivalent[]).filter((p) => !vues.has(p.universite) && vues.add(p.universite));
+    return { sigle, equivalents: (equivalents.all(sigle) as LigneEquivalent[]).map(versEquivalent), pistes: proches.map(versEquivalent) };
+  });
+}
+
+/** Par université partenaire : cours comparés et cours de Poly qui y ont un équivalent, ou pourquoi rien n'est comparé. */
+export function couvertureUniversites(db: Base, raisons: Record<string, string>): Record<string, CouvertureUniversite> {
+  const lignes = db
+    .prepare(
+      `SELECT u.id, (SELECT count(*) FROM cours c WHERE c.universite = u.id
+                AND (c.non_compare IS NULL OR EXISTS (SELECT 1 FROM liens l WHERE l.cours = c.id))) AS cours,
+              (SELECT group_concat(DISTINCT e.sigle) FROM equivalents e WHERE e.id_universite = u.id) AS sigles
+       FROM universites u ORDER BY u.id`,
+    )
+    .all() as { id: string; cours: number; sigles: string | null }[];
+  return Object.fromEntries(
+    lignes
+      .filter((l) => l.cours > 0 || raisons[l.id])
+      .map(({ id, cours, sigles }) => [id, { cours, sigles: sigles?.split(',').sort() ?? [], ...(cours === 0 && { raison: raisons[id] }) }]),
+  );
+}
+
+/** Les nombres de l'accueil. */
+export function apercu(universites: readonly Universite[], couverture: Record<string, CouvertureUniversite>): Apercu {
+  return {
+    universites: universites.length,
+    pays: new Set(universites.map((u) => u.pays)).size,
+    comparees: Object.values(couverture).filter((c) => c.cours > 0).length,
+  };
+}

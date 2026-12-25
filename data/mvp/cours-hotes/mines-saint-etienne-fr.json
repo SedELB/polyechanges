@@ -1,0 +1,3005 @@
+{
+  "universite": "mines-saint-etienne-fr",
+  "cours": [
+    {
+      "code": "ABD",
+      "titre": "Database applications",
+      "credits": null,
+      "heures": "18 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5367/up/337",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Study of development standards for client/server relational databases.",
+        "plan": "Project-based learning : Client-server database principles and applications Project-based learning : ODBC interface: architecture, environments, use Project-based learning : Techniques for creating user interfaces for IT systems Project-based learning : JDBC interfaces Project-based learning : Stored procedures: issues, architecture and operation, implementation",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5367/up/337",
+          "consulteLe": "2026-12-23",
+          "sha256": "90a59ad7c06c3391f92c4c48cff19093149db6b1e0f4107ea5749a10693a46f1"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ADP",
+      "titre": "Processor Architecture",
+      "credits": null,
+      "heures": "15 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1924/up/355",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Knowing the different parts and the internal architecture of microprocessors",
+        "plan": "Lecture : Arithmetic Global architecture, definitions, evolution of computation power. Understanding of the various issues through an example: Micro 8 bits (Z80) Technology basics Pipelines (issues, stall, orthogonal control) Application to the instruction pipeline (athlon, opteron, pentium), Caches et Xbars Review of processor architectures Von Neuman, Harward, cisc, risc, mimd / simd, superscalaires, vliw Memory and testing issues",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1924/up/355",
+          "consulteLe": "2026-12-23",
+          "sha256": "7ab97b79e524e7e453d54787b97d8463ae5df1c4c20d9187e0004a5c0d6afc9f"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ALG.S5",
+      "titre": "Algorithms and Programming 1",
+      "credits": null,
+      "heures": "39 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5326/up/174",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquire technical skills in C Language programming for implementation of high-performance data structures and algorithms.",
+        "plan": "Lectures, Practical Work & Project : C Language Basics Lectures, Practical Work & Project : Functions & Tables Lectures, Practical Work & Project : Recursion Lectures, Practical Work & Project : Algorithm Complexity Lectures, Practical Work & Project : Pointers & Addresses Lectures, Practical Work & Project : Structures Lectures, Practical Work & Project : Character Strings Lectures, Practical Work & Project : Files Lectures, Practical Work & Project : Linked Lists Lectures, Practical Work & Project : Heap Data Structure Lectures, Practical Work & Project : Modularity",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5326/up/174",
+          "consulteLe": "2026-12-23",
+          "sha256": "b189c9f5b22685c71f4cb65e262270a85b1085975074a284466bb85f37a7399e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ALG.S6",
+      "titre": "Algorithms and Programming 2",
+      "credits": null,
+      "heures": "27 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5338/up/202",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This Educational Component follows on from the S5 Algorithms and Programming 1 Educational Component. The main aim of Algorithms and Programming 2 is to apply the concepts studied previously (data structures, reading and writing to files, etc.) to more extensive algorithms responding to application problems, and thus consolidate C programming skills",
+        "plan": "Lectures and practical work : Basics of graphs (adjacency matrix, adjacency lists) Lectures and practical work : Pseudocodes Lectures and practical work : Graph traversal Lectures and practical work : Shortest path (Dijkstra and Bellman-Ford) Lectures and practical work : Spanning trees and forests (Prim and Kruskal) Lectures and practical work : Maximum flow (Ford-Fulkerson) Lectures and practical work : Binary search trees Lectures and practical work : Hash tables Lectures and practical work : Backtracking (sudoku solving)",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5338/up/202",
+          "consulteLe": "2026-12-23",
+          "sha256": "46d87a1f0b818764e2cdb6ca017af8353057fac54747f9d904002e489283658f"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ALGO_AV",
+      "titre": "Advanced algorithmics",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5358/up/1256",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The primary objective of this ECUE is to help students develop their skills in creating complex algorithms. This involves discovering new C++ features since the C++11 standard, manipulating complex pseudocode, and coding algorithms derived from pseudocode. A secondary objective is to familiarise students with the concepts of exploration and deduction, which are fundamental to combinatorial optimisation.",
+        "plan": "Lecture and practical work : Features of C++11 and subsequent standards Lecture and practical work : Introduction to constraint satisfaction problems and backtracking mechanisms. Application to a scheduling problem Lecture and practical work : Notion of arc consistency and introduction of deductive mechanisms. Application to a scheduling problem (cont.) Practical work : Application: Solving a Sudoku puzzle Lecture and practical work : Hyper arc-consistency and advanced deductive mechanisms (All different constraints). Application: solving a Sudoku puzzle (cont.) Practical work : Application: solving a Sudoku puzzle (cont.)",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5358/up/1256",
+          "consulteLe": "2026-12-23",
+          "sha256": "ffcfab46d02dbfdb0c06a62c18b3bf1d0b0864c70e3a541e85f2f5a1a7321635"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ARCPRO",
+      "titre": "Processor Architecture 1",
+      "credits": null,
+      "heures": "15 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5334/up/262",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim is to study computer architecture and processor designing based on an open-source RISC-V instruction set. The course includes: - understanding the levels of abstraction from application to microarchitecture, - microarchitecture design choices for executing assembler routines - and the identification of data and control dependencies in the pipeline architecture",
+        "plan": "Lectures and Tutorials : Introduction to processor architectures Lectures and Tutorials : RISCV ISA Lectures and Tutorials : Flow break instructions and exceptions Lectures and Tutorials : Multicycle and pipeline architecture Lectures and Tutorials : RISCV ABI",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5334/up/262",
+          "consulteLe": "2026-12-23",
+          "sha256": "6021081ff10d693065a83a5be7c62804bddcdd72d544b5455aff62f9bcf05486"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ARCPRO.S7",
+      "titre": "Processor Architecture 2",
+      "credits": null,
+      "heures": "15 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5342/up/1190",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course addresses processor performance optimisation: - Description of pipeline microarchitecture, - Management of dependencies related to pipeline architecture (INTERLOCK and FORWARDING), - Branch prediction mechanisms, - optimisation of memory access through the use of caches",
+        "plan": "Lectures and Tutorials : Managing data and control dependencies Lectures and Tutorials : Branch prediction Lectures and Tutorials : Cache hierarchy Design project : Design project (2 sessions) - Teamwork",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5342/up/1190",
+          "consulteLe": "2026-12-23",
+          "sha256": "f45318b73dbc88a1c7cc6fc14b58083b6975d3d6574e217044b7c3a4817c3edd"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "AUTO",
+      "titre": "Digital automatic",
+      "credits": null,
+      "heures": "15 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5337/up/1177",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquire the analytical tools and principles used to determine the performance (stability, accuracy, speed) of continuous and discrete linear systems. Apply theory to the study of electronic stability correction systems.",
+        "plan": "Classes : Digital servo control (paradigm, Z-transform, limits, stability study, methods, model), sampled transfer functions Classes : Sampled systems, correction, corrector synthesis, control accuracy analysis, standard controllers, digital PID Classes : State space: paradigm, canonical forms, controllability and observability of a system, links between linear and digital representations, state feedback control, state reconstructor Tutorial : Application of basic skills in digital servo control methods Tutorial : Application of basic skills in state space-specific methods",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5337/up/1177",
+          "consulteLe": "2026-12-23",
+          "sha256": "d15e93d00cae7da34452caaa6a2a99830eaba1d772961830d0b6b5294201b1c2"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "AUTO.S7",
+      "titre": "Automation and closed-loop control",
+      "credits": null,
+      "heures": "15 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1963/up/257",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquisition of analytic tools and principles used to determine the performance (stability, precision, rapidity) of continuous and discrete linear systems. Application of the theory to the study of stability correction electronic systems. Prerequirement: Linear automation –Analysis of 1st and 2nd order systems. Elements of material calculation.",
+        "plan": "Course : Digital controls : Paradigms, Limits, Stability studies, Methods, Models Correction, Synthesis of correctors, Programming Analysis of precision and adjustments Course : State-space : paradigm, canonical forms, links with linear and digital representations Course : Controlability, observability, full-state feedback, state reconstructor, and afterwards Supervised study : Application of the 14 elementary skills of digital control methods Supervised study : Application of the 11 elementary skills of specific state-space methods",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1963/up/257",
+          "consulteLe": "2026-12-23",
+          "sha256": "5f2d03f0af6e493f93b0f414f2c5cdcf1e11490b5d728343dad3e37fa3edbed4"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "AUTOLI",
+      "titre": "Linear automatics",
+      "credits": null,
+      "heures": "15 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5330/up/765",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Master the principles used to determine the performance (stability, accuracy, speed) of continuous linear systems. Master the tools for analysing these systems in the time and frequency domains. Apply theory to the study of electronic stability correction systems.",
+        "plan": "Lectures : Generalities of robotics based on simple examples (Laplace formalism, Bode plot, etc.) of 1st and 2nd order system studies. Lectures : Study of the stability of linear servo systems (Black-Nichols, Routh table, stability criteria) Lectures and Tutorials : Servo system performance (accuracy and speed) Tutorial : Proportional corrector studies Tutorial : Studies of Proportional-Integral and Proportional-Integral-Derivative correctors",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5330/up/765",
+          "consulteLe": "2026-12-23",
+          "sha256": "2d88b725271c903c3decaebdf1018fb7a9f1612ad68349e0b594ca0d10ffb436"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "BDD",
+      "titre": "Data Bases",
+      "credits": null,
+      "heures": "18 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5338/up/266",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Be able to understand the structure of a database and use an existing DB (this does not involve analysing or designing a DB). Use SQL queries to extract, add, modify and delete data from a database",
+        "plan": "Lecture and Practical session 1 : Lecture and Practical session 1: Data handling Lecture : Recursion, OLAP and procedural SQL Practical session 2 : Practical session 2: Recursion and OLAP Practical session 3 : Practical session 3: Procedural SQL",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5338/up/266",
+          "consulteLe": "2026-12-23",
+          "sha256": "815fe9582f3a49e4a2484b91aa861a2ad2d78c25bfaefb67a1e223bc12a19554"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CBD",
+      "titre": "Database design",
+      "credits": null,
+      "heures": "18 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5367/up/338",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquire the principles of relational schema design and RDBMS administration by studying the implementation techniques of these systems in order to understand how they work and thus enable optimal tuning in terms of response times.",
+        "plan": "Project-based learning : Database design: relational schemas, UML Project-based learning : Physical media management Project-based learning : Techniques for creating user interfaces for IT systems Project-based learning : Indexing techniques Project-based learning : Query optimisation",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5367/up/338",
+          "consulteLe": "2026-12-23",
+          "sha256": "6f0e3c4b76674b985b88f44be0e713497b8f01789f2e97e91d20c56218dcf6a6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CCN",
+      "titre": "Digital circuit design",
+      "credits": null,
+      "heures": "18 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5373/up/359",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of the Educational Component on Digital Circuit Design is to introduce the concepts and tools used to design logic gates in CMOS technology. More broadly, it provides an introduction to the design and understanding of digital integrated circuits, based on an understanding of how they work at analoglevel. The Educational Component covers: - Design of CMOS logic gates, starting with an understanding of their operation at the transistor level: study of statistical characteristics, dynamic properties (propagation time, power consumption), design at the transistor level (including sizing), and layout rules for standard cell design - Design of memory elements (latches, D flip-flops) and understanding the timing constraints of synchronous circuits - Memory architecture, design principles and properties (ROM, SRAM, DRAM, Flash). The Educational Component introduces practical work on simulating and building standard cells (ASIC design course).",
+        "plan": "Lectures and Tutorials : Overview of MOS transistors and how they work Lectures and Tutorials : CMOS inverter, design, static characteristics Lectures and Tutorials : CMOS inverter, dynamic operation, sizing, layout Lectures and Tutorials : CMOS logic gates, design, sizing, layout, production of standard cells Lectures and Tutorials : Memory elements in CMOS logic, latches, D flip-flops, layout, timing constraints of synchronous circuits Lectures and Tutorials : Embedded memories ROM, SRAM, Flash, architecture, properties",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5373/up/359",
+          "consulteLe": "2026-12-23",
+          "sha256": "92a9db7a40fa9a3b3d86152e836c71aab95cc5252a574feb60daf4ee19e671dd"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CONCSN",
+      "titre": "Digital System Design",
+      "credits": null,
+      "heures": "27 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5337/up/260",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Understand and implement the fundamental concepts of a hardware description language for designing large-scale digital systems, in this case SystemVerilog, through a course followed up with a project. Four sessions of lectures and tutorials will cover the key concepts: design units, libraries, concurrent processes, signals and variables, simulation paradigms, dataflow, structural and behavioural modelling, configuration, test bench, genericity, description of Moore and Mealy finite state machines. Five project sessions will put these concepts into practice on the design of an encryption algorithm with associated data (Ascon), the standard for lightweight cryptographic algorithms (LWC).",
+        "plan": "Tutorials, Project-based learning : General information on hardware description languages, HDL. First example of a circuit modelled in SystemVerilog Tutorials, Project-based learning : Structural (hierarchical) circuit modelling and logic simulation Tutorials, Project-based learning : Notion of genericity and behavioural modelling Tutorials, Project-based learning : SystemVerilog modelling of a machine with a finite number of states. Tutorials, Project-based learning : Presentation of the Ascon lightweight encryption algorithm and the working environment Tutorials, Project-based learning : Modelling basic permutation functions Tutorials, Project-based learning : Continuation of basic permutation modelling Tutorials, Project-based learning : Final permutation and data path control via FSM Tutorials, Project-based learning : Final circuit assembly",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5337/up/260",
+          "consulteLe": "2026-12-23",
+          "sha256": "d978bc308e790b5af25f6b671b25139e9a4c90fddd8c287acefa67195be0dd14"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CPI",
+      "titre": "IoT platform design",
+      "credits": null,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5369/up/345",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The Internet of Things uses numerous development platforms since with the sector being so recent no indispensable platform has emerged. We will use a platform which has the merit of being free and one of the first developed by IBM: NODE-RED. With the aid of this platform we will make the link between an object (Nucleo board equipped with various sensors), a gateway (Raspberry board) and a host server of our database (MongoDB). The aim of the course is to provide an overview of an IoT system, from the Thing to the cloud. Security aspects and data processing are not covered.",
+        "plan": "Lectures, Project : Gateway Lectures, Project : Cloud Lectures, Project : Object Lectures, Project : Display server Lectures, Project : Database Project : Presentation of project Project : Independent work Project : Independent work Project : Demonstration",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5369/up/345",
+          "consulteLe": "2026-12-23",
+          "sha256": "de6bb6de5974f8b02aa78538bb24b65d08b84963c370e258622cdbf3ed3cf8f9"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CRYPT",
+      "titre": "Cryptography",
+      "credits": null,
+      "heures": "15 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5348/up/261",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduce students to concepts related to encryption: securing digital communications and data, protection against hardware attacks.",
+        "plan": "Lecture : Session 1: 3-hour lecture introducing definitions and main protocols for conventional and post-quantum encryption Lecture : Session 2: 3-hour lecture introducing attacks on conventional and post-quantum encryption and distribution of topics for student presentations Flipped classroom : Session 3: 3-hour flipped classroom, presentation of encryption-related topics by students Practical work : Session 4: 3-hour practical session on symmetric encryption Tutorial : Session 5: 3-hour tutorial on asymmetric encryption",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5348/up/261",
+          "consulteLe": "2026-12-23",
+          "sha256": "ac8b7b7fe0da78e8e48fe99eb9d84d1e93f21a1c1b37e9335dc5a9c5e4babf97"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "D-BDAT-S8-ESBD",
+      "titre": "Social issues for big data",
+      "credits": null,
+      "heures": "15 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/573/up/899",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The unit Societal Challenges of Big Data course immediately raises our students' awareness of the societal and environmental responsibilities associated with Big Data processing, highlighting the material and energy resources required to process Big Data, and raising their awareness of the legal and privacy limits involved, while at the same time focusing on the beneficial use of Big Data to change the paradigm in society.",
+        "plan": "Course : 2h PW : 6h Conference : 7h",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/573/up/899",
+          "consulteLe": "2026-12-23",
+          "sha256": "24e2c67bab985801abaf4c5be7cf5ff0f28369b90f639d8e64399a83e8126667"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "D-BDAT-S8-OD1",
+      "titre": "Data organisation 1",
+      "credits": null,
+      "heures": "48 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/573/up/61",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The unit includes concepts related to the storage and organization of large-volume data: data structures and algorithms for handling large volumes of data storage principles and tools - database paradigms The data structures and algorithms section covers hash tables, B-trees and q-trees, as well as basic search and write operations and very fast algorithms using these data structures. The database section covers : advanced databases (high-volume processing)- - distributed databases distributed databases NoSQL Data Warehouse Business Intelligence",
+        "plan": "Course : Storage and organization of high-volume data: Data structures and algorithms for handling large volumes of data Storage principles and tools - database paradigms Course : Data structure and algorithms : Hash tables, B-trees, q-trees Course : Database : Advanced databases (high-volume processing) - - Distributed databases Distributed databases NoSQL Data Warehouse Business Intelligence",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/573/up/61",
+          "consulteLe": "2026-12-23",
+          "sha256": "2d49df8c638f18f6085ae8913a5586a328e869707fe982f5242336ab7b1416f0"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "D-BDAT-S8-SIS1",
+      "titre": "Information Systems for Big Data -Shell 1",
+      "credits": null,
+      "heures": "18 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/573/up/64",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This Unit presents aspects related to the implementation of information systems for Big Data Important aspects linked to the following notions will be presented and studied : shell language file and batch processing",
+        "plan": "Lecture/ PW : Organization: Students will be seated in the machine room, with short lecture-style explanations followed by individual work on the machine. Content: Learn how to use the full power of Shell programming at operating system level to cope with large volumes of data or processing that needs to be automated.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/573/up/64",
+          "consulteLe": "2026-12-23",
+          "sha256": "a00cf20f538c306566b342ccf151f21e88529c8fcb1f7454274d99d2ca1fbdb9"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "D-BDAT-S9-DM2",
+      "titre": "Data mining",
+      "credits": null,
+      "heures": "10 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/1187/up/900",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The EC consists of a complete exploration of the data using the knowledge acquired. Students will reinforce their scientific and technical knowledge acquired throughout the challenge. They will have the choice of a very large collection of data, not always error-free, and a complete work of integration, storage, processing, visualisation and processing is required.",
+        "plan": "Pw : 3h Ss : 7h",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/1187/up/900",
+          "consulteLe": "2026-12-23",
+          "sha256": "5e2bb49ea0de49fac6db717d01b7560433be3259aa61d1441e6fef6862b15ae5"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "D-BDAT-S9-MMAR2",
+      "titre": "Mathematical methods for large dimension",
+      "credits": null,
+      "heures": "30 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/1187/up/70",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This module deals with mathematical methods specific to large dimensions: large numbers of variables and/or individuals. The methods are based on general statistical models but which rely on particular hypotheses: weak effective dimension, additivity, etc. The following themes will be studied : Large dimension regression Bayesian networks Optimisation for large dimension",
+        "plan": "Understand specific methods for handling cases of large numbers of variables and /or individuals Apply some basic techniques such as large dimension regression Analyse real case studies",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/1187/up/70",
+          "consulteLe": "2026-12-23",
+          "sha256": "899ffbc5e8f695cb28c2b181862b808c7932aa58468670438f143cc6b5fc767e"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "D-BDAT-S9-OD2",
+      "titre": "Data organisation 2",
+      "credits": null,
+      "heures": "40 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/1187/up/68",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "A first objective is to address some themes in the management of massive data and knowledge. We will address the following themes: The value of data; Interoperability and semantics of data; Knowledge graphs; Other NoSQL database models A second objective is to address some topics in the manipulation of massive data including similar entity detection, frequent subset search, decision trees, graph mining, geographic information systems. These basic problems have many applications to textual or multimedia documents, marketing, transportation, etc. The idea is to show how to take into account the scaling aspect of massive data, either from an algorithmic point of view, or by relaxing the constraints on the problem, for example by accepting an approximate solution. Moreover, the feasibility aspects in terms of memory resources or I/O are taken into account.",
+        "plan": "Understand the fundamentals of big data management Identify and implement algorithms for large-scale data processing Develop a critical perspective on scale, approximations, and trade-offs in big data processing",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/1187/up/68",
+          "consulteLe": "2026-12-23",
+          "sha256": "c7b07546a4e71e4600bdfff0503d3692f211745b9920e1aeb7e0246e4865e1cf"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "D-BDAT-S9-SIBD2",
+      "titre": "Information Systems for Big Data 2 - High performance computing",
+      "credits": null,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/1187/up/69",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This Unit presents aspects related to the implementation of information systems for Big Data Important aspects linked to the following notions will be presented and studied : Distributed database system Spark and Hadoop tools Legal and privacy aspects Cloud and grid computing (for Big Data)",
+        "plan": "Understand and manipulating distributed file systems Master the use of Spark and Hadoop tools Integrate legal aspects and privacy protection into data processing Understand and applying cloud and grid computing in a Big Data context",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/1187/up/69",
+          "consulteLe": "2026-12-23",
+          "sha256": "05861b0f479eee2b385d88110f30b69fad4a0262f079db36147714bf0d6ed02d"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "D-IA-BAS2-S8",
+      "titre": "AI Basics II (Machine Learning)",
+      "credits": null,
+      "heures": "30 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/2258/up/638",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is given in English as it corresponds to part of a Teaching Unit of the International MSc on Cyber Physical and Social Systems (CPS2): AI and IoT Introduction to Machine Learning. Particularly Supervised models : Decision Tree, Random Forest, Perceptron, CNN. Focus on main pitfalls (model testing procedures & metrics, class imbalance, information leak, distribution drift, etc.) and compromises (bias-variance, exploration-exploitation, etc): knowing how to code and use ML libraries is not sufficient! While Data Science Major focuses on theory (algorithms and underlying theories, which are also important to avoid many pitfalls), this course is more practical (focuses on skills to become a good & ready to employ junior data-scientist/ML-engineer). Tech stack : Python, numpy, pandas, scikit-learn, TensorFlow. R is also used.",
+        "plan": "Lectures : (7h30) Supervised work : (15h) Labs : (7h30)",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/2258/up/638",
+          "consulteLe": "2026-12-23",
+          "sha256": "f47a0de422ceb40fb40daab9158a90212b78486244482dc06a19cd2942fb44b0"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "D-SMP-S8-SN",
+      "titre": "Digital healthcare",
+      "credits": null,
+      "heures": "60 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/578/up/463",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Industrial engineering for healthcare services is a scientific field dedicated to the application of industrial engineering and operational research techniques to the healthcare domain. The goal of this module is to present some of the most relevant data-driven organizational problems in healthcare systems, and the industrial engineering techniques that can be applied or adapted to solve such problems.",
+        "plan": "Course : Healthcare data analytics- Speaker : Julia Fleck Duration : 12h Course description : This course presents important issues in the healthcare data analytics pipeline. The following topics will be covered: Methods to examine and describe healthcare data: dimensionality reduction and automatic classification techniques; Methods to prepare healthcare data for subsequent use: feature selection techniques and how to deal with missing data; Methods to use healthcare data for predictive purposes. Course : Organization and control of patient pathway and healthcare systems -Speaker : Xiaolan Xie Duration : 12h Course description : This course presents the main issues encountered in the organization and control of healthcare systems. The following areas are examined: activity planning, human resource management and healthcare supply chain. The main topics covered are: Healthcare organization environment: demand forecasting, organization of hospitals, location of services. Activity planning: operating theatre management, programmed activities management, surgery scheduling and re-scheduling, healthcare stay planning, appointment planning with emergency constraints. Human resource management: medical team conception, healthcare resource planning, transportation and supply chain management for home care. Course : Home healthcare and logistics- Speaker : Thierry Garaix Duration : 12h Course description : This course presents formal methods to better model and control home healthcare systems and associated areas of interest, such as logistics, workforce scheduling at home, and economic balance of home healthcare structures. Supervised studies : Performance evaluation of healthcare systems - Speaker : Vincent Augusto Duration : 12h Course description: This course presents engineering and re-engineering management tools for healthcare systems. The following problems are examined: resource sizing using stochastic models, healthcare production system sizing and benchmarking, performance evaluation and control. The main topics covered are: Engineering and re-engineering of healthcare production systems. Modeling and simulation of complex healthcare systems. Human resource sizing using simulation. Benchmarking and performance evaluation of healthcare product systems using Data Envelopment Analysis (DEA). Control of healthcare systems taking into account T2A, performance evaluation, and continuous quality improvement.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/578/up/463",
+          "consulteLe": "2026-12-23",
+          "sha256": "831fd0c6bb23a40f444bdd5a2d8f152d50bc7b989e7c5950f17ea1088f2d872e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "DIGSP",
+      "titre": "Digital Signal Processing",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/2164/up/775",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "EI",
+      "titre": "Embedded IA",
+      "credits": null,
+      "heures": "15 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5370/up/347",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective of the Educational Component is twofold: 1) Establishing a methodology for deploying a neural network (RNN) on a microcontroller 2) Understanding RNN threats/vulnerabilities to software/hardware attacks",
+        "plan": "Lectures : Introduction to embedded AI / Inference on microcontrollers Tutorials : Tutorial : Implementing MNIST on STM32 Practical work : Practical work 1: Project: implementing a neural network (CNN or MLP) on STM32 Lectures : AI security Practical work : Practical work 2: Attacks on the project developed",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5370/up/347",
+          "consulteLe": "2026-12-23",
+          "sha256": "85f33206d9d66446d308de894cf967a640a55abb6fdf28852132bc6166544ad9"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ELENU",
+      "titre": "Digital Electronics",
+      "credits": null,
+      "heures": "24 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5325/up/172",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This Educational Component covers the concepts of digital systems: . representation of numbers in binary and arithmetic operations (unsigned, signed, real numbers, etc.) . digital design of basic combinatorial elements (Boolean logic gates, multiplexers, adders, etc.), . sequential (standard memory cells) . and Moore and Mealy finite-state machines",
+        "plan": "Lectures : 4 sessions on combinatorial logic and arithmetic operators, sequential logic and the Moore or Mealy finite-state machine synthesis method Tutorials : 4 tutorial sessions",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5325/up/172",
+          "consulteLe": "2026-12-23",
+          "sha256": "e8d065e6f3b5dff144fb897458d9fbcc6c4f24fd359e83fea864008fd9f66e6b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "FEED",
+      "titre": "Feedback control of brushless motors",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/2169/up/780",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "FPGA_SEC",
+      "titre": "FPGA security",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5351/up/1260",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "GRA.S6",
+      "titre": "Graphs and Optimisation",
+      "credits": null,
+      "heures": "29 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1876/up/203",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of the course is to introduce students to graph theory and combinatory optimistaion: 3 lecture courses to enable students to acquire the basics : 6 supervised study sessions for closer examination of the different notions covered through the study of various classic optimisation problems.",
+        "plan": "Course : Introduction to graph theory Course : Tree spanning minimum weight problem, shortest path problem Course : Introduction to linear programming in whole numbers: modelling, simplex, branch-and-bound Supervised study : Supervised study on 1st course session topic Supervised study : Supervised study on 2nd course session topic Supervised study : Supervised study on 3rd course session topic Course : Back-pack problem Course : Sales representative problem Course : Problem of vehicle rounds",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1876/up/203",
+          "consulteLe": "2026-12-23",
+          "sha256": "c25d0574fe3f541b39d581c83645d5437a1f3cc656fa6819e2aeacd2099126b2"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "HACK",
+      "titre": "Hack the web",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/2162/up/781",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "IA_EMB",
+      "titre": "Embedded AI",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5357/up/1253",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of the Educational Component is to set up a methodology for deploying a recurrent neural network (RNN) on an STM32 microcontroller using the STM32CubeAI package in STM32CubeIDE.",
+        "plan": "Lectures : Introduction to embedded AI / Inference on microcontrollers Tutorial : Tutorial 1: MNIST implementation on STM32 Practical work : Practical 1: Project implementing a neural network (CNN or MLP) for predictive maintenance on STM32",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5357/up/1253",
+          "consulteLe": "2026-12-23",
+          "sha256": "b5bcdc1842707a0bd364906557c9f6a26c9ba24f23a05d4dc11329a95fa88d56"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INTRO_OPTIM",
+      "titre": "Introduction to combinatorial optimization",
+      "credits": null,
+      "heures": "24 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5358/up/1257",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of this Educational Component is to introduce students to combinatorial optimisation, with an emphasis on modelling and using the most suitable approaches to finding solutions. The various techniques will be implemented using Python packages (Pyomo, etc.).",
+        "plan": "Lectures, Tutorials, Practical work : Introduction to Operations Research Lectures, Tutorials, Practical work : Linear Programming Lectures, Tutorials, Practical works : Duality and sensitivity analysis Lectures, Tutorials, Practical work : Integer Linear Programming Lectures, Tutorials, Practical work : Advanced ILP modelling and resolution techniques Lectures, Tutorials, Practical work : Dynamic programming Lectures, Tutorials, Practical work : Advanced approaches to operations research Lectures, Tutorials, Practical work : Heuristics and metaheuristics",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5358/up/1257",
+          "consulteLe": "2026-12-23",
+          "sha256": "cedcb6b3043ba3bea36a5fe457d83fe15f109467d0bbaa598c4e23fe30aba404"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ISMIN-1271",
+      "titre": "Legal aspects of cryptography",
+      "credits": null,
+      "heures": "6 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5382/up/1271",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Understanding the standards, rights and rules governing data security.",
+        "plan": "Lecture : Regulations on rights and security",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5382/up/1271",
+          "consulteLe": "2026-12-23",
+          "sha256": "9b78002518e1deb1bb1042eab978bc96bd3103b2da873686d640a64cc7122295"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ISMIN-1452",
+      "titre": "Eco-design and engineering of connected objects",
+      "credits": null,
+      "heures": "24 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5380/up/1452",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This Educational Component addresses the “product” dimension through an ecodesign methodology that envisions a connected object in its entirety, from use to overall design, taking industrial and environmental dimensions into consideration. We also cover all the standards required for product certification.",
+        "plan": "Classes : Introduction to product ecodesign Classes : What makes a good electronic product? Classes : Design constraints vs. technical constraints Case studies : Case studies Workshop : Workshop to co-design an energy-efficient electronic product Classes : Standards and certification process for connected objects Practical work : Practical: Casing design for pre-industrial prototype (2 sessions)",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5380/up/1452",
+          "consulteLe": "2026-12-23",
+          "sha256": "1814d2fdf0d2f5ac238986fa328d03de647875ec1781f55754332d26d4cf63df"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ISMIN-1458",
+      "titre": "Artificial Intelligence security",
+      "credits": null,
+      "heures": "9 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5382/up/1458",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "To provide theoretical knowledge about the various threats facing systems based on artificial intelligence. More specifically, the course will examine attacks on the integrity, availability, and confidentiality of these systems, whether they are based on classical predictive deep learning models or generative AI, such as language models (LLMs), as well as embedded systems (physical attacks). The course also addresses the issue of safeguards and the challenges associated with system evaluation, within a European context where the concepts of Trusted AI and regulation (AI Act) are fundamental.",
+        "plan": "Lecture : AI Security, Threat Models, and Attacks on Integrity. (escape attacks, poisoning attacks, attacks against LLMs) Lecture : Threats to the confidentiality of models and data. (model extraction, membership inference, training data leakage) Lecture : Threats to Implementations. Outlook and Conclusion. (side-channel analysis, fault injection, evaluation & certification)",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5382/up/1458",
+          "consulteLe": "2026-12-23",
+          "sha256": "43a1acc512ead82591cedcf25a2def2e1e7d4f36ac1ac76601c367389ca5c091"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ISMIN-381",
+      "titre": "Safe, autonomous, sensory connected object",
+      "credits": null,
+      "heures": "30 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5380/up/381",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of this Educational Component is to design an energy-autonomous connected object, from the energy source to remote data processing, for a connected agriculture application. The first phase consists of learning the fundamentals of microcontroller programming for low-energy applications. The second phase focuses on the energy source and average power available. The third phase is carried out independently, with the aim of optimizing the energy balance of the connected object.",
+        "plan": "Presentation : Presentation of the use case and platform Practical; Project-based learning : Sensor integration 1 Practical; Project-based learning : Sensor integration 2 Practical; Project-based learning : LTE-M module integration 1 Practical; Project-based learning : LTE-M module integration 2 Practical; Project-based learning : LTE-M module integration 3 Practical; Project-based learning : Characterization of the energy module and available power Practical; Project-based learning : Characterization and analysis of the object’s consumption Practical; Project-based learning : Consolidation of measurements and balance 1 (autonomy - 2 sessions) Practical; Project-based learning : Consolidation of measurements and balance 2 (autonomy - 2 sessions)",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5380/up/381",
+          "consulteLe": "2026-12-23",
+          "sha256": "d23a5627784fa1c31a71b86ef9a846dc975ebd4f8de22f45ee5a2f7971edcd78"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "ISMIN-399",
+      "titre": "Optimization for decision support",
+      "credits": null,
+      "heures": "24 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5381/up/399",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of this Educational Component is to provide an overview of discrete optimisation techniques, with an emphasis on their application in real industrial contexts. On completion of the course, students will be able to participate effectively in advanced projects and collaborate with experts in decision support.",
+        "plan": "Lectures and Tutorials : Overview of optimisation techniques Lectures and Tutorials : Overview of optimisation techniques Lectures and Tutorials : Overview of optimisation techniques Lectures and Tutorials : Optimisation in practice Lectures and Tutorials : Optimisation in practice Lectures and Tutorials : Introduction to multi-criteria decision analysis Lectures and Tutorials : Presentation of an article (article from the Interfaces journal provided during the first session)",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5381/up/399",
+          "consulteLe": "2026-12-23",
+          "sha256": "d43a6c58549f624fc2acb5e968e090943564fee91c7e0a67bd84463424c7da7a"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ISMIN-403",
+      "titre": "e-Business & data base",
+      "credits": null,
+      "heures": "33 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5381/up/403",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This Educational Component covers three concepts widely used in industry: e-business, ERP (enterprise resource planning) and Big Data. The course begins with an introduction to e-business concepts and shows how information systems interact within supply chains. The second part introduces the structure of ERP systems (SAP, Sage, etc.), highlighting the importance of middleware and its implementation. The last part of the course is devoted to an introduction to Big Data, with a focus on knowledge extraction via forecasting and data mining.",
+        "plan": "Lectures and Practical work : Data pre-processing Lectures and Practical work : Machine Learning Lectures and Practical work : Supervised learning Lectures and Practical work : Unsupervised learning Lectures and Practical work : Introduction to Supply Chain Management and digital software and technologies Lectures and Practical work : ERP: e-Prelude (configuration and use) Lectures and Practical work : ERP: e-Prelude (practical application MRP2) Lectures and Practical work : Implementing digital technologies, ERP market overview Lectures and Practical work : Introduction to reinforcement learning and Markov decision process Lectures and Practical work : Reinforcement learning methods (Monte Carlo, SARSA, Q-Learning) Lectures and Practical work : Approximation methods in reinforcement learning Lectures and Practical work : Time series analysis",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5381/up/403",
+          "consulteLe": "2026-12-23",
+          "sha256": "6e6d30f83b004025b220b0114d01f2d2cf1e51b6ce93c4839b5cec58c301a9ca"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ISMIN-408",
+      "titre": "Implementation of Information Systems",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1936/up/408",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ISMIN-419",
+      "titre": "Advanced cryptography",
+      "credits": null,
+      "heures": "24 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5382/up/419",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Understanding the issues faced by engineers when deploying encryption solutions.",
+        "plan": "Flipped classroom : Description of the issues and the various existing protocols. Flipped classroom : Study of protocols or problems to be solved in groups of 3 Flipped classrooml : Study of protocols or problems to be solved in groups of 3 Flipped classroom : Study of protocols or problems to be solved in groups of 3 Flipped classroom : Study of protocols or problems to be solved in groups of 3 Flipped classroom : Study of protocols or problems to be solved in groups of 3 Flipped classroom : Study of protocols or problems to be solved in groups of 3 Presentation : Group presentation",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5382/up/419",
+          "consulteLe": "2026-12-23",
+          "sha256": "6a9233106dff71c1208064361bd68dcd914731691884e0be5b9af6ea778bb81c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ISMIN-420",
+      "titre": "Fault injection attacks on secure circuits",
+      "credits": null,
+      "heures": "12 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5382/up/420",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Understanding the concept of fault attacks on secure integrated circuits. Understanding the physical mechanisms of fault injection in a synchronous circuit linked to disturbances of the clock signal, power supply, and exposure to an EM interference or laser pulse. Understanding and implementing fault models associated with injection methods, in particular modelling faults at the level of instructions executed by a microcontroller. Understanding techniques for extracting information based on fault injection, in particular differential fault attacks (DFA) used to extract the secret key used by a symmetric encryption algorithm. Learning the main principles of hardware and software countermeasures against fault injection. Carrying out a fault attack. Experimental implementation of a fault attack (bypassing an identification function implemented on a microcontroller). The practical work is carried out either on a laser illumination bench or on an electromagnetic interference bench.",
+        "plan": "Lecture : Class (3 hours): Introduction to the concept of fault injection, description of physical mechanisms and associated fault models. Lecture : Class (3 hours): Microcontroller injection mechanisms, differential fault attacks, countermeasure principles. Practical work : Practical work (3): Experimental implementation of an LFI or EMFI fault attack (bypassing an identification function implemented on a microcontroller).",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5382/up/420",
+          "consulteLe": "2026-12-23",
+          "sha256": "9c0ca8aa91446ec439273ddaf40bfa6be5990bfe51ef8ad8b5c4dd73b6526884"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ISMIN-421",
+      "titre": "Hardware security applied to PK algorithms",
+      "credits": null,
+      "heures": "18 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1938/up/421",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Understanding and implementing the fundamental concepts of a hardware description language enabling the design of large scale digital systems, in this case VHDL (VHSIC Hardware Description Language), with the help of a course followed by project work. Four sessions of courses and supervised studies will cover the key notions: design units, libraries, concurrent processes, signals and variables, simulation paradigms; modelling by data streaming, either structural or behavioural, configurations, testbenches, genericity and description of finite state machines of the Moore and Mealy type. Five sessions of project work will apply these notions to the design of a symmetric encryption block using AES (Advanced Encryption Standard). VHSIC signifies Very High Speed Integrated Circuit",
+        "plan": "Course/Supervised study : Principles of hardware system modelling languages Fundamental notions of VHDL: design units, processes, signals, concurrent and sequential instructions Simulation paradigms; discrete events, transactions, inertial delays, glitches Libraries and packages Data flow type descriptions Supervised study of modelling tools (Modelsim)",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1938/up/421",
+          "consulteLe": "2026-12-23",
+          "sha256": "f51f608f450880578974439240ce514638350286f3245e25c32a57c5413fcf4b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ISMIN-422",
+      "titre": "Web & networks security - PKI",
+      "credits": null,
+      "heures": "12 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5382/up/422",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Understanding the concept of certificates and the management of public key infrastructure.",
+        "plan": "Lectures : Definition Lectures : Presentation of current methods and tools Tutorial : Tutorial - practical exercises Tutorial : Tutorial - practical exercises",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5382/up/422",
+          "consulteLe": "2026-12-23",
+          "sha256": "985b5db249482f0501e9014dc096ccbed434b87fe2db5b7a8de7ce8e47c8ecd8"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ISMIN-424",
+      "titre": "Securing IoT",
+      "credits": null,
+      "heures": "12 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5382/up/424",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Understand what RFID tags are, what security risks they pose, and what information they may leak when used as part of an IoT network or on their own.",
+        "plan": "Lectures : Introduction to RFID tags Tutorials : Presentation of current methods and tools",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5382/up/424",
+          "consulteLe": "2026-12-23",
+          "sha256": "efa7686da5bcd0b25775817d958ac406a4b2ff182a5cd74912d628bf8eeaaf5a"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ISMIN-425",
+      "titre": "Software security",
+      "credits": null,
+      "heures": "15 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5382/up/425",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Learning and applying the principles of cyber attacks. Understanding how to protect computers and networks.",
+        "plan": "Lecture : Definition Lecture : Presentation of current methods and tools Tutorial : Tutorial - practical exercises Lecture and Tutorial : Tutorial - practical exercises",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5382/up/425",
+          "consulteLe": "2026-12-23",
+          "sha256": "5cec1ef38e4c52a73f6033cbc9dfc1dfd1f3c8ae3c1a96972930f1dd391d323f"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ISMIN-426",
+      "titre": "Algorithms for cryptography",
+      "credits": null,
+      "heures": "18 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5382/up/426",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Understanding arithmetic problems useful for encryption.",
+        "plan": "Practical work, Tutorials, Monitoring : Description of arithmetic issues and examples Practical work, Tutorials, Monitoring : Arithmetic development for ECC in software Practical work, Tutorials, Monitoring : Arithmetic development for ECC in software Practical work, Tutorials, Monitoring : Arithmetic development for ECC in software Practical work, Tutorials, Monitoring : Arithmetic development for ECC in software Presentation : Presentation of codes produced by students",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5382/up/426",
+          "consulteLe": "2026-12-23",
+          "sha256": "1a732ee8b1380d496e4266752fb198f36dbf92f1f3df95ddd2bc9f22f8afd737"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ISMIN-427",
+      "titre": "Networks",
+      "credits": null,
+      "heures": "6 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1938/up/427",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Understanding of the fundamental elements of computer networks and communication protocols.",
+        "plan": "Course : Low levels and network interconnections High levels and applicable protocols",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1938/up/427",
+          "consulteLe": "2026-12-23",
+          "sha256": "584bd9b373b25f2f763c12b1bc87204d6efea8dbecc38515d2f877f5967c4a7c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ISMIN-432",
+      "titre": "Software Security & Certification",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1940/up/432",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ISMIN-434",
+      "titre": "Security in images",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1940/up/434",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ISMIN-597",
+      "titre": "Windows Cybersecurity",
+      "credits": null,
+      "heures": "6 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1938/up/597",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Understanding of the main security principles of the Windows environment and the use of the Active Directory; The course first presents the Windows Operating System along with the theory relative to Active Directory environments. Practical courses in the second part deal with the implementation of different attacks and how to deal with them.",
+        "plan": "Course : Introduction to Windows security and the Active Directory model Supervised study : Exploiting the classic vulnerabilities of a Windows OS and an Active Directory environment",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1938/up/597",
+          "consulteLe": "2026-12-23",
+          "sha256": "05a83b8f556c77075f45b4a28156e598f1d95f5810b15b5f650110e96e9d9eab"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ITS.S6",
+      "titre": "Information Technology & Supply Chain (Découverte des enjeux technologiques)",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1875/up/199",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ITS.S7",
+      "titre": "Information Technology & Supply Chain",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1961/up/238",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "LE",
+      "titre": "Embedded Linux",
+      "credits": null,
+      "heures": "27 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5369/up/343",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Learning how to tailor a Linux kernel for embedded applications. Applying this to the Raspbian kernelon Raspberry boards",
+        "plan": "Lectures : Lectures Lectures : Lectures Practical work : Practical work: Linux From Scratch Practical work : Practical work: Linux From Scratch Practical work : Practical work: Buildroot Raspberry Practical work : Practical work: Buildroot Raspberry Practical work : Practical work: Yocto Raspberry Practical work : Practical work: Yocto Raspberry",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5369/up/343",
+          "consulteLe": "2026-12-23",
+          "sha256": "fec4b5f2d627b7bcc44c7f96d4461e59748c3c4f954ee0e74e4da07c5bccf06f"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "M-GPL-APPCL",
+      "titre": "Process engineering and optimization",
+      "credits": null,
+      "heures": "37 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/566/up/556",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This EC is designed to develop the skills necessary to manage and improve the performance of business processes. It is built on 3 complementary pillars: the construction of performance indicator systems and dashboards, business process modeling techniques, and performance evaluation techniques (by simulation and optimization). These skills are transversal to all sectors of activity and are mobilized in several different engineering professions. Within the UP framework, we apply them to several concrete cases: process reorganization, indicator systems for logistics, industrial process optimization.",
+        "plan": "Case study : Course 1, 13h5, Business process management , 15h, Method, tools and case study for business process performance modeling and improvement Supervised studies : Course 2, 6h, Construction of performance indicator systems in companies. Course : Course 3, 18h, Formal methods for process performance evaluation , 18h, Set of formal methods for modeling, performance evaluation and optimization of business processes. Industrial and logistic applications.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/566/up/556",
+          "consulteLe": "2026-12-23",
+          "sha256": "abc4643c6a50da6cdc15bae0c0c433d5bcd2827627da55ad197611e12bc82e9d"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "M-IBIO-BSBI",
+      "titre": "Synthetic biology and biotechnologies",
+      "credits": null,
+      "heures": "40 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/567/up/561",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The synthetic biology section will enable students to approach a new discipline and its different aspects (scientific, technical, ethical, theoretical and practical …). In the bioinformatics section students will be taught to apply fundamental concepts of biology, mathematics and computer science to the study of genomes.",
+        "plan": "Course : To acquire knowledge about this new science of synthetic biology, the courses will present the concepts, definitions, origins and principles. The student will also have the opportunity of learning about the different approaches, tools and technical means relating to the science. Ethical considerations will also be dealt with. The students will then see current and future applications in different fields. Supervised studies : To be able to analyse the applications of synthetic biology, students will study the iGEM competition (origins, principles..). Examples will be detailed and an analytical method proposed. This activity will be the occasion for students to understand how to analyse, comment on and present a synthetic biology project Course : Students will follow an introductory course on bioinformatics which aims to provide all the necessary bases to deal with the major issues of the science. In particular students will see the following aspects : Introduction and revision of genomics Data bases Sequence alignments Methods for modelling genomic data Application of personalised medicine methods in cancer treatment Practical courses : Students will then have practical courses in bioinformatics, representing the direct implementation of the courses, enabling them to use the most important software programmes : Sequence alignments Modelling genomic data",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/567/up/561",
+          "consulteLe": "2026-12-23",
+          "sha256": "ebceeaeb004762b03c5e162fd49e60b6a29b165770b6f2c9eb8466fb845b1931"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "M-IBIO-ODAIM",
+      "titre": "Imaging and operating room of the future",
+      "credits": null,
+      "heures": "40 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/567/up/562",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective is to enable students to acquire knowledge on the main diagnostic tools existing today and on the technologies of the operating room of the future (surgical robots, simulators...).",
+        "plan": "Conference : Students will study the principle diagnostic tools, including :Magnetic Resonance Imaging (MRI), radiology (including notions of the physics of nuclear magnetic resonance, principles of image production by MRI, instrumentation and examination procedures, the physics of X-Ray production, inter-actions of X-Rays/ matter in biological tissue, principles of scanning, image formation and instrumentation. Nuclear Medicine where the operating principles will be presented of different imaging equipment devices used in nuclear medicine, functional and metabolic imaging (with application examples), the monophotonic gamma camera and the PET camera. Students will also have conferences on innovative medical technologies used in cardiology, reanimation... and robotic-assisted surgery... Visit : Visit of the Department of Nuclear Medicine and of the Department of Radiology of the Saint-Etienne University Hospital, visit of DIWII. Possibility to attend a robotic-assisted surgery or a coronarography procedure (limited number of places).",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/567/up/562",
+          "consulteLe": "2026-12-23",
+          "sha256": "05bc7cf6453f6b6cc2664833681b421dfc791de085f18f21a02bedfed454003b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "M-INFO-CLOUD",
+      "titre": "Cloud and Edge Infrastructures",
+      "credits": null,
+      "heures": "24 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/568/up/568",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is given in English as it corresponds to an CPS2 engineering and development Cloud computing represents a paradigm shift in how technology is consumed and delivered. Its transformative impact extends across industries, driving efficiency, innovation, and agility in the digital era. At its core, cloud computing revolutionizes how businesses access and manage their computing resources. This course aims to endow students with the understanding of the main concepts and business impacts of cloud and edge computing. The main cloud service models (i.e., Infrastructure as a Service (IaaS), Platform as a Service (PaaS), Software as a Service (SaaS)) and cloud architectures will be introduced with a focus on the on-demand use of computer system resources like data storage and computing power. The fundamental characteristics, architectures, and economics and ethical aspects of cloud computing will be detailed. The main features of edge computing will be introduced highlighting its distinctions to cloud computing. Practical sessions will use a well known platform provider such as AWS, Azure, or Google Cloud. Students will learn the fundamental ideas behind Cloud Computing, the evolution of the paradigm, its applicability the basic ideas and principles in data center design; cloud management techniques and cloud software deployment considerations the Cloud Computing enabling technologies different virtualization techniques that serve in offering software, computation and storage services on the cloud the basics for programming and deploying an application on a Cloud Computing platform the key requirements for Edge Computing",
+        "plan": "Course : Introduction to Cloud Computing Economics and Ethics of Cloud Computing Cloud Models and Advantages Cloud Architecture Virtualization – VMs & Containers Cloud Elasticity Edge Computing",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/568/up/568",
+          "consulteLe": "2026-12-23",
+          "sha256": "89635419c0c1b45c5e7611a9d2eb61f5b492b2d34e728bd737f11da116cf332f"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "M-INFO-DATA",
+      "titre": "Data interoperability and semantics",
+      "credits": null,
+      "heures": "20 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/568/up/565",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is given in English as it corresponds to This lecture aims at understanding the data interoperability issues that arise from the integration of existing application, or the evolution of systems. The students will understand and use the main data formats, query languages, and schema definition languages. They will understand the importance of controlled vocabularies and ontologies, and the importance of relaxing data schemas to enable the injection of additional information in documents. The course combines theory and practice on the following topics: Encoding base data types. Numbers, characters, date and time, languages, quantities and units of measures, colors, etc. Data formats. Delimiter separated values, XML, JSON, YAML, data formats for configuration files, markup, multimedia, or 3D models. Data schemas and semantics. Covering XML and JSON schema, controlled vocabularies and ontologies, the Resource Description Framework, rich structured data. The value of data. Everything related to data storage and processing, the data value chain, open data, data interoperability, and the European strategy for data.",
+        "plan": "Lectures : Four main lectures: Part 1. Encoding base data types, Part 2. Data Formats, Part 3. Data Schemas and Semantics, Part 4. The Value of Data Practical Work : Students will gain experience through practical work, where they need to demonstrate their know-how based on screenshots, documents, and programs.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/568/up/565",
+          "consulteLe": "2026-12-23",
+          "sha256": "bc354a4beee6e36729bf354b67fee1ee319f7d7981e9499f1d7a72759981c687"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "M-INFO-SECU",
+      "titre": "Security, Trust, Privacy",
+      "credits": null,
+      "heures": "38 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/568/up/569",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This unit is an introduction to the security of information systems and deals with the following aspects : Information systems security requirements, issues at stake and measures to be taken. Modern cryptography (classic algorithms, private or secret key encryption, public key encryption, modular arithmetic, primary and random numbers); Network security tools (filters, intrusion detection) Access Control (ACL, roles…) and mechanisms of trust management and negotiation Personal data management.",
+        "plan": "Understand information systems security requirements, the issues at stake and the measures to be taken Apply the principles of modern cryptography Use network security tools (filters, intrusion detection) Implement access controls and trust management mechanisms",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/568/up/569",
+          "consulteLe": "2026-12-23",
+          "sha256": "1d64eee121808c0e8adeb5ca1c0d9fc29eda9732dda3125615f595de67d24968"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "M-INFO-SOFTENG",
+      "titre": "Software Engineering",
+      "credits": null,
+      "heures": "40 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/568/up/566",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is given in English as it corresponds to a Today's IT applications are increasingly complex. Resulting from the integration of multiple functionalities or pre-existing or non-existing services, they run in complex, distributed environments (e.g. Internet of Things, Cloud, Web). In addition to developing techniques for analyzing and processing the masses of data these applications have to cope with, the engineering of such applications is a major challenge if they are to be based on efficient, flexible and scalable architectures, so that they can integrate new data sources and new processes at the lowest possible cost. The engineering of such systems is a major issue combining modeling, architecture definition, agility and reactivity. It is based on increasingly rich technical foundations, covering the whole cycle of development and production. It is of first importance to understand the challenges and problems of developing such systems, to master and know the models and technologies to address these challenges in order to choose the right models, technologies and methods according to the context and pursued objectives. The pedagogical objectives of this course are to understand the current challenges and problems of the development of IT system that result from the bottom-up or top-down integration of existing systems (so called systems of systems), and that operate in distributed environments such as Web, IoT, Cloud, etc. The students will acquire the skills to be able: to carry out an agile development of IT applications, to model, design, architect and integrate different IT services, data sources and systems with the right models, architectures, to efficiently develop, implement, deliver and put in production such systems with the right technologies and best practices The following concepts will be covered mainly through practical cases. Introduction to Software Engineering and Agile software engineering methodologies the SCRUM methodology Unified Modeling Language (UML) proven models and good practices in the design and coding of software systems common software architectural styles (REST, micro-services, publish-subscribe)",
+        "plan": "Software Engineering : Introduction to Software Engineering and Agile software engineering methodologies the SCRUM methodology Unified Modeling Language (UML) Software Development Best practices : Design patterns et principes de codage GOF DP, Enterprise Integration Patterns, S.O.L.I.D., Coding/Design Principles Nommage SI et responsabilité sociétale Software Architecture : Architectural models REST and micro-services Publish-subscribe Formal verification and simulation of architectural models",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/568/up/566",
+          "consulteLe": "2026-12-23",
+          "sha256": "716eb0bd4dd0e2a42ec994dea5a3ae4ac3fc3ec54205183449f4858a709512ea"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "M-INFO-TFSD",
+      "titre": "Technical foundation of computer science",
+      "credits": null,
+      "heures": "38 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/568/up/1060",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is given in English as it corresponds to an Part 1: Everything from the Command Line The command line interface is an essential tool for computer developers, both for its wealth of available tools and for its ability to increase productivity through the development of ad-hoc scripts. Each of the other courses in the Computer Science Major makes use of the Shell command line interface, now available on all major operating systems. The objective of the \"Everything on the Command Line\" part of this course is for students to master the fundamental concepts of the Shell command line, and to become comfortable with the command line interface for computer development projects. The following concepts will be covered: the file system and working with it, text editing and processing, input/output streams and command chaining, process management basic scripting. Part 2: Technological Foundation of Software Development The second part of this course aims to discover the tools and methods that are essential to know in any modern software development project. Students will discover: Concepts involved throughout the development and implementation of software systems Modern tools and methods adapted to the development and implementation of software systems The course consists of eight independent parts: Master your working environment Manage your source code Master your development environment and software dependencies Automate code production Debug, log, test, profile, analyse your software Document, license, publish, maintain your software Run your software anywhere with Docker Integrate and deploy your software continuously",
+        "plan": "Everything from the Command Line : Lectures: Principle of Unix command processing (standard input and output, streams, command arguments, files, command interpreter) Overview of Unix commands. Practical Work: Use Unix commands to process streaming files. Simple shell programs Technological Foundation of Software Development : Eight lectures, each having a set of todos that the students must submit individually.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/568/up/1060",
+          "consulteLe": "2026-12-23",
+          "sha256": "c65ef95b2a6f94e8e68ce02e597f16a7d863c708a606164f25cb1f8c846de2e7"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "M-OC-EAN",
+      "titre": "Analog and digital electronics",
+      "credits": null,
+      "heures": "45 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/570/up/545",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of this EC is to provide knowledge of analogue and digital electronics for the efficient acquisition, processing, storage and transmission of signals from sensors: The first part of the course studies analogue electronic devices and the orders of magnitude of their operation: the ideal and real operational amplifier, which responds to the aforementioned problem of the quality of acquisition and shaping of signals from the physical world; amplification systems, in particular radio systems, power supply systems (switch-mode power supplies, batteries), filters and analogue-digital conversion. This section is accompanied by SPICE-type simulations to illustrate the orders of magnitude and operation of the devices studied. The second part studies digital electronics, with examples of real-life implementations for each device : Reminders of Boolean logic, study and design of elementary devices: gates, flip-flops, registers, counters, multiplexing, and many others. This part is based on tutorials and practical exercises using microcontroller and FPGA boards. Manufacturing technologies, microprocessor and microcontroller structures, architectures and associated memory hierarchies. This part is based on case study tutorials. The objectives of this second part of the UP are to provide the knowledge and skills to be able to specify, select and use the microcontroller cores of an embedded system.",
+        "plan": "Course and Supervised studies : Analogue electronics The amplification function and the ideal operational amplifier : Quadrupoles: Definition, modelling Amplifier function - Definition, composition The ideal operational amplifier in linear operation, and in feedback (non-linear operation) Introduction to simulation, using free SPICE-type software (LTSPICE), which students can install on their own computers Specifications of the real operational amplifier Gain-bandwidth product, slew-rate, offset voltages, input currents, common-mode rejection ratio, strong-signal differential amplification, output impedance SPICE modelling RF amplifier: notions of the LNA Power amplification Issues, efficiency, distortion Different classes of power amplification (A, B, D) Different types of radio amplifier (PA) PWM and Delta-Sigma modulation Principle of Delta-Sigma ADCs Examples of applications Course and Supervised studies : Digital electronics Boolean logic (operators, graphical symbols, dual function, Karnaugh diagram) Study of an inverting logic gate Logic systems - basic concepts General representation of a logic system Combinatorial and sequential systems Analysis/synthesis of logic systems The problem of randomness Combinatorial circuits: coding, routing, FPLA, arithmetic calculation Coding circuit Switching circuit: selector, multiplexer, demultiplexer, use of multi/demultiplexers Programmable circuits for implementing logic functions Combinatorial arithmetic circuits Sequential circuits - flip-flops, registers, counters Asynchronous and synchronous flip-flops (definition, limitations and imperfections) Registers Counters (definition and synthesis) Analysis and synthesis of logic systems Notion of state machine Analysis of logic systems Synthesis of logic systems Creating an electronic component in descriptive language Modelling traffic lights at a crossroads using a state machine Silicon technologies, the universal architecture of a computing core (CPU) Microprocessor and microcontroller architectures and low-level software mechanisms (ABI type). Memory architectures and hierarchies. Cache and virtualisation mechanisms. Determining an architecture according to specifications",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/570/up/545",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad7a91729c41180e4f29a47d62999d9a1f7abd982337d4a76b6a4595ee16e22e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "M-OC-SCP",
+      "titre": "Cyber-physical systems",
+      "credits": null,
+      "heures": "48 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/570/up/543",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Based on problem-based learning, the aim of this EC is to introduce students to the definition of the architecture and implementation of a connected cyber-physical system[1]. This UP is divided into two parts. The first part studies the management of the connection between a microcontroller-based connected object and the physical world. After an introduction to the electronic system being studied, students learn how to acquire, manage and process sensor data. They size and implement a measurement chain corresponding to different types of analogue or digital sensors. They implement digital processing and a temperature control loop. In just a few hours, students will have to solve a number of practical problems, with the help of frameworks setting out the theoretical aspects. These studies are carried out using Cypress PSoC 5LP modules and the ‘Creator’ programming environment, which makes it very easy to work on C programming as well as on analogue or digital components. The second part of this UP is dedicated to the deployment of a network of connected nodes. Throughout this part, students apply the knowledge and skills acquired in the rest of the Major. They have to deploy a network of nodes connected to communication gateways to the Ethernet network and the cloud. Each node is responsible for actuators (motors) and sensors (temperature, humidity, movement, air quality). These cyber-physical nodes will have to be perfectly operational in the sense of what will have been seen in the other UPs: wired and wireless communications, data reliability, actuator effectiveness, energy efficiency, digital processing. The gateway will have to interface correctly with a computer network to enable the data collected to be processed, the actuators to be controlled and alarms to be triggered. [1] A Cyber-Physical System (CPS) is a system in which computer elements work together to control and command physical entities (Wikipedia.org).",
+        "plan": "Problem based learning : Discovery of the development kit and programming environment Implementing a digital system using both polling and interruption modes. Analog to digital conversion and digital to analog conversion : evaluation of the performance of different PSoC ADCs (SAR; Delta Sigma) Analog and digital filtering Analog and digital sensor data acquisition (voltage, resistance or capacitance measurements for analog devices and wired communication protocols for digital devices) Control of the temperature of an alumina substrate equipped with a thermocouple Project : Preliminary study Remotely control and acquire the data of a cyber-physical system via a gateway",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/570/up/543",
+          "consulteLe": "2026-12-23",
+          "sha256": "faf6134974301052143822cccf860a0e66684b67fa449882f952d2dc7ca6bb38"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "M-PNRG-MTME",
+      "titre": "Heat engines, control, monitoring and measurements",
+      "credits": null,
+      "heures": "33 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/572/up/584",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Problem based learning Scientific debate",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/572/up/584",
+          "consulteLe": "2026-12-23",
+          "sha256": "2e3fe0bab1b64c7b944f769063a703dafa727beaa6dcb04ee05fed2b30a98ee6"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "M-SDON-ASML",
+      "titre": "Statistical learning",
+      "credits": null,
+      "heures": "40 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/564/up/587",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of the educational component is to study different probability models and specific algorithmic methods for data learning and to apply them with R software",
+        "plan": "Course : Generalities: bias- variance dilemma, model validation Course : Non-supervised learning (in addition to the Exploratory statistics and mathematical tools unit): association rules. In addition to the theoretical course a practical case study will be undertaken. Course : Supervised learning of approximation: linear methods (regressions), neurone networks, trees, etc. Application to a case study. Course : Supervised learning of classification: linear methods (discriminatory analysis, logistics regression), closest neighbour methods, support vector machines (SVM). Application to a case study",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/564/up/587",
+          "consulteLe": "2026-12-23",
+          "sha256": "7533126449a29d47fd1b9e63d945a5fff91289ba6fca4ad8450e668ee92e7aba"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "M-SDON-DT",
+      "titre": "Machine learning",
+      "credits": null,
+      "heures": "40 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/564/up/588",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This unit gives an overview of classical and modern optimization methods, combined with machine learning and data science techniques in a supervised and unsupervised context. In particular, the scalability of the most popular Machine Learning algorithms, to different datasets, will be discussed in theory and practice.",
+        "plan": "(inter)active Amphitheatre : General presentation with objectives and the issues of temporal series study. First examples and first analyses of an exploratory nature Course : Course on the classical probability approach –stationarisation and stationary models of the ARMA type – numerous illustrations with small examples Alternating with short exercises to become familiar with 2nd order implicit probability calculations (theoretical ACF calculations). Course : Global statistics approach: reference to the common denominator of the major course units, i.e. statistical estimations and practical tests, notably for the validation phase. Numerous exercises to become familiar with the approach Practical courses : Application to a case study using « R » software Course : Experience feedback and provisional results Extensions with exogenous predictors, spatial and multivariate data. Initiation into geostatistics General Conclusion",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/564/up/588",
+          "consulteLe": "2026-12-23",
+          "sha256": "dce321deb9f5b209b8e4710cc4aa1282b92883396ade0d35fe89e5c3b7f5220d"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "M-SDON-EMSN",
+      "titre": "Metamodeling and Optimization",
+      "credits": null,
+      "heures": "39 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/564/up/589",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This module provides mathematical and numerical tools for learning the results of numerical or real experiments in a statistical model, or meta-model, in this case a Gaussian process. This model can then be used to select the most important experiments or to optimise realistic systems. The techniques taught are : experimental design modelling using Gaussian processes global sensitivity analysis, global optimisation, particularly stochastic optimisation.",
+        "plan": "Course : Techniques of meta-modelling The course presents an overview of meta-modelling techniques, linked to Unit 2: regression, neurone networks, polynomial chaos, Gaussian process .. It will then focus on modelling by the Gaussian process. This technique will be dealt with from a probability point of view, but the parallel with reproducing kernel Hilbert spaces will also be developed. Course : Propagation of uncertainties and sensitivity analysis The aim of the course is to use the meta-models seen previously to respond to questions usually posed during the use of numerical simulations. Course : Planning computer experiments This course will deal with classical and sequential methods for planning computer experiments. The coupling with optimisation methods will be developed during a practical course over two sessions. Course : Combinatorial Optimisation: global methods This course will focus on optimisation methods based on the use of meta-modelling. Particular attention will be paid to the research for global minima.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/564/up/589",
+          "consulteLe": "2026-12-23",
+          "sha256": "7f3239495ce1ec37315c81ee21ffc50557faf397fd9b8fdec55ad6e6b062fb3b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "M-SDON-SEOM",
+      "titre": "Probabilistic basis",
+      "credits": null,
+      "heures": "40 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/564/up/586",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This unit module provides the techniques for describing, visualising and understanding data. It also provides the mathematical tools necessary for the other units of the Data Science major.",
+        "plan": "Course : Generalities: question of missing data, detection of outliers and robust methods, descriptive statistics Course and practical work sessions with a case study – computer application Course : Visualisation and dimension reduction: analysis of principle components, discriminatory descriptive analysis. Factorial analysis of similarities Course and practical work sessions with a case study – computer application Course : Gaussian vector statistics. Course and practical exercises, supervised studies Course : Combinatorial optimisation: classical methods Course and practical work sessions with a case study – computer application",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/564/up/586",
+          "consulteLe": "2026-12-23",
+          "sha256": "a74099c22cd74b2f2eb2796c4455b88c359e9febc8209d8acef16eaeadc3e2ef"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MACH.S7",
+      "titre": "Machine Learning",
+      "credits": null,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5348/up/268",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This Educational Component outlines the basic concepts of machine learning, including learning mechanisms, neural network topology and modelling using programming languages, and the underlying mathematical tools.",
+        "plan": "Lectures and Practical work : ML introduction: context and theory Lectures and Practical work : Un/supervised ML Lectures and Practical work : Deep learning #1: Multilayer Perceptron and Convolutional Neural Networks Lectures and Practical work : Deep learning #2: Natural Language processing and Attention Mechanisms Lectures and Practical work : Deep learning #3: Generative, Foundation models Practical work : Practical work 1 Practical work : Practical work 2",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5348/up/268",
+          "consulteLe": "2026-12-23",
+          "sha256": "953959767928b712e2a33ff4a3060e2dd8626e2347d9d40d1f815d55b27df1f1"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "MATRSI",
+      "titre": "Mathematics and Signal Processing",
+      "credits": null,
+      "heures": "33 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1866/up/192",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Mathematics of signals: introduction to signal analysis tools and examination of mathematical methods of signal representation and analysis. Different tools of signal processing are presented to serve as a basis for courses on automation and sampled systems. Signal processing: acquisition of the basics of digital signal processing (sampling, DFT, FFT, TFF, CWT)",
+        "plan": "Course : Introduction, Distributions, Convolution Course : Complex analysis (Analytic functions, Laurent series development, Residues), Fourier Transforms Supervised studies : Convolution Supervised studies : Complex Analysis Course : Fourier transforms (contd.) Laplace transforms, Z-transforms, random signals (DSP of stationary and ergodic signals) Supervised study : Transforms Course : Notion of signal, Digitalisation (part-1 : sampling) Course : Digitalisation (part-2&3 : quantification, coding), Digitalisation of real signals Course : Digital processing ( FFT, STFF, CWT, DWT )",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1866/up/192",
+          "consulteLe": "2026-12-23",
+          "sha256": "a7c475037673da30cc35d6fd10ad31f932023dc222275fe206226e04dd824fce"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MATSI",
+      "titre": "Signal mathematics",
+      "credits": null,
+      "heures": "18 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5330/up/1160",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of this Educational Component is to introduce the tools of signal analysis and to study further the mathematical methods of signal representation and analysis.",
+        "plan": "Lectures : Introduction, Distributions, Convolution Lectures : Complex analysis, Fourier transform Tutorial : Tutorial: Convolution and complex analysis Lectures : Fourier transform (continued), Laplace transform, Z-transform Lectures : Random signals (PSD of a stationary and ergodic signal) Tutorial : Transforms Assessment : Assessment (1/2 session)",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5330/up/1160",
+          "consulteLe": "2026-12-23",
+          "sha256": "2df63249f05ea5b0fd27a4864f14d355b52ee909baa642b959a4b3fd12f3b607"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MS.S6",
+      "titre": "Mobility & Security (Découverte des enjeux technologiques)",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1875/up/200",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MS.S7",
+      "titre": "Mobility & Security",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1961/up/239",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "OSD",
+      "titre": "Discrete simulation & optimisation",
+      "credits": null,
+      "heures": "18 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5366/up/334",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This Educational Component is an introduction to simulation through an understanding of the fundamental concepts (queues, servers, agents, discrete events, etc.) for solving problems and making decisions",
+        "plan": "Case study, Project-based learning : Discrete-event simulation Case study, Project-based learning : Multi-agent modelling Case study, Project-based learning : Excel Case study, Project-based learning : AnyLogic Practical work : Practical work and exercises Case study, Project-based learning : Discrete-event simulation",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5366/up/334",
+          "consulteLe": "2026-12-23",
+          "sha256": "64dcef1b3d00f69c9545d990b1e332a447db68ca2ee947696761705ae46e7ee0"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "OTI",
+      "titre": "Tools for Computing",
+      "credits": null,
+      "heures": "12 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5326/up/1146",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Become familiar with the fundamental tools used in IT projects.",
+        "plan": "Practical work : Linux: File hierarchy and commands Practical work : Linux: Shell scripts Practical work : Git: Zones, commits, branches Practical work : Git: Collaborative work, GitLab",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5326/up/1146",
+          "consulteLe": "2026-12-23",
+          "sha256": "466d186c36b0a2f1616ed9acf9b13bf8f0af0993caf148d310f394dacdd792a3"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "PGS.S6",
+      "titre": "System Programming",
+      "credits": null,
+      "heures": "24 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5338/up/204",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Linux system programming in C.",
+        "plan": "Lectures, Practical work, Project : Universal Inputs/Outputs. File descriptor. Lectures, Practical work, Project : Processes Lectures, Practical work, Project : Threads. Lectures, Practical work, Project : Tube communication. Lectures, Practical work, Project : Communication via TCP/IP sockets. Lectures, Practical work, Project : Synchronisation: Mutex and Semaphore. Lectures, Practical work, Project : Some system algorithms: producer-consumer, etc",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5338/up/204",
+          "consulteLe": "2026-12-23",
+          "sha256": "f1393c6073796619e7b4ac3d1c3d505ff0f64b41443e1aa721ee250753616ff4"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "POO",
+      "titre": "Object-Oriented Programming",
+      "credits": null,
+      "heures": "27 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5344/up/264",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Understand the concepts of object-oriented programming using the C++ language.",
+        "plan": "Lectures and Practical work : Non-object extensions Lectures and Practical work : Class and object: encapsulation, constructor and destructor, data and member functions Lectures and Practical work : Object copies Lectures and Practical work : Composition relationship Lectures and Practical work : Friend functions Lectures and Practical work : Functions and static data Lectures and Practical work : Breakdown into modules Lectures and Practical work : Operator overloading Lectures and Practical work : Inheritance and virtual functions Lectures and Practical work : Class templates Lectures and Practical work : Exceptions Lectures and Practical work : STL",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5344/up/264",
+          "consulteLe": "2026-12-23",
+          "sha256": "5d2aeea0a22cd7aa8091b82a86e8a74c60b1a834dfba7a81a43260d51e761f4e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "PROBA",
+      "titre": "Probabilities and statistics",
+      "credits": null,
+      "heures": "15 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5330/up/193",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Master the statistical concepts required for the engineering profession.",
+        "plan": "Lectures and Tutorials : Probability spaces and discrete random variables Lectures and Tutorials : Continuous random variables Lectures and Tutorials : Pairs of random variables (discrete and continuous) Lectures and Tutorials : Confidence intervals and estimators Lectures and Tutorials : Hypothesis testing",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5330/up/193",
+          "consulteLe": "2026-12-23",
+          "sha256": "e50b25028218ad67dd7b867042ec28bc5ec6f40d24409b5a2ab03434e006c594"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "PROGFD.S7",
+      "titre": "Data Flow Programming",
+      "credits": null,
+      "heures": "18 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1893/up/265",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course enables students to become familiar with the notion of programming by data streaming and to be initiated in best practices of design and programming of an industrial application through learning the G language, widely used for testing and measuring. This is done in a LabVIEW environment for graphic development. It prepares the student for the certificate exam, Certified LabVIEW Associate Developer (CLAD), organised by National Instruments.",
+        "plan": "Course + Practical course : Course following the schedule proposed by National Instruments with one session per week. Each session is composed of a presentation of one or more items, of demonstrations of each critical point and an exercise related to the project. At the end of the session a work plan is issued before the next session subject is revealed (revision of points by video, exercises, potential project functions). Certification : Certified LabVIEW Associate Developer (CLAD)",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1893/up/265",
+          "consulteLe": "2026-12-23",
+          "sha256": "45f7760e72baafe362a29fc7816d607fbc47e068ea2e87a301c01bc10ccdf280"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "PR_MIC",
+      "titre": "Microcontroller programming OCAS",
+      "credits": null,
+      "heures": "9 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5350/up/1213",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The main aim of this Educational Component is to put microcontroller programming into practice in a real-life application of an embedded electronic system demonstrator. Student will program a microcontroller to receive data from a signal, process this data, then calculate and return the information to be displayed.",
+        "plan": "Practical work : Practical 1 - Data acquisition and processing by microcontroller Practical work : Practical 2 - Data processing and transmission by microcontroller Practical work : Practical 3 - Demonstrator assembly & test",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5350/up/1213",
+          "consulteLe": "2026-12-23",
+          "sha256": "da5ce8c28cdfc9ccaf37119611f008b3db3b14050f06011acf0fda27341fad0e"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "RECHIN.S7",
+      "titre": "Information and Documentation Research",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1962/up/252",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "RES.S6",
+      "titre": "Network Computing",
+      "credits": null,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1876/up/206",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course is an introduction to Internet networks (TCP/IP), presenting the notions and protocols necessary for establishing IP communications. It relies on network architectures proposed by actual Internet access providers (…box): local private networks for the general public or small organisations and enterprises.",
+        "plan": "Course : Communication networks – Presentation of simulator Course : Presentation of public internet networks and their hierarchical organisation. Constitution of a WAN network model Course : Presentation of an OSPF routing protocol. Shortest path spanning tree, building of routing tables Course : Constitution of local private networks (Box operator). Presentation of DNS and DHCP Course : Use of private networks, using NAT/PAT mechanisms Course : Summary revision exercise reviewing all the notions covered in the previous sessions",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/1876/up/206",
+          "consulteLe": "2026-12-23",
+          "sha256": "f4507d300e85ccf281d46b6b6c3ddad37f155350159c8f9af60b3c168e051df7"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ROBOT",
+      "titre": "Robotics application",
+      "credits": null,
+      "heures": "24 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5334/up/1171",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Gain experience in embedded C programming. Respect specifications when designing and building software. Know how to draw up flow charts during the design phase corresponding to the proposed solution. Optimise a solution using the interrupt concept. Know how to use debugging tools effectively.",
+        "plan": "Presentation : Presentation Project : Flow chart Project : Flow chart assessment Project : Project Project : Project Project : Project Project : Project Demonstration : Demonstration",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5334/up/1171",
+          "consulteLe": "2026-12-23",
+          "sha256": "7563a9d9dd7c3bd3a342473cb60e70b82a7b08de99d8eb6bb3791fd5d97b6c04"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SAM.S7",
+      "titre": "Microcontroller Systems 2",
+      "credits": null,
+      "heures": "24 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5342/up/255",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Gain a deeper understanding of microcontroller peripherals, with a focus on energy efficiency, security and application performance. Improve debugging skills in embedded C with current software and hardware development tools.",
+        "plan": "Lectures and Practical work : Power Control Lectures and Practical work : Watchdog Lectures and Practical work : DMA Lectures and Practical work : I²C bus Lectures and Practical work : CAN bus Lectures and Practical work : CAN bus",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5342/up/255",
+          "consulteLe": "2026-12-23",
+          "sha256": "b9879b2b0748ce27d27eda624f33418b6d6e454e02bc52046e953f8c740c4492"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SAM1",
+      "titre": "Microcontroller systems 1",
+      "credits": null,
+      "heures": "24 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5334/up/175",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Acquire complete mastery of the hardware architecture of a specific microcontroller, from the ARM core to the basic STM32 peripherals. Learn how to develop drivers to operate these peripherals efficiently, using modern, high-level hardware and software tools. Also develop the ability to debug an application using these same tools.",
+        "plan": "Lectures, Practical work, Example-based approach : ARM-Cortex architecture Lectures, Practical work, Example-based approach : STM32CubeIDE and GPIO tool Lectures, Practical work, Example-based approach : GPIO practical work Lectures, Practical work, Example-based approach : Interrupts Lectures, Practical work, Example-based approach : Timers Lectures, Practical work, Example-based approach : PWM generation and input capture measurement Lectures, Practical work, Example-based approach : ADC Lectures, Practical work, Example-based approach : uART serial link",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5334/up/175",
+          "consulteLe": "2026-12-23",
+          "sha256": "246fadbb9204523264b9f372742ae28ecab5c16cb3eb004a5ef70b7497b38c5d"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SECUR",
+      "titre": "Network security for Web and IoT",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5358/up/1258",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This Educational Component focuses on penetration testing in web security, exploring vulnerabilities in web and IoT infrastructure. The aim is to identify potential actions that could be taken by malicious users and assess the risks associated with privileged access to web and IoT resources. Practical sessions reinforce students’ technical skills through the installation and development of security tools, the identification and mitigation of vulnerabilities, and by carrying out web penetration tests. These exercises simulate various threat scenarios. The results obtained improve access controls and secure vulnerable web and IoT applications, providing recommendations to strengthen the overall security of these systems.",
+        "plan": "Lectures and practical work : Understanding the fundamental concepts of web vulnerabilities, from both the client and server perspectives. Server vulnerabilities: SQL injection and authentication vulnerabilities Practical work : Server vulnerabilities: Directory traversal attacks, Access control Practical work : Server vulnerabilities: File uploading and server-side request forgery (SSRF) Practical work, Project-based learning : Client vulnerabilities: Cross-site request forgery (CSRF), cross-site scripting (XSS) and Clickjacking366",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5358/up/1258",
+          "consulteLe": "2026-12-23",
+          "sha256": "0c701b7e26a6a92ee7f342506f0a3c575c9277be49983d96ccf567f6fafb0d5b"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "SECURE.S7",
+      "titre": "Corporate network security",
+      "credits": null,
+      "heures": "24 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5348/up/269",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This Educational Component will explore the essential foundations of data networks, focusing on key concepts such as IP addressing, subnetting, Ethernet, ports and protocols, and the OSI model. This model will serve as a framework for strengthening understanding of the essential basics of computer networks. Learning will be geared towards practical application, particularly in the context of pentesting (penetration testing). The skills needed to analyse, identify and test potential vulnerabilities in network infrastructure will be developed. This knowledge is indispensable in the field of ethical hacking and cybersecurity. The aim of this course is to provide the theoretical and practical tools needed in enhancing the security of IT systems, while complying with current ethical and legal standards.",
+        "plan": "Lectures and Practical work : The fundamentals of computer networks Lectures and Practical work : Network Security Principles Lectures and Practical work : Setting up the framework for penetration, recognition and footprint testing Lectures and Practical work : Network scanning Lectures and Practical work : Enumeration attack on a vulnerable server Lectures and Practical work : Gaining access to a vulnerable server Lectures and Practical work : Capture the flag Lectures and Practical work : Streamlining tasks through automation via programming",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5348/up/269",
+          "consulteLe": "2026-12-23",
+          "sha256": "65e22e684c29d69e28ba2714c1976f98efeb19e69ad0feb1966b80f2a1bffcd1"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "SIE",
+      "titre": "Enterprise information systems",
+      "credits": null,
+      "heures": "18 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5366/up/332",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Understanding the key concepts of enterprise architecture and information systems. Understanding project management and industrialisation methods. Covering some key software design and development techniques for interoperability needs. Understanding the fundamentals of Cloud Computing and Big Data",
+        "plan": "Case study, Project-based learning : Enterprise Architecture and Information Systems (IS) Case study, Project-based learning : Software Industrialisation Case study, Project-based learning : IT Technology Case study, Project-based learning : Cloud Computing and Big Data",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5366/up/332",
+          "consulteLe": "2026-12-23",
+          "sha256": "35a50e67154d3a5a4e0a7f70cd691e865da42be79e332e80ed8ac98f3c841c81"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SOL",
+      "titre": "Wireless IOT communications solutions",
+      "credits": null,
+      "heures": "30 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5343/up/1193",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Know and understand the principles, fundamental issues and architectures of modern radio transmission systems in order to be able to specify a complete radio system in an Internet of Things, wireless sensor network or embedded system application. This Educational Component explores wireless communication technologies for the Internet of Things (IoT). It covers the current protocols (Wi-Fi, Bluetooth, LoRa, Zigbee, NB-IoT), their operating principles, advantages and constraints. Practical work includes implementing IoT solutions and analysing protocol performance (in connection with UP IOT). Part of this Educational Component is a mini-project on different transmission protocols.",
+        "plan": "Lectures and Tutorials : Introduction - Presentation of the generic architecture of an IoT solution - the different layers and components The Network-Connectivity layer - Different classifications: use, flow, distance, - Parameters affecting connectivity solutions IoT market drivers. Features of connectivity protocol families for the IOT - Wireless - IP-based - Sensor-oriented - Location - Mobile Networks Application: group work analysing 3 IOT application contexts (Health, Energy Management, Agriculture and Livestock) and proposing connectivity solutions. Lectures and Project : Common features of IOT connectivity protocols - Energy efficiency - Bandwidth - Connectivity management - Security Launch of group work on the study report Lectures and Project : Wireless protocols (Wifi, BTLE, Zigbee, Z-Wave, NFC, RFID + LPWAN (LoRaWan and SigFox, Weightless, Ingenu) Group work on the study report Lectures and Project : Overview of IP-based protocols (IPV6 for IoT, 6LoWPAN, CoAP, MQTT) Group work on the study report Lectures and Project : Presentation of sensor protocols (MQTT for SN), CoCoA, DDS, AMPQ, TinyOS Messaging) and location protocols (GPS and similar) Group work on the study repor Project : Group work: finalisation of study report and development of slideshow for oral presentation Presentation : Presentation of work: Project report & Oral presentation",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5343/up/1193",
+          "consulteLe": "2026-12-23",
+          "sha256": "1cb82c648bc671bab2c23e7d914029efbea61299a38a7c529a08dc60fb6ef382"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "STE",
+      "titre": "Embedded RTOS",
+      "credits": null,
+      "heures": "27 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5369/up/342",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Discovering the basic concepts of real-time kernels, using the FreeRTOS kernel on STM32. Acquiring good practices in programming and debugging with a real-time kernel. Consolidating these best practices in a real-time system design methodology. Increasing skills in the field of embedded real-time systems through a project",
+        "plan": "Lectures, Practical work, Project : Real-time kernel basics: FreeRTOS application Lectures, Practical work, Project : Task management Lectures, Practical work, Project : Task communication Lectures, Practical work, Project : Interruption task Lectures, Practical work, Project : Timer task Lectures, Practical work, Project : Scheduler Lectures, Practical work, Project : Methodology for real-time specification Lectures, Practical work, Project : Methodology for real-time design Lectures, Practical work, Project : Methodology for real-time creation Project : Real-time project start-up Project : Real-time project - individual work Project : Real-time project - individual work Project : Real-time project - individual work Project : Real-time project - individual work Project : Real-time project demonstration",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5369/up/342",
+          "consulteLe": "2026-12-23",
+          "sha256": "0f62564a4a425704c86b2a4a5f78fa3ffd0b8b966fb2fc9cc32a7f419da84e15"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SVDS",
+      "titre": "System Verilog Design and Synthesis",
+      "credits": null,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5372/up/356",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objectives of the Educational Component are as follows: - Understanding the rules for writing a hardware description language (SystemVerilog) to perform hardware implementation, - Developing a digital system that can be modelled at the register-transfer level (RTL), - A methodology for designing a digital system: logic simulation, the logic synthesis stage and post- synthesis simulation with back-annotation of delays. - Implementing constraints for synthesis. All concepts will be illustrated through the design of several significantly complex circuits",
+        "plan": "Lectures and Practical work : SystemVerilog overview and working environment Lectures and Practical work : Logic synthesis of a circuit with Synopsys Design Compiler Lectures and Practical work : Notion of constraints and simulation taking delays into account Lectures and Practical work : Arithmetic operators Lectures and Practical work : Modelling basic sequential circuits Lectures and Practical work : Synthesis of a finite-state machine",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5372/up/356",
+          "consulteLe": "2026-12-23",
+          "sha256": "c97684e1fd9c7e1604b8b0da02ad8271211dc1166b7f6430449e4c916234e436"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SVDS_ES",
+      "titre": "System Verilog Design and Synthesis",
+      "credits": null,
+      "heures": "18 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5370/up/349",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objectives of the Educational Component are as follows: - Understanding the rules for writing a hardware description language (SystemVerilog) to perform hardware implementation, - Developing a digital system that can be modelled at the register-transfer level (RTL), - A methodology for designing a digital system: logic simulation, the logic synthesis stage and post-synthesis simulation with back-annotation of delays. - Implementing constraints for synthesis. All concepts will be illustrated through the design of several significantly complex circuits",
+        "plan": "Lectures, Practical work : SystemVerilog overview and working environment Lectures, Practical work : Logic synthesis of a circuit with Synopsys Design Compiler Lectures, Practical work : Notion of constraints and simulation taking delays into account Lectures, Practical work : Arithmetic operators Lectures, Practical work : Modelling basic sequential circuits Lectures, Practical work : Synthesis of a finite-state machine",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5370/up/349",
+          "consulteLe": "2026-12-23",
+          "sha256": "3d7aa7a02b05a99459511d0d61d4a0e6228fa31a8f55f5c5eeb76d1cf0985e88"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TB1-ALE-AWS",
+      "titre": "Development of a web application with PHP Symfony",
+      "credits": null,
+      "heures": "39 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/1847/up/4",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The EC makes it possible to approach the development of a web application under PHP with the Symfony framework, in particular: Know what the Symfony MVC is (architecture, routers, controllers, Twig template engine, bundles, services...), Know the objective of a PHP framework, Create his first Symfony project, Manipulate the entities of the business layer and know the relations with the entities with Doctrine Use forms, validate your data and hydrate its database",
+        "plan": "Supervised studies Practical courses",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/1847/up/4",
+          "consulteLe": "2026-12-23",
+          "sha256": "cd76bceab70ca7a9b1a1b3b7d3f8cb6597cbdea42752d9f04e8b63314e265013"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TB1-API-ETSI",
+      "titre": "Information exchange and simple processing",
+      "credits": null,
+      "heures": "15 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/520/up/88",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Overview of different information exchange formats Use of advanced spreadsheets Use of simple programming languages (VBA, JavaScript, PHP, …) for the exchange and simple processing of information between applications",
+        "plan": "Course + Supervised studies : Overview of Integrated Applications and the Toolbox (1.5h) Basic Excel features (1.5h) Advanced Excel features (3h) Programming in VBA (3h) Data exchange in XML (3h) Programming dynamic web pages in PHP (3h)",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/520/up/88",
+          "consulteLe": "2026-12-23",
+          "sha256": "3770ee860962ece62391f90a21bfbfa889e2ebbbfab66ef4283294a563d78041"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TB1-MIAM-DEC",
+      "titre": "Test-computation dialogue",
+      "credits": null,
+      "heures": "18 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/5288/up/969",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The goal is to show how to get experimental data dialogue with the models that have been created thanks to the methods of UP \"Massive data processing\". This kind of test-computation dialogue may happen in both directions in order to : Update the parameters of a model thanks to data (inference) Optimize the parameters of a process (for example a fabrication process) Drive a process",
+        "plan": "Lecture, PW, T : Optimization Lecture, PW, T : Model updating",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/5288/up/969",
+          "consulteLe": "2026-12-23",
+          "sha256": "3a6064bce1d8822283d2ca9295a728c2c0f358936bb5e463387a10e7a57b6057"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TB1-MIAM-TDM",
+      "titre": "Massive data processing",
+      "credits": null,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/5288/up/968",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The topic is the analysis of large quantities of data, for example observations at the microscopical scale, in order to understand a physical phenomenon. The example considered consists in the utilization of tomographies and microscopic pictures of a porous material in order to build a permeability model. We will consider supervised and unsupervised learning methods and show how they are used in modern approaches in computational mechanics. One can mention the following ideas, that will be considered more or less extensively, and that make data and physical laws work together at different extents: Critical analysis of results based on the verification of physical laws Classification/clustering my means of metrics based on physics (energetic norm) Learning from data obtained via simulation Numerical resolution of mechanical problems in which the constitutive law is implicit (data driven computational mechanics)",
+        "plan": "Lecture : Course introduction Introductory example to motivate utilization of physical principles in data driven computational mechanics Presentation of the course's main application example Lecture, PW, T : Clustering and classification : the goal is to sort a group of individuals in separate ensembles. The most standard algorithms that we will use are based on the distance between individuals. The importance of the choice of the measure of this distance will be discussed, and it will be shown that one can (should) base this choice on mechanical expertise. The practical part will be about effective implementation of these algorithmically very simple methods, and to \"watch their behavior\" when being used on mechanical data. More recent method in computational mechanics will be mentioned, that use (among others) clustering or classification (constitutive relation-less FE computations or failure prediction). The goal here is to illustrate the course, and the objective is not to make students operational on thos advanced methods. Lecture, PW, T : Interpolation and regression : the goal is to build a continuous function that links two vectors x and y from a finite number of duets (x,y) We will show how to take into account known physical laws (via the addition of constraints) and the interest of it in terms of quantity of necessary data, and algorithmic complexity. We will present, as illustrations, results obtained by recent research in this domain (multi-fidelity Kriging, Physics-informed neural networks...)",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/5288/up/968",
+          "consulteLe": "2026-12-23",
+          "sha256": "dc8d22161a298df48bc86f4a460488b6cfcffa90c481830cff445cb783c331ea"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TB1-SIND-MSP",
+      "titre": "Statistical process control",
+      "credits": null,
+      "heures": "9 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/530/up/122",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Statistical process control is a method widely used in production monitoring to ensure that the parts produced correspond properly to the specifications. The principle is to put into place different tools (often graphic representations) to be able to detect as soon as possible any production system malfunctioning.",
+        "plan": "Course : Statistical process control The aim of the unit is to present methods commonly used in industry for production monitoring.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/530/up/122",
+          "consulteLe": "2026-12-23",
+          "sha256": "6c313ecacc447e1f2fb77fd74bc525d1f978f0d66b78e50d94842da3851f685f"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TB2-CHP-BCPD",
+      "titre": "Introduction to parallel and distributed computing",
+      "credits": null,
+      "heures": "15 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/534/up/132",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This PU provides the theoretical basics of parallel and distributed computing Introduction: history, Flynn’s classification Parallel machine architecture, Parallel algorithmics: PRAM model, paradigms, performances, Application: introduction to OpenMP",
+        "plan": "(inter)active Amphitheatre : Course provided by Mihaela Juganaru-Mathieu Supervised studies : Design of parallel algorithms Complexity evaluation Practical courses : Parallel programing by threads ~ 4,5hMathieu The student will be introduced to multi-threaded (or multi-core) parallel programming. Practical work will be based on the OpenMP library.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/534/up/132",
+          "consulteLe": "2026-12-23",
+          "sha256": "422440c48f1b95ffb3638db7903123f0e429cef22cffafad4c4dec7b6c134743"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TB2-CHP-GPU",
+      "titre": "Parallel programing on GPUs",
+      "credits": null,
+      "heures": "12 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/534/up/134",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This UP provides the theoretical basics of parallel computing on GPUs. Content : In this set of courses / practical works (programming), using the theoretical knowledge previously acquired (UP1) about the basics in parallel architectures and parallel computing, students will learn parallel programming on Graphics Processing Units (GPUs)",
+        "plan": "Supervised studies : Parallel programing on GPUs (12h) The student will be introduced to parallel programming on graphics processing units (GPUs). TP will be based on the OpenCL language",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/534/up/134",
+          "consulteLe": "2026-12-23",
+          "sha256": "280c7284b65d37925e03c77b4861da621d7823a12fd6b7be0d26b0d4e341abe5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TB2-CHP-PP",
+      "titre": "Parallel Programing with MPI",
+      "credits": null,
+      "heures": "12 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/534/up/133",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This PU provides the theoretical basics of parallel multi-core computing. Content : In this set of courses / practical works (programming), using the theoretical knowledge previously acquired (UP1) about the basics in parallel architectures and parallel computing, students will learn parallel programming by “message sending/receiving” on a computing cluster.",
+        "plan": "Supervised studies : Programming by message sending/receiving with MPI (12h) The student will be introduced to multi-processor parallel programming. The TP will be based on the library (Open) MPI",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/534/up/133",
+          "consulteLe": "2026-12-23",
+          "sha256": "51a90586d99a6f3a62c627b36112df372cca99a667ba6f47e91a66aedd9fc123"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TB2-CTEN-CT",
+      "titre": "Application of tensors to crystallography",
+      "credits": null,
+      "heures": "39 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/535/up/137",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This unit applies tensor calculus to the description of the physical properties of crystalls.",
+        "plan": "Course : Learn the principles of crystallography. Practical courses : Apply tensor calculus to crystallographic phase transformations.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/535/up/137",
+          "consulteLe": "2026-12-23",
+          "sha256": "bd9d1c65b2276e304eb6b8dd200bdc72899eb500f931142d7825304fca3df664"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "TB2-MFA-EQ",
+      "titre": "From statistical physics to fluid dynamics",
+      "credits": null,
+      "heures": "20 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/540/up/152",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This class presents the statistical approach developed by Boltzmann to describe the macroscopic behavior of a gas from the molecular scale. Then ,the balances which are introduced allow us, still from a microscopic scale, to address the concepts of irreversible evolution, entropy, and thermodynamic equilibrium. Finally, the Boltzmann equation obtained is simplified to enable its practical use, particularly for numerical resolution, which allows the modeling of fluid flows. The Lattice Boltzmann method on a grid is then introduced and integrated into a 2D code in Matlab to solve different flow configurations. Coupling with thermal effects is added in a second step.",
+        "plan": "lecture : (6h) Boltzmann equation lecture : (3h) From the Boltzmann equation to the Lattice Boltzmann approach practical : (11h) Development of a CFD software based on the Lattice Boltzmann approach",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/540/up/152",
+          "consulteLe": "2026-12-23",
+          "sha256": "e55ac203c20e2baa640187c381d79803103fe3e03327b22005b187e2a7bfd0f2"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "TB2-MFA-IT",
+      "titre": "Hydrodynamic instabilities: theory and numerical analysis",
+      "credits": null,
+      "heures": "20 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/540/up/151",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "In this course, we focus on hydrodynamic instabilites. Many of these instabilities exist in natural settings and can be leveraged in industrial contexts (below some examples). The theoretical analysis uses concepts from dynamical systems : phase space, phase portrait, attractor/fixed point as well as linear stability analysis. Thanks to these tools, we can identify the conditions for the system to be stable. If unstable, the dispersion relationship gives the wavelentgh with the highest growth rate. A detailed demonstration of the Rayleigh-Bénard instability is given. The numerical analysis if hydrodynamic instabilities can be done with any fluid solver. Here, we will adapt the LBM code developed in part I so as to model coupled phenomena such as mass, momentum and heat transfers. Then, the growth rate of an infinitesimal perturbation is calculated and helps finding the marginal stability curve. Practically, we can make use of it tu calculate the minimal temperature difference to set in motion a fluid initially at rest. Examples of instabilities : Thermo-convective instability of Rayleigh-Bénard : a fluid at rest starts moving when heated from below and with a minimal temperature gradient (see moving water in a pan). Rayleigh-Plateau instability : a liquid jet will spontaneously fragment into droplets under the action of surface tension and/or shear by surrounding gas phase (cf. fuel injection in combustion chamber) Kelvin-Helmholtz instability : the interface between two sheared fluids does not stay plane when there is a density difference (by example driven by a temperature difference) von Karman instability : an obstacle in a flow gives rise to vortices that detach in the wake.",
+        "plan": "Lecture : The part devoted to dynamic systems (~10 hours) is a classical lecture, with handout and exercises. Tutorial : The part devoted to numerical analysis (~10 hours) is a hands-on tutorial aimed at programming in matlab. It is done in groups of two or three.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/540/up/151",
+          "consulteLe": "2026-12-23",
+          "sha256": "3a8e6672c5dbb31a5ecd208bee617d4fadd55110796d9098e8ca001666b87919"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "TB2-RES-ETHIP",
+      "titre": "Introduction and programming of computer networks",
+      "credits": null,
+      "heures": "18 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/544/up/165",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "During the “Introduction and programming of computer networks” unit students will acquire general knowledge regarding the working of computer networks and in particular of the modern internet, which has become in just a few years the principle medium of exchange between companies but also of course between individual persons. Through programming exercises they will develop an original mechanism of communication to understand the fundamentals of the client-server model.",
+        "plan": "Course : Using knowledge acquired as a member of the general public in daily life, the student will refine his presentation of the Internet and its mechanisms Practical courses : Starting with a “virgin” computer, the student will configure it to connect to an existing network (access to Internet, the Web, ...) He will discover the HTML protocol for the transfer of Web pages, the SMTP protocol for electronic messages and the DNS for name resolving Course : Introduction to sockets related to their use in the development of a programme capable of network exchanges Practical courses : During the practical courses the engineering student will experiment with the functioning of the various high level protocols which make Internet what it is today He will programme (in C language) an original communication tool to highlight the client-server mechanism",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/544/up/165",
+          "consulteLe": "2026-12-23",
+          "sha256": "fb06a210e235ce3922a8561436e56af21702dd5cfe29674dc4d9ff543512a684"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TB3-IEGI-DIE",
+      "titre": "Business Intelligence approach",
+      "credits": null,
+      "heures": "12 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/554/up/11",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of the unit is to be able to put into place a monitoring unit and to integrate a monitoring approach into the strategy of an enterprise or organisation.",
+        "plan": "Course : Different types of monitoring (technological, market, competition, etc) Information cycles : research, collect, analyse and diffuse Diagnosis of company practices and monitoring organisation Definition of monitoring boundaries : the actors and the means and definition of a research plan Overview of monitoring tools. Vigilance and protection attitudes in relation to competitor monitoring Illustration of monitoring approaches through practical cases",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/554/up/11",
+          "consulteLe": "2026-12-23",
+          "sha256": "46401215a0a92f7c2c7c3dbe8c4e2236af4221c2d2452ab2421fff1e30d17926"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TB3-IPR-APP",
+      "titre": "Artificial Intelligence & Computer Vision",
+      "credits": null,
+      "heures": "23 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/552/up/22",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective of this ECUE is to get basic knowledge about machine learning on images for real applications. The training will be done on one or two real applications of image and pattern recognition, in the form of a case study, by using the mathematical and computational tools provided in the previous ECUEs. This ECUE is mainly composed of tutorials (in the form of a case study) using Matlab (23h). A report on the selected subject will be asked to the student to evaluate his ability to use some basic machine learning techniques to answer image and pattern recognition applicative problems.",
+        "plan": "Case study : Case study using Python / 23h",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/552/up/22",
+          "consulteLe": "2026-12-23",
+          "sha256": "b7025ba1c34526431d147cd2447ee9cf868cfaa1ca7f6e5e9f2e2af3997e6728"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "TB3-IPR-CG",
+      "titre": "Advanced Image Processing",
+      "credits": null,
+      "heures": "24 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/552/up/21",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective of this ECUE is to learn the concepts and manipulate the classical tools of computational geometry to characterize, model and simulate point patterns or spatial objects distributions. This ECUE is mainly composed of lectures (10,5h), tutorials using Python (10,5h). Two exams, theoretical (1,5h) and practical using Python (1,5h), will evaluate the learning of this ECUE.",
+        "plan": "Course : 6 lectures / 10,5h : Polygons / Convex hull (3h) Delaunay / Voronoï (1.5h) Nearest Neighbors (1.5h) Statistical Shape Analysis (1.5h) Alpha-shapes (1.5h) Object labelling (1.5h) Supervised studies : 6 tutorials using Matlab / 10,5h : Polygons / Convex hull (3h) Delaunay / Voronoï (1.5h) Nearest Neighbors (1.5h) Statistical Shape Analysis (1.5h) Alpha-shapes (1.5h) Object labelling (1.5h)",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/552/up/21",
+          "consulteLe": "2026-12-23",
+          "sha256": "17b2baee57a01345c983639b6e1e4b1cf7a12b5ef1a0af7fc79a8f8dc81cf8b3"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "TB3-IPR-MG",
+      "titre": "Stochastic geometry",
+      "credits": null,
+      "heures": "21 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/552/up/20",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This element gives the stochastic and computational tools to model, simulate and characterise spatial structures observed in images (grains, pores, cells, particles, fibres): random point processes: Poisson, cluster (Neyman–Scott, Matérn) and regular (hard-core) processes, simulation, summary functions (empty space function, nearest-neighbour distance distribution, Ripley’s K function) and tests of complete spatial randomness; stereology: estimation of 3D quantities (volume fraction, surface density, particle size) from 2D sections and projections; computational geometry: convex hull algorithms, nearest neighbours, Voronoi diagrams and Delaunay triangulations, and their use to describe spatial distributions of objects; PDE-based image processing and textures: linear and non-linear diffusion (Perona–Malik), active contours, Local Binary Patterns, Hough transform for line detection. It consists of 5 lectures (7.5 h) and 8 tutorials in Python (12 h). It is assessed by an individual written exam on paper (1.5 h, no computer).",
+        "plan": "Course : 6 lectures / 15h : Geometric Measure Theory (1.5h) Convex and Integral Geometry (3h) Stochastic Geometry (3h) Stereology (3h) Fractal Geometry (3h) Morphometry (1.5hs) Practical courses : 6 tutorials using Matlab / 15h : Geometric Measure Theory (1.5h) Convex and Integral Geometry (3h) Stochastic Geometry (3h) Stereology (3h) Fractal Geometry (3h) Morphometry (1.5h)",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/552/up/20",
+          "consulteLe": "2026-12-23",
+          "sha256": "a89068cec1ea698e954142b96a603d427e744ebcd8237521ef1ff2df7bd75831"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "TB3-MSNA-EDP",
+      "titre": "Physical introduction, mathematical analysis and numerical discretisation",
+      "credits": null,
+      "heures": "26 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/553/up/26",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "During this introduction unit students will learn how to analyse and model a physical problem in order to obtain Partial Differential Equations (PDE) to describe it. From a mathematical point of view these equations are classified in three categories (elliptical, parabolic and hyperbolic). The most known physical representations are the stationary diffusion equation, the non-stationary diffusion equation and the wave equation. Even a succinct mathematical study will allow the characterisation of the solution behaviour of these PDE and link them to the physical behaviour we wish to model. In addition this allows us to anticipate the properties which the discretisation method must satisfy to achieve the best numerical solution.",
+        "plan": "Course : From physical modelling to mathematical analysis Objective: Introduce, via. detailed descriptions of physical examples, the three types of second order partial differential equations, namely elliptical, parabolic and hyperbolic equations. The emphasis will be placed on aspects of the law of conservation, to obtain un-stationary convection diffusion equations, with for example problems of diffusion (particles or heat), the Fokker-Planck equation or the balance equation of a rubber membrane. The description of the propagation of sound will lead to the introduction of wave equations and hence hyperbolicity. The link with first order hyperbolic equations will be made. Following each example, a simplified mathematical analysis will allow us to specify the conditions under which the problem is set and to identify the principle properties of the solution (regularity, appearance of discontinuity, etc). Finally a more formal mathematical summary will lead to the introduction of notions of characteristic curves, to classify the operations and to express them in their standard form.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/553/up/26",
+          "consulteLe": "2026-12-23",
+          "sha256": "60cd4225f64cd7d593e6bb3215f74c9d0790068431fce87877df0b26fd49f5b3"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "TB3-MSNA-PT",
+      "titre": "Numerical solution of transfer problems",
+      "credits": null,
+      "heures": "24 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/553/up/27",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "In various natural phenomena or industrial processes, quantities such as mass, energy and quantity of movement, are transferred by two joint mechanisms: diffusion and convection (or advection). There are numerous examples: thermal transfer, particle transfer, propagation of pollutants, flows … The convective aspect (transfer by a velocity field) is represented by hyperbolic type terms in balance equations. While diffusion poses no particular problem, convection leads to instabilities and discontinuities in solutions; this leads in turn to difficulties in both theoretical and numerical terms and to specific solution techniques. With this Unit, students will learn how to identify these phenomena, to mathematically model them in the form of partial differential equations and to solve the equations, using principally the finite element method. They will know how to apply these methods to simple cases by treating specific problems of instability and discontinuity (fluid-fluid interfaces, for example).",
+        "plan": "Course : Identification of transfer phenomena, writing balance equations, weak formulations. Analysis of stability, study of collisions. Discretisation by finite elements, streamline-upwind methods (SUPG) Interface tracking – Level set methods Practical course: Matlab application to a flow problem in a porous medium - tests and report",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/553/up/27",
+          "consulteLe": "2026-12-23",
+          "sha256": "30c7bead62df919030ec7295a64ccc3460e26ecf436828918c2da7a38caee841"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "TB3-NPHY-IMQ",
+      "titre": "Quantum physics: mathematical basis and formalism",
+      "credits": null,
+      "heures": "30 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/550/up/29",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Mathematics for quantum physics : In quantum mechanics, the state of a physical system is described by a wave function. This function can be seen as a point in a (vector) space as in classical mechanics except that this point (or vector) actually lives in a space of infinite dimension, since it is a (linear) space of functions. It turns out that the classical Euclidean vision can be extended to the spaces of quantum mechanics, thanks to the central concept of Hilbert space: a complete normalized vector space whose norm (metric) is derived from a scalar product as for the Euclidean spaces. The usual Hilbert spaces are built using the Lebesgue integral theory. A first work will be to see how a wave function in a Hilbert space can be described by an infinite (but often discrete) system of coordinates thanks to the notion of orthonormal basis or Hilbert basis. This will also make it possible to interpret in the formalism of quantum mechanics a wave function as an infinite superposition of states with a priori probabilities (apart from any measure) more or less important. The coherence of such a formalism will be ensured by the Bessel-Parseval relation. In addition, Fourier analysis will appear to be a very particular case. A second work will focus on simply describing a sufficiently rich class of linear applications (or operators on a Hilbert space) in terms of spectral decomposition as in the case of finite dimension. In the formalism of quantum mechanics, this will make it possible to analyze the result of an observable or measurement since the latter is \"naturally\" associated with a self-adjoint operator... Finally, the example of the quantum harmonic oscillator will be studied in detail to illustrate the different concepts, in particular of symmetry and compactness of an operator. Introduction to Quantum Mechanics : The course Introduction to quantum mechanics presents the theoretical and conceptual bases necessary for the description of phenomena on the atomic scale. The course will start with a reminder of the historical experiences that led to the development of quantum mechanics. The formalism will then be presented, with the fundamental concepts (bra, ket, operators, eigenvectors and eigenvalues ​​...) and the various basic principles (superposition principle, Shrödinger's equation, principle of quantum measurement ...) . The second part of the course will be devoted to the calculation of quantum states and energy levels of the hydrogen atom, with the presentation of the quantum angular moment operator and its properties. The fine structure of the hydrogen atom will also be mentioned, calculated using the perturbations method.",
+        "plan": "Course : Mathematics for quantum physics : Introduce geometry in spaces of infinite dimension with the case of functional spaces Define Hilbert spaces and decomposition on an orthonormal basis or Hilbert basis Define and study some self-adjoint operators on a Hilbert space. Explain the topological notion of compactness and the central role of this notion in infinite dimension: a self-adjoint and compact operator has a discrete spectrum Introduction to Quantum Mechanics : Introduction to quantum formalism (Dirac notation, operators, principle of measurement) Calculation of the energy levels and quantum states of the hydrogen atom, introduction of the angular momentum operator Tutorials : Mathematics for quantum physics : Construction of orthonormal bases for usual function spaces with the Gram-Schmidt orthonormalization process Study of the quantum harmonic oscillator ... Introduction to Quantum Mechanics : (3h) Exercises to understand the results obtained during fundamental experiments: the maser (micrometric wave laser), the Stern and Gerlach experiment These exercises will allow to manipulate the concepts and formalisms seen in class.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/550/up/29",
+          "consulteLe": "2026-12-23",
+          "sha256": "5b340eb6e4adb50a2d15f5bebf1dcab42ac8f18e1a03109692380b799772b84a"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TB3-PWME-PE",
+      "titre": "Embedded Programming",
+      "credits": null,
+      "heures": "18 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/1185/up/16",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is given in English as it corresponds to part of This course presents concepts related to programming connected devices. It consists of courses, and practical sessions with system on a chip microcontrollers and various sensors and actuators. Topics are seen both theoretically, and with practical sessions with Arduino. Pairs of students are given a briefcase with hardware at the beginning of the semester.",
+        "plan": "Course : 10h Labs : 18h",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/1185/up/16",
+          "consulteLe": "2026-12-23",
+          "sha256": "88d4e09f9cfb65d6c23f5e99f4aca10d25028be74c4f18bc4602cfa630d03f39"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "TB3-PWME-PM",
+      "titre": "Mobile programming",
+      "credits": null,
+      "heures": "20 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/1185/up/15",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The main objective of this course unit is to learn the fundamentals of mobile development. This course is divided in two parts: Android development: The Kotlin programming language Activities, lifecycle, layouts, menus Services and notifications Authorizations Web development for mobiles: responsive web design accounting for intermittent connection or low bandwidth networks access to mobile sensors and media devices",
+        "plan": "Course : Android development: The Kotlin programming language Activities, lifecycle, layouts, menus Services and notifications Authorizations Course : Web development for mobiles: responsive web design accounting for intermittent connection or low bandwidth networks access to mobile sensors and media devices",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/1185/up/15",
+          "consulteLe": "2026-12-23",
+          "sha256": "39e34566fccf8cf86eba4bff221eaa592397fc9b3e9986bfa5a1a1181e9fbec0"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "TB3-PWME-PW",
+      "titre": "Web programming",
+      "credits": null,
+      "heures": "42 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/1185/up/14",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is given in English as it corresponds to The main objective of this teaching unit is to learn the fundamentals of web development, mainly through practical sessions. The course is divided in two parts: Back-end development: This course focuses on the Java Spring framework, and covers the following topics: Gradle Java Spring Boot REST Web API principles Java Persistence API with H2 database Swagger API documentation Continuous deployment on Clevercloud Front-end development: This course covers the following topics: HTML, CSS, JavaScript The Vue.js framework The webpack module bundler",
+        "plan": "Course : Back-end development: This course focuses on the Java Spring framework, and covers the following topics: Gradle Java Spring Boot REST Web API principles Java Persistence API with H2 database Swagger API documentation Continuous deployment on Clevercloud Course : Front-end development: This course covers the following topics: HTML, CSS, JavaScript The Vue.js framework The webpack module bundler",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/1185/up/14",
+          "consulteLe": "2026-12-23",
+          "sha256": "ee8cf578defe6a96a790d617bb79e165828b6847c9266606502ef2987c1b0f66"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "TB3-ROAD-MMPD",
+      "titre": "Mathematical modeling of decision problems",
+      "credits": null,
+      "heures": "15 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/551/up/41",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "On completion of the course students will understand and know how to apply the principle formalisms of mathematical modelling of discrete event systems : Markov chains for modelling stochastic processes Linear programming in whole numbers for modelling combinatory problems Markovian decision processes They will understand the application fields of these different formalisms and their principle mathematical properties.",
+        "plan": "Course : Lecture courses (6h) Supervised studies : Modelling exercises (7.5h)",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/551/up/41",
+          "consulteLe": "2026-12-23",
+          "sha256": "b8a68ce40f61ff1cc45f6e252f58b841a7ab389deadf6f831e6f76b2481440dc"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TB3-ROAD-OIAD",
+      "titre": "Computerised decision support tools",
+      "credits": null,
+      "heures": "30 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/551/up/42",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Students will acquire the basics for understanding and developing computerised decision support tools: Overview of methods and tools of simulation Overview of methods and tools of approximate optimisation Heuristics (Greedy algorithms, descent direction algorithms, …) Meta-heuristics based on local research (simulated annealing, Tabu research) Evolutionary meta-heuristics (genetic algorithms, Ant colonies …) Overview of methods and tools of exact optimisation (Unit 1 is a pre-requisite for this section) Methods by separation and evaluation Cutting methods Multi-goal optimisation Links and combinations between these different methods",
+        "plan": "Supervised studies : Modelling exercises (4.5 h) Practical courses : Problem solving (10.5 h) Conference",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/551/up/42",
+          "consulteLe": "2026-12-23",
+          "sha256": "f1ef0cb93022b537754c8d99454ed204886bc8b0efa8a67f2a58f2337d1b02b0"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TC-2A-FUSION-DiWI-SI1-DL",
+      "titre": "Digital lean",
+      "credits": null,
+      "heures": "14 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/4694/up/1117",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This module introduces the concepts of lean and continuous improvement through a workshop simulation. The learner is placed in an operational situation on a production system, which is progressively improved by integrating : Standardization, Performance Indicators, Problem Solving, Quality and Flow Management. The course concludes with a presentation of digital tools that can be used as part of an organization's business improvement approach.",
+        "plan": "Courses Simulation TD : Day 1: - Introduction to Lean Manufacturing - Workshop simulation (initial) - Identification and characterization of problems encountered Course TD TD : Day 2 : - Standardization, Performance Indicators and Problem Solving - Implementation - Feedback Courses Simulation : Day 3 : - Quality & flow management - Final simulation incorporating improvements Courses Amphi/Platform : Day 4: - Opening up to digital tools: Dashboards, Digital Twin, AR/VR, IoT",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/4694/up/1117",
+          "consulteLe": "2026-12-23",
+          "sha256": "31f209e38720d766048627e42ea9fd9a27246b304a654dc5b036fb8671ad57ce"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TC-2A-FUSION-DiWI-SI1-JNOS",
+      "titre": "Digital twin for healthcare systems",
+      "credits": null,
+      "heures": "14 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/4694/up/1118",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Theoretical concepts of stochastic dynamic system modeling will be addressed and illustrated using a digital twin of the case study (operating room). The proposed solutions will be fed in and evaluated via a serious game based on the digital twin, which the students will be able to develop or parameterize in part.",
+        "plan": "Course : Design and use of a digital twin. Understanding of methodological and operational issues. Serious game : Explanation of the game flow and definition of performance indicators. Presentation of the case study, definition of patient pathways and strategic resources. First game with no decision support other than the digital twin in monitoring mode. One team will play the patients and caregivers, and the other the organizational managers. The roles will then be reversed. Interpretation of results to diagnose performance. Second game with decision support (optimized strategies and digital twin in evaluation mode). The solutions developed previously will be evaluated and compared. Practical work : Design of an experiment (by group) for the evaluation/simulation mode of a digital twin. Following an exogenous shock to the system (e.g.: flow of unplanned operations), students will have to propose strategic solutions.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/4694/up/1118",
+          "consulteLe": "2026-12-23",
+          "sha256": "fc5e4c842c6f7396dcc52b670cd369af3f696fa12f16554b1ab8561df8d4c44a"
+        }
+      },
+      "langues": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "code": "TC-2A-FUSION-DiWI-SI1-ODPP",
+      "titre": "Tools for process sizing and control",
+      "credits": null,
+      "heures": "14 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/4694/up/1119",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Process engineering is often described as the assembly of several technical and scientific knowledge building blocks. These bricks describe the chemical and physical transformations that take place in the unit operations that transform a primary material into a final product: milk into cheese, polluted water into clean water, fuel into energy, ore into a set of pure products. In this Ue, students will learn the basics of process engineering, including flowsheeting, operation sizing and process control, with a digital chain ranging from sensors to digital twins. The focus will be on the monitoring of an industrial unit process, which requires the implementation of tools adapted to the monitoring of key process parameters. The choice of sensors and the various elements in the sensor data processing chain (conditioner/transmitter, data acquisition and digitization boards) must meet established specifications. Metrology and the statistics associated with measurement are all points that will need to be addressed in order to be able to carry out a representative measurement and assess the credit that may be associated with it. This will be followed by a focus on the concept of the digital twin: definition, methodology, industrial uses.",
+        "plan": "Conference : Sensor physics, Information processing chain. Tutorial : Measurement statistics. Case study : Practical work on an industrial example. Serious game : Practical work on a process situation. Practical work : Practical work on a unit operation.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/4694/up/1119",
+          "consulteLe": "2026-12-23",
+          "sha256": "0f34343ed7d1dd2a05214fba01f3fe1e78f767000b105af6260178b7ed244018"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TC-INFO-ACP",
+      "titre": "Computer Architecture and Programming Concepts",
+      "credits": null,
+      "heures": "36 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/106/up/1341",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The ECUE Architecture and Programming Concepts in the Computer Science Core Curriculum aims to familiarize students with the computer technologies that underpin today's societies. They will discover how a computer performs calculations, what a low-level programming language looks like, and will be introduced to object-oriented programming through a long series of practical exercises using the Java language. The key words for this ECUE are Autonomy and Practice. Lectures are rare, and students are expected to be highly involved in reading documentation and completing the required assignments.",
+        "plan": "Lecture : A general introductory course lasting approximately 1.5 hours and two courses on computer architecture, each lasting 2 hours. Tutorial : 3 1.5-hour tutorials on computer architecture Practical session : A practical session lasting approximately 2 hours following the introductory course to familiarize students with the environment, and 9 practical sessions lasting 2 hours each on programming concepts. Examination : A one-hour written examination on computer architecture and a one-and-a-half-hour written examination on programming concepts. These examinations will be conducted on paper, without any documents, computers, or other communication devices.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/106/up/1341",
+          "consulteLe": "2026-12-23",
+          "sha256": "60aaeede3cb23899114a479499476b264ee08eb2aebdc004b6d687c9634fcc1c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TC-INFO-SI",
+      "titre": "Information Systems",
+      "credits": null,
+      "heures": "27 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/106/up/48",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Modern enterprises are connected and all have a computerized information system (IS). General engineers will be in contact throughout their professional careers with company IS. In this context they need to be able to understand the computing environment in which they are to work (local networks, Internet, ..) and must be able to manage the tools made available to contribute to the transformations of IS. The intended learning outcomes of this unit, addressed to all 1st year students, are to : Acquire an IS culture Understand the implementation of a project within an IS Know how to set up (analysis, design, tests) a simple application within an IS Teaching content The unit is divided into two parts: This module, which lasts 21 hours and takes place in semester 5, aims to give students the knowledge they need to use information systems effectively : Introduction : data, information, operational and decision information systems, flows IS applications, IS project cycles IS architectures Users and their needs Cloud Computing Data and application modelling methods Using data bases (use of a simple DBMS) Programming an artificial intelligence application using a known programming language (Python)",
+        "plan": "Course : Lectures Supervised studies : Supervised studies of IS modelling and design Practical courses : Practical course of implementing IS using Oracle DBMS and JAVA language Problem based learning : Problem based learning to discover computer environments and networks",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/106/up/48",
+          "consulteLe": "2026-12-23",
+          "sha256": "8ad0d3b8533cafec93b5e69e5f88bbb6a1ecd18ff59c632c67829b8ec31c902e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TC-MATH-MNUM",
+      "titre": "Numerical methods",
+      "credits": null,
+      "heures": "33 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/108/up/495",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The mathematical modelling of simple engineering problems; numerical calculations for continuous deterministic problems. Discrete problems and the stochastic approach are covered in the other units.",
+        "plan": "Course : Revision of basic tools : differential calculation and matrix algebra. Learning to use Matlab Course + Supervised studies + Practical courses Course : Dynamic systems: explicit and implicit Euler methods. Writing a simulation of an epidemic propagation (spatio-temporal) Courses + Supervised studies + Practical courses Course : Solution diagram of a parabolic equation (heat equation) in a one space dimension and of an elliptic equation (equation of conservation of divergent potential flow) by the finite difference method. Development of a flow and water production simulation of a water table. Optimisation of well positioning Courses + Supervised studies + Practical courses Course : Introduction to the finite element method: variational formulation of a 2D Laplace equation, discretisation based on piecewise defined functions. Solution of small problems “by hand”. Use of the Finite Element method Toolbox. Course : Numerical methods of gradient descent and the Newton method for continuous optimisation. Lagrange multipliers method. Writing an optimiser with Matlab to solve a higher order problem of geometric optimisation.",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/108/up/495",
+          "consulteLe": "2026-12-23",
+          "sha256": "f54f9809e254ee595ee45e114e2da4614984232e2542b2cc5bd3b35931e501a5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TC-MATH-SSD",
+      "titre": "Statistics and data science",
+      "credits": null,
+      "heures": "33 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/108/up/497",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "As its title suggests, this course approaches classical statistics (inferential and decisional) from the point of view of statistical learning, while putting machine learning into perspective. The course content is as follows : data analysis with principal component analysis (PCA) as a data mining or knowledge extraction tool descriptive statistics, in particular non-parametric density estimation as a statistical learning problem and a trade-off between variance and bias inference with point or interval estimation and the concepts of sampling, estimator and risk, again in conjunction with statistical learning and the bias-variance trade-off statistical tests (decision-making part) with the concepts of first order risk, power and critical probability or p-value of a test (simple) linear regression (predictive part), putting the model learning and cross-validation phases into perspective logistic regression or supervised classification in the classic case of a Gaussian mix unsupervised classification using the same Gaussian model, putting machine learning techniques into perspective introduction to a number of data science algorithms, in particular neural networks",
+        "plan": "Course : Probabilities, conditional probabilities, Independent events Random variables, usual distributions, moments Data analysis Point and confidence interval estimation, Centred limit theorem Statistical tests Linear regression Practical work : Getting to grips with the R software Case study : Study of real data sets using statistical methods such as linear regression or factor analysis. Supervised studies : Law calculations Methods for simulating Random variables Estimation of the parameters of a probability law",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/108/up/497",
+          "consulteLe": "2026-12-23",
+          "sha256": "13cb81bb3920d9c919b543fd0f95173763f20c9faa634a07f687295ec2cdb18c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TC-MATH-TS",
+      "titre": "Signal processing",
+      "credits": null,
+      "heures": "16.5 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/108/up/496",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of this unit is to provide the fundamental bases of deterministic signal processing. Initially the Fourier series and Fourier transform of continuous signals will be studied in order to determine the frequency content of signals. These tools will then be extended to discrete signals (sampled and limited duration) in order to introduce the discrete Fourier transform. Finally with a view to filtering signals, the characterisation of systems will be investigated via impulse response, frequency response and the transfer function. More particularly linear invariant systems (IIRF/FIR filters) will be studied, in both the temporal and frequency domains. These different notions will be subject to practical application with practical courses on Matlab in order to understand the advantages and limits of the processing and numerical analysis of signals.",
+        "plan": "Course : 3 Courses of 1h30 / 4h30 Fourier series, Fourier transforms of continuous signals Sampling, discrete signals, discrete Fourier transform Systems, impulse response, frequency response, transfer function, IIRF/FIR filters Practical courses : 4 Practical courses of 1h30 with Matlab / 6h00 Study of Tuning Forks (Simulink) Sampling and Gibbs phenomenon Discrete Fourier transform Discrete filters",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/108/up/496",
+          "consulteLe": "2026-12-23",
+          "sha256": "1b16805b66f3cc9dc74ca177dda58158b4e784526790e11d2bb2b9322e71e521"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TC-MT-AENE",
+      "titre": "Ecological and digital audits",
+      "credits": null,
+      "heures": "20 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/114/up/513",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The main aim of this Unit is to enable students to implement an audit within a company. This audit aims to assess the digital and ecological transitions that the company is undertaking. Students will be asked to analyze the implementation of these transitions, identifying strengths and potential weaknesses. At the end of this analysis, they will also have to formulate recommendations for improvement to optimize these transition processes. The Ec will be carried out largely independently by the students. They will be divided into groups of four, encouraging collaborative work and a diversity of skills and perspectives within each group. Each group will have to organize its work, plan its audit steps, collect the necessary data, analyze these data, and finally write a complete report including their recommendations. This project will enable students to develop essential skills such as project management, analytical skills, professional report writing and team collaboration. In addition, it will prepare them to meet real-life challenges encountered in the professional world, while providing them with practical, hands-on auditing experience.",
+        "plan": "Course : Introduction to the audit and its tools Case study : Audit in groups of 4",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ICM/gp/114/up/513",
+          "consulteLe": "2026-12-23",
+          "sha256": "783f5358feec33a82f2158e26cbc61599f83695b16e390708a250218e20d2c24"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TC-PHYS-FUSION-ECOM-COMPMATHS",
+      "titre": "supplementary mathematics",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ICM/gp/5281/up/1456",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "TRSI",
+      "titre": "Signal processing",
+      "credits": null,
+      "heures": "12 h au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5330/up/1161",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of this Educational Component is to acquire the basics of digital signal processing.",
+        "plan": "Lectures : Introduction, notions of signal and noise, characteristic quantities (autocorrelation, mean- variance...) digitalisation and sampling, fast Fourier transform and wavelet transform Lectures : Analogue-to-digital conversion, digital-to-analogue conversion, digital filters, adaptive filtering Practical work : Python - ECG signal processing Practical work : Python - Image compression using discrete cosine transform",
+        "langue": "en",
+        "source": {
+          "url": "https://syllabus.emse.fr/cycle/ISMIN/gp/5330/up/1161",
+          "consulteLe": "2026-12-23",
+          "sha256": "ea63ebde24a8920e65ba86f3a4e820a9cc891cc5b246b0757b06a47776494f2e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    }
+  ]
+}

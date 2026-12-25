@@ -1,0 +1,108 @@
+@let p = paire();
+@let h = hote();
+<article class="carte" [attr.aria-label]="p.sigle + ' et ' + (h?.code ?? p.coursHote)">
+  <div class="haut">
+    <p class="avis valide-anime" [class]="avis().ton"><app-icone [nom]="avis().icone" />{{ avis().texte }}</p>
+    @if (p.relecture; as r) {
+      <p>{{ r.raison }}</p>
+    }
+    @if (p.horsListe) {
+      <p class="alerte avec-icone"><app-icone nom="alerte" />{{ horsListe }}</p>
+    }
+  </div>
+
+  <ol class="trajet" [class.prise]="retenu()">
+    <li class="bout">
+      <span class="code">{{ p.sigle }}</span>
+      <span class="secondaire">{{ titre() }}, Polytechnique</span>
+    </li>
+    @if (!p.titreSeul) {
+      <li class="resume">
+        <button type="button" class="lien" [attr.aria-expanded]="notionsOuvertes()" (click)="notionsOuvertes.set(!notionsOuvertes())">
+          {{ p.notionsCouvertes.length }} notion{{ p.notionsCouvertes.length > 1 ? 's' : '' }} repérée{{ p.notionsCouvertes.length > 1 ? 's' : '' }} sur
+          {{ total() }} ({{ pourcentage() }}) : {{ notionsOuvertes() ? 'masquer' : 'voir' }}
+        </button>
+      </li>
+    }
+    @if (notionsOuvertes()) {
+      @for (n of p.notionsCouvertes; track n.id) {
+        <li>{{ n.libelle }}</li>
+      }
+      @for (n of p.notionsManquantes; track n.id) {
+        <li class="manque">{{ n.libelle }} (non repérée)</li>
+      }
+    }
+    <li class="bout">
+      <span class="code">{{ h?.code ?? p.coursHote }}</span>
+      <span class="secondaire">{{ h?.titre ?? 'Titre Non disponible' }}, {{ universite() }}</span>
+    </li>
+  </ol>
+
+  <div class="actions">
+    <button
+      type="button"
+      class="bouton"
+      [class.principal]="!retenu() && p.relecture?.jugement !== 'pas-equivalent'"
+      [class.retenu]="retenu()"
+      [attr.aria-pressed]="retenu()"
+      (click)="retenir.emit()"
+    >
+      @if (retenu()) {
+        <app-icone nom="valide" [taille]="20" />Cours retenu
+      } @else {
+        Retenir ce cours
+      }
+    </button>
+    @if (h?.lienDescription; as lien) {
+      <a class="description" [href]="lien" target="_blank" rel="noopener"
+        >Description officielle<app-icone nom="externe" [taille]="16" /><span class="visuellement-cache"> (nouvel onglet)</span></a
+      >
+    } @else {
+      <span class="non-disponible">Description non disponible</span>
+    }
+    @if (note() && !retenu()) {
+      <span class="petit secondaire">{{ note() }}</span>
+    }
+  </div>
+
+  <details>
+    <summary>Crédits, heures et source</summary>
+    <dl>
+      <div>
+        <dt>Crédits</dt>
+        <dd>{{ valeur(p.poly.credits) }} à Poly</dd>
+        <dd>{{ valeur(p.hote.credits) }} à l’université d’accueil</dd>
+      </div>
+      <div>
+        <dt>Heures</dt>
+        <dd>{{ valeur(p.poly.heures) }} à Poly</dd>
+        <dd>{{ valeur(p.hote.heures) }} à l’université d’accueil</dd>
+      </div>
+      <div>
+        <dt>Niveau</dt>
+        <dd>{{ niveau() }}</dd>
+      </div>
+      @if (langue(); as l) {
+        <div>
+          <dt>Langue</dt>
+          <dd>Donné en {{ l }}</dd>
+        </div>
+      }
+    </dl>
+    @if (h?.titreOriginal; as original) {
+      <p>Titre original : <span lang="ko">{{ original }}</span></p>
+    }
+    @if (h?.descriptionTraduite) {
+      <p>Description traduite pour la comparaison.</p>
+    }
+    @if (h?.descriptionGenerale) {
+      <p>Description générale&nbsp;: le sujet peut changer d’une session à l’autre.</p>
+    }
+    @if (h) {
+      <app-source [source]="h.source" libelle="Source du cours d’accueil" />
+      @if (h.sourceHeures; as heures) {
+        <app-source [source]="heures" libelle="Source des heures" />
+      }
+    }
+  </details>
+</article>

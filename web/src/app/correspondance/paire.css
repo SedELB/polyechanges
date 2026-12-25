@@ -1,0 +1,103 @@
+.haut {
+  display: grid;
+  gap: var(--e3);
+}
+
+.avis {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  font-size: var(--t-titre-3);
+  font-weight: 700;
+  line-height: var(--interligne-titre);
+}
+
+.trajet .code {
+  display: block;
+  font-size: var(--t-titre-3);
+  font-weight: 700;
+  line-height: 2rem;
+}
+
+/* Le résumé des notions, à cheval sur la ligne : un bouton qui a l'air d'un lien. */
+.lien {
+  min-height: var(--cible);
+  margin-block: calc(-1 * var(--e2));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primaire);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+:host {
+  display: block;
+}
+
+.carte {
+  animation: arrive var(--d-long) var(--arrivee);
+}
+
+/* Pâle, la ligne est possible. Le cours retenu, elle se remplit du départ vers l'arrivée : c'est le résultat de l'étape. */
+.trajet > li {
+  animation: paraitre var(--d-moyen) var(--entree) backwards;
+}
+
+.trajet > li::before {
+  background:
+    linear-gradient(var(--echange), var(--echange)) top / 100% 0 no-repeat,
+    color-mix(in srgb, var(--echange) 30%, var(--surface));
+  transform-origin: top;
+  transition: background-size var(--d-moyen) var(--course);
+  animation: descend var(--d-long) var(--d-court) var(--arrivee) backwards;
+}
+
+.trajet.prise > li::before {
+  background-size: 100% 100%, auto;
+}
+
+.trajet.prise > li:not(:first-child)::before {
+  transition-delay: var(--d-court);
+}
+
+.trajet > .bout::after {
+  transition: background var(--d-court) var(--entree);
+}
+
+.trajet.prise > .bout::after {
+  background: var(--echange);
+  animation: pose var(--d-ressort) var(--ressort) backwards;
+}
+
+.trajet.prise > .bout:last-child::after {
+  transition-delay: var(--d-moyen);
+  animation-delay: var(--d-moyen);
+}
+
+.description {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e1);
+  min-height: var(--cible);
+}
+
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e4) var(--e6);
+  padding-block: var(--e2) var(--e3);
+}
+
+@media (min-width: 48em) {
+  .avis {
+    font-size: var(--t-titre-2);
+  }
+}
+
+/* Une source par ligne. */
+app-source {
+  display: block;
+}

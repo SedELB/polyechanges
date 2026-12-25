@@ -1,4 +1,6 @@
 import { createHash } from 'node:crypto';
+import { copyFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
 
 export interface ModelConfig {
   slug: string;
@@ -28,10 +30,23 @@ export const embedderKey = (m: Pick<ModelConfig, 'id' | 'revision' | 'dtype' | '
   return `${m.id}@${m.revision}@${m.dtype}@${settings}`;
 };
 
+/**
+ * transformers.js vérifie la présence du tokenizer sur la branche `main`, sans la révision épinglée et sans garder la
+ * réponse : chaque calcul exigeait donc le réseau. Une copie du fichier de la révision, au nom qu'il cherche dans le
+ * cache, rend le calcul possible hors ligne. Rien n'est lu dans cette copie : les vecteurs viennent de la révision.
+ */
+export function completerCacheHorsLigne(model: Pick<ModelConfig, 'id' | 'revision'>, cacheDir: string): void {
+  const dossier = join(cacheDir, model.id);
+  const epingle = join(dossier, model.revision, 'tokenizer_config.json');
+  const cherche = join(dossier, 'tokenizer_config.json');
+  if (existsSync(epingle) && !existsSync(cherche)) copyFileSync(epingle, cherche);
+}
+
 /** Embedder local (transformers.js). Le modèle est téléchargé une fois dans `cacheDir`. */
 export async function createLocalEmbedder(model: ModelConfig, cacheDir: string): Promise<Embedder> {
   const { env, pipeline } = await import('@huggingface/transformers');
   env.cacheDir = cacheDir;
+  completerCacheHorsLigne(model, cacheDir);
   if (model.pooling === 'sentence_embedding') return createSentenceEmbedder(model);
   const pooling = model.pooling;
   const extractor = await pipeline('feature-extraction', model.id, {

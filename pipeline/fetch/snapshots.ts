@@ -7,17 +7,22 @@ import type { PoliteFetcher } from './politeFetch.js';
 
 export type RawSnapshot = SnapshotRow;
 
-/** Télécharge `url`, range la copie brute sous `<rawDir>/<sourceId>/<sha256>.<ext>` et enregistre une ligne `snapshots`. */
+/**
+ * Télécharge `url`, range la copie brute sous `<rawDir>/<sourceId>/<sha256>.<ext>` et enregistre une ligne `snapshots`.
+ * Avec `form`, la page est demandée en POST (formulaire urlencodé), comme la liste des partenaires de MoveOn.
+ */
 export async function takeSnapshot(
   db: Db,
   fetcher: PoliteFetcher,
   sourceId: string,
   url: string,
   rawDir: string,
+  form?: Record<string, string>,
 ): Promise<RawSnapshot> {
-  const { body, contentType, url: finalUrl } = await fetcher.get(url);
+  const { body, contentType, url: finalUrl } = form === undefined ? await fetcher.get(url) : await fetcher.post(url, form);
   const sha256 = createHash('sha256').update(body).digest('hex');
-  const ext = contentType.toLowerCase().includes('pdf') ? 'pdf' : 'html';
+  const type = contentType.toLowerCase();
+  const ext = type.includes('pdf') ? 'pdf' : type.includes('json') ? 'json' : 'html';
   const path = `${sourceId}/${sha256}.${ext}`;
   const full = join(rawDir, path);
   if (!existsSync(full)) {
@@ -42,6 +47,7 @@ export function readSnapshot(snapshot: RawSnapshot, rawDir: string): Buffer {
 const SAVED_TYPES: Readonly<Record<string, { contentType: string; ext: string }>> = {
   '.html': { contentType: 'text/html', ext: 'html' },
   '.htm': { contentType: 'text/html', ext: 'html' },
+  '.json': { contentType: 'application/json', ext: 'json' },
   '.pdf': { contentType: 'application/pdf', ext: 'pdf' },
   '.txt': { contentType: 'text/plain', ext: 'txt' },
 };
@@ -49,7 +55,7 @@ const SAVED_TYPES: Readonly<Record<string, { contentType: string; ext: string }>
 /** Type d'un fichier enregistré d'après son extension ; une autre extension est refusée. */
 export function savedFileType(file: string): { contentType: string; ext: string } {
   const type = SAVED_TYPES[extname(file).toLowerCase()];
-  if (!type) throw new Error(`Type de fichier enregistré non pris en charge : ${file} (attendu .html, .htm, .pdf ou .txt)`);
+  if (!type) throw new Error(`Type de fichier enregistré non pris en charge : ${file} (attendu .html, .htm, .json, .pdf ou .txt)`);
   return type;
 }
 
@@ -60,7 +66,7 @@ export function missingSavedFile(file: string, url: string): string {
 
 /**
  * Range la copie d'une page enregistrée à la main depuis un navigateur, comme une page téléchargée :
- * `<rawDir>/<sourceId>/<sha256>.<html|pdf|txt>`, avec le type de contenu de son extension. La date de collecte est
+ * `<rawDir>/<sourceId>/<sha256>.<html|json|pdf|txt>`, avec le type de contenu de son extension. La date de collecte est
  * la date de modification du fichier. `file` se lit depuis `rootDir` (défaut : le dossier courant). Aucune requête réseau.
  */
 export function takeSavedSnapshot(

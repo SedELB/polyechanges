@@ -1,4 +1,7 @@
-export type CountryCode = 'CN' | 'JP' | 'KR' | 'TW';
+/** Code de pays ISO 3166-1 alpha-2 en majuscules (« JP »), comme dans MoveOn. Hong Kong est noté CN dans les données. */
+export type CountryCode = string;
+/** Les quatre pays du premier périmètre, ceux dont les catalogues sont lus. */
+export type CoveredCountryCode = 'CN' | 'JP' | 'KR' | 'TW';
 export type HostTerm = 'fall' | 'spring';
 export type PolyTerm = 'automne' | 'hiver';
 export type Language = 'en' | 'other' | 'unknown';
@@ -45,6 +48,16 @@ export const UNIVERSITY_FACTS = [
   'restrictions',
   'exchangeContact',
   'catalogPublic',
+  'exchange.places',
+  'exchange.applications',
+  'exchange.gpa',
+  'exchange.languages',
+  'exchange.programs',
+  'exchange.languageRequirements',
+  'exchange.housing',
+  'exchange.fallTerm',
+  'exchange.winterTerm',
+  'exchange.comments',
 ] as const;
 export type UniversityFact = (typeof UNIVERSITY_FACTS)[number];
 
@@ -54,18 +67,50 @@ export interface University {
   moveOnName: string;
   countryCode: CountryCode;
   city: string;
-  lat: number;
-  lng: number;
+  /** null quand la source n'en publie pas (13 universités sur 136 dans MoveOn) ; lat et lng sont null ensemble. */
+  lat: number | null;
+  lng: number | null;
   website: string;
   catalogUrl: string | null;
-  creditSystem: 'ECTS' | 'local';
+  /** null = non publié. */
+  creditSystem: 'ECTS' | 'local' | null;
   contactHoursPerCredit: number | null;
   terms: Record<HostTerm, TermDates | null>;
   restrictions: string | null;
   exchangeContact: string | null;
+  /** `false` = catalogue non public (sourcé) ; `true` sans source = pas encore vérifié, la fiche ne l'affiche pas. */
   catalogPublic: boolean;
+  /** Faits de l'entente publiés par le tableau de bord MoveOn de Poly ; absent = non publié. */
+  exchange?: ExchangeFacts;
   provenance: Partial<Record<UniversityFact, Provenance>>;
 }
+
+/**
+ * Faits de l'entente d'échange, en texte libre tel que publié dans MoveOn (« 5 places disponibles pour 2026-2027 ») :
+ * rien n'est interprété ni converti. `null` = non publié.
+ */
+export interface ExchangeFacts {
+  places: string | null;
+  applications: string | null;
+  gpa: string | null;
+  languages: string | null;
+  /** Programmes de génie offerts (à titre indicatif), séparés par « || » comme dans MoveOn. */
+  programs: string | null;
+  /** Champs de la fiche détaillée MoveOn (une copie par entente) ; absents = fiche pas encore lue. */
+  languageRequirements?: string | null;
+  housing?: string | null;
+  /** Dates approximatives, en texte tel que publié. */
+  fallTerm?: string | null;
+  winterTerm?: string | null;
+  comments?: string | null;
+}
+
+export const EXCHANGE_FACT_KEYS = ['places', 'applications', 'gpa', 'languages', 'programs'] as const satisfies readonly (keyof ExchangeFacts)[];
+
+/**
+ * Champs lus dans la fiche détaillée de chaque entente. « Contact » n'est pas repris : il nomme des personnes.
+ */
+export const DETAIL_FACT_KEYS = ['languageRequirements', 'housing', 'fallTerm', 'winterTerm', 'comments'] as const satisfies readonly (keyof ExchangeFacts)[];
 
 export interface HostCourseInput {
   code: string;

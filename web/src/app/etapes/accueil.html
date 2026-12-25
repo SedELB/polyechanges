@@ -1,0 +1,58 @@
+<div class="page">
+  <section class="presentation" data-relief>
+    <div class="annonce">
+      <h1>Trouve quels cours faire en échange</h1>
+      <p class="chapeau">Pars de ta grille de Poly, choisis une université, et vois quels cours ressemblent aux tiens.</p>
+      <div class="actions">
+        <a class="bouton principal" [routerLink]="depart().vers">{{ entame() ? 'Reprendre' : 'Commencer' }}</a>
+        @if (entame()) {
+          @if (compte.ouvert()) {
+            <a class="bouton" routerLink="/demandes">Mes demandes</a>
+          } @else {
+            <button type="button" class="bouton" (click)="demander()">Recommencer</button>
+          }
+          <span class="secondaire">Tu en es à l’étape {{ depart().titre }}</span>
+        }
+      </div>
+      <p><a routerLink="/equivalences">Chercher les équivalents d’un cours</a></p>
+    </div>
+    <app-reseau />
+  </section>
+
+  <section aria-labelledby="etapes">
+    <h2 id="etapes">Le trajet, en six arrêts</h2>
+    <ol class="plan">
+      @for (e of etapes; track e.chemin; let i = $index) {
+        <li [class.fait]="dossier.faites().has(e.chemin)" [class.prochaine]="e.titre === depart().titre" [class.arrivee]="$last" [style.--i]="i">
+          <span class="arret"><app-icone [nom]="dossier.faites().has(e.chemin) ? 'valide' : e.icone" [taille]="20" /></span>
+          <a [routerLink]="'/' + e.chemin">{{ e.titre }}</a>
+          <span class="secondaire">{{ e.but }}</span>
+          @if (dossier.faites().has(e.chemin)) {
+            <span class="petit succes">Fait</span>
+          }
+        </li>
+      }
+    </ol>
+  </section>
+
+  <div class="petit secondaire limites">
+    <p>Les équivalences sont des estimations&nbsp;: Poly a le dernier mot. <app-source [source]="quiDecide.source" /></p>
+    @if (etendue(); as e) {
+      <p>{{ e }}.</p>
+    }
+    @if (compte.possible) {
+      <p><a routerLink="/confidentialite">Ce qui est gardé</a></p>
+    }
+  </div>
+</div>
+
+<dialog #dialogue class="confirmation" aria-labelledby="titre-dialogue" closedby="any">
+  <form method="dialog">
+    <h2 id="titre-dialogue">Effacer tous tes choix&nbsp;?</h2>
+    <p>Ton plan, ton dossier et ses fichiers seront effacés de ce navigateur.</p>
+    <div class="actions">
+      <button class="bouton" autofocus>Garder mes choix</button>
+      <button class="bouton danger" (click)="recommencer()">Tout effacer</button>
+    </div>
+  </form>
+</dialog>

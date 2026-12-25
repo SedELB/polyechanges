@@ -1,0 +1,1013 @@
+{
+  "universite": "centralesupelec-fr",
+  "cours": [
+    {
+      "code": "3MD1530",
+      "titre": "Statistical Models 1",
+      "credits": 2.5,
+      "heures": "16,5 h de cours, 4,5 h de travaux dirigés, 6 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=3",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The ”Statistical Modeling” courses ModStat1 and ModStat2 deal with the modeling of systems for which the outputs are sufficiently uncertain that they need to be modeled by random variables. The course begins with a review of statistics and the introduction of elementary models (e.g. naive Bayes, linear regression, etc.), moving progressively towards more complex models. While the courses present the most useful elementary models and methods in this modeling context, they are not intended to be an exhaustive catalog. The aim is rather to present, within a consistent theory, the concepts and tools common to all these models and methods, and to show how, starting from modeling hypotheses specific to each concrete problem, these concepts are logically assembled before leading to an operational method. From a practical point of view, the aim of this course is not only to give students the means to understand and make good use of existing model implementations, but also to design their own implementations to take into account the specificities of a given problem. The course focuses on linking theory to practice: first, the hypotheses associated with a given class of problems are identified in class, followed by theoretical modeling work, leading to the definition of a model and its estimation algorithms. These results are then applied to a case study in tutorial sessions, before being implemented (in Python) and evaluated on data in practical exercises. The ModStat1 course will introduce the basic tools of statistical modeling, while the ModStat2 course will focus on hidden variable models.",
+        "plan": "- Be able to choose a statistical model/method adapted to the problem under consideration and implement it appropriately - Be able to understand the theoretical concepts underlying a statistical inference method presented in a scientific article. - Be able to implement a model / statistical method in a language such as Python. - Be able to adapt a model/method to take into account the specificities of the problem being addressed. CM: 1. Modèles statistiques (1.5 h) 2. Estimation (1.5 h) 3. Estimation bayésienne (1.5 h) 4. Réseaux bayésiens 1 (1.5 h) 5. Naive Bayes (1.5 h) 6. Réseaux bayésiens 2 (1.5 h) 7. Causalité (1.5 h) 8. Modèles gaussiens (1.5 h) 9. Modèles linéaires (1.5 h) 10. Famille exponentielle (1.5 h) 11. GLM (1.5 h) TD: 1. Estimation bayésienne (1.5 h) 2. Modélisation causale (1.5 h) 3. Régression (1.5 h) TP: 1. Modélisation et modèles gaussiens (3.0 h) 2. Régression (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=3",
+          "consulteLe": "2026-12-23",
+          "sha256": "7e517f67caa2084cb2eb2a53b537076137a3010ca67eb447b43dd94bbd92fc51"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3MD1540",
+      "titre": "Machine learning 1",
+      "credits": 3,
+      "heures": "18,5 h de cours, 15 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=5",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course sets out the general framework of machine learning, allowing you to situate the different approaches in the field. It covers the notions of data pre-processing, an introduction to statistical learning theory (risks, overlearning, convex proxies, regularization), the difference between frequentist and Bayesian approaches, supervised, unsupervised, semi-supervised and reinforcement learning paradigms. Some approaches are detailed (Kernel methods, SVM, Boosting, Bagging, Decision trees...).",
+        "plan": "At the end of this course, students will be able to recognize the different classes of algorithms in the landscape of the many methods available on the shelf. They will also have the statistical notions that will enable them to make reasoned use of these methods, thus avoiding a black-box approach with blind parameter testing. CM: 1. Datasets and learning (1.5 h) 2. Frequentist, Bayesian, evaluation (1.5 h) 3. Risks (1.5 h) 4. C-SVC, Lagrange formulation (1.5 h) 5. Kernels, numerical resolution (1.5 h) 6. SVMs for regression, unsupervized learning, nu-versions of SVMs. (1.5 h) 7. Intro supervisé (1.5 h) 8. Arbres de décision (1.5 h) 9. Réduction de dim. (1.5 h) 10. Partitionnement/Regrouppement (1.5 h) 11. Quantification vectorielle (1.5 h) 12. Intervention (2.0 h) TP: 1. Data Science en Python (3.0 h) 2. Arbres de décision (3.0 h) 3. Non Supervisé (3.0 h) 4. TP+ 1/2 (3.0 h) 5. TP+ 2/2 (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=5",
+          "consulteLe": "2026-12-23",
+          "sha256": "7e517f67caa2084cb2eb2a53b537076137a3010ca67eb447b43dd94bbd92fc51"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3MD4010",
+      "titre": "Machine learning 2",
+      "credits": 2,
+      "heures": "9 h de cours, 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=8",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course complements Machine Learning 1 with notions of data processing (dimension reduction, etc.), unsupervised learning, active and semi-supervised learning, explicability issues.",
+        "plan": "By the end of this course, students will have completed their breadth approach to machine learning. CM: 1. Bagging (1.5 h) 2. Boosting (1.5 h) 3. Détection anomalies (1.5 h) 4. Quantification Incertitude (1.5 h) 5. Apprentissage semi-supervisé (1.5 h) 6. Explicabilité (1.5 h) TP: 1. Bagging (3.0 h) 2. Forêts aléatoires (3.0 h) 3. Détection anomalies/OOD (3.0 h) 4. semi-supervisé/XAI (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=8",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad0bf6d1368e56958981c67107ae61c1b3cd29f26d8abf1593a54d84e631cc47"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3MD4030",
+      "titre": "HPC-HPDA on GPU with CUDA",
+      "credits": 2,
+      "heures": "6 h de cours, 4,5 h de travaux dirigés, 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=9",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course aims to introduce high performance algorithmics and programming on GPU, with experiments on Machine Learning algorithms run on GPU servers. GPU architecture Algorithmic principles of fine grained GPU parallelism (SIMD and SIMT models) CUDA programming Usage of CUBLAS library Optimization of GPU and CPU-GPU CUDA codes Design and experiment of K-means algorithms on GPU",
+        "plan": "At the end of this course, students will be able: Learning Outcome AA1: to analyse the adequacy of a mathematical solution with an implementation and execution on GPU, Learning Outcome AA2: to design a GPU algorithm, or to adapt an algorithm to increase its efficiency on GPU, Learning Outcome AA3: to design hybrid algorithms for CPU-GPU systems, overlapping data transfers and computations, Learning Outcome AA4: to implement algorithms and to debug codes on GPU, Learning Outcome AA5: to analyse and to summarize GPU software. CM: 1. Architecture des GPU (1.5 h) 2. Bases d’algorithmique de programmation CUDA (1.5 h) 3. Coalescence et mémoire partagée (1.5 h) 4. Optimisations avancées en CUDA (1.5 h) TD: 1. Conception et estimation de performances d’un code CUDA (1.5 h) 2. Optimisation et accélération d’un code CUDA (1.5 h) 3. K-means sur GPU (1.5 h) TP: 1. Produit de matrices en CUDA : implantation et expérimentation (3.0 h) 2. Produit de matrices en CUDA : optimisation et mesure de gain (3.0 h) 3. K-means sur GPU : conception, implantation et expérimentation (3.0 h) 4. K-means sur GPU : optimisations multiples (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=9",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad0bf6d1368e56958981c67107ae61c1b3cd29f26d8abf1593a54d84e631cc47"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3MD4040",
+      "titre": "Deep learning",
+      "credits": 2.5,
+      "heures": "13,5 h de cours, 15 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=6",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Deep learning is a technology that is booming, thanks in particular to the use of GPUs (Graphical Processing Units), the availability of large amounts of data and the understanding of theoretical elements that make it possible to better define neural network architectures that are more easily trainable. In this course, students will be introduced to the basics of neural networks and also to the different architectural elements that make it possible to design a neural network according to the prediction problem considered. The course is divided into modules in which questions of optimization algorithms, their initialization, regularization techniques, fully connected architectures, convolutional networks, recurrent networks, introspection techniques are addressed. Practical works on GPUs are associated with the courses. The lectures will be discussing : • Historical introduction to neural networks, linear classifier/regressor (1.5 HPE) • Computational graph and gradient descent, Fully connected networks, RBFs, Auto-encoders, Optimisation methods, initialisation, regularisation (3 HPE) • Convolutional networks: architectures (1.5 HPE) • Convolutional networks: classification, object detection, semantic segmentation (1.5 HPE) • Recurrent networks: architectures and training (1.5 HPE) • Recurrent networks: applications (1.5 HPE) • Generative models: autoregressive models, VAE, GANs and diffusion (1.5 HPE) The praticals will be on: • Introduction to pytorch on classification with linear predictors, fully connected networkjs and convolutional networks (3 HPE) • Convolutional neural networks for semantic segmentation (3 HPE) • Recurrent neural networks applied to sequence to sequence translation (3 HPE) • Adversial neural networks (3 HPE) • Neural implicit representations (3 HPE)",
+        "plan": "Being able to implement and deploy a deep learning algorithm. Being able to choose the right architecture that suits a particular machine learning problem. Being able to diagnose the training of a neural network (what is it learning ? how is it learning ? is it learning ? will it be able to generalize ?) Teaching methods: The course is structured into lectures during which we introduce the theoretical and experimental notions are introduced and illustrated with various examples. Practicals allow the students to put into practice the notions we discuss during the lectures. CM: 1. Introduction et réseaux linéaires (1.5 h) 2. Graphe de calcul, descente de gradients et réseaux feedforward (1.5 h) 3. Optimisation, Initialisation, Régularisation (1.5 h) 4. Eléments d’architectures des réseaux convolutifs (1.5 h) 5. Applications des réseaux convolutifs à la détection d’objets et la segmentation sémantique (1.5 h) 6. Les approches par transformers (1.5 h) 7. Eléments d’architecture des réseaux récurrents (1.5 h) 8. Architectures et applications des réseaux récurrents (1.5 h) 9. Modèles génératifs : modèles auto-regressifs, VAE, GANs et diffusion (1.5 h) TP: 1. Introduction à PyTorch par la classification d’images (3.0 h) 2. Réseaux convolutifs pour la segmentation sémantique (3.0 h) 3. Application des RNNs pour la retranscription de la parole (3.0 h) 4. Modèles génératifs (3.0 h) 5. Représentations Neurales Implicites (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=6",
+          "consulteLe": "2026-12-23",
+          "sha256": "7e517f67caa2084cb2eb2a53b537076137a3010ca67eb447b43dd94bbd92fc51"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3MD4050",
+      "titre": "Statistical models 2",
+      "credits": 2.5,
+      "heures": "12 h de cours, 6 h de travaux dirigés, 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=7",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is an extension of the ModStat1 course. It is structured around the three fundamental concepts of stochastic processes, latent variables and approximate inference techniques. The first part of the course on processes focuses on three main families of processes: point processes, Markov processes and Gaussian processes. The notion of latent variable is then addressed through mixture models and the EM algorithm. The two notions are then combined to develop hidden Markov models, for both discrete (HMM) and continuous states (Kalman filters). Finally, approximate inference techniques are presented, with sampling techniques (MCMC) and variational inference.",
+        "plan": "At the end of this course, students will be able to associate the corresponding type of stochastic process with data series and apply the associated estimation methods. They will also be able to specify a model incorporating hidden variables and apply the EM algorithm to estimate its parameters. They will be able to model a clustering problem in the form of a mixture model. They will be able to specify an HMM or a Kalman filter to model the dynamic behavior of a discrete or continuous state system. CM: 1. Processus ponctuels (1.5 h) 2. Processus de Markov (1.5 h) 3. Processus gaussiens (1.5 h) 4. Modèles de mélanges (1.5 h) 5. Modèles de Markov cachés (1.5 h) 6. Filtre de Kalman (1.5 h) 7. Echantillonnage (1.5 h) 8. Inférence variationnelle (1.5 h) TD: 1. Processus de Poisson et de Markov (1.5 h) 2. Modèles de Markov cachés (1.5 h) 3. Filtre de Kalman (1.5 h) 4. Echantillonnage (1.5 h) TP: 1. Processus gaussiens (3.0 h) 2. Modèles de mélange (3.0 h) 3. Filtre de Kalman et particul. (3.0 h) 4. Echantillonnage (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=7",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad0bf6d1368e56958981c67107ae61c1b3cd29f26d8abf1593a54d84e631cc47"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3MD4110",
+      "titre": "Perspectives in Learning and Artificial Intelligence",
+      "credits": 2,
+      "heures": "8,5 h de cours, 15 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=24",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This module offers insight into real-world applications of machine learning through talks by researchers and industry professionals. Each session highlights a specific application domain (healthcare, finance, energy, robotics, etc.), illustrating how classical or advanced techniques are used to address real-world problems. These talks complement academic instruction by exposing students to more advanced approaches at times, thereby fostering a broader understanding of current challenges and practices in professional or research settings.",
+        "plan": "At the end of this module, students will have gained a broad perspective on real-world applications of machine learning across various sectors. They will be able to analyze real-world problems through the lens of AI, understand the methodological choices made by experts, and identify the specific constraints related to implementing solutions in industrial or research contexts. This module will also enhance their ability to engage in dialogue with professionals in the field and to envision themselves contributing to interdisciplinary projects involving machine learning. CM: 1. Introduction (1.0 h) 2. Conférence 1 (1.5 h) 3. Conférence 2 (1.5 h) 4. Conférence 3 (1.5 h) 5. Conférence 4 (1.5 h) 6. Conférence 5 (1.5 h) TP: 1. TP 1 (3.0 h) 2. TP 2 (3.0 h) 3. TP 3 (3.0 h) 4. TP 4 (3.0 h) 5. TP 5 (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=24",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad0bf6d1368e56958981c67107ae61c1b3cd29f26d8abf1593a54d84e631cc47"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3MD4120",
+      "titre": "Reinforcement learning",
+      "credits": 2,
+      "heures": "9 h de cours, 3 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=19",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course presents the theoretical foundations of reinforcement learning as well as the principles of the most common algorithms. Through practical work, these elements will be extended to more complex situations, making it possible to introduce the most recent algorithms that have, for example, enabled computers to master the game of Go. Reinforcement learning is introduced using the formal framework of the Markov Decision Processes. After having shown the existence and uniqueness of a solution in the form of the value function, we will discuss the classical algorithms used to calculate this function. We will then see how approximate methods (linear approximation, monte carlo estimation, bandits, deep learning) can be used to tackle more complex contexts.",
+        "plan": "Understand the theoretical foundations of reinforcement learning. Implement these methods in a way that is adapted to the problems to be solved. Sharpen your critical thinking skills. Teaching methods: Taking into account the context (group size), lectures will be as interactive as possible andd will aim to present the theoretical and algorithmic concepts underlying reinforcement learning. The purpose of the practical work is to really confront the methods by implementing and testing the algorithms to better understand how they work and their limitations. CM: 1. Intro (1.5 h) 2. Prog. Dynamique (1.5 h) 3. Apprentissage par Renforcement (1.5 h) 4. Méthodes approchées (1.5 h) 5. Difficultés classiques (1.5 h) 6. Apprentissage par Renforcement Profond (1.5 h) TD: 1. Modéliser une Question1/2 (1.5 h) 2. Modéliser une Question2/2 (1.5 h) TP: 1. Probl. Académiques (3.0 h) 2. Probl. Continus (3.0 h) 3. App. Renf. Profond (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=19",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad0bf6d1368e56958981c67107ae61c1b3cd29f26d8abf1593a54d84e631cc47"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3MD4130",
+      "titre": "Big Data computation models",
+      "credits": 2,
+      "heures": "10,5 h de cours, 3 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=9",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The goal of this course is to teach students how to develop high-performance data analysis applications in the Spark environment on distributed platforms (clusters and clouds). Distributed file system mechanisms such as HDFS will be studied, as well as Spark’s extended map-reduce programming model and algorithmic on top of Spark ”RDD”, followed by higher-level programming models on top of Spark ”Data Frames”, and finally programming models on Clouds. Scaling criteria and metrics will also be studied. Throughout the course, implementations will take place on clusters and in a Cloud, and the developed solutions will be evaluated by the performance obtained on test cases, and by their ability to scale. Emergence of Big Data technologies: motivations, industrial needs, main players. Hadoop software stack, architecture and operation of its distributed file system (HDFS) Spark distributed computing architecture and deployment mechanism Spark ”RDD” programming model and algorithmics of Spark extended map-reduce Spark ”Data Frames” programming model applied to graph analysis (GraphX module) Architecture et environnement d’analyse de données sur Cloud Experiments and performance measures Performance criteria and metrics",
+        "plan": "After this course, students will be able: Learning Outcome AA1: to design and implement extended map-reduce algorithms, powerful and scaling on distributed platforms, Learning Outcome AA2: to analyse the scaling capabilities of an application, Learning Outcome AA3: to use a cluster or a cloud to achieve large scale data analysis, Learning Outcome AA4: to synthetically present a data analysis solution designed on top of a ”map-reduce” model. Teaching methods: This course links 3 parts relating to ”Big Data” computing models: the first on PC clusters, the second in the Cloud, and the third which assesses ”scaling-up” solutions. Course plan in 4 parts: Part 1: Software architecture and development with Spark RDD on top of HDFS and PC clusters. Part 2: Criteria and metrics for performance and scaling. Part 3: Large scale computation and data analysis on Cloud. Part 4: Development with Spark Data Frames on top of HDFS and PC clusters. CM: 1. Emergence du Big Data et technologie HDFS d’Hadoop (1.5 h) 2. Technologie Spark-RDD et programmation Map-Reduce (1.5 h) 3. Optimisation et déploiement de codes Map-Reduce (1.5 h) 4. Métriques de passage à l’échelle et architecture des Data Lakes (1.5 h) 5. Spark Data-Frames et Spark SQL (1.5 h) 6. Problématiques du cloud (1.5 h) 7. Environnement de développement sur cloud (1.5 h) TD: 1. Algorithmique Map-Reduce en Spark (1.5 h) 2. Etude de cas et dimensionnement d’un passage à l’échelle (1.5 h) TP: 1. Map-Reduce sur cluster Spark-HDFS: programmation et performances (3.0 h) 2. Analyse de données en Spark Data-Frame et Spark SQL sur cluster Spark-HDFS (3.0 h) 3. Développement et déploiement d’une analyse de données extensible sur Cloud (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=9",
+          "consulteLe": "2026-12-23",
+          "sha256": "7e517f67caa2084cb2eb2a53b537076137a3010ca67eb447b43dd94bbd92fc51"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3MD4140",
+      "titre": "Statistical learning",
+      "credits": 2.5,
+      "heures": "10,5 h de cours, 15 h de travaux dirigés au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=27",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective of supervised learning is to propose methods that, based on a training set of examples, make a decision on a parameter based on observations, the decision being the best possible on average. For example, classify images according to their content, i.e. decide if an image represents a cat, a dog, or something else. We will formally present the problem and study the guarantees of generalization of supervised learning algorithms, i.e. th3e quality of prediction of the output associated with an entry not present in the training set. To achieve this objective, we will introduce the concepts of hypothesis space with PAC (probably approximately correct) learning capacity , Vapnik-Chervonenkis dimension of a hypothesis space. We will state and prove two fundamental theorems of supervised learning theory giving a lower bound and an upper bound of the real risk to the binary classification problem. Formalization of supervised learning problems PAC learning capacity and uniform convergence The bias-complexity trade-off The VC (Vapnik-Chervonenkis) dimension of a hypothesis space Two fundamental theorems of PAC learning",
+        "plan": "At the end of this course, students will be able: -to understand elements of the theory of supervised learning; -to understand the bias-complexity trade-off of an hypothesis class; -to understand and use PAC bayesian bounds of supervised learning (in particular those of binary classification problem). Teaching methods: 10,5h of courses + 10,5h of tutorials + written exam of 2h CM: 1. Modèle formel de l’apprentissage statistique supervisé (1.5 h) 2. Capacité d’apprentissage PAC (1.5 h) 3. Dilemme biais-complexité (1.5 h) 4. No free lunch theorem (1.5 h) 5. Dimension VC (1.5 h) 6. Théorèmes fondamentaux de l’apprentissage PAC (1.5 h) 7. Théorèmes fondamentaux de l’apprentissage PAC (1.5 h) TD: 1. Rappels et compléments mathématiques (1.5 h) 2. Rappels et compléments mathématiques (1.5 h) 3. Prédicteurs linéaires (1.5 h) 4. Prédicteurs linéaires (1.5 h) 5. Théorèmes fondamentaux de l’apprentissage PAC (1.5 h) 6. Théorèmes fondamentaux de l’apprentissage PAC (1.5 h) 7. Théorèmes fondamentaux de l’apprentissage PAC (1.5 h) 8. groupe lecture 1/3 (1.5 h) 9. groupe lecture 2/3 (1.5 h) 10. groupe lecture 2/3 (1.5 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=27",
+          "consulteLe": "2026-12-23",
+          "sha256": "7e517f67caa2084cb2eb2a53b537076137a3010ca67eb447b43dd94bbd92fc51"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "3MD4150",
+      "titre": "Natural language processing",
+      "credits": 3,
+      "heures": "9 h de cours, 25 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=22",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course explores the fundamentals of automatic natural language processing (ANNP), covering topics such as word embeddings, language models, recurrent and recursive neural networks and transformers, enabling students to master text analysis and generation. This course introduces the main linguistic theories used to model natural language (e.g. formal grammars, dependency grammars, etc.). It presents the various natural language processing (NLP) tools available and the statistical models on which they are based. Particular emphasis will be placed on the deep learning methods that constitute the state of the art for most NLP tasks.",
+        "plan": "By the end of this course, participants will have acquired a thorough understanding of the fundamental concepts of NLP. They will be able to apply text preprocessing techniques to clean and organize linguistic data, as well as use pre-trained language models for various tasks such as text classification, text generation, machine translation. Learners will be proficient in the use of popular natural language processing libraries such as NLTK, SpaCy, Transformers. Teaching methods: Each session will include a lecture part during which new concepts will be introduced, followed by a practical work session. Practical work sessions will be direct applications concepts seen in lectures. All teaching materials will be provided to students. CM: 1. Word representations (1.0 h) 2. Language models (1.0 h) 3. Sequence labeling (1.0 h) 4. Sentence classification (1.0 h) 5. Syntactic analysis: constituency parsing (1.0 h) 6. Syntactic analysis and RNN (1.0 h) 7. Machine translation (1.0 h) 8. Machine translations with Seq2seq RNN and attention mechanisms (1.0 h) 9. Le modèle transformer (1.0 h) TP: 1. Word representations (2.0 h) 2. Word embeddings (2.0 h) 3. Sequence labeling (2.0 h) 4. LSTM (2.0 h) 5. RNN language model (2.0 h) 6. Sentiment analysis with RNN (2.0 h) 7. Machine translation (2.0 h) 8. Machine translations with Seq2seq RNN and attention mechanisms (2.0 h) 9. Le modèle transformer (2.0 h) 10. Fine-tuning de transformers génératifs (4.0 h) 11. Retrieval-augmented generation (RAG) (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=22",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad0bf6d1368e56958981c67107ae61c1b3cd29f26d8abf1593a54d84e631cc47"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-AUT-001",
+      "titre": "Systems and Models",
+      "credits": 3,
+      "heures": "18 h de cours, 6 h de travaux dirigés, 12 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=26",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The Systems and Modeling course, part of the first-year core curriculum, aims to equip students with the necessary skills to accurately and effectively represent various types of systems using mathematical models. This facilitates the understanding, analysis, and optimization of systems in diverse contexts. The statespace representation—generally nonlinear—provides a highly generic modeling framework, particularly wellsuited for numerical simulations of system behavior. However, a linearization step is often required afterward, in order to leverage the extensive set of analytical tools available for linear systems. These tools enable the resolution of differential equations, the assessment of system stability, and the analysis of closed-loop systems. In this context, the connection between time-domain and frequency-domain responses is well established, allowing for controller design via frequency-based methods that meet specific time-response specifications for a controlled system.",
+        "plan": "At the end of this first-year course, the student will be able to develop the mathematical model of a system in order to predict its behavior. They will also have acquired the methods required to perform numerical simulations based on this model. Finally, they will master the design of controllers used in feedback control problems. CM: 1. Représentation d’état (1.5 h) 2. Choix des variables d’état et simulation (1.5 h) 3. Linéarisation des équations d’état (1.5 h) 4. Résolution des équations d’état (1.5 h) 5. Transformée de Laplace (1.5 h) 6. Transformée en z (1.5 h) 7. Systèmes discrets (1.5 h) 8. Structure générale d’un système asservi (1.5 h) 9. Approche avec fonctions de transfert (1.5 h) 10. Liens entre réponse temporelle et fréquentielle (1.5 h) 11. Cahier des charges et approche fréquentielle (1.5 h) 12. Correction numérique (1.5 h) TD: 1. TD équation d’état et linéarisation (1.5 h) 2. TD Résolution des équations d’état et transformées (1.5 h) 3. TD diagramme de Nyquist et marges de stabilité (1.5 h) 4. TD correction cascade (1.5 h) TP: 1. TP commande d’un système électromécanique (3.0 h) 2. TP calcul symbolique et systèmes discrets (3.0 h) 3. TP identification avec réponses fréquentielles et temporelles (3.0 h) 4. TP modélisation et réglage de correcteurs (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=26",
+          "consulteLe": "2026-12-23",
+          "sha256": "501b9cc534d63e502175856fc42fe50518718c5476153af103af24bdd1bcc8b6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-001",
+      "titre": "Free Softwares for Engineers",
+      "credits": 1,
+      "heures": "1,5 h de cours, 12 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=10",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course introduces the main tools of the free software world useful to an engineer. It covers the use of bash to interact with the system, the philosophy behind GNU tools and how to combine them (pipelines, IO redirection, etc.). We’ll also take a look at how to combine various tools (git, python, awk, sed, lynx, ffmpeg, make), using them to carry out two projects. Assessment will be based on the practical reports.",
+        "plan": "At the end of this course, students will be able to interact with a Linux computer, invoking and articulating free software tools via a bash-like command interpreter. CM: 1. Introduction à Linux (1.5 h) TP: 1. Linux, Shell, GIT (4.0 h) 2. Eruption solaire (4.0 h) 3. Météo (4.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=10",
+          "consulteLe": "2026-12-23",
+          "sha256": "501b9cc534d63e502175856fc42fe50518718c5476153af103af24bdd1bcc8b6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-002",
+      "titre": "Python for Scientists",
+      "credits": 2,
+      "heures": "4,5 h de cours, 18 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=12",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The aim of this teaching unit is to train students in the tools of the Python ecosystem for scientists. It covers the use of specialized libraries for a number of major themes: scientific computing with Numpy, signal processing with Scipy, managing and processing large volumes of data with pandas, formatting results with matplotlib and an introduction to machine learning with scikit-learn.",
+        "plan": "At the end of this course, students will be able to mobilize the tools of the Python ecosystem for the experimental parts of their scientific activities. CM: 1. Ecosystème python (1.5 h) 2. Calcul scientifique (1.5 h) 3. Gestion de données, visualisation (1.5 h) TP: 1. Manipulation des tableaux et calculs matriciels (3.0 h) 2. Interpolation et optimisation (3.0 h) 3. Traitement du signal : Fourier, convolution, corrélation à la ferme aux animaux (4.0 h) 4. Traitement d’une grande base de données géolocalisées avec pandas (4.0 h) 5. Indicateurs de diversité écologique (4.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=12",
+          "consulteLe": "2026-12-23",
+          "sha256": "501b9cc534d63e502175856fc42fe50518718c5476153af103af24bdd1bcc8b6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-003",
+      "titre": "Introduction to C/C++ Programming",
+      "credits": 4,
+      "heures": "10,5 h de cours, 3 h de travaux dirigés, 28 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=11",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course covers C programming, focusing on execution threading (loops, function calls, recursive functions), memory manipulation (structured types, pointers, stack and heap, binary representations). The first steps towards object-oriented design (encapsulation without the syntax of an object language like C++). This course also covers the topic of separate compilation (headers, external variables, linkage, dynamic libraries, etc.).",
+        "plan": "On completion of this course, students will be able to write, compile and debug C/C++ programs involving the basic elements of the language. CM: 1. Fil d’exécution, pile 1/2 (1.5 h) 2. Fil d’exécution, pile 2/2 (1.5 h) 3. Organiser la mémoire 1/2 (1.5 h) 4. Organiser la mémoire 2/2 (1.5 h) 5. Compilation séparée (1.5 h) 6. Définition de types et encapsulation (1.5 h) 7. STL et smart pointers (1.5 h) TD: 1. Collections 1/2 (1.5 h) 2. Collections 2/2 (1.5 h) TP: 1. Fil d’exécution, pile (4.0 h) 2. Ranges (4.0 h) 3. Simulateur de réseaux de Petri (4.0 h) 4. Rendu graphique de height fields (4.0 h) 5. Rendu graphique de height fields (4.0 h) 6. Finitions des TPs (4.0 h) 7. Finitions des TPs (4.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=11",
+          "consulteLe": "2026-12-23",
+          "sha256": "501b9cc534d63e502175856fc42fe50518718c5476153af103af24bdd1bcc8b6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-004",
+      "titre": "Introduction to Quantum Computing",
+      "credits": 2.5,
+      "heures": "15 h de cours, 4,5 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=24",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This Quantum Programming and Algorithms course offers a comprehensive dive into the fundamentals and practical applications of quantum accelerators. Students will explore contemporary quantum architectures, including the principles of analog and digital architectures, as well as innovations such as hybrid CPU-QPU, NISQ, and LSQ architectures. The course will cover the formalism of qubits and digital quantum programming, highlighting the importance of superposition and entanglement for quantum computations. The principles and methods of measuring results will also be discussed. An introduction to quantum circuits, including basic gates and early circuits, will enable students to understand the practical basics of quantum programming. Using tools such as QFT, Grover, QPE, and QMC, students will explore classical circuits and their applications, while examining the limitations on NISQ architectures. Finally, students will delve into variational circuits and algorithms, including QAOA and Vxx circuits, and study runtime and performance models for QPUs as well as CPU-QPU loops, familiarizing themselves with the orders of magnitude of current runtimes.",
+        "plan": "AA1: Identify basic gates and build initial quantum circuits – AA2: Effectively use tools such as QFT, Grover, QPE, and QMC algorithms to solve engineering problems – AA3: Understand and be able to assess the limitations of NISQ architectures and propose appropriate solutions – AA4: Design and implement variational circuits and algorithms, such as QAOA and Vxx – AA5: Evaluate the performance and execution times of quantum algorithms in various contexts, including QPUs and CPU-QPU loops. CM: 1. Rappels Mathématiques pour l’informatique Quantique (1.5 h) 2. Formalisme le calcul quantique (1/2) (1.5 h) 3. Formalisme pour le calcul quantique (2/2) (1.5 h) 4. Synthèse de circuits et contraintes matérielles (1.5 h) 5. Structure des Algorithmes Quantiques (1/2) (1.5 h) 6. Structure des Algorithmes Quantiques (2/2) (1.5 h) 7. Algorithmes pour les architectures NISQ (QAOA,VQE) (1/2) (1.5 h) 8. Algorithmes pour les architectures NISQ (QAOA,VQE) (2/2) (1.5 h) 9. Algorithmes variationnels et application au machine learning quantique (1/2) (1.5 h) 10. Algorithmes variationnels et application au machine learning quantique (2/2) (1.5 h) TD: 1. TD de formalisme et d’analyse de circuits quantiques (1.5 h) 2. TD de conception d’algorithmes quantiques sur QPU (1.5 h) 3. TD de conception d’algorithmes variationnels sur CPU+QPU (1.5 h) TP: 1. TP de mise en oeuvre de circuits quantiques en qiskit sur simulateur et machines quantiques (3.0 h) 2. TP de conception et mise en oeuvre d’algorithmes quantiques à partir de circuits connus (3.0 h) 3. TP de conception d’une méthode d’optimisation par algorithme variationnel sur CPU+QPU (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=24",
+          "consulteLe": "2026-12-23",
+          "sha256": "7e517f67caa2084cb2eb2a53b537076137a3010ca67eb447b43dd94bbd92fc51"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-005",
+      "titre": "Computer architecture",
+      "credits": 3,
+      "heures": "10,5 h de cours, 3,5 h de travaux dirigés, 20 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=9",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course deals with computer architecture, starting with the transitor and gradually building up the various layers of abstraction to finally reach programming. We’ll see the building blocks of information routing (multiplexer), memory (flip-flops, registers) and information processing (arithmetic and logic units) enabling the creation of data paths and their sequencing. The course ends with the programming of the architecture built in a language close to assembler and the realization of a mini-game, and ends by opening perspectives towards operating systems. All practical exercises will be carried out in Logisim simulation.",
+        "plan": "At the end of this course, students will have an understanding of how a computer works, based on logic gates and flip-flops. In particular, they will be prepared to make the link between what they write in C/C++ and execution on the machine. CM: 1. Codage/Décodage et opérations binaires (1.5 h) 2. Couche physique et couche logique (1.5 h) 3. Chemin de données (1.5 h) 4. Couche ISA et séquenceur microprogrammé (1.5 h) 5. Pile (1.5 h) 6. Programmation (1.5 h) 7. Mémoires, périphériques et interruptions (1.5 h) TD: 1. Architecture ARM (3.5 h) TP: 1. Séquenceur manuel (4.0 h) 2. Séquenceur microprogrammé (4.0 h) 3. Pile et appel de routines (4.0 h) 4. Interruptions (4.0 h) 5. Programmation assembleur et ordonnancement (4.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=9",
+          "consulteLe": "2026-12-23",
+          "sha256": "501b9cc534d63e502175856fc42fe50518718c5476153af103af24bdd1bcc8b6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-006",
+      "titre": "Relational Databases",
+      "credits": 2,
+      "heures": "4,5 h de cours, 1,5 h de travaux dirigés, 10,5 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=23",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course builds on the knowledge acquired in previous years to enable students to design effective database schemas and use relational database management systems (RDBMS). Topics include the entityrelationship model and its translation into the relational model (both systematic and heuristic approaches), functional dependencies, normalization (up to 3NF), SQL (except DCL), practice with 2 RDBMS, transactions, indexes, interacting with a database from within a program, SQL injection and parameterized queries, and an introduction to Object-Relational Mapping (ORM).",
+        "plan": "By the end of the course, students will be able to model a data system in relational form, implement the model, and manipulate the associated SQL database from within a program. CM: 1. Modélisation (1.5 h) 2. SQL (1.5 h) 3. ORM (1.5 h) TD: 1. Modélisation (1.5 h) TP: 1. SQL (1.5 h) 2. Python (1.5 h) 3. ORM (1.5 h) 4. ouverture (3.0 h) 5. mini projet (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=23",
+          "consulteLe": "2026-12-23",
+          "sha256": "501b9cc534d63e502175856fc42fe50518718c5476153af103af24bdd1bcc8b6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-007",
+      "titre": "C++ programming",
+      "credits": 3,
+      "heures": "15 h de cours, 24 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=20",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The purpose of this course is to cover the main concepts of programming in C++ (C++20 and later). We will introduce the advantages of strong typing, the object-oriented approach (encapsulation and inheritance, operator overloading, etc.), generic programming (templates, concepts), and the functional approach (function manipulation and lambda functions). All of this will be illustrated using the STL (iterators, ranges) during practical work.",
+        "plan": "By the end of this course, students will have acquired more advanced skills in C++, based on object-oriented programming, functional programming, and generic programming, with the various features offered by the latest versions of the language (ranges, concepts, etc.). CM: 1. Types et mémoire (1.5 h) 2. Syntaxe (1.5 h) 3. Goodies (1.5 h) 4. Heritage (1.5 h) 5. Fonctions (1.5 h) 6. Exceptions (1.5 h) 7. Templates 1/4 (1.5 h) 8. Templates 2/4 (1.5 h) 9. Templates 3/4 (1.5 h) 10. Templates 4/4 (1.5 h) TP: 1. Heritage (4.0 h) 2. Fonctions (4.0 h) 3. Finalisation (4.0 h) 4. Templates 1/3 (4.0 h) 5. Templates 2/3 (4.0 h) 6. Templates 3/3 (4.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=20",
+          "consulteLe": "2026-12-23",
+          "sha256": "501b9cc534d63e502175856fc42fe50518718c5476153af103af24bdd1bcc8b6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-008",
+      "titre": "Computer Networking",
+      "credits": 2.5,
+      "heures": "12 h de cours, 3 h de travaux dirigés, 10,5 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=22",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course introduces students to the fundamentals of computer networks, with a particular focus on the Internet. It covers key concepts such as protocols and protocol stacks, as well as the various layers involved in network operation. Students will develop an awareness that network security is addressed at every layer. Several protocols (IP, HTTP, POP, etc.) will be explored in greater depth during lab sessions, and students will gain hands-on experience with the Socket API. Finally, seminars will encourage critical thinking on the governance and geopolitical dimensions of modern networks.",
+        "plan": "By the end of this course, students will understand the importance of layered architectures, be familiar with the purpose of each layer in the Internet model, and recognize some of the common solutions implemented at each level. CM: 1. concepts fondamentaux 1 (1.5 h) 2. concepts fondamentaux 2 (1.5 h) 3. couche liaison de données (1.5 h) 4. couche réseau (1.5 h) 5. couche transport (1.5 h) 6. couche application (1.5 h) 7. séminaire : aspects géopolitiques du DNS (1.5 h) 8. séminaire : administration d’un réseau (1.5 h) TD: 1. protocole du bit alterné (1.5 h) 2. adressage (1.5 h) TP: 1. QoS, analyse de trame (1.5 h) 2. couche liaison de données (1.5 h) 3. routage sur simulateur (1.5 h) 4. couche transport (1.5 h) 5. client/serveur (1.5 h) 6. mail (1.5 h) 7. HTTP (1.5 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=22",
+          "consulteLe": "2026-12-23",
+          "sha256": "501b9cc534d63e502175856fc42fe50518718c5476153af103af24bdd1bcc8b6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-009",
+      "titre": "Data structures and algorithms",
+      "credits": 4,
+      "heures": "19,5 h de cours, 6 h de travaux dirigés, 16 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=28",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This introductory course presents fundamental algorithms and data structures, as well as generic methods for efficiently solving computational problems. After a general introduction to algorithms and the concept of complexity, certain data structures are presented for their usefulness, such as hash tables, trees (particularly search trees), graphs, heaps, etc. Generic solution methods are then introduced through various examples, such as the divide-and-conquer principle, dynamic programming, and the class of greedy algorithms. Reference algorithms on graphs (Prim, Ford Fulkerson, Dijkstra, etc.) are presented in this context. The rest of the course deals with solving NP-hard problems using exact solution techniques (backtracking, branch-andbound) and approximate techniques (polynomial time approximation schemes). The course concludes with the NPC class and the P=NP conjecture. The tutorials complement the various chapters of the course, focusing on specific problems. The practical work involves a project to design road navigation software spread over four sessions, drawing on all the chapters of the course.",
+        "plan": "At the end of this course, students will be able to identify the temporal and spatial complexities of an algorithm and place them in a hierarchy of complexity classes in order to evaluate their efficiency. They will be able to implement various generic techniques (dynamic programming, greedy algorithms, divide and conquer, etc.) to design an algorithm that is efficient in terms of complexity. Finally, they will be able to recognize the intrinsic difficulties of NP-hard problems and, where appropriate, use approximation algorithms rather than seeking an exact solution. CM: 1. Introduction 1/2 (1.5 h) 2. Introduction 2/2 (1.5 h) 3. Problème de recherche et structures de données associatives 1/2 (1.5 h) 4. Problème de recherche et structures de données associatives 2/2 (1.5 h) 5. Graphes et parcours (1.5 h) 6. Diviser pour régner (1.5 h) 7. Programmation dynamique (1.5 h) 8. Tas binaire et programmation dynamique (suite) (1.5 h) 9. Algorithmes gloutons 1/2 (1.5 h) 10. Algorithmes gloutons 2/2 (1.5 h) 11. Problèmes NP-difficiles 1/2 (1.5 h) 12. Problèmes NP-difficiles 2/2 (1.5 h) 13. Problèmes NP-complets (1.5 h) TD: 1. Calcul de complexités (1.5 h) 2. Graphes bipartis (1.5 h) 3. Programmation dynamique (1.5 h) 4. Problèmes NPC et algorithme d’approximation (1.5 h) TP: 1. Implémentation des graphes (4.0 h) 2. Algorithmes géométriques (4.0 h) 3. Plus court chemin dans un graphe (4.0 h) 4. Problème du voyageur du commerce (4.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=28",
+          "consulteLe": "2026-12-23",
+          "sha256": "501b9cc534d63e502175856fc42fe50518718c5476153af103af24bdd1bcc8b6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-010",
+      "titre": "Operating Systems",
+      "credits": 3,
+      "heures": "15 h de cours, 16 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=21",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course introduces the concept of operating systems, illustrated through Linux and C++ (using the STL). It covers the main components of operating systems, including process execution management, memory management, hardware management, and user management, as well as the mechanisms used to coordinate them (I/O, inter-process communication, and thread synchronization). The course also addresses containerization and virtualization technologies.",
+        "plan": "At the end of this course, students will have been introduced to the main concepts related to operating systems, enabling them to approach system administration as well as the invocation of system calls in their software development projects. CM: 1. Introductions (1.5 h) 2. Les processus et Threads (1.5 h) 3. Ordonnancement des processus, communication inter-processus (1.5 h) 4. Mémoire (1.5 h) 5. Les fichiers et les entrées-sorties (1.5 h) 6. Communication inter processus (IPC) (1.5 h) 7. Synchronisation de threads 1/2 (1.5 h) 8. Synchronisation de threads 2/2 (1.5 h) 9. Gestion des utilisateurs (1.5 h) 10. Virtualisation/Conteneurisation (1.5 h) TP: 1. Manipulations du système (4.0 h) 2. Threads 1/2 (4.0 h) 3. Threads 2/2 (4.0 h) 4. Docker (4.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=21",
+          "consulteLe": "2026-12-23",
+          "sha256": "501b9cc534d63e502175856fc42fe50518718c5476153af103af24bdd1bcc8b6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-011",
+      "titre": "Software engineering",
+      "credits": 3,
+      "heures": "12 h de cours, 9 h de travaux dirigés, 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=11",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course covers the methods and tools used to support the different phases of the software development lifecycle. It is divided into three parts: (1) Software modeling and architecture: UML and architectural design patterns; (2) Software quality: criteria, various types of testing and measurement, and testing strategies; and (3) Software project management: software lifecycles, agile methodologies, and DevOps.",
+        "plan": "At the end of this course, students will have learned the main concepts related to software development methods (agile methodologies, design patterns, software testing, etc.). CM: 1. introduction au génie logiciel (1.5 h) 2. modélisation et diagrammes UML (1.5 h) 3. test et qualité des logiciels (3.0 h) 4. patrons de conception (3.0 h) 5. intégration continue (1.5 h) 6. gestion de projet logiciel (1.5 h) TD: 1. modélisation UML (1.5 h) 2. modélisation UML (1.5 h) 3. test des logiciels (1.5 h) 4. système à refactorer - patron de conception (1.5 h) 5. intégration continue (1.5 h) 6. méthodes agiles - Scrum (1.5 h) TP: 1. UML (3.0 h) 2. refactoring par application de patrons et test (3.0 h) 3. intégration continue (3.0 h) 4. gestion de projet logiciel avec Scrum (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=11",
+          "consulteLe": "2026-12-23",
+          "sha256": "7e517f67caa2084cb2eb2a53b537076137a3010ca67eb447b43dd94bbd92fc51"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-012",
+      "titre": "HPC on a single computing node",
+      "credits": 2,
+      "heures": "9 h de cours, 3 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=8",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Parallel computing on a multi-core computer using multithreading, vectorization, and serial optimization. This course presents the generic architecture of modern CPUs (multi-core, SIMD units, cache hierarchy), then efficient memory access management to effectively exploit caches, then loop vectorization to take advantage of SIMD units, and finally multithreading with OpenMP to exploit all the cores of the machine. Aspects of parallel programming and algorithms form the core of the course, accompanied by concepts of performance measurement and analysis.",
+        "plan": "CM: 1. Cours d’architecture des CPU multi-coeurs et des caches (1.5 h) 2. Cours de compilation optimisée et de vectorisation (1.5 h) 3. Cours de mesure et d’analyse de performances (1.5 h) 4. Cours d’OpenMP et de bibliothèques BLAS 1/2 (1.5 h) 5. Cours d’OpenMP et de bibliothèques BLAS 2/2 (1.5 h) 6. Cours d’algorithmique parallèle (1.5 h) TD: 1. TD d’optimisation sérielle et de vectorisation (1.5 h) 2. TD de programmation OpenMP (1.5 h) TP: 1. TP d’optimisation sérielle et de vectorisation (3.0 h) 2. TP de programmation OpenMP (3.0 h) 3. TP d’algorithmique et de programmation parallèle optimisée (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=8",
+          "consulteLe": "2026-12-23",
+          "sha256": "7e517f67caa2084cb2eb2a53b537076137a3010ca67eb447b43dd94bbd92fc51"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-013",
+      "titre": "Operations research",
+      "credits": 2,
+      "heures": "6 h de cours, 12 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=13",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course is an introduction to combinatorial optimization problems in the applied context of operations research. The latter covers formal optimization methods useful to organizations (companies, etc.) for making rational decisions, whether in logistics, strategy (investment plans, etc.), economics, etc. This course and the optimization course are inseparable in the sense that they divide up the presentation of the various optimization techniques between them, depending on the nature of the problems these techniques solve: while the optimization course focuses on numerical analysis methods that optimize a continuous function defined in a Euclidean space, RECHOP addresses combinatorial optimization problems in a discrete space, the solution of which is more algorithmic. As a result, this course places a strong emphasis on algorithms and their complexity and can therefore be seen as an extension of the first-year course “Data Structures and Algorithms” (DSA). The course will begin by addressing combinatorial problems within the very general framework of constraint programming. We will then focus on instances of problems for which a polynomial-time solution exists, such as dynamic programming or graph matching problems. We will also develop efficient approximation algorithms for the difficult problem of integer linear programming after linear programming has been covered in the optimization course, thus linking the two courses.",
+        "plan": "At the end of this course, students will have a general understanding of the types of problems encountered in operational research. They will be able to formalize an operational research requirement and recognize the precise nature of the underlying combinatorial problem. Where appropriate, they will be able to match this combinatorial problem with a suitable solution technique. CM: 1. Programmation par contraintes (1.5 h) 2. Problèmes d’optimisation temporelle. Programmation dynamique (1.5 h) 3. Problème d’affectations: couplage de graphes et mariages stables (1.5 h) 4. Programmation linéaire entière (1.5 h) TP: 1. Programmation par contraintes (3.0 h) 2. Programmation dynamique (3.0 h) 3. Problèmes de couplage (3.0 h) 4. Programmation linéaire entière (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=13",
+          "consulteLe": "2026-12-23",
+          "sha256": "7e517f67caa2084cb2eb2a53b537076137a3010ca67eb447b43dd94bbd92fc51"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-014",
+      "titre": "Langage processing",
+      "credits": 2,
+      "heures": "7,5 h de cours, 4,5 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=12",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective is to introduce the concepts of language theory and put them into practice so that students fully understand and see the value of these concepts in dealing with concrete problems. We will cover regular languages, grammars, and how a compiler works.",
+        "plan": "By the end of this course, students will have understood the relevance of language theory in computer science. CM: 1. Expressions régulières, langage reconnu par un automate 1/2 (1.5 h) 2. Expressions régulières, langage reconnu par un automate 2/2 (1.5 h) 3. Grammaires (1.5 h) 4. Descente récursive, parseur LL (1.5 h) 5. Fonctionnement d’un compilateur (1.5 h) TD: 1. Grammaires (1.5 h) 2. Descente récursive, parseur LL (1.5 h) 3. Compilation (1.5 h) TP: 1. Reconnaissance de tokens dans un document (3.0 h) 2. Evaluation d’expressions arithmétiques (3.0 h) 3. Mise en oeuvre du compilateur sur machine (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=12",
+          "consulteLe": "2026-12-23",
+          "sha256": "7e517f67caa2084cb2eb2a53b537076137a3010ca67eb447b43dd94bbd92fc51"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-015",
+      "titre": "Application Architectures",
+      "credits": 3,
+      "heures": "12 h de cours, 1,5 h de travaux dirigés, 24,5 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=22",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course provides an overview of application architectures (historical background, principles, benefits and limitations, usage contexts, etc.). Two architectures will be examined in greater depth: REST architecture (with OpenAPI) and message-oriented middleware (MOM)–based architectures (Kafka). Students will be introduced to fault tolerance and scalability issues, and will discover a deployment solution (Kubernetes).",
+        "plan": "By the end of this course, students will be able to analyze an architectural proposal and implement and deploy two standard architectures in a simple context. CM: 1. panorama des architectures applicatives 1/2 (1.5 h) 2. panorama des architectures applicatives 2/2 (1.5 h) 3. architecture REST, OpenAPI (1.5 h) 4. architecture basée sur les MOM (Kafka) (1.5 h) 5. tolérance aux pannes, passage à l’échelle et déploiement (K8s) 1/2 (1.5 h) 6. tolérance aux pannes, passage à l’échelle et déploiement (K8s) 2/2 (1.5 h) 7. cloud 1/2 (1.5 h) 8. cloud 2/2 (1.5 h) TD: 1. études de cas architecture (1.5 h) TP: 1. client REST (3.0 h) 2. serveur REST (3.0 h) 3. tests avec SoapUI (3.0 h) 4. graphQL (1.5 h) 5. tuto Kafka (4.0 h) 6. Kubernetes (4.0 h) 7. cloud 1/2 (3.0 h) 8. cloud 2/2 (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=22",
+          "consulteLe": "2026-12-23",
+          "sha256": "7e517f67caa2084cb2eb2a53b537076137a3010ca67eb447b43dd94bbd92fc51"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-016",
+      "titre": "Programming paradigms",
+      "credits": 2.5,
+      "heures": "14 h de cours, 14 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=26",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course covers different programming paradigms by introducing different languages that are strongly influenced by these paradigms. We will draw on functional languages such as Haskell and Ocaml for functional approaches (the concepts of type inference and lazy evaluation), Prolog for logic programming, and LISP for construction through the calculation of executable expressions...",
+        "plan": "At the end of this course, students will have learned to think about programming in ways other than traditional methods. They will be able to recognize these paradigms when they arise implicitly and apply appropriate solutions (for example, recognizing a functional approach learned in Caml in recursive template designs in C++, recognizing a logical programming paradigm in makefiles, etc.). The idea is also to be able to propose elegant solutions to certain problems without being dependent on the structure of the language used (e.g., implementing a lazy approach in C++). CM: 1. Cours-1 (2.0 h) 2. Cours-2 (2.0 h) 3. Cours-3 (2.0 h) 4. Cours-4 (2.0 h) 5. Cours-5 (2.0 h) 6. Cours-6 (2.0 h) 7. Cours-7 (2.0 h) TP: 1. TP-1 (2.0 h) 2. TP-2 (2.0 h) 3. TP-3 (2.0 h) 4. TP-4 (2.0 h) 5. TP-5 (2.0 h) 6. TP-6 (2.0 h) 7. TP-7 (2.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=26",
+          "consulteLe": "2026-12-23",
+          "sha256": "7e517f67caa2084cb2eb2a53b537076137a3010ca67eb447b43dd94bbd92fc51"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-017",
+      "titre": "Autonomous robotics",
+      "credits": 2.5,
+      "heures": "15 h de cours, 3 h de travaux dirigés, 22,5 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=28",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course will introduce the field of autonomous robotics (vehicle driving, exploration and inspection robots, etc.) by showing how this issue integrates a wide range of technologies (localization (SLAM), point clouds, planning, pattern recognition) and how this integration is achieved at the system level (illustrations with ROS). The laboratory work associated with the course will be carried out on the robots of the Metz campus robotics platform and in simulation. This work will provide an opportunity to integrate different machine learning and signal processing techniques on robots moving in their environment. The course and practical applications will allow students to discover these techniques in real-world cases.",
+        "plan": "At the end of this course, students will be familiar with ROS and the key concepts of autonomous robotics. They will have experienced the difficulty of coupling information processing with a system operating in a real environment and will have gained experience in implementing solutions, guided by the methodology induced by ROS. Teaching methods: The lectures introduce the essential concepts and algorithms for autonomous robotics (13.5 HPE), supplemented by tutorials (3 HPE) and extensively supported by practical work in simulation and on real platforms (22.5 HPE). CM: 1. Intro (1.5 h) 2. Introduction à ROS (1.5 h) 3. Rappels de probabilités (1.5 h) 4. Estimation d’état (1.5 h) 5. Localisation (1.5 h) 6. Carto + SLAM (1.5 h) 7. Planif (1.5 h) 8. Navigation (1.5 h) 9. Architecture et interaction (1.5 h) 10. Robotique et réseaux de neurones (1.5 h) TD: 1. Filtres de Kalman (1.5 h) 2. Localisation (1.5 h) TP: 1. ROS et simulation (3.0 h) 2. Filtre de Kalman et estimation d’état (1.5 h) 3. Localisation (3.0 h) 4. Carto + SLAM (3.0 h) 5. Path planning (3.0 h) 6. Path following (3.0 h) 7. Navigation et robots réels (3.0 h) 8. Integration (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=28",
+          "consulteLe": "2026-12-23",
+          "sha256": "7e517f67caa2084cb2eb2a53b537076137a3010ca67eb447b43dd94bbd92fc51"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-018",
+      "titre": "Advanced databases",
+      "credits": 2,
+      "heures": "9 h de cours, 3 h de travaux dirigés, 6 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=21",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "CM: 1. Cours d’indexation et d’optimisation d’une BdD relationelle (1.5 h) 2. Cours de principes et d’exemples d’ORM (1.5 h) 3. Cours d’introduction aux BdD NoSQL : émergence et types de bases) (1.5 h) 4. Cours d’introduction aux BdD NoSQL : mécanismes, construction de bases, déploiement) (1.5 h) 5. Cours de présentation de MongoDB (1.5 h) 6. Cours sur la nécessité du nettoyage et de la préparation des données (1.5 h) TD: 1. TD d’optimisation d’une BdD relationelle (1.5 h) 2. TD de préparation des données en MongoDB (1.5 h) TP: 1. TP d’optimisation d’une BdD relationelle (3.0 h) 2. TP d’interrogation d’une BdD MongoDB (3.0 h)",
+        "plan": null,
+        "langue": "fr",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=21",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad0bf6d1368e56958981c67107ae61c1b3cd29f26d8abf1593a54d84e631cc47"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-019",
+      "titre": "Cybersecurity elements",
+      "credits": 2.5,
+      "heures": "13,5 h de cours, 16 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=6",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Security concepts (confidentiality, integrity, availability, authentication, encryption, vulnerability, denial of service, etc. essential vocabulary), cryptography (theory, important algorithms AES, RSA), network security (firewalls, VPN), software security (security of C and Java languages), operating system security (password management, Active Directory, OS protection mechanisms), web security (injections, XSS, ...), risk analysis (EBIOS, PCA, PRA). Possibly blockchain and virology.",
+        "plan": "Without becoming cybersecurity experts, students will have gained a solid overview of the field by the end of this course, which they can then use as a basis for further study. CM: 1. Cours-1 (1.5 h) 2. Cours-2 (1.5 h) 3. Cours-3 (1.5 h) 4. Cours-4 (1.5 h) 5. Cours-5 (1.5 h) 6. Cours-6 (1.5 h) 7. Cours-7 (1.5 h) 8. Cours-8 (1.5 h) 9. Cours-9 (1.5 h) TP: 1. TP-1 (4.0 h) 2. TP-2 (4.0 h) 3. TP-3 (4.0 h) 4. TP-4 (4.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=6",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad0bf6d1368e56958981c67107ae61c1b3cd29f26d8abf1593a54d84e631cc47"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-020",
+      "titre": "HPC-HPDA on clusters of multi-cores",
+      "credits": 2.5,
+      "heures": "10,5 h de cours, 1,5 h de travaux dirigés, 15 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=4",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Programming in MPI+multithreading and use of a multi-core PC cluster for high-performance computing (HPC) and high-performance data analysis. Study of point-to-point and collective MPI communications, mechanisms for controlling the deployment of MPI+multithreading applications on multi-core node clusters. Distributed algorithms for 1D, 2D, and hypercubic problems, synchronous and asynchronous distributed algorithms. Learning how to submit distributed applications in batch mode. Review of performance metrics (speedup, efficiency, size up, scale up) and theoretical performance models; case studies. Implementation on linear algebra problems (HPC), then on a data clustering problem (HPDA), with measurement and analysis of performance and scalability.",
+        "plan": "At the end of this course, students will be able to design distributed algorithms that combine message passing between processes on different computing nodes and multithreaded programming through memory sharing within a process. They will be able to deploy these hybrid codes on multi-core node clusters, search for the most efficient deployments, and measure and analyze their performance. They will have applied this knowledge to traditional HPC calculations and to a less conventional AI problem. In both cases, they will have faced a problem of “scaling” their codes. CM: 1. Cours d’architectures distribuées (1.5 h) 2. Programmation MPI en comm pt-a-pt (1.5 h) 3. Programmation MPI en comm collectives (1.5 h) 4. Déploiement d’application MPI sur cluster de multi-coeurs (1.5 h) 5. Rappels de métriques de performance, et modèles de performances théoriques (1.5 h) 6. Algorithmique et programmation distribuée synchrone (1.5 h) 7. Algorithmique et programmation distribuée asynchrone (1.5 h) TD: 1. TD-MPI-Clustering (1.5 h) TP: 1. TP-MPI pb 1D synchrone en MPI+OpenMP et déploiement (3.0 h) 2. TP-MPI pb 2D synchrone en MPI+OpenMP et déploiement (3.0 h) 3. TP-MPI pb asynchrone en MPI+OpenMP et déploiement (3.0 h) 4. TP-MPI-Clustering - part 1 (3.0 h) 5. TP-MPI-Clustering - part 2 (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=4",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad0bf6d1368e56958981c67107ae61c1b3cd29f26d8abf1593a54d84e631cc47"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-021",
+      "titre": "Deductive systems logic",
+      "credits": 2,
+      "heures": "12 h de cours, 3 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=5",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The objective is to present logic as a modeling tool, to show that it can be used to solve problems without coding in a traditional programming language, and that it can also be used to model the semantics of programs and prove correctness and termination, which leads to the third block: specification/verification/proof. We will cover SAT and SMT solvers and program proof, with practical implementation exercises.",
+        "plan": "At the end of this course, students will have made the connection between the theoretical aspects of logic and computer science, paving the way for certified computer science. CM: 1. Leçon de choses 1/2 (1.5 h) 2. Leçon de choses 2/2 (1.5 h) 3. Logique propositionnelle, fonctionnement d’un solveur SAT 1/2 (1.5 h) 4. Logique propositionnelle, fonctionnement d’un solveur SAT 2/2 (1.5 h) 5. Extension avec des types, notion de théorie, fonctionnement d’un SMT 1/2 (1.5 h) 6. Extension avec des types, notion de théorie, fonctionnement d’un SMT 2/2 (1.5 h) 7. Logique de Hoare: logique sur les types du langage de programmation. (1.5 h) 8. Calcul des plus faibles préconditions (WP), chainage, obligations de preuves. (1.5 h) TD: 1. Logique de Hoare (1.5 h) 2. Exemple de dérivation (1.5 h) TP: 1. Ecriture d’un solveur SAT (3.0 h) 2. Utilisation de Z3 (3.0 h) 3. Outil Why3, exemple avec un calcul sur des entiers. (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=5",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad0bf6d1368e56958981c67107ae61c1b3cd29f26d8abf1593a54d84e631cc47"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-022",
+      "titre": "Mobile Applications: Strategies and Implementation",
+      "credits": 2.5,
+      "heures": "6 h de cours, 19 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=3",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is an introduction to mobile application development. It presents different strategies for mobile development (native, web and progressive web apps, hybrid, MBaaS), along with the associated publishing options, and illustrates two of these strategies through hands-on implementation (currently planned: native development with Android and hybrid development with Flutter).",
+        "plan": "By the end of this course, students will be able to select a mobile application development strategy and develop simple applications using two different approaches. CM: 1. introduction : les différentes stratégies pour le mobile 1/2 (1.5 h) 2. introduction : les différentes stratégies pour le mobile 2/2 (1.5 h) 3. introduction à Android (1.5 h) 4. introduction à Flutter (1.5 h) TP: 1. développement natif (3.0 h) 2. développement natif (4.0 h) 3. développement cross-platform (3.0 h) 4. développement cross-platform (4.0 h) 5. processus de test et publication (2.0 h) 6. processus de test et publication (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=3",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad0bf6d1368e56958981c67107ae61c1b3cd29f26d8abf1593a54d84e631cc47"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-023",
+      "titre": "Safe software Development",
+      "credits": 2.5,
+      "heures": "13,5 h de cours, 7,5 h de travaux dirigés, 6 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=12",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course will enable students to discover the basic concepts of the formal Event-B method through modeling and proof activities using Atelier Rodin, the main IDE for the Event-B method. The application of a top-down specification approach will enable students to use refinement, which is one of the basic operations of the Event-B method, and automatically generate verified C code that complies with the initial specification. The animation of Event-B models using the ProB tool is also covered. Finally, to cover the verification needs of existing critical code, formal verification techniques will also be presented and put into practice with the WP and MetAcsl plugins of the Frama-C platform.",
+        "plan": "At the end of this course, students will be able to apply a complete critical software development process, from specification to automatic source code generation. CM: 1. Introduction à la méthode Event-B (1.5 h) 2. L’activité de preuve dans la méthode Event-B (1.5 h) 3. Le raffinement d’un modèle Event-B (1.5 h) 4. Introduction au Model-Checking (1.5 h) 5. Validation d’une spécification Event-B par Model-Checking (1.5 h) 6. Spécification et vérification formelle avec Frama-C/WP 1/2 (1.5 h) 7. Spécification et vérification formelle avec Frama-C/WP 2/2 (1.5 h) 8. Vérification formelle de propriété de sécurité avec Frama-C/MetAcsl 1/2 (1.5 h) 9. Vérification formelle de propriété de sécurité avec Frama-C/MetAcsl 2/2 (1.5 h) TD: 1. Introduction à la méthode Event-B (1.5 h) 2. L’activité de preuve dans la méthode Event-B (1.5 h) 3. Le raffinement d’un modèle Event-B (1.5 h) 4. Introduction au Model-Checking (1.5 h) 5. Validation d’une spécification Event-B par Model-Checking (1.5 h) TP: 1. Etude de cas - s1 (3.0 h) 2. Etude de cas - s2 (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=12",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad0bf6d1368e56958981c67107ae61c1b3cd29f26d8abf1593a54d84e631cc47"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-INF-024",
+      "titre": "Web technologies",
+      "credits": 2.5,
+      "heures": "9 h de cours, 17 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=11",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course focuses on the design and creation of dynamic websites. For the frontend part, we will introduce HTML, CSS, and JavaScript, which are used to structure web pages. On the backend side, we will present the MVC architecture through a 3-tier application accessing a MySQL database. Access to the DBMS will be via an ORM. A web application development framework will also be presented. On the development side, continuous integration and deployment tools will be implemented. The web application will be deployed in the cloud.",
+        "plan": "At the end of this course, students will have acquired basic knowledge of web technologies and will be able to manage and/or carry out a web application development project on both the frontend and backend sides. CM: 1. Concepts de base des applications Web (1.5 h) 2. Langages utilisés côté client (1.5 h) 3. L’authentification (session et cookies) (1.5 h) 4. Les Architecture 3-tiers et le modèle MVC (1.5 h) 5. Présentation d’un framework de développement d’applications Web (1.5 h) 6. Intégration continue et déploiement d’une application Web dans le cloud (1.5 h) TP: 1. Développement de la partie frontend d’une application (4.0 h) 2. L’authentification (session et cookies) (3.0 h) 3. Les Architecture 3-tiers et le modèle MVC (3.0 h) 4. Développement de la partie backend d’une application et présentation d’un framework de développement d’applications Web (3.0 h) 5. Intégration continue (qualité du code, tests) et déploiement d’une application Web dans le cloud (4.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-3A-en.pdf#page=11",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad0bf6d1368e56958981c67107ae61c1b3cd29f26d8abf1593a54d84e631cc47"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-MAT-001",
+      "titre": "Mathematics for Engineers",
+      "credits": 3,
+      "heures": "18 h de cours, 15 h de travaux dirigés au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=3",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "In this course, students are expected to acquire and master the formalisms, concepts, and mathematical results used in modeling physical systems or phenomena and engineering sciences. This particularly includes an advanced level in linear algebra and a thorough understanding of measure theory, Lebesgue integration, Fourier transform, and differential calculus.",
+        "plan": "By the end of this course, students will master the formalisms, concepts, and mathematical results used in modeling physical systems or phenomena and engineering sciences. They will have an advanced level in linear algebra and a thorough knowledge of measure theory, Lebesgue integration, Fourier transform, and differential calculus. CM: 1. Rappels et compléments d’algèbre linéaire 1/2 (1.5 h) 2. Rappels et compléments d’algèbre linéaire 2/2 (1.5 h) 3. Calcul différentiel 1/2 (1.5 h) 4. Calcul différentiel 2/2 (1.5 h) 5. Théorie de la mesure, intégrale de Lebesgue 1/2 (1.5 h) 6. Théorie de la mesure, intégrale de Lebesgue 2/2 (1.5 h) 7. Mesures sur des espaces produits (1/2) (1.5 h) 8. Mesures sur des espaces produits (2/2) (1.5 h) 9. Espaces vectoriels normés 1/2 (1.5 h) 10. Espaces vectoriels normés 2/2 (1.5 h) 11. Transformation de Fourier 1/2 (1.5 h) 12. Transformation de Fourier 2/2 (1.5 h) TD: 1. Rappels et compléments d’algèbre linéaire 1/2 (1.5 h) 2. Rappels et compléments d’algèbre linéaire 2/2 (1.5 h) 3. Calcul différentiel (1.5 h) 4. Théorie de la mesure, intégrale de Lebesgue 1/2 (1.5 h) 5. Théorie de la mesure, intégrale de Lebesgue 2/2 (1.5 h) 6. Mesures sur des espaces produits (1/2) (1.5 h) 7. Mesures sur des espaces produits (2/2) (1.5 h) 8. Espaces vectoriels normés (1.5 h) 9. Transformation de Fourier 1/2 (1.5 h) 10. Transformation de Fourier 2/2 (1.5 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=3",
+          "consulteLe": "2026-12-23",
+          "sha256": "501b9cc534d63e502175856fc42fe50518718c5476153af103af24bdd1bcc8b6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-MAT-002",
+      "titre": "Probability",
+      "credits": 3,
+      "heures": "12 h de cours, 10,5 h de travaux dirigés au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=5",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "By the end of the core curriculum course in probability, students will have mastered the concepts of random experiments, probability spaces, probability distributions, random variables (RVs), conditioning, and independence of RVs. They will be able to construct an appropriate probability space for a given random experiment (and vice versa), compute and use moments of real or complex RVs, recognize and utilize the Hilbert space structure of second-order complex RVs, and identify and apply various representations of probability distributions (cumulative distribution function, probability density function, characteristic functions, etc.). They will be able to recognize and apply common probability distribution models (Bernoulli, binomial, Poisson, Gaussian, etc.), as well as understand and use the different modes of convergence for sequences of random variables. Finally, they will be able to justify and apply the fundamental theorems of probability theory (Central Limit Theorem, Law of Large Numbers, etc.), and understand and use the concept of conditional expectation.",
+        "plan": "By the end of this course, students will be able to: use the concepts of random experiments, probability spaces, probability distributions, random variables (RVs), conditioning, and independence of RVs; construct an appropriate probability space for a given random experiment and vice versa; compute and use moments of real or complex RVs; recognize and utilize the Hilbert space structure of second-order complex RVs; identify and apply different representations of probability distributions (cumulative distribution function, probability density function, characteristic functions, etc.); identify common probability distribution models (Bernoulli, binomial, Poisson, Gaussian, etc.); recognize and use the different types of convergence for sequences of RVs; justify and apply the fundamental theorems of probability theory (Central Limit Theorem, Law of Large Numbers, etc.); and understand and apply the concept of conditional expectation. CM: 1. Introdution aux espaces probabilisés 1/2 (1.5 h) 2. Introdution aux espaces probabilisés 2/2 (1.5 h) 3. Moments des variables aléatoires 1/2 (1.5 h) 4. Moments des variables aléatoires 2/2 (1.5 h) 5. Fonctions caractéristiques et suites de VA indépendantes 1/2 (1.5 h) 6. Fonctions caractéristiques et suites de VA indépendantes 2/2 (1.5 h) 7. Loi et espérance conditionnelle 1/2 (1.5 h) 8. Loi et espérance conditionnelle 2/2 (1.5 h) TD: 1. Introdution aux espaces probabilisés (1.5 h) 2. Moments des variables aléatoires 1/2 (1.5 h) 3. Moments des variables aléatoires 2/2 (1.5 h) 4. Fonctions caractéristiques et suites de VA indépendantes 1/2 (1.5 h) 5. Fonctions caractéristiques et suites de VA indépendantes 2/2 (1.5 h) 6. Loi et espérance conditionnelle 1/2 (1.5 h) 7. Loi et espérance conditionnelle 2/2 (1.5 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=5",
+          "consulteLe": "2026-12-23",
+          "sha256": "501b9cc534d63e502175856fc42fe50518718c5476153af103af24bdd1bcc8b6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-MAT-003",
+      "titre": "Statistics",
+      "credits": 2,
+      "heures": "12 h de cours, 9 h de travaux dirigés, 3 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=25",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "In this course, students will acquire the mathematical, methodological, and computational foundations necessary to perform inference on the underlying probability distribution from observations of a random phenomenon (the data). This will enable them to analyze past phenomena or make forecasts for future events of a similar nature. To achieve this, students will learn the basic formalisms, concepts, and results of mathematical statistics. This includes, in particular, the definition of statistical models, the principles of estimation theory (maximum likelihood estimator, Bayesian estimator, etc.), and hypothesis testing theory (Neyman-Pearson test, chi-squared test, Kolmogorov-Smirnov test, etc.).",
+        "plan": "By the end of this course, students will have acquired a comprehensive set of mathematical, methodological, and computational skills essential for conducting in-depth statistical analyses based on observations of random phenomena (data). They will be able to draw inferences about the underlying probability distribution, enabling them to analyze past events and make forecasts about future events of a similar nature. Participants will have developed a solid understanding of the foundations of mathematical statistics, including the creation and definition of statistical models. They will be familiar with the core principles of estimation theory, using techniques such as the maximum likelihood estimator and the Bayesian estimator. In addition, they will be proficient in applying the principles of hypothesis testing theory, including methods such as the Neyman-Pearson test, the chi-squared test, and the Kolmogorov-Smirnov test. In summary, this course will equip students with the necessary skills to interpret and statistically analyze data, formulate reliable estimates, and carry out rigorous hypothesis tests. These competencies will be essential for making informed decisions based on empirical observations and for contributing meaningfully to problem-solving across a wide range of fields. CM: 1. Introdution et méthodes d’estimation ponctuelle (1.5 h) 2. Comparaison d’estimateurs et propriétés asymptotiques (1.5 h) 3. Intervale de confiance (1.5 h) 4. Estimation bayésienne (1.5 h) 5. Tests d’hypothèses (1.5 h) 6. Tests ANOVA (1.5 h) 7. Régression linéaire (1.5 h) 8. Régression logistique, GLM (1.5 h) TD: 1. Introdution et méthodes d’estimation ponctuelle (1.5 h) 2. Comparaison d’estimateurs et propriétés asymptotiques (1.5 h) 3. Intervale de confiance (1.5 h) 4. Estimation bayésienne (1.5 h) 5. Tests d’hypothèses (1.5 h) 6. Tests ANOVA (1.5 h) TP: 1. Régression linéaire (1.5 h) 2. Régression logistique, GLM (1.5 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=25",
+          "consulteLe": "2026-12-23",
+          "sha256": "501b9cc534d63e502175856fc42fe50518718c5476153af103af24bdd1bcc8b6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-MAT-004",
+      "titre": "Optimization",
+      "credits": 2,
+      "heures": "10,5 h de cours, 4,5 h de travaux dirigés, 9 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=14",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "In this course, students are expected to acquire and master various fundamental aspects of continuous optimization. The following concepts will be covered and implemented in practice: formulation of optimization problems, conditions for the existence of global and local minimizers, convexity, duality, Lagrange multipliers, first-order methods, stochastic gradient methods. The use of differentiable programming will be presented in practical work. Stochastic gradient-free methods, such as CMAES and PSO, will also be covered.",
+        "plan": "By the end of this course, students will master the fundamental concepts of continuous optimization (conditions for the existence of global and local minimizers, convexity, duality, Lagrange multipliers, first-order methods, stochastic methods). CM: 1. Bases de l’optimisation 1/2 (1.5 h) 2. Bases de l’optimisation 2/2 (1.5 h) 3. Convexité, quelques algorithmes itératifs (1.5 h) 4. Dualité (1.5 h) 5. Méthode des multiplicateurs de Lagrange (1.5 h) 6. Gradient stochastique (1.5 h) 7. Méthodes stochastiques gradient-free (1.5 h) TD: 1. Dualité (1.5 h) 2. Méthode des multiplicateurs de Lagrange (1.5 h) 3. Gradient stochastique (1.5 h) TP: 1. Bases de l’optimisation (3.0 h) 2. Convexité, quelques algorithmes itératifs (3.0 h) 3. Méthodes stochastiques gradient-free (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=14",
+          "consulteLe": "2026-12-23",
+          "sha256": "7e517f67caa2084cb2eb2a53b537076137a3010ca67eb447b43dd94bbd92fc51"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-MAT-007",
+      "titre": "Information Theory",
+      "credits": 1,
+      "heures": "4,5 h de cours, 1,5 h de travaux dirigés, 3 h de laboratoire au total",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=15",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "In this course, students are expected to acquire and master the basics of Information theory. The following concepts will be covered : source coding problematics, statistical sample and probability distributions entropy, joint and conditional entropy, mutual information and Kullback-Leibler divergence and entropy maximum principle. The use of prefix trees to design uniquely decodable codes will be illustrated through the example of Huffman’s optimal coding algorithm.",
+        "plan": "At the end of this course, students will be able to describe and explain the fundamental concepts of source coding and the associated issues; provide an intuitive understanding of the implications of the course concepts for the source coding problem; manipulate and analyze entropy from a mathematical perspective; define the Kullback–Leibler divergence and relate it to the notions of entropy and mutual information; and apply the principle of maximum entropy. CM: 1. Codage source de canaux discrets (1.5 h) 2. Théorie de l’information 1/2 (1.5 h) 3. Théorie de l’information 2/2 (1.5 h) TD: 1. Entropie et divergence KL (1.5 h) TP: 1. Codage de Huffman (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-2A-en.pdf#page=15",
+          "consulteLe": "2026-12-23",
+          "sha256": "7e517f67caa2084cb2eb2a53b537076137a3010ca67eb447b43dd94bbd92fc51"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "SPM-SIC-001",
+      "titre": "Signals and Systems",
+      "credits": 3,
+      "heures": "18 h de cours, 6 h de travaux dirigés, 12 h de laboratoire au total",
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=6",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The digital world generates large volumes of diverse data (audio, images, video, physical measurements) associated with human activities in fields as varied as healthcare, telecommunications, industry, and the environment. Extracting meaningful information from these signals is increasingly essential for: decision-making (e.g., medical diagnosis), information encoding (e.g., data compression), analysis of physical phenomena (e.g., detection of mechanical faults), and signal restoration (e.g., removing noise from an audio signal). The course will begin by introducing fundamental concepts of signals (in particular, regarding distributions) and linear timeinvariant systems (convolution, etc.). It will then address energy-related aspects (correlations, signal-to-noise ratio). This will lead to the study of the Fourier transform for analog signals and the spectral representations used in analog systems (e.g., for filtering). The course will then explore what happens when signals are discretized and digital systems are considered (Shannon, Gabor; discrete-time Fourier transform; Fast Fourier Transform). Finally, it will examine the reverse transition—from digital back to analog—as well as sampling rate conversion.",
+        "plan": "By the end of this first-year course, students will be able to understand and apply signal processing methods to solve various problems in information science, such as information transmission, signal denoising, physical parameter estimation, and spectral analysis. These problems arise in a wide range of applications, including automatic speech recognition, music recording identification, radar source localization, climate data analysis, medical image reconstruction in MRI, gravitational wave detection in astrophysics, and the development of next-generation cellular networks (5G, IoT). CM: 1. Introduction (1.5 h) 2. Notions sur les signaux (distributions) (1.5 h) 3. Notions sur les systèmes (systèmes linéaires et invariants, convolution) (1.5 h) 4. Énergie/(Auto/Inter)Corrélations/Rapport signal sur bruit (1.5 h) 5. Transformée de Fourier (signal analogique) (1.5 h) 6. Représentation spectrale des signaux/Shannon/Gabor (1.5 h) 7. Représentation spectrale des systèmes/Filtrage (1.5 h) 8. Transformée de Fourier (signal discret) (1.5 h) 9. Interpolation et blocage (1.5 h) 10. Réduction de cadence (cadence=fréquence d’échantillonnage) (1.5 h) 11. Élévation de cadence (1.5 h) 12. Analyse spectrale (1.5 h) TD: 1. Signaux de base (1.5 h) 2. Aspects temporels (1.5 h) 3. Aspects fréquentiels (1.5 h) 4. Intervention Industrielle (1.5 h) TP: 1. Opérations de base sur les signaux (3.0 h) 2. Classification des signaux (domaine temporel) (3.0 h) 3. Aspects fréquentiels (3.0 h) 4. Application : détection de pitch (3.0 h)",
+        "langue": "en",
+        "source": {
+          "url": "https://spe-info.metz.centralesupelec.fr/pdfs/catalog-info-1A-en.pdf#page=6",
+          "consulteLe": "2026-12-23",
+          "sha256": "501b9cc534d63e502175856fc42fe50518718c5476153af103af24bdd1bcc8b6"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    }
+  ]
+}

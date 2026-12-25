@@ -1,0 +1,374 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+  padding-top: var(--e2);
+}
+
+/* Tes choix, et la visite de l'écran au bout de la ligne. */
+.rappel {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--e2);
+}
+
+.rappel app-fil {
+  flex: 1;
+  min-width: 0;
+}
+
+.rappel app-visite {
+  flex: none;
+  /* Sans choix, la ligne est plus basse que le bouton : il ne pousse rien. */
+  height: 0;
+}
+
+/* Sur téléphone, « Mon trajet » est dans le menu du profil. */
+.trajet {
+  display: none;
+}
+
+@media (min-width: 48em) {
+  .trajet {
+    display: inline-flex;
+    flex: none;
+    /* Comme « Visite » : il ne pousse rien quand la ligne est vide. */
+    margin-bottom: calc(-1 * var(--cible));
+    padding-inline: var(--e3);
+    border-color: transparent;
+    background: none;
+    color: var(--primaire);
+  }
+}
+
+main:focus {
+  outline: none;
+}
+
+.evitement {
+  position: fixed;
+  top: var(--e2);
+  left: var(--e4);
+  z-index: 50;
+  padding: var(--e3) var(--e4);
+  border-radius: var(--r-controle);
+  background: var(--surface);
+  box-shadow: var(--o-dessus);
+  transform: translateY(-200%);
+}
+
+.evitement:focus {
+  transform: none;
+}
+
+/* Du verre : la page passe dessous sans se perdre. */
+.tete {
+  z-index: 20;
+  border-bottom: 1px solid var(--ligne);
+  background: var(--verre);
+  backdrop-filter: var(--flou);
+}
+
+.tete .page {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+  min-height: 3.5rem;
+}
+
+.marque {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  color: var(--encre);
+  font-size: var(--t-sous-titre);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.equivalences {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  margin-left: auto;
+  color: var(--encre);
+}
+
+.equivalences.active {
+  font-weight: 700;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--echange);
+}
+
+.marque:hover {
+  text-decoration: underline;
+}
+
+/* Le soleil se lève, la lune se lève. */
+.bascule-theme app-icone {
+  animation: leve var(--d-ressort) var(--ressort);
+}
+
+.bascule-theme[aria-pressed='true'] app-icone {
+  animation-name: leve-sombre;
+}
+
+@keyframes leve {
+  from {
+    opacity: 0;
+    rotate: -90deg;
+    scale: 0.4;
+  }
+}
+
+@keyframes leve-sombre {
+  from {
+    opacity: 0;
+    rotate: 90deg;
+    scale: 0.4;
+  }
+}
+
+/* Sur téléphone, le thème se change dans le menu du profil : l'en-tête garde sa place. */
+@media not all and (min-width: 48em) {
+  .bascule-theme {
+    display: none;
+  }
+}
+
+.etapes {
+  display: none;
+}
+
+.etapes ol {
+  position: relative;
+  display: flex;
+  gap: var(--e1);
+}
+
+/* Le bas de l'en-tête est la ligne du parcours : elle se remplit d'une étape faite à l'autre. */
+.etapes li {
+  position: relative;
+}
+
+.etapes li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: calc(-1 * var(--e1));
+  bottom: 0;
+  height: 0.25rem;
+  background:
+    linear-gradient(var(--primaire), var(--primaire)) left / 0 100% no-repeat,
+    color-mix(in srgb, var(--primaire) 20%, transparent);
+  transition: background-size var(--d-trace) var(--course);
+}
+
+.etapes li:last-child::after {
+  right: 0;
+}
+
+.etapes .fait::after {
+  background-size: 100% 100%, auto;
+}
+
+.etapes a {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  height: 4rem;
+  padding-inline: var(--e2);
+  color: var(--encre);
+  text-decoration: none;
+  transition: background var(--d-court) var(--entree);
+}
+
+.etapes a:hover {
+  background: color-mix(in srgb, var(--encre) 6%, transparent);
+}
+
+.etapes a.active {
+  box-shadow: inset 0 -6px 0 var(--echange);
+  font-weight: 600;
+}
+
+.etapes a:active .numero {
+  scale: 0.85;
+}
+
+.numero {
+  display: none;
+  place-items: center;
+  width: var(--e5);
+  height: var(--e5);
+  border: 2px solid var(--contour);
+  border-radius: 50%;
+  font-size: var(--t-petit);
+  font-weight: 600;
+  line-height: 1;
+  transition:
+    background var(--d-court) var(--entree),
+    border-color var(--d-court) var(--entree),
+    scale var(--d-ressort) var(--ressort);
+}
+
+.etapes a:hover .numero {
+  border-color: var(--primaire);
+  scale: 1.12;
+}
+
+.etapes a.active .numero {
+  border-color: var(--echange);
+  outline: 3px solid color-mix(in srgb, var(--echange) 24%, transparent);
+}
+
+.fait .numero {
+  border-color: var(--primaire);
+  background: var(--primaire);
+  color: var(--sur-primaire);
+  animation: pose var(--d-ressort) var(--ressort);
+}
+
+.etapes .fait a.active .numero {
+  background: var(--echange);
+  color: var(--surface);
+}
+
+.ferme a {
+  color: var(--secondaire);
+}
+
+.ferme .numero {
+  border-style: dashed;
+}
+
+.barre {
+  position: sticky;
+  bottom: 0;
+  z-index: 16;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: 1px solid var(--ligne);
+  background: var(--verre);
+  backdrop-filter: var(--flou);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.barre a {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--e1);
+  height: calc(var(--h-barre) - 1px);
+  color: var(--secondaire);
+  font-size: var(--t-petit);
+  line-height: 1;
+  text-decoration: none;
+  transition: color var(--d-court) var(--entree);
+}
+
+.barre app-icone {
+  transition: scale var(--d-ressort) var(--ressort);
+}
+
+.barre a:active app-icone {
+  scale: 0.8;
+}
+
+.barre a.active {
+  box-shadow: inset 0 3px 0 var(--echange);
+  color: var(--encre);
+  font-weight: 600;
+}
+
+.barre a.active app-icone {
+  scale: 1.1;
+  color: var(--echange);
+}
+
+/* Le train : il roule jusqu'à l'étape ouverte. Sans ancres dans le navigateur, la marque change simplement de place. */
+@supports (anchor-name: --ancre) {
+  .etapes a.active,
+  .barre a.active {
+    box-shadow: none;
+    anchor-name: --ici;
+  }
+
+  .etapes ol::after,
+  .barre::after {
+    content: '';
+    position: absolute;
+    position-anchor: --ici;
+    left: anchor(left, 0);
+    right: anchor(right, 100%);
+    height: 0.375rem;
+    border-radius: var(--r-coche);
+    background: var(--echange);
+    transition:
+      left var(--d-ressort) var(--ressort-doux),
+      right var(--d-ressort) var(--ressort-doux);
+    pointer-events: none;
+  }
+
+  .etapes ol::after {
+    bottom: 0;
+  }
+
+  .barre::after {
+    top: 0;
+    height: 0.25rem;
+  }
+}
+
+@media (min-width: 48em) {
+  .tete {
+    position: sticky;
+    top: 0;
+  }
+
+  .tete .page {
+    gap: var(--e2);
+    min-height: var(--h-tete);
+  }
+
+  .etapes {
+    display: block;
+  }
+
+  /* Six étapes, la page des équivalences et deux boutons tiennent sur une tablette. */
+  .etapes a {
+    padding-inline: var(--e1);
+    font-size: var(--t-petit);
+  }
+
+  .barre {
+    display: none;
+  }
+}
+
+@media (min-width: 64em) {
+  .etapes a {
+    padding-inline: var(--e1);
+    font-size: inherit;
+  }
+
+  .numero {
+    display: grid;
+  }
+}
+
+@media (min-width: 80em) {
+  .tete .page {
+    gap: var(--e4);
+  }
+
+  .etapes a {
+    padding-inline: var(--e3);
+  }
+}

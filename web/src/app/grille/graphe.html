@@ -1,0 +1,193 @@
+@let d = disposition();
+@let carte = mesures();
+<div
+  class="defilement"
+  #cadre
+  [class.serre]="carte.lignes === 1"
+  (scroll)="mesurerDefilement()"
+  role="region"
+  aria-label="Plan des cours et de leurs préalables"
+  tabindex="0"
+>
+  <div
+    class="toile"
+    #toile
+    [class.entree]="entree()"
+    [class.vers-echange]="mode() === 'echange'"
+    [style.width.px]="d.largeur"
+    [style.height.px]="d.hauteur"
+  >
+    @for (z of zones(); track $index) {
+      @if (z.teintee) {
+        <div class="zone" [style.left.px]="z.x" [style.width.px]="z.largeur"></div>
+      }
+    }
+    <svg class="lignes" [attr.width]="d.largeur" [attr.height]="d.hauteur" aria-hidden="true" [class.focalise]="actif() !== null">
+      @for (a of d.aretes; track a.de + a.vers + a.type) {
+        <path [attr.d]="a.chemin" [class]="a.type" [class.relie]="relie(a.de, a.vers)" />
+      }
+      @for (etat of ['faite', 'echange']; track etat) {
+        @for (a of prises()[etat]; track a.de + a.vers + a.type) {
+          <path [attr.d]="a.chemin" [class]="a.type + ' prise ' + etat" [class.relie]="relie(a.de, a.vers)" [style.--c]="rang(a.vers)" [attr.pathLength]="a.type === 'co' ? null : 1" />
+        }
+      }
+      @for (a of d.aretes; track a.de + a.vers + a.type) {
+        @if (relie(a.de, a.vers)) {
+          <path [attr.d]="a.chemin" class="train" pathLength="1" />
+        }
+      }
+    </svg>
+
+    @for (col of d.colonnes; track col.annee + col.trimestre) {
+      @let tous = toutCoche(col.sigles);
+      <button
+        type="button"
+        class="colonne"
+        [style.--c]="$index"
+        [style.left.px]="col.x"
+        [style.width.px]="carte.largeur"
+        [disabled]="col.sigles.length === 0"
+        [attr.aria-pressed]="tous"
+        [appBulle]="tous ? 'Décocher tout le trimestre' : 'Cocher tout le trimestre'"
+        (click)="clicTrimestre.emit(col.sigles)"
+      >
+        <span class="coche" [class.plein]="tous" [class.echange]="mode() === 'echange'">
+          @if (tous) {
+            <app-icone nom="valide" [taille]="16" />
+          }
+        </span>
+        <span>
+          <strong>{{ col.titre }}</strong>
+          {{ col.credits }} cr.<span class="visuellement-cache">, tout cocher</span>
+        </span>
+      </button>
+    }
+
+    @for (n of d.noeuds; track $index) {
+      @if (n.cours) {
+        @let m = modeDe(n.cours.sigle);
+        @let place = n.emplacement;
+        @let bas = texteBas(n.cours, n.texteHorsGraphe);
+        @let titre = n.lignes - (bas ? 1 : 0);
+        <button
+          type="button"
+          class="cours"
+          [class.pose]="place && !n.cours.sansCours"
+          [class.nomme]="n.cours.sansCours"
+          [class.ouverte]="place && caseOuverte() === place.id"
+          [class.une]="titre <= 1"
+          [class.basse]="titre === 0"
+          [class.voisin]="voisins().has(n.cours.sigle)"
+          [class.refuse]="refus()?.sigle === n.cours.sigle"
+          [style.--c]="rang(n.cours.sigle)"
+          [attr.data-sigle]="n.cours.sigle"
+          [attr.data-case]="place?.id"
+          [class.complete]="m === 'complete'"
+          [class.echange]="m === 'echange'"
+          [style.left.px]="n.x"
+          [style.top.px]="n.y"
+          [style.width.px]="carte.largeur"
+          [style.height.px]="n.hauteur"
+          [attr.aria-pressed]="place ? true : m === mode()"
+          [attr.aria-describedby]="'desc-' + n.cours.sigle"
+          [appBulle]="n.cours.sansCours ? description(n.cours) : n.cours.titre + (n.cours.credits === null ? '' : ', ' + n.cours.credits + ' cr') + '. ' + description(n.cours)"
+          (click)="clic.emit(n.cours.sigle)"
+          (mouseenter)="actif.set(n.cours.sigle)"
+          (mouseleave)="actif.set(null)"
+          (focus)="actif.set(n.cours.sigle)"
+          (blur)="actif.set(null)"
+        >
+          <span class="station">
+            @if (m === 'complete') {
+              <app-icone nom="valide" [taille]="16" />
+            }
+            @if (averti().has(n.cours.sigle)) {
+              <app-icone class="alerte pastille" nom="alerte" [taille]="16" />
+            } @else if (jamais(n.cours)) {
+              <app-icone class="secondaire pastille" nom="cadenas" [taille]="16" />
+            }
+          </span>
+          <span class="tete">
+            <span class="sigle">{{ n.cours.sigle }}</span>
+            @if (n.cours.credits !== null && !place) {
+              <span class="credits">{{ n.cours.credits }} cr.</span>
+            }
+          </span>
+          @if (!n.cours.sansCours) {
+            <span class="titre" [style.-webkit-line-clamp]="titre">
+              @if (stage(n.cours)) {
+                <b>Été&nbsp;:</b>
+              }
+              {{ n.cours.titre }}
+            </span>
+          }
+          @if (bas) {
+            <span class="hors">{{ bas }}</span>
+          }
+          <span class="visuellement-cache">, {{ m ? nomMode[m] : 'non coché' }}</span>
+          <span class="visuellement-cache" aria-hidden="true" [id]="'desc-' + n.cours.sigle">{{ description(n.cours) }}</span>
+        </button>
+        @if (place && !n.cours.sansCours) {
+          <button
+            type="button"
+            class="changer"
+            [style.left.px]="n.x + carte.largeur"
+            [style.top.px]="n.y + n.hauteur"
+            [attr.aria-expanded]="caseOuverte() === place.id"
+            (click)="ouvrirCase.emit(place.id)"
+          >
+            Changer<span class="visuellement-cache"> {{ n.cours.sigle }}</span>
+          </button>
+        }
+      } @else if (seCoche(n.emplacement!.section)) {
+        @let vide = n.emplacement!;
+        @let direct = casesLibres().has(vide.id);
+        <button
+          type="button"
+          class="cours nomme"
+          [class.ouverte]="caseOuverte() === vide.id"
+          [attr.data-case]="vide.id"
+          [style.left.px]="n.x"
+          [style.top.px]="n.y"
+          [style.width.px]="carte.largeur"
+          [style.height.px]="n.hauteur"
+          [attr.aria-pressed]="direct ? false : null"
+          [attr.aria-expanded]="direct ? null : caseOuverte() === vide.id"
+          [appBulle]="direct ? 'Un clic le coche' : 'Un clic montre les cours possibles'"
+          (click)="ouvrirCase.emit(vide.id)"
+        >
+          <span class="station"></span>
+          <span class="tete">
+            <span class="sigle">{{ nomCase(vide) }}</span>
+          </span>
+          @if (vide.credits !== null) {
+            <span class="hors">{{ vide.credits }} cr.</span>
+          }
+        </button>
+      } @else {
+        <app-case
+          class="section"
+          [class.une]="n.lignes === 1"
+          [place]="n.emplacement!"
+          [ouverte]="caseOuverte() === n.emplacement!.id"
+          [autre]="casesAutres().has(n.emplacement!.cle)"
+          [style.left.px]="n.x"
+          [style.top.px]="n.y"
+          [style.width.px]="carte.largeur"
+          [style.height.px]="n.hauteur"
+          (ouvrir)="ouvrirCase.emit($event)"
+        />
+      }
+    }
+
+    @if (bulle(); as b) {
+      <div #boiteRefus class="refus" animate.leave="part" role="alert" [style.left.px]="b.x" [style.top.px]="b.y">
+        <p>{{ b.message }}</p>
+        @if (b.source; as s) {
+          <app-source [source]="s" libelle="Règle du Registrariat" />
+        }
+        <button type="button" class="bouton" (click)="compris(b.sigle)">Compris</button>
+      </div>
+    }
+  </div>
+</div>

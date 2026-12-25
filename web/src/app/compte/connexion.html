@@ -1,0 +1,131 @@
+<section class="entree" [attr.aria-busy]="ecran() === 'chargement' ? 'true' : null">
+  <div class="colonne cascade">
+    <h1 tabindex="-1">{{ titre() }}</h1>
+    @switch (ecran()) {
+      @case ('formulaire') {
+        @if (mode() !== 'oubli') {
+          <button type="button" class="bouton large" [disabled]="occupe()" (click)="google()">
+            <img src="images/google.svg" alt="" width="20" height="20" />Continuer avec Google
+          </button>
+          <p class="ou petit secondaire">ou</p>
+        } @else {
+          <p>Tu recevras un lien pour changer ton mot de passe.</p>
+        }
+        <form novalidate (submit)="envoyer($event)">
+          <div class="champ">
+            <label for="x-courriel">Courriel</label>
+            <input
+              class="saisie"
+              id="x-courriel"
+              type="email"
+              autocomplete="username"
+              [value]="courriel()"
+              [attr.aria-invalid]="erreur('courriel') ? 'true' : null"
+              [attr.aria-describedby]="erreur('courriel') ? 'x-e-courriel' : null"
+              (input)="courriel.set($any($event.target).value)"
+              (blur)="quitter('courriel')"
+            />
+            @if (erreur('courriel'); as e) {
+              <p class="petit erreur" id="x-e-courriel">{{ e }}</p>
+            }
+          </div>
+          @if (mode() !== 'oubli') {
+            <div class="champ">
+              <label for="x-mot">Mot de passe</label>
+              <input
+                class="saisie"
+                id="x-mot"
+                type="password"
+                [attr.autocomplete]="mode() === 'creation' ? 'new-password' : 'current-password'"
+                [value]="motDePasse()"
+                [attr.aria-invalid]="erreur('motDePasse') ? 'true' : null"
+                [attr.aria-describedby]="erreur('motDePasse') ? 'x-e-mot' : mode() === 'creation' ? 'x-a-mot' : null"
+                (input)="motDePasse.set($any($event.target).value)"
+                (blur)="quitter('motDePasse')"
+              />
+              @if (erreur('motDePasse'); as e) {
+                <p class="petit erreur" id="x-e-mot">{{ e }}</p>
+              } @else if (mode() === 'creation') {
+                <p class="petit secondaire" id="x-a-mot">{{ regle }}</p>
+              }
+            </div>
+          }
+          <div role="alert">
+            @if (probleme(); as p) {
+              <p class="erreur">{{ p }}</p>
+            }
+          </div>
+          @if (lienEnvoye()) {
+            <p role="status">Si ce courriel a un compte, un lien vient de partir. Regarde aussi dans les indésirables.</p>
+          }
+          <button class="bouton principal large" [disabled]="occupe()" [attr.aria-busy]="occupe() ? 'true' : null">
+            {{ occupe() ? 'Un instant…' : mode() === 'oubli' ? 'Envoyer le lien' : mode() === 'creation' ? 'Créer mon compte' : 'Se connecter' }}
+          </button>
+        </form>
+        <div class="autres">
+          @if (mode() === 'connexion') {
+            <button type="button" class="bouton-lien" (click)="changerMode('oubli')">Mot de passe oublié&nbsp;?</button>
+            <button type="button" class="bouton-lien" (click)="changerMode('creation')">Créer un compte</button>
+          } @else {
+            <button type="button" class="bouton-lien" (click)="changerMode('connexion')">{{ mode() === 'creation' ? 'J’ai déjà un compte' : 'Revenir à la connexion' }}</button>
+          }
+        </div>
+        <div class="sans">
+          <a routerLink="/">Continuer sans compte</a>
+        </div>
+      }
+      @case ('confirmer') {
+        <p>
+          Un lien est parti à <strong class="courriel">{{ compte.courriel() }}</strong>. Ouvre-le, puis reviens ici. Regarde aussi dans les indésirables.
+        </p>
+        <button type="button" class="bouton principal large" [disabled]="occupe()" (click)="verifier()">C’est confirmé</button>
+        <ng-container [ngTemplateOutlet]="alerte" />
+        <div class="autres">
+          <button type="button" class="bouton-lien" [disabled]="occupe()" (click)="renvoyer()">Renvoyer le courriel</button>
+          <button type="button" class="bouton-lien" [disabled]="occupe()" (click)="changerDeCompte()">Changer de compte</button>
+        </div>
+      }
+      @case ('ranger') {
+        <p>Ton compte a déjà des demandes, et ce navigateur garde un autre plan{{ nombreCours() ? ' de ' + nombreCours() + ' cours en échange' : '' }}.</p>
+        @if (compte.peutGarderLePlan()) {
+          <button type="button" class="bouton principal large" (click)="compte.rangerPlan(true)">En faire une nouvelle demande</button>
+        } @else {
+          <p class="secondaire">Ton compte est plein (10 demandes) : ce plan ne peut pas y entrer.</p>
+        }
+        <button type="button" class="bouton danger large" (click)="compte.rangerPlan(false)">Effacer ce plan</button>
+        <div class="autres">
+          <button type="button" class="bouton-lien" [disabled]="occupe()" (click)="changerDeCompte()">Changer de compte</button>
+        </div>
+      }
+      @case ('illisible') {
+        <p>Vérifie ta connexion Internet, puis réessaie. Ton plan est toujours dans ce navigateur.</p>
+        <button type="button" class="bouton principal large" [disabled]="occupe()" (click)="reessayer()">Réessayer</button>
+        <ng-container [ngTemplateOutlet]="alerte" />
+        <div class="autres"><a routerLink="/">Aller à l’accueil</a></div>
+      }
+      @default {
+        <p class="secondaire" role="status">Un instant…</p>
+      }
+    }
+  </div>
+</section>
+
+<section class="raisons" aria-labelledby="raisons">
+  <div class="colonne">
+    <h2 id="raisons">Un compte pour suivre tes demandes</h2>
+    <ul class="quais">
+      <li style="--i: 0"><strong>Plusieurs demandes</strong>L’automne et l’hiver, sans tout refaire.</li>
+      <li style="--i: 1"><strong>Partout</strong>Commence à l’école, finis à la maison.</li>
+      <li style="--i: 2"><strong>Le suivi</strong>Du dépôt jusqu’au contrat approuvé.</li>
+    </ul>
+    <p class="petit garde">Tes fichiers ne sont jamais envoyés. <a routerLink="/confidentialite">Ce qui est gardé, et où</a></p>
+  </div>
+</section>
+
+<ng-template #alerte>
+  <div role="alert">
+    @if (probleme(); as p) {
+      <p class="erreur">{{ p }}</p>
+    }
+  </div>
+</ng-template>

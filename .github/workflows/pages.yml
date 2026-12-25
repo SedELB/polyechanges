@@ -1,5 +1,5 @@
-# Publie le site statique (site/dist) sur GitHub Pages à chaque envoi sur main.
-# Ne lance ni collecte ni comparaison : le site se construit à partir des JSON déjà exportés dans site/public/data.
+# Publie le site statique Angular (web/) sur GitHub Pages à chaque envoi sur main.
+# Ne lance ni collecte ni comparaison : le site se construit à partir des JSON déjà écrits dans web/public/data.
 name: Publication GitHub Pages
 
 on:
@@ -30,14 +30,13 @@ jobs:
       # (better-sqlite3 livre le sien précompilé).
       - run: npm ci
       - run: npm test
-      # vite ne vérifie pas les types : la publication s'arrête sur une erreur de type.
+      # Types du pipeline et du contrat (shared/) ; la construction d'Angular vérifie ceux du web.
       - run: npm run typecheck
-      - run: npm run build
-        env:
-          BASE_PATH: /${{ github.event.repository.name }}/
+      # Le site est servi sous /<dépôt>/ : base href de la publication. Le routage par hash évite les 404 au rechargement.
+      - run: npm run build -w web -- --base-href "/${{ github.event.repository.name }}/"
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site/dist
+          path: web/dist/web/browser
 
   deploy:
     needs: build

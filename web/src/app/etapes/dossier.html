@@ -1,0 +1,297 @@
+<div class="page">
+  <div class="intro" [class.replie]="adresse()">
+    <div>
+      <h1>Ton dossier d’échange</h1>
+      @if (depot(); as d) {
+        <p>
+          <strong class="alerte">Dépôt {{ d.libelle }}</strong> sur MoveON.
+          <app-source [source]="preparer" libelle="Page de Poly" />
+        </p>
+      } @else {
+        <p>
+          <strong class="alerte">Le dépôt pour ce trimestre est terminé.</strong>
+          <app-source [source]="preparer" libelle="Prochaines dates sur la page de Poly" />
+        </p>
+      }
+    </div>
+  </div>
+
+  @if (manque(); as m) {
+    <div class="vide">
+      <h2>{{ m.titre }}</h2>
+      <p>{{ m.phrase }}</p>
+      <a class="bouton principal" [routerLink]="m.vers">{{ m.libelle }}</a>
+    </div>
+  } @else {
+    <app-etat-lecture [lecture]="dossier.lectureGrille" quoi="Grille" forme="deux" />
+    @if (dossier.grille()) {
+      <app-etat-lecture [lecture]="dossier.lectureCorrespondances" quoi="Correspondances" forme="deux" />
+      @if (dossier.correspondances()) {
+        <app-etat-lecture [lecture]="dossier.lectureCoursHotes" quoi="Cours de l’université" forme="deux" />
+      }
+    }
+
+    @if (contrat(); as c) {
+      <div class="deux" [attr.data-vue]="adresse() ? 'detail' : 'liste'">
+        <div class="col-liste">
+          <ul class="liste arrets" aria-label="Pièces du dossier">
+            @for (p of pieces(); track p.id) {
+              <li [class.prise]="p.prete">
+                <a routerLink="." [queryParams]="{ piece: p.id }" [attr.aria-current]="ouverte()?.id === p.id ? 'true' : null">
+                  <span class="rond" [class.prete]="p.prete">
+                    @if (p.prete) {
+                      <app-icone nom="valide" [taille]="16" />
+                    }
+                  </span>
+                  <span class="texte">
+                    <span class="nom">{{ p.titre }}</span>
+                    <span class="detail">{{ p.resume }}</span>
+                  </span>
+                  <span class="etat petit" [class.succes]="p.prete">{{ p.etat }}</span>
+                </a>
+              </li>
+            }
+            <li class="apres">
+              <a routerLink="." [queryParams]="{ piece: 'apres' }" [attr.aria-current]="ouverte() ? null : 'true'">
+                <span class="texte"><span class="nom">Après le dépôt</span></span>
+                <app-icone nom="droite" [taille]="20" />
+              </a>
+            </li>
+          </ul>
+          <p class="petit secondaire">Tes fichiers restent dans ce navigateur.</p>
+          <div class="outils">
+            @if (dates().length > 0) {
+              <button type="button" class="bouton" (click)="exporterDates()">Ajouter les dates à mon calendrier</button>
+            }
+            <button type="button" class="bouton" (click)="copierLien()">Copier le lien de mon plan</button>
+          </div>
+        </div>
+
+        <div class="col-detail">
+          <a class="bouton retour" routerLink="."><app-icone nom="gauche" [taille]="20" />Tout le dossier</a>
+          @if (ouverte(); as p) {
+            @switch (p.id) {
+              @case ('contrat') {
+                @if (contrats().length > 0) {
+                  <app-contrats [contrats]="contrats()" (ouvrir)="changerDeChoix($event)" />
+                }
+                <div class="contrat cascade">
+                  <section aria-labelledby="titre-contrat">
+                    <h2 id="titre-contrat">Contrat pour {{ c.universite }}</h2>
+                    <app-formulaire-contrat [contrat]="c" />
+                  </section>
+                  <div class="feuille">
+                    @if (avis().length > 0 || sansCours().length > 0) {
+                      <ul class="avis" aria-label="À vérifier">
+                        @for (a of avis(); track a) {
+                          <li class="avec-icone" [style.--i]="$index"><app-icone nom="alerte" [taille]="20" />{{ a }}</li>
+                        }
+                        @if (sansCours().length > 0) {
+                          <li class="avec-icone" [style.--i]="avis().length">
+                            <app-icone nom="alerte" [taille]="20" />
+                            <span
+                              >{{ sansCours().join(', ') }} : pas encore de cours là-bas, donc pas au contrat.
+                              <a routerLink="/correspondance">Choisir</a></span
+                            >
+                          </li>
+                        }
+                      </ul>
+                    }
+                    <app-apercu-contrat [contrat]="c" />
+                    <div class="consigne" #signe>
+                      <h3>Le contrat signé</h3>
+                      <p>Signe-le, date-le, puis ajoute-le ici.</p>
+                      @if (contratIci(); as f) {
+                        <ng-container [ngTemplateOutlet]="depots" [ngTemplateOutletContext]="{ $implicit: { fichiers: [f] } }" />
+                        @if (f.bon && autreContrat(); as a) {
+                          <div class="passage" role="status" #passage>
+                            <p class="avec-icone valide-anime"><app-icone nom="valide" /><strong>Ce contrat est prêt.</strong></p>
+                            <p>Il reste celui du {{ a.choix }}, {{ a.nom }}. Ton nom et ton matricule y sont déjà.</p>
+                            <button type="button" class="bouton principal" (click)="changerDeChoix(a.id)">Passer au contrat du {{ a.choix }}</button>
+                          </div>
+                        }
+                      }
+                    </div>
+                    <ng-container [ngTemplateOutlet]="signer" />
+                    @if (contratIci()?.bon) {
+                      <button type="button" class="bouton" [disabled]="occupe()" (click)="telecharger('contrat')">Télécharger le contrat (PDF)</button>
+                    }
+                  </div>
+                </div>
+              }
+              @case ('tableau') {
+                <section class="cascade">
+                  <h2 id="titre-tableau">Tableau des descriptifs</h2>
+                  <div class="consigne">
+                    <p>Déjà rempli : vérifie les heures et les crédits sur la page de chaque cours. Rien à signer.</p>
+                    <button type="button" class="bouton" [disabled]="occupe()" (click)="telecharger('tableau')">Télécharger le tableau (PDF)</button>
+                  </div>
+                  <div class="defile" tabindex="0" role="region" aria-labelledby="titre-tableau">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th scope="col">Cours à {{ c.universite }}</th>
+                          <th scope="col">{{ c.unite === 'ECTS' ? 'ECTS' : 'Unités' }}</th>
+                          <th scope="col">Charge publiée</th>
+                          <th scope="col">Cours de Poly</th>
+                          <th scope="col">Crédits</th>
+                          <th scope="col">Heures</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (l of c.lignes; track $index) {
+                          <tr>
+                            <th scope="row">
+                              {{ l.hote.sigle }}
+                              <span>
+                                @if (l.hote.lien; as lien) {
+                                  <a [href]="lien" target="_blank" rel="noopener">{{ l.hote.titre }}<span class="visuellement-cache"> (nouvel onglet)</span></a>
+                                } @else {
+                                  {{ l.hote.titre }}
+                                }
+                              </span>
+                            </th>
+                            <td class="nombre">{{ nombre(l.hote.unites) || 'Non disponible' }}</td>
+                            <td>{{ l.hote.heures ?? 'Non disponible' }}</td>
+                            <td>
+                              <strong>{{ l.poly.sigle || 'À préciser' }}</strong>
+                              <span>
+                                @if (l.poly.lien; as lien) {
+                                  <a [href]="lien" target="_blank" rel="noopener">{{ l.poly.titre }}<span class="visuellement-cache"> (nouvel onglet)</span></a>
+                                } @else {
+                                  {{ l.poly.titre }}
+                                }
+                              </span>
+                            </td>
+                            <td class="nombre">{{ nombre(l.poly.credits) || 'Non disponible' }}</td>
+                            <td class="nombre">{{ l.libre ? '' : (l.poly.heures ?? 'Non disponible') }}</td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              }
+              @default {
+                <section class="piece cascade" aria-labelledby="titre-piece">
+                  <h2 id="titre-piece">{{ p.titre }}</h2>
+                  @if (p.document; as doc) {
+                    <a class="bouton" [href]="doc.source.url" target="_blank" rel="noopener"
+                      >{{ doc.libelle }}<app-icone nom="externe" [taille]="20" /><span class="visuellement-cache"> (nouvel onglet)</span></a
+                    >
+                  }
+                  @if (p.id === 'guide') {
+                    <p>Page 2 : coche une case, signe, date, puis ajoute-la ici.</p>
+                  }
+                  @if (p.id === 'releve') {
+                    @if (depot(); as d) {
+                      <p>Avec tes notes de {{ d.releve }} : le PDF de ton dossier étudiant.</p>
+                    }
+                  }
+                  @if (p.id === 'langue') {
+                    @if (dossier.universite()?.moveOn?.tests; as t) {
+                      <p><strong>{{ c.universite }} demande :</strong> {{ t.texte }} <app-source [source]="t.source" libelle="Répertoire MoveOn" /></p>
+                    }
+                  }
+                  <ng-container [ngTemplateOutlet]="depots" [ngTemplateOutletContext]="{ $implicit: p }" />
+                  @if (p.id === 'guide') {
+                    <ng-container [ngTemplateOutlet]="signer" />
+                  }
+                </section>
+              }
+            }
+            @if (p.id !== 'contrat') {
+              <details class="regles">
+                <summary>Ce que Poly demande</summary>
+                <ul>
+                  @for (f of p.faits; track f.extrait) {
+                    <li>« {{ f.extrait }} » <app-source [source]="f.source" /></li>
+                  }
+                </ul>
+              </details>
+            }
+          } @else {
+            <section class="cascade" aria-labelledby="titre-apres">
+              <h2 id="titre-apres">Après le dépôt</h2>
+              @if (complet()) {
+                <p class="avec-icone complet valide-anime"><app-icone nom="valide" /><strong>Ton dossier est complet.</strong></p>
+              } @else {
+                <p class="manque">
+                  <strong>Avant de déposer, il manque :</strong>&ngsp;
+                  @for (p of restantes(); track p.id; let fin = $last) {
+                    <a routerLink="." [queryParams]="{ piece: p.id }">{{ p.titre }}</a
+                    >{{ fin ? '.' : ', ' }}
+                  }
+                </p>
+              }
+              <ol class="suite" [class.ouverte]="complet()">
+                @if (depot(); as d) {
+                  <li>
+                    <strong>{{ d.libelle }}</strong>
+                    <span
+                      >Remplis la demande sur MoveON et joins les fichiers de ton ZIP. Le tableau va dans « Document complémentaire ».
+                      <app-source [source]="remise.portail.source" libelle="Ouvrir MoveON depuis la page de Poly"
+                    /></span>
+                  </li>
+                }
+                @if (depot(); as d) {
+                  <li>
+                    <strong>{{ d.places }}</strong>
+                    <span>Poly attribue les places et t’écrit. <app-source [source]="apres.places.source" /></span>
+                  </li>
+                }
+                <li>
+                  <strong>Ensuite</strong>
+                  <span
+                    >La personne responsable des échanges de ton département vérifie ton contrat et le signe.
+                    <app-source [source]="coordonnateurs" libelle="Trouver son nom (PDF)"
+                  /></span>
+                </li>
+                <li>
+                  <strong>Avant le {{ enClair(c.trimestre.contratAvant) }}</strong>
+                  <span
+                    >Envoie le contrat signé à <a [href]="'mailto:' + courriel">{{ courriel }}</a
+                    >. <app-source [source]="apres.registrariat.source" libelle="Guide des contrats (PDF)"
+                  /></span>
+                </li>
+                <li>
+                  <strong>Avant le {{ enClair(c.trimestre.modifierAvant) }}</strong>
+                  <span
+                    >Si tes cours changent là-bas, fais signer un nouveau contrat.
+                    <app-source [source]="apres.modifications.source" libelle="Guide des contrats (PDF)"
+                  /></span>
+                </li>
+              </ol>
+            </section>
+          }
+        </div>
+      </div>
+    }
+  }
+</div>
+
+@if (!manque() && contrat()) {
+  <app-suite
+    retour="/bilan"
+    [agit]="suite().faire !== null"
+    [occupe]="occupe()"
+    [libelle]="suite().libelle"
+    (action)="suite().faire?.()"
+  >
+    <strong><app-compteur [valeur]="pretes()" />&nbsp;sur&nbsp;{{ pieces().length }}</strong><span class="mots"> prête{{ pretes() > 1 ? 's' : '' }}</span>
+  </app-suite>
+}
+
+<ng-template #depots let-p>
+  <div class="depots">
+    @for (f of p.fichiers; track f.cle) {
+      <app-depot-fichier [id]="f.id" [cle]="f.cle" [libelle]="f.libelle" [controles]="f.controles" [contrat]="f.id === 'contrat' ? contratDuJour() : undefined" (fini)="apresFichier($event)" />
+    }
+  </div>
+</ng-template>
+
+<ng-template #signer>
+  <p class="petit secondaire">
+    Signe à la main, puis scanne ou photographie la page. <app-source [source]="remise.scans.source" libelle="Guide des contrats (PDF)" />
+  </p>
+</ng-template>

@@ -1,0 +1,1262 @@
+{
+  "par": "IA (Claude Sonnet 5.6)",
+  "le": "2026-12-22",
+  "cours": {
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS1001": {
+      "empreinte": "9e29b72b0325e70d",
+      "titre": {
+        "fr": "Introduction à la programmation"
+      },
+      "description": {
+        "fr": "Éléments lexicaux; notions de base, types de données, opérateurs et expressions; conversions de types de données; flot de contrôle : instructions et blocs, If-Else, Else-if, if . else imbriqués, Switch, opérateur ?: ; boucles : While, for, Do-While, Break, Continue, goto et étiquettes; gestion de l'entrée standard et de la sortie standard; tableaux; tableaux de caractères et chaînes; fonctions; structures et unions; pointeurs : allocation dynamique de la mémoire, pointeurs et tableaux, pointeurs et chaînes, pointeurs et structures, pointeurs et fonctions; listes chaînées; préprocesseurs; gestion des fichiers; bibliothèques standards; introduction à la résolution de problèmes et aux organigrammes."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS1001H": {
+      "empreinte": "65d94fa5160e297f",
+      "titre": {
+        "fr": "Introduction aux probabilités*"
+      },
+      "description": {
+        "fr": "Fondements des probabilités : espace échantillonnal, événements, axiomes des probabilités; probabilité conditionnelle et indépendance, théorème de Bayes et applications; variables aléatoires : variables aléatoires discrètes, fonction de masse (PMF), fonction de répartition (CDF), exemples de lois discrètes; variables aléatoires continues, fonction de densité de probabilité (PDF), exemples de lois continues; espérance, variance, espérance conditionnelle; variables aléatoires conjointes : lois conjointes, lois marginales, covariance et coefficient de corrélation; théorèmes limites et inégalités : inégalité de Markov, inégalité de Tchebychev; loi des grands nombres, théorème central limite; chaînes de Markov : matrices de transition, probabilités en régime permanent"
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS1002H": {
+      "empreinte": "60a85e598e4f0ddf",
+      "titre": {
+        "fr": "Introduction à l'analyse statistique*"
+      },
+      "description": {
+        "fr": "Statistique descriptive : types de données, méthode d'échantillonnage, distributions de fréquences, mesures de tendance centrale et de dispersion; estimation de paramètres : estimation ponctuelle, estimation par maximum de vraisemblance (MLE), intervalles de confiance; tests d'hypothèses : hypothèse nulle et contre-hypothèse, valeurs p, erreurs de type I et II, test t de Student; tests non paramétriques : méthodes statistiques de bootstrap, tests du khi-carré d'adéquation et d'indépendance, test de Kolmogorov-Smirnov (K-S); techniques de simulation : génération de nombres aléatoires, méthodes de Monte Carlo."
+      },
+      "categories": [
+        "maths-signal"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS1002L": {
+      "empreinte": "393b5ccebd0d8c20",
+      "titre": {
+        "fr": "Laboratoire de programmation"
+      },
+      "description": {
+        "fr": "Initiation au laboratoire et notions de base de Linux : introduction à l'interpréteur de commandes, opérations sur les fichiers, utilisation d'éditeurs comme nano, vim, gedit; mise en place de l'environnement de développement C : écriture, compilation (gcc), débogage et exécution de programmes C; flux de travail avec IDE et en ligne de commande; types de données, variables, opérateurs, expressions : déclarations, types de données, constantes, opérateurs (arithmétiques, relationnels, logiques, bit à bit), priorité; instructions conditionnelles et flot de contrôle : if, else-if, if imbriqués, switch, ?:, blocs et instructions; boucles et instructions de saut : for, while, do-while, break, continue, goto, étiquettes; opérations d'entrée/sortie : lecture et affichage de différents types de données, entrées et sorties formatées avec scanf/printf; tableaux (1D, 2D, multidimensionnels) : déclaration, initialisation, accès, parcours de tableaux; chaînes et tableaux de caractères : déclaration de chaînes, entrées/sorties, fonctions standards sur les chaînes, arguments de la ligne de commande; fonctions et récursivité : déclarations de fonctions, types de retour, règles de portée, récursivité, prototypes de fonctions; structures et unions : création de structures, structures imbriquées, fonctions sur les structures, unions, champs de bits; pointeurs et accès à la mémoire : variables pointeurs, arithmétique des pointeurs, tableaux et pointeurs, fonctions avec pointeurs; mémoire dynamique et listes chaînées : malloc, calloc, free, liste simplement chaînée : création, insertion, suppression, parcours; préprocesseurs, gestion des fichiers, bibliothèques standards : macros, fichiers d'en-tête, E/S sur fichiers (fopen, fread, etc.), math.h, stdlib.h, fonctions va_arg; débogage, avertissements de compilation et erreurs d'exécution."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS101": {
+      "empreinte": "f8bb015f569a64a5",
+      "titre": {
+        "fr": "Introduction à l'informatique"
+      },
+      "description": {
+        "fr": "Introduction : l'architecture de von Neumann, langage machine, langage d'assemblage, langages de programmation de haut niveau, compilateur, interpréteur, chargeur, éditeur de liens, éditeurs de texte, systèmes d'exploitation, organigramme; fonctionnalités de base de la programmation (avec C) : types de données, variables, opérateurs, expressions, instructions, structures de contrôle, fonctions; fonctionnalités avancées de la programmation : tableaux et pointeurs, récursivité, enregistrements (structures), gestion de la mémoire, fichiers, entrées/sorties, fonctions de la bibliothèque standard, outils de programmation, tests et débogage; opérations fondamentales sur les données : insérer, supprimer, rechercher, parcourir et modifier; structures de données fondamentales : tableaux, piles, files, listes chaînées; recherche et tri : recherche linéaire, recherche dichotomique, tri par insertion, tri à bulles, tri par sélection, tri par base, tri par dénombrement; introduction à la programmation orientée objet"
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS110": {
+      "empreinte": "08b55549e66d5bfd",
+      "titre": {
+        "fr": "Laboratoire d'informatique"
+      },
+      "description": {
+        "fr": "Les expériences de laboratoire seront établies en accord avec la matière couverte dans CS 101. Elles comprendront des travaux dans un langage de programmation comme C."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS1115": {
+      "empreinte": "fac96dee46fde428",
+      "titre": {
+        "fr": "Mathématiques discrètes"
+      },
+      "description": {
+        "fr": "Théorie des ensembles : ensembles, relations, fonctions, relations d'équivalence, ordres partiels, diagrammes de Hasse; logique : logique propositionnelle et logique des prédicats, tables de vérité, équivalence logique, règles d'inférence, techniques de preuve, satisfiabilité; combinatoire : dénombrement, permutations, combinaisons, inclusion-exclusion, principe des tiroirs, relations de récurrence, fonctions génératrices; théorie élémentaire des nombres : divisibilité, nombres premiers, PGCD, algorithme d'Euclide, arithmétique modulaire, petit théorème de Fermat, théorème d'Euler, théorème des restes chinois, cryptographie RSA; algèbre : définitions et exemples de groupes, d'anneaux, de corps, applications à la théorie du codage."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS1116H": {
+      "empreinte": "1313e258057dc38b",
+      "titre": {
+        "fr": "Introduction aux systèmes informatiques"
+      },
+      "description": {
+        "fr": "Introduction : l'architecture de von Neumann, types de données et opérations de base sur les bits, représentation des entiers (non signés, signés, complément à 1 et complément à 2), représentation des nombres à virgule flottante, opérations arithmétiques de base sur les entiers et les nombres à virgule flottante; architecture du processeur : registres, UAL, instructions; mémoire : hiérarchie et espace d'adressage, organisation et allocation de la mémoire, interaction entre le processeur et la mémoire; exécution d'un programme sur un système : introduction au langage machine et au langage d'assemblage, concepts de fonctionnement de base du compilateur, de l'interpréteur, du chargeur, de l'éditeur de liens et du système d'exploitation. Structure de base d'un système de fichiers, principes de fonctionnement d'un périphérique d'E/S et sa structure. Concepts de base de la transmission numérique de données : signal, encodage des données, modulation et démodulation, bruit, débit de Nyquist, capacité de Shannon, détection et correction d'erreurs."
+      },
+      "categories": [
+        "architecture",
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS1213": {
+      "empreinte": "22e91c420122092a",
+      "titre": {
+        "fr": "Structures de données"
+      },
+      "description": {
+        "fr": "Introduction : concept de type de données abstrait, structure de données comme représentation et comportement, analyse asymptotique, algorithmes de tri et de recherche; structures de données linéaires : tableau, liste chaînée, pile, file et variantes de ces structures de données linéaires; structures de données arborescentes : arbre binaire, arbre binaire de recherche, parcours d'arbres, arbre binaire de recherche équilibré en hauteur (AVL et rouge-noir), tas, arbre à branches multiples, arbre B, arbre B+; structures de données fondées sur les graphes : matrice d'adjacence, liste d'adjacence, liste d'arêtes, choix entre représentation dense et creuse, parcours de graphes de base; autres structures de données : tables de hachage, structures de données d'ensembles et d'ensembles disjoints, arbres multidimensionnels, structures de données pour les chaînes."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS1214": {
+      "empreinte": "030fc746190c3c3b",
+      "titre": {
+        "fr": "Laboratoire de programmation orientée objet et de structures de données"
+      },
+      "description": {
+        "fr": "Expressions, instructions, tableaux et pointeurs en C++; structures et entrées-sorties de fichiers en C++; classes, objets, tableaux d'objets, pointeurs vers des objets; surcharge d'opérateurs, surcharge de fonctions; héritage; fonctions virtuelles, gabarits; listes chaînées; piles, files; arbres binaires de recherche; monceaux; tri; graphes."
+      },
+      "categories": [
+        "programmation",
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS1215": {
+      "empreinte": "48b6706dbe82c556",
+      "titre": {
+        "fr": "Conception numérique"
+      },
+      "description": {
+        "fr": "Révision de l'algèbre de Boole et de la minimisation logique; conception de blocs de logique combinatoire : multiplexeurs, démultiplexeurs, encodeur, décodeur, additionneurs, multiplicateurs, etc., conception à l'aide de blocs combinatoires de chemin de données; diagramme de décision binaire ordonné réduit (ROBDD) : effet de l'ordre des variables, canonicité, construction d'un ROBDD à partir d'une fonction booléenne; graphes ET-inverseur (AIG) : définition, propriétés, non-canonicité, opérations booléennes sur les AIG, réécritures, strash et fraig dans les AIG; conception de circuits séquentiels : bascules, machines à états finis (FSM), registres, compteurs, tables et diagrammes d'états, minimisation des états, fonctions d'excitation des éléments de mémoire, synthèse de circuits séquentiels synchrones; conception au niveau transfert de registres (RTL) : conception du chemin de données et du contrôleur à partir d'un comportement de haut niveau, représentation et synthèse à l'aide de diagrammes ASM; conception à l'aide de langages de description de matériel (HDL); notions de base de l'architecture des FPGA;"
+      },
+      "categories": [
+        "architecture",
+        "circuits"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS1216H": {
+      "empreinte": "695f585b9624ffd1",
+      "titre": {
+        "fr": "Théorie élémentaire des graphes"
+      },
+      "description": {
+        "fr": "Graphes : définitions, types (simples, multigraphes, pseudographes, graphes orientés), degré, adjacence, incidence, sous-graphes, compléments, marches, parcours, chemins, cycles, composantes connexes, sommets d'articulation, ponts, blocs; graphes particuliers : complets, bipartis, réguliers, cycles, roues, graphe de Petersen, hypercube; arbres : définitions, propriétés, caractérisation par l'unicité des chemins, arbres enracinés, arbres binaires, arbres couvrants, formule de Cayley (énoncé), décomposition en blocs; graphes eulériens et hamiltoniens : théorème d'Euler, conditions nécessaires et suffisantes, cycles hamiltoniens, théorèmes de Dirac et d'Ore (énoncés); coloration de graphes : coloration des sommets, nombre chromatique, polynôme chromatique (exemples simples), théorème de Brooks, coloration des arêtes, indice chromatique; couplages : couplages dans les graphes bipartis, théorème des mariages de Hall, couplages parfaits, théorème de Tutte (énoncé); planarité : graphes planaires, formule d'Euler, théorème de Kuratowski (énoncé), graphes non planaires (K5, K3,3), théorème des cinq couleurs, théorème des quatre couleurs (énoncé); théorie extrémale des graphes : théorème de Turan (énoncé et preuve du cas biparti), sous-graphes interdits; invariants de graphes : diamètre, maille, rayon, isomorphisme."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS2001": {
+      "empreinte": "5082c8e49eaa5986",
+      "titre": {
+        "fr": "Méthodes d'optimisation"
+      },
+      "description": {
+        "fr": "Notions mathématiques préalables : ensembles convexes et fonctions convexes; gradients et matrices hessiennes; programmation linéaire (PL) : théorie de la PL - interprétation géométrique de la PL; solution de base réalisable; région réalisable d'un PL, polyèdres convexes; sommets du polyèdre convexe, indépendance linéaire et solution de base réalisable; simplexe; dualité - dualité en PL, théorèmes de dualité faible et de dualité forte; applications de la PL - applications tirées de la théorie des graphes, relaxation linéaire; optimisation discrète et combinatoire : problèmes de programmation en nombres entiers et mixtes, plans sécants, algorithmes par séparation et évaluation. NP-complétude de la programmation en nombres entiers et de l'ILP, voyageur de commerce et autres problèmes apparentés. Flots dans les réseaux; optimisation sans contraintes : conditions d'optimalité du premier ordre; descente de gradient, analyse de convergence; méthodes du second ordre : méthode de Newton, méthodes quasi-Newton (BFGS); programmation non linéaire : contraintes d'égalité, multiplicateurs de Lagrange, conditions KKT, dualité, notions de base de l'optimisation convexe; sujets avancés : optimisation en apprentissage automatique."
+      },
+      "categories": [
+        "maths-signal",
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS2002": {
+      "empreinte": "2b526da8fa600f13",
+      "titre": {
+        "fr": "Conception et analyse d'algorithmes"
+      },
+      "description": {
+        "fr": "Techniques de conception d'algorithmes : la méthode gloutonne, diviser pour régner, programmation dynamique, retour arrière, séparation et évaluation, recherche locale; files de priorité : monceaux binomiaux, monceaux de Fibonacci; analyse amortie : techniques, quelques exemples comme les monceaux de Fibonacci, le Soft heap de Kaplan et Zwick ou la structure de données union-find pour ensembles disjoints; algorithmes de graphes : forte connexité, biconnexité, tri topologique, arbres couvrants minimaux, plus courts chemins entre une paire de sommets, plus courts chemins entre toutes les paires, flots dans les réseaux; algorithmes de recherche de chaînes de caractères; introduction à une sélection parmi les sujets suivants : algorithmes probabilistes, algorithmes d'approximation, algorithmes algébriques et de théorie des nombres, algorithmes parallèles et répartis, algorithmes paramétrés; classes de complexité : P, NP, PSPACE; réductibilité, problèmes NP-difficiles et NP-complets;"
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS2003": {
+      "empreinte": "c82b2405f654ff0e",
+      "titre": {
+        "fr": "Théorie des langages formels et des automates"
+      },
+      "description": {
+        "fr": "Introduction : alphabets, chaînes, langages et opérations sur les langages. Grammaires et leur classification; langages réguliers : expressions régulières, automates finis (DFA, NFA, ?-NFA), équivalence et minimisation, propriétés de fermeture, lemme de pompage, théorème de Myhill-Nerode, perspective algébrique sur les langages réguliers : congruence syntaxique et introduction aux monoïdes syntaxiques, introduction à l'apprentissage d'automates par requêtes - l'idée de base de l'algorithme L* d'Angluin; caractérisation logique des langages réguliers : les chaînes comme structures logiques, introduction à la logique du premier ordre sur les mots et équivalence entre automates et définissabilité logique (MSO); langages hors contexte : grammaires hors contexte, automates à pile, formes normales (CNF), propriétés de fermeture, lemme de pompage pour les CFL, image de Parikh et théorème de Parikh; calculabilité et complexité : langages récursifs et récursivement énumérables, machines de Turing et grammaires sans restriction, opérations sur les langages et leurs propriétés, hiérarchie de Chomsky, problèmes de décision sur les langages, réductions, thèse de Church-Turing, indécidabilité. Introduction à la théorie de la complexité : classes P et NP, NP-complétude et théorème de Cook-Levin."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS201": {
+      "empreinte": "f9ab4c385c128eb4",
+      "titre": {
+        "fr": "Mathématiques discrètes"
+      },
+      "description": {
+        "fr": "Théorie des ensembles - ensembles, relations, ensembles partiellement ordonnés, fonctions, dénombrabilité. Logique : formules, interprétations, méthodes de preuve, correction et complétude en logique propositionnelle et en logique des prédicats. Combinatoire : permutations, combinaisons, partitions, récurrences, fonctions génératrices. Nombres de Catalan, de Fibonacci, harmoniques et de Stirling. Théorie des graphes : chemins, connexité, sous-graphes, isomorphisme, arbres, graphes complets, graphes bipartis, couplages, colorabilité, planarité, graphes orientés. Treillis et algèbres de Boole."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS203": {
+      "empreinte": "384df8ed829f23ef",
+      "titre": {
+        "fr": "Algorithmes et structures de données"
+      },
+      "description": {
+        "fr": "Modèles de calcul; représentations des algorithmes; la notion de taille d'un problème; performance des algorithmes : mesures de complexité en espace et en temps, comportement asymptotique, analyses du pire cas et du cas moyen, bornes inférieures et supérieures. Opérations sur les données; structures de données élémentaires : listes chaînées, tableaux, matrices, piles, files, arbres binaires, arbres, monceaux; parcours d'arbres; recherche linéaire et recherche dichotomique; files de priorité : listes et monceaux. Algorithmes de tri : tri par insertion, tri à bulles, tri par sélection, tri de Shell, tri rapide, tri fusion, tri par monceau; analyse des algorithmes de tri; borne inférieure du tri; sélection. Arbres de recherche : arbres binaires de recherche, arbres (a,b), arbres rouge-noir, arbres AVL, arbres splay, arbres B. Graphes : représentations, parcours en profondeur, parcours en largeur, connexité. Hachage : chaînage séparé, sondage linéaire, sondage quadratique. La structure de données union-find pour ensembles disjoints (sans l'analyse amortie). Chaînes de caractères, tableaux de suffixes, tries."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS204": {
+      "empreinte": "620ba2035aa8ba89",
+      "titre": {
+        "fr": "Laboratoire d'algorithmes et de structures de données"
+      },
+      "description": {
+        "fr": "Le laboratoire de programmation sera établi en accord avec la matière vue dans CS203. Les travaux de programmation pourront être réalisés dans des langages de programmation orientée objet comme C++, Java ou Python."
+      },
+      "categories": [
+        "algorithmes",
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS205": {
+      "empreinte": "030702e4dc4bee4c",
+      "titre": {
+        "fr": "Langages formels, théorie des automates et calcul"
+      },
+      "description": {
+        "fr": "Alphabets, langages, grammaires. Langages réguliers : expressions régulières, automates finis, grammaires linéaires. Langages hors contexte : automates à pile, grammaires hors contexte. Langages récursifs. Langages récursivement énumérables : machines de Turing, grammaires sans restriction. Opérations sur les langages formels et leurs propriétés. Hiérarchie de Chomsky. Questions de décision sur les langages. Thèse de Church. Indécidabilité. NP-complétude. Théorème de Cook-Levin."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS207": {
+      "empreinte": "a244d65e16b1d800",
+      "titre": {
+        "fr": "Conception et analyse d'algorithmes"
+      },
+      "description": {
+        "fr": "Techniques de conception d'algorithmes : la méthode gloutonne, diviser pour régner, programmation dynamique, retour arrière, séparation et évaluation, recherche locale. Files de priorité : monceaux binomiaux, monceaux de Fibonacci. Analyse amortie : techniques, quelques exemples comme les monceaux de Fibonacci, le Soft heap de Kaplan et Zwick ou la structure de données union-find pour ensembles disjoints. Algorithmes de graphes : forte connexité, biconnexité, tri topologique, arbres couvrants minimaux, plus courts chemins entre une paire de sommets, plus courts chemins entre toutes les paires, flots dans les réseaux. Algorithmes de recherche de chaînes de caractères. Introduction à une sélection parmi les sujets suivants : algorithmes probabilistes, algorithmes d'approximation, algorithmes algébriques et de théorie des nombres, algorithmes parallèles et répartis, algorithmes paramétrés. Classes de complexité P, NP, PSPACE; réductibilité, problèmes NP-difficiles et NP-complets."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS2101L": {
+      "empreinte": "240c6042fd1eee2e",
+      "titre": {
+        "fr": "Laboratoire de logiciels système"
+      },
+      "description": {
+        "fr": "Vue d'ensemble du système Unix : commandes et utilitaires; administration et installation de base de Linux : grub, dpkg/rpm, apt-get/yum, partitionnement de disques; utilitaires de base de Linux : journalisation, sauvegarde, authentification; outils de surveillance du système : top, htop, iotop, df, du, iostat, vmstat; maintenance de programmes : make, sccs, git, débogage avec gdb et ddd; débogage et profilage avancés : strace, ltrace, perf, valgrind; archivage : gz, tar; utilisation de l'interpréteur de commandes : redirection, bashrc, cshrc, variables d'environnement; analyse d'expressions régulières : grep, egrep, sed, awk; programmation de scripts shell : bash; gestion des processus et des ressources : fork, exec, wait, traitement des signaux, exploration du système de fichiers proc, structure des fichiers, périphériques et communication interprocessus; conteneurs et virtualisation : notions de base de docker, concept de conteneurs par rapport aux machines virtuelles"
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS2102": {
+      "empreinte": "e7cfd62cbb5e1cf7",
+      "titre": {
+        "fr": "Conception de compilateurs"
+      },
+      "description": {
+        "fr": "Fondements des compilateurs modernes : analyse lexicale et analyseurs lexicaux fondés sur des DFA; techniques d'analyse syntaxique rapide; traduction dirigée par la syntaxe (SDT); analyse contextuelle; arbres syntaxiques abstraits (AST) pour les langages modernes; génération de code intermédiaire : représentations intermédiaires linéaires ou sous forme de graphes; code à trois adresses; forme à affectation unique statique (SSA); introduction à la représentation intermédiaire multiniveau (MLIR); analyse statique et optimisation : optimisation locale et analyse des blocs de base; cadres d'analyse de flot de données (propagation de constantes, analyse de vivacité, élimination des sous-expressions communes); optimisations du graphe de flot de contrôle (CFG); transformations de boucles; analyse interprocédurale; la partie arrière : sélection d'instructions (Maximal Munch, à base de DAG); allocation de registres (coloration de graphe, balayage linéaire); ordonnancement d'instructions pour l'ILP; environnements d'exécution : compilation juste-à-temps (JIT); algorithmes de ramasse-miettes; machines virtuelles et environnements d'exécution gérés; optimisations de la hiérarchie mémoire : transformations pour la localité du cache; optimisations de la disposition des données pour les systèmes à très nombreux cœurs; des exercices de programmation porteront sur l'implémentation des principaux modules d'un compilateur, notamment la construction d'analyseurs lexicaux et syntaxiques, la génération de l'AST et de la représentation intermédiaire, l'analyse sémantique et des passes d'optimisation de base."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS2103": {
+      "empreinte": "8369c614174d0669",
+      "titre": {
+        "fr": "Systèmes d'exploitation"
+      },
+      "description": {
+        "fr": "Introduction aux systèmes d'exploitation, structure et composantes d'un système d'exploitation, introduction au concept de processus - états, PCB, changement de contexte, création et terminaison de processus, fils d'exécution, communication interprocessus à l'aide de tubes, de mémoire partagée, de files de messages et de sockets. Algorithmes d'ordonnancement du processeur, critères d'ordonnancement, considérations sur l'ordonnancement multicœur et notions d'ordonnancement en temps réel; introduction à la section critique, à l'exclusion mutuelle, aux sémaphores, aux moniteurs et aux variables de condition. Problèmes classiques de synchronisation. Introduction aux interblocages - graphe d'allocation des ressources, détection, prévention, évitement, algorithme du banquier, mécanisme de reprise; allocation contiguë de la mémoire, partitionnement fixe et variable, stratégies de placement, fragmentation et compactage de la mémoire, allocation non contiguë de la mémoire, segmentation, pagination, tables des pages de la mémoire virtuelle et allocation par système des compagnons (buddy system). Pagination à la demande, défaut de page, algorithmes de remplacement de pages, stratégies d'allocation de cadres, écroulement et modèle de l'ensemble de travail, gestion de l'espace d'échange et fichiers mappés en mémoire; structure du stockage secondaire, algorithmes d'ordonnancement de disque, gestion des disques. Niveaux RAID. Structures de fichiers et de répertoires, implémentation des systèmes de fichiers, méthodes d'allocation de fichiers, gestion de l'espace libre, implémentation des répertoires, montage et journalisation des systèmes de fichiers, et systèmes de fichiers structurés en journal. Pilotes de périphériques, gestionnaires d'interruptions, stratégies de mise en tampon, de mise en cache et de spoule; domaines de protection et contrôle d'accès, mécanismes d'authentification, aperçu des menaces à la sécurité, chiffrement et pare-feu; introduction à la virtualisation, hyperviseurs de type 1 et de type 2, conteneurs et concepts de virtualisation au niveau du système d'exploitation, et introduction aux concepts des systèmes d'exploitation répartis."
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS2104L": {
+      "empreinte": "1951a0256852b299",
+      "titre": {
+        "fr": "Laboratoire de systèmes d'exploitation"
+      },
+      "description": {
+        "fr": "Travaux de programmation système sous Linux portant sur la gestion des processus, les fils d'exécution, la communication interprocessus (IPC) et la synchronisation à l'aide des API POSIX; travaux de programmation au niveau du noyau pour comprendre et construire des parties d'un noyau de système d'exploitation à l'aide d'un système d'exploitation pédagogique tel que xv6, notamment l'ajout d'appels système, la modification de l'ordonnanceur de processus, les fonctions de synchronisation, l'implémentation de politiques de mémoire virtuelle et l'extension du système de fichiers."
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS2201": {
+      "empreinte": "86bf9ddb47c1bcfd",
+      "titre": {
+        "fr": "Organisation et architecture des ordinateurs"
+      },
+      "description": {
+        "fr": "Introduction aux circuits arithmétiques : révision de la représentation en virgule fixe, multiplication de Booth, circuits de division avec et sans restauration, notions de base du codage des caractères, circuits d'arithmétique en virgule flottante IEEE 754. Architecture du jeu d'instructions : principes de conception d'une ISA, formats et codage des instructions, modes d'adressage, introduction à la programmation en langage d'assemblage avec une ISA RISC moderne; conception de processeurs : conception d'un chemin de données à cycle unique et de l'unité de commande, introduction au pipeline d'instructions RISC à 5 étages, aléas de pipeline, techniques d'atténuation des aléas, prédiction de branchement. Introduction à l'ordonnancement statique et dynamique, à l'exécution dans le désordre et à l'exécution spéculative; système de mémoire : mémoire cache - correspondance, politiques de remplacement et stratégies d'écriture du cache, analyse de la performance du cache, techniques d'optimisation du cache, introduction à l'organisation de la DRAM, introduction à l'organisation de la mémoire non volatile. Mémoire à large bande passante (High Bandwidth Memory); systèmes d'entrées-sorties : introduction à l'organisation des disques durs, SSD. Introduction aux mécanismes de transfert d'E/S, DMA, traitement des interruptions, interfaces et bus d'E/S, normes PCIe, PCIx, USB et CXL; introduction aux architectures multicœurs : processeurs superscalaires et conceptions multicœurs, introduction à l'architecture des GPU et au calcul hétérogène. Introduction aux accélérateurs propres à un domaine."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS2202L": {
+      "empreinte": "fdc6700b451c5a50",
+      "titre": {
+        "fr": "Laboratoire de matériel"
+      },
+      "description": {
+        "fr": "Pour les sujets traités dans les cours CS1215 : conception sur platine d'expérimentation; conception sur FPGA; synthèse à partir de HDL; conception RTL; conception de processeurs; optimisations fondées sur les AIG; optimisations fondées sur les ROBDD; tutoriel : FPGA; Verilog HDL; assertions SystemVerilog;"
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS221": {
+      "empreinte": "37b7e2b7a7887b22",
+      "titre": {
+        "fr": "Conception numérique"
+      },
+      "description": {
+        "fr": "Révision de l'algèbre de Boole et de la minimisation logique; conception de blocs de logique combinatoire (MUX, DeMUX, encodeur, décodeur, additionneurs, multiplicateurs, etc.); conception à l'aide de blocs de logique combinatoire; conception de circuits séquentiels : bascules, machines à états finis (FSM), registres, compteurs, tables et diagrammes d'états, minimisation des états, fonctions d'excitation des éléments de mémoire, synthèse de circuits séquentiels synchrones; représentation et synthèse à l'aide de diagrammes ASM; spécification et synthèse de machines séquentielles asynchrones; notions de base de l'architecture des FPGA; programmation à l'aide de HDL."
+      },
+      "categories": [
+        "architecture",
+        "circuits"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS223": {
+      "empreinte": "56876f8d60eb61b8",
+      "titre": {
+        "fr": "Architecture et organisation des ordinateurs"
+      },
+      "description": {
+        "fr": "Unités fonctionnelles d'un ordinateur : processeur, mémoire, E/S; architecture du jeu d'instructions : format des instructions, modes d'adressage, ISA de processeurs courants et langages d'assemblage; représentation des données : représentation des nombres signés, représentations en virgule fixe et en virgule flottante; conception de processeurs : composantes du chemin de données, unité de commande, pipeline et aléas; mémoire : concept d'organisation hiérarchique de la mémoire, mémoire cache, fonctions de correspondance et algorithmes de remplacement, organisation de la mémoire principale, mémoire virtuelle; entrées-sorties : transferts d'E/S - contrôlés par programme, pilotés par interruptions et DMA, périphériques d'E/S - stockage secondaire; introduction aux architectures multicœurs."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS224": {
+      "empreinte": "a6109ef301d125e4",
+      "titre": {
+        "fr": "Laboratoire de matériel"
+      },
+      "description": {
+        "fr": "Pour les sujets traités dans les cours CS221 et CS223 : conception sur platine d'expérimentation; conception sur FPGA; synthèse à partir de HDL."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS2301": {
+      "empreinte": "b311f04d1317ec14",
+      "titre": {
+        "fr": "Apprentissage automatique"
+      },
+      "description": {
+        "fr": "Introduction à l'apprentissage automatique : paradigmes d'apprentissage et applications, apprentissage supervisé et non supervisé, données d'entraînement et de test, généralisation et surapprentissage, mesures d'évaluation des modèles; modèles de régression : régression linéaire, estimation par les moindres carrés, développement en fonctions de base, compromis biais-variance, méthodes de régularisation, dont la régression ridge; modèles de classification : cadre de la classification, frontières de décision, régression logistique, régression softmax multiclasse, classification discriminante et générative, algorithme d'apprentissage du perceptron, régularisation et sélection de modèles, classification KNN, arbres de décision; réseaux de neurones : perceptrons multicouches, architectures de réseaux, fonctions d'activation, propagation avant, algorithme d'apprentissage par rétropropagation, optimisation par descente de gradient, régularisation et généralisation dans les réseaux de neurones; méthodes à noyaux : fonctions noyaux, astuce du noyau, transformations de l'espace des caractéristiques, machines à vecteurs de support, maximisation de la marge, régression à noyau, classification à noyau, machines à noyaux parcimonieuses et machines à vecteurs de pertinence; apprentissage non supervisé et réduction de dimensionnalité : méthodes de regroupement, dont les k-moyennes, quantification vectorielle, analyse en composantes principales (PCA), PCA probabiliste; introduction à l'apprentissage par renforcement;"
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS2302L": {
+      "empreinte": "eea3555f8251b342",
+      "titre": {
+        "fr": "Laboratoire de visualisation de données"
+      },
+      "description": {
+        "fr": "Fondements de la visualisation de données : importance de la perception visuelle, ratio données-encre et charge cognitive; différentes étapes de la visualisation; types de données et prétraitement; familles de types de graphiques et applications : graphiques de comparaison, graphiques de distribution, graphiques de relation et de corrélation, graphiques de tendance et de séries chronologiques, graphiques partie-tout et hiérarchiques; graphiques géospatiaux et spécialisés; grammaire des graphiques : éléments constitutifs d'un graphique, application pratique; mise en récit des données et tableaux de bord : visualisations interactives, tableaux de bord et infographies."
+      },
+      "categories": [
+        "donnees",
+        "interfaces"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS242": {
+      "empreinte": "21bf35217f426c6f",
+      "titre": {
+        "fr": "Laboratoire de logiciels système"
+      },
+      "description": {
+        "fr": "Vue d'ensemble du système Unix, commandes et utilitaires; administration et installation de base de Linux : grub, rpm, yum, partitionnement de disques; utilitaires de base de Linux, journalisation, sauvegarde, authentification; système de courrier Internet : send mail, elm, administration du courrier; maintenance de programmes : make, sccs, débogage avec gdb et ddd; archivage : shar, tar; utilisation de l'interpréteur de commandes : redirection, .cshrc, variables d'environnement; analyse d'expressions régulières : grep, egrep, sed, awk; appels système Unix liés aux processus, à la structure des fichiers, aux périphériques et à la communication interprocessus; programmation de scripts shell : bash; langages de script comme Perl, Python, Java Script; documentation et présentation : rédaction de documents et de diapositives avec LaTex."
+      },
+      "categories": [
+        "systemes",
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS245": {
+      "empreinte": "35cb4c4e5b2e797e",
+      "titre": {
+        "fr": "Systèmes de gestion de bases de données"
+      },
+      "description": {
+        "fr": "Utilisation d'un SGBD comme boîte noire : modèle entité-association (ER), modèle relationnel et algèbres, SQL, normalisation. Fonctionnement interne des SGBD relationnels : organisations de fichiers, indexation (arbre, hachage et bitmap), implémentation des opérateurs relationnels. Gestion des transactions : propriétés ACID, contrôle de la concurrence, reprise après panne. SGBD non relationnels : compromis entre cohérence et disponibilité, SGBD NoSQL (clé-valeur, documents et graphes)."
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS246": {
+      "empreinte": "1b7ecca6bbb0025b",
+      "titre": {
+        "fr": "Laboratoire de systèmes de gestion de bases de données"
+      },
+      "description": {
+        "fr": "Utilisation d'un SGBD relationnel : écriture de requêtes SQL, accès à un SGBD à partir d'une application externe. Implémentation de parties d'un SGBD telles que diverses organisations de fichiers, des méthodes d'indexation (arbre, hachage, bitmap), des algorithmes de tri externe, des mécanismes de contrôle de la concurrence et des mécanismes de reprise après panne. SGBD non relationnel; comparaison de la performance d'un SGBD non relationnel et d'un SGBD relationnel pour une application."
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS3101": {
+      "empreinte": "83af555a29d64690",
+      "titre": {
+        "fr": "Réseaux informatiques"
+      },
+      "description": {
+        "fr": "Structure d'Internet : applications (HTTP, multimédia, P2P), DNS, réseaux superposés, CDN, architecture en couches TCP/IP, mesures de performance, commutation et multiplexage; couche liaison : codage, tramage, détection d'erreurs, transmission fiable, réseaux à accès multiple (Ethernet, WiFi), contrôle d'accès au support, commutation dans Ethernet; couche réseau : contrôle centralisé ou réparti, plan de contrôle et plan de données, principes du SDN, acheminement et routage IP, architecture des routeurs, disciplines de mise en file d'attente, adressage CIDR, routage intradomaine, routage interdomaine, MPLS. Couche transport : contrôle de flux, contrôle de congestion, UDP, TCP. Sécurité des réseaux : attaques dans les réseaux, principes de base des chiffrements, protocoles d'authentification, protocoles de communication sécurisée (TLS, QUIC, IPSec, VPN)."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS3102L": {
+      "empreinte": "4cb070695fe36f19",
+      "titre": {
+        "fr": "Laboratoire de réseaux"
+      },
+      "description": {
+        "fr": "Travaux utilisant les outils Unix de mesure et d'analyse des réseaux, Wireshark, l'interface et la programmation des sockets, des simulateurs de réseaux (ns3, Mininet)."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS3103": {
+      "empreinte": "582f9fe8a9da0a02",
+      "titre": {
+        "fr": "Systèmes de gestion de bases de données"
+      },
+      "description": {
+        "fr": "Introduction : rôle des bases de données et des SGBD, composantes d'un SGBD; langages relationnels : introduction au modèle relationnel, algèbre relationnelle; SQL : introduction à SQL, contraintes d'intégrité; conception de bases de données : modèle entité-association (ER), modèle relationnel et algèbres, dépendances fonctionnelles, normalisation. Gestion des transactions : transactions, propriétés ACID, contrôle de la concurrence, système de reprise; système de gestion du stockage : systèmes de stockage physique, organisation des fichiers, indexation;"
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS3104": {
+      "empreinte": "8773df4bca2eda10",
+      "titre": {
+        "fr": "Sécurité informatique"
+      },
+      "description": {
+        "fr": "Concepts fondamentaux : objectifs fondamentaux de la sécurité, triade CIA, modélisation des menaces, attaques contre la sécurité; chiffrement et déchiffrement (à clé symétrique et à clé publique), hachage cryptographique, signatures numériques, architecture de confiance, authentification des messages; mécanismes d'authentification des utilisateurs (mot de passe, biométrie, OTP, Captcha, etc.); authentification d'entités et établissement de clés, mécanismes de partage de clés (p. ex. DH), échange de clés authentifié par mot de passe (p. ex. EKE, SPEKE); sécurité des systèmes d'exploitation : protection de la mémoire, accès non autorisé à la mémoire, mesures de sécurité pour l'accès à la mémoire et aux fichiers, permissions sur les objets, modèles de contrôle d'accès - ACL, fondés sur les fichiers et sur les rôles, sécurité du noyau, anneaux de protection, filtrage des appels système, démarrage sécurisé et racine de confiance matérielle; sécurité logicielle : vulnérabilités liées aux types de données, erreurs de programmation involontaires, débordement de tampon (pile et tas), logiciels malveillants (virus, vers, chevaux de Troie, rootkit), rançongiciels et réseaux de zombies, contre-mesures, bac à sable. Sécurité des bases de données : attaques par injection SQL, contrôle d'accès aux bases de données, inférence, masquage et chiffrement des données; sécurité du Web et d'Internet : certificats, architecture CA/PKI, distribution des clés publiques, témoins (cookies) et DOM, scripts malveillants, XSS, attaques de l'intercepteur, attaques DDOS, notions de protection de la vie privée, navigation anonyme, renifleurs et scanneurs, détection d'intrusion."
+      },
+      "categories": [
+        "securite"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS3105H": {
+      "empreinte": "6cbca6a872888806",
+      "titre": {
+        "fr": "Génie logiciel"
+      },
+      "description": {
+        "fr": "Introduction au génie logiciel : crise du logiciel et évolution, principes du génie logiciel, modèles de processus logiciel : modèle en cascade, modèle incrémental, modèle en spirale, méthodes agiles, processus unifié; ingénierie des exigences : techniques d'élicitation des exigences, exigences fonctionnelles et non fonctionnelles, spécification des exigences logicielles (SRS), modélisation des cas d'utilisation, validation et gestion des exigences; conception logicielle : principes de conception (modularité, abstraction), conception architecturale; diagrammes UML : diagramme de classes, diagramme de séquence, diagramme d'activités, patrons de conception; développement et implémentation de logiciels : normes de codage et bonnes pratiques, systèmes de gestion de versions, revue et réusinage du code; test logiciel : notions de base des tests, tests en cours de développement, tests de livraison, tests par les utilisateurs, niveaux de tests en développement : tests unitaires, tests d'intégration, tests système; techniques de test : tests en boîte noire, tests en boîte blanche, conception de cas de test, tests automatisés, tests en temps réel; gestion de projets logiciels : planification et ordonnancement de projet, modèles d'estimation des coûts, gestion des risques, assurance qualité du logiciel, gestion de la configuration, DevOps."
+      },
+      "categories": [
+        "genie-logiciel"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS3106H": {
+      "empreinte": "de4829daf47e0d9f",
+      "titre": {
+        "fr": "Introduction à NoSQL"
+      },
+      "description": {
+        "fr": "Vue d'ensemble des bases de données NoSQL : raisons d'être des bases de données NoSQL, limites des bases de données relationnelles, caractéristiques des applications modernes à forte intensité de données, aperçu des catégories de bases de données NoSQL; modèles de données par agrégats : concept d'agrégat, différences entre le modèle relationnel et les modèles de données orientés agrégats, conséquences sur l'extensibilité et la répartition; bases de données clé-valeur et orientées documents : modèle de données clé-valeur, représentation des données sous forme de documents, souplesse du schéma, mécanismes d'indexation et d'interrogation, scénarios d'application typiques; bases de données à familles de colonnes : modèle de données à colonnes larges, familles de colonnes, stockage clairsemé, clés de ligne, mécanismes de stockage et de récupération répartis; bases de données orientées graphes : modèle de données en graphe avec nœuds, arêtes et propriétés, opérations de parcours et d'interrogation de graphes, applications faisant intervenir des données fortement connectées; modèles de répartition : réplication, fragmentation horizontale (sharding), stratégies de partitionnement et tolérance aux pannes dans les systèmes NoSQL répartis;"
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS3201": {
+      "empreinte": "9ea2c207b80492bc",
+      "titre": {
+        "fr": "Architecture des ordinateurs à haute performance"
+      },
+      "description": {
+        "fr": "Concepts du traitement parallèle; niveaux et modèles de parallélisme : instruction, transaction, tâche, fil d'exécution, mémoire, fonction, modèles à flot de données, calcul piloté par la demande; processeur à pipeline; architectures parallèles : architectures superscalaires, multicœurs, multifils; conception du système de mémoire : cache, cohérence des caches, NVM, mémoire empilée en 3D; conception de réseaux sur puce (NOC); architectures propres à un domaine pour l'IA et l'apprentissage automatique : architecture, programmation et système accéléré typique avec GPU, NPU et TPU; conception HPC tenant compte de la puissance et de l'énergie; ordinateurs à l'échelle d'un entrepôt : serveurs et infonuagique; enjeux de conception en HPC : équilibrage de charge, ordonnancement, synchronisation et gestion des ressources; analyse de la performance des programmes parallèles; HPC fondé sur les grappes, l'infonuagique et les grilles de calcul : modèle économique, infrastructure, plateforme, calcul en tant que service;"
+      },
+      "categories": [
+        "architecture",
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS3301": {
+      "empreinte": "d00b869034e8e4f1",
+      "titre": {
+        "fr": "Apprentissage profond"
+      },
+      "description": {
+        "fr": "Architectures de modèles : récurrence, attention, convolution, transformeurs, implémentation en Python; matériel pour l'apprentissage profond : processeur graphique (GPU), processeur tensoriel (TPU); grands modèles de langage : préentraînement, réglage fin, apprentissage par renforcement, distillation des connaissances; concepts émergents : compression de modèles, biais et éthique, sécurité des modèles;"
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS341": {
+      "empreinte": "0c1c6ed46ce87758",
+      "titre": {
+        "fr": "Réseaux informatiques"
+      },
+      "description": {
+        "fr": "Évolution des réseaux informatiques; couche liaison de données : tramage, HDLC, PPP, protocoles à fenêtre glissante, contrôle d'accès au support, anneau à jeton, réseau local sans fil; commutation à circuits virtuels : relais de trames, ATM; couche réseau : adressage Internet, IP, ARP, ICMP, CIDR, algorithmes de routage (RIP, OSPF, BGP); couche transport : UDP, TCP, contrôle de flux, contrôle de congestion; introduction à la qualité de service; couche application : DNS, Web, courriel, authentification, chiffrement."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS342": {
+      "empreinte": "d5a2e26d3de846b8",
+      "titre": {
+        "fr": "Laboratoire de réseaux informatiques"
+      },
+      "description": {
+        "fr": "Outils Unix de mesure et d'analyse des réseaux, Wireshark, interface et programmation des sockets, RPC, RMI, HTML, HTTP, CGI, XML, travaux utilisant des simulateurs de réseaux."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS343": {
+      "empreinte": "3436a220ae982133",
+      "titre": {
+        "fr": "Systèmes d'exploitation"
+      },
+      "description": {
+        "fr": "Gestion des processus : processus, fil d'exécution, ordonnancement; concurrence : exclusion mutuelle, synchronisation, sémaphores, interblocages; gestion de la mémoire : allocation, protection, soutien matériel, pagination, segmentation; mémoire virtuelle : pagination à la demande, allocation, remplacement, va-et-vient (swapping), segmentation, TLB; gestion des fichiers : nommage, opérations sur les fichiers et leur implémentation; systèmes de fichiers : allocation, gestion de l'espace libre, gestion des répertoires, montage; gestion des E/S : pilotes de périphériques, ordonnancement de disque."
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS344": {
+      "empreinte": "d7b485e37a172c94",
+      "titre": {
+        "fr": "Laboratoire de systèmes d'exploitation"
+      },
+      "description": {
+        "fr": "Travaux de programmation visant à construire des parties d'un noyau de système d'exploitation. Utilisation d'un logiciel pédagogique comme Nachos ou Pintos."
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS345": {
+      "empreinte": "7a1dedaaaf7cb891",
+      "titre": {
+        "fr": "Génie logiciel"
+      },
+      "description": {
+        "fr": "Introduction : principes du génie logiciel, cycle de vie; spécification des exigences : styles, opérationnel et descriptif; conception : bref exposé sur les objets, l'abstraction des données, l'héritage, le polymorphisme, l'encapsulation des données, conception logicielle selon les approches fonctionnelle et orientée objet, conception de l'architecture, des composants et de l'interface utilisateur; brève introduction aux systèmes de bases de données (en particulier SQL, MySQL); vérification : tests, validation; réutilisation logicielle : patrons de conception; gestion du logiciel; modélisation logicielle : UML."
+      },
+      "categories": [
+        "genie-logiciel"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS346": {
+      "empreinte": "ad3dc741c1f7fe2a",
+      "titre": {
+        "fr": "Laboratoire de génie logiciel"
+      },
+      "description": {
+        "fr": "Le laboratoire sera établi en accord avec la matière vue dans CS242."
+      },
+      "categories": [
+        "genie-logiciel"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS348": {
+      "empreinte": "7f28db106c9f4eab",
+      "titre": {
+        "fr": "Laboratoire d'implémentation des langages de programmation"
+      },
+      "description": {
+        "fr": "Programmation en langage d'assemblage : notions de base de l'organisation des ordinateurs, représentation des instructions et des données; langage d'assemblage sous Linux; programmation en langage d'assemblage et simulation avec X86; macros C, éditeur de liens et chargeur; conception d'éditeurs de liens et de chargeurs en C : chargeur « compiler et exécuter », chargeurs absolus, chargeurs translatables, chargeurs à édition de liens directe; travaux de programmation visant à construire un compilateur pour un sous-ensemble d'un langage de programmation de type C, à l'aide d'outils tels que Lex / Flex / JLex et Yacc / Bison / CUP, etc."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS361": {
+      "empreinte": "4e494b354a31ee6b",
+      "titre": {
+        "fr": "Apprentissage automatique"
+      },
+      "description": null,
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS498": {
+      "empreinte": "1f0ec3bc5f9540c7",
+      "titre": {
+        "fr": "Projet B.Tech. I$"
+      },
+      "description": {
+        "fr": "Chaque étudiant réalisera un projet d'envergure comprenant une revue de la littérature, la mise au point de nouvelles techniques ou l'implémentation de systèmes, la rédaction de rapports, etc., sous la supervision d'un ou de plusieurs membres du corps professoral."
+      },
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS499": {
+      "empreinte": "7b3b7db1c6593352",
+      "titre": {
+        "fr": "Projet B.Tech. II#"
+      },
+      "description": {
+        "fr": "Chaque étudiant réalisera un projet d'envergure comprenant une revue de la littérature, la mise au point de nouvelles techniques ou l'implémentation de systèmes, la rédaction de rapports, etc., sous la supervision d'un ou de plusieurs membres du corps professoral."
+      },
+      "categories": [
+        "projets-recherche"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5084": {
+      "empreinte": "c83ee55a09f208bf",
+      "titre": {
+        "fr": "Algorithmes paramétrés"
+      },
+      "description": {
+        "fr": "Introduction aux algorithmes paramétrés, réduction à un noyau : définitions formelles; noyaux pour la couverture par sommets, la couverture des arêtes par des cliques; décomposition en couronne : couverture par sommets, satisfiabilité maximale; lemme d'expansion; noyaux fondés sur la programmation linéaire; lemme du tournesol : d-hitting set. Arbres de recherche bornés : illustration de la technique; couverture par sommets; ensemble de sommets coupe-cycles; couverture par sommets au-dessus de la PL; chaîne la plus proche. Compression itérative : illustration de la technique; ensemble de sommets coupe-cycles dans les tournois; ensemble de sommets coupe-cycles (FVS); transversal des cycles impairs. Méthodes aléatoires dans les algorithmes paramétrés : algorithme probabiliste pour le FVS; technique du codage par couleurs : plus long chemin; séparation aléatoire; codage chromatique. Largeur arborescente : définition formelle de la largeur linéaire (path-width), de la décomposition linéaire, de la largeur arborescente, de la décomposition arborescente; programmation dynamique sur les graphes de largeur arborescente bornée; ensemble indépendant pondéré; ensemble dominant; coloration de graphes. Algorithmes avancés de réduction à un noyau : couverture par sommets connexe sur les graphes planaires; un noyau quadratique pour le FVS. Intraitabilité paramétrée : définition formelle des réductions paramétrées; exemples de réductions paramétrées; hiérarchie W. Bornes inférieures fondées sur l'ETH et réduction à un noyau : ETH : motivation et résultats de base; conséquences de l'ETH pour la complexité paramétrée."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5085": {
+      "empreinte": "b9b8baebefcba22b",
+      "titre": {
+        "fr": "Modélisation formelle et analyse des systèmes cyberphysiques"
+      },
+      "description": {
+        "fr": "Modélisation des systèmes discrets : machines à états finis, automates, modèles de calcul à temps discret, synchrones et asynchrones, invariants, exigences de sûreté et de vivacité, vérification déductive avec des démonstrateurs de théorèmes, satisfiabilité modulo des théories; logique temporelle et vérification de modèles : structures de Kripke, logiques temporelles arborescentes et linéaires, vérification de modèles; modèles de systèmes dynamiques et hybrides : modèles à temps continu, systèmes linéaires, commande par rétroaction, stabilité, sûreté et atteignabilité, modèles dynamiques hybrides, automates temporisés, automates hybrides linéaires; techniques d'analyse : vérification de la sûreté, de l'atteignabilité et de la stabilité, certificats barrières et fonctions de Lyapunov, techniques compositionnelles, abstraction et raffinement, simulation et bisimulation; sujets avancés : vérification des systèmes autonomes et des systèmes comportant des composantes d'apprentissage automatique; études de cas : exemples de modèles tirés de l'automobile, de l'avionique, de la robotique, des appareils médicaux, etc., et leur vérification."
+      },
+      "categories": [
+        "programmation",
+        "robotique"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5086": {
+      "empreinte": "1075d4a85501364a",
+      "titre": {
+        "fr": "Science et technologie de la chaîne de blocs"
+      },
+      "description": null,
+      "categories": [
+        "securite",
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5087": {
+      "empreinte": "4737f4d75ec5ea04",
+      "titre": {
+        "fr": "Automates, logique et jeux"
+      },
+      "description": {
+        "fr": "Préambule / Objectifs : l'objectif de ce cours est de présenter la théorie mathématique qui sous-tend la vérification formelle et la synthèse automatisée des systèmes réactifs. Les principales composantes du cours sont (1) les automates sur des objets infinis (mots et arbres) comme modèle de calcul, (2) divers types de logique pour spécifier le comportement des systèmes et (3) les jeux infinis sur des graphes finis pour modéliser l'interaction entre un système et son environnement."
+      },
+      "categories": [
+        "algorithmes",
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5088": {
+      "empreinte": "edd99058ebcc17a3",
+      "titre": {
+        "fr": "Complexité du calcul"
+      },
+      "description": {
+        "fr": "Machines de Turing : déterminisme et non-déterminisme, théorèmes de hiérarchie en temps et en espace; complexité en temps : P, NP, co-NP, EXP, NEXP, théorèmes de hiérarchie, PH; complexité en espace : PSPACE, NPSPACE, L, NL, théorèmes de hiérarchie; circuits booléens : P/poly, NC, AC; complexité probabiliste : RP, coRP, ZPP, BPP, PP; preuves interactives : IP=PSPACE."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5089": {
+      "empreinte": "1add8aab9aeef1e8",
+      "titre": {
+        "fr": "Méthodes formelles pour la vérification de systèmes"
+      },
+      "description": {
+        "fr": "Introduction aux méthodes formelles et à la vérification du matériel. Révision des logiques : calcul des propositions et calcul des prédicats. Axiomes et règles de la logique de Floyd-Hoare. Application de la logique de Floyd-Hoare à la vérification de circuits matériels. Description du matériel directement en logique d'ordre supérieur. Comportement combinatoire et séquentiel des circuits. Spécification des systèmes matériels. Introduction au diagramme de décision binaire (BDD) et à la modélisation du matériel avec des BDD. Algorithmes pour les opérations sur les BDD. Concept d'OBDD et de ROBDD et opérations sur les ROBDD. Introduction à la logique temporelle. Logique temporelle linéaire et arborescente. Expression de propriétés en CTL et en CTL*. Algorithme de vérification de modèles pour CTL. Problème de l'explosion de l'espace d'états : structure de données symbolique et algorithmes de vérification symbolique de modèles. Concept de vérification de modèles à la volée et vérification de modèles fondée sur la théorie des automates. Étude d'outils de vérification : SMV et PVS."
+      },
+      "categories": [
+        "programmation",
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5090": {
+      "empreinte": "c854879b9beb6569",
+      "titre": {
+        "fr": "Algorithmes d'approximation"
+      },
+      "description": {
+        "fr": "Algorithmes d'approximation : couverture par ensembles, max-SAT, sac à dos, rangement en boîtes (bin packing), ordonnancement, spanners, arbres de Steiner, coupes, regroupement, localisation d'installations, tournée du voyageur de commerce, conception de réseaux, plongements métriques. Techniques de conception : méthode gloutonne, recherche locale, programmation dynamique, formulations en programmes linéaires, ajustement dual (dual fitting), méthode primale-duale, arrondi de programmes linéaires ou semi-définis, échantillonnage aléatoire, déaléatorisation, solutions en puissances de deux. Bornes inférieures sur les approximations et classes de complexité pertinentes."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5091": {
+      "empreinte": "8967ab1730125ba4",
+      "titre": {
+        "fr": "Finance computationnelle"
+      },
+      "description": null,
+      "categories": []
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5092": {
+      "empreinte": "a12074e407d87fc5",
+      "titre": {
+        "fr": "Information et aléa"
+      },
+      "description": {
+        "fr": "Définitions du caractère aléatoire : statistiques (Martin-Loef, Solovay), fondées sur la complexité selon la taille des programmes (Chaitin). Équivalence des définitions. Nombres aléatoires : propriétés des suites aléatoires et pseudo-aléatoires. Générateurs pseudo-aléatoires à sécurité prouvable. Exemples de générateurs pseudo-aléatoires : faux masques jetables, période d'un pRNG, générateurs congruentiels, générateurs à registres à décalage rebouclés, générateur de Blum-Blum-Shub, générateur de Naor-Reingold. Tests statistiques pour les nombres aléatoires : test du khi-deux, test de Kolmogorov-Smirnov, tests empiriques, théoriques et spectraux. Suites aléatoires non uniformes. Algorithmes probabilistes. Techniques de déaléatorisation. Fonctions et permutations pseudo-aléatoires. Suites de familles de PSF et de PSP. Applications : hachage cryptographiquement robuste, prédiction, apprentissage, identification ami ou ennemi, chiffrement à clé privée."
+      },
+      "categories": [
+        "algorithmes",
+        "securite"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5093": {
+      "empreinte": "5a512d0df00eb1c2",
+      "titre": {
+        "fr": "Théorie algorithmique des nombres et cryptographie"
+      },
+      "description": {
+        "fr": "Arithmétique modulaire : résolution d'équations linéaires modulaires, théorème des restes chinois, exponentiation modulaire et problème du logarithme discret; calcul du PGCD : algorithme d'Euclide, algorithme d'Euclide étendu; échange de clés : Diffie Hellman, ElGamal, Massey-Omura, calcul de générateurs de nombres premiers; cryptosystème à clé publique : RSA, différentes attaques et remèdes; tests de primalité : test de pseudo-primalité, résidus quadratiques, test de primalité probabiliste et algorithme déterministe en temps polynomial; factorisation : algorithme de factorisation par crible quadratique, méthode rho de Pollard; cryptosystème à courbes elliptiques : théorie des courbes elliptiques, algorithmes de chiffrement et de déchiffrement sur les courbes elliptiques, sécurité de la cryptographie à courbes elliptiques, factorisation par courbes elliptiques; fonctions de hachage cryptographiques : algorithme de condensé de message MD5, algorithme de hachage sécurisé (SHA-1), sécurité des fonctions de hachage et attaque des anniversaires; signatures numériques : protocoles d'authentification, normes de signature numérique (DSS)."
+      },
+      "categories": [
+        "securite"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5094": {
+      "empreinte": "d93f325c30bb0baa",
+      "titre": {
+        "fr": "Méthodes d'optimisation"
+      },
+      "description": {
+        "fr": "Introduction à la programmation linéaire : liens avec la géométrie. Méthode du simplexe : théorème de dualité. Écarts complémentaires. Lemme de Farkes. Méthode du simplexe révisée. Problèmes généraux de PL : non-réalisabilité. Analyse de sensibilité. Algorithme primal-dual : applications aux flots dans les réseaux et au couplage. Algorithme efficace : programmation linéaire en dimension fixe. Programmation linéaire probabiliste. Programmation linéaire en nombres entiers : unimodularité totale. Programmation semi-définie : application aux problèmes MAXSAT."
+      },
+      "categories": [
+        "maths-signal",
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5095": {
+      "empreinte": "beb55f10c2bd6da7",
+      "titre": {
+        "fr": "Logique en informatique"
+      },
+      "description": {
+        "fr": "Logique propositionnelle : syntaxe, système de preuve, sémantique, correction et complétude, compacité, formes normales, résolution, clauses de Horn, solveurs de satisfiabilité propositionnelle, complexité. Logique du premier ordre : syntaxe, système de preuve, sémantique, correction et complétude, compacité, modèles de Herbrand, unification et résolution, programmation logique et résolution SLD, décidabilité et indécidabilité, expressivité, jeux d'Ehrenfeucht-Fraisse, applications. Logique modale : possibilité et nécessité, connaissance ou croyance, cadres et forcing, tableaux modaux, correction et complétude, axiomes modaux et relations d'accessibilité particulières, logiques de la connaissance. Applications."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5096": {
+      "empreinte": "92cf48f2d2ca8d34",
+      "titre": {
+        "fr": "Algorithmes pour mémoires hiérarchiques"
+      },
+      "description": {
+        "fr": "Caractéristiques de performance des niveaux d'une mémoire hiérarchique; modèle à disques parallèles. Opérations d'E/S fondamentales. Conception et analyse d'algorithmes efficaces en mémoire externe pour quelques problèmes représentatifs. Tri, permutation, recherche. Parcours en profondeur, parcours en largeur, forêt couvrante minimale, composantes connexes, plus courts chemins à source unique, fermeture transitive. Hachage, recherche de chaînes de caractères. Structures de données en mémoire externe. Algorithmes efficaces pour le cache. Applications dans divers domaines, par exemple la géométrie algorithmique."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5097": {
+      "empreinte": "be7b7bb112abe512",
+      "titre": {
+        "fr": "Algorithmes probabilistes"
+      },
+      "description": {
+        "fr": "Nombres aléatoires : propriétés d'une suite aléatoire. Génération de nombres aléatoires uniformes : la méthode congruentielle linéaire et d'autres. Tests statistiques pour les nombres aléatoires : test du khi-deux, test de Kolmogorov-Smirnov, tests empiriques, théoriques et spectraux. Suites aléatoires non uniformes. Outils et techniques de l'algorithmique probabiliste : techniques de théorie des jeux, moments et écarts, inégalités de queue, la méthode probabiliste : lemme local de Lovasz, chaînes de Markov et marches aléatoires, techniques algébriques. Applications : structures de données, hachage, programmation linéaire, problèmes de géométrie algorithmique, problèmes de graphes, algorithmes d'approximation, algorithmes parallèles et répartis, cryptographie, algorithmes en ligne. Techniques de déaléatorisation."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5098": {
+      "empreinte": "49dc5ce3e5fce1f0",
+      "titre": {
+        "fr": "Géométrie algorithmique"
+      },
+      "description": {
+        "fr": "Paradigmes de conception d'algorithmes (diviser pour régner, méthode incrémentale, ligne de balayage et élagage-recherche) et structures de données de base (arbres de segments et d'intervalles). Recherche géométrique : localisation de points (méthodes des bandes et des chaînes) et recherche par intervalles (arbres kD et arbres d'intervalles multidimensionnels); enveloppe convexe : parcours de Graham, emballage cadeau, quick hull, diviser pour régner; diagramme de Voronoi et triangulation de Delaunay : propriétés et algorithmes de construction (ligne de balayage et diviser pour régner). Problèmes de visibilité et de la galerie d'art, planification de mouvement et plus courts chemins. Arrangements et dualité; problème de l'intersection de segments de droite; calcul de la paire la plus proche."
+      },
+      "categories": [
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5099": {
+      "empreinte": "f25b63aaba621e10",
+      "titre": {
+        "fr": "Algorithmes parallèles"
+      },
+      "description": {
+        "fr": "Modèles théoriques du calcul parallèle : variantes du modèle PRAM, réseaux d'interconnexion, modèles synchrones et asynchrones. Performance des algorithmes parallèles. Techniques de base : arbres équilibrés, doublement récursif, diviser pour régner, partitionnement, pipeline, cascade accélérée, bris de symétrie. Classement de liste (list ranking), technique du circuit d'Euler, contraction d'arbres. Algorithmes de recherche, de fusion et de tri. Algorithmes de graphes : composantes connexes, coloration. Algorithmes parallèles sur les réseaux d'interconnexion et d'autres architectures. Algorithmes sur les modèles asynchrones. Limites de la parallélisation. NC-réductions, P-complétude."
+      },
+      "categories": [
+        "algorithmes",
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5187": {
+      "empreinte": "ac14d15cf49aeb93",
+      "titre": {
+        "fr": "Analyse de logiciels"
+      },
+      "description": {
+        "fr": "Analyse de logiciels : analyse statique, dynamique et hybride; invariants de programme; correction, complétude, indécidabilité; précision, rappel, F-mesure. Représentation des programmes : arbres syntaxiques abstraits, graphes de flot de contrôle, représentations intermédiaires, LLVM IR. Spécifications logicielles : propriétés de sûreté et de vivacité; préconditions, postconditions, invariants de boucle, invariants de classe; couverture du code, analyse par mutation. Tests aléatoires : test à données aléatoires (fuzzing), fuzzing fondé sur une grammaire, fuzzing guidé par la couverture, tests de concurrence. Analyse de flot de données : treillis, calcul de points fixes, algorithmes à liste de travail; définitions atteignantes, expressions disponibles, expressions très utilisées, variables vivantes; analyse par intervalles, élargissement. Analyse des pointeurs et des alias : analyse des alias possibles et certains, graphes « pointe vers »; algorithmes d'Andersen et de Steensgaard; sensibilité au flot, sensibilité au contexte, abstraction du tas; intégrité du flot de contrôle. Analyse fondée sur les contraintes : Datalog, analyse intraprocédurale et interprocédurale, sensibilité au contexte; solveurs SAT et SMT. Génération automatisée de tests : génération guidée par la spécification, approches aléatoires et systématiques. Systèmes de types : règles de typage, vérification des types, correction du typage; inférence de types; analyses insensibles au flot, sensibles au flot, sensibles au chemin. Exécution symbolique : valeurs symboliques, conditions de chemin, arbres de calcul, résolution de contraintes; exécution symbolique dynamique, comparaison avec les tests aléatoires; applications à la détection de vulnérabilités. Analyse de logiciels assistée par LLM : génération de tests guidée par LLM, découverte de vulnérabilités fondée sur les LLM"
+      },
+      "categories": [
+        "programmation",
+        "genie-logiciel"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5188": {
+      "empreinte": "13dd25f382489bab",
+      "titre": {
+        "fr": "Internet des objets"
+      },
+      "description": {
+        "fr": "Introduction à l'IdO : qu'est-ce que l'IdO, impact de l'IdO, défis de l'IdO. Architecture et conception des réseaux d'IdO : oneM2M, IoTWF, pile fonctionnelle de base, pile de gestion des données. Les « objets » dans l'IdO : capteurs, actionneurs, objets intelligents, notions de base des réseaux de capteurs. Faire communiquer les objets intelligents : critères de communication, technologies d'accès pour l'IdO - IEEE 802.15.4, IEEE 802.15.4e, IEEE 802.11ah, IEEE 1901.2a, NB-IoT. Couche réseau de l'IdO : IP comme couche réseau de l'IdO, 6LoWPAN, 6Lo, 6TiSCH, RPL. Couche application de l'IdO : méthodes de transport des applications d'IdO, CoAP, MQTT. Données et analytique pour l'IdO : intergiciel pour l'IdO, analyse des données pour l'IdO, outils et technologies d'analyse des mégadonnées. Études de cas d'applications de l'IdO : ville intelligente, réseau électrique intelligent, transport intelligent, fabrication intelligente, soins de santé intelligents."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5189": {
+      "empreinte": "4fa1452d3db29dd4",
+      "titre": {
+        "fr": "Interaction humain-machine"
+      },
+      "description": {
+        "fr": "Fondements de l'IHM : historique, capacités humaines, état de l'art des technologies informatiques, styles et paradigmes d'interaction; processus de conception : notions de base de la conception d'interaction, l'IHM dans le processus logiciel, règles et lignes directrices de conception, soutien à l'implémentation (logiciels d'interface utilisateur), conception universelle; styles d'interaction : manipulation directe, WIMP, interface Web, interaction en langage naturel; techniques d'évaluation; modèles en IHM : modèles formels, modèles linguistiques, modèles cognitifs (KLM/GOMS), architectures cognitives, modèles hybrides; analyse des tâches; conception du dialogue; sujets avancés (survol) : informatique omniprésente, CSCW, réalité virtuelle, interface utilisateur tangible, multimédia."
+      },
+      "categories": [
+        "interfaces"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5190": {
+      "empreinte": "ad5a3370a188d25e",
+      "titre": {
+        "fr": "Systèmes et interfaces intelligents"
+      },
+      "description": {
+        "fr": "Traitement du langage : phonologie computationnelle : enjeux, règles phonologiques, conversion du texte en phonèmes, prosodie en synthèse de la parole (TTS), modèles probabilistes de la prononciation et de l'orthographe, N-grammes. Syntaxe : classes de mots et étiquetage morphosyntaxique (POS), CFG pour l'anglais, analyse syntaxique lexicalisée et probabiliste. Sémantique : représentation sémantique, analyse sémantique et lexicale et désambiguïsation lexicale, IR. Pragmatique : discours, agents de dialogue, génération de langage naturel et traduction automatique. Apprentissage automatique : fouille de données : règles d'association, regroupement, arbres de décision. Fouille de textes. Techniques synergiques : algorithmes génétiques et techniques de réseaux de neurones artificiels (ANN) pour l'apprentissage automatique. Applications à la bio-informatique. Interfaces intelligentes : intégration de l'intelligence : exigences, enjeux de conception. Applications : développement d'interfaces intelligentes pour des systèmes - systèmes autonomes comme les systèmes d'exploitation, les bases de données, les machines physiques, dont les robots. Applications Web comme les systèmes tutoriels, la fouille du Web, le commerce électronique."
+      },
+      "categories": [
+        "ia",
+        "interfaces"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5191": {
+      "empreinte": "9d41fd3dfaceeb27",
+      "titre": {
+        "fr": "Systèmes de réalité virtuelle et augmentée"
+      },
+      "description": {
+        "fr": "Introduction : expérience de RV/RA; rôle des organes sensoriels humains; matériel; logiciel; interaction; vue d'ensemble du cycle de vie du développement de logiciels interactifs; infographie : pipeline 3D; aperçu des étapes du pipeline; vision par ordinateur : techniques de représentation de base; aperçu de la détection et de la reconnaissance d'objets; introduction au SLAM; diffusion de contenu immersif : techniques de représentation et de projection pour la vidéo à 360 degrés, contenu multimédia stéréoscopique; architectures de base de diffusion en continu adaptative sur HTTP (DASH, HLS); diffusion adaptative fondée sur le champ de vision (FoV); diffusion de vidéo à 360 degrés par des CDN; soutien périphérie-nuage pour les applications de RV/RA; applications futures de la RA/RV (holotéléportation, téléprésence, etc.); conception et implémentation de systèmes : Unity; SDK de RV et de RA; études de cas de systèmes de RV et de RA."
+      },
+      "categories": [
+        "images",
+        "interfaces"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5192": {
+      "empreinte": "e6c49ba7df1cb156",
+      "titre": {
+        "fr": "Modélisation de la performance des systèmes informatiques et de communication"
+      },
+      "description": {
+        "fr": "Philosophie et principes de la modélisation : examen de plusieurs techniques de modélisation; introduction à la théorie des files d'attente et aux chaînes de Markov : théorie des files d'attente appliquée à l'étude de systèmes à un ou plusieurs serveurs, équilibre statistique, processus stationnaires et processus ergodiques; simulation de Monte-Carlo : construire des modèles de simulation à partir des principes de base, examen de la technique et de la théorie de la simulation, amorcer le modèle de simulation comme travail de laboratoire; analyse des valeurs moyennes appliquée aux systèmes multiprocesseurs; caractérisation de la charge de travail : caractérisation dépendante du système, caractérisation indépendante du système; points de vue lagrangien et eulérien sur le flux des tâches dans les systèmes; réseaux de communication : relation entre la bande passante et la latence; dimensionnement des systèmes; planification de la capacité des systèmes; performance et optimisation des logiciels; moniteurs logiciels et matériels; expériences contrôlées : étalonnage de performance (benchmarking) et extrapolation des résultats à un environnement non contrôlé; systèmes infonuagiques : cadre de performance. Travaux de laboratoire : les modèles de simulation seront explorés à l'aide d'outils de simulation."
+      },
+      "categories": [
+        "systemes",
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5193": {
+      "empreinte": "8472f88388e0dee5",
+      "titre": {
+        "fr": "Sécurité des ordinateurs et des réseaux"
+      },
+      "description": {
+        "fr": "Vue d'ensemble, vulnérabilités, évaluation des risques, incidents. Cryptographie : cryptographie classique, cryptographie symétrique, clé publique (cryptographie asymétrique), cryptographie moderne, fonctions de hachage, échange de clés. Révision : installation d'Unix et des démons de services courants (sécurité Unix, sécurité Windows NT, Ping, traceroute, TCP Dump, analyseur de paquets (sniffer), etc.), réseautique. Enjeux de sécurité : terminologie (intégrité, disponibilité, confidentialité, non-répudiation, authentification, autorisation et contrôle d'accès, comptabilisation, audit, attaquant passif et actif, interruption, interception, modification, fabrication, ingénierie sociale), vulnérabilités et contre-mesures (virus, vers, chevaux de Troie, portes dérobées, services inutilisés, débordements de tampon, RPC), exploits (débordement de tampon, balayage de ports, etc.). Sécurité des applications (sécurité des systèmes, journaux d'audit, détection d'intrusion, enveloppes logicielles (wrappers), outils de mot de passe et d'autorisation à distance, p. ex. PGP, S/MIME, SSH, Netscape/SSL, SET, IPsec, Kerberos, pare-feu, VPN, etc., transactions (commerciales) sécurisées sur un réseau, anonymat sur le réseau."
+      },
+      "categories": [
+        "securite"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5194": {
+      "empreinte": "b6cb944c63ec9eaa",
+      "titre": {
+        "fr": "Sujets en systèmes de bases de données"
+      },
+      "description": {
+        "fr": "Cohérence mutuelle dans les systèmes répartis : systèmes maître-esclave, algorithmes de vote, algorithmes à tickets. Principes du contrôle de la concurrence : sérialisabilité, validation en deux phases, estampilles temporelles. Algorithmes de contrôle de la concurrence pour les systèmes répartis. Tolérance aux fautes dans les systèmes de bases de données réparties."
+      },
+      "categories": [
+        "donnees",
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5195": {
+      "empreinte": "f244c52a28b54d89",
+      "titre": {
+        "fr": "Systèmes répartis"
+      },
+      "description": {
+        "fr": "Introduction aux modèles de calcul réparti. Enjeux liés à la répartition des données et du contrôle : synchronisation des horloges, accord, détection d'interblocage, détection de terminaison, etc. Serveurs de fichiers répartis : contrôle de la concurrence et reprise, résilience, etc. Environnements de programmation répartie : primitives de communication, études de cas choisies. (Remarque : certains sujets peuvent être ajoutés ou retirés selon les offres particulières du cours)"
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5196": {
+      "empreinte": "f244c52a28b54d89",
+      "titre": {
+        "fr": "Systèmes répartis"
+      },
+      "description": {
+        "fr": "Introduction aux modèles de calcul réparti. Enjeux liés à la répartition des données et du contrôle : synchronisation des horloges, accord, détection d'interblocage, détection de terminaison, etc. Serveurs de fichiers répartis : contrôle de la concurrence et reprise, résilience, etc. Environnements de programmation répartie : primitives de communication, études de cas choisies. (Remarque : certains sujets peuvent être ajoutés ou retirés selon les offres particulières du cours)"
+      },
+      "categories": [
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5197": {
+      "empreinte": "f9b3ecce98e7541a",
+      "titre": {
+        "fr": "Compilateurs avancés"
+      },
+      "description": {
+        "fr": "Introduction à l'optimisation de code, à la génération de code efficace et aux compilateurs parallélisants. Analyse de flot de données : théorie classique, flots bidirectionnels, algorithmes unifiés, etc. Génération de code efficace : algorithmes, heuristiques d'allocation des registres et outils automatisés. Détection du parallélisme : dépendance de données, dépendance de contrôle, diverses transformations de restructuration des boucles. Analyse interprocédurale : propagation des constantes, dépendance de données, etc. Études de cas choisies."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5198": {
+      "empreinte": "6174ad7eba391ba0",
+      "titre": {
+        "fr": "Sémantique des langages de programmation"
+      },
+      "description": {
+        "fr": "Vue d'ensemble des constructions des langages de programmation telles que les procédures, les sauts, le non-déterminisme et les continuations. Introduction aux systèmes sémantiques. Sémantique opérationnelle : systèmes de transitions étiquetées, sémantique d'un langage simple. Sémantique dénotationnelle : lambda-calcul, sémantique d'un langage simple avec boucles. Sémantique axiomatique : logique de Hoare, sémantique d'un sous-ensemble de Pascal. Raisonnement sur les éléments de concurrence des langages de programmation à l'aide de la logique modale."
+      },
+      "categories": [
+        "programmation"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5199": {
+      "empreinte": "ee0489e94f1adf90",
+      "titre": {
+        "fr": "Réseaux sans fil"
+      },
+      "description": {
+        "fr": "Introduction aux systèmes et réseaux de communication sans fil; technologies sans fil : principes des réseaux et systèmes cellulaires sans fil. Antennes et propagation radio. Techniques d'encodage des signaux et de modulation. Étalement de spectre. Codage et contrôle des erreurs. Réseautique sans fil : techniques d'accès multiple. IP mobile et WAP. Systèmes et normes sans fil. Réseaux locaux sans fil : technologie des réseaux locaux sans fil. Norme sans fil (IEEE 802.11, etc.). Réseaux ad hoc. Bluetooth."
+      },
+      "categories": [
+        "reseaux"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5289": {
+      "empreinte": "18b498a80b13dba9",
+      "titre": {
+        "fr": "Systèmes de mémoire avancés"
+      },
+      "description": {
+        "fr": "Les systèmes informatiques modernes sont souvent limités par la performance de la mémoire, la consommation d'énergie et le déplacement des données. Les technologies émergentes, comme les mémoires empilées en 3D et les mémoires non volatiles, transforment la conception des systèmes de mémoire. Ce cours présente les architectures de mémoire modernes, dont les systèmes DRAM, les mémoires empilées en 3D et les mémoires non volatiles émergentes. Il traite aussi des défis liés à la performance, à l'énergie et à la thermique, ainsi que des techniques au niveau du système pour une utilisation efficace de la mémoire dans des charges de travail comme l'apprentissage automatique et les applications à forte intensité de données. Contenu : Principes fondamentaux des systèmes de mémoire : hiérarchie mémoire, localité, latence, bande passante, énergie, mur de la mémoire; architecture et fonctionnement de la DRAM : organisation de la DRAM, bancs, rangées, paramètres temporels, mécanismes de rafraîchissement, contrôleurs de mémoire; optimisation des systèmes de mémoire : gestion du tampon de rangée, politiques d'ordonnancement des accès mémoire, parallélisme au niveau de la mémoire, techniques de mise en correspondance des adresses; systèmes DRAM avancés : mémoires multicanaux, systèmes de mémoire à large bande passante, enjeux d'extensibilité de la mémoire; mémoires empilées en 3D : intégration à base de TSV, architectures telles que HBM et HMC, avantages architecturaux et défis de conception; défis thermiques des systèmes 3D : densité de puissance, points chauds, modélisation thermique, techniques de gestion thermique dynamique; mémoires non volatiles émergentes : PCM, STT-MRAM, ReRAM, caractéristiques des dispositifs, compromis entre latence, endurance et rétention; systèmes de mémoire hybrides : intégration DRAM-NVM, politiques de placement des données, techniques de réduction des écritures, gestion de l'endurance; systèmes de mémoire pour les charges de travail modernes : défis de mémoire dans l'apprentissage automatique et les applications à forte intensité de données; tendances de la recherche : études de cas tirées de travaux de recherche récents en architecture sur les systèmes de mémoire 3D et l'informatique fondée sur les NVM."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5290": {
+      "empreinte": "f450a0c77995145d",
+      "titre": {
+        "fr": "Architectures de calcul centrées sur la mémoire"
+      },
+      "description": {
+        "fr": "Ce cours présente des approches architecturales qui réduisent le déplacement des données en rapprochant le calcul de la mémoire. Il commence par une brève révision de la hiérarchie mémoire et du problème du mur de la mémoire, suivie d'un survol des schémas de calcul dans les charges de travail d'IA. Le cours porte ensuite sur les architectures de calcul près de la mémoire et en mémoire. Le calcul en mémoire est abordé en prenant les réseaux crossbar ReRAM comme étude de cas pour les opérations logiques et l'inférence des réseaux de neurones. Le cours examine aussi les enjeux de fiabilité, les modèles de fautes et les vulnérabilités de sécurité possibles de tels systèmes. Il se termine par une introduction aux architectures de calcul neuromorphique inspirées des systèmes neuronaux biologiques. Contenu : Fondements de l'architecture des ordinateurs : mesures de performance des processeurs, parallélisme au niveau des instructions, pipeline, organisation de la hiérarchie mémoire, principes de conception des antémémoires, latence et bande passante de la mémoire. Mur de la mémoire et déplacement des données : écart de performance processeur-mémoire, goulots d'étranglement de bande passante et d'énergie, modèle de performance « roofline », caractérisation des charges de travail des applications à forte intensité de données. Charges de travail d'IA et architectures d'accélérateurs : schémas de calcul des réseaux de neurones, flots de données de la multiplication matricielle et de la convolution, stratégies de réutilisation des données, analyse du trafic mémoire, principes de conception des accélérateurs de réseaux de neurones. Architectures près de la mémoire : paradigmes de calcul centrés sur les données, concepts de traitement en mémoire, intégration de mémoire empilée en 3D, architectures de mémoire à large bande passante, conception d'accélérateurs près de la mémoire, composition au niveau du système. Architectures de calcul en mémoire : modèles analogiques et numériques de calcul en mémoire, organisation des réseaux crossbar, multiplication matrice-vecteur en mémoire, contraintes de précision et d'extensibilité; étude de cas : réseaux crossbar ReRAM pour les opérations logiques et l'inférence des réseaux de neurones. Fiabilité, fautes et sécurité : modèles de fautes dans les systèmes centrés sur la mémoire, effets de la variabilité des procédés et du bruit, propagation des fautes dans les calculs neuronaux, techniques de redondance, conception tenant compte de la fiabilité, attaques par injection de fautes et vulnérabilités touchant l'intégrité des données. Architectures de calcul neuromorphique : fondements biologiques du calcul neuronal, modèles de neurones à impulsions, architectures de réseaux de neurones à impulsions, traitement piloté par les événements, conception de processeurs neuromorphiques."
+      },
+      "categories": [
+        "architecture",
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5291": {
+      "empreinte": "1f54a5ee05c8cf15",
+      "titre": {
+        "fr": "Conception VLSI fondée sur le C : synthèse, optimisation et vérification"
+      },
+      "description": {
+        "fr": "Vue d'ensemble : La conception fondée sur le C présente de nombreux avantages par rapport à la conception RTL traditionnelle. Premièrement, elle augmente la productivité de conception, ce qui permet aux équipes de conception de respecter des exigences de délai de mise en marché de plus en plus serrées. Deuxièmement, la capacité de créer des circuits plus petits qu'avec un code RTL écrit à la main, grâce à sa capacité de maximiser le partage des ressources. Enfin, la possibilité de générer un ensemble de micro-architectures offrant différents compromis entre surface et performance sans avoir à modifier la description comportementale d'origine, aussi appelée exploration de l'espace de conception (Design Space Exploration, DSE), en est un autre. Ce cours porte sur tous les aspects de la synthèse automatique de matériel à partir de code C à l'aide de la synthèse de haut niveau. Plan du cours : flot d'automatisation de la conception électronique : vue d'ensemble de la synthèse de haut niveau, de la synthèse logique et de la synthèse physique; principes fondamentaux de la synthèse de haut niveau (High-level Synthesis, HLS) : vue d'ensemble du flot HLS, techniques d'ordonnancement, techniques de partage et d'affectation des ressources, techniques de génération du chemin de données et du contrôleur; effet du style de codage en C sur le matériel : types de données, synthèse des boucles, des fonctions, inférence de RAM, ROM et registres à décalage à partir de tableaux; effet des optimisations du compilateur sur les résultats de HLS : effet des optimisations du compilateur, comme la propagation des copies, la propagation des constantes, l'élimination des sous-expressions communes, les transformations de boucles, les déplacements de code, etc., sur les résultats de HLS; sujets avancés : ordonnancement relatif, modes d'ordonnancement des entrées-sorties - modes d'ordonnancement à cycles fixes, modes d'ordonnancement super-fixes, mode d'ordonnancement libre, pipeline, poignée de main (handshaking), conception de systèmes, synthèse de haut niveau pour FPGA; techniques d'optimisation RTL : diverses techniques d'optimisation pour améliorer la latence, la surface et la puissance des conceptions VLSI fondées sur le C; vérification en synthèse de haut niveau : vérification par simulation, validation de la traduction. Vérification d'équivalence entre le C et le RTL;"
+      },
+      "categories": [
+        "circuits",
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5292": {
+      "empreinte": "d3d2b97f3882ff90",
+      "titre": {
+        "fr": "Calcul de haute performance"
+      },
+      "description": {
+        "fr": "Concepts du traitement parallèle; niveaux et modèles de parallélisme : instruction, transaction, tâche, fil d'exécution, mémoire, fonction, modèles à flot de données, calcul piloté par la demande; architectures parallèles : architectures superscalaires, multicœurs, multifils, serveurs et infonuagique; questions fondamentales de conception en HPC : équilibrage de charge, ordonnancement, synchronisation et gestion des ressources; systèmes d'exploitation pour le HPC extensible; langages parallèles et environnements de programmation; OpenMP, Pthread, MPI, java, Cilk; analyse de performance des algorithmes parallèles; limites fondamentales du HPC : bande passante, latence et techniques de masquage de la latence; étalonnage des performances en HPC : applications et charges de travail scientifiques, d'ingénierie et commerciales; systèmes de stockage extensibles : RAID, antémémoire SSD, SAS, SAN; HPC fondé sur les grappes, l'infonuagique et les grilles de calcul : modèle économique, infrastructure, plateforme, calcul en tant que service; HPC accéléré : architecture, programmation et système accéléré typique avec GPU, FPGA, Xeon Phi, Cell BE; conception HPC tenant compte de la puissance : calcul et communication, traitement, conception de la mémoire, conception de l'interconnexion, gestion de la puissance; sujets avancés : calcul à l'échelle péta; traitement des mégadonnées, optique en HPC, ordinateurs quantiques. Travaux de programmation en HPC : expérimentation pratique et programmation sur une machine parallèle et une grappe HPC avec Pthread, OpenMP, MPI, Nvidia Cuda et Cilk. Il y aura aussi des expériences pratiques sur un simulateur de multiprocesseur standard ou un simulateur d'infonuagique."
+      },
+      "categories": [
+        "systemes",
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5293": {
+      "empreinte": "8f6a118f73676217",
+      "titre": {
+        "fr": "Architecture des ordinateurs parallèles"
+      },
+      "description": {
+        "fr": "Pourquoi l'architecture des ordinateurs parallèles, questions fondamentales de conception, perspectives sur la programmation parallèle, multiprocesseurs à mémoire partagée, espace de conception des protocoles, évaluation des compromis de conception des protocoles, conception de multiprocesseurs fondée sur l'espionnage de bus (snooping), multiprocesseurs extensibles, cohérence des antémémoires à base de répertoire, compromis matériel-logiciel, tolérance à la latence, réseaux d'interconnexion, conception, protocoles de routage, organisation et techniques superscalaires, processeurs massivement multicœurs en tuiles, multifil simultané, modèles de cohérence mémoire, courses aux données, ordonnancement, synchronisation, mémoire transactionnelle."
+      },
+      "categories": [
+        "architecture",
+        "systemes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5294": {
+      "empreinte": "fb085016e424cc34",
+      "titre": {
+        "fr": "Systèmes embarqués"
+      },
+      "description": {
+        "fr": "Introduction : importance et exemples des systèmes embarqués. Spécification et modélisation : modèles de calcul, machines à états finis, flot de données, réseaux de Petri, Statecharts, langages synchrones (Esterel, Scade), UML. Architecture et analyse de performance : architecture, coordination, communication, prédiction des temps d'exécution, ordonnancement dans les systèmes temps réel, systèmes d'exploitation temps réel, intergiciel. Mise en œuvre : gestion de la concurrence au niveau des tâches, partitionnement matériel-logiciel, compilateurs pour systèmes embarqués, flots et outils de conception. Validation : simulation, tests et vérification formelle."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5295": {
+      "empreinte": "f89d849fd36b5887",
+      "titre": {
+        "fr": "Sécurité matérielle"
+      },
+      "description": {
+        "fr": "Fondements mathématiques de la cryptographie : cryptographie à clé publique et à clé privée, cryptographie sur les courbes elliptiques; introduction à la sécurité des systèmes embarqués. Primitives de sécurité matérielle : matériel cryptographique et sa mise en œuvre; fonctions physiques non clonables (Physically Unclonable Functions), mises en œuvre, évaluation de la qualité. Attaques par canaux auxiliaires : attaques par canaux auxiliaires sur les unités de commande, les unités fonctionnelles, les antémémoires et les interconnexions; techniques de conception pour prévenir ces attaques. Chevaux de Troie matériels : nomenclature et modes de fonctionnement, aspects comportementaux, enjeux de performance; contre-mesures; techniques de conception et de fabrication pour prévenir et détecter les chevaux de Troie matériels. Pratiques de conception et de fabrication numériques sécurisées : piratage de la propriété intellectuelle (IP) matérielle et piratage de circuits intégrés (IC), techniques de conception pour prévenir le piratage d'IP et d'IC. Attaques et contre-mesures au niveau de la micro-architecture et du SoC : conception sécurisée des processeurs multicœurs, des antémémoires, des réseaux sur puce, des ports et interfaces d'E/S. Études de cas : analyse et mise en œuvre d'articles récents sur la sécurité matérielle tirés des meilleures conférences et revues."
+      },
+      "categories": [
+        "securite",
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5296": {
+      "empreinte": "be12b191c002ee1c",
+      "titre": {
+        "fr": "Apprentissage automatique pour l'automatisation de la conception électronique"
+      },
+      "description": null,
+      "categories": [
+        "circuits",
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5297": {
+      "empreinte": "9db58ad2a957bf7c",
+      "titre": {
+        "fr": "CAO pour le VLSI"
+      },
+      "description": {
+        "fr": "Introduction : spécification de problèmes pour la conception de circuits intégrés (IC), flot de conception des IC, conception de haut niveau, conception en HDL, synthèse - entièrement personnalisé, cellules standards, réseaux de portes et FGPA, analyse temporelle, étapes finales (backend), vérification et test, description d'un IC au niveau RTL en HDL (Verilog). Révision des principaux concepts algorithmiques en CAO : chemins et circuits, ensembles de coupe et sommets de coupe, connexité et séparabilité, isomorphisme, arbres binaires, arbres couvrants, circuits fondamentaux, coloration de graphes. Concepts de base de la synthèse de haut niveau : partitionnement, ordonnancement, allocation et affectation. Introduction à l'optimisation de la logique combinatoire : révision de la forme canonique, format PLA, éléments d'Espresso. Conception de circuits séquentiels : approches d'assignation des états. Algorithmes d'automatisation de la conception physique : plan d'implantation, partitionnement et placement, techniques fondées sur le partitionnement (K-L, F-M), mesures de qualité et contraintes, routage, représentation des contraintes, approches 1-D, compactage 2-D, routage global, couches de routage détaillé, vias, etc., routage généralisé (labyrinthe), routage de canaux."
+      },
+      "categories": [
+        "circuits",
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5298": {
+      "empreinte": "673cfacbd0d1042e",
+      "titre": {
+        "fr": "Conception, test et vérification VLSI"
+      },
+      "description": {
+        "fr": "Conception VLSI : logique combinatoire, logique séquentielle synchrone, logique séquentielle asynchrone, sujets sur les interconnexions de SoC, sujets sur les réseaux sur puce. Test VLSI : introduction, modèles de fautes : collage (stuck-at), modèles de fautes avancés, simulation de fautes : sérielle, parallèle, déductive, concurrente, génération de tests pour les circuits combinatoires, algorithme D, algorithmes de génération de tests pour les circuits séquentiels, conception à balayage complet et partiel, autotest intégré (BIST), test des mémoires. Techniques de vérification : introduction à la vérification matérielle et aux méthodologies, diagrammes de décision binaires (BDD) et algorithmes sur les BDD, vérification d'équivalence combinatoire, logiques temporelles, modélisation des systèmes séquentiels et vérification de modèles, vérification de modèles symbolique."
+      },
+      "categories": [
+        "circuits"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5299": {
+      "empreinte": "eb2e5232f9fdfdc8",
+      "titre": {
+        "fr": "Architecture des ordinateurs avancée"
+      },
+      "description": {
+        "fr": "Principes et conception des processeurs à pipeline, architecture du jeu d'instructions, adressage mémoire, composition des instructions, parallélisme au niveau des instructions, aléas : ordonnancement dynamique, prédiction de branchement, hiérarchie mémoire, études de cas de processeurs, introduction aux multiprocesseurs : architectures à mémoire partagée et leurs problèmes de synchronisation et de cohérence, sujets avancés sur les multicœurs, mémoire transactionnelle, réseaux d'interconnexion."
+      },
+      "categories": [
+        "architecture"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5393": {
+      "empreinte": "c28f47e9e15e42c4",
+      "titre": {
+        "fr": "IA générative pour la vision par ordinateur"
+      },
+      "description": {
+        "fr": "Ce cours explore la façon dont l'IA générative est appliquée aux tâches modernes de vision par ordinateur. Contrairement aux cours au choix de domaine existants, il met précisément l'accent sur les modèles d'IA générative axés sur la vision. Il commence par les fondements mathématiques et les techniques classiques de vision, suivis des architectures d'apprentissage profond. Le cours présente ensuite les paradigmes d'apprentissage génératif, dont les GAN, les VAE, les modèles de diffusion et les transformeurs, avec une discussion sur les mesures d'évaluation et les défis d'entraînement comme l'effondrement des modes, la planification du bruit de diffusion, etc. De plus, il inclut des modèles LLM pour les applications de vision comme GPT-4V, LLaMA, PaLM-E, Flamingo, etc. Ce cours est principalement axé sur l'apprentissage génératif profond pour des tâches de vision par ordinateur comme le sous-titrage d'images, le VQA, la compréhension de scènes, etc. Il traite en outre des modèles génératifs multimodaux et des systèmes d'IA agentique pour la synthèse automatique d'images et le raisonnement. Contenu : Préliminaires mathématiques : statistique, notions de base d'optimisation. Bases de la vision par ordinateur : représentation des images, filtrage, détection de contours, transformations; détection de points d'intérêt, Scale-Invariant Feature Transform (SIFT), histogramme de gradients orientés (HoG). Fondements de l'apprentissage profond : réseau de neurones convolutif (CNN), architecture de base, architectures CNN populaires : Visual Geometry Group (VGG), Google Net, Inception Net, ResNet. Modélisation séquentielle : réseau de neurones récurrent (RNN), réseau à longue mémoire à court terme (LSTM), vecteur de contexte et attention. Introduction à l'IA générative : apprentissage génératif et discriminatif; modèles génératifs : modèles autorégressifs, réseau antagoniste génératif, auto-encodeur variationnel, modèles de diffusion, Stable Diffusion, transformeurs, évaluation et entraînement des modèles génératifs; grands modèles de langage pour la vision : Vision Transformer, Generative Pre-trained Transformer (GPT)-4V, Flamingo, LLaVA, PaLM-E; applications de vision : sous-titrage d'images, VQA, compréhension de scènes. Modèles génératifs multimodaux : fusion multimodale, transformeurs multimodaux, préentraînement contrastif langage-image (Contrastive Language-Image Pre-training, CLIP). IA agentique : flux de travail génératifs à base d'agents d'IA pour les tâches de vision par ordinateur."
+      },
+      "categories": [
+        "images",
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5394": {
+      "empreinte": "d17728b51ae031f5",
+      "titre": {
+        "fr": "Apprentissage profond"
+      },
+      "description": {
+        "fr": "Apprentissage automatique : notions fondamentales; réseaux de neurones : perceptrons, rétropropagation, surapprentissage, régularisation. Réseaux profonds : définition, motivation, applications; analyse en composantes principales; machine de Boltzmann restreinte; auto-encodeur parcimonieux; réseau de croyances profond; modèle de Markov caché. Réseau de neurones convolutif (CNN) : architecture de base, fonctions d'activation, sous-échantillonnage (pooling), traitement du problème de disparition du gradient, abandon (dropout), préentraînement glouton couche par couche, méthodes d'initialisation des poids, normalisation par lots; différents modèles de CNN : Alex Net, VGG Net, Google Net, Res Net, Dense Net, MIL, Highway Network, Fractal Network, Siamese Net; modèle graphique : réseaux de Bayes, auto-encodeurs variationnels. Apprentissage de séquences : CNN 1D, réseau de neurones récurrent (RNN), RNN à portes, réseau à longue mémoire à court terme (LSTM). Modélisation générative : réseau antagoniste génératif. Apprentissage sans exemple (zero shot). Applications."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5395": {
+      "empreinte": "933ad9de8facbc60",
+      "titre": {
+        "fr": "Principes fondamentaux de la recherche d'information"
+      },
+      "description": {
+        "fr": "Ce cours s'adresse aux étudiants du premier cycle et des cycles supérieurs. Le domaine de la recherche d'information (RI) porte sur l'extraction d'information pertinente à partir de grandes collections de documents. Il a des applications dans les systèmes de repérage propriétaires ainsi que sur le Web, dans les bibliothèques numériques et dans les systèmes de recommandation commerciaux. L'objectif du cours est de faire découvrir aux étudiants les fondements théoriques de la RI et de leur donner une expérience pratique de la construction de systèmes de RI au moyen d'une série de travaux de programmation. Introduction : concepts et terminologie des systèmes de recherche d'information, recherche d'information et extraction d'information; indexation : fichiers inversés, encodage, loi de Zipf, compression, requêtes booléennes; modèles fondamentaux de RI : booléen, vectoriel, probabiliste, TFIDF, Okapi, modélisation de la langue, indexation sémantique latente, techniques de traitement et de raffinement des requêtes; évaluation de la performance : précision, rappel, mesure F; classification : Rocchio, Bayes naïf, k plus proches voisins, machine à vecteurs de support; regroupement : méthodes de partitionnement, k-moyennes, hiérarchique; introduction aux sujets avancés : recherche, rétroaction de pertinence, classement, expansion de requêtes."
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5396": {
+      "empreinte": "0b7a157c0b38df3f",
+      "titre": {
+        "fr": "Traitement de la parole"
+      },
+      "description": {
+        "fr": "Introduction au traitement de la parole, production de la parole par l'humain et la machine : modèles de production de la parole. Divers types de sons de la parole et leurs caractéristiques, audition de la parole : mécanisme de l'audition humaine : apprentissage de la reconnaissance des sons humains, connaissances acquises et méthodes fondées sur le vocabulaire. Analyse de la parole : méthodes dans les domaines fréquentiel et temporel : FFT, calcul de la hauteur tonale, spectrogrammes, LPC, cepstre, ZCR, etc. Représentation des événements acoustiques. Composantes d'un système de reconnaissance de la parole : entrée, analyse des caractéristiques, modélisation et règle de décision, vocabulaire. Compression de données : quantification vectorielle, conception du dictionnaire de codes, conception du quantificateur de Lloyd, algorithme des k-moyennes, algorithme LBG pour la parole. Modélisation de la parole : processus stochastiques : processus de Markov, modélisation par Markov caché. Composantes d'un HMM, entraînement et construction de HMM : algorithme de Viterbi, algorithme de Baum-Welch, etc. Mise en œuvre d'un système de reconnaissance de la parole : considérations de temps et d'espace, conception de l'interface, mécanisme d'auto-apprentissage."
+      },
+      "categories": [
+        "images"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5397": {
+      "empreinte": "12ebf6c2bfc5eaa4",
+      "titre": {
+        "fr": "Réseaux de neurones pour le traitement du langage naturel"
+      },
+      "description": {
+        "fr": "Introduction : différents niveaux du traitement du langage naturel (NLP); normalisation de texte : segmentation en sous-mots; rappel des fondements des réseaux de neurones : réseau à propagation avant, graphe de calcul, rétropropagation, réseau de neurones convolutif, réseaux de neurones récurrents et leurs variantes; modèles neuronaux pour les tâches de NLP : sémantique vectorielle, modèles de langue neuronaux, tâches d'étiquetage de séquences, tâches d'apprentissage séquence à séquence, modèles encodeur-décodeur, modèles à attention et transformeurs, plongements de mots contextualisés; modèles neuronaux à grande échelle : grands modèles de langage fondés sur le transformeur et ses variantes; apprentissage multilingue : plongements interlingues, apprentissage par transfert; applications : traduction automatique, agents conversationnels, etc."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5398": {
+      "empreinte": "c02ee03a40961d21",
+      "titre": {
+        "fr": "Intelligence artificielle"
+      },
+      "description": {
+        "fr": "Introduction aux agents intelligents. Résolution de problèmes : recherche, méthodes de recherche intelligentes, jeux. Connaissances et raisonnement : construction d'une base de connaissances. Inférence en logique du premier ordre, systèmes de raisonnement logique. Planification. Connaissances et raisonnement incertains, systèmes de raisonnement probabiliste. Apprentissage à partir d'observations : apprentissage inductif, apprentissage d'arbres de décision, théorie de l'apprentissage computationnel, apprentissage fondé sur l'explication. Algorithmes génétiques, réseaux de neurones artificiels et approches floues. Introduction au traitement du langage naturel. Le cours comprendra des projets de programmation en Lisp, Prolog et C++."
+      },
+      "categories": [
+        "ia"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS5399": {
+      "empreinte": "0f30c625590f48ac",
+      "titre": {
+        "fr": "Sujets et outils en fouille de données des médias sociaux"
+      },
+      "description": {
+        "fr": "Préambule : les médias sociaux ont transformé la façon dont les gens interagissent, exercent leur influence et font des affaires. Ce cours vise à présenter des sujets de recherche en fouille des médias sociaux et à discuter des fondements théoriques, des méthodes et des outils pertinents. Le volet laboratoire du cours amènera les étudiants à utiliser divers cadres d'analyse de mégadonnées à la fine pointe pour fouiller le contenu des médias sociaux. Le cours comprendra la lecture d'articles, des présentations et des projets ou travaux en équipe. Contenu du cours : Fouille de contenu : sujets sur la fouille du contenu des médias sociaux, dont le repérage, le classement, la détection de tendances, la détection d'événements, la prévision d'événements, la fouille d'opinions et tout autre sujet pertinent. Fouille de liens : sujets sur l'analyse des liens dans les médias sociaux, dont la centralité, les communautés, la prédiction de liens, l'analyse de l'influence et tout autre sujet pertinent. Analyse de journaux : sujets liés à l'analyse du comportement des utilisateurs, à la personnalisation, à la recommandation et tout autre sujet pertinent. Volet laboratoire : divers outils d'analyse de mégadonnées à la fine pointe pour la fouille des données des médias sociaux."
+      },
+      "categories": [
+        "donnees"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS6198": {
+      "empreinte": "332083a864f2caa3",
+      "titre": {
+        "fr": "Ingénierie et exploitation d'Internet"
+      },
+      "description": {
+        "fr": "Ce cours offre une compréhension approfondie de la façon dont Internet est conçu, normalisé, exploité, sécurisé et évalué à l'aide d'une approche axée sur la mesure. Il présente la philosophie d'ingénierie d'Internet, son écosystème de protocoles et ses processus de normalisation, puis examine en profondeur les mesures actives et passives d'Internet. Le cours intègre des sujets contemporains et émergents comme la sécurité du routage et du DNS, les bonnes pratiques d'exploitation, les architectures futures d'Internet, l'informatique en périphérie et le rôle de la télémétrie intégrée au réseau. Grâce à de nombreuses démonstrations et à une analyse guidée par les mesures à l'aide de la plateforme AIORI et de jeux de données publics, le cours prépare les apprenants à la recherche avancée et à des carrières professionnelles en ingénierie et en exploitation d'Internet. Contenu : Architecture d'Internet : philosophie de conception des protocoles Internet, structure d'Internet, architecture de réseau moderne (centres de données, CDN, réseaux superposés), organismes de normalisation et gouvernance d'Internet. Protocoles et exploitation d'Internet : architecture TCP/IP, IPv6, DNS infonuagique, Anycast; exploitation du routage, BGP; réseautique définie par logiciel, évolution de la périphérie, exploitation d'Internet dans un environnement périphérie-nuage. Mesure d'Internet : mesure passive et active d'Internet; plateformes de mesure du routage, RIPE Atlas, CAIDA, Routeviews, plateforme AIORI; mesures de disponibilité et de performance pour Internet; outils de mesure (Ping, traceroute, sondes DNS); mesure depuis la périphérie et les CDN. Télémétrie intégrée au réseau : plan de données programmable, commutateurs P4; architectures du plan de contrôle; études de cas sur le SDN dans les WAN et la télémétrie; télémétrie moderne d'Internet; traçage réparti, observabilité. Chiffrement et exploitation d'Internet : TLS 1.3, QUIC, DNS chiffré, DoH, DoT, effet sur la mesure et la transparence; analyse du trafic chiffré. Résilience d'Internet et architectures futures : résilience d'Internet, études de cas de pannes à grande échelle, modèles de défaillance, réseautique tenant compte des chemins et domaines de confiance, architecture SCION, DNSSec et RPKI, MANRS, KINDNS"
+      },
+      "categories": [
+        "reseaux",
+        "securite"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS6199": {
+      "empreinte": "cab4b6f8e1e07893",
+      "titre": {
+        "fr": "Robotique mobile"
+      },
+      "description": {
+        "fr": "Introduction aux architectures de robots mobiles, paradigmes de commande, capteurs et actionneurs. Approches d'apprentissage pour les robots. Stratégies de navigation, détection et gestion de la nouveauté. Robotique fondée sur les comportements, AlE et leur application aux robots. Études de cas de robots apprenants; les séances de laboratoire comprendront l'étude et la mise en œuvre des méthodes ci-dessus sur des robots réels."
+      },
+      "categories": [
+        "robotique"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS6398": {
+      "empreinte": "e4e278fd7c577fdc",
+      "titre": {
+        "fr": "Informatique inspirée de la nature"
+      },
+      "description": {
+        "fr": "L'informatique inspirée de la nature englobe les paradigmes de calcul qui s'inspirent des processus biologiques, écologiques et physiques observés dans la nature. Ces méthodes ont trouvé leur place dans une multitude de domaines d'application, dont l'optimisation, l'apprentissage automatique, la commande décentralisée et répartie, la robotique et la modélisation de systèmes complexes. Alors que de nombreuses techniques contemporaines d'intelligence artificielle (IA) reposent fortement sur de grands jeux de données et sur des modèles fondés sur des variantes de réseaux de neurones artificiels, il est de plus en plus important d'explorer des paradigmes de rechange et complémentaires qui peuvent augmenter, enrichir et raffiner ces approches. Dans les systèmes naturels, de nombreux processus - malgré leur complexité inhérente - s'accomplissent au moyen d'interactions au sein d'une population, où des entités individuelles effectuent un travail sensorimoteur et échangent continuellement de l'information entre elles, faisant collectivement émerger une intelligence et un comportement adaptatif. Ce cours vise à encourager les étudiants à sortir des sentiers battus, au-delà des cadres de calcul conventionnels, en cultivant une appréciation des mécanismes subtils mais raffinés par lesquels la nature aborde et résout des problèmes complexes. Le cours vise à motiver les étudiants à penser de façon non conventionnelle, à analyser ces principes naturels, à les adapter et à innover à partir d'eux, et à concevoir de nouvelles solutions informatiques. Contenu : Introduction à l'informatique inspirée de la nature : limites des techniques d'optimisation classiques, motivation des algorithmes inspirés de la nature, inspirations biologiques en informatique, méthodes à population et méthodes à trajectoire, exploration et exploitation, paysages d'adaptation, applications en génie, en IA, en robotique et en réseaux. Calcul évolutionnaire : algorithmes génétiques (GA) : fondements biologiques de l'évolution, représentation et encodage, évaluation de l'adaptation, méthodes de sélection, opérateurs de croisement et de mutation, stratégies d'élitisme et de remplacement, analyse de la convergence, bases de la programmation génétique, applications des GA à l'optimisation et à l'apprentissage, théorème des schémas. Intelligence en essaim : comportements collectifs dans les systèmes biologiques, comportements sociaux dans les bancs de poissons et les volées d'oiseaux; optimisation par essaim de particules (PSO) : mise à jour des vitesses et des positions, meilleurs locaux et globaux, convergence, choix des paramètres et applications; optimisation par colonies de fourmis (ACO) : comportement de recherche de nourriture chez les fourmis, pistes de phéromones, choix probabiliste des chemins, système de fourmis et variantes, applications aux problèmes de routage, robotique mobile. Systèmes immunitaires artificiels (AIS) : vue d'ensemble du système immunitaire biologique (BIS), discrimination du soi et du non-soi, théories - sélection clonale, algorithme de sélection négative, théorie du réseau immunitaire ou idiotypique, théorie du danger, applications à la robotique et à la reconnaissance de formes. Autres algorithmes et systèmes d'apprentissage inspirés de la nature : optimisation par recherche de nourriture bactérienne, recherche coucou; systèmes multiagents, agents mobiles pour les applications décentralisées et réparties, apprentissage par renforcement et fédération, applications à la robotique en essaim. Volet laboratoire : les étudiants seront guidés dans l'application de ces algorithmes pour émuler et résoudre des problèmes réels dans des contextes centralisés et décentralisés, et devront évaluer systématiquement leurs performances. Les travaux feront appel à des agents mobiles et viseront aussi à relier ces agents et algorithmes à des techniques d'IA à la fine pointe ou à les augmenter avec celles-ci."
+      },
+      "categories": [
+        "ia",
+        "algorithmes"
+      ]
+    },
+    "indian-institute-of-technology-guwahati-iit-guwahati-in:CS6399": {
+      "empreinte": "b8a806767abbcebe",
+      "titre": {
+        "fr": "Mathématiques pour l'apprentissage automatique"
+      },
+      "description": null,
+      "categories": [
+        "maths-signal",
+        "ia"
+      ]
+    }
+  }
+}

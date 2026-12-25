@@ -1,0 +1,485 @@
+.defilement {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-padding-inline: var(--e2);
+  border: 1px solid var(--ligne);
+  border-radius: var(--r-bloc);
+  background: var(--surface);
+}
+
+/* `--ton` : la couleur de ce qu'un clic va cocher. */
+.toile {
+  --ton: var(--primaire);
+  --c: 0;
+
+  position: relative;
+  margin-inline: auto;
+  /*
+   * Ce qui bouge dépasse un instant du plan. Sans cette coupe, une barre de défilement apparaît, le plan est mesuré plus
+   * petit, la barre s'en va, et la mesure recommence sans fin.
+   */
+  overflow: clip;
+}
+
+/* La bulle d'un refus peut descendre plus bas que le plan. */
+.toile:has(> .refus) {
+  overflow-y: visible;
+}
+
+.vers-echange {
+  --ton: var(--echange);
+}
+
+.zone {
+  position: absolute;
+  inset-block: 0;
+  background: color-mix(in srgb, var(--primaire) 6%, transparent);
+  animation: paraitre var(--d-trace) var(--entree);
+}
+
+/* À l'arrivée, le plan se dessine trimestre après trimestre ; ensuite, un cours coché répond tout de suite. */
+.entree :is(.colonne, .cours, .station, .prise) {
+  animation-delay: calc(var(--c) * 2 * var(--pas));
+}
+
+.entree .station::after {
+  animation-duration: var(--zero);
+}
+
+.colonne {
+  position: absolute;
+  top: var(--e2);
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  height: var(--cible);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-bloc);
+  background: none;
+  color: var(--secondaire);
+  font-size: var(--t-petit);
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  animation: arrive var(--d-moyen) var(--arrivee) backwards;
+  transition: background var(--d-court) var(--entree);
+}
+
+.colonne:hover:enabled .coche {
+  border-color: var(--ton);
+}
+
+.colonne:active:enabled .coche {
+  scale: 0.85;
+}
+
+.colonne:hover:enabled {
+  background: color-mix(in srgb, var(--encre) 7%, transparent);
+}
+
+.colonne:disabled {
+  cursor: default;
+}
+
+.colonne strong {
+  display: block;
+  color: var(--encre);
+  font-size: var(--t-corps);
+  white-space: nowrap;
+}
+
+/* Une case carrée : elle coche tout le trimestre, là où une station coche un cours. */
+.coche {
+  min-height: 0;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--e5);
+  height: var(--e5);
+  border: 2px solid var(--contour);
+  border-radius: var(--r-coche);
+  background: var(--surface);
+  transition:
+    background var(--d-court) var(--entree),
+    border-color var(--d-court) var(--entree),
+    scale var(--d-ressort) var(--ressort);
+}
+
+.coche.plein {
+  border-color: var(--primaire);
+  background: var(--primaire);
+  color: var(--sur-primaire);
+  animation: pose var(--d-ressort) var(--ressort);
+}
+
+.coche.plein.echange {
+  border-color: var(--echange);
+  background: var(--echange);
+}
+
+.colonne:disabled .coche {
+  visibility: hidden;
+}
+
+.lignes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lignes path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--contour) 45%, var(--surface));
+  stroke-width: 3;
+  transition:
+    stroke var(--d-court) var(--entree),
+    opacity var(--d-court) var(--entree);
+}
+
+.lignes path.co {
+  stroke-width: 3;
+  stroke-dasharray: 1 6;
+  stroke-linecap: round;
+}
+
+/* La ligne en couleur se trace du préalable au cours ; un corequis, en pointillé, apparaît d'un coup. */
+.lignes path.prise {
+  stroke-dasharray: 1;
+  animation: trace var(--d-trace) var(--course) backwards;
+}
+
+.lignes path.prise.co {
+  stroke-dasharray: 1 6;
+  animation: paraitre var(--d-moyen) var(--entree) backwards;
+}
+
+.lignes path.faite {
+  stroke: var(--primaire);
+}
+
+.lignes path.echange {
+  stroke: var(--echange);
+}
+
+/* Survol : une rame passe une fois dans la ligne, du préalable vers le cours. */
+.lignes path.train {
+  stroke: var(--surface);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.12 2;
+  stroke-dashoffset: -1.2;
+  animation: file var(--d-trace) var(--d-court) var(--course) backwards;
+}
+
+@keyframes file {
+  from {
+    stroke-dashoffset: 0.13;
+  }
+}
+
+.focalise path:not(.train) {
+  opacity: 0.15;
+}
+
+.focalise path.relie {
+  stroke-width: 5;
+  opacity: 1;
+}
+
+.focalise path.relie:not(.prise) {
+  stroke: var(--contour);
+}
+
+.cours {
+  position: absolute;
+  display: grid;
+  grid-template-columns: var(--e5) minmax(0, 1fr);
+  align-content: start;
+  column-gap: var(--e2);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-bloc);
+  background: none;
+  text-align: left;
+  font-size: var(--t-petit);
+  line-height: 1.25;
+  cursor: pointer;
+  animation: paraitre var(--d-moyen) var(--entree) backwards;
+  transition:
+    background var(--d-court) var(--entree),
+    box-shadow var(--d-court) var(--entree);
+}
+
+/* La station dit déjà ce qu'un clic va faire ; celles qui lui sont reliées s'allument aussi. */
+.cours:hover .station,
+.voisin .station {
+  outline-color: color-mix(in srgb, var(--ton) 30%, transparent);
+  scale: 1.12;
+}
+
+.cours:not(.complete, .echange):hover .station {
+  border-color: var(--ton);
+}
+
+.voisin .station {
+  outline-color: color-mix(in srgb, var(--encre) 18%, transparent);
+}
+
+/* Refusé : le cours fait non. */
+.refuse :is(.tete, .titre) {
+  animation: refuse var(--d-long) var(--entree);
+}
+
+.refuse .station {
+  border-color: var(--alerte);
+}
+
+.cours:hover {
+  background: color-mix(in srgb, var(--encre) 7%, transparent);
+}
+
+.station {
+  position: relative;
+  grid-row: 1 / 4;
+  display: grid;
+  place-items: center;
+  width: var(--e5);
+  height: var(--e5);
+  border: 3px solid var(--contour);
+  border-radius: 50%;
+  outline: var(--e1) solid transparent;
+  background: var(--surface);
+  transition:
+    background var(--d-court) var(--entree),
+    border-color var(--d-court) var(--entree),
+    outline-color var(--d-moyen) var(--entree),
+    scale var(--d-ressort) var(--ressort);
+}
+
+.cours:active .station {
+  scale: 0.84;
+  transition-duration: var(--d-court);
+}
+
+/* L'onde part de la station au moment où elle est prise. */
+.station::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: var(--echange);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.complete .station {
+  border-color: var(--primaire);
+  background: var(--primaire);
+  color: var(--sur-primaire);
+  animation: pose var(--d-ressort) var(--ressort) backwards;
+}
+
+.complete .station::after {
+  background: var(--primaire);
+  animation: onde var(--d-ressort) var(--entree);
+}
+
+.echange .station::after {
+  animation: onde-echange var(--d-ressort) var(--entree);
+}
+
+/* La même pose, sous un autre nom : passer de « complété » à « échange » se voit aussi. */
+@keyframes pose-echange {
+  from {
+    scale: 0.4;
+  }
+}
+
+@keyframes onde-echange {
+  from {
+    opacity: 0.7;
+    scale: 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 2.4;
+  }
+}
+
+.echange .station {
+  animation: pose-echange var(--d-ressort) var(--ressort) backwards;
+  border-color: var(--echange);
+  box-shadow:
+    inset 0 0 0 3px var(--surface),
+    inset 0 0 0 9px var(--echange);
+}
+
+/* Avertissement ou cadenas : sur la station, pour que rien ne déborde à droite du sigle, là où passent les lignes. */
+.pastille {
+  position: absolute;
+  top: calc(-1 * var(--e2));
+  left: var(--e3);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+/* Trop étroit pour le sigle et ses crédits : les crédits s'effacent en entier (ils restent au survol). */
+.tete {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--e1);
+  height: var(--e5);
+  overflow: hidden;
+  line-height: var(--e5);
+}
+
+.sigle {
+  overflow: hidden;
+  font-size: var(--t-corps);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.complete .sigle {
+  color: var(--primaire);
+}
+
+.echange .sigle {
+  color: var(--echange);
+}
+
+.credits,
+.hors {
+  color: var(--secondaire);
+}
+
+.credits {
+  white-space: nowrap;
+}
+
+.cours .titre {
+  grid-column: 2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Une seule ligne : elle se coupe à la lettre près, le reste est au survol. */
+.cours.une .titre,
+.hors {
+  grid-column: 2;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Une case qui se coche a un nom, pas un sigle : il prend deux lignes au besoin, ses crédits dessous. */
+.nomme .tete {
+  height: auto;
+  line-height: var(--interligne-titre);
+  padding-top: var(--e1);
+}
+
+.nomme .sigle {
+  white-space: normal;
+}
+
+/* Un cours choisi garde le cadre de sa case, avec de l'air autour du texte. Un clic le retire, « Changer » le remplace. */
+.pose {
+  --air: var(--e1);
+
+  grid-template-rows: auto 1fr auto;
+  align-content: stretch;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 var(--air) var(--surface),
+    0 0 0 calc(var(--air) + 1px) var(--contour);
+}
+
+.serre .pose {
+  --air: 2px;
+}
+
+.pose .tete,
+.pose .titre {
+  margin-right: var(--e1);
+}
+
+.pose .hors,
+.pose.basse .titre {
+  margin-right: calc(var(--e7) + var(--e2));
+}
+
+.pose.basse .hors {
+  display: none;
+}
+
+.pose:hover,
+.pose.ouverte {
+  background: var(--surface);
+  box-shadow:
+    0 0 0 var(--air) var(--surface),
+    0 0 0 calc(var(--air) + 2px) var(--primaire);
+}
+
+/* Posé sur le coin du cours, sur sa dernière ligne de texte. */
+.changer {
+  position: absolute;
+  height: var(--e5);
+  padding: 0 var(--e1);
+  border: 0;
+  background: none;
+  transform: translate(-100%, calc(-100% + var(--e1)));
+  color: var(--primaire);
+  font-size: var(--t-petit);
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  animation: paraitre var(--d-moyen) var(--d-court) var(--entree) backwards;
+}
+
+.changer:hover {
+  text-decoration-thickness: 2px;
+}
+
+.section {
+  position: absolute;
+  animation: paraitre var(--d-moyen) var(--entree) backwards;
+}
+
+.refus {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  gap: var(--e3);
+  justify-items: start;
+  width: 18rem;
+  padding: var(--e4);
+  border: 2px solid var(--alerte);
+  border-radius: var(--r-bloc);
+  background: var(--panneau);
+  box-shadow: var(--o-dessus);
+  animation: sort var(--d-ressort) var(--ressort-doux);
+}
+
+.refus.part {
+  animation: paraitre var(--d-court) var(--sortie) reverse forwards;
+}
+
+/* La bulle se dévoile depuis la station refusée. Elle a sa taille dès le début : la page défile juste assez pour la montrer en entier. */
+@keyframes sort {
+  from {
+    opacity: 0;
+    clip-path: inset(0 70% 70% 0 round var(--r-bloc));
+  }
+
+  to {
+    clip-path: inset(calc(-1 * var(--e6)) round var(--r-bloc));
+  }
+}

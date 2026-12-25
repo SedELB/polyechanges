@@ -1,0 +1,65 @@
+/* La page donne la hauteur ; le globe prend toute la place et se dessine en rond au milieu. */
+:host {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--r-carte);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r-carte);
+  cursor: grab;
+  animation: paraitre var(--d-trace) var(--entree);
+  touch-action: none;
+  user-select: none;
+}
+
+canvas:focus {
+  outline: none;
+}
+
+canvas:focus-visible {
+  outline: 3px solid var(--primaire);
+  outline-offset: -3px;
+}
+
+canvas.vise {
+  cursor: pointer;
+}
+
+canvas.tourne {
+  cursor: grabbing;
+}
+
+.zoom {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  gap: var(--e2);
+  padding: var(--e3);
+}
+
+.zoom .bouton {
+  width: var(--cible);
+  padding: 0;
+  box-shadow: var(--o-pose);
+  font-size: var(--t-sous-titre);
+}
+
+.attente {
+  position: absolute;
+  inset: auto 0 50%;
+  text-align: center;
+}
+
+/* Sur téléphone, un glissement vertical fait défiler la page : le globe ne la retient pas. */
+@media (max-width: 47.99em) {
+  canvas {
+    touch-action: pan-y;
+  }
+}

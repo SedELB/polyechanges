@@ -1,0 +1,1013 @@
+{
+  "universite": "technische-universitat-darmstadt-de",
+  "cours": [
+    {
+      "code": "18-fi-2040",
+      "titre": "Model Predictive Control and Machine Learning",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/modulhandbuch_m_sc_artificial_intelligence_and_machine_learning_po_2023.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Lecture: Introduction and basics of optimal control, Linear Quadratic Regulator (LQR) in discrete and continuous time, basics of model predictive control (cost functions, constraints, receding horizon), nominal model predictive control for linear systems, robust and stochastic model predictive control, model predictive control of nonlinear systems, combination of machine learning and model predictive control. Group work: In a group project, the students will apply the learned. The group project evolves a review of state of the art for the selected task, the selection of suitable model predictive control approach, and the implementation using python/Matlab. It includes a project report and is concluded by a project presentation.",
+        "plan": "The students will understand the basics concepts of model predictive control. Furthermore, they are familiarized with machine learning approaches that can support model predictive controllers and possibly enhance the controller performance. This entails knowledge about theoretical questions such as stability in the nominal case, as well as extensions to the case of uncertain and disturbed systems. The students are enabled to design and implement model predictive controllers based on first principle/physical or data-based/machine learning based models. This entails the setup and design of the control structure as well as the tuning and identification of suitable parameters and cost functions of the controller.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/modulhandbuch_m_sc_artificial_intelligence_and_machine_learning_po_2023.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "1bcc769df755c6ec8e8dbd523f2676341ab4ad6b895e42fc35c458b0d1ef82bc"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "18-kp-1010",
+      "titre": "Information Theory I: Fundaments",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/modulhandbuch_m_sc_artificial_intelligence_and_machine_learning_po_2023.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This lecture course introduces the fundamentals of information theory, network information theory and coding theory. Outline: information, uncertainty, entropy, mutual information, capacity, differential entropy, typical sequences, Gaussian channels, basics of source and channel coding, linear block codes, Shannon's source coding theorem, Shannon's channel coding theorem, capacity of Gaussian channels, capacity of bandlimited channels, Shannon's bound, bandwidth efficiency, capacity of multiple parallel channels and waterfilling, Gaussian vector channel, Multiple Access Channel, Broadcast Channel, rate region.",
+        "plan": "Upon completion of the module, students will have an understanding of the fundamentals of classic information theory.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/modulhandbuch_m_sc_artificial_intelligence_and_machine_learning_po_2023.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "1bcc769df755c6ec8e8dbd523f2676341ab4ad6b895e42fc35c458b0d1ef82bc"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-0065",
+      "titre": "TK1: Distributed Systems and Algorithms",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Objectives: • Comprehensive overview about the fundamental problems and approaches in distributed computing • In-depth methodological knowledge of classical distributed algorithms and programming paradigms • Applicable exemplary knowledge of current developments and standards Syllabus: • Introduction • Refresher and supplement to Chapter 1 of the Net-Centric Computing canon. • Overview of the lecture • Distributed Algorithms – Elementary algorithms (e.g., global state). – Basic algorithms (e.g., exclusion, consensus, cooperation) – Formalization (properties and their proof). • Distributed Programming – Push paradigms (e.g., IPC, RPC, DOC) – Current approaches (e.g., pull paradigms, object mobility)",
+        "plan": "After successful completion of the module, students are familiar with the concepts of distributed algorithms and programming. They understand the fundamental issues of distributed systems and the classical distributed algorithms and programming paradigms. They are able to apply these classical and current standards of distributed programming to given problems.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-0072",
+      "titre": "Concepts of Programming Languages",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Fundamental concepts of programming languages. In particular, we identify various basic concepts of programming languages and discuss them in detail, for example: • role of syntax • functions • meta-interpreters • recursion • lazy evaluation • state and side effects • continuations • domain-specific languages and macros • object-oriented programming",
+        "plan": "After the successful completion of the lecture, students will be able to perform the following tasks: • they will be able to identify the defining features of programming languages; • they will be familiar with fundamental theoretical concepts of programming languages; • they will be able to implement simple programming languages using different implementation techniques; • students will understand the influence of different programming languages on the solution space of various software development problems; • students will be able to overcome stereotypical categorizations of programming languages.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-0157",
+      "titre": "Computer Vision I",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "- Basics of image formation - Linear and (simple) nonlinear image filtering - Foundations of multi-view geometry - Camera calibration and pose estimation - Foundations of 3D reconstruction - Foundations of motion estimation from video - Template and subspace methods for object recognition - Object classification with bag of words - Object detection - Basics of image segmentation",
+        "plan": "After successfully attending the course, students are familiar with the basics of computer vision. They understand fundamental techniques for the analysis of images and videos, can name their assumptions and mathematical formulations, as well as describe the resulting algorithms. They are able to implement these techniques in order to solve basic image analysis tasks on realistic imagery.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-0341",
+      "titre": "Software Engineering - Design and Construction",
+      "credits": 8,
+      "heures": "5 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The primary goal of the lecture is to teach students how to design modular software to get maintainable, reusable and extensible software systems. As part of the lecture, the relation between advanced programming language features and software designs is discussed and also the impact of programming languages on the overall design. The lecture will in particular discuss: - Class design (principles) using advanced design patterns and advanced programming language features - Package-level design (principles); - High-level design using architecture styles; - Documenting designs; - Refactoring designs; - Metrics to evaluate designs.",
+        "plan": "After the successful completion of the lecture students are able to perform the following tasks: - They can analyze the design of existing systems with respect to their modularity and can propose refactorings to improve the modular structure. - They understand the mid- and long-term issues of non-modular systems. - They know advanced design patterns and can identify them in existing code and can also apply them to solve new design problems. - They know well-established architectural styles and can apply them in familiar situations. - They understand that a solution to a design problem may depend on the chosen programming language and to critically question related decisions.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-0358",
+      "titre": "Statistical Machine Learning",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "- Statistical Methods for Machine Learning - Refreshers on Statistics, Optimization and Linear Algebra - Bayes Decision Theory - Probability Density Estimation - Non-Parametric Models - Mixture Models and EM-Algorithms - Linear Models for Classification and Regression - Statistical Learning Theory - Kernel Methods for Classification and Regression",
+        "plan": "The lecture gives a systematic introduction to statistical methods for machine learning. Upon successful completion of this lecture, students will understand the most important methods and approaches of statistical machine learning. They can apply machine learning to solve various new problems.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-0401",
+      "titre": "Computer Vision II",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "- Computer vision as (probabilistic) inference - Robust estimation and modeling - Foundations of Bayesian networks and Markov random fields - Basic inference and learning methods in computer vision - Image restoration - Stereo - Optical flow - Bayesian tracking of (articulated) objects - Semantic segmentation - Current research topics",
+        "plan": "After successfully attending the course, students have developed a more in-depth understanding of computer vision. They formulate image and video analysis tasks as inference problems, taking challenges of real applications into account, e.g. regarding robustness. They solve the inference problem using discrete or continuous inference algorithms, and apply these to realistic imagery. They quantitatively evaluate the application specific results.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-0419",
+      "titre": "Programming Massively Parallel Processors",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "- foundations of massively parallel processors with a focus on modern accelerator hardware - parallel algorithms - efficient programming of massively parallel systems - practical programming projects co-advised by domain scientists",
+        "plan": "After successful completion of the course, students are able to analyze problems in the context of massively parallel systems. They can develop novel applications and systematically improve their performance. They understand basic parallel algorithms and are able to independently understand and analyze current literature.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-0449",
+      "titre": "Probabilistic Graphical Models",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "- Refresher of probability & Bayesian decision theory - Directed and undirected models and their properties - Inference in tree graphs - Approximate inference in general graphs: Message passing and mean field - Learning of directed and undirected models - Sampling methods for learning and inference - Modeling in example applications, including topic models - Deep networks - Semi-supervised learning",
+        "plan": "After successfully attending the course, students have developed an in-depth understanding of probabilistic graphical models. They describe and analyze properties of graphical models, and formulate suitable models for concrete estimation and learning tasks. They understand inference algorithms, judge their suitability and apply them to graphical models in relevant applications. Moreover, they determine which learning algorithms are suitable to estimate the model parameters from example data, and apply these.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-0489",
+      "titre": "Capturing Reality",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course covers a broad range of techniques to capture and model our world with a focus on application in computer graphics and computer vision. This includes: - basic tools and calibration techniques required in capturing applications - capturing and modeling techniques for various object properties (such as geometry and reflectance) - basic set of relevant mathematical modeling and optimization techniques - implementation and practical application of several techniques",
+        "plan": "After successful completion of the course, students are able to analyze digitization and modeling problems for objects and scenes in computer graphics and computer vision as well as the underlying techniques. They are able to develop new setups, perform experiments and evaluate the results.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-0512",
+      "titre": "Network Security",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The integrated course Network Security covers the principles and practice of computer and telecommunication network security with particular emphasis on Internet security. After transferring the fundamentals of IT security and cryptography to the networking domain, we follow a top-down approach to network security. Starting with the application layer, the course provides a detailed discussion of network security principles and protocols. In addition to well known mechanisms, selected recent developments in the area of network security will be examined. Course contents: - Network security: introduction, motivation, and challenges - Fundamentals: a reference model for network security, security standards for networks and the Internet, security threats, attacks, services, and mechanisms - Cryptographic foundations for networking security: symmetric crypto and its use in networks, public-key crypto and its use in networks, support functions to implement network security - Application layer security - Transport layer security - Network layer security - Link layer security - Physical layer security and physical security - Operational network security: firewalls, intrusion detection systems - Selected topics in network security",
+        "plan": "After successfully attending the course, students have aquired an in-deep knowledge in the domain of communication network security with emphasis on Internet security. Students are able to apply and transfer the most important fundamentals from IT security and cryptography to the field of communication networks. Students are able to distinguish the most important basic techniques for securing communication networks. They have a thorough understanding of security mechanisms on the different network layers (application layer, transport layer, network layer, link layer, physical layer). As a result, they are able to thoroughly discuss the characteristics and principles in the area of network security and exhibit detailed theoretical and practical knowledge in this field. Additionally, students are able to describe recent developments in the area of network security (e.g. peer-to-peer security, mobile network security, etc.). The exercise deepens the theoretical foundations by means of exercises, which consist of literature, calculation as well as practical implementation/application examples.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-0580",
+      "titre": "Static and Dynamic Program Analysis",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "- operational semantics for sequential and parallel programs - overview of techniques for static and dynamic program analysis - abstract interpretation - data flow analysis - slicing techniques - type-based program analysis - concepts of runtime monitoring - techniques for implementing runtime monitoring - language-based security - soundness and precision of program analysis",
+        "plan": "After successfully participating in this course the students will know a range of different program analyses. The students will understand the functionality of each program analysis and the difference between each of the considered program analyses. Furthermore, the students will be able to judge which program analysis is suitable for a specific problem, and they will be able to apply the different program analyses. The students will also be able to judge the precision and soundness of program analyses. Finally, the students will be able to implement and define the considered program analyses and variants of them.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-0629",
+      "titre": "Robot Learning",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "- Foundations from robotics and machine learning for robot learning - Learning of forward models - Representation of a policy, hierarchical abstraction wiith movement primitives - Imitation learning - Optimal control with learned forward models - Reinforcement learning and policy search - Inverse reinforcement learning",
+        "plan": "Upon successful completion of this course, students are able to understand the relevant foundations of machine learning and robotics. They will be able to use machine learning approaches to empower robots to learn new tasks. They will understand the foundations of optimal decision making and reinforcement learning and can apply reinforcement learning algorithms to let a robot learn from interaction with its environment. Students will understand the difference between Imitation Learning, Reinforcement Learning, Policy Search and Inverse Reinforcement Learning and can apply each of this approaches in the appropriate scenario.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-0660",
+      "titre": "Automated Theorem Proving",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/modulhandbuch_m_sc_artificial_intelligence_and_machine_learning_po_2023.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "- Theoretical foundations of calculi for automated theorem proving in first-order logic - Correctness and completeness proofs - Algorithms and datastructures used in first-order logic theorem provers - Comparison of different approaches to first-order theorem proving - Foundations of modern SAT and SMT solvers",
+        "plan": "Successful participation in this course puts the students in a position where they can understand in detail how various state-of-art automated theorem proving methods work, they are able to judge their pros and cons, and they can apply them practically.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/modulhandbuch_m_sc_artificial_intelligence_and_machine_learning_po_2023.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "1bcc769df755c6ec8e8dbd523f2676341ab4ad6b895e42fc35c458b0d1ef82bc"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-0748",
+      "titre": "Mobile Networking",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Mobile communications and wireless networking technology has seen a thriving development in recent years. The integrated course addresses the characteristics/principles of mobile networks in detail, and practical solutions are presented. Hereby our focus is on the network layer, which is often regarded as the glue of communication systems. In addition to describing the state of the art in technology we discuss actual research problems and learn about methodologies to approach such problems systematically. The contents of the course will be deepended by exercises. Course contents: - Introduction to mobile and wireless communications: Applications, history, market vision - Overview of wireless transmission: frequencies & regulations, signals, antennas, signal propagation, multiplexing, modulation, spread spectrum, cellular systems - Medium access control in the wireless domain: SDMA, FDMA, CDMA TDMA (fixed, Aloha, CSMA, DAMA, PRMA, MACA, collision avoidance, polling) - Wireless local area networks: IEEE 802.11 standard including physical layer, MAC layer and access schemes, quality of service and power management - Wireless metropolitan area networks: Wireless mesh networks, IEEE 802.16 standard including modes of operation, medium access control, quality of service and scheduling - Mobility at network layer: Concepts to support mobility on various layers, Mobile IP - Ad hoc networks: Terminology, basics and applications, characteristics of ad hoc communication, ad hoc routing paradigms and protocols - Performance evaluation of mobile networks: Overview of performance evaluation, systematic approach / common mistakes and how to avoid them, experimental design and analysis - Mobility at transport layer: Variants of TCP (indirect TCP, snoop TCP, mobile TCP, wireless TCP) - Mobility at application layer. Outlook: Applications for mobile networks and wireless sensor networks",
+        "plan": "After successfully attending the course, students have an in-deep knowledge on the working of mobile communication networks. They have gained insight into media access control mechanisms dedicated to wireless communication and have a thorough understanding of mechanisms based on the network and the transport layers, with a focus on ad hoc and mesh networks. Moreover, the students have acquired knowledge about the connections between the different protocol layers and are able to apply the acquired knowledge on methodological analysis of real communication systems. The students are therefore be conversant with the characteristics and basic principles of wireless and mobile communications in theory and practice. The exercise-parts of the integrated course deepen the theoretical foundations by means of exercises, which consist of literature, calculation as well as practical implementation/application examples.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-0794",
+      "titre": "Formal Specification and Verification of Software",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "In this lecture we focus on the formal specification and deductive verification of object-oriented software. The course covers advanced topics like: * specification of interfaces and classes using queries, ghost fields and model fields * the framing problem: static and dynamic framing * program logic and calculus * modular verification (e.g., verification of the correctness of specified frames and how to exploit framing properties) * specification and verification of (recursive) methods, loops * automated loop invariant/method contract generation The course focuses on sequential programs, but current approaches on deductive verification of concurrent programs will be discussed as well. For almost all topics tool support is available and will be demonstrated.",
+        "plan": "* Students shall be able to formally specify complex object-oriented software in a modular manner * Students shall be able to choose a specification approach that fits the underlying problem * Students shall be able to specify recursive methods and loops * Students shall be able to verify that the software meets their specification",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-0949",
+      "titre": "Applied Static Analysis",
+      "credits": 3,
+      "heures": "2 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Foundations of (scalable) static analyses for large(r) software systems; in particular - Basic Terminology: - AST, SSA, - Object-/ Field-/ Context-/ Flow-/ Path Sensitivity - (I)CFG - Inter-procedural analyses - . . . - stack based intermediate representations (JVM Bytecode) - register based intermediate representations (LLVM IR) - program transformations and native code analyses using LLVM Concrete static analyses and algorithms: - Call graph algorithms for libraries and applications - Inter procedural data- and control-flow analyses - IDE/IFDS - Points-to analyses - Escape analyses Applications - General software quality analyses - Capability Analysis - Security Vulnerabilities Detection - Dead Paths/Computations - Next generation software development tools",
+        "plan": "Students can effectively use the basic static analyses related terminology. Students are familiar with modern static analyses working on intermediate representations. They are able to apply and adapt available static analysis algorithms to new scenarios.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-0951",
+      "titre": "Concepts and Technologies for Distributed Systems and Big Data Processing",
+      "credits": 3,
+      "heures": "2 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course provides an overview of recent advances in distributed systems for Big Data processing. The course starts presenting computational models for high throughput batch processing like MapReduce. Next, we will introduce software engineering techniques for distributed systems such as REST and component-based architectures. We will then cover low latency real time stream processing and complex event processing. Finally, we will present advanced topics in distributed data-intensive systems, such as geodistribution and security. The course focuses both on the fundamental concepts as well as on the concrete technologies and applications of the aforementioned techniques to real-world case studies.",
+        "plan": "- The students are familiar with basic concepts and technologies on distributed systems and big data and are able to implement basic cloud based/distributed applications. - The students are familiar with the fundamental computational models behind recent advances in distributed systems, such as models for batch processing of massive data amounts, stream processing and complex event processing. - The students are familiar with selected advanced topics on big data, including security and geolocalization. - The students know about real-world case studies that apply the concepts and the technologies presented during the course.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1011",
+      "titre": "Statistical Relational Artificial Intelligence: Logic, Probability, and Computation",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "+ Logic programming + Inductive logic programming, i.e., learning logical programs from data + Probabilistic graphical models: Inference and Learning + Statistical relational models such as ProbLog and Markov logic networks + Inference within statistical relational models + Learning statistical relational models from data + Relational linear and quadratic programs",
+        "plan": "The lecture provides a systematic introduction to the foundations and methods of statistical relational learning and AI: the study and design of intelligent agents that act in worlds composed of individuals (objects, things), where there can be complex relations among the individuals, where the agents can be uncertain about what properties individuals have, what relations are true, what individuals exist, whether different terms denote the same individual, and the dynamics of the world. After the successful completion of the course, students understand the basic concepts and methods of statistical relational AI. They understand the basic challenges posed by relational domains and know the current state of the art to meet tem. They are able to apply the acquired toolbox to novel problems.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1014",
+      "titre": "Deep Learning for Medical Imaging",
+      "credits": 5,
+      "heures": "3 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Formulating Medical Image Segmentation, Computer Aided Diagnosis and Surgical Planning as Machine Learning Problems, Deep Learning for Medical Image Segmentation, Deep Learning for Computer Aided Diagnosis, Surgical Planning from pre-surgical images using Deep Learning, Tool presence detection and localization from endoscopic videos using Deep learning, Adversarial Examples for Medical Imaging, Generative Adversarial Networks for Medical Imaging.",
+        "plan": "After successful completion of the course, students should be able to understand all components of formulating a Medical Image Analysis problem as a Machine Learning problem. They should also be able to make informed decision of choosing a general purpose deep learning paradigm for given medical image analysis problem.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1017",
+      "titre": "Scalable Data Management Systems",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course introduces the fundamental concepts and computational paradigms of scalable data management systems. The focus of this course is on the systems-oriented aspects and internals of such systems for storing, updating, querying, and analyzing large datasets. Topics include: Database Architectures Parallel and Distributed Databases Data Warehousing MapReduce and Hadoop Spark and its Ecosystem Optional: NoSQL Databases, Stream Processing, Graph Databases, Scalable Machine Learning",
+        "plan": "After the course the student will have a good overview of the different concepts, algorithms, and systems aspects of scalable data management. The main goal is that the students will know how to design and implement such systems including hands-on experience with state-of-the-art systems such as Spark.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1034",
+      "titre": "Deep Learning: Architectures & Methods",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Review of machine learning background • Deep Feedforward Networks • Regularization for Deep Learning • Optimization for Training Deep Models • Convolutional Networks • Sequence Modeling: Recurrent and Recursive Nets • Linear Factor Models • Autoencoders • Representation Learning • Structured Probabilistic Models for Deep Learning • Monte Carlo Methods • Approximate Inference • Deep Generative Models • Deep Reinforcement Learning • Deep Learning in Vision • Deep Learning in NLP",
+        "plan": "This course provides students with the required advanced background on machine learning the knowledge to independently carry out research projects on the hot topic of deep learning, e.g. within the scope of a Bachelor's or Master's thesis. In particular, this class aims at providing the students with fundamental understanding of deep learning algorithms and the architecture of deep networks.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1035",
+      "titre": "Deep Generative Models",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Generative Models, Implicit and Explicit Models, Maximum Likelihood, Variational AutoEncoders, Generative Adversarial networks, Numerical Optimization for Generative models, Applications in medical Imaging",
+        "plan": "After students have attended the module, they can - Explain the structure and operation of Deep Generative Models (DGM) - Critically scrutinize scientific publications on the topic of DGMs and thus assess them professionally - independently construct / implement basic DTMs in a high-level programming language designed for this purpose - Transfer the implementation and application of DTMs to different applications",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1039",
+      "titre": "Advanced Data Management Systems",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This is an advanced course about the design of modern data management systems which has a heavy emphasis on system design and internals. Sample topics include modern hardware for data management, main memory optimisations, parallel and approximate query processing, etc. The course expects the reading of research papers (SIGMOD, VLDB, etc.) for each class. Programming projects will implement concepts discussed in selected papers. The final grade will be based on the results of the programming projects. There will be no final exam.",
+        "plan": "Upon successful completion of this course, the student should be able to: - Understand state-of-the-art techniques for modern data management systems - Discuss design decision of modern data management systems with emphasis on constructive improvements - Implement advanced data management techniques and provide experimental evidence for design decisions",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1068",
+      "titre": "Advanced C++ modern programming",
+      "credits": 3,
+      "heures": "2 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The teaching will be given in the form of a course on the most recent updates on the C++ programming language including standards ISO/IEC 14882:2011, 14882:2014, and 14882:2017. The topics included in the course will be: 1. Introduction to modern C++. 2. Improved type system. 3. Uniform initialization. 4. Modern approach to class design and implementation. 5. Improving library development. 6. Modern support to generic programming. 7. Introduction to meta-programming. 8. Simplifying code through utility library standard components. 9. STL: Containers, algorithms and iterators 10. Recent evolution: C++17 11. The future of C++: C++20",
+        "plan": "+ Students are able to tell the main differences among the several modern versions of C++ standards. + Students have improved their understanding of modern generic programming. + Students are able to use main new components of the C++ standards library. + Students have an understanding of the trade-offs between flexibility and performance in modern C++. + Students understand the most likely paths in the evolution of the C++ programming language.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1069",
+      "titre": "Automatic Software Verification",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course deals with approaches for automatic software verification. Topics of the course are: - operational semantics of sequential programs - configurable program analysis (including configuration of dataflow analyses and model checking) - bounded model checking - k-induction - cooperative verification, especially conditional model checking - witness validation - test-case generation with verifiers",
+        "plan": "After successful participation, students can name a number of techniques for automatic software verification. They can describe and classify the techniques and formally define their foundations. Furthermore, students can apply the techniques to examples and are able to develop new configurable program analyses.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1079",
+      "titre": "Verification of Parallel Programs",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course deals with mostly automatic verification approaches for multi-threaded programs with shared memory. Topics of the course are: - Semantics of parallel programs, e.g., interleaving semantics, semantics of selected weak memory models - Static and dynamic approaches for data race detection - Techniques for deadlock detection - Verification of program properties (e.g., with sequentialization, bounded model checking, etc.) - Partial Order Reduction - Thread-modular verification - Verification with weak memory guarantees",
+        "plan": "At the end of the course, students can name a number of techniques for the verification of parallel programs, especially in the area of data race and deadlock detection as well as for verification of safety properties. They should be able to explain the underlying formalisms of the techniques, to describe the work flow of the different techniques, and to apply the techniques on examples. Moreover, the students know the strengths and weaknesses of the techniques.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1087",
+      "titre": "Analysis of Hybrid Systems",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/modulhandbuch_m_sc_artificial_intelligence_and_machine_learning_po_2023.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Hybrid automata and important subclasses • Reachability analysis of linear hybrid automata with flowpipes • Differential dynamic logic • Validity calculus for differential dynamic logic • Modeling Principles of hybrid automata and differential dynamic logic",
+        "plan": "Upon successful completion of the module, students will possess the following skills: • Modeling Cyber-Physical Systems as hybrid automata and hybrid programs • Specifying reachability properties and invariants of such models • Understanding the difference between explorative and deductive verification • Understanding basic verification algorithms for hybrid systems • Awareness of typical modeling patterns and errors",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/modulhandbuch_m_sc_artificial_intelligence_and_machine_learning_po_2023.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "1bcc769df755c6ec8e8dbd523f2676341ab4ad6b895e42fc35c458b0d1ef82bc"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1115",
+      "titre": "Model Checking",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Temporal logics – Linear temporal logic (LTL), Computation tree logic (CTL) und CTL*: syntax, sematics, complexity • Model checking LTL, CTL und CTL* • Partial order reduction • Timed automata",
+        "plan": "In this module students acquire • Knowledge of the theoretical foundations of LTL, CTL and CTL* • Ability to choose a suitable logic for specification and model checking by taking into consideration the system to be modelled and the kind of properties to be checked • Knowledge about different model checking techniques like model checking using Büchi automata, partial order reduction and more • Knowledge about characteristics and limitations of model checking • Knowledge in model checking of timed automata • Ability to use model checker tools",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1116",
+      "titre": "Hands-On HCI",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "You might have previously heard of or even tried out virtual/augmented reality, 3D printing, wearable or tangible user interfaces. The area of Human-Computer Interaction covers all these exciting topics and offers an opportunity to build new prototypes and try them out with people in the user studies. If you would like to better connect theory and practice in the area of Human-Computer Interaction (HCI), then the course of Hands-On Human-Computer Interaction (Hands-On HCI) is for you. The goal of the class is to walk you through the whole research cycle in HCI. It can play a great preparation role for your future bachelor/master thesis in HCI or lay a first brick in your academic path after finishing your studies.",
+        "plan": "After completing the module, students can - differentiate between and apply three approaches to HCI research. - distinguish three types of empirical research. - effectively read a scientific publication. - differentiate between types of HCI contributions. - Formulate and define research questions, hypotheses and experimental variables. - create a suitable study design based on the previously developed research questions. - conduct a study using quantitative and qualitative methods to collect data. - Analyze, evaluate and interpret quantitative data on the basis of statistical methods. - Analyze and interpret qualitative data on the basis of grounded theory. - Understand the peer review process and write reviews for a scientific publication. - Understand and apply evaluation techniques with and without users. - Write the knowledge gained as a scientific publication and present it to a specialist audience.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1117",
+      "titre": "Concepts of Programming Languages",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Brief introduction and history of Programming languages, Criteria to measure Programming languages, Basic concepts like Syntax, semantics, variables, names, bindings, scope, subprograms, expressions, arrays, pointers, abstract types, functional programs.",
+        "plan": "Students will be able to understand the underlying mechanisms of the main concepts behind programming languages upon completion of the module. Students will have initial experience in building simple programming languages.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1118",
+      "titre": "Human and Identity centric Machine Learning",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Background and concepts of human-centric Machine Learning: the goal of identity and human-centric machine learning. The differences between identity learning and other mainstream classification. Representation extraction for subject-related data: feature extraction methodology for identity related applications. Hand crafted and Deeply learned features background and basics. Deep learning strategies for identity representations: learning identities representations with deep learning. Learning strategies and learning losses. Network architectures and identityspecific components. Knowledge transfer and distillation: transfer learning and identity-representation. Knowledge distillation concepts and applications. Efficient machine learning: the relation between resource limitations, Green-AI, and deep learning. Methods to build efficient machine learning solutions. Synthetic identity: the need of synthetic identity. Synthetic identity as adversarial. Generating synthetic identity-controlled data under different restrictions. Machine learning biases: analyses of demographic fairness and the roots of the fairness issues. ML- based mitigation of demographic biases. Learning privacy: analyzing unintentionally learned information. Learning strategies to the targeted suppression of information at different representation levels. Data utility: understanding the effect of data utility in the training process. Understanding sample utility in operation. ML concepts and strategies of estimating sample utilities. Sample-level attacks: overview on adversarial, sample manipulation, other attacks on human-centric ML. Deep learning concepts, network blocks, and loss strategies, to detect and mitigate sample-level attacks. Explainability: overview on the need for explainability in different decision-making processes. Different strategies to provide explainability for decision made in different operations discussed in the previous lectures. Ethics in identity-centric ML: overview on ethics in AI and AI regulation. AI ethics for human data processing and storage.",
+        "plan": "After successfully attending the module, students are familiar with machine learning concepts related to dealing with human and identity related information. They understand fundamental techniques for the subject-specific representation extraction, including related knowledge transfer and distillation concepts. Understanding of demographic-related machine learning biases and function-creep privacy concerns, including their main mitigation concepts. They understand the requirements and techniques to achieve embedded and efficient human-centric machine learning. They are familiar with the effect of data utility in the training process and the main concept to estimate the utility of subject-related data. They will have first hand understanding of explainability methodologies of ML decision based on identity-related data. The students will be introduced to AI ethics and AI regulation concepts related to human data processing and storage. They are able to implement these techniques in order to solve basic identity and human-centric machine learning tasks on realistic problems.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1120",
+      "titre": "Affective Computing",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "• Introduction to affective computing with an overview of its application in entertainment, health and pedagogy • Emotion theories: psychology, cognitive science and neuroscience • Discussion on ways to make machines “have” emotions • Experimental design, methodology, and analysis • Emotion and the brain • Bodily expression of emotions • Synthesis of emotional behavior • Emotion and social interaction • Personality and cultures • Emotion recognition in text, speech and face • Hands-on programming experience for affective computing • Bias and ethics of affective computing",
+        "plan": "This module aims to teach the theories, methodologies and applications surrounding affective computing in an interdisciplinary perspective. After successfully completing the course, students understand affective interactions and its implications to human-computer interaction, learn to apply methods for collection, analysis and evaluations of affective behavior data. They demonstrate knowledge on computational analysis, synthesis and recognition of human affective behavior data, and designing emotionally sensitive interactive technologies such as interactions with virtual agents, robots and games. They gain hands-on experience with the frameworks for human affect and behavior understanding, and awareness of potential bias in data as well as possible dangers of dealing with sensitive personal data.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1122",
+      "titre": "Program Analysis",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Static analyses are tools that extract information of computer programs without executing them. Static analyses have a wide range of applications in integrated development environments (IDEs), compilers, and continuous integration (CI) servers. For example, static analyses in IDEs are used to detect bugs and security vulnerabilities, whereas in compilers they are used for type checking and optimizations. This course gives an overview of the fundamental concepts of static analyses. In particular, we will discuss the trade-off between performance, precision, and correctness of static analyses. Furthermore, you will learn about different types of analyses, such as control-flow, data-flow, points-to, purity, and immutability analyses. Lastly, the course presents several analyses frameworks, such as the monotone framework, big-step abstract interpreters, and IFDS/IDE. The accompanying exercises practice new analysis concepts by applying them to example programs and extending and designing new static analyses.",
+        "plan": "The goal of the module is to teach students the fundamental concepts of static analyses. This allows students to make better use and fine-tune existing static analyses in IDEs, compilers, and CI servers. Furthermore, students are able to characterize analyses, such as determining their precision, performance, soundness and completeness",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1135",
+      "titre": "Continual Machine Learning",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/modulhandbuch_m_sc_artificial_intelligence_and_machine_learning_po_2023.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course is structured to provide a comprehensive overview of the many facets involved in design, training, and evaluation of continually evolving systems. Respectively explored topics include: • Introduction and motivation to learning continually • From domain adaptation and transfer to continual learning • Alleviating catastrophic forgetting: methodologies and examples • Active learning: selecting future data • Modular and dynamic architectures • Curriculum learning • Closed and open world assumptions • Continual learning benchmarks and metrics • Learning to learn: a meta-learning perspective • Software developments for continual learning • Open-ended research questions and applications",
+        "plan": "Machine learning studies the design of models and training algorithms in order to learn how to solve tasks from data. Whereas historically machine learning has concentrated primarily on static predefined training datasets and respective test scenarios, recent advances also take into account the fact that the world is constantly evolving. Upon successful completion of the module, students will have learned to go beyond the train-validate-test phase and embrace modern approaches to machines that can learn continually. In addition to a comprehensive overview of the breath of factors to consider in continual learning, students will have expanded their knowledge with techniques that span mitigation of forgetting across multiple tasks, selection of new data in continuous training, dynamic model architectures, and robustness with respect to unexpected data inputs.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/modulhandbuch_m_sc_artificial_intelligence_and_machine_learning_po_2023.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "1bcc769df755c6ec8e8dbd523f2676341ab4ad6b895e42fc35c458b0d1ef82bc"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1136",
+      "titre": "Introduction to Quantum Computing",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "General introduction and motivation Introduction to Quantum mechanics (states, measurements, evolution, a short review of linear algebra ) Elementary quantum gates and circuit model Universal quantum computation Quantum parallelism and Deutsch-Jozsa Algorithm Simon's Algorithm The Fourier Transform Shor's Factoring Algorithm Hidden Subgroup Problem Grover's Search Algorithm Quantum Error-Correction and Fault-Tolerance Entanglement and Nonlocality A basic introduction to quantum key distribution Overview of quantum computing platforms and claims of quantum advantage",
+        "plan": "After completing the module, students will be familiar with all of the fundamental concepts of quantum information processing and computing and will be able to program them using the quantum programming language Qiskit. They will learn the most important ‘peculiarities' of the quantum world and will be able to connect them to computational and cryptographic tasks. Finally, at the end of the lecture, a summary of the most recent developments in industry and academia will be provided, allowing students to navigate their future interests in the field",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1144",
+      "titre": "Quantum Information Science",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Part 1: Introductory topics . Introduction to Quantum mechanics ( states, measurements, evolution, postulates of quantum mechanics, uncertainty relation, no-cloning theorem) . Quantum entanglement theory ( resource theory of entanglement, multipartite entanglement, mixed state entanglement, entanglement detection/criteria, entanglement measures ) . Quantum channels ( Choi-Jamiolkowski isomorphism, Kraus decomposition, quantum instruments ) . Protocols ( purification, teleportation, quantum key distribution) . Quantum error correction (stabilizer formalism, CSS codes, bounds on codes) Part 2: Quantum Shannon Theory . Distance Measures . Classical Information and Entropy . Quantum Information and Entropy . Entropic inequalities . The Information of Quantum Channels",
+        "plan": "The students will learn how to interpret, process, and measure the amount of information in a quantum experiment. The objective will be achieved by covering all the basic concepts of the quantum information theory in full generality and depth: Noisy quantum state preparation, noisy quantum evolution, and noisy quantum measurements. The topics of the course are complementary to the ones presented in the Introduction to Quantum Computation course",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1160",
+      "titre": "Higher-order Meshing",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This special course focuses on the recent research and advances in the field of higher-order meshing. We will learn about Bézier curves and triangles, NURBS, de Casteljau algorithm, injectivity/quality checking algorithms, 2D/3D meshing algorithms and their properties/guarantees and finally look into some open problems in this field.",
+        "plan": "After completing the course, the students will know the basics of higher-order curves and surfaces, algorithms for higher-order mesh generation and quality testing. They will be at par with the current research in the field.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1180",
+      "titre": "3D Scanning & Motion Capture",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The lecture and exercises will cover 3D reconstruction from various input modalities (Webcams, RGB-D cameras (Kinect, Realsense, . . . ). It will start with basic concepts of what is 3D, the different representations, how to capture 3D and how the devices and sensors function. Based on this introduction, rigid and non-rigid tracking and reconstruction will be discussed. Specialized face and body tracking methods will be covered and the applications of the 3D reconstruction and tracking will be shown. In addition to the 3D surface reconstruction, techniques for appearance modelling and material estimation will be shown. • Basic concepts of geometry (Meshes, Point Clouds, Pixels & Voxels) • RGB and Depth Cameras (Calibration, active/passive stereo, Time of Flight (ToF), Structured Light, Laser Scanner, Lidar) • Surface Representations (Polygonal meshes, parametric surfaces, implicit surfaces (Radial basis functions, signed distance functions, indicator function), Marching cubes) • Overview of reconstruction methods (Structure from Motion (SfM), Multi-view Stereo (MVS), SLAM, Bundle Adjustment) • Rigid Surface Tracking & Reconstruction (Pose alignment, ICP, online surface reconstruction pipeline (KinectFusion), scalable surface representations (VoxelHashing, OctTrees), loop closures and global optimization) • Non-rigid Surface Tracking & Reconstruction (Surface deformation for modeling, Regularizers: ARAP, ED, etc., Non-rigid surface fitting: e.g., non-rigid ICP. Non-rigid reconstruction: DynamicFusion/VolumeDeform/KillingFusion) • Face Tracking & Reconstruction (Keypoint detection & tracking, Parametric / Statistical Models -> BlendShapes) • Body Tracking & Reconstruction (Skeleton Tracking and Inverse Kinematics, Marker-based motion capture) • Material capture (Lightstage, BRDF estimation) • Outlook DeepLearning-based tracking",
+        "plan": "After successful completion of the module students have a basic understanding of 3D capturing devices and underlying principles (active vs. passive stereo, ToF etc.), modelling of geometry and conversion between different representations, principles of static reconstruction (fusion, ICP) and non-rigid reconstruction using deformation priors. They will hab a basic understanding of specialized class-specific tracking (face, body, hands) and their applications.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1181",
+      "titre": "Intelligent Robotic Manipulation: Advanced topics in Robot Perception, Planning and Control",
+      "credits": 6,
+      "heures": "4 h par semaine",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course introduces fundamental algorithmic approaches for creating robot systems that can autonomously manipulate physical objects in unstructured environments such as homes. We will cover basic principles for endowing autonomous robots with planning, perception, and decision-making capabilities, i.e., topics include perception (including approaches based on deep learning and approaches based on 3D geometry), planning (robot kinematics and trajectory generation, collision-free motion planning, task-and-motion planning, and planning under uncertainty), as well as dynamics and control for adaptive and reactive manipulation. Tentative list of topics: • Topology in robotics and rigid body motions • Refresher on forward, inverse kinematics and dynamics • Differential kinematics and optimization • Geometric perception and object pose detection • Object pose estimation and tracking and multi-sensor fusion • Grasp generation and grasp evaluation • Trajectory Optimization • Search and Sampling-based motion planning • Force control • Visuomotor policies and intuitive physics • Task and motion planning and belief-space planning Practical exercises will guide understanding fundamental mathematical and algorithmic principles for enabling robotic manipulators to perceive their environment, estimate the current state of the robot itself and the robots or humans in their surroundings, and create a strategy for executing various tasks that involve autonomously manipulating objects in cluttered scenes.",
+        "plan": "After completeing the module students will have learned the theoretical, algorithmic, and implementation aspects of main techniques for autonomous and intelligent robotic manipulation, in particular modeling & controls, motion planning, perception, estimation, state machines, and decision making. With this class, the student will: • have gained a fundamental knowledge of the “intelligence and autonomy stack” behind autonomous robots in general. • be able to apply such knowledge in applications and research work. • devise novel methods and algorithms for intelligent robotic manipulation.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_cs/pruefungsordnungen_cs_2023/2023_05_11_MHB_MSC_CS.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "fa0d29c3dfe3e77051de716a3078af4a52cfbec2c84c0cad0e47ea230a70c3dd"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "20-00-1189",
+      "titre": "Causality for Artificial Intelligence and Machine Learning",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/modulhandbuch_m_sc_artificial_intelligence_and_machine_learning_po_2023.en.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The lecture is structured to provide a comprehensive overview of the many facets of discussing causal modelling assumptions, formulating the causal query of interest, discerning correlations from causation and inferring the causal structure and parameterization of interest. Respectively, explored topics include: • Introduction and motivation to Pearlian causality and causality for AI & ML • From statistical to causal learning • The Pearl Causal Hierarchy of observations, interventions and counterfactuals • Discovering causal relationships • Structural Causal Models (SCM) • Learning neurally parameterized SCM • Common assumptions in the causal inference literature • Theoretical underpinnings of causality • Benchmarks for causal inference • Existing areas of research within the intersection of causality and machine learning • Open-ended research questions and applications",
+        "plan": "Understanding causal interactions is central to human cognition and unlocking similar capabilities in machines is a central new quest in the study of artificial intelligence and machine learning. The Pearlian theory of causality poses as a key player in the new dawn of intelligent machines through the rigorous formalization of ideas such as interventions, counterfactuals and structural mechanisms. Upon successful completion of the module, students will have learned to go beyond the realm of pure statistics and correlations in the data domain, that ultimately pose an insurmountable wall to modern techniques like deep learning, and start embracing approaches that make us of modelling assumptions in order to reason about causal quantities. In addition to a comprehensive overview of the fundamentals of Pearlian causality and cutting-edge approaches at the intersection of causality with AI & ML, students will have expanded their knowledge with techniques for causal inference spanning across the hierarchy of causal reasoning to improve sample efficiency, robustness and generalization capabilities of existing models.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/modulhandbuch_m_sc_artificial_intelligence_and_machine_learning_po_2023.en.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "1bcc769df755c6ec8e8dbd523f2676341ab4ad6b895e42fc35c458b0d1ef82bc"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    }
+  ]
+}

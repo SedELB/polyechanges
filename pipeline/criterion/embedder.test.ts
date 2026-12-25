@@ -1,5 +1,8 @@
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { embedderKey, type ModelConfig } from './embedder.js';
+import { completerCacheHorsLigne, embedderKey, type ModelConfig } from './embedder.js';
 
 const base: ModelConfig = {
   slug: 'm',
@@ -26,5 +29,21 @@ describe('embedderKey', () => {
   });
   it('est stable pour une même configuration', () => {
     expect(embedderKey({ ...base })).toBe(embedderKey(base));
+  });
+});
+
+describe('completerCacheHorsLigne', () => {
+  it('copie le fichier de la révision épinglée au nom cherché, sans rien écraser', () => {
+    const cache = mkdtempSync(join(tmpdir(), 'polyechanges-modele-'));
+    const dossier = join(cache, 'org/m');
+    mkdirSync(join(dossier, 'abc'), { recursive: true });
+    completerCacheHorsLigne(base, cache); // rien à copier : aucune erreur
+    expect(existsSync(join(dossier, 'tokenizer_config.json'))).toBe(false);
+    writeFileSync(join(dossier, 'abc', 'tokenizer_config.json'), '{"a":1}');
+    completerCacheHorsLigne(base, cache);
+    expect(readFileSync(join(dossier, 'tokenizer_config.json'), 'utf8')).toBe('{"a":1}');
+    writeFileSync(join(dossier, 'abc', 'tokenizer_config.json'), '{"a":2}');
+    completerCacheHorsLigne(base, cache);
+    expect(readFileSync(join(dossier, 'tokenizer_config.json'), 'utf8')).toBe('{"a":1}');
   });
 });

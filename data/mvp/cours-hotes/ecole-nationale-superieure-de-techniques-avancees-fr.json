@@ -1,0 +1,1583 @@
+{
+  "universite": "ecole-nationale-superieure-de-techniques-avancees-fr",
+  "cours": [
+    {
+      "code": "APM_4ANA1_TA",
+      "titre": "Analyse fonctionnelle",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/213/APM-4ANA1-TA-analyse-fonctionnelle",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce cours est une introduction à l'analyse fonctionnelle dans les espaces de Hilbert de dimension infinie en vue d'applications aux équations aux dérivées partielles. Outre une étude des espaces de Sobolev fractionnaires, il abordera les notions de convergence faible et de compacité, et leurs applications à l'analyse des opérateurs linéaires bornés.",
+        "plan": "Être capable d’appliquer les principales propriétés topologiques des espaces vectoriels de dimension infinie à l'étude d’espaces de fonctions, de la théorie des équations aux dérivées partielles.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/213/APM-4ANA1-TA-analyse-fonctionnelle",
+          "consulteLe": "2026-12-23",
+          "sha256": "2e5f3bab7102250b87754ab9d1688027126eb8af65ad4df6e74f84bbdf492123"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4ANA2_TA",
+      "titre": "Théorie spectrale des opérateurs autoadjoints",
+      "credits": 4,
+      "heures": "42 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1496/APM-4ANA2-TA-theorie-spectrale-des-operateurs-autoadjoints",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Nous introduirons dans ce cours les principales notions mathématiques relatives à l'étude du spectre d'un opérateur autoadjoint. Ce spectre peut comporter à la fois une partie continue et une partie discrète, formée de valeurs propres. Nous montrerons que le Principe du Min-Max permet d'accéder à des informations qualitatives et quantitatives très précises sur ces valeurs propres (résultats d'existence, encadrement). Tout au long du cours, nous montrerons comment cette théorie s'applique à divers problèmes physiques, notamment à l'étude des guides d'ondes. Nous nous intéresserons plus particulièrement à l'étude des guides dits ouverts, dont la fibre optique constitue un exemple important.",
+        "plan": "Être capable de mettre en oeuvre les principales notions et théorèmes de la théorie spectrale sur divers modèles de propagation d'ondes.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1496/APM-4ANA2-TA-theorie-spectrale-des-operateurs-autoadjoints",
+          "consulteLe": "2026-12-23",
+          "sha256": "f94803574718e1656ce6772ed26794a3477cdcc6998d4f38d1ad81a2a93940f5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4ANN1_TA",
+      "titre": "Eléments finis",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/212/APM-4ANN1-TA-elements-finis",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce cours présente les fondements mathematiques, ainsi que les aspects pratiques, de la méthode des éléments finis, qui permet notamment de résoudre des équations aux dérivées partielles (EDP) issues de la physique, de la mécanique, de la finance, et de bien d'autres domaines. Dans sa partie la plus fondamentale, nous commencerons par positionner brièvement la méthode des éléments finis par rapport à d'autres méthodes numériques, avant d'aborder la classification des EDP (elliptique, parabolique, hyperbolique). Dans la suite, nous nous concentrerons sur la discrétisation des EDP elliptiques. Nous développerons les outils théoriques permettant de résoudre ces EDP, avec en particulier la théorie variationnelle. Nous passerons ensuite à la discrétisation de ces EDP à l'aide de la méthode dite de Galerkin, qui englobe notamment la méthode des éléments finis (l'analyse de convergence sera réalisée à cette occasion). Dans la partie la plus concrète du cours, nous proposerons une présentation algorithmique de la méthode, intimement liée à son l'implémentation sur ordinateur. La mise en oeuvre informatique sera expérimentée lors de plusieurs séances de TP, réalisées en Matlab. L'accent sera mis sur la résolution numérique de problèmes \"tests\". Des extensions de la méthode des éléments finis, incluant notamment la discrétisation d'EDP paraboliques ou hyperboliques, seront présentées dans le cadre du cours MAP-ANN2. Remarque: ce cours compte pour 3 ECTs pour l'obtention du M1-Mathématiques Appliquées",
+        "plan": "Être capable, grâce aux connaissances des fondements mathématiques de la méthode des éléments finis de - développer les outils théoriques permettant de résoudre les EDP elliptiques à l’aide, en particulier, de la théorie variationnelle ; - discrétiser ces EDP à l'aide de la méthode dite de Galerkin, qui englobe notamment la méthode des éléments finis, et en analyser la convergence ; - mettre en œuvre numériquement la méthode des éléments finis sous Matlab.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/212/APM-4ANN1-TA-elements-finis",
+          "consulteLe": "2026-12-23",
+          "sha256": "1f0ba29f05b18e88a1bfa1afb4d3b96da37089204e2f56227d0f13e9fc9d5194"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4ANN2_TA",
+      "titre": "Analyse et approximation par éléments finis d'EDP",
+      "credits": 1.25,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/221/APM-4ANN2-TA-analyse-et-approximation-par-elements-finis-d-edp",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce cours fait suite au premier cours sur les éléments finis, ANN201. Il a pour objectif de présenter quelques principes importants avancés de l’approximation numérique des équations aux dérivées partielles par la méthode des éléments finis. Dans une première partie, on étudiera la méthode des éléments finis dite « non conforme », dont les approximations numériques se trouvent en dehors de l’espace fonctionnel de la formulation faible du problème. On introduira le concept important d’une « reconstruction conforme » et présentera l’analyse a priori et a posteriori pour l’équation de Laplace. Une deuxième partie sera consacrée à l’approximation numérique de l’équation de Laplace par les éléments finis dites « hp » où on considère à la fois la diminution de la taille maximale de maillage h et l’augmentation du degré polynomial p. Dans une troisième partie, deux exemples en dehors de problèmes stationnaires linéaires seront considérés : l’équation elliptique non linéaire avec un opérateur de diffusion fortement monotone et continu Lipschitz et l’équation instationnaire parabolique de la chaleur. Analyse a priori pour les éléments finis sera menée. La mise en œuvre informatique fera le contenu de deux séances de travaux pratiques sur ordinateur.",
+        "plan": "Être capable : - de manipuler et analyser les méthodes des éléments finis avancées de type « non conforme » ou « hp » ; - de maîtriser les grands principes des analyses a priori et a posteriori ; - d’appliquer la méthode des éléments finis à des problèmes non linéaires et instationnaires.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/221/APM-4ANN2-TA-analyse-et-approximation-par-elements-finis-d-edp",
+          "consulteLe": "2026-12-23",
+          "sha256": "9778dab01331f9f3284a709297bb150bd1b315055159295302ee51743fef31b2"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4AU21_TA",
+      "titre": "Automatique",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3920/APM-4AU21-TA-automatique",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Le cours présente les principes fondamentaux de la théorie du contrôle des systèmes dynamiques. Les notions de stabilité, commandabilité, et observabilité sont étudiées.",
+        "plan": "Être capable, grâce à la connaissance des principes fondamentaux de la théorie du contrôle des systèmes dynamiques : - d’étudier la stabilité, la commandabilité, et l’observabilité de systèmes linéaires; - d’étudier un système non linéaire au moyen du linéarisé tangent; - de mettre en œuvre un observateur-contrôleur. Être capable en utilisant les méthodes opératoires pour la commande et l'estimation des systèmes dynamiques : - d’analyser la performance et la robustesse d’un système linéaire, - de mettre en œuvre les méthodes de commande optimale (cas linéaire-quadratique) et de filtrage de Kalman sur un cas pratique.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3920/APM-4AU21-TA-automatique",
+          "consulteLe": "2026-12-23",
+          "sha256": "ab1adf774d466c5fad0adb0fd3ff95d296951a06dd42cf6088074d700e108a54"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4AUT1_TA",
+      "titre": "Commande des Systèmes",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/220/APM-4AUT1-TA-commande-des-systemes",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "L'objet de la théorie du contrôle est l'étude des systèmes commandés, c’est-à-dire des systèmes dynamiques sur lesquels on peut agir au moyen d’une commande (ou contrôle). Ce type de systèmes apparaissent dans de multiples domaines d'application : aérospatiale, automobile, robotique, aéronautique, internet et les communications en général, mais aussi le secteur médical, chimique, génie des procédés, etc... Le cours présente les principes fondamentaux de la théorie du contrôle. On abordera d'une part l'analyse et la conception de lois de commande (commandabilité, planification, stabilisation, suivi de trajectoires, contrôle optimal), et d'autre part le problème de l'estimation de l'état d'un système (observabilité, observateurs asymptotiques, observateur-contrôleur) essentiellmeent dans le cadre linéaire, ou après linéarisation si nécessaire.",
+        "plan": "Être capable, grâce à la connaissance des principes fondamentaux de la théorie du contrôle des systèmes dynamiques : - d’étudier la stabilité, la commandabilité, et l’observabilité de systèmes linéaires; - d’étudier un système non linéaire au moyen du linéarisé tangent; - de mettre en œuvre un observateur-contrôleur; - de résoudre un problème de contrôle optimal linéaire-quadratique; - d'écrire les équations d'un filtre de Kalman.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/220/APM-4AUT1-TA-commande-des-systemes",
+          "consulteLe": "2026-12-23",
+          "sha256": "d69db5afcbb67b276f8e272165c6628089a0d5ec1a3df4eb0603c98288e96a33"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4AUT2_TA",
+      "titre": "Introduction to Control Theory",
+      "credits": 1.25,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/223/APM-4AUT2-TA-introduction-to-control-theory",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Le cours présente les outils fondamentaux pour le contrôle des systèmes dynamiques commandés. Le rôle central des propriétés de stabilité, commandabilité, et observabilité est illustré. On développe ensuite deux techniques pour la planification de trajectoires optimales (commande LQR) et le filtrage de données (filtre de Kalman) permettant de réaliser un observateur contrôleur général. Les aspects numériques d'implémentation sont décrits. Deux séances de double TD en salle info. permettent de se familiariser avec la notion de plan de phase, de stabilisation, de planification, de suivi de trajectoires, et de reconstruction d'état pour des systèmes non linéaires généraux. Une séance finale de TD en salle info. et un examen écrit servent d'évaluation.",
+        "plan": "Être capable de : - analyser la stabilité, la commandabilité et l'observabilité d'un système à contrôler - calculer une commande permettant d'atteindre une cible en temps fini ou infini - concevoir un algorithme de filtrage de mesures pour reconstruire l'état d'un système - mettre en œuvre un observateur-contrôleur.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/223/APM-4AUT2-TA-introduction-to-control-theory",
+          "consulteLe": "2026-12-23",
+          "sha256": "15ace050dfd2c630b063e02b668a9e71014b1bdc1afcff555141a349542f4316"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4MA01_TA",
+      "titre": "Estimation et identification statistique",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3731/APM-4MA01-TA-estimation-et-identification-statistique",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce cours est réparti entre un volet estimation statistique et un volet probabilité consacré aux chaines de Markov. Dans la partie estimation statistique, l'objectif est de fournir aux étudiants les méthodes de base pour estimer les paramètres d'un modèle, ainsi que leurs cas d'utilisation et leurs limites. Les méthodes d'estimation sont présentés dans le cas de l'approche bayésienne (MAP, LMMSE), et dans le cas de l'approche classique (LSE, ML, BLUE). Ensuite, les chaines de Markov, outil incontournable pour modéliser des phénomènes chronologiques ou séquentiels, sont introduites dans le cas d'un espace fini, avec leurs différentes propriétés et les théorèmes fondamentaux associés. Le cours s'achève par la présentation des modèles de Markov cachés, et les tâches fondamentales associées (calcul de vraisemblance, estimation des états cachés par Viterbi, apprentissage des paramètres). Les outils enseignés dans les cours magistraux seront mis en oeuvre sur plusieurs jeux de données réelles de nature différentes (audio, images, textes, etc.)",
+        "plan": "A l'issue du cours, l'étudiant sera capable de - Définir la borne inférieure de la variance d'un estimateur sans biais - Choisir et mettre en oeuvre une méthode d'estimation d'un modèle pour des jeux de données et en tenant compte des particularités de celui-ci - Modéliser des jeux de données chronologiques ou séquentiels par un modèle de chaine de Markov - Déterminer les propriétés fondamentales d'une chaine de Markov (irréductible, apériodique, homogène, etc.) - Calculer les mesures invariantes d'une chaine de Markov - Inférer les états d'une chaine de Markov par l'algorithme de Viterbi",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3731/APM-4MA01-TA-estimation-et-identification-statistique",
+          "consulteLe": "2026-12-23",
+          "sha256": "234ff25c525b75acfab7499951d71ae5ef3c74fec1ad9e71939f89e6ff25cb6e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4MA02_TA",
+      "titre": "Modèles de Markov",
+      "credits": 1.25,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/5102/APM-4MA02-TA-modeles-de-markov",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Les modèles markoviens sont parmi les plus simples permettant de prendre en compte la dépendance au sein d'une série de variables aléatoires. Parmi eux, les chaînes de Markov cachées (CMC) permettent, grâce aux possibilités de calcul récursif, les traitements rapides de grandes masses de données, avec d’omniprésentes applications dans les domaines les plus divers (économie, santé, finance, IA, biologie, communications, traitement du signal et des images, …). Enfin, les simulations des chaînes de Markov peuvent également être utilisées comme moyen astucieux de calcul approché de quantités probabilistes complexes. Le cours expose les notions de base des chaînes de Markov finies à temps discret, des chaînes de Markov cachées, ainsi que des méthodes de Monte Carlo par chaînes de Markov (MCMC en anglais). Des exemples d’applications des CMC en segmentation statistique d'images, problème de base en vision par ordinateur, et en étiquetage morphosyntaxique, applicables en traitement de textes comme la classification, sont traités en séances de TD sur machine.",
+        "plan": "Au terme de ce cours, l'étudiant doit être capable de : - manipuler les propriétés de base des chaînes de Markov finies ; - expliquer les concepts fondamentaux liés aux chaînes de Markov cachées (CMC) ; - appliquer les CMC à des traitements bayésiens non supervisés simples ; - mettre en oeuvre les bases des méthodes de Monte Carlo par chaînes de Markov (MCMC).",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/5102/APM-4MA02-TA-modeles-de-markov",
+          "consulteLe": "2026-12-23",
+          "sha256": "60cbca0973f4b82a48a94a15f3678a87b53e239308a49075e53af6119139a38b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4MA03_TA",
+      "titre": "Mathématiques discrètes pour la protection de l'information",
+      "credits": 1.25,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/227/APM-4MA03-TA-mathematiques-discretes-pour-la-protection-de-l-information",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce cours a pour but l'étude d'outils algébriques discrets entrant en jeu dans les mécanismes de protection de l'information numérique. Après un rappel des structures fondamentales, nous nous attacherons à la construction des corps finis et à l'étude de leurs propriétés. Les séances de travaux pratiques et dirigés illustreront les concepts introduits en cours au travers d'applications en codes correcteurs et en cryptographie.",
+        "plan": "Maîtriser les outils mathématiques sous-jacents à la construction des schémas de protection de l’information.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/227/APM-4MA03-TA-mathematiques-discretes-pour-la-protection-de-l-information",
+          "consulteLe": "2026-12-23",
+          "sha256": "2336f608c67c66f041af75d7844bcb0c04c4aae35602c8c1645315e4e9e2dc9f"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4OPT1_TA",
+      "titre": "Optimisation Différentiable: Théorie et Algorithmes",
+      "credits": 4,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/210/APM-4OPT1-TA-optimisation-differentiable-theorie-et-algorithmes",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "[Le cours sera donné en anglais]. L'optimisation est à la base de nombreux problèmes d'ingénierie, où nous sommes chargés de modéliser et de trouver la décision optimale dans une variété de contextes. Prenons l'exemple de la recherche du rectangle ayant la plus grande surface parmi ceux qui ont le même périmètre, ou de l'entraînement optimal des réseaux neuronaux. L'optimisation est également très présente dans la vie de tous les jours, lorsque l'on doit \"optimiser\" son agenda pour faire coïncider toutes ses activités et trouver le temps d'étudier pour les examens. Dans ce cours, nous allons présenter les concepts et résultats clés de l'optimisation continue différentiable et convexe en dimension finie. (Nous laisserons de côté l'optimisation discrète (également connue sous le nom de recherche opérationnelle) et l'optimisation en dimension infinie (telle que l'optimisation de forme)). Nous nous concentrerons sur les aspects théoriques de l'optimisation différentiable et convexe, tandis que les algorithmes de résolution des problèmes d'optimisation seront abordés dans le cours suivant OPT202 (par Andrea Simonetto). D'autres orientations et applications de l'optimisation sont également présentées dans le programme SOD (troisième année). Les objectifs du cours sont les suivants - comprendre ce qu'est l'optimisation : quels types de problèmes sont habituellement considérés et comment, quelles sont les hypothèses de base (telles que la convexité), et comment interpréter les résultats d'un problème d'optimisation - apprendre à modéliser les applications comme des problèmes d'optimisation - maîtriser les modèles et méthodes d'optimisation de base - acquérir les prérequis nécessaires à la formulation, l'analyse et l'utilisation des algorithmes d'optimisation. Tous les supports de cours seront disponibles sur ecampus. # Remarque : ce cours compte pour 3 ECTs pour l'obtention du M1-Mathématiques Appliquées",
+        "plan": "Les objectifs du cours sont les suivants - comprendre ce qu'est l'optimisation : quels types de problèmes sont habituellement considérés et comment, quelles sont les hypothèses de base (telles que la convexité), et comment interpréter les résultats d'un problème d'optimisation - apprendre à modéliser les applications comme des problèmes d'optimisation - maîtriser les modèles et méthodes d'optimisation de base - acquérir les prérequis nécessaires à la formulation, l'analyse et l'utilisation des algorithmes d'optimisation.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/210/APM-4OPT1-TA-optimisation-differentiable-theorie-et-algorithmes",
+          "consulteLe": "2026-12-23",
+          "sha256": "42d2a13a687c20e0d47129887e375c8659f81950a1cd4fde5b17aaf80bb43b1e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4OPT2_TA",
+      "titre": "Optimisation différentiable 2",
+      "credits": 2.5,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/214/APM-4OPT2-TA-optimisation-differentiable-2",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This second part follows OPT201. The course will be held in English. The OPT202 course covers the algorithmic aspects of optimization, and in particular first-order and second-order algorithms to solve optimization problems as well as their theoretical complexities and guarantees.",
+        "plan": "To be able : - to set up algorithms to solve optimization problems - to be able to prove their theoretical properties.",
+        "langue": "en",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/214/APM-4OPT2-TA-optimisation-differentiable-2",
+          "consulteLe": "2026-12-23",
+          "sha256": "7d0cf31ac363d4eae08b794b99291f8765564194dee2ef345cb97e78f9a1792b"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4PRB1_TA",
+      "titre": "Chaînes de Markov",
+      "credits": 4,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/211/APM-4PRB1-TA-chaines-de-markov",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Les premiers résultats de la théorie des probabilités (loi des grands nombres, théorème central limite) concernent les suites de variables aléatoires (X(n)) indépendantes et de même loi. Les chaînes de Markov étendent ce cadre : on ne demande plus que X(n+1) soit indépendant de X(0),...,X(n), mais plutôt qu'il ne dépende que de X(n), et ce de façon homogène par rapport au temps n. Le cours présente les fondements de la théorie de ces processus, qui a de nombreuses applications : simulations de lois par la méthode de Monte-Carlo, résolution du problème de Dirichlet, description de l'évolution de certains systèmes physiques ou biologiques, etc. En particulier : 1. On décrira complètement l'aspect des trajectoires du processus (X(n)) sur un espace des états : classification des états, récurrence et transience. 2. Lorsque les trajectoires sont récurrentes (c'est-à-dire qu'elles reviennent systématiquement au point de départ), on les étudiera quantitativement grâce aux fréquences de visite, et aux probabilités marginales au temps n. Ces deux quantités convergent sous certaines hypothèse vers la loi stationnaire de la chaîne. Prérequis : Avoir suivi un premier cours de probabilités : maîtriser la notion de variable aléatoire, les probabilités conditionnelles, la loi des grands nombres. Documents : Un polycopié contenant le cours, les exercices et des compléments destinés aux étudiants d'Orsay est disponible sur la page web de Pierre-Loïc Méliot.",
+        "plan": "Être capable, grâce à la connaissance des principaux éléments de la théorie des chaînes de Markov : d’analyser ce type de modèle (discrets en temps et en espace); d’apporter des résultats qualitatifs et quantitatifs, ces derniers de façon exacte ou approchée.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/211/APM-4PRB1-TA-chaines-de-markov",
+          "consulteLe": "2026-12-23",
+          "sha256": "74c2feb20b4c4955284b411cd8ad744d31a165db8836128081d3995b2efae148"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4PRB2_TA",
+      "titre": "Martingales à temps discret",
+      "credits": 2.5,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/218/APM-4PRB2-TA-martingales-a-temps-discret",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Il s'agit d'un cours de probabilités avancées qui s'inscrit dans le prolongement du cours de probabilités de première année et de chaînes de Markov de deuxième année. On s'intéressera à deux types de processus aléatoires remarquables à temps discret : les martingales et les chaînes de Markov à espaces d'états dénombrables. Nous en étudierons certaines propriétés, en particulier le comportement asymptotique. Nous appliquerons alors cette partie théorique à l'étude de quelques algorithmes stochastiques.",
+        "plan": "Savoir étudier le comportement asymptotique de la théorie en temps discret des martingales et des chaînes de Markov à états dénombrables. Savoir appliquer l’algorithme de Robins-Monro.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/218/APM-4PRB2-TA-martingales-a-temps-discret",
+          "consulteLe": "2026-12-23",
+          "sha256": "8cc7b3c3751f83b81ec80188e72cbe5f3be675b49e3c2b073503d4789e43400d"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4PRB3_TA",
+      "titre": "Introduction au Calcul Stochastique",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/224/APM-4PRB3-TA-introduction-au-calcul-stochastique",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce cours de probabilités avancées s'inscrit dans le prolongement du cours \"Martingales et Algorithmes Stochastiques\" (PRB202). Nous nous intéresserons à des processus aléatoires à temps continu. Nous commencerons par illustrer des motivations théoriques et appliquées du Cours. Après des généralités sur le conditionnement et les vecteurs gaussiens, l'effort sera mis sur l'étude du mouvement brownien, le processus d'Ornstein-Uhlenbeck et les processes gaussiens. On étudiera ses propriétés principales du mouvement brownien: on montrera que c'est une martingale continue et on déterminera le temps d'atteinte d'une barrière. Dans un second temps, l'intégrale stochastique sera définie ainsi que la notion de covariation. Cette nouvelle notion d'intégration est l'objectif principal de ce cours. Elle débouchera naturellement sur le calcul d'Itô, dont une application sera l'étude de certaines équations différentielles stochastiques (EDS). Nous étudierons également le théorème de Girsanov et le théorème de représentation des martingales browniennes. On terminera le cours en illustrant le caractère markovien des solutions des EDS et on montrera dans quelle mesure elles constitution une représentation probabilistes de certaines EDP parabliques linéaires. Ce cours est avant tout une base théorique pouvant déboucher sur de nombreuses applications (Physique, Biologie, Mathématiques financières, étude et analyse probabiliste des EDPs). Il est indispensable pour des élèves souhaitant suivre les modules ``Modèles Stochastiques pour la Finance'' (PRB210) et ``Méthodes Numériques Probabilistes'' (PRB220).",
+        "plan": "Être capable, grâce aux connaissances acquises en calcul stochastique, intégrale stochastique, calcul d’Itô: - de mettre en œuvre les techniques classiques liées au mouvement brownien; - d’étudier les équations différentielles stochastiques.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/224/APM-4PRB3-TA-introduction-au-calcul-stochastique",
+          "consulteLe": "2026-12-23",
+          "sha256": "4665fa6128191b659516534caebc8ca6109c073e09c4fff352e4a12eb4d39d1a"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4PRB4_TA",
+      "titre": "Modèles mathématique de la finance",
+      "credits": 2.5,
+      "heures": "42 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3746/APM-4PRB4-TA-modeles-mathematique-de-la-finance",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "L'abandon de la convertibilité du dollar en or en août 1971, le changement de la politique monétaire des Etats-Unis et plus largement l'émergence d'une volonté politique de déréglementer les marchés financiers ont accru dès 1972 l'instabilité des cours de change et la volatilité des taux d'intérêt. Dans un tel environnement dérégulé, les entreprises industrielles et commerciales sont soumises à des risques accrus et recherchent des moyens efficaces de couverture. Les banques et les compagnies d'assurance n'ont pas manqué de relever le défi et créent de nouveaux marchés organisés, où sont échangés massivement des contrats d'assurance, appelés encore \"produits dérivés\". L'option d'achat (ou \"call\") permettant d'acheter un sous-jacent donné à un cours garanti dans le futur est l'exemple le plus classique de ces produits dérivés. Depuis, l'internationalisation des marchés de capitaux, le développement des technologies de l'information et une déréglementation accrue de la vie économique ont profondément révolutionné le paysage financier mondial et l'importance des marchés financiers n'a cessé de croître depuis plus de trente ans. Parallèlement, une véritable industrie du risque financier s'est développée proposant de nouveaux produits d'assurance sur tous les types de sous-jacents risqués : taux de change, taux d'intérêt, actions, crédit, matières premières (acier, pétrole...), énergie (gaz et électricité). Les praticiens des marchés financiers ont recours depuis une quinzaine d'années à des outils mathématiques de plus en plus sophistiqués pour la description des phénomènes et la mise au point des méthodes de calcul. La maîtrise des techniques de modélisation quantitative n'est désormais plus un luxe mais une nécessité et les mathématiques appliquées - en particulier la théorie des probabilités - sont devenus la voie d'accès privilégiée aux métiers de la finance de marché. A cet égard, les débouchés proposés par la filière de 3ème année \"Finance Quantitative\" sont nombreux et variés : analyste quantitatif ou \"quant\", trader, structureur, gestionnaire des risques, gestionnaire de portefeuilles, gestionnaire actif-passif, credit officer... Les cours PRB211 et PRB212 introduisent les méthodes générales d'évaluation et de couverture d'une classe importante de produits dérivés : les options; ils constituent les enseignements de base de modélisation mathématique en finance.",
+        "plan": null,
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3746/APM-4PRB4-TA-modeles-mathematique-de-la-finance",
+          "consulteLe": "2026-12-23",
+          "sha256": "fc58f641cd9786b990b7a5901a7504174c3352bb7b20b261cac6d50b8404ab12"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4PRB5_TA",
+      "titre": "Modèles en temps discret pour la Finance",
+      "credits": null,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/4008/APM-4PRB5-TA-modeles-en-temps-discret-pour-la-finance",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Les marchés de produits dérivés donnent aux investisseurs les moyens de gérer efficacement leurs risques. Dans un environnement économique de plus en plus dérégulé, l'importance des produits dérivés n'a cessé de croître dans le paysage financier mondial et le développement de l'industrie du risque financier est spectaculaire depuis plus de 30 ans; l'activité couvre désormais des montants énormes puisque près de 50 mille milliards de dollars sont assurés chaque année. Parmi toute une panoplie disponible de produits dérivés, les options occupent une place prépondérante; une option est un titre donnant à son détenteur le droit, et non l'obligation, d'acheter ou de vendre une certaine quantité d'un actif financier à un cours garanti dans le futur. Deux questions se posent alors aux intervenants sur les marchés : quel est le prix de ces produits optionnels et quelle attitude adopter lorsqu'on a vendu de tels contrats et ainsi endossé le risque en lieu et place de l'acheteur? Les mathématiques interviennent de façon cruciale dans le calcul des prix et des portefeuilles de couverture des options et les modèles d'évaluation peuvent être classés en deux catégories selon que le temps y est modélisé de façon discrète ou continue. L'objet des cours MAE11 et MAE12 est de présenter les méthodes générales de valorisation et de couverture des options dans le cadre des marchés à temps discret et continu : il s'agit des enseignements de base de la modélisation mathématique en finance. Les thèmes abordés dans le cours MAE11 sont les suivants : > Présentation de l'organisation et du fonctionnement des marchés financiers; définition des principaux produits classiques et dérivés, > Modèle binomial d'évolution des cours des actifs financiers et première approche de la valorisation et de la couverture des options, > Formalisme des marchés à temps discret; théorème fondamental de l'arbitrage et application à l'évaluation et à la couverture des options européennes dans les marchés complets, > Propriété de Markov et calculs explicites de prix d'options exotiques, > Problème d'arrêt optimal et introduction aux options américaines.",
+        "plan": null,
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/4008/APM-4PRB5-TA-modeles-en-temps-discret-pour-la-finance",
+          "consulteLe": "2026-12-23",
+          "sha256": "d8098bf18fec0cdff45b8206338ba722fff2fc3ab010d2d88ecafd5aa96c6fa7"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4PRB6_TA",
+      "titre": "Modèles en temps continu pour la Finance",
+      "credits": null,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/4007/APM-4PRB6-TA-modeles-en-temps-continu-pour-la-finance",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "L'objectif de ce cours est de présenter les principales idées de la théorie des options dans le cadre des marchés à temps continu. L'exposé se focalise sur le modèle de Black, Scholes et Merton, aujourd'hui couramment utilisé par les praticiens sur les marchés de produits dérivés. Les idées prévalant à l'évaluation et à la couverture des options diffèrent peu de celles introduites dans le cours MAE11 pour les marchés à temps discret. Cela étant, les outils mathématiques utilisés sont plus délicats à manipuler en temps continu et le formalisme du modèle de Black, Scholes et Merton illustre toute la richesse des méthodes de calcul stochastique en finance. Le plan du cours est le suivant : > Présentation détaillée du modèle de Black, Scholes et Merton, > Compléments de calcul stochastique : le théorème de Girsanov et le théorème de représentation des martingales browniennes de carré intégrable, > Formalisation et caractérisation de l'abscence d'opportunités d'arbitrage; application à l'évaluation et à la couverture des options européennes, > Analyse de sensibilité des prix des options européennes : les \"grecques\", > Formules de Feynman-Kac et introduction à la valorisation et à la couverture des options européennes par la résolution d'équations aux dérivées partielles.",
+        "plan": null,
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/4007/APM-4PRB6-TA-modeles-en-temps-continu-pour-la-finance",
+          "consulteLe": "2026-12-23",
+          "sha256": "6a6a9227b1fc63a1a4d65ea4b4971d7058bd23e52dd0484a21c1c2c26a05f6b9"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4PRB7_TA",
+      "titre": "Méthodes numériques probabilistes",
+      "credits": 2.5,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3751/APM-4PRB7-TA-methodes-numeriques-probabilistes",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce module est constitué des cours PRB221 et PRB222, voir les informations sur les sites des cours.",
+        "plan": "Voir les pages de PRB221 et PRB222",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3751/APM-4PRB7-TA-methodes-numeriques-probabilistes",
+          "consulteLe": "2026-12-23",
+          "sha256": "3f2a0732298a9f18a98186efda16543cede4b247c6203de0c03668f65f540387"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4PRB8_TA",
+      "titre": "Méthodes de Monte-Carlo",
+      "credits": null,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/4009/APM-4PRB8-TA-methodes-de-monte-carlo",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Dans les modèles probabilistes, les problèmes posés se ramènent souvent à des calculs d'espérance. Or ces calculs peuvent rarement se faire de façon analytique et nécessitent une approche numérique. On désigne par le vocable générique de \"méthode de Monte-Carlo\" toute méthode numérique utilisant le tirage de nombres aléatoires. L'objectif du cours PRB221 est de comprendre l'analyse mathématique de ces algorithmes et d'en maîtriser la programmation. Une mise-en-oeuvre informatique des techniques abordées sera effectuée lors des séances de TPs. Les thèmes abordés sont les suivants : - Procédés généraux de simulation des variables aléatoires - Principe de la méthode de Monte-Carlo et techniques de réduction de variance associées - Discrétisation en temps de processus de diffusion : schémas d'Euler et de Milhstein - Méthodes d'arbres",
+        "plan": "Comprendre l'analyse mathématique des méthodes de Monte-Carlo et en maîtriser la programmation",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/4009/APM-4PRB8-TA-methodes-de-monte-carlo",
+          "consulteLe": "2026-12-23",
+          "sha256": "53cf44e0620ce59e93215c220b394004d67ab48b2a3c3e0d10c02b5db6f02a34"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4RO01_TA",
+      "titre": "Initiation à la recherche opérationnelle",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/226/APM-4RO01-TA-initiation-a-la-recherche-operationnelle",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "La Recherche Opérationnelle (R.O.) est la discipline des méthodes scientifiques utilisables pour élaborer de meilleures décisions. Elle permet de rationaliser, de simuler et d’optimiser l’architecture et le fonctionnement des systèmes de production ou d’organisation. La R.O. apparaît comme une discipline-carrefour associant les mathématiques, l’économie et l’informatique. Les apports de la R.O. sont visibles dans les domaines les plus divers : de l’organisation des lignes de production de véhicules à la planification des missions spatiales, de l’optimisation de portefeuilles bancaires à l’aide au séquençage de l’ADN ou à l’organisation de la couverture satellite des téléphones portables… Tous ces problèmes sont de nature discrète ou combinatoire. Si l'existence d'une solution optimale est en général triviale, sa recherche de manière énumérative, même effectuée par les ordinateurs les plus puissants, pourrait demander plusieurs siècles de calcul. Le but du cours est de familiariser les élèves avec l’optimisation combinatoire et de leur faire connaître des outils qui permettent de résoudre les problèmes les plus faciles, en particulier les graphes et la programmation mathématique.",
+        "plan": "Être capable, grâce à ses connaissances en optimisation combinatoire, de mettre en œuvre: - les outils basiques de résolution de problèmes d’optimisation combinatoire; - les rudiments de la théorie des graphes; - la programmation mathématique.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/226/APM-4RO01-TA-initiation-a-la-recherche-operationnelle",
+          "consulteLe": "2026-12-23",
+          "sha256": "811dfe65c029a85bd2ad1759692109d0da4bad471d0a20037fcf35d1f46755e3"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4RO02_TA",
+      "titre": "Recherche opérationnelle appliquée",
+      "credits": 1.25,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3737/APM-4RO02-TA-recherche-operationnelle-appliquee",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "La Recherche Opérationnelle (R.O.) est la discipline des méthodes scientifiques utilisables pour élaborer de meilleures décisions. Elle permet de rationaliser, de simuler et d’optimiser l’architecture et le fonctionnement des systèmes de production ou d’organisation. La R.O. apparaît comme une discipline-carrefour associant les mathématiques, l’économie et l’informatique. Les apports de la R.O. sont visibles dans les domaines les plus divers : de l’organisation des lignes de production de véhicules à la planification des missions spatiales, de l’optimisation de portefeuilles bancaires à l’aide au séquençage de l’ADN ou à l’organisation de la couverture satellite des téléphones portables… Tous ces problèmes sont de nature discrète ou combinatoire. Si l'existence d'une solution optimale est en général triviale, sa recherche de manière énumérative, même effectuée par les ordinateurs les plus puissants, pourrait demander plusieurs siècles de calcul. Le but du cours est de présenter des problématiques d'optimisation combinatoire ainsi que des algorithmes efficaces pour leur résolution. Nous verrons ainsi des poblématiques d'optimisation dans les graphes (arbres couvrant de poids maximal, plus court chemin, voyageur de commerce et flot maximal) ainsi que la programmation linéaire continue et en nombres entiers. Des TP seront dédiés à l'implémentation de certains des algorithmes considérés.",
+        "plan": "Être capable, grâce à ses connaissances en optimisation combinatoire, de mettre en œuvre: - les outils basiques de résolution de problèmes d’optimisation combinatoire; - les rudiments de la théorie des graphes; - la programmation mathématique.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3737/APM-4RO02-TA-recherche-operationnelle-appliquee",
+          "consulteLe": "2026-12-23",
+          "sha256": "58fd7bd268881363f03550ec14c9d7189206c2ae0384cdbbeba57f565240c1f1"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4RO03_TA",
+      "titre": "Graphes, jeux et R.O",
+      "credits": 2.5,
+      "heures": "42 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1511/APM-4RO03-TA-graphes-jeux-et-r-o",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce cours comporte deux parties reliées par un thème commun: les jeux ! La première partie est consacrée à la résolution de jeux solitaires ou à deux joueurs à l'aide de la théorie des graphes et de la programmation linéaire. Ces outils (graphes et PL), qui ont beaucoup d'autres utilisations, seront présentés avant d'être utilisés pour trouver des stratégies gagnantes dans plusieurs jeux: jeu de Marienbad, Sudoku, divers casse-tête, jeux à deux joueurs à somme nulle (concurrence)... Un projet s'appuyant sur le logiciel commercialisé Cplex illustrera le cours. La deuxième partie du cours concerne la théorie des jeux. La théorie des jeux a pour objectif de développer les concepts aussi bien que les modèles formalisés en vue de l’analyse du conflit et de sa résolution. Les applications sont nombreuses : en Economie, politique, négociations mais aussi bien théorie de l’évolution et équilibres évolutionnistes. Seront abordés le modèle stratégique, le modèle extensif et quelques aspects du modèle coopératif. Nous définirons pour chacun des modèles les principaux concepts d’équilibre, les liens éventuels entre les modèles et nous donnons des éléments pour le calcul.",
+        "plan": "- Modélisation de problèmes (graphes ou programmes en nombres entiers) - Initiation à la théorie des jeux - Réalisation concrète de problèmes via l'implémentation d'un projet",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1511/APM-4RO03-TA-graphes-jeux-et-r-o",
+          "consulteLe": "2026-12-23",
+          "sha256": "a3f4000c1ee03afccf60b043b4146a4df481f633bd111d2c42d4f4041637908c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4RO21_TA",
+      "titre": "Introduction à la recherche opérationnelle FISEA2",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3918/APM-4RO21-TA-introduction-a-la-recherche-operationnelle-fisea2",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4SIM1_TA",
+      "titre": "Programmation scientifique en C++",
+      "credits": 2.5,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/217/APM-4SIM1-TA-programmation-scientifique-en-c",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce cours s’adresse aux étudiants qui seront amenés à travailler dans un environnement où le développement logiciel, bien que n’étant pas nécessairement le cœur de métier, est très présent, par exemple les laboratoires de recherche et développement des grandes entreprises et ce dans tous les domaines (mécanique, physique, finances,…). L’utilisation avancée et le développement des logiciels s’inscrivant dans un contexte technique et scientifique spécifique au laboratoire, il requiert bien évidemment un bon niveau dans les disciplines concernées mais également un bon niveau de programmation, car il s’agit soit de développer un code « durable » soit d’intégrer de nouvelles fonctionnalités dans un code existant reposant sur des concepts informatiques avancées. Les logiciels scientifiques se différencient des logiciels de gestion par des exigences de performance et une complexité des méthodes mises en œuvre . Par le passé, ils ont été développés en Fortran et sont aujourd’hui de plus en plus développés en C++ afin de bénéficier d’une couche objet plus riche et plus sûre. Le cours proposé a pour objectif de fournir aux étudiants quelques clés importantes du développement logiciel dans ce contexte. Une partie importante du cours est dédiée au langage C++ afin que l’étudiant acquiert un niveau suffisant pour développer du code objet. En parallèle, on aborde des problématiques spécifiques des codes de calcul scientifique : rapidité, efficacité, optimalité, stabilité des calculs. Une place importante sera donnée à la pratique car pour bien programmer il faut programmer \"beaucoup\". Dans un premier temps, afin d’acquérir les bases, des séances de travaux pratiques sont proposées.",
+        "plan": "Être capable de prendre en compte les problèmes spécifiques d’un code de calcul scientifique : rapidité, efficacité, optimalité, stabilité des calculs. Être capable de développer du code objet en langage C++ (héritage, programmation générique)",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/217/APM-4SIM1-TA-programmation-scientifique-en-c",
+          "consulteLe": "2026-12-23",
+          "sha256": "e8a787dad327339dd233acb7564d283bf5c805e7b3d68d5b0002eedb6929bfd0"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4SIM3_TA",
+      "titre": "Initiation au calcul haute performance",
+      "credits": 1.25,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1544/APM-4SIM3-TA-initiation-au-calcul-haute-performance",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Le calcul à haute performance (HPC) est utilisé dans l'industrie et la recherche académique pour résoudre une large gamme de problèmes scientifiques (ex. en physique, aéronautique, énergie, électronique, environnement, …). Les ressources de calcul croissantes permettent de traiter des problèmes de plus en plus complexe. Cependant, les méthodes numériques et les programmes informatiques doivent entre conçus en tenant compte des spécificités des problèmes considérés et des ressources informatiques disponibles. Ce cours est destiné à des étudiants inscrits dans un cursus de mathématiques appliquées ou de mécanique numérique. Il constitue une initiation au calcul à haute performance. On cherchera à améliorer la performance par un choix de méthodes numériques adaptées, et une mise en œuvre informatique utilisant pleinement les ressources de calcul disponibles. Le cours est composé de quelques séances de programmation (ex. utilisation de librairie, programmation parallèle avec OpenMP, ...), et d'un projet de calcul scientifique (accélération d'un solveur éléments finis discontinus). Site Internet : Remarque : Il n'est pas nécessaire d'avoir suivi les cours SIM1 et SIM2 pour suivre ce cours, bien que cela soit un avantage.",
+        "plan": "A l'issue du cours, les étudiants seront capables ... d'analyser la pertinence d'algorithmes scientifiques pour le calcul à haute performance ; de programmer efficacement des algorithmes scientifiques sur des processeurs multi-cœurs standards ; d'analyser la performance et les résultats de codes de calcul.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1544/APM-4SIM3-TA-initiation-au-calcul-haute-performance",
+          "consulteLe": "2026-12-23",
+          "sha256": "7996025434013c8fcd0ba77915e25fc16be6984c0143ac0651d9a4f0ac645c62"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4STA1_TA",
+      "titre": "Modélisation statistique",
+      "credits": 2.5,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/216/APM-4STA1-TA-modelisation-statistique",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "La modélisation statistique permet de définir un modèle stochastique pour expliquer ou prédire un phénomène à partir de données observées en quantifiant l'accord du modèle avec les données. C'est une discipline transverse qui se rencontre dans des domaines variés tels que : l'assurance, la fiabilité, l'agro-alimentaire, la biologie, l'environnement, l'énergie ... Ce cours fait suite au cours STA101 dans lequel les principes de base de la statistique inférentielle ont été étudiés: estimateur, tests, intervalle de confiance dans les cas classiques d'inférence paramétrique. Le cours STA201 apporte des compléments de la théorie de l'estimation (recherche d'estimateurs optimaux, estimation par maximum de vraisemblance, tests de Wald et du rapport de vraisemblance, ..), illustre le cadre de la modélisation statistique et détaille le cas du modèle linéaire. L'enseignement comporte une part de travaux dirigés sur ordinateurs qui permettent de transformer le savoir théorique en une pratique de la modélisation de données réelles et de l'estimation de modèles avec un logiciel (logiciel R).",
+        "plan": "Être capable, en utilisant les bases théoriques de la modélisation statistique et les méthodes statistiques dans le cas du modèle linéaire de : - définir une modélisation adaptée à un jeu de données réelles; - estimer un modèle statistique (linéaire) avec un logiciel (R) et interpréter les résultats obtenus; - utiliser un modèle à des fins explicatives ou prédictives; - prendre en compte le risque de toute décision statistique.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/216/APM-4STA1-TA-modelisation-statistique",
+          "consulteLe": "2026-12-23",
+          "sha256": "9bc2066f77a7d4390098df8802a79859b66fa337d24e049aacae1e126fdd013e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4STA2_TA",
+      "titre": "Séries chronologiques",
+      "credits": 1.25,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/222/APM-4STA2-TA-series-chronologiques",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce cours est une introduction à l'analyse de séries temporelles. Une série temporelle est une suite d’observations indicées par le temps pour lesquelles l’ordre d’acquisition a donc une importance particulière, par exemple la suite du cours en bourse d'une matière première, la consommation électrique française, les données climatiques etc. L’objectif du cours est d’acquérir les notions mathématiques de base ainsi que les outils logiciels permettant l'analyse de ce type de données.",
+        "plan": "Être capable, à partir de la connaissance des grandes étapes de la modélisation des séries chronologiques -- spécification du processus, estimation du modèle, validation et prévision -- de: - décomposer une série chronologique (tendance, saisonnalité, bruit); - modéliser et identifier des séries stationnaires linéaires à l’aide de processus ARMA; - estimer des processus ARIMA et SARIMA; - prédire de nouvelles observations et leur variabilité dans le cadre de ces modèles.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/222/APM-4STA2-TA-series-chronologiques",
+          "consulteLe": "2026-12-23",
+          "sha256": "6d6b5ee417eb1eac90573d6b28d585f08d017f4f6f76e67023390e6aee7775b0"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4STA3_TA",
+      "titre": "Apprentissage statistique",
+      "credits": 2.5,
+      "heures": "42 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1545/APM-4STA3-TA-apprentissage-statistique",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "L'apprentissage statistique développe un ensemble de méthodes et algorithmes pour extraire des informations pertinentes à partir de données de plus en plus volumineuses. En apprentissage supervisé, la variable réponse est à expliquer ou prédire en fonction des variables explicatives ou prédicteurs. En apprentissage non supervisé, aucune variable n'est particularisée, et il s’agit de construire à partir de leur ensemble un modèle permettant de représenter au mieux les observations. La première partie du cours (apprentissage non supervisé) abordera les méthodes factorielles (Analyse en composantes principales, Analyse factorielle de correspondances, ACM) et les méthodes de classification non supervisée (clustering) La deuxième partie développera les problématiques et méthodes d'apprentissage supervisé: régression (linéaire, nonlinéaire, régression logistique, modèles linéaires généralisés), arbres de décision, régularisation en régression multiple, choix de modèle. Les concepts théoriques seront mis en application dans des TDs informatiques avec un logiciel statistique.",
+        "plan": "A l'issue du cours, l'étudiant doit être capable de : - Faire la différence entre situation supervisée et non supervisée - Décrire le principe des méthodes factorielles et savoir les appliquer - Choisir une modélisation adaptée à un problème posé - Valider la performance d'une méthode - Mettre en oeuvre la sélection de variables - Utiliser un logiciel statistique pour mettre en oeuvre la méthode choisie - Interpréter et discuter les résultats - Appréhender un nouveau type de modèle ou de logiciel en autonomie - Rédiger un rapport sous forme informatique pour rendre compte d'une étude statistique",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1545/APM-4STA3-TA-apprentissage-statistique",
+          "consulteLe": "2026-12-23",
+          "sha256": "834094ad9ad78183c3cc42e1e0e357fd6315d779f4ef5b6805cd8996474d5cf7"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4STA4_TA",
+      "titre": "Méthodes numériques statistiques",
+      "credits": 2.5,
+      "heures": "42 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3754/APM-4STA4-TA-methodes-numeriques-statistiques",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Cette UE est constituée des cours STA211 et STA212, voir les informations sur les sites des cours.",
+        "plan": "Voir les pages internet des cours STA211 et STA212.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3754/APM-4STA4-TA-methodes-numeriques-statistiques",
+          "consulteLe": "2026-12-23",
+          "sha256": "cf6f6ae0e4278149ccb0c4a9e488cb08f2afe7705f9fb9263b5ee7b7bc5de0ca"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4STA5_TA",
+      "titre": "Méthodes numériques statistiques - Statistique Inférentielle",
+      "credits": null,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/4011/APM-4STA5-TA-methodes-numeriques-statistiques-statistique-inferentielle",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "En statistique inférentielle, de nombreuses prises de décisions reposent sur le calcul d’intégrales. Réaliser un test d’hypothèses en constitue un exemple immédiat puisque la décision prise entre deux hypothèses H0 et H1 se base notamment sur le calcul d’une probabilité (donc d’une intégrale, dans le cas de variables aléatoires continues pour lesquelles une fonction de densité existe) sous H0. De même, le calcul d'espérances de variables aléatoires selon une loi de probabilité donnée est un objectif récurrent en statistique inférentielle. Dans ce cours, nous présenterons tout d’abord les méthodes de Monte-Carlo classiques et par échantillonnage préférentiel. Ces méthodes très génériques permettent d’approcher des espérances - définies comme des intégrales dans le cas continu - en se basant sur la simulation probabiliste de variables aléatoires. Afin de mettre en pratique ces méthodes, nous décrirons des algorithmes classiques de simulations de variables aléatoires. Enfin, nous parlerons d'une branche de la statistique inférentielle dont la clé de voûte est le calcul de probabilités et d’intégrales complexes nécessitant le plus souvent un recours à des simulations probabilistes : l'inférence bayésienne. Nous décrirons ce cadre d'inférence et terminerons par une introduction aux algorithmes numériques de type Monte-Carlo par Chaîne de Markov qui sont très utilisés pour mener l'inférence bayésienne de modèles probabilistes. Dans ce cours, nous présenterons les fondements et propriétés théoriques des méthodes numériques présentées et nous insisterons sur leur implémentation pratique pour l'inférence statistique.",
+        "plan": null,
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/4011/APM-4STA5-TA-methodes-numeriques-statistiques-statistique-inferentielle",
+          "consulteLe": "2026-12-23",
+          "sha256": "4e476c75455e024d2eb5860c594e0acdf885e1ce43935ddc744780908a2713a9"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4STA6_TA",
+      "titre": "Méthodes de simulation statistiques",
+      "credits": null,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/4012/APM-4STA6-TA-methodes-de-simulation-statistiques",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Les méthodes de simulation statistiques sont des outils performants pour analyser et résoudre des modèles mathématiques, en particulier lorsque des solutions sont inaccessibles d'un point de vue analytique. L'enseignement présentera les méthodes de ré-echantillonage bootstrap, leurs fondements théoriques ainsi que leur mise-en-pratique à travers l'étude de cas avec le logiciel R. L'accent sera mis sur les applications du bootstrap à l'inférence statistique et sur l'étude de méthodes d'agrégation basées sur le bootstrap. Ré-échantillonage bootstrap: principe et mise-en-oeuvre. Estimation du biais et de la loi d'un estimateur, construction d'intervalles de confiance et de tests. Apprentissage statistique par agrégation d'arbres de décisions : bagging, forêts aléatoires, boosting. Le cours est illustré par des TDs informatiques.",
+        "plan": "Etre capable de mettre en oeuvre les méthodes de ré-echantillonage bootstrap; d'estimer le biais et la loi d'un estimateur.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/4012/APM-4STA6-TA-methodes-de-simulation-statistiques",
+          "consulteLe": "2026-12-23",
+          "sha256": "4ef813e6845f61a7eb6413a0cf73a940d15a87e89d835335d726f9c051517d25"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "APM_4STA9_TA",
+      "titre": "Modélisation statistique",
+      "credits": 2,
+      "heures": "23 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3919/APM-4STA9-TA-modelisation-statistique",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce cours traite de l'estimation paramétrique (essentiellement en risque quadratique) dans les cas fréquentiste et bayesien. Il est illustré par de nombreux exercices en travaux dirigés. Des travaux pratiques en langage Python sont proposés en autonomie.",
+        "plan": "A l'issue de ce cours avancé, l'étudiant sera capable de comprendre et de mettre en oeuvre des modèles fondamentaux d'estimation statistique, de construire et d'évaluer les performances d'estimateurs.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3919/APM-4STA9-TA-modelisation-statistique",
+          "consulteLe": "2026-12-23",
+          "sha256": "a81db07410b86fa514371d90f558aca6ab64080f5adbfe33a735abf789a6647c"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4IA21_TA",
+      "titre": "Introduction à la robotique",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/12200/CSC-4IA21-TA-introduction-a-la-robotique",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4IA22_TA",
+      "titre": "Apprentissage statistique",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/12202/CSC-4IA22-TA-apprentissage-statistique",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4IA23_TA",
+      "titre": "Vision et apprentissage",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/12203/CSC-4IA23-TA-vision-et-apprentissage",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4IA24_TA",
+      "titre": "Graphes et théorie des jeux",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/12204/CSC-4IA24-TA-graphes-et-theorie-des-jeux",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4IA25_TA",
+      "titre": "Introduction au MLOps (Machine Learning Operations)",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/12206/CSC-4IA25-TA-introduction-au-mlops-machine-learning-operations",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4IN02_TA",
+      "titre": "Programmation orientée objet et embarquée",
+      "credits": 1.25,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3721/CSC-4IN02-TA-programmation-orientee-objet-et-embarquee",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Après les bases de programmation et d'algorithmique, en Python et C, couvertes en 1A, ce cours d'informatique aborde deux aspects plus opérationnels, pratiqués en langage C++ : - une démarche logicielle appelée Programmation Orientée Objet (POO), en quête de fiabilité et pérennité du développement ; ce paradigme de programmation, qui conduit à attacher aux structures de données les opérations qu'elles seront amenées à subir, rejoint une démarche de modélisation des systèmes comme ensemble d'objets, ayant leur \"comportement\" propre, en interaction les uns avec les autres ; - l'interaction avec des mécanismes physiques réels (via une carte Arduino) ayant notamment des exigences temporelles précises de pilotage, donc nécessitant une programmation temps réel ou événementielle. Il s'agit cependant d'un cours pour débutants en POO, qui ne convient donc pas aux étudiants admis sur titre (AST) en 2A qui l'ont déjà étudié et pratiqué (en C++ ou autre langage objet similaire).",
+        "plan": "Ce cours a plusieurs objectifs que nous pouvons lister comme suit : Introduire la notion de pogrammation oriéente objet, Introduire la programmation embarquée, Sensibiliser à la problématique des systèmes automatisés. Ce cours mélange donc à la fois : un cours/td introduisant rapidement les éléments essentiels du langage C++, un ensemble de réalisations sur des simulateurs embarqués de type Tinkercad, un ensemble de réalisations sur une carte électronique de type Arduino.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3721/CSC-4IN02-TA-programmation-orientee-objet-et-embarquee",
+          "consulteLe": "2026-12-23",
+          "sha256": "60f5aba6bb0fb72e48a298d2b7ed1be21b1b59fe39bfe9b12114601b5e2727af"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4IN04_TA",
+      "titre": "Orienté Objet : Programmation et génie Logiciel",
+      "credits": 5,
+      "heures": "42 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3722/CSC-4IN04-TA-oriente-objet-programmation-et-genie-logiciel",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "L'object du cours IN204 est de présenter les différents aspects de la programmation orientée objet et d'étudier leur mise en application en utilisant au mieux les constructions offertes par deux des langages de programmation les plus répandues que sont C++ et Java. Le cours s'architecture en 3 grands blocs : -. la présentation des concepts objets : la généricité, la spécialisation ou déspécialisation, la sérialisation ainsi que les méthodes et paradigme de programation comme les modèles objets (objet models) les patrons de conception (design patterns). La modélisation dans des langages de modélisation comme UML sera rapidement abordé. -. la présentation des constructions offertes par les différents langages de programmation objet, l'utilisation et la mise-en-ouvre des différents concepts. -. un projet permettant aux étudiants d'aller de la modélisation d'un problème à l'implantation en C++ en utilisant les notions précédemment acquises.",
+        "plan": "Etre capable de s'appuyer sur les modèles objet pour mettre en œuvre des méthodologies pertinentes d'architecturation et de codification de logiciels, permettant de garantir des niveaux de qualité, de confiance et de pérennité ; Etre capable de mettre en œuvre différents paradigmes de programmation, existants ou à venir, dans différents langages de programmation ; Etre capable de concevoir, implanter et qualifier un projet en C++, C# ou Java.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3722/CSC-4IN04-TA-oriente-objet-programmation-et-genie-logiciel",
+          "consulteLe": "2026-12-23",
+          "sha256": "bf08257bf9341a7e85c2d09e88142f41c99e70d3dcbc2ee514b7186f42ee3ec4"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4IN05_TA",
+      "titre": "Applications portables",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3741/CSC-4IN05-TA-applications-portables",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Le langage Java fait partie des langages orientés-objet fortement utilisé depuis des années. Que ce soit dans le domaine des systèmes d'information, du développement WEB, des applications mobiles, ce langage s'est imposé comme l'un des standards de fait. Ce cours a pour but l'apprentissage de ce langage. Il présente les constructions du langages, les différences avec C++ étant soulignées. L'intégralité de la bibliothèque standard du langage n'est pas explorée, mais les fonctions les plus courantes de l'API y sont présentées.",
+        "plan": null,
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3741/CSC-4IN05-TA-applications-portables",
+          "consulteLe": "2026-12-23",
+          "sha256": "8148789adcdbf7691b2ea6e3e136f0e701021f54d6c297a83c574a3e003a8c82"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4IN06_TA",
+      "titre": "Bases de données",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/215/CSC-4IN06-TA-bases-de-donnees",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Au coeur des technologies de traitement de l'information, les bases de données forment un moyen d'organiser de grandes quantités de données, et d'y accéder efficacement. Ce cours présente les principes du modèle relationnel, qui domine largement l'ensemble des applications disponibles. Son objectif est de former les étudiants aux tâches de conception, mise en oeuvre et utilisation des bases de données relationnelles.",
+        "plan": "Etre capable : - de concevoir une base de données relationnelle, notamment de construire un modèle conceptuel de données avec le formalisme Entité-Association et le modèle logique correspondant sous forme relationnelle ; - d'utiliser une base de données relationnelle, par écriture de requêtes SQL d’interrogation et de mise à jour, par interfaçage d'un programme Java à la base avec JDBC, et par écriture et invocation de fonctions et procédures stockées en PL/SQL Oracle ; - d'administrer une base de données en vue d’en optimiser les performances, par une bonne gestion de la concurrence des accès, par la création d'index, ou encore par la réécriture de requêtes SQL pour obtenir un plan d’exécution plus performant.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/215/CSC-4IN06-TA-bases-de-donnees",
+          "consulteLe": "2026-12-23",
+          "sha256": "bda375b698ac16655003d8e6449440b42e2764154b91c1456d353bd88fdc4f41"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4IN07_TA",
+      "titre": "Introduction aux bases de données",
+      "credits": 1.25,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/14310/CSC-4IN07-TA-introduction-aux-bases-de-donnees",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Au coeur des technologies de traitement de l'information, les bases de données forment un moyen d'organiser de grandes quantités de données, et d'y accéder efficacement. Ce cours présente les principes du modèle relationnel, qui domine largement l'ensemble des applications disponibles. Son objectif est de former les étudiants aux tâches de conception, mise en oeuvre et utilisation des bases de données relationnelles.",
+        "plan": "Etre capable de concevoir un modèle conceptuel de données avec le modèle Entité-Association, et un modèle logique correspondant sous forme relationnelle. Etre capable d'utiliser une base de données, par écriture de requêtes SQL d’interrogation et de mise à jour, par interfaçage d'un programme Java à la base avec JDBC, et par écriture et invocation de fonctions et procédures stockées en PL/SQL Oracle. Etre capable d'administrer une base de données en vue d’en optimiser les performances, par une bonne gestion de la concurrence des accès, par la création d'index, ou encore par la réécriture de requêtes SQL pour obtenir un plan d’exécution plus performant.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/14310/CSC-4IN07-TA-introduction-aux-bases-de-donnees",
+          "consulteLe": "2026-12-23",
+          "sha256": "5e9c68859f984a1f7145337f2ed6bb3c89ce223846911a4ffe8ad424718e068a"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4IN10_TA",
+      "titre": "Test et validation des logiciels",
+      "credits": 2.5,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3732/CSC-4IN10-TA-test-et-validation-des-logiciels",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Tester un logiciel permet de s'assurer dans une certaine mesure de sa correction vis à vis de sa spécification. Même si des tests exhaustifs ne sont généralement pas réalisables, la conception rationnelle de jeux de tests peut permettre de trouver des erreurs et de garantir un fonctionnement nominal dans des classes de cas déterminées. Aussi, déterminer des jeux de tests et mesurer l'étendue des cas de fonctionnement qu'ils couvrent nécessitent des connaissances et des compétences techniques ainsi que la maîtrise d'outils permettant le passage à grande échelle. Ce cours a pour but de présenter les concepts de base du test logiciel. Les différents types de couvertures et de tests seront étudiés. Des techniques statiques seront également explorées. Des outils seront présentés pour automatiser les tests et les insérer dans le déroulement du cycle de développement du logiciel. Les aspects non fonctionnels ainsi que les tests d'interfaces seront évoqués : de par leur nature ils nécessitent des techniques particulières puisque leurs résultats ne se mesurent pas par une \"simple\" comparaison avec un résultat attendu.",
+        "plan": "Comprendre les différents types de tests du logiciel. Être capable de spécifier des tests. Être capable d'implanter des tests. Être capable d'automatiser des tests.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3732/CSC-4IN10-TA-test-et-validation-des-logiciels",
+          "consulteLe": "2026-12-23",
+          "sha256": "0d85216b9068351fb6c1cdc7f5141decd5b735268007aec19a8da0d145195341"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4IN11_TA",
+      "titre": "Développement Web",
+      "credits": 1.25,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3733/CSC-4IN11-TA-developpement-web",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "L'objectif de ce cours est de fournir une vue d'ensemble des technologies et des meilleures pratiques utilisées dans le développement Web moderne à l'aide d'une approche pratique. Les élèves créeront une application de A à Z en choisissant les technologies présentées, allant jusqu'à la déployer pour la rendre accessible sur le web. À la fin de ce cours, les étudiants auront une connaissance de base de HTML5, CSS3, React, ExpressJs.",
+        "plan": "A l'issue du cours, l'étudiant devrait être capable de : - Concevoir et développer des sites Web statiques utilisant HTML et CSS - Créer des applications en utilisant React - Construire la partie serveur en Node.js avec l'environnement ExpressJs - Créer un interfaçage avec une base de données SQL - Déployer une application sur le Web pour la rendre accessible",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3733/CSC-4IN11-TA-developpement-web",
+          "consulteLe": "2026-12-23",
+          "sha256": "112fa5b9a1915540b586057179527f24c1390014891abb0ed979b82563528942"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4IN12_TA",
+      "titre": "Eléments de cyber-sécurité",
+      "credits": 1.25,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3734/CSC-4IN12-TA-elements-de-cyber-securite",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce cours est une introduction à la cybersécurité et vise à explorer différents aspects de ce domaine excessivement vaste. La cybersécurité requiert des mesures dans différents composants du système d'information : le réseau, les applications, les sites WEB, les mécanismes de chiffrement et d'authentification, l'administration des machines, etc. Comprendre comment protéger un système d'information nécessite également de comprendre les mécanismes des attaques auxquelles il peut être confronté. Ce cours abordera non seulement les enjeux de la cyber-sécurité mais également des aspects techniques d'analyse, d'attaque et de sécurisation.",
+        "plan": "Connaître les enjeux liés à la cyber-sécurité Appréhender ce qu'est une cyber-attaque Évaluer la sécurité d'un réseau Coder des outils simples d'attaque réseau Connaître les principaux types de vulnérabilités Web Mesurer la surface d'attaque accessible par un attaquant Mener une campagne active de scans réseau Mener une campagne passive en source ouverte Mesurer l'empreinte numérique d'une entité réaliser pratiquement un test d'intrusion d'un site Web sur une cible simple Proposer des recommandations pour limiter ou éviter les vulnérabilités Connaître différents types d'authentification Analyser la robustesse d'un mot de passe Connaître les principes génériques des vulnérabilités système Réaliser l'audit simple d'un système Linux Évaluer les comportements à risque en tant qu'utilisateur Élaborer des recommandations basées sur des analyses organisationnelle et technique",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3734/CSC-4IN12-TA-elements-de-cyber-securite",
+          "consulteLe": "2026-12-23",
+          "sha256": "0e2e48c5209f9299d92d6ea98867e050698ad821a53f616aa289f60bbdc0b2cf"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4IN13_TA",
+      "titre": "Principes des langages de programmation et compilation",
+      "credits": 2.5,
+      "heures": "42 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1539/CSC-4IN13-TA-principes-des-langages-de-programmation-et-compilation",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Un ingénieur, quel que soit son domaine d'intervention, doit maîtriser les concepts sous-jacents aux langages de programmation, aux différences profondes entre les langages actuels, passés et futurs, ainsi que les différentes notions relatives au sens et à la correction des programmes. Cette culture informatique lui sera à l'évidence nécessaire s'il contribue à ou dirige des développements informatiques, mais elle le sera aussi lorsqu'il aura à évaluer des éléments logiciels, ou à participer à des prises de décisions stratégiques impliquant des choix en matière de logiciel. Ce cours décrit les concepts fondamentaux des langages de programmation, en commençant par donner une perspective historique des langages, puis en donnant les outils permettant de décrire précisément le sens des programmes informatiques, partant de leur syntaxe jusqu'à leur sémantique, en passant par une revue des différentes techniques de mise en œuvre des interprètes et compilateurs. Une part importante du cours sera consacrée à l'expérimentation : on utilisera en effet le langage OCaml pour mettre en œuvre différents aspects d'un langage de programmation, durant la première moitié du cours. De par la perspective qu'il offre vis-à-vis de l'activité de programmation et des langages, ce cours s'adresse à tout élève désireux de prendre le recul nécessaire vis-à-vis de cette activité, quelle que soit la filière à laquelle il se destine (à dominante informatique ou non).",
+        "plan": "* Maîtriser les concepts essentiels des langages de programmation : - portée, blocs - structures de données, structures de contrôle - mécanismes d'abstraction * Comprendre et savoir mettre en œuvre : - éléments de compilation (analyse lexicale, analyse syntaxique) - sémantique opérationnelle, interprète, machine abstraite - gestion automatique de la mémoire * Savoir programmer en fonctionnel (OCaml) * Savoir facilement aborder et utiliser un nouveau langage de programmation",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1539/CSC-4IN13-TA-principes-des-langages-de-programmation-et-compilation",
+          "consulteLe": "2026-12-23",
+          "sha256": "5265ce727e23e792c7d1a2fd135fd530490124a93d56e014adf60f97a48c9c50"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4IN21_TA",
+      "titre": "Programmation orientée objets en C++",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3915/CSC-4IN21-TA-programmation-orientee-objets-en-c",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce cours a pour objectif de présenter les principaux concepts de la programmation objet. Le C++ servira de langage modèle pour en présenter les méthodes et paradigmes : sérialisation, généricité, spécialisation, héritage, polymorhisme, etc ...",
+        "plan": "Être capable de mettre en œuvre différents paradigmes de programmation, dont l’objet. Être capable de s'appuyer sur les modèles objets pour mettre en œuvre des méthodologies pertinentes de conception d'architecture logicielle Être capable de concevoir, implanter et qualifier un projet en C++.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3915/CSC-4IN21-TA-programmation-orientee-objets-en-c",
+          "consulteLe": "2026-12-23",
+          "sha256": "a4f2b66c554f95514e29daf70ef2a9fea79f7790aa5ef5f5e32a31fa1d82311f"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4IN22_TA",
+      "titre": "Principes des réseaux informatiques",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3916/CSC-4IN22-TA-principes-des-reseaux-informatiques",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce cours vise à présenter un panorama complet des réseaux pour non spécialistes. Les réseaux sont des systèmes complexes structurés en couches pour faire face aux nouveaux défis de communication de notre société de l'information : volume des données et bande passante partagée, temps de transit, fiabilité et sécurité des réseaux, consommation d'énergie. Le rôle des différentes couches est rappelé : comment les limitations introduites par la couche physique sont traitées, comment accéder à un réseau, comment assurer l'interconnectité entre les réseaux de façon transparente, fiable et sécurisée afin d'accéder à des applications distribuées ?",
+        "plan": "Être capable de comprendre de quelle manière l’information est véhiculée de bout en bout sur un réseau entre plusieurs interlocuteurs. Être capable d’analyser les résultats d’outils d’analyse de trafic standards.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3916/CSC-4IN22-TA-principes-des-reseaux-informatiques",
+          "consulteLe": "2026-12-23",
+          "sha256": "251a146ae1fb68bbcaef5ea7be7f4526ea78221d129fed16ccf52af7757af44f"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4IN23_TA",
+      "titre": "Bases de données",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3917/CSC-4IN23-TA-bases-de-donnees",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce cours présente les principes du modèle relationnel, qui domine largement l'ensemble des applications disponibles et forme les étudiants aux tâches de conception, mise en œuvre et utilisation des bases de données relationnelles. Le langage SQL sert de support à la réalisation de requêtes conçues en algèbre relationnelle.",
+        "plan": "Être capable de concevoir un modèle conceptuel de données avec le modèle Entité-Association, et un modèle logique correspondant sous forme relationnelle. Être capable de construire une requête en algèbre relationnelle. Être capable de construire une base de données en vue d’en optimiser les performances, par une bonne gestion de la concurrence des accès, par la création d'index. Être capable d'utiliser une base de données, par écriture de requêtes SQL d’interrogation et de mise à jour, par interfaçage d'un programme Java à la base avec JDBC, et par écriture et invocation de fonctions et procédures stockées en PL/SQL Oracle.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3917/CSC-4IN23-TA-bases-de-donnees",
+          "consulteLe": "2026-12-23",
+          "sha256": "f7a9a6a9b1852ed031b352dcbc0abeac4e1dccf3fb97d78445208989e66dbb03"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4MI01_TA",
+      "titre": "Apprentissage automatique (Machine learning)",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/239/CSC-4MI01-TA-apprentissage-automatique-machine-learning",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Née dans les années 50 avec l'apparition de l'informatique, l’apprentissage automatique a connu récemment un essor remarquable grâce à la disponibilité de masses de données, de grandes puissances de calcul (GPU) et d’environnements logiciels spécialisés (Deep Learning). Les techniques d’apprentissage automatique ont permis un gain de performances important sur des problèmes classiques d’interprétation de données complexes (classification d’images, reconnaissance de visages, conduite de véhicule autonome, reconnaissance de la parole, traduction, diagnostic médical, etc.) Le cours se veut une introduction à ce domaine. Il vise à en donner une vision d’ensemble, quelques bases théoriques, et une méthodologie de conception. Il sera validé par un examen, et par la réalisation d'un mini projet permettant d'évaluer la capacité de mise en oeuvre d'une démarche d'apprentissage automatique sur des données réelles.",
+        "plan": "Etre capable : - de mettre en œuvre, dans le cadre d’applications et données concrètes, les concepts théoriques et les outils mathématiques proposés dans le cours ; - de construire et justifier une approche à partir d’une analyse des données et du problème, et de l’évaluer ; - de recourir à des outils et environnements logiciels de conception modernes.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/239/CSC-4MI01-TA-apprentissage-automatique-machine-learning",
+          "consulteLe": "2026-12-23",
+          "sha256": "eee369b748a32082a9f826c2b2986ff6803d622980a93fee3878039297144914"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4MI04_TA",
+      "titre": "Reconnaissance d'Images",
+      "credits": 1.25,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3720/CSC-4MI04-TA-reconnaissance-d-images",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce cours consiste en une introduction aux techniques de reconnaissance d'objets à partir d'images numériques. Les bases de la représentation : discrétisation, quantification, codage sont abordées, ainsi que les différents modèles de traitement (linéaire, ensembliste, statistique, différentiel, fréquentiel,..). On y présente également un tour d'horizon des méthodes de classification / apprentissage dédiées aux données images, dans un cadre supervisé (bayésien, k-ppv, réseaux convolutionnels) et non supervisé (ACP, K-moyennes, auto-encodeurs). Les principales techniques de détection de caractéristiques (points d'intérêt, régions, contours) sont présentées dans le cadre unifié des espaces d'échelles, ainsi que leur représentation (descripteurs et invariants). Enfin différentes méthodes de représentations d'objets sont présentées (Bag-of-features, Modèles implicites de forme), ainsi que les techniques de détection et reconnaissance associées. Chaque chapitre de ce cours fait l'objet d'une séance d'expérimentation et/ou programmation sur machine.",
+        "plan": "Ce cours permet aux étudiants issus de la majeure Mécanique d'acquérir une base nécessaire en traitement d'images et en classification automatique, de façon à pouvoir aborder les cours orientés vers la perception des systèmes autonomes en 3e année.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3720/CSC-4MI04-TA-reconnaissance-d-images",
+          "consulteLe": "2026-12-23",
+          "sha256": "b04fee7d90d2c9e15fbea70c6f154eadbe7bd32b9df4fa8c40fc662f3bfb962e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4MI06_TA",
+      "titre": "Compléments pour l'Analyse d'Images",
+      "credits": 1.25,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1495/CSC-4MI06-TA-complements-pour-l-analyse-d-images",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "La morphologie mathématique est apparue à l’École des Mines vers la fin des années 60. Cette théorie a depuis connu un essor important et fait l'objet de recherches dans de nombreuses équipes ainsi que de plusieurs congrès internationaux. La morphologie propose un cadre théorique très cohérent pour le traitement et l'analyse d'images. Fondée sur des notions ensemblistes et topologiques, son principe est d'étudier les caractéristiques morphologiques (forme, taille, orientation, ...) des objets par des transformations non linéaires associées à un objet de référence (élément structurant). Ce cours présente les concepts de base dans un cadre plutôt général, puis les outils classiques d'analyse et de segmentation pour l'analyse d'images. Plusieurs travaux pratiques sur machines permettront d'expérimenter et de se familiariser avec les notions fondamentales d'une part, et de s'investir, par la programmation, dans une démarche algorithmique de résolution de problèmes d'autre part.",
+        "plan": "L'objectif de ce cours est de permettre à tout étudiant scientifique de modéliser une image et de concevoir un algorithme d'analyse appliqué à une extraction automatique d'information à partir de données images.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1495/CSC-4MI06-TA-complements-pour-l-analyse-d-images",
+          "consulteLe": "2026-12-23",
+          "sha256": "a994e4e998d04660b07cad1e95e24c3e1f9ae903157839e5adc949f096befaa4"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4MI10_TA",
+      "titre": "Modèles neuro-computationnels de la vision",
+      "credits": 1.25,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1494/CSC-4MI10-TA-modeles-neuro-computationnels-de-la-vision",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Cette UE présente les principes de fonctionnement de la vision humaine, interprète et modélise ses principes dans un objectif de codage efficace d'images (bas niveau - rétine), puis de représentations visuelles utiles à l'interprétation de scènes (haut niveau - cortex).",
+        "plan": "L'objectif pour un futur ingénieur est de comprendre l'efficacité du système visuel humain, du point de vue fonctionnel et énergétique, pour être capable de s'en inspirer de façon pertinente lors de la conception d'un système de perception automatique.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1494/CSC-4MI10-TA-modeles-neuro-computationnels-de-la-vision",
+          "consulteLe": "2026-12-23",
+          "sha256": "affa7c679cd00209ef52c3c53791b63990b6684689f91281f34acaa2d9e03763"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4MI21_TA",
+      "titre": "Introduction à l'apprentissage automatique",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3922/CSC-4MI21-TA-introduction-a-l-apprentissage-automatique",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Née dans les années 50 avec l'apparition de l'informatique, l’apprentissage automatique a connu récemment un essor remarquable grâce à la disponibilité de masses de données, de grandes puissances de calcul (GPU) et d’environnements logiciels spécialisés (\"Deep Learning\"). Les techniques d’apprentissage automatique ont permis un gain de performances important sur des problèmes classiques d’interprétation de données complexes (classification d’images, reconnaissance de visages, conduite de véhicule autonome, reconnaissance de la parole, traduction, diagnostic médical, etc.) Le cours se veut une introduction à ce domaine. Il vise à en donner une vision d’ensemble, quelques bases théoriques, et une méthodologie de conception. Il sera validé par un examen. Il présente une introduction générale au problème de l'apprentissage automatique : induction d'arbres de décision, induction de concepts à partir d'observations, induction de programmes logiques, connexionisme et algorithmes génétiques, apprentissage par analogie",
+        "plan": "Etre capable : - de mettre en œuvre, dans le cadre d’applications et données concrètes, les concepts théoriques et les outils mathématiques proposés dans le cours ; - de construire et justifier une approche à partir d’une analyse des données et du problème, et de l’évaluer ; - de recourir à des outils et environnements logiciels de conception modernes.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3922/CSC-4MI21-TA-introduction-a-l-apprentissage-automatique",
+          "consulteLe": "2026-12-23",
+          "sha256": "74ec9c2c692024d10401790413b6fab31119f2ef82a642bd7c20c04475632238"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4OS01_TA",
+      "titre": "Systèmes d'exploitation",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/247/CSC-4OS01-TA-systemes-d-exploitation",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Les systèmes d'exploitation se retrouvent sur la plupart des ordinateurs, de la carte à puce au supercalculateur, en passant par les systèmes embarqués, smartphones, ordinateurs de bureau, mainframes... Quel que soit l'ordinateur, le rôle du système d'exploitation est de permettre un partage des resources (processeur, mémoire, périphériques) entre les différentes tâches du système, et d'offrir une interface de programmation facilitant l'accès à ces resources. Le but de ce cours est de présenter à l'élève les principales abstractions fournies par un système d'exploitation, et lui apprendre à les utiliser, voire implanter.",
+        "plan": "Au terme de ce cours, l'étudiant doit être capable : - d'expliquer le rôle des fonctionnalités fournies par un système d'exploitation : facilitation et partage sécurisé de l'accès aux ressources ; - d'utiliser voire implanter les principales abstractions fournies par un système d'exploitation : threads, synchronisation, passage de message, processus, politique d'ordonnancement, protection mémoire, contrôle d'accès, appels systèmes, systèmes de fichier, virtualisation ; - de développer des logiciels bas-niveau en C, tels que pilotes de périphériques dans un OS, shells, ou plus généralement programmation sur machine nue.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/247/CSC-4OS01-TA-systemes-d-exploitation",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad8dac2eb4f8de2abed6afd664e1bdb15d23d9555ed0e6a95c0afd276abe21f3"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_4OS02_TA",
+      "titre": "Systèmes parallèles et distribués",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/241/CSC-4OS02-TA-systemes-paralleles-et-distribues",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Auparavant spécifique à des programmes s'exécutant sur super-calculateurs ou effectuant des calculs en réseau, le parallélisme s'est généralisé aux stations de travail, aux ordinateurs personnels et même aux smartphones grâce à la généralisation des processeurs multicoeurs et des registres vectoriels ainsi qu'à l'évolution des cartes graphiques qui, pour les besoins de l'industrie du jeu vidéo, sont devenus des accélérateurs de calcul massivement parallèle. Cet accès aisé au parallélisme est une aubaine pour gagner en rapidité de traitement, en particulier pour certaines applications lourdes en temps de calcul. Mais la parallélisation est une tâche délicate, qui demande une bonne connaissance de l'architecture du calculateur cible, qui nécessite souvent de repenser l'application, parfois jusque dans ses fondements algorithmiques et qui peut buter sur des difficultés d'ordre fondamental. Le cours constituera une introduction aux différents types de parallélisme, aux différentes archictectures qui les implantent et aux concepts et cadres logiciels nécessaires à leur mise en oeuvre.",
+        "plan": "Au terme de ce cours, l'étudiant doit être capable de : - Expliquer les limitations et les concepts fondamentaux du calcul parallèle, à la fois par échange de message et en mémoire partagée - Développer ou adapter des algorithmes sur un calculateur parallèle - Expliquer les performances d'un programme parallèle à partir des caractéristiques matérielles et architecturales sous-jacentes - Choisir les bons outils de mesure pour calculer objectivement les performances d'un programme parallèle - Tirer parti d'un GPGPU connaissant son architecture",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/241/CSC-4OS02-TA-systemes-paralleles-et-distribues",
+          "consulteLe": "2026-12-23",
+          "sha256": "6a27d12e9a332f03b1f0b1445f99e39218fe77b39126e9e8662a4bafd9702e16"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_5RO14_TA",
+      "titre": "Architecture matérielle et logicielle pour la robotique",
+      "credits": 3,
+      "heures": "49 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/852/CSC-5RO14-TA-architecture-materielle-et-logicielle-pour-la-robotique",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Le cours propose une étude de plateformes robotiques en tant que systèmes robotisés complets. Il décrit les aspects mécatroniques et logiciels du développement sur ces systèmes. Le cours s'appuie sur l'utilisation de simulateurs classiques du domaine de la robotique et présente des cas pratiques d'utilisation de simulateurs et de plateformes robotiques réelles. Les aspects mécatroniques recouvrent - les capteurs proprioceptifs : potentiomètres, accéléromètre 3 axes, température, - les capteurs extéroceptifs - caméra CMOS, capteur Infra-Rouge, capteur de force, de contact, - l'utilisation des données capteurs, - la structure mécanique, - la motorisation et la puissance embarquée, - l'intégration de l'ensemble afin de réaliser un système opérationnel. Les aspects logiciels regroupent - l'utilisation d'outils de simulation (tels que Gazebo), - l'architecture informatique constituée du système d'exploitation, du middleware et des couches utilisateur, - la programmation python/C++ de noeuds ROS (Robotics Operating System), - les aspects temps réel et les communications entre modules et entre robots. Le cours développe les techniques robotiques de modélisation, de transformations espace cartésien - espace articulaire, de transformations 2D/3D et de transformations couleur pour la vision, les techniques de traitement d'images, les asservissements des moteurs pour le suivi d'objet. L'aspect pratique accompagne tout le cours dans la mesure où chaque séance est consacrée à des tests, manipulations et intégrations d'applications robotiques. Des robots seront mis à la disposition de chaque groupe de 2 ou 3 étudiants. Après avoir acquis les connaissances nécessaires, chaque participant sera amené à concevoir et à implanter une application robotique faisant intervenir des techniques de navigation, de vision, ou encore de localisation. Ce cours propose ainsi un tour complet de la robotique moderne et vise à mettre en oeuvre des techniques robotiques sur une plate-forme réelle.",
+        "plan": "- Connaître les principes d’architecture électronique et informatique des robots. - Maitriser l’utilisation d’un « middleware » robotique. - Mettre en pratique ces connaissances sur un projet robotique concret.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/852/CSC-5RO14-TA-architecture-materielle-et-logicielle-pour-la-robotique",
+          "consulteLe": "2026-12-23",
+          "sha256": "451aaf280048518a311250373f5dface7288e0134ed84a829a94c12eb8989ffe"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "CSC_5RO16_TA",
+      "titre": "Planification et contrôle",
+      "credits": 1.5,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/5022/CSC-5RO16-TA-planification-et-controle",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Etre capable de se déplacer dans un environnement quelconque est à la fois indispensable et difficile pour un robot mobile autonome ou pour un véhicule intelligent. Dans ce cours, nous présenterons un panorama des méthodes de commandes, de planification de trajectoires et de planification de tâches utilisées pour cette problématique.",
+        "plan": "- Maitriser les concepts fondamentaux de la commande appliquée à la robotique mobile - Maitriser les algorithmes classiques de commande. - Maitriser les algorithmes classiques de planification de trajectoire. - Maitriser les algorithmes classiques de planification de tâche.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/5022/CSC-5RO16-TA-planification-et-controle",
+          "consulteLe": "2026-12-23",
+          "sha256": "44a2e7396117631652e744d44039df6a050a358524ac61644bd17b6c9ddba592"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ECE_4ES01_TA",
+      "titre": "Architecture des microprocesseurs",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/240/ECE-4ES01-TA-architecture-des-microprocesseurs",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce cours est une introduction a l'architecture des microprocesseurs de type séquentiel (superscalaire statique et dynamique) et parallèle (multicoeurs). On introduira les mécanismes de base de fonctionnement ainsi que les méthodologies de conception architecturales. Partant de l'analyse de programmes de référence (benchmarks) et leurs besoins en calcul nous synthétiserons ces besoins et dériverons les supports matériels pour leurs exécutions. En particulier, la définition du jeu d'instruction des microprocesseurs le mode d'exécution des instructions, les mécanismes d'accès a la mémoire et les mécanismes d'interaction avec les péripheriques seront présentés. Le cours s'appuira sur des nombreux exemples basés sur des processeurs commerciaux comme Intel (Core i7, Xeon) , AMD (FX, serie R) et la famille ARM (Cortex-M/R/A). Enfin le cours a pour objectif aussi de montrer comment ces mécanismes architecturaux interagissent avec les applications logicielles et le systeme d'exploitation et comment ils peuvent aussi influencer les methodes de programmation. Une introduction aux architectures multi-coeurs sera aussi effectuée avec une focalisation sur les réseaux d'interconnections (NOC- Network-on-Chip), les techniques de synchronisation et la cohérence mémoire. Les question d'implémentation avec les considérations de consommation d'énergie et de surface de silicum seront traitées. L'exemple des produits de la société KALRAY du Plateau de Saclay seront aussi détaillés.",
+        "plan": "Etre capable, grâce à la maîtrise de l'architecture des microprocesseurs mono-cœur et multi-cœur : - d'évaluer les performances des microprocesseurs par simulation et mesures directes ; - de concevoir et d'optimiser le dimensionnement de l'architecture des microprocesseurs multi-cœur sous contraintes de consommation énergétique, de surface et de performances ; - d'optimiser des applications logicielles HPC embarquées ; - de proposer des solutions architecturales de calcul HPC à base de microprocesseurs multi-cœur.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/240/ECE-4ES01-TA-architecture-des-microprocesseurs",
+          "consulteLe": "2026-12-23",
+          "sha256": "84489a2572e4c6c2f5578c299874b64dfe627f59c5ef725fde2e942afc3c3147"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ECE_4ES06_TA",
+      "titre": "Conversion électro-mécanique",
+      "credits": 1.25,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1493/ECE-4ES06-TA-conversion-electro-mecanique",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "La conversion électromécanique transforme les énergies électriques en énergies mécaniques, et réciproquement. Les innovations récentes sur les moteurs à aimants, les transistors de puissance et les microcontrôleurs ont rendu la motricité à la fois très puissante, dynamique, précise ... et économique, ouvrant un très large champ de nouvelles applications, telles que robotiques, embarquées, production, grand public, énergie, etc. Cela requiert une approche intégrée de la mécanique, des moteurs électriques, de l'électronique de puissance et de commande, des capteurs, de l'automatique, et du traitement de l'information. Cet enseignement détaille notamment : - le fonctionnement énergétique des moteurs électriques, - leurs différents types en fonction des applications, - leur dimensionnement en lien avec l’électronique de puissance, - les fonctions de transfert et le contrôle commande du système mécatronique. De multiples applications sont présentées. Les connaissances sont mises en œuvre principalement dans le cadre d’un projet \"Motorisation\", qui s'appuie sur une simulation transdisciplinaire, et détaille particulièrement les aspects électriques.",
+        "plan": "Etre capable de : - appréhender, expliquer et quantifier la propagation des énergies électriques et mécaniques, en continuité spatio-temporelle - choisir un type de moteur électrique adapté à une application - concevoir et dimensionner des transformateurs et des machines électriques performantes - concevoir et séquencer l’algorithme de contrôle/commande temps réel automatique d’un onduleur et d’une machine électrique - choisir les capteurs et actionneurs adaptés à une application en termes de précision et rapidité - interfacer les capteurs à un microcontrôleur (numérique donc discret) et évaluer la faisabilité temps réel. - choisir une électronique de puissance en fonction du niveau de puissance - appréhender et résoudre les principales questions de compatibilité électromagnétique - appréhender une large diversité d'applications",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1493/ECE-4ES06-TA-conversion-electro-mecanique",
+          "consulteLe": "2026-12-23",
+          "sha256": "a1d525a71d7fbdc41d622b5db944996b9d8160e5885bfc8acb274efb2f0de8a9"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ECE_4ES07_TA",
+      "titre": "Architecture embarquée pour les systèmes autonomes",
+      "credits": 1.25,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/7640/ECE-4ES07-TA-architecture-embarquee-pour-les-systemes-autonomes",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "La robotisation des systèmes requiert une architecture de commande relativement complexe pour pouvoir d’une part commander individuellement les différents moteurs et actionneurs et d’autre part pour pouvoir orchestrer l’ensemble de ces comportements individuels pour réaliser des actions complexes comme par exemple appréhender des objets, naviguer dans un environnement incertain, prendre des décisions complexes… L’automatisation développée dans les années 70 qui avait pour but d’asservir des fonctions prédéfinies dans un environnement complètement caractérisé laisse de plus en plus place à une robotisation où les systèmes sont en mesure d’analyser l’environnement, de réaliser une cartographie complète, d’estimer l’évolution de valeurs comme le nombre de passagers d’un aéronef, d’adapter le comportement en fonction de contraintes énergétiques… Cette évolution se traduit par des besoins en puissance de calcul important, afin notamment d’être en mesure d’effectuer du traitement d’image en temps réel, de la fusion de capteurs. Parallèlement, cette croissance des besoins en termes de calcul nécessite aussi parallèlement une optimisation de la consommation énergétique.",
+        "plan": "Etre capable de : - appréhender, expliquer et quantifier une architecture électronique, - comprendre les impacts de l’électronique sur la commande, notamment être capable de comprendre les aspects temporels et énergétiques, - choisir les capteurs et actionneurs adaptés à une application, - sélectionner des microcontrôleurs adaptés à l’application, - concevoir, dimensionner et valider des architectures de contrôle-commande, - appréhender une large diversité d'applications robotiques",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/7640/ECE-4ES07-TA-architecture-embarquee-pour-les-systemes-autonomes",
+          "consulteLe": "2026-12-23",
+          "sha256": "d1bab44865fd334c2019a7c3bdd6936908022d1ed6b643c7cd1ea72b87b8e918"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ECE_4ES10_TA",
+      "titre": "Capteurs d'images de nouvelle génération",
+      "credits": 1.25,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1541/ECE-4ES10-TA-capteurs-d-images-de-nouvelle-generation",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce cours propose un tour d'horizon des principaux capteurs d'images utilisés aujourd'hui pour la vision artificielle, le contrôle et la métrologie. La diffusion grand public de nouvelles caméras telles que la Kinect ou la Lytro montre la maturité technologique de la co-conception optique / électronique / algorithmique. Dans les caméras dites \"classiques\", l'électronique et le logiciel occupent un poids de plus en plus important par rapport à l'optique, permettant d'améliorer en permanence - à coût constant voire décroissant - les performances en termes de résolution, bruit, sensibilité, stabilité, etc. Dans les caméras \"étendues\" de nouvelle génération, la co-conception permet, outre l'amélioration de la qualité des images, d'acquérir, en plus de la couleur, d'autres propriétés géométriques (profondeur) ou physiques (nature du matériau) des objets, ce qui permet d'envisager de façon complètement nouvelle un grand nombre d'applications en robotique, interaction-homme machine, contrôle non destructif, etc.",
+        "plan": "L'objectif de ce cours est de comprendre les enjeux de la co-conception et de se familiariser avec les principales familles de capteurs d'images : CMOS, lumière structurée, plénoptique, polarimétrique,... depuis la physique de la formation de l'image, à la technologie de capture, jusqu'à l'algorithmique de reconstruction de l'image multivaluée (albedo / couleur / profondeur / matière /...)",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1541/ECE-4ES10-TA-capteurs-d-images-de-nouvelle-generation",
+          "consulteLe": "2026-12-23",
+          "sha256": "fd8112dfcf350365ddb3e5efc625c3ba0a72f55a49c392543b1eb19964254c1f"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ECE_4IC01_TA",
+      "titre": "Introduction aux réseaux",
+      "credits": 1.25,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3756/ECE-4IC01-TA-introduction-aux-reseaux",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Les réseaux sont souvent considérés comme une juxtaposition de principes techniques décrits dans des standards complexes et peu lisibles (IETF, 3GPP). Bien que cela soit vrai dans une certaine mesure, les réseaux ne se limitent pas à la description exhaustive d’une succession de technologies différentes dont la pérennité tend à se réduire avec le temps. Les réseaux constituent un domaine scientifique et technique à part entière dont la finalité est de définir des systèmes complexes permettant d’acheminer de l’information entre des utilisateurs distants raccordés ou connectés à ce réseau. Si les premières technologies réseaux s’appuyaient pour une large partie sur l’électronique et la théorie des communications, le développement de l’informatique a considérablement révolutionné les réseaux. Les réseaux constituent un domaine qui est par nature pluridisciplinaire. Il s’appuie sur plusieurs domaines théoriques tels que les probabilités, la théorie des graphes et des automates, l’électronique, la théorie de l’information, le codage correcteur d’erreurs, la théorie du contrôle, la géométrie aléatoire et bientôt le quantique … Cependant, en dépit de l’importance fondamentale de ces domaines dans l’étude des réseaux, les réseaux disposent également d’un ensemble de principes théoriques propres qu’il convient de maitriser pour être en mesure de comprendre le fonctionnement des différentes technologies.",
+        "plan": "L’objectif de ce cours est de montrer l’existence de principes théoriques fondateurs dans les réseaux. Nous qualifierons ces principes d’invariants dans le cadre de cours. Ces invariants sont illustrés par des exemples tirés des technologies réseaux existantes (Internet, Réseaux mobiles). Ce cours est destiné à des étudiants non spécialisés en technologie de l'information. Il permet d'acquérir les bases nécessaires en réseaux de communications afin de comprendre les enjeux des objets communicants, et en particulier ceux des véhicules autonomes.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3756/ECE-4IC01-TA-introduction-aux-reseaux",
+          "consulteLe": "2026-12-23",
+          "sha256": "257a8c7fdb44237b2e83d86795abf1be649da11f5cbb716de1020a4f95bbfdcb"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ECE_4IC02_TA",
+      "titre": "Théorie de l'information",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/235/ECE-4IC02-TA-theorie-de-l-information",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Après la maitrise de l’énergie (électricité, moteurs) au siècle dernier, notre société est résolument entrée dans l’ère de l’information grâce aux réseaux de communication. Ne pas comprendre l’évolution et les mécanismes de cette société de l’information revient à être rapidement dépassé et marginalisé. En effet, la révolution en cours bouleverse en profondeur à la fois la vie privée ainsi que l’organisation de l’ensemble des entreprises, et ce n’est qu’un début : on assiste actuellement à la fusion des réseaux (accès ADSL, WiFi, et cœurs de réseaux internet, cellulaires GSM à 4G, satellites) pour permettre à nos terminaux mobiles d’intégrer une panoplie d’applications toujours plus puissantes ( p2p, conférences et jeux vidéo, messageries diverses, accès à des ressources distribuées, localisation, TV numérique...). Ainsi, au-delà de l’affrontement technologique (télécoms traditionnellement ancrées en Eurasie, informatique en Amérique), force est de constater que les opérateurs se sont alliés à de grands groupes de communication et visent à diffuser les contenus vers le plus grand nombre. Cette révolution va se poursuivre avec l'internet des objets qui réalisera une interface intelligente entre l'homme et l'ensemble du monde physique qui l'entoure. Les architectures des réseaux qui se sont déployées au fil des années sont donc de plus en plus complexes. Afin de comprendre leur évolution et leur fonctionnement, ce cours aborde les principes fondateurs des réseaux de communication depuis leur plus simple expression (connexion entre deux machines) jusqu'à l'interconnexion de réseaux hétérogènes. Ainsi, l'auditeur de ce cours saura répondre à différentes questions telles que : - Comment peut-on transmettre de l'information entre deux équipements sur différents supports physiques (paire torsadée, fibre optique, air) et quels sont les principes physiques qui doivent être respectés pour obtenir les meilleures performances (débits, temps de latence, erreur de transmission...) ? - Sachant que les transmissions sont soumises à des erreurs, quelles sont les règles qui permettent d'éviter cela et comment sont-elles mises en place pour s'assurer que l'information n'est pas corrompue (intentionnellement ou pas)? - Comment fait-on pour acheminer simultanément une information multimédia (voix, image, données) jusqu'à la bonne destination lorsque l'on utilise des réseaux interconnectant plusieurs machines (dizaines, centaines, milliers...) ? Les cours magistraux permettront de présenter les différents protocoles de niveau liaison, réseau et transport aujourd'hui employés dans les réseaux d'entreprise, les réseaux d'accès et Internet lui même. Un accent tout particulier sera mis sur la fiabilité des systèmes qui dépasse le simple cadre des réseaux de télécommunications; en attaquant différents problèmes concrets, nous verrons comment mettre en place les algorithmes qui sécurisent et rendent fiable l'information, que ce soit pour des supports de masse (CD DVD), des systèmes de localisation (type GPS), ou des systèmes télécoms (type GSM, ADSL, TV numérique, 3 et 4G). Une synthèse des technologies (réseaux d'accès, réseaux locaux, réseaux mobiles) les plus importantes sera également abordée et mise en perspective. Les séances en PC seront l’occasion de découvrir que derrière ces bijoux technologiques, une panoplie surprenante d’objets mathématiques est mise en jeu. Enfin les dernières séances devant machine permettront de mettre en pratique les technologies présentées dans le cours.",
+        "plan": "L'auditeur de ce cours saura répondre à différentes questions telles que : - Comment peut-on transmettre de l'information entre deux équipements sur différents supports physiques (paire torsadée, fibre optique, air) et quels sont les principes physiques qui doivent être respectés pour obtenir les meilleures performances (débits, temps de latence, erreur de transmission...) ? - Sachant que les transmissions sont soumises à des erreurs, quelles sont les règles qui permettent d'éviter cela et comment sont-elles mises en place pour s'assurer que l'information n'est pas corrompue (intentionnellement ou pas)? - Comment fait-on pour acheminer simultanément une information multimédia (voix, image, données) jusqu'à la bonne destination lorsque l'on utilise des réseaux interconnectant plusieurs machines (dizaines, centaines, milliers...) ?",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/235/ECE-4IC02-TA-theorie-de-l-information",
+          "consulteLe": "2026-12-23",
+          "sha256": "7dc859ef6854b1a9d9faf1b59e5e3b17c769d5a615ea5074f3d38a271cd9044f"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ECE_4IC12_TA",
+      "titre": "Réseaux sans fil et internet des Objets",
+      "credits": 2.5,
+      "heures": "42 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1492/ECE-4IC12-TA-reseaux-sans-fil-et-internet-des-objets",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Les réseaux informatiques sans fil ont changé en profondeur l’organisation de notre société au cours des deux dernières décennies. C’est pourtant un changement encore plus radical qui se prépare avec l’internet des objets (Internet of Things, IoT) afin de créer une ambiance dite intelligente pour nous accompagner en toute situation. Immeubles connectés, routes et véhicules autonomes, contrôle de l’environnement et bio-diversité, agriculture de précision, soins médicaux, ville intelligente, industrie 4.0, monde de la défense, grandes chaines de distribution, ville intelligente : tous les domaines semblent touchés par le phénomène et les analystes prédisent que de 3 milliards de personnes connectés, on devrait passer à 30 voire 100 milliards d’objets connectés d’ici 5 à 10 ans. Cette révolution numérique se produira grâce à l’omniprésence de nœuds à faible ressources (micro-controleur, capteurs et radio à faible débit) qui tirent toute leur puissance de leur nombre et de leur faculté à communiquer, de façon similaire à une colonie de fourmis. Ceci permet à ces réseaux de cartographier en espace et en temps l'ensemble de notre environnement physique, et ainsi de repousser les limites du monde numérique bien au-delà de la frontière traditionnelle des écrans de nos ordinateurs et autres smartphones. Tous les grands défis des réseaux informatiques doivent être relevés : sécurité, énergie, changement d’échelle, faibles ressources calculatoires. En particulier, les réseaux doivent nativement savoir s’auto-organiser de façon ad-hoc et se reconfigurer pour faire face aux changements de topologie dus à la mortalité des nœuds abandonnés, chacun de ces nœuds étant limité par son faible coût et par l’énergie finie de sa batterie. Tous ces challenges seront analysés pendant le cours, depuis les principes théoriques jusqu’à la standardisation. Les cours comporteront une partie expérimentale forte : les étudiants pourront développer leur projet autour de l’IoT, depuis les nœuds contraints jusqu’au back-end.",
+        "plan": null,
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/1492/ECE-4IC12-TA-reseaux-sans-fil-et-internet-des-objets",
+          "consulteLe": "2026-12-23",
+          "sha256": "417d6b472f4269c9c97507aeaebf1a50dc0cda1e1d111c7920b4dde7e853b125"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ECE_4IC21_TA",
+      "titre": "Internet des objets et objets connectés",
+      "credits": 2,
+      "heures": "21 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3921/ECE-4IC21-TA-internet-des-objets-et-objets-connectes",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Ce cours présente l’importance de l’IoT sur le marché, les concepts fondamentaux et les infrastructures nécessaires pour l’acquisition, la transmission, le traitement et le stockage des données issues des objets connectés. Les problèmes issus de l’interaction entre le domaine « numérique » et le domaine « physique » sont abordés au travers du concept de capteur. Les solutions technologiques actuelles sont examinées afin d’être capable de choisir une solution en fonction des objectifs visés par le système « d’objets ».",
+        "plan": "Être capable de mettre en place une connexion entre objet et serveur distant. Être capable de programmer une application sur un « objet » en tenant compte des contraintes de puissance et de consommation sur de tels systèmes à ressources restreintes. Être capable de proposer des solutions pour garantir la sécurité des « objets » et la confidentialité des données.",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/3921/ECE-4IC21-TA-internet-des-objets-et-objets-connectes",
+          "consulteLe": "2026-12-23",
+          "sha256": "a34b6a1e040169cb27fa5c8258043af98eac92fa446bca88b40d22444688708e"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ECE_5MI05_TA",
+      "titre": "Systèmes de propulsions",
+      "credits": 2,
+      "heures": "35 heures en présentiel",
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/767/ECE-5MI05-TA-systemes-de-propulsions",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Le secteur automobile connaît une transformation profonde, portée par les objectifs de décarbonation et l'essor des motorisations alternatives. Ce cours apporte aux étudiants une vision technique et approfondie des motorisations thermiques et électriques des véhicules terrestres, des principes fondamentaux jusqu'aux systèmes de contrôle, de dépollution et de commande.",
+        "plan": "Comprendre l'architecture physique des moteurs 4 temps à piston et leurs éléments constitutifs Maîtriser les cycles thermodynamiques réels et les phénomènes régissant le rendement et les performances d'un moteur thermique Analyser les stratégies de contrôle moteur et de dépollution Connaître les technologies de machines électriques synchrones utilisées en traction et leurs principes électromagnétiques Comprendre les architectures d'onduleurs et le contrôle-commande des machines électriques",
+        "langue": "fr",
+        "source": {
+          "url": "https://synapses.ensta-paris.fr/catalogue/2026-2027/ue/767/ECE-5MI05-TA-systemes-de-propulsions",
+          "consulteLe": "2026-12-23",
+          "sha256": "ab4907731a7fa3557ee8abe96ea147652617d3228175f77e091acff3b9d94ecb"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    }
+  ]
+}

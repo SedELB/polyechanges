@@ -1,0 +1,204 @@
+.liste {
+  margin-top: var(--e3);
+}
+
+.col-liste h2 + .petit {
+  margin-top: var(--e1);
+}
+
+.manque {
+  margin-top: var(--e4);
+}
+
+/* Une case par cours à choisir, dessinée comme une case vide de la grille. */
+.cases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e3);
+  margin-top: var(--e3);
+}
+
+.cases li {
+  max-width: none;
+}
+
+.cases a {
+  display: grid;
+  place-items: center;
+  min-height: calc(2 * var(--e7));
+  padding: var(--e3);
+  border: 1px dashed var(--contour);
+  border-radius: var(--r-bloc);
+  background: var(--surface);
+  font-weight: 600;
+  text-align: center;
+}
+
+.cases a {
+  transition:
+    border-color var(--d-court) var(--entree),
+    background var(--d-court) var(--entree),
+    scale var(--d-ressort) var(--ressort);
+}
+
+.cases a:hover {
+  border-color: var(--primaire);
+  background: color-mix(in srgb, var(--primaire) 6%, var(--surface));
+}
+
+.cases a:active {
+  scale: 0.96;
+}
+
+.pour {
+  margin-top: var(--e1);
+}
+
+.autres {
+  margin-top: var(--e3);
+}
+
+.retirable {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.retirable .icone {
+  color: var(--secondaire);
+  transition:
+    color var(--d-court) var(--entree),
+    rotate var(--d-long) var(--ressort-doux),
+    scale var(--d-ressort) var(--ressort);
+}
+
+.retirable .icone:hover {
+  color: var(--erreur);
+  rotate: 90deg;
+}
+
+/* Sur téléphone, le bilan est dans la barre des étapes : la place va au compte des cours retenus. */
+@media (max-width: 47.99em) {
+  .bilan {
+    display: none;
+  }
+}
+
+/* Tes cours, un arrêt chacun : la ligne se remplit à mesure que tu retiens. */
+.ligne {
+  gap: 0;
+}
+
+.ligne > li {
+  position: relative;
+  padding-block: var(--e1);
+  padding-left: var(--e6);
+}
+
+.ligne > li::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  bottom: -50%;
+  width: 0.25rem;
+  background: color-mix(in srgb, var(--echange) 28%, var(--fond));
+}
+
+.ligne > li:last-child::before {
+  display: none;
+}
+
+.ligne > li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(50% - 0.625rem);
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid var(--echange);
+  border-radius: 50%;
+  outline: var(--e1) solid transparent;
+  background: var(--surface);
+  transition:
+    background var(--d-court) var(--entree),
+    outline-color var(--d-moyen) var(--entree),
+    scale var(--d-ressort) var(--ressort);
+}
+
+.ligne > .prise::after {
+  background: var(--echange);
+  animation: pose var(--d-ressort) var(--ressort);
+}
+
+.ligne > li:hover::after,
+.ligne > li:has([aria-current='true'])::after {
+  outline-color: color-mix(in srgb, var(--echange) 26%, transparent);
+  scale: 1.1;
+}
+
+.ligne > li > a::before {
+  display: none;
+}
+
+.resultat {
+  display: grid;
+  flex: none;
+  justify-items: end;
+  max-width: 7rem;
+  text-align: right;
+}
+
+.valeur.basse {
+  font-size: var(--t-corps);
+}
+
+.valeur.nulle {
+  white-space: normal;
+}
+
+.resultat .succes {
+  display: flex;
+  align-items: center;
+  gap: var(--e1);
+  font-weight: 600;
+  animation: pose var(--d-ressort) var(--ressort);
+}
+
+h2:focus {
+  outline: none;
+}
+
+.groupe > ul {
+  display: grid;
+  border-bottom: 1px solid var(--ligne);
+}
+
+.groupe > ul > li {
+  max-width: none;
+  border-top: 1px solid var(--ligne);
+}
+
+.groupe > p {
+  padding-bottom: var(--e3);
+}
+
+.autre > summary {
+  min-height: var(--e7);
+  border-radius: 0;
+  font-weight: 400;
+}
+
+.autre .nom {
+  flex: 1;
+  min-width: 0;
+}
+
+.autre .avis {
+  font-weight: 700;
+}
+
+.autre app-paire {
+  display: block;
+  padding-bottom: var(--e4);
+}

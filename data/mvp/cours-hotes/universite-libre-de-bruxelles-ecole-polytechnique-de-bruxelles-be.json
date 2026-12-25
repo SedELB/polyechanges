@@ -1,0 +1,2849 @@
+{
+  "universite": "universite-libre-de-bruxelles-ecole-polytechnique-de-bruxelles-be",
+  "cours": [
+    {
+      "code": "ELEC-H201",
+      "titre": "Electricité et électronique",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-h201",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1. General introduction\n2. Electricity\n3. Technology of electronics\n4. Amplification (and op-amp circuits)\n5. Rectifiers (and rectifier circuits)\n6. Introduction to semi-conductors\n7. Transistors\n8. Introduction to digital electronics",
+        "plan": "Introduction to electronics, in a user's perspective",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-h201",
+          "consulteLe": "2026-12-23",
+          "sha256": "d4057bc1cfc2e4df0f98263555a27cef232ba23b3264b8a61c11b2aec84bcbc5"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "ELEC-H310",
+      "titre": "Digital electronics",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-h310",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Boolean algebra. Formal representation of logic functions in two-level logic (sum-of-products). Analysis and synthesis of combinatorial digital systems. Logic function simplification: Karnaugh maps and Quine Mc-Cluskey: prime implicants extraction and function synthesis. Examples of combinatorial systems: adders, encoders, etc. Analysis and synthesis of sequential logic systems. State encoding and state simplification. Asynchronous implementation. Race conditions & solutions. Flip-flop synthesis. Synthesis of synchronous sequential circuits with different flip-flops. Micro-processors microcontrollers architecture. Memory. Timers. Interrupts. Digital IO and communication. Analog IO. C programming language. Concrete examples of implementation.",
+        "plan": "Manual synthesis of combinatorial and sequential (asynchronous & synchronous) digital logic circuits; physical implementation of digital logic circuits; Practical implementation of embedded systems applications that combine hardware and software",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-h310",
+          "consulteLe": "2026-12-23",
+          "sha256": "158b520f3e5addcfc05037b4f4caa655cd0ed7cc1c81221ddaa97852d20ddc23"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-H401",
+      "titre": "Digital communications",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-h401",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "a {\ntext-decoration: none;\ncolor: #464feb;\n}\ntr th, tr td {\nborder: 1px solid #e6e6e6;\n}\ntr th {\nbackground-color: #f5f5f5;\n}\nMost existing communication systems (e.g., cellular networks, Wi-Fi, and optical fiber) rely on the exchange of digital information. This course aims to present the technologies currently deployed to support the very high data rates demanded by users. By the end of the course, students will have a solid understanding of the key techniques used in modern digital communication systems and will acquire the knowledge needed to design and implement a complete digital modem.",
+        "plan": "a {\ntext-decoration: none;\ncolor: #464feb;\n}\ntr th, tr td {\nborder: 1px solid #e6e6e6;\n}\ntr th {\nbackground-color: #f5f5f5;\n}\nThe course introduces the fundamental principles of digital communications. It develops the design of an optimal transceiver in the case where the propagation channel is affected only by additive white Gaussian noise (AWGN). It also examines Orthogonal Frequency Division Multiplexing (OFDM) as an efficient modulation technique for mitigating multipath propagation effects caused by wave reflections in the environment.\nStudents will learn to:\nUnderstand digital modulations such as PAM, PSK, QAM and FSK\nShape signals (root raised cosine filter)\nDesign the optimal transceiver when the propagation channel is only corrupted by white noise\nUnderstand its limitations when there is multipath propagation in the channel\nStudy OFDM as en effective modulation in case of multipath channel\nInvestigate the performance and complexity of the OFDM transceiver\nUnderstand the impact of synchronization errors on communication\nDesign time/frequency synchronization algorithms and combine them in a global structure\nStudy system performance using Matlab simulations",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-h401",
+          "consulteLe": "2026-12-23",
+          "sha256": "02e3b7d760e1db4f0628aecc8acf88a5def4d2e5bab192f31299caca5a4885dc"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-H409",
+      "titre": "Digital architectures and design",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-h409",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Basics of VHDL; FPGA architecture; Basic design flow; Concurrent and sequential statements; Signals, variables and advanced statements; Basics of simulation process and simulation kernel operation; State machines, complex design management; Analysis of circuit performance: timing, power and area",
+        "plan": "Learn to model combinatorial, sequential circuits and finite state machines in VHDL. Learn to handle FPGA design flow tools: design synthesis, implementation, and analysis of results. Understand various approaches towards design modelling, analysis and optimization.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-h409",
+          "consulteLe": "2026-12-23",
+          "sha256": "767f7af2697a9f8ebb2181a7a9bb481ed44db3fa70a56c7431e797ea46e1a0a0"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-H410",
+      "titre": "Real-time computer systems",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-h410",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1) Design methodology\nchoice of hardware and software\ndevelopment tools for the hardware (logical analyzers, emulators, monitors) and of for the software (simulators, debuggers)\n2) Real-Time Systems\nspecific characteristics\nreal-time software and operating systems\nreal-time debug\n3) Decentralized real-time architectures\nconcept of network\nnotion of industrial network and field busses\nindustrial communication standards (RS232, RS485)\nexamples of field busses (CAN, LONWorks, ProfiBus, ....)",
+        "plan": "To acquire the concepts required to the design of real-time embedded systems for process control or for data processing/transmission.\nAt the end of this course, the students will be able to\ndesign and write code in C running on a real-time operating system\nrecognize and follow the good practise rules to write and document this code\nunderstand the link between the high level C code and the machine code\nunderstand the low levels problems which can occur, as well as the limitations introduced by the microcontrollers\ndebug this code by using classical methods (like breakpoints and watch windows) and to realize their limits in real-time\nimplement real-time debugging (logic analyzer, debug tasks, code instrumentation)\nunderstand the basic concepts of data-processing networks, the particular requirements of real time data exchange, and how one can meet them by by a mixture for usual networks and field busses\ndistribute tasks on various processors and to define the objects of communication which they must exchange\ndebug a CAN network, using an network analyzer\nmake a choice among various hardware/software combinations and development tools for embedded applications\nGeneric competences\nResolution of technical problem by using the acquired knowledge and with a scientific and rigorous methodology\nTeam work\nTechnical and interpersonal communication",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-h410",
+          "consulteLe": "2026-12-23",
+          "sha256": "44988e0466f2ab4d4a1de375334192edc9419c78de6827021118e1edd8a6d02a"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-H415",
+      "titre": "Communication channels",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-h415",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Communication channel models - Wireless communication channels - Propagation models for mobile communications - Narrowband fast fading - Microwave links - Base station antennas",
+        "plan": "The student will be able to understand the physical modeling of communication channels, and to design communication links.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-h415",
+          "consulteLe": "2026-12-23",
+          "sha256": "2fd594e1920aaccecdfd2c504433d1123e7b1b74ff895f8a453f7130bf72a071"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-H417",
+      "titre": "Communication networks : protocols and architectures",
+      "credits": 5,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-h417",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "We will cover the first five chapters of Kurose & Ross book [1] in detail, working our way down the network stack from the application layer to the data-link layer. Concurrent with the lectures, you (in groups) will be building a functional TCP/IP netwroking architecture and code a client/server application (including the design of the software architecture, data structures, etc.). What you build will be ’real’ your code and 'real' networked system, i.e., a system made of routers, switches, wireless access points, network monitors, etc.\nAfter finishing the course, you will be able to do the following:\nUnderstand the Internet protocols\nBuild implementations of the Internet protocols\nGeneralize this knowledge to other networking protocols.\nBe a competent network and systems programmer.\nThink like a networking practitioner\nRead and judge articles on networking in trade magazines\nBegin to read and judge research and technical articles on networking\nCreate simplicity and reliability out of complexity and unreliability\nStructure and design software systems to achieve that simplicity and reliability\n[1] James Kurose and Keith Ross. \"Computer Networking: A Top-Down Approach\". 6th Edition, Addison Wesley, 2012.",
+        "plan": "This course introduces the underlying concepts behind networking using the Internet and its protocols as examples. There are three goals: (1) to give you an understanding of how networks, especially the Internet, work, (2) to give you experience with large scale systems, and (3) to teach you network programming.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-h417",
+          "consulteLe": "2026-12-23",
+          "sha256": "fba3248cce111eb8393a9c5f41f79f0ca49133952d020e33423f87b7ff16ba13"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-H422",
+      "titre": "Wireless communication channels",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-h422",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Narrowband wireless communication channels - Spatial characterization - Time characterization - Wideband wireless communication channels - SISO channel models - MIMO channels",
+        "plan": "The student will be able to understand in-depth physics of wireless channels and to build a wideband channel model",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-h422",
+          "consulteLe": "2026-12-23",
+          "sha256": "a428a7c2fc9f722cb9437a1f8883e1eae7487021ef74978610635b37db13a08d"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-H423",
+      "titre": "Mobile and wireless networks",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-h423",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The Internet of Things (IoT) and mobile communications are transforming the way we live and work. Applications ranging from logistics and smart homes to eHealth increasingly rely on small, wireless devices that continuously collect and transmit data. This course explores how such devices are programmed and how they communicate with each others and the backend cloud servers over the Internet.\nThe primary focus is on the software and network protocols that power mobile and embedded devices, along with a coverage of the security challenges inherent to wireless communication and IoT ecosystems.\nTopics covered:\nInternet of Things (IoT)\nMobile and Wireless networks\nMedium access controls and network-level protocols for resource-constrained devices\nArchitectures that support mobility\nSecurity fundamentals for wireless devices and IoT systems\nPrivacy (tracking, secure communications)\nIntroduction to mobile networks (2G - 5G).",
+        "plan": "Upon successful completion of this course, students will have learned:\nInternet of Things standards susch as Zigbee(IEEE 802.15.4), WiFi (IEEE 802.11), LoRaWAN\nStructure of current 2G/3G/4G cellular networks (including LTE) and the requirements of 5G cellular networks\nAnalyze routing and scheduling in complex mobile architectures and the Internet of Things\nAssess the security of mobile and wireless systems\nImplement an IoT system (programming and securing the communication)\nWe will also look at industry/research trends and discuss some innovative ideas that have recently been developed along with recent security attacks.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-h423",
+          "consulteLe": "2026-12-23",
+          "sha256": "eeeb4f6406bdd3ad858b792b69cc01a87a84e77315cf4be26ce2291df1c1f322"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-H473",
+      "titre": "Microprocessor architecture",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-h473",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "C and assembly language. CMOS scaling and limits of it when applied to computers. Multi-processors and their limits (Amdahl’s law). Von Neumann and Harvard architectures. Instruction Set Architecture. CISC/RISC computers. Pipeline execution. Execution hazards and solutions. In and out-of-order execution. Super-scalar architectures. Memory technologies (CMOS). Memory hierarchy. Cache memory & control. Virtual memory. SIMD execution model and program vectorization at compiler level. SIMD on Intel processors. Practical implementation of SIMD programs: image processing algorithms for SIMD. Parallel computing and programming models. Multi-threaded programming. Simultaneous multi-threading. Analysis of current Intel/SPARC/ARM architectures. Power & thermal management.",
+        "plan": "In-depth analysis of state-of the art microprocessor architectures for both high-performance and low-power applications. Students will master theoretical knowledge required to understand current trends in both CPU hardware design and practical usage at software level. Practical exercises are focusing on CPU modeling on various abstraction levels (C language but also assembly) and demonstrate advanced programming techniques (SIMD) that target architecture dependent optimizations and implementations.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-h473",
+          "consulteLe": "2026-12-23",
+          "sha256": "26660a613ea261b9b6071bb42b29ca1e0009bc99527a1eeb769ea5d1f0e2d165"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-H503",
+      "titre": "Artificial organs",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-h503",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course is divided into three major sections:\nImplant design and manufacture\nClinical use and safety\nPractical design and implementation of an artificial organ (student project)\nWith the clinical application as a goal, students will be designing the electronics, manufacturing and encapsulation the implant.",
+        "plan": "Students will engineer artificial organs, with aim to replace a natural organ, to duplicate or augment a specific function or functions so the patient may return to a normal life as soon as possible. In this regard, students will acquire skills to design, implement and assess active medical implants to reach these challenges, for current and future demands.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-h503",
+          "consulteLe": "2026-12-23",
+          "sha256": "5e9e77e9e3ad540601f9fe78b68c8e83160ce0e2ac760a3b60d7f8da04b4d018"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-H504",
+      "titre": "Network Security",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-h504",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "By the end of this course, students will be able to:\nExplain concepts related to applied cryptography, including plaintext, ciphertext, symmetric cryptography, asymmetric cryptography, and digital signatures, key management and deployment, integrity protection\nExperience the implementation and network standards behind the security of different cryptographic algorithms.\nAnalyze and implement common Internet vulnerabilities and attacks, defense mechanisms against network attacks, and cryptographic protection mechanisms.\nUnderstand the concepts and implementation of privacy-preserving systems",
+        "plan": "Provide a solid understanding of the design and analysis of network security architectures, protocols, and services. Most of these protocols are based on cryptographic primitives and can be used as building blocks for more sophisticated networked systems. During the course, we will perform an in-depth coverage of today's network security standards, their functionality and limitations e.g., SSL/TLS, Kerberos, IPsec, Radius, IEEE 802.1x, WPA, etc. Furthermore, the students will acquire a practical knowledge and experience in deploying, configuring, and analyzing current network security tools and protocols.\nWe will also discuss recent trends in network security attacks, and cyber-attacks in general, and analyze variety of attacks with in mind the legal, technology, and society impacts.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-h504",
+          "consulteLe": "2026-12-23",
+          "sha256": "05003834a44632eb5aca3bbf568b4e58f9faba4e614a0e8441f681dc284d13a1"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-H505",
+      "titre": "Advanced digital architecture",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-h505",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Design of advanced architectures under constraints of performance, low-power and cost. Systems-on-Chip, Multi-Processors Systems-on-Chip, Networks-on-Chip. Co-Design.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-h505",
+          "consulteLe": "2026-12-23",
+          "sha256": "47d0d6811717633483a48b6e03d0a4f951e998d7854ad2c666f81bf739a64941"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-H507",
+      "titre": "Photonic communication systems",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-h507",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course is about the properties of the main components of a photonic communication system, i.e. planar waveguides and optical fibers, passive optical components, optical emitters and receivers, as well as optical amplifiers. It deals with chromatic dispersion management, birefringence and polarization mode dispersion, as well as wavelength multiplexing techniques. The system aspect is studied through the bit error rate (BER) performance and the quality factor of point-to-point optical links; and through coherent optical systems. Finally, the course focuses on nonlinear effects in optical fibers relevant for fiber optic communications as well as devices based on nonlinear effects for all optical signal processing.",
+        "plan": "Objectives:\nTo master the basic components of ultrahigh bit rate mid- and long-haul telecommunication systems.\nLearning outcomes:\nThe student is able to summarize and describe:\no The physics and properties of optical waveguides;\no How optical fiber properties impact the performances of a telecomunications system;\no The principles and limitations of optical fiber amplifiers;\no The principle of emitters (source, modulator) and receivers (detector, design) used in optical telecommunication systems;\no How nonlinear effects impact the system performances.\nThe student is able to analyze and justify the design of modern point-to-point optical telecommunication systems.\nThe student is able to calculate the signal distortion due to linear effects between any points of a telecommunication system.\nThe student is able to evaluate the performances (bit error rate, quality factor) of an optical telecommunication system.\nThe student is able to design a system which meets specific requirements (wavelength, propagation distance, bit rate, BER).",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-h507",
+          "consulteLe": "2026-12-23",
+          "sha256": "e371150034b30a038c8ded028cce5f225e254a0028375b470b856f77904246f3"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-H509",
+      "titre": "Optimization-based Control Design",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-h509",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Complements on linear system theory; Dynamic programming; Design and properties of linear quadratic control; Kalman filter; LQG control; LMIs in Control, Optimal Multiobjective Control, Model Predictive Control",
+        "plan": "To introduce the general tools used in optimal control theory and to detail several uses of convex optimization tools (such as LMIs) in control. To give some details on some important Model Predictive Control schemes",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-h509",
+          "consulteLe": "2026-12-23",
+          "sha256": "e013b7505d56f1dfb2613b8e8542b2382e3cded9d5e4a1193434765eede9d1ba"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-H522",
+      "titre": "Wireless modem design",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-h522",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Wireless communication systems such as Wi-Fi are based on the exchange of digital data packets. These systems are constantly evolving to support the very high data rates expected by users, as well as new features such as precise location tracking of mobile devices indoors and environmental sensing. This course covers the various technologies incorporated into recent Wi-Fi modems.",
+        "plan": "The overall objective of this course is to:\nReview wave propagation phenomena such as phase delay, fading, and frequency selectivity;\nDesign a wireless communications, terminal localization, and environmental sensing modem that is robust against these degradations;\nImplement the communications, localization, and sensing system using MATLAB simulations and real-life signal exchange with hardware;\nSelect the parameters that provide the best trade-off between performance and hardware complexity.\nThe following topics will be covered in particular:\nSpace diversity, maximum ratio combining\nSpace-time block codes\nMIMO channel capacity, spatial multiplexing\nBeamforming, MU-MIMO precoding\nChannel coding, convolutional codes, LDPC\nIterative channel decoder\nMultiple access, CSMA, OFDMA\nLocalization, sensing and applications",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-h522",
+          "consulteLe": "2026-12-23",
+          "sha256": "d185a695048409da054cc8c8a5ecee0368e5e5cacfb8212d0b3dc745c6216254"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-H550",
+      "titre": "Embedded System Security",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-h550",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "- The information security landscape and the the role of safety, security, and data protection in embedded systems\n- Low-level vulnerabilities and defences in software and hardware\n- Vulnerabilities and defences in light-weight embedded systems\n- Automated detection, exploitation, and prevention of vulnerabilities in software\n- System security and secure hardware\n- Sustainability aspects in security and privacy engineering\n- Security assessment techniques",
+        "plan": "The objective of this course is to provide insights on systems security with a focus on embedded systems. We focus specifically on software security in the Internet of Things and in Control Systems, and how computing equipment that is embedded into these systems can be securely integrated in the context of distributed systems engineering. Students will learn what software vulnerabilities are, how these vulnerabilities are exploited, and what development methodologies and security technologies are available to build sufficiently secure embedded systems.\nThe course strives to link theoretical knowledge with current industry practice and will feature a few interventions from guest lecturers who highlight and discuss recent industry trends, as well as a number of exercises and self-study tasks to provide hands-on experience and to deepen the students' knowledge on more specialised subjects.\nThe course is open to engineers/computer scientists from different backgrounds: computer sciences, computer engineering, telecommunications, and others.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-h550",
+          "consulteLe": "2026-12-23",
+          "sha256": "f826e4de14d2cd4bfd08260afa2a43e4b87841d0cb865b91ada8ac35ff9ff681"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-H551",
+      "titre": "Sustainability and Ecological Economics of ICT",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-h551",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Sustainability frameworks, Sustainable Development Goals, planetary boundaries, ecological economics, and critical theory for computer scientists and electrical engineers\nSustainability across different aspects of computing: software engineering, equipment, security and privacy engineering\nImpact and life-cycle assessment for ICT products\nEuropean digital policy and sustainability",
+        "plan": "The objective of this course develop an understanding of ICT's pervasive and transformative role in modern economies, and the need for people who develop ICT products, including computer scientists and electrical engineers, to embrace approaches that lead to products that contribute to societal sustainability considering for dimensions of this term: human, social, economic and environmental sustainability. The course conveys basic concepts in sustainability theory, explores economic models behind the way ICT systems are currently developed and marketed, and dives into concepts of just sustainability, ecological economics, but also into technical aspects of designing and assessing the sustainability of ICT systems. Students will critically reflect on current practices and develop a toolbox that allows them to build upon in their future careers.\nThe course strives to link theoretical knowledge with current industry practice and will feature a few interventions from guest lecturers who highlight and discuss recent industry trends, policy development, as well as a number of exercises and self-study tasks to provide hands-on experience and to deepen the students' knowledge on more specialised subjects.\nThe course is open to engineers/computer scientists from different backgrounds: computer sciences, computer engineering, telecommunications, and others.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-h551",
+          "consulteLe": "2026-12-23",
+          "sha256": "cc86cdbac993a76e9c017ca21356046d2e519396cf15472e4062c7290ba4b7d6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y400",
+      "titre": "Analog electronics",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y400",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The goal of this course is to create a deep understanding of analog CMOS building blocks, ranging from elementary one-transistor circuits to circuits with a complexity level of operational amplifiers. Rather than focusing on calculations with network analysis techniques to derive circuit properties like gain, input or output impedance, the goal is to make interpretations, e.g. by means of feedback theory, that are the seeds to build intuitive insight in analog circuits. Having such insights enables to become creative at the circuit level and opens the door to a correct understanding of any other analog circuit. The students will be learned to design in a structured manner. The use of Matlab, in the lab sessions, will be helpful here. The lab sessions comprise the design of a CMOS circuit of the complexity of an operational amplifier. The emphasis is on structured design that should lead to a solid design plan, that will be coded in Matlab. Calculations of circuit properties using Matlab will be compared to simulation results of the circuit.\nThe different parts of the course are:\nOperation of downscaled MOS transistors\nInterpretation and modelling of weak, moderate and strong inversion, second-order effects due to downscaling of transistors (e.g. velocity saturation, short-channel effects). Hence, we go much further than the elementary\nquadratic model of a MOS transistor. Further, all elements of the small-signal equivalent circuit are considered.\nSmall-signal analysis of linear and weakly nonlinear circuits\nCalculation of transfer functions, interpretation of their poles and zeros\nNonlinear distortion: harmonic and intermodulation distortion, intercept and compression points, distortion in a cascade of nonlinear circuits\nNoise behavior of analog circuits\nThermal noise, shot noise and 1/f noise, calculations of noise in circuits\nFeedback in analog circuits\nImpact of feedback on gain, distortion, sensitivity to variations.\nDifferent feedback configurations\nCalculation of the loop gain including the effect of loading\nStability of feedback circuits\nElementary circuits\nAnalysis of elementary circuits (common source, common drain, common gate, source degeneration) in terms of feedback, interpretation of their operation, noise and frequency behavior.\nDiode-connected transistor, current mirrors, CMOS inverter, cascode stage\nDifferential circuits\nDifferential and common-mode gain, impact of mismatches, extension to mixer, comparator, frequency multiplier, oscillator with cross-coupled pair.\nOperational amplifiers and operational transconductance amplifiers\nDesign of the signal path and the biasing circuitry for several widely used topologies, such as the Miller-compensated one and a folded cascode one. Gain, frequency response, stability, common-mode gain, noise analysis will be considered.",
+        "plan": "After this course, students should be able to effectively design such circuits with properly sized transistors and well-chosen bias levels, taking into account realistic (= industrially relevant) specifications. This course enables students to become creative at the circuit level and opens the door to a correct understanding of any other analog circuit. In the lab sessions, leading to the sizing of a circuit such as an operational amplifier, students will learn to think about the sizing and bias level of each transistor. Going through such process in a structured way is helped here by coding the design reasonings and trade-offs in a Matlab script.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-y400",
+          "consulteLe": "2026-12-23",
+          "sha256": "1387981faf7a885535a5e023ce03a5d98a946ce7116cf1d35d82958f1a353c8a"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y404",
+      "titre": "Operating systems and security",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y404",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y411",
+      "titre": "High-frequency Electronics Design and Measurements",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y411",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y412",
+      "titre": "Image processing",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y412",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The fundamental grounds in digital image processing are set by linear algebra, digital signal processing and statistics. Due to insufficient knowledge of the imaged scene, it remains an art on top of a scientific discipline to highlight the relevant information or to extract it from images. This extracted information varies depending on the goals that are pursued or the application field (context) that is considered. This course is focused on processing of measured and discretized image data, without taking into account a priori contextual models of the scene.\nDetailed content:\n1) Global Image Transforms, Discrete Karhunen Loeve Transform - KLT; Proofs and Construction of KLT basis images; Application of KLT for Image Compression; Discrete Fourier Transform; Discrete Cosine Transform – DCT, application of DCT in image compression.\n2) Wavelet Transform; Time-Frequency Representations, uncertainty principle; Continuous Short-Time Fourier Transform; Continuous Wavelet Transform; Frames; The Multiresolution Representation; Integer Wavelet transform and the lifting scheme; Application Examples\n3) Image enhancement and image restoration: histogram operators, noise reduction with linear and non-linear filters, unsharp masking, pseudo-colouring, clipping, histogram stretching, image restoration.\n4) Image segmentation: Thresholding, Edge detection based on the gradient magnitude, Edge detection based on the zero crossings, Canny edge detection, Deformable contours and surfaces, Region based techniques (split-and-merge, watersheds, multi-resolution segmentation); Pixel/segment classification, unsupervised clustering (e.g. k-means).\n5) Mathematical Morphology: general theory for binary and gray value images, examples of operators, reconstruction filters, top-hat and bottom-hat filters.",
+        "plan": "The course introduces image representation principles and digital image processing algorithms, including image transforms, image enhancement and restoration, edge detection, image segmentation and image compression. The course describes generic techniques that find their application in a variety of fields, such as visual inspection, medical imaging, compression and transmission of images and video, multimedia applications, machine vision and remote sensing.\nWith this course, the student acquires the necessary skills and gathers an in-depth theoretical and practical knowledge up to a stage that he/she should be able to solve various image processing problems.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-y412",
+          "consulteLe": "2026-12-23",
+          "sha256": "3e0c69098b8bf175522e97c6882366faa26b2ea5253a6ebb26a52b3414c7e738"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y413",
+      "titre": "Signal theory",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y413",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y415",
+      "titre": "Software and engineering for embedded systems",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y415",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y416",
+      "titre": "Advanced Data Driven Modeling of dynamic systems",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y416",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y417",
+      "titre": "Nonlinear System Identification and Applications",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y417",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y418",
+      "titre": "Sensors and Microsystem electronics",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y418",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y430",
+      "titre": "Digital signal processing",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y430",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y503",
+      "titre": "Measurement and Data Driven Modelling",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y503",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y512",
+      "titre": "Computer vision",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y512",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y514",
+      "titre": "Sustainability : an interdisciplinary Approach",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y514",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Sustainability: an Interdisciplinary Approach (vub.be)",
+        "plan": "Sustainability: an Interdisciplinary Approach (vub.be)",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/elec-y514",
+          "consulteLe": "2026-12-23",
+          "sha256": "83a610b3338962f402041384082263f871e98398c5fb138cab3915a19f958d18"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y515",
+      "titre": "Nano-Electronics Devices & Technologies",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y515",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y516",
+      "titre": "Lasers",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y516",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y521",
+      "titre": "Laboratories in Photonics Research",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y521",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y535",
+      "titre": "Capita Selecta Telecom",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y535",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y541",
+      "titre": "Multiprocessors and Reconfigurable Architectures",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y541",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y543",
+      "titre": "Industrial Measurement Environments",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y543",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y546",
+      "titre": "Cryptography",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y546",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y548",
+      "titre": "Photonics",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y548",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "ELEC-Y591",
+      "titre": "Machine Learning and Big Data Processing",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/elec-y591",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-F101",
+      "titre": "Programmation",
+      "credits": 10,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f101",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "An introduction to the fundamental structures, writing, and analysis of programs in a high-level language, specifically Python.\nValues, variables, expressions, statements\nConditions\nIterations and sequences\nData structures: dictionaries and sets\nRecursion\nExceptions and assertions\nClasses and objects\nComplexity and asymptotic notation\nSearch and sorting algorithms",
+        "plan": "Upon completion of the course, students should be able to:\ndemonstrate a solid understanding of the basic concepts of Python, as well as read, understand, explain the functionality of, and analyze the effectiveness of existing programs\nanalyze a simple problem and propose an effective computational solution to solve it, and implement that solution in a program\nwrite correct and well-structured Python programs\nidentify test cases to validate these programs\nuse computational tools to support programming; utilize technical documentation",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f101",
+          "consulteLe": "2026-12-23",
+          "sha256": "75b37501dee13913662a47fd6ceb4d5058ca79f3e1cf98cf382b03ac1c7558f2"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F102",
+      "titre": "Fonctionnement des ordinateurs",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f102",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The content of the course is freely inspired from the book Structured computer organization, 5th edition, Andrew Tanenbaum, Prentice Hall. It presents a view of computer architecture that is structured into layers of abstraction, from the low-lelve hardware layer to the high-level software layer.\nThe course syllabus is thus:\nIntroduction: What is a computer, what are its essential components and what are their rol ? How is information represented in a computer (binary coding) ?\nNumerical circuits and Boolean algebra: how can Boolean algebra be used to realise computations, and how can this algebra be implemented by means of electronic circuits ?\nMicroinstructions: What is the minimal set of instructions that the CPU must be able to execute, and how to implement them by means of the circuits studied in the previous chapter ?\nMachine language: What is the typical full instruction set of a CPU, and how to execute these instructions in terms of microinstructions ?\nOperating Systems: Which services do they offer to the user, and how are they implemented by machine instructions ?\nThese theoretical principles are completed by some elements of the history of computing, that illustrate the concepts, and help the students to abstract from their daily experience of computers.",
+        "plan": "The main objective is to provide the students with a global view of the techniques and principles at work in the design, architecture, and functionning of computers. The concepts are kept as general as possible, and apply to most computer systems, present and past.\nThe introduction of purely technological concerns will thus be avoided as much as possible (although some of them will be presented for the sake of example).\nThe expected learning outcomes are:\nThe student should be able to explain the fundamental principles studied at the course, and their relationships with each others, in order to sketch a global view on the functionning of a computer, from the hardware level to the software level.\nThe student should be able to apply these concepts to concrete cases, and to recognise them in practical cases, i.e. drawing the link between theory and current practice.\nAs an example, the student will not be expected, for instance, to explain the details of a given CPU from a given manufacturer. However, the student should be able to explain what a CPU is, what are its basic components, what is its role in the computer, how it interacts with other components, and so forth. The student should also be able to recognise the main principles of a CPU when confronted, for instance, to the description of an actual example of CPU, and to explain how these theoretical principles have been put into practice.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f102",
+          "consulteLe": "2026-12-23",
+          "sha256": "cc9fc5cb4862a6ac709392958254f5868738fdf714f9c6ed8163000d77cdc0a7"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F103",
+      "titre": "Algorithmique 1",
+      "credits": 10,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f103",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "(1) data structure: definitions and implementations of lists, stacks, queues, trees, heap, graphs ... as abstract data types.\n(2) programming methodecursivity, quicksort, heapsort, backtracking, hashing, introduction to dynamic programming, ...",
+        "plan": "algorithmic approach of data structure and abstract data types",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f103",
+          "consulteLe": "2026-12-23",
+          "sha256": "280d6a3087545bb809b4a7ab1d1f2a583eaa022b1f4eb5b5d254417225ab18e3"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F105",
+      "titre": "Langages de programmation 1",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f105",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Concept of programming language and compilation/interpretation\nStatements (high and low level), expressions and programming style\nType systems and fundamental types\nDeclarations, scope and conversions\nCompound types (POD)\nFunctions and modules (parameters passing, stack frame)\nAbstract data types (encapsulation) - Construction, copy…\nCodifications and standards",
+        "plan": "General concepts\nApplications to various languages (particularly C++ and Python)\nUnderstanding of translation process from program source to binary code.\nLearning of C/C++ (procedural aspects, without Object Oriented design).",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f105",
+          "consulteLe": "2026-12-23",
+          "sha256": "5b51ef00998101a3cef7cf1619d9abee297b4599d7d3e43e2e3fb5cb4374883a"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F106",
+      "titre": "Projets d'informatique 1",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f106",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Programming projects, in Python. The projects are individual.",
+        "plan": "This project aims at being interdisciplinary :\n- Knowledge studied in the course of programming, languages, algorithms or mathematics will be needed\n- Students will have to learn some new tools by themselves.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f106",
+          "consulteLe": "2026-12-23",
+          "sha256": "3b2cb4850b19aa84c4ac54b651a8071979dc71535c6a132a55fbb00221add448"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F201",
+      "titre": "Systèmes d'exploitation",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f201",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "How does a UNIX kernel work, and how to use such a system to build a distributed application.",
+        "plan": "1. Understand how modern operating systems are composed and operate in order to offer applications and users a simple and efficient abstraction which hides the inherent complexity of the hardware (processors, cores, screens, network interfaces, memories, disks, etc.) ). The student will have to understand the generic conceptual mechanisms (i.e., not specific to a particular operating system). 2. The student will have to understand how these concepts are concretely implemented in a target operating system (eg, Linux). 3. Provide the student with the tools necessary for the development of “multi-process” and “multi-thread” applications close to the operating system that use its APIs (ie, “system calls”) in a high-level host language (C for example for Linux). 4. Being able to write \"scripts\" with the basic operating system commands in one of the shell scripting languages.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f201",
+          "consulteLe": "2026-12-23",
+          "sha256": "ca1a3ac7bd99651c0083e7eae513b8a3d548af0f6c3da2c2425dc0187185f929"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F202",
+      "titre": "Langages de programmation 2",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f202",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Programming languages evolution and categories.\nObject oriented topics: encapsulation, abstraction, genericity (templates), composition, single and multiple inheritance, overloading, overriding, polymorphism, static or dynamic linkage, exceptions, metaprogramming, threads.\nIn depth study of C++\nComparison with other languages.",
+        "plan": "Capacity of self-study of programming languages. Use and understanding of general concepts of programming languages. Student would be able to use object oriented programming style in C++ and their standard library.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f202",
+          "consulteLe": "2026-12-23",
+          "sha256": "6fa90b9b5a25ab79c79e31c2fb6d9fd7345ed202ad3c10f525e997a531b6f7cd"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F203",
+      "titre": "Algorithmique 2",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f203",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Algorithm analysis and case study: Union-Find data structure\nMerge sort, quicksort\nPriority queues and heapsort\nBalanced binary search trees\nGraphs: traversal and cycles\nStrongly connected components\nSpanning trees\nShortest paths\nDynamic programming\nFlow algorithms\nIntroduction to linear programming",
+        "plan": "On completion of this course, students will be able to conceptualize algorithmic methods and structures, optimize algorithms and data structures, and solve fundamental graph-theoretic problems using appropriate algorithms.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f203",
+          "consulteLe": "2026-12-23",
+          "sha256": "5af4524776aab47a6181ccf810e0e3f3f9d14241ec809a75c88d0bc8b28af832"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F204",
+      "titre": "Analyse et méthodes",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f204",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Concepts of object orientation in analysis. UML: Use case, class, sequence, collaboration, states and activity diagrams. Introduction to code quality and to unit testing.",
+        "plan": "Understand the analysis methods, the quality of code and the true value of object orientation.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f204",
+          "consulteLe": "2026-12-23",
+          "sha256": "f6cf48ae934e408032269d1fec390ebac3d166a3fc89e6bbf319290c0b5d23fe"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F205",
+      "titre": "Calcul formel et numérique",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f205",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "(1) Notion of model, numerical problem and algorithm, (2) numerical errors and computer representation of real numbers, (3) direct and iterative methods for linear systems, (4) solving nonlinear equations of one variable (5) interpolation (6) curve fitting (7) numerical solving of ordinary differential equations.",
+        "plan": "Study of numerical methods for problem solving in mathematical analysis and their application to real problems. Introduction to computer tools for numerical analysis (MATLAB). Introduction to the notion of numerical error and theoretical problems of stability and convergence of numerical algorithms.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f205",
+          "consulteLe": "2026-12-23",
+          "sha256": "3a5ac9e8dd72ff645e364bd865d9c41c1acaf3c5c15d128e97af47de026970ab"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F209",
+      "titre": "Projets d'informatique 2",
+      "credits": 10,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f209",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F210",
+      "titre": "Science de données et optimisation",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f210",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Data science can be defined as the set of methods and tools used for analyzing, visualizing, and interpreting data. This course aims to provide the statistical and methodological foundations required for data exploration and analysis, along with an introduction to optimization techniques for large-scale data.\nMore details are provided on the French version of this page.",
+        "plan": "See the French version.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f210",
+          "consulteLe": "2026-12-23",
+          "sha256": "00fe571dbf3841e78d7f0f7c420f1659d559ed0cc5a27e25d17ef71007f854a0"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F302",
+      "titre": "Informatique fondamentale",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f302",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Boolean logic: syntax, semantics, satisfiability testing algorithms, natural deduction, resolution.\nProblem reduction, particularly reduction to the Boolean satisfiability problem, and the use of SAT solvers.\nFirst-order logic: syntax, semantics, resolution, natural deductin, problem modeling in first-order logic, and use of solvers.\nFinite automata and regular expressions.\nLimits on the automatic/algorithmic reasoning in logic.",
+        "plan": "This course aims to familiarize students with the fundamental concepts of computer science: logic and its applications, proof systems, problem reduction, complexity, computability, computational models, program correctness. The course provides a general introduction to these notions and does not replace more advanced Master-level courses, particularly those on computability and complexity.\nFor problem reduction, the course will focus especially on the Boolean satisfiability problem, for which many solving tools exist.\nBy the end of this course, students should:\nUnderstand the basic notions covered,\nBe able to model and formalize concrete computer science problems, especially in logic,\nBe able to formalize mathematical properties,\nMaster classical deduction rules for proof formalization.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f302",
+          "consulteLe": "2026-12-23",
+          "sha256": "db7503c469247ef5be7f4c4b4045d8178ea9f2e3e785c1a8f011d350b1e8f724"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F305",
+      "titre": "Modélisation et simulation",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f305",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "1) Introduction to modelling and simulation 2) introduction to dynamical systems 3) Discrete-state and discrete-time systems 4) continuous time dynamical systems 5) continuous linear systems 6) nonlinear continuous systems 7) discrete-time systems 8) Monte Carlo simulation 9) discrete-event simulation",
+        "plan": "Introduction to the notions of modelling and simulation of dynamical systems and their application to real problems. Introduction to the tools (Simulink) and languages for computer simulation.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f305",
+          "consulteLe": "2026-12-23",
+          "sha256": "f2cb6eb6df7a39922e68a92dd2b217f4362cbf53df17f65d1354f22008124638"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F307",
+      "titre": "Génie logiciel et gestion de projets",
+      "credits": null,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f307",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course digs into the fundamental concepts of software engineering and project management. The central theme of the course is on flexible, reliable and maintainable software. The realization of a software project by the students is a necessity for this course. The theoretical part of the course will support the project and allows the students to accomplish the project successfully.\nThe theoretical part is divided into three themes: Software Processes, Project Management and Program Design. The first theme deals with agile methods, quality assucrance, configuration management and systematic testing. The second theme introduces the basic principles of project management, i.e., risk management, project objectives, project scope, planning and planning problems and techniques for estimation. A third theme is devoted to the introduction of design patterns and refactoring techniques. Each theme is concluded by a seminar presented by a speaker working in an IT company.",
+        "plan": "The final objectives of the course are:\nThe student needs to be able to design and develop a software project together with other students using an agile methodology.\nThe student needs to be able to defend and present the different design choices and the code\nThe student needs to be able to summarize, enumerate and exemplify the general software engineering principles, the software engineering processes, the project management principles, design patterns, refactorings, design, tests and software engineering and project management quality.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f307",
+          "consulteLe": "2026-12-23",
+          "sha256": "cca48a586976bc6815e80bc40cad9feede263e633740b3cc6189d0013c793a39"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F308",
+      "titre": "Projets d'informatique 3 transdisciplinaire",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f308",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Interdisciplinary projet in computer sciences (see the detailed description by switching the page to French).",
+        "plan": "The objective of this course is to learn to work on a concrete scientific subject and to learn to communicate the results.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f308",
+          "consulteLe": "2026-12-23",
+          "sha256": "95d9a4be407fc21b7095700ac0a866422817c557b5453c61dd0677d15c821478"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F309",
+      "titre": "Administration de systèmes",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f309",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F311",
+      "titre": "Intelligence artificielle",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f311",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course will introduce students to the fundamentals of artificial intelligence. Four themes will be covered:\nSearch and Planning; addressing topics such as informed search, CSP and local search, games, and adversarial search.\nProbabilistic Reasoning; with an emphasis on Bayesian networks, their structure, and how to perform inferences.\nDecision Making Under Uncertainty; with topics such as Markov decision processes and reinforcement learning.\nMachine Learning: Which will be discussed in general, as well as several methods, such as the Naive Bayesian classifier and perceptrons.",
+        "plan": "With this course, students should have sufficient knowledge and technical skills to work on AI-related projects and succeed in AI-related courses in the ULB Master CS program and other universities.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f311",
+          "consulteLe": "2026-12-23",
+          "sha256": "6e929d31252fd2e2e9c992f729f43594677cf5d9fcc179d0b7c00cdc10f2b279"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F312",
+      "titre": "Théorie(s) de l'information, du codage et de la sécurité",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f312",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-F403",
+      "titre": "Introduction to language theory and compiling",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f403",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Formal Langages and grammars. Chomsky classification. Regular expressions. Automata (finite pushdown, Turing machine). Compiler, lexical analyser, parser. Descending and ascending parsers: LL(k), LR(k), LALR(k). Semantic analysis, typing systems and code generation.",
+        "plan": "The learning outcomes are:\nto master basic language theory (language, automata, grammars, non-determinism, associated algorithms)\nto be able to explain those notions in an intuitive manner, but also using the adequate mathematical formalism\nto master the basics of compilers\nto understand and to be able to justify Chomsky hierarchy\nto master the theory behind top-down and bottom-up parsers (including LL and LR grammars)\nto be able to apply all the theoretical notions by specifying and writing a small compiler that interfaces with the internal language of LLVM",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f403",
+          "consulteLe": "2026-12-23",
+          "sha256": "cc3fe574d027812ce3d12cd89b0e828e4d28f6fab5321fffbcb4b2628e2d73d1"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-F404",
+      "titre": "Real-Time Operating Systems",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f404",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Real-time operating systems including real-time scheduling, distributed operating systems, distributed algorithms, parallel algorithms",
+        "plan": "Study Advanced Operating Systems Concepts",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f404",
+          "consulteLe": "2026-12-23",
+          "sha256": "84ec4a4d85f4578a2a9465443339f098e735de4bdb465cc25badb7a54691b1ed"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-F405",
+      "titre": "Introduction to cryptography",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f405",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Historical aspects of cryptology. Kerckhoffs' principle, Shannon entropy, the one-time pad and perfect secrecy.\nSymmetric cryptology: confidentiality and integrity. Notion of mode, primitive, security game. Block cipher-based cryptography, stream ciphers, permutation-based cryptography. Description of some block ciphers including AES. Cryptographic hash functions.\nAsymmetric encryption, KEMs, signatures. RSA and factorisation, El Gamal and the discrete log, Diffie-Hellman. Introduction to post-quantum cryptography.\nNotion of certificate.",
+        "plan": "To understand the fundamental concepts of cryptography. To understand the common cryptographic algorithms and protocols. To know the usage limits and interoperability constraints of these different mechanisms.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f405",
+          "consulteLe": "2026-12-23",
+          "sha256": "5856121bb30540c777cc982ef74a1c22a811fd6b8d99a50274c5b472f2e01eb4"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-F408",
+      "titre": "Computability and complexity",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f408",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Notion of problem and its relation with the notion of language -Notion of algorithm and its formalization into Turing machines -Recursive functions -The class of recursively enumerable languages -The class of recursive languages -The notion of reduction between problems -The class P -The class NP -Other complexity classes",
+        "plan": "The course aims to familiarize students with some fundamental concepts of computer science, namely the theories of decidability and complexity.\nBy the end of the course, students should be able to rigorously define these notions (along with the necessary mathematical tools to reach these definitions: Turing machines, the notion of reduction, etc.), illustrate them with concrete examples, explain their significance, and describe their practical applications. For example, students will be expected to understand and explain a complexity proof not covered in class, or to adapt a proof seen in class to a variation of a problem studied during the course.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f408",
+          "consulteLe": "2026-12-23",
+          "sha256": "059438775a8eb06ed940907ef37d417e995bc6a0f55871d3a725fbc105695c57"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-F409",
+      "titre": "Foundations of multi-agent learning",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f409",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course addresses the question how agents learn to act in environment where there are other agents also learning how to act. Hence it is a course on multi-agent learning.\nWe address this question from the perspective of the learning or adaptation algorithm, which can be\nthe perspective of an individual agent, where learning how to act occurs internally,\nthe perspective of the collective, where one examines how the distribution of agent behaviours changes over time.\nEssentially we focus in the first perspective on the basis and state-of-the-art of multi-agent reinforcement learning and in the second perspective on evolutionary dynamics. In the first 5-6 weeks of this course, the basis of game theory, evolutionary dynamics and multi-agent RL are explained\nIn the second part we dive into a number of more advanced topics to expand the knowledge in these topics and to prepare you further for the exam work.\nAt the end of each theory session, if feasible, you will have the chance to play with some simple coding examples. These sessions will also introduce assignments, which you need to complete at home and that will be graded individually. The exam is the reproduction of a paper on the topic, for which you will provide a report, code and a presentation in the exam session.",
+        "plan": "The aim of the course is to introduce the students to the field of learning in individual agents and learning in populations of agents and to prepare them for a Master thesis in these research areas.\nHe or she will learn the basic principles of both domains, the mathematical and computational methods and the typical problems they are trying to solve.\nThe students will also obtain a basic understanding of (evolutionary) game theory which will allow them to understand the standard literature in that field and the relevance of this domain to learning in general.\nThe students will obtain the skills to address independently problems within these fields. In addition, they will be capable of presenting their work to an audience of specialists and non-specialists.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f409",
+          "consulteLe": "2026-12-23",
+          "sha256": "2050b073bbedff0222817b6d05d2a6b082e014be7b6a65f7a11542fca510dfc4"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-F410",
+      "titre": "Model-based Design of Embedded Systems",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f410",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Embedded systems. Timed and hybrid automata. Introduction to control theory. Program proofs. UppAal, PhaVer, nuSMV, and/or XCos tools.",
+        "plan": "The aim of this course is to make students aware of the specific challenges of embedded systems and to familiarize them with both theoretical and practical solutions that address these constraints. Emphasis will be placed on the importance of the model-based development approach, in which rigorous system models are used to ensure that requirements are correctly satisfied.\nBy the end of the course, students should be able to design and implement an embedded system following the model-based design approach. In particular, they should be able to carry out a rigorous analysis of a given problem while taking into account the specific characteristics of embedded systems (limited resources, critical nature of the system, etc.). This analysis will involve modeling the system using the theoretical tools introduced during the course.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f410",
+          "consulteLe": "2026-12-23",
+          "sha256": "d78abc917b69b2b2bf6eacb749ad8f9e8582b73b69aece35a176982cb8a37e65"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-F412",
+      "titre": "Formal verification of computer systems",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f412",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction: notion of specification and formal verification.\nLabeled transition systems, automata, and temporal logics (LTL and CTL).\nSafety and liveness properties.\nBehavioral equivalence and reductions.\nTimed automata.\nMarkov chains and Markov decision processes.",
+        "plan": "Study of the techniques and existing tools to formally specify and verify critical systems.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f412",
+          "consulteLe": "2026-12-23",
+          "sha256": "c38caa1918ba1ce436d28086e35b6adb3a6268f1f1bec4489d5a722ff96bf05e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-F413",
+      "titre": "Randomized algorithms",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f413",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course focuses on Randomized Algorithms: Las Vegas and Monte-Carlo algorithms, examples : Minimum cut, binary space partitions\nRandomized complexity classes\nGame-theoretic techniques and Yao's Min-max principle\nMoments and deviations : Randomized selection, coupon collector\nChernoff bounds\nRandomized data structures and hashing",
+        "plan": "An understanding of the theoretical foundations of randomness and probabilities in the design of efficient algorithms, and a hands-on experience on the programming of randomized algorithms.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f413",
+          "consulteLe": "2026-12-23",
+          "sha256": "a094ee3fa2ecc25e72d21af2751f016feb5d98e486fa4c043f0901ee844d69f1"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-F420",
+      "titre": "Computational geometry",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f420",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course studies some fundamental problems in computational geometry and several algorithmic concepts that can be used to solve them. Among the topics we will cover: Convex hulls, polygon triangulation, Delaunay triangulations, Voronoi Diagrams, arrangements, projective duality, geometric optimization, linear programming, range searching, point location and other geometric data structures.",
+        "plan": "To learn basic concepts in computational and combinatorial geometry. How to design efficient algorithms and data structures to solve geometric problems.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f420",
+          "consulteLe": "2026-12-23",
+          "sha256": "71a92bd3962f815d32a92765dfcea71e43c29c1aa2766b85d122620f3601489e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-F422",
+      "titre": "Statistical foundations of machine learning",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f422",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "(1) Foundations of statistical modelling, (2) parametric estimation, (3) nonparametric estimation and resampling, (4) supervised learning ( model selection, variable selection), (5) algorithms for regression (neural networks, local learning, (6) classification algorithms (KNN, Naive- Bayes, SVM), (vii) applications of machine learning (data mining, text mining, web mining)",
+        "plan": "Statistical machine learning is the discipline which aims at extracting knowledge and inferring predictive models from observed data. The course will focus on the statistical notions (like bias, variance, regression, validation) which are necessary to create, identify and assess a predictive model. This course aims to find a good balance between theory and practice by situating most of the theoretical notions in a real context with the help of illustrative case studies (from biology, finance, medicine) and real datasets.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f422",
+          "consulteLe": "2026-12-23",
+          "sha256": "20f383cba6559cb766e041d2d79270019cfd0c02f91ff9d33c409a6335c26435"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-F439",
+      "titre": "Methods in Bioinformatics",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f439",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course provides an introduction to computational methods applied to biological questions. After an introduction to the computational biology domain, the notion of sequence alignment, motif discovery, and protein structure will be detailed. A particular emphasis will be put on notions related to protein structure prediction and methods related to DNA and RNA sequencing data analysis.",
+        "plan": "This course focuses on computational biology. The goal of this course is to provide students with the necessary skills: i) to understand computational biology research, ii) to grasp the workings of some of the key algorithms that were developed to solve particular problems in molecular biology, iii) to understand the role of different computational methods in solving these problems, iv) to know where certain molecular data can be found and how to combine this, v) to be able to develop a project that tries to solve some problem in this domain. In addition, this knowledge will allow you to understand the literature on bioinformatics and computational biology.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f439",
+          "consulteLe": "2026-12-23",
+          "sha256": "8b2364d6d7887d55ad8f472b829c54f9de6266a508ea45130d83b590376d3e24"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-F440",
+      "titre": "Algorithms for big data",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f440",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Algorithms for big data. Classical algorithm analysis and core techniques (hashing, sorting). Bloom filters, sketching, streaming, dimensionality reduction reduction, locality sensitive hashing, clustering, algorithms for external memory and cache-oblivious models.",
+        "plan": "Students will learn a variety of algorithmic techniques, their application and analysis.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f440",
+          "consulteLe": "2026-12-23",
+          "sha256": "b6ca0f8e76d35fbfbf76c4d2e02d7b150f9c223c584fb479642b5d0baaf0fddc"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-F514",
+      "titre": "Protocols, cryptanalysis and mathematical cryptology",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f514",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Some topics among the following ones will be covered\nIntroduction to e-voting\n\"Provable security\" approach in cryptography\nHomomorphic encryption\nZero-knowledge protocols\nCryptanalysis\nPost-quantum cryptography\nSide-channel attacks\nCryptography in industry\nSecure cryptography implementation\nIn addition, students will select and work on a topic of their choice during the term.",
+        "plan": "Modern cryptology and cryptanalysis tools; design and analysis of cryptographic primitives and protocols.\nCritical analyzis of some current issues in the field.\nResearch methods in cryptology.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f514",
+          "consulteLe": "2026-12-23",
+          "sha256": "0ead89911ed5f0d022bdcf78ea08d8a84ff4b7d43e874af2e79b0ce385ebcab1"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-F520",
+      "titre": "Advanced topics in Artificial Intelligence and Machine Learning",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f520",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-F521",
+      "titre": "Graph theory",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-f521",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introductory course to graph theory. Topics covered include:\n- Matchings in bipartite and non-bipartite graphs;\n- Connectivity (Menger's theorem, the structure of 2- and 3-connected graphs);\n- Planar graphs (plane graphs, Euler's formula, Kuratowski's theorem);\n- Coloring (coloring planar graphs, vertex- and edge-colorings, perfect graphs);\n- Structural graph theory (treewidth, minors);\n- Extremal graph theory;\n- Random graphs;\n- The probabilistic method.",
+        "plan": "Graphs are simple and ubiquitous structures. The course aims at providing the student with the basics of graph theory, in a mathematically sound way.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-f521",
+          "consulteLe": "2026-12-23",
+          "sha256": "16276e031c96bb8cefb87c8c9852a4905f16f46367d0d23fd5fb0dd5bf306c23"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H303",
+      "titre": "Bases de données",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h303",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Database Management Systems. History of Database Technology. Entity-Relationship Model. Relational Databases. From Entity-Relationship to Relational Schemas. Relational Algebra. Relational Calculus. SQL. Relational Normalization.",
+        "plan": "The course prepares students for the tasks of design, implementation, and manipulation of relational databases.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h303",
+          "consulteLe": "2026-12-23",
+          "sha256": "8d98e6b338cae689850de10f07d9b1b51a7fc7a0fa520928c43042a78b0c56e2"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-H410",
+      "titre": "Techniques of Artificial Intelligence",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h410",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course provides an introduction to both classical and modern approaches in Artificial Intelligence (AI). While recent breakthroughs in Machine Learning and Deep Learning have brought AI into the spotlight, the field encompasses a much broader range of techniques and ideas. The course covers the following topics:\nAgent and Search\nConstraint Satisfaction Problems\nAdversarial Search and Uncertainty\nMarkov Decision Processes\nReinforcement Learning\nBayesian Networks\nNaive Bayes and Decision Trees\nNeural Networks\nLarge Language Models\nResponsible AI",
+        "plan": "The primary goal of the course is to give students a comprehensive overview of AI, covering foundational concepts as well as current trends. In addition to theoretical understanding, students will gain hands-on experience through practical exercises and a software project.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h410",
+          "consulteLe": "2026-12-23",
+          "sha256": "979de9fa1310615f6c335adc65c46eac056413175bbb859801ba5ea3d4b0cbc6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H413",
+      "titre": "Heuristic optimisation",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h413",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Computationally hard problems arise in many relevant application areas of computational intelligence such as computer science, operations research, bioinformatics, and engineering. For many such problems, heuristic search techniques have been established as the most successful methods. In this course I will introduce and discuss heuristic optimization techniques with a main focus on stochastic local search techniques, which are the most relevant heuristic techniques. The course will illustrate the application principles of these algorithms using a number of example applications ranging from rather simple problems of more academic interest to more complex problems from real applications. A significant focus in the course will be also on relevant techniques for the empirical evaluation of heuristic optimization algorithms and the issues that arise in their development. Hands-on experience with these algorithmic techniques will be gained in accompanying practical exercises.",
+        "plan": "The main objective is to give students theoretical and practical knowledge of how to tackle effectively difficult optimization problems with heuristic techniques, in particular, stochastic local search methods. In more detail, the goals are\n- learn about heuristic optimization techniques\n- learn how these can be used to tackle combinatorial optimization problems\n- learn how to analyze heuristic algorithms empirically.\n- obtain hands-on experience with the implementation and the application of heuristic techniques.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h413",
+          "consulteLe": "2026-12-23",
+          "sha256": "255068441be3929455d33e72151e888bbcc2e21e1a7e22bd9adff6ed7c64052e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H414",
+      "titre": "Swarm Intelligence",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h414",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Swarm intelligence is the discipline that deals with natural and artificial systems composed of many individuals that coordinate using decentralized control and self-organization. In particular, the discipline focuses on the collective behaviors that result from the local interactions of the individuals with each other and with their environment. Examples of systems studied by swarm intelligence are colonies of ants and termites, schools of fish, flocks of birds, herds of land animals. Some human artifacts also fall into the domain of swarm intelligence, notably some multi-robot systems, and also certain computer programs that are written to tackle optimization and data analysis problems. The course will present a number of swarm intelligence systems and will give the opportunity to experiment with them.",
+        "plan": "To let students have a basic understanding of swarm intelligence principles. Learn how to solve an optimization problem and control a swarm of robots using a swarm intelligence technique.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h414",
+          "consulteLe": "2026-12-23",
+          "sha256": "eeef2ce86903aef436056953a9ab81f33069f2e725bda3e0c14975af66041daa"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H415",
+      "titre": "Advanced databases",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h415",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Active databases. Temporal databases. Object-oriented databases. Deductive databases. XML databases.",
+        "plan": "The course introduces the concepts and techniques of some innovative database applications. In particular, the course covers (1) new technological developments, such as object-orientation and distribution, and (2) the management of new data types such as temporal or spatial data.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h415",
+          "consulteLe": "2026-12-23",
+          "sha256": "3772e8298cf451b6ee35b18852046e0768c1c72b34afacb80f47999cd3a363a7"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H417",
+      "titre": "Database systems architecture",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h417",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course transforms you from a database user into a database programmer. No, not a programmer who connects from java or python to a database and uses it, rather a programmer who builds a database management system DBMS. From a user point of view, a DBMS is a software that stores data, so that it can later be queried in SQL. It is also expected among others that the DBMS will maintain the data security, manage the access rights, respond quickly, and handle concurrent reads and writes - all being done automatically. Database systems reached unprecedented success in abstracting away the complexities of data management and hiding them from users. Users only describe their data needs in SQL without any knowledge of how the data is physically organized.\nThis course explores the components of a DBMS that makes this data isolation possible. The course will cover the following topics:\nQuery Execution\nRefreshing SQL and Relational Algebra\nQuery Optimization\nIndexes\nCost-based optimization\nCrash recovery\nConcurrency control\nDistributed databases",
+        "plan": "In contrast to a typical introductory course in database systems where one learns to design and query relational databases, the goal of this course is to get a fundamental insight into the implementation aspects of systems designed to manage and process large amounts of data. Our objective in this respect is two-fold. (1) To gain the background required to design and implement future data management and processing systems and (2) to gain an understanding of how performance of practical data management systems can be tweaked.\nIn particular, we take a look under the hood of relational database management systems, with a focus on query and transaction processing.\nUpon successful completion of this course, the student is expected to master the following competences :\nTranslating a given SQL expression into the Relational Algebra\nImproving a relational algebra expression by, where possible, removing redundant joins in select-project-join subexpressions\nImproving a relational algebra expression by, where possible, (a) replacing cartesian products by joins ; and (b) pushing selections and projections\nDescribing and being able to implement traditional secondary-memory index structures (BTrees, Hashing)\nBeing able to describe and demonstrate the shortcomings of traditional index structures with respect to multi-dimensional search keys. In addition, being able to describe and implement the studied multidimensional indexes\nGiven a logical query plan and given base statistics about the size and distributions of the database relations, constructing a heuristically optimal physical query plan, by estimating the sizes of the intermediate results and correspondingly comparing the possible implementations. When joins can be reordered, choosing the order with the least cost.\nDescribing and being able to implement Abstract Data Types in extensible database systems\nDescribe data and query distribution mechanisms, and being able to configure and run a distributed database system",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h417",
+          "consulteLe": "2026-12-23",
+          "sha256": "9e4a7bda6f07ec01cbf85faa4e11b91d8e96b56be892d5460d52f625f37618a5"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H419",
+      "titre": "Data warehouses",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h419",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Relational and object-oriented databases are mainly suited for operational settings in which there are many small transactions querying and writing to the database. Consistency of the database (in the presence of potentially conflicting transactions) is of utmost importance. Much different is the situation in analytical processing where historical data is analyzed and aggregated in many different ways. Such queries differ significantly from the typical transactional queries in the relational model:\nTypically analytical queries touch a larger part of the database and last longer than the transactional queries;\nAnalytical queries involve aggregations (min, max, avg, …) over large subgroups of the data;\nWhen analyzing data it is convenient to see it as multi-dimensional.\nFor these reasons, data to be analyzed is typically collected into a data warehouse with Online Analytical Processing support. Online here refers to the fact that the answers to the queries should not take too long to be computed. Collecting the data is often referred to as Extract-Transform-Load (ELT). The data in the data warehouse needs to be organized in a way to enable the analytical queries to be executed efficiently. For the relational model star and snowflake schemes are popular designs. Next to OLAP on top of a relational database (ROLAP), also native OLAP solutions based on multidimensional structures (MOLAP) exist. In order to further improve query answering efficiency, some query results can already be materialized in the database, and new indexing techniques have been developed.\nThe first and largest part of the course covers the traditional data warehousing techniques. The main concepts of multidimensional databases are illustrated using the SQL Server tools. The second part of the course consists of advanced topics such as data warehousing appliances, data stream processing, data mining, and spatial-temporal data warehousing.",
+        "plan": "At the end of the course students are able to\nUnderstand the difference between operational databases and data warehouses\nUnderstand and be able to apply the principles of multidimensional modeling\nExploit a data warehouse for querying and reporting\nUnderstand best practices and methodologies for data warehouse development\nUnderstand the process of populating a data warehouse from internal and external sources",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h419",
+          "consulteLe": "2026-12-23",
+          "sha256": "84db71145d7f07756f99f8b074bca789179f8bb968dbc8b3183cf963ad38c050"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H420",
+      "titre": "Management of Data Science and Business Workflows",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h420",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course introduces basic concepts for managing workflows in data science applications and business processes. The first part of the course focuses on business process management and considers identification, modeling, analysis, simulation, redesign, and mining based on the Business Process Modeling and Notation (BPMN) workflow language. The second part focuses on data science workflows and discusses modeling, execution, and optimization, and also introduces various topics on responsible data science.\nDuring the course the students have to perform several workflow modeling and analysis assignments.\nA high-level overview of the theoretical part of the course:\nBusiness Process Management Short overview of business processes and the need to manage them.\nDescribing business processes, modeling the control flow, data and resource perspectives.\nAnalysis of business processes, qualitatively and quantitatively.\nRedesign of business processes.\nMining Process Logs.\nData Science Workflows Short overview of data science workflows.\nDescribing workflows in data science.\nAnalysis and optimization of data science workflows.\nData privacy.\nExplainability of data science workflows.\nBias and fairness in data science workflows.",
+        "plan": "At the end of the course students are able to:\nExplain the business process management cycle.\nDesign a formal model of the business process based on an informal description.\nIdentify opportunities for optimizing business processes.\nDescribe data science workflows.\nIdentify the costs associated with executing data science workflows.\nOptimize data science workflows.\nIdentify concerns about data privacy and bias.\nPropose techniques to increase the explainability of data science workflows.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h420",
+          "consulteLe": "2026-12-23",
+          "sha256": "271caa42a2e74cb21b11fc93fd8cd7be331c600f8eb1347081c9705348deeb21"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H422",
+      "titre": "Theory of information coding computing and complexity",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h422",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Information and coding theory\nShannon entropies\nasymptotic equipartition (typical sequences)\nsource coding (e.g., Huffman codes)\nchannel capacity\nchannel coding and error correcting codes (e.g., Hamming codes)\nComputability theory\ncomputation models\nnotions of algorithm and language\ndecidable, semi-decidable and undecidable problems\nnotion of reduction between problems\nComplexity theory\nP and NP classes\npolynomial reduction\nNP-completeness and heuristics",
+        "plan": "Goal: to develop an understanding of information, coding, computing and complexity theories\nAt the end of the course, students will be able to:\nrigorously define all studied notions (including tools and related mathematical models)\nillustrate these notions through examples and/or formal proofs\nexplain the use and application field of these notions\nsolve fundamental problems in information theory such as computing a channel capacity or constructing source codes and error correcting codes",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h422",
+          "consulteLe": "2026-12-23",
+          "sha256": "893dfda41444360aa3a633e3f660754e217c7b48ff8d8f3f2b30e255f5c80752"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H423",
+      "titre": "Data Mining",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h423",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Our world is getting more and more driven by data. The amounts of data collected is massively growing. Data Mining (a.k.a Knowledge Discovery in Database) is the science of extracting implicit, non-trivial, and potentially useful information from data. Three main tasks that data mining methods try to perform are: (1) to model the regularities in the data in the form of compact models and patterns, (2) to spot the irregularities, (3) to predict the future.\nThe course will cover the following topics:\nClassification.\nModel validation and data preparation\nClustering\nTime series forecasting\nSpatial and Spatiotemporal data mining\nFrequent pattern and association rule mining.\nStream data mining\nOutlier mining\nApplications.",
+        "plan": "This is a first course in Data Mining, with the following goals:\nTo introduce the fundamental concepts and techniques of data mining\nTo develop skills of using recent data mining software for solving practical problems\nTo establish the main characteristics and limitations of algorithms for addressing data mining tasks\nTo select the most appropriate combination of algorithms to solve a data mining problem\nTo develop and execute a data mining workflow on real-life datasets, and to solve a data-driven analysis problem\nTo identify promising business applications of data mining",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h423",
+          "consulteLe": "2026-12-23",
+          "sha256": "7ac093ce671739d3392d6a31e624f871c200c14aa5e411a458656adbd019159a"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H500",
+      "titre": "Image acquisition and processing",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h500",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction: examples of application of the image processing from several domains, medical applications, industry, HCI...\nHuman vision fundamentals\nAcquisition\nDefinitions : the image processing chain\nQuantification : spatial, spectral and intensity color representation different acquisition modalities sensor,sensor+source,...\nAcquisition devices : CCD, CMOS, vidicon ultrasound light time-of-flight (TOF)\nNotions of compression : run-length-coding, hierarchical decomposition, Jpeg lossy compression\nPre-processing - Histogram based image enhancement\nLinear filtering Fourier transform\nFourier domain processing : e.g. interlaced image correction pattern matching\nImage restoration : Wiener filtering rank filter\nMorphomatematics definitions : ensemble, structuring element\nBasic operators : erosion, dilation, duality combined operators : opening, closing\nHit-or-miss operator thinning and opening : skeleton, pruning,...\nGray-level morphology watershed transform\nSegmentation/ object detection pixel based : threshold : optimal, Otsu\nColor segmentation border based: gradient, Laplacian, LoG\nRegion based : split and merge, watershed(recall) mean-shift\nHough transform\nObject description binary, image labelling, chain code, polygonal approximation, Fourier descriptors, invariant moments, convexity, fractal dimension, texture",
+        "plan": "Become familiar with basic numerical image processing\nbe able to recognize image properties\nto apply basic filtering and denoising\nto segment an image using classical methods\ntheoretical and practical skills are expected.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h500",
+          "consulteLe": "2026-12-23",
+          "sha256": "caa1aaf28f3e643bd31c562b88d814dc9932d08035e140392dc3c1b7143bf0ee"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H501",
+      "titre": "Pattern recognition and image analysis",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h501",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Low level image processing, linear/non linear filtering, morphomathematics.\nImage segmentation.\nObject feature extraction from digital images.\nSupervised and unsupervised classification methods.\nImage processing techniques applied to industrial and biomedical problems.",
+        "plan": "The lecture recalls the basics in digital image processing and analysis, ranging from principles of image acquisition to object recognition.\nSeveral automatic segmentation techniques are explained and compared with respect to practical implementation issues.\nMorphomathematic methods are introduced, in particular the watershed technique. Image feature descriptors are defined (texture, shape, color,...) and serve as the input to recognition systems.\nClassical machine learning methods are explained and analysed in terms of their application conditions for pattern recognition.\nThe objective of the course is to give to the students notions of the analytic approach to image segmentation and pattern recognition problems through both theory and application motivated examples.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h501",
+          "consulteLe": "2026-12-23",
+          "sha256": "d932a738c5cccb853360b2dac2222dec4041ad276860d71c554404326eafb64c"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H502",
+      "titre": "3D graphics in VR",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h502",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The student will learn to render 3D in OpenGL (Open Graphics Library), which is the core engine of any 3D rendering in 3D graphics and Virtual Reality (VR).",
+        "plan": "Students develop a 3D game OpenGL project (in groups of +- 2 students, each), acquiring OpenGL programming skills in a “learn by example” approach. There are, however, no exercises on Unity or Unreal for creating a 3D game; only the core OpenGL 3D engine will be used, possibly augmented with open-source libraries.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h502",
+          "consulteLe": "2026-12-23",
+          "sha256": "ad92261cf594d8a7e5b3abbbd87ca17a09acd988a60fec90f479dc3811ce4d27"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H503",
+      "titre": "GPU computing",
+      "credits": null,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h503",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Parallel programming of image processing algorithms on GPU (Graphics Processing Unit) using the CUDA (Nvidia GPUs) and/or HIP (AMD GPUs) languages that are multi-threaded extensions of C/C++, and smartly exploiting the GPU’s memory architecture in an embedded and/or High-Performance Computing (HPC) system.",
+        "plan": "By the end of the course, the student will have implemented 2D image processing algorithms in CUDA, targeting (near) real-time applications.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h503",
+          "consulteLe": "2026-12-23",
+          "sha256": "e0cf1bf64833f7b9184af0d674e0df55c85f88208bb6d1a5cd240b3de51ad934"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H505",
+      "titre": "Cloud Computing",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h505",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This introductory course provides a comprehensive overview of cloud computing, designed for students with little to no prior experience in the field. The course is structured in two parts, combining theoretical knowledge with practical insights and group-led seminars and projects.\nPart 1: Foundations of Cloud Computing\nThe first part of the course covers essential concepts and foundational technologies that underpin cloud computing. Students will explore:\n- Cloud Concepts Overview: Understanding the fundamental principles and benefits of cloud computing.\n- Cloud Economics and Billing: Analyzing cost models, pricing structures, and financial benefits of cloud services.\n- Cloud Architecture: Learning about the design principles and patterns used in building cloud applications.\n- Cloud Infrastructure Overview: Examining the core components and services that form the cloud infrastructure.\n- Cloud Security: Investigating security principles, compliance, and best practices in the cloud.\n- Networking and Content Delivery: Exploring the network infrastructure, including DNS, CDN, and load balancing.\n- Compute: Understanding the various computing resources available in the cloud, such as virtual machines and serverless functions.\n- Storage: Analyzing different cloud storage solutions and their use cases.\n- Databases: Examining cloud-based database options and management.\n- Auto Scaling and Monitoring: Learning about automatic scaling, resource management, and monitoring tools to ensure optimal performance.\nPart 2: Seminars, Group Presentations, and Projects\nIn the second part of the course, students will delve deeper into advanced topics through group-led seminars, presentations, and hands-on tutorials or demos. Each group will select a topic, conduct research, and present their findings or demonstrate practical applications to the class. Topics for this segment include:\n- Virtualization & Containerization: Understanding virtualization technologies and the role of containers in modern cloud environments.\n- Container Clusters: Exploring orchestration and management of containerized applications using clusters.\n- Cloud Networking, Edge and IoT: Analyzing advanced networking concepts and solutions in the cloud, and investigating the integration of edge computing and the Internet of Things (IoT) with cloud services.\n- Cloud Storage: Diving deeper into specialized cloud storage solutions and their applications.\n- Serverless Computing: Understanding the serverless architecture and its impact on application development.\n- Machine Learning in the Cloud: Exploring machine learning services and frameworks available in the cloud.\nAs a member of the Amazon Web Services (AWS) Academy program, the course includes material and resources provided by AWS Academy. This affiliation provides students with access to AWS tools and learning resources, enhancing their understanding of cloud technologies through hands-on experience.\nGroup Project\nIn addition to the seminars and presentations, students will participate in a group project assignment on a Cloud Computing provider. This project will involve designing, deploying, and managing a cloud-based application or service using cloud resources. The project will provide practical experience and reinforce the concepts learned throughout the course.",
+        "plan": "By the end of this course, students will have a solid understanding of cloud computing principles, practical knowledge of key cloud services, and experience in presenting and discussing advanced cloud topics. This course prepares students for further studies in cloud computing and equips them with the skills needed to embark on a career in this rapidly growing field.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h505",
+          "consulteLe": "2026-12-23",
+          "sha256": "df801a5c48fa9900a43f777292718ac3c7b7ab6c2f38af94266bd561980bc7ad"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H509",
+      "titre": "Geo-Spatial and web technologies",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h509",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The topics covered in this course Introduction to Geographical Information Systems GIS\nSelected GIS algorithms\nIntroduction to temporal databases\nIntroduction to spatiotemporal data\nSelected spatiotemporal algorithms\nSpatiotemporal pattern queries\nMap matching\nSpatial and spatiotemporal index structures\nStandards and file formats for geospatial data\nHands on practical sessions on GIS and mobility data processing and web visualization",
+        "plan": "This course provides the basic mathematical and computer science theory of geospatial and mobility data science. You get the basic theory of storing geographic data in databases and for representing its temporal evolution in the form of movement. The course illustrates a selection of the most important algorithms in GIS and mobility. On the practical side, you will learn tools for spatial and spatiotemporal analysis. Through the course project will integrate the studied methods into a real end-to-end mobility data science problem.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h509",
+          "consulteLe": "2026-12-23",
+          "sha256": "51d686ca1c29b262fbca5d87e3a1c267ad369d8e3ae377dadecd740e26f8097b"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H512",
+      "titre": "Current trends in artificial intelligence",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h512",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course is organised as twelve sessions of four hours given by AI researchers coming from all over the world.",
+        "plan": "The student will have a general overview of new research trends and new scientific developments in Artificial Intelligence",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h512",
+          "consulteLe": "2026-12-23",
+          "sha256": "ff5fc4a7a2c38c04d177fc0de61f05470a65ef38eabc9b05e2afe5c94029b59d"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H514",
+      "titre": "Quantum information and computation I",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h514",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Introduction\nBasic principles of quantum mechanics (pure and mixed states, unitary evolution)\nQuantum measurements (projective and positive operator valued measure)\nNotion of quantum bit\nQuantum no-cloning theorem\nQuantum entanglement\nSeparability vs entanglement of pure and mixed states\nNonlocality (EPR paradox and Bell inequalities)\nDense coding and teleportation\nQuantum cryptography\nBB84 protocol for quantum key distribution\nEntanglement-based quantum key distribution\nQuantum computing\nQuantum circuits and universal gates\nPhase kickback: Deutsch's and Deutsch-Jozsa’s algorithms\nAmplitude amplification: Grover’s search algorithm\nQuantum Fourier transform: Bernstein-Vazirani's algorithm, Simon's algorithm, Shor’s factoring algorithm\nQuantum error correction\nDecoherence and quantum channels (basics)\nClassical error correction\n3-qubit repetition code\nShor’s 9-qubit code\nFault tolerance (basics)",
+        "plan": "The final objectives are\nto familiarise the students with the basic properties of quantum information, in particular how it differs from classical information and how it can be processed keeping quantum coherence;\nto expose how these properties can be exploited in different communication and computation applications, analyzing in particular the notion of quantum algorithms;\nto confront the students with current challenges in the field of quantum information and computation, both from a physics and computer science perspective.\nLearning outcomes:\nAt the end of the course students are able to\nunderstand the basics of quantum information theory and its main applications;\nsolve simple problems in quantum information and computation;\ndesign and analyse simple quantum algorithms using basic tools such as phase kickback and amplitude amplification.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h514",
+          "consulteLe": "2026-12-23",
+          "sha256": "fb90e40eb95a49054e3542885046d36b834e8ab9c65a0f2f42d3b76bfc8cb2b2"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H515",
+      "titre": "Big Data: Distributed Data Management and Scalable Analytics",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h515",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course is subdivided into 2 parts: Big Data Management and Big Data Analytics. The part on Big Data Analytics builds on concepts introduced in the part Big Data Management.\nPart I: Big Data Management:\n1. Introduction & Map/Reduce\n2. Spark\n3. Streaming: Spark Streaming & Storm; Big Data Architectures\n4. Consistency and Availability\n5. Distributed and parallel query evaluation\n6. Stream Processing and Sublinear Algorithms\nPart II: Big Data Analytics:\n1. Introduction\n2. Batch distributed machine learning\n3. Sequential machine learning and streaming\n4. Recommender systems and Collaborative filtering\n5. Deep learning",
+        "plan": "This is an introductory course on big data management and analytics. Its objective is to introduce students to the fundamental notions, principles, and research results concerning modern, scalable, and fault-tolerant ways for managing and analyzing massive amounts of data using parallel and distributed systems. Armed with this knowledge, the student will be able to decipher, use, and compare the plethora of big-data technologies currently used in industry.\nLearning outcomes\nAfter successful completion of this course, the student:\nUnderstands the characteristics of big data, and the challenges these represent\nKnows the principal architectures of Big Data Management and Analytics Systems (BDMAS), is able to explain the purpose of each their components, and is able to recognize and explain the key properties, strengths and limitations of each type of BDMAS and their components.\nUnderstands the key bottlenecks in managing and analyzing massive amounts of data and is familiar with modern algorithms for overcoming these bottlenecks using parallel and distributed computation.\nIs able to actively use this algorithmic knowledge in the design and implementation of applications that solve common data management and analytics problems using different types of BDMAS.\nIs able to build applications using specific instances of each type of BDMAS.\nIn addition, is able to use established software frameworks for reproducing/sharing her/his results, including virtualization software (Docker), version control systems (Git), and notebooks (Jupyter, Zeppelin)\nIs able to implement an analytics pipeline (e.g. in Spark) able to process and learn predictive models from massive datasets",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h515",
+          "consulteLe": "2026-12-23",
+          "sha256": "2a95df644533362233689feba3cd125a976c174e0e5823c8012025c45996eb25"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H516",
+      "titre": "Visual Media Compression",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h516",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Image compression is an essential technique for reducing the amount of information transmitted and is the cornerstone of smooth, lag-free streaming of video content (YouTube, cable TV, etc.). It also allows for the storage of over 100 times more videos on servers without significantly compromising quality.\nThis course primarily revisits the ISO (International Organization for Standardization) standards for JPEG (Joint Photographic Experts Group) image compression and MPEG (Moving Picture Experts Group) video compression — for example, YouTube, MPEG-4, MV-HEVC for DVD/Blu-ray and Apple Vision Pro's spatial video, digital cinema using JPEG2000, etc. — as well as the compression of 3D representations (for example, Google's \"Draco\") where 3D is often converted into 2D images, well-suited to the video codecs mentioned above.\nDespite significant progress in compression performance over the past 30 years (an order of magnitude improvement, progressing from MPEG-4 AVC to HEVC and finally VVC), the basic architecture of the video codec (= the system that provides compression) remains quite similar, cf. the image below [1], and this is what will be studied in detail: exercises will highlight the different modules and performance metrics of a basic software package (much simpler than what is found in software such as ffmpeg and VLC, often used in this field). It's a bit like thermal combustion engines in cars, which still operate on the same principle of controlled combustion with a transformation into rotation by pistons (even if the first cars probably bounced more than they moved), but whose performance has increased through continuous refinement over more than a century of engineering.\nThe INFO-H516 lectures will introduce all the elements of the jargon and ecosystem of compression standardization (ISO Sub-Committee SC29) and its technical working groups (Working Groups WG1 to WG8). A reference source code (for a simple use case) will be made available to the group of students, and as is the case in all SC29/WGxx activities (in which the lecturer has participated for over two decades), students will be required to modify this code to (slightly) improve its performance. This is therefore a collaborative project led by a (technical) project manager, where each student will focus on specific software modifications to achieve a collective goal (even though the 12-hours project is advertised as \"a personal project\"), and a large part of this work will be completed during the exercises. This highly practical approach (requiring a minimum level of C/C++ programming skills) is the best way to understand the very specific world of compression (where theoretical concepts, such as the definition of entropy, offer little practical added value).\nAlongside the exercises/project, the lectures will present different codec variants – primarily AVC (Advanced Video Codec), HEVC (High Efficiency Video Codec), and JPEG2000 (Cinema codec and DICOM in medecine) – and their technical differences so that participants can appreciate the rationale behind this diverse family of codecs (despite a similar basic architecture). This will highlight the difficulty of finding \"all-in-one\" software online (something ffmpeg and VLC strive to achieve) and why it's often necessary to resort to workarounds when using recent codecs (which are not yet well-mastered/established), such as MV-HEVC (MultiView/stereo-HEVC) and its parametric extensions in the context of Apple's \"Vision Pro,\" see course INFO-H518.\nThis course is therefore a hands-on, practical introduction (with simple use cases) for anyone who wants to delve into the world of image/video compression. It is also a unique opportunity to appreciate the technical decision-making process that is followed in these digital media standardization committees.",
+        "plan": "Understand a typical image or video coding pipeline, starting from source code of a very basic codec that will be gradually improved by adding new functionalities, following the JPEG/MPEG standardization workflow.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h516",
+          "consulteLe": "2026-12-23",
+          "sha256": "eaaaec1da4e8590772c61f5930b623082b01c34d8feef117ae1ef0b5cea1edf6"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H517",
+      "titre": "Quantum information and Computation II",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h517",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Classical vs quantum entropy\nnotions of classical information theory (Shannon entropy)\nquantum entropy (von Neumann entropy)\nquantum source coding\nQuantum communication\ndescription of quantum channels (CPTP maps, operator-sum decomposition)\nclassical accessible information (Holevo bound)\nclassical capacity, entanglement-assisted classical capacity, quantum capacity, secret capacity\nquantum repeaters (basics)\nQuantum information processing with light\nintroduction to quantum optics\nquantum states of light, coherent states, squeezing (Bloch-Messiah decomposition), Fock states, cat states\nGaussian bosonic channels\nQuantum metrology (basics)\nquantum state discrimination\nstandard quantum limit and Heisenberg limit, NOON states\nquantum Fisher information, quantum Cramer-Rao bound\nAdvanced quantum algorithms and techniques\nquantum phase estimation\nKitaev’s description of Shor’s algorithm\nhidden subgroup problem\nquantum walks\nquantum linear systems\nHamiltonian simulation (including linear combination of unitaries and quantum signal processing)\nQuantum complexity theory\nlower bound methods (adversary method, polynomial method, basic quantum complexity classes (BQP, QMA, …)\nAlternative models of quantum computation\nadiabatic quantum computation\nvariational quantum algorithms",
+        "plan": "to expose the students with a collection of selected advanced topics in the field of quantum information and computation\nto confront the students with current challenges in this field, both from a physics and computer science perspectives",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h517",
+          "consulteLe": "2026-12-23",
+          "sha256": "b6db5df4eb5fabf50f8a08139bc93f0285b15c68d2259dee12f7d1d908ae4fcf"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H518",
+      "titre": "Immersive Multimedia Technologies I",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h518",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course describes volumetric data representation techniques used for capturing and rendering spatial videos from Apple Vision Pro [1] and/or Google Starline [2] for holographic video conferencing. Volumetric representations and their immersive rendering, recently published in the MPEG-I standards (\"Moving Picture Experts Group – Immersive\") will also be covered (compression itself is studied in INFO-H516).\nINFO-H518 presents techniques primarily based on image processing, for example creating a 3D perspective illusion by merging 2D images, cf. the image below (calculated from one single input image), extracting depth from stereo matching, etc. The course thus complements the INFO-H502 course, which focuses on 3D graphical representations and their OpenGL rendering of content described by connected triangles. Both approaches can be used in virtual/augmented reality applications such as the Metaverse, but the former is preferred for free navigation within photorealistic content.\nSuch a high-quality, immersive, and photorealistic capture-rendering processing chain relies on precise calibration of the multi-camera system, optical distortion removal, image stitching to create a panoramic image, digital stereoscopy, alignment of two point clouds using Iterated Closest Point (ICP), and/or Structure from Motion (SfM) estimation for volumetric (3D) reconstruction from 2D camera images. Exercises using online software linked to IPOL publications (\"Image Processing On-Line\") will help students in mastering the various concepts (students don’t have to do much programming; the scientific study of IPOL papers will be paramount).\nThe proposed multi-camera capture approaches are not only used in the streaming of spatial videos for \"Apple Vision Pro\" [1] and \"Google Starline\" [2], but also in visual special effects studios, in recent automotive driver assistance systems that offer a complete image of the vehicle's environment, as well as in immersive cinemas offering a 360° view of the film. Extensions to 3D light field displays that do not require stereoscopic viewing glasses (autostereoscopy, holography) will also be studied, and the student will implement a simplified version on a 3D display from the brand \"Looking Glass\" [3] (using its open-source drivers, IPOL and/or OpenCV modules and/or ad-hoc programming in C/C++ and/or Python).",
+        "plan": "Understand volumetric rendering techniques based on images (and video).",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/info-h518",
+          "consulteLe": "2026-12-23",
+          "sha256": "f84090ceed2ad36a85725914209e929aed1728db1fbc03e58ea8fbe709ba5170"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-H519",
+      "titre": "Deep Learning for Multimedia",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-h519",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y004",
+      "titre": "Advanced Topics in Natural Language Processing",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y004",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y064",
+      "titre": "Operating Systems for Heterogeneous Computing",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y064",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y066",
+      "titre": "Meta Programming and Reflection",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y066",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y067",
+      "titre": "Advanced Programming Language Concepts",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y067",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y068",
+      "titre": "Parallelism and Distribution",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y068",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y069",
+      "titre": "Software Quality Analysis",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y069",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y082",
+      "titre": "Programming Distributed and Replicated Systems",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y082",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y085",
+      "titre": "Functional programming",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y085",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y087",
+      "titre": "Declarative programming",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y087",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y093",
+      "titre": "Image and video technology",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y093",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y095",
+      "titre": "Hands-on channel coding - towards maximal capacity",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y095",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y098",
+      "titre": "Capita selecta multimedia",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y098",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y110",
+      "titre": "Higher Order Programming",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y110",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y137",
+      "titre": "Performance analysis and evaluation",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y137",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "INFO-Y405",
+      "titre": "Big Data Management (BDM)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y405",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y406",
+      "titre": "Semantic Data Management (SDM)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y406",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y410",
+      "titre": "Management of Graph Data (GraphData)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y410",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y411",
+      "titre": "Graph AI (GraphAI)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y411",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y412",
+      "titre": "Declarative Knowledge and Symbolic AI (SymbAI)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y412",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y413",
+      "titre": "Introduction into Research Data Management (RDM)",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y413",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y414",
+      "titre": "Natural Language Processing and Information Extraction (NLP)",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y414",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y416",
+      "titre": "AI Ethics (AIE)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y416",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y417",
+      "titre": "Technical English Presentation (TEP)",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y417",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y418",
+      "titre": "Technical English Communication (TEC)",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y418",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y420",
+      "titre": "Statistical Learning (StatLearn)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y420",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y421",
+      "titre": "Deep Learning and Human Data Analytics (DeepLearn)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y421",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y422",
+      "titre": "Times-Series Analysis for Business, Economic and Financial Data (TimeSeries)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y422",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y423",
+      "titre": "Business Process Intelligence (BPI)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y423",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y424",
+      "titre": "Law and Data (LawData)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y424",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y425",
+      "titre": "Stochastic Methods (StochMethod)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y425",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y430",
+      "titre": "Real-Time Data Processing and Analytics (RTProc)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y430",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y431",
+      "titre": "Machine Learning Techniques and Applications (MLTA)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y431",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y432",
+      "titre": "Natural Language Processing and LLMs (NLPLLM)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y432",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y433",
+      "titre": "Natural Language Processing and LLMs (NLPLLM)",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y433",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y434",
+      "titre": "Research Project Management (Research2)",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y434",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y435",
+      "titre": "Human-Centered AI (HumanAI)",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y435",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y436",
+      "titre": "Big Graph Processing Systems (BigGraph)",
+      "credits": 3,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y436",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y440",
+      "titre": "High-Performance Data Analytics (HPDA)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y440",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y442",
+      "titre": "Computer Vision and Cognitive Systems (Vision)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y442",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y443",
+      "titre": "Reinforcement Learning (RL)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y443",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y528",
+      "titre": "Information visualisation",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y528",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "INFO-Y586",
+      "titre": "Machine Learning (ML)",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/info-y586",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "MATH-F114",
+      "titre": "Mathématiques 2",
+      "credits": 10,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/math-f114",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MATH-F117",
+      "titre": "Mathématiques 1",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/math-f117",
+        "consulteLe": "2026-12-23"
+      },
+      "description": null,
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MATH-F307",
+      "titre": "Mathématiques discrètes",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/math-f307",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Mathematical proofs: techniques. Elementary arithmetic. Graphs and trees. Orders and relations. Elementary counting: factorials, binomial and multinomial coefficients. Inclusion-exclusion formula. Linear recurrences. Non-linear recurrences, including \"divide-and-conquer\" recurrences and the Master Theorem. Generating functions. Asymptotics, including Stirling's formula. Fibonacci, Catalan, Bernouilli and harmonic numbers.",
+        "plan": "After completing this teaching unit, the student will be able to:\nwrite proofs of mathematical statements;\nsolve counting problems;\nestimate the asymptotic behavior of series, including in particular the solution of a \"divide-and-conquer\" equation.\nthink formally about (or using) graphs and relations.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/math-f307",
+          "consulteLe": "2026-12-23",
+          "sha256": "b337b6208c180b0b63d79fee7a72d2b26be7a9bd088386c577e17ff59e935818"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MATH-F315",
+      "titre": "Probabilités et statistiques",
+      "credits": 5,
+      "heures": null,
+      "niveau": "premier-cycle",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/math-f315",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Probability:\nProbability calculus (definitions, elementary properties, uniform probability, conditional probability, independence);\nRandom variables (motivation and definition; discrete r.v., continuous r.v., expectations, variances and other moments);\nRandom models (fundamental experiments, discrete random models, continuous random models);\nMultivariate models (joint mass, density and distribution functions, marginal laws, conditional laws, independence, expectations of random vectors, conditional expectation);\nSome limit theorems (law of large numbers, central limit theorem).\nStatistics:\nEstimators, confidence intervals;\nHypothesis tests for a proportion, a mean, a comparison of 2 proportions or 2 means;\nChi-square tests for goodness-of-fit, homogeneity, and independence;\nSimple linear regression model;\nAnalysis of variance.\nThe course will begin with the \"Probability\" part, which will provide the tools necessary to understand the second part of the course, which deals with Statistics topics.",
+        "plan": "The teaching unit (UE) aims to provide students with probability and statistics methods that will allow them to handle the datasets they will encounter later in their studies or career. In particular, this UE will help the student refine the conclusions they can draw from an experiment or a survey, and will help them choose a statistical method based on (i) the dataset they are dealing with, and (ii) their objectives. The course will be illustrated with numerous examples.\nFor the part devoted to probability, by the end of this teaching unit a student will be able to:\n1°) Calculate probabilities in a univariate and multivariate, discrete and continuous setting;\n2°) Use Bayes' theorem and the law of total probability to calculate the probabilities of dependent events;\n3°) Calculate the expectation and variance of discrete and continuous random variables in a univariate and multivariate setting;\n4°) Assign a probability distribution to real-world events, in order to calculate the corresponding probabilities and moments;\n5°) Use the law of iterated expectations and apply it to stochastic sums;\n6°) Identify applications of the law of large numbers and the central limit theorem.\nFor the part devoted to statistics, the UE will enable the student to:\n1°) Produce an appropriate point estimate;\n2°) Correctly identify the test to apply in a practical situation;\n3°) Construct a confidence interval for the parameter of interest;\n4°) Analyze the relationships between several variables.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/math-f315",
+          "consulteLe": "2026-12-23",
+          "sha256": "a395369c4f0f68162de7ed8d88cf85dd98ea96defce087c376a965fd056875fb"
+        }
+      },
+      "langues": [
+        "fr"
+      ]
+    },
+    {
+      "code": "MATH-H407",
+      "titre": "Control system design",
+      "credits": 5,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.ulb.be/en/programme/math-h407",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Part I – Discrete time System Analysis (~10 hours)\n1) Definition and Basic Properties of Systems - Definition of systems, representations of systems linear systems, their relationship and some notions on realizations. Zero Input Response and Zero State Response\n2) Lyapunov stability – Definition of Stability, Local and Global Attractivity, Asymptotic Stability. Lyapunov direct Method, Krasovskii-Lasalle, Stability for LTI systems, Lyapunov indirect method, Relationship between Internal Stability and BIBO stability\n3) Reachability:Definitions of Reachability and Controllability. State Feedback Control and Stabilizability.\n4) Observability: - Definitions of Observability and Reconstructability. State Estimation and Observers. Detectability. Dynamical Compensator.\nPart II - Sample Data System Analysis (~4 hours)\n1) Sampled Data Systems: Sampling, Shannon Theorem, Reconstruction, Sampling of a System and related issues (antialiasing, sampling time, etc)\nPart III - Discrete Time and Sample Data System Synthesis (~10 hours)\n1) \"Classical\" Synthesis methods for sampled data systems: Specifications, Padé approximation, Discretization of continuous time controller, Discrete Time Root Locus, Discrete Time PID.\n2) \"Industrial\" control scheme: Cascade and Feedforward Schemes, the internal model principle.\n3) System with Saturations: Anti-windup schemes, Introduction to Model Predictive Control",
+        "plan": "The goals of this course are:\n1) to give the methodological basis for the analysis both of discrete time system and of sampled data systems\n2) to detail some of the techniques that may be used to control them\n3) to make the student able to implement the above knowledge in the control of a real plant",
+        "langue": "en",
+        "source": {
+          "url": "https://www.ulb.be/en/programme/math-h407",
+          "consulteLe": "2026-12-23",
+          "sha256": "d90b24a0040ecf63e1d79da740806bb2b967e74071cde61e7b3194b00ef406e7"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    }
+  ]
+}

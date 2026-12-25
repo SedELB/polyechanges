@@ -1,0 +1,82 @@
+@if (compte.demande(); as d) {
+  <div class="page cascade">
+    <div class="haut">
+      <div>
+        <h1>Mes demandes</h1>
+        <p class="petit secondaire" role="status">
+          @switch (compte.enregistrement()) {
+            @case ('fait') {
+              Enregistré dans ton compte
+            }
+            @case ('en-cours') {
+              Enregistrement…
+            }
+            @default {
+              Pas de connexion : gardé ici, envoyé plus tard
+            }
+          }
+        </p>
+      </div>
+      @if (compte.peutEnCreer()) {
+        <button type="button" class="bouton" (click)="creer()">Nouvelle demande</button>
+      } @else {
+        <p class="petit secondaire">{{ maxDemandes }} demandes au plus.</p>
+      }
+    </div>
+
+    <div class="onglets" role="group" aria-label="Demande ouverte">
+      @for (o of onglets(); track o.numero) {
+        <button type="button" [attr.aria-current]="o.numero === compte.ouverte() ? 'true' : null" (click)="ouvrir(o.numero)">{{ o.nom }}</button>
+      }
+    </div>
+
+    <app-plan-demande [demande]="d" />
+
+    @if (aFaire(); as a) {
+      <section class="carte a-faire" aria-labelledby="a-faire">
+        <div>
+          <h2 id="a-faire">{{ demandeOu() ? 'Où as-tu une place ?' : 'À faire' }}</h2>
+          @if (!demandeOu()) {
+            <p>{{ a.phrase }}</p>
+          }
+          @if (d.etape === 'preparation' && d.choix.length > 0 && d.choix.length < maxChoix) {
+            <p class="petit secondaire">
+              Moins de trois choix : Poly ne propose pas d’autre destination si tu n’es pas pris. <app-source [source]="preparer" libelle="Page de Poly" />
+            </p>
+          }
+        </div>
+        <div class="actions">
+          @if (demandeOu()) {
+            @for (l of lieux(); track l.id) {
+              <button type="button" class="bouton" (click)="recevoir(l.id)">{{ l.nom }}</button>
+            }
+            <button type="button" class="bouton-lien" (click)="demandeOu.set(false)">Pas maintenant</button>
+          } @else {
+            @for (g of a.gestes; track g.libelle) {
+              <button type="button" class="bouton" (click)="g.faire()">{{ g.libelle }}</button>
+            }
+            @if (a.bouton; as b) {
+              <button type="button" class="bouton principal" (click)="b.faire()">{{ b.libelle }}</button>
+            }
+          }
+        </div>
+      </section>
+    }
+
+    <div class="reglages">
+      @if (d.etape === 'preparation') {
+        <div class="champ">
+          <label for="m-trimestre">Trimestre de cette demande</label>
+          <select id="m-trimestre" (change)="parcours.majDemande({ trimestre: $any($event.target).value })">
+            @for (t of trimestres; track t.id) {
+              <option [value]="t.id" [selected]="t.id === d.trimestre">{{ t.libelle }}</option>
+            }
+          </select>
+        </div>
+      } @else {
+        <button type="button" class="bouton-lien" (click)="reculer()">Revenir à l’étape d’avant</button>
+      }
+      <button type="button" class="bouton-lien" (click)="effacer()">Supprimer cette demande</button>
+    </div>
+  </div>
+}

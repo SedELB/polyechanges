@@ -1,0 +1,170 @@
+import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
+import type { CoursPolyResume, Equivalent, FichierEquivalences } from '@shared/mvp';
+import { describe, expect, it } from 'vitest';
+import { GRILLE, GRILLE_LOURDE } from '../../testing/donnees-exemple';
+import { type Depart, monter, texte } from '../../testing/monter';
+import { FICHIERS_EXEMPLE } from '../../testing/servir';
+import { CLE_UNIVERSITE } from '../parcours/parcours';
+import { Equivalences } from './equivalences';
+
+const cours = (sigle: string, titre: string, reste: Partial<CoursPolyResume> = {}): CoursPolyResume => ({
+  sigle, titre, credits: 3, origine: 'grille', raison: null, equivalents: 0, elevees: 0, universites: 0, pays: {}, ...reste,
+});
+const equivalent = (universite: string, code: string, reste: Partial<Equivalent> = {}): Equivalent => ({
+  universite, code, titre: `Cours ${code}`, credits: 7.5, heures: null, niveau: 'premier-cycle', lien: 'https://exemple.test/c', avis: 'elevee', raison: `Raison ${code}.`, pourcentage: 75, ...reste,
+});
+const fichier = (sigle: string, equivalents: Equivalent[], pistes: Equivalent[] = []): FichierEquivalences => ({ sigle, equivalents, pistes });
+
+const GRILLE_EXEMPLE = 'data/grilles/EXA/A2000-H2001/exemple.json';
+/** Assez de crédits en échange pour choisir une université. */
+const PRET: Depart = { aFaireEnEchange: ['EXM1000'] };
+const fichiers = {
+  ...FICHIERS_EXEMPLE,
+  [GRILLE_EXEMPLE]: GRILLE_LOURDE,
+  'data/equivalences.json': [
+    cours('EXM0500', 'Cours sans équivalent'),
+    cours('EXM1000', 'Sécurité d’exemple', { equivalents: 3, elevees: 2, universites: 2, pays: { AA: [1, 0], BB: [2, 1] } }),
+    cours('EXM9000', 'Projet d’exemple', { raison: 'projet-ou-stage' }),
+  ],
+  'data/equivalences/EXM1000.json': fichier('EXM1000', [equivalent('exemple-bb', 'B1', { langues: ['fr'] }), equivalent('exemple-aa', 'A1'), equivalent('exemple-bb', 'B2', { avis: 'moyenne', horsListe: true })]),
+  'data/equivalences/EXM0500.json': fichier('EXM0500', [], [equivalent('exemple-aa', 'A9', { avis: 'faible' }), equivalent('exemple-bb', 'B9', { avis: 'pas-equivalent', langues: ['fr'] })]),
+};
+
+describe('Équivalences par cours', () => {
+  const rendre = async (depart: Depart = {}) => {
+    const ecran = await monter(Equivalences, { fichiers, ...depart });
+    const liste = () => [...ecran.element.querySelectorAll('.liste a')].map(texte);
+    const chercher = async (mots: string) => {
+      const champ = ecran.element.querySelector<HTMLInputElement>('#recherche')!;
+      champ.value = mots;
+      champ.dispatchEvent(new Event('input'));
+      await ecran.attendre();
+    };
+    return { ...ecran, liste, chercher };
+  };
+
+  it('liste les cours comparés, ceux qui ont un équivalent d’abord, et met les autres à part', async () => {
+    const { liste, element } = await rendre();
+    expect(liste()).toEqual(['EXM1000 Sécurité d’exemple 3 2 univ.', 'EXM0500 Cours sans équivalent faible seulement']);
+    expect(texte(element.querySelector('.non-compares'))).toContain('EXM9000 Projet d’exemple');
+  });
+
+  it('regroupe les équivalents par université, celle du meilleur en premier', async () => {
+    const { element } = await rendre({ adresse: 'cours=EXM1000' });
+    const cartes = [...element.querySelectorAll('.col-detail .bloc')];
+    expect(cartes.map((c) => c.getAttribute('aria-label'))).toEqual(['Université d’exemple BB', 'Université d’exemple AA']);
+    expect(cartes[0].querySelectorAll('li')).toHaveLength(2);
+    expect(texte(cartes[0])).toContain('7,5 crédits là-bas · Premier cycle · Donné en français');
+    expect(texte(cartes[0])).toContain('Vérifie qu’il se donne pendant ton échange');
+  });
+
+  it('ne garde que les cours donnés en français, dans la liste et dans le détail', async () => {
+    const { liste, element, attendre, cliquer, bouton } = await rendre({ adresse: 'cours=EXM0500' });
+    const cocher = async () => {
+      element.querySelector<HTMLInputElement>('.case input')!.click();
+      await attendre();
+    };
+    await cocher();
+    expect(liste()).toEqual(['EXM1000 Sécurité d’exemple 1 sur 3']);
+    await cliquer(element.querySelector<HTMLElement>('.liste a'));
+    expect([...element.querySelectorAll('.col-detail .bloc')].map((c) => c.getAttribute('aria-label'))).toEqual(['Université d’exemple BB']);
+    expect(element.querySelectorAll('.col-detail .bloc li')).toHaveLength(1);
+    expect(bouton('Voir tous les équivalents')).toBeNull();
+  });
+
+  it('trouve un cours sans les accents, et le dit quand rien ne répond', async () => {
+    const { liste, chercher, element } = await rendre();
+    await chercher('securite exm1');
+    expect(liste()).toHaveLength(1);
+    await chercher('zzz');
+    expect(texte(element.querySelector('.col-liste'))).toContain('Aucun cours ne répond à ces filtres');
+  });
+
+  it('sans bonne équivalence, montre la faible de chaque université, avec son avis et sa raison', async () => {
+    const { element } = await rendre({ adresse: 'cours=EXM0500' });
+    expect(texte(element.querySelector('.col-detail'))).toContain('Seulement des équivalences faibles');
+    const proches = [...element.querySelectorAll('.pistes li')].map(texte);
+    expect(proches[0]).toContain('A9 Cours A9 Équivalence faible Raison A9.');
+    expect(proches[1]).toContain('B9 Cours B9 Équivalence très faible Raison B9.');
+    expect(element.querySelector('.pistes')?.closest('details')?.open).toBe(true);
+  });
+
+  it('replie les équivalences faibles quand il y en a de bonnes ailleurs, et suit le filtre du français', async () => {
+    const proches = [equivalent('exemple-aa', 'A9', { avis: 'faible' }), equivalent('exemple-bb', 'B9', { avis: 'pas-equivalent', langues: ['fr'] })];
+    const avec = { ...fichiers, 'data/equivalences/EXM1000.json': fichier('EXM1000', [equivalent('exemple-cc', 'C1', { langues: ['fr'] })], proches) };
+    const { element, attendre } = await rendre({ adresse: 'cours=EXM1000', fichiers: avec });
+    const bloc = () => element.querySelector('.pistes')!.closest('details')!;
+    expect(bloc().open).toBe(false);
+    expect(texte(bloc().querySelector('summary'))).toBe('Équivalences faibles : 2 universités');
+    element.querySelector<HTMLInputElement>('.case input')!.click();
+    await attendre();
+    expect(texte(bloc().querySelector('summary'))).toBe('Équivalences faibles : 1 université');
+  });
+
+  it('sans bonne équivalence, montre d’abord quelques faibles, puis toutes à la demande', async () => {
+    const proches = Array.from({ length: 9 }, (_, i) => equivalent(`u${i}`, `C${i}`, { avis: 'faible' }));
+    const { element, cliquer, bouton } = await rendre({
+      adresse: 'cours=EXM0500',
+      fichiers: { ...fichiers, 'data/equivalences/EXM0500.json': fichier('EXM0500', [], proches) },
+    });
+    expect(element.querySelectorAll('.pistes li')).toHaveLength(6);
+    await cliquer(bouton('Voir les 3 autres universités'));
+    expect(element.querySelectorAll('.pistes li')).toHaveLength(9);
+  });
+
+  it('ne laisse pas choisir une université avant 12 crédits à faire en échange, et dit pourquoi', async () => {
+    const { bouton, element } = await rendre({ adresse: 'cours=EXM1000', fichiers: { ...fichiers, [GRILLE_EXEMPLE]: GRILLE } });
+    expect(bouton('Choisir : ')).toBeNull();
+    expect(texte(element.querySelector('.col-detail'))).toContain('Choisis d’abord 12 crédits à faire en échange.');
+  });
+
+  it('filtre par pays en écrivant son nom', async () => {
+    const { element, attendre, liste } = await rendre();
+    const champ = element.querySelector<HTMLInputElement>('#pays-equivalences')!;
+    champ.value = 'aa';
+    champ.dispatchEvent(new Event('input'));
+    champ.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    await attendre();
+    expect(TestBed.inject(Router).url).toBe('/?pays=AA');
+    expect(liste()).toEqual(['EXM1000 Sécurité d’exemple 1 sur 3']);
+  });
+
+  it('choisit l’université depuis une carte', async () => {
+    const { cliquer, bouton } = await rendre({ adresse: 'cours=EXM1000', ...PRET });
+    await cliquer(bouton('Choisir : Université d’exemple BB'));
+    expect(localStorage.getItem(CLE_UNIVERSITE)).toBe('exemple-bb');
+    expect(TestBed.inject(Router).url).toBe('/correspondance?cours=EXM1000');
+  });
+
+  it('un cours hors de la grille : choisit l’université et reste ici, sans ouvrir un autre cours', async () => {
+    const auChoix = {
+      ...fichiers,
+      'data/equivalences.json': [cours('EXM8000', 'Cours au choix d’exemple', { origine: 'choix', equivalents: 1, universites: 1, pays: { AA: [1, 0] } })],
+      'data/equivalences/EXM8000.json': fichier('EXM8000', [equivalent('exemple-aa', 'A8')]),
+    };
+    const { cliquer, bouton } = await rendre({ adresse: 'cours=EXM8000', fichiers: auChoix, aFaireEnEchange: ['EXM1000'] });
+    await cliquer(bouton('Choisir : Université d’exemple AA'));
+    expect(localStorage.getItem(CLE_UNIVERSITE)).toBe('exemple-aa');
+    expect(TestBed.inject(Router).url).toBe('/?cours=EXM8000');
+    await cliquer(bouton('Voir l’université : Université d’exemple AA'));
+    expect(TestBed.inject(Router).url).toBe('/universite?fiche=exemple-aa');
+  });
+
+  it('un cours déjà fait ne s’ouvre pas non plus dans l’étape Correspondance', async () => {
+    const { cliquer, bouton } = await rendre({ adresse: 'cours=EXM1000', dejaCompletes: ['EXM1000'], aFaireEnEchange: ['EXM2000'] });
+    await cliquer(bouton('Choisir : Université d’exemple BB'));
+    expect(TestBed.inject(Router).url).toBe('/?cours=EXM1000');
+  });
+
+  it('montre d’abord quelques universités, puis toutes à la demande', async () => {
+    const pays = Array.from({ length: 9 }, (_, i) => equivalent(`u${i}`, `C${i}`));
+    const { element, cliquer, bouton } = await rendre({
+      adresse: 'cours=EXM1000',
+      fichiers: { ...fichiers, 'data/equivalences/EXM1000.json': fichier('EXM1000', pays) },
+    });
+    expect(element.querySelectorAll('.col-detail .bloc')).toHaveLength(6);
+    await cliquer(bouton('Voir les 3 autres universités'));
+    expect(element.querySelectorAll('.col-detail .bloc')).toHaveLength(9);
+  });
+});

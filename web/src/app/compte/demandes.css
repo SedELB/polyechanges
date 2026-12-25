@@ -1,0 +1,97 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e6);
+  padding-block: var(--e5) var(--e7);
+}
+
+.haut,
+.a-faire,
+.reglages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e3) var(--e5);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.a-faire > div:first-child {
+  display: grid;
+  flex: 1 1 20rem;
+  gap: var(--e1);
+}
+
+.onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--e2);
+  margin-bottom: calc(-1 * var(--e2));
+  border-bottom: 1px solid var(--ligne);
+}
+
+.onglets button {
+  flex: none;
+  min-height: var(--cible);
+  padding: 0 var(--e2);
+  border: 0;
+  border-bottom: 4px solid transparent;
+  background: none;
+  color: var(--secondaire);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--d-court) var(--entree);
+}
+
+.onglets button:hover {
+  color: var(--encre);
+}
+
+.onglets button:focus-visible {
+  outline-offset: -3px;
+}
+
+.onglets [aria-current] {
+  border-bottom-color: var(--echange);
+  color: var(--encre);
+}
+
+/* La marque glisse d'un onglet à l'autre ; sans ancres dans le navigateur, elle change simplement de place. */
+@supports (anchor-name: --ancre) {
+  .onglets {
+    position: relative;
+  }
+
+  .onglets [aria-current] {
+    border-bottom-color: transparent;
+    anchor-name: --onglet;
+  }
+
+  .onglets::after {
+    content: '';
+    position: absolute;
+    position-anchor: --onglet;
+    left: anchor(left);
+    right: anchor(right);
+    top: calc(anchor(bottom) - 0.25rem);
+    height: 0.25rem;
+    border-radius: var(--r-coche);
+    background: var(--echange);
+    transition:
+      left var(--d-long) var(--ressort-doux),
+      right var(--d-long) var(--ressort-doux),
+      top var(--d-long) var(--ressort-doux);
+  }
+}
+
+.reglages {
+  align-items: end;
+}
+
+@media (max-width: 47.99em) {
+  .haut .bouton,
+  .a-faire .actions,
+  .a-faire .bouton,
+  .reglages .champ {
+    width: 100%;
+  }
+}

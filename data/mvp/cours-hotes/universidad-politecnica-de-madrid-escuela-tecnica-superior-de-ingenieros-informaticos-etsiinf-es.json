@@ -1,0 +1,485 @@
+{
+  "universite": "universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-informaticos-etsiinf-es",
+  "cours": [
+    {
+      "code": "103000482",
+      "titre": "Requirements Engineering",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000482_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The requirements engineering course aims to enhance students' skills in software requirements, encompassing elicitation, analysis, documentation, validation, and management. The course will balance lectures and practical activities. Special attention will be paid to tool support.",
+        "plan": "1. Requirements engineering processes\n1.1. Lifecycle and process models\n1.1.1. IEEE/ISO/IEC 12207-2017 Software life cycle processes\n1.1.2. IEEE/ISO/IEC 29148-2018 Life cycle processes -- Requirements engineering\n1.2. Importance of requirements\n1.3. Requirements types and writing advice\n1.3.1. Use cases\n1.3.2. User stories\n2. Requirements elicitation\n2.1. Process actors\n2.2. Requirements sources\n2.3. Elicitation techniques\n2.3.1. Interviews\n2.3.2. Regular techniques: observation, competing analysis, document analysis, focus groups, brainstorming\n2.3.3. Contrived techniques: Laddering, card sorting, protocol analysis\n2.3.4. Elicitation technique selection\n3. Requirements analysis\n3.1. Glossaries\n3.2. Weak techniques: analysis checklist, interaction matrix\n4. Requirements documentation\n4.1. Software requirements specification\n4.1.1. Properties\n4.1.2. Templates\n4.2. Traceability\n4.3. Tools\n5. Requirements validation\n5.1. Reviews\n5.2. Prototyping\n5.3. Testing\n5.4. User manual development\n6. Requirements management\n6.1. Prioritization\n6.2. Effort and cost estimation\n6.3. Change management\n6.4. Release planning",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000482_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "28a10156681acdb8d394b1bcc60cde6dae97601aa6ea0c19a55e97052022f37c"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103000483",
+      "titre": "Software Design",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000483_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This subject addresses the usage of object-oriented principles to model and design complex systems. It involves analyzing the problem domain, representing it using objects and their interactions, and then designing a modular solution. Also, this subject covers Object-Oriented Modeling Principles such as abstraction, encapsulation, decomposition, and generalization, and different types of inheritance and dependencies. Design Guidelines for modularity, separation of concerns, information hiding, and conceptual integrity are taught to create a flexible, reusable, maintainable design. A significant part of the course is dedicated to Design Patterns, reusable solutions to common problems in software design, and Unified Modeling Language (UML), a standardized notation for creating diagrams that represent different aspects of a software system.",
+        "plan": "1. Introduction to the development process\n2. Requirements as entry point to the design\n3. Domain modelling\n4. High-level Design\n5. Low-level Design\n6. Design Principles and Patterns",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000483_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "403b24f53e720522666300da5fcc7cc8d271289e1d215f9a04d6ce54d5fa01b1"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103000484",
+      "titre": "Software Architecture",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000484_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The goal of this course is to provide students with the fundamentals of software architectural design. To this end, it will be explained how quality attribute requirements (QARs) can be satisfied through the application of architectural tactics. In addition, architectural styles will be addressed, and their relationship with quality attributes will be discussed. Subsequently, several representative architectural patterns will be introduced, showing how they can be reused to address recurring design problems by providing well-established solutions without the need to reinvent the wheel. Throughout the course, application examples will be presented to illustrate the concepts discussed.",
+        "plan": "1. Introduction to Software Architecture\n2. Software Architecture Design\n2.1. Quality Attributes and Software Architecture\n2.2. Achieving Quality Attributes through Architectural Tactics\n2.3. Architectural Views\n2.4. Architectural Styles\n2.5. Architectural Patterns",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000484_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "7a643521e6a77eab4a51123b626deb126f64a08eefb60019f229198cf9fbeb6d"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103000485",
+      "titre": "Software Project Management",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000485_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This subject covers the different activities to be performed by a software project manager to successfully drive a software project. For that aim, both workshops and theoretical lecturers will be provided, and students will develop a case study applying the knowldge gained through the course.",
+        "plan": "1. Introduction to Software Project Management\n1.1. Psychological Model of Software Engineers\n1.2. Leadership versus Management\n1.3. The Basic Functions of Project Management\n1.4. Developing the Business Case\n2. Developing and Motivating the Project Team\n2.1. What it Takes for a Team to be Effective\n2.2. The Basics of Personalities\n2.3. Motivating Software Engineers\n3. Strategic Approaches to Project Planning\n3.1. The Balanced Scorecard (BSC)\n3.2. Using SWOT to Develop the BSC\n3.3. Tracking Progress\n4. Estimating Project Size, Cost, Schedule\n5. Project Risk Management\n5.1. What Risk is/is not\n5.2. Strategies for Mitigating Risk\n5.3. Risk Management Methods\n6. Tracking the Progress of a Software Project\n6.1. Earned Value Management\n6.2. Time Value",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000485_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "0eed2b05e040e2d983d7e1e7b6793f2944848d3f7de7003da673e69f30d63f3e"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103000486",
+      "titre": "Models and Methods for Process Improvement and Assessment",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000486_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "New technologies are changing our way of life: airplanes, trains, communications, e-commerce, etc, and all of them need software to run. However, software is developed with poor quality; overruns in resources, effort and budget; and delays in delivery. It means that organizations must improve their way of producing software. In this context, it appears software process improvement. It consists of applying consistently the practices that provide good results, and changing those that cause problems. Therefore, companies need to know their level of capability/maturity for software development. On the one hand, to participate in a process improvement initiative, organizations must follow a process improvement lifecycle. On the other hand, organizations must assess themselves against a reference model (some of the best known and most widely used are the CMMI (Capability Maturity Model Integration, with the Development, Services, and Supplier Management constellations), ISO 15504, and ITIL (Information Technology Infrastructure Library). In this course, regardless of the reference model used, a generic process improvement lifecycle will be explained, aimed at both large corporations and small and medium-sized enterprises (SMEs). The main phase (the assessment phase) will describe a method for carrying out such an assessment. Students will be required to develop a plan to determine the estimated effort and costs, resources, and timeline needed to implement a process improvement initiative. Students will also learn about a process improvement initiative in a small business and analyze whether this initiative will generate benefits. Next, general information about the most widely recognized reference model (CMMI) will be explained: maturity/capability levels and institutionalization. Finally, students will evaluate their estimation process and prepare a brief analysis and a presentation.",
+        "plan": "1. Introduction\n1.1. Maturity Profile\n1.2. State of the practice\n1.3. Process Improvement (PI) Concepts & Justifying PI\n2. PI life cycles (PILF):\n3. PILF: AFIM\n3.1. AFIM: Commitment\n3.2. AFIM: Assessment\n3.3. AFIM: Infrastructure&Action Plans, and Implementation\n4. A PI initiative in a small company\n5. Reference Process Models\n5.1. CMMI Model\n5.2. The Estimating Process",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000486_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "137f67836ff76bee3148512b4ad264a06dae1808d57482a4446a2daf37f080f9"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103000487",
+      "titre": "Software Quality Management",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000487_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The goal of the Software Quality Management subject is to provide the student with a broad overview about the different aspects involved in the development of software with a required level of quality. The following questions are addressed: What is the meaning of quality in the software domain? How can we define precisely the quality required from a software system? How can we measure the quality of a software system? How can we measure the quality of a software process? How can we control quality during the development of a software system? How can we control the configuration and evolution of a software system? How can we build quality into the software being developed? How can we manage software quality from an organizational point of view? How can we evaluate the cost and benefits of quality? How can we make factual-based decisions about the quality of a software system?",
+        "plan": "1. Introduction to Software Quality\n1.1. Software Quality Definition\n1.2. Software Quality Models\n1.3. Usage of a Quality Model\n1.4. Defects and Defect Density\n2. Software Quality Control Activities\n2.1. Static Controls\n2.2. Dynamic Controls\n3. Quality Metrics\n3.1. Product and Process Quality Metrics\n3.2. Comparison of Quality Control Activities\n4. Quality Management and Quality Systems\n4.1. Introduction to Quality Management and related standards and norms\n4.2. The Quality System - ISO 9000 requirements\n4.3. Quality Management Tools\n4.4. The Cost of Quality\n5. Software Quality Assurance Activities\n5.1. Introduction to Quality Assurance\n5.2. Quality Construction\n5.3. Quality Assurance Planning\n6. Software Configuration Management\n6.1. Basic Concepts of Software Configuration Management\n6.2. Configuration Identification\n6.3. Configuration Change Control\n6.4. Configuration Status Accounting\n6.5. Configuration Audits\n6.6. Software Configuration Management Plan",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000487_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "8f849a93a1051b0ee217bd9913ac048e507a4deff1a29f1501792bd8edbf32d1"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103000488",
+      "titre": "Software Metrics",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000488_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Software organizations need reliable information to estimate, plan, monitor, and control software projects, as well as to evaluate product and process quality. However, many project decisions are still based on subjective judgment or incomplete evidence, which may lead to unrealistic plans, quality issues, uncontrolled technical debt, and limited visibility into project performance. This course presents software measurement as a basis for objective analysis and evidence-based decision making. Students will study measurement theory, software metrics, product and process attributes, quality indicators, measurement programs, goal-oriented approaches such as Goal-Question-Metric, measurement frameworks such as ISO/IEC 15939, agile metrics, visualization, and the use of measurement data for decision making. The course combines theoretical foundations with practical activities in which students define measurement goals, select appropriate metrics, collect and interpret data, and prepare reports to support estimation, planning, and quality control in software projects. By the end of the course, students should be able to lead and implement measurement plans, analyze software measurement data, understand the relationship between product and process quality, and communicate measurement-based conclusions clearly.",
+        "plan": "1. Introduction to measurement theory\n1.1. Why Measure\n1.2. Measure Elements\n2. Measuring Product Attributes\n2.1. Internal Product Attributes\n2.2. External Product Attribtures\n3. Measuring Process\n4. Designing Metrics Program\n4.1. Goal Question Metrics\n5. Frameworks for Software Measurements\n5.1. ISO 15939\n5.2. Practical Software and System Measurement\n5.3. Continuous Iterative Development\n6. Agile Metrics\n7. Visualization and Decision Making with Software Measurements",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000488_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "ea18f568ec4b4e608483e6ecf210a4ca13871504ce09f66229dc0a7bbfeb2f94"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103000489",
+      "titre": "Verification and Validation",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000489_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course introduces the principles and practices of Software Verification and Validation (V&V) as key activities for ensuring software quality throughout the software development lifecycle. Students will examine the relationship between V&V processes and software development artefacts, understanding how verification and validation activities support the delivery of reliable and maintainable software systems. The course also explores the application of Generative Artificial Intelligence to software testing, covering its foundations, its use to support testing activities, and reading and analysis techniques for critically evaluating generated outputs. In addition, students will study dynamic evaluation through software testing, including testing fundamentals, testing levels, the testing process, the preparation of Software Verification and Validation Plans, and the use of testing tools. The course combines theoretical foundations with practical methodologies and emerging technologies to provide students with a comprehensive understanding of contemporary software quality assurance practices.",
+        "plan": "1. Introduction\n1.1. Introduction to V&V\n1.2. V&V and the software development process\n1.3. V&V and the software development products\n2. Generative AI for software testing\n2.1. Introduction to generative AI\n2.2. Generative AI for software testing\n3. Dynamic evaluation: Software testing\n3.1. Introduction to software testing\n3.2. Testing levels\n3.3. The testing process\n3.4. Software verification and validation plan\n3.5. Testing tools",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000489_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "b9c29a2bd4aaf7d65520fcef0774236e76be898bc3897ec94810e9e337adffa7"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103000541",
+      "titre": "Data Mining",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000541_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Course Objectives At the end of this course, you will be able to: Turn a business question into a data question, and use what is learned from applying a data mining process to make smart decisions that help the company or institution succeed. Obtain data mining results from descriptive, diagnostic, predictive, and prescriptive analysis by applying a broad and varied repertoire of classification, regression, association, segmentation, and clustering algorithms. We will use a professional data mining tool called IBM SPSS Modeler, which is designed to be user-friendly and does not require any prior programming experience. You will learn how to use this tool by following an IBM tutorial, along with interactive class exercises, assignments, and the support of AI tools. This course is highly practical and hands-on—you will mainly learn by doing. Through real examples and guided practice, you'll gain the skills needed to analyze data effectively. By the end of the course, you will be able to solve a real-world problem of your choice using data mining techniques. Throughout the course, we will go through all the key phases of data analysis, step by step, while practicing with real-life examples.",
+        "plan": "1. 1 INTRODUCTION TO DATA ANALYSIS AND THE IBM SPSS MODELER\n2. 2 A PRACTICAL SESSION ON DESCRIPTIVE ANALYSIS\n3. 3 DESCRIPTIVE ANALYSIS: DATA VISUALIZATION\n4. 4 DESCRIPTIVE ANALYSIS: RFM\n5. 5 DESCRIPTIVE ANALYSIS: CLUSTERING\n6. 6 DIAGNOSTIC ANALYSIS: CORRELATION, ANOVA AND CHI-SQUARED TESTS\n7. 7 DIAGNOSTIC ANALYSIS: ASSOCIATION RULES\n8. 8 PREDICTIVE ANALYSIS: LINEAR REGRESSION\n9. 9 PREDICTIVE ANALYSIS: LOGISTIC REGRESSION\n10. 10 PREDICTIVE ANALYSIS: DECISION TREES\n11. 11 PREDICTIVE ANALYSIS: OTHER MODELS\n12. 12 PREDICTIVE ANALYSIS: ENSEMBLE METHODS\n13. 13 PREDICTIVE ANALYSIS: DEALING WITH TIME\n14. 14 PRESCRIPTIVE ANALYSIS",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000541_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "739347f18307106852a6737b3a0aee40ad59c1b4e571452b56f444a2a4fa5da2"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103000542",
+      "titre": "Experimental Software Engineering",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000542_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Software engineering technologies are not being adequately evaluated. That is, professionals do not know for sure whether a technology is effective or not and, if so, cannot be sure how effective and applicable it is. This lack of proper evaluation undermines the ability of the industry to produce competitive quality software. Experimental Software Engineering (ESE) is a discipline of Software Engineering that aims to produce reliable information for professionals about what technologies should be used in software development projects. ESE uses empirical studies (experiments, quasi-experiments, case studies, etc.) to evaluate the effectiveness of technologies for software development. This course aims to train students in the basic skills necessary to apply the empirical methods. It focuses on the experiments, since they constitute the most mature and best understood type of empirical study in the field of SE. Students will learn how to perform, analyze, aggregate and replicate experiments (in industry and in academic settings).",
+        "plan": "1. Introduction to Experimental Software Engineering\n1.1. Basics of experimentalism\n1.2. The scientific method\n1.3. Scientific rules: cause-effect relationships\n1.4. Scientific immaturity of software engineering\n2. Laboratory and Experiment\n2.1. The concept of laboratory\n2.2. The concept of experiment\n2.3. A lab for software engineering\n2.4. An experiment for software engineering\n3. Elements of an Experiment\n3.1. Response variables\n3.2. Factors and levels\n3.3. Types of empirical studies\n4. Designing Experiments\n4.1. Types of variables\n4.2. Types of control\n4.3. Validity\n5. Data Analysis\n5.1. Basics of inferential statistics\n5.2. Parametric tests for independent samples\n5.3. Parametric tests for related samples\n5.4. Non parametric tests",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000542_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "ead096e838b28a8f6ebcbdc7f3598f9d70df3b56d27d6dcba51a575557994876"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103000544",
+      "titre": "Management, Relationships and Communication in Working Groups",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000544_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Outline Within the sphere of business, research or development and cooperation, finishing a project successfully depends on several factors. So does efficiency and effectiveness of the project. One of the most important of these factors is the human factor. Communication and management skills, together with the relationship between workgroup members are some of the deciding elements for developing a well-done job. Social skills are a key aspect during the development of a task in an environment where the different members don't necessarily need to share the same characteristics. Learning Goals This course studies in depth the factors that determine the human skills for managing and administering a work group, aside from its supervision and smooth running assurance. It will emphasize the importance of communication (motivational, negotiation) and self-control processes, as well as the methods connected to the decision-making processes and team management abilities (leadership, conflict mediation, etc.).",
+        "plan": "1. Introduction\n1.1. Motivation I3\n1.2. Topics Definition I3, I1\n2. Communication Basis\n2.1. Communication I1, I2, I4\n2.2. Relation I1, I2, I4\n2.3. Team Group I1, I2, I4\n3. Personal Skills\n3.1. Assertiveness I1, I2, I4\n3.2. Negotiation I1, I2, I4\n3.3. Conflict Solving I1, I2, I4\n3.4. Intercultural differences management I1, I2, I4\n3.5. Time Management I1, I2, I4\n3.6. Body Language & Non verbal communication I1, I2, I4\n3.7. Public Presentations I1, I2, I4\n3.8. Meeting Management I1, I2, I4\n3.9. Emotional Intelligence I1, I2, I4\n3.10. Motivation I1, I2, I4\n3.11. Coaching I1, I2, I4\n3.12. Social Engineering I1, I2, I4\n3.13. Creativity I1, I2, I4\n3.14. Leadership I1, I2, I4",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000544_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "6422a7c06e6577001f061e9037d9b5e2ef88432eb764b05653ff573bb8f52229"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103000545",
+      "titre": "Agile Software Development: Agile Practices and Agile Usability",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000545_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This subject provides an overview of the agile development process. We will review the main differences with traditional development and how agile practices can be used to solve some importan lacks in classical methods. We will pay special attention to agile usability as an essential approximation to improve the user experience in agile developments We will work in agile teams to build a software product according to the previous practices and methods.",
+        "plan": "1. Fundamentals of Agile Development\n2. Agile Artifacts\n3. Description of Agile Methods\n4. Agile Usability - Lean UX\n5. Agile UX Project",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000545_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "cccf8eaede5032a90ff7d4c7a126665e4ba9b2391ffab7f76c16d4c11aca9346"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103000603",
+      "titre": "Challenges for Accessible Computing for People with Functional Diversity",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000603_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course provides a specialization about the accessibility of information and communication technologies (ICT) for persons with functional diversity (disability). It is mainly focused on current research issues in the field. The course deals with an introduction to ICT accessibility concepts: functional diversity, design for all, user centred design, standards and the assessment of the accessibility degree of ICT products and services, cognitive accessibility and future trends in ICT accessibility. After that, the students will work on current challenges in the field. DIVERSITY",
+        "plan": "1. Functional diversity, accessibility and design for all\n1.1. Introduction\n1.2. Functional diversity\n1.3. Assistive products for ICT\n1.4. Principles of accessible design\n1.5. Introduction to Human-centred design\n2. ICT accessibility standards\n2.1. Introduction to standards\n2.2. Relevant ICT accessibility standards\n2.3. Deeper study of one accessibility standard\n2.4. Conformity assessment\n3. State of the art in ICT accessibility\n3.1. State of the art and future trends\n4. Cognitive Accessibility\n4.1. Introduction to the Easy-to-Read Methodology",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000603_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "b04eb38c71d87a8f64220a56d4512aa919d8003a89610f7a180cd42aa1c9ff9d"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103000657",
+      "titre": "Correctness by Construction",
+      "credits": 6,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000657_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Software is becoming increasingly complex and responsible for critical tasks. Any technology aimed at ensuring the reliability and quality of software will be increasingly relevant, if not utterly necessary. Only rigorous (e.g., mathematically sound) approaches can certify software with the highest possible assurance. These approaches include, among others, the use of specification languages, high-level programming languages (including equational, functional, and logic languages), the use of model checking and deductive verification, language-based approaches often interacting with theorem provers. In this course we will give a hands-on introduction to rigorous software development methods that follow a correctness-by-construction approach. While the course is not heavy in theory, everyone is expected to have a good understanding of first-order logic and programming experience.",
+        "plan": "1. Introduction to Formal Methods: Proving Programs Correct\n2. Fundamentals of Formal Methods, Event-B Basics, and the Rodin Tool\n3. Sequential Systems\n4. First Order Logic, Event B Mathematical Toolkit and Applications\n5. Reactive Systems: Concurrency and Distribution",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000657_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "08a58c8289fe181514a57d4756c1ef03561c52bfd794505d81c41cfb92705814"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103000680",
+      "titre": "Fundamentals of Economic Analytics and Management ofInnovation",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000680_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The course firstly introduces the student to the foundations of economic analytics on both the consumer behavior and industrial organization with emphasis in modern and tech-based industries. Subsequently, the course introduce the student to contemporary global business world, innovation and entrepreneurship, business modeling, managing people and organizations, organizational design, resources and capabilities, leadership, and managing information and financial issues. The primary objective is to give the student an understanding of the basic business principles and seminal economic theories for business and economic analytics in modern tech-related industries",
+        "plan": "1. Course Foundations and Intro\n2. Topics on Consumer Behavior and Market Demand\n3. Topics on Industrial Organization and Market Supply\n4. Topics on Equilibrium, Externalities and Public Goods\n5. Global business environment\n6. Business strategy & modelling\n7. Managing the business\n8. Marketing\n9. Organizational design\n10. Managing human resources\n11. Leading the business\n12. Business model development\n13. Controlling the business\n14. Oral Presentations\n15. Oral Presentations and Final Submissions",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000680_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "c70b0cef0c37f0e5f8e74a56524b1b377ae8bd27c4fa5a8bee6c235831fc49ae"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103000738",
+      "titre": "Computer Security",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000738_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "This course will focus on providing the students with a global view of the field of computer security. Classes will be divided in 2 independent blocks of lectures. Each block provides basic concepts in a core area of computer security and will comprise lectures to provide the student with basic concepts and a homework to practice and demonstrate the learned concepts. Introduction to Security This module will first cover a general introduction to computer security (what is security, why it is important, what areas of computer science does it draw on, etc.). Module 1: Network Security Then, it will introduce basic concepts of network security covering topics such as HTTPS/TLS/SSL, network scanning, and denial-of-service protection. Module 2: Software Security Whether you want to understand if your code is vulnerable to possible exploits or rather you want to understand if some third party code is malicious, you have to *analyze* a software artifact. This module will present different static and dynamic analysis techniques that can give a better understanding of a software artifact. Some of the techniques that we will see include symbolic execution, taint analysis, and fuzz testing. We will see that these techniques can be used for different purposes and can work for different platforms (e.g., desktop, Web, mobile).",
+        "plan": "1. Introduction to Security\n2. Network and web security\n3. Software security",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000738_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "d7d560400ea00a79b898f6ccc55d85df1e64a0b89d64e3521558384b9a803065"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103000739",
+      "titre": "Adaptive Systems",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000739_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Interaction design methods focused on providing the same content to all users offer limited possibilities in addressing the specific needs and requirements of different types of users. Therefore, an essential feature of certain interactive applications should be their ability to provide some form of automatic adaptation and customization. The main objective of this course is to achieve an understanding of the models, techniques and architectures necessary to make a computer application dynamically adapt to the specific needs and requirements of different types of users at all times. Adaptive systems maintain a model of the interests, preferences and / or knowledge of each individual user, and use this model to adapt the behavior of the systems to the needs of that user. This course will cover the main components of the user model in the context of adaptive systems. And within the adaptive systems, the personalized search systems on the Web will be addressed first and it will be explained how these systems are supported by the user model. Recommendation systems have become essential tools in many areas of application, because they help alleviate information overload as they select the most appropriate content for each user based on their preferences and / or interests. In this sense, these types of systems help users in decision-making by providing personalized services and help information providers and companies to serve customers more effectively. In this course, the general characteristics of the recommendation systems will be explained and a classification of these systems will be presented according to the type of techniques they use to generate the recommendations. According to this classification, we will distinguish between content-based, collaborative filtering, and hybrid recommenders. Following this, an introduction will be given to the main techniques on which each of these groups of recommenders are based, highlighting the strengths and weaknesses of each group. E-learning is a traditional domain for the application of personalization and adaptation technologies. One of the main objectives of these applications is to improve the effectiveness and efficiency of learning experiences. The last topic of the course will be about adaptive e-learning systems paying special attention to intelligent tutoring systems.",
+        "plan": "1. User Modeling for Adaptive Systems and Adaptive Web\n2. Recommender Systems\n2.1. Content based Recommender Systems\n2.2. Collaborative Filter based Recommender Systems\n2.3. Context aware Recommender Systems\n2.4. Deep learning applied to Recommender Systems\n3. Technology-enhanced adaptive learning",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103000739_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "082bcdd35929809d94d88161e33097ff3961a2e882a302146f7d8e982164f213"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103001022",
+      "titre": "Deep Learning and Software Engineering",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103001022_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Deep learning (DL) is emerging as a powerful approach to address very complex problems, including those faced by software engineers. It is now being explored, for example, to automatically document code, automate test generation, and even provide code patches. Yet, the DNNs being developed and their validation are at their infancy, suffering from many limitations that we do not quite understand, which may impact future research and their adoption in practice. This course aims at understanding how DL can be incorporated to the development of software systems, and in which types of tasks it can be used.",
+        "plan": "1. Introduction to Deep Learning\n1.1. What is DL?\n1.2. Basics of DL\n1.3. Training Deep Feedforward Networks\n1.4. Neural Networks Architectures\n2. Deep Learning for Software Engineering\n2.1. SE Problems that Use DL\n2.2. DL Architectures Used to Solve SE Problems\n2.3. Integrating DL into SE\n3. Software Engineering for Deep Learning\n3.1. Developing a DL System\n3.2. SE Challenges of DL\n3.3. Incorporating SE practices to DL",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103001022_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "2ac370b7f8b0b5cc002962e56d4872d899d066388dfe30fc55e3519433d62a99"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103001023",
+      "titre": "Strategic Management & Entrepreneurship",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103001023_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "Summary - Course description After completing the course, students are expected to understand and be able to use a number of very practical methods to manage innovative and entrepreneurial projects and performance indicators as part of a company or organization strategy. This subject departs from the idea that the new methods originated in the entrepreneurial arena in the last decade can be extremely useful for managers as they allow to understand the customer better and from the start, rapidly adapting any theoretical project to realistic metrics, acknowledging the fact that innovation and business models are created in a learning process, and that innovation can be ?engineered? to increase the chances of success of any organization. From a strategic perspective, organizations need to use new approaches to innovation and entrepreneurship to guarantee their competitive advantages in the mid to long term. Open innovation schemes or lean approaches to customers have become key elements of a renewed strategic management. The course consists of several parts. It starts with an introduction to a revisited strategic management, including economic foundations and the increasingly relevant role of innovation and entrepreneurship. From here a number of cases and projects will be selected for the students to team work on them. All the projects will loosely follow the lean approach to innovation using methodologies such as creative thinking, value creation, ecosystem analysis, business model canvas and lean startup. It will also include practical sessions about other aspects of the strategic management with a view on (open) innovation and entrepreneurship such as the role of organizational structure, technology, communication, IPR and internationalization. The course will emphasize the practical side of the tools and will introduce related key concepts on the innovation / entrepreneurial ecosystems with a particular focus on software-related companies. During the course, students will team work in a practical project of their own that will be presented, discussed and evaluated in a final pitch session. Objectives and requirements This is a practical graduate-level course on tools and methodologies for strategic managers based on new developments in entrepreneurship and innovation. There are three major objectives of this course: (i) to provide students with some conceptual and practical tools to improve their strategic management skills in particular on innovation-related projects and situations; (ii) to provide students with the general rationale and ordered logical steps when approaching innovation from a strategic management perspective; (iii) to provide hands-on knowledge on tools, methods and approaches to tap on innovation and entrepreneurship from the perspective of strategic management. Students are recommended to enjoy practical interest in innovation and entrepreneurship. Ideally, they should have an innovation strategy for a company or organization of their own, although this is not a strict requisite since during first classes some cases will be provided for the students so they can choose. Sessions will include work on projects to be developed and discussed during the classes. Therefore, it is highly recommendable to bring a laptop or tablet with basic applications (word processor, presentation software, spreadsheet) and Internet connection. Students are also requested to read the references assigned to each session and to provide results for the assignments. Programme & Schedule NB: This is a tentative programme. The topics are indicative. Program might be modified depending on the interest of students about the subjects covered, on the level and depth of the discussion, and on the availability of the possible invited lecturers. Session Time Subject\n1 2h Introduction to the course. Presentation of students (background and motivation). Program, assignments and evaluation. Background: The increasing relevance of innovation and entrepreneurship.\n2 2h What it is strategy? How to study strategy? The evolution of strategy. Economic foundations of strategy. The role of innovation and entrepreneurship in strategy\n3 2h Individual work assignment\n4 2h Economies of scale and scope. Sources of economies of scale and scope. Diseconomies of scale. The learning curve. Diversification.\n5 2h Value network. Make vs. buy. Integration.\n6 2h Innovation and Entrepreneurship ecosystem\n7 2h Industry analysis. Competition and cooperation\n8 2h The role of innovation. Types of innovation. Open innovation.\n9 2h Idea market. Team setting and assignment\n10 2h Entrepreneurship: concepts\n11 2h Cases in strategic management & entrepreneurship. Design thinking\n12 2h Strategic positioning. Competitive advantage. Value creation.\n13 2h DNA of a project.\n14 2h Value proposition canvas\n15 2h Testing & experimenting. Customer development. Validated learning. Minimum viable product. Product-market fit\n16 2h Experiment board.\n17 2h Business and lean model canvas in a strategic setting. Tools and methodologies for high-risk, high- uncertainty environments\n18 2h Lean startup and open innovation\n19 2h Engaging with startups to enhance corporate innovation. Corporation entrepreneurship\n20 2h Information and value creation\n21 2h Sustaining competitive advantage\n22 2h Open science, open software and open standards. User innovation\n23 2h Preparing the pitch: How to. Pre-mortem analysis. Beyond the pitch\n24 4h Visits / Guest lectures / webinars / online events from incubators, accelerators and open innovation initiatives\n25 4h Workshops (pitch) for presentation and discussion of results of workgroups projects",
+        "plan": "1. Introduction to the course. Presentation of students (background and motivation). Program, assignments and evaluation. Background: The increasing relevance of innovation and entrepreneurship\n2. What it is strategy? How to study strategy? The evolution of strategy. Economic foundations of strategy. The role of innovation and entrepreneurship in strategy\n3. Individual work assignment\n4. Economies of scale and scope. Sources of economies of scale and scope. Diseconomies of scale. The learning curve. Diversification\n5. Value network. Make vs. buy. Integration\n6. Innovation and Entrepreneurship ecosystem\n7. Industry analysis. Competition and cooperation\n8. The role of innovation. Types of innovation. Open innovation\n9. Idea market. Team setting and assignment\n10. Entrepreneurship: concepts\n11. Cases in strategic management & entrepreneurship. Design thinking\n12. Strategic positioning. Competitive advantage. Value creation\n13. DNA of a project\n14. Value proposition canvas\n15. Testing & experimenting. Customer development. Validated learning. Minimum viable product. Product-market fit\n16. Experiment board\n17. Business and lean model canvas in a strategic setting. Tools and methodologies for high-risk, high- uncertainty environments\n18. Lean startup and open innovation\n19. Engaging with startups to enhance corporate innovation. Corporation entrepreneurship\n20. Information and value creation\n21. Sustaining competitive advantage\n22. Open science, open software and open standards. User innovation\n23. Preparing the pitch: How to. Pre-mortem analysis. Beyond the pitch\n24. Visits / Guest lectures / webinars / online events from incubators, accelerators and open innovation initiatives\n25. Workshops (pitch) for presentation and discussion of results of workgroups projects",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103001023_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "11ec8cff878d19000d05764c7190844d352928d92ce3dcde0d1f5b658d7ce3f0"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    },
+    {
+      "code": "103001025",
+      "titre": "E-health: Promoting Active and Healthy Ageing",
+      "credits": 4,
+      "heures": null,
+      "niveau": "cycles-superieurs",
+      "source": {
+        "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103001025_EN_2026-27.pdf",
+        "consulteLe": "2026-12-23"
+      },
+      "description": {
+        "texte": "The main objective of this course is to provide students with a comprehensive understanding of the models, methodologies, technologies, and architectures required for the design, development, and evaluation of interactive systems in the eHealth domain for the ageing population. The course addresses key concepts and emerging approaches related to digital health and wellbeing, including eHealth, eInclusion, co- production of health, patient empowerment, social innovation, social networks, serious games, and digital solutions that promote active participation and inclusion in society. Particular emphasis is placed on the application of these concepts to the development of user-centred and socially impactful interactive systems in the ageing society.",
+        "plan": "1. Active and Health Ageing\n1.1. Course introduction\n1.2. Definition and frameworks\n2. Clinical perspective. Intrinsic capacity and frailty\n3. Political perspective\n4. Technological perspective\n5. Social and personal perspective\n6. Active and Healthy Ageing Project\n6.1. Project introduction. Topic selection\n6.2. Analysis and specification of the context of use\n6.3. Designing and prototyping solutions\n6.4. User evaluation. Expert evaluation.",
+        "langue": "en",
+        "source": {
+          "url": "https://www.upm.es/comun_gauss/publico/guias/2026-27/GA_10AM_103001025_EN_2026-27.pdf",
+          "consulteLe": "2026-12-23",
+          "sha256": "98333afd2f313f431898d28db524f4b2e42f5d0bd6694f2f72b80f55d9a6f976"
+        }
+      },
+      "langues": [
+        "en"
+      ]
+    }
+  ]
+}

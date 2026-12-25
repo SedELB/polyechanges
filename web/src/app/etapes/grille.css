@@ -1,0 +1,345 @@
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--e4);
+  font-size: var(--t-petit);
+}
+
+.totaux {
+  display: flex;
+  gap: var(--e6);
+}
+
+.totaux dt {
+  color: var(--secondaire);
+  font-size: var(--t-petit);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.totaux .nombre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--e2);
+  font-size: var(--t-sous-titre);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* La ligne de l'échange avance vers le minimum demandé ; son terminus se remplit quand il est atteint. */
+.vers-charge {
+  position: relative;
+}
+
+.jauge {
+  --part: 0;
+
+  position: absolute;
+  inset: auto 0 calc(-1 * var(--e1));
+  height: 0.25rem;
+  border-radius: var(--r-coche);
+  background: color-mix(in srgb, var(--contour) 35%, transparent);
+}
+
+.jauge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--echange);
+  transform-origin: left;
+  scale: var(--part) 1;
+  transition: scale var(--d-trace) var(--course);
+}
+
+.jauge::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: var(--e3);
+  height: var(--e3);
+  border: 3px solid var(--contour);
+  border-radius: 50%;
+  background: var(--fond);
+  translate: 0 -50%;
+  transition:
+    background var(--d-court) var(--d-long) var(--entree),
+    border-color var(--d-court) var(--d-long) var(--entree);
+}
+
+.atteinte::after {
+  border-color: var(--echange);
+  background: var(--echange);
+  animation: pose var(--d-ressort) var(--d-long) var(--ressort) backwards;
+}
+
+.mention {
+  align-items: center;
+  gap: var(--e1);
+  font-size: var(--t-petit);
+  font-weight: 600;
+}
+
+.mention.secondaire {
+  font-weight: 400;
+}
+
+/* Sur téléphone, le choix du mode reste visible pendant que la grille défile. */
+.haut {
+  display: contents;
+}
+
+.commande {
+  position: sticky;
+  top: var(--h-tete);
+  z-index: 10;
+  margin-bottom: var(--e3);
+  background: color-mix(in srgb, var(--fond) 82%, transparent);
+  backdrop-filter: var(--flou);
+}
+
+.commande .page {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e2) var(--e5);
+  padding-block: var(--e2);
+}
+
+.modes {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  flex: 1;
+  gap: var(--e1);
+  min-width: 0;
+  margin: 0;
+  padding: var(--e1);
+  border: 1px solid var(--contour);
+  border-radius: var(--r-carte);
+  background: var(--surface);
+}
+
+/* Le mode choisi : une pastille qui glisse de l'un à l'autre, à la couleur de ce qu'on coche. */
+.modes::before {
+  content: '';
+  position: absolute;
+  inset-block: var(--e1);
+  left: var(--e1);
+  width: calc((100% - 3 * var(--e1)) / 2);
+  border-radius: var(--r-controle);
+  background: color-mix(in srgb, var(--primaire) 16%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primaire) 45%, transparent);
+  transition:
+    translate var(--d-ressort) var(--ressort-doux),
+    background var(--d-moyen) var(--entree),
+    box-shadow var(--d-moyen) var(--entree);
+}
+
+.modes:has([value='echange']:checked)::before {
+  background: color-mix(in srgb, var(--echange) 16%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--echange) 45%, transparent);
+  translate: calc(100% + var(--e1)) 0;
+}
+
+.modes label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e2);
+  min-height: var(--cible);
+  padding-inline: var(--e3);
+  border-radius: var(--r-controle);
+  line-height: var(--interligne-titre);
+  cursor: pointer;
+  transition: background var(--d-court) var(--entree);
+}
+
+.modes label:hover {
+  background: color-mix(in srgb, var(--encre) 6%, transparent);
+}
+
+.modes label:has(:checked) {
+  background: none;
+  font-weight: 600;
+}
+
+.modes label:has(:checked) .jeton {
+  scale: 1.15;
+}
+
+.modes label:active .jeton {
+  scale: 0.8;
+}
+
+.modes label:has(:focus-visible) {
+  outline: 3px solid var(--primaire);
+  outline-offset: 2px;
+}
+
+.modes input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.jeton {
+  flex: none;
+  width: var(--e4);
+  height: var(--e4);
+  border: 4px solid var(--primaire);
+  border-radius: 50%;
+  background: var(--primaire);
+  transition: scale var(--d-ressort) var(--ressort);
+}
+
+.jeton.echange {
+  border-color: var(--echange);
+  background: var(--surface);
+}
+
+.contenu {
+  position: relative;
+  display: grid;
+  gap: var(--e6);
+  padding-bottom: var(--e7);
+}
+
+.contenu > * {
+  min-width: 0;
+}
+
+section h2 {
+  margin-bottom: var(--e3);
+}
+
+.a-verifier ul {
+  display: grid;
+  gap: var(--e2);
+}
+
+.fleches {
+  display: flex;
+  gap: var(--e2);
+}
+
+@media (min-width: 48em) {
+  /* Une seule rangée au-dessus de la grille, pour qu'elle tienne toute dans l'écran. */
+  .haut {
+    position: sticky;
+    top: var(--h-tete);
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e2) var(--e6);
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding: 0 var(--marge) var(--e2);
+  }
+
+  .commande {
+    background: none;
+    backdrop-filter: none;
+  }
+
+  .haut .page {
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .haut > .intro {
+    flex: 1;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--e6);
+  }
+
+  .intro > :first-child {
+    gap: 0;
+  }
+
+  h1 {
+    font-size: var(--t-titre-3);
+    white-space: nowrap;
+  }
+
+  .sources,
+  .totaux {
+    white-space: nowrap;
+  }
+
+  .commande {
+    position: static;
+    margin: 0;
+  }
+
+  .commande .page {
+    flex-wrap: nowrap;
+    gap: var(--e4);
+  }
+
+  .contenu {
+    gap: var(--e4);
+    padding-bottom: var(--e2);
+  }
+
+  /* Le panneau d'une case se tient à droite de la grille. */
+  .contenu.ouvert {
+    grid-template-columns: minmax(0, 1fr) clamp(20rem, 30vw, 27rem);
+  }
+
+  .ouvert > * {
+    grid-column: 1;
+  }
+
+  .contenu > app-panneau-case {
+    animation: carte-arrive var(--d-ressort) var(--arrivee);
+  }
+
+  .ouvert > app-panneau-case {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  /* Le panneau repart par la droite, sans repousser le plan qui s'élargit. */
+  .contenu > .quitte {
+    position: absolute;
+    top: 0;
+    right: var(--marge);
+    z-index: 5;
+    width: clamp(20rem, 30vw, 27rem);
+    animation: carte-part var(--d-moyen) var(--sortie) forwards;
+  }
+
+  .modes {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
+/* La carte d'une case entre par la droite et y retourne. */
+@keyframes carte-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(60%);
+  }
+}
+
+@keyframes carte-part {
+  to {
+    opacity: 0;
+    transform: translateX(40%);
+  }
+}
