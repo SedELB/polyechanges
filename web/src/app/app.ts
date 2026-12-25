@@ -46,7 +46,7 @@ export class App {
     inject(EffetsPointeur).demarrer();
     const mouvement = inject(MouvementService);
     const messages = inject(MessagesService);
-    if (mouvement.aSignaler()) messages.dire('Ton appareil coupe les animations', () => mouvement.choisir(true), 'Les activer', DUREE_AVIS);
+    if (mouvement.aSignaler()) messages.dire('Ce site est animé', () => mouvement.choisir(false), 'Couper les animations', DUREE_AVIS);
     const guide = inject(GuideService);
     const abonnement = inject(Router).events.subscribe((e) => {
       if (!(e instanceof NavigationEnd)) return;

@@ -180,4 +180,5 @@ describe.each(universitesOffre())('offre enregistrée de %s', (universite) => {
 it('le rapport suit les données (npm run offre)', () => {
   const texte = readFileSync(RAPPORT, 'utf8').replace(/\r\n/g, '\n');
   expect(rapportAJour(texte)).toBe(texte);
-});
+  // Il relit toutes les offres : plus de 5 s sur les machines Windows de GitHub.
+}, 30_000);

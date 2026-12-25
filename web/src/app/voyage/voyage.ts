@@ -1,11 +1,11 @@
 import { DOCUMENT } from '@angular/common';
-import { computed, Injectable, inject, signal } from '@angular/core';
+import { computed, Injectable, inject, type Signal, signal } from '@angular/core';
 import { type CanActivateFn, NavigationCancel, NavigationEnd, NavigationError, Router } from '@angular/router';
 import { MouvementService } from '../mouvement/mouvement';
 import { DossierService } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
-import { type Arret, arretDe, arretsDe, AVANCE, type Avancement, DOSSIER, titreDe, voieEntre, voiesFaites } from './plan';
+import { type Arret, arretDe, arretsDe, AVANCE, type AvanceeDossier, type Avancement, BILAN, titreDe, voieEntre, voiesFaites } from './plan';
 
 /** Un voyage d'un arrêt au suivant : ce que montre le plan au départ, puis à l'arrivée. */
 export interface Trajet {
@@ -24,6 +24,8 @@ export interface Carte {
   /** La page est prête dessous : laisse lire le titre, appelle `decouvre`, puis s'efface. */
   arriver(decouvre: () => void): Promise<void>;
   fermer(): void;
+  /** Où en est le dossier de chaque université, ou `null` s'ils ne sont pas lus. Les vérifications se chargent avec la carte. */
+  readonly dossiers: Signal<ReadonlyMap<string, AvanceeDossier> | null>;
 }
 
 /** À chaque étape finie, le train roule jusqu'à la suivante sur le plan du trajet ; « Mon trajet » montre ce plan en entier. */
@@ -35,7 +37,7 @@ export class VoyageService {
   private readonly mouvement = inject(MouvementService);
   private readonly routeur = inject(Router);
   private readonly racine = inject(DOCUMENT).documentElement;
-  private carte: Carte | null = null;
+  private readonly carte = signal<Carte | null>(null);
 
   private readonly couvert = signal(false);
   /** Le plan couvre l'écran : la page dessous attend avant de s'animer. */
@@ -56,24 +58,25 @@ export class VoyageService {
       if (e instanceof NavigationEnd) {
         this.url.set(e.urlAfterRedirects);
         this.ouvert.set(false);
-        if (this.couvert()) void this.carte?.arriver(() => this.decouvrir());
+        if (this.couvert()) void this.carte()?.arriver(() => this.decouvrir());
       } else if ((e instanceof NavigationCancel || e instanceof NavigationError) && this.couvert()) {
-        this.carte?.fermer();
+        this.carte()?.fermer();
         this.decouvrir();
       }
     });
   }
 
   inscrire(carte: Carte | null): void {
-    this.carte = carte;
+    this.carte.set(carte);
   }
 
   /** Montre le voyage de la page ouverte à `vers`, s'il avance d'un arrêt ; se termine quand le train y est. */
   async partir(vers: string): Promise<void> {
-    const trajet = this.carte && !this.mouvement.reduit() ? this.trajet(this.routeur.url, vers) : null;
-    if (!trajet) return;
+    const carte = this.carte();
+    const trajet = carte && !this.mouvement.reduit() ? this.trajet(this.routeur.url, vers) : null;
+    if (!carte || !trajet) return;
     this.couvert.set(true);
-    await this.carte!.partir(trajet);
+    await carte.partir(trajet);
     // Les animations de la page qui arrive attendent que le plan s'efface (mouvement.css).
     if (this.couvert()) this.racine.dataset['voyage'] = '';
   }
@@ -91,7 +94,7 @@ export class VoyageService {
     return {
       voie,
       vers: arrivee,
-      faites: voiesFaites(a, arrivee).filter((v) => v !== voie),
+      faites: voiesFaites(a, arrivee).filter((v) => !v.endsWith(`-${arrivee}`)),
       avant: arretsDe(a, null),
       apres: arretsDe(a, arrivee),
       titre: titreDe(arrivee, a.choix),
@@ -114,16 +117,17 @@ export class VoyageService {
     const noms = new Map(dossier.universites().map((u) => [u.id, u.nom]));
     const k = dossier.concentration();
     const faits = dossier.choix().dejaCompletes.length;
+    const dossiers = this.carte()?.dossiers();
     const choix = guide.choix().map((id) => {
       const retenus = parcours.retenusDe(id);
       const cours = dossier.enEchange().filter((c) => retenus[c.sigle]).length;
-      return { id, nom: noms.get(id) ?? '', cours, credits: dossier.creditsDe(id), complet: cours > 0 && guide.manqueDe(id) === 0 };
+      return { id, nom: noms.get(id) ?? '', cours, credits: dossier.creditsDe(id), complet: cours > 0 && guide.manqueDe(id) === 0, dossier: dossiers?.get(id) ?? null };
     });
     return {
       profil: faites.has('profil') ? (k ? `${dossier.cohorte()?.id}, ${k.nom}` : '') : null,
       grille: faites.has('grille') ? `${faits} fait${faits > 1 ? 's' : ''}, ${dossier.enEchange().length} en échange` : null,
       choix,
-      bilan: (ici === DOSSIER || guide.retour()?.vers === '/dossier') && choix.length > 0 && choix.every((c) => c.complet),
+      bilan: ((ici ?? 0) > BILAN || guide.retour()?.vers === '/dossier') && choix.length > 0 && choix.every((c) => c.complet),
     };
   }
 }

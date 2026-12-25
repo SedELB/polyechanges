@@ -47,7 +47,7 @@ export class GuideService {
   private readonly stockage = this.document.defaultView?.localStorage ?? null;
 
   /** Une fois la demande déposée, ses choix sont ceux que Poly a reçus. */
-  private readonly modifiable = computed(() => (this.compte.demande()?.etape ?? 'preparation') === 'preparation');
+  readonly modifiable = computed(() => (this.compte.demande()?.etape ?? 'preparation') === 'preparation');
   private readonly gardes = computed(() => this.compte.demande()?.choix ?? this.parcours.universitesRetenues().slice(0, MAX_CHOIX));
   /** Les choix en ordre ; l'université ouverte en est un dès qu'elle est choisie, s'il reste de la place. */
   readonly choix = computed<readonly string[]>(() => {

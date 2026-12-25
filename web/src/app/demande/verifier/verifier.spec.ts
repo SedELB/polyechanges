@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { Universite } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
-import { estBon, estVerifie } from '../fichiers';
+import { dejaVu, estBon, estVerifie } from '../fichiers';
 import { type Attendu, controler } from './controler';
 import { controlerEcrit } from './ecrits';
 import { controlerLangue, exigence, langueCommune, preuveDemandee } from './langue';
@@ -365,5 +365,10 @@ describe('pages à signer', () => {
     const [ok, info, alerte]: Controle[] = [{ etat: 'ok', texte: 'a' }, { etat: 'info', texte: 'b' }, { etat: 'attention', texte: 'c' }];
     expect([[ok], [ok, info], [info], [ok, alerte], []].map((c) => estVerifie(joint(null), c))).toEqual([true, true, false, false, false]);
     expect([estBon(joint('b'), [info]), estBon(joint('c'), [ok, alerte]), estBon(joint('b'), [ok, alerte]), estBon(joint(''), [])]).toEqual([true, true, false, false]);
+  });
+
+  it('un fichier gardé pour un choix le reste, même si un autre choix alerte autrement', () => {
+    const joint = (confirme: string | null) => ({ nom: 'x.pdf', taille: 1, contenu: new Blob(), lu: null, confirme });
+    expect([dejaVu(joint('a\nb'), 'a'), dejaVu(joint('a\nb'), 'b\na'), dejaVu(joint('a'), 'a\nb'), dejaVu(joint(null), 'a')]).toEqual([true, true, false, false]);
   });
 });

@@ -68,32 +68,36 @@ describe('MouvementService', () => {
   beforeEach(() => localStorage.clear());
   afterEach(() => vi.unstubAllGlobals());
 
-  it('suit l’appareil tant que la personne n’a pas choisi', () => {
+  it('s’anime par défaut, même si l’appareil coupe les animations', () => {
     appareil(true);
     const m = TestBed.inject(MouvementService);
-    expect(m.reduit()).toBe(true);
-    expect(page()).toBe('non');
+    expect([m.reduit(), m.prefere(), page()]).toEqual([false, true, 'oui']);
   });
 
-  it('le choix pour ce site passe avant l’appareil, et reste', () => {
+  it.each([
+    [false, 'non', true],
+    [null, 'appareil', true],
+    [true, 'oui', false],
+  ])('le choix %s est gardé d’une visite à l’autre', (choix, garde, reduit) => {
     appareil(true);
-    TestBed.inject(MouvementService).choisir(true);
-    expect(page()).toBe('oui');
-    expect(localStorage.getItem(CLE_MOUVEMENT)).toBe('oui');
+    TestBed.inject(MouvementService).choisir(choix);
+    expect([localStorage.getItem(CLE_MOUVEMENT), page()]).toEqual([garde, reduit ? 'non' : 'oui']);
     TestBed.resetTestingModule();
-    expect(TestBed.inject(MouvementService).reduit()).toBe(false);
-    TestBed.inject(MouvementService).choisir(null);
-    expect(TestBed.inject(MouvementService).reduit()).toBe(true);
-    expect(localStorage.getItem(CLE_MOUVEMENT)).toBeNull();
+    const m = TestBed.inject(MouvementService);
+    expect([m.prefere(), m.reduit()]).toEqual([choix, reduit]);
   });
 
-  it('signale une seule fois que l’appareil coupe les animations, et jamais sinon', () => {
+  it('propose une seule fois de couper les animations, si l’appareil les coupe et que rien n’est choisi', () => {
     appareil(true);
     const m = TestBed.inject(MouvementService);
     expect([m.aSignaler(), m.aSignaler()]).toEqual([true, false]);
     TestBed.resetTestingModule();
     localStorage.clear();
     appareil(false);
+    expect(TestBed.inject(MouvementService).aSignaler()).toBe(false);
+    appareil(true);
+    TestBed.resetTestingModule();
+    TestBed.inject(MouvementService).choisir(true);
     expect(TestBed.inject(MouvementService).aSignaler()).toBe(false);
   });
 });

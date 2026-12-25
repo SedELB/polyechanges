@@ -14,10 +14,10 @@
         try {
           var theme = localStorage.getItem('polyechanges.theme');
           if (theme === 'clair' || theme === 'sombre') document.documentElement.dataset.theme = theme;
-          // Les animations : le choix fait sur ce site, sinon celui de l'appareil.
+          // Les animations jouent, sauf si on les a coupées ou réglées comme l'appareil.
           var anime = localStorage.getItem('polyechanges.mouvement');
-          if (anime !== 'oui' && anime !== 'non') anime = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'non' : 'oui';
-          document.documentElement.dataset.mouvement = anime;
+          if (anime === 'appareil' && matchMedia('(prefers-reduced-motion: reduce)').matches) anime = 'non';
+          document.documentElement.dataset.mouvement = anime === 'non' ? 'non' : 'oui';
         } catch (e) {}
       })();
     </script>

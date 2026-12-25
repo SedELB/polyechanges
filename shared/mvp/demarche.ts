@@ -51,7 +51,7 @@ export const PIECES: readonly Piece[] = [
   {
     id: 'contrat',
     titre: 'Contrat d’études',
-    resume: 'Un par université choisie, à signer',
+    resume: 'Tes cours là-bas, à signer',
     fichiers: ['contrat'],
     faits: [preparer('Vous devez compléter un contrat d’études pour chacun de vos choix de destination.')],
   },

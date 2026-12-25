@@ -9,6 +9,7 @@ import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
 import { avisRelecture, HORS_LISTE } from '../correspondance/paire';
 import { ecartDeCharge } from '../grille/regles';
+import { DossiersService } from '../demande/dossiers';
 import { creditsRetenus, DossierService, type LigneBilan, nomPays } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
@@ -53,6 +54,9 @@ export class EtapeBilan {
   private readonly parcours = inject(ParcoursService);
   protected readonly dossier = inject(DossierService);
   protected readonly service = inject(PlansService);
+  private readonly dossiers = inject(DossiersService);
+
+  private part = false;
 
   protected readonly charge = CHARGE_ECHANGE;
   protected readonly quiDecide = QUI_DECIDE;
@@ -92,9 +96,16 @@ export class EtapeBilan {
     let avant = this.parcours.universite();
     effect(() => {
       const id = this.parcours.universite();
-      if (id && id !== avant) untracked(() => this.montrer(id));
+      if (id && id !== avant && !this.part) untracked(() => this.montrer(id));
       avant = id;
     });
+  }
+
+  /** Le dossier s'ouvre sur le premier choix à finir. */
+  protected versDossier(): void {
+    const d = this.dossiers.prochain();
+    this.part = true;
+    if (d) this.parcours.choisirUniversite(d.id);
   }
 
   protected montrer(id: string): void {

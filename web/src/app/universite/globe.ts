@@ -62,7 +62,7 @@ const DUREE_VOL = 1100;
 const DUREE_LOIN = 900;
 /**
  * L'arrivée : le globe grandit en faisant un tour sur lui-même, puis un signal part de Montréal et allume les universités à son
- * passage. Ensuite il tourne doucement, jusqu'à ce qu'on s'en serve.
+ * passage. Ensuite il tourne doucement, sans arrêt ; il s'arrête sous la main, et repart quand on le laisse.
  */
 const DUREE_ARRIVEE = 2800;
 const TOUR = 360;
@@ -70,7 +70,11 @@ const SIGNAL = 1700;
 const DUREE_SIGNAL = 1100;
 const DUREE_POUSSE = 380;
 const DEGRES_PAR_MS = 0.006;
-const DUREE_DERIVE = 30_000;
+/** Le globe repart après ce temps sans geste ; il prend sa vitesse et la perd en douceur (constante de temps, en ms). */
+const REPOS = 2500;
+/** La ligne d'une université choisie reste en vue un peu plus longtemps. */
+const REPOS_LIGNE = 5000;
+const INERTIE = 450;
 /** L'espace gardé entre le sommet d'une ligne et le bord du cadre. */
 const MARGE_LIGNE = 14;
 /** Une ligne se trace depuis Montréal, puis une onde part de l'université. */
@@ -178,6 +182,8 @@ export class Globe {
   private face: Point = [40, 40];
   private zoom = 1;
   private zoomVoulu = 1;
+  /** Le zoom donné par le site pour montrer une fiche : le globe peut le quitter seul, contrairement à celui de la personne. */
+  private zoomFiche = 0;
   /** Le point de l'écran qui reste en place pendant un zoom à la molette. */
   private ancre: Point | null = null;
   private vol: { debut: number; duree: number; trajet: (t: number) => Point; de: number; vers: number; recul: number; arrivee?: boolean } | null = null;
@@ -185,8 +191,11 @@ export class Globe {
   private entre = false;
   /** L'instant où le signal part de Montréal ; 0 : les repères sont déjà là. */
   private signal = 0;
-  /** L'instant où le globe s'est mis à tourner tout seul ; 0 : il attend. */
-  private derive = 0;
+  /** Le globe tourne tout seul, à cette vitesse (degrés par ms). */
+  private tourneSeul = false;
+  private vitesse = 0;
+  private repos: ReturnType<typeof setTimeout> | undefined;
+  private visible = true;
   /** La ligne de la fiche ouverte, en pointillé, et celles des universités choisies. */
   private projet: Ligne | null = null;
   private prises: Ligne[] = [];
@@ -202,7 +211,10 @@ export class Globe {
   private readonly projection = geoOrthographic().clipAngle(90).precision(0.4);
 
   constructor() {
-    this.destruction.onDestroy(() => this.fenetre?.cancelAnimationFrame?.(this.image));
+    this.destruction.onDestroy(() => {
+      this.fenetre?.cancelAnimationFrame?.(this.image);
+      clearTimeout(this.repos);
+    });
     void import('world-atlas/countries-110m.json').then((m) => this.fond.set(lirePays(m.default)));
     afterNextRender(() => this.preparer());
 
@@ -230,8 +242,12 @@ export class Globe {
       });
     });
 
+    // Une université survolée dans la liste ou dont la fiche est ouverte : le globe la garde en vue.
     effect(() => {
-      if (this.visee()) this.derive = 0;
+      this.visee();
+      this.ouverte();
+      this.mouvement.reduit();
+      untracked(() => this.attendre());
       this.demander();
     });
 
@@ -304,9 +320,16 @@ export class Globe {
     this.ctx = toile.getContext('2d');
     const observateur = new f.ResizeObserver(() => this.mesurer());
     observateur.observe(this.hote.nativeElement);
+    // Hors de l'écran, il ne tourne pas : ce serait du travail pour rien.
+    const vue = new f.IntersectionObserver(([e]) => {
+      this.visible = e.isIntersecting;
+      this.attendre();
+    });
+    vue.observe(this.hote.nativeElement);
     const { signal: fin, abort } = arret();
     this.destruction.onDestroy(() => {
       observateur.disconnect();
+      vue.disconnect();
       abort();
     });
     void f.document.fonts?.ready.then(() => {
@@ -342,7 +365,7 @@ export class Globe {
         const ici = lieu(e);
         const avant = pointeurs.get(e.pointerId);
         if (!avant) {
-          this.derive = 0;
+          this.attendre();
           this.viser(ici);
           return;
         }
@@ -376,11 +399,20 @@ export class Globe {
       }
       // Un arrêt avant de lâcher, un zoom à deux doigts ou moins de mouvement demandé : pas d'élan.
       if (!glisse || e.timeStamp - dernier > 60 || pointeurs.size > 0 || this.sansMouvement()) this.elan = [0, 0];
+      this.attendre();
       this.demander();
     };
     toile.addEventListener('pointerup', lacher, { signal: fin });
     toile.addEventListener('pointercancel', lacher, { signal: fin });
-    toile.addEventListener('pointerleave', () => this.viser(null), { signal: fin });
+    toile.addEventListener(
+      'pointerleave',
+      () => {
+        this.viser(null);
+        this.attendre();
+      },
+      { signal: fin },
+    );
+    for (const geste of ['focus', 'blur']) toile.addEventListener(geste, () => this.attendre(), { signal: fin });
     toile.addEventListener(
       'wheel',
       (e) => {
@@ -491,26 +523,55 @@ export class Globe {
     if (!u) return;
     const lieu: Point = [u.coordonnees!.lng, u.coordonnees!.lat];
     if (!this.choisies().includes(u.id)) {
-      this.allerVers(lieu, Math.max(this.zoom, ZOOM_NOMS + 1));
+      this.zoomFiche = Math.max(this.zoom, ZOOM_NOMS + 1);
+      this.allerVers(lieu, this.zoomFiche);
       return;
     }
     const vue = vueDe(lieu);
     const [l, h] = [this.largeur / 2 - MARGE_LIGNE, this.hauteur / 2 - MARGE_LIGNE];
-    this.allerVers(vue, this.largeur === 0 ? ZOOM_MIN : zoomLigne(ligneVers(lieu), vue, this.rayon / this.zoom, l, h));
+    this.zoomFiche = this.largeur === 0 ? ZOOM_MIN : zoomLigne(ligneVers(lieu), vue, this.rayon / this.zoom, l, h);
+    this.allerVers(vue, this.zoomFiche);
   }
 
   /** La personne prend la main : ce que le globe faisait seul s'arrête là. */
   private arreter(): void {
     this.vol = null;
-    this.derive = 0;
+    this.vitesse = 0;
     this.signal = 0;
+    this.attendre();
+  }
+
+  /** Le globe s'arrête, puis repart quand on l'a laissé un moment. */
+  private attendre(): void {
+    this.tourneSeul = false;
+    clearTimeout(this.repos);
+    this.repos = setTimeout(() => {
+      if (this.vol) this.attendre();
+      else if (this.libre()) {
+        // On recule d'abord : on tourne en voyant tout le globe.
+        if (this.zoomVoulu >= ZOOM_DETAIL) this.allerVers(this.face, ZOOM_MIN);
+        this.tourneSeul = true;
+        this.demander();
+      }
+    }, this.ouverte() ? REPOS_LIGNE : REPOS);
+  }
+
+  /** Rien ne retient le globe : ni une université à découvrir ou un pays, ni un zoom voulu, ni le curseur ou le clavier. */
+  private libre(): boolean {
+    const toile = this.toile().nativeElement;
+    const ouverte = this.ouverte();
+    return (
+      this.entre && this.visible && !this.sansMouvement() && (!ouverte || this.choisies().includes(ouverte)) && !this.pays() && !this.visee() && !this.vise &&
+      (this.zoomVoulu < ZOOM_DETAIL || this.zoomVoulu === this.zoomFiche) && !toile.classList.contains('tourne') && !toile.matches(':focus-visible')
+    );
   }
 
   /** Tourne et zoome vers `cible` ; d'un coup si l'utilisateur préfère moins de mouvement. */
   private allerVers(cible: Point, zoom: number): void {
     this.elan = [0, 0];
     this.ancre = null;
-    this.derive = 0;
+    this.vitesse = 0;
+    this.attendre();
     this.zoomVoulu = zoom;
     if (!this.ctx || this.sansMouvement()) {
       this.vol = null;
@@ -599,17 +660,13 @@ export class Globe {
       this.zoom = recul ? Math.max(Math.min(de, vers), zoom * (1 - recul * Math.sin(Math.PI * e))) : zoom;
       if (p < 1) return true;
       this.vol = null;
-      if (arrivee && !this.ouverte() && !this.pays()) this.derive = t;
-      return this.derive > 0;
+      if (arrivee) this.tourneSeul = !this.ouverte() && this.libre();
+      return this.tourneSeul;
     }
-    let encore = false;
-    if (this.derive > 0) {
-      const depuis = t - this.derive;
-      // Il prend sa vitesse et la perd en douceur, au lieu de démarrer et de s'arrêter net.
-      this.tourner([DEGRES_PAR_MS * dt * borner(Math.min(depuis, DUREE_DERIVE - depuis) / 1500, 0, 1), 0]);
-      if (depuis > DUREE_DERIVE) this.derive = 0;
-      encore = this.derive > 0;
-    }
+    this.vitesse += ((this.tourneSeul ? DEGRES_PAR_MS : 0) - this.vitesse) * (1 - Math.exp(-dt / INERTIE));
+    if (!this.tourneSeul && this.vitesse < DEGRES_PAR_MS / 40) this.vitesse = 0;
+    let encore = this.vitesse > 0;
+    if (encore) this.tourner([this.vitesse * dt, 0]);
     if (Math.abs(this.zoomVoulu / this.zoom - 1) > 0.002) {
       this.zoomerAutour(this.zoom * (this.zoomVoulu / this.zoom) ** (1 - Math.exp(-dt / 70)), this.ancre);
       encore = true;

@@ -1,48 +1,48 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { Icone } from '../commun/icone';
+import type { DossierDeChoix } from './dossiers';
 
-/** Où en est le contrat d'un choix. */
-export interface EtatContrat {
-  /** L'université. */
-  id: string;
-  nom: string;
-  /** « 2e choix ». */
-  choix: string;
-  ouvert: boolean;
-  pret: boolean;
-  etat: string;
-}
-
-/** Un contrat par choix, sur une même ligne : on voit lequel est ouvert et ceux qui restent. */
+/** Un dossier par choix, sur une même ligne et dans l'ordre : celui qui est ouvert, ceux qui sont finis, et ceux qui attendent. */
 @Component({
-  selector: 'app-contrats',
-  imports: [Icone],
+  selector: 'app-dossiers',
+  imports: [Icone, NgTemplateOutlet],
   template: `
-    <nav aria-labelledby="titre-contrats">
-      <p id="titre-contrats">Un contrat par choix. Prêts : <strong>{{ prets() }} sur {{ contrats().length }}</strong></p>
+    <nav aria-label="Tes dossiers, un par choix">
       <ol>
-        @for (c of contrats(); track c.id) {
-          <li [class.prise]="c.pret">
-            <button type="button" [attr.aria-current]="c.ouvert ? 'true' : null" (click)="ouvrir.emit(c.id)">
-              <span class="rond" [class.prete]="c.pret">
-                @if (c.pret) {
-                  <app-icone nom="valide" [taille]="16" />
-                }
-              </span>
-              <span class="petit secondaire">{{ c.choix }}</span>
-              <span class="nom">{{ c.nom }}</span>
-              <span class="petit" [class.succes]="c.pret" [class.secondaire]="!c.pret">{{ c.etat }}</span>
-            </button>
+        @for (d of dossiers(); track d.id) {
+          <li [class.prise]="d.complet">
+            @if (d.apres && d.id !== ouvert()) {
+              <div class="case">
+                <ng-container [ngTemplateOutlet]="contenu" [ngTemplateOutletContext]="{ $implicit: d }" />
+              </div>
+            } @else {
+              <button type="button" class="case" [attr.aria-current]="d.id === ouvert() ? 'true' : null" (click)="ouvrir.emit(d)">
+                <ng-container [ngTemplateOutlet]="contenu" [ngTemplateOutletContext]="{ $implicit: d }" />
+              </button>
+            }
           </li>
         }
       </ol>
     </nav>
+    <ng-template #contenu let-d>
+      <span class="rond" [class.prete]="d.complet">
+        @if (d.complet) {
+          <app-icone nom="valide" [taille]="16" />
+        } @else if (d.apres && d.id !== ouvert()) {
+          <app-icone nom="cadenas" [taille]="16" />
+        }
+      </span>
+      <span class="petit secondaire">{{ d.choix }}</span>
+      <span class="nom">{{ d.nom }}</span>
+      <span class="petit" [class.succes]="d.complet" [class.secondaire]="!d.complet">{{
+        d.complet ? 'Complet' : d.apres && d.id !== ouvert() ? 'Après le ' + d.apres : d.pretes + ' sur ' + d.pieces.length
+      }}</span>
+    </ng-template>
   `,
   styles: `
     nav {
-      display: grid;
-      gap: var(--e3);
-      margin-bottom: var(--e4);
+      margin-bottom: var(--e5);
     }
 
     ol {
@@ -73,7 +73,7 @@ export interface EtatContrat {
       background-size: 100% 100%, auto;
     }
 
-    button {
+    .case {
       display: grid;
       justify-items: center;
       align-content: start;
@@ -84,6 +84,9 @@ export interface EtatContrat {
       background: none;
       color: inherit;
       text-align: center;
+    }
+
+    button {
       cursor: pointer;
     }
 
@@ -103,6 +106,11 @@ export interface EtatContrat {
         background var(--d-court) var(--entree),
         outline-color var(--d-moyen) var(--entree),
         scale var(--d-ressort) var(--ressort);
+    }
+
+    div .rond {
+      border: 1px solid var(--contour);
+      color: var(--secondaire);
     }
 
     .prete {
@@ -130,6 +138,10 @@ export interface EtatContrat {
 
     /* Trois noms longs ne tiennent pas côte à côte sur un téléphone ; le titre du contrat dit celui qui est ouvert. */
     @media (max-width: 47.99em) {
+      :host(.detail) {
+        display: none;
+      }
+
       .nom {
         position: absolute;
         width: 1px;
@@ -141,9 +153,9 @@ export interface EtatContrat {
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ContratsParChoix {
-  readonly contrats = input.required<readonly EtatContrat[]>();
-  /** L'université dont on veut le contrat. */
-  readonly ouvrir = output<string>();
-  protected readonly prets = computed(() => this.contrats().filter((c) => c.pret).length);
+export class DossiersParChoix {
+  readonly dossiers = input.required<readonly DossierDeChoix[]>();
+  /** L'université dont le dossier est à l'écran. */
+  readonly ouvert = input.required<string>();
+  readonly ouvrir = output<DossierDeChoix>();
 }

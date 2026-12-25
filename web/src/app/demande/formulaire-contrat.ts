@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input
 import { MAX_HORS_GENIE, REGLES_CONTRAT, TRIMESTRES } from '@shared/mvp';
 import { SourceLien } from '../commun/source';
 import { CompteService } from '../compte/compte';
-import { DossierService } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
 import { type Contrat, erreurs } from './contrat';
 import { Coordonnees } from './coordonnees';
@@ -101,7 +100,6 @@ Poly les demande au contrat, mais {{ contrat().universite }} ne les publie pas p
 export class FormulaireContrat {
   protected readonly parcours = inject(ParcoursService);
   protected readonly compte = inject(CompteService);
-  private readonly dossier = inject(DossierService);
   private readonly racine = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly contrat = input.required<Contrat>();
@@ -119,11 +117,7 @@ export class FormulaireContrat {
   protected readonly libres = computed(() => this.contrat().lignes.filter((l) => l.libre));
   protected readonly orientation = computed(() => this.libres().some((l) => this.parcours.demande().natures[l.cle] === 'orientation'));
   /** Les cours dont l'université ne publie pas les crédits : le champ reste là une fois rempli. */
-  protected readonly sansUnites = computed(() => {
-    const hotes = this.dossier.coursHotes();
-    const publies = new Set(this.dossier.lignes().flatMap((l) => (l.retenu && hotes.get(l.retenu.coursHote)?.credits != null ? [l.retenu.coursHote] : [])));
-    return this.contrat().lignes.filter((l) => !l.dejaCompte && !publies.has(l.cle.slice(l.cle.indexOf('/') + 1)));
-  });
+  protected readonly sansUnites = computed(() => this.contrat().lignes.filter((l) => !l.dejaCompte && !l.hote.unitesPubliees));
 
   protected natureManque(cle: string): boolean {
     return this.demande() && !this.parcours.demande().natures[cle];
