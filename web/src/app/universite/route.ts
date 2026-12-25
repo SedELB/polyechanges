@@ -1,4 +1,4 @@
-import { geoDistance, geoInterpolate } from 'd3-geo';
+import { geoDistance, geoInterpolate, geoOrthographic } from 'd3-geo';
 import { produit, type Vecteur, versLngLat, versVecteur } from './geo';
 
 type Point = [number, number];
@@ -45,4 +45,24 @@ export function troncons(etapes: readonly Etape[], face: Vecteur, part: number, 
     else if (bouts.at(-1)!.length > 0) bouts.push([]);
   }
   return bouts.filter((b) => b.length > 1);
+}
+
+/** Le zoom où toute la ligne, sommet compris, tient dans un cadre de `demiL` par `demiH` autour du globe de rayon `rayon`. */
+export function zoomLigne(etapes: readonly Etape[], face: Point, rayon: number, demiL: number, demiH: number): number {
+  const projection = geoOrthographic().scale(1).translate([0, 0]).rotate([-face[0], -face[1]]);
+  const bouts = etapes.map((e) => (projection(e.lngLat) ?? [0, 0]).map((v) => Math.abs(v) * e.hauteur));
+  const [x, y] = [0, 1].map((i) => Math.max(1, ...bouts.map((b) => b[i])));
+  return Math.max(0.5, Math.min(1, demiL / (rayon * x), demiH / (rayon * y)));
+}
+
+/**
+ * Ce qu'il reste de la hauteur d'une ligne pour qu'aucun de ses points ne sorte du cadre : 1 si elle y tient, 0 si elle doit
+ * rester au sol. `points` : l'écart au centre du globe, au sol, et la hauteur voulue.
+ */
+export function resserrer(points: readonly { dx: number; dy: number; hauteur: number }[], demiL: number, demiH: number): number {
+  return points.reduce((reste, { dx, dy, hauteur }) => {
+    if (hauteur <= 1) return reste;
+    const possible = Math.min(demiL / Math.max(1e-6, Math.abs(dx)), demiH / Math.max(1e-6, Math.abs(dy)));
+    return Math.min(reste, Math.max(0, (possible - 1) / (hauteur - 1)));
+  }, 1);
 }

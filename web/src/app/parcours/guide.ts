@@ -12,7 +12,7 @@ import { ParcoursService } from './parcours';
 export const CLE_ETAPE = 'polyechanges.etape';
 export const RANGS = ['1er', '2e', '3e'];
 /** Les étapes qui parlent d'une seule université à la fois. */
-const PAR_UNIVERSITE = ['/correspondance', '/bilan', '/dossier'];
+export const PAR_UNIVERSITE = ['/correspondance', '/bilan', '/dossier'];
 /** Une fenêtre, un menu ou une aide que la personne vient d'ouvrir ; pas une infobulle, qui s'ouvre au survol. */
 const OUVERT = 'dialog[open], .panneau:popover-open';
 
