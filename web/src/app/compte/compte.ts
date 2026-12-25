@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { computed, effect, Injectable, inject, signal, untracked } from '@angular/core';
+import { computed, DestroyRef, effect, Injectable, inject, signal, untracked } from '@angular/core';
 import { FichiersService } from '../demande/fichiers';
 import { cleDe, ParcoursService } from '../parcours/parcours';
 import { type BaseComptes, OUVRIR_BASE, type Utilisateur } from './base';
@@ -87,13 +87,27 @@ export class CompteService {
     });
     // Quelqu'un est connecté ici : on rouvre la base pour rattraper les autres appareils.
     if (this.copie()) void this.ouvrir().catch(() => this.panneEtat.set(true));
-    this.fenetre?.addEventListener('online', () => void this.rattraper());
-    this.fenetre?.addEventListener('storage', (e) => {
-      if (e.key === CLE_COMPTE) this.suivreOnglet();
-    });
-    this.fenetre?.document.addEventListener('visibilitychange', () => {
-      if (this.fenetre?.document.visibilityState === 'visible') void this.rattraper();
-      else void this.envoyer();
+    const fin = new AbortController();
+    this.fenetre?.addEventListener('online', () => void this.rattraper(), { signal: fin.signal });
+    this.fenetre?.addEventListener(
+      'storage',
+      (e) => {
+        if (e.key === CLE_COMPTE) this.suivreOnglet();
+      },
+      { signal: fin.signal },
+    );
+    this.fenetre?.document.addEventListener(
+      'visibilitychange',
+      () => {
+        if (this.fenetre?.document.visibilityState === 'visible') void this.rattraper();
+        else void this.envoyer();
+      },
+      { signal: fin.signal },
+    );
+    // Le site dure autant que la page ; un test, non : son envoi prévu n'écrit pas dans le suivant.
+    inject(DestroyRef).onDestroy(() => {
+      fin.abort();
+      clearTimeout(this.minuterie);
     });
   }
 
