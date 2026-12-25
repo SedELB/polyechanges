@@ -1,16 +1,19 @@
 import { TestBed } from '@angular/core/testing';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
 import { COURS_HOTES } from '../../testing/donnees-exemple';
-import { FICHIERS_EXEMPLE } from '../../testing/servir';
+import { FICHIERS_LOURDS } from '../../testing/servir';
 import { monter, texte } from '../../testing/monter';
+import { MessagesService } from '../commun/messages';
 import { FichiersService } from '../demande/fichiers';
 import { decoder } from '../demande/partage';
 import { LecteurFichiers } from '../demande/verifier/lecteur';
 import type { Lu } from '../demande/verifier/lu';
 import { ParcoursService } from '../parcours/parcours';
-import { EtapeDossier } from './dossier';
+import { DELAI_SUITE, EtapeDossier } from './dossier';
 
-const PLAN = { aFaireEnEchange: ['EXM1000', 'EXM2000'], universite: 'exemple-aa', retenus: { EXM1000: 'h1' } };
+const PLAN = { aFaireEnEchange: ['EXM1000', 'EXM2000'], universite: 'exemple-aa', retenus: { EXM1000: 'h1' }, fichiers: FICHIERS_LOURDS };
+/** Le même, avec un 2e choix. */
+const DEUX_CHOIX = { ...PLAN, ailleurs: { 'exemple-bb': { EXM1000: 'x9' } } };
 
 /** Un document inventé par pièce, au nom de l'étudiant de l'exemple. */
 const bulletin = (trimestre: string) =>
@@ -25,10 +28,11 @@ const ECRITS: Record<string, string> = {
 describe('EtapeDossier', () => {
   /** Ce que le lecteur rend : dessiner un PDF demande un vrai navigateur. */
   let lire: (id: string) => Lu;
+  let lecture: MockInstance<LecteurFichiers['lire']>;
   beforeEach(() => {
     vi.useFakeTimers({ now: new Date('2027-01-05T12:00:00'), toFake: ['Date'] });
     lire = () => ({ genre: 'illisible' });
-    vi.spyOn(LecteurFichiers.prototype, 'lire').mockImplementation(async (id) => lire(id));
+    lecture = vi.spyOn(LecteurFichiers.prototype, 'lire').mockImplementation(async (id) => lire(id));
   });
   afterEach(() => {
     vi.useRealTimers();
@@ -47,6 +51,15 @@ describe('EtapeDossier', () => {
 
   it('mène au premier choix qui manque', async () => {
     const { element } = await monter(EtapeDossier, { aFaireEnEchange: ['EXM1000'], universite: 'exemple-aa' });
+    expect(element.querySelector('.vide a')?.getAttribute('href')).toContain('/correspondance');
+    expect(element.querySelector('app-suite')).toBeNull();
+  });
+
+  it('sous 12 crédits, dit combien il en manque et mène aux cours', async () => {
+    const { element } = await monter(EtapeDossier, { ...PLAN, fichiers: undefined });
+    expect(texte(element.querySelector('.vide h2'))).toBe('Il manque 9 crédits pour Université d’exemple AA');
+    expect(texte(element.querySelector('.vide'))).toContain('Tu en as 3 : Poly en demande au moins 12.');
+    expect(texte(element.querySelector('.vide a'))).toBe('Ajouter un cours');
     expect(element.querySelector('.vide a')?.getAttribute('href')).toContain('/correspondance');
     expect(element.querySelector('app-suite')).toBeNull();
   });
@@ -83,7 +96,7 @@ describe('EtapeDossier', () => {
   it('écrit les réponses dans l’aperçu, les garde, puis télécharge le vrai formulaire', async () => {
     const { element, attendre, cliquer, bouton } = await monter(EtapeDossier, {
       ...PLAN,
-      fichiers: { ...FICHIERS_EXEMPLE, 'documents/contrat-etudes-hors-quebec.pdf': await vierge() },
+      fichiers: { ...FICHIERS_LOURDS, 'documents/contrat-etudes-hors-quebec.pdf': await vierge() },
     });
     ecrire(element, 'c-nom', 'Tremblay');
     ecrire(element, 'c-prenom', 'Camille');
@@ -118,7 +131,7 @@ describe('EtapeDossier', () => {
 
   it('retire la preuve de langue quand tous les cours retenus sont donnés en français, sans rien demander', async () => {
     const enFrancais = { ...COURS_HOTES, cours: COURS_HOTES.cours.map((c) => ({ ...c, langues: ['fr'] })) };
-    const { element } = await monter(EtapeDossier, { ...PLAN, adresse: 'piece=langue', fichiers: { ...FICHIERS_EXEMPLE, 'data/cours-hotes/exemple-aa.json': enFrancais } });
+    const { element } = await monter(EtapeDossier, { ...PLAN, adresse: 'piece=langue', fichiers: { ...FICHIERS_LOURDS, 'data/cours-hotes/exemple-aa.json': enFrancais } });
     expect(lignes(element).some((l) => l.includes('Preuve de langue'))).toBe(false);
     expect(texte(element.querySelector('app-suite'))).toContain('1 sur 6 prête');
     expect(texte(element.querySelector('h2'))).not.toContain('Preuve de langue');
@@ -176,6 +189,65 @@ describe('EtapeDossier', () => {
     mettre(element, new File(['x'], 'cv.docx'));
     await attendre();
     expect(texte(element.querySelector('app-depot-fichier .erreur'))).toContain('Ton fichier d’avant est resté.');
+  });
+
+  it('montre où en est la lecture du fichier, sans jamais reculer', async () => {
+    let finir!: (lu: Lu) => void;
+    let suivi!: (part: number, quoi: string) => void;
+    lecture.mockImplementation((_id, _fichier, s) => ((suivi = s!), new Promise((fini) => (finir = fini))));
+    const { element, attendre } = await monter(EtapeDossier, { ...PLAN, adresse: 'piece=releve' });
+    mettre(element, pdf('releve.pdf'));
+    await attendre();
+    const barre = () => element.querySelector('app-depot-fichier [role=progressbar]');
+    expect(barre()?.getAttribute('aria-valuenow')).toBe('0');
+    suivi(0.6, 'Lecture de la page 2 sur 3');
+    suivi(0.4, 'Lecture de la page 2 sur 3');
+    await attendre();
+    expect(barre()?.getAttribute('aria-valuenow')).toBe('60');
+    expect(texte(element.querySelector('app-depot-fichier'))).toContain('Lecture de la page 2 sur 3…');
+    finir({ genre: 'texte', texte: ECRITS['releve'] });
+    await vi.waitFor(async () => {
+      await attendre();
+      expect(element.querySelector('.controles')).not.toBeNull();
+    });
+    expect(barre()).toBeNull();
+  });
+
+  describe('avec deux choix', () => {
+    const remplir = async (element: HTMLElement, attendre: () => Promise<void>) => {
+      for (const [id, valeur] of [['c-nom', 'Tremblay'], ['c-prenom', 'Camille'], ['c-matricule', '1234567'], ['c-courriel', 'camille@exemple.ca']]) ecrire(element, id, valeur);
+      await attendre();
+    };
+    const contrats = (element: HTMLElement) => [...element.querySelectorAll('.contrats li')].map(texte);
+
+    it('un contrat gardé quand même reste à l’écran ; le suivant s’ouvre seulement au clic', async () => {
+      lire = () => ({ genre: 'signature', reconnue: false, champs: null });
+      const { element, attendre, cliquer, bouton } = await monter(EtapeDossier, DEUX_CHOIX);
+      await remplir(element, attendre);
+      expect(contrats(element)).toEqual(['1er choix Université d’exemple AA À signer', '2e choix Université d’exemple BB À signer']);
+      mettre(element, pdf('autre.pdf'));
+      await vi.waitFor(async () => {
+        await attendre();
+        expect(element.querySelector('app-depot-fichier .coche input')).not.toBeNull();
+      });
+      vi.useFakeTimers({ toFake: ['setTimeout'] });
+      element.querySelector<HTMLInputElement>('app-depot-fichier .coche input')!.click();
+      vi.advanceTimersByTime(10 * DELAI_SUITE);
+      vi.useRealTimers();
+      await attendre();
+      expect(TestBed.inject(ParcoursService).universite()).toBe('exemple-aa');
+      expect(contrats(element)[0]).toContain('Gardé par toi');
+      expect(texte(element.querySelector('.passage'))).toContain('Il reste celui du 2e choix, Université d’exemple BB.');
+      await cliquer(bouton('Passer au contrat du 2e choix'));
+      expect(TestBed.inject(ParcoursService).universite()).toBe('exemple-bb');
+      expect(TestBed.inject(MessagesService).courant()?.texte).toBe('Contrat du 2e choix : Université d’exemple BB');
+    });
+
+    it('un choix sous 12 crédits se voit dans la liste des contrats', async () => {
+      const { element } = await monter(EtapeDossier, { ...PLAN, ailleurs: { 'exemple-bb': { EXM9999: 'x9' } } });
+      expect(contrats(element)[1]).toContain('Il manque des crédits');
+      expect(lignes(element)[0]).not.toContain('Vérifié');
+    });
   });
 
   it('un contrat signé avant un changement de plan est à refaire', async () => {

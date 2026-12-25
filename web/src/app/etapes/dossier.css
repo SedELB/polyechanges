@@ -126,6 +126,99 @@ section > h2 {
   color: var(--alerte);
 }
 
+/* Les alertes arrivent l'une après l'autre ; une nouvelle n'apparaît pas d'un coup. */
+.avis li {
+  --i: 0;
+
+  animation: monte var(--d-ressort) calc(var(--i) * 6 * var(--pas)) var(--arrivee) backwards;
+}
+
+/* Un contrat par choix, sur une même ligne : on voit lequel est ouvert et ceux qui restent. */
+.contrats {
+  display: grid;
+  gap: var(--e3);
+  margin-bottom: var(--e4);
+}
+
+.contrats ol {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+.contrats li {
+  position: relative;
+}
+
+.contrats li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: calc(50% + 0.75rem);
+  top: 0.625rem;
+  width: calc(100% - 1.5rem);
+  height: 0.25rem;
+  background:
+    linear-gradient(var(--echange), var(--echange)) left / 0 100% no-repeat,
+    color-mix(in srgb, var(--echange) 28%, var(--fond));
+  transition: background-size var(--d-trace) var(--course);
+}
+
+.contrats .prise::after {
+  background-size: 100% 100%, auto;
+}
+
+.contrats button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--e2) var(--e2);
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.contrats .rond {
+  margin-bottom: var(--e2);
+}
+
+.contrats .nom {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.contrats button:hover .rond,
+.contrats [aria-current] .rond {
+  outline-color: color-mix(in srgb, var(--echange) 26%, transparent);
+  scale: 1.15;
+}
+
+.contrats [aria-current] .nom {
+  font-weight: 700;
+  text-decoration: underline var(--echange) 3px;
+  text-underline-offset: 0.3em;
+}
+
+.passage {
+  display: grid;
+  gap: var(--e3);
+  justify-items: start;
+  width: 100%;
+  max-width: 40rem;
+  padding: var(--e4);
+  border-radius: var(--r-bloc);
+  background: color-mix(in srgb, var(--succes) 12%, var(--surface));
+  animation: monte var(--d-ressort) var(--d-long) var(--arrivee) backwards;
+}
+
+.passage app-icone {
+  color: var(--succes);
+}
+
 .piece {
   display: grid;
   gap: var(--e4);
@@ -163,6 +256,7 @@ section > h2 {
 }
 
 @media (max-width: 47.99em) {
+  .contrats .nom,
   .mots {
     position: absolute;
     width: 1px;

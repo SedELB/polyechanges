@@ -18,7 +18,7 @@
 
   @if (manque(); as m) {
     <div class="vide">
-      <h2>Rien à écrire au contrat pour l’instant</h2>
+      <h2>{{ m.titre }}</h2>
       <p>{{ m.phrase }}</p>
       <a class="bouton principal" [routerLink]="m.vers">{{ m.libelle }}</a>
     </div>
@@ -72,6 +72,27 @@
           @if (ouverte(); as p) {
             @switch (p.id) {
               @case ('contrat') {
+                @if (contrats().length > 0) {
+                  <nav class="contrats" aria-labelledby="titre-contrats">
+                    <p id="titre-contrats">Un contrat par choix. Prêts : <strong>{{ contratsPrets() }} sur {{ contrats().length }}</strong></p>
+                    <ol>
+                      @for (x of contrats(); track x.id) {
+                        <li [class.prise]="x.pret">
+                          <button type="button" [attr.aria-current]="x.ouvert ? 'true' : null" (click)="changerDeChoix(x.id)">
+                            <span class="rond" [class.prete]="x.pret">
+                              @if (x.pret) {
+                                <app-icone nom="valide" [taille]="16" />
+                              }
+                            </span>
+                            <span class="petit secondaire">{{ x.choix }}</span>
+                            <span class="nom">{{ x.nom }}</span>
+                            <span class="petit" [class.succes]="x.pret" [class.secondaire]="!x.pret">{{ x.etat }}</span>
+                          </button>
+                        </li>
+                      }
+                    </ol>
+                  </nav>
+                }
                 <div class="contrat cascade">
                   <section aria-labelledby="titre-contrat">
                     <h2 id="titre-contrat">Contrat pour {{ c.universite }}</h2>
@@ -81,10 +102,10 @@
                     @if (avis().length > 0 || sansCours().length > 0) {
                       <ul class="avis" aria-label="À vérifier">
                         @for (a of avis(); track a) {
-                          <li class="avec-icone"><app-icone nom="alerte" [taille]="20" />{{ a }}</li>
+                          <li class="avec-icone" [style.--i]="$index"><app-icone nom="alerte" [taille]="20" />{{ a }}</li>
                         }
                         @if (sansCours().length > 0) {
-                          <li class="avec-icone">
+                          <li class="avec-icone" [style.--i]="avis().length">
                             <app-icone nom="alerte" [taille]="20" />
                             <span
                               >{{ sansCours().join(', ') }} : pas encore de cours là-bas, donc pas au contrat.
@@ -100,6 +121,13 @@
                       <p>Signe-le, date-le, puis ajoute-le ici.</p>
                       @if (contratIci(); as f) {
                         <ng-container [ngTemplateOutlet]="depots" [ngTemplateOutletContext]="{ $implicit: { fichiers: [f] } }" />
+                        @if (f.bon && autreContrat(); as a) {
+                          <div class="passage" role="status" #passage>
+                            <p class="avec-icone valide-anime"><app-icone nom="valide" /><strong>Ce contrat est prêt.</strong></p>
+                            <p>Il reste celui du {{ a.choix }}, {{ a.nom }}. Ton nom et ton matricule y sont déjà.</p>
+                            <button type="button" class="bouton principal" (click)="changerDeChoix(a.id)">Passer au contrat du {{ a.choix }}</button>
+                          </div>
+                        }
                       }
                     </div>
                     <ng-container [ngTemplateOutlet]="signer" />
@@ -275,7 +303,7 @@
 <ng-template #depots let-p>
   <div class="depots">
     @for (f of p.fichiers; track f.cle) {
-      <app-depot-fichier [id]="f.id" [cle]="f.cle" [libelle]="f.libelle" [controles]="f.controles" [contrat]="f.id === 'contrat' ? contratDuJour() : undefined" (fini)="apresFichier()" />
+      <app-depot-fichier [id]="f.id" [cle]="f.cle" [libelle]="f.libelle" [controles]="f.controles" [contrat]="f.id === 'contrat' ? contratDuJour() : undefined" (fini)="apresFichier($event)" />
     }
   </div>
 </ng-template>

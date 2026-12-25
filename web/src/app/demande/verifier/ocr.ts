@@ -13,7 +13,7 @@ const TABLE = 0.62;
 
 export interface LecteurImages {
   /** Le texte d'une page, une ligne par ligne imprimée ; vide si elle ne se lit dans aucun sens. */
-  lire(page: HTMLCanvasElement): Promise<string>;
+  lire(page: HTMLCanvasElement, suivi?: (part: number) => void): Promise<string>;
   fermer(): void;
 }
 
@@ -23,12 +23,16 @@ export async function ouvrirLecteur(base: string): Promise<LecteurImages> {
   const { default: tesseract } = await import('tesseract.js');
   const { createWorker, OEM, PSM } = tesseract;
   const dossier = new URL(DOSSIER, base).href;
+  let suivre: ((part: number) => void) | undefined;
   const ouvrier: Ouvrier = await createWorker('fra', OEM.LSTM_ONLY, {
     workerPath: `${dossier}/worker.min.js`,
     corePath: dossier,
     langPath: dossier,
     workerBlobURL: false,
     cacheMethod: 'none',
+    logger: (m) => {
+      if (m.status === 'recognizing text') suivre?.(m.progress);
+    },
     // L'erreur arrive déjà par la promesse.
     errorHandler: () => undefined,
   });
@@ -38,7 +42,8 @@ export async function ouvrirLecteur(base: string): Promise<LecteurImages> {
   let sens = 0;
 
   return {
-    async lire(page) {
+    async lire(page, suivi) {
+      suivre = suivi;
       const nette = nettoyer(page);
       for (const angle of [sens, ...[0, 90, 270, 180].filter((a) => a !== sens)]) {
         const { data } = await ouvrier.recognize(tourner(nette, angle), { rotateAuto: true });

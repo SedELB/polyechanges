@@ -21,6 +21,12 @@ const TEXTE_MIN = 40;
 /** Pages d'un PDF où chercher la page signée, ou lire du texte. */
 const PAGES_MAX = 12;
 
+/** Où en est une lecture : la part faite, de 0 à 1, et ce que le site regarde. */
+export type Suivi = (part: number, quoi: string) => void;
+const RIEN: Suivi = () => undefined;
+/** Le même suivi, pour un bout seulement du travail. */
+const entre = (suivi: Suivi, debut: number, fin: number, quoi: string) => (part: number) => suivi(debut + (fin - debut) * part, quoi);
+
 const estPdf = (f: Blob): Promise<boolean> => f.slice(0, 1024).text().then((t) => t.includes('%PDF-'));
 
 /** Lit un fichier ajouté, dans le navigateur : rien n'est envoyé. Tout ce qui sert à lire ne se charge qu'au premier fichier. */
@@ -29,32 +35,35 @@ export class LecteurFichiers {
   private readonly http = inject(HttpClient);
   private readonly document = inject(DOCUMENT);
 
-  async lire(id: IdFichier, fichier: Blob): Promise<Lu> {
+  async lire(id: IdFichier, fichier: Blob, suivi: Suivi = RIEN): Promise<Lu> {
     try {
+      suivi(0.05, 'Ouverture du fichier');
       const pdf = await estPdf(fichier);
-      if (id === 'contrat' || id === 'guide' || id === 'projet') return await this.signature(id, fichier, pdf);
-      if (id === 'photo') return await this.photo(fichier);
+      if (id === 'contrat' || id === 'guide' || id === 'projet') return await this.signature(id, fichier, pdf, suivi);
+      if (id === 'photo') return await this.photo(fichier, suivi);
       if (id === 'cv' || id === 'lettre') {
         if (!pdf) return { genre: 'texte', texte: await texteWord(fichier) };
       }
-      return await this.texte(fichier, pdf);
+      return await this.texte(fichier, pdf, suivi);
     } catch {
       return { genre: 'illisible' };
     }
   }
 
-  private async signature(id: 'contrat' | 'guide' | 'projet', fichier: Blob, pdf: boolean): Promise<Lu> {
+  private async signature(id: 'contrat' | 'guide' | 'projet', fichier: Blob, pdf: boolean, suivi: Suivi): Promise<Lu> {
     const page = { contrat: CONTRAT, guide: GUIDE, projet: PROJET }[id];
     const [pages, vierge] = await Promise.all([
-      pdf ? pagesEnGris(fichier) : dessiner(fichier, COTE_MAX).then((t) => [enGris(t)]),
+      pdf ? pagesEnGris(fichier, entre(suivi, 0.05, 0.3, 'Lecture des pages')) : dessiner(fichier, COTE_MAX).then((t) => [enGris(t)]),
       firstValueFrom(this.http.get(page.fichier, { responseType: 'blob' })).then((b) => dessiner(b, COTE_MAX)),
     ]);
+    suivi(id === 'contrat' ? 0.35 : 0.5, 'Recherche de ta signature');
     const lu = await caler(pages, { ...page, image: enGris(vierge) }, !pdf || pages.some((p) => p.largeur > p.hauteur));
-    const texte = id === 'contrat' && lu ? await this.texteDessine(fichier, pdf) : undefined;
+    const texte = id === 'contrat' && lu ? await this.texteDessine(fichier, pdf, entre(suivi, 0.6, 0.98, 'Lecture des cours')) : undefined;
     return { genre: 'signature', reconnue: lu !== null, champs: lu?.remplis ?? null, ...(texte && { texte }) };
   }
 
-  private async photo(fichier: Blob): Promise<Lu> {
+  private async photo(fichier: Blob, suivi: Suivi): Promise<Lu> {
+    suivi(0.4, 'Recherche de ton visage');
     const { width: largeur, height: hauteur, toile } = await dessiner(fichier, 480);
     let trouves: number[] | null = null;
     try {
@@ -67,13 +76,14 @@ export class LecteurFichiers {
   }
 
   /** Ce qui est écrit sur le contrat, lu comme une image : les réponses d'un formulaire PDF ne sont pas dans son texte. */
-  private async texteDessine(fichier: Blob, pdf: boolean): Promise<string> {
+  private async texteDessine(fichier: Blob, pdf: boolean, suivi: (part: number) => void): Promise<string> {
     try {
       const lecteur = await (await import('./ocr')).ouvrirLecteur(this.document.baseURI);
       try {
         const pages = pdf ? await pagesDessinees(fichier, COTE_CONTRAT) : [(await dessiner(fichier, COTE_CONTRAT)).toile];
         let texte = '';
-        for (const page of pages.slice(0, 2)) texte += `${await lecteur.lire(page)}\f`;
+        const lues = pages.slice(0, 2);
+        for (const [i, page] of lues.entries()) texte += `${await lecteur.lire(page, (part) => suivi((i + part) / lues.length))}\f`;
         return texte;
       } finally {
         lecteur.fermer();
@@ -84,30 +94,33 @@ export class LecteurFichiers {
   }
 
   /** Le texte de chaque page. Une page sans texte est une image, comme le bulletin de Poly une fois imprimé en PDF : on la lit. */
-  private async texte(fichier: Blob, pdf: boolean): Promise<Lu> {
+  private async texte(fichier: Blob, pdf: boolean, suivi: Suivi): Promise<Lu> {
     let lecteur: LecteurImages | null = null;
-    const lireImage = async (page: HTMLCanvasElement): Promise<string> => {
+    const lireImage = async (page: HTMLCanvasElement, avance: (part: number) => void): Promise<string> => {
       try {
         lecteur ??= await (await import('./ocr')).ouvrirLecteur(this.document.baseURI);
-        return await lecteur.lire(page);
+        return await lecteur.lire(page, avance);
       } catch {
         // Le lecteur ne s'est pas chargé : l'étudiant regarde lui-même.
         return '';
       }
     };
     try {
-      if (!pdf) return { genre: 'texte', texte: await lireImage((await dessiner(fichier, COTE_TEXTE)).toile), image: true };
+      if (!pdf) return { genre: 'texte', texte: await lireImage((await dessiner(fichier, COTE_TEXTE)).toile, entre(suivi, 0.1, 0.98, 'Lecture du texte')), image: true };
       const document = await ouvrir(fichier);
       try {
         const pages: string[] = [];
         let image = false;
-        for (let n = 1; n <= Math.min(document.numPages, PAGES_MAX); n++) {
+        const total = Math.min(document.numPages, PAGES_MAX);
+        for (let n = 1; n <= total; n++) {
+          const avance = entre(suivi, 0.1 + (0.88 * (n - 1)) / total, 0.1 + (0.88 * n) / total, total > 1 ? `Lecture de la page ${n} sur ${total}` : 'Lecture du texte');
+          avance(0);
           const page = await document.getPage(n);
           const texte = lignes((await page.getTextContent()).items);
           if (texte.length >= TEXTE_MIN) pages.push(texte);
           else {
             image = true;
-            pages.push(await lireImage(await dessinerPage(page, COTE_TEXTE)));
+            pages.push(await lireImage(await dessinerPage(page, COTE_TEXTE), avance));
           }
         }
         return { genre: 'texte', texte: pages.join('\f'), image };
@@ -190,12 +203,14 @@ export async function texteWord(fichier: Blob): Promise<string> {
   return Object.values(parties).map((p) => lire(strFromU8(p))).join('\n');
 }
 
-async function pagesEnGris(fichier: Blob): Promise<Gris[]> {
+async function pagesEnGris(fichier: Blob, suivi: (part: number) => void): Promise<Gris[]> {
   const pdf = await ouvrir(fichier);
   try {
     const pages: Gris[] = [];
-    for (let n = 1; n <= Math.min(pdf.numPages, PAGES_MAX); n++) {
+    const total = Math.min(pdf.numPages, PAGES_MAX);
+    for (let n = 1; n <= total; n++) {
       pages.push(enGris({ toile: await dessinerPage(await pdf.getPage(n), COTE_MAX, 2.2) }));
+      suivi(n / total);
     }
     return pages;
   } finally {
