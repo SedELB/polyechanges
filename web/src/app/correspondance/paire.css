@@ -33,14 +33,48 @@
   cursor: pointer;
 }
 
-/* La ligne se trace du départ vers l'arrivée : le lien entre les deux cours est le résultat de l'étape. */
+:host {
+  display: block;
+}
+
+.carte {
+  animation: arrive var(--d-long) var(--arrivee);
+}
+
+/* Pâle, la ligne est possible. Le cours retenu, elle se remplit du départ vers l'arrivée : c'est le résultat de l'étape. */
 .trajet > li {
-  animation: dessert var(--d-moyen) var(--entree) backwards;
+  animation: paraitre var(--d-moyen) var(--entree) backwards;
 }
 
 .trajet > li::before {
+  background:
+    linear-gradient(var(--echange), var(--echange)) top / 100% 0 no-repeat,
+    color-mix(in srgb, var(--echange) 30%, var(--surface));
   transform-origin: top;
-  animation: trace var(--d-long) var(--entree);
+  transition: background-size var(--d-moyen) var(--course);
+  animation: descend var(--d-long) var(--d-court) var(--arrivee) backwards;
+}
+
+.trajet.prise > li::before {
+  background-size: 100% 100%, auto;
+}
+
+.trajet.prise > li:not(:first-child)::before {
+  transition-delay: var(--d-court);
+}
+
+.trajet > .bout::after {
+  transition: background var(--d-court) var(--entree);
+}
+
+.trajet.prise > .bout::after {
+  background: var(--echange);
+  animation: pose var(--d-ressort) var(--ressort) backwards;
+}
+
+.trajet.prise > .bout:last-child::after {
+  transition-delay: var(--d-moyen);
+  animation-delay: var(--d-moyen);
 }
 
 .description {
@@ -55,18 +89,6 @@ dl {
   flex-wrap: wrap;
   gap: var(--e4) var(--e6);
   padding-block: var(--e2) var(--e3);
-}
-
-@keyframes trace {
-  from {
-    transform: scaleY(0);
-  }
-}
-
-@keyframes dessert {
-  from {
-    opacity: 0;
-  }
 }
 
 @media (min-width: 48em) {

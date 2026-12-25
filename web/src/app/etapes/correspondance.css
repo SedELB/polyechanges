@@ -34,8 +34,20 @@
   text-align: center;
 }
 
+.cases a {
+  transition:
+    border-color var(--d-court) var(--entree),
+    background var(--d-court) var(--entree),
+    scale var(--d-ressort) var(--ressort);
+}
+
 .cases a:hover {
   border-color: var(--primaire);
+  background: color-mix(in srgb, var(--primaire) 6%, var(--surface));
+}
+
+.cases a:active {
+  scale: 0.96;
 }
 
 .pour {
@@ -54,6 +66,79 @@
 
 .retirable .icone {
   color: var(--secondaire);
+  transition:
+    color var(--d-court) var(--entree),
+    rotate var(--d-long) var(--ressort-doux),
+    scale var(--d-ressort) var(--ressort);
+}
+
+.retirable .icone:hover {
+  color: var(--erreur);
+  rotate: 90deg;
+}
+
+/* Sur téléphone, le bilan est dans la barre des étapes : la place va au compte des cours retenus. */
+@media (max-width: 47.99em) {
+  .bilan {
+    display: none;
+  }
+}
+
+/* Tes cours, un arrêt chacun : la ligne se remplit à mesure que tu retiens. */
+.ligne {
+  gap: 0;
+}
+
+.ligne > li {
+  position: relative;
+  padding-block: var(--e1);
+  padding-left: var(--e6);
+}
+
+.ligne > li::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  bottom: -50%;
+  width: 0.25rem;
+  background: color-mix(in srgb, var(--echange) 28%, var(--fond));
+}
+
+.ligne > li:last-child::before {
+  display: none;
+}
+
+.ligne > li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(50% - 0.625rem);
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid var(--echange);
+  border-radius: 50%;
+  outline: var(--e1) solid transparent;
+  background: var(--surface);
+  transition:
+    background var(--d-court) var(--entree),
+    outline-color var(--d-moyen) var(--entree),
+    scale var(--d-ressort) var(--ressort);
+}
+
+.ligne > .prise::after {
+  background: var(--echange);
+  animation: pose var(--d-ressort) var(--ressort);
+}
+
+.ligne > li:hover::after,
+.ligne > li:has([aria-current='true'])::after {
+  outline-color: color-mix(in srgb, var(--echange) 26%, transparent);
+  scale: 1.1;
+}
+
+.ligne > li > a::before {
+  display: none;
 }
 
 .resultat {
@@ -77,6 +162,7 @@
   align-items: center;
   gap: var(--e1);
   font-weight: 600;
+  animation: pose var(--d-ressort) var(--ressort);
 }
 
 h2:focus {

@@ -106,6 +106,7 @@ const SAISONS: Record<Saison, string> = { printemps: 'au printemps', automne: 'Ã
       padding: var(--e4);
       border-radius: var(--r-bloc);
       background: color-mix(in srgb, var(--primaire) 10%, transparent);
+      animation: monte var(--d-long) var(--arrivee);
     }
 
     .filtres {
@@ -139,6 +140,11 @@ const SAISONS: Record<Saison, string> = { printemps: 'au printemps', automne: 'Ã
       max-width: none;
       padding-block: var(--e3);
       border-top: 1px solid var(--ligne);
+      transition: background var(--d-court) var(--entree);
+    }
+
+    li:hover {
+      background: color-mix(in srgb, var(--encre) 4%, transparent);
     }
 
     a {

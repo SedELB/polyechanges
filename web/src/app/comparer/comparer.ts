@@ -8,6 +8,7 @@ import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
 import { MessagesService } from '../commun/messages';
 import { SourceLien } from '../commun/source';
+import { Compteur } from '../mouvement/compteur';
 import { DossierService, nomPays } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
 
@@ -23,7 +24,7 @@ const LONG = 90;
  */
 @Component({
   selector: 'app-comparer',
-  imports: [RouterLink, Combo, EtatLecture, Icone, SourceLien],
+  imports: [Compteur, RouterLink, Combo, EtatLecture, Icone, SourceLien],
   templateUrl: './comparer.html',
   styleUrl: './comparer.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -79,6 +80,9 @@ export class Comparer {
   protected equivalents(id: string): readonly string[] | null {
     return this.dossier.equivalentsParUniversite().get(id) ?? null;
   }
+
+  /** Le plus grand nombre de bonnes équivalences parmi les universités comparées : la pleine longueur des mesures. */
+  protected readonly leMieux = computed(() => Math.max(1, ...this.comparees().map((u) => this.equivalents(u.id)?.length ?? 0)));
 
   protected source(u: Universite) {
     const m = u.moveOn;

@@ -25,7 +25,8 @@ export class Fluide {
       const observateur = new Observateur(() => {
         const avant = places;
         places = mesurer();
-        if (mouvement.reduit()) return;
+        // Pendant qu'une ligne est tenue à la main (`data-tenue`), c'est la main qui la place.
+        if (mouvement.reduit() || 'tenue' in liste.dataset) return;
         const courbe = getComputedStyle(liste).getPropertyValue('--ressort-doux').trim();
         for (const [e, [x, y]] of places) {
           const ancienne = avant.get(e);

@@ -34,9 +34,9 @@
     @if (contrat(); as c) {
       <div class="deux" [attr.data-vue]="adresse() ? 'detail' : 'liste'">
         <div class="col-liste">
-          <ul class="liste" aria-label="Pièces du dossier">
+          <ul class="liste arrets" aria-label="Pièces du dossier">
             @for (p of pieces(); track p.id) {
-              <li>
+              <li [class.prise]="p.prete">
                 <a routerLink="." [queryParams]="{ piece: p.id }" [attr.aria-current]="ouverte()?.id === p.id ? 'true' : null">
                   <span class="rond" [class.prete]="p.prete">
                     @if (p.prete) {
@@ -72,7 +72,7 @@
           @if (ouverte(); as p) {
             @switch (p.id) {
               @case ('contrat') {
-                <div class="contrat">
+                <div class="contrat cascade">
                   <section aria-labelledby="titre-contrat">
                     <h2 id="titre-contrat">Contrat pour {{ c.universite }}</h2>
                     <app-formulaire-contrat [contrat]="c" />
@@ -110,7 +110,7 @@
                 </div>
               }
               @case ('tableau') {
-                <section>
+                <section class="cascade">
                   <h2 id="titre-tableau">Tableau des descriptifs</h2>
                   <div class="consigne">
                     <p>Déjà rempli : vérifie les heures et les crédits sur la page de chaque cours. Rien à signer.</p>
@@ -163,7 +163,7 @@
                 </section>
               }
               @default {
-                <section class="piece" aria-labelledby="titre-piece">
+                <section class="piece cascade" aria-labelledby="titre-piece">
                   <h2 id="titre-piece">{{ p.titre }}</h2>
                   @if (p.document; as doc) {
                     <a class="bouton" [href]="doc.source.url" target="_blank" rel="noopener"
@@ -201,10 +201,10 @@
               </details>
             }
           } @else {
-            <section aria-labelledby="titre-apres">
+            <section class="cascade" aria-labelledby="titre-apres">
               <h2 id="titre-apres">Après le dépôt</h2>
               @if (complet()) {
-                <p class="avec-icone complet"><app-icone nom="valide" /><strong>Ton dossier est complet.</strong></p>
+                <p class="avec-icone complet valide-anime"><app-icone nom="valide" /><strong>Ton dossier est complet.</strong></p>
               } @else {
                 <p class="manque">
                   <strong>Avant de déposer, il manque :</strong>&ngsp;
@@ -214,7 +214,7 @@
                   }
                 </p>
               }
-              <ol class="suite">
+              <ol class="suite" [class.ouverte]="complet()">
                 @if (depot(); as d) {
                   <li>
                     <strong>{{ d.libelle }}</strong>
@@ -264,10 +264,11 @@
   <app-suite
     retour="/bilan"
     [agit]="suite().faire !== null"
+    [occupe]="occupe()"
     [libelle]="suite().libelle"
     (action)="suite().faire?.()"
   >
-    <strong>{{ pretes() }}</strong> pièce{{ pretes() > 1 ? 's' : '' }} prête{{ pretes() > 1 ? 's' : '' }} sur {{ pieces().length }}
+    <strong><app-compteur [valeur]="pretes()" /></strong><span class="mots"> pièce{{ pretes() > 1 ? 's' : '' }} prête{{ pretes() > 1 ? 's' : '' }}</span> sur {{ pieces().length }}
   </app-suite>
 }
 

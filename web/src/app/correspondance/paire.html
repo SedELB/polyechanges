@@ -2,7 +2,7 @@
 @let h = hote();
 <article class="carte" [attr.aria-label]="p.sigle + ' et ' + (h?.code ?? p.coursHote)">
   <div class="haut">
-    <p class="avis" [class]="avis().ton"><app-icone [nom]="avis().icone" />{{ avis().texte }}</p>
+    <p class="avis valide-anime" [class]="avis().ton"><app-icone [nom]="avis().icone" />{{ avis().texte }}</p>
     @if (p.relecture; as r) {
       <p>{{ r.raison }}</p>
     }
@@ -11,7 +11,7 @@
     }
   </div>
 
-  <ol class="trajet">
+  <ol class="trajet" [class.prise]="retenu()">
     <li class="bout">
       <span class="code">{{ p.sigle }}</span>
       <span class="secondaire">{{ titre() }}, Polytechnique</span>

@@ -1,9 +1,11 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, Injector, input } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, Injector, input, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TRIMESTRES } from '@shared/mvp';
 import { Icone } from '../commun/icone';
 import { aujourdhui, enClair } from '../commun/jour';
 import { MessagesService } from '../commun/messages';
+import { Fluide } from '../mouvement/fluide';
+import { MouvementService } from '../mouvement/mouvement';
 import { DossierService, nomPays } from '../parcours/dossier';
 import { RANGS } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
@@ -18,12 +20,12 @@ const RETOUR = HAUTEURS.map((y) => `M0 ${y}C60 ${y} 40 150 80 150H100`);
 /** Une demande dessinée comme une ligne de métro : trois arrêts, une branche par destination, puis le contrat à faire approuver. */
 @Component({
   selector: 'app-plan-demande',
-  imports: [Icone, RouterLink],
+  imports: [Fluide, Icone, RouterLink],
   template: `
     <div class="plan" [class.choisie]="prise() !== null">
       <ol class="arrets">
         @for (a of arrets(); track a.titre) {
-          <li [class.fait]="a.fait" [class.ici]="a.ici">
+          <li [class.fait]="a.fait" [class.ici]="a.ici" [style.--i]="$index">
             <div>
               <strong>{{ a.titre }}</strong>
               <span class="petit secondaire">{{ a.date }}</span>
@@ -40,11 +42,29 @@ const RETOUR = HAUTEURS.map((y) => `M0 ${y}C60 ${y} 40 150 80 150H100`);
         }
         <path class="allume" [attr.d]="prise() === null ? null : aller[prise()!]" />
       </svg>
-      <ol class="destinations" aria-label="Tes choix, en ordre">
+      <ol #liste class="destinations" aria-label="Tes choix, en ordre" appFluide [class.en-cours]="tenue()">
         @for (d of destinations(); track d.id) {
-          <li [class.prise]="prise() === $index" [class.ecartee]="prise() !== null && prise() !== $index">
+          <li
+            [class.prise]="prise() === $index"
+            [class.ecartee]="prise() !== null && prise() !== $index"
+            [class.en-main]="tenue()?.de === $index"
+            [style.translate]="decalage($index)"
+            animate.leave="s-en-va"
+          >
             <div class="carte">
-              <span class="num">{{ $index + 1 }}</span>
+              @if (modifiable() && destinations().length > 1) {
+                <span
+                  class="num poignee"
+                  title="Glisse pour changer l’ordre"
+                  (pointerdown)="saisir($event, $index)"
+                  (pointermove)="glisser($event)"
+                  (pointerup)="poser()"
+                  (pointercancel)="lacher()"
+                  >{{ $index + 1 }}</span
+                >
+              } @else {
+                <span class="num">{{ $index + 1 }}</span>
+              }
               <div class="quoi">
                 <a routerLink="/correspondance" (click)="parcours.choisirUniversite(d.id)">{{ d.nom }}</a>
                 <span class="petit secondaire">{{ d.detail }}</span>
@@ -128,6 +148,8 @@ export class PlanDemande {
   private readonly messages = inject(MessagesService);
   private readonly router = inject(Router);
   private readonly injecteur = inject(Injector);
+  private readonly mouvement = inject(MouvementService);
+  private readonly liste = viewChild.required<ElementRef<HTMLElement>>('liste');
   private readonly racine = inject<ElementRef<HTMLElement>>(ElementRef);
 
   protected readonly rang = RANGS;
@@ -181,11 +203,8 @@ export class PlanDemande {
   }
 
   protected deplacer(i: number, pas: -1 | 1): void {
-    const choix = [...this.demande().choix];
-    const [id] = choix.splice(i, 1);
-    choix.splice(i + pas, 0, id);
-    const annuler = this.compte.suivre({ choix });
-    this.messages.dire(`${this.decrire(id).nom} : choix ${i + pas + 1}`, annuler);
+    const id = this.demande().choix[i];
+    this.ordonner(i, i + pas);
     // La carte a bougé : le focus la suit, sur l'autre flèche si elle est au bout.
     afterNextRender(
       () => {
@@ -195,6 +214,67 @@ export class PlanDemande {
       },
       { injector: this.injecteur },
     );
+  }
+
+  /** Un choix tenu par son numéro : d'où il part, de combien il a bougé, où il se poserait. Au clavier, ce sont les flèches. */
+  protected readonly tenue = signal<{ de: number; vers: number; depart: number; dy: number; pas: number } | null>(null);
+
+  protected saisir(e: PointerEvent, i: number): void {
+    const rangees = [...this.liste().nativeElement.children] as HTMLElement[];
+    const pas = rangees[1].offsetTop - rangees[0].offsetTop;
+    if (e.button !== 0 || pas <= 0) return;
+    e.preventDefault();
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    this.liste().nativeElement.dataset['tenue'] = '';
+    this.tenue.set({ de: i, vers: i, depart: e.clientY, dy: 0, pas });
+  }
+
+  protected glisser(e: PointerEvent): void {
+    const t = this.tenue();
+    if (!t) return;
+    const dernier = this.destinations().length - 1;
+    const dy = Math.min((dernier - t.de) * t.pas, Math.max(-t.de * t.pas, e.clientY - t.depart));
+    this.tenue.set({ ...t, dy, vers: t.de + Math.round(dy / t.pas) });
+  }
+
+  /** Les autres choix laissent la place à celui qui est tenu. */
+  protected decalage(i: number): string | null {
+    const t = this.tenue();
+    if (!t) return null;
+    if (i === t.de) return `0 ${t.dy}px`;
+    if (i > t.de && i <= t.vers) return `0 ${-t.pas}px`;
+    if (i < t.de && i >= t.vers) return `0 ${t.pas}px`;
+    return null;
+  }
+
+  protected poser(): void {
+    const t = this.tenue();
+    if (!t) return;
+    const reste = t.dy - (t.vers - t.de) * t.pas;
+    this.tenue.set(null);
+    if (t.vers !== t.de) this.ordonner(t.de, t.vers);
+    afterNextRender(
+      () => {
+        const liste = this.liste().nativeElement;
+        if (!this.mouvement.reduit()) liste.children[t.vers]?.animate?.([{ translate: `0 ${reste}px` }, { translate: '0 0' }], { duration: 300, easing: 'ease-out' });
+        // La liste s'est déjà replacée sous la main : elle ne glisse pas une deuxième fois.
+        setTimeout(() => delete liste.dataset['tenue']);
+      },
+      { injector: this.injecteur },
+    );
+  }
+
+  /** Le geste est interrompu : le choix revient d'où il vient. */
+  protected lacher(): void {
+    this.tenue.set(null);
+    delete this.liste().nativeElement.dataset['tenue'];
+  }
+
+  private ordonner(de: number, vers: number): void {
+    const choix = [...this.demande().choix];
+    const [id] = choix.splice(de, 1);
+    choix.splice(vers, 0, id);
+    this.messages.dire(`${this.decrire(id).nom} : choix ${vers + 1}`, this.compte.suivre({ choix }));
   }
 
   protected retirer(i: number): void {

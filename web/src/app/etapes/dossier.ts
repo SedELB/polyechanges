@@ -23,6 +23,7 @@ import { coder, planDe } from '../demande/partage';
 import { controler } from '../demande/verifier/controler';
 import { langueCommune, preuveDemandee } from '../demande/verifier/langue';
 import { LIBELLES } from '../demande/verifier/lu';
+import { Compteur } from '../mouvement/compteur';
 import { DossierService, nomPays } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
@@ -34,7 +35,7 @@ export const DELAI_SUITE = 1200;
 /** Étape 6 : les pièces de la demande d'échange, et celles que le site remplit. */
 @Component({
   selector: 'app-dossier',
-  imports: [RouterLink, ApercuContrat, DepotFichier, EtatLecture, FormulaireContrat, Icone, NgTemplateOutlet, SourceLien, Suite],
+  imports: [Compteur, RouterLink, ApercuContrat, DepotFichier, EtatLecture, FormulaireContrat, Icone, NgTemplateOutlet, SourceLien, Suite],
   templateUrl: './dossier.html',
   styleUrl: './dossier.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

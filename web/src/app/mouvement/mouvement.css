@@ -156,6 +156,12 @@
   --i: 7;
 }
 
+/* Une ligne retirée s'en va avant que les autres prennent sa place (`animate.leave`). */
+.s-en-va {
+  animation: part var(--d-moyen) var(--sortie) forwards;
+  pointer-events: none;
+}
+
 /* Un bloc qui se montre quand le défilement l'amène ; sans prise en charge, il est simplement là. */
 @supports (animation-timeline: view()) {
   .revele {
@@ -332,6 +338,32 @@ app-icone.trace-icone path,
 .valide-anime path {
   stroke-dasharray: 1;
   animation: trace var(--d-long) var(--d-court) var(--course) backwards;
+}
+
+/* Un travail en cours : un train va et vient sous le texte, le temps qu'il faut. */
+.en-route,
+.bouton[aria-busy='true'] {
+  position: relative;
+  overflow: hidden;
+}
+
+.en-route::after,
+.bouton[aria-busy='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 30%;
+  height: 0.25rem;
+  border-radius: var(--r-coche);
+  background: var(--echange);
+  animation: navette var(--d-attente) var(--course) infinite alternate;
+}
+
+@keyframes navette {
+  to {
+    translate: 233% 0;
+  }
 }
 
 .saisie,

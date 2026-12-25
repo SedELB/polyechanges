@@ -97,6 +97,8 @@ form,
 }
 
 .quais li {
+  --i: 0;
+
   position: relative;
   padding: 0 0 var(--e5) var(--e6);
 }
@@ -113,6 +115,8 @@ form,
   bottom: -0.75rem;
   width: 0.25rem;
   background: var(--echange);
+  transform-origin: top;
+  animation: descend var(--d-long) calc(var(--i) * var(--d-long)) var(--course) backwards;
 }
 
 .quais li:last-child::before {
@@ -129,6 +133,15 @@ form,
   border: 4px solid var(--echange);
   border-radius: 50%;
   background: var(--echange-fond);
+  animation: pose-quai var(--d-ressort) calc(var(--i) * var(--d-long)) var(--ressort) backwards;
+}
+
+/* L'arrêt attend la ligne : il n'est pas là avant elle. */
+@keyframes pose-quai {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
 }
 
 @media (min-width: 48em) {

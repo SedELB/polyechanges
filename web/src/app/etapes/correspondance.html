@@ -35,9 +35,9 @@
           <section aria-labelledby="mes-cours">
             <h2 id="mes-cours" #titreMesCours tabindex="-1">Tes cours en échange</h2>
             @if (l.mesCours.length > 0) {
-              <ul class="liste">
+              <ul class="liste ligne" appFluide>
                 @for (x of l.mesCours; track x.cours.sigle) {
-                  <li class="retirable">
+                  <li class="retirable" [class.prise]="x.retenu" animate.leave="s-en-va">
                     <ng-container [ngTemplateOutlet]="ligne" [ngTemplateOutletContext]="{ $implicit: x }" />
                     <button
                       type="button"
@@ -161,7 +161,7 @@
 @if (listes()) {
   <app-suite retour="/universite" [agit]="dossier.nombreRetenus() > 0" [libelle]="guide.apresCours().libelle" (action)="guide.continuer()">
     @if (dossier.nombreRetenus() > 0) {
-      <strong>{{ dossier.nombreRetenus() }}</strong> cours retenu{{ dossier.nombreRetenus() > 1 ? 's' : '' }}, {{ dossier.creditsRetenus() }} crédits
+      <strong><app-compteur [valeur]="dossier.nombreRetenus()" /></strong> cours retenu{{ dossier.nombreRetenus() > 1 ? 's' : '' }}, {{ dossier.creditsRetenus() }} crédits
     } @else {
       <span class="secondaire">Retiens au moins un cours</span>
     }
