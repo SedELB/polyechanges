@@ -9,12 +9,13 @@ import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
 import { avisRelecture, HORS_LISTE } from '../correspondance/paire';
 import { ecartDeCharge } from '../grille/regles';
+import { Compteur } from '../mouvement/compteur';
 import { DossierService, nomPays } from '../parcours/dossier';
 
 /** Étape 5 : le plan d'échange, à garder ou à imprimer. */
 @Component({
   selector: 'app-bilan',
-  imports: [RouterLink, EtatLecture, Icone, SourceLien, Suite],
+  imports: [Compteur, RouterLink, EtatLecture, Icone, SourceLien, Suite],
   templateUrl: './bilan.html',
   styleUrl: './bilan.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

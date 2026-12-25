@@ -26,7 +26,7 @@ import { Icone } from './icone';
       } @else if (agit()) {
         <button type="button" class="bouton principal" (click)="action.emit()">{{ libelle() }}</button>
       } @else if (libelle()) {
-        <button type="button" class="bouton principal" disabled>{{ libelle() }}</button>
+        <button type="button" class="bouton principal" disabled [attr.aria-busy]="occupe() ? 'true' : null">{{ libelle() }}</button>
       }
     </div>
   `,
@@ -113,5 +113,7 @@ export class Suite {
   readonly libelle = input('');
   /** `true` : un bouton qui émet `action`, à la place d'un lien. */
   readonly agit = input(false);
+  /** Un travail est en cours : le bouton éteint le montre. */
+  readonly occupe = input(false);
   readonly action = output<void>();
 }

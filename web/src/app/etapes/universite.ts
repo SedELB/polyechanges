@@ -206,8 +206,7 @@ export class EtapeUniversite {
   /** Le temps de voir la ligne de l'échange s'ouvrir sur le globe, s'il est à l'écran. */
   private async voirLaLigne(): Promise<void> {
     const globe = this.hote.nativeElement.querySelector('app-globe');
-    if (this.mouvement.reduit() || !globe?.checkVisibility?.()) return;
-    await new Promise((fini) => setTimeout(fini, TEMPS_LIGNE));
+    if (globe?.checkVisibility?.()) await this.mouvement.laisserVoir(TEMPS_LIGNE);
   }
 
   protected voirCours(id: string): void {

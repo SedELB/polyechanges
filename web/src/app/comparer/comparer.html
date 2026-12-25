@@ -40,24 +40,25 @@
               @for (u of comparees(); track u.id) {
                 <td>
                   @if (equivalents(u.id); as e) {
-                    <strong class="valeur">{{ e.length }}</strong>
+                    <strong class="valeur"><app-compteur [valeur]="e.length" /></strong>
+                    <span class="mesure" aria-hidden="true" [style.--part]="e.length / leMieux()"></span>
                   } @else {
                     <span class="non-disponible">Non comparés</span>
                   }
                 </td>
               }
             </tr>
-            @for (c of dossier.aComparer(); track c.sigle) {
+            @for (c of dossier.aComparer(); track c.sigle; let rang = $index) {
               <tr>
                 <th scope="row">
                   <a routerLink="/equivalences" [queryParams]="{ cours: c.sigle }">{{ c.sigle }}</a>
                   <span class="secondaire petit">{{ c.titre }}</span>
                 </th>
                 @for (u of comparees(); track u.id) {
-                  <td>
+                  <td class="arret" [class.desservi]="equivalents(u.id)?.includes(c.sigle)" [class.ferme]="!equivalents(u.id)" [style.--i]="rang">
                     @if (equivalents(u.id); as e) {
                       @if (e.includes(c.sigle)) {
-                        <span class="succes avec-icone"><app-icone nom="valide" [taille]="20" />Bonne équivalence</span>
+                        <span class="succes">Bonne équivalence</span>
                       } @else {
                         <span class="secondaire">Équivalence faible</span>
                       }
@@ -105,7 +106,7 @@
                 <td>
                   <div class="gestes">
                     @if (choisie(u.id)) {
-                      <span class="succes avec-icone"><app-icone nom="valide" [taille]="20" />Choisie</span>
+                      <span class="succes avec-icone valide-anime"><app-icone nom="valide" [taille]="20" />Choisie</span>
                     } @else if (!dossier.avantUniversite()) {
                       <button type="button" class="bouton" (click)="choisir(u)">
                         Choisir<span class="visuellement-cache"> {{ u.nom }}</span>

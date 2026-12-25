@@ -49,10 +49,10 @@ let numero = 0;
       }
       <div role="status" class="statut">
         @if (f && !f.lu) {
-          <p class="secondaire">Vérification, quelques secondes…</p>
+          <p class="secondaire en-route">Vérification, quelques secondes…</p>
         }
         @if (f && controles().length > 0) {
-          <ul class="controles" [attr.aria-labelledby]="base + '-nom'">
+          <ul class="controles cascade valide-anime" [attr.aria-labelledby]="base + '-nom'">
             @for (c of controles(); track c.texte) {
               <li class="avec-icone" [class]="c.etat">
                 <app-icone [nom]="c.etat === 'ok' ? 'valide' : c.etat === 'info' ? 'aide' : 'alerte'" [taille]="20" />{{ c.texte }}
@@ -82,15 +82,30 @@ let numero = 0;
       border: 2px dashed var(--contour);
       border-radius: var(--r-bloc);
       background: var(--surface);
+      transition:
+        border-color var(--d-court) var(--entree),
+        background var(--d-court) var(--entree),
+        box-shadow var(--d-moyen) var(--entree),
+        scale var(--d-ressort) var(--ressort);
     }
 
     .pleine {
       border-style: solid;
       border-color: var(--ligne);
+      box-shadow: var(--o-pose);
     }
 
+    /* Un fichier passe au-dessus : la zone s'ouvre pour le recevoir. */
     .survol {
+      border-style: solid;
       border-color: var(--primaire);
+      background: color-mix(in srgb, var(--primaire) 10%, var(--surface));
+      box-shadow: 0 0 0 0.3125rem color-mix(in srgb, var(--primaire) 18%, transparent);
+      scale: 1.015;
+    }
+
+    .en-route {
+      padding-bottom: var(--e3);
     }
 
     .tete,

@@ -29,8 +29,13 @@ dt {
   padding-bottom: var(--e7);
 }
 
-section h2 {
+.principale > section > h2 {
   margin-bottom: var(--e3);
+}
+
+.cote .carte {
+  gap: var(--e4);
+  padding: var(--e5);
 }
 
 /* Un cours retenu : une ligne directe, du cours de Poly au cours d'accueil. */
@@ -40,6 +45,8 @@ section h2 {
 }
 
 .lignes li {
+  --i: 0;
+
   display: grid;
   max-width: none;
   break-inside: avoid;
@@ -66,11 +73,27 @@ section h2 {
   border: 8px solid var(--echange);
   border-radius: 50%;
   background: var(--surface);
+  animation: pose var(--d-ressort) calc(var(--i) * 3 * var(--pas)) var(--ressort) backwards;
+}
+
+/* Chaque ligne se trace du cours de Poly au cours d'accueil, puis la station d'arrivée se pose. */
+.arrivee::before {
+  animation-delay: calc(var(--i) * 3 * var(--pas) + var(--d-long));
+}
+
+.avis {
+  animation: paraitre var(--d-moyen) calc(var(--i) * 3 * var(--pas) + var(--d-moyen)) var(--entree) backwards;
 }
 
 .entre {
   position: relative;
   padding: var(--e3) 0 var(--e3) var(--e7);
+}
+
+.entre::before,
+.depart::after {
+  transform-origin: top;
+  animation: descend var(--d-long) calc(var(--i) * 3 * var(--pas)) var(--course) backwards;
 }
 
 .entre::before {
@@ -109,6 +132,7 @@ section h2 {
 }
 
 .sans li {
+  transition: background var(--d-court) var(--entree);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -127,6 +151,13 @@ section h2 {
   display: flex;
   width: fit-content;
   margin-top: var(--e4);
+}
+
+/* Sur téléphone, la barre garde ses boutons : le compte est déjà en haut de la page. */
+@media (max-width: 47.99em) {
+  .bas {
+    display: none;
+  }
 }
 
 .cote dl {
@@ -158,6 +189,8 @@ section h2 {
     inset: 0.75rem -12rem auto 1rem;
     width: auto;
     height: 0.5rem;
+    transform-origin: left;
+    animation-name: allonge;
   }
 
   .entre::before {
@@ -185,5 +218,9 @@ section h2 {
 @media print {
   .colonnes {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cote .carte {
+    padding: 0;
   }
 }

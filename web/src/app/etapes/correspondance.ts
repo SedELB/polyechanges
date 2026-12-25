@@ -15,6 +15,9 @@ import { avisCourt, PaireCours } from '../correspondance/paire';
 import { coursRecommandes, type Recommande } from '../correspondance/recommandes';
 import { separerCorrespondances } from '../donnees/correspondances';
 import { type CoursAffiche, poser, retirer } from '../grille/auChoix';
+import { Compteur } from '../mouvement/compteur';
+import { Fluide } from '../mouvement/fluide';
+import { MouvementService } from '../mouvement/mouvement';
 import { titreSection } from '../grille/disposition';
 import { basculer } from '../grille/regles';
 import { DossierService } from '../parcours/dossier';
@@ -31,6 +34,8 @@ function pourquoiNonCompare(cours: CoursAffiche): string | null {
 /** Les recommandations montrées d'abord, et les crédits d'un cours : une case « Choisir un autre cours » par cours manquant. */
 const PREMIERES = 6;
 const CREDITS_D_UN_COURS = 3;
+/** Le temps que la ligne du cours retenu se remplisse. */
+const TEMPS_LIGNE = 800;
 
 /** Un cours de Poly dans la liste de gauche. */
 interface Ligne {
@@ -52,7 +57,7 @@ interface Ligne {
  */
 @Component({
   selector: 'app-correspondance',
-  imports: [NgTemplateOutlet, RouterLink, Aide, CoursLibres, EtatLecture, Icone, Suite, PaireCours],
+  imports: [Compteur, Fluide, NgTemplateOutlet, RouterLink, Aide, CoursLibres, EtatLecture, Icone, Suite, PaireCours],
   templateUrl: './correspondance.html',
   styleUrl: './correspondance.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -186,6 +191,7 @@ export class EtapeCorrespondance {
 
   protected readonly avisCourt = avisCourt;
   private readonly routeur = inject(Router);
+  private readonly mouvement = inject(MouvementService);
   private readonly titreMesCours = viewChild<ElementRef<HTMLElement>>('titreMesCours');
   private readonly titreDetail = viewChild<ElementRef<HTMLElement>>('titreDetail');
   private dernier: string | null = null;
@@ -257,6 +263,12 @@ export class EtapeCorrespondance {
     };
     const ordre = (this.listes()?.mesCours ?? []).map((l) => l.cours.sigle);
     const restent = this.aChoisir();
+    // La ligne entre les deux cours se remplit sous les yeux ; un autre cours ouvert entre-temps garde la main.
+    if (!change) {
+      const ouvert = this.coursAdresse();
+      await this.mouvement.laisserVoir(TEMPS_LIGNE);
+      if (this.coursAdresse() !== ouvert) return this.messages.dire(`${code} retenu pour ${sigle}`, annuler);
+    }
     const suivant = restent.find((s) => ordre.indexOf(s) > ordre.indexOf(sigle)) ?? restent[0];
     if (!change && suivant) await this.routeur.navigate([], { queryParams: { cours: suivant } });
     else if (!change && this.dossier.chargeAtteinte()) {

@@ -12,6 +12,8 @@ import { MessagesService } from '../commun/messages';
 import { contient } from '../commun/texte';
 import { AVIS, HORS_LISTE, langueDuCours, NIVEAU, pourcent } from '../correspondance/paire';
 import { DonneesService } from '../donnees/donnees';
+import { Compteur } from '../mouvement/compteur';
+import { Fluide } from '../mouvement/fluide';
 import { DossierService, nomPays } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
 
@@ -31,7 +33,7 @@ const PREMIERES = 6;
 /** Pour chaque cours de Poly, les cours équivalents de toutes les universités, sans avoir à en choisir une d'abord. */
 @Component({
   selector: 'app-equivalences',
-  imports: [RouterLink, Combo, EtatLecture, Icone],
+  imports: [Compteur, Fluide, RouterLink, Combo, EtatLecture, Icone],
   templateUrl: './equivalences.html',
   styleUrl: './equivalences.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

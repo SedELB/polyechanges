@@ -1,5 +1,5 @@
 <section class="entree" [attr.aria-busy]="ecran() === 'chargement' ? 'true' : null">
-  <div class="colonne">
+  <div class="colonne cascade">
     <h1 tabindex="-1">{{ titre() }}</h1>
     @switch (ecran()) {
       @case ('formulaire') {
@@ -58,7 +58,7 @@
           @if (lienEnvoye()) {
             <p role="status">Si ce courriel a un compte, un lien vient de partir. Regarde aussi dans les indésirables.</p>
           }
-          <button class="bouton principal large" [disabled]="occupe()">
+          <button class="bouton principal large" [disabled]="occupe()" [attr.aria-busy]="occupe() ? 'true' : null">
             {{ occupe() ? 'Un instant…' : mode() === 'oubli' ? 'Envoyer le lien' : mode() === 'creation' ? 'Créer mon compte' : 'Se connecter' }}
           </button>
         </form>
@@ -116,9 +116,9 @@
   <div class="colonne">
     <h2 id="raisons">Un compte pour suivre tes demandes</h2>
     <ul class="quais">
-      <li><strong>Plusieurs demandes</strong>Prépare l’automne et l’hiver sans tout refaire.</li>
-      <li><strong>Partout</strong>Commence à l’école, finis à la maison.</li>
-      <li><strong>Le suivi</strong>Du dépôt jusqu’au contrat approuvé.</li>
+      <li style="--i: 0"><strong>Plusieurs demandes</strong>Prépare l’automne et l’hiver sans tout refaire.</li>
+      <li style="--i: 1"><strong>Partout</strong>Commence à l’école, finis à la maison.</li>
+      <li style="--i: 2"><strong>Le suivi</strong>Du dépôt jusqu’au contrat approuvé.</li>
     </ul>
     <div class="petit garde">
       <p><strong>Gardé dans ton compte :</strong> nom, matricule, courriel, cheminement, cours choisis.</p>

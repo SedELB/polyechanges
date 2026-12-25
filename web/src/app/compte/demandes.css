@@ -39,6 +39,7 @@
   color: var(--secondaire);
   font-weight: 600;
   cursor: pointer;
+  transition: color var(--d-court) var(--entree);
 }
 
 .onglets button:hover {
@@ -52,6 +53,34 @@
 .onglets [aria-current] {
   border-bottom-color: var(--echange);
   color: var(--encre);
+}
+
+/* La marque glisse d'un onglet à l'autre ; sans ancres dans le navigateur, elle change simplement de place. */
+@supports (anchor-name: --ancre) {
+  .onglets {
+    position: relative;
+  }
+
+  .onglets [aria-current] {
+    border-bottom-color: transparent;
+    anchor-name: --onglet;
+  }
+
+  .onglets::after {
+    content: '';
+    position: absolute;
+    position-anchor: --onglet;
+    left: anchor(left);
+    right: anchor(right);
+    top: calc(anchor(bottom) - 0.25rem);
+    height: 0.25rem;
+    border-radius: var(--r-coche);
+    background: var(--echange);
+    transition:
+      left var(--d-long) var(--ressort-doux),
+      right var(--d-long) var(--ressort-doux),
+      top var(--d-long) var(--ressort-doux);
+  }
 }
 
 .reglages {

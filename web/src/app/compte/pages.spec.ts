@@ -157,6 +157,25 @@ describe('Demandes', () => {
     expect(compte.demande()?.choix).toEqual(['a', 'c', 'z']);
   });
 
+  it('change l’ordre en glissant un choix par son numéro ; un geste interrompu ne change rien', async () => {
+    const { noms, element, attendre } = await ouvrir({ choix: ['a', 'b', 'c'], plan });
+    // jsdom ne met rien en page : des rangées de 100 px.
+    [...element.querySelectorAll('.destinations > li')].forEach((li, i) => Object.defineProperty(li, 'offsetTop', { configurable: true, value: i * 100 }));
+    const geste = async (type: string, y: number) => {
+      element.querySelector('.poignee')!.dispatchEvent(new MouseEvent(type, { clientY: y, bubbles: true, cancelable: true }));
+      await attendre();
+    };
+    await geste('pointerdown', 10);
+    await geste('pointermove', 120);
+    expect([...element.querySelectorAll<HTMLElement>('.destinations > li')].map((li) => li.style.translate)).toEqual(['0 110px', '0 -100px', '']);
+    await geste('pointercancel', 120);
+    expect(noms()).toEqual(['a', 'b', 'c']);
+    await geste('pointerdown', 10);
+    await geste('pointermove', 900);
+    await geste('pointerup', 900);
+    expect(noms()).toEqual(['b', 'c', 'a']);
+  });
+
   it('suit une demande du dépôt au contrat approuvé, et revient en arrière', async () => {
     const { dire, bouton, cliquer, compte, element, annuler } = await ouvrir({ choix: ['a', 'b'], plan });
     await cliquer(bouton('Je l’ai déposée'));
