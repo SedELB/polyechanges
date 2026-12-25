@@ -30,6 +30,8 @@ Mesures du 24 décembre 2026, après la refonte visuelle, avec les données de K
 
 - `axe-core` 4.14.1 sur 62 états (14 écrans en clair et en sombre, à 390 et 1365 px, plus « Mes informations », le menu du profil et la
   visite) : un seul signalement, un lien en partie sous la barre du bas selon le défilement ;
+- passage vers la grille et vers le profil, de 390 × 844 à 1920 × 1080 (16 tailles, barres de défilement visibles) : 64 passages joués sur 64,
+  aucune erreur dans la console ;
 - aucun défilement horizontal à 320, 390, 820, 1100 et 1365 px ;
 - tabulation sur 11 écrans, à 390 et 1365 px : chaque contrôle montre son focus, aucun n'est caché sous une barre ;
 - mouvement réduit : aucune animation en cours sur 12 écrans, 0,5 s après l'ouverture ;
@@ -95,6 +97,11 @@ Mesures du 24 décembre 2026, après la refonte visuelle, avec les données de K
 - Aucune bibliothèque d'animation : CSS, transitions de vue du navigateur et `animate.leave` d'Angular. Là où le navigateur ne sait
   pas faire, l'écran change d'un coup et tout marche.
 - `MouvementService.reduit` dit au code si le mouvement est réduit : pas d'attente, pas de transition, pas d'effet du pointeur.
+- `GuideService.laisserVoir` laisse voir un choix avant d'ouvrir la suite. Si la personne part ailleurs, change ses choix ou ouvre une
+  fenêtre pendant ce temps, la suite ne s'ouvre pas.
+- Un `view-transition-name` ne va qu'à un seul élément : porté deux fois, le navigateur annule tout le passage.
+- Une zone qui défile et dont le code mesure la taille coupe ce qui bouge (`overflow: clip`). Sinon, une barre de défilement va et vient,
+  et la mesure recommence sans fin. À essayer avec de vraies barres : un navigateur sans fenêtre peut les cacher.
 
 ## Ce qui n'est pas garanti
 

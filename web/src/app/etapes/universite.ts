@@ -12,7 +12,6 @@ import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
 import { Compteur } from '../mouvement/compteur';
 import { Fluide } from '../mouvement/fluide';
-import { MouvementService } from '../mouvement/mouvement';
 import { DossierService, nomPays } from '../parcours/dossier';
 import { GuideService, RANGS } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
@@ -45,7 +44,6 @@ export class EtapeUniversite {
   protected readonly dossier = inject(DossierService);
   protected readonly guide = inject(GuideService);
 
-  private readonly mouvement = inject(MouvementService);
   private readonly hote = inject<ElementRef<HTMLElement>>(ElementRef);
 
   protected readonly filtres = filtresAdresse();
@@ -191,22 +189,22 @@ export class EtapeUniversite {
     return this.parcours.universite() === id || this.guide.rang(id) !== null;
   }
 
-  /** Choisir une université finit l'étape : ses cours s'ouvrent. */
+  /** Choisir une université finit l'étape : sa ligne se trace, puis ses cours s'ouvrent, sauf si la personne fait autre chose. */
   protected async choisir(id: string, nom: string): Promise<void> {
     const annuler = this.guide.choisir(id);
     const rang = this.guide.rang(id);
-    await this.voirLaLigne();
-    await this.routeur.navigate(['/correspondance']);
+    const suite = await this.guide.laisserVoir(this.globeVisible() ? TEMPS_LIGNE : 0);
+    if (suite === 'change') return;
+    if (suite === 'avance') await this.routeur.navigate(['/correspondance']);
     this.messages.dire(rang ? `${nom} : ${rang} choix` : `${nom} : essai, hors de tes choix`, () => {
       annuler();
       void this.routeur.navigate(['/universite'], { queryParams: { fiche: id } });
     });
   }
 
-  /** Le temps de voir la ligne de l'échange s'ouvrir sur le globe, s'il est à l'écran. */
-  private async voirLaLigne(): Promise<void> {
-    const globe = this.hote.nativeElement.querySelector('app-globe');
-    if (globe?.checkVisibility?.()) await this.mouvement.laisserVoir(TEMPS_LIGNE);
+  /** Sur téléphone, la fiche ouverte cache le globe : il n'y a pas de ligne à voir. */
+  private globeVisible(): boolean {
+    return this.hote.nativeElement.querySelector('app-globe')?.checkVisibility?.() ?? false;
   }
 
   protected voirCours(id: string): void {

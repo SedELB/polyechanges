@@ -1,10 +1,11 @@
 import { DOCUMENT } from '@angular/common';
 import { computed, Injectable, inject, signal } from '@angular/core';
-import { type CanActivateFn, Router } from '@angular/router';
+import { type CanActivateFn, NavigationStart, Router } from '@angular/router';
 import { MessagesService } from '../commun/messages';
 import { CompteService } from '../compte/compte';
 import { MAX_CHOIX } from '../compte/modele';
 import { ETAPES } from '../etapes/etapes';
+import { MouvementService } from '../mouvement/mouvement';
 import { DossierService } from './dossier';
 import { ParcoursService } from './parcours';
 
@@ -12,6 +13,8 @@ export const CLE_ETAPE = 'polyechanges.etape';
 export const RANGS = ['1er', '2e', '3e'];
 /** Les étapes qui parlent d'une seule université à la fois. */
 const PAR_UNIVERSITE = ['/correspondance', '/bilan', '/dossier'];
+/** Une fenêtre, un menu ou une aide que la personne vient d'ouvrir ; pas une infobulle, qui s'ouvre au survol. */
+const OUVERT = 'dialog[open], .panneau:popover-open';
 
 const cheminDe = (url: string): string => url.split(/[?#]/)[0];
 const estEtape = (url: string): boolean => ETAPES.some((e) => `/${e.chemin}` === cheminDe(url));
@@ -27,7 +30,9 @@ export class GuideService {
   private readonly compte = inject(CompteService);
   private readonly messages = inject(MessagesService);
   private readonly routeur = inject(Router);
-  private readonly stockage = inject(DOCUMENT).defaultView?.localStorage ?? null;
+  private readonly mouvement = inject(MouvementService);
+  private readonly document = inject(DOCUMENT);
+  private readonly stockage = this.document.defaultView?.localStorage ?? null;
 
   /** Une fois la demande déposée, ses choix sont ceux que Poly a reçus. */
   private readonly modifiable = computed(() => (this.compte.demande()?.etape ?? 'preparation') === 'preparation');
@@ -101,6 +106,23 @@ export class GuideService {
       annuler?.();
       this.parcours.restaurer(avant);
     };
+  }
+
+  /**
+   * Laisse voir un choix avant d'ouvrir la suite, puis dit ce que la personne a fait pendant ce temps :
+   * - `avance` : rien, la suite peut s'ouvrir ;
+   * - `reste` : elle est partie ailleurs ou a ouvert une fenêtre ; son choix est gardé, mais on ne la déplace plus ;
+   * - `change` : ses choix ne sont plus les mêmes ; il n'y a plus rien à annoncer ni à annuler.
+   */
+  async laisserVoir(ms: number): Promise<'avance' | 'reste' | 'change'> {
+    const etat = (): string => JSON.stringify([this.parcours.photo(), this.choix()]);
+    const avant = etat();
+    let partie = false;
+    const suivi = this.routeur.events.subscribe((e) => (partie ||= e instanceof NavigationStart));
+    await this.mouvement.laisserVoir(ms);
+    suivi.unsubscribe();
+    if (etat() !== avant) return 'change';
+    return partie || this.document.querySelector(OUVERT) ? 'reste' : 'avance';
   }
 
   /** Les cours de cette université sont choisis : on passe à la suite. */

@@ -18,7 +18,6 @@ import { separerCorrespondances } from '../donnees/correspondances';
 import { type CoursAffiche, poser, retirer } from '../grille/auChoix';
 import { Compteur } from '../mouvement/compteur';
 import { Fluide } from '../mouvement/fluide';
-import { MouvementService } from '../mouvement/mouvement';
 import { titreSection } from '../grille/disposition';
 import { basculer } from '../grille/regles';
 import { DossierService } from '../parcours/dossier';
@@ -192,7 +191,6 @@ export class EtapeCorrespondance {
 
   protected readonly avisCourt = avisCourt;
   private readonly routeur = inject(Router);
-  private readonly mouvement = inject(MouvementService);
   private readonly titreMesCours = viewChild<ElementRef<HTMLElement>>('titreMesCours');
   private readonly titreDetail = viewChild<ElementRef<HTMLElement>>('titreDetail');
   private dernier: string | null = null;
@@ -264,11 +262,11 @@ export class EtapeCorrespondance {
     };
     const ordre = (this.listes()?.mesCours ?? []).map((l) => l.cours.sigle);
     const restent = this.aChoisir();
-    // La ligne entre les deux cours se remplit sous les yeux ; un autre cours ouvert entre-temps garde la main.
+    // La ligne entre les deux cours se remplit sous les yeux ; ce que la personne fait entre-temps passe avant.
     if (!change) {
-      const ouvert = this.coursAdresse();
-      await this.mouvement.laisserVoir(TEMPS_LIGNE);
-      if (this.coursAdresse() !== ouvert) return this.messages.dire(`${code} retenu pour ${sigle}`, annuler);
+      const suite = await this.guide.laisserVoir(TEMPS_LIGNE);
+      if (suite === 'change') return;
+      if (suite === 'reste') return this.messages.dire(`${code} retenu pour ${sigle}`, annuler);
     }
     const suivant = restent.find((s) => ordre.indexOf(s) > ordre.indexOf(sigle)) ?? restent[0];
     if (!change && suivant) await this.routeur.navigate([], { queryParams: { cours: suivant } });

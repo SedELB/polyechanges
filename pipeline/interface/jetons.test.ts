@@ -124,6 +124,26 @@ function contraste(a: Rvb, b: Rvb): number {
   return (haut + 0.05) / (bas + 0.05);
 }
 
+describe('le mouvement ne casse pas la mise en page', () => {
+  /** Les règles d'une feuille : sélecteur, puis déclarations. */
+  const regles = (css: string) => [...css.matchAll(/([^{};]+)\{([^{}]*)\}/g)].map((m) => ({ selecteur: m[1].trim(), corps: m[2] }));
+
+  it('un nom de transition ne va qu’à un seul élément : porté deux fois, le navigateur annule tout le passage', () => {
+    const nommes = [{ css: sansCommentaires(SYSTEME) }, ...ecrans]
+      .flatMap(({ css }) => regles(css))
+      .filter(({ corps }) => /view-transition-name:(?!\s*none)/.test(corps))
+      .map(({ selecteur }) => selecteur);
+    expect(nommes.length).toBeGreaterThan(0);
+    // Une classe seule (`.tete`) peut servir dans un écran aussi : on vise un composant, ou un enfant direct de l'application.
+    for (const s of nommes) expect(s).toMatch(/^(app-root > \.[\w-]+|app-[\w-]+)$/);
+  });
+
+  it('le plan de la grille coupe ce qui bouge : une barre de défilement changerait sa mesure sans fin', () => {
+    const { css } = ecrans.find((e) => e.fichier === 'app/grille/graphe.css')!;
+    expect(regles(css).find((r) => r.selecteur === '.toile')?.corps).toMatch(/overflow: clip;/);
+  });
+});
+
 describe.each(THEMES)('contrastes, thème %s', (theme) => {
   const c = (nom: string) => couleur(`--${nom}`, theme);
   const fonds: [string, Rvb][] = [
