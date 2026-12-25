@@ -3,7 +3,7 @@
  * - une ligne se TRACE (résultat, progression) ;
  * - une station se POSE avec un ressort (un choix est pris) ;
  * - un contenu ARRIVE par le côté d'où l'on vient (on avance dans le trajet : par la droite ; on recule : par la gauche).
- * Tout passe par `transform`, `opacity` et `stroke-dashoffset`. `prefers-reduced-motion` coupe tout (bas du fichier).
+ * Tout passe par `transform`, `opacity` et `stroke-dashoffset`. `data-mouvement='non'` coupe tout (bas du fichier).
  */
 
 /* Images clés partagées --------------------------------------------------------------------------------------- */
@@ -764,31 +764,29 @@ body::before {
 }
 
 /* Moins de mouvement : tout est là, tout de suite. --------------------------------------------------------------- */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-delay: var(--zero) !important;
-    transition-delay: var(--zero) !important;
-  }
+:root[data-mouvement='non'] *,
+:root[data-mouvement='non'] *::before,
+:root[data-mouvement='non'] *::after {
+  animation-delay: var(--zero) !important;
+  transition-delay: var(--zero) !important;
+}
 
-  .revele {
-    animation: none;
-  }
+:root[data-mouvement='non'] .revele {
+  animation: none;
+}
 
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
+:root[data-mouvement='non']::view-transition-group(*),
+:root[data-mouvement='non']::view-transition-old(*),
+:root[data-mouvement='non']::view-transition-new(*) {
+  animation: none !important;
+}
 
-  details::details-content {
-    transition: none;
-  }
+:root[data-mouvement='non'] details::details-content {
+  transition: none;
+}
 
-  ::picker(select) {
-    transition: none;
-  }
+:root[data-mouvement='non'] ::picker(select) {
+  transition: none;
 }
 
 @media print {

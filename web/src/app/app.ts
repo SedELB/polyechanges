@@ -3,9 +3,10 @@ import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyR
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Fil } from './commun/fil';
 import { Icone } from './commun/icone';
-import { ZoneMessage } from './commun/messages';
+import { MessagesService, ZoneMessage } from './commun/messages';
 import { MenuProfil } from './compte/menu';
 import { ETAPES } from './etapes/etapes';
+import { MouvementService } from './mouvement/mouvement';
 import { EffetsPointeur } from './mouvement/pointeur';
 import { Progres } from './mouvement/progres';
 import { DossierService } from './parcours/dossier';
@@ -13,6 +14,8 @@ import { GuideService } from './parcours/guide';
 import { ThemeService } from './theme/theme';
 import { Visite } from './visite/visite';
 
+/** Le temps de lire une proposition, plus long que pour un simple « Annuler ». */
+const DUREE_AVIS = 12_000;
 const SANS_FIL = ['/', '/connexion', '/demandes', '/moi', '/confidentialite'];
 
 @Component({
@@ -37,6 +40,9 @@ export class App {
 
   constructor() {
     inject(EffetsPointeur).demarrer();
+    const mouvement = inject(MouvementService);
+    const messages = inject(MessagesService);
+    if (mouvement.aSignaler()) messages.dire('Ton appareil coupe les animations', () => mouvement.choisir(true), 'Les activer', DUREE_AVIS);
     const guide = inject(GuideService);
     const abonnement = inject(Router).events.subscribe((e) => {
       if (!(e instanceof NavigationEnd)) return;

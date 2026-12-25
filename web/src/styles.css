@@ -858,15 +858,15 @@ app-etat-lecture:empty {
   display: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+/* Moins de mouvement : le réglage de l'appareil, ou celui du site (`data-mouvement`, écrit par `mouvement.ts`). */
+:root[data-mouvement='non'],
+:root[data-mouvement='non'] *,
+:root[data-mouvement='non'] *::before,
+:root[data-mouvement='non'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
 /* Impression (Bilan, ou PDF depuis le navigateur) : encre sur papier, sans la navigation. */

@@ -6,6 +6,7 @@ export interface Message {
   annuler: (() => void) | null;
   /** Le nom de ce bouton : « Annuler », ou « Revenir » quand seule la page a changé. */
   bouton: string;
+  duree: number;
 }
 
 /** Durée d'affichage d'un message, courte pour ne pas gêner. Le survol et le focus l'arrêtent, pour laisser le temps d'annuler. */
@@ -18,8 +19,8 @@ export class MessagesService {
   readonly courant = this.etat.asReadonly();
   private minuterie: ReturnType<typeof setTimeout> | undefined;
 
-  dire(texte: string, annuler: (() => void) | null = null, bouton = 'Annuler'): void {
-    this.etat.set({ texte, annuler, bouton });
+  dire(texte: string, annuler: (() => void) | null = null, bouton = 'Annuler', duree = DUREE_MESSAGE): void {
+    this.etat.set({ texte, annuler, bouton, duree });
     this.reprendre();
   }
 
@@ -40,7 +41,8 @@ export class MessagesService {
 
   reprendre(): void {
     this.suspendre();
-    if (this.etat()) this.minuterie = setTimeout(() => this.etat.set(null), DUREE_MESSAGE);
+    const { duree } = this.etat() ?? {};
+    if (duree) this.minuterie = setTimeout(() => this.etat.set(null), duree);
   }
 }
 
