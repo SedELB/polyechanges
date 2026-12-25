@@ -5,12 +5,10 @@ import { MessagesService } from '../commun/messages';
 import { ParcoursService } from '../parcours/parcours';
 import { type BaseComptes, messageErreur } from './base';
 import { CompteService } from './compte';
+import { manqueMotDePasse, REGLE_MOT_DE_PASSE } from './mot-de-passe';
 
 type Mode = 'connexion' | 'creation' | 'oubli';
 type Champ = 'courriel' | 'motDePasse';
-
-/** Même minimum que la règle de mot de passe du projet Firebase. */
-const MOT_DE_PASSE_MIN = 12;
 
 const TITRES: Record<Mode, string> = { connexion: 'Se connecter', creation: 'Créer un compte', oubli: 'Choisir un nouveau mot de passe' };
 
@@ -30,7 +28,7 @@ export class Connexion {
   private readonly router = inject(Router);
   private readonly racine = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  protected readonly min = MOT_DE_PASSE_MIN;
+  protected readonly regle = REGLE_MOT_DE_PASSE;
   protected readonly mode = signal<Mode>('connexion');
   protected readonly courriel = signal('');
   protected readonly motDePasse = signal('');
@@ -71,8 +69,8 @@ export class Connexion {
         ? null
         : this.motDePasse() === ''
           ? 'Écris ton mot de passe.'
-          : this.mode() === 'creation' && this.motDePasse().length < MOT_DE_PASSE_MIN
-            ? `Il manque ${MOT_DE_PASSE_MIN - this.motDePasse().length} caractère${MOT_DE_PASSE_MIN - this.motDePasse().length > 1 ? 's' : ''} : ${MOT_DE_PASSE_MIN} au moins.`
+          : this.mode() === 'creation'
+            ? manqueMotDePasse(this.motDePasse())
             : null,
   }));
 

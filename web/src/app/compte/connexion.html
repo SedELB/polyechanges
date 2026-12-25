@@ -46,7 +46,7 @@
               @if (erreur('motDePasse'); as e) {
                 <p class="petit erreur" id="x-e-mot">{{ e }}</p>
               } @else if (mode() === 'creation') {
-                <p class="petit secondaire" id="x-a-mot">Au moins {{ min }} caractères.</p>
+                <p class="petit secondaire" id="x-a-mot">{{ regle }}</p>
               }
             </div>
           }

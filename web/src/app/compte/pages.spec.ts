@@ -9,6 +9,7 @@ import { CompteService } from './compte';
 import { Connexion } from './connexion';
 import { Demandes } from './demandes';
 import { type DemandeGardee, demandeVersBase, nouvelleDemande } from './modele';
+import { manqueMotDePasse } from './mot-de-passe';
 
 let base: FausseBase;
 const champ = (e: HTMLElement, id: string, valeur: string) => {
@@ -37,15 +38,39 @@ describe('Connexion', () => {
     champ(element, 'x-courriel', 'camille@exemple.ca');
     champ(element, 'x-mot', 'court');
     await cliquer(envoyer());
-    expect(texte(element.querySelector('#x-e-mot'))).toBe('Il manque 7 caractères : 12 au moins.');
+    expect(texte(element.querySelector('#x-e-mot'))).toBe('Il manque 5 caractères (10 au moins), une majuscule, un chiffre et un symbole (comme ! ? # ou -).');
     expect(base.appels).toEqual([]);
+  });
+
+  it('annonce la règle de mot de passe du projet Firebase, et compte les mêmes symboles que lui', async () => {
+    const { element, cliquer, bouton } = await monter(Connexion, { profil: false });
+    await cliquer(bouton('Créer un compte'));
+    expect(texte(element.querySelector('#x-a-mot'))).toBe('Au moins 10 caractères, avec une majuscule, une minuscule, un chiffre et un symbole (comme ! ? # ou -).');
+    expect(['Montreal-1', 'montreal-1', 'MONTREAL-1', 'Montreal--', 'Montreal+1', 'Montrea-1'].map(manqueMotDePasse)).toEqual([
+      null,
+      'Il manque une majuscule.',
+      'Il manque une minuscule.',
+      'Il manque un chiffre.',
+      'Il manque un symbole (comme ! ? # ou -).',
+      'Il manque 1 caractère (10 au moins).',
+    ]);
+    expect([...'^$*.[]{}()?"!@#%&/\\,><\':;|_~`-'].filter((s) => manqueMotDePasse(`Montreal1${s}`))).toEqual([]);
+  });
+
+  it('n’impose pas la règle à un compte qui existe déjà', async () => {
+    const { element, cliquer } = await monter(Connexion, { profil: false });
+    champ(element, 'x-courriel', 'camille@exemple.ca');
+    champ(element, 'x-mot', 'court');
+    await cliquer(element.querySelector<HTMLElement>('form button'));
+    expect(element.querySelector('#x-e-mot')).toBeNull();
+    expect(base.appels).toEqual(['connecter']);
   });
 
   it('crée un compte, puis attend la confirmation du courriel', async () => {
     const { element, cliquer, bouton } = await monter(Connexion, { profil: false });
     await cliquer(bouton('Créer un compte'));
     champ(element, 'x-courriel', ' camille@exemple.ca ');
-    champ(element, 'x-mot', 'une-phrase-assez-longue');
+    champ(element, 'x-mot', 'Une-phrase-assez-longue-1');
     await cliquer(element.querySelector<HTMLElement>('form button'));
     expect(base.appels).toEqual(['creer']);
     expect(texte(element.querySelector('h1'))).toBe('Confirme ton courriel');
@@ -197,7 +222,7 @@ describe('Demandes', () => {
     const tout = () => cliquer(bouton('Tout supprimer'));
     await tout();
     expect(texte(element.querySelector('#s-erreur'))).toBe('Écris ton mot de passe.');
-    champ(element, 's-mot', 'une-phrase-assez-longue');
+    champ(element, 's-mot', 'Une-phrase-assez-longue-1');
     base.erreur = 'auth/invalid-credential';
     await tout();
     expect(texte(element.querySelector('#s-erreur'))).toBe('Courriel ou mot de passe incorrect.');

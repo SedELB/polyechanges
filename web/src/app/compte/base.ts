@@ -1,6 +1,7 @@
 import { InjectionToken } from '@angular/core';
 import type { FirebaseOptions } from 'firebase/app';
 import { CONFIG } from './config';
+import { REGLE_MOT_DE_PASSE } from './mot-de-passe';
 
 export interface ConfigCompte {
   /** Publique par nature : ce sont les règles de la base (`firestore.rules`) qui protègent les données. */
@@ -57,7 +58,7 @@ const MESSAGES: Record<string, string> = {
   'auth/user-not-found': 'Courriel ou mot de passe incorrect.',
   'auth/email-already-in-use': 'Ce courriel a déjà un compte : connecte-toi, ou choisis « Mot de passe oublié ? ».',
   'auth/weak-password': 'Ce mot de passe est trop facile à deviner. Choisis-en un plus long.',
-  'auth/password-does-not-meet-requirements': 'Ce mot de passe est trop facile à deviner. Choisis-en un plus long.',
+  'auth/password-does-not-meet-requirements': `Ce mot de passe ne suit pas la règle. ${REGLE_MOT_DE_PASSE}`,
   'auth/invalid-email': 'Ce courriel n’a pas la bonne forme. Exemple : prenom.nom@polymtl.ca.',
   'auth/too-many-requests': 'Trop d’essais. Attends quelques minutes, puis réessaie.',
   'auth/user-disabled': 'Ce compte est fermé.',
