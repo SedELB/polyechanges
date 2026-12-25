@@ -8,6 +8,7 @@ import { DonneesService } from '../donnees/donnees';
 import { ApercuGrille } from '../grille/apercu';
 import { DossierService } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
+import { AVANCE } from '../voyage/plan';
 
 /** Étape 1 : programme, année d'admission et concentration, et la grille qui se dessine à côté. */
 @Component({
@@ -74,7 +75,7 @@ export class EtapeProfil {
     const avant = this.parcours.photo();
     const grilleAvant = this.parcours.cleGrille();
     faire();
-    if (grilleAvant === null && this.parcours.cleGrille() !== null && this.auDoigt) void this.routeur.navigate(['/grille']);
+    if (grilleAvant === null && this.parcours.cleGrille() !== null && this.auDoigt) void this.routeur.navigate(['/grille'], { info: AVANCE });
     if (grilleAvant !== null && grilleAvant !== this.parcours.cleGrille())
       this.messages.dire('Profil modifié', () => this.parcours.restaurer(avant));
   }

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { GuideService } from '../parcours/guide';
+import { AVANCE } from '../voyage/plan';
 import { Icone } from './icone';
 
 /**
@@ -22,7 +23,7 @@ import { Icone } from './icone';
         <button type="button" class="bouton quitter" (click)="guide.quitter()">Enregistrer et quitter</button>
       }
       @if (vers(); as v) {
-        <a class="bouton principal" [routerLink]="v" [queryParams]="params()">{{ libelle() }}</a>
+        <a class="bouton principal" [routerLink]="v" [queryParams]="params()" [info]="avance">{{ libelle() }}</a>
       } @else if (agit()) {
         <button type="button" class="bouton principal" (click)="action.emit()">{{ libelle() }}</button>
       } @else if (libelle()) {
@@ -118,6 +119,8 @@ import { Icone } from './icone';
 })
 export class Suite {
   protected readonly guide = inject(GuideService);
+  /** L'action principale finit l'étape : le voyage jusqu'à la suivante se montre. */
+  protected readonly avance = AVANCE;
   /** L'écran d'avant. */
   readonly retour = input<string | null>(null);
   readonly vers = input<string | null>(null);

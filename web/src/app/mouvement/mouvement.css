@@ -763,6 +763,18 @@ body::before {
     scale var(--d-ressort) var(--ressort);
 }
 
+/* Le plan du trajet couvre l'écran (voyage.ts) : la page qui arrive attend d'être visible pour s'animer. */
+:root[data-voyage] main *,
+:root[data-voyage] main *::before,
+:root[data-voyage] main *::after {
+  animation-play-state: paused !important;
+}
+
+/* « Mon trajet » prend tout l'écran : la page dessous ne défile plus. */
+:root:has(app-voyage dialog[open]) {
+  overflow: hidden;
+}
+
 /* Moins de mouvement : tout est là, tout de suite. --------------------------------------------------------------- */
 :root[data-mouvement='non'] *,
 :root[data-mouvement='non'] *::before,

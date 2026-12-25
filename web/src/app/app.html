@@ -46,6 +46,7 @@
   @if (avecFil()) {
     <div class="page rappel">
       <app-fil />
+      <button type="button" class="bouton trajet" (click)="voyage.ouvert.set(true)"><app-icone nom="trajet" [taille]="20" /><span>Mon trajet</span></button>
       @defer (on idle) {
         <app-visite [chemin]="chemin() ?? '/'" />
       }
@@ -53,6 +54,11 @@
   }
   <router-outlet />
 </main>
+
+<!-- Au plus tard après une seconde : le globe peut ne jamais laisser le navigateur au repos. -->
+@defer (on idle; on timer(1s)) {
+  <app-voyage />
+}
 
 <app-message />
 

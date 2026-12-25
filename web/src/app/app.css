@@ -28,6 +28,24 @@ main {
   height: 0;
 }
 
+/* Sur téléphone, « Mon trajet » est dans le menu du profil. */
+.trajet {
+  display: none;
+}
+
+@media (min-width: 48em) {
+  .trajet {
+    display: inline-flex;
+    flex: none;
+    /* Comme « Visite » : il ne pousse rien quand la ligne est vide. */
+    margin-bottom: calc(-1 * var(--cible));
+    padding-inline: var(--e3);
+    border-color: transparent;
+    background: none;
+    color: var(--primaire);
+  }
+}
+
 main:focus {
   outline: none;
 }

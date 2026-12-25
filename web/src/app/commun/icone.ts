@@ -20,6 +20,7 @@ const TRACES = {
   cours: 'M4 8h13l-3-3M20 16H7l3 3',
   bilan: 'M6 3h9l4 4v14H6zM9 13l2 2 4-4',
   dossier: 'M3 6h7l2 2h9v11H3z',
+  trajet: 'M16 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 19a2 2 0 1 0 4 0a2 2 0 1 0-4 0M16 5H9a3.5 3.5 0 0 0 0 7h6a3.5 3.5 0 0 1 0 7H8',
   sortie: 'M10 4H5v16h5M9 12h11M16 8l4 4-4 4',
 } as const;
 

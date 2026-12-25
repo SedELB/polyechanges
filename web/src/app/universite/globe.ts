@@ -22,6 +22,7 @@ import type { GeometryCollection, Topology } from 'topojson-specification';
 import { Icone } from '../commun/icone';
 import { MouvementService } from '../mouvement/mouvement';
 import { ThemeService } from '../theme/theme';
+import { VoyageService } from '../voyage/voyage';
 import { type Contour, contoursDe, tracer, type Vue } from './contours';
 import { DEPART, type Etape, ligneVers, resserrer, troncons, vueDe, zoomLigne } from './route';
 import {
@@ -142,6 +143,7 @@ export class Globe {
   private readonly destruction = inject(DestroyRef);
   private readonly theme = inject(ThemeService);
   private readonly mouvement = inject(MouvementService);
+  private readonly voyage = inject(VoyageService);
   private readonly toile = viewChild.required<ElementRef<HTMLCanvasElement>>('toile');
 
   private readonly fond = signal<Pays[]>([]);
@@ -239,6 +241,7 @@ export class Globe {
       this.fondDetaille();
       this.paysEnAvant();
       this.lieux();
+      this.voyage.actif();
       this.couleurs = null;
       untracked(() => this.entrer());
       this.demander();
@@ -258,7 +261,7 @@ export class Globe {
 
   /** La première fois, le globe fait un tour en grandissant, ses universités s'allument, puis les lignes se tracent. */
   private entrer(): void {
-    if (this.entre || !this.ctx || this.largeur === 0 || !this.fondCharge()) return;
+    if (this.entre || !this.ctx || this.largeur === 0 || !this.fondCharge() || this.voyage.actif()) return;
     this.entre = true;
     if (this.sansMouvement()) return;
     this.poser();
