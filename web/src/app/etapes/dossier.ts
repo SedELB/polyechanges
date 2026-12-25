@@ -14,6 +14,7 @@ import { Suite } from '../commun/suite';
 import { ApercuContrat } from '../demande/apercu';
 import { calendrier, evenements } from '../demande/calendrier';
 import { avis, type Contrat, erreurs, nombre, preparerContrat } from '../demande/contrat';
+import { ContratsParChoix, type EtatContrat } from '../demande/contrats';
 import { DepotFichier } from '../demande/depot-fichier';
 import { cleFichier, estBon, estVerifie, extension, FichiersService } from '../demande/fichiers';
 import { empreinte } from '../demande/formulaire';
@@ -35,7 +36,7 @@ export const DELAI_SUITE = 2600;
 /** Étape 6 : les pièces de la demande d'échange, et celles que le site remplit. */
 @Component({
   selector: 'app-dossier',
-  imports: [Compteur, RouterLink, ApercuContrat, DepotFichier, EtatLecture, FormulaireContrat, Icone, NgTemplateOutlet, SourceLien, Suite],
+  imports: [Compteur, RouterLink, ApercuContrat, ContratsParChoix, DepotFichier, EtatLecture, FormulaireContrat, Icone, NgTemplateOutlet, SourceLien, Suite],
   templateUrl: './dossier.html',
   styleUrl: './dossier.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -200,7 +201,7 @@ export class EtapeDossier {
   protected readonly contratIci = computed(() => this.pieces()[0].fichiers.find((f) => f.pour === this.parcours.universite()) ?? null);
 
   /** Un contrat par choix : où en est chacun, dans l'ordre des choix. Vide s'il n'y en a qu'un. */
-  protected readonly contrats = computed(() => {
+  protected readonly contrats = computed((): EtatContrat[] => {
     const { fichiers } = this.pieces()[0];
     const noms = new Map(this.guide.universites().map((u) => [u.id, u.nom]));
     const ouverte = this.parcours.universite();
@@ -220,7 +221,6 @@ export class EtapeDossier {
   });
   /** Le prochain contrat à signer, dans une autre université. */
   protected readonly autreContrat = computed(() => this.contrats().find((c) => !c.pret && !c.ouvert) ?? null);
-  protected readonly contratsPrets = computed(() => this.contrats().filter((c) => c.pret).length);
 
   /** L'action du bas de l'écran : le contrat à signer pour chaque choix, puis chaque pièce qui manque, puis tout le dossier. */
   protected readonly suite = computed(() => {
