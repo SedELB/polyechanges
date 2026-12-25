@@ -10,6 +10,8 @@ import { Icone } from '../commun/icone';
 import { MessagesService } from '../commun/messages';
 import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
+import { Compteur } from '../mouvement/compteur';
+import { Fluide } from '../mouvement/fluide';
 import { DossierService, nomPays } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
 import { Globe } from '../universite/globe';
@@ -27,7 +29,7 @@ const PREMIERES = 5;
  */
 @Component({
   selector: 'app-universite',
-  imports: [RouterLink, Combo, EtatLecture, Icone, SourceLien, Suite, Globe],
+  imports: [RouterLink, Combo, Compteur, EtatLecture, Fluide, Icone, SourceLien, Suite, Globe],
   templateUrl: './universite.html',
   styleUrl: './universite.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -106,6 +108,11 @@ export class EtapeUniversite {
     const id = this.ouverteAdresse() ?? this.parcours.universite();
     return this.dossier.universites().find((u) => u.id === id) ?? null;
   });
+
+  /** Une nouvelle fiche arrive, au lieu de changer de texte sur place. */
+  protected readonly fiches = computed(() => [this.fiche()].filter((u) => u !== null));
+  /** L'université sous le curseur dans la liste, montrée sur le globe. */
+  protected readonly visee = signal<string | null>(null);
 
   protected readonly nomPays = nomPays;
   private readonly titreFiche = viewChild<ElementRef<HTMLElement>>('titreFiche');
