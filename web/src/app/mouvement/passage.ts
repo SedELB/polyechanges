@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { inject } from '@angular/core';
 import type { ActivatedRouteSnapshot, ViewTransitionsFeatureOptions } from '@angular/router';
 import { ETAPES } from '../etapes/etapes';
+import { VoyageService } from '../voyage/voyage';
 import { MouvementService } from './mouvement';
 
 /** L'ordre des écrans sur la ligne. « Comparer » est entre Université et Correspondance. */
@@ -20,7 +21,8 @@ export const PASSAGE: ViewTransitionsFeatureOptions = {
   skipInitialTransition: true,
   onViewTransitionCreated: ({ transition, from, to }) => {
     const [de, vers] = [chemin(from), chemin(to)];
-    if (de === vers || inject(MouvementService).reduit()) {
+    // Le voyage couvre l'écran : la page change dessous.
+    if (de === vers || inject(MouvementService).reduit() || inject(VoyageService).actif()) {
       transition.skipTransition();
       return;
     }

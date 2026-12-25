@@ -37,6 +37,13 @@ Mesures du 24 décembre 2026, après la refonte visuelle, avec les données de K
 - mouvement réduit : aucune animation en cours sur 12 écrans, 0,5 s après l'ouverture ;
 - passage d'un écran à l'autre dans la version de production : 16,7 ms par image, 33 ms au pire. Premier chargement : 126 ko compressés.
 
+Mesures du 25 décembre 2026, voyage entre deux étapes et « Mon trajet », dans Edge :
+
+- `axe-core` sur « Mon trajet », à 1440 px (clair) et 375 px (sombre) : aucun problème ; ses textes font au moins 13 px sur un ordinateur ;
+- aucun défilement horizontal de 320 à 1440 px. Le plan entre en entier dans 1440 × 900 et 375 × 812 ; plus bas, il défile ;
+- 244 images en 3,6 s pendant un voyage ; 118 avec un processeur quatre fois plus lent ;
+- passé au clic, à Entrée et à Échap ; bouton Précédent pendant le train, puis pendant le titre : la bonne page s'ouvre, rien ne reste dessus.
+
 | Critère | Ce qui est fait | Preuve | |
 |---|---|---|---|
 | **Structure** | | | |
@@ -86,6 +93,7 @@ Mesures du 24 décembre 2026, après la refonte visuelle, avec les données de K
 | Durées | 150, 300 et 400 ms pour répondre ; 700 ms pour un ressort, 900 ms pour une ligne qui se trace | `jetons.test.ts` | ✔ |
 | Vocabulaire | Une ligne se trace, une station se pose, un écran arrive du côté d'où l'on vient | `mouvement.spec.ts`, captures | ✔ |
 | Animation utile | Rien ne boucle, sauf un chargement ; un appel (« Visite », prochain arrêt) s'arrête après trois fois | Revue du code | ◐ |
+| Voyage | À chaque étape finie, le train roule jusqu'à la suivante ; il se passe d'un clic ou d'une touche | `plan.spec.ts`, `voyage.spec.ts` | ✔ |
 | **Aide** | | | |
 | Visite guidée | « Visite » sur Grille, Université, Correspondance et Dossier ; 2 à 5 arrêts, une phrase chacun ; Échap la ferme | `visite.spec.ts`, essai au clavier | ✔ |
 
@@ -100,6 +108,10 @@ Mesures du 24 décembre 2026, après la refonte visuelle, avec les données de K
   Il l'écrit aussi sur la page (`<html data-mouvement>`) : les feuilles de style lisent ce mot, jamais `prefers-reduced-motion`.
 - `GuideService.laisserVoir` laisse voir un choix avant d'ouvrir la suite. Si la personne part ailleurs, change ses choix ou ouvre une
   fenêtre pendant ce temps, la suite ne s'ouvre pas.
+- `web/src/app/voyage/` : `plan.ts` (les dix arrêts, ce qui est fait, qui mène où), `geometrie.ts` (le tracé, large ou étroit),
+  `dessin.ts` (le plan), `carte.ts` (la caméra et « Mon trajet »), `voyage.ts` (quand partir). Une navigation qui finit une étape porte
+  `info: AVANCE` ; la garde `voyager` retient la page le temps du trajet. Pendant ce temps, `<html data-voyage>` arrête les animations de
+  la page qui arrive : elles jouent quand on la voit. Un message à dire ensuite attend `VoyageService.fini()`.
 - Un `view-transition-name` ne va qu'à un seul élément : porté deux fois, le navigateur annule tout le passage.
 - Une zone qui défile et dont le code mesure la taille coupe ce qui bouge (`overflow: clip`). Sinon, une barre de défilement va et vient,
   et la mesure recommence sans fin. À essayer avec de vraies barres : un navigateur sans fenêtre peut les cacher.

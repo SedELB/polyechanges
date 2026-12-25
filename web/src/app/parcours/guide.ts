@@ -7,6 +7,7 @@ import { CompteService } from '../compte/compte';
 import { MAX_CHOIX } from '../compte/modele';
 import { ETAPES } from '../etapes/etapes';
 import { MouvementService } from '../mouvement/mouvement';
+import { AVANCE } from '../voyage/plan';
 import { DossierService } from './dossier';
 import { ParcoursService } from './parcours';
 
@@ -171,7 +172,7 @@ export class GuideService {
   async continuer(): Promise<void> {
     const { vers, params, universite } = this.apresCours();
     if (universite) this.parcours.choisirUniversite(universite);
-    await this.routeur.navigate([vers], { queryParams: params });
+    await this.routeur.navigate([vers], { queryParams: params, info: AVANCE });
   }
 
   /** Où mène un choix, vu de la page ouverte : la même étape si elle montre ses cours, sinon sa fiche. */

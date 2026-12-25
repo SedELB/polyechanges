@@ -45,7 +45,7 @@ describe('le menu du profil', () => {
   it('sans programme ni comptes, n’offre ni de quitter ni de se connecter', async () => {
     TestBed.overrideProvider(OUVRIR_BASE, { useValue: null });
     const { element } = await monter(MenuProfil, { profil: false });
-    expect([...element.querySelectorAll('#menu-profil li')].map(texte)).toEqual(['Personnaliser mon profil', 'Choisir mon programme', 'Thème sombre', 'Activer les animations']);
+    expect([...element.querySelectorAll('#menu-profil li')].map(texte)).toEqual(['Personnaliser mon profil', 'Choisir mon programme', 'Mon trajet', 'Thème sombre', 'Activer les animations']);
   });
 });
 

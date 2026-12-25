@@ -23,6 +23,7 @@ import { basculer } from '../grille/regles';
 import { DossierService } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
+import { VoyageService } from '../voyage/voyage';
 
 /** Pourquoi un cours de Poly n'est comparé à aucun cours, ou `null`. */
 function pourquoiNonCompare(cours: CoursAffiche): string | null {
@@ -67,6 +68,7 @@ export class EtapeCorrespondance {
   private readonly messages = inject(MessagesService);
   protected readonly dossier = inject(DossierService);
   protected readonly guide = inject(GuideService);
+  private readonly voyage = inject(VoyageService);
 
   protected readonly cle = this.parcours.cleGrille;
   protected readonly idUniversite = this.parcours.universite;
@@ -301,6 +303,7 @@ export class EtapeCorrespondance {
     else if (!change && this.manqueIci() > 0) await this.completer();
     else if (!change) {
       await this.guide.continuer();
+      await this.voyage.fini();
       this.messages.dire(`${nom} : tes cours sont choisis`, annuler);
       return;
     }

@@ -16,6 +16,8 @@ import { DossierService, nomPays } from '../parcours/dossier';
 import { GuideService, RANGS } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 import { Globe } from '../universite/globe';
+import { AVANCE } from '../voyage/plan';
+import { VoyageService } from '../voyage/voyage';
 
 /** Universités affichées avant « Voir les autres ». */
 const PREMIERES = 5;
@@ -39,6 +41,7 @@ export class EtapeUniversite {
   private readonly route = inject(ActivatedRoute);
   protected readonly dossier = inject(DossierService);
   protected readonly guide = inject(GuideService);
+  private readonly voyage = inject(VoyageService);
 
   private readonly hote = inject<ElementRef<HTMLElement>>(ElementRef);
 
@@ -193,7 +196,8 @@ export class EtapeUniversite {
     const rang = this.guide.rang(id);
     const suite = await this.guide.laisserVoir(this.globeVisible() ? TEMPS_LIGNE : 0);
     if (suite === 'change') return;
-    if (suite === 'avance') await this.routeur.navigate(['/correspondance']);
+    if (suite === 'avance') await this.routeur.navigate(['/correspondance'], { info: AVANCE });
+    await this.voyage.fini();
     this.messages.dire(rang ? `${nom} : ${rang} choix` : `${nom} : essai, hors de tes choix`, () => {
       annuler();
       void this.routeur.navigate(['/universite'], { queryParams: { fiche: id } });
@@ -207,7 +211,7 @@ export class EtapeUniversite {
 
   protected voirCours(id: string): void {
     this.parcours.choisirUniversite(id);
-    void this.routeur.navigate(['/correspondance']);
+    void this.routeur.navigate(['/correspondance'], { info: AVANCE });
   }
 
   protected retirer(id: string, nom: string): void {

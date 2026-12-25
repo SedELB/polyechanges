@@ -5,6 +5,7 @@ import { DossierService } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
 import { MouvementService } from '../mouvement/mouvement';
 import { ThemeService } from '../theme/theme';
+import { VoyageService } from '../voyage/voyage';
 import { CompteService } from './compte';
 import { Etudes } from './etudes';
 import { IdentiteService } from './identite';
@@ -33,6 +34,9 @@ import { Rond } from './rond';
         </li>
         <li>
           <a routerLink="/profil"><app-icone nom="grille" [taille]="20" />{{ dossier.programme() ? 'Changer de programme' : 'Choisir mon programme' }}</a>
+        </li>
+        <li>
+          <button type="button" (click)="voyage.ouvert.set(true)"><app-icone nom="trajet" [taille]="20" />Mon trajet</button>
         </li>
         @if (compte.ouvert()) {
           <li>
@@ -206,6 +210,7 @@ export class MenuProfil {
   protected readonly compte = inject(CompteService);
   protected readonly dossier = inject(DossierService);
   protected readonly guide = inject(GuideService);
+  protected readonly voyage = inject(VoyageService);
   protected readonly identite = inject(IdentiteService);
   protected readonly theme = inject(ThemeService);
   protected readonly mouvement = inject(MouvementService);

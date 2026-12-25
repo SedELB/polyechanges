@@ -16,6 +16,11 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
 
 ## 25 décembre 2026 : après l'essai du site
 
+- **Un voyage entre deux étapes.** Trois maquettes comparées : A, le réseau ; B, la ligne sous l'en-tête ; C, le voyage. C est choisie, à
+  vitesse moyenne et vue d'un peu plus loin. Quand une étape est finie, un train roule jusqu'à la suivante sur le plan du trajet, un étage
+  par choix, puis la page s'ouvre dessous (2,9 s). Un clic, Échap, Entrée ou Espace le passe.
+- **Seulement en avançant d'un arrêt** : ni pour un lien de l'en-tête, ni pour « Retour », ni pour « Revenir au dossier ». Sans animations,
+  la page change tout de suite. « Mon trajet » montre le même plan en entier, avec un lien vers chaque étape atteinte.
 - **Les animations se règlent dans le site.** Un ordinateur Windows sans « effets d'animation » les coupait toutes, sans que rien ne le
   dise. Le site le dit une fois et propose de les activer ; le choix se change dans le menu du profil. Sans choix, l'appareil décide.
 - **Douze crédits par choix, avant le dossier.** L'alerte arrivait au dossier, sans moyen d'ajouter un cours. Les cours d'une université

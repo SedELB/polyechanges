@@ -14,6 +14,8 @@ import { GuideService, PAR_UNIVERSITE } from './parcours/guide';
 import { ParcoursService } from './parcours/parcours';
 import { ThemeService } from './theme/theme';
 import { Visite } from './visite/visite';
+import { CarteVoyage } from './voyage/carte';
+import { VoyageService } from './voyage/voyage';
 
 /** Le temps de lire une proposition, plus long que pour un simple « Annuler ». */
 const DUREE_AVIS = 12_000;
@@ -21,7 +23,7 @@ const SANS_FIL = ['/', '/connexion', '/demandes', '/moi', '/confidentialite'];
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Fil, Icone, MenuProfil, Progres, Visite, ZoneMessage],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, CarteVoyage, Fil, Icone, MenuProfil, Progres, Visite, ZoneMessage],
   templateUrl: './app.html',
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,6 +33,7 @@ export class App {
   private readonly injecteur = inject(Injector);
   protected readonly etapes = ETAPES;
   protected readonly theme = inject(ThemeService);
+  protected readonly voyage = inject(VoyageService);
   private readonly dossier = inject(DossierService);
   protected readonly faites = this.dossier.faites;
   protected readonly fermees = this.dossier.fermees;
