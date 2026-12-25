@@ -143,8 +143,9 @@ Les comptes sont fermés tant que [`web/src/app/compte/config.ts`](web/src/app/c
 n'apparaît pas. Pour les ouvrir, une seule fois, dans la [console Firebase](https://console.firebase.google.com) (formule Spark, sans carte) :
 
 1. Crée un projet, sans Google Analytics. L'adresse de contact du projet se voit dans la fenêtre de Google : prends-en une du projet.
-2. **Authentication** : active « Adresse e-mail/Mot de passe » et « Google ». Dans les paramètres, demande 12 caractères au moins et ajoute
-   l'adresse du site (`sedelb.github.io`) aux domaines autorisés.
+2. **Authentication** : active « Adresse e-mail/Mot de passe » et « Google ». Dans les paramètres, règle le mot de passe comme dans
+   `web/src/app/compte/mot-de-passe.ts` (10 caractères, majuscule, minuscule, chiffre et symbole), et ajoute l'adresse du site
+   (`sedelb.github.io`) aux domaines autorisés.
 3. **Firestore** : crée la base à Montréal (`northamerica-northeast1`, définitif), en mode production. Colle le contenu de `firestore.rules`
    dans l'onglet « Règles », puis publie-le.
 4. Ajoute une application Web, et copie sa configuration dans `config.ts` : `{ projet: { apiKey: '…', authDomain: '…', projectId: '…', appId: '…' } }`.
