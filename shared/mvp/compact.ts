@@ -12,6 +12,7 @@ interface PaireAbregee {
   horsListe?: true;
   plusProche?: true;
   titreSeul?: true;
+  compatibilite?: number;
   relecture: Relecture | null;
 }
 
@@ -40,6 +41,7 @@ export function abreger(f: FichierCorrespondances, notionsDe: (sigle: string) =>
       ...(c.horsListe && { horsListe: c.horsListe }),
       ...(c.plusProche && { plusProche: c.plusProche }),
       ...(c.titreSeul && { titreSeul: c.titreSeul }),
+      ...(c.compatibilite !== undefined && { compatibilite: c.compatibilite }),
       relecture: c.relecture,
     };
   });

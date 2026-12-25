@@ -49,6 +49,9 @@ export const CONTROLE_GRILLES = 'data/mvp/controle-grilles-LOG.md';
 /** Notions des cours de Poly absents du critère v1, extraites des descriptions officielles. */
 export const NOTIONS_AJOUTEES = 'data/mvp/notions-ajoutees.json';
 
+/** Titres anglais des cours de Poly, traduits par une IA pour le moteur d'appariement seulement ; jamais affichés. */
+export const TITRES_POLY_EN = 'data/mvp/titres-poly-en.json';
+
 /** Dossier des fichiers servis par le site. */
 export const DOSSIER_SORTIE = 'web/public/data';
 

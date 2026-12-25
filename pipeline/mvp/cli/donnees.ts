@@ -8,6 +8,10 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { abreger, estPubliee, FICHIERS, type Correspondance, type FichierCorrespondances, type FichierOptions, SEUIL_PUBLICATION } from '../../../shared/mvp/index.js';
+import { chargerCollectes, chargerPoly, coursLus, polyLus } from '../../appariement/corpus.js';
+import { lireMoteur, probabiliteDe } from '../../appariement/moteur.js';
+import { comparerNotions } from '../../appariement/ressemblances.js';
+import { calculerSignaux } from '../../appariement/signaux.js';
 import { createLocalEmbedder } from '../../criterion/embedder.js';
 import { loadCriterion } from '../../criterion/loadCriterion.js';
 import { avecDisque } from '../../criterion/memoireVecteurs.js';
@@ -17,44 +21,33 @@ import {
   CONTROLE_GRILLES,
   CORRESPONDANCES_RESUME,
   CRITERE,
-  CYCLES_SUP_FERMES,
-  DOSSIER_COLLECTE_HOTES,
-  DOSSIER_COPIES_HOTES,
   DOSSIER_SORTIE,
   DOSSIER_TRANSCRIPTIONS,
   DOSSIER_VECTEURS,
-  LISTES_DE_SESSION,
   NOMBRE_COHORTES,
-  NOTIONS_AJOUTEES,
   PAGE_LOG,
   PREUVE_NOTIONS,
   PROGRAMME_ACTIF,
   REGISTRE_GRILLES,
   RELECTURE,
   TITRES_SEMBLABLES,
-  TRADUCTIONS,
-  TRADUCTIONS_HORS_GIT,
   PARTENAIRES,
-  UNIVERSITES,
-  UNIVERSITES_RETENUES,
 } from '../config.js';
 import { lireCatalogue, titresTraduits } from '../../catalogue/titres.js';
-import { ajouterCatalogue } from '../partenaires/ajoutCatalogue.js';
-import { calculerCorrespondances, coursComparables, fermeturesCyclesSup } from '../partenaires/correspondances.js';
-import { lireCollecte, relireCopiesBrutes, sansCyclesSupAsie, versFichierCoursHotes } from '../partenaires/coursHotes.js';
+import { coursComparables, versCorrespondances } from '../partenaires/correspondances.js';
+import { versFichierCoursHotes } from '../partenaires/coursHotes.js';
 import { lireOffre, lireSemblables } from '../../offre/modele.js';
 import { versCoursLibres } from '../../offre/publier.js';
 import { rapportCorrespondances, type ResumeUniversite } from '../partenaires/rapportCorrespondances.js';
 import { marquerPlusProches, proximites } from '../partenaires/plusProche.js';
 import { ajouterRelectures, empreintePaire, lireRelecture } from '../partenaires/relecture.js';
 import { lireTitresSemblables, pairesDeTitres, pairesReprises } from '../partenaires/titresSeuls.js';
-import { ajouterTraductions, lireTraductions } from '../partenaires/traductions.js';
 import { lireUniversites } from '../partenaires/universites.js';
 import { dernieresCohortes, lireCheminements, versCohortes } from '../poly/cheminements.js';
 import { rapportControle } from '../poly/controle.js';
 import { grillesTranscrites } from '../poly/grilles.js';
-import { coursDesGrilles, lireNotionsAjoutees, preuveNotions } from '../poly/notions.js';
-import { anneeDesListes, coursDesListes, lireListes, listesDesSections } from '../poly/options.js';
+import { preuveNotions } from '../poly/notions.js';
+import { anneeDesListes, listesDesSections } from '../poly/options.js';
 import { lirePageCours } from '../poly/pageCours.js';
 import { lireProgrammeActif } from '../poly/programmes.js';
 import { lireRegistre } from '../poly/registreGrilles.js';
@@ -84,15 +77,7 @@ async function main(): Promise<void> {
   console.log(`universités : ${universites.length} dans ${new Set(universites.map((u) => u.pays)).size} pays`);
 
   // Cours des universités ; le texte des fiches POSTECH est relu dans data/raw (hors git).
-  const fermetures = fermeturesCyclesSup(JSON.parse(readFileSync(UNIVERSITES, 'utf8')), CYCLES_SUP_FERMES);
-  const ferme = (u: string): boolean => fermetures.some((f) => f.universite === u);
-  const traductions = { ...lireTraductions(TRADUCTIONS), ...lireTraductions(TRADUCTIONS_HORS_GIT) };
-  const collectes = await Promise.all(
-    UNIVERSITES_RETENUES.map(async (u) => {
-      const collecte = await relireCopiesBrutes(lireCollecte(join(DOSSIER_COLLECTE_HOTES, `${u}.json`)), DOSSIER_COPIES_HOTES);
-      return ajouterTraductions(sansCyclesSupAsie(ajouterCatalogue(collecte, lireCatalogue(u), LISTES_DE_SESSION.has(u))), traductions);
-    }),
-  );
+  const { collectes, fermetures, ferme } = await chargerCollectes();
   for (const c of collectes) {
     // Les titres traduits ne servent qu'à l'affichage : le calcul lit toujours les titres publiés.
     const offre = lireOffre(c.universite);
@@ -104,14 +89,11 @@ async function main(): Promise<void> {
 
   // Notions (méthode M) des cours de grille : critère gelé, sinon data/mvp/notions-ajoutees.json.
   const critere = loadCriterion(CRITERE);
-  const ajoutees = lireNotionsAjoutees(NOTIONS_AJOUTEES);
-  const { poly, sansNotions, nonCompares } = coursDesGrilles(grilles, critere.notions, ajoutees, pageCours);
+  const { poly, sansNotions, nonCompares, listes, options, auChoix } = chargerPoly(pageLog, pageCours, grilles, critere);
   writeFileSync(PREUVE_NOTIONS, preuveNotions(sansNotions, pageCours, PAGE_LOG));
   console.log(`notions : ${poly.length} cours de grille, ${sansNotions.length} sans notions (${PREUVE_NOTIONS})`);
 
   // Cours au choix : les listes officielles qui remplissent les sections vides des grilles.
-  const listes = lireListes(pageLog);
-  const options = coursDesListes(listes, pageCours, critere.notions, ajoutees);
   const fichierOptions: FichierOptions = {
     programme: PROGRAMME_ACTIF,
     annee: anneeDesListes(pageLog),
@@ -122,7 +104,6 @@ async function main(): Promise<void> {
   };
   ecrireJsonCompact(sortie(FICHIERS.options(PROGRAMME_ACTIF)), fichierOptions);
   const deGrille = new Set([...poly.map((p) => p.sigle), ...sansNotions]);
-  const auChoix = options.compares.filter((p) => !deGrille.has(p.sigle));
   console.log(`cours au choix : ${options.cours.length} dans ${listes.length} listes, ${auChoix.length} comparés en plus des cours de grille`);
 
   // Correspondances (méthode M, critère gelé) : chaque cours de grille ou au choix qui a des notions, contre chaque cours
@@ -135,12 +116,27 @@ async function main(): Promise<void> {
   for (const c of grilles.flatMap((g) => g.cours)) if (sansNotions.includes(c.sigle)) charges.set(c.sigle, { credits: c.credits, heures: c.heures });
   const calculeLe = new Date().toISOString().slice(0, 10);
   const resumes: ResumeUniversite[] = [];
+  // Toutes les universités d'un coup : chaque notion n'est comparée qu'une fois à chaque passage.
+  const tous = coursLus({ collectes, ferme });
+  const compares = [...poly, ...auChoix];
+  const ressemblances = await comparerNotions(compares, tous.map((h) => h.textes), embedder);
+  // Le moteur range les paires de même avis ; il n'en publie aucune et ne change aucun avis.
+  const moteur = lireMoteur();
+  const signaux = await calculerSignaux(polyLus(compares, pageCours), tous, ressemblances, embedder);
+  const rangPoly = new Map(compares.map((p, i) => [p.sigle, i]));
+  const rangHote = new Map(tous.map((h, i) => [`${h.universite} ${h.id}`, i]));
+  const compatibilite = (universite: string, x: Correspondance): Pick<Correspondance, 'compatibilite'> => {
+    const p = rangPoly.get(x.sigle);
+    const h = rangHote.get(`${universite} ${x.coursHote}`);
+    return x.titreSeul || p === undefined || h === undefined ? {} : { compatibilite: Math.round(probabiliteDe(moteur, signaux, p, h) * 1000) / 1000 };
+  };
   for (const c of collectes) {
     const comparables = coursComparables(c, ferme(c.universite));
-    const calculees = await calculerCorrespondances(
-      [...poly, ...auChoix],
+    const calculees = versCorrespondances(
+      compares,
       comparables.cours,
-      embedder,
+      ressemblances,
+      tous.findIndex((h) => h.universite === c.universite),
       critere.params.detectThreshold,
       critere.params.nearSynonyms,
     );
@@ -154,9 +150,9 @@ async function main(): Promise<void> {
       charges,
       titres,
     );
-    const toutes = marquerPlusProches([...relues, ...deTitres], await proximites([...poly, ...auChoix], comparables.cours, embedder));
+    const toutes = marquerPlusProches([...relues, ...deTitres], await proximites(compares, comparables.cours, embedder));
     const publiees = [...toutes, ...pairesReprises(toutes, charges, titres)].filter(estPubliee);
-    const correspondances = publiees.filter((x) => x.relecture !== null);
+    const correspondances = publiees.filter((x) => x.relecture !== null).map((x) => ({ ...x, ...compatibilite(c.universite, x) }));
     const nonRelues = publiees.length - correspondances.length;
     const ecrirePaires = (chemin: string, paires: Correspondance[]): void => {
       const fichier: FichierCorrespondances = { universite: c.universite, critere: CRITERE, calculeLe, correspondances: paires };
