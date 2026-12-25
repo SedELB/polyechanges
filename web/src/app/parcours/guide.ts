@@ -83,6 +83,9 @@ export class GuideService {
   /** Les étapes faites ; toutes, quand tous les dossiers sont prêts. */
   readonly faites = computed(() => (this.fini() ? new Set(ETAPES.map((e) => e.chemin)) : this.dossier.faites()));
 
+  /** Des cours choisis dans « Équivalences », que la grille cochera dès qu'elle s'ouvre. */
+  readonly prevus = signal<readonly string[]>([]);
+
   /** L'étape la plus avancée que l'étudiant a quittée pour revenir corriger quelque chose. */
   private readonly quittee = signal<string | null>(null);
   /** Le bilan ou le dossier, quand on en revient : une fois la correction faite, on y retourne sans refaire le chemin. */
@@ -147,6 +150,7 @@ export class GuideService {
   repartir(): void {
     this.quittee.set(null);
     this.derniere.set(null);
+    this.prevus.set([]);
     try {
       this.stockage?.removeItem(CLE_ETAPE);
     } catch {

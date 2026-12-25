@@ -186,9 +186,16 @@
   }
 </div>
 
-@if (coches().length > 0 && !voir()) {
-  <app-suite [agit]="coches().length > 1" libelle="Voir où les faire" (action)="voirEnsemble()">
-    <strong>{{ coches().length > 1 ? coches().length + ' cours' : '1 cours : coches-en un autre' }}</strong>
-    <button cote type="button" class="bouton" [hidden]="coches().length < 2" (click)="filtres.ecrire({ avec: null })">Décocher</button>
+@if (coches().length; as n) {
+  <!-- Sur téléphone, la réponse d'abord : la liste la cache. -->
+  @let commence = n > 1 && (voir() || !telephone());
+  <app-suite [agit]="n > 1" [libelle]="commence ? libelleCommencer() : 'Voir où les faire'" (action)="commence ? commencer() : voirEnsemble()">
+    <strong>{{ n > 1 ? n + ' cours' : '1 cours : coches-en un autre' }}</strong>
+    @if (n > 1 && !voir()) {
+      <button cote type="button" class="bouton" (click)="filtres.ecrire({ avec: null })">Décocher</button>
+    }
+    @if (commence && !voir()) {
+      <button cote type="button" class="bouton" (click)="voirEnsemble()">Voir où les faire</button>
+    }
   </app-suite>
 }

@@ -4,11 +4,12 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { type CoursPolyResume, type Equivalent, LIBELLES_NON_COMPARE } from '@shared/mvp';
 import { map } from 'rxjs';
 import { Combo } from '../commun/combo';
+import { EcranService } from '../commun/ecran';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
 import { filtresAdresse } from '../commun/filtres-adresse';
 import { donneesDe, lecture } from '../commun/lecture';
-import { MessagesService } from '../commun/messages';
+import { DUREE_MESSAGE, MessagesService } from '../commun/messages';
 import { contient } from '../commun/texte';
 import { Suite } from '../commun/suite';
 import { AVIS, HORS_LISTE, pourcent } from '../correspondance/paire';
@@ -16,6 +17,7 @@ import { DonneesService } from '../donnees/donnees';
 import { Compteur } from '../mouvement/compteur';
 import { Fluide } from '../mouvement/fluide';
 import { DossierService, nomPays } from '../parcours/dossier';
+import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 import { precisions } from './classer';
 import { Plusieurs } from './plusieurs';
@@ -44,6 +46,7 @@ const PREMIERES = 6;
 export class Equivalences {
   private readonly donnees = inject(DonneesService);
   private readonly parcours = inject(ParcoursService);
+  private readonly guide = inject(GuideService);
   private readonly messages = inject(MessagesService);
   private readonly routeur = inject(Router);
   private readonly injecteur = inject(Injector);
@@ -192,6 +195,18 @@ export class Equivalences {
   /** L'étape Correspondance ne montre que les cours de la grille qui ne sont pas faits ; sans grille, elle la demande. */
   private readonly dansLeParcours = (c: CoursPolyResume): boolean =>
     this.dossier.grille() ? this.dossier.parSigle().has(c.sigle) && !this.dossier.choix().dejaCompletes.includes(c.sigle) : c.origine === 'grille';
+
+  protected readonly telephone = inject(EcranService).telephone;
+  protected readonly libelleCommencer = computed(() => (this.dossier.enEchange().length > 0 ? 'Ajouter à mon échange' : 'Commencer avec ces cours'));
+
+  /** Les cours cochés deviennent « À faire en échange » dans la grille ; sans profil, il faut d'abord dire laquelle. */
+  protected commencer(): void {
+    const sigles = this.coches().map((c) => c.sigle);
+    this.guide.prevus.set(sigles);
+    if (this.parcours.cleGrille()) return void this.routeur.navigate(['/grille']);
+    this.messages.dire(`Dis d’abord quelle grille tu suis : tes ${sigles.length} cours y seront cochés`, null, undefined, 2 * DUREE_MESSAGE);
+    void this.routeur.navigate(['/profil']);
+  }
 
   /** Le premier des cours cochés que l'étape Correspondance montre. */
   protected readonly versParcours = computed(() => this.coches().find(this.dansLeParcours) ?? this.coches()[0]);
