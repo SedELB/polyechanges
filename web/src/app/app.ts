@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, inject, Injector, signal } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, Injector, signal, untracked } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Fil } from './commun/fil';
 import { Icone } from './commun/icone';
@@ -10,7 +10,8 @@ import { MouvementService } from './mouvement/mouvement';
 import { EffetsPointeur } from './mouvement/pointeur';
 import { Progres } from './mouvement/progres';
 import { DossierService } from './parcours/dossier';
-import { GuideService } from './parcours/guide';
+import { GuideService, PAR_UNIVERSITE } from './parcours/guide';
+import { ParcoursService } from './parcours/parcours';
 import { ThemeService } from './theme/theme';
 import { Visite } from './visite/visite';
 
@@ -54,6 +55,14 @@ export class App {
       if (avant !== null && avant !== chemin) this.annoncerEcran();
     });
     inject(DestroyRef).onDestroy(() => abonnement.unsubscribe());
+    // Même écran, autre université : son contenu arrive aussi, au lieu de se remplacer sur place.
+    const { universite } = inject(ParcoursService);
+    let avant = universite();
+    effect(() => {
+      const u = universite();
+      if (u && avant && u !== avant && PAR_UNIVERSITE.includes(untracked(this.chemin) ?? '')) mouvement.arriver('main > :last-child > :not(app-suite)');
+      avant = u;
+    });
   }
 
   /** Lien d'évitement : le hash de l'adresse sert au routage, donc le focus est déplacé ici. */

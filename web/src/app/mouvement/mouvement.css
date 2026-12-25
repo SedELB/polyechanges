@@ -246,24 +246,24 @@ app-suite {
 }
 
 ::view-transition-old(root) {
-  animation: ecran-part var(--d-court) var(--sortie) both;
+  animation: ecran-part var(--d-moyen) var(--sortie) both;
 }
 
 ::view-transition-new(root) {
-  animation: ecran-arrive var(--d-long) calc(2 * var(--pas)) var(--arrivee) both;
+  animation: ecran-arrive var(--d-page) var(--d-court) var(--arrivee) both;
 }
 
 @keyframes ecran-part {
   to {
     opacity: 0;
-    transform: translateX(calc(var(--sens) * -1.5rem));
+    transform: translateX(calc(var(--sens) * -3rem)) scale(0.98);
   }
 }
 
 @keyframes ecran-arrive {
   from {
     opacity: 0;
-    transform: translateX(calc(var(--sens) * 2.5rem));
+    transform: translateX(calc(var(--sens) * 6rem));
   }
 }
 

@@ -54,6 +54,14 @@ export class MouvementService {
     if (!this.reduit()) await new Promise((fini) => setTimeout(fini, ms));
   }
 
+  /** Fait arriver un contenu qui vient de changer sur place, comme une nouvelle page. */
+  arriver(selecteur: string): void {
+    if (this.reduit()) return;
+    for (const e of this.document.querySelectorAll<HTMLElement>(selecteur)) {
+      e.animate?.([{ opacity: 0, transform: 'translateX(6rem)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+    }
+  }
+
   private ecrire(): void {
     this.document.documentElement.dataset['mouvement'] = this.reduit() ? 'non' : 'oui';
   }
