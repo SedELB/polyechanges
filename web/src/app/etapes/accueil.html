@@ -31,15 +31,15 @@
     </ol>
   </section>
 
-  <p class="petit secondaire limites">
-    Les équivalences sont des estimations&nbsp;: Poly a le dernier mot. <app-source [source]="quiDecide.source" />
+  <div class="petit secondaire limites">
+    <p>Les équivalences sont des estimations&nbsp;: Poly a le dernier mot. <app-source [source]="quiDecide.source" /></p>
     @if (etendue(); as e) {
-      {{ e }}.
+      <p>{{ e }}.</p>
     }
     @if (compte.possible) {
-      <a routerLink="/confidentialite">Ce qui est gardé</a>
+      <p><a routerLink="/confidentialite">Ce qui est gardé</a></p>
     }
-  </p>
+  </div>
 </div>
 
 <dialog #dialogue class="confirmation" aria-labelledby="titre-dialogue" closedby="any">

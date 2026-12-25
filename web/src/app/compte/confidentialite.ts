@@ -14,7 +14,7 @@ const PRATIQUES: Source = { url: 'https://firebase.google.com/support/privacy', 
       <h1>Ce qui est gardé</h1>
       <section aria-labelledby="sans">
         <h2 id="sans">Sans compte</h2>
-        <p>Rien de ce que tu choisis ou écris n’est envoyé. Ton plan et tes fichiers restent dans ce navigateur.</p>
+        <p>Rien n’est envoyé. Ton plan et tes fichiers restent dans ce navigateur.</p>
       </section>
       <section aria-labelledby="compte">
         <h2 id="compte">Dans ton compte</h2>
@@ -32,8 +32,7 @@ const PRATIQUES: Source = { url: 'https://firebase.google.com/support/privacy', 
       <section aria-labelledby="fichiers">
         <h2 id="fichiers">Jamais envoyé, même avec un compte</h2>
         <p>
-          Relevé de notes, CV, lettre, photo, preuve de langue et contrat signé. Ils restent dans le navigateur où tu les as ajoutés : sur un autre
-          appareil, il faut les ajouter à nouveau.
+          Relevé de notes, CV, lettre, photo, preuve de langue et contrat signé. Sur un autre appareil, il faut les ajouter à nouveau.
         </p>
       </section>
       <section aria-labelledby="lieu">
@@ -44,8 +43,7 @@ const PRATIQUES: Source = { url: 'https://firebase.google.com/support/privacy', 
           seulement aux États-Unis. <app-source [source]="pratiques" libelle="Ce que Google en dit" />
         </p>
         <p>
-          Aucun autre étudiant ne peut lire ton compte. Les personnes qui gèrent le site ont accès à la base pour l’entretenir, mais pas à ton mot de
-          passe.
+          Aucun autre étudiant ne peut lire ton compte. Les personnes qui gèrent le site voient la base, mais pas ton mot de passe.
         </p>
       </section>
       <section aria-labelledby="effacer">

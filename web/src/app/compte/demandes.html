@@ -12,7 +12,7 @@
               Enregistrement…
             }
             @default {
-              Pas de connexion : tes changements restent dans ce navigateur et partiront plus tard.
+              Pas de connexion : gardé ici, envoyé plus tard
             }
           }
         </p>
@@ -41,7 +41,7 @@
           }
           @if (d.etape === 'preparation' && d.choix.length > 0 && d.choix.length < maxChoix) {
             <p class="petit secondaire">
-              Avec moins de trois choix, Poly ne te propose pas d’autre destination si tu n’es pas pris. <app-source [source]="preparer" libelle="Page de Poly" />
+              Moins de trois choix : Poly ne propose pas d’autre destination si tu n’es pas pris. <app-source [source]="preparer" libelle="Page de Poly" />
             </p>
           }
         </div>

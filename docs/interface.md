@@ -41,6 +41,7 @@ Mesures du 23 décembre 2026, après l'essai du site par l'utilisateur, avec les
 | Micro-interactions | Survol, appui et focus sur chaque contrôle | Essai à la souris et au clavier | ◐ |
 | Erreurs | Ce qui s'est passé, « Réessayer », détail technique replié | Panne simulée ; `correspondance.spec.ts` | ✔ |
 | Confirmation et annulation | « Annuler » (et Ctrl+Z) après chaque changement ; confirmation avant de tout effacer | `messages.spec.ts`, `accueil.spec.ts` | ✔ |
+| Infobulles et panneaux | Couleur du thème, à la souris et au clavier, fermés par Échap | `bulle.spec.ts`, `jetons.test.ts` | ✔ |
 | États vides | Une phrase et le bouton qui débloque | `grille`, `correspondance` et `bilan.spec.ts` | ✔ |
 | **Typographie et jetons** | | | |
 | Échelle typographique | 13, 16, 20, 25, 31, 39 px (rapport 1,25) | `jetons.test.ts` | ✔ |
@@ -59,6 +60,7 @@ Mesures du 23 décembre 2026, après l'essai du site par l'utilisateur, avec les
 | **Navigation** | | | |
 | Fil d'Ariane | Programme, cohorte et université, chacun mène où le changer | `app.spec.ts` | ✔ |
 | En-tête fixe et barre du bas | En-tête sur ordinateur, barre des 6 étapes sur téléphone | Captures à 375 et 1440 px | ✔ |
+| Parcours guidé | Une étape finie ouvre la suivante ; Retour, Suivant et « Enregistrer et quitter » en bas ; « Reprendre » à l'accueil | `guide.spec.ts` | ✔ |
 | Patrons nommés | Étapes, liste et détail, cartes | Captures | ◐ |
 | Seuils d'écran | 320 d'abord, puis 768, 1024 et 1280 px, en `em` | Mesure de débordement | ✔ |
 | Loi de Jakob | Contrôles natifs, liens soulignés, bouton Retour du navigateur respecté | L'adresse garde le cours et la fiche ouverts | ✔ |

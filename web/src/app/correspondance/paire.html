@@ -93,10 +93,10 @@
       <p>Titre original : <span lang="ko">{{ original }}</span></p>
     }
     @if (h?.descriptionTraduite) {
-      <p>La description n’est pas publiée en anglais&nbsp;: elle a été traduite pour la comparaison.</p>
+      <p>Description traduite pour la comparaison.</p>
     }
     @if (h?.descriptionGenerale) {
-      <p>Description générale du cours&nbsp;: le sujet de cette session peut différer.</p>
+      <p>Description générale&nbsp;: le sujet peut changer d’une session à l’autre.</p>
     }
     @if (h) {
       <app-source [source]="h.source" libelle="Source du cours d’accueil" />

@@ -267,7 +267,7 @@
     [libelle]="suite().libelle"
     (action)="suite().faire?.()"
   >
-    <strong>{{ pretes() }}</strong> pièce{{ pretes() > 1 ? 's' : '' }} prête{{ pretes() > 1 ? 's' : '' }} sur {{ pieces().length }}
+    <strong>{{ pretes() }} sur {{ pieces().length }}</strong> prête{{ pretes() > 1 ? 's' : '' }}
   </app-suite>
 }
 
