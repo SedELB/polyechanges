@@ -23,7 +23,7 @@ import { Icone } from './icone';
         <button type="button" class="bouton quitter" (click)="guide.quitter()">Enregistrer et quitter</button>
       }
       @if (vers(); as v) {
-        <a class="bouton principal" [routerLink]="v" [queryParams]="params()" [info]="avance">{{ libelle() }}</a>
+        <a class="bouton principal" [routerLink]="v" [queryParams]="params()" [info]="avance" (click)="action.emit()">{{ libelle() }}</a>
       } @else if (agit()) {
         <button type="button" class="bouton principal" (click)="action.emit()">{{ libelle() }}</button>
       } @else if (libelle()) {
@@ -126,7 +126,7 @@ export class Suite {
   readonly vers = input<string | null>(null);
   readonly params = input<Record<string, string>>({});
   readonly libelle = input('');
-  /** `true` : un bouton qui émet `action`, à la place d'un lien. */
+  /** `true` : un bouton qui émet `action`, à la place d'un lien (qui l'émet aussi, avant d'ouvrir sa page). */
   readonly agit = input(false);
   /** Un travail est en cours : le bouton éteint le montre. */
   readonly occupe = input(false);

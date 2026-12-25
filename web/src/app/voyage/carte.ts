@@ -1,10 +1,11 @@
 import { DOCUMENT } from '@angular/common';
-import { afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, effect, ElementRef, inject, Injector, signal, untracked, viewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, effect, ElementRef, inject, Injector, signal, untracked, viewChild } from '@angular/core';
+import { DossiersService } from '../demande/dossiers';
 import { MouvementService } from '../mouvement/mouvement';
 import { ParcoursService } from '../parcours/parcours';
 import { DessinTrajet } from './dessin';
 import { echelleEntiere, echelleVoyage, ETROITE, type Geometrie, LARGE, type Point, viser } from './geometrie';
-import { type Arret, arretCours, choixDe } from './plan';
+import { type Arret, BILAN } from './plan';
 import { type Carte, type Trajet, VoyageService } from './voyage';
 
 /** Les temps du voyage, en ms. */
@@ -138,7 +139,13 @@ export class CarteVoyage implements Carte {
   private readonly injecteur = inject(Injector);
   private readonly mouvement = inject(MouvementService);
   private readonly parcours = inject(ParcoursService);
+  private readonly service = inject(DossiersService);
   protected readonly voyage = inject(VoyageService);
+
+  readonly dossiers = computed(() => {
+    const tous = this.service.tous();
+    return tous && new Map(tous.map((d) => [d.id, { pretes: d.pretes, total: d.pieces.length, ferme: d.apres !== null }]));
+  });
 
   protected readonly g = signal<Geometrie>(LARGE);
   protected readonly trajet = signal<Trajet | null>(null);
@@ -238,16 +245,17 @@ export class CarteVoyage implements Carte {
     this.passer();
   };
 
-  /** Les cours d'un choix s'ouvrent sur son université ; le plan se ferme quand la page s'ouvre, ou tout de suite si c'est la même. */
+  /** Les cours et le dossier d'un choix s'ouvrent sur son université ; le plan se ferme quand la page s'ouvre, ou tout de suite si c'est la même. */
   protected ouvrir(a: Arret): void {
-    const n = choixDe(a.rang);
-    if (n !== null && a.rang === arretCours(n)) this.parcours.choisirUniversite(this.voyage.arrets()[a.rang - 1].params['fiche']);
+    if (a.universite) this.parcours.choisirUniversite(a.universite);
     this.voyage.ouvert.set(false);
   }
 
   private async consulter(): Promise<void> {
     const course = ++this.course;
     this.presse = false;
+    // Où en est chaque dossier demande les cours de chaque choix : seulement si l'étudiant y est rendu.
+    if (this.voyage.arrets()[BILAN].etat === 'fait') this.service.demander();
     this.choisirPlan();
     await this.affiche();
     this.dialogue().nativeElement.showModal?.();

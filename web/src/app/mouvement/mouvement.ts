@@ -2,11 +2,11 @@ import { DOCUMENT } from '@angular/common';
 import { computed, Injectable, inject, signal } from '@angular/core';
 
 export const CLE_MOUVEMENT = 'polyechanges.mouvement';
-/** Le site a déjà dit, une fois, que l'appareil coupe les animations. */
+/** Le site a déjà dit, une fois, qu'il s'anime sur un appareil qui coupe les animations. */
 export const CLE_MOUVEMENT_DIT = 'polyechanges.mouvement-dit';
 
 /**
- * Ce que l'appareil accepte comme mouvement, sauf si la personne a choisi pour ce site. Le choix est écrit sur la page
+ * Le site s'anime, sauf si la personne coupe les animations ou préfère suivre son appareil. Le réglage est écrit sur la page
  * (`data-mouvement`) : les feuilles de style le lisent là. Sans `matchMedia` (tests), rien ne bouge.
  */
 @Injectable({ providedIn: 'root' })
@@ -19,7 +19,7 @@ export class MouvementService {
   /** `true` : animations, `false` : aucune, `null` : comme l'appareil. */
   readonly prefere = this.choix.asReadonly();
   /** Moins de mouvement : rien ne bouge, tout est là tout de suite. */
-  readonly reduit = computed(() => !(this.choix() ?? !this.systeme()));
+  readonly reduit = computed(() => (this.choix() === null ? this.systeme() : !this.choix()));
   /** Une vraie souris : les effets qui suivent le curseur ont un sens. */
   readonly souris = this.fenetre?.matchMedia?.('(hover: hover) and (pointer: fine)').matches ?? false;
 
@@ -34,14 +34,14 @@ export class MouvementService {
   choisir(anime: boolean | null): void {
     this.choix.set(anime);
     this.ecrire();
-    this.garder(CLE_MOUVEMENT, anime === null ? null : anime ? 'oui' : 'non');
+    this.garder(CLE_MOUVEMENT, anime === null ? 'appareil' : anime ? 'oui' : 'non');
   }
 
-  /** Vrai une seule fois : l'appareil coupe les animations, et la personne n'a pas choisi pour ce site. */
+  /** Vrai une seule fois : l'appareil coupe les animations, et la personne n'a rien choisi pour ce site, qui s'anime. */
   aSignaler(): boolean {
-    if (!this.requete?.matches || this.choix() !== null) return false;
+    if (!this.requete?.matches) return false;
     try {
-      if (this.fenetre?.localStorage.getItem(CLE_MOUVEMENT_DIT)) return false;
+      if ([CLE_MOUVEMENT, CLE_MOUVEMENT_DIT].some((cle) => this.fenetre?.localStorage.getItem(cle))) return false;
     } catch {
       return false;
     }
@@ -66,21 +66,21 @@ export class MouvementService {
     this.document.documentElement.dataset['mouvement'] = this.reduit() ? 'non' : 'oui';
   }
 
-  private garder(cle: string, valeur: string | null): void {
+  private garder(cle: string, valeur: string): void {
     try {
-      if (valeur) this.fenetre?.localStorage.setItem(cle, valeur);
-      else this.fenetre?.localStorage.removeItem(cle);
+      this.fenetre?.localStorage.setItem(cle, valeur);
     } catch {
       // Stockage indisponible : le choix vaut pour cette visite.
     }
   }
 
   private lire(): boolean | null {
+    const sansChoix = this.requete ? true : null;
     try {
       const v = this.fenetre?.localStorage.getItem(CLE_MOUVEMENT);
-      return v === 'oui' ? true : v === 'non' ? false : null;
+      return v === 'oui' ? true : v === 'non' ? false : v === 'appareil' ? null : sansChoix;
     } catch {
-      return null;
+      return sansChoix;
     }
   }
 }

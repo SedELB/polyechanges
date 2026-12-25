@@ -11,7 +11,7 @@ export const LIGNES_MAX = 11;
 /** Un cours du contrat : celui de l'université d'accueil, et celui de Poly qu'il remplace. */
 export interface LigneContrat {
   cle: string;
-  hote: { sigle: string; titre: string; unites: number | null; heures: string | null; lien: string | null; /** Langues publiées du cours. */ langues: readonly string[] | null };
+  hote: { sigle: string; titre: string; unites: number | null; /** Faux : l'étudiant peut les écrire lui-même. */ unitesPubliees: boolean; heures: string | null; lien: string | null; /** Langues publiées du cours. */ langues: readonly string[] | null };
   poly: { sigle: string; titre: string; credits: number | null; heures: string | null; lien: string | null };
   /** Un cours libre, dont l'étudiant dit comment il compte. */
   libre: boolean;
@@ -96,6 +96,7 @@ export function preparerContrat({ universite, nomPays, programme, lignes, demand
         sigle: code === 'Sans code' ? '' : code,
         titre: titreHote(hote),
         unites: hote?.credits ?? lireNombre(demande.credits[cle] ?? ''),
+        unitesPubliees: hote?.credits != null,
         heures: hote?.heures ?? null,
         lien: hote ? (hote.lienDescription ?? hote.source.url) : null,
         langues: hote?.langues ?? null,

@@ -261,14 +261,6 @@ dt {
   .colonnes {
     grid-template-columns: minmax(0, 1fr) 20rem;
   }
-
-  /* Le résumé des choix reste à l'écran pendant qu'on lit leurs cours. */
-  .cote {
-    position: sticky;
-    top: calc(var(--h-tete) + var(--e4));
-    max-height: calc(100dvh - var(--h-tete) - var(--e8) - var(--e6));
-    overflow-y: auto;
-  }
 }
 
 @media print {
@@ -278,12 +270,6 @@ dt {
 
   .cote .carte {
     padding: 0;
-  }
-
-  .cote {
-    position: static;
-    max-height: none;
-    overflow: visible;
   }
 
   .choix {

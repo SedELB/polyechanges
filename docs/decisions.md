@@ -14,6 +14,19 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
 - **Rien qui imite Polytechnique** : ni logo, ni rouge de Poly, sauf dans le contrat d'études, qui est son formulaire. La mention « Projet étudiant non officiel » est dans le README ;
   elle a quitté le site le 23 décembre 2026, à la demande de l'utilisateur.
 
+## 25 décembre 2026 : un dossier complet par choix, l'un après l'autre
+
+- **Le dossier d'un choix se finit avant d'ouvrir le suivant** : les sept pièces du 1er choix, puis celles du 2e, puis celles du 3e. Un dossier
+  qui attend montre un cadenas et « Après le 1er choix ». Les pièces communes (relevé, CV, photo…) ne se redonnent pas.
+- **Chaque dossier est jugé de la même façon, ouvert ou non.** Le contrat d'un dossier fermé était relu sans ses cours : il redevenait
+  « à vérifier », et le site renvoyait d'un contrat à l'autre sans fin.
+- **Le trajet finit par trois branches**, une par dossier. Le train passe de l'une à l'autre quand un dossier est complet.
+- **Les animations jouent dès l'arrivée**, à la demande de l'utilisateur, même sur un appareil qui les coupe. Le site le dit une fois, avec un
+  bouton pour les couper ; le menu du profil propose Toujours, Jamais ou Comme mon appareil. Cette décision remplace celle du même jour.
+- **Le globe tourne sans arrêt.** Il s'arrête sous la main, pour un pays ou une fiche à découvrir, puis repart. L'université choisie montre sa
+  ligne cinq secondes ; avant, sa fiche ouverte d'office retenait le globe pour toujours.
+- **Le côté du bilan défile avec la page** : il n'a plus sa propre barre de défilement.
+
 ## 25 décembre 2026 : après l'essai du site
 
 - **Un voyage entre deux étapes.** Trois maquettes comparées : A, le réseau ; B, la ligne sous l'en-tête ; C, le voyage. C est choisie, à
