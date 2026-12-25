@@ -1,19 +1,28 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { GuideService } from '../parcours/guide';
+import { Icone } from './icone';
 
 /**
- * Barre du bas de chaque étape : où tu en es (contenu projeté ; `cote` se met à droite) et la seule action principale de
- * l'écran, un lien (`vers`) ou un bouton (`action`). Avec un libellé seul, le bouton est éteint : l'étape n'est pas finie et le contenu dit ce qu'il manque.
+ * Barre du bas de chaque étape : revenir, où tu en es (contenu projeté ; `cote` se met à droite), quitter, et la seule action
+ * principale de l'écran, un lien (`vers`) ou un bouton (`action`). Avec un libellé seul, le bouton est éteint : l'étape n'est
+ * pas finie et le contenu dit ce qu'il manque.
  */
 @Component({
   selector: 'app-suite',
-  imports: [RouterLink],
+  imports: [Icone, RouterLink],
   template: `
     <div class="page">
+      @if (retour(); as r) {
+        <a class="bouton retour" [routerLink]="r"><app-icone nom="gauche" [taille]="20" /><span>Retour</span></a>
+      }
       <div class="etat"><ng-content /></div>
       <ng-content select="[cote]" />
+      @if (retour()) {
+        <button type="button" class="bouton quitter" (click)="guide.quitter()">Enregistrer et quitter</button>
+      }
       @if (vers(); as v) {
-        <a class="bouton principal" [routerLink]="v">{{ libelle() }}</a>
+        <a class="bouton principal" [routerLink]="v" [queryParams]="params()">{{ libelle() }}</a>
       } @else if (agit()) {
         <button type="button" class="bouton principal" (click)="action.emit()">{{ libelle() }}</button>
       } @else if (libelle()) {
@@ -55,6 +64,17 @@ import { RouterLink } from '@angular/router';
       flex: none;
     }
 
+    /* Sur téléphone et tablette, « Enregistrer et quitter » est dans le menu du profil. */
+    .quitter {
+      display: none;
+    }
+
+    @media (min-width: 64em) {
+      .quitter {
+        display: inline-flex;
+      }
+    }
+
     .bouton:disabled {
       border: 1px dashed var(--contour);
       background: none;
@@ -66,13 +86,30 @@ import { RouterLink } from '@angular/router';
       .bouton {
         padding-inline: var(--e4);
       }
+
+      .retour {
+        width: var(--cible);
+        padding: 0;
+      }
+
+      .retour span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
     }
   `,
   host: { class: 'ecran-seulement' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Suite {
+  protected readonly guide = inject(GuideService);
+  /** L'écran d'avant. */
+  readonly retour = input<string | null>(null);
   readonly vers = input<string | null>(null);
+  readonly params = input<Record<string, string>>({});
   readonly libelle = input('');
   /** `true` : un bouton qui émet `action`, à la place d'un lien. */
   readonly agit = input(false);

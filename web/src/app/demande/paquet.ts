@@ -20,11 +20,19 @@ const NOMS: Record<IdFichier | 'tableau', string> = {
 };
 const ORDRE = Object.keys(NOMS) as (IdFichier | 'tableau')[];
 
+export interface PieceAEmpaqueter {
+  id: IdFichier | 'tableau';
+  extension: string;
+  contenu: Blob;
+  /** L'université, quand il y a une pièce par choix. */
+  pour?: string;
+}
+
 /** « 4-releve-de-notes.pdf » : des noms qui disent quoi déposer où. */
-export function nommer(pieces: readonly { id: IdFichier | 'tableau'; extension: string; contenu: Blob }[]): FichierPaquet[] {
+export function nommer(pieces: readonly PieceAEmpaqueter[]): FichierPaquet[] {
   return [...pieces]
     .sort((a, b) => ORDRE.indexOf(a.id) - ORDRE.indexOf(b.id))
-    .map((p, i) => ({ nom: `${i + 1}-${NOMS[p.id]}.${p.extension === 'jpeg' ? 'jpg' : p.extension}`, contenu: p.contenu }));
+    .map((p, i) => ({ nom: `${i + 1}-${NOMS[p.id]}${p.pour ? `-${p.pour}` : ''}.${p.extension === 'jpeg' ? 'jpg' : p.extension}`, contenu: p.contenu }));
 }
 
 /** Un seul ZIP, sans recompresser : les PDF et les photos le sont déjà. */

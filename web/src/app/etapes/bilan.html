@@ -2,7 +2,9 @@
   <div class="intro">
     <div>
       <h1>Ton plan d’échange</h1>
-      <p class="secondaire">Les cours que tu as retenus, à joindre à ta demande.</p>
+      @if (nomUniversite(); as n) {
+        <p class="secondaire">{{ n }}</p>
+      }
     </div>
     @if (!manque() && dossier.correspondances()) {
       <dl class="totaux">
@@ -79,7 +81,6 @@
           @if (sans().length > 0) {
             <section aria-labelledby="sans">
               <h2 id="sans">{{ retenus().length > 0 ? 'Pas encore retenus' : 'Aucun cours retenu pour l’instant' }}</h2>
-              <p class="petit secondaire">Ces cours ne comptent pas dans ton plan.</p>
               <ul class="sans">
                 @for (l of sans(); track l.cours.sigle) {
                   <li>
@@ -130,16 +131,10 @@
             </dl>
           </section>
 
-          <section aria-labelledby="demarche">
-            <h2 id="demarche">Ta prochaine démarche</h2>
-            <p>« {{ demarche.texte }} »</p>
-            <app-source [source]="demarche.source" libelle="Préparer la demande de participation" />
-            <p>« {{ quiDecide.texte }} »</p>
-            <app-source [source]="quiDecide.source" libelle="Revenir d’échange" />
-            @if (retenus().length > 0) {
-              <button type="button" class="bouton ecran-seulement copier" (click)="copier()">Copier mon plan en texte</button>
-            }
-          </section>
+          <p class="petit secondaire">Poly a le dernier mot sur chaque équivalence. <app-source [source]="quiDecide.source" /></p>
+          @if (retenus().length > 0) {
+            <button type="button" class="bouton ecran-seulement copier" (click)="copier()">Copier mon plan en texte</button>
+          }
         </div>
       </div>
     }
@@ -147,7 +142,7 @@
 </div>
 
 @if (!manque() && dossier.correspondances() && retenus().length > 0) {
-  <app-suite vers="/dossier" libelle="Préparer mon dossier">
+  <app-suite retour="/correspondance" vers="/dossier" libelle="Suivant : dossier">
     <strong>{{ retenus().length }}</strong> cours retenu{{ retenus().length > 1 ? 's' : '' }}
     <button cote type="button" class="bouton" (click)="imprimer()">Imprimer</button>
   </app-suite>

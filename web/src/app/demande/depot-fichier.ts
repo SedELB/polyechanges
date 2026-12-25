@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, output, signal, viewChild } from '@angular/core';
 import type { IdFichier } from '@shared/mvp';
 import { Icone } from '../commun/icone';
 import { MessagesService } from '../commun/messages';
-import { aRegarder, type CleFichier, EXTENSIONS, FichiersService, formats, refus, taille } from './fichiers';
+import { aRegarder, type CleFichier, type FichierJoint, EXTENSIONS, FichiersService, formats, refus, taille } from './fichiers';
 import type { Controle } from './verifier/lu';
 
 let numero = 0;
@@ -63,7 +63,7 @@ let numero = 0;
       </div>
       @if (f && f.lu?.genre !== 'illisible' && aConfirmer()) {
         <label class="coche"
-          ><input type="checkbox" [checked]="f.confirme === aConfirmer()" (change)="fichiers.confirmer(cle(), $any($event.target).checked ? aConfirmer() : null)" />Garder quand même</label
+          ><input type="checkbox" [checked]="f.confirme === aConfirmer()" (change)="garder($any($event.target).checked)" />Garder quand même</label
         >
       }
     </div>
@@ -153,7 +153,10 @@ export class DepotFichier {
   readonly cle = input.required<CleFichier>();
   readonly libelle = input.required<string>();
   readonly controles = input.required<Controle[]>();
-  readonly empreinte = input<string>();
+  /** Pour un contrat : ce qu'il dit aujourd'hui, à garder avec le fichier signé. */
+  readonly contrat = input<Pick<FichierJoint, 'empreinte' | 'retenus'>>();
+  /** Un fichier vient d'être lu, ou gardé quand même. */
+  readonly fini = output<void>();
 
   protected readonly base = `depot-${numero++}`;
   protected readonly taille = taille;
@@ -174,7 +177,12 @@ export class DepotFichier {
     if (!fichier) return;
     const probleme = refus(this.id(), fichier);
     this.erreur.set(probleme && (this.joint() ? `${probleme} Ton fichier d’avant est resté.` : probleme));
-    if (!probleme) void this.fichiers.ajouter(this.id(), this.cle(), fichier, this.empreinte());
+    if (!probleme) void this.fichiers.ajouter(this.id(), this.cle(), fichier, this.contrat()).then(() => this.fini.emit());
+  }
+
+  protected garder(oui: boolean): void {
+    this.fichiers.confirmer(this.cle(), oui ? this.aConfirmer() : null);
+    if (oui) this.fini.emit();
   }
 
   protected ouvrir(): void {

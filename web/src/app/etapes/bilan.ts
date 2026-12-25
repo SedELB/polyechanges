@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CHARGE_ECHANGE, PROCHAINE_DEMARCHE, QUI_DECIDE } from '@shared/mvp';
+import { CHARGE_ECHANGE, QUI_DECIDE } from '@shared/mvp';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
 import { MessagesService } from '../commun/messages';
@@ -25,7 +25,6 @@ export class EtapeBilan {
   protected readonly dossier = inject(DossierService);
 
   protected readonly charge = CHARGE_ECHANGE;
-  protected readonly demarche = PROCHAINE_DEMARCHE;
   protected readonly quiDecide = QUI_DECIDE;
   protected readonly horsListe = HORS_LISTE;
   protected readonly ecart = computed(() => ecartDeCharge(this.dossier.creditsRetenus()));
@@ -60,6 +59,10 @@ export class EtapeBilan {
   });
 
   protected readonly nomPays = nomPays;
+  protected readonly nomUniversite = computed(() => {
+    const u = this.dossier.universite();
+    return u && `${u.nom}, ${nomPays(u.pays)}`;
+  });
 
   /** Le plan en texte simple, à coller dans un courriel ou une demande. */
   private readonly texte = computed(() => {

@@ -1,8 +1,8 @@
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--e8);
-  padding-block: var(--e6) var(--e8);
+  gap: var(--e7);
+  padding-block: var(--e6) var(--e7);
 }
 
 .presentation {
@@ -163,26 +163,13 @@ section > h2 {
 }
 
 .limites {
-  display: grid;
-  gap: var(--e4);
-}
-
-.limites li {
-  align-content: start;
-  gap: var(--e2);
-  padding: var(--e5);
+  max-width: 62ch;
 }
 
 @keyframes eclot {
   from {
     opacity: 0;
     scale: 0;
-  }
-}
-
-@media (min-width: 48em) {
-  .limites {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

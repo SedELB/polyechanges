@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { describe, expect, it } from 'vitest';
 import { COHORTES } from '../../testing/donnees-exemple';
 import { FICHIERS_EXEMPLE } from '../../testing/servir';
@@ -23,25 +24,42 @@ describe('EtapeProfil', () => {
     ]);
     expect(element.querySelector('#programme optgroup')?.getAttribute('label')).toBe('En construction');
     expect(element.querySelector('.pilules')).toBeNull();
-    expect(texte(element)).toContain('Choisis d’abord ton programme.');
+    expect(texte(element.querySelector('app-suite'))).toContain('Choisis ton programme');
   });
 
   it('enchaîne programme, cohorte et concentration, dit ce qui manque, puis ouvre la grille', async () => {
     const { element, attendre } = await monter(EtapeProfil, { profil: false });
-    const suite = () => texte(element.querySelector('.suite'));
+    const suite = () => texte(element.querySelector('app-suite'));
     const pilule = async (nom: string) => {
       [...element.querySelectorAll('.pilule')].find((p) => texte(p) === nom)!.querySelector('input')!.click();
       await attendre();
     };
-    expect(suite()).toContain('Il reste à choisir ton programme');
+    expect(suite()).toContain('Choisis ton programme');
     choisir(element.querySelector('#programme'), 'EXA');
     await attendre();
     await pilule('2000-2001');
-    expect(suite()).toContain('Il reste à choisir ta concentration');
-    expect(element.querySelector('.suite a')).toBeNull();
+    expect(suite()).toContain('Choisis ta concentration');
+    expect(element.querySelector('app-suite a.principal')).toBeNull();
     await pilule('Concentration d’exemple');
     expect(TestBed.inject(ParcoursService).cleGrille()).toBe('EXA/A2000-H2001/exemple');
-    expect(element.querySelector('.suite a')?.getAttribute('href')).toContain('/grille');
+    expect(element.querySelector('app-suite a.principal')?.getAttribute('href')).toContain('/grille');
+  });
+
+  it('au doigt ou à la souris, le dernier choix ouvre la grille ; au clavier, on reste', async () => {
+    for (const [geste, adresse] of [['pointerdown', '/grille'], ['keydown', '/']] as const) {
+      TestBed.resetTestingModule();
+      const { element, attendre } = await monter(EtapeProfil, { profil: false });
+      choisir(element.querySelector('#programme'), 'EXA');
+      await attendre();
+      for (const nom of ['cohorte', 'concentration']) {
+        const choix = element.querySelector<HTMLInputElement>(`input[name="${nom}"]`)!;
+        choix.dispatchEvent(new Event(geste, { bubbles: true }));
+        choix.click();
+        await attendre();
+      }
+      expect(TestBed.inject(ParcoursService).cleGrille()).not.toBeNull();
+      expect(TestBed.inject(Router).url).toBe(adresse);
+    }
   });
 
   it('dessine la grille à côté des choix, sans lien de source', async () => {
