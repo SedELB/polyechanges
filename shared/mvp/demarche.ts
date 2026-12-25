@@ -193,8 +193,6 @@ export const COORDONNATEURS: Source = {
 };
 export const COURRIEL_CONTRATS = 'contrat.echange@polymtl.ca';
 
-export const COURRIEL_ECHANGES = 'etudiant.echange@polymtl.ca';
-
 /** Où et sous quelle forme les documents se remettent. */
 export const REMISE = {
   scans: guide('des copies électroniques (scans) de ces documents signés pourront être envoyées à l’adresse courriel'),

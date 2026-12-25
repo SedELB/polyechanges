@@ -58,7 +58,7 @@ describe('EtapeDossier', () => {
     expect(lignes(element)[0]).toContain('À compléter');
     expect(lignes(element)[1]).toContain('Prêt');
     expect(lignes(element).some((l) => l.includes('Projet intégrateur'))).toBe(false);
-    expect(texte(element.querySelector('app-suite'))).toContain('1 pièce prête sur 7');
+    expect(texte(element.querySelector('app-suite'))).toContain('1 sur 7 prête');
     expect(texte(element.querySelector('.avis'))).toContain('EXM2000 : pas encore de cours là-bas');
   });
 
@@ -120,7 +120,7 @@ describe('EtapeDossier', () => {
     const enFrancais = { ...COURS_HOTES, cours: COURS_HOTES.cours.map((c) => ({ ...c, langues: ['fr'] })) };
     const { element } = await monter(EtapeDossier, { ...PLAN, adresse: 'piece=langue', fichiers: { ...FICHIERS_EXEMPLE, 'data/cours-hotes/exemple-aa.json': enFrancais } });
     expect(lignes(element).some((l) => l.includes('Preuve de langue'))).toBe(false);
-    expect(texte(element.querySelector('app-suite'))).toContain('1 pièce prête sur 6');
+    expect(texte(element.querySelector('app-suite'))).toContain('1 sur 6 prête');
     expect(texte(element.querySelector('h2'))).not.toContain('Preuve de langue');
   });
 
@@ -214,10 +214,10 @@ describe('EtapeDossier', () => {
     mettre(element, pdf('signe.pdf'));
     for (const id of ['guide', 'releve', 'cv', 'lettre', 'langue'] as const) await service.ajouter(id, id, pdf(`${id}.PDF`));
     await attendre();
-    expect(texte(element.querySelector('app-suite'))).toContain('6 pièces prêtes sur 7');
+    expect(texte(element.querySelector('app-suite'))).toContain('6 sur 7 prêtes');
     await service.ajouter('photo', 'photo', new File(['x'], 'moi.jpeg'));
     await attendre();
-    expect(texte(element.querySelector('app-suite'))).toContain('7 pièces prêtes sur 7');
+    expect(texte(element.querySelector('app-suite'))).toContain('7 sur 7 prêtes');
 
     const contenus: Blob[] = [];
     const fichiers = telechargements(contenus);

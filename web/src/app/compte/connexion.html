@@ -9,7 +9,7 @@
           </button>
           <p class="ou petit secondaire">ou</p>
         } @else {
-          <p>Écris le courriel de ton compte : tu recevras un lien pour changer ton mot de passe.</p>
+          <p>Tu recevras un lien pour changer ton mot de passe.</p>
         }
         <form novalidate (submit)="envoyer($event)">
           <div class="champ">
@@ -72,14 +72,12 @@
         </div>
         <div class="sans">
           <a routerLink="/">Continuer sans compte</a>
-          <p class="petit secondaire">Ton plan reste alors dans ce navigateur seulement.</p>
         </div>
       }
       @case ('confirmer') {
         <p>
           Un lien est parti à <strong class="courriel">{{ compte.courriel() }}</strong>. Ouvre-le, puis reviens ici. Regarde aussi dans les indésirables.
         </p>
-        <p class="secondaire">En attendant, ton plan reste dans ce navigateur.</p>
         <button type="button" class="bouton principal large" [disabled]="occupe()" (click)="verifier()">C’est confirmé</button>
         <ng-container [ngTemplateOutlet]="alerte" />
         <div class="autres">
@@ -116,15 +114,11 @@
   <div class="colonne">
     <h2 id="raisons">Un compte pour suivre tes demandes</h2>
     <ul class="quais">
-      <li style="--i: 0"><strong>Plusieurs demandes</strong>Prépare l’automne et l’hiver sans tout refaire.</li>
+      <li style="--i: 0"><strong>Plusieurs demandes</strong>L’automne et l’hiver, sans tout refaire.</li>
       <li style="--i: 1"><strong>Partout</strong>Commence à l’école, finis à la maison.</li>
       <li style="--i: 2"><strong>Le suivi</strong>Du dépôt jusqu’au contrat approuvé.</li>
     </ul>
-    <div class="petit garde">
-      <p><strong>Gardé dans ton compte :</strong> nom, matricule, courriel, cheminement, cours choisis.</p>
-      <p><strong>Jamais envoyé :</strong> relevé de notes, CV, lettre, photo.</p>
-      <p><a routerLink="/confidentialite">Tout ce qui est gardé, et où</a></p>
-    </div>
+    <p class="petit garde">Tes fichiers ne sont jamais envoyés. <a routerLink="/confidentialite">Ce qui est gardé, et où</a></p>
   </div>
 </section>
 

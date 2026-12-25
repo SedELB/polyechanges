@@ -244,12 +244,12 @@ export class DossierService {
   /** Ce qui manque avant de choisir une université, ou `null` (aussi pendant que la grille se charge). */
   readonly avantUniversite = computed(() => {
     if (!this.parcours.cleGrille())
-      return { titre: 'Commence par ta grille', phrase: 'Les universités se classent selon les cours que tu veux faire en échange.', vers: '/profil', libelle: 'Compléter mon profil' };
+      return { titre: 'Commence par ta grille', phrase: 'Elle dit quels cours chercher ailleurs.', vers: '/profil', libelle: 'Compléter mon profil' };
     if (!this.grille() || this.chargeAtteinte()) return null;
     const { min } = CHARGE_ECHANGE;
     return {
       titre: `Choisis d’abord ${min} crédits à faire en échange`,
-      phrase: `C’est le minimum que Poly demande. Il t’en manque ${min - this.creditsEchange()}.`,
+      phrase: `Il t’en manque ${min - this.creditsEchange()}.`,
       vers: '/grille',
       libelle: 'Ouvrir ma grille',
     };

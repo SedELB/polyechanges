@@ -29,7 +29,7 @@ describe('EtapePartage', () => {
 
   it('prévient quand le plan prend la place du mien', async () => {
     const { element } = await monter(EtapePartage, { adresse: `plan=${LIEN}`, aFaireEnEchange: ['EXM3000'], universite: 'exemple-bb' });
-    expect(texte(element)).toContain('Il prendra la place de tes cours en échange et de ton université.');
+    expect(texte(element)).toContain('Il remplacera tes cours en échange et ton université.');
     expect(texte(element)).toContain('Garder le mien');
   });
 

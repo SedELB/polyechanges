@@ -191,7 +191,7 @@ export class EtapeDossier {
     const ouverte = this.ouverte();
     if (this.occupe()) return { libelle: 'Préparation…', faire: null };
     if (this.complet()) return { libelle: 'Télécharger mon dossier (ZIP)', faire: () => this.telechargerDossier() };
-    if (ouverte?.id === 'contrat' && !this.contratIci()?.bon) return { libelle: 'Télécharger le contrat (PDF)', faire: () => this.telecharger('contrat') };
+    if (ouverte?.id === 'contrat' && !this.contratIci()?.bon) return { libelle: 'Télécharger le contrat', faire: () => this.telecharger('contrat') };
     const autre = this.pieces()[0].fichiers.find((f) => !f.bon && f.pour !== this.parcours.universite());
     if (ouverte?.id === 'contrat' && autre) return { libelle: `Suivant : contrat du ${this.guide.rang(autre.pour) ?? 'prochain'} choix`, faire: () => this.changerDeChoix(autre.pour) };
     const restantes = this.restantes();

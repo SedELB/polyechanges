@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import { EcranService } from '../commun/ecran';
 import { donneesDe, lecture } from '../commun/lecture';
+import { Bulle } from '../commun/bulle';
 import { DonneesService } from '../donnees/donnees';
 import { DossierService, nomPays } from '../parcours/dossier';
 
@@ -27,13 +28,13 @@ export function tracerBranche(x0: number, y0: number, xTour: number, y1: number,
  */
 @Component({
   selector: 'app-reseau',
-  imports: [RouterLink],
+  imports: [Bulle, RouterLink],
   template: `
     @let d = dessin();
     @if (choisi(); as c) {
       <div class="cours" role="group" aria-label="Voir les équivalents d’un cours">
         @for (x of cours(); track x.sigle) {
-          <button type="button" [attr.aria-pressed]="x.sigle === c.sigle" [title]="x.titre" (click)="voulu.set(x.sigle)">{{ x.sigle }}</button>
+          <button type="button" [attr.aria-pressed]="x.sigle === c.sigle" [appBulle]="x.titre" (click)="voulu.set(x.sigle)">{{ x.sigle }}</button>
         }
       </div>
     }

@@ -14,6 +14,31 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
 - **Rien qui imite Polytechnique** : ni logo, ni rouge de Poly, sauf dans le contrat d'études, qui est son formulaire. La mention « Projet étudiant non officiel » est dans le README ;
   elle a quitté le site le 23 décembre 2026, à la demande de l'utilisateur.
 
+## 24 décembre 2026 : le parcours guidé et le menu du profil
+
+- **Chaque étape finie ouvre la suivante** : profil, grille, université, un cours après l'autre, puis le 2e et le 3e choix, le bilan et
+  le dossier. « Retour » et « Suivant » restent en bas, et « Enregistrer et quitter » ramène à l'accueil, où « Reprendre » rouvre la
+  dernière étape.
+- **Le 2e choix vient après les cours du 1er** : Poly demande un contrat par université choisie. « Passer au bilan » permet de s'arrêter avant trois.
+- **Avancer tout seul ne surprend pas** : seulement après un choix qui termine l'étape, jamais en changeant un cours déjà retenu, et
+  un message « Annuler » suit chaque choix. Au clavier, le profil attend « Suivant », car les flèches changent la réponse.
+- **Le rond du profil ouvre un menu** : l'identité, les études, les réglages et la connexion. La page « Mes informations » a les mêmes
+  coordonnées que le contrat : on ne les écrit qu'une fois.
+- **Tout ce qui s'ouvre par-dessus la page a la couleur du thème** : infobulles, messages, listes, aides, étiquettes du globe. Les
+  infobulles du navigateur sont remplacées, car leur couleur ne se change pas ; elles s'ouvrent aussi au clavier.
+- **Moins de texte** : une phrase par idée. Restent les sources, les dates limites et ce que la loi demande sur les données.
+
+## 24 décembre 2026 : le réseau vivant
+
+L'utilisateur voulait un site plus beau et animé partout. L'identité « Réseau » reste : le mouvement vient d'elle.
+
+- **Un seul vocabulaire** : une ligne se trace quand on avance, une station se pose quand on choisit, un écran arrive du côté d'où l'on vient.
+  Écartés : les apparitions sans raison et les boucles décoratives.
+- **Pas de bibliothèque d'animation** : le navigateur sait tout faire, et la première visite reste légère.
+- **L'en-tête est la ligne du parcours** : elle se remplit d'une étape à l'autre, et la marque de l'étape ouverte y roule.
+- **La visite se demande** : un bouton appelle trois fois, puis se tait. Rien ne s'ouvre tout seul par-dessus la page.
+- **Choisir une université montre son trajet** : la ligne part de Montréal pendant 1,5 s avant d'ouvrir ses cours ; aucune attente en mouvement réduit.
+
 ## 24 décembre 2026 : les comptes et le suivi des demandes
 
 Un étudiant prépare souvent plus d'une demande, sur plus d'un appareil. Un compte les garde ; sans compte, le site marche comme avant.

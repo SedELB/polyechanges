@@ -22,16 +22,16 @@ import { CompteService } from './compte';
       <form method="dialog" (submit)="$event.preventDefault()">
         <h2 id="t-sortie">Te déconnecter&nbsp;?</h2>
         @if (bloque()) {
-          <p role="alert">Tes derniers changements ne sont pas encore partis : pas de connexion Internet. Si tu pars maintenant, ils seront perdus.</p>
+          <p role="alert">Pas de connexion Internet : tes derniers changements ne sont pas encore partis. Ils seront perdus.</p>
         } @else {
-          <p>Ton plan reste dans ton compte. Il sera retiré de ce navigateur.</p>
+          <p>Ton plan reste dans ton compte, plus dans ce navigateur.</p>
         }
         @if (nombreFichiers(); as n) {
           <label class="coche">
             <input type="checkbox" [checked]="effacer()" (change)="effacer.set($any($event.target).checked)" />
             Effacer aussi {{ n > 1 ? 'mes ' + n + ' fichiers' : 'mon fichier' }} de ce navigateur
           </label>
-          <p class="petit secondaire">Coche si d’autres personnes utilisent cet ordinateur. Tes fichiers ne sont nulle part ailleurs sur le site.</p>
+          <p class="petit secondaire">Coche si tu partages cet ordinateur. Rien n’est gardé ailleurs.</p>
         }
         <div class="actions">
           <button type="button" class="bouton" autofocus (click)="fenetreSortie.close()">Rester connecté</button>
@@ -45,7 +45,7 @@ import { CompteService } from './compte';
     <dialog #suppression class="confirmation" aria-labelledby="t-suppression" closedby="any">
       <form method="dialog" novalidate (submit)="supprimer($event, suppression)">
         <h2 id="t-suppression">Supprimer ton compte&nbsp;?</h2>
-        <p>{{ nombreDemandes() > 1 ? 'Tes ' + nombreDemandes() + ' demandes' : 'Ta demande' }}, tes coordonnées et tes fichiers seront effacés, ici et dans ton compte. Tu ne pourras pas revenir en arrière.</p>
+        <p>{{ nombreDemandes() > 1 ? 'Tes ' + nombreDemandes() + ' demandes' : 'Ta demande' }}, tes coordonnées et tes fichiers seront effacés pour toujours.</p>
         @if (compte.utilisateur()?.motDePasse) {
           <div class="champ">
             <label for="s-mot">Ton mot de passe</label>
@@ -61,7 +61,7 @@ import { CompteService } from './compte';
             />
           </div>
         } @else {
-          <p>Google te demandera de choisir ton compte, pour être sûr que c’est toi.</p>
+          <p>Google te demandera de confirmer.</p>
         }
         <p class="erreur" id="s-erreur" role="alert">{{ probleme() }}</p>
         <div class="actions">

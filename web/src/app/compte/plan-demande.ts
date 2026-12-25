@@ -132,7 +132,7 @@ const RETOUR = HAUTEURS.map((y) => `M0 ${y}C60 ${y} 40 150 80 150H100`);
           }
         </ul>
         @if (modifiable() && destinations().length === max) {
-          <p class="petit secondaire">Poly accepte trois choix au plus : retires-en un pour en ajouter un autre.</p>
+          <p class="petit secondaire">Trois choix au plus : retires-en un pour en ajouter un autre.</p>
         }
       </section>
     }
