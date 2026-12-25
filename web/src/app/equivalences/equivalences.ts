@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, signal, untracked, viewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Injector, signal, untracked, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { type CoursPolyResume, type Equivalent, LIBELLES_NON_COMPARE } from '@shared/mvp';
@@ -10,12 +10,15 @@ import { filtresAdresse } from '../commun/filtres-adresse';
 import { donneesDe, lecture } from '../commun/lecture';
 import { MessagesService } from '../commun/messages';
 import { contient } from '../commun/texte';
-import { AVIS, HORS_LISTE, langueDuCours, NIVEAU, pourcent } from '../correspondance/paire';
+import { Suite } from '../commun/suite';
+import { AVIS, HORS_LISTE, pourcent } from '../correspondance/paire';
 import { DonneesService } from '../donnees/donnees';
 import { Compteur } from '../mouvement/compteur';
 import { Fluide } from '../mouvement/fluide';
 import { DossierService, nomPays } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
+import { precisions } from './classer';
+import { Plusieurs } from './plusieurs';
 
 /** Les équivalents d'une même université. */
 interface GroupeUniversite {
@@ -33,7 +36,7 @@ const PREMIERES = 6;
 /** Pour chaque cours de Poly, les cours équivalents de toutes les universités, sans avoir à en choisir une d'abord. */
 @Component({
   selector: 'app-equivalences',
-  imports: [Compteur, Fluide, RouterLink, Combo, EtatLecture, Icone],
+  imports: [Compteur, Fluide, RouterLink, Combo, EtatLecture, Icone, Plusieurs, Suite],
   templateUrl: './equivalences.html',
   styleUrl: './equivalences.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -43,6 +46,7 @@ export class Equivalences {
   private readonly parcours = inject(ParcoursService);
   private readonly messages = inject(MessagesService);
   private readonly routeur = inject(Router);
+  private readonly injecteur = inject(Injector);
   protected readonly dossier = inject(DossierService);
 
   protected readonly lectureCours = lecture(
@@ -95,9 +99,23 @@ export class Equivalences {
   protected readonly coursAdresse = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((q) => q.get('cours'))), {
     initialValue: null,
   });
+  /** Les cours cochés, dans l'ordre (`?avec=A,B`) : l'adresse les garde, et se partage. */
+  protected readonly coches = computed(() => {
+    const parSigle = new Map(this.tous().map((c) => [c.sigle, c]));
+    return [...new Set(this.filtres.lire('avec')?.split(',') ?? [])].flatMap((s) => {
+      const c = parSigle.get(s);
+      return c && c.raison === null ? [c] : [];
+    });
+  });
+  protected readonly estCoche = computed(() => new Set(this.coches().map((c) => c.sigle)));
+  /** Plusieurs cours cochés se cherchent ensemble, sauf si l'un d'eux est ouvert seul. */
+  protected readonly ensemble = computed(() => this.coches().length > 1 && !this.coursAdresse());
+  /** Sur téléphone, la liste reste là tant que « Voir où les faire » (`?voir=1`) n'est pas demandé. */
+  protected readonly voir = computed(() => this.filtres.lire('voir') === '1' && this.coches().length > 0);
   protected readonly ouvert = computed(() => {
+    if (this.ensemble()) return null;
     const demande = this.tous().find((c) => c.sigle === this.coursAdresse() && c.raison === null);
-    return demande ?? this.liste().at(0) ?? null;
+    return demande ?? this.coches().at(0) ?? this.liste().at(0) ?? null;
   });
   protected readonly lectureDetail = lecture(
     () => this.ouvert()?.sigle ?? null,
@@ -138,6 +156,8 @@ export class Equivalences {
   protected readonly horsListe = HORS_LISTE;
   protected readonly nomPays = nomPays;
   protected readonly pourcent = pourcent;
+  protected readonly precisions = precisions;
+  private readonly plusieurs = viewChild(Plusieurs);
   private readonly titreDetail = viewChild<ElementRef<HTMLElement>>('titreDetail');
   private dernier: string | null = null;
 
@@ -155,6 +175,27 @@ export class Equivalences {
     });
   }
 
+  /** Depuis la liste, la barre du bas revient : la réponse est peut-être loin au-dessus. */
+  protected cocher(sigle: string, liste = false): void {
+    const sans = this.coches().map((c) => c.sigle).filter((s) => s !== sigle);
+    const avec = sans.length === this.coches().length ? [...sans, sigle] : sans;
+    this.filtres.ecrire({ avec: avec.join(',') || null, cours: null, ...(liste && { voir: null }) });
+  }
+
+  /** Une étape de plus pour le bouton Retour : sur téléphone, il ramène à la liste. */
+  protected async voirEnsemble(): Promise<void> {
+    await this.routeur.navigate([], { queryParams: { voir: 1, cours: null }, queryParamsHandling: 'merge' });
+    // Sur téléphone, le titre n'est visible qu'une fois la liste cachée.
+    afterNextRender(() => this.plusieurs()?.montrer(), { injector: this.injecteur });
+  }
+
+  /** L'étape Correspondance ne montre que les cours de la grille qui ne sont pas faits ; sans grille, elle la demande. */
+  private readonly dansLeParcours = (c: CoursPolyResume): boolean =>
+    this.dossier.grille() ? this.dossier.parSigle().has(c.sigle) && !this.dossier.choix().dejaCompletes.includes(c.sigle) : c.origine === 'grille';
+
+  /** Le premier des cours cochés que l'étape Correspondance montre. */
+  protected readonly versParcours = computed(() => this.coches().find(this.dansLeParcours) ?? this.coches()[0]);
+
   /** Les équivalents arrivent du meilleur au moins bon : l'université du meilleur vient en premier. */
   private grouper(sigle: string, cours: readonly Equivalent[]): GroupeUniversite[] {
     const groupes = new Map<string, GroupeUniversite>();
@@ -167,18 +208,6 @@ export class Equivalences {
     return [...groupes.values()];
   }
 
-  protected precisions(e: Equivalent): string {
-    const langues = langueDuCours(e.langues);
-    return [
-      e.credits === null ? 'Crédits Non disponible' : `${String(e.credits).replace('.', ',')} crédits là-bas`,
-      e.niveau && NIVEAU[e.niveau],
-      langues && `Donné en ${langues}`,
-      e.heures,
-    ]
-      .filter(Boolean)
-      .join(' · ');
-  }
-
   /** Les équivalents d'un cours dans le pays choisi, ou donnés en français. */
   protected nombre(c: CoursPolyResume): number {
     const pays = this.pays();
@@ -189,21 +218,20 @@ export class Equivalences {
     this.filtres.ecrire({ pays: null, fr: null });
   }
 
+  protected readonly universite = this.parcours.universite;
   protected choisie(id: string): boolean {
-    return this.parcours.universite() === id;
+    return this.universite() === id;
   }
 
-  /** L'étape Correspondance ne montre que les cours de la grille qui ne sont pas faits ; sans grille, elle la demande. */
-  private readonly dansLeParcours = (c: CoursPolyResume): boolean =>
-    this.dossier.grille() ? this.dossier.parSigle().has(c.sigle) && !this.dossier.choix().dejaCompletes.includes(c.sigle) : c.origine === 'grille';
+  protected readonly libelleSuite = computed(() => (this.dansLeParcours(this.versParcours()) ? 'Voir le détail' : 'Voir l’université'));
 
-  protected libelleChoisir(g: GroupeUniversite, c: CoursPolyResume): string {
+  protected libelleChoisir(g: { id: string }, c: CoursPolyResume): string {
     if (!this.choisie(g.id)) return 'Choisir';
     return this.dansLeParcours(c) ? 'Voir le détail' : 'Voir l’université';
   }
 
   /** Choisit l'université, puis ouvre ce cours dans l'étape Correspondance si elle le montre. */
-  protected choisir(g: GroupeUniversite, c: CoursPolyResume): void {
+  protected choisir(g: { id: string; nom: string }, c: CoursPolyResume): void {
     const deja = this.choisie(g.id);
     if (!deja) {
       const avant = this.parcours.photo();

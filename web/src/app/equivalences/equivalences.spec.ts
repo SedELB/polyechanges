@@ -167,4 +167,62 @@ describe('Équivalences par cours', () => {
     await cliquer(bouton('Voir les 3 autres universités'));
     expect(element.querySelectorAll('.col-detail .bloc')).toHaveLength(9);
   });
+
+  describe('plusieurs cours', () => {
+    const deux = {
+      ...fichiers,
+      'data/equivalences.json': [
+        cours('EXM1000', 'Sécurité d’exemple', { equivalents: 2, universites: 2, pays: { AA: [1, 0], BB: [1, 1] } }),
+        cours('EXM2000', 'Réseaux d’exemple', { equivalents: 1, universites: 1, pays: { BB: [1, 0] } }),
+      ],
+      'data/equivalences/EXM1000.json': fichier('EXM1000', [equivalent('exemple-aa', 'A1'), equivalent('exemple-bb', 'B1')]),
+      'data/equivalences/EXM2000.json': fichier('EXM2000', [equivalent('exemple-bb', 'B2')], [equivalent('exemple-aa', 'A9', { avis: 'faible' })]),
+    };
+    const ouvrir = async (depart: Depart = {}) => {
+      const ecran = await rendre({ fichiers: deux, ...depart });
+      const cocher = async (sigle: string) => {
+        [...ecran.element.querySelectorAll('.cochable')].find((li) => texte(li).includes(sigle))!.querySelector('input')!.click();
+        await ecran.attendre();
+      };
+      const universites = () => [...ecran.element.querySelectorAll('.universites > li')].map((li) => texte(li.querySelector('.tete')));
+      return { ...ecran, cocher, universites, adresse: () => TestBed.inject(Router).url, barre: () => texte(ecran.element.querySelector('app-suite')) };
+    };
+
+    it('cocher deux cours classe les universités qui les donnent, et l’adresse les garde', async () => {
+      const { cocher, universites, adresse, barre, element, cliquer, bouton } = await ouvrir();
+      expect(element.querySelector('app-suite')).toBeNull();
+      await cocher('EXM2000');
+      expect(texte(element.querySelector('.col-detail h2'))).toContain('EXM2000');
+      expect(barre()).toContain('1 cours : coches-en un autre');
+      expect(bouton('Voir où les faire')).toHaveProperty('disabled', true);
+      await cocher('EXM1000');
+      expect(adresse()).toBe('/?avec=EXM2000,EXM1000');
+      expect(texte(element.querySelector('.reponse'))).toBe('Les 2 se font ensemble dans 1 université.');
+      expect(universites()).toEqual(['Université d’exemple BB Barbade 2 sur 2', 'Université d’exemple AA AA 1 sur 2']);
+      expect([...element.querySelectorAll('.universites > li:last-child .ligne > li')].map((li) => li.classList.contains('plein'))).toEqual([false, true]);
+      await cliquer(bouton('Voir où les faire'));
+      expect(adresse()).toBe('/?avec=EXM2000,EXM1000&voir=1');
+      expect(document.activeElement).toBe(element.querySelector('app-plusieurs h2'));
+      expect(element.querySelector('.deux')?.getAttribute('data-vue')).toBe('detail');
+      await cliquer(element.querySelector<HTMLElement>('[aria-label="Retirer EXM2000"]'));
+      expect(texte(element.querySelector('.col-detail h2'))).toContain('EXM1000');
+    });
+
+    it('un cours ouvert seul ramène aux cours cochés', async () => {
+      const { element, bouton, cliquer, universites } = await ouvrir({ adresse: 'avec=EXM1000,EXM2000,EXM9999&cours=EXM1000' });
+      expect(texte(element.querySelector('.col-detail h2'))).toContain('EXM1000');
+      await cliquer(element.querySelector<HTMLElement>('.ensemble'));
+      expect(universites()).toHaveLength(2);
+      expect(bouton('Décocher')).toBeNull();
+    });
+
+    it('suit les filtres, et choisit une université', async () => {
+      const { universites, cliquer, bouton, adresse, element } = await ouvrir({ adresse: 'avec=EXM1000,EXM2000&pays=AA', ...PRET });
+      expect(universites()).toEqual(['Université d’exemple AA AA 1 sur 2']);
+      expect(texte(element.querySelector('.reponse'))).toBe('Aucune université ne les a tous : au mieux 1 sur 2, dans 1 université.');
+      await cliquer(bouton('Choisir : Université d’exemple AA'));
+      expect(localStorage.getItem(CLE_UNIVERSITE)).toBe('exemple-aa');
+      expect(adresse()).toBe('/correspondance?cours=EXM1000');
+    });
+  });
 });

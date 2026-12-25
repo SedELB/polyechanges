@@ -1,0 +1,75 @@
+<h2 #titre tabindex="-1">Où faire ces {{ cours().length }} cours</h2>
+<ul class="choisis" aria-label="Cours choisis">
+  @for (c of cours(); track c.sigle) {
+    <li>
+      <a routerLink="." [queryParams]="{ cours: c.sigle }" queryParamsHandling="merge">{{ c.sigle }}<span class="visuellement-cache">, {{ c.titre }}</span></a>
+      <button type="button" [attr.aria-label]="'Retirer ' + c.sigle" (click)="retirer.emit(c.sigle)"><app-icone nom="fermer" [taille]="16" /></button>
+    </li>
+  }
+</ul>
+
+@if (attend()) {
+  <app-etat-lecture [lecture]="lecture" quoi="Équivalents" />
+} @else {
+  <p class="reponse" role="status">{{ reponse() }}</p>
+  @if (classees().length > 0 && dossier.avantUniversite(); as b) {
+    <p class="petit secondaire">{{ b.titre }}. <a [routerLink]="b.vers">{{ b.libelle }}</a></p>
+  }
+  <ol class="universites" appFluide>
+    @for (u of visibles(); track u.id) {
+      <li class="carte" [style.--i]="$index">
+        <div class="tete">
+          <div>
+            <h3>{{ u.nom }}</h3>
+            <p class="petit secondaire">{{ nomPays(u.pays) }}</p>
+          </div>
+          <strong class="compte" [class.succes]="u.bons === cours().length">{{ u.bons }} sur {{ cours().length }}</strong>
+        </div>
+        <ul class="ligne">
+          @for (l of u.lignes; track l.cours.sigle) {
+            <li [class.plein]="l.bon">
+              @if (l.hote; as e) {
+                <details>
+                  <summary>
+                    <span class="titre"
+                      ><span class="poly">{{ l.cours.sigle }}</span> <strong>{{ e.code }}</strong> {{ e.titre }}</span
+                    >
+                    @if (l.bon) {
+                      <span class="avis succes">{{ avis[e.avis].court }}</span>
+                    } @else if (l.pris) {
+                      <span class="avis alerte">déjà pris par {{ l.pris }}</span>
+                    } @else if (l.pasEnFrancais) {
+                      <span class="avis alerte">pas en français</span>
+                    } @else {
+                      <span class="avis" [class]="avis[e.avis].ton">{{ avis[e.avis].court }}</span>
+                    }
+                  </summary>
+                  <p>{{ e.raison }}</p>
+                  <p class="petit secondaire">{{ precisions(e) }}</p>
+                  @if (e.horsListe) {
+                    <p class="petit alerte">{{ horsListe }}</p>
+                  }
+                  @if (e.lien) {
+                    <a class="petit" [href]="e.lien" target="_blank" rel="noopener"
+                      >Description officielle<span class="visuellement-cache"> de {{ e.code }} (nouvel onglet)</span></a
+                    >
+                  }
+                </details>
+              } @else {
+                <p class="sans"><span class="poly">{{ l.cours.sigle }}</span> <span class="non-disponible">Non disponible</span></p>
+              }
+            </li>
+          }
+        </ul>
+        @if (!dossier.avantUniversite()) {
+          <button type="button" class="bouton" (click)="choisir.emit(u)">
+            {{ choisie() === u.id ? suite() : 'Choisir' }}<span class="visuellement-cache"> : {{ u.nom }}</span>
+          </button>
+        }
+      </li>
+    }
+  </ol>
+  @if (classees().length > visibles().length) {
+    <button type="button" class="bouton" (click)="toutes.set(true)">Voir les {{ classees().length - visibles().length }} autres universités</button>
+  }
+}
