@@ -9,6 +9,7 @@ import { ETAPES } from './etapes/etapes';
 import { EffetsPointeur } from './mouvement/pointeur';
 import { Progres } from './mouvement/progres';
 import { DossierService } from './parcours/dossier';
+import { GuideService } from './parcours/guide';
 import { ThemeService } from './theme/theme';
 
 const SANS_FIL = ['/', '/connexion', '/demandes', '/confidentialite'];
@@ -36,11 +37,13 @@ export class App {
 
   constructor() {
     inject(EffetsPointeur).demarrer();
+    const guide = inject(GuideService);
     const abonnement = inject(Router).events.subscribe((e) => {
       if (!(e instanceof NavigationEnd)) return;
       const chemin = e.urlAfterRedirects.split('?')[0];
       const avant = this.chemin();
       this.chemin.set(chemin);
+      guide.noter(e.urlAfterRedirects);
       // Changement d'écran (pas la première page, ni un choix dans la même page) : haut de page et focus sur le titre.
       if (avant !== null && avant !== chemin) this.annoncerEcran();
     });

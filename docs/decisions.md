@@ -52,7 +52,18 @@ L'étudiant recopiait son plan à la main dans le contrat d'études. L'étape «
   Le relevé se reconnaît à son tableau de cours avec des notes, le CV à ses sections, la lettre à ses salutations, le test
   de langue à au moins deux mentions officielles, et les trois formulaires de Poly à leur mise en page. « Vérifié » ne
   s'affiche que si au moins une chose est confirmée ; sinon l'étudiant garde le fichier lui-même (« Gardé par toi »).
-  Ce que le site ne peut pas savoir : si le document est authentique, et si le texte est bon ;
+  Ce que le site ne peut pas savoir : si le document est authentique, et si le texte est bon.
+  - Signature (contrat, page 2 du guide, projet) : la page vierge est superposée au scan ou à la photo, et l'encre en trop est
+    comptée dans chaque champ. Le site ne juge pas si c'est la bonne signature. Une photo très penchée n'est pas reconnue, et il
+    le dit. Sur le contrat, il cherche aussi les sigles des cours du plan.
+  - Relevé : le trimestre attendu suit la date du jour et la période de dépôt. Le bulletin de Poly, imprimé en PDF, est une image :
+    le site lit donc le texte des images. Poly y met sous « Choix de cours » les cours qui n'ont pas encore de note. Une lettre mal
+    lue sur une photo donne un avis, pas une alerte.
+  - CV et lettre : le bon genre de document, le nom de l'étudiant, la langue si celle des cours est publiée, et pour la lettre
+    l'université du premier choix.
+  - Langue : les trois preuves que Poly accepte ; la note est comparée au texte de MoveOn seulement quand les deux se lisent sans
+    ambiguïté.
+  - Photo : un seul visage de face, format et taille. Aucune reconnaissance de personne.
 - **Bibliothèques ajoutées** : `pdfjs-dist` (lire les PDF) et `fflate` (ZIP), chargées au premier usage. Le modèle de visage vient de
   pico (Nenad Markuš, licence MIT, dans `web/public/modeles/`). Écarté : un service de reconnaissance en ligne, qui aurait reçu
   les documents personnels.

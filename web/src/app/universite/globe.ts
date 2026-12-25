@@ -112,8 +112,8 @@ export class Globe {
   readonly ouverte = input<string | null>(null);
   /** Pays vers lequel tourner et zoomer (code ISO alpha-2). */
   readonly pays = input<string | null>(null);
-  /** L'université choisie pour l'échange : sa ligne reste ouverte. */
-  readonly choisie = input<string | null>(null);
+  /** Les universités choisies pour l'échange : leurs lignes restent ouvertes. */
+  readonly choisies = input<readonly string[]>([]);
   /** L'université que le curseur survole dans la liste. */
   readonly visee = input<string | null>(null);
   readonly choix = output<string>();
@@ -161,9 +161,9 @@ export class Globe {
   private vol: { debut: number; duree: number; trajet: (t: number) => Point; de: number; vers: number; recul: number; arrivee?: boolean } | null = null;
   /** Vrai une fois que le globe est entré en scène. */
   private entre = false;
-  /** La ligne de la fiche ouverte, en pointillé, et celle de l'université choisie. */
+  /** La ligne de la fiche ouverte, en pointillé, et celles des universités choisies. */
   private projet: Ligne | null = null;
-  private prise: Ligne | null = null;
+  private prises: Ligne[] = [];
   private instant = 0;
   private elan: Point = [0, 0];
   private image = 0;
@@ -189,20 +189,20 @@ export class Globe {
 
     effect(() => {
       const u = this.placees().find((x) => x.id === this.ouverte());
-      const choisie = this.choisie();
+      const choisie = !!u && this.choisies().includes(u.id);
       untracked(() => {
         this.projet = this.ligne(u, this.projet);
         const lieu = u && ([u.coordonnees!.lng, u.coordonnees!.lat] as Point);
-        // L'université choisie se montre avec toute sa ligne ; les autres, de plus près.
-        if (lieu && u.id === choisie) this.allerVers(vueDe(lieu), ZOOM_MIN);
+        // Une université choisie se montre avec toute sa ligne ; les autres, de plus près.
+        if (lieu && choisie) this.allerVers(vueDe(lieu), ZOOM_MIN);
         else if (lieu) this.montrer(lieu);
       });
     });
 
     effect(() => {
-      const u = this.placees().find((x) => x.id === this.choisie());
+      const choisies = this.placees().filter((x) => this.choisies().includes(x.id));
       untracked(() => {
-        this.prise = this.ligne(u, this.prise);
+        this.prises = choisies.flatMap((u) => this.ligne(u, this.prises.find((l) => l.id === u.id) ?? null) ?? []);
         this.demander();
       });
     });
@@ -244,7 +244,7 @@ export class Globe {
     const [lng, lat] = this.face;
     const debut = this.maintenant();
     this.vol = { debut, duree: DUREE_ARRIVEE, trajet: geoInterpolate([lng - 75, lat * 0.4], [lng, lat]), de: 0.82, vers: this.zoom, recul: 0, arrivee: true };
-    for (const l of [this.projet, this.prise]) if (l) l.debut = debut + 700;
+    for (const l of [this.projet, ...this.prises]) if (l) l.debut = debut + 700;
     this.demander();
   }
 
@@ -536,7 +536,7 @@ export class Globe {
   /** Une image de plus ; vrai si quelque chose bouge encore. */
   private avancer(t: number): boolean {
     this.instant = t;
-    const trace = [this.projet, this.prise].some((l) => l && l.debut > 0 && t < l.debut + DUREE_LIGNE + DUREE_ONDE);
+    const trace = [this.projet, ...this.prises].some((l) => l && l.debut > 0 && t < l.debut + DUREE_LIGNE + DUREE_ONDE);
     return this.bouger(t) || trace;
   }
 
@@ -672,7 +672,7 @@ export class Globe {
   }
 
   /**
-   * Les lignes de l'échange : en pointillé vers la fiche ouverte, pleine vers l'université choisie. Ce qui est de l'autre
+   * Les lignes de l'échange : en pointillé vers la fiche ouverte, pleine vers les universités choisies. Ce qui est de l'autre
    * côté du globe se dessine avant lui, donc derrière.
    */
   private dessinerLignes(ctx: CanvasRenderingContext2D, c: Couleurs, devant: boolean): void {
@@ -683,10 +683,10 @@ export class Globe {
       return [l / 2 + (x - l / 2) * hauteur, h / 2 + (y - h / 2) * hauteur];
     };
     const part = (ligne: Ligne) => (ligne.debut === 0 ? 1 : lisserEntreeSortie(borner((this.instant - ligne.debut) / DUREE_LIGNE, 0, 1)));
-    const { projet, prise } = this;
+    const { projet, prises } = this;
     const lignes = [
-      projet && !(prise?.id === projet.id && part(prise) === 1) && { ligne: projet, pleine: false },
-      prise && { ligne: prise, pleine: true },
+      projet && !prises.some((l) => l.id === projet.id && part(l) === 1) && { ligne: projet, pleine: false },
+      ...prises.map((ligne) => ({ ligne, pleine: true })),
     ];
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -727,7 +727,7 @@ export class Globe {
         ctx.globalAlpha = 1;
       }
     }
-    if (devant && (projet || prise) && produit(versVecteur(...DEPART), face) > 0) {
+    if (devant && (projet || prises.length > 0) && produit(versVecteur(...DEPART), face) > 0) {
       const [x, y] = this.projection(DEPART) ?? [-20, -20];
       this.point(ctx, x, y, 5, c.surface, c.echange, 3);
     }

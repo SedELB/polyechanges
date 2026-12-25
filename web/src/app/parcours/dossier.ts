@@ -273,7 +273,7 @@ export class DossierService {
     if (this.parcours.cleGrille()) faites.add('profil');
     if (this.chargeAtteinte()) faites.add('grille');
     if (this.parcours.universite()) faites.add('universite');
-    if (Object.keys(this.parcours.retenus()).length > 0) faites.add('correspondance');
+    if (this.parcours.universitesRetenues().length > 0) faites.add('universite').add('correspondance');
     return faites;
   });
 }

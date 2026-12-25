@@ -78,7 +78,7 @@ describe('App', () => {
     localStorage.setItem(CLE_UNIVERSITE, 'exemple-aa');
     const { element } = await rendre('/grille', { ...FICHIERS_EXEMPLE, 'data/grilles/EXA/A2000-H2001/exemple.json': GRILLE_LOURDE });
     const liens = [...element.querySelectorAll('nav[aria-label="Tes choix"] a')];
-    expect(liens.map((a) => a.getAttribute('href'))).toEqual(['#/profil', '#/profil', '#/universite']);
+    expect(liens.map((a) => a.getAttribute('href'))).toEqual(['#/profil', '#/profil', '#/universite?fiche=exemple-aa']);
     expect(texte(liens[1])).toBe('A2000-H2001, Concentration d’exemple');
     expect([...element.querySelectorAll('nav.etapes li.fait a')].map(texte)).toEqual([
       '1 Profil (fait)',
@@ -113,7 +113,7 @@ describe('App', () => {
     TestBed.overrideProvider(OUVRIR_BASE, { useValue: null });
     const { element, aller } = await rendre();
     expect(element.querySelector('header .compte')).toBeNull();
-    expect(texte(element.querySelector('.limites'))).toContain('Pas de compte');
+    expect(element.querySelector('.limites a[href*="confidentialite"]')).toBeNull();
     await aller('/connexion');
     expect(element.querySelector('main h1')?.textContent).toBe('Trouve quels cours faire en échange');
   });
@@ -124,7 +124,7 @@ describe('App', () => {
     const { element, aller } = await rendre();
     const lien = () => element.querySelector('header .compte');
     expect(texte(lien())).toBe('Se connecter');
-    expect(texte(element.querySelector('.limites'))).toContain('Sans compte, tes choix restent dans ce navigateur');
+    expect(element.querySelector('.limites a[href*="confidentialite"]')).not.toBeNull();
     await aller('/demandes');
     expect(element.querySelector('main h1')?.textContent).toBe('Se connecter');
     base.entrer();

@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import type { Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router, withHashLocation } from '@angular/router';
+import { CLE_ETAPE } from '../app/parcours/guide';
 import { CLE_CHOIX, CLE_PROFIL, CLE_RETENUS, CLE_UNIVERSITE } from '../app/parcours/parcours';
 import { FICHIERS_EXEMPLE, servir } from './servir';
 
@@ -17,6 +18,10 @@ export interface Depart {
   auChoix?: Record<string, string[]>;
   universite?: string;
   retenus?: Record<string, string>;
+  /** Cours retenus dans d'autres universités. */
+  ailleurs?: Record<string, Record<string, string>>;
+  /** La dernière étape ouverte. */
+  etape?: string;
   fichiers?: Record<string, unknown>;
   /** Paramètres de l'adresse (`cours=…`, `fiche=…`). */
   adresse?: string;
@@ -32,7 +37,9 @@ export async function monter<T>(ecran: Type<T>, depart: Depart = {}) {
     JSON.stringify({ [CLE_EXEMPLE]: { dejaCompletes: depart.dejaCompletes ?? [], aFaireEnEchange: depart.aFaireEnEchange ?? [], auChoix: depart.auChoix } }),
   );
   if (depart.universite) localStorage.setItem(CLE_UNIVERSITE, depart.universite);
-  if (depart.retenus) localStorage.setItem(CLE_RETENUS, JSON.stringify({ [`${CLE_EXEMPLE}/${depart.universite}`]: depart.retenus }));
+  const retenus = { ...(depart.retenus && { [depart.universite ?? '']: depart.retenus }), ...depart.ailleurs };
+  localStorage.setItem(CLE_RETENUS, JSON.stringify(Object.fromEntries(Object.entries(retenus).map(([id, r]) => [`${CLE_EXEMPLE}/${id}`, r]))));
+  if (depart.etape) localStorage.setItem(CLE_ETAPE, depart.etape);
 
   TestBed.configureTestingModule({
     providers: [

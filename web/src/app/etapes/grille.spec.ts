@@ -61,12 +61,12 @@ describe('EtapeGrille', () => {
 
   it('mène à l’université à partir de 12 crédits en échange, et dit avant combien il en manque', async () => {
     const peu = await rendre({ aFaireEnEchange: ['EXM1000'] });
-    expect(texte(peu.element.querySelector('app-suite'))).toContain('Choisis encore 9 crédits à faire en échange');
-    expect(peu.element.querySelector('app-suite a')).toBeNull();
+    expect(texte(peu.element.querySelector('app-suite'))).toContain('Encore 9 crédits à faire en échange');
+    expect(peu.element.querySelector('app-suite a.principal')).toBeNull();
     TestBed.resetTestingModule();
     const assez = await rendre({ aFaireEnEchange: ['EXM1000'], fichiers: { ...FICHIERS_EXEMPLE, [FICHIER_GRILLE]: GRILLE_LOURDE } });
     expect(texte(assez.element.querySelector('app-suite'))).toContain('1 cours en échange, 12 cr.');
-    expect(assez.element.querySelector('app-suite a')?.getAttribute('href')).toContain('/universite');
+    expect(assez.element.querySelector('app-suite a.principal')?.getAttribute('href')).toContain('/universite');
     expect(assez.totaux()[1]).toBe('12 cr. minimum atteint');
   });
 

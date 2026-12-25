@@ -134,12 +134,11 @@
     }
   </div>
 
-  <app-suite [vers]="dossier.chargeAtteinte() ? '/universite' : null" libelle="Choisir une université">
+  <app-suite retour="/profil" [vers]="dossier.chargeAtteinte() ? '/universite' : null" libelle="Suivant : université">
     @if (dossier.chargeAtteinte()) {
       <strong>{{ dossier.enEchange().length }} cours</strong> en échange, {{ dossier.creditsEchange() }} cr.
     } @else {
-      Choisis encore <strong>{{ charge.min - dossier.creditsEchange() }} crédits</strong> à faire en échange&nbsp;: Poly en demande au moins
-      {{ charge.min }}.
+      Encore <strong>{{ charge.min - dossier.creditsEchange() }} crédits</strong> à faire en échange
     }
     @if (!telephone() && avertissements().length > 0) {
       <app-aide cote class="a-verifier" icone="alerte" [libelle]="'À vérifier (' + avertissements().length + ')'">
@@ -164,19 +163,12 @@
 
 <ng-template #aide>
   <app-aide libelle="Lire la grille">
-    <p>Indique ce que tu as déjà complété, puis ce que tu veux faire en échange. Un deuxième clic sur un cours le décoche.</p>
-    <p><strong>Titre d’un trimestre&nbsp;:</strong> il coche tous les cours du trimestre d’un coup.</p>
-    <p>
-      <strong>Case en pointillé&nbsp;:</strong> à remplir. Le cours choisi prend sa place&nbsp;; clique dessus pour le retirer, ou sur
-      «&nbsp;Changer&nbsp;» pour le remplacer.
-    </p>
-    <p>
-      <strong>Cours libre&nbsp;:</strong> en mode «&nbsp;À faire en échange&nbsp;», un clic sur une case de tes 6 crédits au choix la garde pour
-      n’importe quel cours de ton université d’accueil. Tu le choisis à l’étape Correspondance.
-    </p>
-    <p><strong>Préalable (PRE)&nbsp;:</strong> à réussir avant le cours. Ligne pleine.</p>
-    <p><strong>Corequis (CO)&nbsp;:</strong> à suivre avant le cours ou en même temps. Ligne pointillée.</p>
-    <p><strong>Cadenas&nbsp;:</strong> cours que Poly n’accepte jamais en échange.</p>
+    <p><strong>Titre d’un trimestre&nbsp;:</strong> coche tout le trimestre.</p>
+    <p><strong>Case en pointillé&nbsp;:</strong> un cours à choisir.</p>
+    <p><strong>Cours libre&nbsp;:</strong> n’importe quel cours de l’université d’accueil.</p>
+    <p><strong>Ligne pleine&nbsp;:</strong> préalable, à réussir avant.</p>
+    <p><strong>Ligne pointillée&nbsp;:</strong> corequis, avant ou en même temps.</p>
+    <p><strong>Cadenas&nbsp;:</strong> jamais accepté en échange.</p>
     <p>
       <strong>Charge :</strong> « {{ charge.texte }} ». <app-source [source]="charge.source" />
     </p>

@@ -4,6 +4,8 @@ export interface Message {
   texte: string;
   /** Remet l'état d'avant ; absent si rien n'a changé. */
   annuler: (() => void) | null;
+  /** Le nom de ce bouton : « Annuler », ou « Revenir » quand seule la page a changé. */
+  bouton: string;
 }
 
 /** Durée d'affichage d'un message, courte pour ne pas gêner. Le survol et le focus l'arrêtent, pour laisser le temps d'annuler. */
@@ -16,8 +18,8 @@ export class MessagesService {
   readonly courant = this.etat.asReadonly();
   private minuterie: ReturnType<typeof setTimeout> | undefined;
 
-  dire(texte: string, annuler: (() => void) | null = null): void {
-    this.etat.set({ texte, annuler });
+  dire(texte: string, annuler: (() => void) | null = null, bouton = 'Annuler'): void {
+    this.etat.set({ texte, annuler, bouton });
     this.reprendre();
   }
 
@@ -58,7 +60,7 @@ export class MessagesService {
         <div class="message">
           <span>{{ m.texte }}</span>
           @if (m.annuler) {
-            <button type="button" aria-keyshortcuts="Control+Z" title="Ctrl+Z" (click)="messages.annuler()">Annuler</button>
+            <button type="button" aria-keyshortcuts="Control+Z" (click)="messages.annuler()">{{ m.bouton }}</button>
           } @else {
             <button type="button" (click)="messages.fermer()">Fermer</button>
           }
@@ -81,9 +83,11 @@ export class MessagesService {
       align-items: center;
       gap: var(--e2);
       padding: 0 var(--e1) 0 var(--e4);
+      border: 1px solid var(--contour);
+      border-left: 4px solid var(--primaire);
       border-radius: var(--r-controle);
-      background: var(--encre);
-      color: var(--fond);
+      background: var(--surface);
+      color: var(--encre);
       font-size: var(--t-petit);
       box-shadow: var(--o-dessus);
       pointer-events: auto;
@@ -104,11 +108,10 @@ export class MessagesService {
     }
 
     button:hover {
-      background: color-mix(in srgb, var(--fond) 16%, transparent);
+      background: color-mix(in srgb, var(--encre) 8%, transparent);
     }
 
     button:focus-visible {
-      outline-color: var(--fond);
       outline-offset: -4px;
     }
 

@@ -19,8 +19,8 @@ describe('EtapeAccueil', () => {
   it('dit ce qui est couvert d’après les données, et que Poly décide', async () => {
     const { element } = await monter(EtapeAccueil, { profil: false });
     const limites = texte(element.querySelector('.limites'));
-    expect(limites).toContain('Programme d’exemple A. 2 universités partenaires dans 2 pays, dont 1 avec des cours comparés à ceux de Poly.');
-    expect(limites).toContain('Les équivalences seront traitées par le registrariat');
+    expect(limites).toContain('2 universités dans 2 pays, dont 1 aux cours déjà comparés.');
+    expect(limites).toContain('Poly a le dernier mot');
   });
 
   it('ne télécharge pas les fiches des universités', async () => {
