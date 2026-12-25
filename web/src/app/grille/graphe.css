@@ -377,6 +377,17 @@
   white-space: nowrap;
 }
 
+/* Une case qui se coche a un nom, pas un sigle : il prend deux lignes au besoin, ses crédits dessous. */
+.nomme .tete {
+  height: auto;
+  line-height: var(--interligne-titre);
+  padding-top: var(--e1);
+}
+
+.nomme .sigle {
+  white-space: normal;
+}
+
 /* Un cours choisi garde le cadre de sa case, avec de l'air autour du texte. Un clic le retire, « Changer » le remplace. */
 .pose {
   --air: var(--e1);

@@ -101,7 +101,7 @@ export function trimestresDe(grille: GrilleAffichee): Trimestres[] {
       titre: titre ?? numerote(position),
       credits: elements.reduce((t, e) => t + (e.cours?.credits ?? e.emplacement?.credits ?? 0), 0),
       elements: [...elements, ...stages],
-      sigles: elements.flatMap((e) => (e.cours && !e.cours.libre ? [e.cours.sigle] : [])),
+      sigles: elements.flatMap((e) => (e.cours && !e.cours.sansCours ? [e.cours.sigle] : [])),
     }));
 }
 

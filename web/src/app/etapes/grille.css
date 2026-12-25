@@ -50,7 +50,7 @@
   background: var(--echange);
   transform-origin: left;
   scale: var(--part) 1;
-  transition: scale var(--d-ressort) var(--ressort-doux);
+  transition: scale var(--d-trace) var(--course);
 }
 
 .jauge::after {
@@ -305,7 +305,7 @@ section h2 {
   }
 
   .contenu > app-panneau-case {
-    animation: arrive var(--d-long) var(--arrivee);
+    animation: carte-arrive var(--d-ressort) var(--arrivee);
   }
 
   .ouvert > app-panneau-case {
@@ -320,11 +320,26 @@ section h2 {
     right: var(--marge);
     z-index: 5;
     width: clamp(20rem, 30vw, 27rem);
-    animation: part var(--d-court) var(--sortie) forwards;
+    animation: carte-part var(--d-moyen) var(--sortie) forwards;
   }
 
   .modes {
     flex: none;
     white-space: nowrap;
+  }
+}
+
+/* La carte d'une case entre par la droite et y retourne. */
+@keyframes carte-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(60%);
+  }
+}
+
+@keyframes carte-part {
+  to {
+    opacity: 0;
+    transform: translateX(40%);
   }
 }

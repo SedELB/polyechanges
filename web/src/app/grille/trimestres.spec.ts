@@ -47,8 +47,8 @@ describe('Trimestres', () => {
     // Le dernier n'a qu'une case à remplir.
     fleche('Trimestre suivant')?.click();
     detecter();
-    expect(sigles()).toEqual([]);
-    expect(texte(element.querySelector('app-case'))).toContain('Section d’exemple');
+    expect(sigles()).toEqual(['Section d’exemple']);
+    expect(element.querySelector('.fiche')?.hasAttribute('data-case')).toBe(true);
     expect(fleche('Trimestre suivant')?.disabled).toBe(true);
   });
 

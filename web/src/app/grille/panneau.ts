@@ -34,7 +34,7 @@ import {
   type Orientation,
   orientationDe,
   poser,
-  poserLibre,
+  cocherCase,
   retirer,
 } from './auChoix';
 import { nomTrimestre, titreSection } from './disposition';
@@ -191,7 +191,7 @@ export class PanneauCase {
   protected choisirLibre(): void {
     const grille = this.dossier.grille();
     if (!grille) return;
-    const { sigle, choix } = poserLibre(this.dossier.choix(), this.dossier.cases(), grille, this.place());
+const { sigle, choix } = cocherCase(this.dossier.choix(), this.dossier.cases(), grille, this.place(), 'echange');
     this.changer(choix, `${sigle} ajouté à l’échange`);
     this.fermer.emit();
   }

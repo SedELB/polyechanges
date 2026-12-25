@@ -15,9 +15,9 @@ import { jamaisAuContrat } from '@shared/mvp';
 import { Icone } from '../commun/icone';
 import { SourceLien } from '../commun/source';
 import type { ChoixGrille, Mode } from '../parcours/parcours';
-import type { CoursAffiche, GrilleAffichee } from './auChoix';
+import { type CoursAffiche, type Emplacement, type GrilleAffichee, seCoche } from './auChoix';
 import { CaseARemplir } from './case';
-import { nomTrimestre, trimestresDe } from './disposition';
+import { nomTrimestre, titreSection, trimestresDe } from './disposition';
 import type { Refus } from './graphe';
 import { type Avertissement, modeDe } from './regles';
 import { phraseExigences, texteAvertissement } from './textes';
@@ -42,8 +42,10 @@ export class Trimestres implements OnInit {
   /** La case dont les cours sont affichés, et celles d'une autre orientation que la commencée. */
   readonly caseOuverte = input<string | null>(null);
   readonly casesAutres = input<ReadonlySet<string>>(new Set());
-  /** Les cases où un clic met un cours libre en échange. */
+  /** Les emplacements qu'un clic coche tout de suite, sans choisir de cours. */
   readonly casesLibres = input<ReadonlySet<string>>(new Set());
+  /** Les cases qui acceptent n'importe quel cours de l'université d'accueil. */
+  readonly horsPoly = input<ReadonlySet<string>>(new Set());
   readonly clic = output<string>();
   readonly clicTrimestre = output<string[]>();
   readonly ouvrirCase = output<string>();
@@ -52,6 +54,8 @@ export class Trimestres implements OnInit {
   protected readonly trimestres = computed(() =>
     trimestresDe(this.grille()).map((t) => ({ ...t, elements: t.elements.map((e) => ({ ...e, id: e.emplacement?.id ?? e.cours!.sigle })) })),
   );
+  protected readonly seCoche = seCoche;
+  protected readonly nomCase = ({ section, cle }: Emplacement): string => (this.horsPoly().has(cle) ? 'Cours libre' : titreSection(section));
   protected readonly indice = signal(0);
   /** Les fiches arrivent du côté où l'on va : 1 vers la fin, -1 vers le début. */
   protected readonly sens = signal<1 | -1>(1);

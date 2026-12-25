@@ -61,7 +61,7 @@
               <span class="details">Touche-le pour le retirer</span>
             }
           </button>
-          @if (place) {
+          @if (place && !c.sansCours) {
             <button type="button" class="bouton" [attr.aria-expanded]="caseOuverte() === place.id" (click)="ouvrirCase.emit(place.id)">
               Changer de cours<span class="visuellement-cache"> : {{ c.sigle }}</span>
             </button>
@@ -81,13 +81,33 @@
             }
           }
         </li>
+      } @else if (seCoche(e.emplacement!.section)) {
+        @let vide = e.emplacement!;
+        @let direct = casesLibres().has(vide.id);
+        <li>
+          <button
+            type="button"
+            class="fiche"
+            [attr.data-case]="vide.id"
+            [attr.aria-pressed]="direct ? false : null"
+            [attr.aria-expanded]="direct ? null : caseOuverte() === vide.id"
+            (click)="ouvrirCase.emit(vide.id)"
+          >
+            <span class="sigle">{{ nomCase(vide) }}</span>
+            @if (vide.credits !== null) {
+              <span class="details">{{ vide.credits }} cr.</span>
+            }
+            @if (!direct) {
+              <span class="titre">Voir les cours possibles</span>
+            }
+          </button>
+        </li>
       } @else {
         <li>
           <app-case
             [place]="e.emplacement!"
             [ouverte]="caseOuverte() === e.emplacement!.id"
             [autre]="casesAutres().has(e.emplacement!.cle)"
-            [libre]="casesLibres().has(e.emplacement!.cle)"
             (ouvrir)="ouvrirCase.emit($event)"
           />
         </li>

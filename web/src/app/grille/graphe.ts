@@ -20,9 +20,9 @@ import { Icone } from '../commun/icone';
 import { SourceLien } from '../commun/source';
 import type { ChoixGrille, Mode } from '../parcours/parcours';
 import { MouvementService } from '../mouvement/mouvement';
-import type { CoursAffiche, GrilleAffichee } from './auChoix';
+import { type CoursAffiche, type Emplacement, type GrilleAffichee, seCoche } from './auChoix';
 import { CaseARemplir } from './case';
-import { type Arete, disposer, estStage, lignesDesRangees, MESURES, mesurer, trimestresDe } from './disposition';
+import { type Arete, disposer, estStage, lignesDesRangees, MESURES, mesurer, titreSection, trimestresDe } from './disposition';
 import { type Avertissement, modeDe } from './regles';
 import { NOM_MODE, phraseExigences } from './textes';
 
@@ -64,8 +64,10 @@ export class GrapheGrille {
   /** La case dont les cours sont affichés à côté, et celles d'une autre orientation que la commencée. */
   readonly caseOuverte = input<string | null>(null);
   readonly casesAutres = input<ReadonlySet<string>>(new Set());
-  /** Les cases où un clic met un cours libre en échange. */
+  /** Les emplacements qu'un clic coche tout de suite, sans choisir de cours. */
   readonly casesLibres = input<ReadonlySet<string>>(new Set());
+  /** Les cases qui acceptent n'importe quel cours de l'université d'accueil. */
+  readonly horsPoly = input<ReadonlySet<string>>(new Set());
   readonly clic = output<string>();
   /** Un clic sur le titre d'une colonne : les cours du trimestre. */
   readonly clicTrimestre = output<string[]>();
@@ -133,6 +135,8 @@ export class GrapheGrille {
 
   protected readonly jamais = jamaisAuContrat;
   protected readonly stage = estStage;
+  protected readonly seCoche = seCoche;
+  protected readonly nomCase = ({ section, cle }: Emplacement): string => (this.horsPoly().has(cle) ? 'Cours libre' : titreSection(section));
   protected readonly nomMode = NOM_MODE;
 
   constructor() {
@@ -243,13 +247,18 @@ export class GrapheGrille {
   /** Lue après le nom du bouton (son texte visible, puis son état), et affichée au survol : exigences, avertissement, règle de l'échange. */
   protected description(cours: CoursAffiche): string {
     return [
-      cours.libre ? 'Tu choisiras ce cours à l’étape Correspondance' : phraseExigences(cours) || 'Aucun préalable',
+      this.exigences(cours),
       this.averti().has(cours.sigle) ? 'Avertissement : exigence non respectée' : '',
       jamaisAuContrat(cours) ? 'Jamais admissible en échange' : '',
       cours.case ? 'Un clic le retire' : '',
     ]
       .filter(Boolean)
       .join('. ');
+  }
+
+  private exigences(cours: CoursAffiche): string {
+    if (cours.sansCours) return this.modeDe(cours.sigle) === 'echange' ? 'Tu choisiras ce cours à l’étape Correspondance' : 'Déjà complété';
+    return phraseExigences(cours) || 'Aucun préalable';
   }
 
   /** Sous le titre : crédits non publiés, puis ce que les lignes ne montrent pas. */

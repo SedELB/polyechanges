@@ -19,7 +19,7 @@
       <section class="ton-choix" aria-labelledby="ton-choix">
         <h3 id="ton-choix">Ton choix&nbsp;: {{ cours.sigle }}</h3>
         <p>{{ cours.libre ? 'N’importe quel cours de ton université d’accueil.' : cours.titre }}</p>
-        @if (!cours.libre) {
+        @if (!cours.sansCours) {
           <fieldset>
             <legend class="visuellement-cache">{{ cours.sigle }}, dans ta grille</legend>
             @for (e of etats; track e.libelle) {

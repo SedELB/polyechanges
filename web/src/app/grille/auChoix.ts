@@ -24,6 +24,8 @@ export interface CoursAffiche extends CoursGrille {
   sansComparaison?: true;
   /** Un cours libre : n'importe quel cours de l'université d'accueil, à choisir une fois l'université connue. */
   libre?: true;
+  /** Une case cochée sans dire quel cours : elle compte ses crédits, et porte un nom à la place d'un sigle. */
+  sansCours?: true;
 }
 
 export interface GrilleAffichee extends Omit<Grille, 'cours'> {
@@ -214,17 +216,27 @@ export function poser(choix: ChoixGrille, c: Pick<CaseGrille, 'cle'>, cours: Cou
 
 /** Un cours libre n'a pas de sigle à Poly : ce nom en tient lieu, avec le rang de sa case parmi celles qui l'acceptent. */
 const SIGLE_LIBRE = /^Cours libre \d+$/;
+/** Le nom d'une case cochée sans dire quel cours. */
+const SANS_COURS = /^(Cours libre \d+|Cours au choix \d+|Projet intégrateur)$/;
 
-/** Met un cours libre dans un emplacement. Il n'existe qu'en échange : son cours d'accueil se choisit plus tard. */
-export function poserLibre(
+/** Vrai pour une case qui se coche comme un cours : tout, sauf la concentration et les orientations, où le cours compte. */
+export const seCoche = ({ type }: Pick<SectionVide, 'type'>): boolean => type === 'choix' || type === 'projet-integrateur';
+
+/** Coche une case sans dire quel cours. En échange, seul un cours libre le permet : les autres se comparent, donc se choisissent. */
+export function cocherCase(
   choix: ChoixGrille,
   cases: readonly CaseGrille[],
   grille: GrilleAffichee,
-  place: Pick<Emplacement, 'id' | 'cle' | 'rang'>,
+  place: Pick<Emplacement, 'id' | 'cle' | 'rang' | 'section'>,
+  mode: 'complete' | 'echange',
 ): { sigle: string; choix: ChoixGrille } {
-  const acceptent = emplacementsDe(grille).filter((e) => cases.some((c) => c.libre && c.cle === e.cle));
-  const sigle = `Cours libre ${acceptent.findIndex((e) => e.id === place.id) + 1}`;
-  return { sigle, choix: placer(choix, place.cle, sigle, true, place.rang) };
+  const estCaseLibre = (cle: string): boolean => cases.some((c) => c.libre && c.cle === cle);
+  const libre = estCaseLibre(place.cle);
+  const pareilles = emplacementsDe(grille).filter((e) => e.section.type === 'choix' && estCaseLibre(e.cle) === libre);
+  const rang = pareilles.findIndex((e) => e.id === place.id) + 1;
+  const sigle = place.section.type === 'projet-integrateur' ? 'Projet intégrateur' : `Cours ${libre ? 'libre' : 'au choix'} ${rang}`;
+  const pose = placer(choix, place.cle, sigle, mode === 'echange', place.rang);
+  return { sigle, choix: mode === 'complete' ? { ...pose, dejaCompletes: [...pose.dejaCompletes, sigle] } : pose };
 }
 
 /** Vide les emplacements de ces cours, sans déplacer les autres. */
@@ -267,12 +279,13 @@ export function grilleAvecChoix(grille: Grille, options: FichierOptions, choix: 
     const cle = cleCase(section);
     for (const [rang, sigle] of (choix.auChoix?.[cle] ?? []).entries()) {
       if (cours.some((c) => c.sigle === sigle)) continue;
-      if (SIGLE_LIBRE.test(sigle)) {
-        // Retiré de l'échange, il n'est plus rien : sa case redevient vide.
-        if (!choix.aFaireEnEchange.includes(sigle)) continue;
+      if (SANS_COURS.test(sigle)) {
+        // Décochée, elle n'est plus rien : la case redevient vide.
+        const enEchange = choix.aFaireEnEchange.includes(sigle);
+        if (!enEchange && !choix.dejaCompletes.includes(sigle)) continue;
         cours.push({
-          sigle, titre: 'À choisir là-bas', credits: creditsDe(section, rang), heures: null, prealables: [], corequis: [],
-          position: positionDe(section, rang), source: options.source, case: cle, rang, libre: true,
+          sigle, titre: enEchange ? 'À choisir là-bas' : '', credits: creditsDe(section, rang), heures: null, prealables: [], corequis: [],
+          position: positionDe(section, rang), source: options.source, case: cle, rang, sansCours: true, ...(SIGLE_LIBRE.test(sigle) && { libre: true as const }),
         });
         continue;
       }
