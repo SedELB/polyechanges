@@ -48,7 +48,7 @@ Mesures du 24 décembre 2026, après la refonte visuelle, avec les données de K
 | Divulgation progressive | Avis, raison et bouton d'abord ; notions, crédits, heures et équivalences très faibles sur demande | `correspondance.spec.ts`, `equivalences.spec.ts` | ✔ |
 | **Retour et interactions** | | | |
 | Affordance | Boutons, liens et cartes distincts ; contours à 3:1 | `jetons.test.ts` | ✔ |
-| Chargement | Squelette à la forme du contenu, après 150 ms ; en-tête présent avant Angular | Lecture ralentie de 3,5 s | ✔ |
+| Chargement | Squelette à la forme du contenu, après 150 ms ; en-tête présent avant Angular ; un fichier ajouté montre où en est sa lecture | Lecture ralentie de 3,5 s ; `dossier.spec.ts` | ✔ |
 | Micro-interactions | Survol, appui et focus sur chaque contrôle | Essai à la souris et au clavier | ◐ |
 | Erreurs | Ce qui s'est passé, « Réessayer », détail technique replié | Panne simulée ; `correspondance.spec.ts` | ✔ |
 | Confirmation et annulation | « Annuler » (et Ctrl+Z) après chaque changement ; confirmation avant de tout effacer | `messages.spec.ts`, `accueil.spec.ts` | ✔ |
@@ -66,7 +66,7 @@ Mesures du 24 décembre 2026, après la refonte visuelle, avec les données de K
 | Cibles | 44 px, y compris les liens de source (zone élargie) et les repères du globe vu de loin ; de près, 26 px entre deux repères | Mesure de chaque contrôle | ✔ |
 | Clavier | Tout le parcours ; focus jamais caché | Essai avec de vraies touches et mesure automatique | ✔ |
 | ARIA | HTML natif d'abord ; focus sur le titre à chaque étape ; changements annoncés | `app.spec.ts`, `axe-core` | ✔ |
-| Mouvement réduit | Toutes les animations coupées | Durée maximale mesurée : 0,01 ms | ✔ |
+| Mouvement réduit | Toutes les animations coupées, selon l'appareil ou le réglage du site | Durée maximale mesurée : 0,01 ms ; `mouvement.spec.ts` | ✔ |
 | Textes alternatifs | Globe et plan décrits, doublés d'une liste ou de texte | `axe-core` | ✔ |
 | **Navigation** | | | |
 | Fil d'Ariane | Programme, cohorte et université, chacun mène où le changer | `app.spec.ts` | ✔ |
@@ -97,6 +97,7 @@ Mesures du 24 décembre 2026, après la refonte visuelle, avec les données de K
 - Aucune bibliothèque d'animation : CSS, transitions de vue du navigateur et `animate.leave` d'Angular. Là où le navigateur ne sait
   pas faire, l'écran change d'un coup et tout marche.
 - `MouvementService.reduit` dit au code si le mouvement est réduit : pas d'attente, pas de transition, pas d'effet du pointeur.
+  Il l'écrit aussi sur la page (`<html data-mouvement>`) : les feuilles de style lisent ce mot, jamais `prefers-reduced-motion`.
 - `GuideService.laisserVoir` laisse voir un choix avant d'ouvrir la suite. Si la personne part ailleurs, change ses choix ou ouvre une
   fenêtre pendant ce temps, la suite ne s'ouvre pas.
 - Un `view-transition-name` ne va qu'à un seul élément : porté deux fois, le navigateur annule tout le passage.
