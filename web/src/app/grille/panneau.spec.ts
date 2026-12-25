@@ -328,6 +328,9 @@ describe('un cours choisi, dans la suite du parcours', () => {
     ]);
     await m.cliquer(m.element.querySelector<HTMLElement>('app-cours-libres li button'));
     expect(TestBed.inject(ParcoursService).retenus()).toEqual({ 'Cours libre 1': 'h3' });
+    // Le cours suivant s'ouvre tout seul ; en revenant, celui qui est retenu n'est plus proposé.
+    expect(texte(m.element.querySelector('.col-detail h2'))).toContain('EXM1000');
+    await m.cliquer([...m.element.querySelectorAll<HTMLElement>('.retirable a')][1]);
     expect(cours()).toHaveLength(1);
     expect([...m.element.querySelectorAll('.retirable a')].map(texte)[1]).toBe('Cours libre 1 H3 Cours hôte d’exemple 3 Retenu');
     await m.cliquer(m.element.querySelector<HTMLElement>('button[aria-label="Retirer Cours libre 1 de l’échange"]'));

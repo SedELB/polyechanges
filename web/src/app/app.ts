@@ -7,6 +7,7 @@ import { ZoneMessage } from './commun/messages';
 import { CompteService } from './compte/compte';
 import { ETAPES } from './etapes/etapes';
 import { DossierService } from './parcours/dossier';
+import { GuideService } from './parcours/guide';
 import { ThemeService } from './theme/theme';
 
 const SANS_FIL = ['/', '/connexion', '/demandes', '/confidentialite'];
@@ -33,11 +34,13 @@ export class App {
   protected readonly avecFil = computed(() => !SANS_FIL.includes(this.chemin() ?? '/'));
 
   constructor() {
+    const guide = inject(GuideService);
     const abonnement = inject(Router).events.subscribe((e) => {
       if (!(e instanceof NavigationEnd)) return;
       const chemin = e.urlAfterRedirects.split('?')[0];
       const avant = this.chemin();
       this.chemin.set(chemin);
+      guide.noter(e.urlAfterRedirects);
       // Changement d'écran (pas la première page, ni un choix dans la même page) : haut de page et focus sur le titre.
       if (avant !== null && avant !== chemin) this.annoncerEcran();
     });

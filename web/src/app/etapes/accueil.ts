@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, viewChild } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { QUI_DECIDE } from '@shared/mvp';
 import { MessagesService } from '../commun/messages';
 import { SourceLien } from '../commun/source';
@@ -8,10 +8,11 @@ import { CompteService } from '../compte/compte';
 import { FichiersService } from '../demande/fichiers';
 import { DonneesService } from '../donnees/donnees';
 import { DossierService } from '../parcours/dossier';
+import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 import { ETAPES } from './etapes';
 
-/** Page d'accueil : ce que fait l'outil, ses limites, et « Commencer » ou « Reprendre ». */
+/** Page d'accueil : ce que fait l'outil, et « Commencer » ou « Reprendre » là où on s'était arrêté. */
 @Component({
   selector: 'app-accueil',
   imports: [RouterLink, SourceLien],
@@ -30,23 +31,22 @@ export class EtapeAccueil {
   protected readonly etapes = ETAPES;
   protected readonly quiDecide = QUI_DECIDE;
   protected readonly entame = computed(() => this.parcours.profil().programme !== null || this.dossier.faites().size > 0);
-  /** La première étape qui reste à faire. */
-  protected readonly prochaine = computed(() => ETAPES.find((e) => !this.dossier.faites().has(e.chemin)) ?? ETAPES[0]);
+  private readonly guide = inject(GuideService);
+  private readonly routeur = inject(Router);
+  /** Là où l'étudiant s'était arrêté ; sinon la première étape qui reste à faire. */
+  protected readonly depart = computed(() => {
+    const reprise = this.entame() ? this.guide.reprise() : null;
+    const etape = ETAPES.find((e) => (reprise ? reprise.split('?')[0] === `/${e.chemin}` : !this.dossier.faites().has(e.chemin))) ?? ETAPES[0];
+    return { titre: etape.titre, vers: this.routeur.parseUrl(reprise ?? `/${etape.chemin}`) };
+  });
 
-  protected readonly programmes = computed(() =>
-    this.dossier
-      .programmes()
-      .filter((p) => p.statut === 'actif')
-      .map((p) => p.nom)
-      .join(', '),
-  );
   private readonly apercu = lecture(
     () => 'apercu',
     () => this.donnees.apercu(),
   );
   protected readonly etendue = computed(() => {
     const a = donneesDe(this.apercu());
-    return a && `${a.universites} universités partenaires dans ${a.pays} pays, dont ${a.comparees} avec des cours comparés à ceux de Poly`;
+    return a && `${a.universites} universités dans ${a.pays} pays, dont ${a.comparees} aux cours déjà comparés`;
   });
 
   private readonly dialogue = viewChild.required<ElementRef<HTMLDialogElement>>('dialogue');

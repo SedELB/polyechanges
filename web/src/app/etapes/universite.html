@@ -1,5 +1,5 @@
 <div class="page">
-  <h1 class="titre" [class.replie]="ouverteAdresse()">Choisis ton université</h1>
+  <h1 class="titre" [class.replie]="ouverteAdresse()">{{ titre() }}</h1>
   @if (blocage(); as b) {
     <div class="vide">
       <h2>{{ b.titre }}</h2>
@@ -64,8 +64,8 @@
                     } @else {
                       <span class="valeur">{{ voulusTrouves(u.id) }} sur {{ voulus() }}</span><span class="detail">cours à faire</span>
                     }
-                    @if (choisie(u.id)) {
-                      <span class="choisie succes"><app-icone nom="valide" [taille]="16" />Choisie</span>
+                    @if (guide.rang(u.id); as r) {
+                      <span class="choisie succes"><app-icone nom="valide" [taille]="16" />{{ r }} choix</span>
                     }
                   </span>
                 </a>
@@ -91,20 +91,12 @@
               <p class="secondaire">{{ nomPays(u.pays) }}</p>
             </div>
             <div class="actions">
-              <button
-                type="button"
-                class="bouton"
-                [class.principal]="!choisie(u.id)"
-                [class.retenu]="choisie(u.id)"
-                [attr.aria-pressed]="choisie(u.id)"
-                (click)="basculerChoix(u.id, u.nom)"
-              >
-                @if (choisie(u.id)) {
-                  <app-icone nom="valide" [taille]="20" />Université choisie
-                } @else {
-                  Choisir cette université
-                }
-              </button>
+              @if (choisie(u.id)) {
+                <button type="button" class="bouton principal" (click)="voirCours(u.id)">Voir les cours</button>
+                <button type="button" class="bouton" (click)="retirer(u.id, u.nom)">Retirer de mes choix</button>
+              } @else {
+                <button type="button" class="bouton principal" (click)="choisir(u.id, u.nom)">{{ guide.place() ? 'Choisir cette université' : 'Essayer cette université' }}</button>
+              }
               <a class="bouton" routerLink="/comparer" [queryParams]="{ u: aComparer(u.id) }">Comparer</a>
             </div>
             <section aria-labelledby="equivalents-ici">
@@ -125,9 +117,6 @@
                     </li>
                   }
                 </ul>
-                @if (dossier.enEchange().length > dossier.aComparer().length) {
-                  <p class="petit secondaire">Tes cours libres se choisissent ensuite, parmi tous les cours d’ici.</p>
-                }
               } @else {
                 <p class="secondaire">{{ dossier.raisonNonLue(u.id) ?? 'Les cours de cette université ne sont pas encore lus, donc pas comparés.' }}</p>
               }
@@ -155,8 +144,7 @@
           </article>
         } @else {
           <div class="vide">
-            <h2>Aucune fiche ouverte</h2>
-            <p>Clique sur une université, dans la liste ou sur le globe, pour voir ses places et ses exigences.</p>
+            <h2>Choisis dans la liste ou sur le globe</h2>
           </div>
           @if (meilleures().length > 0) {
             <section aria-labelledby="meilleures">
@@ -183,11 +171,17 @@
 </div>
 
 @if (dossier.universites().length > 0 && !blocage()) {
-  <app-suite [vers]="dossier.universite() ? '/correspondance' : null" libelle="Voir les cours">
-    @if (dossier.universite(); as u) {
-      <strong>{{ u.nom }}</strong> choisie
-    } @else {
-      <span class="secondaire">Aucune université choisie</span>
-    }
-  </app-suite>
+  @if (nouveau()) {
+    <app-suite retour="/correspondance" vers="/bilan" libelle="Passer au bilan">
+      <strong>{{ guide.choix().length }}</strong> choix sur 3
+    </app-suite>
+  } @else {
+    <app-suite retour="/grille" [vers]="dossier.universite() ? '/correspondance' : null" libelle="Suivant : cours">
+      @if (dossier.universite(); as u) {
+        <strong>{{ u.nom }}</strong>
+      } @else {
+        <span class="secondaire">Aucune université choisie</span>
+      }
+    </app-suite>
+  }
 }

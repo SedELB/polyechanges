@@ -21,16 +21,6 @@ const COORDONNEES: readonly { cle: Coordonnee; libelle: string; type: 'text' | '
   selector: 'app-formulaire-contrat',
   imports: [SourceLien],
   template: `
-    @if (universites().length > 1) {
-      <div class="champ">
-        <label for="c-universite">Université</label>
-        <select id="c-universite" (change)="parcours.choisirUniversite($any($event.target).value)">
-          @for (u of universites(); track u.id) {
-            <option [value]="u.id" [selected]="u.id === parcours.universite()">{{ u.nom }}</option>
-          }
-        </select>
-      </div>
-    }
     @for (c of coordonnees; track c.cle) {
       <div class="champ">
         <label [for]="'c-' + c.cle">{{ c.libelle }}</label>
@@ -79,7 +69,7 @@ const COORDONNEES: readonly { cle: Coordonnee; libelle: string; type: 'text' | '
     }
     @if (libres().length > 0) {
       <p class="petit secondaire" id="a-nature">
-        Les deux peuvent compter dans tes crédits au choix, si la personne responsable des échanges est d’accord. Hors génie (langue, gestion, histoire…) : {{ maxHorsGenie }} crédits au plus.
+        Hors génie (langue, gestion, histoire…) : {{ maxHorsGenie }} crédits au plus.
         <app-source [source]="regleHorsGenie.source" libelle="Guide des contrats" />
       </p>
     }
@@ -119,7 +109,7 @@ const COORDONNEES: readonly { cle: Coordonnee; libelle: string; type: 'text' | '
         </p>
       </div>
     }
-    <p class="petit secondaire">{{ compte.ouvert() ? 'Tes coordonnées sont gardées dans ton compte.' : 'Tes coordonnées restent dans ce navigateur.' }}</p>
+    <p class="petit secondaire">{{ compte.ouvert() ? 'Gardé dans ton compte.' : 'Gardé dans ce navigateur.' }}</p>
   `,
   styles: `
     :host {
@@ -152,10 +142,6 @@ export class FormulaireContrat {
   private readonly quittes = signal<ReadonlySet<ChampRequis>>(new Set());
   protected readonly lues = computed(() => erreurs(this.contrat()));
 
-  protected readonly universites = computed(() => {
-    const ids = this.parcours.universitesRetenues();
-    return this.dossier.universites().filter((u) => ids.includes(u.id));
-  });
   protected readonly libres = computed(() => this.contrat().lignes.filter((l) => l.libre));
   protected readonly orientation = computed(() => this.libres().some((l) => this.parcours.demande().natures[l.cle] === 'orientation'));
   /** Les cours dont l'université ne publie pas les crédits : le champ reste là une fois rempli. */

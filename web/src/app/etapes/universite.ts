@@ -11,6 +11,7 @@ import { MessagesService } from '../commun/messages';
 import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
 import { DossierService, nomPays } from '../parcours/dossier';
+import { GuideService, RANGS } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 import { Globe } from '../universite/globe';
 
@@ -38,11 +39,16 @@ export class EtapeUniversite {
   private readonly routeur = inject(Router);
   private readonly route = inject(ActivatedRoute);
   protected readonly dossier = inject(DossierService);
+  protected readonly guide = inject(GuideService);
 
   protected readonly filtres = filtresAdresse();
   protected readonly premieres = PREMIERES;
 
   protected readonly blocage = this.dossier.avantUniversite;
+
+  /** Vrai quand on vient chercher un deuxième ou un troisième choix (`?choix=2`) : la fiche du premier reste fermée. */
+  protected readonly nouveau = computed(() => this.filtres.lire('choix') !== null && this.guide.place() && this.guide.choix().length > 0);
+  protected readonly titre = computed(() => (this.nouveau() ? `Choisis ton ${RANGS[this.guide.choix().length]} choix` : 'Choisis ton université'));
 
   /** Le pays de l'adresse, s'il est dans la liste. */
   protected readonly pays = computed(() => this.optionsPays().find((p) => p.valeur === this.filtres.lire('pays'))?.valeur ?? null);
@@ -103,7 +109,7 @@ export class EtapeUniversite {
   /** La fiche ouverte est dans l'adresse (`?fiche=`) : le bouton Retour du navigateur la referme. */
   protected readonly ouverteAdresse = toSignal(this.route.queryParamMap.pipe(map((q) => q.get('fiche'))), { initialValue: null });
   protected readonly fiche = computed(() => {
-    const id = this.ouverteAdresse() ?? this.parcours.universite();
+    const id = this.ouverteAdresse() ?? (this.nouveau() ? null : this.parcours.universite());
     return this.dossier.universites().find((u) => u.id === id) ?? null;
   });
 
@@ -170,13 +176,28 @@ export class EtapeUniversite {
   }
 
   protected choisie(id: string): boolean {
-    return this.parcours.universite() === id;
+    return this.parcours.universite() === id || this.guide.rang(id) !== null;
   }
 
-  protected basculerChoix(id: string, nom: string): void {
-    const avant = this.parcours.photo();
-    const retire = this.choisie(id);
-    this.parcours.choisirUniversite(retire ? null : id);
-    this.messages.dire(retire ? `${nom} retirée` : `${nom} choisie`, () => this.parcours.restaurer(avant));
+  /** Choisir une université finit l'étape : ses cours s'ouvrent. */
+  protected async choisir(id: string, nom: string): Promise<void> {
+    const annuler = this.guide.choisir(id);
+    const rang = this.guide.rang(id);
+    await this.routeur.navigate(['/correspondance']);
+    this.messages.dire(rang ? `${nom} : ${rang} choix` : `${nom} : essai, hors de tes choix`, () => {
+      annuler();
+      void this.routeur.navigate(['/universite'], { queryParams: { fiche: id } });
+    });
+  }
+
+  protected voirCours(id: string): void {
+    this.parcours.choisirUniversite(id);
+    void this.routeur.navigate(['/correspondance']);
+  }
+
+  protected retirer(id: string, nom: string): void {
+    this.messages.dire(`${nom} retirée`, this.guide.retirer(id));
+    // Le bouton cliqué disparaît : le focus reste dans la fiche.
+    this.titreFiche()?.nativeElement.focus();
   }
 }

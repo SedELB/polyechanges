@@ -2,26 +2,12 @@
   <div class="intro" [class.replie]="coursAdresse() && listes()">
     <div>
       <h1>Choisis tes cours d’accueil</h1>
-      <p class="secondaire">Pour chacun de tes cours, retiens celui que tu veux suivre là-bas.</p>
     </div>
     <app-aide libelle="Comment ces cours sont-ils choisis ?">
-      <p>
-        <strong>1. Un calcul</strong> compare les descriptions et repère les cours les plus proches de chacun des tiens.
-      </p>
-      <p>
-        <strong>2. Une relecture</strong>&nbsp;: une intelligence artificielle lit les deux descriptions sans voir le résultat du calcul.
-        Son avis décide de l’ordre. Chaque équivalence proposée a été lue deux fois, et l’avis le plus sévère est gardé. À avis égal, un cours donné en 2026
-        passe avant un cours qui est seulement au catalogue.
-      </p>
-      <p>
-        <strong>Équivalence faible</strong>&nbsp;: même domaine, mais le contenu principal diffère. C’est aussi l’avis donné quand la description
-        d’un cours n’est pas disponible&nbsp;: seuls les titres sont comparés. <strong>Très faible</strong>&nbsp;: le cours le plus proche ici, avec ce
-        qui lui manque.
-      </p>
-      <p>
-        <strong>Le %</strong> est la part des notions du cours de Poly que le calcul a repérées. Il est souvent bas quand la
-        description du cours d’accueil est courte.
-      </p>
+      <p><strong>Un calcul</strong> trouve les descriptions les plus proches des tiennes.</p>
+      <p><strong>Une intelligence artificielle</strong> relit chaque paire deux fois&nbsp;; l’avis le plus sévère est gardé.</p>
+      <p><strong>Faible</strong>&nbsp;: même domaine, autre contenu, ou pas de description. <strong>Très faible</strong>&nbsp;: presque rien en commun.</p>
+      <p><strong>Le %</strong>&nbsp;: la part des notions de ton cours que le calcul a repérées.</p>
     </app-aide>
   </div>
 
@@ -84,7 +70,6 @@
           @if (l.recommandes.length > 0) {
             <section aria-labelledby="recommandes">
               <h2 id="recommandes">Recommandés ici</h2>
-              <p class="petit secondaire">Ces cours ont un bon équivalent à Poly, qui entre dans ta grille.</p>
               <ul class="liste">
                 @for (r of recommandesVisibles(); track r.cours.sigle) {
                   <li>
@@ -116,10 +101,7 @@
           @if (detail(); as d) {
             <h2 #titreDetail tabindex="-1">{{ d.cours.libre ? 'Choisis ton ' + d.cours.sigle.toLowerCase() : 'Pour ' + d.cours.sigle + ', ' + d.cours.titre }}</h2>
             @if (d.cours.libre) {
-              <p class="secondaire">
-                {{ dossier.offre() ? 'Tous les cours d’ici ouverts aux étudiants de bac en échange' : 'Les cours d’ici que nous avons lus' }}, sans ceux qui
-                valent déjà un cours de ta grille. Vérifie que le tien se donne pendant ton échange.
-              </p>
+              <p class="secondaire">Vérifie qu’il se donne pendant ton échange.</p>
               <app-cours-libres [cours]="coursLibres()" [offre]="dossier.offre()" [retenu]="d.retenuLibre" (retenir)="retenirLibre(d.cours.sigle, $event)" />
             } @else if (d.premiere; as p) {
               @for (x of [p]; track x.sigle + x.coursHote) {
@@ -128,10 +110,7 @@
             } @else {
               <div class="vide">
                 <h3>{{ d.raison ?? 'Pas encore comparé ici' }}</h3>
-                @if (d.raison) {
-                  <p>Aucune correspondance n’est calculée pour ce cours.</p>
-                } @else {
-                  <p>Les descriptions des cours de cette université manquent encore pour ce cours.</p>
+                @if (!d.raison) {
                   <a class="bouton" routerLink="/equivalences" [queryParams]="{ cours: d.cours.sigle }">Voir où il a un équivalent</a>
                 }
               </div>
@@ -139,9 +118,6 @@
             @for (g of d.groupes; track g.cle) {
               <details class="groupe" [open]="g.ouvert">
                 <summary>{{ g.titre }} ({{ g.paires.length }})</summary>
-                @if (g.explication) {
-                  <p class="secondaire">{{ g.explication }}</p>
-                }
                 <ul>
                   @for (p of g.paires; track p.coursHote) {
                     <li>
@@ -183,9 +159,15 @@
 </div>
 
 @if (listes()) {
-  <app-suite vers="/bilan" libelle="Voir mon bilan">
-    <strong>{{ dossier.nombreRetenus() }}</strong> cours retenu{{ dossier.nombreRetenus() > 1 ? 's' : '' }},
-    {{ dossier.creditsRetenus() }} crédits
+  <app-suite retour="/universite" [agit]="dossier.nombreRetenus() > 0" [libelle]="guide.apresCours().libelle" (action)="guide.continuer()">
+    @if (dossier.nombreRetenus() > 0) {
+      <strong>{{ dossier.nombreRetenus() }}</strong> cours retenu{{ dossier.nombreRetenus() > 1 ? 's' : '' }}, {{ dossier.creditsRetenus() }} crédits
+    } @else {
+      <span class="secondaire">Retiens au moins un cours</span>
+    }
+    @if (dossier.nombreRetenus() > 0 && guide.apresCours().vers !== '/bilan') {
+      <a cote class="bouton bilan" routerLink="/bilan">Passer au bilan</a>
+    }
   </app-suite>
 }
 

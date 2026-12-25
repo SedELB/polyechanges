@@ -5,11 +5,11 @@ import { Icone } from '../commun/icone';
 import { aujourdhui, enClair } from '../commun/jour';
 import { MessagesService } from '../commun/messages';
 import { DossierService, nomPays } from '../parcours/dossier';
+import { RANGS } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 import { CompteService } from './compte';
 import { type DemandeGardee, essayees, MAX_CHOIX, periodeDe } from './modele';
 
-const RANG = ['1er', '2e', '3e'];
 /** Les branches : de la ligne vers chaque destination (au milieu de sa rangée), puis de chaque destination vers la ligne. */
 const HAUTEURS = [50, 150, 250];
 const ALLER = HAUTEURS.map((y) => `M0 150H20C60 150 40 ${y} 100 ${y}`);
@@ -130,7 +130,7 @@ export class PlanDemande {
   private readonly injecteur = inject(Injector);
   private readonly racine = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  protected readonly rang = RANG;
+  protected readonly rang = RANGS;
   protected readonly aller = ALLER;
   protected readonly retour = RETOUR;
   protected readonly max = MAX_CHOIX;

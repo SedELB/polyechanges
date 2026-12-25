@@ -18,6 +18,7 @@ import { type CoursAffiche, poser, retirer } from '../grille/auChoix';
 import { titreSection } from '../grille/disposition';
 import { basculer } from '../grille/regles';
 import { DossierService } from '../parcours/dossier';
+import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 
 /** Pourquoi un cours de Poly n'est comparé à aucun cours, ou `null`. */
@@ -60,6 +61,7 @@ export class EtapeCorrespondance {
   private readonly parcours = inject(ParcoursService);
   private readonly messages = inject(MessagesService);
   protected readonly dossier = inject(DossierService);
+  protected readonly guide = inject(GuideService);
 
   protected readonly cle = this.parcours.cleGrille;
   protected readonly idUniversite = this.parcours.universite;
@@ -169,10 +171,9 @@ export class EtapeCorrespondance {
       raison,
       premiere: premiere ?? null,
       groupes: [
-        { titre: 'Autres équivalences possibles', explication: '', paires: autres.filter((p) => equivalents.includes(p)), ouvert: true },
+        { titre: 'Autres équivalences possibles', paires: autres.filter((p) => equivalents.includes(p)), ouvert: true },
         {
           titre: 'Équivalences très faibles',
-          explication: 'Ces cours n’ont presque rien en commun avec le tien.',
           paires: autres.filter((p) => tresFaibles.includes(p)),
           ouvert: false,
         },
@@ -240,13 +241,43 @@ export class EtapeCorrespondance {
     this.titreMesCours()?.nativeElement.focus();
   }
 
+  /** Les cours qui attendent un cours d'accueil et peuvent en recevoir un ici. */
+  private readonly aChoisir = computed(() => (this.listes()?.mesCours ?? []).filter((l) => !l.retenu && (l.cours.libre || l.meilleur !== null)).map((l) => l.cours.sigle));
+
+  /**
+   * Retient un cours d'accueil, puis ouvre le cours suivant de la liste ; après le dernier, passe au prochain choix d'université
+   * ou au bilan. Changer un cours déjà retenu ne fait pas avancer.
+   */
+  private async poursuivre(sigle: string, id: string, avant: ReturnType<ParcoursService['photo']>, change: boolean): Promise<void> {
+    const code = this.hote(id)?.code ?? id;
+    const nom = this.nomUniversite();
+    const annuler = (): void => {
+      this.parcours.restaurer(avant);
+      if (!change) void this.routeur.navigate(['/correspondance'], { queryParams: { cours: sigle } });
+    };
+    const ordre = (this.listes()?.mesCours ?? []).map((l) => l.cours.sigle);
+    const restent = this.aChoisir();
+    const suivant = restent.find((s) => ordre.indexOf(s) > ordre.indexOf(sigle)) ?? restent[0];
+    if (!change && suivant) await this.routeur.navigate([], { queryParams: { cours: suivant } });
+    else if (!change && this.dossier.chargeAtteinte()) {
+      await this.guide.continuer();
+      this.messages.dire(`${nom} : tes cours sont choisis`, annuler);
+      return;
+    }
+    this.messages.dire(`${code} retenu pour ${sigle}`, annuler);
+  }
+
   /** Retient un cours d'accueil pour un cours libre, ou enlève celui qui l'est. */
   protected retenirLibre(sigle: string, id: string): void {
     const avant = this.parcours.photo();
-    const enleve = this.parcours.retenus()[sigle] === id;
-    this.parcours.retenir(sigle, enleve ? null : id);
-    const code = this.hote(id)?.code ?? id;
-    this.messages.dire(enleve ? `${code} n’est plus retenu` : `${code} retenu pour ${sigle}`, () => this.parcours.restaurer(avant));
+    const actuel = this.parcours.retenus()[sigle];
+    if (actuel === id) {
+      this.parcours.retenir(sigle, null);
+      this.messages.dire(`${this.hote(id)?.code ?? id} n’est plus retenu`, () => this.parcours.restaurer(avant));
+    } else {
+      this.parcours.retenir(sigle, id);
+      void this.poursuivre(sigle, id, avant, actuel !== undefined);
+    }
     // Le bouton cliqué disparaît avec sa ligne : le focus reste dans le détail.
     this.titreDetail()?.nativeElement.focus();
   }
@@ -256,13 +287,12 @@ export class EtapeCorrespondance {
     const g = this.dossier.grille();
     if (!g) return;
     const avant = this.parcours.photo();
-    const code = this.hote(p.coursHote)?.code ?? p.coursHote;
-    const annuler = () => this.parcours.restaurer(avant);
     if (this.estRetenu(p)) {
       this.parcours.retenir(p.sigle, null);
-      this.messages.dire(`${code} n’est plus retenu`, annuler);
+      this.messages.dire(`${this.hote(p.coursHote)?.code ?? p.coursHote} n’est plus retenu`, () => this.parcours.restaurer(avant));
       return;
     }
+    const change = p.sigle in this.parcours.retenus();
     const choix = this.dossier.choix();
     const place = this.listes()?.recommandes.find((r) => r.cours.sigle === p.sigle)?.place;
     if (place) {
@@ -273,6 +303,6 @@ export class EtapeCorrespondance {
       this.parcours.majChoix(r.choix);
     }
     this.parcours.retenir(p.sigle, p.coursHote);
-    this.messages.dire(`${code} retenu pour ${p.sigle}`, annuler);
+    void this.poursuivre(p.sigle, p.coursHote, avant, change);
   }
 }
