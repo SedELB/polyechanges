@@ -30,6 +30,9 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
 - **Plusieurs cours à la fois dans « Équivalences »**, à la demande de l'utilisateur, pour choisir avant de commencer. Les cours
   cochés sont dans l'adresse (`?avec=A,B`) ; les universités qui en couvrent le plus viennent d'abord. Un même cours d'accueil ne
   compte que pour un seul cours de Poly : sinon « 3 sur 3 » serait faux.
+- **« Commencer avec ces cours »** les met « À faire en échange » dans la grille, sans les recocher ; sans profil, l'étape Profil d'abord. Un
+  cours hors de la grille prend la première case libre qui l'accepte, et l'orientation personnalisée seulement si rien d'autre ne va. Un
+  cours déjà fait le reste. Le message dit ce qui n'a pas trouvé de place, et tout s'annule.
 - **Les animations jouent dès l'arrivée**, à la demande de l'utilisateur, même sur un appareil qui les coupe. Le site le dit une fois, avec un
   bouton pour les couper ; le menu du profil propose Toujours, Jamais ou Comme mon appareil. Cette décision remplace celle du même jour.
 - **Le globe tourne sans arrêt.** Il s'arrête sous la main, pour un pays ou une fiche à découvrir, puis repart. L'université choisie montre sa

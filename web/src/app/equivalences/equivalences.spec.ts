@@ -5,6 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { GRILLE, GRILLE_LOURDE } from '../../testing/donnees-exemple';
 import { type Depart, monter, texte } from '../../testing/monter';
 import { FICHIERS_EXEMPLE } from '../../testing/servir';
+import { MessagesService } from '../commun/messages';
+import { GuideService } from '../parcours/guide';
 import { CLE_UNIVERSITE } from '../parcours/parcours';
 import { Equivalences } from './equivalences';
 
@@ -208,12 +210,28 @@ describe('Équivalences par cours', () => {
       expect(texte(element.querySelector('.col-detail h2'))).toContain('EXM1000');
     });
 
+    it('commence la demande avec les cours cochés : la grille d’abord, ou le profil s’il manque', async () => {
+      const avec = await ouvrir({ adresse: 'avec=EXM1000,EXM2000' });
+      await avec.cliquer(avec.bouton('Commencer avec ces cours'));
+      expect(avec.adresse()).toBe('/grille');
+      expect(TestBed.inject(GuideService).prevus()).toEqual(['EXM1000', 'EXM2000']);
+      TestBed.resetTestingModule();
+      const sans = await ouvrir({ adresse: 'avec=EXM1000,EXM2000', profil: false });
+      await sans.cliquer(sans.bouton('Commencer avec ces cours'));
+      expect(sans.adresse()).toBe('/profil');
+      expect(TestBed.inject(MessagesService).courant()?.texte).toContain('tes 2 cours y seront cochés');
+      TestBed.resetTestingModule();
+      const suite = await ouvrir({ adresse: 'avec=EXM1000,EXM2000', ...PRET });
+      expect(suite.bouton('Ajouter à mon échange')).not.toBeNull();
+    });
+
     it('un cours ouvert seul ramène aux cours cochés', async () => {
       const { element, bouton, cliquer, universites } = await ouvrir({ adresse: 'avec=EXM1000,EXM2000,EXM9999&cours=EXM1000' });
       expect(texte(element.querySelector('.col-detail h2'))).toContain('EXM1000');
       await cliquer(element.querySelector<HTMLElement>('.ensemble'));
       expect(universites()).toHaveLength(2);
       expect(bouton('Décocher')).toBeNull();
+      expect(bouton('Commencer avec ces cours')).not.toBeNull();
     });
 
     it('suit les filtres, et choisit une université', async () => {

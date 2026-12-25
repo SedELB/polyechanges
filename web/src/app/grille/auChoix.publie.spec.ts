@@ -1,8 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { type CouvertureUniversite, developper, type FichierCorrespondancesAbrege, type FichierOptions, type Grille, placeDe } from '@shared/mvp';
+import { type CouvertureUniversite, type CoursPolyResume, developper, type FichierCorrespondancesAbrege, type FichierOptions, type Grille, placeDe } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
 import { CHOIX_VIDE, concentrationRetiree } from '../parcours/parcours';
+import { prendre } from './prendre';
 import { casesDe, coursDe, emplacementsDe, estLibre, etatOption, grilleAvecChoix, poser } from './auChoix';
 import { disposer, trimestresDe } from './disposition';
 
@@ -15,6 +16,15 @@ const grilles = readdirSync(join(DONNEES, 'grilles/LOG'), { recursive: true, enc
 const proposees = grilles.filter((f) => !concentrationRetiree(basename(f)));
 
 describe('les grilles publiées', () => {
+  it.each(proposees)('%s : un cours coché dans « Équivalences » trouve sa place', (fichier) => {
+    const grille = lire<Grille>(`grilles/LOG/${fichier}`);
+    const cases = casesDe(grille, options);
+    const compares = lire<CoursPolyResume[]>('equivalences.json').filter((c) => c.raison === null).map((c) => c.sigle);
+    const connus = compares.filter((s) => grille.cours.some((c) => c.sigle === s) || options.cours.some((c) => c.sigle === s));
+    expect(connus.length).toBeGreaterThan(100);
+    expect(connus.filter((s) => prendre(grille, cases, options, CHOIX_VIDE, [s]).sansPlace.length > 0)).toEqual([]);
+  });
+
   it('sont toutes là', () => expect(grilles).toHaveLength(28));
 
   it.each(grilles)('%s : chaque case se remplit, au même endroit, sans allonger la grille', (fichier) => {

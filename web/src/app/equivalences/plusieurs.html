@@ -12,9 +12,6 @@
   <app-etat-lecture [lecture]="lecture" quoi="Équivalents" />
 } @else {
   <p class="reponse" role="status">{{ reponse() }}</p>
-  @if (classees().length > 0 && dossier.avantUniversite(); as b) {
-    <p class="petit secondaire">{{ b.titre }}. <a [routerLink]="b.vers">{{ b.libelle }}</a></p>
-  }
   <ol class="universites" appFluide>
     @for (u of visibles(); track u.id) {
       <li class="carte" [style.--i]="$index">
