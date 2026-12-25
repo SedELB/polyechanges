@@ -1,7 +1,7 @@
-import { geoDistance } from 'd3-geo';
+import { geoDistance, geoOrthographic } from 'd3-geo';
 import { describe, expect, it } from 'vitest';
 import { versVecteur } from './geo';
-import { DEPART, ligneVers, troncons, vueDe } from './route';
+import { DEPART, ligneVers, resserrer, troncons, vueDe, zoomLigne } from './route';
 
 const SEOUL: [number, number] = [126.98, 37.57];
 const PARIS: [number, number] = [2.35, 48.85];
@@ -39,5 +39,24 @@ describe('la ligne de Montréal à une université', () => {
     expect(devant).toBeGreaterThan(0);
     expect(derriere).toBeGreaterThan(0);
     expect(devant + derriere).toBe(l.length);
+  });
+
+  it('le globe recule pour que la ligne la plus haute tienne dans le cadre', () => {
+    const etapes = ligneVers(SEOUL);
+    // Vue du sud : le sommet de la ligne, près du pôle, dépasse du globe.
+    const face: [number, number] = [DEPART[0], -10];
+    const large = zoomLigne(etapes, face, 100, 300, 300);
+    const serre = zoomLigne(etapes, face, 100, 105, 105);
+    expect(large).toBe(1);
+    expect(serre).toBeLessThan(1);
+    const projeter = geoOrthographic().scale(100 * serre).translate([0, 0]).rotate([-face[0], -face[1]]);
+    for (const e of etapes) for (const v of projeter(e.lngLat)!) expect(Math.abs(v * e.hauteur)).toBeLessThanOrEqual(105.001);
+  });
+
+  it('baisse la ligne qui sortirait du cadre, et seulement celle-là', () => {
+    expect(resserrer([{ dx: 0, dy: 80, hauteur: 1.2 }], 100, 100)).toBe(1);
+    const reste = resserrer([{ dx: 0, dy: -90, hauteur: 1.3 }, { dx: 10, dy: 0, hauteur: 1.1 }], 100, 100);
+    expect(90 * (1 + 0.3 * reste)).toBeCloseTo(100);
+    expect(resserrer([{ dx: 0, dy: 120, hauteur: 1.3 }], 100, 100)).toBe(0);
   });
 });
