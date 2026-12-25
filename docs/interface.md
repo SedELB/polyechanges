@@ -26,6 +26,15 @@ Mesures du 23 décembre 2026, après l'essai du site par l'utilisateur, avec les
 - parcours complet avec de vrais clics, de la grille au bilan : trimestre coché d'un clic, case remplie, pays écrit, cours retenu,
   cours retiré.
 
+Mesures du 24 décembre 2026, après la refonte visuelle, avec les données de KAIST, dans Edge :
+
+- `axe-core` 4.14.1 sur 62 états (14 écrans en clair et en sombre, à 390 et 1365 px, plus « Mes informations », le menu du profil et la
+  visite) : un seul signalement, un lien en partie sous la barre du bas selon le défilement ;
+- aucun défilement horizontal à 320, 390, 820, 1100 et 1365 px ;
+- tabulation sur 11 écrans, à 390 et 1365 px : chaque contrôle montre son focus, aucun n'est caché sous une barre ;
+- mouvement réduit : aucune animation en cours sur 12 écrans, 0,5 s après l'ouverture ;
+- passage d'un écran à l'autre dans la version de production : 16,7 ms par image, 33 ms au pire. Premier chargement : 126 ko compressés.
+
 | Critère | Ce qui est fait | Preuve | |
 |---|---|---|---|
 | **Structure** | | | |
