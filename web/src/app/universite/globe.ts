@@ -27,6 +27,7 @@ import { DEPART, type Etape, ligneVers, resserrer, troncons, vueDe, zoomLigne } 
 import {
   cadrePays,
   centre,
+  dansLeCadre,
   etendue,
   type Groupe,
   lieuxDe,
@@ -929,7 +930,8 @@ export class Globe {
     for (const { p, r } of noms) this.pile(ctx, c, p.g, r, p.g.ids, true);
 
     if (placeOuverte) {
-      const r = places.get(placeOuverte.g.ids.join()) ?? { ...demande(placeOuverte), x: placeOuverte.x + 12, y: placeOuverte.y - LIGNE_NOM / 2 - 2 };
+      const aCote = places.get(placeOuverte.g.ids.join()) ?? { ...demande(placeOuverte), x: placeOuverte.x + 12, y: placeOuverte.y - LIGNE_NOM / 2 - 2 };
+      const r = dansLeCadre(aCote, placeOuverte.y, l);
       ctx.globalAlpha = placeOuverte.clarte;
       this.point(ctx, placeOuverte.x, placeOuverte.y, 8, c.primaire, c.surface);
       this.bulle(ctx, c.primaire, c.primaire, r);
