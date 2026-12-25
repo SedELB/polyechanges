@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { abrege, CORRESPONDANCES, GRILLE_LOURDE } from '../../testing/donnees-exemple';
 import { CLE_EXEMPLE, type Depart, monter, texte } from '../../testing/monter';
 import { FICHIERS_EXEMPLE } from '../../testing/servir';
@@ -8,6 +8,7 @@ import { MessagesService } from '../commun/messages';
 import { EtapeAccueil } from '../etapes/accueil';
 import { EtapeCorrespondance } from '../etapes/correspondance';
 import { EtapeUniversite } from '../etapes/universite';
+import { MouvementService } from '../mouvement/mouvement';
 import { CLE_ETAPE, GuideService } from './guide';
 import { ParcoursService } from './parcours';
 
@@ -113,5 +114,127 @@ describe('le parcours guidé', () => {
     await monter(EtapeAccueil, { etape: 'https://exemple.org/profil' });
     expect(guide().reprise()).toBeNull();
     expect(localStorage.getItem(`polyechanges.choix`)).toContain(CLE_EXEMPLE);
+  });
+});
+
+/** Entre un choix et l'écran suivant, un instant laisse voir le choix. Ce que la personne fait pendant ce temps passe avant. */
+describe('pendant l’instant qui laisse voir un choix', () => {
+  type Ecran = Awaited<ReturnType<typeof monter>>;
+  const parcours = () => TestBed.inject(ParcoursService);
+  const aller = async (m: Ecran, url: string) => {
+    await TestBed.inject(Router).navigateByUrl(url);
+    await m.attendre();
+  };
+  const premier = (m: Ecran) => m.element.querySelector<HTMLElement>('.col-detail > app-paire .actions button');
+
+  /** Arrête le temps au choix ; `finir` le laisse passer. */
+  function arreterLeTemps(): (m: Ecran) => Promise<void> {
+    const attentes: (() => void)[] = [];
+    vi.spyOn(TestBed.inject(MouvementService), 'laisserVoir').mockImplementation(() => new Promise((fini) => attentes.push(fini)));
+    return async (m) => {
+      expect(attentes.length).toBeGreaterThan(0);
+      for (const fini of attentes.splice(0)) fini();
+      await m.attendre();
+    };
+  }
+
+  // jsdom ne dit pas ce qui est visible : le globe l'est.
+  const visible = HTMLElement.prototype.checkVisibility;
+  afterEach(() => {
+    HTMLElement.prototype.checkVisibility = visible;
+    document.querySelectorAll('dialog.essai').forEach((d) => d.remove());
+  });
+
+  async function choisir() {
+    HTMLElement.prototype.checkVisibility = () => true;
+    const m = await monter(EtapeUniversite, { aFaireEnEchange: ['EXM1000'], fichiers: lourds, adresse: 'fiche=exemple-aa' });
+    const finir = arreterLeTemps();
+    await m.cliquer(m.bouton('Choisir cette université'));
+    expect(adresse()).toBe('/?fiche=exemple-aa');
+    return { m, finir };
+  }
+
+  async function retenir(depart: Depart = DEUX) {
+    const m = await monter(EtapeCorrespondance, depart);
+    const finir = arreterLeTemps();
+    await m.cliquer(premier(m));
+    return { m, finir };
+  }
+
+  it('sans autre geste, l’université choisie ouvre ses cours', async () => {
+    const { m, finir } = await choisir();
+    await finir(m);
+    expect(adresse()).toBe('/correspondance');
+    expect(message()).toBe('Université d’exemple AA : 1er choix');
+  });
+
+  it('partir ailleurs après avoir choisi une université : on y reste, le choix est gardé et peut s’annuler', async () => {
+    const { m, finir } = await choisir();
+    await aller(m, '/grille');
+    await finir(m);
+    expect(adresse()).toBe('/grille');
+    expect(parcours().universite()).toBe('exemple-aa');
+    expect(message()).toBe('Université d’exemple AA : 1er choix');
+  });
+
+  it('retirer l’université aussitôt : on reste, et le message ne dit pas le contraire', async () => {
+    const { m, finir } = await choisir();
+    await m.cliquer(m.bouton('Retirer de mes choix'));
+    await finir(m);
+    expect(adresse()).toBe('/?fiche=exemple-aa');
+    expect(parcours().universite()).toBeNull();
+    expect(message()).toBe('Université d’exemple AA retirée');
+  });
+
+  it('ouvrir une autre fiche aussitôt : elle reste ouverte', async () => {
+    const { m, finir } = await choisir();
+    await aller(m, '/?fiche=exemple-bb');
+    await finir(m);
+    expect(adresse()).toBe('/?fiche=exemple-bb');
+    expect(parcours().universite()).toBe('exemple-aa');
+  });
+
+  it('changer autre chose ailleurs : le choix ne se dit plus, car « Annuler » effacerait aussi ce changement', async () => {
+    const { m, finir } = await choisir();
+    await aller(m, '/grille');
+    parcours().majChoix({ ...parcours().choix(), dejaCompletes: ['EXM3000'] });
+    await finir(m);
+    expect(adresse()).toBe('/grille');
+    expect(message()).toBeUndefined();
+    expect(parcours().choix().dejaCompletes).toEqual(['EXM3000']);
+  });
+
+  it('ouvrir une fenêtre aussitôt : l’écran ne change pas dessous', async () => {
+    const { m, finir } = await choisir();
+    document.body.insertAdjacentHTML('beforeend', '<dialog class="essai" open></dialog>');
+    await finir(m);
+    expect(adresse()).toBe('/?fiche=exemple-aa');
+    expect(message()).toBe('Université d’exemple AA : 1er choix');
+  });
+
+  it('partir ailleurs après avoir retenu un cours : l’adresse de l’autre écran ne change pas', async () => {
+    const { m, finir } = await retenir();
+    await aller(m, '/grille');
+    await finir(m);
+    expect(adresse()).toBe('/grille');
+    expect(parcours().retenus()).toEqual({ EXM1000: 'h1' });
+    expect(message()).toBe('H1 retenu pour EXM1000');
+  });
+
+  it('partir ailleurs après le dernier cours : le 2e choix ne s’ouvre pas', async () => {
+    const { m, finir } = await retenir({ ...DEUX, aFaireEnEchange: ['EXM1000'] });
+    await aller(m, '/grille');
+    await finir(m);
+    expect(adresse()).toBe('/grille');
+    expect(message()).toBe('H1 retenu pour EXM1000');
+  });
+
+  it('ne plus retenir le cours aussitôt : on reste, et le message ne dit pas le contraire', async () => {
+    const { m, finir } = await retenir();
+    await m.cliquer(premier(m));
+    await finir(m);
+    expect(adresse()).toBe('/');
+    expect(parcours().retenus()).toEqual({});
+    expect(message()).toBe('H1 n’est plus retenu');
   });
 });

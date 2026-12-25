@@ -14,6 +14,16 @@
 
   position: relative;
   margin-inline: auto;
+  /*
+   * Ce qui bouge dépasse un instant du plan. Sans cette coupe, une barre de défilement apparaît, le plan est mesuré plus
+   * petit, la barre s'en va, et la mesure recommence sans fin.
+   */
+  overflow: clip;
+}
+
+/* La bulle d'un refus peut descendre plus bas que le plan. */
+.toile:has(> .refus) {
+  overflow-y: visible;
 }
 
 .vers-echange {
@@ -444,18 +454,21 @@
   border-radius: var(--r-bloc);
   background: var(--panneau);
   box-shadow: var(--o-dessus);
-  transform-origin: var(--e4) 0;
-  animation: sort var(--d-ressort) var(--ressort);
+  animation: sort var(--d-ressort) var(--ressort-doux);
 }
 
 .refus.part {
   animation: paraitre var(--d-court) var(--sortie) reverse forwards;
 }
 
-/* La bulle sort de la station refusée. */
+/* La bulle se dévoile depuis la station refusée. Elle a sa taille dès le début : la page défile juste assez pour la montrer en entier. */
 @keyframes sort {
   from {
     opacity: 0;
-    scale: 0.8;
+    clip-path: inset(0 70% 70% 0 round var(--r-bloc));
+  }
+
+  to {
+    clip-path: inset(calc(-1 * var(--e6)) round var(--r-bloc));
   }
 }

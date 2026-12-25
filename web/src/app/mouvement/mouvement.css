@@ -194,12 +194,15 @@ main {
   --sens: -1;
 }
 
-/* Les barres restent en place pendant que l'écran change. */
-.tete {
+/*
+ * Les barres restent en place pendant que l'écran change. Un nom porté deux fois annule tout le passage : ces règles ne visent
+ * que l'en-tête et la barre de l'application, pas les éléments du même nom dans un écran.
+ */
+app-root > .tete {
   view-transition-name: tete;
 }
 
-.barre {
+app-root > .barre {
   view-transition-name: barre;
 }
 

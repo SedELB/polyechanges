@@ -38,6 +38,7 @@ L'utilisateur voulait un site plus beau et animé partout. L'identité « Résea
 - **L'en-tête est la ligne du parcours** : elle se remplit d'une étape à l'autre, et la marque de l'étape ouverte y roule.
 - **La visite se demande** : un bouton appelle trois fois, puis se tait. Rien ne s'ouvre tout seul par-dessus la page.
 - **Choisir une université montre son trajet** : la ligne part de Montréal pendant 1,5 s avant d'ouvrir ses cours ; aucune attente en mouvement réduit.
+  Ce que la personne fait pendant ce temps passe avant : on ne la ramène jamais d'un écran où elle est allée.
 
 ## 24 décembre 2026 : les comptes et le suivi des demandes
 
