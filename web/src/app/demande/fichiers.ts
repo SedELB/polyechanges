@@ -18,11 +18,18 @@ export interface FichierJoint {
   empreinte?: string;
 }
 
-/** Les alertes d'un fichier, d'un seul tenant ; vide s'il n'y en a pas. */
-export const alertes = (controles: readonly Controle[]): string => controles.filter((c) => c.etat === 'attention').map((c) => c.texte).join('\n');
-/** Un fichier lu, sans alerte ou gardé malgré elles. Personne ne peut garder un fichier qui ne s'ouvre pas : Poly ne l'ouvrirait pas non plus. */
+/** Ce que l'étudiant doit regarder lui-même, d'un seul tenant : les alertes, ou tout si rien n'a pu être vérifié. Vide si le fichier est vérifié. */
+export const aRegarder = (controles: readonly Controle[]): string => {
+  const alertes = controles.filter((c) => c.etat === 'attention');
+  const reste = alertes.length > 0 ? alertes : controles.some((c) => c.etat === 'ok') ? [] : controles;
+  return reste.map((c) => c.texte).join('\n');
+};
+/** Un fichier vérifié : au moins une chose confirmée, et aucune alerte. */
+export const estVerifie = (joint: FichierJoint | undefined, controles: readonly Controle[]): boolean =>
+  !!joint?.lu && joint.lu.genre !== 'illisible' && controles.some((c) => c.etat === 'ok') && aRegarder(controles) === '';
+/** Vérifié, ou gardé malgré les alertes. Personne ne peut garder un fichier qui ne s'ouvre pas : Poly ne l'ouvrirait pas non plus. */
 export const estBon = (joint: FichierJoint | undefined, controles: readonly Controle[]): boolean =>
-  !!joint?.lu && joint.lu.genre !== 'illisible' && (alertes(controles) === '' || joint.confirme === alertes(controles));
+  estVerifie(joint, controles) || (!!joint?.lu && joint.lu.genre !== 'illisible' && controles.length > 0 && joint.confirme === aRegarder(controles));
 
 /** Le contrat change avec l'université ; les autres pièces servent à toutes. */
 export type CleFichier = Exclude<IdFichier, 'contrat'> | `contrat/${string}`;
@@ -61,8 +68,8 @@ export function taille(octets: number): string {
   return mo >= 1 ? `${String(Math.round(mo * 10) / 10).replace('.', ',')} Mo` : `${Math.max(1, Math.round(octets / 1024))} Ko`;
 }
 
-/** À augmenter quand le site apprend à lire autre chose : les fichiers déjà ajoutés sont relus. 2 : le texte des images. */
-const LECTURE = 2;
+/** À augmenter quand le site apprend à lire autre chose : les fichiers déjà ajoutés sont relus. 3 : le CV, la lettre, le projet et les cours du contrat. */
+const LECTURE = 3;
 const BASE = 'polyechanges';
 const TABLE = 'fichiers';
 

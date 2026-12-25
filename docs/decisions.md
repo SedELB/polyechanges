@@ -47,15 +47,12 @@ L'étudiant recopiait son plan à la main dans le contrat d'études. L'étape «
 
 - **L'étudiant ajoute ses fichiers** (contrat signé, page 2 du guide, relevé, CV, lettre, preuve de langue, photo) ; ils restent
   dans son navigateur (IndexedDB). Quand tout est prêt, le site en fait un seul ZIP et montre la suite.
-- **Chaque fichier est vérifié, sans jamais bloquer** : le site dit ce qu'il a vu, ce qui manque, ou qu'il ne peut pas le dire ;
-  l'étudiant peut confirmer lui-même. Un fichier qui ne s'ouvre pas est le seul refusé.
-  - Signature : la page vierge est superposée au scan ou à la photo, et l'encre en trop est comptée dans chaque champ. Le site ne
-    juge pas si c'est la bonne signature. Une photo très penchée n'est pas reconnue, et il le dit.
-  - Relevé : le trimestre attendu suit la date du jour et la période de dépôt. Le bulletin de Poly, imprimé en PDF, est une image :
-    le site lit donc le texte des images. Poly y met sous « Choix de cours » les cours qui n'ont pas encore de note. Une lettre mal
-    lue sur une photo donne un avis, pas une alerte.
-  - Langue : la note est comparée au texte de MoveOn seulement quand les deux se lisent sans ambiguïté.
-  - Photo : un seul visage de face, format et taille. Aucune reconnaissance de personne.
+- **Chaque case a sa propre vérification, sans jamais bloquer** (24 décembre 2026) : le site reconnaît d'abord la nature du
+  document, puis cherche ce que Poly demande. Un CV dans la case du relevé est refusé, et le site dit que c'est un CV.
+  Le relevé se reconnaît à son tableau de cours avec des notes, le CV à ses sections, la lettre à ses salutations, le test
+  de langue à au moins deux mentions officielles, et les trois formulaires de Poly à leur mise en page. « Vérifié » ne
+  s'affiche que si au moins une chose est confirmée ; sinon l'étudiant garde le fichier lui-même (« Gardé par toi »).
+  Ce que le site ne peut pas savoir : si le document est authentique, et si le texte est bon ;
 - **Bibliothèques ajoutées** : `pdfjs-dist` (lire les PDF) et `fflate` (ZIP), chargées au premier usage. Le modèle de visage vient de
   pico (Nenad Markuš, licence MIT, dans `web/public/modeles/`). Écarté : un service de reconnaissance en ligne, qui aurait reçu
   les documents personnels.
