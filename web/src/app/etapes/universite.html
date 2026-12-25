@@ -39,14 +39,7 @@
       <app-globe [universites]="liste()" [ouverte]="fiche()?.id ?? null" [pays]="pays()" [choisies]="guide.choix()" [visee]="visee()" (choix)="ouvrir($event)" />
 
       <section class="col-liste" aria-labelledby="titre-liste">
-        <div class="tete-liste">
-          <h2 id="titre-liste" aria-live="polite"><app-compteur [valeur]="liste().length" /> université{{ liste().length > 1 ? 's' : '' }}</h2>
-          <select aria-label="Trier par" #choixTri (change)="filtres.ecrire({ tri: choixTri.value })">
-            <option value="voulus" [selected]="tri() === 'voulus'">Cours à faire</option>
-            <option value="equivalents" [selected]="tri() === 'equivalents'">Équivalents</option>
-            <option value="nom" [selected]="tri() === 'nom'">Nom</option>
-          </select>
-        </div>
+        <h2 id="titre-liste" aria-live="polite"><app-compteur [valeur]="liste().length" /> université{{ liste().length > 1 ? 's' : '' }}</h2>
         @if (liste().length > 0) {
           <ul class="liste" appFluide>
             @for (u of visibles(); track u.id) {
@@ -58,11 +51,15 @@
                   </span>
                   <span class="compte">
                     @if (nombre(u.id) < 0) {
-                      <span class="valeur nulle">pas encore lue</span>
-                    } @else if (tri() === 'equivalents') {
-                      <span class="valeur">{{ nombre(u.id) }}</span><span class="detail">cours équiv.</span>
+                      <span class="detail">pas encore lue</span>
                     } @else {
-                      <span class="valeur">{{ voulusTrouves(u.id) }} sur {{ voulus() }}</span><span class="detail">cours à faire</span>
+                      <!-- Un point par cours à faire en échange, plein là où un cours d'ici lui ressemble assez. -->
+                      <span class="points" aria-hidden="true">
+                        @for (c of voulusIci(u.id); track c.sigle) {
+                          <i [class.plein]="c.trouve"></i>
+                        }
+                      </span>
+                      <span class="detail">{{ phraseVoulus(u.id) }}</span>
                     }
                     @if (guide.rang(u.id); as r) {
                       <span class="choisie succes"><app-icone nom="valide" [taille]="16" />{{ r }} choix</span>

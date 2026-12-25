@@ -35,12 +35,6 @@ describe('EtapeUniversite', () => {
         await m.attendre();
         return proposes;
       },
-      trier: async (valeur: string) => {
-        const tri = m.element.querySelector<HTMLSelectElement>('select[aria-label="Trier par"]')!;
-        tri.value = valeur;
-        tri.dispatchEvent(new Event('change'));
-        await m.attendre();
-      },
     };
   }
 
@@ -65,10 +59,9 @@ describe('EtapeUniversite', () => {
     expect(texte(element.querySelector('#titre-liste'))).toBe('1 université');
   });
 
-  it('retrouve le pays et le tri dans l’adresse, et les garde quand une fiche s’ouvre', async () => {
-    const { element, cliquer, champ, lignes } = await rendre({ adresse: 'pays=KR&tri=nom' });
+  it('retrouve le pays dans l’adresse, et le garde quand une fiche s’ouvre', async () => {
+    const { element, cliquer, champ, lignes } = await rendre({ adresse: 'pays=KR' });
     expect(champ('pays').value).toBe('Corée du Sud');
-    expect(element.querySelector<HTMLSelectElement>('select')?.value).toBe('nom');
     await cliquer(element.querySelector<HTMLElement>('.liste a'));
     expect(element.querySelector('.fiche')).not.toBeNull();
     expect(lignes()).toHaveLength(1);
@@ -93,14 +86,10 @@ describe('EtapeUniversite', () => {
   };
 
   it('classe les universités par nombre de cours équivalents', async () => {
-    const { lignes, trier } = await rendre({ fichiers });
+    const { lignes } = await rendre({ fichiers });
     expect(lignes()[0]).toContain('BB');
-    expect(lignes()[0]).toContain('1 sur 1 cours à faire');
+    expect(lignes()[0]).toContain('1 équivalent sur 1');
     expect(lignes()[1]).toContain('pas encore lue');
-    await trier('equivalents');
-    expect(lignes()[0]).toContain('2 cours équiv.');
-    await trier('nom');
-    expect(lignes()[0]).toContain('AA');
   });
 
   it('dit, cours par cours, ce qui a une bonne équivalence dans l’université ouverte', async () => {

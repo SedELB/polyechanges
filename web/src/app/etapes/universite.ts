@@ -17,10 +17,6 @@ import { GuideService, RANGS } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 import { Globe } from '../universite/globe';
 
-/** Ordre de la liste : les cours cochés « à faire en échange », tous les cours, ou le nom. */
-const TRIS = ['voulus', 'equivalents', 'nom'] as const;
-type Tri = (typeof TRIS)[number];
-
 /** Universités affichées avant « Voir les autres ». */
 const PREMIERES = 5;
 const TEMPS_LIGNE = 1500;
@@ -76,19 +72,13 @@ export class EtapeUniversite {
   });
   /** Le cours dont on veut un équivalent, s'il est dans la liste. */
   protected readonly coursVoulu = computed(() => this.optionsCours().find((c) => c.valeur === this.filtres.lire('equivalent'))?.valeur ?? null);
-  protected readonly voulus = computed(() => this.dossier.aComparer().length);
-  /** Sans choix : les cours que l'étudiant veut faire en échange, s'il en a coché ; sinon tous ses équivalents. */
-  protected readonly tri = computed<Tri>(() => {
-    const choisi = TRIS.find((t) => t === this.filtres.lire('tri') && (t !== 'voulus' || this.voulus() > 0));
-    return choisi ?? (this.voulus() > 0 ? 'voulus' : 'equivalents');
-  });
-  /** Les universités qui répondent aux filtres, dans l'ordre demandé. */
+  /** Les universités qui répondent aux filtres : celles où le plus de tes cours ont un bon équivalent d'abord. */
   protected readonly liste = computed(() =>
     this.dossier
       .universites()
       .filter((u) => !this.pays() || u.pays === this.pays())
       .filter((u) => !this.coursVoulu() || this.dossier.equivalentsParUniversite().get(u.id)?.includes(this.coursVoulu()!))
-      .sort((a, b) => (this.tri() === 'nom' ? 0 : this.plusDeCours(a, b)) || a.nom.localeCompare(b.nom, 'fr')),
+      .sort((a, b) => this.plusDeCours(a, b) || a.nom.localeCompare(b.nom, 'fr')),
   );
   /** Les premières de la liste ; toutes à la demande. L'université ouverte et la choisie restent visibles. */
   protected readonly complete = signal(false);
@@ -105,9 +95,9 @@ export class EtapeUniversite {
   );
   /** Chaque cours à faire en échange, et s'il a une bonne équivalence dans l'université ouverte ; `null` si elle n'est pas lue. */
   protected readonly equivalents = computed(() => {
-    const sigles = this.dossier.equivalentsParUniversite().get(this.fiche()?.id ?? '');
-    if (!sigles) return null;
-    const cours = this.dossier.aComparer().map(({ sigle }) => ({ sigle, trouve: sigles.includes(sigle) }));
+    const id = this.fiche()?.id ?? '';
+    if (!this.dossier.equivalentsParUniversite().has(id)) return null;
+    const cours = this.voulusIci(id);
     return { cours, trouves: cours.filter((c) => c.trouve).length };
   });
 
@@ -145,16 +135,24 @@ export class EtapeUniversite {
     return this.dossier.equivalentsParUniversite().get(id)?.length ?? -1;
   }
 
-  /** Parmi les cours cochés « à faire en échange », ceux qui ont un équivalent là-bas. */
-  protected voulusTrouves(id: string): number {
+  /** Chaque cours coché « à faire en échange », et s'il a un bon équivalent là-bas. */
+  protected voulusIci(id: string): { sigle: string; trouve: boolean }[] {
     const sigles = this.dossier.equivalentsParUniversite().get(id) ?? [];
-    return this.dossier.aComparer().filter((c) => sigles.includes(c.sigle)).length;
+    return this.dossier.aComparer().map(({ sigle }) => ({ sigle, trouve: sigles.includes(sigle) }));
   }
 
-  /** L'université qui a le plus de cours utiles d'abord : ceux que l'étudiant veut faire si c'est le tri, puis tous les autres. */
+  private voulusTrouves(id: string): number {
+    return this.voulusIci(id).filter((c) => c.trouve).length;
+  }
+
+  protected phraseVoulus(id: string): string {
+    const n = this.voulusTrouves(id);
+    return n === 0 ? 'aucun équivalent' : `${n} équivalent${n > 1 ? 's' : ''} sur ${this.dossier.aComparer().length}`;
+  }
+
+  /** L'université qui a le plus de cours utiles d'abord : ceux que l'étudiant veut faire, puis tous les autres. */
   private plusDeCours(a: Universite, b: Universite): number {
-    const voulus = this.tri() === 'voulus' ? this.voulusTrouves(b.id) - this.voulusTrouves(a.id) : 0;
-    return voulus || this.nombre(b.id) - this.nombre(a.id);
+    return this.voulusTrouves(b.id) - this.voulusTrouves(a.id) || this.nombre(b.id) - this.nombre(a.id);
   }
 
   /** La source des faits de la fiche, quand c'est la même pour tous : elle n'est alors écrite qu'une fois. */
