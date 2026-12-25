@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Icone } from '../commun/icone';
 import { DossierService } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
+import { MouvementService } from '../mouvement/mouvement';
 import { ThemeService } from '../theme/theme';
 import { CompteService } from './compte';
 import { Etudes } from './etudes';
@@ -41,6 +42,11 @@ import { Rond } from './rond';
         <li>
           <button type="button" class="theme" (click)="theme.basculer()">
             <app-icone [nom]="theme.theme() === 'sombre' ? 'soleil' : 'lune'" [taille]="20" />{{ theme.theme() === 'sombre' ? 'Thème clair' : 'Thème sombre' }}
+          </button>
+        </li>
+        <li>
+          <button type="button" class="theme" (click)="mouvement.choisir(mouvement.reduit())">
+            <app-icone nom="mouvement" [taille]="20" />{{ mouvement.reduit() ? 'Activer les animations' : 'Couper les animations' }}
           </button>
         </li>
       </ul>
@@ -202,6 +208,7 @@ export class MenuProfil {
   protected readonly guide = inject(GuideService);
   protected readonly identite = inject(IdentiteService);
   protected readonly theme = inject(ThemeService);
+  protected readonly mouvement = inject(MouvementService);
   private readonly panneau = viewChild.required<ElementRef<HTMLElement>>('panneau');
 
   /** Les noms des universités ne se téléchargent que si le menu les montre. */

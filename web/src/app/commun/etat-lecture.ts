@@ -119,10 +119,8 @@ const BLOCS: Record<FormeSquelette, number[]> = { champs: [1, 2], liste: [1, 2, 
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      span {
-        background: var(--ligne);
-      }
+    :host-context([data-mouvement='non']) span {
+      background: var(--ligne);
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

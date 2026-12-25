@@ -20,6 +20,7 @@ import type { Feature, Geometry } from 'geojson';
 import { feature } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import { Icone } from '../commun/icone';
+import { MouvementService } from '../mouvement/mouvement';
 import { ThemeService } from '../theme/theme';
 import { type Contour, contoursDe, tracer, type Vue } from './contours';
 import { DEPART, type Etape, ligneVers, troncons, vueDe } from './route';
@@ -123,6 +124,7 @@ export class Globe {
   private readonly fenetre = this.hote.nativeElement.ownerDocument.defaultView;
   private readonly destruction = inject(DestroyRef);
   private readonly theme = inject(ThemeService);
+  private readonly mouvement = inject(MouvementService);
   private readonly toile = viewChild.required<ElementRef<HTMLCanvasElement>>('toile');
 
   private readonly fond = signal<Pays[]>([]);
@@ -416,7 +418,7 @@ export class Globe {
   }
 
   private sansMouvement(): boolean {
-    return this.fenetre?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true;
+    return this.mouvement.reduit();
   }
 
   /** Un déplacement à l'écran, en degrés : le point saisi reste sous le curseur, aussi loin de l'équateur. */

@@ -5,6 +5,7 @@ import { map } from 'rxjs';
 import { Coordonnees } from '../demande/coordonnees';
 import { DossierService } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
+import { MouvementService } from '../mouvement/mouvement';
 import { type Theme, ThemeService } from '../theme/theme';
 import { CompteService } from './compte';
 import { Depart } from './depart';
@@ -49,6 +50,14 @@ import { Rond } from './rond';
               <select id="m-theme" (change)="themes.choisir($any($event.target).value || null)">
                 @for (t of choixTheme; track t.nom) {
                   <option [value]="t.id ?? ''" [selected]="t.id === themes.prefere()">{{ t.nom }}</option>
+                }
+              </select>
+            </div>
+            <div class="champ">
+              <label for="m-mouvement">Animations</label>
+              <select id="m-mouvement" (change)="choisirMouvement($any($event.target).value)">
+                @for (m of choixMouvement; track m.nom) {
+                  <option [value]="m.id" [selected]="m.anime === mouvement.prefere()">{{ m.nom }}</option>
                 }
               </select>
             </div>
@@ -183,6 +192,12 @@ export class Moi {
   protected readonly dossier = inject(DossierService);
   protected readonly identite = inject(IdentiteService);
   protected readonly themes = inject(ThemeService);
+  protected readonly mouvement = inject(MouvementService);
+  protected readonly choixMouvement = [
+    { id: '', anime: null, nom: 'Comme mon appareil' },
+    { id: 'oui', anime: true, nom: 'Toujours' },
+    { id: 'non', anime: false, nom: 'Jamais' },
+  ] as const;
   protected readonly couleurs = COULEURS;
   protected readonly choixTheme: readonly { id: Theme | null; nom: string }[] = [
     { id: null, nom: 'Comme mon appareil' },
@@ -207,5 +222,9 @@ export class Moi {
 
   constructor() {
     if (this.guide.choix().length > 0) this.dossier.demanderUniversites();
+  }
+
+  protected choisirMouvement(id: string): void {
+    this.mouvement.choisir(this.choixMouvement.find((m) => m.id === id)?.anime ?? null);
   }
 }
