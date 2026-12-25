@@ -4,6 +4,7 @@ import { Icone } from '../commun/icone';
 import { SourceLien } from '../commun/source';
 import { contient } from '../commun/texte';
 import { languesOffertes, langueDuCours, NIVEAU } from './paire';
+import { type Sujet, sujetDe, SUJETS } from './sujets';
 
 /** Un cours qu'on peut prendre librement, et le cours de la grille dont il partage le domaine, s'il y en a un. */
 export interface CoursLibre {
@@ -22,6 +23,16 @@ const SUITE = 100;
 const nomSession = (s: string): string =>
   s.endsWith('-1') ? `printemps ${s.slice(0, 4)}` : s.endsWith('-3') ? `automne ${s.slice(0, 4)}` : `année ${s}`;
 
+/** L'ordre de la liste. Sans choix, celui de la page : ce que tu peux suivre d'abord. */
+const TRIS = [
+  { id: '', nom: 'Conseillés d’abord' },
+  { id: 'sujet', nom: 'Sujet' },
+  { id: 'titre', nom: 'Titre' },
+  { id: 'code', nom: 'Code' },
+  { id: 'credits', nom: 'Crédits' },
+] as const;
+type Tri = (typeof TRIS)[number]['id'];
+
 const SAISONS: Record<Saison, string> = { printemps: 'au printemps', automne: 'à l’automne' };
 
 /** Pour un cours libre : tous les cours de l'université parmi lesquels choisir, avec une recherche. */
@@ -39,6 +50,15 @@ const SAISONS: Record<Saison, string> = { printemps: 'au printemps', automne: '�
         <button type="button" class="bouton" (click)="retenir.emit(r.id)">Enlever<span class="visuellement-cache"> {{ r.code }}</span></button>
       </section>
     }
+    @if (sujets().length > 1) {
+      <fieldset class="sujets">
+        <legend>Sujet</legend>
+        <button type="button" [attr.aria-pressed]="sujet() === null" (click)="parSujet(null)">Tous <span>{{ cours().length }}</span></button>
+        @for (s of sujets(); track s.nom) {
+          <button type="button" [attr.aria-pressed]="sujet() === s.nom" (click)="parSujet(s.nom)">{{ s.nom }} <span>{{ s.n }}</span></button>
+        }
+      </fieldset>
+    }
     <div class="filtres">
       <div class="champ">
         <label for="recherche-libre">Code ou titre</label>
@@ -55,6 +75,25 @@ const SAISONS: Record<Saison, string> = { printemps: 'au printemps', automne: '�
           </select>
         </div>
       }
+      @if (saisons().length > 1) {
+        <div class="champ">
+          <label for="saison-libre">Donné</label>
+          <select id="saison-libre" #q (change)="parSaison(q.value)">
+            <option value="">Toute l’année</option>
+            @for (x of saisons(); track x) {
+              <option [value]="x" [selected]="x === saison()">{{ x === 'automne' ? 'À l’automne' : 'Au printemps' }}</option>
+            }
+          </select>
+        </div>
+      }
+      <div class="champ">
+        <label for="tri-libre">Trier par</label>
+        <select id="tri-libre" #t (change)="trier(t.value)">
+          @for (x of tris; track x.id) {
+            <option [value]="x.id" [selected]="x.id === tri()">{{ x.nom }}</option>
+          }
+        </select>
+      </div>
     </div>
     <p class="petit secondaire compte">
       <span role="status">{{ trouves().length }} cours</span>
@@ -65,6 +104,9 @@ const SAISONS: Record<Saison, string> = { printemps: 'au printemps', automne: '�
     <ul>
       @for (x of visibles(); track x.hote.id) {
         @let c = x.hote;
+        @if (tri() === 'sujet' && sujetDe(x.departement) !== sujetDe(visibles()[$index - 1]?.departement ?? null, $first)) {
+          <li class="titre-sujet"><h3>{{ sujetDe(x.departement) }}</h3></li>
+        }
         <li>
           <div>
             <p><strong>{{ c.code }}</strong> {{ c.titre }}</p>
@@ -107,6 +149,73 @@ const SAISONS: Record<Saison, string> = { printemps: 'au printemps', automne: '�
       border-radius: var(--r-bloc);
       background: color-mix(in srgb, var(--primaire) 10%, transparent);
       animation: monte var(--d-long) var(--arrivee);
+    }
+
+    .sujets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--e2);
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .sujets legend {
+      margin-bottom: var(--e2);
+      padding: 0;
+      font-weight: 600;
+    }
+
+    .sujets button {
+      min-height: var(--cible);
+      padding-inline: var(--e4);
+      border: 1px solid var(--contour);
+      border-radius: var(--r-controle);
+      background: var(--surface);
+      cursor: pointer;
+      transition:
+        background var(--d-court) var(--entree),
+        border-color var(--d-court) var(--entree),
+        color var(--d-court) var(--entree);
+    }
+
+    .sujets button:hover {
+      border-color: var(--primaire);
+    }
+
+    .sujets span {
+      color: var(--secondaire);
+      font-size: var(--t-petit);
+    }
+
+    .sujets [aria-pressed='true'] {
+      border-color: var(--primaire);
+      background: var(--primaire);
+      color: var(--sur-primaire);
+    }
+
+    .sujets [aria-pressed='true'] span {
+      color: inherit;
+    }
+
+    /* Au téléphone, les sujets tiennent sur une ligne qui glisse du doigt. */
+    @media (max-width: 47.99em) {
+      .sujets {
+        flex-wrap: nowrap;
+        width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        padding-bottom: var(--e2);
+      }
+
+      .sujets button {
+        flex: none;
+      }
+    }
+
+    .titre-sujet {
+      padding-top: var(--e5);
+      border-top: 0;
     }
 
     .filtres {
@@ -167,16 +276,40 @@ export class CoursLibres {
 
   protected readonly recherche = signal('');
   protected readonly departement = signal('');
-  protected readonly departements = computed(() =>
-    this.offre() ? [...new Set(this.cours().flatMap((c) => c.departement ?? []))].sort((a, b) => a.localeCompare(b, 'en')) : [],
-  );
+  protected readonly sujet = signal<Sujet | null>(null);
+  protected readonly saison = signal<Saison | ''>('');
+  protected readonly tri = signal<Tri>('');
+  protected readonly tris = TRIS;
+  /** Les sujets de cette université, et combien de cours chacun. */
+  protected readonly sujets = computed(() => {
+    if (!this.offre()) return [];
+    const nombres = new Map<Sujet, number>();
+    for (const c of this.cours()) nombres.set(sujetDe(c.departement), (nombres.get(sujetDe(c.departement)) ?? 0) + 1);
+    return SUJETS.flatMap((nom) => (nombres.has(nom) ? [{ nom, n: nombres.get(nom)! }] : []));
+  });
+  /** Les départements du sujet choisi, ou tous. */
+  protected readonly departements = computed(() => {
+    if (!this.offre()) return [];
+    const noms = new Set(this.cours().flatMap((c) => (this.duSujet(c) ? (c.departement ?? []) : [])));
+    return [...noms].sort((a, b) => a.localeCompare(b, 'en'));
+  });
+  protected readonly saisons = computed(() => {
+    const lues = new Set(this.cours().flatMap((c) => c.offert?.saisons ?? []));
+    return (['automne', 'printemps'] as const).filter((s) => lues.has(s));
+  });
   protected readonly limite = signal(PREMIERS);
-  protected readonly trouves = computed(() =>
-    this.cours().filter(
-      ({ hote: c, departement }) =>
-        (!this.departement() || departement === this.departement()) && contient(`${c.code} ${c.titre} ${c.titreOriginal ?? ''}`, this.recherche()),
-    ),
-  );
+  protected readonly trouves = computed(() => {
+    const saison = this.saison();
+    const trouves = this.cours().filter(
+      (c) =>
+        this.duSujet(c) &&
+        (!this.departement() || c.departement === this.departement()) &&
+        (!saison || !!c.offert?.saisons.includes(saison)) &&
+        contient(`${c.hote.code} ${c.hote.titre} ${c.hote.titreOriginal ?? ''}`, this.recherche()),
+    );
+    const ordre = this.ordre();
+    return ordre ? trouves.sort(ordre) : trouves;
+  });
   protected readonly visibles = computed(() => this.trouves().slice(0, this.limite()));
   protected readonly reste = computed(() => this.trouves().length - this.visibles().length);
   protected readonly suite = computed(() => Math.min(SUITE, this.reste()));
@@ -196,6 +329,44 @@ export class CoursLibres {
   protected filtrer(departement: string): void {
     this.departement.set(departement);
     this.limite.set(PREMIERS);
+  }
+
+  /** Un sujet a ses propres départements : celui d'avant ne s'applique plus. */
+  protected parSujet(sujet: Sujet | null): void {
+    this.sujet.set(sujet);
+    this.filtrer('');
+  }
+
+  protected parSaison(saison: string): void {
+    this.saison.set(this.saisons().find((s) => s === saison) ?? '');
+    this.limite.set(PREMIERS);
+  }
+
+  protected trier(tri: string): void {
+    this.tri.set(TRIS.find((t) => t.id === tri)?.id ?? '');
+    this.limite.set(PREMIERS);
+  }
+
+  /** Le sujet d'une ligne ; rien pour la ligne d'avant la première, qui prend donc toujours son titre. */
+  protected sujetDe(departement: string | null, aucune = false): Sujet | null {
+    return aucune ? null : sujetDe(departement);
+  }
+
+  private duSujet(c: CoursLibre): boolean {
+    return this.sujet() === null || sujetDe(c.departement) === this.sujet();
+  }
+
+  private ordre(): ((a: CoursLibre, b: CoursLibre) => number) | null {
+    const titre = (a: CoursLibre, b: CoursLibre): number => a.hote.titre.localeCompare(b.hote.titre, 'fr');
+    const rang = (c: CoursLibre): number => SUJETS.indexOf(sujetDe(c.departement));
+    const ordres: Record<Tri, ((a: CoursLibre, b: CoursLibre) => number) | null> = {
+      '': null,
+      sujet: (a, b) => rang(a) - rang(b),
+      titre,
+      code: (a, b) => a.hote.code.localeCompare(b.hote.code, 'en', { numeric: true }),
+      credits: (a, b) => (b.hote.credits ?? -1) - (a.hote.credits ?? -1) || titre(a, b),
+    };
+    return ordres[this.tri()];
   }
 
   protected readonly credits = (c: CoursHote): string => `${c.credits} crédit${(c.credits ?? 0) >= 2 ? 's' : ''} là-bas`;
