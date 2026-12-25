@@ -126,16 +126,12 @@ export class Fil {
     return [p && { texte: p.nom, vers: '/profil' }, c && k && { texte: `${c.id}, ${k.nom}`, vers: '/profil' }].filter((x) => !!x);
   });
 
-  /** Tes universités en ordre, et celle qui est ouverte même si ce n'est pas un choix. */
   protected readonly universites = computed(() => {
-    const ouverte = this.parcours.universite();
-    const ids = this.guide.choix();
-    const tous = ouverte && !ids.includes(ouverte) ? [...ids, ouverte] : ids;
-    return tous.flatMap((id) => {
-      const u = this.dossier.universites().find((x) => x.id === id);
-      if (!u) return [];
-      const rang = this.guide.rang(id);
-      return [{ id, texte: tous.length > 1 ? `${rang ? `${rang} : ` : ''}${u.nom}` : `${u.nom}, ${nomPays(u.pays)}`, ...this.guide.versChoix(id, this.url()) }];
-    });
+    const tous = this.guide.universites();
+    return tous.map(({ id, rang, nom, pays }) => ({
+      id,
+      texte: tous.length > 1 ? `${rang ? `${rang} : ` : ''}${nom}` : `${nom}, ${nomPays(pays)}`,
+      ...this.guide.versChoix(id, this.url()),
+    }));
   });
 }

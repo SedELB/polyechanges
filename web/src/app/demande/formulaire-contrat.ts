@@ -1,46 +1,19 @@
-import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, signal, viewChild } from '@angular/core';
 import { MAX_HORS_GENIE, REGLES_CONTRAT, TRIMESTRES } from '@shared/mvp';
 import { SourceLien } from '../commun/source';
 import { CompteService } from '../compte/compte';
 import { DossierService } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
-import { type ChampRequis, type Contrat, erreurs } from './contrat';
+import { type Contrat, erreurs } from './contrat';
+import { Coordonnees } from './coordonnees';
 import type { Demande, NatureLibre } from './demande';
-
-type Coordonnee = 'nom' | 'prenom' | 'matricule' | 'courriel';
-
-const COORDONNEES: readonly { cle: Coordonnee; libelle: string; type: 'text' | 'email'; auto: string; clavier: string }[] = [
-  { cle: 'nom', libelle: 'Nom', type: 'text', auto: 'family-name', clavier: 'text' },
-  { cle: 'prenom', libelle: 'Prénom', type: 'text', auto: 'given-name', clavier: 'text' },
-  { cle: 'matricule', libelle: 'Matricule', type: 'text', auto: 'off', clavier: 'numeric' },
-  { cle: 'courriel', libelle: 'Courriel', type: 'email', auto: 'email', clavier: 'email' },
-];
 
 /** Ce que l'étudiant écrit lui-même au contrat. Chaque réponse est gardée tout de suite, dans son navigateur. */
 @Component({
   selector: 'app-formulaire-contrat',
-  imports: [SourceLien],
+  imports: [Coordonnees, SourceLien],
   template: `
-    @for (c of coordonnees; track c.cle) {
-      <div class="champ">
-        <label [for]="'c-' + c.cle">{{ c.libelle }}</label>
-        <input
-          class="saisie"
-          [id]="'c-' + c.cle"
-          [type]="c.type"
-          [attr.autocomplete]="c.auto"
-          [attr.inputmode]="c.clavier"
-          [value]="parcours.demande()[c.cle]"
-          [attr.aria-invalid]="erreur(c.cle) ? 'true' : null"
-          [attr.aria-describedby]="erreur(c.cle) ? 'e-' + c.cle : null"
-          (input)="ecrire(c.cle, $any($event.target).value)"
-          (blur)="quitter(c.cle)"
-        />
-        @if (erreur(c.cle); as e) {
-          <p class="petit erreur" [id]="'e-' + c.cle">{{ e }}</p>
-        }
-      </div>
-    }
+    <app-coordonnees />
     <div class="champ">
       <label for="c-trimestre">Trimestre</label>
       <select id="c-trimestre" (change)="parcours.majDemande({ trimestre: $any($event.target).value })">
@@ -132,14 +105,14 @@ export class FormulaireContrat {
 
   readonly contrat = input.required<Contrat>();
 
-  protected readonly coordonnees = COORDONNEES;
   protected readonly trimestres = TRIMESTRES;
   protected readonly maxHorsGenie = MAX_HORS_GENIE;
   protected readonly regleHorsGenie = REGLES_CONTRAT.horsGenie;
   protected readonly regleOrientation = REGLES_CONTRAT.orientation;
 
-  /** Les champs déjà quittés : une erreur ne se montre pas avant. */
-  private readonly quittes = signal<ReadonlySet<ChampRequis>>(new Set());
+  private readonly coordonnees = viewChild.required(Coordonnees);
+  /** Vrai après un téléchargement refusé : les genres de cours manquants se montrent. */
+  private readonly demande = signal(false);
   protected readonly lues = computed(() => erreurs(this.contrat()));
 
   protected readonly libres = computed(() => this.contrat().lignes.filter((l) => l.libre));
@@ -151,20 +124,8 @@ export class FormulaireContrat {
     return this.contrat().lignes.filter((l) => !l.dejaCompte && !publies.has(l.cle.slice(l.cle.indexOf('/') + 1)));
   });
 
-  protected erreur(champ: ChampRequis): string | null {
-    return this.quittes().has(champ) ? (this.lues()[champ] ?? null) : null;
-  }
-
   protected natureManque(cle: string): boolean {
-    return this.quittes().has('nature') && !this.parcours.demande().natures[cle];
-  }
-
-  protected ecrire(champ: Coordonnee, valeur: string): void {
-    this.parcours.majDemande({ [champ]: valeur });
-  }
-
-  protected quitter(champ: ChampRequis): void {
-    this.quittes.update((q) => new Set([...q, champ]));
+    return this.demande() && !this.parcours.demande().natures[cle];
   }
 
   protected nature(cle: string, valeur: NatureLibre | ''): void {
@@ -178,7 +139,8 @@ export class FormulaireContrat {
 
   /** Montre toutes les erreurs et place le curseur sur la première. */
   montrerErreurs(): void {
-    this.quittes.set(new Set(['nom', 'prenom', 'matricule', 'courriel', 'nature']));
+    this.demande.set(true);
+    this.coordonnees().montrerErreurs();
     setTimeout(() => this.racine.nativeElement.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
   }
 }

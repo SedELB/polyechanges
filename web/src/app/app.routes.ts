@@ -21,6 +21,7 @@ export const routes: Routes = [
   { path: 'comparer', loadComponent: () => import('./comparer/comparer').then((m) => m.Comparer), title: 'Comparer · Polyéchanges' },
   { path: 'connexion', canActivate: [avecComptes], loadComponent: () => import('./compte/connexion').then((m) => m.Connexion), title: 'Connexion · Polyéchanges' },
   { path: 'demandes', canActivate: [avecComptes], loadComponent: () => import('./compte/demandes').then((m) => m.Demandes), title: 'Mes demandes · Polyéchanges' },
+  { path: 'moi', loadComponent: () => import('./compte/moi').then((m) => m.Moi), title: 'Mes informations · Polyéchanges' },
   { path: 'confidentialite', canActivate: [avecComptes], loadComponent: () => import('./compte/confidentialite').then((m) => m.Confidentialite), title: 'Ce qui est gardé · Polyéchanges' },
   { path: '**', redirectTo: '' },
 ];

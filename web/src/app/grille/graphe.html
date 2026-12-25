@@ -30,7 +30,7 @@
         [style.width.px]="carte.largeur"
         [disabled]="col.sigles.length === 0"
         [attr.aria-pressed]="tous"
-        [attr.title]="tous ? 'Décocher tout le trimestre' : 'Cocher tout le trimestre'"
+        [appBulle]="tous ? 'Décocher tout le trimestre' : 'Cocher tout le trimestre'"
         (click)="clicTrimestre.emit(col.sigles)"
       >
         <span class="coche" [class.plein]="tous" [class.echange]="mode() === 'echange'">
@@ -68,7 +68,7 @@
           [style.height.px]="n.hauteur"
           [attr.aria-pressed]="place ? true : m === mode()"
           [attr.aria-describedby]="'desc-' + n.cours.sigle"
-          [attr.title]="n.cours.titre + (n.cours.credits === null ? '' : ', ' + n.cours.credits + ' cr') + '. ' + description(n.cours)"
+          [appBulle]="n.cours.titre + (n.cours.credits === null ? '' : ', ' + n.cours.credits + ' cr') + '. ' + description(n.cours)"
           (click)="clic.emit(n.cours.sigle)"
           (mouseenter)="actif.set(n.cours.sigle)"
           (mouseleave)="actif.set(null)"

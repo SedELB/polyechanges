@@ -83,11 +83,9 @@ export class MessagesService {
       align-items: center;
       gap: var(--e2);
       padding: 0 var(--e1) 0 var(--e4);
-      border: 1px solid var(--contour);
-      border-left: 4px solid var(--primaire);
       border-radius: var(--r-controle);
-      background: var(--surface);
-      color: var(--encre);
+      background: var(--primaire);
+      color: var(--sur-primaire);
       font-size: var(--t-petit);
       box-shadow: var(--o-dessus);
       pointer-events: auto;
@@ -101,6 +99,7 @@ export class MessagesService {
       border: 0;
       border-radius: var(--r-controle);
       background: none;
+      color: inherit;
       font-weight: 600;
       text-decoration: underline;
       text-underline-offset: 3px;
@@ -108,10 +107,11 @@ export class MessagesService {
     }
 
     button:hover {
-      background: color-mix(in srgb, var(--encre) 8%, transparent);
+      background: color-mix(in srgb, var(--sur-primaire) 16%, transparent);
     }
 
     button:focus-visible {
+      outline-color: currentcolor;
       outline-offset: -4px;
     }
 
