@@ -4,19 +4,21 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   ElementRef,
   inject,
   Injector,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { CHARGE_ECHANGE, REGLE_JAMAIS_AU_CONTRAT } from '@shared/mvp';
+import { CHARGE_ECHANGE, type FichierOptions, REGLE_JAMAIS_AU_CONTRAT } from '@shared/mvp';
 import { Aide } from '../commun/aide';
 import { EcranService } from '../commun/ecran';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
-import { MessagesService } from '../commun/messages';
+import { DUREE_MESSAGE, MessagesService } from '../commun/messages';
 import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
 import {
@@ -31,6 +33,7 @@ import {
 } from '../grille/auChoix';
 import { GrapheGrille, type Refus } from '../grille/graphe';
 import { PanneauCase } from '../grille/panneau';
+import { direPrise, prendre } from '../grille/prendre';
 import { avertissements, basculer, basculerTrimestre, ecartDeCharge, modeDe, texteExigence } from '../grille/regles';
 import { NOM_MODE, texteAvertissement } from '../grille/textes';
 import { Trimestres } from '../grille/trimestres';
@@ -121,6 +124,23 @@ export class EtapeGrille {
   constructor() {
     // Les cases qui acceptent un cours libre se lisent dans la liste des cours au choix.
     this.dossier.demanderOptions();
+    // Des cours cochés dans « Équivalences » : ils prennent leur place dès que la grille et ses cases sont lues.
+    effect(() => {
+      const [prevus, g, options] = [this.guide.prevus(), this.dossier.grille(), this.dossier.options()];
+      if (prevus.length > 0 && g && options) untracked(() => this.prendre(prevus, g, options));
+    });
+  }
+
+  private prendre(prevus: readonly string[], g: GrilleAffichee, options: FichierOptions): void {
+    const avant = this.parcours.photo();
+    const prise = prendre(g, this.dossier.cases(), options, this.dossier.choix(), prevus);
+    this.guide.prevus.set([]);
+    // Une grille encore vierge s'ouvre sur « Déjà complété » : c'est ce qu'il reste à dire.
+    if (prise.choix.dejaCompletes.length > 0) this.mode.set('echange');
+    if (prise.ajoutes.length > 0) this.parcours.majChoix(prise.choix);
+    // Un cours laissé de côté : le temps de lire pourquoi.
+    const duree = prise.faits.length + prise.sansPlace.length > 0 ? 2 * DUREE_MESSAGE : DUREE_MESSAGE;
+    this.messages.dire(direPrise(prise), prise.ajoutes.length > 0 ? () => this.parcours.restaurer(avant) : null, 'Annuler', duree);
   }
 
   /** Ouvre les cours d'une case, ou de « Changer » ; un deuxième clic la referme. Une case où le cours ne compte pas se coche d'un clic. */

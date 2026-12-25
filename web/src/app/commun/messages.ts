@@ -99,6 +99,11 @@ export class MessagesService {
       animation: entre var(--d-ressort) var(--ressort-doux);
     }
 
+    /* Plusieurs lignes, sur téléphone : le texte ne touche pas le bord. */
+    .message span {
+      padding-block: var(--e2);
+    }
+
     .message.part {
       pointer-events: none;
       animation: sort var(--d-court) var(--sortie) forwards;

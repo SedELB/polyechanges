@@ -52,7 +52,7 @@ export const concentrationRetiree = (id: string): boolean => id.startsWith('orie
 
 /** Cours retirés des grilles parce qu'ils en doublent un autre : un choix gardé d'avant suit l'autre cours. */
 const REMPLACES: Readonly<Record<string, string>> = { LOG8371E: 'LOG8371' };
-const aJour = (sigle: string): string => REMPLACES[sigle] ?? sigle;
+export const aJour = (sigle: string): string => REMPLACES[sigle] ?? sigle;
 
 const texteOuNull = (v: unknown): string | null => (typeof v === 'string' && v !== '' ? v : null);
 const sigles = (v: unknown): string[] => (Array.isArray(v) ? v.filter((s): s is string => typeof s === 'string') : []);

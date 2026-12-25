@@ -1,10 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
-import { GRILLE, GRILLE_LOURDE } from '../../testing/donnees-exemple';
+import { GRILLE, GRILLE_A_REMPLIR, GRILLE_LOURDE, OPTIONS } from '../../testing/donnees-exemple';
 import { CLE_EXEMPLE, type Depart, monter, texte } from '../../testing/monter';
 import { FICHIERS_EXEMPLE } from '../../testing/servir';
 import { MessagesService } from '../commun/messages';
-import { CLE_CHOIX } from '../parcours/parcours';
+import { GuideService } from '../parcours/guide';
+import { CLE_CHOIX, ParcoursService } from '../parcours/parcours';
 import { EtapeGrille } from './grille';
 
 const FICHIER_GRILLE = 'data/grilles/EXA/A2000-H2001/exemple.json';
@@ -26,6 +27,22 @@ describe('EtapeGrille', () => {
     const { element } = await rendre({ profil: false });
     expect(texte(element.querySelector('.vide'))).toContain('Ta grille dépend de ton profil');
     expect(element.querySelector('.vide a')?.getAttribute('href')).toContain('/profil');
+  });
+
+  it('coche les cours choisis dans « Équivalences » dès que la grille est lue, et s’annule', async () => {
+    const { attendre, carte, element } = await rendre({ dejaCompletes: ['EXM1000'], fichiers: { ...FICHIERS_EXEMPLE, [FICHIER_GRILLE]: GRILLE_A_REMPLIR, 'data/options/EXA.json': OPTIONS } });
+    const guide = TestBed.inject(GuideService);
+    guide.prevus.set(['EXM1000', 'EXM2000', 'OPT1']);
+    await attendre();
+    const messages = TestBed.inject(MessagesService);
+    expect(messages.courant()?.texte).toBe('2 cours ajoutés à l’échange. EXM1000 est déjà fait');
+    expect(guide.prevus()).toEqual([]);
+    expect(carte('EXM2000')?.getAttribute('aria-pressed')).toBe('true');
+    expect(carte('OPT1')).toBeDefined();
+    expect(element.querySelector<HTMLInputElement>('input[value="echange"]')?.checked).toBe(true);
+    messages.annuler();
+    await attendre();
+    expect(TestBed.inject(ParcoursService).choix()).toMatchObject({ dejaCompletes: ['EXM1000'], aFaireEnEchange: [] });
   });
 
   it('montre le lien vers le PDF, les cours et les cases à remplir', async () => {
