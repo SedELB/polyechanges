@@ -73,19 +73,34 @@
 
 <dialog #dialogue class="confirmation" aria-labelledby="titre-dialogue" closedby="any">
   <form method="dialog">
-    <h2 id="titre-dialogue">Effacer tous tes choix&nbsp;?</h2>
-    <p>Ton plan, ton dossier et ses fichiers seront effacés de ce navigateur.</p>
+    <h2 id="titre-dialogue">{{ f ? 'Commencer une nouvelle demande' : 'Effacer tous tes choix' }}&nbsp;?</h2>
+    <p aria-live="polite">
+      {{ garde() ? 'Tes universités, leurs cours et leurs contrats seront effacés de ce navigateur.' : 'Ton plan, ton dossier et ses fichiers seront effacés de ce navigateur.' }}
+      @if (f) {
+        Télécharge ton ZIP avant.
+      }
+    </p>
+    <label class="coche">
+      <input type="checkbox" [checked]="garde()" (change)="garde.set(!garde())" />
+      <span>Garder mon profil, mes cours faits et mes autres pièces</span>
+    </label>
+    @if (f && compte.possible) {
+      <p class="petit"><a routerLink="/connexion">Avec un compte, tu gardes les deux demandes</a></p>
+    }
     <div class="actions">
-      <button class="bouton" autofocus>Garder mes choix</button>
-      <button class="bouton danger" (click)="recommencer()">Tout effacer</button>
+      <button class="bouton" autofocus>{{ f ? 'Garder celle-ci' : 'Garder mes choix' }}</button>
+      <button class="bouton danger" (click)="recommencer()">{{ garde() ? 'Commencer' : 'Tout effacer' }}</button>
     </div>
   </form>
 </dialog>
 
 <ng-template #autre>
   @if (compte.ouvert()) {
+    @if (fini() && compte.peutEnCreer()) {
+      <button type="button" class="bouton" (click)="creer()">Nouvelle demande</button>
+    }
     <a class="bouton" routerLink="/demandes">Mes demandes</a>
   } @else {
-    <button type="button" class="bouton" (click)="demander()">Recommencer</button>
+    <button type="button" class="bouton" (click)="demander()">{{ fini() ? 'Nouvelle demande' : 'Recommencer' }}</button>
   }
 </ng-template>

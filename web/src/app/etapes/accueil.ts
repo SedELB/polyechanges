@@ -7,6 +7,7 @@ import { MessagesService } from '../commun/messages';
 import { SourceLien } from '../commun/source';
 import { donneesDe, lecture } from '../commun/lecture';
 import { CompteService } from '../compte/compte';
+import { composer, nouvelleDemande, separer, titres } from '../compte/modele';
 import { cleFichier, FichiersService } from '../demande/fichiers';
 import { DonneesService } from '../donnees/donnees';
 import { Reseau } from '../mouvement/reseau';
@@ -47,7 +48,7 @@ export class EtapeAccueil {
   /** Les dossiers ne se lisent que si tous les contrats y sont : sans cela, l'accueil reste léger. */
   private readonly aLire = computed(() => {
     const choix = this.guide.choix();
-    return this.guide.modifiable() && choix.length > 0 && choix.every((id) => this.fichiers.tous()[cleFichier('contrat', id)]);
+    return this.guide.modifiable() && choix.length > 0 && choix.every((id) => this.fichiers.tous()[cleFichier('contrat', id, this.compte.ouverte())]);
   });
   /** Tous les dossiers sont prêts : l'accueil devient la fin du parcours. */
   protected readonly fini = computed(() => {
@@ -95,18 +96,47 @@ export class EtapeAccueil {
     }
   }
 
+  /** Vrai : une nouvelle demande garde ce qui ne change pas d'une demande à l'autre. */
+  protected readonly garde = signal(true);
+
   protected demander(): void {
+    this.garde.set(this.fini() !== null);
     this.dialogue().nativeElement.showModal();
   }
 
+  /** Sans compte, le navigateur ne garde qu'une demande : la nouvelle prend la place de celle-ci. */
   protected recommencer(): void {
     const avant = this.parcours.photo();
     const fichiers = this.fichiers.tous();
-    this.parcours.recommencer();
-    this.fichiers.remplacer({});
-    this.messages.dire('Choix effacés', () => {
+    const garde = this.garde();
+    if (garde) {
+      this.parcours.restaurer(composer(separer(avant).compte, nouvelleDemande([], Date.now())));
+      // Le contrat change avec les cours ; le relevé, le CV ou la photo resservent. `contrat/<université>/<n>` : la demande d'un compte.
+      this.fichiers.remplacer(Object.fromEntries(Object.entries(fichiers).filter(([cle]) => !/^contrat\/[^/]+$/.test(cle))));
+    } else {
+      this.parcours.recommencer();
+      this.fichiers.remplacer({});
+    }
+    this.guide.repartir();
+    void this.commencer(garde, garde ? 'Nouvelle demande' : 'Choix effacés', () => {
       this.parcours.restaurer(avant);
       this.fichiers.remplacer(fichiers);
+    });
+  }
+
+  /** Avec un compte, la nouvelle demande s'ajoute : celle-ci reste dans « Mes demandes ». */
+  protected creer(): void {
+    const annuler = this.compte.creerDemande();
+    if (annuler) void this.commencer(true, `Nouvelle demande : ${titres(this.compte.demandes()).get(this.compte.ouverte() ?? '')}`, annuler);
+  }
+
+  /** Le profil est déjà fait : on commence par les cours à faire en échange. Sinon, l'accueil offre « Commencer ». */
+  private async commencer(profil: boolean, message: string, annuler: () => void): Promise<void> {
+    const part = profil && this.parcours.cleGrille() !== null;
+    if (part) await this.routeur.navigate(['/grille'], { queryParams: { mode: 'echange' } });
+    this.messages.dire(message, () => {
+      annuler();
+      if (part) void this.routeur.navigate(['/']);
     });
   }
 }

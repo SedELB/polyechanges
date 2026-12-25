@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { computed, Injectable, inject, signal } from '@angular/core';
+import { computed, effect, Injectable, inject, signal, untracked } from '@angular/core';
 import { type CanActivateFn, NavigationStart, Router } from '@angular/router';
 import { CHARGE_ECHANGE } from '@shared/mvp';
 import { MessagesService } from '../commun/messages';
@@ -118,6 +118,15 @@ export class GuideService {
   /** La dernière étape ouverte, avec ce qui y était ouvert ; `null` à la première visite. */
   readonly reprise = this.derniere.asReadonly();
 
+  constructor() {
+    let avant = this.compte.ouverte();
+    effect(() => {
+      const ouverte = this.compte.ouverte();
+      if (avant && ouverte && avant !== ouverte) untracked(() => this.repartir());
+      avant = ouverte;
+    });
+  }
+
   /** Retient où l'étudiant en est, pour « Reprendre ». */
   noter(url: string): void {
     const avant = this.derniere();
@@ -131,6 +140,17 @@ export class GuideService {
       this.stockage?.setItem(CLE_ETAPE, url);
     } catch {
       // Stockage indisponible : « Reprendre » mènera à la première étape à faire.
+    }
+  }
+
+  /** Une autre demande commence ou s'ouvre : l'endroit où l'on était dans celle d'avant ne compte plus. */
+  repartir(): void {
+    this.quittee.set(null);
+    this.derniere.set(null);
+    try {
+      this.stockage?.removeItem(CLE_ETAPE);
+    } catch {
+      // Stockage indisponible : rien n'y était gardé.
     }
   }
 

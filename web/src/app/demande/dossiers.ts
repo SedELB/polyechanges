@@ -1,6 +1,7 @@
 import { computed, inject, Injectable } from '@angular/core';
 import { type FaitDemarche, type IdFichier, type IdPiece, type Piece, PIECES, prochainDepot, type Universite } from '@shared/mvp';
 import { aujourdhui } from '../commun/jour';
+import { CompteService } from '../compte/compte';
 import { creditsRetenus, DossierService, nomPays } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
@@ -72,6 +73,7 @@ export class DossiersService {
   private readonly guide = inject(GuideService);
   private readonly plans = inject(PlansService);
   private readonly fichiers = inject(FichiersService);
+  private readonly compte = inject(CompteService);
 
   readonly jour = aujourdhui();
   readonly lecture = this.plans.lecture;
@@ -135,7 +137,7 @@ export class DossiersService {
     const projet = contrat.lignes.some((l) => /^projet intégrateur/i.test(l.poly.titre) && l.poly.credits === 6);
     return PIECES.filter((p) => (p.id === 'projet' ? projet : p.id !== 'langue' || langue)).map((p) => {
       const fichiers = p.fichiers.map((id): FichierDuDossier => {
-        const cle = cleFichier(id, universite);
+        const cle = cleFichier(id, universite, this.compte.ouverte());
         const joint = this.fichiers.tous()[cle];
         const controles = joint?.lu ? controler(id, joint.lu, attendu, joint.empreinte) : [];
         return { id, cle, libelle: LIBELLES[id], joint, controles, bon: estBon(joint, controles), verifie: estVerifie(joint, controles) };
