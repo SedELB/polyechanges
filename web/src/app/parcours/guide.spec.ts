@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { abrege, CORRESPONDANCES, GRILLE_LOURDE } from '../../testing/donnees-exemple';
+import { abrege, CORRESPONDANCES } from '../../testing/donnees-exemple';
 import { CLE_EXEMPLE, type Depart, monter, texte } from '../../testing/monter';
-import { FICHIERS_EXEMPLE } from '../../testing/servir';
+import { FICHIERS_LOURDS as lourds } from '../../testing/servir';
 import { MessagesService } from '../commun/messages';
 import { EtapeAccueil } from '../etapes/accueil';
 import { EtapeCorrespondance } from '../etapes/correspondance';
@@ -14,9 +14,7 @@ import { ParcoursService } from './parcours';
 
 const adresse = () => TestBed.inject(Router).url;
 const message = () => TestBed.inject(MessagesService).courant()?.texte;
-/** Une grille où un seul cours suffit pour les 12 crédits. */
-const lourds = { ...FICHIERS_EXEMPLE, 'data/grilles/EXA/A2000-H2001/exemple.json': GRILLE_LOURDE };
-/** La même, avec deux cours à faire là-bas. */
+/** Deux cours à faire là-bas, dans une grille où un seul suffit pour les 12 crédits. */
 const DEUX: Depart = {
   aFaireEnEchange: ['EXM1000', 'EXM2000'],
   universite: 'exemple-aa',
@@ -42,7 +40,7 @@ describe('le parcours guidé', () => {
 
   it('un cours retenu mène au suivant ; après le dernier du 1er choix, au 2e choix', async () => {
     const m = await monter(EtapeCorrespondance, DEUX);
-    expect(texte(m.element.querySelector('app-suite'))).toContain('Retiens au moins un cours');
+    expect(texte(m.element.querySelector('app-suite'))).toContain('Retiens au moins 12 crédits de cours');
     await retenirPremier(m);
     expect(adresse()).toBe('/correspondance?cours=EXM2000'.replace('/correspondance', '/'));
     expect(texte(m.element.querySelector('.col-detail h2'))).toContain('EXM2000');
@@ -80,6 +78,43 @@ describe('le parcours guidé', () => {
     guide().choisir('exemple-dd');
     expect(guide().rang('exemple-dd')).toBeNull();
     expect(parcours().universite()).toBe('exemple-dd');
+  });
+
+  it('sous 12 crédits, retenir le dernier cours ne fait pas avancer : il manque des crédits ici', async () => {
+    const m = await monter(EtapeCorrespondance, { aFaireEnEchange: ['EXM1000', 'EXM2000'], universite: 'exemple-aa', retenus: { EXM1000: 'h1' }, adresse: 'cours=EXM2000' });
+    await retenirPremier(m);
+    expect(guide().manqueDe('exemple-aa')).toBe(6);
+    expect(adresse()).toBe('/');
+    expect(texte(m.element.querySelector('app-suite'))).toContain('6 crédits sur 12 : il en manque 6');
+    expect(m.bouton('Compléter')).not.toBeNull();
+  });
+
+  it('un autre choix sous 12 crédits passe avant un nouveau choix', async () => {
+    await monter(EtapeCorrespondance, { ...DEUX, retenus: { EXM1000: 'h1' }, ailleurs: { 'exemple-bb': { EXM9999: 'x' } } });
+    expect(guide().apresCours()).toMatchObject({ libelle: 'Suivant : cours du 2e choix', vers: '/correspondance', universite: 'exemple-bb' });
+    await guide().continuer();
+    expect(parcours().universite()).toBe('exemple-bb');
+  });
+
+  it('revenu du dossier pour corriger, on y retourne directement, à la même pièce', async () => {
+    await monter(EtapeCorrespondance, { ...DEUX, retenus: { EXM1000: 'h1' } });
+    guide().noter('/dossier?piece=releve');
+    guide().noter('/correspondance');
+    expect(guide().apresCours()).toEqual({ libelle: 'Revenir au dossier', vers: '/dossier', params: { piece: 'releve' } });
+    // Un détour plus loin en arrière ne change pas la destination.
+    guide().noter('/grille');
+    expect(guide().apresGrille()).toMatchObject({ libelle: 'Suivant : cours du 1er choix', params: { cours: 'EXM2000' } });
+    guide().noter('/correspondance?cours=EXM2000');
+    expect(guide().apresCours().vers).toBe('/dossier');
+    guide().noter('/dossier');
+    expect(guide().apresCours().libelle).toBe('Suivant : 2e choix');
+  });
+
+  it('en avançant normalement, la grille mène à l’université', async () => {
+    await monter(EtapeCorrespondance, { ...DEUX, retenus: { EXM1000: 'h1' } });
+    guide().noter('/profil');
+    guide().noter('/grille');
+    expect(guide().apresGrille()).toEqual({ libelle: 'Suivant : université', vers: '/universite', params: {} });
   });
 
   it('retirer un choix ouvre le premier qui reste, et s’annule', async () => {

@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { computed, Injectable, inject, signal } from '@angular/core';
 import { type CanActivateFn, NavigationStart, Router } from '@angular/router';
+import { CHARGE_ECHANGE } from '@shared/mvp';
 import { MessagesService } from '../commun/messages';
 import { CompteService } from '../compte/compte';
 import { MAX_CHOIX } from '../compte/modele';
@@ -12,12 +13,22 @@ import { ParcoursService } from './parcours';
 export const CLE_ETAPE = 'polyechanges.etape';
 export const RANGS = ['1er', '2e', '3e'];
 /** Les étapes qui parlent d'une seule université à la fois. */
-export const PAR_UNIVERSITE = ['/correspondance', '/bilan', '/dossier'];
+export const PAR_UNIVERSITE = ['/correspondance', '/dossier'];
 /** Une fenêtre, un menu ou une aide que la personne vient d'ouvrir ; pas une infobulle, qui s'ouvre au survol. */
 const OUVERT = 'dialog[open], .panneau:popover-open';
 
 const cheminDe = (url: string): string => url.split(/[?#]/)[0];
-const estEtape = (url: string): boolean => ETAPES.some((e) => `/${e.chemin}` === cheminDe(url));
+const numero = (url: string): number => ETAPES.findIndex((e) => `/${e.chemin}` === cheminDe(url));
+const estEtape = (url: string): boolean => numero(url) >= 0;
+
+/** Un bouton « Suivant » : ce qu'il dit, et où il mène. */
+interface Suite {
+  libelle: string;
+  vers: string;
+  params: Record<string, string>;
+  /** L'université à ouvrir avant d'y aller. */
+  universite?: string;
+}
 
 /**
  * Mène l'étudiant d'une étape à la suivante, et d'un choix d'université au suivant. Poly accepte trois choix en ordre : ceux de
@@ -59,11 +70,37 @@ export class GuideService {
     });
   });
 
-  /** Ce qui vient après les cours d'une université : un choix sans cours, un nouveau choix, puis le bilan. */
-  readonly apresCours = computed((): { libelle: string; vers: string; params: Record<string, string>; universite?: string } => {
-    const finis = new Set(this.parcours.universitesRetenues());
-    const sansCours = this.choix().find((id) => id !== this.parcours.universite() && !finis.has(id));
-    if (sansCours) return { libelle: `Suivant : cours du ${this.rang(sansCours)} choix`, vers: '/correspondance', params: {}, universite: sansCours };
+  /** Les crédits qui manquent à un choix pour partir ; 0 tant que la grille n'est pas lue, ou une fois la demande déposée. */
+  readonly manqueDe = (id: string, credits = this.dossier.creditsDe(id)): number =>
+    this.dossier.grille() && this.modifiable() ? Math.max(0, CHARGE_ECHANGE.min - credits) : 0;
+
+  /** L'étape la plus avancée que l'étudiant a quittée pour revenir corriger quelque chose. */
+  private readonly quittee = signal<string | null>(null);
+  /** Le bilan ou le dossier, quand on en revient : une fois la correction faite, on y retourne sans refaire le chemin. */
+  readonly retour = computed((): Suite | null => {
+    const url = this.quittee();
+    const vers = cheminDe(url ?? '');
+    if (!url || vers === '/correspondance' || this.parcours.universitesRetenues().length === 0) return null;
+    return { libelle: vers === '/dossier' ? 'Revenir au dossier' : 'Revenir au bilan', vers, params: Object.fromEntries(new URLSearchParams(url.split('?')[1])) };
+  });
+
+  /** Ce qui vient après la grille : l'université, ou les cours de celle qu'on corrige. */
+  readonly apresGrille = computed((): Suite => {
+    const ici = this.parcours.universite();
+    if (!ici || !this.quittee()) return { libelle: 'Suivant : université', vers: '/universite', params: {} };
+    const sans = this.dossier.enEchange().find((c) => !this.parcours.retenus()[c.sigle]);
+    const retour = this.retour();
+    if (retour && !sans && this.manqueDe(ici) === 0) return retour;
+    const rang = this.rang(ici);
+    return { libelle: rang ? `Suivant : cours du ${rang} choix` : 'Suivant : cours', vers: '/correspondance', params: sans ? { cours: sans.sigle } : {} };
+  });
+
+  /** Ce qui vient après les cours d'une université : l'étape qu'on a quittée, un choix à compléter, un nouveau choix, ou le bilan. */
+  readonly apresCours = computed((): Suite => {
+    const retour = this.retour();
+    if (retour) return retour;
+    const aCompleter = this.choix().find((id) => id !== this.parcours.universite() && this.manqueDe(id) > 0);
+    if (aCompleter) return { libelle: `Suivant : cours du ${this.rang(aCompleter)} choix`, vers: '/correspondance', params: {}, universite: aCompleter };
     const n = this.choix().length;
     return this.place() ? { libelle: `Suivant : ${RANGS[n]} choix`, vers: '/universite', params: { choix: String(n + 1) } } : { libelle: 'Suivant : bilan', vers: '/bilan', params: {} };
   });
@@ -74,8 +111,13 @@ export class GuideService {
 
   /** Retient où l'étudiant en est, pour « Reprendre ». */
   noter(url: string): void {
-    if (!estEtape(url) || url === this.derniere()) return;
+    const avant = this.derniere();
+    if (!estEtape(url) || url === avant) return;
     this.derniere.set(url);
+    const loin = numero(this.quittee() ?? '');
+    if (numero(url) >= loin) this.quittee.set(null);
+    const recule = avant !== null && numero(avant) > numero(url) && numero(avant) >= numero('/correspondance');
+    if (recule && numero(avant) > loin) this.quittee.set(avant);
     try {
       this.stockage?.setItem(CLE_ETAPE, url);
     } catch {
@@ -132,10 +174,10 @@ export class GuideService {
     await this.routeur.navigate([vers], { queryParams: params });
   }
 
-  /** Où mène un choix, vu de la page ouverte : la même étape si elle parle d'une université, sinon sa fiche. */
+  /** Où mène un choix, vu de la page ouverte : la même étape si elle montre ses cours, sinon sa fiche. */
   versChoix(id: string, url: string): { vers: string; params: Record<string, string> } {
     const chemin = cheminDe(url);
-    return PAR_UNIVERSITE.includes(chemin) ? { vers: chemin, params: {} } : { vers: '/universite', params: { fiche: id } };
+    return [...PAR_UNIVERSITE, '/bilan'].includes(chemin) ? { vers: chemin, params: {} } : { vers: '/universite', params: { fiche: id } };
   }
 
   /** Tout est déjà gardé à chaque geste : quitter ne fait que le dire, et ramène au départ. */

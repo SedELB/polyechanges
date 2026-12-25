@@ -1,5 +1,5 @@
 import { computed, Injectable, inject, signal } from '@angular/core';
-import { CHARGE_ECHANGE, type Correspondance, type CoursHote, type CoursOffert, type FichierCoursLibres } from '@shared/mvp';
+import { CHARGE_ECHANGE, type Correspondance, type CoursHote, type CoursOffert, type FichierCoursHotes, type FichierCoursLibres } from '@shared/mvp';
 import { donneesDe, ensemble, type Lecture, lecture } from '../commun/lecture';
 import { languesOffertes } from '../correspondance/paire';
 import { DonneesService } from '../donnees/donnees';
@@ -35,6 +35,33 @@ const hoteDe = ({ id, titre, credits, heures: [cours, laboratoire], superieur, .
   descriptionGenerale: false,
   source,
 });
+
+/** Les cours d'une université par identifiant : ceux qui sont comparés, puis le reste de son offre si elle est lue. */
+export function hotesDe(compares: FichierCoursHotes | null, offre: FichierCoursLibres | null): Map<string, CoursHote> {
+  const hotes = new Map((compares?.cours ?? []).map((c) => [c.id, c]));
+  for (const c of offre?.departements.flatMap((d) => d.cours) ?? []) if (!hotes.has(c.id)) hotes.set(c.id, hoteDe(c, offre!.source));
+  return hotes;
+}
+
+/** Chaque cours en échange et ce qui est retenu pour lui dans une université, dont les cours sont lus ou non (`lus`). */
+export function lignesDe(
+  enEchange: readonly CoursAffiche[],
+  retenus: Readonly<Record<string, string>>,
+  paires: readonly Correspondance[],
+  hotes: ReadonlyMap<string, CoursHote>,
+  lus: boolean,
+): LigneBilan[] {
+  return enEchange.map((cours) => {
+    const coursHote = retenus[cours.sigle];
+    const paire = paires.find((p) => p.sigle === cours.sigle && p.coursHote === coursHote) ?? null;
+    // Un cours d'accueil disparu des données n'est plus retenu.
+    const valable = cours.libre ? !!coursHote && (!lus || hotes.has(coursHote)) : !!paire;
+    return { cours, retenu: valable ? { coursHote, paire, hote: hotes.get(coursHote) ?? null } : null };
+  });
+}
+
+/** Les crédits de Poly des cours qui ont un cours d'accueil retenu : la charge réelle de l'échange. */
+export const creditsRetenus = (lignes: readonly LigneBilan[]): number => lignes.reduce((t, l) => (l.retenu ? t + (l.cours.credits ?? 0) : t), 0);
 
 /** Nom français d'un pays (code ISO alpha-2), par le navigateur ; le code lui-même si le nom manque. */
 export function nomPays(code: string): string {
@@ -85,7 +112,7 @@ export class DossierService {
     },
   );
   /** Vrai si au moins une case de la grille a reçu un cours. */
-  private readonly casesRemplies = computed(() => Object.values(this.parcours.choix().auChoix ?? {}).some((l) => l.some(Boolean)));
+  readonly casesRemplies = computed(() => Object.values(this.parcours.choix().auChoix ?? {}).some((l) => l.some(Boolean)));
   /** Vrai si le PDF de la concentration ne montre que ses trimestres à elle, et renvoie à la filière classique. */
   private readonly pdfPartiel = computed(() => (this.parcours.profil().cohorte ?? '').slice(1, 5) < '2025');
   private readonly lectureClassique = lecture(
@@ -190,12 +217,7 @@ export class DossierService {
     computed(() => (this.cleOffre() ? this.comparesEtOffre() : this.lectureCompares())),
     { recharger: () => this.comparesEtOffre.recharger() },
   );
-  readonly coursHotes = computed(() => {
-    const hotes = new Map((donneesDe(this.lectureCompares())?.cours ?? []).map((c) => [c.id, c]));
-    const offre = this.offre();
-    for (const c of offre?.departements.flatMap((d) => d.cours) ?? []) if (!hotes.has(c.id)) hotes.set(c.id, hoteDe(c, offre!.source));
-    return hotes;
-  });
+  readonly coursHotes = computed(() => hotesDe(donneesDe(this.lectureCompares()), this.offre()));
   private readonly recommandationsDemandees = signal(false);
   /** Les cours au choix servent dès qu'il y en a de choisis, ou à recommander. */
   private readonly avecChoix = computed(() => this.recommandationsDemandees() || this.casesRemplies());
@@ -224,22 +246,17 @@ export class DossierService {
   }
 
   /** Chaque cours en échange et ce qui est retenu pour lui. */
-  readonly lignes = computed<LigneBilan[]>(() => {
-    const retenus = this.parcours.retenus();
-    const paires = this.correspondances() ?? [];
-    const hotes = this.coursHotes();
-    return this.enEchange().map((cours) => {
-      const coursHote = retenus[cours.sigle];
-      const paire = paires.find((p) => p.sigle === cours.sigle && p.coursHote === coursHote) ?? null;
-      // Un cours d'accueil disparu des données n'est plus retenu.
-      const lus = this.lectureCoursHotes()?.etat === 'ok';
-      const valable = cours.libre ? !!coursHote && (!lus || hotes.has(coursHote)) : !!paire;
-      return { cours, retenu: valable ? { coursHote, paire, hote: hotes.get(coursHote) ?? null } : null };
-    });
-  });
+  readonly lignes = computed(() =>
+    lignesDe(this.enEchange(), this.parcours.retenus(), this.correspondances() ?? [], this.coursHotes(), this.lectureCoursHotes()?.etat === 'ok'),
+  );
   readonly nombreRetenus = computed(() => this.lignes().filter((l) => l.retenu).length);
-  /** Les crédits de Poly des cours qui ont un cours d'accueil retenu : la charge réelle de l'échange. */
-  readonly creditsRetenus = computed(() => this.lignes().reduce((t, l) => (l.retenu ? t + (l.cours.credits ?? 0) : t), 0));
+  readonly creditsRetenus = computed(() => creditsRetenus(this.lignes()));
+  /** Les crédits retenus dans une université, sans avoir à lire ses cours. */
+  readonly creditsDe = (id: string): number => {
+    if (id === this.parcours.universite() && this.correspondances()) return this.creditsRetenus();
+    const retenus = this.parcours.retenusDe(id);
+    return this.enEchange().reduce((t, c) => (retenus[c.sigle] ? t + (c.credits ?? 0) : t), 0);
+  };
 
   /** Ce qui manque avant de choisir une université, ou `null` (aussi pendant que la grille se charge). */
   readonly avantUniversite = computed(() => {
@@ -273,7 +290,9 @@ export class DossierService {
     if (this.parcours.cleGrille()) faites.add('profil');
     if (this.chargeAtteinte()) faites.add('grille');
     if (this.parcours.universite()) faites.add('universite');
-    if (this.parcours.universitesRetenues().length > 0) faites.add('universite').add('correspondance');
+    const retenues = this.parcours.universitesRetenues();
+    if (retenues.length > 0) faites.add('universite');
+    if (this.grille() && retenues.some((id) => this.creditsDe(id) >= CHARGE_ECHANGE.min)) faites.add('correspondance');
     return faites;
   });
 }
