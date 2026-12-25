@@ -24,21 +24,8 @@ app-globe {
   gap: var(--e3);
 }
 
-.tete-liste {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--e3);
-}
-
-.tete-liste h2 {
+.col-liste > h2 {
   font-size: var(--t-corps);
-  white-space: nowrap;
-}
-
-.tete-liste select {
-  width: auto;
-  min-height: var(--cible);
 }
 
 /* Un très long nom s'arrête à deux lignes ; la fiche le montre en entier. */
@@ -53,6 +40,24 @@ app-globe {
   flex: none;
   display: grid;
   justify-items: end;
+  gap: var(--e1);
+}
+
+.points {
+  display: flex;
+  gap: var(--e1);
+}
+
+.points i {
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 2px solid var(--contour);
+  border-radius: 50%;
+}
+
+.points .plein {
+  border-color: var(--echange);
+  background: var(--echange);
 }
 
 /* Tes cours, une station chacun sur la même ligne : pleine là où il y a une bonne équivalence. */
@@ -234,6 +239,18 @@ dd {
     top: calc(var(--h-tete) + var(--e4));
     height: calc(100dvh - 14.5rem);
     min-height: 24rem;
+  }
+
+  /* La fiche reste à l'écran elle aussi ; plus haute que lui, elle défile à l'intérieur. */
+  .col-detail {
+    position: sticky;
+    top: calc(var(--h-tete) + var(--e4));
+    max-height: calc(100dvh - 14.5rem);
+    min-height: 24rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    border-radius: var(--r-carte);
   }
 
   .fiche {
