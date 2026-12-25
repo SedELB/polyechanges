@@ -143,7 +143,9 @@ export class CompteService {
     if (numero === null) return this.montrer({ ...attente, ouverte: derniere(attente.demandes), aEnvoyer: [] });
     const etat = this.parcours.photo();
     const compte = completer(attente.compte, separer(etat).compte);
-    this.montrer({ ...attente, compte, demandes: { ...attente.demandes, [numero]: demandeDe(etat, Date.now()) }, ouverte: numero, aEnvoyer: [COMPTE, numero] });
+    const demande = demandeDe(etat, Date.now());
+    this.fichiers.suivreDemande(demande.choix, numero);
+    this.montrer({ ...attente, compte, demandes: { ...attente.demandes, [numero]: demande }, ouverte: numero, aEnvoyer: [COMPTE, numero] });
     this.programmer();
   }
 

@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FausseBase } from '../../testing/fausse-base';
+import { cleFichier, FichiersService } from '../demande/fichiers';
 import { ParcoursService } from '../parcours/parcours';
 import { messageErreur, OUVRIR_BASE } from './base';
 import { CLE_COMPTE, CompteService, DELAI_ENVOI } from './compte';
@@ -157,7 +158,13 @@ describe('CompteService', () => {
     await passer();
     expect(compte.planARanger()).toBe(true);
     expect(base.ecrits).toEqual([]);
+    const fichiers = TestBed.inject(FichiersService);
+    const signe = { nom: 'signe.pdf', taille: 1, contenu: new Blob(['x']), lu: null, confirme: null };
+    fichiers.remplacer({ 'contrat/kaist-kr': signe });
     compte.rangerPlan(true);
+    // Le contrat signé suit le plan ; chaque demande a le sien, même pour la même université.
+    expect(fichiers.tous()[cleFichier('contrat', 'kaist-kr', compte.ouverte())]).toBe(signe);
+    expect(cleFichier('contrat', 'kaist-kr', '2')).not.toBe(cleFichier('contrat', 'kaist-kr', '1'));
     await passer();
     expect(compte.ouverte()).toBe('2');
     expect(dansLaBase('2')?.choix).toEqual(['kaist-kr']);

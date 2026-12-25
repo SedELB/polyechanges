@@ -37,9 +37,10 @@ export const estVerifie = (joint: FichierJoint | undefined, controles: readonly 
 export const estBon = (joint: FichierJoint | undefined, controles: readonly Controle[]): boolean =>
   estVerifie(joint, controles) || (!!joint?.lu && joint.lu.genre !== 'illisible' && controles.length > 0 && dejaVu(joint, aRegarder(controles)));
 
-/** Le contrat change avec l'université ; les autres pièces servent à toutes. */
+/** Le contrat change avec l'université, et avec la demande dès la deuxième d'un compte ; les autres pièces servent à toutes. */
 export type CleFichier = Exclude<IdFichier, 'contrat'> | `contrat/${string}`;
-export const cleFichier = (id: IdFichier, universite: string): CleFichier => (id === 'contrat' ? `contrat/${universite}` : id);
+export const cleFichier = (id: IdFichier, universite: string, demande: string | null): CleFichier =>
+  id !== 'contrat' ? id : demande === null || demande === '1' ? `contrat/${universite}` : `contrat/${universite}/${demande}`;
 const idDe = (cle: CleFichier): IdFichier => cle.split('/')[0] as IdFichier;
 
 export type Fichiers = Partial<Record<CleFichier, FichierJoint>>;
@@ -126,6 +127,15 @@ export class FichiersService {
     const { [cle]: _retire, ...autres } = this.etat();
     this.etat.set(autres);
     this.ecrire((t) => t.delete(cle));
+  }
+
+  /** Un plan fait sans compte entre dans la demande `numero` : ses contrats signés le suivent. */
+  suivreDemande(universites: readonly string[], numero: string): void {
+    for (const universite of universites) {
+      const joint = this.etat()[cleFichier('contrat', universite, null)];
+      const cle = cleFichier('contrat', universite, numero);
+      if (joint && !this.etat()[cle]) this.poser(cle, joint);
+    }
   }
 
   /** Remplace tout : `{}` efface le dossier, et l'ancienne valeur de `tous()` le remet. */

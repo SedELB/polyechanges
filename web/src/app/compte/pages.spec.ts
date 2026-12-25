@@ -1,10 +1,13 @@
-import type { Type } from '@angular/core';
+import { signal, type Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FausseBase } from '../../testing/fausse-base';
 import { CLE_EXEMPLE, type Depart, monter, texte } from '../../testing/monter';
 import { MessagesService } from '../commun/messages';
+import { DossiersService } from '../demande/dossiers';
+import { EtapeAccueil } from '../etapes/accueil';
+import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 import { OUVRIR_BASE } from './base';
 import { CompteService } from './compte';
@@ -222,6 +225,24 @@ describe('Demandes et départ', () => {
     await annuler();
     expect(onglets()).toEqual(['Automne 2027', 'Automne 2027 (2)']);
     expect(compte.ouverte()).toBe('2');
+  });
+
+  it('à l’accueil, un dossier fini ouvre une nouvelle demande sans perdre celle-ci', async () => {
+    const { attendre, bouton, cliquer, compte, annuler } = await ouvrir({ choix: ['a'], plan }, undefined, EtapeAccueil);
+    const guide = TestBed.inject(GuideService);
+    guide.noter('/dossier');
+    const dossiers = TestBed.inject(DossiersService);
+    Object.assign(dossiers, { fini: signal(true), tous: signal([{ id: 'a', nom: 'A', choix: '1er choix' }]), depot: signal(null) });
+    guide.dossiers.set(dossiers);
+    await attendre();
+    await cliquer(bouton('Nouvelle demande'));
+    expect(TestBed.inject(Router).url).toBe('/grille?mode=echange');
+    expect(TestBed.inject(MessagesService).courant()?.texte).toBe('Nouvelle demande : Hiver 2028');
+    expect([compte.ouverte(), compte.demandes()['1'].choix, compte.demande()?.choix]).toEqual(['2', ['a'], []]);
+    guide.noter('/grille');
+    expect(guide.retour()).toBeNull();
+    await annuler();
+    expect(Object.keys(compte.demandes())).toEqual(['1']);
   });
 
   it('avertit avant de partir avec des changements pas encore envoyés', async () => {
