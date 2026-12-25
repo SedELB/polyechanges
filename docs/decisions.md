@@ -14,6 +14,25 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
 - **Rien qui imite Polytechnique** : ni logo, ni rouge de Poly, sauf dans le contrat d'études, qui est son formulaire. La mention « Projet étudiant non officiel » est dans le README ;
   elle a quitté le site le 23 décembre 2026, à la demande de l'utilisateur.
 
+## 25 décembre 2026 : après l'essai du site
+
+- **Les animations se règlent dans le site.** Un ordinateur Windows sans « effets d'animation » les coupait toutes, sans que rien ne le
+  dise. Le site le dit une fois et propose de les activer ; le choix se change dans le menu du profil. Sans choix, l'appareil décide.
+- **Douze crédits par choix, avant le dossier.** L'alerte arrivait au dossier, sans moyen d'ajouter un cours. Les cours d'une université
+  disent maintenant ce qui manque, et le dossier d'un choix incomplet ne montre que « Ajouter un cours ».
+- **Corriger ne fait pas refaire le chemin** : venu du bilan ou du dossier, « Suivant » y retourne, à la même pièce.
+- **Le bilan montre tous les choix**, et la copie aussi. Il ne montrait que le dernier.
+- **Un contrat par choix, sur une ligne.** Le contrat de l'université suivante s'ouvrait tout seul et semblait vider la page : il s'ouvre
+  maintenant au clic. « Garder quand même » ne change jamais d'écran.
+- **La barre de lecture dit le vrai** : page lue, signature cherchée, texte reconnu. Elle reste au moins 0,9 s à l'écran.
+- **Cours libre, cours au choix et projet se cochent comme les autres** ; seule la concentration ouvre une liste. En échange, un cours au
+  choix ou un projet doit être nommé, car il se compare ; un cours libre se choisit avec les cours de l'université.
+- **Les cours libres se filtrent par sujet**, tiré du département publié, et se trient.
+- **Le menu de tri des universités est retiré** : il ne changeait que l'ordre d'une liste déjà classée. Chaque université montre un point
+  par cours à faire, plein s'il y a un équivalent.
+- **« Voir où il y a un équivalent » est provisoire** : à enlever quand les cours de toutes les universités seront dans la base.
+- **Crédits non publiés** : l'API de TUM donne `null` pour IN2117. La case du contrat reste facultative, et le site dit pourquoi.
+
 ## 24 décembre 2026 : le parcours guidé et le menu du profil
 
 - **Chaque étape finie ouvre la suivante** : profil, grille, université, un cours après l'autre, puis le 2e et le 3e choix, le bilan et
