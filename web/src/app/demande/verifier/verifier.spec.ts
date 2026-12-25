@@ -1,19 +1,121 @@
 import { readFileSync } from 'node:fs';
 import type { Universite } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
+import { estBon, estVerifie } from '../fichiers';
 import { type Attendu, controler } from './controler';
-import { controlerLangue, exigence, preuveDemandee } from './langue';
+import { controlerEcrit } from './ecrits';
+import { controlerLangue, exigence, langueCommune, preuveDemandee } from './langue';
 import { lignes } from './lecteur';
 import type { Controle } from './lu';
+import { langueDe, nomme, porteLeNom, reconnaitre } from './nature';
 import { controlerPhoto } from './photo';
 import { controlerReleve, trimestreDe, trimestres } from './releve';
 
 const etats = (c: Controle[]) => c.map((x) => x.etat);
 const textes = (c: Controle[]) => c.map((x) => x.texte).join(' ');
 
+// Des documents inventés, avec tout ce qui pourrait tromper : l'école, une moyenne, des trimestres, des sigles, un score de langue.
+const CV_FR = `Camille Tremblay
+camille@exemple.ca | 514 555-0199 | github.com/exemple
+FORMATION
+Baccalauréat en génie logiciel, Polytechnique Montréal
+Automne 2024 à hiver 2028, moyenne cumulative : 3,72 / 4
+Relevé de notes sur demande. Cours suivis : INF2010, LOG2990, INF3405
+EXPÉRIENCE PROFESSIONNELLE
+Stagiaire en développement, Été 2026
+Conception de 3 applications Web pour le suivi des commandes
+PROJETS
+LOG2990 Projet de logiciel d'application Web, automne 2025
+COMPÉTENCES TECHNIQUES
+TypeScript, Python, C++
+LANGUES
+Français, anglais (TOEFL iBT : 105, total score)`;
+const CV_EN = `Camille Tremblay\nMontreal, QC | camille@exemple.ca\nEducation\nBachelor of Software Engineering, Polytechnique Montreal, Fall 2024 - Winter 2028, GPA 3.72\nWork Experience\nSoftware developer intern at a small company in the city, May 2026 to August 2026\nI worked on the design of the web application and the tests for it with a team of four\nSkills\nTypeScript, Python\nAwards\nDean's list 2025`;
+const LETTRE = (ecole: string) => `Montréal, le 3 janvier 2027\n\nMadame, Monsieur,\n\nJe suis étudiante en génie logiciel à Polytechnique Montréal et je souhaite faire un trimestre d'échange à ${ecole}. Vos cours en systèmes répartis et en apprentissage automatique complètent bien ceux que j'ai suivis. Mon projet est de travailler dans ce domaine, et la qualité de vos laboratoires m'a convaincue. J'ai une bonne moyenne, je parle anglais et j'apprends le coréen depuis un an. Je serais heureuse de contribuer à la vie de votre campus et de faire connaître mon école.\n\nVeuillez agréer, Madame, Monsieur, mes salutations distinguées.\n\nCamille Tremblay`;
+const LETTRE_EN = `Dear Exchange Office of KAIST,\n\nI am a software engineering student at Polytechnique Montreal and I would like to spend the fall semester of 2027 at KAIST. The courses that you offer in distributed systems and in machine learning are a great match for the ones that I have already taken. I hope to work in this field, and the quality of your laboratories is one of the reasons for my choice. I speak English every day and I have been learning Korean for a year. I would be happy to take part in the life of the campus.\n\nSincerely,\nCamille Tremblay`;
+const SYLLABUS = `INF3405 Réseaux informatiques\nPolytechnique Montréal, automne 2026, 3 crédits\nObjectifs\nÀ la fin du cours, l'étudiant pourra expliquer les couches d'un réseau.\nÉvaluation\nExamen 40 %, travaux 60 %\nRéférences\nprof@exemple.ca`;
+const FACTURE = 'Facture numéro 12 du 3 septembre 2026, payable avant la fin du mois. Total 45,00 $. Merci de votre achat, à bientôt dans notre magasin.';
+
+describe('ce que le document est vraiment', () => {
+  const RELEVE = 'BULLETIN CUMULATIF\nTRIMESTRE D’AUTOMNE 2026\nLOG3430 Méthodes de test   3   B   3,00   OB   2,46\nINF3405 Réseaux   3   A   4,00   OB   3,15\nCRÉDITS ACQUIS: 6 SUR 6   MOYENNE: 3,50';
+  const TOEFL = 'TOEFL iBT Test Taker Score Report\nTest Date: June 12, 2026\nReading 24\nTotal Score 95 out of 120';
+
+  it('reconnaît chaque pièce, et ne confond pas un CV avec un relevé ou un test', () => {
+    expect([CV_FR, CV_EN, LETTRE('KAIST'), LETTRE_EN, RELEVE, TOEFL].map(reconnaitre)).toEqual(['cv', 'cv', 'lettre', 'lettre', 'releve', 'test']);
+    expect(reconnaitre('F O R M A T I O N\nBaccalauréat\nE X P É R I E N C E\nStage')).toBe('cv');
+    expect([SYLLABUS, FACTURE, '', 'Automne 2026, moyenne 3,5, relevé de notes, Polytechnique'].map(reconnaitre)).toEqual([null, null, null, null]);
+    expect(reconnaitre('Registrariat\nCONTRAT D’ÉTUDES HORS QUÉBEC\nÉtablissement d’accueil')).toBe('contrat');
+    expect(reconnaitre('PROJET INTÉGRATEUR\nDANS LE CADRE D’UN PROGRAMME D’ÉCHANGES INTERNATIONAUX')).toBe('projet');
+  });
+
+  it('refuse le mauvais document dans chaque case, et dit ce que c’est', () => {
+    const releve = { trimestre: 'l’automne 2026', matricule: '1234567', nom: '', prenom: '' };
+    const langue = { demande: null, jour: '2026-12-24', nom: '', prenom: '' };
+    const ecrit = { nom: '', prenom: '', premierChoix: null, langueCours: null };
+    for (const cv of [CV_FR, CV_EN]) {
+      expect(controlerReleve(cv, releve)).toEqual([{ etat: 'attention', texte: 'C’est un CV, pas un relevé de notes.' }]);
+      expect(controlerLangue(cv, langue)).toEqual([{ etat: 'attention', texte: 'C’est un CV, pas une preuve de langue.' }]);
+      expect(controlerEcrit('lettre', cv, ecrit)).toEqual([{ etat: 'attention', texte: 'C’est un CV, pas une lettre de motivation.' }]);
+    }
+    expect(controlerEcrit('cv', RELEVE, ecrit)).toEqual([{ etat: 'attention', texte: 'C’est un relevé de notes, pas un CV.' }]);
+    expect(controlerEcrit('cv', LETTRE('KAIST'), ecrit)).toEqual([{ etat: 'attention', texte: 'C’est une lettre, pas un CV.' }]);
+    for (const autre of [SYLLABUS, FACTURE])
+      for (const c of [controlerReleve(autre, releve), controlerLangue(autre, langue), controlerEcrit('cv', autre, ecrit), controlerEcrit('lettre', autre, ecrit)]) {
+        expect(etats(c)).toEqual(['attention']);
+        expect(textes(c)).toContain('Je n’y reconnais pas');
+      }
+  });
+
+  it('reconnaît la langue d’un texte', () => {
+    expect([CV_EN, LETTRE('KAIST'), LETTRE_EN].map(langueDe)).toEqual(['en', 'fr', 'en']);
+    expect(langueDe('TypeScript, Python, C++')).toBeNull();
+    expect(langueCommune([['en'], ['en']])).toBe('en');
+    expect([langueCommune([['en'], ['fr']]), langueCommune([['en'], null]), langueCommune([['en', 'fr']]), langueCommune([])]).toEqual([null, null, null, null]);
+  });
+
+  it('cherche un nom malgré les accents, l’ordre et les lettres écartées', () => {
+    expect(porteLeNom('TREMBLAY-ROY, Zoé', 'Tremblay Roy', 'Zoe')).toBe(true);
+    expect(porteLeNom('Z o é  T r e m b l a y', 'Tremblay', 'Zoé')).toBe(true);
+    expect(porteLeNom('Alex Roy', 'Tremblay', 'Zoé')).toBe(false);
+    expect(porteLeNom('Alex Roy', '', 'Zoé')).toBeNull();
+  });
+});
+
+describe('CV et lettre', () => {
+  const kaist = { id: 'kaist-kr', nom: 'KAIST' };
+  const attendu = { nom: 'Tremblay', prenom: 'Camille', premierChoix: kaist, langueCours: 'en' };
+
+  it('vérifie le nom, la langue et l’université nommée', () => {
+    expect(controlerEcrit('lettre', LETTRE_EN, attendu)).toEqual([
+      { etat: 'ok', texte: 'C’est bien une lettre.' },
+      { etat: 'ok', texte: 'Ton nom y est.' },
+      { etat: 'ok', texte: 'Elle nomme KAIST.' },
+      { etat: 'ok', texte: 'Elle est en anglais, comme tes cours là-bas.' },
+    ]);
+    expect(controlerEcrit('lettre', LETTRE('Tohoku University'), { ...attendu, nom: 'Roy' })).toEqual([
+      { etat: 'ok', texte: 'C’est bien une lettre.' },
+      { etat: 'attention', texte: 'Je n’y trouve pas « Camille Roy ».' },
+      { etat: 'attention', texte: 'Elle ne nomme pas KAIST, ton 1er choix.' },
+      { etat: 'attention', texte: 'Elle est en français, mais tes cours là-bas sont en anglais.' },
+    ]);
+    expect(etats(controlerEcrit('cv', CV_EN, attendu))).toEqual(['ok', 'ok', 'ok']);
+    expect(controlerEcrit('cv', CV_FR, { ...attendu, nom: '', langueCours: null })).toEqual([{ etat: 'ok', texte: 'C’est bien un CV.' }]);
+    expect(textes(controlerEcrit('cv', '', attendu))).toContain('Je n’arrive pas à lire');
+  });
+
+  it('chaque université se nomme par son nom publié, et jamais par celui d’une autre ville', () => {
+    const universites = JSON.parse(readFileSync('public/data/universites.json', 'utf8')) as Universite[];
+    expect(universites.filter((u) => !nomme(`Je veux étudier à ${u.nom}.`, u)).map((u) => u.nom)).toEqual([]);
+    expect(universites.filter((u) => nomme('Je suis en génie logiciel à Polytechnique Montréal. I am an engineering student in science and technology.', u)).map((u) => u.nom)).toEqual([]);
+    expect(nomme('The Korea Advanced Institute of Science and Technology', kaist)).toBe(true);
+    expect(nomme('I would love to study at POSTECH', { id: 'postech-kr', nom: 'Pohang University of Science and Technology' })).toBe(true);
+    expect(nomme('National Taiwan University', { id: 'snu-kr', nom: 'Seoul National University' })).toBe(false);
+  });
+});
+
 describe('relevé de notes', () => {
-  const attendu = { trimestre: 'l’automne 2026', matricule: '1234567' };
-  const RELEVE = 'Relevé de notes\nMatricule : 1234567\nHiver 2026\nINF1010 Programmation orientée objet 3 B+\nAutomne 2026\nINF2010 Structures de données 3 A\nLOG1000 Ingénierie logicielle 3 A*';
+  const attendu = { trimestre: 'l’automne 2026', matricule: '1234567', nom: 'Tremblay', prenom: 'Camille' };
+  const RELEVE = 'Relevé de notes, Polytechnique Montréal\nMatricule : 1234567\nHiver 2026\nINF1010 Programmation orientée objet 3 B+\nINF1600 Architecture des micro-ordinateurs 3 A\nAutomne 2026\nINF2010 Structures de données 3 A\nLOG1000 Ingénierie logicielle 3 A*';
 
   it('lit un trimestre sous toutes ses formes', () => {
     for (const t of ['Automne 2026', 'AUTOMNE  2026', 'A2026', 'A-2026', 'Fall 2026', '2026 Automne', '20263']) expect(trimestres(t).map((x) => x.quand), t).toEqual([20263]);
@@ -37,14 +139,17 @@ describe('relevé de notes', () => {
   });
 
   it('voit qu’il manque les notes du dernier trimestre', () => {
-    const sansNotes = RELEVE.replace('3 A\n', '3\n').replace('3 A*', '3');
+    const sansNotes = RELEVE.replace('données 3 A\n', 'données 3\n').replace('3 A*', '3');
     expect(textes(controlerReleve(sansNotes, attendu))).toContain('mais pas encore tes notes');
   });
 
   it('refuse le relevé de quelqu’un d’autre, un autre document, une image', () => {
     expect(textes(controlerReleve(RELEVE, { ...attendu, matricule: '7654321' }))).toContain('le matricule 1234567, mais ton contrat dit 7654321');
-    expect(textes(controlerReleve('Facture numéro 12, payable avant la fin du mois, merci de votre achat.', attendu))).toContain('ne ressemble pas à un relevé');
+    expect(textes(controlerReleve(FACTURE, attendu))).toContain('Je n’y reconnais pas le relevé de Poly');
     expect(etats(controlerReleve('', attendu))).toEqual(['attention']);
+    // Sans matricule au contrat, le nom sert.
+    expect(textes(controlerReleve(`TREMBLAY, Camille\n${RELEVE}`, { ...attendu, matricule: '' }))).toContain('Il est à ton nom.');
+    expect(etats(controlerReleve(RELEVE, { ...attendu, matricule: '' }))).toEqual(['ok', 'attention']);
   });
 
   // La mise en page du bulletin de Poly ; la personne et ses notes sont inventées.
@@ -170,23 +275,34 @@ describe('preuve de langue', () => {
 
   const TOEFL = (note: number, date = 'June 12, 2026') => `TOEFL iBT Test Taker Score Report\nTest Date: ${date}\nReading 24\nTotal Score ${note} out of 120`;
 
+  const attendu = (d: string | null) => ({ demande: d, jour: '2026-12-23', nom: '', prenom: '' });
+
   it('compare la note à celle de l’université', () => {
-    expect(controlerLangue(TOEFL(95), demande('kaist-kr'), '2026-12-23')).toEqual([{ etat: 'ok', texte: 'TOEFL iBT : 95. L’université demande 80.' }]);
-    expect(controlerLangue(TOEFL(72), demande('kaist-kr'), '2026-12-23')).toEqual([{ etat: 'attention', texte: 'TOEFL iBT : 72, mais l’université demande 80.' }]);
-    expect(controlerLangue('IELTS Test Report Form, Academic module\nOverall Band Score 7.0  CEFR C1', demande('kaist-kr'), '2026-12-23')).toEqual([
+    expect(controlerLangue(TOEFL(95), attendu(demande('kaist-kr')))).toEqual([{ etat: 'ok', texte: 'TOEFL iBT : 95. L’université demande 80.' }]);
+    expect(controlerLangue(TOEFL(72), attendu(demande('kaist-kr')))).toEqual([{ etat: 'attention', texte: 'TOEFL iBT : 72, mais l’université demande 80.' }]);
+    expect(controlerLangue('IELTS Test Report Form, Academic module\nOverall Band Score 7.0  CEFR C1', attendu(demande('kaist-kr')))).toEqual([
       { etat: 'ok', texte: 'IELTS : 7,0. L’université demande 6,5.' },
     ]);
   });
 
   it('refuse un test de plus de deux ans seulement où l’université le dit', () => {
-    expect(textes(controlerLangue(TOEFL(95, 'June 12, 2024'), demande('kaist-kr'), '2026-12-23'))).toContain('plus de 2 ans');
-    expect(textes(controlerLangue(TOEFL(95, 'June 12, 2024'), demande('postech-kr'), '2026-12-23'))).not.toContain('2 ans');
+    expect(textes(controlerLangue(TOEFL(95, 'June 12, 2024'), attendu(demande('kaist-kr'))))).toContain('plus de 2 ans');
+    expect(textes(controlerLangue(TOEFL(95, 'June 12, 2024'), attendu(demande('postech-kr'))))).not.toContain('2 ans');
   });
 
-  it('dit ce qu’il ne peut pas vérifier, sans bloquer', () => {
-    expect(etats(controlerLangue('', null, '2026-12-23'))).toEqual(['info']);
-    expect(etats(controlerLangue('Relevé du cours d’anglais ANG201 suivi à l’Université, note finale B+', null, '2026-12-23'))).toEqual(['info']);
-    expect(etats(controlerLangue('Cambridge English C1 Advanced, statement of results for the candidate', null, '2026-12-23'))).toEqual(['info']);
+  it('accepte les trois preuves de Poly, et rien d’autre', () => {
+    const bulletin = (cours: string) => `BULLETIN CUMULATIF\nTRIMESTRE D’AUTOMNE 2026\n${cours}   3   A   4,00   OB   3,46\nINF3405 Réseaux   3   A   4,00   OB   3,15\nCRÉDITS ACQUIS: 6 SUR 6`;
+    expect(textes(controlerLangue(bulletin('ANG2100 Anglais avancé'), attendu(null)))).toContain('Un relevé avec un cours de langue');
+    expect(controlerLangue(bulletin('LOG3430 Méthodes de test'), attendu(null))).toEqual([{ etat: 'attention', texte: 'Ce relevé ne montre aucun cours de langue.' }]);
+    expect(etats(controlerLangue(LETTRE('KAIST'), attendu(null)))).toEqual(['ok']);
+    expect(etats(controlerLangue('', attendu(null)))).toEqual(['attention']);
+    expect(textes(controlerLangue('Cambridge English C1 Advanced, statement of results for the candidate', attendu(null)))).toContain('C’est bien une attestation Cambridge');
+  });
+
+  it('voit une attestation au nom de quelqu’un d’autre', () => {
+    const nom = (n: string) => controlerLangue(`${TOEFL(95)}\nName: ${n}`, { ...attendu(null), nom: 'Tremblay', prenom: 'Camille' });
+    expect(etats(nom('Tremblay, Camille'))).toEqual(['ok', 'ok']);
+    expect(etats(nom('Roy, Alex'))).toEqual(['ok', 'attention']);
   });
 });
 
@@ -206,17 +322,20 @@ describe('photo', () => {
 });
 
 describe('pages à signer', () => {
-  const attendu: Attendu = { jour: '2026-12-23', releve: null, matricule: '', langue: null, empreinte: 'x' };
+  const attendu: Attendu = {
+    jour: '2026-12-23', releve: null, nom: '', prenom: '', matricule: '', langue: null, langueCours: null, premierChoix: null,
+    universite: 'KAIST', sigles: ['CS.30300', 'CS.30800'], empreinte: 'x',
+  };
   const guide = (champs: Record<string, boolean> | null, reconnue = true) => controler('guide', { genre: 'signature', reconnue, champs }, attendu);
 
   it('dit ce qui manque sur la page 2 du guide', () => {
     expect(etats(guide({ signature: true, date: true, moins15: true, plus15: false }))).toEqual(['ok', 'ok', 'ok']);
-    expect(textes(guide({ signature: false, date: false, moins15: false, plus15: false }))).toMatch(/Signature.*vide.*Date.*vide.*Coche une/);
+    expect(textes(guide({ signature: false, date: false, moins15: false, plus15: false }))).toMatch(/manque ta signature.*manque la date.*Coche une/);
     expect(textes(guide({ signature: true, date: true, moins15: true, plus15: true }))).toContain('il n’en faut qu’une');
   });
 
   it('ne se prononce pas sur une page qu’il ne reconnaît pas ou ne voit pas bien', () => {
-    expect(textes(guide(null, false))).toContain('Je ne reconnais pas la page 2 du guide');
+    expect(textes(guide(null, false))).toContain('Je n’y reconnais pas la page 2 du guide');
     expect(textes(guide(null))).toContain('trop brouillée');
   });
 
@@ -224,5 +343,27 @@ describe('pages à signer', () => {
     const contrat = (empreinte: string) => etats(controler('contrat', { genre: 'signature', reconnue: true, champs: { signature: true, date: true } }, attendu, empreinte));
     expect(contrat('x')).toEqual(['ok', 'ok']);
     expect(contrat('avant')).toEqual(['attention', 'ok', 'ok']);
+  });
+
+  it('cherche les cours du plan sur le contrat signé, malgré un 0 lu O', () => {
+    const contrat = (texte: string) =>
+      controler('contrat', { genre: 'signature', reconnue: true, champs: { signature: true, date: true }, texte: `${'contrat d’études hors Québec, établissement d’accueil '.repeat(6)}${texte}` }, attendu, 'x').slice(2);
+    expect(contrat('CS.30300 Operating Systems\nCS.3O8OO Computer Vision')).toEqual([{ etat: 'ok', texte: 'Tes 2 cours pour KAIST y sont.' }]);
+    expect(contrat('CS.30300 Operating Systems')).toEqual([{ etat: 'info', texte: 'Je n’arrive pas à y lire CS.30800.' }]);
+    expect(contrat('EECE343 Operating Systems')).toEqual([{ etat: 'attention', texte: 'Je n’y trouve aucun de tes cours pour KAIST. Est-ce le bon contrat ?' }]);
+  });
+
+  it('demande aussi la signature du professeur pour le projet intégrateur', () => {
+    const projet = (professeur: boolean, dateProfesseur: boolean) => controler('projet', { genre: 'signature', reconnue: true, champs: { signature: true, date: true, professeur, dateProfesseur } }, attendu);
+    expect(etats(projet(true, true))).toEqual(['ok', 'ok', 'ok']);
+    expect(textes(projet(false, false))).toContain('Il manque la signature du professeur.');
+    expect(textes(projet(true, false))).toContain('Il manque la date du professeur.');
+  });
+
+  it('ne dit « vérifié » que si quelque chose l’est', () => {
+    const joint = (confirme: string | null) => ({ nom: 'x.pdf', taille: 1, contenu: new Blob(), lu: { genre: 'texte' as const, texte: '' }, confirme });
+    const [ok, info, alerte]: Controle[] = [{ etat: 'ok', texte: 'a' }, { etat: 'info', texte: 'b' }, { etat: 'attention', texte: 'c' }];
+    expect([[ok], [ok, info], [info], [ok, alerte], []].map((c) => estVerifie(joint(null), c))).toEqual([true, true, false, false, false]);
+    expect([estBon(joint('b'), [info]), estBon(joint('c'), [ok, alerte]), estBon(joint('b'), [ok, alerte]), estBon(joint(''), [])]).toEqual([true, true, false, false]);
   });
 });

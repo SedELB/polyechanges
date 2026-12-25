@@ -1,4 +1,5 @@
 import type { Controle } from './lu';
+import { NOMS_PIECES, porteLeNom, reconnaitre } from './nature';
 
 /** Un trimestre : `20263` pour l'automne 2026, comme les codes de Poly (1 hiver, 2 été, 3 automne). */
 type Trimestre = number;
@@ -9,6 +10,8 @@ const NOMS = ['', 'l’hiver', 'l’été', 'l’automne'];
 const NOTE = /(?:^|\s)(A\*|[ABCDc]\+?|F|S|R|P|Y|EX)(?=\s|$)/;
 /** Un cours, en début de ligne. Sur une image, un chiffre du sigle peut manquer : la ligne compte, le sigle ne se montre pas. */
 const COURS = /^\W*([A-Z]{2,4}\s?\d{3,4}[A-Z]{0,2})\b(.*)$/;
+/** Après le titre d'un cours : ses crédits, puis sa note ou son lien au programme (« 3   B+ », « 3   OB »). */
+const COLONNES = /\s\d{1,2}(?:[.,]\d{1,2})?\s+(?:A\*|[ABCDc]\+?|[FSRPY]|EX|[OoHhCc][BbPpCc])(?=\s|$)/;
 const SIGLE_SUR = /^[A-Z]{2,3}\d{4}[A-Z]{0,2}$/;
 const ecrireDate = new Intl.DateTimeFormat('fr-CA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
@@ -32,6 +35,10 @@ export function trimestres(texte: string): { quand: Trimestre; debut: number; fi
     .flatMap(([forme, lire]) => [...t.matchAll(forme)].map((m) => ({ quand: Number(lire(m).join('')), debut: m.index, fin: m.index + m[0].length })))
     .sort((a, b) => a.debut - b.debut);
 }
+
+/** Les lignes d'un tableau de cours : sigle, titre, crédits, puis note ou lien. Une liste de cours dans un CV n'en a pas. */
+export const rangees = (texte: string): number =>
+  sansAccents(texte).split(/[\n\f]/).filter((l) => COLONNES.test(COURS.exec(l)?.[2] ?? '')).length;
 
 interface CoursLu {
   /** `null` quand il se lit mal. */
@@ -96,15 +103,23 @@ export interface AttenduReleve {
   /** « l’automne 2026 », ou `null` s'il n'y a plus de dépôt à venir. */
   trimestre: string | null;
   matricule: string;
+  nom: string;
+  prenom: string;
 }
 
 /** Est-ce le bon relevé : complet, à jour pour ce dépôt, à ce matricule. `image` : lu sur un scan ou une photo, où un chiffre peut se lire mal. */
 export function controlerReleve(texte: string, attendu: AttenduReleve, image = false): Controle[] {
   if (texte.trim().length < 40)
-    return [{ etat: 'attention', texte: 'Je n’arrive pas à lire cette image. Reprends-la bien droite et bien éclairée, ou ajoute le PDF de ton dossier étudiant.' }];
+    return [{ etat: 'attention', texte: 'Je n’arrive pas à lire cette image. Ajoute plutôt le PDF de ton dossier étudiant.' }];
+  const nature = reconnaitre(texte);
+  if (nature !== 'releve')
+    return [
+      {
+        etat: 'attention',
+        texte: nature ? `C’est ${NOMS_PIECES[nature]}, pas un relevé de notes.` : 'Je n’y reconnais pas le relevé de Poly : aucun tableau de cours avec des notes.',
+      },
+    ];
   const vus = trimestres(texte).map((t) => t.quand);
-  if (vus.length === 0 || !/releve|bulletin|transcript|notes?\b|grades?\b|moyenne/i.test(sansAccents(texte)))
-    return [{ etat: 'attention', texte: 'Ça ne ressemble pas à un relevé de notes : je n’y trouve ni notes ni trimestres.' }];
 
   const manque = pageManquante(texte);
   const illisibles = texte.split('\f').flatMap((p, i) => (p.trim() === '' ? [i + 1] : []));
@@ -117,7 +132,7 @@ export function controlerReleve(texte: string, attendu: AttenduReleve, image = f
       ? [{ etat: 'attention' as const, texte: `Je n’arrive pas à lire la page ${liste(illisibles.map(String))}. Vérifie que tes notes de ${voulu} y sont.` }]
       : []),
     ...(voulu && !ailleurs ? controlerTrimestre(texte, voulu, vus, image) : []),
-    ...controlerMatricule(texte, attendu.matricule.replace(/\s/g, ''), image),
+    ...controlerPersonne(texte, attendu, image),
   ];
 }
 
@@ -143,8 +158,14 @@ function controlerTrimestre(texte: string, voulu: string, vus: Trimestre[], imag
   return [{ etat: 'ok', texte: `Tes notes de ${voulu} y sont${image && !tousLus ? '' : `, pour ${cours.length} cours`}.` }];
 }
 
-function controlerMatricule(texte: string, matricule: string, image: boolean): Controle[] {
-  if (!/^\d{5,9}$/.test(matricule)) return [];
+/** À toi : par le matricule, sinon par le nom. */
+function controlerPersonne(texte: string, attendu: AttenduReleve, image: boolean): Controle[] {
+  const matricule = attendu.matricule.replace(/\s/g, '');
+  if (!/^\d{5,9}$/.test(matricule)) {
+    const nom = porteLeNom(texte, attendu.nom, attendu.prenom);
+    if (nom === null) return [];
+    return [nom ? { etat: 'ok', texte: 'Il est à ton nom.' } : { etat: image ? 'info' : 'attention', texte: `Je n’y trouve pas « ${attendu.prenom} ${attendu.nom} ».` }];
+  }
   if (texte.replace(/(?<=\d)[ \u00a0-](?=\d)/g, '').includes(matricule)) return [{ etat: 'ok', texte: 'C’est bien ton matricule.' }];
   // Le bulletin de Poly n'écrit pas « matricule » : c'est son seul nombre de sept chiffres, répété sur chaque page.
   const lus = [...texte.matchAll(/(?<![\d/.,-])\d{7}(?![\d/.,-])/g)].map((m) => m[0]);
