@@ -111,12 +111,12 @@ section > h2 {
 }
 
 .fait .arret,
-.plan li:hover .arret {
+.plan li:has(a):hover .arret {
   background: var(--trait);
   color: var(--surface);
 }
 
-.plan li:hover .arret {
+.plan li:has(a):hover .arret {
   scale: 1.12;
 }
 
@@ -162,6 +162,18 @@ section > h2 {
   text-decoration: underline;
 }
 
+/* La fin : tes dossiers, une station chacun, et le dépôt au bout de la ligne. */
+.vertical li {
+  --trait: var(--echange);
+}
+
+.vertical strong {
+  /* Le nom est au milieu de sa station, même sur deux lignes. */
+  margin-top: var(--e2);
+  font-size: var(--t-sous-titre);
+  line-height: 1.3;
+}
+
 .limites {
   max-width: 75ch;
 }
@@ -184,15 +196,19 @@ section > h2 {
     min-height: calc(100dvh - var(--h-tete) - 12rem);
   }
 
-  .plan {
+  .plan:not(.vertical) {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  .plan li {
+  .vertical {
+    justify-self: center;
+  }
+
+  .plan:not(.vertical) li {
     padding: calc(var(--e7) + var(--e2)) var(--e4) 0 0;
   }
 
-  .plan li::before {
+  .plan:not(.vertical) li::before {
     left: 1.25rem;
     right: -1.25rem;
     top: 1.125rem;

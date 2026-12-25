@@ -5,6 +5,7 @@ import { CHARGE_ECHANGE } from '@shared/mvp';
 import { MessagesService } from '../commun/messages';
 import { CompteService } from '../compte/compte';
 import { MAX_CHOIX } from '../compte/modele';
+import type { DossiersService } from '../demande/dossiers';
 import { ETAPES } from '../etapes/etapes';
 import { MouvementService } from '../mouvement/mouvement';
 import { AVANCE } from '../voyage/plan';
@@ -74,6 +75,13 @@ export class GuideService {
   /** Les crédits qui manquent à un choix pour partir ; 0 tant que la grille n'est pas lue, ou une fois la demande déposée. */
   readonly manqueDe = (id: string, credits = this.dossier.creditsDe(id)): number =>
     this.dossier.grille() && this.modifiable() ? Math.max(0, CHARGE_ECHANGE.min - credits) : 0;
+
+  /** Les dossiers de chaque choix, une fois qu'un écran les a lus : leur code ne se charge pas à la première visite. */
+  readonly dossiers = signal<DossiersService | null>(null);
+  /** Tout est prêt, et rien n'est encore déposé. */
+  readonly fini = computed(() => this.dossiers()?.fini() ?? false);
+  /** Les étapes faites ; toutes, quand tous les dossiers sont prêts. */
+  readonly faites = computed(() => (this.fini() ? new Set(ETAPES.map((e) => e.chemin)) : this.dossier.faites()));
 
   /** L'étape la plus avancée que l'étudiant a quittée pour revenir corriger quelque chose. */
   private readonly quittee = signal<string | null>(null);

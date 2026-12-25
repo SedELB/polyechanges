@@ -122,6 +122,8 @@ export class DossiersService {
   /** Le premier dossier à finir. */
   readonly prochain = computed(() => this.tous()?.find((d) => !d.complet) ?? null);
   readonly complet = computed(() => !!this.tous()?.length && !this.prochain());
+  /** Tout est prêt, et rien n'est encore déposé : le parcours est fini. */
+  readonly fini = computed(() => this.complet() && this.guide.modifiable());
 
   /** À appeler par l'écran qui montre les dossiers : les cours de chaque choix se chargent. */
   demander(): void {

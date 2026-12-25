@@ -116,7 +116,8 @@ Mesures du 25 décembre 2026, voyage entre deux étapes et « Mon trajet », dan
   `info: AVANCE` ; la garde `voyager` retient la page le temps du trajet. Pendant ce temps, `<html data-voyage>` arrête les animations de
   la page qui arrive : elles jouent quand on la voit. Un message à dire ensuite attend `VoyageService.fini()`.
 - `web/src/app/demande/dossiers.ts` : `DossiersService` juge les sept pièces de chaque choix, ouvert ou non. La page Dossier, le bilan et le
-  trajet lisent la même réponse : lequel est complet, lequel attend, lequel vient ensuite.
+  trajet lisent la même réponse : lequel est complet, lequel attend, lequel vient ensuite. L'accueil ne le charge que si tous les contrats
+  sont ajoutés (`GuideService.fini`). `telechargement.ts` fait le contrat, le tableau et le ZIP pour ces écrans.
 - Un `view-transition-name` ne va qu'à un seul élément : porté deux fois, le navigateur annule tout le passage.
 - Une zone qui défile et dont le code mesure la taille coupe ce qui bouge (`overflow: clip`). Sinon, une barre de défilement va et vient,
   et la mesure recommence sans fin. À essayer avec de vraies barres : un navigateur sans fenêtre peut les cacher.

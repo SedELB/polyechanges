@@ -1,9 +1,13 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { GRILLE_LOURDE } from '../../testing/donnees-exemple';
 import { monter, texte } from '../../testing/monter';
 import { FICHIERS_EXEMPLE } from '../../testing/servir';
 import { MessagesService } from '../commun/messages';
+import { DossiersService } from '../demande/dossiers';
+import { FichiersService } from '../demande/fichiers';
+import { TelechargementService } from '../demande/telechargement';
 import { ParcoursService } from '../parcours/parcours';
 import { EtapeAccueil } from './accueil';
 
@@ -47,6 +51,31 @@ describe('EtapeAccueil', () => {
     expect(texte(lien)).toBe('Reprendre');
     expect(lien?.getAttribute('href')).toContain('/universite');
     expect([...element.querySelectorAll('.plan li.fait a')].map(texte)).toEqual(['Profil', 'Grille']);
+  });
+
+  it('dit que c’est fini quand tous les dossiers sont prêts, avec le ZIP et la date du dépôt', async () => {
+    const { element, attendre, cliquer, bouton } = await monter(EtapeAccueil, { aFaireEnEchange: ['EXM1000'], universite: 'exemple-aa', retenus: { EXM1000: 'h1' } });
+    expect(texte(element.querySelector('h1'))).toBe('Trouve quels cours faire en échange');
+    const dossiers = TestBed.inject(DossiersService);
+    const pret = signal(false);
+    const prets = [{ id: 'exemple-aa', nom: 'Université d’exemple AA', choix: '1er choix' }];
+    Object.assign(dossiers, { fini: pret, tous: signal(prets), depot: signal({ libelle: 'du 4 au 18 janvier 2027' }) });
+    TestBed.inject(FichiersService).remplacer({ 'contrat/exemple-aa': { nom: 'signe.pdf', taille: 1, contenu: new Blob(['x']), lu: null, confirme: null } });
+    // Un contrat ajouté ne suffit pas : il reste des pièces.
+    await attendre();
+    expect(texte(element.querySelector('h1'))).toBe('Trouve quels cours faire en échange');
+    pret.set(true);
+    await vi.waitFor(async () => {
+      await attendre();
+      expect(texte(element.querySelector('h1'))).toBe('C’est fini, ton dossier est prêt');
+    });
+    expect([...element.querySelectorAll('.vertical li')].map(texte)).toEqual(['Université d’exemple AA 1er choix, dossier complet', 'Dépôt sur MoveON du 4 au 18 janvier 2027']);
+    expect(element.querySelectorAll('.plan:not(.vertical) li.fait')).toHaveLength(6);
+    expect(bouton('Reprendre')).toBeNull();
+    expect(bouton('Comment le déposer')?.getAttribute('href')).toContain('/dossier?piece=apres');
+    const tout = vi.spyOn(TestBed.inject(TelechargementService), 'tout').mockResolvedValue(true);
+    await cliquer(bouton('Télécharger mon dossier'));
+    await vi.waitFor(() => expect(tout).toHaveBeenCalled());
   });
 
   it('ne recommence qu’après confirmation, et « Annuler » remet tout', async () => {
