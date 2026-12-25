@@ -224,8 +224,14 @@ export class Visite {
     if (this.arrets().length === 0) return;
     this.rang.set(0);
     this.place.set(null);
-    this.dialogue().nativeElement.showModal();
-    this.montrer();
+    // Le contenu d'abord : la fenêtre donne alors le focus à « Suivant ».
+    afterNextRender(
+      () => {
+        this.dialogue().nativeElement.showModal();
+        this.montrer();
+      },
+      { injector: this.injecteur },
+    );
   }
 
   protected aller(pas: 1 | -1): void {
@@ -248,10 +254,12 @@ export class Visite {
     if (e.target === e.currentTarget) this.dialogue().nativeElement.close();
   }
 
+  /** Au premier arrêt, la phrase est déjà là ; aux suivants, elle s'écrit au prochain rendu. */
   private montrer(): void {
     const arret = this.arret();
     if (arret) this.trouver(arret)?.scrollIntoView?.({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
-    // La phrase est écrite : la bulle a sa hauteur, on peut la placer.
+    this.placer();
+    // La phrase est écrite : la bulle a sa hauteur, on peut la placer pour de bon.
     afterNextRender(() => this.placer(), { injector: this.injecteur });
   }
 

@@ -28,13 +28,13 @@ import { Rond } from './rond';
           <a class="bouton" [routerLink]="p">Revenir à mon plan</a>
         }
       </div>
-      <div class="cartes">
+      <div class="cartes cascade">
         <section class="carte" aria-labelledby="t-coordonnees">
           <h2 id="t-coordonnees">Coordonnées</h2>
           <app-coordonnees [facultatif]="true" />
           <p class="petit secondaire">Elles remplissent ton contrat d’études.</p>
         </section>
-        <div class="colonne">
+        <div class="colonne cascade">
           <section class="carte" aria-labelledby="t-etudes">
             <h2 id="t-etudes">Études</h2>
             <dl app-etudes></dl>

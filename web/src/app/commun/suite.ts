@@ -84,8 +84,19 @@ import { Icone } from './icone';
     }
 
     @media (max-width: 47.99em) {
+      .page {
+        gap: var(--e2);
+      }
+
       .bouton {
         padding-inline: var(--e4);
+      }
+
+      /* Sur un très petit écran, le libellé passe sur deux lignes plutôt que de sortir. */
+      .principal {
+        flex-shrink: 1;
+        min-width: 0;
+        line-height: 1.2;
       }
 
       .retour {

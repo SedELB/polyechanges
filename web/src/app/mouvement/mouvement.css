@@ -233,12 +233,21 @@ app-suite {
   animation: none;
 }
 
+/* La barre du bas change de boutons d'un coup, sans mélanger deux textes. */
+::view-transition-old(suite):not(:only-child) {
+  display: none;
+}
+
+::view-transition-new(suite):not(:only-child) {
+  animation: none;
+}
+
 ::view-transition-old(root) {
   animation: ecran-part var(--d-court) var(--sortie) both;
 }
 
 ::view-transition-new(root) {
-  animation: ecran-arrive var(--d-long) var(--d-court) var(--arrivee) both;
+  animation: ecran-arrive var(--d-long) calc(2 * var(--pas)) var(--arrivee) both;
 }
 
 @keyframes ecran-part {
