@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { texte } from '../../testing/monter';
 import { Compteur } from './compteur';
+import { CLE_MOUVEMENT, MouvementService } from './mouvement';
 import { etendreDepuis, sensDe } from './passage';
 import { tracerBranche } from './reseau';
 
@@ -58,4 +59,41 @@ describe('tracerBranche', () => {
   });
 
   it('reste droite quand la station est à la même hauteur', () => expect(tracerBranche(10, 100, 60, 100, 200)).not.toMatch(/NaN|[QCA]/));
+});
+
+describe('MouvementService', () => {
+  /** Un appareil qui coupe les animations (`reduit`), ou pas. */
+  const appareil = (reduit: boolean) => vi.stubGlobal('matchMedia', (requete: string) => ({ matches: reduit && requete.includes('reduced-motion'), addEventListener: () => undefined }));
+  const page = () => document.documentElement.dataset['mouvement'];
+  beforeEach(() => localStorage.clear());
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('suit l’appareil tant que la personne n’a pas choisi', () => {
+    appareil(true);
+    const m = TestBed.inject(MouvementService);
+    expect(m.reduit()).toBe(true);
+    expect(page()).toBe('non');
+  });
+
+  it('le choix pour ce site passe avant l’appareil, et reste', () => {
+    appareil(true);
+    TestBed.inject(MouvementService).choisir(true);
+    expect(page()).toBe('oui');
+    expect(localStorage.getItem(CLE_MOUVEMENT)).toBe('oui');
+    TestBed.resetTestingModule();
+    expect(TestBed.inject(MouvementService).reduit()).toBe(false);
+    TestBed.inject(MouvementService).choisir(null);
+    expect(TestBed.inject(MouvementService).reduit()).toBe(true);
+    expect(localStorage.getItem(CLE_MOUVEMENT)).toBeNull();
+  });
+
+  it('signale une seule fois que l’appareil coupe les animations, et jamais sinon', () => {
+    appareil(true);
+    const m = TestBed.inject(MouvementService);
+    expect([m.aSignaler(), m.aSignaler()]).toEqual([true, false]);
+    TestBed.resetTestingModule();
+    localStorage.clear();
+    appareil(false);
+    expect(TestBed.inject(MouvementService).aSignaler()).toBe(false);
+  });
 });
