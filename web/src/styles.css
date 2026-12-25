@@ -31,6 +31,12 @@
   --alerte: light-dark(#8f5400, #ffc168);
   --erreur: light-dark(#b3202c, #ff9c9c);
   --ombre: light-dark(#0f1f2e26, #00000080);
+  --ombre-fine: light-dark(#0f1f2e14, #00000066);
+  /* Profondeur : lumière du haut sur le bord des surfaces, verre des barres, lueurs du fond (bleu de Poly, magenta de l'échange) */
+  --reflet: light-dark(#ffffffe6, #ffffff14);
+  --verre: light-dark(#ffffffd9, #172635d9);
+  --lueur-poly: light-dark(#1151a314, #8cbbff1f);
+  --lueur-echange: light-dark(#a3195b0f, #ff8fc017);
   --voile: light-dark(#0f1f2e99, #000000a6);
   /* Le globe */
   --mer: light-dark(#cfe0f0, #12283c);
@@ -45,6 +51,8 @@
   --t-titre-3: 1.5625rem;
   --t-titre-2: 1.9375rem;
   --t-titre-1: 2.4375rem;
+  /* Le titre de l'accueil seulement : de 39 à 61 px, deux crans de plus dans la même échelle */
+  --t-affiche: clamp(2.4375rem, 1.4rem + 3.4vw, 3.8125rem);
   --interligne: 1.5;
   --interligne-titre: 1.2;
 
@@ -57,14 +65,17 @@
   --e6: 2rem;
   --e7: 3rem;
   --e8: 4rem;
+  --trait-fin: 1px;
 
-  /* Rayons : contrôle, bloc, carte. Ombres : posé, soulevé, au-dessus de tout. */
+  /* Rayons : coche, contrôle, bloc, carte. Ombres : posé, soulevé, au-dessus de tout. */
+  --r-coche: 0.4375rem;
   --r-controle: 1.5rem;
   --r-bloc: 1rem;
   --r-carte: 1.5rem;
-  --o-pose: 0 1px 3px var(--ombre);
-  --o-souleve: 0 4px 12px var(--ombre);
-  --o-dessus: 0 8px 32px var(--ombre);
+  --o-pose: inset 0 1px 0 var(--reflet), 0 1px 2px var(--ombre-fine), 0 2px 6px var(--ombre-fine);
+  --o-souleve: inset 0 1px 0 var(--reflet), 0 2px 4px var(--ombre-fine), 0 12px 28px -8px var(--ombre);
+  --o-dessus: inset 0 1px 0 var(--reflet), 0 4px 12px var(--ombre-fine), 0 24px 56px -12px var(--ombre);
+  --flou: blur(18px) saturate(1.7);
 
   /* Mouvement : court (survol), moyen (entrée), long (déplacement) ; ease-out à l'entrée, ease-in à la sortie */
   --d-court: 150ms;
@@ -73,6 +84,19 @@
   --d-attente: 1600ms;
   --entree: cubic-bezier(0, 0, 0.2, 1);
   --sortie: cubic-bezier(0.4, 0, 1, 1);
+  /*
+   * Le vocabulaire du plan : une ligne se trace, une station se pose avec un ressort, un train passe une fois.
+   * `--pas` décale les éléments d'une liste, `--c` ceux des colonnes d'un plan.
+   */
+  --d-trace: 900ms;
+  --d-ressort: 700ms;
+  --d-train: 2200ms;
+  --zero: 0s;
+  --pas: 35ms;
+  --course: cubic-bezier(0.65, 0, 0.35, 1);
+  --arrivee: cubic-bezier(0.16, 1, 0.3, 1);
+  --ressort: linear(0, 0.104, 0.34, 0.61, 0.849, 1.023, 1.124, 1.162, 1.153, 1.118, 1.075, 1.034, 1.002, 0.983, 0.974, 0.974, 0.979, 0.986, 0.993, 0.999, 1.002, 1.004, 1);
+  --ressort-doux: linear(0, 0.088, 0.272, 0.474, 0.653, 0.792, 0.891, 0.955, 0.993, 1.012, 1.019, 1.02, 1.017, 1.013, 1.009, 1.006, 1.003, 1.001, 1);
 
   /* Hauteurs de la coquille, pour que rien ne passe sous l'en-tête ni sous les barres du bas */
   --cible: 2.75rem;

@@ -26,7 +26,7 @@
                 "ignore": ["data/README.md"]
               }
             ],
-            "styles": ["src/styles.css"],
+            "styles": ["src/styles.css", "src/app/mouvement/mouvement.css"],
             "allowedCommonJsDependencies": ["pako", "regenerator-runtime", "tesseract.js"]
           },
           "configurations": {
