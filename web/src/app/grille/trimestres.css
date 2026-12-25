@@ -2,7 +2,35 @@
   display: flex;
   align-items: center;
   gap: var(--e2);
+  margin-bottom: var(--e2);
+}
+
+/* La ligne des trimestres : l'arrêt où l'on est s'étire. */
+.arrets {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e2);
   margin-bottom: var(--e3);
+}
+
+.arrets span {
+  width: var(--e2);
+  height: var(--e2);
+  border-radius: var(--r-coche);
+  background: color-mix(in srgb, var(--contour) 55%, transparent);
+  transition:
+    width var(--d-ressort) var(--ressort-doux),
+    background var(--d-moyen) var(--entree);
+}
+
+.arrets .fait {
+  background: color-mix(in srgb, var(--primaire) 60%, transparent);
+}
+
+.arrets .ici {
+  width: var(--e5);
+  background: var(--primaire);
 }
 
 .choix select {
@@ -14,7 +42,31 @@
   display: grid;
   gap: var(--e2);
   touch-action: pan-y;
-  animation: glisse var(--d-moyen) var(--entree);
+}
+
+.fiches li {
+  --i: 6;
+  animation: glisse var(--d-long) calc(var(--i) * var(--pas)) var(--arrivee) backwards;
+}
+
+.fiches li:nth-child(1) {
+  --i: 0;
+}
+
+.fiches li:nth-child(2) {
+  --i: 1;
+}
+
+.fiches li:nth-child(3) {
+  --i: 2;
+}
+
+.fiches li:nth-child(4) {
+  --i: 3;
+}
+
+.fiches li:nth-child(5) {
+  --i: 4;
 }
 
 .fiches li {
@@ -33,9 +85,20 @@
   border-radius: var(--r-bloc);
   background: var(--surface);
   text-align: left;
+  box-shadow: var(--o-pose);
   transition:
     background var(--d-court) var(--entree),
-    border-color var(--d-court) var(--entree);
+    border-color var(--d-court) var(--entree),
+    scale var(--d-ressort) var(--ressort);
+}
+
+.fiche:active {
+  scale: 0.97;
+  transition-duration: var(--d-court);
+}
+
+.fiche .etat app-icone {
+  animation: pose var(--d-ressort) var(--ressort);
 }
 
 button.fiche {
@@ -96,11 +159,12 @@ button.fiche {
   border: 2px solid var(--alerte);
   border-radius: var(--r-bloc);
   background: var(--surface);
+  animation: refuse var(--d-long) var(--entree);
 }
 
 @keyframes glisse {
   from {
     opacity: 0;
-    transform: translateX(var(--e5));
+    translate: calc(var(--sens) * var(--e6)) 0;
   }
 }

@@ -165,6 +165,11 @@
   }
 }
 
+/* Un contenu qui arrive de côté n'élargit pas la page. */
+main {
+  overflow-x: clip;
+}
+
 /* Passage d'un écran à l'autre --------------------------------------------------------------------------------- */
 
 :root {
@@ -172,6 +177,8 @@
   /* Le curseur dans l'élément survolé, et l'endroit d'où le thème s'étend : écrits par `pointeur.ts` et `passage.ts`. */
   --mx: 50%;
   --my: 0%;
+  --px: 0;
+  --py: 0;
   --bx: 50%;
   --by: 0%;
   --br: 150vmax;

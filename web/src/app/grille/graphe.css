@@ -7,15 +7,33 @@
   background: var(--surface);
 }
 
+/* `--ton` : la couleur de ce qu'un clic va cocher. */
 .toile {
+  --ton: var(--primaire);
+  --c: 0;
+
   position: relative;
   margin-inline: auto;
+}
+
+.vers-echange {
+  --ton: var(--echange);
 }
 
 .zone {
   position: absolute;
   inset-block: 0;
   background: color-mix(in srgb, var(--primaire) 6%, transparent);
+  animation: paraitre var(--d-trace) var(--entree);
+}
+
+/* À l'arrivée, le plan se dessine trimestre après trimestre ; ensuite, un cours coché répond tout de suite. */
+.entree :is(.colonne, .cours, .station, .prise) {
+  animation-delay: calc(var(--c) * 2 * var(--pas));
+}
+
+.entree .station::after {
+  animation-duration: var(--zero);
 }
 
 .colonne {
@@ -34,6 +52,16 @@
   line-height: 1.25;
   text-align: left;
   cursor: pointer;
+  animation: arrive var(--d-moyen) var(--arrivee) backwards;
+  transition: background var(--d-court) var(--entree);
+}
+
+.colonne:hover:enabled .coche {
+  border-color: var(--ton);
+}
+
+.colonne:active:enabled .coche {
+  scale: 0.85;
 }
 
 .colonne:hover:enabled {
@@ -53,20 +81,26 @@
 
 /* Une case carrée : elle coche tout le trimestre, là où une station coche un cours. */
 .coche {
+  min-height: 0;
   flex: none;
   display: grid;
   place-items: center;
   width: var(--e5);
   height: var(--e5);
   border: 2px solid var(--contour);
-  border-radius: var(--e1);
+  border-radius: var(--r-coche);
   background: var(--surface);
+  transition:
+    background var(--d-court) var(--entree),
+    border-color var(--d-court) var(--entree),
+    scale var(--d-ressort) var(--ressort);
 }
 
 .coche.plein {
   border-color: var(--primaire);
   background: var(--primaire);
   color: var(--sur-primaire);
+  animation: pose var(--d-ressort) var(--ressort);
 }
 
 .coche.plein.echange {
@@ -99,6 +133,17 @@
   stroke-linecap: round;
 }
 
+/* La ligne en couleur se trace du préalable au cours ; un corequis, en pointillé, apparaît d'un coup. */
+.lignes path.prise {
+  stroke-dasharray: 1;
+  animation: trace var(--d-trace) var(--course) backwards;
+}
+
+.lignes path.prise.co {
+  stroke-dasharray: 1 6;
+  animation: paraitre var(--d-moyen) var(--entree) backwards;
+}
+
 .lignes path.faite {
   stroke: var(--primaire);
 }
@@ -107,7 +152,23 @@
   stroke: var(--echange);
 }
 
-.focalise path {
+/* Survol : une rame passe une fois dans la ligne, du préalable vers le cours. */
+.lignes path.train {
+  stroke: var(--surface);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.12 2;
+  stroke-dashoffset: -1.2;
+  animation: file var(--d-trace) var(--d-court) var(--course) backwards;
+}
+
+@keyframes file {
+  from {
+    stroke-dashoffset: 0.13;
+  }
+}
+
+.focalise path:not(.train) {
   opacity: 0.15;
 }
 
@@ -116,8 +177,8 @@
   opacity: 1;
 }
 
-.focalise path.relie.neutre {
-  stroke: var(--encre);
+.focalise path.relie:not(.prise) {
+  stroke: var(--contour);
 }
 
 .cours {
@@ -134,7 +195,34 @@
   font-size: var(--t-petit);
   line-height: 1.25;
   cursor: pointer;
-  transition: background var(--d-court) var(--entree);
+  animation: paraitre var(--d-moyen) var(--entree) backwards;
+  transition:
+    background var(--d-court) var(--entree),
+    box-shadow var(--d-court) var(--entree);
+}
+
+/* La station dit déjà ce qu'un clic va faire ; celles qui lui sont reliées s'allument aussi. */
+.cours:hover .station,
+.voisin .station {
+  outline-color: color-mix(in srgb, var(--ton) 30%, transparent);
+  scale: 1.12;
+}
+
+.cours:not(.complete, .echange):hover .station {
+  border-color: var(--ton);
+}
+
+.voisin .station {
+  outline-color: color-mix(in srgb, var(--encre) 18%, transparent);
+}
+
+/* Refusé : le cours fait non. */
+.refuse :is(.tete, .titre) {
+  animation: refuse var(--d-long) var(--entree);
+}
+
+.refuse .station {
+  border-color: var(--alerte);
 }
 
 .cours:hover {
@@ -150,24 +238,68 @@
   height: var(--e5);
   border: 3px solid var(--contour);
   border-radius: 50%;
+  outline: var(--e1) solid transparent;
   background: var(--surface);
   transition:
     background var(--d-court) var(--entree),
     border-color var(--d-court) var(--entree),
-    transform var(--d-court) var(--entree);
+    outline-color var(--d-moyen) var(--entree),
+    scale var(--d-ressort) var(--ressort);
 }
 
 .cours:active .station {
-  transform: scale(0.88);
+  scale: 0.84;
+  transition-duration: var(--d-court);
+}
+
+/* L'onde part de la station au moment où elle est prise. */
+.station::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: var(--echange);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .complete .station {
   border-color: var(--primaire);
   background: var(--primaire);
   color: var(--sur-primaire);
+  animation: pose var(--d-ressort) var(--ressort) backwards;
+}
+
+.complete .station::after {
+  background: var(--primaire);
+  animation: onde var(--d-ressort) var(--entree);
+}
+
+.echange .station::after {
+  animation: onde-echange var(--d-ressort) var(--entree);
+}
+
+/* La même pose, sous un autre nom : passer de « complété » à « échange » se voit aussi. */
+@keyframes pose-echange {
+  from {
+    scale: 0.4;
+  }
+}
+
+@keyframes onde-echange {
+  from {
+    opacity: 0.7;
+    scale: 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 2.4;
+  }
 }
 
 .echange .station {
+  animation: pose-echange var(--d-ressort) var(--ressort) backwards;
   border-color: var(--echange);
   box-shadow:
     inset 0 0 0 3px var(--surface),
@@ -288,10 +420,16 @@
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
+  animation: paraitre var(--d-moyen) var(--d-court) var(--entree) backwards;
+}
+
+.changer:hover {
+  text-decoration-thickness: 2px;
 }
 
 .section {
   position: absolute;
+  animation: paraitre var(--d-moyen) var(--entree) backwards;
 }
 
 .refus {
@@ -305,13 +443,19 @@
   border: 2px solid var(--alerte);
   border-radius: var(--r-bloc);
   background: var(--surface);
-  box-shadow: var(--o-souleve);
-  animation: ouvre var(--d-court) var(--entree);
+  box-shadow: var(--o-dessus);
+  transform-origin: var(--e4) 0;
+  animation: sort var(--d-ressort) var(--ressort);
 }
 
-@keyframes ouvre {
+.refus.part {
+  animation: paraitre var(--d-court) var(--sortie) reverse forwards;
+}
+
+/* La bulle sort de la station refusée. */
+@keyframes sort {
   from {
     opacity: 0;
-    transform: translateY(-0.5rem);
+    scale: 0.8;
   }
 }

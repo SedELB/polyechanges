@@ -14,6 +14,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
     :host {
       display: inline-block;
       position: relative;
+      --n: 0;
       font-variant-numeric: tabular-nums;
     }
 

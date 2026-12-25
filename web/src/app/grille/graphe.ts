@@ -18,6 +18,7 @@ import { jamaisAuContrat, type Source } from '@shared/mvp';
 import { Icone } from '../commun/icone';
 import { SourceLien } from '../commun/source';
 import type { ChoixGrille, Mode } from '../parcours/parcours';
+import { MouvementService } from '../mouvement/mouvement';
 import type { CoursAffiche, GrilleAffichee } from './auChoix';
 import { CaseARemplir } from './case';
 import { type Arete, disposer, estStage, lignesDesRangees, MESURES, mesurer, trimestresDe } from './disposition';
@@ -34,6 +35,13 @@ export interface Refus {
 const LARGEUR_REFUS = 288;
 /** Hauteur de la barre du bas (4rem), de sa bordure et de l'espace qui la précède (`--e2`). */
 const BAS_ECRAN = 74;
+/** Le temps que le plan se dessine, trimestre après trimestre ; ensuite, un cours coché répond tout de suite. */
+const ENTREE = 1300;
+/** Le panneau vient de s'ouvrir ou de se fermer : la nouvelle place des stations est un déplacement, pas un écran redimensionné. */
+const REPLACEMENT = 400;
+
+/** Une station (sa place) ou une ligne (son tracé), avant que le plan change de taille. */
+type Ancienne = [x: number, y: number] | string;
 
 /**
  * La grille comme un plan de lignes : un cours par station, à sa place de la grille officielle (colonnes par
@@ -90,13 +98,28 @@ export class GrapheGrille {
     return debuts.map((x, i) => ({ x, largeur: (debuts[i + 1] ?? largeur) - x, teintee: i % 2 === 1 }));
   });
 
-  /** Les lignes avec leur couleur ; celles de l'échange se dessinent en dernier, par-dessus les autres. */
-  protected readonly lignes = computed(() => {
-    const ordre = { neutre: 0, faite: 1, echange: 2 };
-    return this.disposition()
-      .aretes.map((a) => ({ ...a, etat: this.etatLigne(a) }))
-      .sort((a, b) => ordre[a.etat] - ordre[b.etat]);
+  /** Les lignes en couleur, tracées par-dessus le plan gris ; celles de l'échange en dernier. */
+  protected readonly prises = computed((): Record<string, Arete[]> => {
+    const { aretes } = this.disposition();
+    return { faite: aretes.filter((a) => this.etatLigne(a) === 'faite'), echange: aretes.filter((a) => this.etatLigne(a) === 'echange') };
   });
+
+  /** Les cours reliés à celui qu'on survole. */
+  protected readonly voisins = computed(() => {
+    const a = this.actif();
+    if (a === null) return new Set<string>();
+    return new Set(this.disposition().aretes.flatMap((l) => (l.de === a ? [l.vers] : l.vers === a ? [l.de] : [])));
+  });
+
+  private readonly rangs = computed(
+    () => new Map(this.disposition().colonnes.flatMap((c, i) => c.elements.flatMap((e): [string, number][] => (e.cours ? [[e.cours.sigle, i]] : [])))),
+  );
+  /** Vrai pendant que le plan se dessine à l'arrivée. */
+  protected readonly entree = signal(true);
+  private readonly mouvement = inject(MouvementService);
+  private readonly toile = viewChild.required<ElementRef<HTMLElement>>('toile');
+  /** Où était chaque chose quand le panneau s'est ouvert ou fermé. */
+  private avant: { places: Map<Element, Ancienne>; quand: number } | null = null;
 
   /** Place de la bulle de refus : sous le cours, sans sortir du plan. */
   protected readonly bulle = computed(() => {
@@ -124,6 +147,8 @@ export class GrapheGrille {
       this.mesurerDefilement();
     };
     afterNextRender(() => {
+      const fin = setTimeout(() => this.entree.set(false), ENTREE);
+      destruction.onDestroy(() => clearTimeout(fin));
       ajuster();
       if (!fenetre?.ResizeObserver) return;
       const observateur = new fenetre.ResizeObserver(ajuster);
@@ -137,7 +162,15 @@ export class GrapheGrille {
     // Le plan a changé de taille : sa place, et ce qui défile, sont mesurés une fois redessiné.
     afterRenderEffect(() => {
       this.disposition();
-      untracked(ajuster);
+      untracked(() => {
+        this.glisser();
+        ajuster();
+      });
+    });
+    // Le panneau rétrécit le plan : les places d'avant sont retenues, pour que tout glisse vers les nouvelles.
+    afterRenderEffect(() => {
+      this.caseOuverte();
+      this.avant = this.mouvement.reduit() ? null : { places: this.places(), quand: performance.now() };
     });
     // Le panneau rétrécit le plan : la case ouverte reste en vue.
     afterRenderEffect(() => {
@@ -150,6 +183,33 @@ export class GrapheGrille {
     afterRenderEffect(() => {
       if (this.bulle()) this.boiteRefus()?.nativeElement.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
     });
+  }
+
+  /** La colonne d'un cours : le plan se dessine trimestre après trimestre. */
+  protected rang(sigle: string): number {
+    return this.rangs().get(sigle) ?? 0;
+  }
+
+  private places(): Map<Element, Ancienne> {
+    const elements = [...this.toile().nativeElement.querySelectorAll<HTMLElement | SVGPathElement>(':scope > :is(button, app-case), path')];
+    return new Map(
+      elements.map((e) => [e, e instanceof HTMLElement ? [parseFloat(e.style.left), parseFloat(e.style.top)] : (e.getAttribute('d') ?? '')]),
+    );
+  }
+
+  /** Les stations et leurs lignes vont de leur ancienne place à la nouvelle. */
+  private glisser(): void {
+    const avant = this.avant;
+    if (!avant || performance.now() - avant.quand > REPLACEMENT) return;
+    this.avant = null;
+    const courbe = getComputedStyle(this.toile().nativeElement).getPropertyValue('--ressort-doux').trim();
+    const temps = { duration: 500, easing: courbe || 'ease-out' };
+    for (const [e, ici] of this.places()) {
+      const la = avant.places.get(e);
+      if (!la || String(la) === String(ici)) continue;
+      if (typeof la === 'string') e.animate?.([{ d: `path("${la}")` }, { d: `path("${ici}")` }], temps);
+      else e.animate?.([{ translate: `${la[0] - Number(ici[0])}px ${la[1] - Number(ici[1])}px` }, { translate: '0 0' }], temps);
+    }
   }
 
   /** Fait défiler presque un écran de trimestres, vers la fin (1) ou vers le début (-1). */
