@@ -39,13 +39,13 @@ const versEquivalent = ({ langues, horsListe, titreSeul, ...l }: LigneEquivalent
 export function fichiersEquivalences(db: Base): FichierEquivalences[] {
   const equivalents = db.prepare(
     `SELECT ${COLONNES} ${JOINTURE} AND l.avis IN ('elevee', 'moyenne')
-     ORDER BY l.avis = 'moyenne', l.hors_liste, l.pourcentage DESC, u.nom, c.code`,
+     ORDER BY l.avis = 'moyenne', l.hors_liste, l.compatibilite DESC, l.pourcentage DESC, u.nom, c.code`,
   );
   // Le meilleur cours faible de l'université ; à défaut, le plus proche de ceux qui ne sont pas équivalents.
   const pistes = db.prepare(
     `SELECT ${COLONNES} ${JOINTURE} AND (l.avis = 'faible' OR l.plus_proche = 1)
        AND NOT EXISTS (SELECT 1 FROM equivalents e WHERE e.sigle = l.sigle AND e.id_universite = u.id)
-     ORDER BY l.plus_proche, l.titre_seul, l.pourcentage DESC, u.nom, l.hors_liste, c.code`,
+     ORDER BY l.plus_proche, l.titre_seul, l.compatibilite DESC, l.pourcentage DESC, u.nom, l.hors_liste, c.code`,
   );
   const cours = db.prepare('SELECT sigle FROM cours_poly WHERE non_compare IS NULL ORDER BY sigle').all() as { sigle: string }[];
   return cours.map(({ sigle }) => {

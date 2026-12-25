@@ -1,0 +1,98 @@
+{
+ "methode": "Écrit par npm run banc. Régressions logistiques apprises sur des avis d’intelligences artificielles (data/mvp/relecture-LOG.json) et sur des notions étiquetées à la main ; aucune décision de Poly n’y entre. Mesures : BANC.md.",
+ "entraineLe": "2026-12-25",
+ "corpus": {
+  "poly": 107,
+  "hotes": 6594,
+  "paires": 14560,
+  "bonnes": 1662
+ },
+ "pertinence": {
+  "signaux": [
+   "notionsSens",
+   "notionsMots",
+   "sujet",
+   "titre",
+   "mots",
+   "margePoly",
+   "rangPoly",
+   "margeUniversite"
+  ],
+  "moyennes": [
+   0.19611958,
+   0.18181091,
+   0.42820515,
+   0.38808982,
+   0.093291121,
+   -1.1625624,
+   1.6658818,
+   -0.50573869
+  ],
+  "ecarts": [
+   0.18160164,
+   0.15884011,
+   0.14746621,
+   0.20562249,
+   0.082499648,
+   1.6634255,
+   1.3843409,
+   1.3270007
+  ],
+  "poids": [
+   0.43384551,
+   0.60147338,
+   1.0599639,
+   0.33874263,
+   0.21691591,
+   0.31751387,
+   -0.96664881,
+   0.35698589
+  ],
+  "biais": -4.9350075
+ },
+ "seuils": {
+  "forte": 0.767,
+  "probable": 0.5,
+  "possible": 0.072
+ },
+ "notions": {
+  "ecrite": {
+   "signaux": [
+    "sens",
+    "mots"
+   ],
+   "moyennes": [
+    0.44417385,
+    0.25062958
+   ],
+   "ecarts": [
+    0.18051484,
+    0.31074539
+   ],
+   "poids": [
+    1.1086902,
+    1.3030197
+   ],
+   "biais": -1.8677458
+  },
+  "evoquee": {
+   "signaux": [
+    "sens",
+    "mots"
+   ],
+   "moyennes": [
+    0.44417385,
+    0.25062958
+   ],
+   "ecarts": [
+    0.18051484,
+    0.31074539
+   ],
+   "poids": [
+    1.1339075,
+    0.84864301
+   ],
+   "biais": -0.53539633
+  }
+ }
+}

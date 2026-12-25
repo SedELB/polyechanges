@@ -6,9 +6,9 @@ import {
   type NotionCours,
   type Source,
 } from '../../../shared/mvp/index.js';
-import { scoreNotions, type NearSynonyms } from '../../criterion/content.js';
+import { comparerNotions, type Ressemblances } from '../../appariement/ressemblances.js';
+import { seuilsParNotion, type NearSynonyms } from '../../criterion/content.js';
 import type { Embedder } from '../../criterion/embedder.js';
-import { splitPassages } from '../../criterion/passages.js';
 import type { CoursPolyCompare, NotionPoly } from '../poly/notions.js';
 import { comparaison, type CollecteHotes } from './coursHotes.js';
 
@@ -129,33 +129,37 @@ export async function calculerCorrespondances(
   seuil: number,
   presqueSynonymes?: NearSynonyms,
 ): Promise<CorrespondanceCalculee[]> {
-  const { embed } = avecMemoire(embedder);
-  const passages = new Map<string, number[][]>();
-  for (const h of hotes) {
-    const lu = h.calcul ?? h;
-    const textes = splitPassages({ title: lu.titre, description: lu.description, outline: lu.plan });
-    passages.set(h.id, await embed(textes, 'passage'));
-  }
+  const r = await comparerNotions(poly, hotes.map((h) => h.calcul ?? h), avecMemoire(embedder));
+  return versCorrespondances(poly, hotes, r, 0, seuil, presqueSynonymes);
+}
+
+/** La même règle, sur des ressemblances déjà calculées : le premier de `hotes` y est au rang `premier`. */
+export function versCorrespondances(
+  poly: readonly CoursPolyCompare[],
+  hotes: readonly CoursHoteCompare[],
+  r: Ressemblances,
+  premier: number,
+  seuil: number,
+  presqueSynonymes?: NearSynonyms,
+): CorrespondanceCalculee[] {
   const resultat: CorrespondanceCalculee[] = [];
-  for (const p of poly) {
-    const notionsVec = await embed(p.notions.map((n) => n.en), 'notion');
-    const notions = p.notions.map((n) => ({ id: n.id, fr: n.fr, en: n.en }));
-    for (const h of hotes) {
-      const score = scoreNotions(notions, notionsVec, passages.get(h.id)!, seuil, presqueSynonymes);
-      const pourcentage = (score.found.length / p.notions.length) * 100;
-      const trouvees = new Set(score.found);
+  poly.forEach((p, k) => {
+    const seuils = seuilsParNotion(r.vecteursNotions.slice(r.debut[k], r.debut[k + 1]), seuil, presqueSynonymes);
+    hotes.forEach((h, i) => {
+      const trouvees = p.notions.map((_, n) => r.atteint(r.debut[k] + n, premier + i, seuils[n]));
+      const notionsCouvertes = p.notions.filter((_, n) => trouvees[n]).map(libelle);
       resultat.push({
         sigle: p.sigle,
         coursHote: h.id,
-        pourcentage,
-        notionsCouvertes: p.notions.filter((n) => trouvees.has(n.id)).map(libelle),
-        notionsManquantes: p.notions.filter((n) => !trouvees.has(n.id)).map(libelle),
+        pourcentage: (notionsCouvertes.length / p.notions.length) * 100,
+        notionsCouvertes,
+        notionsManquantes: p.notions.filter((_, n) => !trouvees[n]).map(libelle),
         poly: p.charge,
         hote: h.charge,
         ...(h.horsListe && { horsListe: h.horsListe }),
       });
-    }
-  }
+    });
+  });
   return resultat.sort((a, b) => a.sigle.localeCompare(b.sigle) || b.pourcentage - a.pourcentage || a.coursHote.localeCompare(b.coursHote));
 }
 

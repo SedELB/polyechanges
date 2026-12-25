@@ -1,11 +1,9 @@
-import { type CoursHote, ECTS_PAR_CREDIT, MAX_HORS_GENIE, TOLERANCE_ECTS, TRIMESTRES, type TrimestreEchange, type Universite } from '@shared/mvp';
+import { type CoursHote, ECTS_PAR_CREDIT, MAX_HORS_GENIE, PAYS_ECTS, TOLERANCE_ECTS, TRIMESTRES, type TrimestreEchange, type Universite } from '@shared/mvp';
 import { ecartDeCharge } from '../grille/regles';
 import type { LigneBilan } from '../parcours/dossier';
 import { cleCours, type Demande } from './demande';
 import { lettres } from './lettres';
 
-/** Les pays dont les universités comptent en ECTS : ceux de l'Espace européen de l'enseignement supérieur où Poly a des partenaires. */
-const PAYS_ECTS = new Set('AT BE CH CZ DE DK EE ES FI FR GR HR HU IE IS IT LT LU LV NL NO PL PT RO SE SI SK'.split(' '));
 export const LIGNES_MAX = 11;
 
 /** Un cours du contrat : celui de l'université d'accueil, et celui de Poly qu'il remplace. */

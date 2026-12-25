@@ -368,6 +368,12 @@ export interface Correspondance {
    * notions sont vides : à afficher « Description non disponible », sans %.
    */
   titreSeul?: true;
+  /**
+   * Chance, de 0 à 1, que des juges disent « moyenne » ou « élevée », selon le moteur d'appariement (`pipeline/appariement`).
+   * Une estimation, jamais un avis de Poly : elle ne sert qu'à ranger les paires de même avis (`comparerPaires`). Absente
+   * quand une description manque, et dans les fichiers écrits avant le moteur.
+   */
+  compatibilite?: number;
   /** Relecture des deux descriptions, sans voir le % ; `null` = non relue. */
   relecture: Relecture | null;
 }
