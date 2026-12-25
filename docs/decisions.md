@@ -21,6 +21,9 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
 - **Chaque dossier est jugé de la même façon, ouvert ou non.** Le contrat d'un dossier fermé était relu sans ses cours : il redevenait
   « à vérifier », et le site renvoyait d'un contrat à l'autre sans fin.
 - **Le trajet finit par trois branches**, une par dossier. Le train passe de l'une à l'autre quand un dossier est complet.
+- **La fin se voit.** Quand le dernier dossier est complet, la page le dit, puis l'accueil s'ouvre après 2,6 s : « C'est fini, ton dossier est
+  prêt », une station par université, le ZIP et la date du dépôt. Changer d'avis sur le dernier fichier annule ce départ. L'accueil reste sur
+  cette fin tant que rien n'est déposé ni changé.
 - **Les animations jouent dès l'arrivée**, à la demande de l'utilisateur, même sur un appareil qui les coupe. Le site le dit une fois, avec un
   bouton pour les couper ; le menu du profil propose Toujours, Jamais ou Comme mon appareil. Cette décision remplace celle du même jour.
 - **Le globe tourne sans arrêt.** Il s'arrête sous la main, pour un pays ou une fiche à découvrir, puis repart. L'université choisie montre sa

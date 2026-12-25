@@ -236,6 +236,11 @@ app-suite {
   animation: none;
 }
 
+/* Sans barre du bas dans l'écran qui arrive, son flou resterait seul au bas de la page jusqu'à la fin du passage. */
+::view-transition-group(suite) {
+  backdrop-filter: none !important;
+}
+
 /* La barre du bas change de boutons d'un coup, sans mélanger deux textes. */
 ::view-transition-old(suite):not(:only-child) {
   display: none;

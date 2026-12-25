@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
 import { abrege, CORRESPONDANCES, COURS_HOTES } from '../../testing/donnees-exemple';
 import { FICHIERS_LOURDS } from '../../testing/servir';
@@ -297,9 +298,19 @@ describe('EtapeDossier', () => {
 
       await garderContrat(element, attendre);
       expect(dossiers(element)).toEqual(['1er choix Université d’exemple AA Complet', '2e choix Université d’exemple BB Complet']);
-      expect(element.querySelector('.passage')).toBeNull();
+      // Tout est là : on le voit, puis l'accueil dit que c'est fini.
+      expect(texte(element.querySelector('.passage'))).toBe('Tes 2 dossiers sont complets. Terminer');
+      expect(texte(element.querySelector('app-suite .principal'))).toBe('Terminer');
+      const partir = vi.spyOn(TestBed.inject(Router), 'navigate');
+      await vi.waitFor(() => expect(partir).toHaveBeenCalledWith(['/']), DELAI_SUITE + 2000);
+
       const contenus: Blob[] = [];
       const fichiers = telechargements(contenus);
+      await TestBed.inject(Router).navigate([], { queryParams: { piece: 'apres' } });
+      await vi.waitFor(async () => {
+        await attendre();
+        expect(bouton('Télécharger mon dossier')).not.toBeNull();
+      });
       await cliquer(bouton('Télécharger mon dossier'));
       await vi.waitFor(async () => {
         await attendre();
@@ -316,6 +327,22 @@ describe('EtapeDossier', () => {
         '5-guide-contrats-page-2-signee.pdf',
       ]);
     }, 20_000);
+
+    it('changer d’avis sur le dernier fichier annule le départ vers l’accueil', async () => {
+      lire = lireTout(ILLISIBLE);
+      const { element, attendre, cliquer, bouton } = await monter(EtapeDossier, DEUX_CHOIX);
+      await remplir(element, attendre);
+      await garderContrat(element, attendre);
+      await ajouterLeReste(attendre);
+      await cliquer(bouton('Passer au dossier du 2e choix'));
+      await garderContrat(element, attendre);
+      const partir = vi.spyOn(TestBed.inject(Router), 'navigate');
+      element.querySelector<HTMLInputElement>('app-depot-fichier .coche input')!.click();
+      await attendre();
+      expect(element.querySelector('.passage')).toBeNull();
+      await new Promise((ok) => setTimeout(ok, DELAI_SUITE + 200));
+      expect(partir).not.toHaveBeenCalled();
+    });
 
     it('un courriel corrigé dans le 2e dossier rend le 1er contrat à refaire, sans quitter l’écran', async () => {
       lire = lireTout(ILLISIBLE);
@@ -388,8 +415,15 @@ describe('EtapeDossier', () => {
     await attendre();
     expect(texte(element.querySelector('app-suite'))).toContain('7 sur 7 prêtes');
 
+    expect(texte(element.querySelector('.passage'))).toContain('Ton dossier est complet');
+
     const contenus: Blob[] = [];
     const fichiers = telechargements(contenus);
+    await TestBed.inject(Router).navigate([], { queryParams: { piece: 'apres' } });
+    await vi.waitFor(async () => {
+      await attendre();
+      expect(bouton('Télécharger mon dossier')).not.toBeNull();
+    });
     await cliquer(bouton('Télécharger mon dossier'));
     await vi.waitFor(async () => {
       await attendre();

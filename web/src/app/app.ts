@@ -35,7 +35,7 @@ export class App {
   protected readonly theme = inject(ThemeService);
   protected readonly voyage = inject(VoyageService);
   private readonly dossier = inject(DossierService);
-  protected readonly faites = this.dossier.faites;
+  protected readonly faites = inject(GuideService).faites;
   protected readonly fermees = this.dossier.fermees;
 
   protected readonly chemin = signal<string | null>(null);

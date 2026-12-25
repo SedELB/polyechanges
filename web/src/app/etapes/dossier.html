@@ -195,6 +195,12 @@
                 <p class="avec-icone valide-anime"><app-icone nom="valide" /><strong>Ton dossier du {{ d.choix }} est complet.</strong></p>
                 <button type="button" class="bouton principal" (click)="passer(s)">Passer au dossier du {{ s.choix }}</button>
               </div>
+            } @else if (dossiers.fini()) {
+              @let combien = dossiers.tous()!.length;
+              <div class="passage" role="status" #passage>
+                <p class="avec-icone valide-anime"><app-icone nom="valide" /><strong>{{ combien > 1 ? 'Tes ' + combien + ' dossiers sont complets' : 'Ton dossier est complet' }}.</strong></p>
+                <button type="button" class="bouton principal" (click)="terminer()">Terminer</button>
+              </div>
             }
             @if (p.id !== 'contrat') {
               <details class="regles">
