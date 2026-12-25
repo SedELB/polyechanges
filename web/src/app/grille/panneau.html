@@ -18,7 +18,7 @@
     @if (place().cours; as cours) {
       <section class="ton-choix" aria-labelledby="ton-choix">
         <h3 id="ton-choix">Ton choix&nbsp;: {{ cours.sigle }}</h3>
-        <p>{{ cours.libre ? 'N’importe quel cours de ton université d’accueil. Tu le choisis à l’étape Correspondance.' : cours.titre }}</p>
+        <p>{{ cours.libre ? 'N’importe quel cours de ton université d’accueil.' : cours.titre }}</p>
         @if (!cours.libre) {
           <fieldset>
             <legend class="visuellement-cache">{{ cours.sigle }}, dans ta grille</legend>
@@ -43,7 +43,7 @@
           <div class="haut">
             <div>
               <h3>Cours libre, en échange</h3>
-              <p class="petit secondaire">N’importe quel cours de ton université d’accueil. Tu le choisis à l’étape Correspondance.</p>
+              <p class="petit secondaire">N’importe quel cours de ton université d’accueil.</p>
             </div>
             <button type="button" class="bouton choisir" (click)="choisirLibre()">
               Choisir<span class="visuellement-cache">&nbsp;: un cours libre</span>
@@ -52,12 +52,12 @@
         </section>
       }
       @if (autre(); as nom) {
-        <p>Tu as commencé l’orientation <strong>{{ nom }}</strong>. Une seule à la fois compte.</p>
+        <p>Ton orientation&nbsp;: <strong>{{ nom }}</strong>. Une seule compte.</p>
         <button type="button" class="bouton" (click)="changerOrientation()">
           Changer d’orientation (retire {{ dejaOrientation().length }} cours)
         </button>
       } @else if (c.orientations.length > 0 && !orientation()) {
-        <p class="petit secondaire">Toutes tes cases d’orientation suivent la même. Choisis-la d’abord.</p>
+        <p class="petit secondaire">Une seule orientation pour toutes tes cases.</p>
         <ul>
           @for (o of c.orientations; track o.nom) {
             <li class="haut">
@@ -88,9 +88,7 @@
           <section>
             @if (b.libre) {
               <p class="petit">
-                Poly ne publie pas de liste pour cette case. Voici {{ b.total }} cours au choix que ce site connaît{{
-                  c.exclus.size > 0 ? ', sans ceux de ta concentration' : ''
-                }}. Poly en accepte d’autres&nbsp;:
+                Pas de liste officielle&nbsp;: voici {{ b.total }} cours connus{{ c.exclus.size > 0 ? ', sans ceux de ta concentration' : '' }}. Poly en accepte d’autres.
               </p>
             } @else if (b.liste.intitule; as intitule) {
               <h3 class="regle">{{ intitule }}</h3>

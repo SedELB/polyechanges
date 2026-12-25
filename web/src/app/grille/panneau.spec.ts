@@ -171,7 +171,7 @@ describe('remplir une case de la grille', () => {
     expect(cours()).toEqual(['MAT2', 'MAT1']);
     expect(texte(laCase('Gestion'))).toContain('Autre orientation');
     await ouvrir('Gestion');
-    expect(texte(panneau())).toContain('Tu as commencé l’orientation Maths');
+    expect(texte(panneau())).toContain('Ton orientation : Maths');
     await dansLePanneau('Changer d’orientation (retire 1 cours)');
     expect(echange()).toContain('0 cr.');
     expect(cours()).toEqual(['GES1', 'GES2']);
@@ -181,7 +181,7 @@ describe('remplir une case de la grille', () => {
     const { ouvrir, cours, panneau, element, attendre, agir, laCase } = await rendre();
     await ouvrir(LIBRE);
     expect(cours().sort()).toEqual(['GES1', 'GES2', 'MAT1', 'MAT2']);
-    expect(texte(panneau())).toContain('Voici 4 cours au choix que ce site connaît, sans ceux de ta concentration.');
+    expect(texte(panneau())).toContain('voici 4 cours connus, sans ceux de ta concentration.');
     const champ = element.querySelector<HTMLInputElement>('#recherche-case')!;
     champ.value = 'mat1';
     champ.dispatchEvent(new Event('input'));
@@ -394,7 +394,7 @@ describe('un cours choisi, dans la suite du parcours', () => {
       recherche.value = 'physique';
       recherche.dispatchEvent(new Event('input'));
       await m.attendre();
-      expect(liste(m.element)).toEqual(['Aucun cours ne répond à cette recherche. Les titres sont ceux de la liste officielle, souvent en anglais.']);
+      expect(liste(m.element)).toEqual(['Aucun cours trouvé. Essaie en anglais.']);
     });
 
     it('dit la langue française et la saison inconnue d’un catalogue annuel', async () => {

@@ -83,7 +83,7 @@ const SAISONS: Record<Saison, string> = { printemps: 'au printemps', automne: '�
           <button type="button" class="bouton" (click)="retenir.emit(c.id)">Retenir<span class="visuellement-cache"> {{ c.code }}</span></button>
         </li>
       } @empty {
-        <li>Aucun cours ne répond à cette recherche.{{ offre() ? ' Les titres sont ceux de la liste officielle, souvent en anglais.' : '' }}</li>
+        <li>Aucun cours trouvé.{{ offre() ? ' Essaie en anglais.' : '' }}</li>
       }
     </ul>
     @if (trouves().length > visibles().length) {

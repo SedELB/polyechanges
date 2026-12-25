@@ -87,24 +87,13 @@ section > h2 {
 }
 
 .limites {
-  display: grid;
-  gap: var(--e5);
-}
-
-.limites li {
-  display: grid;
-  align-content: start;
-  gap: var(--e1);
+  max-width: 75ch;
 }
 
 @media (min-width: 48em) {
   .presentation h1 {
     max-width: 20ch;
     font-size: var(--t-titre-1);
-  }
-
-  .limites {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

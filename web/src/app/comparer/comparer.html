@@ -5,7 +5,6 @@
   <div class="intro">
     <div>
       <h1>Compare des universités</h1>
-      <p class="secondaire">Jusqu’à {{ max }}, côte à côte.</p>
     </div>
     @if (comparees().length < max && dossier.universites().length > 0) {
       <app-combo id="ajout" etiquette="Ajouter une université" indice="Écris son nom ou son pays" [options]="autres()" (choisie)="ajouter($event)" />
@@ -18,7 +17,6 @@
     @if (comparees().length === 0) {
       <div class="vide">
         <h2>Aucune université à comparer</h2>
-        <p>Écris le nom d’une université ou d’un pays dans « Ajouter une université ».</p>
       </div>
     } @else {
       <div class="cadre carte" tabindex="0" role="region" aria-label="Comparaison des universités">
@@ -122,7 +120,7 @@
         </table>
       </div>
       @if (dossier.avantUniversite(); as b) {
-        <p class="conseil">{{ b.titre }} pour pouvoir choisir une université. <a [routerLink]="b.vers">{{ b.libelle }}</a></p>
+        <p class="conseil">{{ b.titre }}. <a [routerLink]="b.vers">{{ b.libelle }}</a></p>
       }
     }
   }

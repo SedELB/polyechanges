@@ -32,12 +32,12 @@ import { ParcoursService } from '../parcours/parcours';
           </ul>
         </section>
         @if (remplace()) {
-          <p>Il prendra la place de tes cours en échange et de ton université. Tes cours complétés et tes coordonnées restent.</p>
+          <p>Il remplacera tes cours en échange et ton université.</p>
         }
       } @else {
         <div class="vide">
           <h1>Ce lien est incomplet</h1>
-          <p>Demande à la personne de le copier au complet, puis ouvre-le à nouveau.</p>
+          <p>Demande à la personne de le copier au complet.</p>
           <a class="bouton principal" routerLink="/">Aller à l’accueil</a>
         </div>
       }

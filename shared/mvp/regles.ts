@@ -25,15 +25,6 @@ export const CHARGE_ECHANGE: { min: number; max: number } & TexteSource = {
   },
 };
 
-/** Ce qui suit le Bilan : la démarche officielle, citée du site étudiant de Poly. */
-export const PROCHAINE_DEMARCHE: TexteSource = {
-  texte: 'Vous devez compléter un contrat d’études pour chacun de vos choix de destination.',
-  source: {
-    url: 'https://etudiant.polymtl.ca/echanges-internationaux/3-preparer-la-demande-de-participation',
-    consulteLe: '2026-11-25',
-  },
-};
-
 /** Qui décide des équivalences. */
 export const QUI_DECIDE: TexteSource = {
   texte: 'Les équivalences seront traitées par le registrariat',
