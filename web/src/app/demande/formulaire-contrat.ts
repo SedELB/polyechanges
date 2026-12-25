@@ -66,7 +66,7 @@ import type { Demande, NatureLibre } from './demande';
     }
     @for (l of sansUnites(); track l.cle) {
       <div class="champ">
-        <label [for]="'c-unites-' + $index">{{ l.hote.sigle || l.hote.titre }}, nombre de {{ contrat().unite === 'ECTS' ? 'crédits ECTS' : 'crédits' }}</label>
+        <label [for]="'c-unites-' + $index">{{ contrat().unite === 'ECTS' ? 'Crédits ECTS' : 'Crédits' }} de {{ l.hote.sigle || l.hote.titre }} (facultatif)</label>
         <input
           class="saisie"
           [id]="'c-unites-' + $index"
@@ -78,7 +78,8 @@ import type { Demande, NatureLibre } from './demande';
           (input)="credits(l.cle, $any($event.target).value)"
         />
         <p class="petit secondaire" [id]="'a-unites-' + $index">
-          Non disponible sur le site. @if (l.hote.lien; as lien) {<a [href]="lien" target="_blank" rel="noopener">Page du cours<span class="visuellement-cache"> (nouvel onglet)</span></a>}
+Poly les demande au contrat, mais {{ contrat().universite }} ne les publie pas pour ce cours. Demande-les là-bas, ou laisse vide.
+          @if (l.hote.lien; as lien) {<a [href]="lien" target="_blank" rel="noopener">Page du cours<span class="visuellement-cache"> (nouvel onglet)</span></a>}
         </p>
       </div>
     }

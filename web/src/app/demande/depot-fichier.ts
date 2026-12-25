@@ -47,14 +47,25 @@ let numero = 0;
       @if (erreur(); as e) {
         <p class="petit erreur" [id]="base + '-erreur'" role="alert">{{ e }}</p>
       }
+      @if (f && !f.lu) {
+        <div
+          class="avance"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          [attr.aria-label]="'Vérification : ' + libelle()"
+          [attr.aria-valuenow]="pourcent()"
+          [style.--part]="avance().part"
+        ></div>
+      }
       <div role="status" class="statut">
         @if (f && !f.lu) {
-          <p class="secondaire en-route">Vérification, quelques secondes…</p>
+          <p class="secondaire">{{ avance().quoi }}…</p>
         }
         @if (f && controles().length > 0) {
-          <ul class="controles cascade valide-anime" [attr.aria-labelledby]="base + '-nom'">
+          <ul class="controles valide-anime" [attr.aria-labelledby]="base + '-nom'">
             @for (c of controles(); track c.texte) {
-              <li class="avec-icone" [class]="c.etat">
+              <li class="avec-icone" [class]="c.etat" [style.--i]="$index">
                 <app-icone [nom]="c.etat === 'ok' ? 'valide' : c.etat === 'info' ? 'aide' : 'alerte'" [taille]="20" />{{ c.texte }}
               </li>
             }
@@ -62,7 +73,7 @@ let numero = 0;
         }
       </div>
       @if (f && f.lu?.genre !== 'illisible' && aConfirmer()) {
-        <label class="coche"
+        <label class="coche garde" [style.--i]="controles().length"
           ><input type="checkbox" [checked]="f.confirme === aConfirmer()" (change)="garder($any($event.target).checked)" />Garder quand même</label
         >
       }
@@ -104,8 +115,45 @@ let numero = 0;
       scale: 1.015;
     }
 
-    .en-route {
-      padding-bottom: var(--e3);
+    /* La ligne se remplit au rythme de la lecture ; un reflet y passe tant qu'elle travaille. */
+    .avance {
+      --part: 0;
+
+      position: relative;
+      height: var(--e2);
+      border-radius: var(--r-coche);
+      background: color-mix(in srgb, var(--primaire) 16%, transparent);
+      overflow: hidden;
+    }
+
+    .avance::before,
+    .avance::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+
+    .avance::before {
+      background: var(--primaire);
+      transform-origin: left;
+      scale: var(--part) 1;
+      transition: scale var(--d-ressort) var(--arrivee);
+    }
+
+    .avance::after {
+      background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--surface) 60%, transparent), transparent);
+      animation: reflet var(--d-attente) linear infinite;
+    }
+
+    @keyframes reflet {
+      from {
+        translate: -100% 0;
+      }
+
+      to {
+        translate: 100% 0;
+      }
     }
 
     .tete,
@@ -145,6 +193,14 @@ let numero = 0;
       gap: var(--e2);
     }
 
+    /* Ce que le site a trouvé se dit une ligne à la fois, puis la question. */
+    .controles li,
+    .garde {
+      --i: 0;
+
+      animation: monte var(--d-ressort) calc(var(--i) * 8 * var(--pas)) var(--arrivee) backwards;
+    }
+
     .ok app-icone {
       color: var(--succes);
     }
@@ -170,14 +226,16 @@ export class DepotFichier {
   readonly controles = input.required<Controle[]>();
   /** Pour un contrat : ce qu'il dit aujourd'hui, à garder avec le fichier signé. */
   readonly contrat = input<Pick<FichierJoint, 'empreinte' | 'retenus'>>();
-  /** Un fichier vient d'être lu, ou gardé quand même. */
-  readonly fini = output<void>();
+  /** Un fichier vient d'être lu, ou gardé quand même malgré ses alertes. */
+  readonly fini = output<'lu' | 'garde'>();
 
   protected readonly base = `depot-${numero++}`;
   protected readonly taille = taille;
   protected readonly survol = signal(false);
   protected readonly erreur = signal<string | null>(null);
   protected readonly joint = computed(() => this.fichiers.tous()[this.cle()]);
+  protected readonly avance = computed(() => this.fichiers.avances()[this.cle()] ?? { part: 0, quoi: 'Vérification' });
+  protected readonly pourcent = computed(() => Math.round(this.avance().part * 100));
   protected readonly formats = computed(() => formats(this.id()));
   protected readonly accepte = computed(() => EXTENSIONS[this.id()].map((e) => `.${e}`).join(','));
   protected readonly aConfirmer = computed(() => aRegarder(this.controles()));
@@ -192,12 +250,12 @@ export class DepotFichier {
     if (!fichier) return;
     const probleme = refus(this.id(), fichier);
     this.erreur.set(probleme && (this.joint() ? `${probleme} Ton fichier d’avant est resté.` : probleme));
-    if (!probleme) void this.fichiers.ajouter(this.id(), this.cle(), fichier, this.contrat()).then(() => this.fini.emit());
+    if (!probleme) void this.fichiers.ajouter(this.id(), this.cle(), fichier, this.contrat()).then(() => this.fini.emit('lu'));
   }
 
   protected garder(oui: boolean): void {
     this.fichiers.confirmer(this.cle(), oui ? this.aConfirmer() : null);
-    if (oui) this.fini.emit();
+    if (oui) this.fini.emit('garde');
   }
 
   protected ouvrir(): void {

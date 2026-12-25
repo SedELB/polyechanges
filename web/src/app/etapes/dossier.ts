@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { afterNextRender, ApplicationRef, ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject, Injector, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { APRES_DEPOT, COORDONNATEURS, COURRIEL_CONTRATS, type IdFichier, PIECES, PREPARER, prochainDepot, REMISE } from '@shared/mvp';
+import { APRES_DEPOT, CHARGE_ECHANGE, COORDONNATEURS, COURRIEL_CONTRATS, type IdFichier, PIECES, PREPARER, prochainDepot, REMISE } from '@shared/mvp';
 import { firstValueFrom, map } from 'rxjs';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
@@ -29,8 +29,8 @@ import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 
 const FORMULAIRE_VIERGE = 'documents/contrat-etudes-hors-quebec.pdf';
-/** Le temps de lire « Vérifié » avant que la pièce suivante s'ouvre. */
-export const DELAI_SUITE = 1200;
+/** Le temps de lire ce qui a été vérifié avant que la pièce suivante s'ouvre. */
+export const DELAI_SUITE = 2600;
 
 /** Étape 6 : les pièces de la demande d'échange, et celles que le site remplit. */
 @Component({
@@ -63,10 +63,19 @@ export class EtapeDossier {
 
   protected readonly manque = computed(() => {
     const avant = this.dossier.avantBilan();
-    if (avant) return avant;
+    if (avant) return { titre: 'Rien à écrire au contrat pour l’instant', ...avant };
     if (!this.dossier.grille() || !this.dossier.correspondances() || this.dossier.lectureCoursHotes() === null) return null;
-    return this.dossier.nombreRetenus() === 0
-      ? { phrase: 'Choisis au moins un cours d’accueil : c’est lui qu’on écrit au contrat.', vers: '/correspondance', libelle: 'Choisir mes cours' }
+    const nom = this.dossier.universite()?.nom ?? 'ce choix';
+    if (this.dossier.nombreRetenus() === 0)
+      return { titre: `Aucun cours choisi pour ${nom}`, phrase: 'Le contrat est la liste de tes cours là-bas.', vers: '/correspondance', libelle: 'Choisir mes cours' };
+    const credits = this.guide.manqueDe(this.parcours.universite() ?? '');
+    return credits > 0
+      ? {
+          titre: `Il manque ${credits} crédits pour ${nom}`,
+          phrase: `Tu en as ${this.dossier.creditsRetenus()} : Poly en demande au moins ${CHARGE_ECHANGE.min}. Tu reviendras ici tout de suite après.`,
+          vers: '/correspondance',
+          libelle: 'Ajouter un cours',
+        }
       : null;
   });
 
@@ -150,7 +159,9 @@ export class EtapeDossier {
         return { id, cle, pour, libelle: LIBELLES[id], joint, controles, bon: estBon(joint, controles), verifie: estVerifie(joint, controles) };
       });
       const aRemplir = p.id === 'contrat' ? Object.keys(reste).length > 0 : p.id === 'tableau' && (!c || 'nature' in reste);
-      const prete = !aRemplir && fichiers.every((f) => f.bon);
+      // Un contrat signé ne suffit pas s'il n'a pas les crédits que Poly demande.
+      const incomplet = p.id === 'contrat' && this.aContrat().some((u) => this.guide.manqueDe(u) > 0);
+      const prete = !aRemplir && !incomplet && fichiers.every((f) => f.bon);
       const signes = fichiers.filter((f) => f.bon).length;
       const etat = prete
         ? fichiers.length === 0
@@ -181,10 +192,35 @@ export class EtapeDossier {
   private readonly formulaire = viewChild(FormulaireContrat);
   /** L'endroit où le contrat revient, une fois signé. */
   private readonly signe = viewChild<ElementRef<HTMLElement>>('signe');
+  /** Ce contrat est prêt : de quoi passer à celui d'un autre choix. */
+  private readonly passage = viewChild<ElementRef<HTMLElement>>('passage');
   protected readonly occupe = signal(false);
 
   /** La case du contrat de l'université ouverte ; les autres se remplissent en changeant d'université. */
   protected readonly contratIci = computed(() => this.pieces()[0].fichiers.find((f) => f.pour === this.parcours.universite()) ?? null);
+
+  /** Un contrat par choix : où en est chacun, dans l'ordre des choix. Vide s'il n'y en a qu'un. */
+  protected readonly contrats = computed(() => {
+    const { fichiers } = this.pieces()[0];
+    const noms = new Map(this.guide.universites().map((u) => [u.id, u.nom]));
+    const ouverte = this.parcours.universite();
+    if (fichiers.length < 2) return [];
+    return fichiers.map((f) => {
+      const manque = this.guide.manqueDe(f.pour) > 0;
+      const rang = this.guide.rang(f.pour);
+      return {
+        id: f.pour,
+        nom: noms.get(f.pour) ?? f.pour,
+        choix: rang ? `${rang} choix` : 'À l’essai',
+        ouvert: f.pour === ouverte,
+        pret: f.bon && !manque,
+        etat: manque ? 'Il manque des crédits' : f.bon ? (f.verifie ? 'Vérifié' : 'Gardé par toi') : f.joint ? 'À vérifier' : 'À signer',
+      };
+    });
+  });
+  /** Le prochain contrat à signer, dans une autre université. */
+  protected readonly autreContrat = computed(() => this.contrats().find((c) => !c.pret && !c.ouvert) ?? null);
+  protected readonly contratsPrets = computed(() => this.contrats().filter((c) => c.pret).length);
 
   /** L'action du bas de l'écran : le contrat à signer pour chaque choix, puis chaque pièce qui manque, puis tout le dossier. */
   protected readonly suite = computed(() => {
@@ -192,8 +228,8 @@ export class EtapeDossier {
     if (this.occupe()) return { libelle: 'Préparation…', faire: null };
     if (this.complet()) return { libelle: 'Télécharger mon dossier (ZIP)', faire: () => this.telechargerDossier() };
     if (ouverte?.id === 'contrat' && !this.contratIci()?.bon) return { libelle: 'Télécharger le contrat', faire: () => this.telecharger('contrat') };
-    const autre = this.pieces()[0].fichiers.find((f) => !f.bon && f.pour !== this.parcours.universite());
-    if (ouverte?.id === 'contrat' && autre) return { libelle: `Suivant : contrat du ${this.guide.rang(autre.pour) ?? 'prochain'} choix`, faire: () => this.changerDeChoix(autre.pour) };
+    const autre = this.autreContrat();
+    if (ouverte?.id === 'contrat' && autre) return { libelle: `Suivant : contrat du ${autre.choix}`, faire: () => this.changerDeChoix(autre.id) };
     const restantes = this.restantes();
     const rang = this.pieces().findIndex((p) => p.id === ouverte?.id);
     const suivante = restantes.find((p) => this.pieces().indexOf(p) > rang) ?? restantes[0];
@@ -208,8 +244,11 @@ export class EtapeDossier {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.minuterie));
   }
 
-  /** Un fichier vient d'être vérifié : si la pièce ouverte est finie, la suivante s'ouvre toute seule. */
-  protected apresFichier(): void {
+  /**
+   * Un fichier vient d'être vérifié : si la pièce ouverte est finie, la suivante s'ouvre toute seule. Jamais le contrat d'une
+   * autre université, ni après « Garder quand même » : l'écran changerait sous les yeux sans qu'on l'ait demandé.
+   */
+  protected apresFichier(geste: 'lu' | 'garde'): void {
     clearTimeout(this.minuterie);
     const ouverte = this.ouverte();
     const finie = ouverte?.id === 'contrat' ? this.contratIci()?.bon : ouverte?.prete;
@@ -218,6 +257,11 @@ export class EtapeDossier {
       this.messages.dire('Tout est là : télécharge ton dossier');
       return;
     }
+    if (ouverte.id === 'contrat' && this.autreContrat()) {
+      afterNextRender(() => this.passage()?.nativeElement.scrollIntoView?.({ behavior: 'smooth', block: 'center' }), { injector: this.injecteur });
+      return;
+    }
+    if (geste === 'garde') return;
     const [piece, universite] = [ouverte.id, this.parcours.universite()];
     this.minuterie = setTimeout(() => {
       if (this.ouverte()?.id !== piece || this.parcours.universite() !== universite) return;
@@ -233,8 +277,11 @@ export class EtapeDossier {
     }, DELAI_SUITE);
   }
 
-  private changerDeChoix(universite: string): void {
+  /** Ouvre le contrat d'un autre choix, et le dit. */
+  protected changerDeChoix(universite: string): void {
+    const contrat = this.contrats().find((c) => c.id === universite);
     this.parcours.choisirUniversite(universite);
+    if (contrat) this.messages.dire(`Contrat du ${contrat.choix} : ${contrat.nom}`);
     this.document.documentElement.scrollTop = 0;
   }
 

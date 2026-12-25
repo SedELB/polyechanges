@@ -1,5 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
 import type { IdFichier } from '@shared/mvp';
+import { MouvementService } from '../mouvement/mouvement';
 import { LecteurFichiers } from './verifier/lecteur';
 import type { Controle, Lu } from './verifier/lu';
 
@@ -72,6 +73,8 @@ export function taille(octets: number): string {
 
 /** À augmenter quand le site apprend à lire autre chose : les fichiers déjà ajoutés sont relus. 3 : le CV, la lettre, le projet et les cours du contrat. */
 const LECTURE = 3;
+/** Une lecture trop rapide ne laisserait pas voir que le site a vérifié. */
+const LECTURE_MIN = 900;
 const BASE = 'polyechanges';
 const TABLE = 'fichiers';
 
@@ -88,8 +91,12 @@ const attendre = <T>(r: IDBRequest<T>): Promise<T> =>
 @Injectable({ providedIn: 'root' })
 export class FichiersService {
   private readonly lecteur = inject(LecteurFichiers);
+  private readonly mouvement = inject(MouvementService);
   private readonly etat = signal<Fichiers>({});
   readonly tous = this.etat.asReadonly();
+  private readonly enLecture = signal<Partial<Record<CleFichier, { part: number; quoi: string }>>>({});
+  /** Où en est la lecture de chaque fichier qui vient d'être ajouté. */
+  readonly avances = this.enLecture.asReadonly();
   private base: Promise<IDBDatabase | null> | null = null;
   /** Les gestes s'écrivent dans l'ordre où ils sont faits. */
   private file: Promise<unknown> = Promise.resolve();
@@ -132,7 +139,14 @@ export class FichiersService {
   }
 
   private async lire(id: IdFichier, cle: CleFichier, joint: FichierJoint): Promise<void> {
-    const lu = await this.lecteur.lire(id, joint.contenu);
+    this.enLecture.update((e) => ({ ...e, [cle]: { part: 0, quoi: 'Ouverture du fichier' } }));
+    const [lu] = await Promise.all([
+      this.lecteur.lire(id, joint.contenu, (part, quoi) => {
+        // La barre ne recule jamais, même quand une page est relue dans un autre sens.
+        if (this.etat()[cle]?.contenu === joint.contenu) this.enLecture.update((e) => ({ ...e, [cle]: { part: Math.max(part, e[cle]?.part ?? 0), quoi } }));
+      }),
+      this.mouvement.laisserVoir(LECTURE_MIN),
+    ]);
     const courant = this.etat()[cle];
     // Retiré ou remplacé pendant la lecture : ce résultat ne sert plus.
     if (courant?.contenu === joint.contenu) this.poser(cle, { ...courant, lu, lecture: LECTURE });
