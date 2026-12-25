@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import type { CoursOffert, CoursPolyResume, FichierCoursLibres } from '@shared/mvp';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { abrege, CORRESPONDANCES, COURS_HOTES, GRILLE_A_REMPLIR, OPTIONS } from '../../testing/donnees-exemple';
 import { CLE_EXEMPLE, type Depart, monter, texte } from '../../testing/monter';
 import { EN_PANNE, FICHIERS_EXEMPLE } from '../../testing/servir';
@@ -304,8 +304,12 @@ describe('un cours choisi, dans la suite du parcours', () => {
   });
 
   it('entre dans le bilan avec le cours retenu', async () => {
-    const { element } = await rendre(EtapeBilan, ['OPT1'], { OPT1: 'h1' });
-    expect(texte(element)).toContain('OPT1');
+    const { element, attendre } = await rendre(EtapeBilan, ['OPT1'], { OPT1: 'h1' });
+    // Le bilan relit les correspondances, cette fois avec celles des cours au choix.
+    await vi.waitFor(async () => {
+      await attendre();
+      expect(texte(element)).toContain('OPT1');
+    });
     expect(texte(element)).toContain('Cours hôte d’exemple 1');
   });
 

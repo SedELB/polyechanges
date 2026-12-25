@@ -218,7 +218,7 @@ describe('EtapeDossier', () => {
       for (const [id, valeur] of [['c-nom', 'Tremblay'], ['c-prenom', 'Camille'], ['c-matricule', '1234567'], ['c-courriel', 'camille@exemple.ca']]) ecrire(element, id, valeur);
       await attendre();
     };
-    const contrats = (element: HTMLElement) => [...element.querySelectorAll('.contrats li')].map(texte);
+    const contrats = (element: HTMLElement) => [...element.querySelectorAll('app-contrats li')].map(texte);
 
     it('un contrat gardé quand même reste à l’écran ; le suivant s’ouvre seulement au clic', async () => {
       lire = () => ({ genre: 'signature', reconnue: false, champs: null });

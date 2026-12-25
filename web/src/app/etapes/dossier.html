@@ -73,25 +73,7 @@
             @switch (p.id) {
               @case ('contrat') {
                 @if (contrats().length > 0) {
-                  <nav class="contrats" aria-labelledby="titre-contrats">
-                    <p id="titre-contrats">Un contrat par choix. Prêts : <strong>{{ contratsPrets() }} sur {{ contrats().length }}</strong></p>
-                    <ol>
-                      @for (x of contrats(); track x.id) {
-                        <li [class.prise]="x.pret">
-                          <button type="button" [attr.aria-current]="x.ouvert ? 'true' : null" (click)="changerDeChoix(x.id)">
-                            <span class="rond" [class.prete]="x.pret">
-                              @if (x.pret) {
-                                <app-icone nom="valide" [taille]="16" />
-                              }
-                            </span>
-                            <span class="petit secondaire">{{ x.choix }}</span>
-                            <span class="nom">{{ x.nom }}</span>
-                            <span class="petit" [class.succes]="x.pret" [class.secondaire]="!x.pret">{{ x.etat }}</span>
-                          </button>
-                        </li>
-                      }
-                    </ol>
-                  </nav>
+                  <app-contrats [contrats]="contrats()" (ouvrir)="changerDeChoix($event)" />
                 }
                 <div class="contrat cascade">
                   <section aria-labelledby="titre-contrat">
@@ -296,7 +278,7 @@
     [libelle]="suite().libelle"
     (action)="suite().faire?.()"
   >
-    <strong><app-compteur [valeur]="pretes()" /> sur {{ pieces().length }}</strong><span class="mots"> prête{{ pretes() > 1 ? 's' : '' }}</span>
+    <strong><app-compteur [valeur]="pretes()" />&nbsp;sur&nbsp;{{ pieces().length }}</strong><span class="mots"> prête{{ pretes() > 1 ? 's' : '' }}</span>
   </app-suite>
 }
 
