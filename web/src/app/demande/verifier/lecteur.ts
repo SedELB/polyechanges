@@ -5,7 +5,7 @@ import type { IdFichier } from '@shared/mvp';
 import type { PDFPageProxy } from 'pdfjs-dist';
 import { firstValueFrom } from 'rxjs';
 import type { Lu } from './lu';
-import { CONTRAT, GUIDE } from './modeles';
+import { CONTRAT, GUIDE, PROJET } from './modeles';
 import type { LecteurImages } from './ocr';
 import type { ChampsLus, Gris, Modele } from './signature';
 
@@ -14,6 +14,8 @@ const VISAGES = 'modeles/visages.bin';
 const COTE_MAX = 2200;
 /** Côté le plus long d'une page à lire : 200 points par pouce sur une feuille, assez pour un relevé. */
 const COTE_TEXTE = 2200;
+/** Les sigles d'un contrat sont écrits en petit. */
+const COTE_CONTRAT = 3000;
 /** Une page qui a moins de lettres que ça est une image. */
 const TEXTE_MIN = 40;
 /** Pages d'un PDF où chercher la page signée, ou lire du texte. */
@@ -28,25 +30,28 @@ export class LecteurFichiers {
   private readonly document = inject(DOCUMENT);
 
   async lire(id: IdFichier, fichier: Blob): Promise<Lu> {
-    if (id === 'cv' || id === 'lettre' || id === 'projet') return { genre: 'rien' };
     try {
       const pdf = await estPdf(fichier);
-      if (id === 'contrat' || id === 'guide') return await this.signature(id, fichier, pdf);
+      if (id === 'contrat' || id === 'guide' || id === 'projet') return await this.signature(id, fichier, pdf);
       if (id === 'photo') return await this.photo(fichier);
+      if (id === 'cv' || id === 'lettre') {
+        if (!pdf) return { genre: 'texte', texte: await texteWord(fichier) };
+      }
       return await this.texte(fichier, pdf);
     } catch {
       return { genre: 'illisible' };
     }
   }
 
-  private async signature(id: 'contrat' | 'guide', fichier: Blob, pdf: boolean): Promise<Lu> {
-    const page = id === 'guide' ? GUIDE : CONTRAT;
+  private async signature(id: 'contrat' | 'guide' | 'projet', fichier: Blob, pdf: boolean): Promise<Lu> {
+    const page = { contrat: CONTRAT, guide: GUIDE, projet: PROJET }[id];
     const [pages, vierge] = await Promise.all([
       pdf ? pagesEnGris(fichier) : dessiner(fichier, COTE_MAX).then((t) => [enGris(t)]),
       firstValueFrom(this.http.get(page.fichier, { responseType: 'blob' })).then((b) => dessiner(b, COTE_MAX)),
     ]);
     const lu = await caler(pages, { ...page, image: enGris(vierge) }, !pdf || pages.some((p) => p.largeur > p.hauteur));
-    return { genre: 'signature', reconnue: lu !== null, champs: lu?.remplis ?? null };
+    const texte = id === 'contrat' && lu ? await this.texteDessine(fichier, pdf) : undefined;
+    return { genre: 'signature', reconnue: lu !== null, champs: lu?.remplis ?? null, ...(texte && { texte }) };
   }
 
   private async photo(fichier: Blob): Promise<Lu> {
@@ -59,6 +64,23 @@ export class LecteurFichiers {
       // Sans le modèle, l'étudiant regarde lui-même.
     }
     return { genre: 'photo', largeur, hauteur, visages: trouves };
+  }
+
+  /** Ce qui est écrit sur le contrat, lu comme une image : les réponses d'un formulaire PDF ne sont pas dans son texte. */
+  private async texteDessine(fichier: Blob, pdf: boolean): Promise<string> {
+    try {
+      const lecteur = await (await import('./ocr')).ouvrirLecteur(this.document.baseURI);
+      try {
+        const pages = pdf ? await pagesDessinees(fichier, COTE_CONTRAT) : [(await dessiner(fichier, COTE_CONTRAT)).toile];
+        let texte = '';
+        for (const page of pages.slice(0, 2)) texte += `${await lecteur.lire(page)}\f`;
+        return texte;
+      } finally {
+        lecteur.fermer();
+      }
+    } catch {
+      return '';
+    }
   }
 
   /** Le texte de chaque page. Une page sans texte est une image, comme le bulletin de Poly une fois imprimé en PDF : on la lit. */
@@ -138,6 +160,34 @@ async function dessinerPage(page: PDFPageProxy, cote: number, agrandir = Infinit
   const { toile, dessin } = nouvelleToile(viewport.width, viewport.height);
   await page.render({ canvasContext: dessin, viewport }).promise;
   return toile;
+}
+
+async function pagesDessinees(fichier: Blob, cote: number): Promise<HTMLCanvasElement[]> {
+  const pdf = await ouvrir(fichier);
+  try {
+    const pages: HTMLCanvasElement[] = [];
+    for (let n = 1; n <= Math.min(pdf.numPages, 2); n++) pages.push(await dessinerPage(await pdf.getPage(n), cote));
+    return pages;
+  } finally {
+    void pdf.destroy();
+  }
+}
+
+/** Le texte d'un document Word (.docx) : une archive ZIP, avec un paragraphe par ligne. Un vieux .doc ne se lit pas ici : le texte reste vide. */
+export async function texteWord(fichier: Blob): Promise<string> {
+  const octets = new Uint8Array(await fichier.arrayBuffer());
+  if (octets[0] !== 0x50 || octets[1] !== 0x4b) return '';
+  const { unzipSync, strFromU8 } = await import('fflate');
+  const parties = unzipSync(octets, { filter: (f) => /^word\/(?:document|header\d*|footer\d*)\.xml$/.test(f.name) });
+  const lire = (xml: string): string =>
+    xml
+      // Une zone de texte est écrite deux fois : la deuxième sert aux vieux Word.
+      .replace(/<mc:Fallback>[\s\S]*?<\/mc:Fallback>/g, '')
+      .replace(/<w:(?:tab|br)\b[^>]*>/g, ' ')
+      .replace(/<\/w:p>/g, '\n')
+      .replace(/<[^>]+>/g, '')
+      .replace(/&(?:lt|gt|quot|apos|amp);/g, (e) => ({ '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'", '&amp;': '&' })[e]!);
+  return Object.values(parties).map((p) => lire(strFromU8(p))).join('\n');
 }
 
 async function pagesEnGris(fichier: Blob): Promise<Gris[]> {

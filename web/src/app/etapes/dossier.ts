@@ -15,12 +15,12 @@ import { ApercuContrat } from '../demande/apercu';
 import { calendrier, evenements } from '../demande/calendrier';
 import { avis, type Contrat, erreurs, nombre, preparerContrat } from '../demande/contrat';
 import { DepotFichier } from '../demande/depot-fichier';
-import { cleFichier, estBon, extension, FichiersService } from '../demande/fichiers';
+import { cleFichier, estBon, estVerifie, extension, FichiersService } from '../demande/fichiers';
 import { empreinte } from '../demande/formulaire';
 import { FormulaireContrat } from '../demande/formulaire-contrat';
 import { coder, planDe } from '../demande/partage';
 import { controler } from '../demande/verifier/controler';
-import { preuveDemandee } from '../demande/verifier/langue';
+import { langueCommune, preuveDemandee } from '../demande/verifier/langue';
 import { LIBELLES } from '../demande/verifier/lu';
 import { DossierService, nomPays } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
@@ -94,6 +94,12 @@ export class EtapeDossier {
     return c ? empreinte(c) : '';
   });
 
+  /** L'université à qui la lettre s'adresse : la première où un cours est retenu. */
+  private readonly premierChoix = computed(() => {
+    const id = this.parcours.universitesRetenues()[0] ?? this.parcours.universite();
+    return this.dossier.universites().find((u) => u.id === id) ?? null;
+  });
+
   /** Les pièces à réunir, leurs fichiers vérifiés, et où en est chacune. */
   protected readonly pieces = computed(() => {
     const c = this.contrat();
@@ -104,7 +110,13 @@ export class EtapeDossier {
     const attendu = {
       jour: this.jour,
       releve: this.depot()?.releve ?? null,
+      nom: demande.nom,
+      prenom: demande.prenom,
       matricule: demande.matricule,
+      universite: c?.universite ?? '',
+      sigles: c?.lignes.map((l) => l.hote.sigle) ?? [],
+      premierChoix: this.premierChoix(),
+      langueCours: langueCommune(c?.lignes.map((l) => l.hote.langues) ?? []),
       langue: this.dossier.universite()?.moveOn?.tests?.texte ?? null,
       empreinte: this.empreinte(),
     };
@@ -114,12 +126,16 @@ export class EtapeDossier {
         const cle = cleFichier(id, universite);
         const joint = this.fichiers.tous()[cle];
         const controles = joint?.lu ? controler(id, joint.lu, attendu, joint.empreinte) : [];
-        return { id, cle, libelle: LIBELLES[id], joint, controles, bon: estBon(joint, controles) };
+        return { id, cle, libelle: LIBELLES[id], joint, controles, bon: estBon(joint, controles), verifie: estVerifie(joint, controles) };
       });
       const aRemplir = p.id === 'contrat' ? Object.keys(reste).length > 0 : p.id === 'tableau' && (!c || 'nature' in reste);
       const prete = !aRemplir && fichiers.every((f) => f.bon);
       const etat = prete
-        ? 'Prêt'
+        ? fichiers.length === 0
+          ? 'Prêt'
+          : fichiers.every((f) => f.verifie)
+            ? 'Vérifié'
+            : 'Gardé par toi'
         : fichiers.some((f) => f.joint && !f.bon)
           ? 'À vérifier'
           : aRemplir

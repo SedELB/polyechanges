@@ -12,12 +12,22 @@ import { EtapeDossier } from './dossier';
 
 const PLAN = { aFaireEnEchange: ['EXM1000', 'EXM2000'], universite: 'exemple-aa', retenus: { EXM1000: 'h1' } };
 
+/** Un document inventé par pièce, au nom de l'étudiant de l'exemple. */
+const bulletin = (trimestre: string) =>
+  `TREMBLAY, Camille   POLYTECHNIQUE   1234567\nBULLETIN CUMULATIF\nTRIMESTRE ${trimestre}\nINF1005C Programmation   3   A   4,00   OB   3,10\nINF2010 Structures de données   3   B   3,00   OB   3,10\nCRÉDITS ACQUIS: 6 SUR 6   MOYENNE: 3,50`;
+const ECRITS: Record<string, string> = {
+  releve: bulletin("D'AUTOMNE 2026"),
+  cv: 'Camille Tremblay\nFormation\nGénie logiciel\nExpérience\nStage, été 2026',
+  lettre: `Madame, Monsieur,\n${'Je souhaite étudier à l’Université d’exemple AA pour vos cours de génie. '.repeat(9)}\nVeuillez agréer mes salutations.\nCamille Tremblay`,
+  langue: 'TOEFL iBT Test Taker Score Report\nName: Tremblay, Camille\nTest Date: June 12, 2026\nTotal Score 95',
+};
+
 describe('EtapeDossier', () => {
   /** Ce que le lecteur rend : dessiner un PDF demande un vrai navigateur. */
   let lire: (id: string) => Lu;
   beforeEach(() => {
     vi.useFakeTimers({ now: new Date('2027-01-05T12:00:00'), toFake: ['Date'] });
-    lire = () => ({ genre: 'rien' });
+    lire = () => ({ genre: 'illisible' });
     vi.spyOn(LecteurFichiers.prototype, 'lire').mockImplementation(async (id) => lire(id));
   });
   afterEach(() => {
@@ -137,7 +147,7 @@ describe('EtapeDossier', () => {
   });
 
   it('un relevé sans le dernier trimestre reste à vérifier, jusqu’à ce que l’étudiant le confirme', async () => {
-    lire = () => ({ genre: 'texte', texte: 'Relevé de notes\nHiver 2026\nINF1005C Programmation 3 A' });
+    lire = () => ({ genre: 'texte', texte: bulletin("D'HIVER 2026") });
     const { element, attendre } = await monter(EtapeDossier, { ...PLAN, adresse: 'piece=releve' });
     mettre(element, pdf('releve.pdf'));
     await vi.waitFor(async () => {
@@ -147,11 +157,25 @@ describe('EtapeDossier', () => {
     expect(lignes(element)[3]).toContain('À vérifier');
     element.querySelector<HTMLInputElement>('app-depot-fichier .coche input')!.click();
     await attendre();
-    expect(lignes(element)[3]).toContain('Prêt');
+    expect(lignes(element)[3]).toContain('Gardé par toi');
     const { retirer } = { retirer: [...element.querySelectorAll('button')].find((b) => texte(b).startsWith('Retirer'))! };
     retirer.click();
     await attendre();
     expect(lignes(element)[3]).toContain('À ajouter');
+  });
+
+  it('un CV à la place du relevé est refusé, et le relevé d’avant reste si le format ne va pas', async () => {
+    lire = () => ({ genre: 'texte', texte: ECRITS['cv'] });
+    const { element, attendre } = await monter(EtapeDossier, { ...PLAN, adresse: 'piece=releve' });
+    mettre(element, pdf('cv.pdf'));
+    await vi.waitFor(async () => {
+      await attendre();
+      expect(texte(element.querySelector('.controles'))).toBe('C’est un CV, pas un relevé de notes.');
+    });
+    expect(lignes(element)[3]).toContain('À vérifier');
+    mettre(element, new File(['x'], 'cv.docx'));
+    await attendre();
+    expect(texte(element.querySelector('app-depot-fichier .erreur'))).toContain('Ton fichier d’avant est resté.');
   });
 
   it('un contrat signé avant un changement de plan est à refaire', async () => {
@@ -165,7 +189,7 @@ describe('EtapeDossier', () => {
     mettre(element, pdf('signe.pdf'));
     await vi.waitFor(async () => {
       await attendre();
-      expect(lignes(element)[0]).toContain('Prêt');
+      expect(lignes(element)[0]).toContain('Vérifié');
     });
     ecrire(element, 'c-matricule', '7654321');
     await attendre();
@@ -177,11 +201,9 @@ describe('EtapeDossier', () => {
     lire = (id) =>
       id === 'contrat' || id === 'guide'
         ? { genre: 'signature', reconnue: true, champs: { signature: true, date: true, moins15: true, plus15: false } }
-        : id === 'releve'
-          ? { genre: 'texte', texte: 'Relevé de notes, matricule 1234567\nAutomne 2026\nINF2010 Structures de données 3 A' }
-          : id === 'photo'
-            ? { genre: 'photo', largeur: 600, hauteur: 800, visages: [0.5] }
-            : { genre: 'rien' };
+        : id === 'photo'
+          ? { genre: 'photo', largeur: 600, hauteur: 800, visages: [0.5] }
+          : { genre: 'texte', texte: ECRITS[id] };
     const { element, attendre, cliquer, bouton } = await monter(EtapeDossier, PLAN);
     ecrire(element, 'c-nom', 'Tremblay');
     ecrire(element, 'c-prenom', 'Camille');

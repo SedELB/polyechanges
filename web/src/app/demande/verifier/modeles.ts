@@ -1,6 +1,6 @@
 import type { Modele } from './signature';
 
-/** Où sont les champs à remplir sur les deux pages que l'étudiant signe, en points. */
+/** Où sont les champs à remplir sur les trois pages que l'étudiant signe, en points. */
 type Page = Omit<Modele, 'image'> & { fichier: string };
 
 /** Page 2 du guide des contrats (ECP.02P, révision 09-2026). */
@@ -25,4 +25,17 @@ export const CONTRAT: Page = {
     date: { x: 324, y: 652, l: 250, h: 22 },
   },
   temoin: { x: 302, y: 653, l: 18, h: 20 },
+};
+
+/** Le formulaire de projet intégrateur (ECP.03F, révision 11-2016) : la partie à remplir avant le départ. */
+export const PROJET: Page = {
+  fichier: 'documents/projet-integrateur.webp',
+  bloc: { x: 42, y: 438, l: 532, h: 142 },
+  champs: {
+    signature: { x: 52, y: 442, l: 252, h: 20 },
+    date: { x: 326, y: 442, l: 236, h: 20 },
+    professeur: { x: 52, y: 542, l: 252, h: 20 },
+    dateProfesseur: { x: 326, y: 542, l: 236, h: 20 },
+  },
+  temoin: { x: 308, y: 443, l: 14, h: 19 },
 };

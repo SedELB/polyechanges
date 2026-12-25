@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input
 import type { IdFichier } from '@shared/mvp';
 import { Icone } from '../commun/icone';
 import { MessagesService } from '../commun/messages';
-import { alertes, type CleFichier, EXTENSIONS, FichiersService, formats, refus, taille } from './fichiers';
+import { aRegarder, type CleFichier, EXTENSIONS, FichiersService, formats, refus, taille } from './fichiers';
 import type { Controle } from './verifier/lu';
 
 let numero = 0;
@@ -63,8 +63,7 @@ let numero = 0;
       </div>
       @if (f && f.lu?.genre !== 'illisible' && aConfirmer()) {
         <label class="coche"
-          ><input type="checkbox" [checked]="f.confirme === aConfirmer()" (change)="fichiers.confirmer(cle(), $any($event.target).checked ? aConfirmer() : null)" />J’ai vérifié, c’est le bon
-          fichier</label
+          ><input type="checkbox" [checked]="f.confirme === aConfirmer()" (change)="fichiers.confirmer(cle(), $any($event.target).checked ? aConfirmer() : null)" />Garder quand même</label
         >
       }
     </div>
@@ -163,7 +162,7 @@ export class DepotFichier {
   protected readonly joint = computed(() => this.fichiers.tous()[this.cle()]);
   protected readonly formats = computed(() => formats(this.id()));
   protected readonly accepte = computed(() => EXTENSIONS[this.id()].map((e) => `.${e}`).join(','));
-  protected readonly aConfirmer = computed(() => alertes(this.controles()));
+  protected readonly aConfirmer = computed(() => aRegarder(this.controles()));
 
   protected deposer(e: DragEvent): void {
     e.preventDefault();
@@ -174,7 +173,7 @@ export class DepotFichier {
   protected ajouter(fichier: File | undefined): void {
     if (!fichier) return;
     const probleme = refus(this.id(), fichier);
-    this.erreur.set(probleme);
+    this.erreur.set(probleme && (this.joint() ? `${probleme} Ton fichier d’avant est resté.` : probleme));
     if (!probleme) void this.fichiers.ajouter(this.id(), this.cle(), fichier, this.empreinte());
   }
 
