@@ -55,23 +55,74 @@ app-globe {
   justify-items: end;
 }
 
+/* Tes cours, une station chacun sur la même ligne : pleine là où il y a une bonne équivalence. */
 .sigles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e2);
-  margin-top: var(--e3);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.9rem, 1fr));
+  gap: var(--e3) 0;
+  margin-top: var(--e4);
 }
 
 .sigles li {
-  display: flex;
-  align-items: center;
-  gap: var(--e1);
-  padding: var(--e1) var(--e3);
-  border: 1px solid currentcolor;
-  border-radius: var(--r-controle);
+  --i: 0;
+
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding-top: var(--e6);
+  color: var(--secondaire);
+  font-size: var(--t-petit);
+  line-height: 1.3;
+}
+
+.sigles li::before {
+  content: '';
+  position: absolute;
+  top: 0.625rem;
+  inset-inline: 0;
+  height: 0.25rem;
+  background: color-mix(in srgb, var(--echange) 45%, var(--surface));
+  transform-origin: left;
+  animation: allonge var(--d-court) calc(var(--d-moyen) + var(--i) * var(--d-court)) linear backwards;
+}
+
+.sigles li:first-child::before {
+  left: 50%;
+}
+
+.sigles li:last-child::before {
+  right: 50%;
+}
+
+.sigles li:only-child::before {
+  display: none;
+}
+
+.sigles li::after {
+  content: '';
+  position: absolute;
+  top: var(--e1);
+  left: calc(50% - var(--e2));
+  width: var(--e4);
+  height: var(--e4);
+  border: 3px dashed var(--contour);
+  border-radius: 50%;
+  background: var(--surface);
+  animation: pose var(--d-ressort) calc(var(--d-moyen) + var(--i) * var(--d-court)) var(--ressort) backwards;
+}
+
+.sigles .trouve {
+  color: var(--encre);
+}
+
+.sigles .trouve::after {
+  border: 3px solid var(--echange);
+  background: var(--echange);
 }
 
 .choisie {
+  animation: pose var(--d-ressort) var(--ressort);
   display: flex;
   flex: none;
   align-items: center;
@@ -119,8 +170,9 @@ dd {
   gap: var(--e3);
 }
 
-h2:focus-visible {
-  outline-offset: var(--e1);
+/* Le focus y va pour que la fiche soit lue ; ce n'est pas un contrôle. */
+.fiche h2:focus {
+  outline: none;
 }
 
 @media (max-width: 47.99em) {

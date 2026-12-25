@@ -21,6 +21,7 @@ import type { GeometryCollection, Topology } from 'topojson-specification';
 import { Icone } from '../commun/icone';
 import { ThemeService } from '../theme/theme';
 import { type Contour, contoursDe, tracer, type Vue } from './contours';
+import { DEPART, type Etape, ligneVers, troncons, vueDe } from './route';
 import {
   cadrePays,
   centre,
@@ -51,11 +52,29 @@ const RAYON_PRES = 26;
 const MAX_NOMS = 8;
 const MAX_NOMS_PROCHES = 4;
 const LIGNE_NOM = 22;
-const MARGE_SPHERE = 14;
+const MARGE_SPHERE = 22;
+/** Un vol dure plus longtemps quand il traverse le monde. */
 const DUREE_VOL = 700;
+const DUREE_LOIN = 600;
+const DUREE_ARRIVEE = 1500;
+/** Une ligne se trace depuis Montréal, puis une onde part de l'université. */
+const DUREE_LIGNE = 1100;
+const DUREE_ONDE = 600;
+/** Au-delà de ce zoom, on est trop près pour voir la lumière du globe. */
+const ZOOM_LUMIERE = 8;
 
 type Point = [number, number];
-type Couleurs = Record<'mer' | 'terre' | 'frontiere' | 'primaire' | 'echange' | 'surface' | 'encre' | 'surPrimaire', string>;
+type Couleurs = Record<
+  'mer' | 'terre' | 'frontiere' | 'primaire' | 'echange' | 'surface' | 'encre' | 'surPrimaire' | 'atmosphere' | 'jour' | 'nuit',
+  string
+>;
+
+/** Une ligne de Montréal à une université ; `debut` : l'instant où elle commence à se tracer. */
+interface Ligne {
+  id: string;
+  etapes: Etape[];
+  debut: number;
+}
 
 /** Un pays du fond de carte, avec de quoi savoir s'il est à l'écran sans le dessiner. */
 interface Pays {
@@ -71,6 +90,7 @@ interface Zone extends Rectangle {
 }
 
 const lisserEntreeSortie = (t: number): number => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+const lisserArrivee = (t: number): number => 1 - (1 - t) ** 4;
 const borner = (v: number, min: number, max: number): number => Math.max(min, Math.min(max, v));
 
 /**
@@ -92,6 +112,10 @@ export class Globe {
   readonly ouverte = input<string | null>(null);
   /** Pays vers lequel tourner et zoomer (code ISO alpha-2). */
   readonly pays = input<string | null>(null);
+  /** L'université choisie pour l'échange : sa ligne reste ouverte. */
+  readonly choisie = input<string | null>(null);
+  /** L'université que le curseur survole dans la liste. */
+  readonly visee = input<string | null>(null);
   readonly choix = output<string>();
 
   private readonly hote = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -134,7 +158,13 @@ export class Globe {
   private zoomVoulu = 1;
   /** Le point de l'écran qui reste en place pendant un zoom à la molette. */
   private ancre: Point | null = null;
-  private vol: { debut: number; trajet: (t: number) => Point; de: number; vers: number } | null = null;
+  private vol: { debut: number; duree: number; trajet: (t: number) => Point; de: number; vers: number; recul: number; arrivee?: boolean } | null = null;
+  /** Vrai une fois que le globe est entré en scène. */
+  private entre = false;
+  /** La ligne de la fiche ouverte, en pointillé, et celle de l'université choisie. */
+  private projet: Ligne | null = null;
+  private prise: Ligne | null = null;
+  private instant = 0;
   private elan: Point = [0, 0];
   private image = 0;
   private derniereImage = 0;
@@ -159,7 +189,27 @@ export class Globe {
 
     effect(() => {
       const u = this.placees().find((x) => x.id === this.ouverte());
-      if (u) untracked(() => this.montrer([u.coordonnees!.lng, u.coordonnees!.lat]));
+      const choisie = this.choisie();
+      untracked(() => {
+        this.projet = this.ligne(u, this.projet);
+        const lieu = u && ([u.coordonnees!.lng, u.coordonnees!.lat] as Point);
+        // L'université choisie se montre avec toute sa ligne ; les autres, de plus près.
+        if (lieu && u.id === choisie) this.allerVers(vueDe(lieu), ZOOM_MIN);
+        else if (lieu) this.montrer(lieu);
+      });
+    });
+
+    effect(() => {
+      const u = this.placees().find((x) => x.id === this.choisie());
+      untracked(() => {
+        this.prise = this.ligne(u, this.prise);
+        this.demander();
+      });
+    });
+
+    effect(() => {
+      this.visee();
+      this.demander();
     });
 
     effect(() => {
@@ -169,8 +219,33 @@ export class Globe {
       this.paysEnAvant();
       this.lieux();
       this.couleurs = null;
+      untracked(() => this.entrer());
       this.demander();
     });
+  }
+
+  /** La ligne jusqu'à `u` : la même si elle est déjà là, sinon une nouvelle qui se trace. */
+  private ligne(u: Universite | undefined, avant: Ligne | null): Ligne | null {
+    if (!u) return null;
+    if (avant?.id === u.id) return avant;
+    return { id: u.id, etapes: ligneVers([u.coordonnees!.lng, u.coordonnees!.lat]), debut: this.sansMouvement() ? 0 : this.maintenant() + 200 };
+  }
+
+  private maintenant(): number {
+    return this.fenetre?.performance?.now() ?? 0;
+  }
+
+  /** La première fois, le globe tourne jusqu'à sa place en grandissant un peu, puis les lignes se tracent. */
+  private entrer(): void {
+    if (this.entre || !this.ctx || this.largeur === 0 || !this.fondCharge()) return;
+    this.entre = true;
+    if (this.sansMouvement()) return;
+    this.poser();
+    const [lng, lat] = this.face;
+    const debut = this.maintenant();
+    this.vol = { debut, duree: DUREE_ARRIVEE, trajet: geoInterpolate([lng - 75, lat * 0.4], [lng, lat]), de: 0.82, vers: this.zoom, recul: 0, arrivee: true };
+    for (const l of [this.projet, this.prise]) if (l) l.debut = debut + 700;
+    this.demander();
   }
 
   protected zoomer(facteur: number): void {
@@ -328,6 +403,7 @@ export class Globe {
     if (premiere) {
       if (this.pays() && !this.repereOuvert()) this.cadrer();
       this.poser();
+      this.entrer();
     }
     // Changer la taille efface la toile : redessiner tout de suite évite un éclair blanc.
     this.dessiner();
@@ -396,7 +472,16 @@ export class Globe {
       this.face = cible;
       this.zoom = zoom;
     } else {
-      this.vol = { debut: this.fenetre!.performance.now(), trajet: geoInterpolate(this.face, cible), de: this.zoom, vers: zoom };
+      const loin = geoDistance(this.face, cible) / Math.PI;
+      // Un long vol prend un peu de hauteur, pour qu'on voie où l'on va.
+      this.vol = {
+        debut: this.maintenant(),
+        duree: DUREE_VOL + DUREE_LOIN * loin,
+        trajet: geoInterpolate(this.face, cible),
+        de: this.zoom,
+        vers: zoom,
+        recul: 0.6 * loin,
+      };
     }
     this.demander();
   }
@@ -448,15 +533,23 @@ export class Globe {
     });
   }
 
-  /** Avance le mouvement en cours ; vrai s'il n'est pas fini. */
+  /** Une image de plus ; vrai si quelque chose bouge encore. */
   private avancer(t: number): boolean {
+    this.instant = t;
+    const trace = [this.projet, this.prise].some((l) => l && l.debut > 0 && t < l.debut + DUREE_LIGNE + DUREE_ONDE);
+    return this.bouger(t) || trace;
+  }
+
+  /** Avance le mouvement en cours ; vrai s'il n'est pas fini. */
+  private bouger(t: number): boolean {
     const dt = this.derniereImage ? Math.min(50, t - this.derniereImage) : 16;
     if (this.vol) {
-      const { debut, trajet, de, vers } = this.vol;
-      const p = borner((t - debut) / DUREE_VOL, 0, 1);
-      const e = lisserEntreeSortie(p);
+      const { debut, duree, trajet, de, vers, recul, arrivee } = this.vol;
+      const p = borner((t - debut) / duree, 0, 1);
+      const e = arrivee ? lisserArrivee(p) : lisserEntreeSortie(p);
       this.face = trajet(e);
-      this.zoom = de * (vers / de) ** e;
+      const zoom = de * (vers / de) ** e;
+      this.zoom = recul ? Math.max(Math.min(de, vers), zoom * (1 - recul * Math.sin(Math.PI * e))) : zoom;
       if (p >= 1) this.vol = null;
       return this.vol !== null;
     }
@@ -495,6 +588,9 @@ export class Globe {
       surface: lire('surface'),
       encre: lire('encre'),
       surPrimaire: lire('sur-primaire'),
+      atmosphere: lire('atmosphere'),
+      jour: lire('jour'),
+      nuit: lire('nuit'),
     };
   }
 
@@ -508,6 +604,10 @@ export class Globe {
     const r = this.rayon;
     ctx.clearRect(0, 0, l, h);
     ctx.globalAlpha = 1;
+
+    const lumiere = borner((ZOOM_LUMIERE - this.zoom) / 4, 0, 1);
+    if (lumiere > 0) this.eclairer(ctx, [l / 2, h / 2, r, l / 2, h / 2, r + MARGE_SPHERE], [[0, c.atmosphere], [1, transparent(c.atmosphere)]], lumiere);
+    this.dessinerLignes(ctx, c, false);
 
     ctx.fillStyle = c.mer;
     ctx.beginPath();
@@ -543,6 +643,12 @@ export class Globe {
       ctx.fill();
       ctx.globalAlpha = 1;
     }
+    if (lumiere > 0) {
+      // Le jour vient du haut à gauche ; l'autre bord passe dans l'ombre.
+      const [x, y] = [l / 2 - 0.4 * r, h / 2 - 0.5 * r];
+      this.eclairer(ctx, [x, y, 0, x, y, 0.9 * r], [[0, c.jour], [1, transparent(c.jour)]], lumiere);
+      this.eclairer(ctx, [x, y, 0.75 * r, x, y, 1.75 * r], [[0, transparent(c.nuit)], [1, c.nuit]], lumiere);
+    }
     ctx.restore();
 
     ctx.strokeStyle = c.frontiere;
@@ -551,7 +657,80 @@ export class Globe {
     ctx.arc(l / 2, h / 2, r, 0, 2 * Math.PI);
     ctx.stroke();
 
+    this.dessinerLignes(ctx, c, true);
     this.dessinerReperes(ctx, c);
+  }
+
+  /** Un dégradé rond sur toute la toile. */
+  private eclairer(ctx: CanvasRenderingContext2D, cercles: [number, number, number, number, number, number], teintes: [number, string][], force: number): void {
+    const degrade = ctx.createRadialGradient(...cercles);
+    for (const [ou, couleur] of teintes) degrade.addColorStop(ou, couleur);
+    ctx.globalAlpha = force;
+    ctx.fillStyle = degrade;
+    ctx.fillRect(0, 0, this.largeur, this.hauteur);
+    ctx.globalAlpha = 1;
+  }
+
+  /**
+   * Les lignes de l'échange : en pointillé vers la fiche ouverte, pleine vers l'université choisie. Ce qui est de l'autre
+   * côté du globe se dessine avant lui, donc derrière.
+   */
+  private dessinerLignes(ctx: CanvasRenderingContext2D, c: Couleurs, devant: boolean): void {
+    const { largeur: l, hauteur: h } = this;
+    const face = versVecteur(...this.face);
+    const aLEcran = ({ lngLat, hauteur }: Etape): Point => {
+      const [x, y] = this.projection(lngLat) ?? [0, 0];
+      return [l / 2 + (x - l / 2) * hauteur, h / 2 + (y - h / 2) * hauteur];
+    };
+    const part = (ligne: Ligne) => (ligne.debut === 0 ? 1 : lisserEntreeSortie(borner((this.instant - ligne.debut) / DUREE_LIGNE, 0, 1)));
+    const { projet, prise } = this;
+    const lignes = [
+      projet && !(prise?.id === projet.id && part(prise) === 1) && { ligne: projet, pleine: false },
+      prise && { ligne: prise, pleine: true },
+    ];
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (const x of lignes) {
+      if (!x) continue;
+      const p = part(x.ligne);
+      if (p === 0) continue;
+      const bouts = troncons(x.ligne.etapes, face, p, devant).map((b) => b.map(aLEcran));
+      const tracer = () => {
+        ctx.beginPath();
+        for (const [premier, ...reste] of bouts) {
+          ctx.moveTo(...premier);
+          for (const q of reste) ctx.lineTo(...q);
+        }
+        ctx.stroke();
+      };
+      // Un liseré la détache de la carte.
+      ctx.strokeStyle = c.surface;
+      ctx.lineWidth = x.pleine ? 7 : 5;
+      tracer();
+      ctx.strokeStyle = c.echange;
+      ctx.lineWidth = x.pleine ? 4 : 2.5;
+      ctx.setLineDash(x.pleine ? [] : [1, 6]);
+      tracer();
+      ctx.setLineDash([]);
+      if (!devant) continue;
+      const tete = x.ligne.etapes[Math.ceil(p * (x.ligne.etapes.length - 1))];
+      if (p < 1 && produit(tete.v, face) >= 0) this.point(ctx, ...aLEcran(tete), 5, c.echange, c.surface);
+      // L'arrivée : une onde part de l'université.
+      const onde = (this.instant - x.ligne.debut - DUREE_LIGNE) / DUREE_ONDE;
+      if (x.ligne.debut > 0 && onde > 0 && onde < 1 && produit(tete.v, face) >= 0) {
+        ctx.globalAlpha = 0.6 * (1 - onde);
+        ctx.beginPath();
+        ctx.arc(...aLEcran(tete), 8 + 26 * lisserArrivee(onde), 0, 2 * Math.PI);
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = c.echange;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+    }
+    if (devant && (projet || prise) && produit(versVecteur(...DEPART), face) > 0) {
+      const [x, y] = this.projection(DEPART) ?? [-20, -20];
+      this.point(ctx, x, y, 5, c.surface, c.echange, 3);
+    }
   }
 
   /** Comment tracer les terres, et le pays choisi : contours simples de loin, détaillés dès que le bord du globe sort de l'écran. */
@@ -671,6 +850,17 @@ export class Globe {
       ctx.globalAlpha = 1;
     }
 
+    // L'université survolée dans la liste se repère sur le globe.
+    const visee = this.visee();
+    const ici = visee && [...reperes, ...(placeOuverte ? [placeOuverte] : [])].find((p) => p.g.ids.includes(visee));
+    if (ici) {
+      ctx.beginPath();
+      ctx.arc(ici.x, ici.y, rayonRond(ici.g) + 7, 0, 2 * Math.PI);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = c.primaire;
+      ctx.stroke();
+    }
+
     // Le repère survolé dit ce qu'il contient.
     const v = this.vise && reperes.find((p) => p.g.ids.join() === this.vise!.groupe.ids.join());
     if (v && !places.has(v.g.ids.join())) {
@@ -696,12 +886,12 @@ export class Globe {
     return l;
   }
 
-  private point(ctx: CanvasRenderingContext2D, x: number, y: number, rayon: number, couleur: string, bord: string): void {
+  private point(ctx: CanvasRenderingContext2D, x: number, y: number, rayon: number, couleur: string, bord: string, trait = 2): void {
     ctx.beginPath();
     ctx.arc(x, y, rayon, 0, 2 * Math.PI);
     ctx.fillStyle = couleur;
     ctx.fill();
-    ctx.lineWidth = 2;
+    ctx.lineWidth = trait;
     ctx.strokeStyle = bord;
     ctx.stroke();
   }
@@ -742,6 +932,8 @@ export class Globe {
 
 const POLICE = "600 13px Overpass, system-ui, sans-serif";
 const QUADRILLAGE = geoGraticule10();
+/** La même couleur, transparente : un dégradé vers `transparent` passerait par le gris. */
+const transparent = (couleur: string): string => couleur.replace(/,?\s*[\d.]+\)$/, (fin) => (fin.startsWith(',') ? ', 0)' : ' 0)'));
 const rayonRond = (g: Groupe): number => (g.ids.length === 1 ? 6 : g.ids.length < 10 ? 13 : 16);
 
 const nomDe = (f: Feature<Geometry>): string => String(f.properties?.['name'] ?? '');

@@ -13,6 +13,7 @@ canvas {
   height: 100%;
   border-radius: var(--r-carte);
   cursor: grab;
+  animation: paraitre var(--d-trace) var(--entree);
   touch-action: none;
   user-select: none;
 }

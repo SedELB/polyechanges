@@ -102,7 +102,32 @@ const MAX_VISIBLES = 60;
       border-color: var(--encre);
     }
 
+    /* La flèche se tourne vers la liste ouverte. */
+    .cadre::after {
+      content: '';
+      position: absolute;
+      top: calc(var(--e5) - 0.375rem);
+      right: var(--e4);
+      width: 0.5rem;
+      height: 0.5rem;
+      border: solid var(--secondaire);
+      border-width: 0 2px 2px 0;
+      rotate: 45deg;
+      pointer-events: none;
+      transition: rotate var(--d-long) var(--ressort-doux);
+    }
+
+    .cadre:has([aria-expanded='true'])::after {
+      rotate: 225deg;
+      translate: 0 0.25rem;
+    }
+
+    .cadre:has(.icone)::after {
+      display: none;
+    }
+
     .icone {
+      animation: pose var(--d-ressort) var(--ressort);
       position: absolute;
       top: 0;
       right: 0;
@@ -121,6 +146,23 @@ const MAX_VISIBLES = 60;
       border-radius: var(--r-bloc);
       background: var(--surface);
       box-shadow: var(--o-dessus);
+      transform-origin: top;
+      transition:
+        opacity var(--d-court) var(--entree),
+        translate var(--d-long) var(--ressort-doux),
+        display var(--d-court) allow-discrete;
+    }
+
+    ul[hidden] {
+      opacity: 0;
+      translate: 0 calc(-1 * var(--e2));
+    }
+
+    @starting-style {
+      ul:not([hidden]) {
+        opacity: 0;
+        translate: 0 calc(-1 * var(--e2));
+      }
     }
 
     li {
@@ -133,6 +175,11 @@ const MAX_VISIBLES = 60;
       border-radius: var(--e3);
       line-height: var(--interligne-titre);
       cursor: pointer;
+      transition: background var(--d-court) var(--entree);
+    }
+
+    li:not(.rien):hover {
+      background: color-mix(in srgb, var(--encre) 5%, var(--surface));
     }
 
     li.active {
