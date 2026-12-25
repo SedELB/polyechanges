@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GRILLE, GRILLE_A_REMPLIR, OPTIONS } from '../../testing/donnees-exemple';
 import { CHOIX_VIDE, type ChoixGrille } from '../parcours/parcours';
-import { casesDe, coursDe, dAutreOrientation, emplacementsDe, estLibre, etatOption, grilleAvecChoix, orientationDe, poser, poserLibre, retirer } from './auChoix';
+import { casesDe, cocherCase, coursDe, dAutreOrientation, emplacementsDe, estLibre, etatOption, grilleAvecChoix, orientationDe, poser, retirer } from './auChoix';
 import { trimestresDe } from './disposition';
 import { basculer, choixDansLaGrille, totalCredits } from './regles';
 
@@ -43,8 +43,8 @@ describe('un cours libre', () => {
   });
 
   it('entre dans la grille et dans l’échange, avec les crédits de sa case, chacun sous son nom', () => {
-    const premier = poserLibre(CHOIX_VIDE, cases, GRILLE_A_REMPLIR, un);
-    const { sigle, choix } = poserLibre(premier.choix, cases, affichee(premier.choix), deux);
+    const premier = cocherCase(CHOIX_VIDE, cases, GRILLE_A_REMPLIR, un, 'echange');
+    const { sigle, choix } = cocherCase(premier.choix, cases, affichee(premier.choix), deux, 'echange');
     expect([premier.sigle, sigle]).toEqual(['Cours libre 1', 'Cours libre 2']);
     expect(choix.aFaireEnEchange).toEqual(['Cours libre 1', 'Cours libre 2']);
     expect(affichee(choix).cours.at(-1)).toMatchObject({ libre: true, credits: 3, case: LIBRE.cle, rang: 1, prealables: [] });
@@ -52,13 +52,24 @@ describe('un cours libre', () => {
   });
 
   it('laisse sa case vide dès qu’il sort de l’échange, et cède la place à un cours de Poly', () => {
-    const { choix } = poserLibre(CHOIX_VIDE, cases, GRILLE_A_REMPLIR, un);
+    const { choix } = cocherCase(CHOIX_VIDE, cases, GRILLE_A_REMPLIR, un, 'echange');
     expect(affichee({ ...choix, aFaireEnEchange: [] }).cours).toHaveLength(GRILLE.cours.length);
     expect(mettre(choix, LIBRE, 'MAT1', null, 0)).toMatchObject({ aFaireEnEchange: ['MAT1'], auChoix: { [LIBRE.cle]: ['MAT1'] } });
   });
 
-  it('ne se coche pas avec son trimestre : il ne peut pas être « Déjà complété »', () => {
-    const { choix } = poserLibre(CHOIX_VIDE, cases, GRILLE_A_REMPLIR, un);
+  it('« Déjà complétée », une case compte ses crédits sans dire quel cours ; un projet aussi', () => {
+    const projet = emplacementsDe(GRILLE_A_REMPLIR).find((e) => e.cle === PROJET.cle)!;
+    const premier = cocherCase(CHOIX_VIDE, cases, GRILLE_A_REMPLIR, un, 'complete');
+    const { sigle, choix } = cocherCase(premier.choix, cases, affichee(premier.choix), projet, 'complete');
+    expect([premier.sigle, sigle]).toEqual(['Cours libre 1', 'Projet intégrateur']);
+    expect(choix).toMatchObject({ dejaCompletes: ['Cours libre 1', 'Projet intégrateur'], aFaireEnEchange: [] });
+    expect(totalCredits(affichee(choix), choix, 'complete')).toBe(9);
+    const vide = retirer(choix, ['Projet intégrateur'], cases);
+    expect(affichee(vide).cours.some((c) => c.sigle === 'Projet intégrateur')).toBe(false);
+  });
+
+  it('ne se coche pas avec son trimestre', () => {
+    const { choix } = cocherCase(CHOIX_VIDE, cases, GRILLE_A_REMPLIR, un, 'echange');
     const trimestre = trimestresDe(affichee(choix)).find((t) => t.elements.some((e) => e.cours?.libre));
     expect(trimestre?.sigles).toEqual([]);
   });

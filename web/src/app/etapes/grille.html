@@ -100,6 +100,7 @@
         [caseOuverte]="caseOuverte()?.id ?? null"
         [casesAutres]="casesAutres()"
         [casesLibres]="casesLibres()"
+        [horsPoly]="horsPoly()"
         (fermerRefus)="refus.set(null)"
         (ouvrirCase)="ouvrirCase($event)"
       />
@@ -115,15 +116,18 @@
         [caseOuverte]="caseOuverte()?.id ?? null"
         [casesAutres]="casesAutres()"
         [casesLibres]="casesLibres()"
+        [horsPoly]="horsPoly()"
         (fermerRefus)="refus.set(null)"
         (ouvrirCase)="ouvrirCase($event)"
       />
     }
 
-    @if (caseOuverte(); as p) {
+    @for (p of panneaux(); track p.id) {
       <app-panneau-case animate.leave="quitte" [place]="p" (fermer)="fermerCase()" />
-    } @else if (dossier.lectureOptions()?.etat === 'erreur') {
-      <app-etat-lecture [lecture]="dossier.lectureOptions" quoi="Tes cours au choix" />
+    } @empty {
+      @if (dossier.lectureOptions()?.etat === 'erreur') {
+        <app-etat-lecture [lecture]="dossier.lectureOptions" quoi="Tes cours au choix" />
+      }
     }
 
     @if (telephone() && avertissements().length > 0) {
@@ -164,7 +168,7 @@
 <ng-template #aide>
   <app-aide libelle="Lire la grille">
     <p><strong>Titre d’un trimestre&nbsp;:</strong> coche tout le trimestre.</p>
-    <p><strong>Case en pointillé&nbsp;:</strong> un cours à choisir.</p>
+    <p><strong>Case en pointillé&nbsp;:</strong> un cours de ta concentration à choisir.</p>
     <p><strong>Cours libre&nbsp;:</strong> n’importe quel cours de l’université d’accueil.</p>
     <p><strong>Ligne pleine&nbsp;:</strong> préalable, à réussir avant.</p>
     <p><strong>Ligne pointillée&nbsp;:</strong> corequis, avant ou en même temps.</p>

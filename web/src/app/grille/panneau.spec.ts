@@ -178,7 +178,7 @@ describe('remplir une case de la grille', () => {
   });
 
   it('sans liste publiée, montre les cours connus, sans ceux de la concentration ni les projets, avec une recherche', async () => {
-    const { ouvrir, cours, panneau, element, attendre, agir, laCase } = await rendre();
+    const { ouvrir, cours, panneau, element, attendre, agir, laCase } = await rendre({ dejaCompletes: ['GES2'], auChoix: { [`${LIBRE}@`]: ['GES2'] } });
     await ouvrir(LIBRE);
     expect(cours().sort()).toEqual(['GES1', 'GES2', 'MAT1', 'MAT2']);
     expect(texte(panneau())).toContain('voici 4 cours connus, sans ceux de ta concentration.');
@@ -191,39 +191,38 @@ describe('remplir une case de la grille', () => {
     expect(laCase(LIBRE).dataset['sigle']).toBe('MAT1');
   });
 
-  it('en mode échange, un clic coche une case libre, un deuxième la décoche ; « Changer » ouvre ses cours', async () => {
-    const { laCase, cliquer, ouvrir, panneau, garde, echange, dansLePanneau, element } = await rendre({ adresse: 'mode=echange' });
+  it('un clic coche une case libre comme un cours, un deuxième la décoche ; en échange ou déjà complétée', async () => {
+    const { laCase, cliquer, panneau, garde, echange, element } = await rendre({ adresse: 'mode=echange' });
     expect(element.querySelector<HTMLInputElement>('input[value="echange"]')?.checked).toBe(true);
-    expect(texte(laCase(LIBRE))).toContain('Cocher');
+    expect(texte(laCase(LIBRE))).toBe('Cours libre 3 cr.');
+    expect(laCase(LIBRE).getAttribute('aria-pressed')).toBe('false');
     expect(texte(laCase(SPE))).toContain('Choisir');
     document.body.append(element);
     await cliquer(laCase(LIBRE));
     expect(document.activeElement).toBe(laCase(LIBRE));
-    element.remove();
     expect(panneau()).toBeNull();
     expect(garde().aFaireEnEchange).toEqual(['Cours libre 1']);
     expect(echange()).toContain('3 cr.');
-    await ouvrir(LIBRE);
-    expect(texte(panneau()?.querySelector('.ton-choix'))).toContain('Ton choix : Cours libre 1 N’importe quel cours de ton université d’accueil.');
-    expect(panneau()?.querySelector('fieldset')).toBeNull();
-    expect(panneau()?.querySelector('.libre')).toBeNull();
-    await dansLePanneau('Retirer');
-    expect(garde().aFaireEnEchange).toEqual([]);
-    expect(texte(laCase(LIBRE))).toContain('Cours au choix');
-    await dansLePanneau('Fermer');
-    await cliquer(laCase(LIBRE));
-    expect(garde().aFaireEnEchange).toEqual(['Cours libre 1']);
+    expect(laCase(LIBRE).nextElementSibling?.textContent).not.toContain('Changer');
     await cliquer(laCase(LIBRE));
     expect(garde().aFaireEnEchange).toEqual([]);
+    await cliquer(element.querySelector<HTMLElement>('input[value="complete"]'));
+    await cliquer(laCase(LIBRE, 1));
+    expect(garde()).toMatchObject({ dejaCompletes: ['Cours libre 2'], aFaireEnEchange: [] });
+    expect(echange()).toContain('0 cr.');
+    element.remove();
   });
 
-  it('en mode « Déjà complété », le panneau propose d’abord le cours libre', async () => {
-    const { ouvrir, panneau, cliquer, garde, laCase } = await rendre();
-    await ouvrir(LIBRE, 1);
-    await cliquer(panneau()?.querySelector<HTMLElement>('.libre button'));
-    expect(garde()).toMatchObject({ aFaireEnEchange: ['Cours libre 2'] });
-    expect(texte(laCase(LIBRE, 1))).toContain('Cours libre 2');
+  it('en échange, un projet montre ses cours ; déjà complété, il se coche d’un clic', async () => {
+    const { laCase, cliquer, panneau, garde, element } = await rendre({ adresse: 'mode=echange' });
+    document.body.append(element);
+    await cliquer(laCase('Projet'));
+    expect(panneau()).not.toBeNull();
+    await cliquer(element.querySelector<HTMLElement>('input[value="complete"]'));
+    await cliquer(laCase('Projet'));
     expect(panneau()).toBeNull();
+    expect(garde().dejaCompletes).toEqual(['Projet intégrateur']);
+    element.remove();
   });
 
   it('dit « Non disponible » quand Poly ne publie aucune liste', async () => {
@@ -233,7 +232,7 @@ describe('remplir une case de la grille', () => {
   });
 
   it('un projet est placé sans entrer dans l’échange', async () => {
-    const { ouvrir, agir, echange, element } = await rendre();
+    const { ouvrir, agir, echange, element } = await rendre({ adresse: 'mode=echange' });
     await ouvrir('Projet');
     await agir('PRO1');
     expect(element.querySelector('[data-sigle="PRO1"]')).not.toBeNull();
@@ -395,6 +394,28 @@ describe('un cours choisi, dans la suite du parcours', () => {
       recherche.dispatchEvent(new Event('input'));
       await m.attendre();
       expect(liste(m.element)).toEqual(['Aucun cours trouvé. Essaie en anglais.']);
+    });
+
+    it('se filtre par sujet, puis se trie', async () => {
+      const m = await monter(EtapeCorrespondance, depart);
+      const boutons = () => [...m.element.querySelectorAll<HTMLElement>('app-cours-libres .sujets button')];
+      expect(boutons().map(texte)[0]).toMatch(/^Tous \d+$/);
+      expect(boutons().map((b) => texte(b).replace(/ \d+$/, ''))).toEqual(['Tous', 'Mathématiques', 'Autres']);
+      await m.cliquer(boutons()[1]);
+      expect(boutons()[1].getAttribute('aria-pressed')).toBe('true');
+      expect(m.element.querySelector('#departement-libre')).toBeNull();
+      expect(liste(m.element).map((l) => l.split(' ')[0])).toEqual(['MAT.2', 'MAT.9', 'MAT.1']);
+      const tri = m.element.querySelector<HTMLSelectElement>('#tri-libre')!;
+      const trier = async (valeur: string) => {
+        tri.value = valeur;
+        tri.dispatchEvent(new Event('change'));
+        await m.attendre();
+      };
+      await trier('code');
+      expect(liste(m.element).map((l) => l.split(' ')[0])).toEqual(['MAT.1', 'MAT.2', 'MAT.9']);
+      await m.cliquer(boutons()[0]);
+      await trier('sujet');
+      expect([...m.element.querySelectorAll('app-cours-libres .titre-sujet')].map(texte)).toEqual(['Mathématiques', 'Autres']);
     });
 
     it('dit la langue française et la saison inconnue d’un catalogue annuel', async () => {

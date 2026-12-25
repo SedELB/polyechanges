@@ -20,13 +20,14 @@ import { MessagesService } from '../commun/messages';
 import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
 import {
+  cocherCase,
   type CoursAffiche,
   dAutreOrientation,
   type Emplacement,
   emplacementsDe,
   type GrilleAffichee,
-  poserLibre,
   retirer,
+  seCoche,
 } from '../grille/auChoix';
 import { GrapheGrille, type Refus } from '../grille/graphe';
 import { PanneauCase } from '../grille/panneau';
@@ -89,14 +90,23 @@ export class EtapeGrille {
     const id = this.cleOuverte();
     return g && id ? (emplacementsDe(g).find((p) => p.id === id) ?? null) : null;
   });
+  /** Une carte par case : la suivante arrive pendant que l'autre s'en va. */
+  protected readonly panneaux = computed(() => [this.caseOuverte()].filter((p) => p !== null));
   /** Les cases d'une autre orientation que celle déjà commencée. */
   protected readonly casesAutres = computed(
     () => new Set(this.dossier.cases().filter((c) => dAutreOrientation(c, this.dossier.choix())).map((c) => c.cle)),
   );
-  /** En mode échange, les cases qu'un clic garde pour un cours libre. */
-  protected readonly casesLibres = computed(
-    () => new Set(this.mode() === 'echange' ? this.dossier.cases().filter((c) => c.libre).map((c) => c.cle) : []),
-  );
+  /**
+   * Les emplacements vides qu'un clic coche tout de suite : déjà complétés, ceux où le cours ne change rien ; en échange, les
+   * cours libres seulement, puisque les autres doivent être comparés.
+   */
+  protected readonly casesLibres = computed(() => {
+    const g = this.dossier.grille();
+    const direct = (p: Emplacement): boolean => seCoche(p.section) && (this.mode() === 'complete' || this.horsPoly().has(p.cle));
+    return new Set(g && this.dossier.cases().length > 0 ? emplacementsDe(g).filter(direct).map((p) => p.id) : []);
+  });
+  /** Les cases qui acceptent n'importe quel cours de l'université d'accueil. */
+  protected readonly horsPoly = computed(() => new Set(this.dossier.cases().filter((c) => c.libre).map((c) => c.cle)));
   private readonly hote = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injecteur = inject(Injector);
 
@@ -108,24 +118,25 @@ export class EtapeGrille {
 
   constructor() {
     // Les cases qui acceptent un cours libre se lisent dans la liste des cours au choix.
-    if (this.mode() === 'echange') this.dossier.demanderOptions();
+    this.dossier.demanderOptions();
   }
 
-  /** Ouvre les cours d'une case, ou de « Changer » ; un deuxième clic la referme. En mode échange, une case libre se coche d'un clic. */
+  /** Ouvre les cours d'une case, ou de « Changer » ; un deuxième clic la referme. Une case où le cours ne compte pas se coche d'un clic. */
   protected ouvrirCase(cle: string): void {
     const g = this.dossier.grille();
     const place = g && emplacementsDe(g).find((p) => p.id === cle);
-    if (this.cleOuverte() === cle) this.fermerCase();
-    else if (place && !place.cours && this.casesLibres().has(place.cle)) this.cocherLibre(place, g);
+    if (place && !place.cours && this.casesLibres().has(place.id)) this.cocherCase(place, g);
+    else if (this.cleOuverte() === cle) this.fermerCase();
     else this.cleOuverte.set(cle);
   }
 
-  private cocherLibre(place: Emplacement, g: GrilleAffichee): void {
+  private cocherCase(place: Emplacement, g: GrilleAffichee): void {
     const avant = this.parcours.photo();
-    const { sigle, choix } = poserLibre(this.dossier.choix(), this.dossier.cases(), g, place);
+    const { sigle, choix } = cocherCase(this.dossier.choix(), this.dossier.cases(), g, place, this.mode());
     this.refus.set(null);
+    this.cleOuverte.set(null);
     this.parcours.majChoix(choix);
-    this.messages.dire(`${sigle} ajouté à l’échange`, () => this.parcours.restaurer(avant));
+    this.messages.dire(`${sigle} ${this.mode() === 'complete' ? 'marqué complété' : 'ajouté à l’échange'}`, () => this.parcours.restaurer(avant));
     this.versLaCase(place.id);
   }
 
@@ -158,7 +169,6 @@ export class EtapeGrille {
 
   protected choisirMode(mode: Mode): void {
     this.mode.set(mode);
-    if (mode === 'echange') this.dossier.demanderOptions();
     this.refus.set(null);
   }
 

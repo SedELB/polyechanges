@@ -31,8 +31,8 @@ describe('EtapeGrille', () => {
   it('montre le lien vers le PDF, les cours et les cases à remplir', async () => {
     const { element } = await rendre();
     expect(texte(element.querySelector('a[href="https://example.org/exemple"]'))).toContain('Grille officielle (PDF)');
-    expect(element.querySelectorAll('button.cours')).toHaveLength(3);
-    expect(texte(element.querySelector('app-case'))).toBe('Section d’exemple Crédits : Non disponible Choisir');
+    expect(element.querySelectorAll('button.cours[data-sigle]')).toHaveLength(3);
+    expect(texte(element.querySelector('button.cours[data-case]'))).toBe('Section d’exemple');
     expect(element.querySelector('.a-placer')).toBeNull();
   });
 
