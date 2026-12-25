@@ -116,7 +116,7 @@ describe('Équivalences par cours', () => {
   it('ne laisse pas choisir une université avant 12 crédits à faire en échange, et dit pourquoi', async () => {
     const { bouton, element } = await rendre({ adresse: 'cours=EXM1000', fichiers: { ...fichiers, [GRILLE_EXEMPLE]: GRILLE } });
     expect(bouton('Choisir : ')).toBeNull();
-    expect(texte(element.querySelector('.col-detail'))).toContain('Choisis d’abord 12 crédits à faire en échange pour pouvoir choisir une université.');
+    expect(texte(element.querySelector('.col-detail'))).toContain('Choisis d’abord 12 crédits à faire en échange.');
   });
 
   it('filtre par pays en écrivant son nom', async () => {

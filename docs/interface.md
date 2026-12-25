@@ -41,6 +41,7 @@ Mesures du 23 décembre 2026, après l'essai du site par l'utilisateur, avec les
 | Micro-interactions | Survol, appui et focus sur chaque contrôle | Essai à la souris et au clavier | ◐ |
 | Erreurs | Ce qui s'est passé, « Réessayer », détail technique replié | Panne simulée ; `correspondance.spec.ts` | ✔ |
 | Confirmation et annulation | « Annuler » (et Ctrl+Z) après chaque changement ; confirmation avant de tout effacer | `messages.spec.ts`, `accueil.spec.ts` | ✔ |
+| Infobulles et panneaux | Couleur du thème, à la souris et au clavier, fermés par Échap | `bulle.spec.ts`, `jetons.test.ts` | ✔ |
 | États vides | Une phrase et le bouton qui débloque | `grille`, `correspondance` et `bilan.spec.ts` | ✔ |
 | **Typographie et jetons** | | | |
 | Échelle typographique | 13, 16, 20, 25, 31, 39 px (rapport 1,25) | `jetons.test.ts` | ✔ |
@@ -59,6 +60,7 @@ Mesures du 23 décembre 2026, après l'essai du site par l'utilisateur, avec les
 | **Navigation** | | | |
 | Fil d'Ariane | Programme, cohorte et université, chacun mène où le changer | `app.spec.ts` | ✔ |
 | En-tête fixe et barre du bas | En-tête sur ordinateur, barre des 6 étapes sur téléphone | Captures à 375 et 1440 px | ✔ |
+| Parcours guidé | Une étape finie ouvre la suivante ; Retour, Suivant et « Enregistrer et quitter » en bas ; « Reprendre » à l'accueil | `guide.spec.ts` | ✔ |
 | Patrons nommés | Étapes, liste et détail, cartes | Captures | ◐ |
 | Seuils d'écran | 320 d'abord, puis 768, 1024 et 1280 px, en `em` | Mesure de débordement | ✔ |
 | Loi de Jakob | Contrôles natifs, liens soulignés, bouton Retour du navigateur respecté | L'adresse garde le cours et la fiche ouverts | ✔ |
@@ -70,8 +72,20 @@ Mesures du 23 décembre 2026, après l'essai du site par l'utilisateur, avec les
 | Reconnaître plutôt que se rappeler | Nom à côté de chaque sigle ; choix toujours visibles | Captures | ✔ |
 | **Mouvement** | | | |
 | Courbes | Ralentissement à l'entrée, accélération à la sortie | `jetons.test.ts` | ✔ |
-| Durées | 150, 300 et 400 ms | `jetons.test.ts` et relevé dans le navigateur | ✔ |
-| Animation utile | Seulement pour un changement d'état ou de place | Revue du code | ◐ |
+| Durées | 150, 300 et 400 ms pour répondre ; 700 ms pour un ressort, 900 ms pour une ligne qui se trace | `jetons.test.ts` | ✔ |
+| Vocabulaire | Une ligne se trace, une station se pose, un écran arrive du côté d'où l'on vient | `mouvement.spec.ts`, captures | ✔ |
+| Animation utile | Rien ne boucle, sauf un chargement ; un appel (« Visite », prochain arrêt) s'arrête après trois fois | Revue du code | ◐ |
+| **Aide** | | | |
+| Visite guidée | « Visite » sur Grille, Université, Correspondance et Dossier ; 2 à 5 arrêts, une phrase chacun ; Échap la ferme | `visite.spec.ts`, essai au clavier | ✔ |
+
+## Le mouvement, en pratique
+
+- `web/src/app/mouvement/mouvement.css` : les gestes partagés (`trace`, `pose`, `monte`, `arrive`…), les classes `cascade` et `s-en-va`,
+  les fenêtres, les panneaux et le passage d'un écran à l'autre. Un nouveau composant s'en sert ; il n'invente pas sa courbe.
+- `styles.css` : les durées (`--d-*`), les courbes et les ressorts (`--ressort`). `jetons.test.ts` refuse toute autre valeur.
+- Aucune bibliothèque d'animation : CSS, transitions de vue du navigateur et `animate.leave` d'Angular. Là où le navigateur ne sait
+  pas faire, l'écran change d'un coup et tout marche.
+- `MouvementService.reduit` dit au code si le mouvement est réduit : pas d'attente, pas de transition, pas d'effet du pointeur.
 
 ## Ce qui n'est pas garanti
 
