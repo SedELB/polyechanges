@@ -112,7 +112,7 @@ describe('App', () => {
   it('ne parle pas de comptes tant que le site n’en a pas', async () => {
     TestBed.overrideProvider(OUVRIR_BASE, { useValue: null });
     const { element, aller } = await rendre();
-    expect(element.querySelector('header .compte')).toBeNull();
+    expect(texte(element.querySelector('#menu-profil'))).not.toMatch(/connecter|demandes/);
     expect(element.querySelector('.limites a[href*="confidentialite"]')).toBeNull();
     await aller('/connexion');
     expect(element.querySelector('main h1')?.textContent).toBe('Trouve quels cours faire en échange');
@@ -122,8 +122,8 @@ describe('App', () => {
     const base = new FausseBase();
     TestBed.overrideProvider(OUVRIR_BASE, { useValue: async () => base });
     const { element, aller } = await rendre();
-    const lien = () => element.querySelector('header .compte');
-    expect(texte(lien())).toBe('Se connecter');
+    const liens = () => [...element.querySelectorAll('#menu-profil a')].map((a) => a.getAttribute('href'));
+    expect(liens()).toContain('#/connexion');
     expect(element.querySelector('.limites a[href*="confidentialite"]')).not.toBeNull();
     await aller('/demandes');
     expect(element.querySelector('main h1')?.textContent).toBe('Se connecter');
@@ -131,8 +131,8 @@ describe('App', () => {
     await aller('/connexion');
     await aller('/demandes');
     expect(element.querySelector('main h1')?.textContent).toBe('Mes demandes');
-    expect(texte(lien())).toBe('Mes demandes');
-    expect(lien()?.getAttribute('href')).toBe('#/demandes');
+    expect(liens()).toContain('#/demandes');
+    expect(liens()).not.toContain('#/connexion');
     expect(element.querySelector('app-fil')).toBeNull();
   });
 });

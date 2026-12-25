@@ -7,7 +7,6 @@ import { SourceLien } from '../commun/source';
 import { DossierService } from '../parcours/dossier';
 import { ParcoursService } from '../parcours/parcours';
 import { CompteService } from './compte';
-import { Depart } from './depart';
 import { type DemandeGardee, enOrdre, MAX_CHOIX, MAX_DEMANDES, periodeDe, titres } from './modele';
 import { PlanDemande } from './plan-demande';
 
@@ -19,7 +18,7 @@ interface Geste {
 /** Toutes les demandes de l'étudiant, une à la fois, et ce qu'il reste à faire pour chacune. */
 @Component({
   selector: 'app-demandes',
-  imports: [Depart, PlanDemande, SourceLien],
+  imports: [PlanDemande, SourceLien],
   templateUrl: './demandes.html',
   styleUrl: './demandes.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,11 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, input, signal, untracked, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MessagesService } from '../commun/messages';
 import { FichiersService } from '../demande/fichiers';
 import { messageErreur } from './base';
 import { CompteService } from './compte';
 
-/** Au bas de « Mes demandes » : se déconnecter, ou supprimer son compte. */
+/** Dans « Mes informations » : se déconnecter, ou supprimer son compte. */
 @Component({
   selector: 'app-depart',
   imports: [RouterLink],
@@ -14,11 +14,11 @@ import { CompteService } from './compte';
       Connecté avec <strong>{{ compte.courriel() }}</strong>. <a routerLink="/confidentialite">Ce qui est gardé</a>
     </p>
     <div class="actions">
-      <button type="button" class="bouton" (click)="demander(sortie)">Se déconnecter</button>
+      <button type="button" class="bouton" (click)="demander(fenetreSortie)">Se déconnecter</button>
       <button type="button" class="bouton danger" (click)="demander(suppression)">Supprimer mon compte</button>
     </div>
 
-    <dialog #sortie class="confirmation" aria-labelledby="t-sortie" closedby="any">
+    <dialog #fenetreSortie class="confirmation" aria-labelledby="t-sortie" closedby="any">
       <form method="dialog" (submit)="$event.preventDefault()">
         <h2 id="t-sortie">Te déconnecter&nbsp;?</h2>
         @if (bloque()) {
@@ -34,8 +34,8 @@ import { CompteService } from './compte';
           <p class="petit secondaire">Coche si d’autres personnes utilisent cet ordinateur. Tes fichiers ne sont nulle part ailleurs sur le site.</p>
         }
         <div class="actions">
-          <button type="button" class="bouton" autofocus (click)="sortie.close()">Rester connecté</button>
-          <button type="button" class="bouton" [class.danger]="bloque()" [disabled]="occupe()" (click)="sortir(sortie)">
+          <button type="button" class="bouton" autofocus (click)="fenetreSortie.close()">Rester connecté</button>
+          <button type="button" class="bouton" [class.danger]="bloque()" [disabled]="occupe()" (click)="sortir(fenetreSortie)">
             {{ occupe() ? 'Un instant…' : bloque() ? 'Partir quand même' : 'Se déconnecter' }}
           </button>
         </div>
@@ -74,9 +74,7 @@ import { CompteService } from './compte';
   styles: `
     :host {
       display: grid;
-      gap: var(--e2);
-      padding-top: var(--e5);
-      border-top: 1px solid var(--ligne);
+      gap: var(--e3);
     }
 
     strong {
@@ -100,6 +98,10 @@ export class Depart {
   private readonly messages = inject(MessagesService);
   private readonly router = inject(Router);
 
+  /** Demande tout de suite la confirmation : le menu mène ici. */
+  readonly sortie = input(false);
+  private readonly fenetreSortie = viewChild.required<ElementRef<HTMLDialogElement>>('fenetreSortie');
+
   protected readonly nombreFichiers = computed(() => Object.keys(this.fichiers.tous()).length);
   protected readonly nombreDemandes = computed(() => Object.keys(this.compte.demandes()).length);
   protected readonly occupe = signal(false);
@@ -109,12 +111,21 @@ export class Depart {
   protected readonly motDePasse = signal('');
   protected readonly probleme = signal<string | null>(null);
 
+  constructor() {
+    effect(() => {
+      if (!this.sortie()) return;
+      untracked(() => this.demander(this.fenetreSortie().nativeElement));
+      // L'adresse redevient simple : recharger la page ne repose pas la question.
+      void this.router.navigate(['/moi'], { replaceUrl: true });
+    });
+  }
+
   protected demander(fenetre: HTMLDialogElement): void {
     this.bloque.set(false);
     this.effacer.set(false);
     this.motDePasse.set('');
     this.probleme.set(null);
-    fenetre.showModal();
+    fenetre.showModal?.();
   }
 
   protected async sortir(fenetre: HTMLDialogElement): Promise<void> {

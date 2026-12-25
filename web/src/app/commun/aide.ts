@@ -14,7 +14,7 @@ let compteur = 0;
     <button type="button" class="bouton" [attr.popovertarget]="id" [style.anchor-name]="ancre">
       <app-icone [class.alerte]="icone() === 'alerte'" [nom]="icone()" [taille]="20" />{{ libelle() }}
     </button>
-    <div popover [id]="id" role="note" [attr.aria-label]="libelle()" [style.position-anchor]="ancre">
+    <div popover class="panneau" [id]="id" role="note" [attr.aria-label]="libelle()" [style.position-anchor]="ancre">
       <div class="texte"><ng-content /></div>
       <button type="button" class="bouton" [attr.popovertarget]="id" popovertargetaction="hide">Fermer</button>
     </div>
@@ -24,10 +24,6 @@ let compteur = 0;
       max-width: min(26rem, calc(100vw - 2 * var(--e4)));
       margin: auto;
       padding: var(--e5);
-      border: 1px solid var(--contour);
-      border-radius: var(--r-bloc);
-      background: var(--surface);
-      color: var(--encre);
       box-shadow: var(--o-dessus);
     }
 
@@ -35,7 +31,6 @@ let compteur = 0;
       display: grid;
       gap: var(--e4);
       justify-items: start;
-      animation: ouvre var(--d-court) var(--entree);
     }
 
     .texte {
@@ -49,13 +44,6 @@ let compteur = 0;
         margin: var(--e2) 0;
         position-area: bottom span-left;
         position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
-      }
-    }
-
-    @keyframes ouvre {
-      from {
-        opacity: 0;
-        transform: translateY(-0.5rem);
       }
     }
   `,

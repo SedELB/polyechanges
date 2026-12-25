@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { Bulle } from '../commun/bulle';
 import type { Emplacement } from './auChoix';
 import { titreSection } from './disposition';
 
 /** Un emplacement vide de la grille : ce qu'on y met, et le bouton qui ouvre ses cours. */
 @Component({
   selector: 'app-case',
+  imports: [Bulle],
   template: `
     @let p = place();
     <button
@@ -12,7 +14,7 @@ import { titreSection } from './disposition';
       [class.ouverte]="ouverte()"
       [attr.data-case]="p.id"
       [attr.aria-expanded]="libre() ? null : ouverte()"
-      [attr.title]="p.section.libelle"
+      [appBulle]="p.section.libelle"
       (click)="ouvrir.emit(p.id)"
     >
       <span class="titre">{{ titre() }}</span>

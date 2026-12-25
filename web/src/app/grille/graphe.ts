@@ -14,6 +14,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { Bulle } from '../commun/bulle';
 import { jamaisAuContrat, type Source } from '@shared/mvp';
 import { Icone } from '../commun/icone';
 import { SourceLien } from '../commun/source';
@@ -49,7 +50,7 @@ type Ancienne = [x: number, y: number] | string;
  */
 @Component({
   selector: 'app-graphe-grille',
-  imports: [CaseARemplir, Icone, SourceLien],
+  imports: [Bulle, CaseARemplir, Icone, SourceLien],
   templateUrl: './graphe.html',
   styleUrl: './graphe.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

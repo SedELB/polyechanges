@@ -194,7 +194,7 @@ main {
   --sens: -1;
 }
 
-/* Les barres restent en place pendant que l'écran change ; `.train` (étape courante) glisse d'une station à l'autre. */
+/* Les barres restent en place pendant que l'écran change. */
 .tete {
   view-transition-name: tete;
 }
@@ -222,9 +222,15 @@ app-suite {
   z-index: 1;
 }
 
-::view-transition-group(train),
-::view-transition-group(train-bas) {
-  z-index: 2;
+/* L'en-tête et la barre des étapes restent vivants : leur train roule jusqu'à la nouvelle étape. */
+::view-transition-old(tete),
+::view-transition-old(barre) {
+  display: none;
+}
+
+::view-transition-new(tete),
+::view-transition-new(barre) {
+  animation: none;
 }
 
 ::view-transition-old(root) {
@@ -455,6 +461,7 @@ select {
 
   select::picker-icon {
     content: '';
+    display: block;
     flex: none;
     width: 0.5rem;
     height: 0.5rem;
@@ -472,14 +479,6 @@ select {
   }
 
   ::picker(select) {
-    max-height: 22rem;
-    margin-block: var(--e1);
-    padding: var(--e1);
-    border: 1px solid var(--ligne);
-    border-radius: var(--r-bloc);
-    background: var(--surface);
-    color: var(--encre);
-    box-shadow: var(--o-dessus);
     opacity: 0;
     translate: 0 calc(-1 * var(--e2));
     transition:
@@ -503,23 +502,11 @@ select {
 
   option {
     align-items: center;
-    min-height: var(--cible);
-    padding: var(--e1) var(--e3);
-    border-radius: var(--e3);
     transition: background var(--d-court) var(--entree);
   }
 
   option:is(:hover, :focus-visible) {
     outline: none;
-    background: color-mix(in srgb, var(--encre) 8%, var(--surface));
-  }
-
-  option:checked {
-    font-weight: 600;
-  }
-
-  option::checkmark {
-    color: var(--primaire);
   }
 }
 
@@ -549,7 +536,56 @@ details > summary::before {
   transition: transform var(--d-long) var(--ressort-doux);
 }
 
-/* Fenêtres et bulles : elles montent en place, et repartent. */
+/* Un panneau (menu du profil, aide) descend de son bouton, et y retourne ; ses lignes suivent. */
+.panneau[popover] {
+  opacity: 0;
+  translate: 0 calc(-1 * var(--e3));
+  scale: 0.97;
+  transform-origin: 100% 0;
+  transition:
+    opacity var(--d-court) var(--entree),
+    translate var(--d-long) var(--ressort-doux),
+    scale var(--d-long) var(--ressort-doux),
+    display var(--d-moyen) allow-discrete,
+    overlay var(--d-moyen) allow-discrete;
+}
+
+.panneau[popover]:popover-open {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+@starting-style {
+  .panneau[popover]:popover-open {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--e3));
+    scale: 0.97;
+  }
+}
+
+/* Une infobulle sort de ce qu'elle nomme. */
+.bulle:popover-open {
+  transform-origin: 50% 100%;
+  animation: bulle-sort var(--d-ressort) var(--ressort);
+}
+
+.bulle.dessous:popover-open {
+  transform-origin: 50% 0;
+}
+
+@keyframes bulle-sort {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+
+  30% {
+    opacity: 1;
+  }
+}
+
+/* Fenêtres : elles montent en place, et repartent. */
 .confirmation {
   opacity: 0;
   translate: 0 var(--e5);

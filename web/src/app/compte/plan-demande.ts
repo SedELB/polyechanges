@@ -1,6 +1,7 @@
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, Injector, input, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TRIMESTRES } from '@shared/mvp';
+import { Bulle } from '../commun/bulle';
 import { Icone } from '../commun/icone';
 import { aujourdhui, enClair } from '../commun/jour';
 import { MessagesService } from '../commun/messages';
@@ -20,7 +21,7 @@ const RETOUR = HAUTEURS.map((y) => `M0 ${y}C60 ${y} 40 150 80 150H100`);
 /** Une demande dessinée comme une ligne de métro : trois arrêts, une branche par destination, puis le contrat à faire approuver. */
 @Component({
   selector: 'app-plan-demande',
-  imports: [Fluide, Icone, RouterLink],
+  imports: [Bulle, Fluide, Icone, RouterLink],
   template: `
     <div class="plan" [class.choisie]="prise() !== null">
       <ol class="arrets">
@@ -55,7 +56,7 @@ const RETOUR = HAUTEURS.map((y) => `M0 ${y}C60 ${y} 40 150 80 150H100`);
               @if (modifiable() && destinations().length > 1) {
                 <span
                   class="num poignee"
-                  title="Glisse pour changer l’ordre"
+                  appBulle="Glisse pour changer l’ordre"
                   (pointerdown)="saisir($event, $index)"
                   (pointermove)="glisser($event)"
                   (pointerup)="poser()"

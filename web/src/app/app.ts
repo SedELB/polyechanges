@@ -4,19 +4,20 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { Fil } from './commun/fil';
 import { Icone } from './commun/icone';
 import { ZoneMessage } from './commun/messages';
-import { CompteService } from './compte/compte';
+import { MenuProfil } from './compte/menu';
 import { ETAPES } from './etapes/etapes';
 import { EffetsPointeur } from './mouvement/pointeur';
 import { Progres } from './mouvement/progres';
 import { DossierService } from './parcours/dossier';
 import { GuideService } from './parcours/guide';
 import { ThemeService } from './theme/theme';
+import { Visite } from './visite/visite';
 
-const SANS_FIL = ['/', '/connexion', '/demandes', '/confidentialite'];
+const SANS_FIL = ['/', '/connexion', '/demandes', '/moi', '/confidentialite'];
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Fil, Icone, Progres, ZoneMessage],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Fil, Icone, MenuProfil, Progres, Visite, ZoneMessage],
   templateUrl: './app.html',
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,12 +27,11 @@ export class App {
   private readonly injecteur = inject(Injector);
   protected readonly etapes = ETAPES;
   protected readonly theme = inject(ThemeService);
-  protected readonly compte = inject(CompteService);
   private readonly dossier = inject(DossierService);
   protected readonly faites = this.dossier.faites;
   protected readonly fermees = this.dossier.fermees;
 
-  private readonly chemin = signal<string | null>(null);
+  protected readonly chemin = signal<string | null>(null);
   /** Le rappel du plan ouvert : les pages du compte parlent de tous les plans. */
   protected readonly avecFil = computed(() => !SANS_FIL.includes(this.chemin() ?? '/'));
 
