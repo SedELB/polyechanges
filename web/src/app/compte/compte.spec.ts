@@ -121,6 +121,19 @@ describe('CompteService', () => {
     expect(dansLaBase()?.plan.universite).toBe('kaist-kr');
   });
 
+  it('un site fermé n’écrit plus rien dans ce navigateur', async () => {
+    const { compte, parcours } = demarrer();
+    await compte.ouvrir();
+    base.entrer();
+    await passer();
+    planifier(parcours);
+    TestBed.tick();
+    TestBed.resetTestingModule();
+    localStorage.clear();
+    await vi.advanceTimersByTimeAsync(DELAI_ENVOI);
+    expect(localStorage.getItem(CLE_COMPTE)).toBeNull();
+  });
+
   it('reprend sur un autre appareil le dernier changement', async () => {
     const { compte, parcours } = demarrer();
     planifier(parcours);
