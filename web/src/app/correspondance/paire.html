@@ -5,6 +5,9 @@
     <p class="avis valide-anime" [class]="avis().ton"><app-icone [nom]="avis().icone" />{{ avis().texte }}</p>
     @if (p.relecture; as r) {
       <p>{{ r.raison }}</p>
+      @if (p.notions && (r.jugement === 'elevee' || r.jugement === 'moyenne')) {
+        <app-surete [moinsSur]="p.moinsSur" />
+      }
     }
     @if (p.horsListe) {
       <p class="alerte avec-icone"><app-icone nom="alerte" />{{ horsListe }}</p>
@@ -16,21 +19,13 @@
       <span class="code">{{ p.sigle }}</span>
       <span class="secondaire">{{ titre() }}, Polytechnique</span>
     </li>
-    @if (!p.titreSeul) {
+    @if (p.notions; as notions) {
       <li class="resume">
-        <button type="button" class="lien" [attr.aria-expanded]="notionsOuvertes()" (click)="notionsOuvertes.set(!notionsOuvertes())">
-          {{ p.notionsCouvertes.length }} notion{{ p.notionsCouvertes.length > 1 ? 's' : '' }} repérée{{ p.notionsCouvertes.length > 1 ? 's' : '' }} sur
-          {{ total() }} ({{ pourcentage() }}) : {{ notionsOuvertes() ? 'masquer' : 'voir' }}
-        </button>
+        <details appDeplie>
+          <summary><app-bande [notions]="notions" /></summary>
+          <app-ligne [notions]="notions" />
+        </details>
       </li>
-    }
-    @if (notionsOuvertes()) {
-      @for (n of p.notionsCouvertes; track n.id) {
-        <li>{{ n.libelle }}</li>
-      }
-      @for (n of p.notionsManquantes; track n.id) {
-        <li class="manque">{{ n.libelle }} (non repérée)</li>
-      }
     }
     <li class="bout">
       <span class="code">{{ h?.code ?? p.coursHote }}</span>

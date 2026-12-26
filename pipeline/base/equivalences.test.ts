@@ -1,8 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { type CoursPolyResume, FICHIERS, type FichierCoursHotes, type FichierCoursLibres, type FichierEquivalences, type Universite } from '../../shared/mvp/index.js';
+import { type CoursPolyResume, developper, FICHIERS, type FichierCorrespondancesAbrege, type FichierCoursHotes, type FichierCoursLibres, type FichierEquivalences, type Universite } from '../../shared/mvp/index.js';
 import { DOSSIER_SORTIE, UNIVERSITES_NON_LUES } from '../mvp/config.js';
+import { lirePhrase } from '../appariement/raisons.js';
 import { codeAffiche } from '../mvp/partenaires/coursHotes.js';
 import { lireOffre, universitesOffre } from '../offre/modele.js';
 import { construireBase } from './construire.js';
@@ -18,6 +19,13 @@ describe('base des équivalences', () => {
   const resume = resumeEquivalences(db);
   const fichiers = fichiersEquivalences(db);
   const couverture = couvertureUniversites(db, raisons);
+  // Plusieurs cours peuvent s'afficher « Sans code » : leur raison les distingue.
+  const paires = new Map(
+    ['correspondances', 'correspondances-choix'].flatMap((d) => readdirSync(join(DOSSIER_SORTIE, d)).flatMap((f) => {
+      const { universite, correspondances } = developper(lire<FichierCorrespondancesAbrege>(`${d}/${f}`));
+      return correspondances.map((c) => [`${c.sigle}/${universite}/${codeAffiche(c.coursHote)}/${c.relecture?.raison}`, c] as const);
+    })),
+  );
 
   it('les fichiers de la page « Équivalences » sont ceux que donne la base', () => {
     expect(lire<CoursPolyResume[]>(FICHIERS.equivalences())).toEqual(resume);
@@ -69,6 +77,30 @@ describe('base des équivalences', () => {
         const suivant = equivalents.slice(i + 1).find((s) => s.universite === e.universite && s.avis === e.avis && s.horsListe === e.horsListe);
         if (suivant) expect(note.get(`${sigle}/${e.universite}/${e.code}`), `${sigle} ${e.code}`).toBeGreaterThanOrEqual(note.get(`${sigle}/${suivant.universite}/${suivant.code}`)!);
       }
+    }
+  });
+
+  it('donne à chaque équivalent comparé les notions trouvées, dans l’ordre du cours de Poly, comme l’étape Correspondance', () => {
+    let lus = 0;
+    for (const { sigle, notions, equivalents, pistes } of fichiers) {
+      expect(new Set(notions).size, sigle).toBe(notions.length);
+      expect(pistes.some((e) => e.trouvees || e.moinsSur), sigle).toBe(false);
+      for (const e of equivalents) {
+        const p = paires.get(`${sigle}/${e.universite}/${e.code}/${e.raison}`)!;
+        expect(e.trouvees === undefined, `${sigle} ${e.code}`).toBe(e.titreSeul === true);
+        expect(e.trouvees?.map((i) => notions[i]), `${sigle} ${e.code}`).toEqual(p.notions?.filter((n) => n.trouvee).map((n) => n.libelle));
+        expect(e.moinsSur, `${sigle} ${e.code}`).toBe(p.moinsSur);
+        if (e.trouvees) lus++;
+      }
+    }
+    expect(lus).toBeGreaterThan(1500);
+  });
+
+  it('les notions montrées ne contredisent pas la phrase des juges', () => {
+    for (const p of paires.values()) {
+      if (!p.notions) continue;
+      const dites = lirePhrase(p.relecture!.raison, p.notions.map((n) => n.libelle));
+      expect(p.notions.filter((n, i) => dites[i] !== null && dites[i] !== n.trouvee), `${p.sigle} ${p.coursHote}`).toEqual([]);
     }
   });
 

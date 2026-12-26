@@ -9,6 +9,9 @@ interface PaireAbregee {
   coursHote: string;
   /** Rang, dans `poly[sigle].notions`, des notions couvertes. */
   couvertes: number[];
+  /** Rang des notions trouvées (`NotionVue.trouvee`). */
+  trouvees?: number[];
+  moinsSur?: true;
   horsListe?: true;
   plusProche?: true;
   titreSeul?: true;
@@ -39,6 +42,8 @@ export function abreger(f: FichierCorrespondances, notionsDe: (sigle: string) =>
       sigle: c.sigle,
       coursHote: c.coursHote,
       couvertes: c.notionsCouvertes.map((n) => rang.get(n.id)!),
+      ...(c.notions && { trouvees: c.notions.filter((n) => n.trouvee).map((n) => rang.get(n.id)!) }),
+      ...(c.moinsSur && { moinsSur: c.moinsSur }),
       ...(c.horsListe && { horsListe: c.horsListe }),
       ...(c.plusProche && { plusProche: c.plusProche }),
       ...(c.titreSeul && { titreSeul: c.titreSeul }),
@@ -51,14 +56,15 @@ export function abreger(f: FichierCorrespondances, notionsDe: (sigle: string) =>
 }
 
 export function developper(f: FichierCorrespondancesAbrege): FichierCorrespondances {
-  const correspondances = f.paires.map(({ couvertes, ...p }): Correspondance => {
+  const correspondances = f.paires.map(({ couvertes, trouvees, ...p }): Correspondance => {
     const { charge, notions } = f.poly[p.sigle];
-    const trouvees = new Set(couvertes);
+    const dansLePourcentage = new Set(couvertes);
     return {
       ...p,
       pourcentage: p.titreSeul ? 0 : (couvertes.length / notions.length) * 100,
       notionsCouvertes: couvertes.map((i) => notions[i]),
-      notionsManquantes: p.titreSeul ? [] : notions.filter((_, i) => !trouvees.has(i)),
+      notionsManquantes: p.titreSeul ? [] : notions.filter((_, i) => !dansLePourcentage.has(i)),
+      ...(trouvees && { notions: notions.map((n, i) => ({ ...n, trouvee: trouvees.includes(i) })) }),
       poly: charge,
       hote: f.hotes[p.coursHote],
     };

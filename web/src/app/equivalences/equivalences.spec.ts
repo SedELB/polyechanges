@@ -16,7 +16,7 @@ const cours = (sigle: string, titre: string, reste: Partial<CoursPolyResume> = {
 const equivalent = (universite: string, code: string, reste: Partial<Equivalent> = {}): Equivalent => ({
   universite, code, titre: `Cours ${code}`, credits: 7.5, heures: null, niveau: 'premier-cycle', lien: 'https://exemple.test/c', avis: 'elevee', raison: `Raison ${code}.`, pourcentage: 75, ...reste,
 });
-const fichier = (sigle: string, equivalents: Equivalent[], pistes: Equivalent[] = []): FichierEquivalences => ({ sigle, equivalents, pistes });
+const fichier = (sigle: string, equivalents: Equivalent[], pistes: Equivalent[] = []): FichierEquivalences => ({ sigle, notions: ['tri', 'graphes', 'ensembles'], equivalents, pistes });
 
 const GRILLE_EXEMPLE = 'data/grilles/EXA/A2000-H2001/exemple.json';
 /** Assez de crédits en échange pour choisir une université. */
@@ -29,7 +29,7 @@ const fichiers = {
     cours('EXM1000', 'Sécurité d’exemple', { equivalents: 3, elevees: 2, universites: 2, pays: { AA: [1, 0], BB: [2, 1] } }),
     cours('EXM9000', 'Projet d’exemple', { raison: 'projet-ou-stage' }),
   ],
-  'data/equivalences/EXM1000.json': fichier('EXM1000', [equivalent('exemple-bb', 'B1', { langues: ['fr'] }), equivalent('exemple-aa', 'A1'), equivalent('exemple-bb', 'B2', { avis: 'moyenne', horsListe: true })]),
+  'data/equivalences/EXM1000.json': fichier('EXM1000', [equivalent('exemple-bb', 'B1', { langues: ['fr'] }), equivalent('exemple-aa', 'A1', { trouvees: [0, 2] }), equivalent('exemple-bb', 'B2', { avis: 'moyenne', horsListe: true, trouvees: [1], moinsSur: true })]),
   'data/equivalences/EXM0500.json': fichier('EXM0500', [], [equivalent('exemple-aa', 'A9', { avis: 'faible' }), equivalent('exemple-bb', 'B9', { avis: 'pas-equivalent', langues: ['fr'] })]),
 };
 
@@ -56,9 +56,22 @@ describe('Équivalences par cours', () => {
     const { element } = await rendre({ adresse: 'cours=EXM1000' });
     const cartes = [...element.querySelectorAll('.col-detail .bloc')];
     expect(cartes.map((c) => c.getAttribute('aria-label'))).toEqual(['Université d’exemple BB', 'Université d’exemple AA']);
-    expect(cartes[0].querySelectorAll('li')).toHaveLength(2);
+    expect(cartes[0].querySelectorAll(':scope > ul > li')).toHaveLength(2);
     expect(texte(cartes[0])).toContain('7,5 crédits là-bas · Premier cycle · Donné en français');
     expect(texte(cartes[0])).toContain('Vérifie qu’il se donne pendant ton échange');
+  });
+
+  it('montre les notions trouvées avant d’ouvrir un cours, les nomme ensuite, et dit quand c’est moins sûr', async () => {
+    const { element } = await rendre({ adresse: 'cours=EXM1000' });
+    const [b1, b2, a1] = [...element.querySelectorAll('.col-detail .bloc details')];
+    expect(texte(b1.querySelector('summary'))).toBe('B1 Cours B1 élevée');
+    expect(b1.querySelector('app-bande, app-ligne, app-surete')).toBeNull();
+    expect(texte(b2.querySelector('summary'))).toBe('B2 Cours B2 1 notion sur 3 trouvée moyenne moins sûr');
+    expect(texte(b2.querySelector('app-surete'))).toContain('Lis la description');
+    expect([...a1.querySelectorAll('summary i')].map((p) => p.className)).toEqual(['', 'a-verifier', '']);
+    expect([...a1.querySelectorAll('app-ligne li')].map(texte)).toEqual(['tri', 'graphes (à vérifier)', 'ensembles']);
+    expect(texte(a1.querySelector('app-surete'))).toBe('Les lectures et le calcul sont d’accord.');
+    expect(texte(element.querySelector('.col-detail'))).not.toMatch(/%|repérée/);
   });
 
   it('ne garde que les cours donnés en français, dans la liste et dans le détail', async () => {

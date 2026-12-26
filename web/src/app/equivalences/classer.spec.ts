@@ -7,7 +7,7 @@ const eq = (universite: string, code: string, reste: Partial<Equivalent> = {}): 
   universite, code, titre: code, credits: null, heures: null, niveau: null, lien: null, avis: 'moyenne', raison: '', pourcentage: 50, ...reste,
 });
 const fichiers = (f: Record<string, [Equivalent[], Equivalent[]?]>): Map<string, FichierEquivalences> =>
-  new Map(Object.entries(f).map(([sigle, [equivalents, pistes = []]]) => [sigle, { sigle, equivalents, pistes }]));
+  new Map(Object.entries(f).map(([sigle, [equivalents, pistes = []]]) => [sigle, { sigle, notions: [], equivalents, pistes }]));
 const abrege = (u: ReturnType<typeof classer>) => u.map((x) => [x.id, x.bons, x.lignes.map((l) => (l.bon ? l.hote?.code : `(${l.hote?.code ?? '-'})`)).join(' ')]);
 
 describe('classer', () => {

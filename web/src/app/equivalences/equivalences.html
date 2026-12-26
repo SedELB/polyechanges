@@ -115,19 +115,39 @@
                   <ul>
                     @for (e of g.cours; track $index) {
                       <li>
-                        <details>
+                        <details appDeplie>
                           <summary>
-                            <span class="titre"><strong>{{ e.code }}</strong> {{ e.titre }}</span>
-                            <span class="avis succes">{{ avis[e.avis].court }}</span>
+                            <span class="titre"
+                              ><strong>{{ e.code }}</strong> {{ e.titre }}
+                              @if (e.notions; as n) {
+                                <app-bande [notions]="n" />
+                              }
+                            </span>
+                            <span class="verdict"
+                              ><span class="avis succes">{{ avis[e.avis].court }}</span>
+                              @if (e.moinsSur) {
+                                <span class="petit alerte">moins sûr</span>
+                              }
+                            </span>
                           </summary>
-                          <p>{{ e.raison }}</p>
-                          <p class="petit secondaire">{{ precisions(e) }}{{ e.titreSeul ? '' : ' · ' + pourcent(e.pourcentage) + ' des notions repérées' }}</p>
-                          @if (e.horsListe) {
-                            <p class="petit alerte">{{ horsListe }}</p>
-                          }
-                          @if (e.lien) {
-                            <a [href]="e.lien" target="_blank" rel="noopener">Description officielle<span class="visuellement-cache"> (nouvel onglet)</span></a>
-                          }
+                          <div class="ouvert">
+                            @if (e.notions; as n) {
+                              <app-ligne [notions]="n" />
+                            }
+                            <div class="dit">
+                              <p>{{ e.raison }}</p>
+                              @if (e.notions) {
+                                <app-surete [moinsSur]="e.moinsSur" />
+                              }
+                              <p class="petit secondaire">{{ precisions(e) }}</p>
+                              @if (e.horsListe) {
+                                <p class="petit alerte">{{ horsListe }}</p>
+                              }
+                              @if (e.lien) {
+                                <a [href]="e.lien" target="_blank" rel="noopener">Description officielle<span class="visuellement-cache"> (nouvel onglet)</span></a>
+                              }
+                            </div>
+                          </div>
                         </details>
                       </li>
                     }

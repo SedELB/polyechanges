@@ -132,6 +132,26 @@ h2:focus {
   padding-bottom: var(--e3);
 }
 
+/* La ligne s'ouvre là où était la bande ; ce que disent les juges est à côté, ou dessous sur téléphone. */
+.ouvert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--e3) var(--e6);
+}
+
+.ouvert app-ligne {
+  flex: 1 1 16rem;
+}
+
+.dit {
+  flex: 1.4 1 20rem;
+  display: grid;
+  justify-items: start;
+  gap: var(--e2);
+  padding-block: var(--e1);
+}
+
 .bloc details > :not(summary) {
   margin-left: var(--e5);
 }
@@ -151,6 +171,22 @@ h2:focus {
 .titre {
   flex: 1;
   min-width: 0;
+}
+
+/* Le verdict reste à la hauteur du titre, la bande de points dessous. */
+.bloc summary {
+  align-items: start;
+  padding-block: var(--e2);
+}
+
+.bloc summary::before {
+  margin-top: var(--e2);
+}
+
+.verdict {
+  flex: none;
+  display: grid;
+  justify-items: end;
 }
 
 .avis {

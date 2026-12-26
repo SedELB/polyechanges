@@ -112,6 +112,7 @@ function paire(sigle: string, coursHote: string, couvertes: number, manquantes: 
     pourcentage: (couvertes / (couvertes + manquantes)) * 100,
     notionsCouvertes: Array.from({ length: couvertes }, (_, i) => notion(i)),
     notionsManquantes: Array.from({ length: manquantes }, (_, i) => notion(couvertes + i)),
+    notions: Array.from({ length: couvertes + manquantes }, (_, i) => ({ ...notion(i), trouvee: i < couvertes })),
     poly: { credits: 3, heures: null },
     hote: { credits: null, heures: null },
     relecture: jugement && { jugement, raison: 'Raison d’exemple.', relueLe: '2000-01-01' },

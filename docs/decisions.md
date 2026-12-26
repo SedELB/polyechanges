@@ -27,7 +27,7 @@ Le code est dans `pipeline/appariement/`, les nombres dans [`data/appariement/BA
   met une bonne paire en premier dans 92 % des recherches ; la précision moyenne passe de 0,50 à 0,78.
 - **Elle ne décide de rien.** Une paire n'est publiée qu'une fois lue, et l'avis le plus sévère reste. Le moteur range seulement les
   cours de même avis d'une même université, à la place du %, et choisit lequel montrer quand elle n'a que des équivalences faibles. Le %
-  affiché ne change pas : le critère v2 reste gelé.
+  ne change pas : le critère v2 reste gelé.
 - **Pas d'ordre du moteur entre les universités** (choix de l'utilisateur). Pour un même cours de Poly et l'avis « moyenne », l'ordre suit
   l'autre juge dans 86 % des cas contre 69 % à l'intérieur d'une université, mais 70 % contre 66 % entre deux universités. Les universités
   gardent donc l'ordre du %, avec tous les filtres. Un cours faible en français n'est remplacé que par un autre en français : sinon,
@@ -40,6 +40,16 @@ Le code est dans `pipeline/appariement/`, les nombres dans [`data/appariement/BA
 - **Ce qui se vérifie à part.** Crédits, niveau, langue, préalables et laboratoires ne changent pas la probabilité, et une bonne
   ressemblance ne les rachète pas. Ce qui n'est pas publié est dit manquant. Hors de l'ECTS et de la règle publiée par trois universités
   de Corée, les crédits sont « non comparables ».
+- **Le site montre les notions trouvées, plus le %** (choix de l'utilisateur). Fermé, un cours a une bande de points, un par notion, dans
+  l'ordre du cours de Poly ; ouvert, les points deviennent une ligne avec leurs noms. Le % range encore les universités, sans s'afficher.
+  - **Un point vide dit « à vérifier », jamais « absente »** : sur 142 notions ainsi marquées dans de bonnes paires étiquetées, 44 % étaient
+    au moins en partie dans la description.
+  - **La phrase des juges passe devant le calcul**, dans les deux sens. Sans cette règle, les points contredisaient la phrase affichée dans
+    228 correspondances sur 1 636.
+  - **« Moins sûr »** quand les juges disent « élevée » ou « moyenne » et que le calcul donne moins d'une chance sur deux, ou que la
+    description est trop courte. Le deuxième juge confirme le premier dans 94 % des cas quand le calcul est d'accord, 72 % sinon. C'est 644 des
+    1 662 équivalences publiées. L'avis, lui, ne change pas.
+  - **Comparé par le titre seulement** : aucun point. Ces nombres ont été mesurés à part, `npm run banc` ne les refait pas.
 - **Trois états pour une notion** : écrite, évoquée, non mentionnée. « Non mentionnée » ne veut pas dire « absente du cours ».
 - **Des seuils tirés des paires**, jamais choisis à l'œil : « forte » commence où le moteur se trompe aussi peu qu'un juge face à l'autre.
 - **Vérifié hors des paires qui l'ont instruit** : 130 paires jamais lues, relues sans voir la probabilité. Les 59 plus probables

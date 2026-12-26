@@ -3,8 +3,8 @@
 Un planificateur d'échange qui montre ses preuves. Tu entres ton profil d'étudiant en génie logiciel à Polytechnique
 Montréal, tu vois où partir et quels cours y faire, et chaque chiffre mène à sa source.
 
-> **Projet étudiant non officiel.** Polytechnique Montréal ne l'a ni publié ni validé. Un pourcentage est une estimation
-> calculée, jamais une équivalence : c'est le Registrariat qui décide.
+> **Projet étudiant non officiel.** Polytechnique Montréal ne l'a ni publié ni validé. Un avis ou une notion « trouvée » est
+> une estimation, jamais une équivalence : c'est le Registrariat qui décide.
 
 ## Ce que fait l'outil
 
