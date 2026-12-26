@@ -60,7 +60,7 @@ describe('base des équivalences', () => {
   });
 
   it('dans une université, range les cours de même avis selon le moteur', () => {
-    const lignes = db.prepare('SELECT l.sigle, c.universite, c.code, l.compatibilite FROM liens l JOIN cours c ON c.id = l.cours').all() as {
+    const lignes = db.prepare('SELECT l.sigle, c.universite, c.code, coalesce(l.ordre, l.compatibilite) AS compatibilite FROM liens l JOIN cours c ON c.id = l.cours').all() as {
       sigle: string; universite: string; code: string; compatibilite: number | null;
     }[];
     const note = new Map(lignes.map((l) => [`${l.sigle}/${l.universite}/${codeAffiche(l.code)}`, l.compatibilite ?? 0]));
@@ -117,7 +117,7 @@ describe('base des équivalences', () => {
 });
 
 describe('ordre dans chaque université', () => {
-  const l = (universite: string, code: string, compatibilite: number | null, groupe = 'moyenne') => ({ universite, code, compatibilite, groupe });
+  const l = (universite: string, code: string, ordre: number | null, groupe = 'moyenne') => ({ universite, code, ordre, groupe });
   const codes = (lignes: ReturnType<typeof l>[]) => rangerDansChaqueUniversite(lignes, (x) => x.groupe).map((x) => x.code);
 
   it('échange les cours d’une université sans déplacer les autres universités', () => {

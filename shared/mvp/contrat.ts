@@ -374,6 +374,11 @@ export interface Correspondance {
    * quand une description manque, et dans les fichiers écrits avant le moteur.
    */
   compatibilite?: number;
+  /**
+   * Remplace `compatibilite` pour ranger, quand les textes de deux cours de cette université ont été comparés directement
+   * (`data/appariement/comparaisons.json`). Ni une probabilité, ni un avis.
+   */
+  ordre?: number;
   /** Relecture des deux descriptions, sans voir le % ; `null` = non relue. */
   relecture: Relecture | null;
 }

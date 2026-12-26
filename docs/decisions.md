@@ -32,6 +32,11 @@ Le code est dans `pipeline/appariement/`, les nombres dans [`data/appariement/BA
   l'autre juge dans 86 % des cas contre 69 % à l'intérieur d'une université, mais 70 % contre 66 % entre deux universités. Les universités
   gardent donc l'ordre du %, avec tous les filtres. Un cours faible en français n'est remplacé que par un autre en français : sinon,
   l'université disparaîtrait du filtre « en français ».
+- **Une lecture directe passe devant le moteur.** Dans 10 des 66 cas où le premier cours d'une université changeait, les raisons des juges
+  laissaient croire que le nouveau couvrait moins. Aucun réglage ne sépare ces cas des bons : un écart minimum ou plus de poids aux notions
+  en annule aussi de bons. Les textes complets des deux cours ont donc été lus côte à côte
+  ([`comparaisons.json`](../data/appariement/comparaisons.json)) : 7 reviennent au cours d'avant, 3 donnent raison au moteur. La comparaison
+  ne vaut plus dès qu'un texte change, et ne passe jamais devant l'avis des juges.
 - **Ce qui se vérifie à part.** Crédits, niveau, langue, préalables et laboratoires ne changent pas la probabilité, et une bonne
   ressemblance ne les rachète pas. Ce qui n'est pas publié est dit manquant. Hors de l'ECTS et de la règle publiée par trois universités
   de Corée, les crédits sont « non comparables ».
