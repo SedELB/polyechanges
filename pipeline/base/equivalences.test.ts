@@ -1,11 +1,13 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { type CoursPolyResume, FICHIERS, type FichierCoursHotes, type FichierCoursLibres, type FichierEquivalences, type Universite } from '../../shared/mvp/index.js';
+import { type CoursPolyResume, developper, FICHIERS, type FichierCorrespondancesAbrege, type FichierCoursHotes, type FichierCoursLibres, type FichierEquivalences, type Universite } from '../../shared/mvp/index.js';
 import { DOSSIER_SORTIE, UNIVERSITES_NON_LUES } from '../mvp/config.js';
+import { lirePhrase } from '../appariement/raisons.js';
+import { codeAffiche } from '../mvp/partenaires/coursHotes.js';
 import { lireOffre, universitesOffre } from '../offre/modele.js';
 import { construireBase } from './construire.js';
-import { apercu, couvertureUniversites, fichiersEquivalences, resumeEquivalences } from './equivalences.js';
+import { apercu, couvertureUniversites, fichiersEquivalences, rangerDansChaqueUniversite, resumeEquivalences } from './equivalences.js';
 
 const lire = <T>(chemin: string): T => JSON.parse(readFileSync(join(DOSSIER_SORTIE, chemin), 'utf8')) as T;
 const { raisons } = JSON.parse(readFileSync(UNIVERSITES_NON_LUES, 'utf8')) as { raisons: Record<string, string> };
@@ -17,6 +19,13 @@ describe('base des équivalences', () => {
   const resume = resumeEquivalences(db);
   const fichiers = fichiersEquivalences(db);
   const couverture = couvertureUniversites(db, raisons);
+  // Plusieurs cours peuvent s'afficher « Sans code » : leur raison les distingue.
+  const paires = new Map(
+    ['correspondances', 'correspondances-choix'].flatMap((d) => readdirSync(join(DOSSIER_SORTIE, d)).flatMap((f) => {
+      const { universite, correspondances } = developper(lire<FichierCorrespondancesAbrege>(`${d}/${f}`));
+      return correspondances.map((c) => [`${c.sigle}/${universite}/${codeAffiche(c.coursHote)}/${c.relecture?.raison}`, c] as const);
+    })),
+  );
 
   it('les fichiers de la page « Équivalences » sont ceux que donne la base', () => {
     expect(lire<CoursPolyResume[]>(FICHIERS.equivalences())).toEqual(resume);
@@ -43,6 +52,58 @@ describe('base des équivalences', () => {
     }
   });
 
+  it('range les universités selon le % de leur meilleur cours, comme avant le moteur', () => {
+    let lues = 0;
+    for (const { sigle, equivalents } of fichiers) {
+      const universites = [...new Set(equivalents.map((e) => e.universite))];
+      const rangs = universites.map((u) => {
+        const siens = equivalents.filter((e) => e.universite === u);
+        const tete = siens.filter((e) => e.avis === siens[0].avis && e.horsListe === siens[0].horsListe);
+        return [siens[0].avis === 'elevee' ? 0 : 1, siens[0].horsListe ? 1 : 0, -Math.max(...tete.map((e) => e.pourcentage))];
+      });
+      lues += universites.length;
+      expect(rangs, sigle).toEqual([...rangs].sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]));
+    }
+    expect(lues).toBeGreaterThan(1000);
+  });
+
+  it('dans une université, range les cours de même avis selon le moteur', () => {
+    const lignes = db.prepare('SELECT l.sigle, c.universite, c.code, coalesce(l.ordre, l.compatibilite) AS compatibilite FROM liens l JOIN cours c ON c.id = l.cours').all() as {
+      sigle: string; universite: string; code: string; compatibilite: number | null;
+    }[];
+    const note = new Map(lignes.map((l) => [`${l.sigle}/${l.universite}/${codeAffiche(l.code)}`, l.compatibilite ?? 0]));
+    for (const { sigle, equivalents } of fichiers) {
+      for (const [i, e] of equivalents.entries()) {
+        const suivant = equivalents.slice(i + 1).find((s) => s.universite === e.universite && s.avis === e.avis && s.horsListe === e.horsListe);
+        if (suivant) expect(note.get(`${sigle}/${e.universite}/${e.code}`), `${sigle} ${e.code}`).toBeGreaterThanOrEqual(note.get(`${sigle}/${suivant.universite}/${suivant.code}`)!);
+      }
+    }
+  });
+
+  it('donne à chaque équivalent comparé les notions trouvées, dans l’ordre du cours de Poly, comme l’étape Correspondance', () => {
+    let lus = 0;
+    for (const { sigle, notions, equivalents, pistes } of fichiers) {
+      expect(new Set(notions).size, sigle).toBe(notions.length);
+      expect(pistes.some((e) => e.trouvees || e.moinsSur), sigle).toBe(false);
+      for (const e of equivalents) {
+        const p = paires.get(`${sigle}/${e.universite}/${e.code}/${e.raison}`)!;
+        expect(e.trouvees === undefined, `${sigle} ${e.code}`).toBe(e.titreSeul === true);
+        expect(e.trouvees?.map((i) => notions[i]), `${sigle} ${e.code}`).toEqual(p.notions?.filter((n) => n.trouvee).map((n) => n.libelle));
+        expect(e.moinsSur, `${sigle} ${e.code}`).toBe(p.moinsSur);
+        if (e.trouvees) lus++;
+      }
+    }
+    expect(lus).toBeGreaterThan(1500);
+  });
+
+  it('les notions montrées ne contredisent pas la phrase des juges', () => {
+    for (const p of paires.values()) {
+      if (!p.notions) continue;
+      const dites = lirePhrase(p.relecture!.raison, p.notions.map((n) => n.libelle));
+      expect(p.notions.filter((n, i) => dites[i] !== null && dites[i] !== n.trouvee), `${p.sigle} ${p.coursHote}`).toEqual([]);
+    }
+  });
+
   it('donne au plus un cours proche par université sans équivalent, les faibles d’abord', () => {
     for (const { sigle, equivalents, pistes } of fichiers) {
       const avec = new Set(equivalents.map((e) => e.universite));
@@ -51,6 +112,19 @@ describe('base des équivalences', () => {
       expect(pistes.map((e) => e.avis), sigle).toEqual([...pistes.map((e) => e.avis)].sort());
       expect(pistes.every((e) => (e.avis === 'faible' || e.avis === 'pas-equivalent') && e.raison), sigle).toBe(true);
     }
+  });
+
+  it('le moteur choisit le cours faible montré sans changer les universités du filtre « en français »', () => {
+    const lignes = db.prepare(
+      `SELECT l.sigle, c.universite, max(l.pourcentage), coalesce(c.langues, '') LIKE '%fr%' AS enFrancais
+       FROM liens l JOIN cours c ON c.id = l.cours WHERE l.avis = 'faible' AND l.titre_seul = 0
+       GROUP BY l.sigle, c.universite HAVING count(DISTINCT coalesce(c.langues, '') LIKE '%fr%') = 2
+         AND count(DISTINCT l.pourcentage) = count(*)`,
+    ).all() as { sigle: string; universite: string; enFrancais: number }[];
+    const parSigle = new Map(fichiers.map((f) => [f.sigle, f.pistes]));
+    const montres = lignes.flatMap((l) => (parSigle.get(l.sigle) ?? []).filter((p) => p.universite === l.universite).map((p) => ({ ...l, piste: p })));
+    expect(montres.length).toBeGreaterThan(10);
+    for (const { sigle, piste, enFrancais } of montres) expect(piste.langues?.includes('fr') ?? false, `${sigle} ${piste.code}`).toBe(enFrancais === 1);
   });
 
   it('ne laisse aucun cours décrit sans réponse dans une université dont les descriptions sont lues', () => {
@@ -71,6 +145,23 @@ describe('base des équivalences', () => {
     const partenaires = new Set(lire<Universite[]>(FICHIERS.universites()).map((u) => u.id));
     for (const id of Object.keys(raisons)) expect(partenaires.has(id), id).toBe(true);
     for (const [id, c] of Object.entries(couverture)) expect(c.cours > 0, id).toBe(c.raison === undefined);
+  });
+});
+
+describe('ordre dans chaque université', () => {
+  const l = (universite: string, code: string, ordre: number | null, groupe = 'moyenne') => ({ universite, code, ordre, groupe });
+  const codes = (lignes: ReturnType<typeof l>[]) => rangerDansChaqueUniversite(lignes, (x) => x.groupe).map((x) => x.code);
+
+  it('échange les cours d’une université sans déplacer les autres universités', () => {
+    expect(codes([l('u1', 'a', 0.2), l('u2', 'b', 0.1), l('u1', 'c', 0.9), l('u3', 'd', 0.99)])).toEqual(['c', 'b', 'a', 'd']);
+  });
+
+  it('n’échange jamais deux cours de groupes différents', () => {
+    expect(codes([l('u1', 'a', 0.1, 'elevee'), l('u1', 'b', 0.9)])).toEqual(['a', 'b']);
+  });
+
+  it('garde l’ordre reçu quand le moteur ne tranche pas', () => {
+    expect(codes([l('u1', 'a', null), l('u1', 'b', null), l('u1', 'c', 0.5), l('u1', 'd', 0.5)])).toEqual(['c', 'd', 'a', 'b']);
   });
 });
 

@@ -14,6 +14,57 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
 - **Rien qui imite Polytechnique** : ni logo, ni rouge de Poly, sauf dans le contrat d'études, qui est son formulaire. La mention « Projet étudiant non officiel » est dans le README ;
   elle a quitté le site le 23 décembre 2026, à la demande de l'utilisateur.
 
+## 25 décembre 2026 : un moteur d'appariement, mesuré
+
+Le code est dans `pipeline/appariement/`, les nombres dans [`data/appariement/BANC.md`](../data/appariement/BANC.md), refaits par
+`npm run banc`.
+
+- **Le défaut.** Le % compte les notions qui dépassent un seuil. Il prend le silence d'une description pour une absence, compte une notion
+  courante autant qu'une notion rare, et ne regarde ni le sujet du cours, ni les autres cours qui conviendraient mieux. Sur les 14 560
+  paires lues par des juges, il met une bonne paire en premier dans 78 % des recherches.
+- **Le choix.** Huit signaux (notions par le sens et par les mots, sujet, titre, BM25, et trois comparaisons avec les autres cours) dans une
+  régression logistique. Elle donne la chance que des juges voient une équivalence. Dans des universités qu'elle n'a jamais vues, elle
+  met une bonne paire en premier dans 92 % des recherches ; la précision moyenne passe de 0,50 à 0,78.
+- **Elle ne décide de rien.** Une paire n'est publiée qu'une fois lue, et l'avis le plus sévère reste. Le moteur range seulement les
+  cours de même avis d'une même université, à la place du %, et choisit lequel montrer quand elle n'a que des équivalences faibles. Le %
+  ne change pas : le critère v2 reste gelé.
+- **Pas d'ordre du moteur entre les universités** (choix de l'utilisateur). Pour un même cours de Poly et l'avis « moyenne », l'ordre suit
+  l'autre juge dans 86 % des cas contre 69 % à l'intérieur d'une université, mais 70 % contre 66 % entre deux universités. Les universités
+  gardent donc l'ordre du %, avec tous les filtres. Un cours faible en français n'est remplacé que par un autre en français : sinon,
+  l'université disparaîtrait du filtre « en français ».
+- **Une lecture directe passe devant le moteur.** Dans 10 des 66 cas où le premier cours d'une université changeait, les raisons des juges
+  laissaient croire que le nouveau couvrait moins. Aucun réglage ne sépare ces cas des bons : un écart minimum ou plus de poids aux notions
+  en annule aussi de bons. Les textes complets des deux cours ont donc été lus côte à côte
+  ([`comparaisons.json`](../data/appariement/comparaisons.json)) : 7 reviennent au cours d'avant, 3 donnent raison au moteur. La comparaison
+  ne vaut plus dès qu'un texte change, et ne passe jamais devant l'avis des juges.
+- **Ce qui se vérifie à part.** Crédits, niveau, langue, préalables et laboratoires ne changent pas la probabilité, et une bonne
+  ressemblance ne les rachète pas. Ce qui n'est pas publié est dit manquant. Hors de l'ECTS et de la règle publiée par trois universités
+  de Corée, les crédits sont « non comparables ».
+- **Le site montre les notions trouvées, plus le %** (choix de l'utilisateur). Fermé, un cours a une bande de points, un par notion, dans
+  l'ordre du cours de Poly ; ouvert, les points deviennent une ligne avec leurs noms. Le % range encore les universités, sans s'afficher.
+  - **Un point vide dit « à vérifier », jamais « absente »** : sur 142 notions ainsi marquées dans de bonnes paires étiquetées, 44 % étaient
+    au moins en partie dans la description.
+  - **La phrase des juges passe devant le calcul**, dans les deux sens. Sans cette règle, les points contredisaient la phrase affichée dans
+    228 correspondances sur 1 636.
+  - **« Moins sûr »** quand les juges disent « élevée » ou « moyenne » et que le calcul donne moins d'une chance sur deux, ou que la
+    description est trop courte. Le deuxième juge confirme le premier dans 94 % des cas quand le calcul est d'accord, 72 % sinon. C'est 644 des
+    1 662 équivalences publiées. L'avis, lui, ne change pas.
+  - **Comparé par le titre seulement** : aucun point. Ces nombres ont été mesurés à part, `npm run banc` ne les refait pas.
+- **Trois états pour une notion** : écrite, évoquée, non mentionnée. « Non mentionnée » ne veut pas dire « absente du cours ».
+- **Des seuils tirés des paires**, jamais choisis à l'œil : « forte » commence où le moteur se trompe aussi peu qu'un juge face à l'autre.
+- **Vérifié hors des paires qui l'ont instruit** : 130 paires jamais lues, relues sans voir la probabilité. Les 59 plus probables
+  étaient annoncées bonnes à 68 % : 69 % le sont.
+- **Essayés et écartés, faute de gain mesurable** : multilingual-e5-small, gte-multilingual-base et bge-m3 (vecteurs), ms-marco-MiniLM,
+  mmarco-mMiniLMv2 et bge-reranker-base (relecture par paires). Le meilleur, bge-m3, ajoute 0,005 d'AUC, un gain qui n'exclut pas zéro,
+  à 0,3 s par texte. Écartés sans essai : une base de vecteurs (les ressemblances des 705 558 paires se calculent en 6 s) et un grand modèle
+  de langue appelé pour chaque paire.
+- **Laissé tel quel** : le partage des cours entre plusieurs cours de Poly (« Équivalences »). Mesuré sur 66 444 cas, il ne perd jamais un
+  cours, et perd une équivalence élevée dans 0,2 % d'entre eux.
+- **Limites.** Les juges sont des IA : aucune décision de Poly n'est connue. Leurs paires ont été choisies avec l'ancienne méthode. Les
+  notions étiquetées et la lecture à l'aveugle viennent d'une seule IA, qui a aussi écrit le moteur.
+- **`npm run donnees` passe de 154 à 25 s environ** : chaque notion n'est comparée qu'une fois à chaque passage, par le produit de matrices
+  d'ONNX Runtime, déjà installé. Les fichiers sont restés identiques avant l'ajout du moteur.
+
 ## 25 décembre 2026 : un dossier complet par choix, l'un après l'autre
 
 - **Le dossier d'un choix se finit avant d'ouvrir le suivant** : les sept pièces du 1er choix, puis celles du 2e, puis celles du 3e. Un dossier

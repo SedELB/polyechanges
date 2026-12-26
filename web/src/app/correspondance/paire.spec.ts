@@ -59,7 +59,7 @@ describe('PaireCours', () => {
 
   it('comparé par le titre seulement : ni notions ni %, et « Description non disponible » à la place du lien', () => {
     const fixture = TestBed.createComponent(PaireCours);
-    fixture.componentRef.setInput('paire', { ...CORRESPONDANCES.correspondances[1], pourcentage: 0, notionsCouvertes: [], notionsManquantes: [], titreSeul: true });
+    fixture.componentRef.setInput('paire', { ...CORRESPONDANCES.correspondances[1], pourcentage: 0, notionsCouvertes: [], notionsManquantes: [], notions: undefined, titreSeul: true });
     fixture.componentRef.setInput('titre', 'Cours d’exemple 1');
     fixture.componentRef.setInput('hote', COURS_HOTES.cours[1]);
     fixture.componentRef.setInput('universite', 'U');
@@ -70,6 +70,19 @@ describe('PaireCours', () => {
     expect(element.querySelector('.trajet')?.textContent).not.toMatch(/notion|%/);
     expect(element.querySelector('.actions')?.textContent).toContain('Description non disponible');
     expect(element.querySelector('.actions a')).toBeNull();
+  });
+
+  it('dit si le calcul soutient l’avis, seulement pour une équivalence élevée ou moyenne', () => {
+    const surete = (paire: Correspondance) => {
+      const fixture = TestBed.createComponent(PaireCours);
+      for (const [nom, valeur] of Object.entries({ paire, titre: 'T', hote: COURS_HOTES.cours[0], universite: 'U' })) fixture.componentRef.setInput(nom, valeur);
+      fixture.detectChanges();
+      return (fixture.nativeElement as HTMLElement).querySelector('app-surete')?.textContent?.trim() ?? null;
+    };
+    const [elevee, faible] = CORRESPONDANCES.correspondances;
+    expect(surete(elevee)).toBe('Les lectures et le calcul sont d’accord.');
+    expect(surete({ ...elevee, moinsSur: true })).toContain('Moins sûr');
+    expect(surete(faible)).toBeNull();
   });
 
   it('ne dit rien quand la description est celle du cours', () => {

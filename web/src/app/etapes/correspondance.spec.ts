@@ -64,22 +64,26 @@ describe('EtapeCorrespondance', () => {
   it('propose d’abord la meilleure équivalence, même à 25 %, puis les autres', async () => {
     const { premiere, groupes } = await rendre({ aFaireEnEchange: ['EXM2000'], adresse: 'cours=EXM2000' });
     expect(texte(premiere()?.querySelector('.avis'))).toBe('Équivalence moyenne');
-    expect(texte(premiere()?.querySelector('.trajet .resume'))).toBe('1 notion repérée sur 4 (25 %) : voir');
+    expect(texte(premiere()?.querySelector('.trajet .resume summary'))).toBe('1 notion sur 4 trouvée');
     expect(groupes()).toEqual([['Autres équivalences possibles (1)', ['H2 Cours hôte d’exemple 2 non relu']]]);
   });
 
-  it('dessine à la demande les notions couvertes et manquantes', async () => {
-    const { premiere, cliquer, bouton } = await rendre({ aFaireEnEchange: ['EXM1000'] });
-    const arrets = () => [...(premiere()?.querySelectorAll('.trajet li:not(.bout)') ?? [])].map(texte);
-    expect(arrets()).toEqual(['3 notions repérées sur 4 (75 %) : voir']);
+  it('montre les notions trouvées en points, et les nomme à la demande', async () => {
+    const { premiere, cliquer } = await rendre({ aFaireEnEchange: ['EXM1000'] });
+    const bloc = () => premiere()!.querySelector<HTMLDetailsElement>('.trajet .resume details')!;
+    expect(texte(bloc().querySelector('summary'))).toBe('3 notions sur 4 trouvées');
+    expect([...bloc().querySelectorAll('summary i')].map((p) => p.className)).toEqual(['', '', '', 'a-verifier']);
+    expect(bloc().open).toBe(false);
     expect([...(premiere()?.querySelectorAll('.trajet .bout') ?? [])].map(texte)[1]).toContain('H1 Cours hôte d’exemple 1');
-    await cliquer(bouton('3 notions repérées sur 4 (75 %) : voir'));
-    expect(arrets().slice(1)).toEqual([
+    await cliquer(bloc().querySelector<HTMLElement>('summary'));
+    expect(bloc().open).toBe(true);
+    expect([...bloc().querySelectorAll('app-ligne li')].map(texte)).toEqual([
       'Notion d’exemple 0',
       'Notion d’exemple 1',
       'Notion d’exemple 2',
-      'Notion d’exemple 3 (non repérée)',
+      'Notion d’exemple 3 (à vérifier)',
     ]);
+    expect(texte(premiere())).not.toMatch(/%|repérée/);
     expect(texte(premiere())).toContain('Description non disponible');
     expect(texte(premiere()?.querySelector('dl'))).toContain('3 à Poly Non disponible à l’université d’accueil');
   });

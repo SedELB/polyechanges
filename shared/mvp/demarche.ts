@@ -218,3 +218,5 @@ export const MAX_HORS_GENIE = 6;
 /** ECTS pour un crédit de Poly, et l'écart toléré. */
 export const ECTS_PAR_CREDIT = 2;
 export const TOLERANCE_ECTS = 0.15;
+/** Les pays dont les universités comptent en ECTS : ceux de l'Espace européen de l'enseignement supérieur où Poly a des partenaires. */
+export const PAYS_ECTS: ReadonlySet<string> = new Set('AT BE CH CZ DE DK EE ES FI FR GR HR HU IE IS IT LT LU LV NL NO PL PT RO SE SI SK'.split(' '));

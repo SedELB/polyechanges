@@ -28,6 +28,38 @@ describe('place d’une paire', () => {
   });
 });
 
+describe('ordre à avis égal, avec le moteur', () => {
+  it('suit la compatibilité avant le %, mais jamais avant l’avis ni la liste des cours donnés', () => {
+    const liste = [
+      { ...paire(90, 'moyenne', 'c'), compatibilite: 0.4 },
+      { ...paire(30, 'moyenne', 'b'), compatibilite: 0.9 },
+      { ...paire(5, 'elevee', 'a'), compatibilite: 0.1 },
+      { ...paire(95, 'moyenne', 'd'), compatibilite: 0.99, horsListe: true as const },
+      { ...paire(95, 'faible', 'e'), compatibilite: 0.99 },
+    ];
+    expect(liste.sort(comparerPaires).map((p) => p.coursHote)).toEqual(['a', 'b', 'c', 'd', 'e']);
+  });
+
+  it('une comparaison directe passe avant la compatibilité, jamais avant l’avis ni la liste des cours donnés', () => {
+    const liste = [
+      { ...paire(50, 'moyenne', 'c'), compatibilite: 0.9 },
+      { ...paire(50, 'moyenne', 'b'), compatibilite: 0.2, ordre: 0.9005 },
+      { ...paire(50, 'moyenne', 'd'), compatibilite: 0.2, ordre: 0.99, horsListe: true as const },
+      { ...paire(50, 'elevee', 'a'), compatibilite: 0.1 },
+    ];
+    expect(liste.sort(comparerPaires).map((p) => p.coursHote)).toEqual(['a', 'b', 'c', 'd']);
+  });
+
+  it('range comme avant les fichiers écrits sans compatibilité', () => {
+    expect([paire(30, 'moyenne', 'b'), paire(60, 'moyenne', 'a')].sort(comparerPaires).map((p) => p.coursHote)).toEqual(['a', 'b']);
+  });
+
+  it('ne change ni la place ni la publication d’une paire', () => {
+    expect(placeDe({ ...paire(90, 'pas-equivalent'), compatibilite: 0.99 } as Correspondance)).toBe('ecartee');
+    expect(estPubliee({ ...paire(10, null), compatibilite: 0.99 } as Correspondance)).toBe(false);
+  });
+});
+
 describe('publication d’une paire', () => {
   it('à partir de 25 %, quel que soit l’avis', () => {
     expect([null, 'pas-equivalent', 'faible', 'elevee'].map((j) => estPubliee(paire(25, j as JugementRelecture | null)))).toEqual([true, true, true, true]);

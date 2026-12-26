@@ -3,8 +3,8 @@
 Un planificateur d'échange qui montre ses preuves. Tu entres ton profil d'étudiant en génie logiciel à Polytechnique
 Montréal, tu vois où partir et quels cours y faire, et chaque chiffre mène à sa source.
 
-> **Projet étudiant non officiel.** Polytechnique Montréal ne l'a ni publié ni validé. Un pourcentage est une estimation
-> calculée, jamais une équivalence : c'est le Registrariat qui décide.
+> **Projet étudiant non officiel.** Polytechnique Montréal ne l'a ni publié ni validé. Un avis ou une notion « trouvée » est
+> une estimation, jamais une équivalence : c'est le Registrariat qui décide.
 
 ## Ce que fait l'outil
 
@@ -38,7 +38,9 @@ flowchart LR
   A[Pages et PDF officiels<br>Poly, MoveOn, universités] --> B[pipeline/<br>collecte, transcription, contrôle]
   B --> C[Calcul du %<br>modèle local, critère gelé]
   C --> D[Relecture à l'aveugle]
-  D --> E[Fichiers JSON<br>web/public/data/]
+  D --> M[Moteur d'appariement<br>range les avis égaux,<br>trouve quoi lire ensuite]
+  M --> E
+  E[Fichiers JSON<br>web/public/data/]
   E --> F[web/<br>site Angular statique]
 ```
 
@@ -48,6 +50,9 @@ flowchart LR
 - **Rien d'inventé.** Chaque donnée garde son adresse et sa date de consultation. Une donnée introuvable s'affiche
   « Non disponible », avec la preuve de la recherche dans [`data/preuves/`](data/preuves).
 - **Reproductible.** Le modèle (all-MiniLM-L6-v2) tourne en local et le critère est gelé par empreinte.
+- **Un moteur mesuré.** [`pipeline/appariement/`](pipeline/appariement) estime la chance que des juges voient une équivalence, et dit
+  pourquoi. Il range les cours de même avis d'une même université ; il n'en publie aucun. Ses mesures :
+  [`BANC.md`](data/appariement/BANC.md).
 
 ## Étude de cas : un résultat faux, trouvé et corrigé
 
@@ -108,6 +113,7 @@ avant l'Europe, 46 en avaient au moins une dans les 24 universités d'Asie. Dans
   détail](data/offre/README.md)). Pour en ajouter une, suis le guide [Ajouter tous les cours d'une
   université](pipeline/offre/README.md).
 - Une paire de cours n'est lue que si les deux descriptions se ressemblent assez : quelques équivalences peuvent manquer.
+- Le moteur d'appariement prévoit des juges IA. Aucune décision de Poly n'est connue : il ne dit pas si Poly accepterait un cours.
 - Les catalogues officiels d'Universiti Malaya, d'UTM et de Chulalongkorn datent de 2020 à 2024 : un cours peut avoir changé.
 - Les listes de cours au choix sont celles de 2026-2027 pour toutes les cohortes ; celle d'une autre année peut différer.
 - Un cours sans description n'est comparé que par son titre : jamais mieux que « faible ».
@@ -132,6 +138,9 @@ npm run dev        # http://localhost:4200
 | `npm run accord` | Mesure l'accord du critère avec les paires jugées |
 | `npm run donnees` | Recalcule les données (demande le modèle et les copies brutes, non versionnés) |
 | `npm run base` | Refait la base SQL des liens entre les cours (`data/base/polyechanges.sqlite`) et la page « Équivalences » |
+| `npm run banc` | Apprend le moteur d'appariement et le mesure contre l'ancienne méthode (30 s ; à lancer avant `donnees` après de nouvelles relectures) |
+| `npm run expliquer -- <sigle> <universite> [cours]` | Explique une paire : probabilité, vérifications, notions et phrases qui les prouvent |
+| `npm run candidats` | Liste les paires prometteuses que personne n'a lues, dans `data/appariement/candidats.json` |
 | `npm run lire-offre -- <universite>` | Relit toute l'offre de cours d'une université, poliment (KAIST : `npm run offre-kaist`) |
 | `npm run offre` | Publie sur le site les offres complètes de `data/offre/` et met leur documentation à jour, sans rien télécharger |
 | `npm run lire-europe -- <universite>` | Relit le catalogue officiel d'une université d'Europe, poliment |

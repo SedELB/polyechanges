@@ -25,6 +25,7 @@ CREATE TABLE notions (
   sigle   TEXT NOT NULL REFERENCES cours_poly(sigle),
   id      TEXT NOT NULL,
   libelle TEXT NOT NULL,
+  rang    INTEGER NOT NULL,         -- place dans la description de Poly, à partir de 0
   PRIMARY KEY (sigle, id)
 ) STRICT;
 
@@ -81,6 +82,9 @@ CREATE TABLE liens (
   hors_liste  INTEGER NOT NULL DEFAULT 0,
   plus_proche INTEGER NOT NULL DEFAULT 0,  -- 1 : pas un équivalent, mais ce que l'université a de plus proche
   titre_seul  INTEGER NOT NULL DEFAULT 0,  -- 1 : une description manque, seuls les titres ont été comparés
+  compatibilite REAL CHECK (compatibilite BETWEEN 0 AND 1),  -- chance que des juges y voient une équivalence, selon le moteur ; jamais un avis de Poly ; NULL : pas calculée
+  ordre REAL,  -- remplace compatibilite pour ranger, quand deux cours ont été comparés directement ; NULL sinon
+  moins_sur INTEGER NOT NULL DEFAULT 0,  -- 1 : jugé équivalent, mais le calcul y voit peu de ressemblance ou le texte est trop court
   PRIMARY KEY (sigle, cours)
 ) STRICT;
 CREATE INDEX liens_par_cours ON liens(cours);
@@ -89,7 +93,8 @@ CREATE TABLE liens_notions (
   sigle    TEXT NOT NULL,
   cours    INTEGER NOT NULL,
   notion   TEXT NOT NULL,
-  couverte INTEGER NOT NULL,
+  couverte INTEGER NOT NULL,         -- compte dans le pourcentage
+  trouvee  INTEGER NOT NULL,         -- montrée comme trouvée, selon le moteur et la phrase des juges ; 0 : à vérifier
   PRIMARY KEY (sigle, cours, notion),
   FOREIGN KEY (sigle, cours) REFERENCES liens(sigle, cours),
   FOREIGN KEY (sigle, notion) REFERENCES notions(sigle, id)
@@ -98,7 +103,7 @@ CREATE TABLE liens_notions (
 -- Les équivalents d'un cours de Poly, du meilleur au moins bon : SELECT * FROM equivalents WHERE sigle = 'INF2010';
 CREATE VIEW equivalents AS
 SELECT l.sigle, p.titre AS titre_poly, u.pays, u.nom AS universite, u.id AS id_universite, c.code, c.titre,
-       c.credits, c.heures, c.niveau, c.langues, c.lien, l.avis, l.raison, l.pourcentage, l.hors_liste
+       c.credits, c.heures, c.niveau, c.langues, c.lien, l.avis, l.raison, l.pourcentage, l.hors_liste, l.compatibilite, l.ordre
 FROM liens l
 JOIN cours_poly p ON p.sigle = l.sigle
 JOIN cours c ON c.id = l.cours

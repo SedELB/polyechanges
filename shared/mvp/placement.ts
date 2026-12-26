@@ -29,8 +29,17 @@ export function estPubliee(c: Pick<Correspondance, 'relecture' | 'pourcentage' |
   return c.pourcentage >= SEUIL_PUBLICATION || c.plusProche === true || (c.relecture !== null && placeDe(c) !== 'ecartee');
 }
 
-/** Ordre d'affichage : le meilleur avis d'abord ; à avis égal, un cours vu dans une liste de cours donnés, puis le % le plus haut. */
+/**
+ * Ordre d'affichage dans une université : le meilleur avis d'abord ; à avis égal, un cours vu dans une liste de cours
+ * donnés, puis celui qu'une comparaison directe préfère, sinon le plus compatible selon le moteur, qui y prévoit mieux les
+ * juges que le % (`data/appariement/BANC.md`), puis le % le plus haut.
+ */
 export function comparerPaires(a: Correspondance, b: Correspondance): number {
   const rang = (c: Correspondance): number => (c.relecture ? RANG[c.relecture.jugement] : RANG_NON_RELUE);
-  return rang(a) - rang(b) || Number(a.horsListe ?? false) - Number(b.horsListe ?? false) || b.pourcentage - a.pourcentage;
+  return (
+    rang(a) - rang(b) ||
+    Number(a.horsListe ?? false) - Number(b.horsListe ?? false) ||
+    (b.ordre ?? b.compatibilite ?? 0) - (a.ordre ?? a.compatibilite ?? 0) ||
+    b.pourcentage - a.pourcentage
+  );
 }

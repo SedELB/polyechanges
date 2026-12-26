@@ -9,7 +9,7 @@ const fichier: FichierCorrespondances = {
   critere: 'v2',
   calculeLe: '2026-12-23',
   correspondances: [
-    { sigle: 'INF1', coursHote: 'A1', pourcentage: (2 / 3) * 100, notionsCouvertes: [n('a'), n('c')], notionsManquantes: [n('b')], poly: charge, hote: { credits: 5, heures: null }, relecture: { jugement: 'elevee', raison: 'Même contenu.', relueLe: '2026-12-22' } },
+    { sigle: 'INF1', coursHote: 'A1', pourcentage: (2 / 3) * 100, notionsCouvertes: [n('a'), n('c')], notionsManquantes: [n('b')], poly: charge, hote: { credits: 5, heures: null }, compatibilite: 0.812, ordre: 0.9005, notions: [{ ...n('a'), trouvee: true }, { ...n('b'), trouvee: true }, { ...n('c'), trouvee: false }], moinsSur: true, relecture: { jugement: 'elevee', raison: 'Même contenu.', relueLe: '2026-12-22' } },
     { sigle: 'INF1', coursHote: 'A2', pourcentage: 0, notionsCouvertes: [], notionsManquantes: [n('a'), n('b'), n('c')], poly: charge, hote: { credits: null, heures: null }, horsListe: true, relecture: null },
     { sigle: 'INF2', coursHote: 'A2', pourcentage: 0, notionsCouvertes: [], notionsManquantes: [n('a'), n('b'), n('c')], poly: charge, hote: { credits: null, heures: null }, plusProche: true, relecture: { jugement: 'pas-equivalent', raison: 'Autre matière.', relueLe: '2026-12-23' } },
   ],

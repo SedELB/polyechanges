@@ -134,9 +134,9 @@ function remplirLiens(db: Base, universite: string): void {
   const cours = new Map(
     (db.prepare('SELECT code, id FROM cours WHERE universite = ?').all(universite) as { code: string; id: number }[]).map((c) => [c.code, c.id]),
   );
-  const lien = db.prepare('INSERT INTO liens VALUES (@sigle, @cours, @pourcentage, @avis, @raison, @reluLe, @horsListe, @plusProche, @titreSeul)');
-  const notion = db.prepare('INSERT OR IGNORE INTO notions VALUES (?, ?, ?)');
-  const lienNotion = db.prepare('INSERT INTO liens_notions VALUES (?, ?, ?, ?)');
+  const lien = db.prepare('INSERT INTO liens VALUES (@sigle, @cours, @pourcentage, @avis, @raison, @reluLe, @horsListe, @plusProche, @titreSeul, @compatibilite, @ordre, @moinsSur)');
+  const notion = db.prepare('INSERT OR IGNORE INTO notions VALUES (?, ?, ?, ?)');
+  const lienNotion = db.prepare('INSERT INTO liens_notions VALUES (?, ?, ?, ?, ?)');
   for (const c of lirePubliees(universite).correspondances) {
     const id = cours.get(c.coursHote);
     if (id === undefined) throw new Error(`${universite} : la correspondance ${c.sigle} vise un cours absent (${c.coursHote})`);
@@ -150,12 +150,14 @@ function remplirLiens(db: Base, universite: string): void {
       horsListe: c.horsListe ? 1 : 0,
       plusProche: c.plusProche ? 1 : 0,
       titreSeul: c.titreSeul ? 1 : 0,
+      compatibilite: c.compatibilite ?? null,
+      ordre: c.ordre ?? null,
+      moinsSur: c.moinsSur ? 1 : 0,
     });
-    for (const [liste, couverte] of [[c.notionsCouvertes, 1], [c.notionsManquantes, 0]] as const) {
-      for (const n of liste) {
-        notion.run(c.sigle, n.id, n.libelle);
-        lienNotion.run(c.sigle, id, n.id, couverte);
-      }
+    const couvertes = new Set(c.notionsCouvertes.map((n) => n.id));
+    for (const [rang, n] of (c.notions ?? []).entries()) {
+      notion.run(c.sigle, n.id, n.libelle, rang);
+      lienNotion.run(c.sigle, id, n.id, Number(couvertes.has(n.id)), Number(n.trouvee));
     }
   }
 }
