@@ -1,7 +1,7 @@
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Injector, signal, untracked, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { type CoursPolyResume, type Equivalent, LIBELLES_NON_COMPARE } from '@shared/mvp';
+import { type CoursPolyResume, type Equivalent, type FichierEquivalences, LIBELLES_NON_COMPARE, type NotionVue } from '@shared/mvp';
 import { map } from 'rxjs';
 import { Combo } from '../commun/combo';
 import { EcranService } from '../commun/ecran';
@@ -12,15 +12,20 @@ import { donneesDe, lecture } from '../commun/lecture';
 import { DUREE_MESSAGE, MessagesService } from '../commun/messages';
 import { contient } from '../commun/texte';
 import { Suite } from '../commun/suite';
-import { AVIS, HORS_LISTE, pourcent } from '../correspondance/paire';
+import { Bande, Ligne, Surete } from '../correspondance/notions';
+import { AVIS, HORS_LISTE } from '../correspondance/paire';
 import { DonneesService } from '../donnees/donnees';
 import { Compteur } from '../mouvement/compteur';
+import { Deplie } from '../mouvement/deplie';
 import { Fluide } from '../mouvement/fluide';
 import { DossierService, nomPays } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 import { precisions } from './classer';
 import { Plusieurs } from './plusieurs';
+
+/** Un équivalent et les notions du cours de Poly, trouvées ou à vérifier ; `null` si seuls les titres ont été comparés. */
+type EquivalentVu = Equivalent & { notions: Pick<NotionVue, 'libelle' | 'trouvee'>[] | null };
 
 /** Les équivalents d'une même université. */
 interface GroupeUniversite {
@@ -29,7 +34,7 @@ interface GroupeUniversite {
   id: string;
   nom: string;
   pays: string;
-  cours: Equivalent[];
+  cours: EquivalentVu[];
 }
 
 /** Universités montrées d'abord. */
@@ -38,7 +43,7 @@ const PREMIERES = 6;
 /** Pour chaque cours de Poly, les cours équivalents de toutes les universités, sans avoir à en choisir une d'abord. */
 @Component({
   selector: 'app-equivalences',
-  imports: [Compteur, Fluide, RouterLink, Combo, EtatLecture, Icone, Plusieurs, Suite],
+  imports: [Bande, Compteur, Deplie, Fluide, Ligne, RouterLink, Combo, EtatLecture, Icone, Plusieurs, Suite, Surete],
   templateUrl: './equivalences.html',
   styleUrl: './equivalences.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -135,7 +140,7 @@ export class Equivalences {
       const u = this.universites().get(e.universite);
       return { ...e, nom: u?.nom ?? e.universite, pays: u?.pays ?? '' };
     });
-    return { cours, groupes: this.grouper(cours.sigle, fichier.equivalents.filter(garde)), pistes, total: fichier.equivalents.length };
+    return { cours, groupes: this.grouper(fichier, fichier.equivalents.filter(garde)), pistes, total: fichier.equivalents.length };
   });
 
   /** Le cours dont toutes les universités sont demandées ; sinon, les premières seulement. */
@@ -158,7 +163,6 @@ export class Equivalences {
   protected readonly avis = AVIS;
   protected readonly horsListe = HORS_LISTE;
   protected readonly nomPays = nomPays;
-  protected readonly pourcent = pourcent;
   protected readonly precisions = precisions;
   private readonly plusieurs = viewChild(Plusieurs);
   private readonly titreDetail = viewChild<ElementRef<HTMLElement>>('titreDetail');
@@ -212,12 +216,12 @@ export class Equivalences {
   protected readonly versParcours = computed(() => this.coches().find(this.dansLeParcours) ?? this.coches()[0]);
 
   /** Les équivalents arrivent du meilleur au moins bon : l'université du meilleur vient en premier. */
-  private grouper(sigle: string, cours: readonly Equivalent[]): GroupeUniversite[] {
+  private grouper({ sigle, notions }: FichierEquivalences, cours: readonly Equivalent[]): GroupeUniversite[] {
     const groupes = new Map<string, GroupeUniversite>();
     for (const e of cours) {
       const u = this.universites().get(e.universite);
       const groupe = groupes.get(e.universite) ?? { cle: `${sigle}/${e.universite}`, id: e.universite, nom: u?.nom ?? e.universite, pays: u?.pays ?? '', cours: [] };
-      groupe.cours.push(e);
+      groupe.cours.push({ ...e, notions: e.trouvees ? notions.map((libelle, i) => ({ libelle, trouvee: e.trouvees!.includes(i) })) : null });
       groupes.set(e.universite, groupe);
     }
     return [...groupes.values()];

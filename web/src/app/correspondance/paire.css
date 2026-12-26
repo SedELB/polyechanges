@@ -19,18 +19,22 @@
   line-height: 2rem;
 }
 
-/* Le résumé des notions, à cheval sur la ligne : un bouton qui a l'air d'un lien. */
-.lien {
-  min-height: var(--cible);
-  margin-block: calc(-1 * var(--e2));
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--primaire);
-  text-align: left;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
+/* Le résumé des notions, à cheval sur la ligne. Les points vides laissent voir la carte. */
+.resume {
+  --sol: var(--surface);
+}
+
+.resume details {
+  margin-top: calc(-1 * var(--e2));
+}
+
+.resume summary {
+  align-items: start;
+  padding-top: var(--e2);
+}
+
+.resume summary::before {
+  margin-top: var(--e2);
 }
 
 :host {

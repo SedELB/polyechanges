@@ -1,10 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import type { Correspondance, CoursHote, CoursOffert, JugementRelecture } from '@shared/mvp';
 import { Icone, type NomIcone } from '../commun/icone';
 import { SourceLien } from '../commun/source';
-
-const POURCENT = new Intl.NumberFormat('fr-CA', { maximumFractionDigits: 0 });
-export const pourcent = (n: number): string => `${POURCENT.format(n)}\u00a0%`;
+import { Deplie } from '../mouvement/deplie';
+import { Bande, Ligne, Surete } from './notions';
 
 export const NIVEAU: Record<NonNullable<CoursHote['niveau']>, string> = {
   'premier-cycle': 'Premier cycle',
@@ -48,12 +47,12 @@ export const HORS_LISTE =
 const nonPublie = (v: number | string | null): string => (v === null ? 'Non disponible' : String(v));
 
 /**
- * Une correspondance, dessinée comme un trajet : du cours de Poly au cours d'accueil. Déplié, il a un arrêt par notion ;
- * celles que le calcul n'a pas repérées sont des arrêts non desservis. Comparé par le titre seulement, il n'en a pas. L'avis de la relecture est en tête, le % est un détail.
+ * Une correspondance, dessinée comme un trajet : du cours de Poly au cours d'accueil. Entre les deux, une bande de points, un
+ * par notion, qui se déplie en ligne avec leurs noms. Comparé par le titre seulement, il n'en a pas. L'avis de la relecture est en tête.
  */
 @Component({
   selector: 'app-paire',
-  imports: [Icone, SourceLien],
+  imports: [Bande, Deplie, Icone, Ligne, SourceLien, Surete],
   templateUrl: './paire.html',
   styleUrl: './paire.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -70,11 +69,6 @@ export class PaireCours {
   /** Précision sous le bouton « Retenir » (ex. le cours sera ajouté à l'échange). */
   readonly note = input('');
   readonly retenir = output<void>();
-  /** Les notions, une par une, ne s'affichent qu'à la demande. */
-  protected readonly notionsOuvertes = signal(false);
-
-  protected readonly pourcentage = computed(() => pourcent(this.paire().pourcentage));
-  protected readonly total = computed(() => this.paire().notionsCouvertes.length + this.paire().notionsManquantes.length);
   protected readonly avis = computed(() => avisRelecture(this.paire()));
   protected readonly niveau = computed(() => {
     const n = this.hote()?.niveau;

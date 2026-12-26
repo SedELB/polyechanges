@@ -332,6 +332,12 @@ export interface NotionCours {
   libelle: string;
 }
 
+/** Une notion d'un cours de Poly, cherchée dans un cours d'accueil. */
+export interface NotionVue extends NotionCours {
+  /** `false` : à vérifier dans la description. Jamais « absente » : le calcul ne permet pas de le dire. */
+  trouvee: boolean;
+}
+
 /** Crédits et heures d'un cours, tels que publiés. */
 export interface ChargeCours {
   credits: number | null;
@@ -379,6 +385,13 @@ export interface Correspondance {
    * (`data/appariement/comparaisons.json`). Ni une probabilité, ni un avis.
    */
   ordre?: number;
+  /**
+   * Toutes les notions du cours de Poly, dans leur ordre, trouvées ou à vérifier selon le moteur et la phrase des juges : c'est
+   * ce que le site montre. `notionsCouvertes` et `notionsManquantes` ne servent qu'au %, qui range les universités.
+   */
+  notions?: NotionVue[];
+  /** Jugée équivalente, mais le calcul y voit peu de ressemblance ou le texte est trop court : à lire avant de choisir. */
+  moinsSur?: true;
   /** Relecture des deux descriptions, sans voir le % ; `null` = non relue. */
   relecture: Relecture | null;
 }
@@ -448,11 +461,17 @@ export interface Equivalent {
   horsListe?: true;
   /** `Correspondance.titreSeul`. */
   titreSeul?: true;
+  /** Rang, dans `FichierEquivalences.notions`, des notions trouvées ; absent si rien n'a été cherché, et pour les pistes. */
+  trouvees?: number[];
+  /** `Correspondance.moinsSur`. */
+  moinsSur?: true;
 }
 
 /** Les équivalents d'un cours de Poly, du meilleur au moins bon. Fichier : `equivalences/<sigle>.json`. */
 export interface FichierEquivalences {
   sigle: string;
+  /** Les notions du cours de Poly, dans leur ordre. */
+  notions: string[];
   equivalents: Equivalent[];
   /**
    * Le cours le plus proche de chaque université sans équivalent, là où il a été lu : jugé faible, ou pas équivalent

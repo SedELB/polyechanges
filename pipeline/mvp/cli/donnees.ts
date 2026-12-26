@@ -7,10 +7,11 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { abreger, estPubliee, FICHIERS, type Correspondance, type FichierCorrespondances, type FichierOptions, SEUIL_PUBLICATION } from '../../../shared/mvp/index.js';
+import { abreger, estPubliee, FICHIERS, type Correspondance, type FichierCorrespondances, type FichierOptions, type Relecture, SEUIL_PUBLICATION } from '../../../shared/mvp/index.js';
 import { appliquerComparaisons, lireComparaisons } from '../../appariement/comparaisons.js';
 import { chargerCollectes, chargerPoly, coursLus, polyLus } from '../../appariement/corpus.js';
-import { lireMoteur, probabiliteDe } from '../../appariement/moteur.js';
+import { etatsNotions, lireMoteur, probabiliteDe } from '../../appariement/moteur.js';
+import { raisonsDe } from '../../appariement/raisons.js';
 import { comparerNotions } from '../../appariement/ressemblances.js';
 import { calculerSignaux } from '../../appariement/signaux.js';
 import { createLocalEmbedder } from '../../criterion/embedder.js';
@@ -121,16 +122,31 @@ async function main(): Promise<void> {
   const tous = coursLus({ collectes, ferme });
   const compares = [...poly, ...auChoix];
   const ressemblances = await comparerNotions(compares, tous.map((h) => h.textes), embedder);
-  // Le moteur range les paires de même avis ; il n'en publie aucune et ne change aucun avis.
+  // Le moteur range les paires de même avis et dit quelles notions il y trouve ; il n'en publie aucune et ne change aucun avis.
   const moteur = lireMoteur();
   const { paires: comparaisons } = lireComparaisons();
   const signaux = await calculerSignaux(polyLus(compares, pageCours), tous, ressemblances, embedder);
   const rangPoly = new Map(compares.map((p, i) => [p.sigle, i]));
   const rangHote = new Map(tous.map((h, i) => [`${h.universite} ${h.id}`, i]));
-  const compatibilite = (universite: string, x: Correspondance): Pick<Correspondance, 'compatibilite'> => {
+  const selonLeMoteur = (universite: string, x: Correspondance & { relecture: Relecture }): Pick<Correspondance, 'compatibilite' | 'notions' | 'moinsSur'> => {
     const p = rangPoly.get(x.sigle);
     const h = rangHote.get(`${universite} ${x.coursHote}`);
-    return x.titreSeul || p === undefined || h === undefined ? {} : { compatibilite: Math.round(probabiliteDe(moteur, signaux, p, h) * 1000) / 1000 };
+    if (x.titreSeul || p === undefined || h === undefined) return {};
+    const probabilite = probabiliteDe(moteur, signaux, p, h);
+    const { description, plan } = tous[h].textes;
+    return {
+      compatibilite: Math.round(probabilite * 1000) / 1000,
+      ...raisonsDe(
+        {
+          etats: etatsNotions(moteur, signaux, ressemblances.debut[p], ressemblances.debut[p + 1], h),
+          notions: notionsDe.get(x.sigle)!,
+          relecture: x.relecture,
+          probabilite,
+          longueur: description.length + (plan ?? '').length,
+        },
+        moteur.seuils,
+      ),
+    };
   };
   for (const c of collectes) {
     const comparables = coursComparables(c, ferme(c.universite));
@@ -155,7 +171,7 @@ async function main(): Promise<void> {
     const publiees = [...toutes, ...pairesReprises(toutes, charges, titres)].filter(estPubliee);
     const { paires: correspondances, perimees } = appliquerComparaisons(
       c.universite,
-      publiees.filter((x) => x.relecture !== null).map((x) => ({ ...x, ...compatibilite(c.universite, x) })),
+      publiees.flatMap((x) => (x.relecture ? [{ ...x, ...selonLeMoteur(c.universite, { ...x, relecture: x.relecture }) }] : [])),
       comparaisons,
       empreinteDe,
     );
