@@ -105,7 +105,7 @@ JOIN cours_poly p ON p.sigle = l.sigle
 JOIN cours c ON c.id = l.cours
 JOIN universites u ON u.id = c.universite
 WHERE l.avis IN ('elevee', 'moyenne')
-ORDER BY l.sigle, l.avis = 'moyenne', l.hors_liste, l.compatibilite DESC, l.pourcentage DESC, u.nom, c.code;
+ORDER BY l.sigle, l.avis = 'moyenne', l.hors_liste, l.pourcentage DESC, u.nom, c.code;
 
 -- Combien d'équivalents a chaque cours de Poly, y compris ceux qui n'en ont aucun.
 CREATE VIEW couverture AS

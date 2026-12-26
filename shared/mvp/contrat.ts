@@ -370,7 +370,7 @@ export interface Correspondance {
   titreSeul?: true;
   /**
    * Chance, de 0 à 1, que des juges disent « moyenne » ou « élevée », selon le moteur d'appariement (`pipeline/appariement`).
-   * Une estimation, jamais un avis de Poly : elle ne sert qu'à ranger les paires de même avis (`comparerPaires`). Absente
+   * Une estimation, jamais un avis de Poly : elle ne sert qu'à ranger les cours de même avis d'une même université. Absente
    * quand une description manque, et dans les fichiers écrits avant le moteur.
    */
   compatibilite?: number;
