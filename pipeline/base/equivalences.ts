@@ -7,6 +7,7 @@ interface LigneEquivalent extends Omit<Equivalent, 'langues' | 'horsListe' | 'ti
   langues: string | null;
   horsListe: number;
   titreSeul: number;
+  compatibilite: number | null;
 }
 
 export function resumeEquivalences(db: Base): CoursPolyResume[] {
@@ -24,10 +25,10 @@ export function resumeEquivalences(db: Base): CoursPolyResume[] {
 }
 
 const COLONNES = `u.id AS universite, c.code, c.titre, c.credits, c.heures, c.niveau, c.langues, c.lien, l.avis, l.raison,
-  round(l.pourcentage) AS pourcentage, l.hors_liste AS horsListe, l.titre_seul AS titreSeul`;
+  round(l.pourcentage) AS pourcentage, l.hors_liste AS horsListe, l.titre_seul AS titreSeul, l.compatibilite`;
 const JOINTURE = 'FROM liens l JOIN cours c ON c.id = l.cours JOIN universites u ON u.id = c.universite WHERE l.sigle = ?';
 
-const versEquivalent = ({ langues, horsListe, titreSeul, ...l }: LigneEquivalent): Equivalent => ({
+const versEquivalent = ({ langues, horsListe, titreSeul, compatibilite: _, ...l }: LigneEquivalent): Equivalent => ({
   ...l,
   code: codeAffiche(l.code),
   ...(langues && { langues: langues.split(',') as ('en' | 'fr')[] }),
@@ -35,23 +36,37 @@ const versEquivalent = ({ langues, horsListe, titreSeul, ...l }: LigneEquivalent
   ...(titreSeul === 1 && { titreSeul: true as const }),
 });
 
+/**
+ * Le moteur ne range que les cours d'une même université et d'un même groupe : c'est là qu'il fait mieux que le %. Les
+ * universités gardent leurs places : leurs cours les échangent entre eux.
+ */
+export function rangerDansChaqueUniversite<T extends Pick<LigneEquivalent, 'universite' | 'compatibilite'>>(lignes: readonly T[], groupe: (l: T) => string): T[] {
+  const cle = (l: T): string => `${l.universite}/${groupe(l)}`;
+  const files = new Map<string, T[]>();
+  for (const l of [...lignes].sort((a, b) => (b.compatibilite ?? 0) - (a.compatibilite ?? 0))) files.set(cle(l), [...(files.get(cle(l)) ?? []), l]);
+  return lignes.map((l) => files.get(cle(l))!.shift()!);
+}
+
 /** Un fichier par cours de Poly comparé : ses équivalents, puis le cours le plus proche de chaque université qui n'en a pas. */
 export function fichiersEquivalences(db: Base): FichierEquivalences[] {
   const equivalents = db.prepare(
     `SELECT ${COLONNES} ${JOINTURE} AND l.avis IN ('elevee', 'moyenne')
-     ORDER BY l.avis = 'moyenne', l.hors_liste, l.compatibilite DESC, l.pourcentage DESC, u.nom, c.code`,
+     ORDER BY l.avis = 'moyenne', l.hors_liste, l.pourcentage DESC, u.nom, c.code`,
   );
   // Le meilleur cours faible de l'université ; à défaut, le plus proche de ceux qui ne sont pas équivalents.
   const pistes = db.prepare(
     `SELECT ${COLONNES} ${JOINTURE} AND (l.avis = 'faible' OR l.plus_proche = 1)
        AND NOT EXISTS (SELECT 1 FROM equivalents e WHERE e.sigle = l.sigle AND e.id_universite = u.id)
-     ORDER BY l.plus_proche, l.titre_seul, l.compatibilite DESC, l.pourcentage DESC, u.nom, l.hors_liste, c.code`,
+     ORDER BY l.plus_proche, l.titre_seul, l.pourcentage DESC, u.nom, l.hors_liste, c.code`,
   );
   const cours = db.prepare('SELECT sigle FROM cours_poly WHERE non_compare IS NULL ORDER BY sigle').all() as { sigle: string }[];
   return cours.map(({ sigle }) => {
+    const bons = rangerDansChaqueUniversite(equivalents.all(sigle) as LigneEquivalent[], (e) => `${e.avis}/${e.horsListe}`);
     const vues = new Set<string>();
-    const proches = (pistes.all(sigle) as LigneEquivalent[]).filter((p) => !vues.has(p.universite) && vues.add(p.universite));
-    return { sigle, equivalents: (equivalents.all(sigle) as LigneEquivalent[]).map(versEquivalent), pistes: proches.map(versEquivalent) };
+    // Un seul cours par université : s'il passait du français à l'anglais, elle disparaîtrait du filtre « en français ».
+    const proches = rangerDansChaqueUniversite(pistes.all(sigle) as LigneEquivalent[], (p) => `${p.avis}/${p.titreSeul}/${p.langues?.includes('fr') ?? false}`)
+      .filter((p) => !vues.has(p.universite) && vues.add(p.universite));
+    return { sigle, equivalents: bons.map(versEquivalent), pistes: proches.map(versEquivalent) };
   });
 }
 

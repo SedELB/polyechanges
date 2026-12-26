@@ -30,8 +30,9 @@ export function estPubliee(c: Pick<Correspondance, 'relecture' | 'pourcentage' |
 }
 
 /**
- * Ordre d'affichage : le meilleur avis d'abord ; à avis égal, un cours vu dans une liste de cours donnés, puis le plus
- * compatible selon le moteur, qui prévoit mieux les juges que le % (`data/appariement/BANC.md`), puis le % le plus haut.
+ * Ordre d'affichage dans une université : le meilleur avis d'abord ; à avis égal, un cours vu dans une liste de cours
+ * donnés, puis le plus compatible selon le moteur, qui y prévoit mieux les juges que le % (`data/appariement/BANC.md`), puis
+ * le % le plus haut.
  */
 export function comparerPaires(a: Correspondance, b: Correspondance): number {
   const rang = (c: Correspondance): number => (c.relecture ? RANG[c.relecture.jugement] : RANG_NON_RELUE);

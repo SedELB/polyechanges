@@ -26,8 +26,12 @@ Le code est dans `pipeline/appariement/`, les nombres dans [`data/appariement/BA
   régression logistique. Elle donne la chance que des juges voient une équivalence. Dans des universités qu'elle n'a jamais vues, elle
   met une bonne paire en premier dans 92 % des recherches ; la précision moyenne passe de 0,50 à 0,78.
 - **Elle ne décide de rien.** Une paire n'est publiée qu'une fois lue, et l'avis le plus sévère reste. Le moteur range seulement les
-  paires de même avis, à la place du %, et choisit laquelle montrer quand une université n'a que des équivalences faibles. Le % affiché ne
-  change pas : le critère v2 reste gelé.
+  cours de même avis d'une même université, à la place du %, et choisit lequel montrer quand elle n'a que des équivalences faibles. Le %
+  affiché ne change pas : le critère v2 reste gelé.
+- **Pas d'ordre du moteur entre les universités** (choix de l'utilisateur). Pour un même cours de Poly et l'avis « moyenne », l'ordre suit
+  l'autre juge dans 86 % des cas contre 69 % à l'intérieur d'une université, mais 70 % contre 66 % entre deux universités. Les universités
+  gardent donc l'ordre du %, avec tous les filtres. Un cours faible en français n'est remplacé que par un autre en français : sinon,
+  l'université disparaîtrait du filtre « en français ».
 - **Ce qui se vérifie à part.** Crédits, niveau, langue, préalables et laboratoires ne changent pas la probabilité, et une bonne
   ressemblance ne les rachète pas. Ce qui n'est pas publié est dit manquant. Hors de l'ECTS et de la règle publiée par trois universités
   de Corée, les crédits sont « non comparables ».

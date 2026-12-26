@@ -51,7 +51,8 @@ flowchart LR
   « Non disponible », avec la preuve de la recherche dans [`data/preuves/`](data/preuves).
 - **Reproductible.** Le modèle (all-MiniLM-L6-v2) tourne en local et le critère est gelé par empreinte.
 - **Un moteur mesuré.** [`pipeline/appariement/`](pipeline/appariement) estime la chance que des juges voient une équivalence, et dit
-  pourquoi. Il range les paires de même avis ; il n'en publie aucune. Ses mesures : [`BANC.md`](data/appariement/BANC.md).
+  pourquoi. Il range les cours de même avis d'une même université ; il n'en publie aucun. Ses mesures :
+  [`BANC.md`](data/appariement/BANC.md).
 
 ## Étude de cas : un résultat faux, trouvé et corrigé
 

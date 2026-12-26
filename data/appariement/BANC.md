@@ -117,12 +117,23 @@ Mesurée sur les paires lues par deux juges : après le premier avis, le second 
 
 ## Ordre à avis égal
 
-Le site range les cours par avis, puis par %. À avis retenu égal, le cours que l’autre juge a trouvé meilleur devrait passer devant.
+Le site range les cours par avis. À avis retenu égal, le cours que l’autre juge a trouvé meilleur devrait passer devant.
 
 | Avis retenu | Paires | AUC du % | AUC du moteur |
 | --- | ---: | ---: | ---: |
 | Moyenne | 1269 | 0,599 | 0,670 |
 | Faible | 989 | 0,568 | 0,695 |
+
+Pour un même cours de Poly, deux cours de même avis que l’autre juge départage : part mise dans le bon ordre.
+
+| Avis retenu | Duels | Par le % | Par le moteur |
+| --- | ---: | ---: | ---: |
+| Moyenne, dans une même université | 67 | 68,7 % | 85,8 % |
+| Moyenne, entre deux universités | 3803 | 65,6 % | 69,9 % |
+| Faible, dans une même université | 45 | 60,0 % | 77,8 % |
+| Faible, entre deux universités | 3178 | 57,9 % | 72,6 % |
+
+Le site suit le moteur dans une même université, et garde le % pour ranger les universités entre elles.
 
 ## Par langue, région et longueur de texte
 
@@ -186,15 +197,15 @@ Où regarder d’abord : ce que le moteur croit bon et que les juges refusent, p
 
 ## Temps de calcul
 
-Sur la machine qui a écrit ce rapport, vecteurs déjà gardés dans `data/raw/vecteurs` ; 29 s en tout. Aucun appel payant.
+Sur la machine qui a écrit ce rapport, vecteurs déjà gardés dans `data/raw/vecteurs` ; 18 s en tout. Aucun appel payant.
 
 | Étape | Secondes |
 | --- | ---: |
-| Corpus et signaux de toutes les paires | 18,7 |
-| Validation croisée | 1,8 |
+| Corpus et signaux de toutes les paires | 11,4 |
+| Validation croisée | 1,1 |
 | Modèle final | 0,1 |
-| Avant et après | 6,0 |
-| Rappel | 0,3 |
-| Ablations | 1,7 |
-| Hors des paires lues | 0,2 |
+| Avant et après | 3,8 |
+| Rappel | 0,2 |
+| Ablations | 1,0 |
+| Hors des paires lues | 0,1 |
 | Tranches et erreurs | 0,1 |

@@ -242,7 +242,7 @@ const experts = lus.filter((e, i) => categorie({ probabilite: prob[i], obstacles
 l.push(`${experts.length} paires (${pc(experts.length / lus.length)}) opposent les juges entre eux, ou les juges au moteur : à faire lire par une personne d’abord.`, '');
 
 l.push('## Ordre à avis égal', '');
-l.push('Le site range les cours par avis, puis par %. À avis retenu égal, le cours que l’autre juge a trouvé meilleur devrait passer devant.');
+l.push('Le site range les cours par avis. À avis retenu égal, le cours que l’autre juge a trouvé meilleur devrait passer devant.');
 tableauMd(
   ['Avis retenu', 'Paires', 'AUC du %', 'AUC du moteur'],
   ([[2, 'Moyenne'], [1, 'Faible']] as const).map(([g, nom]) => {
@@ -251,6 +251,33 @@ tableauMd(
     return [nom, String(ids.length), f(auc(mieux, ids.map((i) => notesAvant[i]))), f(auc(mieux, ids.map((i) => prob[i])))];
   }),
 );
+
+// Le même cours de Poly, le même avis retenu, et un autre juge qui préfère un des deux : la note le met-elle devant ?
+const duels = lus.flatMap((e, i) => (e.avis.length === 2 && (e.gain === 2 || e.gain === 1) ? [{ i, e, haut: Math.max(...e.avis) }] : []));
+const devant = (a: number, b: number): number => (a > b ? 1 : a === b ? 0.5 : 0);
+const lignesDuels = ([[2, 'Moyenne'], [1, 'Faible']] as const).flatMap(([g, nom]) =>
+  ([[true, 'dans une même université'], [false, 'entre deux universités']] as const).map(([meme, ou]) => {
+    let n = 0;
+    let avec = 0;
+    let sans = 0;
+    const duMemeAvis = duels.filter((d) => d.e.gain === g);
+    for (const p of new Set(duMemeAvis.map((d) => d.e.p))) {
+      const liste = duMemeAvis.filter((d) => d.e.p === p);
+      for (const bon of liste) {
+        for (const autre of liste) {
+          if (bon.haut <= autre.haut || (universites[bon.e.h] === universites[autre.e.h]) !== meme) continue;
+          n++;
+          sans += devant(notesAvant[bon.i], notesAvant[autre.i]);
+          avec += devant(prob[bon.i], prob[autre.i]);
+        }
+      }
+    }
+    return [`${nom}, ${ou}`, String(n), pc(sans / n), pc(avec / n)];
+  }),
+);
+l.push('Pour un même cours de Poly, deux cours de même avis que l’autre juge départage : part mise dans le bon ordre.');
+tableauMd(['Avis retenu', 'Duels', 'Par le %', 'Par le moteur'], lignesDuels);
+l.push('Le site suit le moteur dans une même université, et garde le % pour ranger les universités entre elles.', '');
 
 l.push('## Par langue, région et longueur de texte', '');
 l.push('Le moteur est-il aussi bon partout ? (Universités jamais vues.)');
