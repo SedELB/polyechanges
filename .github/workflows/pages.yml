@@ -34,7 +34,7 @@ jobs:
       - run: npm run typecheck
       # Le site est servi sous /<dépôt>/ : base href de la publication. Le routage par hash évite les 404 au rechargement.
       - run: npm run build -w web -- --base-href "/${{ github.event.repository.name }}/"
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: web/dist/web/browser
 
