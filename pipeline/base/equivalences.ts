@@ -7,7 +7,7 @@ interface LigneEquivalent extends Omit<Equivalent, 'langues' | 'horsListe' | 'ti
   langues: string | null;
   horsListe: number;
   titreSeul: number;
-  compatibilite: number | null;
+  ordre: number | null;
 }
 
 export function resumeEquivalences(db: Base): CoursPolyResume[] {
@@ -25,10 +25,10 @@ export function resumeEquivalences(db: Base): CoursPolyResume[] {
 }
 
 const COLONNES = `u.id AS universite, c.code, c.titre, c.credits, c.heures, c.niveau, c.langues, c.lien, l.avis, l.raison,
-  round(l.pourcentage) AS pourcentage, l.hors_liste AS horsListe, l.titre_seul AS titreSeul, l.compatibilite`;
+  round(l.pourcentage) AS pourcentage, l.hors_liste AS horsListe, l.titre_seul AS titreSeul, coalesce(l.ordre, l.compatibilite) AS ordre`;
 const JOINTURE = 'FROM liens l JOIN cours c ON c.id = l.cours JOIN universites u ON u.id = c.universite WHERE l.sigle = ?';
 
-const versEquivalent = ({ langues, horsListe, titreSeul, compatibilite: _, ...l }: LigneEquivalent): Equivalent => ({
+const versEquivalent = ({ langues, horsListe, titreSeul, ordre: _, ...l }: LigneEquivalent): Equivalent => ({
   ...l,
   code: codeAffiche(l.code),
   ...(langues && { langues: langues.split(',') as ('en' | 'fr')[] }),
@@ -40,10 +40,10 @@ const versEquivalent = ({ langues, horsListe, titreSeul, compatibilite: _, ...l 
  * Le moteur ne range que les cours d'une même université et d'un même groupe : c'est là qu'il fait mieux que le %. Les
  * universités gardent leurs places : leurs cours les échangent entre eux.
  */
-export function rangerDansChaqueUniversite<T extends Pick<LigneEquivalent, 'universite' | 'compatibilite'>>(lignes: readonly T[], groupe: (l: T) => string): T[] {
+export function rangerDansChaqueUniversite<T extends Pick<LigneEquivalent, 'universite' | 'ordre'>>(lignes: readonly T[], groupe: (l: T) => string): T[] {
   const cle = (l: T): string => `${l.universite}/${groupe(l)}`;
   const files = new Map<string, T[]>();
-  for (const l of [...lignes].sort((a, b) => (b.compatibilite ?? 0) - (a.compatibilite ?? 0))) files.set(cle(l), [...(files.get(cle(l)) ?? []), l]);
+  for (const l of [...lignes].sort((a, b) => (b.ordre ?? 0) - (a.ordre ?? 0))) files.set(cle(l), [...(files.get(cle(l)) ?? []), l]);
   return lignes.map((l) => files.get(cle(l))!.shift()!);
 }
 

@@ -1,0 +1,116 @@
+{
+  "methode": "Pour chaque cours de Poly, les textes complets des deux cours de même avis, lus l’un à côté de l’autre par une seule IA (Claude Opus 5.6), qui a aussi écrit le moteur et connaissait son ordre. Le cours qui couvre le plus de sujets du cours de Poly passe devant. Ces 10 cas ont été choisis parce que les raisons des juges laissaient croire que le moteur mettait devant un cours moins complet ; 3 lui donnent finalement raison. Sert seulement à ranger deux cours de même avis : aucun avis ne change.",
+  "lueLe": "2026-12-25",
+  "paires": [
+    {
+      "sigle": "IND8137A",
+      "universite": "universita-di-bologna-it",
+      "devant": "91252",
+      "derriere": "73412",
+      "raison": "Équipe, étude de marché, plan d’affaires, plan financier et sources de financement ; l’autre s’en tient au profil des entrepreneurs, aux idées et aux organismes d’appui.",
+      "empreintes": {
+        "devant": "35ea65e6d34d2390",
+        "derriere": "94a38ae36735a4f6"
+      }
+    },
+    {
+      "sigle": "INF1015",
+      "universite": "lut-university-fi",
+      "devant": "CT30A1600",
+      "derriere": "CT60A2450",
+      "raison": "Donné en C++, le langage du cours de Poly, avec la gestion de la mémoire et les conversions de types ; l’autre est en Java.",
+      "empreintes": {
+        "devant": "d11b0d9c3a7f1116",
+        "derriere": "e11e888f743487fc"
+      }
+    },
+    {
+      "sigle": "INF1015",
+      "universite": "grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr",
+      "devant": "4MMPOO",
+      "derriere": "4MMCXX",
+      "raison": "Héritage, polymorphisme, collections et exceptions, mais en Java ; l’autre est en C++, avec seulement la surcharge d’opérateurs et les classes génériques.",
+      "empreintes": {
+        "devant": "aa2527229f99dcce",
+        "derriere": "5574ddc5539fe591"
+      }
+    },
+    {
+      "sigle": "INF2010",
+      "universite": "nanyang-technological-university-sg",
+      "devant": "IE2108",
+      "derriere": "SC1007",
+      "raison": "Tris, arbres binaires de recherche, graphes et leurs algorithmes ; l’autre n’a ni tri ni graphe.",
+      "empreintes": {
+        "devant": "12b0fffda1d3f2f7",
+        "derriere": "0a9976e8f445c69d"
+      }
+    },
+    {
+      "sigle": "INF2010",
+      "universite": "grenoble-inp-polytech-grenoble-fr",
+      "devant": "KAIN6M08",
+      "derriere": "KAIN5M07",
+      "raison": "Arbres de recherche, arbres équilibrés, graphes et leurs algorithmes ; l’autre s’arrête au tri par insertion, aux tables de hachage et aux arbres.",
+      "empreintes": {
+        "devant": "11ddf13be37d9629",
+        "derriere": "b36ca160eb552bb0"
+      }
+    },
+    {
+      "sigle": "INF2610",
+      "universite": "indian-institute-of-technology-guwahati-iit-guwahati-in",
+      "devant": "CS2103",
+      "derriere": "CS343",
+      "raison": "Tous les sujets de l’autre, avec la communication entre processus, les problèmes classiques de synchronisation et l’ordonnancement temps réel.",
+      "empreintes": {
+        "devant": "3484e896926f450e",
+        "derriere": "8102baaecd91ae43"
+      }
+    },
+    {
+      "sigle": "INF3405",
+      "universite": "grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr",
+      "devant": "4PUIISEC",
+      "derriere": "3PMERES1",
+      "raison": "Ethernet, routage, TCP et UDP, avec 15 h de laboratoire ; l’autre traite aussi des communications numériques et ne nomme ni Ethernet ni le routage.",
+      "empreintes": {
+        "devant": "7c9bdcdd3891778a",
+        "derriere": "6efc4e67fc121e66"
+      }
+    },
+    {
+      "sigle": "INF8245AE",
+      "universite": "ecole-polytechnique-federale-epf-lausanne-ch",
+      "devant": "EE-411",
+      "derriere": "CS-433",
+      "raison": "Maximum de vraisemblance, estimation bayésienne, boosting, bagging et théorie de l’apprentissage en plus de la régression, des SVM et des réseaux.",
+      "empreintes": {
+        "devant": "87f6f72fefdf9ff2",
+        "derriere": "044afc68ed9f1034"
+      }
+    },
+    {
+      "sigle": "LOG2440",
+      "universite": "lut-university-fi",
+      "devant": "CT70A9800",
+      "derriere": "CT30A2910",
+      "raison": "Programmation du client et du serveur, données et tests ; l’autre reste dans le navigateur.",
+      "empreintes": {
+        "devant": "68c2a70c0237d7ce",
+        "derriere": "29b2db2303e6f724"
+      }
+    },
+    {
+      "sigle": "MTH8211",
+      "universite": "inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr",
+      "devant": "N9EN20",
+      "derriere": "N6EN04A",
+      "raison": "Matrices creuses, calcul parallèle et éléments finis ; l’autre couvre les moindres carrés et les valeurs propres, sur des matrices denses.",
+      "empreintes": {
+        "devant": "ba5dff72df754e65",
+        "derriere": "b6ff44ccb6e62cbe"
+      }
+    }
+  ]
+}

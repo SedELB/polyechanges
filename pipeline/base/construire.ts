@@ -134,7 +134,7 @@ function remplirLiens(db: Base, universite: string): void {
   const cours = new Map(
     (db.prepare('SELECT code, id FROM cours WHERE universite = ?').all(universite) as { code: string; id: number }[]).map((c) => [c.code, c.id]),
   );
-  const lien = db.prepare('INSERT INTO liens VALUES (@sigle, @cours, @pourcentage, @avis, @raison, @reluLe, @horsListe, @plusProche, @titreSeul, @compatibilite)');
+  const lien = db.prepare('INSERT INTO liens VALUES (@sigle, @cours, @pourcentage, @avis, @raison, @reluLe, @horsListe, @plusProche, @titreSeul, @compatibilite, @ordre)');
   const notion = db.prepare('INSERT OR IGNORE INTO notions VALUES (?, ?, ?)');
   const lienNotion = db.prepare('INSERT INTO liens_notions VALUES (?, ?, ?, ?)');
   for (const c of lirePubliees(universite).correspondances) {
@@ -151,6 +151,7 @@ function remplirLiens(db: Base, universite: string): void {
       plusProche: c.plusProche ? 1 : 0,
       titreSeul: c.titreSeul ? 1 : 0,
       compatibilite: c.compatibilite ?? null,
+      ordre: c.ordre ?? null,
     });
     for (const [liste, couverte] of [[c.notionsCouvertes, 1], [c.notionsManquantes, 0]] as const) {
       for (const n of liste) {

@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { abreger, estPubliee, FICHIERS, type Correspondance, type FichierCorrespondances, type FichierOptions, SEUIL_PUBLICATION } from '../../../shared/mvp/index.js';
+import { appliquerComparaisons, lireComparaisons } from '../../appariement/comparaisons.js';
 import { chargerCollectes, chargerPoly, coursLus, polyLus } from '../../appariement/corpus.js';
 import { lireMoteur, probabiliteDe } from '../../appariement/moteur.js';
 import { comparerNotions } from '../../appariement/ressemblances.js';
@@ -122,6 +123,7 @@ async function main(): Promise<void> {
   const ressemblances = await comparerNotions(compares, tous.map((h) => h.textes), embedder);
   // Le moteur range les paires de même avis ; il n'en publie aucune et ne change aucun avis.
   const moteur = lireMoteur();
+  const { paires: comparaisons } = lireComparaisons();
   const signaux = await calculerSignaux(polyLus(compares, pageCours), tous, ressemblances, embedder);
   const rangPoly = new Map(compares.map((p, i) => [p.sigle, i]));
   const rangHote = new Map(tous.map((h, i) => [`${h.universite} ${h.id}`, i]));
@@ -141,9 +143,8 @@ async function main(): Promise<void> {
       critere.params.nearSynonyms,
     );
     const hotes = new Map(comparables.cours.map((h) => [h.id, h]));
-    const relues = ajouterRelectures(c.universite, calculees, relecture, (sigle, id) =>
-      empreintePaire({ poly: pageCours.get(sigle)!.description ?? '', hote: hotes.get(id)! }),
-    );
+    const empreinteDe = (sigle: string, id: string): string => empreintePaire({ poly: pageCours.get(sigle)!.description ?? '', hote: hotes.get(id)! });
+    const relues = ajouterRelectures(c.universite, calculees, relecture, empreinteDe);
     const deTitres = pairesDeTitres(
       c.universite,
       c.cours.map((h) => ({ code: h.code, titre: h.titre, charge: { credits: h.credits, heures: h.heures }, decrit: h.description !== null })),
@@ -152,7 +153,13 @@ async function main(): Promise<void> {
     );
     const toutes = marquerPlusProches([...relues, ...deTitres], await proximites(compares, comparables.cours, embedder));
     const publiees = [...toutes, ...pairesReprises(toutes, charges, titres)].filter(estPubliee);
-    const correspondances = publiees.filter((x) => x.relecture !== null).map((x) => ({ ...x, ...compatibilite(c.universite, x) }));
+    const { paires: correspondances, perimees } = appliquerComparaisons(
+      c.universite,
+      publiees.filter((x) => x.relecture !== null).map((x) => ({ ...x, ...compatibilite(c.universite, x) })),
+      comparaisons,
+      empreinteDe,
+    );
+    for (const p of perimees) console.warn(`${c.universite} : comparaison ${p.sigle} ${p.devant}/${p.derriere} laissée de côté, une description a changé`);
     const nonRelues = publiees.length - correspondances.length;
     const ecrirePaires = (chemin: string, paires: Correspondance[]): void => {
       const fichier: FichierCorrespondances = { universite: c.universite, critere: CRITERE, calculeLe, correspondances: paires };

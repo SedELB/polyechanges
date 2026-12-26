@@ -82,6 +82,7 @@ CREATE TABLE liens (
   plus_proche INTEGER NOT NULL DEFAULT 0,  -- 1 : pas un équivalent, mais ce que l'université a de plus proche
   titre_seul  INTEGER NOT NULL DEFAULT 0,  -- 1 : une description manque, seuls les titres ont été comparés
   compatibilite REAL CHECK (compatibilite BETWEEN 0 AND 1),  -- chance que des juges y voient une équivalence, selon le moteur ; jamais un avis de Poly ; NULL : pas calculée
+  ordre REAL,  -- remplace compatibilite pour ranger, quand deux cours ont été comparés directement ; NULL sinon
   PRIMARY KEY (sigle, cours)
 ) STRICT;
 CREATE INDEX liens_par_cours ON liens(cours);
@@ -99,7 +100,7 @@ CREATE TABLE liens_notions (
 -- Les équivalents d'un cours de Poly, du meilleur au moins bon : SELECT * FROM equivalents WHERE sigle = 'INF2010';
 CREATE VIEW equivalents AS
 SELECT l.sigle, p.titre AS titre_poly, u.pays, u.nom AS universite, u.id AS id_universite, c.code, c.titre,
-       c.credits, c.heures, c.niveau, c.langues, c.lien, l.avis, l.raison, l.pourcentage, l.hors_liste, l.compatibilite
+       c.credits, c.heures, c.niveau, c.langues, c.lien, l.avis, l.raison, l.pourcentage, l.hors_liste, l.compatibilite, l.ordre
 FROM liens l
 JOIN cours_poly p ON p.sigle = l.sigle
 JOIN cours c ON c.id = l.cours

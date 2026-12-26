@@ -40,6 +40,16 @@ describe('ordre à avis égal, avec le moteur', () => {
     expect(liste.sort(comparerPaires).map((p) => p.coursHote)).toEqual(['a', 'b', 'c', 'd', 'e']);
   });
 
+  it('une comparaison directe passe avant la compatibilité, jamais avant l’avis ni la liste des cours donnés', () => {
+    const liste = [
+      { ...paire(50, 'moyenne', 'c'), compatibilite: 0.9 },
+      { ...paire(50, 'moyenne', 'b'), compatibilite: 0.2, ordre: 0.9005 },
+      { ...paire(50, 'moyenne', 'd'), compatibilite: 0.2, ordre: 0.99, horsListe: true as const },
+      { ...paire(50, 'elevee', 'a'), compatibilite: 0.1 },
+    ];
+    expect(liste.sort(comparerPaires).map((p) => p.coursHote)).toEqual(['a', 'b', 'c', 'd']);
+  });
+
   it('range comme avant les fichiers écrits sans compatibilité', () => {
     expect([paire(30, 'moyenne', 'b'), paire(60, 'moyenne', 'a')].sort(comparerPaires).map((p) => p.coursHote)).toEqual(['a', 'b']);
   });
