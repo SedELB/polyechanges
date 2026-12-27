@@ -1,25 +1,28 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Injector, signal, viewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, effect, ElementRef, inject, Injector, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { QUI_DECIDE } from '@shared/mvp';
 import { Icone } from '../commun/icone';
 import { MessagesService } from '../commun/messages';
-import { SourceLien } from '../commun/source';
 import { donneesDe, lecture } from '../commun/lecture';
 import { CompteService } from '../compte/compte';
 import { composer, nouvelleDemande, separer, titres } from '../compte/modele';
 import { cleFichier, FichiersService } from '../demande/fichiers';
 import { DonneesService } from '../donnees/donnees';
-import { Reseau } from '../mouvement/reseau';
+import { Reseau, tracerBranche } from '../mouvement/reseau';
 import { DossierService } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 import { ETAPES } from './etapes';
 
+/** Sous le titre, et le rayon du virage quand la ligne longe la marge. */
+const SOUS_TITRE = 18;
+const VIRAGE = 12;
+const CRAN = 10;
+
 /** Page d'accueil : ce que fait l'outil, « Commencer » ou « Reprendre » là où on s'était arrêté, et la fin quand tout est prêt. */
 @Component({
   selector: 'app-accueil',
-  imports: [NgTemplateOutlet, RouterLink, Icone, Reseau, SourceLien],
+  imports: [NgTemplateOutlet, RouterLink, Icone, Reseau],
   templateUrl: './accueil.html',
   styleUrl: './accueil.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,9 +36,8 @@ export class EtapeAccueil {
   protected readonly compte = inject(CompteService);
 
   protected readonly etapes = ETAPES;
-  protected readonly quiDecide = QUI_DECIDE;
-  protected readonly entame = computed(() => this.parcours.profil().programme !== null || this.dossier.faites().size > 0);
   private readonly guide = inject(GuideService);
+  protected readonly entame = this.guide.entame;
   private readonly routeur = inject(Router);
   private readonly injecteur = inject(Injector);
   /** Là où l'étudiant s'était arrêté ; sinon la première étape qui reste à faire. */
@@ -58,7 +60,20 @@ export class EtapeAccueil {
   protected readonly occupe = signal(false);
   protected readonly faites = this.guide.faites;
 
+  private readonly scene = viewChild.required<ElementRef<HTMLElement>>('scene');
+  /** Le tracé suit la mise en page : il est mesuré, et repris quand elle change. */
+  protected readonly ligne = signal<{ trace: string; x: number; y: number } | null>(null);
+
   constructor() {
+    const fin = inject(DestroyRef);
+    afterNextRender(() => {
+      const scene = this.scene().nativeElement;
+      const Observateur = scene.ownerDocument.defaultView?.ResizeObserver;
+      if (!Observateur) return;
+      const suivi = new Observateur(() => this.ligne.set(this.mesurer(scene)));
+      for (const e of [scene, ...scene.querySelectorAll('h1, app-reseau')]) suivi.observe(e);
+      fin.onDestroy(() => suivi.disconnect());
+    });
     effect(() => {
       if (!this.aLire() || this.guide.dossiers()) return;
       import('../demande/dossiers').then(
@@ -71,6 +86,26 @@ export class EtapeAccueil {
         () => undefined,
       );
     });
+  }
+
+  /** Côte à côte, la ligne souligne le titre puis file en diagonale dans les bandes ; l'un sous l'autre, elle longe la marge. */
+  private mesurer(scene: HTMLElement): { trace: string; x: number; y: number } | null {
+    const titre = scene.querySelector<HTMLElement>('h1');
+    const bandes = scene.querySelector<HTMLElement>('.bandes');
+    const gare = scene.querySelector('.gare')?.getBoundingClientRect();
+    if (!titre || !bandes || !gare) return null;
+    const cadre = scene.getBoundingClientRect();
+    const [xGare, yGare] = [gare.left - cadre.left, gare.top - cadre.top + gare.height / 2];
+    if (bandes.offsetLeft > 0) {
+      const [x, sous] = [titre.offsetLeft + 7, titre.offsetTop + titre.offsetHeight + SOUS_TITRE];
+      // Presque à la même hauteur : une ligne droite plutôt qu'un petit cran.
+      const y = Math.abs(yGare - sous) <= CRAN ? yGare : sous;
+      const tour = bandes.offsetLeft + bandes.offsetWidth / 2 - Math.abs(yGare - y) / 2;
+      return { trace: tracerBranche(x, y, tour, yGare, xGare + 4), x, y };
+    }
+    const [x, y] = [titre.offsetLeft / 2, titre.offsetTop + SOUS_TITRE];
+    const r = Math.min(VIRAGE, xGare - x);
+    return { trace: `M${x} ${y}V${yGare - r}Q${x} ${yGare} ${x + r} ${yGare}H${xGare + 4}`, x, y };
   }
 
   private readonly apercu = lecture(

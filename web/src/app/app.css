@@ -4,46 +4,22 @@
   min-height: 100vh;
 }
 
-main {
-  flex: 1;
-  padding-top: var(--e2);
+/* Sans les étapes, pas de barre en bas du téléphone : rien ne lui garde de place. */
+:host(.sans-etapes) {
+  --h-barre: 0rem;
 }
 
-/* Tes choix, et la visite de l'écran au bout de la ligne. */
+main {
+  flex: 1;
+}
+
+/* Tes universités, quand il y en a plusieurs : le haut de la bannière. */
 .rappel {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: var(--e2);
+  background: var(--etape);
 }
 
 .rappel app-fil {
-  flex: 1;
   min-width: 0;
-}
-
-.rappel app-visite {
-  flex: none;
-  /* Sans choix, la ligne est plus basse que le bouton : il ne pousse rien. */
-  height: 0;
-}
-
-/* Sur téléphone, « Mon trajet » est dans le menu du profil. */
-.trajet {
-  display: none;
-}
-
-@media (min-width: 48em) {
-  .trajet {
-    display: inline-flex;
-    flex: none;
-    /* Comme « Visite » : il ne pousse rien quand la ligne est vide. */
-    margin-bottom: calc(-1 * var(--cible));
-    padding-inline: var(--e3);
-    border-color: transparent;
-    background: none;
-    color: var(--primaire);
-  }
 }
 
 main:focus {
@@ -78,36 +54,61 @@ main:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--e3);
+  gap: 0;
   min-height: 3.5rem;
 }
 
 .marque {
   display: inline-flex;
   align-items: center;
+  gap: var(--e2);
   min-height: var(--cible);
   color: var(--encre);
   font-size: var(--t-sous-titre);
-  font-weight: 700;
+  font-stretch: var(--etroite);
+  font-weight: var(--gras-titre);
   text-decoration: none;
+}
+
+.marque img {
+  width: 1.75rem;
+  height: 1.75rem;
+  transition: rotate var(--d-moyen) var(--entree);
+}
+
+/* L'avion du logo relève le nez. */
+.marque:hover img {
+  rotate: -8deg;
 }
 
 .equivalences {
   display: inline-flex;
   align-items: center;
   min-height: var(--cible);
-  margin-left: auto;
+  padding-inline: var(--e2);
+  border-radius: var(--r-controle);
   color: var(--encre);
+  font-size: var(--t-petit);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background var(--d-court) var(--entree);
+}
+
+.equivalences:hover {
+  background: color-mix(in srgb, var(--encre) 8%, transparent);
 }
 
 .equivalences.active {
   font-weight: 700;
-  text-decoration-thickness: 3px;
-  text-decoration-color: var(--echange);
+  box-shadow: inset 0 -3px 0 var(--etape);
+  border-radius: 0;
 }
 
-.marque:hover {
-  text-decoration: underline;
+/* À droite, les outils : un lien, deux icônes, le profil. */
+.outils {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
 }
 
 /* Le soleil se lève, la lune se lève. */
@@ -142,60 +143,88 @@ main:focus {
   }
 }
 
+/*
+ * Les étapes : des pastilles reliées, le titre dessous. La ligne passe d'une couleur à l'autre en dégradé, et au gris après l'étape
+ * ouverte. Chaque pastille porte les deux moitiés de trait qui la touchent ; elles se rejoignent sur la couleur du milieu.
+ */
 .etapes {
   display: none;
 }
 
 .etapes ol {
-  position: relative;
   display: flex;
-  gap: var(--e1);
 }
 
-/* Le bas de l'en-tête est la ligne du parcours : elle se remplit d'une étape faite à l'autre. */
 .etapes li {
+  --avant: var(--ligne);
+  --ici: var(--ligne);
+  --apres: var(--ligne);
+
   position: relative;
 }
 
+.etapes li::before,
 .etapes li::after {
   content: '';
   position: absolute;
+  top: calc(var(--e3) + 0.78125rem);
+  height: 0.1875rem;
+}
+
+/* À l'arrivée, la ligne se trace de gauche à droite et pose ses pastilles. */
+.etapes li::before,
+.etapes li::after {
+  transform-origin: left;
+  animation: allonge var(--d-court) calc(var(--d-moyen) + var(--i) * 3 * var(--pas)) var(--entree) backwards;
+}
+
+.etapes li > a {
+  animation: releve var(--d-ressort) calc(var(--d-court) + var(--i) * 3 * var(--pas)) var(--arrivee) backwards;
+}
+
+.numero app-icone {
+  animation: pose var(--d-ressort) var(--ressort);
+}
+
+.etapes li::before {
   left: 0;
-  right: calc(-1 * var(--e1));
-  bottom: 0;
-  height: 0.25rem;
-  background:
-    linear-gradient(var(--primaire), var(--primaire)) left / 0 100% no-repeat,
-    color-mix(in srgb, var(--primaire) 20%, transparent);
-  transition: background-size var(--d-trace) var(--course);
+  right: calc(50% + 1.125rem);
+  background: linear-gradient(90deg, color-mix(in oklab, var(--avant), var(--ici)), var(--ici));
 }
 
-.etapes li:last-child::after {
+.etapes li::after {
+  left: calc(50% + 1.125rem);
   right: 0;
+  background: linear-gradient(90deg, var(--ici), color-mix(in oklab, var(--ici), var(--apres)));
 }
 
-.etapes .fait::after {
-  background-size: 100% 100%, auto;
+.etapes li:first-child::before,
+.etapes li:last-child::after {
+  display: none;
 }
 
 .etapes a {
-  display: flex;
-  align-items: center;
-  gap: var(--e2);
-  height: 4rem;
-  padding-inline: var(--e2);
-  color: var(--encre);
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--e1);
+  height: var(--h-tete);
+  padding: var(--e3) var(--e1) 0;
+  color: var(--secondaire);
+  font-size: var(--t-petit);
+  line-height: 1.2;
   text-decoration: none;
-  transition: background var(--d-court) var(--entree);
+  white-space: nowrap;
+  transition: color var(--d-court) var(--entree);
 }
 
 .etapes a:hover {
-  background: color-mix(in srgb, var(--encre) 6%, transparent);
+  color: var(--encre);
 }
 
 .etapes a.active {
-  box-shadow: inset 0 -6px 0 var(--echange);
-  font-weight: 600;
+  color: var(--encre);
+  font-weight: 700;
 }
 
 .etapes a:active .numero {
@@ -203,52 +232,67 @@ main:focus {
 }
 
 .numero {
-  display: none;
+  display: grid;
   place-items: center;
-  width: var(--e5);
-  height: var(--e5);
+  width: 1.75rem;
+  height: 1.75rem;
   border: 2px solid var(--contour);
   border-radius: 50%;
-  font-size: var(--t-petit);
-  font-weight: 600;
+  color: var(--encre);
+  font-weight: 700;
   line-height: 1;
   transition:
     background var(--d-court) var(--entree),
     border-color var(--d-court) var(--entree),
+    box-shadow var(--d-moyen) var(--entree),
     scale var(--d-ressort) var(--ressort);
 }
 
 .etapes a:hover .numero {
-  border-color: var(--primaire);
-  scale: 1.12;
+  border-color: var(--encre);
 }
 
-.etapes a.active .numero {
-  border-color: var(--echange);
-  outline: 3px solid color-mix(in srgb, var(--echange) 24%, transparent);
-}
-
+/* Faite ou ouverte : la pastille prend la couleur de son étape. */
+.etapes a.active .numero,
 .fait .numero {
-  border-color: var(--primaire);
-  background: var(--primaire);
-  color: var(--sur-primaire);
+  border-color: var(--etape);
+  background: var(--etape);
+  color: var(--sur-etape);
+}
+
+/* Celle où l'on est : un anneau autour. */
+.etapes a.active .numero {
+  box-shadow:
+    0 0 0 2px var(--fond),
+    0 0 0 4px var(--etape);
+}
+
+.fait a:not(.active) .numero {
   animation: pose var(--d-ressort) var(--ressort);
 }
 
-.etapes .fait a.active .numero {
-  background: var(--echange);
-  color: var(--surface);
-}
-
-.ferme a {
+.ferme .numero {
+  border-color: transparent;
+  background: var(--surface);
   color: var(--secondaire);
 }
 
-.ferme .numero {
-  border-style: dashed;
+/* Pas encore ouverte : elle se lit, mais ne réagit pas. */
+.ferme a,
+.barre .ferme {
+  cursor: not-allowed;
+}
+
+.ferme a:hover {
+  color: var(--secondaire);
+}
+
+.ferme a:hover .numero {
+  border-color: transparent;
 }
 
 .barre {
+  animation: monte var(--d-long) var(--arrivee) backwards;
   position: sticky;
   bottom: 0;
   z-index: 16;
@@ -282,47 +326,35 @@ main:focus {
 }
 
 .barre a.active {
-  box-shadow: inset 0 3px 0 var(--echange);
+  box-shadow: inset 0 4px 0 var(--etape);
   color: var(--encre);
   font-weight: 600;
 }
 
-.barre a.active app-icone {
-  scale: 1.1;
-  color: var(--echange);
-}
-
-/* Le train : il roule jusqu'à l'étape ouverte. Sans ancres dans le navigateur, la marque change simplement de place. */
+/* Sur téléphone, un trait roule jusqu'à l'étape ouverte. Sans ancres dans le navigateur, la marque change simplement de place. */
 @supports (anchor-name: --ancre) {
-  .etapes a.active,
   .barre a.active {
     box-shadow: none;
     anchor-name: --ici;
   }
 
-  .etapes ol::after,
   .barre::after {
     content: '';
     position: absolute;
     position-anchor: --ici;
     left: anchor(left, 0);
     right: anchor(right, 100%);
-    height: 0.375rem;
-    border-radius: var(--r-coche);
-    background: var(--echange);
+    height: 0.25rem;
+    background: var(--etape);
     transition:
+      background var(--d-moyen) var(--entree),
       left var(--d-ressort) var(--ressort-doux),
       right var(--d-ressort) var(--ressort-doux);
     pointer-events: none;
   }
 
-  .etapes ol::after {
-    bottom: 0;
-  }
-
   .barre::after {
     top: 0;
-    height: 0.25rem;
   }
 }
 
@@ -332,19 +364,29 @@ main:focus {
     top: 0;
   }
 
+  /* Le nom, les étapes, les outils : les deux côtés ont la même largeur dès qu'il y a la place, et les étapes sont au milieu. */
   .tete .page {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
     gap: var(--e2);
     min-height: var(--h-tete);
   }
 
-  .etapes {
-    display: block;
+  .marque {
+    justify-self: start;
   }
 
-  /* Six étapes, la page des équivalences et deux boutons tiennent sur une tablette. */
-  .etapes a {
-    padding-inline: var(--e1);
-    font-size: var(--t-petit);
+  .marque img {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .outils {
+    grid-column: 3;
+  }
+
+  .etapes {
+    display: block;
   }
 
   .barre {
@@ -352,23 +394,43 @@ main:focus {
   }
 }
 
-@media (min-width: 64em) {
-  .etapes a {
-    padding-inline: var(--e1);
-    font-size: inherit;
-  }
-
-  .numero {
-    display: grid;
+/* Dans le parcours, sur tablette et téléphone, la place manque : le logo remplace le nom, qui reste lu. */
+@media not all and (min-width: 64em) {
+  :host(:not(.sans-etapes)) .marque span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 
+@media (min-width: 64em) {
+  .marque {
+    font-size: var(--t-titre-3);
+  }
+
+  .etapes li {
+    min-width: 4.75rem;
+  }
+
+  .outils {
+    gap: var(--e1);
+  }
+}
+
+/* Des colonnes égales : les pastilles sont à la même distance l'une de l'autre. */
 @media (min-width: 80em) {
-  .tete .page {
-    gap: var(--e4);
+  .etapes li {
+    width: 6.25rem;
   }
 
   .etapes a {
-    padding-inline: var(--e3);
+    padding-inline: 0;
+  }
+
+  .equivalences {
+    margin-right: var(--e1);
+    font-size: inherit;
   }
 }

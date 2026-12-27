@@ -4,7 +4,7 @@ import type { CoursPolyResume, FichierEquivalences } from '@shared/mvp';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
 import { donneesDe, lecture } from '../commun/lecture';
-import { AVIS, HORS_LISTE } from '../correspondance/paire';
+import { AVIS, HORS_LISTE } from '../correspondance/avis';
 import { DonneesService, type Resultat } from '../donnees/donnees';
 import { Fluide } from '../mouvement/fluide';
 import { DossierService, nomPays } from '../parcours/dossier';

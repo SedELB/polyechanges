@@ -3,11 +3,12 @@ import { computed, Injectable, inject, signal } from '@angular/core';
 import { ParcoursService } from '../parcours/parcours';
 
 export const CLE_COULEUR = 'polyechanges.couleur';
+/** Les quatre couleurs de Poly (`data-couleur`, dans `styles.css`). Les identifiants restent ceux déjà gardés dans les navigateurs. */
 export const COULEURS = [
-  { id: 'bleu', nom: 'Bleu' },
-  { id: 'magenta', nom: 'Magenta' },
+  { id: 'magenta', nom: 'Rouge' },
+  { id: 'ambre', nom: 'Orange' },
   { id: 'vert', nom: 'Vert' },
-  { id: 'ambre', nom: 'Ambre' },
+  { id: 'bleu', nom: 'Bleu' },
 ] as const;
 export type Couleur = (typeof COULEURS)[number]['id'];
 

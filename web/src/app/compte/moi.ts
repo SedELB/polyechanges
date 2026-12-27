@@ -19,7 +19,7 @@ import { Rond } from './rond';
   imports: [Coordonnees, Depart, Etudes, Rond, RouterLink],
   template: `
     <div class="page">
-      <div class="qui">
+      <div class="qui banniere">
         <app-rond [grand]="true" />
         <div>
           <h1>Mes informations</h1>
@@ -31,20 +31,24 @@ import { Rond } from './rond';
       </div>
       <div class="cartes cascade">
         <section class="carte" aria-labelledby="t-coordonnees">
-          <h2 id="t-coordonnees">Coordonnées</h2>
+          <div class="entete">
+            <h2 id="t-coordonnees">Coordonnées</h2>
+            <p class="secondaire">Elles remplissent ton contrat d’études.</p>
+          </div>
           <app-coordonnees [facultatif]="true" />
-          <p class="petit secondaire">Elles remplissent ton contrat d’études.</p>
         </section>
-        <div class="colonne cascade">
-          <section class="carte" aria-labelledby="t-etudes">
-            <h2 id="t-etudes">Études</h2>
+        <section class="carte" aria-labelledby="t-etudes">
+          <h2 id="t-etudes">Études</h2>
+          @if (dossier.programme()) {
             <dl app-etudes></dl>
-            <div class="actions">
-              <a class="bouton" routerLink="/profil">{{ dossier.programme() ? 'Changer' : 'Choisir mon programme' }}</a>
-            </div>
-          </section>
-          <section class="carte" aria-labelledby="t-apparence">
-            <h2 id="t-apparence">Apparence</h2>
+            <p class="petit secondaire">Pour changer, passe par l’étape Profil.</p>
+          } @else {
+            <p class="secondaire">Ton programme et tes choix s’afficheront ici une fois l’étape Profil remplie.</p>
+          }
+        </section>
+        <section class="carte" aria-labelledby="t-apparence">
+          <h2 id="t-apparence">Apparence</h2>
+          <div class="reglages">
             <div class="champ">
               <label for="m-theme">Thème</label>
               <select id="m-theme" (change)="themes.choisir($any($event.target).value || null)">
@@ -61,28 +65,28 @@ import { Rond } from './rond';
                 }
               </select>
             </div>
-            <fieldset>
-              <legend>Ma couleur</legend>
-              @for (c of couleurs; track c.id) {
-                <label [attr.data-couleur]="c.id">
-                  <input type="radio" name="couleur" [value]="c.id" [checked]="c.id === identite.couleur()" (change)="identite.colorer(c.id)" />
-                  <span class="visuellement-cache">{{ c.nom }}</span>
-                </label>
-              }
-            </fieldset>
+          </div>
+          <fieldset>
+            <legend>Ma couleur</legend>
+            @for (c of couleurs; track c.id) {
+              <label [attr.data-couleur]="c.id">
+                <input type="radio" name="couleur" [value]="c.id" [checked]="c.id === identite.couleur()" (change)="identite.colorer(c.id)" />
+                <span class="visuellement-cache">{{ c.nom }}</span>
+              </label>
+            }
+          </fieldset>
+        </section>
+        @if (compte.possible) {
+          <section class="carte" aria-labelledby="t-compte">
+            <h2 id="t-compte">Compte</h2>
+            @if (compte.ouvert()) {
+              <app-depart [sortie]="sortie()" />
+            } @else {
+              <p>Avec un compte, tu retrouves ton plan partout.</p>
+              <div class="actions"><a class="bouton" routerLink="/connexion">Se connecter</a></div>
+            }
           </section>
-          @if (compte.possible) {
-            <section class="carte" aria-labelledby="t-compte">
-              <h2 id="t-compte">Compte</h2>
-              @if (compte.ouvert()) {
-                <app-depart [sortie]="sortie()" />
-              } @else {
-                <p>Avec un compte, tu retrouves ton plan partout.</p>
-                <div class="actions"><a class="bouton" routerLink="/connexion">Se connecter</a></div>
-              }
-            </section>
-          }
-        </div>
+        }
       </div>
     </div>
   `,
@@ -90,7 +94,7 @@ import { Rond } from './rond';
     .page {
       display: grid;
       gap: var(--e5);
-      padding-block: var(--e5) var(--e7);
+      padding-block: 0 var(--e7);
     }
 
     .qui {
@@ -104,12 +108,26 @@ import { Rond } from './rond';
       margin-left: auto;
     }
 
-    .cartes,
-    .colonne {
+    /* Le rond se détache de la bannière, même à sa couleur. */
+    .qui app-rond {
+      box-shadow: 0 0 0 3px var(--fond);
+    }
+
+    .cartes {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: var(--e5);
-      align-content: start;
+    }
+
+    .entete {
+      display: grid;
+      gap: var(--e1);
+    }
+
+    .reglages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+      gap: var(--e4);
     }
 
     .carte {
@@ -139,7 +157,6 @@ import { Rond } from './rond';
     }
 
     fieldset label {
-      --rond: var(--primaire);
       display: grid;
       place-items: center;
       width: var(--cible);
@@ -157,7 +174,7 @@ import { Rond } from './rond';
     }
 
     fieldset label:has(:checked) {
-      border-color: var(--rond);
+      border-color: var(--encre);
     }
 
     fieldset label:has(:focus-visible) {
@@ -171,18 +188,6 @@ import { Rond } from './rond';
       margin: 0;
       opacity: 0;
       cursor: pointer;
-    }
-
-    fieldset [data-couleur='magenta'] {
-      --rond: var(--echange);
-    }
-
-    fieldset [data-couleur='vert'] {
-      --rond: var(--succes);
-    }
-
-    fieldset [data-couleur='ambre'] {
-      --rond: var(--alerte);
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

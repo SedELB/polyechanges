@@ -5,9 +5,10 @@ import { CHARGE_ECHANGE, QUI_DECIDE, type Universite } from '@shared/mvp';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
 import { MessagesService } from '../commun/messages';
+import { annees } from '../commun/texte';
 import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
-import { avisRelecture, HORS_LISTE } from '../correspondance/paire';
+import { avisRelecture, HORS_LISTE } from '../correspondance/avis';
 import { ecartDeCharge } from '../grille/regles';
 import { DossiersService } from '../demande/dossiers';
 import { creditsRetenus, DossierService, type LigneBilan, nomPays } from '../parcours/dossier';
@@ -125,12 +126,14 @@ export class EtapeBilan {
     this.messages.dire(`${nom} retirée`, annuler);
   }
 
+  protected readonly annees = annees;
+
   /** Les plans en texte simple, à coller dans un courriel ou une demande. */
   private readonly texte = computed(() => {
     const d = this.dossier;
     return [
       'Plan d’échange',
-      `${d.programme()?.nom}, ${d.cohorte()?.id}, ${d.concentration()?.nom}`,
+      `${d.programme()?.nom}, ${annees(d.cohorte()?.id ?? '')}, ${d.concentration()?.nom}`,
       ...this.plans().flatMap((p) => [
         '',
         `${p.titre} : ${p.universite.nom}, ${p.lieu} (${p.credits} crédits de Poly)`,

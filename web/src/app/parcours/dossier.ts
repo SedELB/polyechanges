@@ -1,7 +1,7 @@
 import { computed, Injectable, inject, signal } from '@angular/core';
 import { CHARGE_ECHANGE, type Correspondance, type CoursHote, type CoursOffert, type FichierCoursHotes, type FichierCoursLibres } from '@shared/mvp';
 import { donneesDe, ensemble, type Lecture, lecture } from '../commun/lecture';
-import { languesOffertes } from '../correspondance/paire';
+import { languesOffertes } from '../correspondance/avis';
 import { DonneesService } from '../donnees/donnees';
 import { casesDe, type CoursAffiche, type GrilleAffichee, grilleAvecChoix } from '../grille/auChoix';
 import { choixDansLaGrille, totalCredits } from '../grille/regles';
@@ -280,9 +280,6 @@ export class DossierService {
       return { phrase: 'Coche au moins un cours « À faire en échange ».', vers: '/grille', libelle: 'Ouvrir ma grille' };
     return null;
   });
-
-  /** Les étapes qui attendent la grille : l'université se choisit avec assez de crédits à faire en échange. */
-  readonly fermees = computed<ReadonlySet<string>>(() => new Set(this.avantUniversite() ? ['universite'] : []));
 
   /** Les étapes déjà faites, par chemin. */
   readonly faites = computed<ReadonlySet<string>>(() => {

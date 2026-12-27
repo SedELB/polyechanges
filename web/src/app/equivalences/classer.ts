@@ -1,5 +1,5 @@
 import type { CoursPolyResume, Equivalent, FichierEquivalences } from '@shared/mvp';
-import { langueDuCours, NIVEAU } from '../correspondance/paire';
+import { langueDuCours, NIVEAU } from '../correspondance/avis';
 
 /** Un des cours choisis, dans une université. */
 export interface LigneClassee {

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { annees } from '../commun/texte';
 import { DossierService } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
 
@@ -13,18 +14,23 @@ import { GuideService } from '../parcours/guide';
     @if (dossier.concentration(); as k) {
       <div>
         <dt>Cheminement</dt>
-        <dd>{{ dossier.cohorte()?.id }}, {{ k.nom }}</dd>
+        <dd>{{ annees() }}, {{ k.nom }}</dd>
       </div>
       <div>
         <dt>En échange</dt>
         <dd>{{ dossier.creditsEchange() }} crédits</dd>
       </div>
     }
-    @if (guide.universites().length > 0) {
+    @if (guide.choix().length > 0) {
       <div>
         <dt>Universités</dt>
         @for (u of guide.universites(); track u.id) {
           <dd>{{ u.rang ? u.rang + ' : ' : '' }}{{ u.nom }}</dd>
+        } @empty {
+          <!-- Leurs noms arrivent : la place est déjà prise, rien ne se décale. -->
+          @for (id of guide.choix(); track id) {
+            <dd>{{ guide.rang(id) }} : …</dd>
+          }
         }
       </div>
     }
@@ -58,4 +64,6 @@ import { GuideService } from '../parcours/guide';
 export class Etudes {
   protected readonly dossier = inject(DossierService);
   protected readonly guide = inject(GuideService);
+  /** « A2024-H2025 » se dit « 2024-2025 », comme à l'étape Profil. */
+  protected readonly annees = computed(() => annees(this.dossier.cohorte()?.id ?? ''));
 }

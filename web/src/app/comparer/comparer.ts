@@ -10,6 +10,7 @@ import { MessagesService } from '../commun/messages';
 import { SourceLien } from '../commun/source';
 import { Compteur } from '../mouvement/compteur';
 import { DossierService, nomPays } from '../parcours/dossier';
+import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 
 /** Autant de colonnes qu'un téléphone peut encore montrer. */
@@ -35,6 +36,7 @@ export class Comparer {
   private readonly routeur = inject(Router);
   private readonly route = inject(ActivatedRoute);
   protected readonly dossier = inject(DossierService);
+  private readonly guide = inject(GuideService);
   protected readonly nomPays = nomPays;
   protected readonly max = MAX_COMPAREES;
 
@@ -58,6 +60,19 @@ export class Comparer {
       .sort((a, b) => nombre(b) - nombre(a) || a.nom.localeCompare(b.nom, 'fr'))
       .map((u) => ({ valeur: u.id, libelle: u.nom, detail: nomPays(u.pays) }));
   });
+
+  /** De quoi commencer : ses choix, puis les universités qui ont le plus d'équivalents. */
+  protected readonly suggestions = computed(() => {
+    const choix = this.guide.choix();
+    const rang = (id: string): number => (choix.includes(id) ? choix.indexOf(id) : MAX_COMPAREES);
+    return this.autres()
+      .filter((o) => choix.includes(o.valeur) || (this.equivalents(o.valeur)?.length ?? 0) > 0)
+      .sort((a, b) => rang(a.valeur) - rang(b.valeur))
+      .slice(0, MAX_COMPAREES);
+  });
+  protected comparerToutes(): void {
+    this.aller(this.suggestions().map((o) => o.valeur));
+  }
 
   /** Une ligne par fait de la fiche MoveOn. */
   protected readonly faits = computed(() => {
@@ -102,9 +117,7 @@ export class Comparer {
   }
 
   protected choisir(u: Universite): void {
-    const avant = this.parcours.photo();
-    this.parcours.choisirUniversite(u.id);
-    this.messages.dire(`${u.nom} choisie`, () => this.parcours.restaurer(avant));
+    this.messages.dire(`${u.nom} choisie`, this.guide.choisir(u.id));
   }
 
   private aller(ids: string[]): void {

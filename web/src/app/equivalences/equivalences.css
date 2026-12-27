@@ -1,13 +1,21 @@
-.filtres {
-  display: grid;
+/* À gauche, trouver un cours ; à droite, au-dessus des réponses, ce qui les filtre. */
+.col-liste {
   gap: var(--e3);
-  margin-bottom: var(--e5);
+}
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--e2) var(--e5);
+}
+
+.filtres app-combo {
+  flex: 0 1 18rem;
 }
 
 .cases {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--e4);
+  display: grid;
 }
 
 .case {
@@ -17,8 +25,45 @@
   min-height: var(--cible);
 }
 
-.liste {
-  margin-top: var(--e3);
+.filtres .case {
+  min-height: var(--e7);
+}
+
+.case input,
+.cochable input {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--primaire);
+}
+
+.matieres {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.75rem, 1fr));
+  gap: var(--e1);
+}
+
+.matieres button {
+  min-height: var(--cible);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-controle);
+  background: var(--surface);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--d-court) var(--entree);
+}
+
+.matieres button:hover {
+  background: color-mix(in srgb, var(--etape) 30%, var(--fond));
+}
+
+.matieres button[aria-pressed='true'] {
+  background: var(--etape);
+  color: var(--sur-etape);
+}
+
+.defile .liste {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* La case coche le cours, la ligne l'ouvre. */
@@ -38,25 +83,60 @@
 .cochable a {
   flex: 1;
   min-width: 0;
-  padding-inline-start: var(--e2);
+  min-height: 3.25rem;
+  padding: var(--e1) var(--e3);
+}
+
+/* Un cours tient sur deux lignes ; son titre entier est en tête des réponses. */
+.quoi {
+  min-width: 0;
+}
+
+.cochable a > .detail {
+  flex: none;
+}
+
+.quoi .detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ensemble {
   justify-self: start;
 }
 
-.compte {
-  flex: none;
-  text-align: right;
-}
-
+/* Sous les deux colonnes : une rangée par raison, ses cours alignés en colonnes. */
 .non-compares {
-  margin-top: var(--e5);
+  margin-bottom: var(--e7);
+  border-block: 1px solid var(--ligne);
 }
 
-.non-compares h3 {
-  margin-block: var(--e3) var(--e1);
-  font-size: var(--t-corps);
+.non-compares > summary {
+  min-height: var(--e8);
+}
+
+.non-compares > summary .secondaire {
+  font-weight: 400;
+}
+
+.non-compares section {
+  display: grid;
+  gap: var(--e3) var(--e6);
+  padding-block: var(--e5);
+  border-top: 1px solid var(--ligne);
+}
+
+.non-compares ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--e4) var(--e6);
+}
+
+.non-compares li {
+  display: grid;
+  align-content: start;
+  line-height: 1.35;
 }
 
 h2:focus {
@@ -67,68 +147,68 @@ h2:focus {
   gap: var(--e4);
 }
 
-/* Le cours de Poly est le départ ; chaque université qui a un équivalent est un arrêt de sa ligne. */
-.bloc {
-  --i: 0;
-
-  position: relative;
-  padding-left: var(--e6);
-  animation: arrive var(--d-long) calc(min(var(--i), 8) * var(--pas)) var(--arrivee) backwards;
+.resume {
+  margin-top: calc(-1 * var(--e3));
 }
 
-.bloc::before {
-  content: '';
-  position: absolute;
-  left: 0.5rem;
-  top: 0.75rem;
-  bottom: calc(-1 * var(--e4) - 0.75rem);
-  width: 0.25rem;
-  background: var(--echange);
-  transform-origin: top;
-  animation: descend var(--d-long) calc(min(var(--i), 8) * var(--pas)) var(--course) backwards;
+/* Une université par ligne : où, son meilleur cours, l'avis. Le reste s'ouvre. */
+.universites {
+  --colonnes: minmax(0, 1fr) auto;
+
+  border-bottom: 1px solid var(--ligne);
 }
 
-.bloc:not(:has(+ .bloc))::before {
+.tetes {
   display: none;
 }
 
-.bloc::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.125rem;
-  width: 1.25rem;
-  height: 1.25rem;
-  border: 4px solid var(--echange);
-  border-radius: 50%;
-  background: var(--fond);
-  transition:
-    background var(--d-court) var(--entree),
-    scale var(--d-ressort) var(--ressort);
+.bloc {
+  --i: 0;
+
+  border-top: 1px solid var(--ligne);
+  animation: arrive var(--d-long) calc(min(var(--i), 8) * var(--pas)) var(--arrivee) backwards;
 }
 
-.bloc:hover::after,
-.bloc:has(details[open])::after {
-  background: var(--echange);
-  scale: 1.1;
+.bloc > details > summary {
+  display: grid;
+  grid-template-columns: auto var(--colonnes);
+  gap: 0 var(--e4);
+  align-items: center;
+  min-height: var(--e8);
+  padding-block: var(--e3);
 }
 
-.universite {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: var(--e3);
+.bloc > details > summary::before {
+  margin: 0;
 }
 
-.universite .bouton {
-  flex: none;
+.ou,
+.meilleur {
+  display: grid;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+/* Sur téléphone, le meilleur cours passe sous l'université. */
+.meilleur {
+  grid-area: 2 / 2 / auto / -1;
+  margin-top: var(--e1);
+}
+
+.bloc > details > ul {
+  display: grid;
+  gap: var(--e1);
+}
+
+.bloc > details > .bouton {
+  margin-block: var(--e2) var(--e5);
 }
 
 .bloc li {
   max-width: none;
 }
 
-.bloc details[open] {
+.hote[open] {
   padding-bottom: var(--e3);
 }
 
@@ -152,14 +232,15 @@ h2:focus {
   padding-block: var(--e1);
 }
 
-.bloc details > :not(summary) {
+.bloc > details > :not(summary),
+.hote > :not(summary) {
   margin-left: var(--e5);
 }
 
 .bloc summary {
-  margin-left: calc(-1 * var(--e2));
+  margin-inline-start: calc(-1 * var(--e2));
   padding-inline: var(--e2);
-  border-radius: var(--e3);
+  border-radius: var(--r-controle);
   font-weight: 400;
   transition: background var(--d-court) var(--entree);
 }
@@ -174,12 +255,12 @@ h2:focus {
 }
 
 /* Le verdict reste à la hauteur du titre, la bande de points dessous. */
-.bloc summary {
+.hote > summary {
   align-items: start;
   padding-block: var(--e2);
 }
 
-.bloc summary::before {
+.hote > summary::before {
   margin-top: var(--e2);
 }
 
@@ -205,4 +286,72 @@ h2:focus {
 
 .pistes h3 {
   font-size: var(--t-corps);
+}
+
+@media (max-width: 47.99em) {
+  .non-compares.detail-ouvert {
+    display: none;
+  }
+}
+
+@media (min-width: 48em) {
+  .non-compares section {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+
+  /* La liste reste à l'écran et défile dans son cadre : un cours n'est jamais au bas d'une longue page. */
+  .col-liste {
+    position: sticky;
+    top: calc(var(--h-tete) + var(--e4));
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - 14.5rem);
+    min-height: 32rem;
+  }
+
+  .avec-barre .col-liste {
+    height: calc(100dvh - 18.5rem);
+  }
+
+  .defile {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+
+@media (min-width: 64em) {
+  /* À la souris, des boutons plus bas laissent la place aux cours. */
+  .matieres button,
+  .cases .case {
+    min-height: var(--e6);
+  }
+
+  .bloc > details > summary {
+    padding-block: var(--e1);
+  }
+
+  .universites {
+    --colonnes: minmax(0, 5fr) minmax(0, 6fr) 6rem;
+  }
+
+  .tetes {
+    display: grid;
+    grid-template-columns: var(--colonnes);
+    gap: var(--e4);
+    max-width: none;
+    padding: 0 var(--e2) var(--e2) var(--e5);
+  }
+
+  .meilleur {
+    grid-area: auto;
+    margin: 0;
+  }
+
+  .tetes > :last-child,
+  .bloc > details > summary > .avis {
+    text-align: end;
+  }
 }

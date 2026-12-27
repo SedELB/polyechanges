@@ -98,7 +98,7 @@ import type { DossierDeChoix } from './dossiers';
       width: var(--e5);
       height: var(--e5);
       margin-bottom: var(--e2);
-      border: 3px solid var(--echange);
+      border: 2px solid var(--echange);
       border-radius: 50%;
       outline: var(--e1) solid transparent;
       background: var(--surface);

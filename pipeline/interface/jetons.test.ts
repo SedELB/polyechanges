@@ -149,19 +149,27 @@ describe.each(THEMES)('contrastes, thème %s', (theme) => {
   const fonds: [string, Rvb][] = [
     ['fond', c('fond')],
     ['surface', c('surface')],
-    ['bande de la grille', melange(c('primaire'), 0.06, c('surface'))],
+    ['bande de la grille', c('surface')],
     ['survol', melange(c('encre'), 0.08, c('surface'))],
-    ['panneau', melange(c('primaire'), 0.11, c('surface'))],
+    ['panneau', c('panneau')],
   ];
 
-  it.each(['encre', 'secondaire', 'primaire', 'echange', 'succes', 'alerte', 'erreur'])('texte %s : 4,5 partout', (nom) => {
+  it.each(['encre', 'secondaire', 'primaire', 'lien', 'echange', 'succes', 'alerte', 'erreur'])('texte %s : 4,5 partout', (nom) => {
     for (const [fond, valeur] of fonds) expect(contraste(c(nom), valeur), `${nom} sur ${fond}`).toBeGreaterThanOrEqual(4.5);
   });
 
   it('texte sur les aplats : 4,5', () => {
     expect(contraste(c('sur-primaire'), c('primaire'))).toBeGreaterThanOrEqual(4.5);
+    for (const nom of ['action', 'action-forte']) expect(contraste(c('sur-action'), c(nom)), nom).toBeGreaterThanOrEqual(4.5);
     expect(contraste(c('sur-echange'), c('echange-fond'))).toBeGreaterThanOrEqual(4.5);
     expect(contraste(c('fond'), c('encre'))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('texte sur la couleur de chaque étape, et sur le bas de page : 4,5', () => {
+    const regles = [...sansCommentaires(SYSTEME).matchAll(/--etape: var\(--(teinte-\d)\);\s*--sur-etape: var\(--(sur-\w+)\)/g)];
+    expect(new Set(regles.map((m) => m[1])).size).toBe(4);
+    for (const [, fond, texte] of regles) expect(contraste(c(texte), c(fond)), `${texte} sur ${fond}`).toBeGreaterThanOrEqual(4.5);
+    for (const nom of ['sur-pied', 'pied-secondaire']) expect(contraste(c(nom), c('pied')), nom).toBeGreaterThanOrEqual(4.5);
   });
 
   it('contours, lignes de l’échange et repères du globe : 3', () => {

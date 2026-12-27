@@ -1,6 +1,7 @@
 import type { Feature, Polygon } from 'geojson';
 import { describe, expect, it } from 'vitest';
-import { cadrePays, centre, dansLeCadre, etendue, lieuxDe, nomCourt, paysContenant, placerNoms, produit, regrouper, versLngLat, versVecteur } from './geo';
+import { nomCourt } from '../commun/texte';
+import { cadrePays, centre, dansLeCadre, etendue, lieuxDe, paysContenant, placerNoms, produit, regrouper, versLngLat, versVecteur } from './geo';
 
 const RAD = Math.PI / 180;
 

@@ -11,7 +11,7 @@ import { routes } from '../app.routes';
 import { CLE_MOUVEMENT } from '../mouvement/mouvement';
 import { CLE_CHOIX, CLE_PROFIL, CLE_RETENUS, CLE_UNIVERSITE } from '../parcours/parcours';
 import { CarteVoyage } from './carte';
-import { type Carte, type Trajet, VoyageService } from './voyage';
+import { type Carte, type Trajet, VOYAGE_ENTRE_ETAPES, VoyageService } from './voyage';
 
 /** Une carte sans dessin : elle retient ce qu'on lui demande, et le train arrive quand on le dit. */
 class FausseCarte implements Carte {
@@ -38,7 +38,7 @@ class FausseCarte implements Carte {
 describe('le voyage d’une étape à la suivante', () => {
   afterEach(() => delete document.documentElement.dataset['voyage']);
 
-  async function ouvrir(chemin: string, { mouvement = 'oui', retenus = {} as Record<string, Record<string, string>>, universite = '' } = {}) {
+  async function ouvrir(chemin: string, { mouvement = 'oui', entreEtapes = true, retenus = {} as Record<string, Record<string, string>>, universite = '' } = {}) {
     localStorage.clear();
     localStorage.setItem(CLE_MOUVEMENT, mouvement);
     localStorage.setItem(CLE_PROFIL, JSON.stringify({ programme: 'EXA', cohorte: 'A2000-H2001', concentration: 'exemple' }));
@@ -47,7 +47,7 @@ describe('le voyage d’une étape à la suivante', () => {
     if (universite) localStorage.setItem(CLE_UNIVERSITE, universite);
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes, withHashLocation()), provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideRouter(routes, withHashLocation()), provideHttpClient(), provideHttpClientTesting(), ...(entreEtapes ? [{ provide: VOYAGE_ENTRE_ETAPES, useValue: true }] : [])],
     }).compileComponents();
     const fixture = TestBed.createComponent(App);
     const routeur = TestBed.inject(Router);
@@ -109,6 +109,13 @@ describe('le voyage d’une étape à la suivante', () => {
     expect([routeur.url, carte.trajet]).toEqual(['/grille', null]);
   });
 
+  it('par défaut, la page suivante s’ouvre tout de suite', async () => {
+    const { routeur, carte, suivant, attendre } = await ouvrir('/grille', { entreEtapes: false });
+    suivant();
+    await attendre();
+    expect([routeur.url, carte.trajet]).toEqual(['/universite', null]);
+  });
+
   it('sans animations, la page change tout de suite', async () => {
     const { routeur, carte, suivant, attendre } = await ouvrir('/grille', { mouvement: 'non' });
     suivant();
@@ -161,7 +168,7 @@ describe('la carte du voyage', () => {
     await m.attendre();
     const liens = [...m.element.querySelectorAll('dialog a')];
     expect(liens.map((a) => [a.getAttribute('aria-label'), a.getAttribute('href')])).toEqual([
-      ['Profil A2000-H2001, Concentration… (fait)', '#/profil'],
+      ['Profil 2000-2001, Concentration… (fait)', '#/profil'],
       ['Tes cours 1 fait, 1 en échange (fait)', '#/grille'],
       ['1re université Université d’exemple AA (fait)', '#/universite?fiche=exemple-aa'],
       ['Ses cours 1 cours, 12 crédits, 1er choix', '#/correspondance'],

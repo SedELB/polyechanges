@@ -37,7 +37,7 @@ import { titreSection } from './disposition';
       padding: var(--e1) var(--e3);
       border: 1px dashed var(--contour);
       border-radius: var(--r-bloc);
-      background: var(--surface);
+      background: var(--fond);
       color: var(--secondaire);
       font-size: var(--t-petit);
       line-height: var(--interligne-titre);
@@ -81,7 +81,7 @@ import { titreSection } from './disposition';
     }
 
     .action {
-      color: var(--primaire);
+      color: var(--lien);
       font-weight: 600;
       text-decoration: underline;
       text-underline-offset: 3px;

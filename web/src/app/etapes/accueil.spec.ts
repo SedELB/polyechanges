@@ -30,13 +30,13 @@ describe('EtapeAccueil', () => {
     expect(texte(actions)).toBe('Commencer');
     expect(actions?.querySelector('a')?.getAttribute('href')).toContain('/profil');
     expect(element.querySelectorAll('.plan li')).toHaveLength(6);
+    // Les étapes s'expliquent ici ; seul le bouton y mène.
+    expect(element.querySelector('.plan a')).toBeNull();
   });
 
   it('dit ce qui est couvert d’après les données, et que Poly décide', async () => {
     const { element } = await monter(EtapeAccueil, { profil: false });
-    const limites = texte(element.querySelector('.limites'));
-    expect(limites).toContain('2 universités dans 2 pays, dont 1 aux cours déjà comparés.');
-    expect(limites).toContain('Poly a le dernier mot');
+    expect(texte(element.querySelector('.etendue'))).toBe('2 universités dans 2 pays, dont 1 aux cours déjà comparés.');
   });
 
   it('ne télécharge pas les fiches des universités', async () => {
@@ -62,7 +62,7 @@ describe('EtapeAccueil', () => {
     const lien = element.querySelector('.presentation a');
     expect(texte(lien)).toBe('Reprendre');
     expect(lien?.getAttribute('href')).toContain('/universite');
-    expect([...element.querySelectorAll('.plan li.fait a')].map(texte)).toEqual(['Profil', 'Grille']);
+    expect([...element.querySelectorAll('.plan li.fait h3')].map(texte)).toEqual(['Profil', 'Grille']);
   });
 
   it('dit que c’est fini quand tous les dossiers sont prêts, avec le ZIP et la date du dépôt', async () => {

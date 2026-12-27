@@ -1,7 +1,4 @@
 <div class="page">
-  <a class="bouton retour" routerLink="/universite" [queryParams]="{ fiche: comparees().at(0)?.id ?? null }"
-    ><app-icone nom="gauche" [taille]="20" />{{ comparees().length > 0 ? 'Retour à ' + comparees()[0].nom : 'Retour aux universités' }}</a
-  >
   <div class="intro">
     <div>
       <h1>Compare des universités</h1>
@@ -10,6 +7,9 @@
       <app-combo id="ajout" etiquette="Ajouter une université" indice="Écris son nom ou son pays" [options]="autres()" (choisie)="ajouter($event)" />
     }
   </div>
+  <a class="bouton retour" routerLink="/universite" [queryParams]="{ fiche: comparees().at(0)?.id ?? null }"
+    ><app-icone nom="gauche" [taille]="20" />{{ comparees().length > 0 ? 'Retour à ' + comparees()[0].nom : 'Retour aux universités' }}</a
+  >
 
   <app-etat-lecture [lecture]="dossier.lectureUniversites" quoi="Universités" forme="carte" />
 
@@ -17,9 +17,21 @@
     @if (comparees().length === 0) {
       <div class="vide">
         <h2>Aucune université à comparer</h2>
+        <p>Ajoute-en jusqu’à trois, en haut de la page.</p>
+        @if (suggestions().length > 0) {
+          <p class="secondaire">Pour commencer&nbsp;: tes choix, ou celles qui ont le plus d’équivalents.</p>
+          <div class="actions">
+            @for (s of suggestions(); track s.valeur) {
+              <button type="button" class="bouton" (click)="ajouter(s.valeur)">{{ s.libelle }}</button>
+            }
+            @if (suggestions().length > 1) {
+              <button type="button" class="bouton principal" (click)="comparerToutes()">Comparer ces {{ suggestions().length }}</button>
+            }
+          </div>
+        }
       </div>
     } @else {
-      <div class="cadre carte" tabindex="0" role="region" aria-label="Comparaison des universités">
+      <div class="cadre carte vague" tabindex="0" role="region" aria-label="Comparaison des universités">
         <table [style.--colonnes]="comparees().length">
           <thead>
             <tr>

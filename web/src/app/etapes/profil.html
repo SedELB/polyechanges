@@ -9,7 +9,7 @@
 
   @if (dossier.programmes().length > 0) {
     <div class="choix">
-      <form class="carte" (submit)="$event.preventDefault()" (pointerdown)="auDoigt = true" (keydown)="auDoigt = false">
+      <form class="carte" appSouple (submit)="$event.preventDefault()">
         <ol class="trajet">
           <li class="bout" [class.attente]="!dossier.programme()">
             <div class="champ">
@@ -73,11 +73,15 @@
         </ol>
       </form>
 
-      <section class="carte apercu" aria-labelledby="titre-apercu">
+      <section class="carte apercu" appSouple aria-labelledby="titre-apercu">
         <div class="tete">
-          <h2 id="titre-apercu">{{ titreApercu() }}</h2>
+          <h2 id="titre-apercu" class="releve">
+            @for (t of [titreApercu()]; track t) {
+              <span class="mot" animate.leave="mot-part">{{ t }}</span>
+            }
+          </h2>
           @if (grille()) {
-            <ul class="legende">
+            <ul class="legende cascade">
               <li><span class="carre"></span>{{ plan.nombres().obligatoires }} cours obligatoires</li>
               <li><span class="carre libre"></span>{{ plan.nombres().aChoisir }} à choisir</li>
             </ul>

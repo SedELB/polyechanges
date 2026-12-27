@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { abrege, CORRESPONDANCES } from '../../testing/donnees-exemple';
 import { CLE_EXEMPLE, type Depart, monter, texte } from '../../testing/monter';
 import { FICHIERS_LOURDS as lourds } from '../../testing/servir';
@@ -26,16 +26,45 @@ describe('le parcours guidé', () => {
   const parcours = () => TestBed.inject(ParcoursService);
   const retenirPremier = (m: Awaited<ReturnType<typeof monter>>) => m.cliquer(m.element.querySelector<HTMLElement>('.col-detail > app-paire .actions button'));
 
-  it('choisir une université en fait le prochain choix et ouvre ses cours', async () => {
+  it('choisir une université en fait le prochain choix, et reste sur la page : « Suivant » mène à ses cours', async () => {
     const m = await monter(EtapeUniversite, { aFaireEnEchange: ['EXM1000'], fichiers: lourds, adresse: 'fiche=exemple-aa' });
     await m.cliquer(m.bouton('Choisir cette université'));
-    expect(adresse()).toBe('/correspondance');
+    expect(adresse()).toBe('/?fiche=exemple-aa');
     expect(message()).toBe('Université d’exemple AA : 1er choix');
     expect(guide().rang('exemple-aa')).toBe('1er');
+    expect(m.bouton('Choisir cette université')).toBeNull();
+    expect(m.element.querySelector('app-suite a.principal')?.getAttribute('href')).toBe('#/correspondance');
     TestBed.inject(MessagesService).annuler();
     await m.attendre();
-    expect(adresse()).toBe('/universite?fiche=exemple-aa');
+    expect(adresse()).toBe('/?fiche=exemple-aa');
     expect(guide().choix()).toEqual([]);
+  });
+
+  it('sans compte, garde plusieurs universités choisies de suite, trois au plus, et chacune s’annule', async () => {
+    await monter(EtapeUniversite, { aFaireEnEchange: ['EXM1000'], fichiers: lourds });
+    guide().choisir('exemple-aa');
+    const annuler = guide().choisir('exemple-bb');
+    expect(guide().choix()).toEqual(['exemple-aa', 'exemple-bb']);
+    expect(guide().apresCours()).toMatchObject({ libelle: 'Suivant : cours du 1er choix', universite: 'exemple-aa' });
+    annuler();
+    expect(guide().choix()).toEqual(['exemple-aa']);
+    guide().choisir('exemple-bb');
+    guide().choisir('exemple-cc');
+    guide().choisir('exemple-dd');
+    expect(guide().choix()).toEqual(['exemple-aa', 'exemple-bb', 'exemple-cc']);
+    expect(guide().rang('exemple-dd')).toBeNull();
+    // Une place se libère : l'université qu'on essaie la prend.
+    guide().retirer('exemple-bb');
+    expect(guide().choix()).toEqual(['exemple-aa', 'exemple-cc', 'exemple-dd']);
+  });
+
+  it('le 2e choix fait, la suite est ses cours, pas le bilan', async () => {
+    const m = await monter(EtapeUniversite, { aFaireEnEchange: ['EXM1000'], fichiers: lourds, universite: 'exemple-aa', retenus: { EXM1000: 'h1' }, adresse: 'choix=2&fiche=exemple-bb' });
+    await m.cliquer(m.bouton('Choisir cette université'));
+    expect(adresse()).toBe('/?fiche=exemple-bb');
+    expect(message()).toBe('Université d’exemple BB : 2e choix');
+    expect(m.element.querySelector('app-suite a.principal')?.getAttribute('href')).toBe('#/correspondance');
+    expect(parcours().universite()).toBe('exemple-bb');
   });
 
   it('un cours retenu mène au suivant ; après le dernier du 1er choix, au 2e choix', async () => {
@@ -173,79 +202,12 @@ describe('pendant l’instant qui laisse voir un choix', () => {
     };
   }
 
-  // jsdom ne dit pas ce qui est visible : le globe l'est.
-  const visible = HTMLElement.prototype.checkVisibility;
-  afterEach(() => {
-    HTMLElement.prototype.checkVisibility = visible;
-    document.querySelectorAll('dialog.essai').forEach((d) => d.remove());
-  });
-
-  async function choisir() {
-    HTMLElement.prototype.checkVisibility = () => true;
-    const m = await monter(EtapeUniversite, { aFaireEnEchange: ['EXM1000'], fichiers: lourds, adresse: 'fiche=exemple-aa' });
-    const finir = arreterLeTemps();
-    await m.cliquer(m.bouton('Choisir cette université'));
-    expect(adresse()).toBe('/?fiche=exemple-aa');
-    return { m, finir };
-  }
-
   async function retenir(depart: Depart = DEUX) {
     const m = await monter(EtapeCorrespondance, depart);
     const finir = arreterLeTemps();
     await m.cliquer(premier(m));
     return { m, finir };
   }
-
-  it('sans autre geste, l’université choisie ouvre ses cours', async () => {
-    const { m, finir } = await choisir();
-    await finir(m);
-    expect(adresse()).toBe('/correspondance');
-    expect(message()).toBe('Université d’exemple AA : 1er choix');
-  });
-
-  it('partir ailleurs après avoir choisi une université : on y reste, le choix est gardé et peut s’annuler', async () => {
-    const { m, finir } = await choisir();
-    await aller(m, '/grille');
-    await finir(m);
-    expect(adresse()).toBe('/grille');
-    expect(parcours().universite()).toBe('exemple-aa');
-    expect(message()).toBe('Université d’exemple AA : 1er choix');
-  });
-
-  it('retirer l’université aussitôt : on reste, et le message ne dit pas le contraire', async () => {
-    const { m, finir } = await choisir();
-    await m.cliquer(m.bouton('Retirer de mes choix'));
-    await finir(m);
-    expect(adresse()).toBe('/?fiche=exemple-aa');
-    expect(parcours().universite()).toBeNull();
-    expect(message()).toBe('Université d’exemple AA retirée');
-  });
-
-  it('ouvrir une autre fiche aussitôt : elle reste ouverte', async () => {
-    const { m, finir } = await choisir();
-    await aller(m, '/?fiche=exemple-bb');
-    await finir(m);
-    expect(adresse()).toBe('/?fiche=exemple-bb');
-    expect(parcours().universite()).toBe('exemple-aa');
-  });
-
-  it('changer autre chose ailleurs : le choix ne se dit plus, car « Annuler » effacerait aussi ce changement', async () => {
-    const { m, finir } = await choisir();
-    await aller(m, '/grille');
-    parcours().majChoix({ ...parcours().choix(), dejaCompletes: ['EXM3000'] });
-    await finir(m);
-    expect(adresse()).toBe('/grille');
-    expect(message()).toBeUndefined();
-    expect(parcours().choix().dejaCompletes).toEqual(['EXM3000']);
-  });
-
-  it('ouvrir une fenêtre aussitôt : l’écran ne change pas dessous', async () => {
-    const { m, finir } = await choisir();
-    document.body.insertAdjacentHTML('beforeend', '<dialog class="essai" open></dialog>');
-    await finir(m);
-    expect(adresse()).toBe('/?fiche=exemple-aa');
-    expect(message()).toBe('Université d’exemple AA : 1er choix');
-  });
 
   it('partir ailleurs après avoir retenu un cours : l’adresse de l’autre écran ne change pas', async () => {
     const { m, finir } = await retenir();

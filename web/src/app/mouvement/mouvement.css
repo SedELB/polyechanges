@@ -1,8 +1,9 @@
 /*
- * Le mouvement du site, partagé par tous les écrans. Trois gestes, tirés du plan de métro :
- * - une ligne se TRACE (résultat, progression) ;
- * - une station se POSE avec un ressort (un choix est pris) ;
- * - un contenu ARRIVE par le côté d'où l'on vient (on avance dans le trajet : par la droite ; on recule : par la gauche).
+ * « L'envol » : le mouvement du site, partagé par tous les écrans (docs/mouvement.md). Il répond à un geste ou suit un changement :
+ * - une ligne se TRACE, et ses stations s'allument sur son passage (`trace`, `--rang`) ;
+ * - ce qui est nouveau arrive en VAGUE, de gauche à droite et de haut en bas (`.cascade`, `.vague`) ;
+ * - un texte qui change se RELÈVE en place (`.mot`) ; un bloc qui grandit GLISSE (`appSouple`) ;
+ * - un titre d'écran se LÈVE ; un écran se FOND dans le suivant.
  * Tout passe par `transform`, `opacity` et `stroke-dashoffset`. `data-mouvement='non'` coupe tout (bas du fichier).
  */
 
@@ -11,21 +12,21 @@
 @keyframes arrive {
   from {
     opacity: 0;
-    translate: calc(var(--sens, 1) * var(--e4)) 0;
+    translate: calc(var(--sens, 1) * var(--e2)) 0;
   }
 }
 
 @keyframes part {
   to {
     opacity: 0;
-    translate: calc(var(--sens, 1) * var(--e4)) 0;
+    translate: calc(var(--sens, 1) * var(--e2)) 0;
   }
 }
 
 @keyframes monte {
   from {
     opacity: 0;
-    translate: 0 var(--e4);
+    translate: 0 var(--e2);
   }
 }
 
@@ -38,20 +39,20 @@
 /* Une station se pose. */
 @keyframes pose {
   from {
-    scale: 0.4;
+    scale: 0.8;
   }
 }
 
 /* L'onde qui part d'une station au moment où elle est prise. */
 @keyframes onde {
   from {
-    opacity: 0.7;
+    opacity: 0.35;
     scale: 1;
   }
 
   to {
     opacity: 0;
-    scale: 2.4;
+    scale: 1.8;
   }
 }
 
@@ -63,6 +64,37 @@
 
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+/* Un texte remplacé : le nouveau monte dans sa ligne, au passage de la vague. */
+@keyframes releve {
+  from {
+    opacity: 0;
+    translate: 0 0.5em;
+  }
+}
+
+/* Un titre se lève de derrière sa ligne. */
+@keyframes leve-titre {
+  from {
+    clip-path: inset(0 0 100%);
+    translate: 0 0.6em;
+  }
+
+  to {
+    clip-path: inset(-0.2em -0.2em -0.3em);
+  }
+}
+
+/* Une strate monte du sol. */
+@keyframes strate {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
   }
 }
 
@@ -88,24 +120,6 @@
   40%,
   80% {
     translate: var(--e1) 0;
-  }
-}
-
-/* Un train passe une fois sur sa ligne (`offset-path` donné par le composant). */
-@keyframes roule {
-  0% {
-    offset-distance: 0%;
-    opacity: 0;
-  }
-
-  8%,
-  92% {
-    opacity: 1;
-  }
-
-  100% {
-    offset-distance: 100%;
-    opacity: 0;
   }
 }
 
@@ -156,6 +170,54 @@
   --i: 7;
 }
 
+/* La vague : `--rang` dit quand elle passe ici. */
+.vague,
+.mot {
+  animation: releve var(--d-ressort) calc(var(--rang, 0) * var(--pas)) var(--arrivee) backwards;
+}
+
+.mot {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+
+/* L'ancien texte reste jusqu'au passage de la vague, à la même place que le nouveau. */
+.releve {
+  display: grid;
+}
+
+.releve > .mot {
+  grid-area: 1 / 1;
+}
+
+.mot.mot-part {
+  animation: mot-part var(--d-court) calc(var(--rang, 0) * var(--pas)) var(--sortie) both;
+}
+
+/* L'un après l'autre : deux textes ne se lisent pas l'un sur l'autre. */
+.mot-part + .mot {
+  animation-delay: calc(var(--rang, 0) * var(--pas) + var(--d-court));
+}
+
+@keyframes mot-part {
+  to {
+    opacity: 0;
+    translate: 0 -0.4em;
+  }
+}
+
+/* Le titre d'un écran, dans sa bannière. */
+:is(.intro, .banniere) h1 {
+  animation: leve-titre var(--d-trace) var(--d-court) var(--arrivee) backwards;
+}
+
+:is(.intro, .banniere) h1 ~ p {
+  animation: paraitre var(--d-long) var(--d-long) var(--entree) backwards;
+}
+
 /* Une ligne retirée s'en va avant que les autres prennent sa place (`animate.leave`). */
 .s-en-va {
   animation: part var(--d-moyen) var(--sortie) forwards;
@@ -169,6 +231,13 @@
     animation-timeline: view();
     animation-range: entry 5% entry 70%;
   }
+
+  /* Des aplats côte à côte : ils montent du sol l'un après l'autre. */
+  .strates > * {
+    animation: strate linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--i, 0) * 7%) entry calc(45% + var(--i, 0) * 9%);
+  }
 }
 
 /* Un contenu qui arrive de côté n'élargit pas la page. */
@@ -180,11 +249,7 @@ main {
 
 :root {
   --sens: 1;
-  /* Le curseur dans l'élément survolé, et l'endroit d'où le thème s'étend : écrits par `pointeur.ts` et `passage.ts`. */
-  --mx: 50%;
-  --my: 0%;
-  --px: 0;
-  --py: 0;
+  /* L'endroit d'où le thème s'étend, écrit par `passage.ts`. */
   --bx: 50%;
   --by: 0%;
   --br: 150vmax;
@@ -251,7 +316,7 @@ app-suite {
 }
 
 ::view-transition-old(root) {
-  animation: ecran-part var(--d-moyen) var(--sortie) both;
+  animation: ecran-part var(--d-court) var(--sortie) both;
 }
 
 ::view-transition-new(root) {
@@ -261,20 +326,24 @@ app-suite {
 @keyframes ecran-part {
   to {
     opacity: 0;
-    transform: translateX(calc(var(--sens) * -3rem)) scale(0.98);
   }
 }
 
 @keyframes ecran-arrive {
   from {
     opacity: 0;
-    transform: translateX(calc(var(--sens) * 6rem));
   }
 }
 
 /* Le thème change en s'étendant depuis le bouton touché. */
 :root[data-bascule] * {
   view-transition-name: none !important;
+}
+
+:root[data-bascule] *,
+:root[data-bascule] *::before,
+:root[data-bascule] *::after {
+  transition: none !important;
 }
 
 :root[data-bascule]::view-transition-old(root) {
@@ -322,23 +391,9 @@ app-suite {
 .bouton:active:enabled,
 a.bouton:active,
 label.bouton:active {
-  scale: 0.95;
+  scale: 0.98;
   transform: none;
   transition-duration: var(--d-court);
-}
-
-/* L'action de l'écran : un aplat éclairé qui suit le curseur (`--mx`, `--my`) et s'en approche (`translate`, posé par `pointeur.ts`). */
-.bouton.principal:not(:disabled) {
-  position: relative;
-  border-color: transparent;
-  background:
-    radial-gradient(circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--sur-primaire) 22%, transparent), transparent 65%) border-box,
-    linear-gradient(180deg, color-mix(in srgb, var(--primaire) 90%, var(--reflet)), var(--primaire)) border-box;
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--primaire) 28%, transparent);
-}
-
-.bouton.principal:not(:disabled):hover {
-  box-shadow: 0 0 0 var(--e1) color-mix(in srgb, var(--primaire) 22%, transparent);
 }
 
 /* L'icône d'un bouton avance dans son sens. */
@@ -400,10 +455,9 @@ select {
 }
 
 :is(.saisie, input[type='search'], input[type='text'], select):focus-visible {
-  border-color: var(--primaire);
-  outline: 2px solid var(--primaire);
+  border-color: var(--lien);
+  outline: 2px solid var(--lien);
   outline-offset: -1px;
-  box-shadow: 0 0 0 0.3125rem color-mix(in srgb, var(--primaire) 18%, transparent);
   animation: none;
 }
 
@@ -428,7 +482,7 @@ select {
     margin: 0;
     border: 2px solid var(--contour);
     border-radius: var(--r-coche);
-    background: var(--surface);
+    background: var(--fond);
     appearance: none;
     cursor: pointer;
     transition:
@@ -473,7 +527,7 @@ select {
     align-items: center;
     justify-content: space-between;
     padding-right: var(--e4);
-    background: var(--surface);
+    background: var(--fond);
   }
 
   select::picker-icon {
@@ -586,9 +640,9 @@ details[data-passage] app-ligne li::before {
 
 .passage-notions circle {
   r: 5px;
-  stroke: var(--echange);
+  stroke: var(--primaire);
   stroke-width: 2;
-  fill: var(--echange);
+  fill: var(--primaire);
 }
 
 .passage-notions .a-verifier {
@@ -597,7 +651,7 @@ details[data-passage] app-ligne li::before {
 }
 
 .passage-notions line {
-  stroke: var(--echange);
+  stroke: var(--primaire);
   stroke-width: 2;
 }
 
@@ -610,31 +664,22 @@ details > summary::before {
   transition: transform var(--d-long) var(--ressort-doux);
 }
 
-/* Un panneau (menu du profil, aide) descend de son bouton, et y retourne ; ses lignes suivent. */
+/* Un panneau (menu du profil, aide) apparaît d'un bloc : rien ne change de taille ni ne bouge dedans, donc rien ne vibre. */
 .panneau[popover] {
   opacity: 0;
-  translate: 0 calc(-1 * var(--e3));
-  scale: 0.97;
-  transform-origin: 100% 0;
   transition:
     opacity var(--d-court) var(--entree),
-    translate var(--d-long) var(--ressort-doux),
-    scale var(--d-long) var(--ressort-doux),
-    display var(--d-moyen) allow-discrete,
-    overlay var(--d-moyen) allow-discrete;
+    display var(--d-court) allow-discrete,
+    overlay var(--d-court) allow-discrete;
 }
 
 .panneau[popover]:popover-open {
   opacity: 1;
-  translate: 0 0;
-  scale: 1;
 }
 
 @starting-style {
   .panneau[popover]:popover-open {
     opacity: 0;
-    translate: 0 calc(-1 * var(--e3));
-    scale: 0.97;
   }
 }
 
@@ -651,11 +696,7 @@ details > summary::before {
 @keyframes bulle-sort {
   from {
     opacity: 0;
-    scale: 0.7;
-  }
-
-  30% {
-    opacity: 1;
+    scale: 0.96;
   }
 }
 
@@ -706,43 +747,8 @@ details > summary::before {
 
 /* Surfaces ------------------------------------------------------------------------------------------------------ */
 
-/* L'air autour du plan : deux lueurs très faibles, fixes. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(60rem 40rem at 0% -10%, var(--lueur-poly), transparent 70%),
-    radial-gradient(50rem 40rem at 100% 110%, var(--lueur-echange), transparent 70%);
-  pointer-events: none;
-}
-
 .carte {
   position: relative;
-  border: 1px solid color-mix(in srgb, var(--ligne) 70%, transparent);
-  box-shadow: var(--o-pose);
-}
-
-/* Le bord d'une carte s'éclaire près du curseur. */
-.carte::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  z-index: 0;
-  padding: var(--trait-fin);
-  border-radius: inherit;
-  background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 50%), var(--primaire), transparent 70%);
-  mask:
-    linear-gradient(var(--encre) 0 0) content-box exclude,
-    linear-gradient(var(--encre) 0 0);
-  opacity: 0;
-  transition: opacity var(--d-moyen) var(--entree);
-  pointer-events: none;
-}
-
-.carte[data-lueur]::before {
-  opacity: 0.7;
 }
 
 .liste > li > a {
@@ -755,67 +761,34 @@ body::before {
 }
 
 .liste > li > a:active {
-  scale: 0.985;
+  scale: 0.995;
   transition-duration: var(--d-court);
 }
 
-/* L'arrêt où l'on est : un segment de la ligne de l'échange, qui s'étire en place. */
+/* L'arrêt où l'on est : un segment à la couleur de l’étape, qui s'étire en place. */
 .liste > li > a::before {
   content: '';
   position: absolute;
   left: 0;
   top: 22%;
   bottom: 22%;
-  width: 0.25rem;
-  border-radius: var(--r-coche);
-  background: var(--echange);
+  width: 0.1875rem;
+  background: var(--etape);
   scale: 1 0;
   transition: scale var(--d-long) var(--ressort-doux);
 }
 
-.liste > li > a:hover::before {
-  scale: 1 0.45;
-}
-
 .liste > li > a[aria-current='true'] {
-  background: var(--surface);
-  box-shadow: var(--o-pose);
+  background: color-mix(in srgb, var(--etape) 16%, var(--fond));
 }
 
 .liste > li > a[aria-current='true']::before {
   scale: 1 1;
 }
 
-/* Rien ici pour l'instant : une ligne qui n'est pas encore ouverte. */
+/* Rien ici pour l'instant : une phrase et le bouton qui débloque. */
 .vide {
-  position: relative;
-  padding-top: calc(var(--e6) + var(--e7));
-  background: color-mix(in srgb, var(--surface) 55%, transparent);
   animation: monte var(--d-long) var(--arrivee) backwards;
-}
-
-.vide::before {
-  content: '';
-  position: absolute;
-  top: var(--e5);
-  left: var(--e5);
-  width: 11rem;
-  height: 2rem;
-  background:
-    radial-gradient(circle at 1rem 50%, var(--fond) 0 0.4375rem, var(--primaire) 0.5rem 0.8125rem, transparent 0.875rem),
-    radial-gradient(circle at calc(100% - 1rem) 50%, var(--fond) 0 0.4375rem, var(--contour) 0.5rem 0.6875rem, transparent 0.75rem),
-    repeating-linear-gradient(90deg, var(--contour) 0 0.5rem, transparent 0.5rem 1rem) 1.875rem 50% / calc(100% - 3.75rem) 0.25rem no-repeat;
-  animation: ouvre-ligne var(--d-trace) var(--d-court) var(--arrivee) backwards;
-}
-
-@keyframes ouvre-ligne {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-
-  to {
-    clip-path: inset(0);
-  }
 }
 
 /* Trajet vertical (choix du profil, notions d'un cours) : la ligne avance, l'arrêt se remplit. */
@@ -845,7 +818,7 @@ body::before {
   transition-delay: var(--zero) !important;
 }
 
-:root[data-mouvement='non'] .revele {
+:root[data-mouvement='non'] :is(.revele, .strates > *) {
   animation: none;
 }
 
@@ -864,12 +837,18 @@ body::before {
 }
 
 @media print {
+  .mot-part {
+    display: none;
+  }
+
   .carte {
     border: 0;
     box-shadow: none;
   }
 
   .revele,
+  .strates > *,
+  .mot,
   .cascade > *,
   .liste > li {
     animation: none;

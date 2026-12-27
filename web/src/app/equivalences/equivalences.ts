@@ -1,4 +1,4 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Injector, signal, untracked, viewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Injector, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { type CoursPolyResume, type Equivalent, type FichierEquivalences, LIBELLES_NON_COMPARE, type NotionVue } from '@shared/mvp';
@@ -13,9 +13,8 @@ import { DUREE_MESSAGE, MessagesService } from '../commun/messages';
 import { contient } from '../commun/texte';
 import { Suite } from '../commun/suite';
 import { Bande, Ligne, Surete } from '../correspondance/notions';
-import { AVIS, HORS_LISTE } from '../correspondance/paire';
+import { AVIS, HORS_LISTE } from '../correspondance/avis';
 import { DonneesService } from '../donnees/donnees';
-import { Compteur } from '../mouvement/compteur';
 import { Deplie } from '../mouvement/deplie';
 import { Fluide } from '../mouvement/fluide';
 import { DossierService, nomPays } from '../parcours/dossier';
@@ -38,12 +37,14 @@ interface GroupeUniversite {
 }
 
 /** Universités montrées d'abord. */
-const PREMIERES = 6;
+const PREMIERES = 10;
+
+const matiereDe = (sigle: string): string => sigle.slice(0, 3);
 
 /** Pour chaque cours de Poly, les cours équivalents de toutes les universités, sans avoir à en choisir une d'abord. */
 @Component({
   selector: 'app-equivalences',
-  imports: [Bande, Compteur, Deplie, Fluide, Ligne, RouterLink, Combo, EtatLecture, Icone, Plusieurs, Suite, Surete],
+  imports: [Bande, Deplie, Fluide, Ligne, RouterLink, Combo, EtatLecture, Icone, Plusieurs, Suite, Surete],
   templateUrl: './equivalences.html',
   styleUrl: './equivalences.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -73,12 +74,12 @@ export class Equivalences {
   /** Un filtre sur les équivalents eux-mêmes : les nombres de la liste le suivent. */
   protected readonly filtre = computed(() => this.pays() !== null || this.enFrancais());
 
-  /** Les cours comparés qui répondent à la recherche : avec un équivalent d'abord, et les cours de grille avant ceux au choix. */
-  protected readonly liste = computed(() => {
+  /** Les cours comparés qui passent les filtres : avec un équivalent d'abord, et les cours de grille avant ceux au choix. */
+  private readonly gardes = computed(() => {
     const grille = this.maGrille() ? this.dossier.parSigle() : null;
     const filtre = this.filtre();
     return this.tous()
-      .filter((c) => c.raison === null && (!grille || grille.has(c.sigle)) && contient(`${c.sigle} ${c.titre}`, this.recherche()))
+      .filter((c) => c.raison === null && (!grille || grille.has(c.sigle)))
       .filter((c) => !filtre || this.nombre(c) > 0)
       .sort(
         (a, b) =>
@@ -87,6 +88,12 @@ export class Equivalences {
           (a.sigle < b.sigle ? -1 : 1),
       );
   });
+  protected readonly liste = computed(() => this.gardes().filter((c) => contient(`${c.sigle} ${c.titre}`, this.recherche())));
+  /** Les trois lettres du sigle : INF, MTH… Une seule matière se montre à la fois ; la recherche les traverse toutes. */
+  protected readonly matieres = computed(() => [...new Set(this.gardes().map((c) => matiereDe(c.sigle)))].sort());
+  private readonly matiereVoulue = linkedSignal(() => matiereDe(this.ouvert()?.sigle ?? this.coches().at(-1)?.sigle ?? ''));
+  protected readonly matiere = computed(() => (this.matieres().includes(this.matiereVoulue()) ? this.matiereVoulue() : this.matieres().at(0)));
+  protected readonly affiches = computed(() => (this.recherche().trim() ? this.liste() : this.gardes().filter((c) => matiereDe(c.sigle) === this.matiere())));
   protected readonly charge = computed(() => this.tous().length > 0);
   protected readonly couverts = computed(() => this.tous().filter((c) => c.equivalents > 0).length);
   protected readonly lesPays = computed(() =>
@@ -97,11 +104,12 @@ export class Equivalences {
     const parRaison = new Map<string, CoursPolyResume[]>();
     for (const c of this.tous()) {
       if (c.raison === null) continue;
-      const libelle = c.raison === 'orientation' ? 'Cours d’orientation pas encore comparé' : LIBELLES_NON_COMPARE[c.raison];
+      const libelle = c.raison === 'orientation' ? 'Cours d’orientation pas encore comparé' : LIBELLES_NON_COMPARE[c.raison].replace(/\s*:\s*non comparé$/, '');
       parRaison.set(libelle, [...(parRaison.get(libelle) ?? []), c]);
     }
     return [...parRaison].map(([libelle, cours]) => ({ libelle, cours }));
   });
+  protected readonly totalNonCompares = computed(() => this.nonCompares().reduce((n, g) => n + g.cours.length, 0));
 
   /** Le cours ouvert est dans l'adresse (`?cours=`) : le bouton Retour du navigateur revient à la liste. */
   protected readonly coursAdresse = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((q) => q.get('cours'))), {
@@ -116,6 +124,9 @@ export class Equivalences {
     });
   });
   protected readonly estCoche = computed(() => new Set(this.coches().map((c) => c.sigle)));
+  /** Les cases ne se montrent que si on veut chercher plusieurs cours ensemble. */
+  private readonly multiple = signal(false);
+  protected readonly choixMultiple = computed(() => this.multiple() || this.coches().length > 0);
   /** Plusieurs cours cochés se cherchent ensemble, sauf si l'un d'eux est ouvert seul. */
   protected readonly ensemble = computed(() => this.coches().length > 1 && !this.coursAdresse());
   /** Sur téléphone, la liste reste là tant que « Voir où les faire » (`?voir=1`) n'est pas demandé. */
@@ -123,7 +134,7 @@ export class Equivalences {
   protected readonly ouvert = computed(() => {
     if (this.ensemble()) return null;
     const demande = this.tous().find((c) => c.sigle === this.coursAdresse() && c.raison === null);
-    return demande ?? this.coches().at(0) ?? this.liste().at(0) ?? null;
+    return demande ?? this.coches().at(0) ?? this.gardes().at(0) ?? null;
   });
   protected readonly lectureDetail = lecture(
     () => this.ouvert()?.sigle ?? null,
@@ -180,6 +191,16 @@ export class Equivalences {
         this.dernier = sigle;
       });
     });
+  }
+
+  protected ouvrirMatiere(m: string): void {
+    this.recherche.set('');
+    this.matiereVoulue.set(m);
+  }
+
+  protected choisirPlusieurs(oui: boolean): void {
+    this.multiple.set(oui);
+    if (!oui && this.coches().length > 0) this.filtres.ecrire({ avec: null, voir: null });
   }
 
   /** Depuis la liste, la barre du bas revient : la réponse est peut-être loin au-dessus. */
@@ -253,9 +274,7 @@ export class Equivalences {
   protected choisir(g: { id: string; nom: string }, c: CoursPolyResume): void {
     const deja = this.choisie(g.id);
     if (!deja) {
-      const avant = this.parcours.photo();
-      this.parcours.choisirUniversite(g.id);
-      this.messages.dire(`${g.nom} choisie`, () => this.parcours.restaurer(avant));
+      this.messages.dire(`${g.nom} choisie`, this.guide.choisir(g.id));
     }
     if (this.dansLeParcours(c)) void this.routeur.navigate(['/correspondance'], { queryParams: { cours: c.sigle } });
     else if (deja) void this.routeur.navigate(['/universite'], { queryParams: { fiche: g.id } });

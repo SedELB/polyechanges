@@ -42,9 +42,17 @@ const CHAMPS: readonly { cle: Coordonnee; libelle: string; type: 'text' | 'email
     }
 
     .champ {
+      align-content: start;
       gap: var(--e1);
     }
+
+    @media (min-width: 64em) {
+      :host(.large) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
   `,
+  host: { '[class.large]': 'facultatif()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Coordonnees {

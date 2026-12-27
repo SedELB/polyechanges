@@ -8,50 +8,42 @@
   <app-etat-lecture [lecture]="lectureCours" quoi="Équivalences" forme="deux" />
 
   @if (charge()) {
-    <div class="deux" [attr.data-vue]="coursAdresse() || voir() ? 'detail' : 'liste'">
-      <div class="col-liste">
-        <div class="filtres">
-          <div class="champ">
-            <label for="recherche">Sigle ou titre</label>
-            <input id="recherche" type="search" autocomplete="off" #r [value]="recherche()" (input)="recherche.set(r.value)" />
-          </div>
-          <app-combo
-            id="pays-equivalences"
-            etiquette="Pays"
-            indice="Écris un pays"
-            [options]="lesPays()"
-            [valeur]="pays()"
-            (choisie)="filtres.ecrire({ pays: $event })"
-          />
-          <div class="cases">
-            <label class="case"><input type="checkbox" #f [checked]="enFrancais()" (change)="filtres.ecrire({ fr: f.checked ? '1' : null })" />Donnés en français</label>
-            @if (dossier.grille()) {
-              <label class="case"><input type="checkbox" #g [checked]="maGrille()" (change)="filtres.ecrire({ grille: g.checked ? '1' : null })" />Seulement ma grille</label>
+    <div class="deux" [class.avec-barre]="coches().length > 0" [attr.data-vue]="coursAdresse() || voir() ? 'detail' : 'liste'">
+      <section class="col-liste" aria-labelledby="titre-cours">
+        <h2 id="titre-cours" class="visuellement-cache">Cours de Poly</h2>
+        <div class="champ">
+          <label for="recherche">Cours de Poly</label>
+          <input id="recherche" type="search" placeholder="Sigle ou titre" autocomplete="off" #r [value]="recherche()" (input)="recherche.set(r.value)" />
+        </div>
+        @if (matieres().length > 1) {
+          <div class="matieres" role="group" aria-label="Matière">
+            @for (m of matieres(); track m) {
+              <button type="button" [attr.aria-pressed]="!recherche() && m === matiere()" (click)="ouvrirMatiere(m)">{{ m }}</button>
             }
           </div>
+        }
+        <div class="cases">
+          @if (dossier.grille()) {
+            <label class="case"><input type="checkbox" #g [checked]="maGrille()" (change)="filtres.ecrire({ grille: g.checked ? '1' : null })" />Seulement ma grille</label>
+          }
+          <label class="case"><input id="plusieurs" type="checkbox" #p [checked]="choixMultiple()" (change)="choisirPlusieurs(p.checked)" />Chercher plusieurs cours ensemble</label>
         </div>
 
-        <section aria-labelledby="titre-cours">
-          <h2 id="titre-cours" aria-live="polite"><app-compteur [valeur]="liste().length" /> cours de Poly</h2>
-          <p class="petit secondaire">Coche plusieurs cours pour voir où les faire ensemble.</p>
-          @if (liste().length > 0) {
+        <p class="visuellement-cache" role="status">{{ affiches().length }} cours</p>
+        <div class="defile">
+          @if (affiches().length > 0) {
             <ul class="liste" appFluide>
-              @for (c of liste(); track c.sigle) {
+              @for (c of affiches(); track c.sigle) {
                 <li class="cochable">
-                  <label><input type="checkbox" [checked]="estCoche().has(c.sigle)" (change)="cocher(c.sigle, true)" /><span class="visuellement-cache">Cocher {{ c.sigle }}</span></label>
+                  @if (choixMultiple()) {
+                    <label><input type="checkbox" [checked]="estCoche().has(c.sigle)" (change)="cocher(c.sigle, true)" /><span class="visuellement-cache">Cocher {{ c.sigle }}</span></label>
+                  }
                   <a routerLink="." [queryParams]="{ cours: c.sigle, voir: null }" queryParamsHandling="merge" [attr.aria-current]="ouvert()?.sigle === c.sigle ? 'true' : null">
-                    <span>
+                    <span class="quoi">
                       <span class="nom">{{ c.sigle }}</span>
                       <span class="detail">{{ c.titre }}</span>
                     </span>
-                    @if (c.equivalents > 0) {
-                      <span class="compte"
-                        ><span class="valeur">{{ nombre(c) }}</span
-                        ><span class="detail">{{ filtre() ? 'sur ' + c.equivalents : c.universites + ' univ.' }}</span></span
-                      >
-                    } @else {
-                      <span class="valeur nulle">faible seulement</span>
-                    }
+                    <span class="detail">{{ c.equivalents > 0 ? nombre(c) + ' équiv.' : 'faibles' }}</span>
                   </a>
                 </li>
               }
@@ -59,25 +51,22 @@
           } @else {
             <p class="secondaire">Aucun cours ne répond à ces filtres.</p>
           }
-        </section>
-
-        @if (nonCompares().length > 0) {
-          <details class="non-compares">
-            <summary>Cours de Poly non comparés</summary>
-            @for (n of nonCompares(); track n.libelle) {
-              <h3>{{ n.libelle }}</h3>
-              <ul>
-                @for (c of n.cours; track c.sigle) {
-                  <li><strong>{{ c.sigle }}</strong> {{ c.titre }}</li>
-                }
-              </ul>
-            }
-          </details>
-        }
-      </div>
+        </div>
+      </section>
 
       <div class="col-detail">
         <a class="bouton retour" routerLink="." [queryParams]="{ cours: null, voir: null }" queryParamsHandling="merge"><app-icone nom="gauche" [taille]="20" />Tous les cours</a>
+        <div class="filtres">
+          <app-combo
+            id="pays-equivalences"
+            etiquette="Pays"
+            indice="Tous les pays"
+            [options]="lesPays()"
+            [valeur]="pays()"
+            (choisie)="filtres.ecrire({ pays: $event })"
+          />
+          <label class="case"><input id="francais" type="checkbox" #f [checked]="enFrancais()" (change)="filtres.ecrire({ fr: f.checked ? '1' : null })" />Donnés en français</label>
+        </div>
         @if (ensemble()) {
           <app-plusieurs
             [cours]="coches()"
@@ -92,68 +81,88 @@
           <a class="bouton ensemble" routerLink="." [queryParams]="{ cours: null, voir: 1 }" queryParamsHandling="merge">Voir mes {{ coches().length }} cours ensemble</a>
         }
         @if (ouvert(); as c) {
-          <h2 #titreDetail tabindex="-1">{{ c.sigle }}, {{ c.titre }}</h2>
+          <h2 #titreDetail class="releve" tabindex="-1">
+            @for (s of [c.sigle]; track s) {
+              <span class="mot" animate.leave="mot-part">{{ s }}, {{ c.titre }}</span>
+            }
+          </h2>
+          @if (c.equivalents > 0 && !filtre()) {
+            <p class="secondaire resume">{{ c.equivalents }} cours équivalent{{ c.equivalents > 1 ? 's' : '' }} dans {{ c.universites }} université{{ c.universites > 1 ? 's' : '' }}, du plus proche au moins proche.</p>
+          }
           <app-etat-lecture [lecture]="lectureDetail" quoi="Équivalents" />
           @if (detail(); as d) {
             @if (d.groupes.length > 0) {
               @if (dossier.avantUniversite(); as b) {
                 <p class="petit secondaire">{{ b.titre }}. <a [routerLink]="b.vers">{{ b.libelle }}</a></p>
               }
-              @for (g of visibles(); track g.cle) {
-                <section class="bloc" [attr.aria-label]="g.nom" [style.--i]="$index">
-                  <div class="universite">
-                    <div>
-                      <h3>{{ g.nom }}</h3>
-                      <p class="petit secondaire">{{ nomPays(g.pays) }}</p>
-                    </div>
-                    @if (!dossier.avantUniversite()) {
-                      <button type="button" class="bouton" (click)="choisir(g, d.cours)">
-                        {{ libelleChoisir(g, d.cours) }}<span class="visuellement-cache"> : {{ g.nom }}</span>
-                      </button>
-                    }
-                  </div>
-                  <ul>
-                    @for (e of g.cours; track $index) {
-                      <li>
-                        <details appDeplie>
-                          <summary>
-                            <span class="titre"
-                              ><strong>{{ e.code }}</strong> {{ e.titre }}
+              <div class="universites">
+                <p class="tetes petit secondaire" aria-hidden="true"><span>Université</span><span>Meilleur cours</span><span>Équivalence</span></p>
+                @for (g of visibles(); track g.cle) {
+                  @let meilleur = g.cours[0];
+                  <section class="bloc" [attr.aria-label]="g.nom" [style.--i]="$index">
+                    <details>
+                      <summary>
+                        <span class="ou">
+                          <strong>{{ g.nom }}</strong>
+                          <span class="petit secondaire">{{ nomPays(g.pays) }}</span>
+                        </span>
+                        <span class="meilleur">
+                          <span>{{ meilleur.code }} {{ meilleur.titre }}</span>
+                          @if (g.cours.length > 1) {
+                            <span class="petit secondaire">et {{ g.cours.length - 1 }} autre{{ g.cours.length > 2 ? 's' : '' }}</span>
+                          }
+                        </span>
+                        <span class="avis succes">{{ avis[meilleur.avis].court }}</span>
+                      </summary>
+                    <ul>
+                      @for (e of g.cours; track $index) {
+                        <li>
+                          <details class="hote" appDeplie [open]="$first">
+                            <summary>
+                              <span class="titre"
+                                ><strong>{{ e.code }}</strong> {{ e.titre }}
+                                @if (e.notions; as n) {
+                                  <app-bande [notions]="n" />
+                                }
+                              </span>
+                              <span class="verdict"
+                                ><span class="avis succes">{{ avis[e.avis].court }}</span>
+                                @if (e.moinsSur) {
+                                  <span class="petit alerte">moins sûr</span>
+                                }
+                              </span>
+                            </summary>
+                            <div class="ouvert">
                               @if (e.notions; as n) {
-                                <app-bande [notions]="n" />
+                                <app-ligne [notions]="n" />
                               }
-                            </span>
-                            <span class="verdict"
-                              ><span class="avis succes">{{ avis[e.avis].court }}</span>
-                              @if (e.moinsSur) {
-                                <span class="petit alerte">moins sûr</span>
-                              }
-                            </span>
-                          </summary>
-                          <div class="ouvert">
-                            @if (e.notions; as n) {
-                              <app-ligne [notions]="n" />
-                            }
-                            <div class="dit">
-                              <p>{{ e.raison }}</p>
-                              @if (e.notions) {
-                                <app-surete [moinsSur]="e.moinsSur" />
-                              }
-                              <p class="petit secondaire">{{ precisions(e) }}</p>
-                              @if (e.horsListe) {
-                                <p class="petit alerte">{{ horsListe }}</p>
-                              }
-                              @if (e.lien) {
-                                <a [href]="e.lien" target="_blank" rel="noopener">Description officielle<span class="visuellement-cache"> (nouvel onglet)</span></a>
-                              }
+                              <div class="dit">
+                                <p>{{ e.raison }}</p>
+                                @if (e.notions) {
+                                  <app-surete [moinsSur]="e.moinsSur" />
+                                }
+                                <p class="petit secondaire">{{ precisions(e) }}</p>
+                                @if (e.horsListe) {
+                                  <p class="petit alerte">{{ horsListe }}</p>
+                                }
+                                @if (e.lien) {
+                                  <a [href]="e.lien" target="_blank" rel="noopener">Description officielle<span class="visuellement-cache"> (nouvel onglet)</span></a>
+                                }
+                              </div>
                             </div>
-                          </div>
-                        </details>
-                      </li>
-                    }
-                  </ul>
-                </section>
-              }
+                          </details>
+                        </li>
+                      }
+                    </ul>
+                      @if (!dossier.avantUniversite()) {
+                        <button type="button" class="bouton" (click)="choisir(g, d.cours)">
+                          {{ choisie(g.id) ? libelleChoisir(g, d.cours) : 'Choisir cette université' }}<span class="visuellement-cache"> : {{ g.nom }}</span>
+                        </button>
+                      }
+                    </details>
+                  </section>
+                }
+              </div>
               @if (d.groupes.length > visibles().length) {
                 <button type="button" class="bouton" (click)="tousPour.set(d.cours.sigle)">
                   Voir les {{ d.groupes.length - visibles().length }} autres universités
@@ -203,16 +212,35 @@
         }
       </div>
     </div>
+
+    @if (nonCompares().length > 0) {
+      <details class="non-compares" [class.detail-ouvert]="coursAdresse() || voir()">
+        <summary>Cours de Poly non comparés <span class="secondaire">({{ totalNonCompares() }})</span></summary>
+        @for (n of nonCompares(); track n.libelle) {
+          <section [attr.aria-label]="n.libelle">
+            <h3>{{ n.libelle }}</h3>
+            <ul>
+              @for (c of n.cours; track c.sigle) {
+                <li>
+                  <strong>{{ c.sigle }}</strong>
+                  <span class="secondaire">{{ c.titre }}</span>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      </details>
+    }
   }
 </div>
 
 @if (coches().length; as n) {
   <!-- Sur téléphone, la réponse d'abord : la liste la cache. -->
   @let commence = n > 1 && (voir() || !telephone());
-  <app-suite [agit]="n > 1" [libelle]="commence ? libelleCommencer() : 'Voir où les faire'" (action)="commence ? commencer() : voirEnsemble()">
+  <app-suite class="vague" [agit]="n > 1" [libelle]="commence ? libelleCommencer() : 'Voir où les faire'" (action)="commence ? commencer() : voirEnsemble()">
     <strong>{{ n > 1 ? n + ' cours' : '1 cours : coches-en un autre' }}</strong>
     @if (n > 1 && !voir()) {
-      <button cote type="button" class="bouton" (click)="filtres.ecrire({ avec: null })">Décocher</button>
+      <button cote type="button" class="bouton" (click)="choisirPlusieurs(false)">Décocher</button>
     }
     @if (commence && !voir()) {
       <button cote type="button" class="bouton" (click)="voirEnsemble()">Voir où les faire</button>

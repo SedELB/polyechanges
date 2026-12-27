@@ -119,8 +119,7 @@
   min-width: 0;
   margin: 0;
   padding: var(--e1);
-  border: 1px solid var(--contour);
-  border-radius: var(--r-carte);
+  border-radius: var(--r-bloc);
   background: var(--surface);
 }
 
@@ -132,8 +131,8 @@
   left: var(--e1);
   width: calc((100% - 3 * var(--e1)) / 2);
   border-radius: var(--r-controle);
-  background: color-mix(in srgb, var(--primaire) 16%, var(--surface));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primaire) 45%, transparent);
+  background: var(--fond);
+  box-shadow: inset 0 0 0 1px var(--primaire);
   transition:
     translate var(--d-ressort) var(--ressort-doux),
     background var(--d-moyen) var(--entree),
@@ -141,8 +140,7 @@
 }
 
 .modes:has([value='echange']:checked)::before {
-  background: color-mix(in srgb, var(--echange) 16%, var(--surface));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--echange) 45%, transparent);
+  box-shadow: inset 0 0 0 1px var(--echange);
   translate: calc(100% + var(--e1)) 0;
 }
 
@@ -170,11 +168,11 @@
 }
 
 .modes label:has(:checked) .jeton {
-  scale: 1.15;
+  scale: 1;
 }
 
 .modes label:active .jeton {
-  scale: 0.8;
+  scale: 0.92;
 }
 
 .modes label:has(:focus-visible) {
@@ -204,7 +202,7 @@
 
 .jeton.echange {
   border-color: var(--echange);
-  background: var(--surface);
+  background: var(--fond);
 }
 
 .contenu {
@@ -233,7 +231,7 @@ section h2 {
 }
 
 @media (min-width: 48em) {
-  /* Une seule rangée au-dessus de la grille, pour qu'elle tienne toute dans l'écran. */
+  /* La bannière, puis les commandes ; sur grand écran, tout est dans la bannière, pour que la grille tienne dans l'écran. */
   .haut {
     position: sticky;
     top: var(--h-tete);
@@ -241,11 +239,12 @@ section h2 {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--e2) var(--e6);
+    gap: var(--e3) var(--e6);
     width: 100%;
     max-width: 90rem;
     margin-inline: auto;
-    padding: 0 var(--marge) var(--e2);
+    padding: 0 var(--marge) var(--e3);
+    border-image: linear-gradient(var(--fond), var(--fond)) fill 0 / 0 / 0 100vw;
   }
 
   .commande {
@@ -260,18 +259,12 @@ section h2 {
   }
 
   .haut > .intro {
-    flex: 1;
+    flex: 1 0 100%;
     flex-wrap: nowrap;
-    align-items: center;
     gap: var(--e6);
   }
 
-  .intro > :first-child {
-    gap: 0;
-  }
-
   h1 {
-    font-size: var(--t-titre-3);
     white-space: nowrap;
   }
 
@@ -292,7 +285,7 @@ section h2 {
 
   .contenu {
     gap: var(--e4);
-    padding-bottom: var(--e2);
+    padding-block: var(--e4) var(--e2);
   }
 
   /* Le panneau d'une case se tient à droite de la grille. */
@@ -326,6 +319,19 @@ section h2 {
   .modes {
     flex: none;
     white-space: nowrap;
+  }
+}
+
+@media (min-width: 80em) {
+  .haut {
+    flex-wrap: nowrap;
+    padding-bottom: 0;
+    border-image: linear-gradient(var(--etape), var(--etape)) fill 0 / 0 / 0 100vw;
+  }
+
+  .haut > .intro {
+    flex: 1;
+    border-image: none;
   }
 }
 

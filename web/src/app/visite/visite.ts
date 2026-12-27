@@ -1,5 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, Injector, input, signal, viewChild } from '@angular/core';
+import { Bulle } from '../commun/bulle';
 import { Icone } from '../commun/icone';
 import { type Arret, VISITES } from './arrets';
 
@@ -24,11 +25,11 @@ interface Place {
  */
 @Component({
   selector: 'app-visite',
-  imports: [Icone],
+  imports: [Bulle, Icone],
   template: `
     @if (prevus().length > 0) {
-      <button type="button" class="bouton declencheur" [class.neuf]="!vus().includes(chemin())" (click)="ouvrir()">
-        <app-icone nom="aide" [taille]="20" /><span>Visite</span>
+      <button type="button" class="bouton icone declencheur" appBulle="Visite de la page" [class.neuf]="!vus().includes(chemin())" (click)="ouvrir()">
+        <app-icone nom="aide" /><span class="visuellement-cache">Visite</span>
       </button>
     }
     <dialog #dialogue aria-label="Visite de la page" (close)="fermer()" (keydown)="touche($event)" (click)="aCote($event)">
@@ -52,23 +53,20 @@ interface Place {
     </dialog>
   `,
   styles: `
+    /* L'icône seule : l'en-tête garde sa place, et l'infobulle la nomme. */
     .declencheur {
       position: relative;
-      padding-inline: var(--e3);
-      border-color: transparent;
-      background: none;
-      color: var(--primaire);
     }
 
     /* Trois ondes, puis plus rien. */
     .neuf::after {
       content: '';
       position: absolute;
-      left: 0.625rem;
+      left: calc(50% - 0.75rem);
       top: calc(50% - 0.75rem);
       width: 1.5rem;
       height: 1.5rem;
-      border: 3px solid var(--echange);
+      border: 2px solid var(--echange);
       border-radius: 50%;
       opacity: 0;
       animation: onde var(--d-attente) var(--d-attente) var(--entree) 3;
@@ -97,7 +95,7 @@ interface Place {
     /* Le projecteur : tout s'assombrit, sauf ce qu'on montre. Il glisse d'un arrêt à l'autre. */
     .tour {
       position: absolute;
-      border: 3px solid var(--echange);
+      border: 2px solid var(--echange);
       border-radius: var(--r-bloc);
       box-shadow: 0 0 0 200vmax var(--voile);
       opacity: 0;
@@ -145,7 +143,7 @@ interface Place {
     li:not(:last-child)::before {
       content: '';
       position: absolute;
-      left: 0.375rem;
+      left: calc(50% - 0.75rem);
       top: 0.25rem;
       width: 100%;
       height: 0.25rem;

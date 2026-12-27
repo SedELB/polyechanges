@@ -15,7 +15,6 @@ import { IdentiteService } from './identite';
   `,
   styles: `
     :host {
-      --rond: var(--primaire);
       display: inline-grid;
       flex: none;
       place-items: center;
@@ -23,7 +22,7 @@ import { IdentiteService } from './identite';
       height: var(--e6);
       border-radius: 50%;
       background: var(--rond);
-      color: var(--sur-primaire);
+      color: var(--sur-rond);
       font-size: var(--t-petit);
       font-weight: 700;
       line-height: 1;
@@ -34,18 +33,6 @@ import { IdentiteService } from './identite';
       width: var(--e8);
       height: var(--e8);
       font-size: var(--t-titre-3);
-    }
-
-    :host([data-couleur='magenta']) {
-      --rond: var(--echange);
-    }
-
-    :host([data-couleur='vert']) {
-      --rond: var(--succes);
-    }
-
-    :host([data-couleur='ambre']) {
-      --rond: var(--alerte);
     }
   `,
   host: { 'aria-hidden': 'true', '[class.grand]': 'grand()', '[attr.data-couleur]': 'identite.couleur()' },

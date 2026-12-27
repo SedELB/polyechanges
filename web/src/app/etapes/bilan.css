@@ -44,8 +44,8 @@ dt {
   width: var(--e7);
   height: var(--e7);
   border-radius: 50%;
-  background: var(--echange);
-  color: var(--surface);
+  background: var(--primaire);
+  color: var(--sur-primaire);
   font-size: var(--t-sous-titre);
   font-weight: 700;
 }
@@ -72,7 +72,7 @@ dt {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--primaire);
+  color: var(--lien);
   font: inherit;
   text-align: left;
   text-decoration: underline;
@@ -114,7 +114,7 @@ dt {
   display: grid;
   align-content: start;
   justify-items: start;
-  padding-left: var(--e7);
+  padding-left: var(--e6);
 }
 
 .depart::before,
@@ -124,11 +124,10 @@ dt {
   left: 0;
   top: 0;
   z-index: 1;
-  width: 2rem;
-  height: 2rem;
-  border: 8px solid var(--echange);
+  width: 0.75rem;
+  height: 0.75rem;
   border-radius: 50%;
-  background: var(--surface);
+  background: var(--echange);
   animation: pose var(--d-ressort) calc(var(--i) * 3 * var(--pas)) var(--ressort) backwards;
 }
 
@@ -143,7 +142,7 @@ dt {
 
 .entre {
   position: relative;
-  padding: var(--e3) 0 var(--e3) var(--e7);
+  padding: var(--e3) 0 var(--e3) var(--e6);
 }
 
 .entre::before,
@@ -155,26 +154,26 @@ dt {
 .entre::before {
   content: '';
   position: absolute;
-  left: 0.75rem;
+  left: 0.3125rem;
   top: 0;
-  bottom: -1rem;
-  width: 0.5rem;
+  bottom: -0.5rem;
+  width: 0.125rem;
   background: var(--echange);
 }
 
 .depart::after {
   content: '';
   position: absolute;
-  left: 0.75rem;
-  top: 1rem;
+  left: 0.3125rem;
+  top: 0.5rem;
   bottom: 0;
-  width: 0.5rem;
+  width: 0.125rem;
   background: var(--echange);
 }
 
 .entre .avis {
-  font-size: var(--t-sous-titre);
-  font-weight: 700;
+  font-size: var(--t-corps);
+  font-weight: 600;
 }
 
 .code {
@@ -224,7 +223,7 @@ dt {
 
   .depart,
   .arrivee {
-    padding: var(--e7) var(--e4) 0 0;
+    padding: var(--e5) var(--e4) 0 0;
   }
 
   .entre {
@@ -234,9 +233,9 @@ dt {
 
   /* D'une station à l'autre d'un seul trait, sous l'avis. */
   .depart::after {
-    inset: 0.75rem -12rem auto 1rem;
+    inset: 0.3125rem -11rem auto 0.5rem;
     width: auto;
-    height: 0.5rem;
+    height: 0.125rem;
     transform-origin: left;
     animation-name: allonge;
   }
@@ -248,11 +247,13 @@ dt {
   .entre .avis {
     position: relative;
     z-index: 1;
-    display: inline-block;
+    display: block;
+    width: fit-content;
+    margin-inline: auto;
     padding-inline: var(--e2);
     background: var(--surface);
     font-size: var(--t-petit);
-    line-height: 2rem;
+    line-height: 0.75rem;
     white-space: nowrap;
   }
 }

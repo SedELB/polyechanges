@@ -7,7 +7,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Trouve quels cours faire en échange : ta grille de Polytechnique, les universités partenaires et les cours qui ressemblent aux tiens, sources à l'appui." />
-    <link rel="icon" href="data:," />
+    <!-- Du magma au ciel, les couleurs de Poly : rouge, orange, vert, bleu, et un avion en papier qui s’en va. -->
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <script>
       // Applique le thème mémorisé avant le premier affichage ; sans choix mémorisé, le thème suit le système.
       (function () {
@@ -36,7 +39,7 @@
   <body>
     <app-root>
       <!-- Structure visible avant Angular ; remplacée dès que l'application démarre. -->
-      <div class="demarrage" aria-hidden="true"><strong>Polyéchanges</strong></div>
+      <div class="demarrage" aria-hidden="true"><img src="favicon.svg" alt="" width="36" height="36" style="margin-right: 0.5rem" /><strong>Polyéchanges</strong></div>
     </app-root>
     <noscript>Polyéchanges a besoin de JavaScript pour afficher ta grille et les cours.</noscript>
   </body>

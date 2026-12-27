@@ -8,8 +8,12 @@ import { FICHIERS_EXEMPLE, servir } from '../testing/servir';
 import { FausseBase } from '../testing/fausse-base';
 import { App } from './app';
 import { routes } from './app.routes';
+import { MessagesService } from './commun/messages';
 import { OUVRIR_BASE } from './compte/base';
-import { CLE_CHOIX, CLE_PROFIL, CLE_UNIVERSITE } from './parcours/parcours';
+import { CLE_CHOIX, CLE_PROFIL, CLE_RETENUS, CLE_UNIVERSITE, ParcoursService } from './parcours/parcours';
+
+const CLE = 'EXA/A2000-H2001/exemple';
+const LOURDS = { ...FICHIERS_EXEMPLE, 'data/grilles/EXA/A2000-H2001/exemple.json': GRILLE_LOURDE };
 
 const ECRANS = [
   ['profil', 'Quelle grille suis-tu\u00a0?', 'Profil'],
@@ -42,20 +46,99 @@ describe('App', () => {
   const texte = (e: Element | null | undefined) => e?.textContent?.replace(/\s+/g, ' ').trim();
 
   it('montre les six étapes dans l’ordre, dans l’en-tête et dans la barre du bas', async () => {
-    const { element } = await rendre();
+    const { element } = await rendre('/profil');
     expect([...element.querySelectorAll('nav.etapes a')].map(texte)).toEqual([
       '1 Profil',
-      '2 Grille',
+      'Grille (après ton programme, ton année et ta concentration)',
       'Université (après 12 crédits à faire en échange)',
-      '4 Correspondance',
-      '5 Bilan',
-      '6 Dossier',
+      'Correspondance (après le choix d’une université)',
+      'Bilan (après 12 crédits de cours retenus)',
+      'Dossier (après 12 crédits de cours retenus)',
     ]);
-    expect([...element.querySelectorAll('nav.barre a')].map(texte)).toEqual(['Profil', 'Grille', 'Université', 'Cours', 'Bilan', 'Dossier']);
+    expect([...element.querySelectorAll('nav.barre a')].map((a) => texte(a)?.split(' (')[0])).toEqual(['Profil', 'Grille', 'Université', 'Cours', 'Bilan', 'Dossier']);
+  });
+
+  it('ne montre pas les étapes sur l’accueil, ni ailleurs avant d’avoir commencé', async () => {
+    const { element, aller } = await rendre();
+    const navs = () => element.querySelectorAll('nav.etapes, nav.barre').length;
+    expect(navs()).toBe(0);
+    await aller('/equivalences');
+    expect(navs()).toBe(0);
+    await aller('/profil');
+    expect(navs()).toBe(2);
+  });
+
+  it('les montre hors du parcours une fois commencé, mais pas sur l’accueil', async () => {
+    localStorage.setItem(CLE_PROFIL, JSON.stringify({ programme: 'EXA', cohorte: 'A2000-H2001', concentration: 'exemple' }));
+    const { element, aller } = await rendre('/equivalences');
+    expect(element.querySelector('nav.etapes')).not.toBeNull();
+    await aller('/');
+    expect(element.querySelector('nav.etapes')).toBeNull();
+  });
+
+  it('la ligne des étapes prend la couleur de ce qui est fait ou ouvert, et reste grise après', async () => {
+    localStorage.setItem(CLE_PROFIL, JSON.stringify({ programme: 'EXA', cohorte: 'A2000-H2001', concentration: 'exemple' }));
+    const { element } = await rendre('/grille');
+    const ici = [...element.querySelectorAll<HTMLElement>('nav.etapes li')].map((li) => li.style.getPropertyValue('--ici'));
+    expect(ici).toEqual(['var(--teinte-1)', 'var(--teinte-2)', 'var(--ligne)', 'var(--ligne)', 'var(--ligne)', 'var(--ligne)']);
+  });
+
+  /** Un plan où tout est prêt jusqu'au dossier. */
+  const toutPret = () => {
+    localStorage.setItem(CLE_PROFIL, JSON.stringify({ programme: 'EXA', cohorte: 'A2000-H2001', concentration: 'exemple' }));
+    localStorage.setItem(CLE_CHOIX, JSON.stringify({ [CLE]: { dejaCompletes: [], aFaireEnEchange: ['EXM1000'] } }));
+    localStorage.setItem(CLE_UNIVERSITE, 'exemple-aa');
+    localStorage.setItem(CLE_RETENUS, JSON.stringify({ [`${CLE}/exemple-aa`]: { EXM1000: 'h1' } }));
+  };
+
+  it('une étape fermée n’est pas un lien, et dit ce qu’elle attend', async () => {
+    const { element, fixture } = await rendre('/profil');
+    const [profil, , , , bilan] = element.querySelectorAll<HTMLElement>('nav.etapes a');
+    expect(profil.getAttribute('href')).toBe('#/profil');
+    expect([bilan.getAttribute('href'), bilan.getAttribute('aria-disabled')]).toEqual([null, 'true']);
+    bilan.click();
+    await fixture.whenStable();
+    expect(TestBed.inject(Router).url).toBe('/profil');
+    expect(TestBed.inject(MessagesService).courant()?.texte).toBe('Bilan s’ouvre après 12 crédits de cours retenus');
+  });
+
+  it('un lien direct vers une étape fermée mène à celle qui reste à finir', async () => {
+    const { aller } = await rendre('/dossier');
+    expect(TestBed.inject(Router).url).toBe('/profil');
+    localStorage.clear();
+    TestBed.inject(ParcoursService).choisirProgramme('EXA');
+    TestBed.inject(ParcoursService).choisirCohorte('A2000-H2001');
+    TestBed.inject(ParcoursService).choisirConcentration('exemple');
+    await aller('/bilan');
+    expect(TestBed.inject(Router).url).toBe('/grille');
+  });
+
+  it('ouvre les étapes une à une, et laisse revenir en arrière', async () => {
+    toutPret();
+    localStorage.removeItem(CLE_RETENUS);
+    const { element, aller } = await rendre('/correspondance', LOURDS);
+    expect(TestBed.inject(Router).url).toBe('/correspondance');
+    const fermees = () => [...element.querySelectorAll('nav.etapes li.ferme')].map((li) => li.getAttribute('data-etape'));
+    expect(fermees()).toEqual(['bilan', 'dossier']);
+    await aller('/profil');
+    expect(TestBed.inject(Router).url).toBe('/profil');
+    TestBed.inject(ParcoursService).retenir('EXM1000', 'h1');
+    await aller('/bilan');
+    expect(TestBed.inject(Router).url).toBe('/bilan');
+    expect(fermees()).toEqual([]);
+    // Sous 12 crédits, la suite se referme sans rien perdre, et ne se dit plus faite.
+    const parcours = TestBed.inject(ParcoursService);
+    await aller('/grille');
+    parcours.majChoix({ ...parcours.choix(), aFaireEnEchange: [] });
+    await aller('/profil');
+    expect(fermees()).toEqual(['universite', 'correspondance', 'bilan', 'dossier']);
+    expect([...element.querySelectorAll('nav.etapes li.fait')].map((li) => li.getAttribute('data-etape'))).toEqual(['profil']);
+    expect(parcours.retenus()).toEqual({ EXM1000: 'h1' });
   });
 
   it('mène à chaque étape, marque l’étape courante et met le focus sur son titre', async () => {
-    const { element, aller } = await rendre();
+    toutPret();
+    const { element, aller } = await rendre('/', LOURDS);
     document.body.append(element);
     for (const [chemin, titre, etape] of ECRANS) {
       await aller(`/${chemin}`);
@@ -72,32 +155,57 @@ describe('App', () => {
     expect(element.querySelector('app-fil')).toBeNull();
   });
 
-  it('rappelle les choix en clair, chacun menant à l’étape où le changer', async () => {
+  it('ne montre pas de fil pour une seule université, et marque les étapes faites', async () => {
     localStorage.setItem(CLE_PROFIL, JSON.stringify({ programme: 'EXA', cohorte: 'A2000-H2001', concentration: 'exemple' }));
-    localStorage.setItem(CLE_CHOIX, JSON.stringify({ 'EXA/A2000-H2001/exemple': { dejaCompletes: [], aFaireEnEchange: ['EXM1000'] } }));
+    localStorage.setItem(CLE_CHOIX, JSON.stringify({ [CLE]: { dejaCompletes: [], aFaireEnEchange: ['EXM1000'] } }));
     localStorage.setItem(CLE_UNIVERSITE, 'exemple-aa');
-    const { element } = await rendre('/grille', { ...FICHIERS_EXEMPLE, 'data/grilles/EXA/A2000-H2001/exemple.json': GRILLE_LOURDE });
-    const liens = [...element.querySelectorAll('nav[aria-label="Tes choix"] a')];
-    expect(liens.map((a) => a.getAttribute('href'))).toEqual(['#/profil', '#/profil', '#/universite?fiche=exemple-aa']);
-    expect(texte(liens[1])).toBe('A2000-H2001, Concentration d’exemple');
+    const { element } = await rendre('/grille', LOURDS);
+    expect(element.querySelector('nav[aria-label="Tes universités"]')).toBeNull();
     expect([...element.querySelectorAll('nav.etapes li.fait a')].map(texte)).toEqual([
-      '1 Profil (fait)',
+      'Profil (fait)',
       '2 Grille (fait)',
-      '3 Université (fait)',
+      'Université (fait)',
     ]);
   });
 
+  it('avec plusieurs universités, passe de l’une à l’autre et marque celle qui est ouverte', async () => {
+    localStorage.setItem(CLE_PROFIL, JSON.stringify({ programme: 'EXA', cohorte: 'A2000-H2001', concentration: 'exemple' }));
+    localStorage.setItem(CLE_CHOIX, JSON.stringify({ [CLE]: { dejaCompletes: [], aFaireEnEchange: ['EXM1000'] } }));
+    localStorage.setItem(CLE_UNIVERSITE, 'exemple-aa');
+    localStorage.setItem(CLE_RETENUS, JSON.stringify({ [`${CLE}/exemple-aa`]: { EXM1000: 'h1' }, [`${CLE}/exemple-bb`]: { EXM1000: 'h1' } }));
+    const { element } = await rendre('/correspondance', LOURDS);
+    const liens = [...element.querySelectorAll('nav[aria-label="Tes universités"] a')];
+    expect(liens).toHaveLength(2);
+    expect(liens.map((a) => a.getAttribute('href'))).toEqual(['#/correspondance', '#/correspondance']);
+    expect(liens.map((a) => a.getAttribute('aria-current'))).toEqual(['true', null]);
+  });
+
+  it('dit en bas de chaque page que c’est un projet étudiant, et que Poly a le dernier mot', async () => {
+    const { element, aller } = await rendre();
+    for (const chemin of ['/', '/profil', '/equivalences']) {
+      await aller(chemin);
+      expect(element.querySelectorAll('footer')).toHaveLength(1);
+      expect(texte(element.querySelector('footer .mention'))).toBe(
+        'Projet étudiant, sans lien officiel avec Polytechnique Montréal. Les équivalences sont des estimations : Poly a le dernier mot.',
+      );
+    }
+  });
+
+  it('donne à la page la couleur de l’étape ouverte', async () => {
+    toutPret();
+    const { element, aller } = await rendre('/', LOURDS);
+    expect(element.getAttribute('data-etape')).toBeNull();
+    for (const [chemin] of ECRANS) {
+      await aller(`/${chemin}`);
+      expect(element.getAttribute('data-etape')).toBe(chemin);
+    }
+  });
+
   it('montre l’étape Université fermée tant que la grille n’a pas 12 crédits en échange', async () => {
-    const { element } = await rendre();
+    const { element } = await rendre('/profil');
     const etape = [...element.querySelectorAll('nav.etapes li')][2];
     expect(etape.classList).toContain('ferme');
     expect(texte(etape)).toBe('Université (après 12 crédits à faire en échange)');
-  });
-
-  it('n’a pas de bas de page', async () => {
-    const { element } = await rendre('/profil');
-    expect(element.querySelector('footer')).toBeNull();
-    expect(element.textContent).not.toContain('non officiel');
   });
 
   it('a une bascule de thème', async () => {
@@ -113,7 +221,7 @@ describe('App', () => {
     TestBed.overrideProvider(OUVRIR_BASE, { useValue: null });
     const { element, aller } = await rendre();
     expect(texte(element.querySelector('#menu-profil'))).not.toMatch(/connecter|demandes/);
-    expect(element.querySelector('.limites a[href*="confidentialite"]')).toBeNull();
+    expect(element.querySelector('footer a[href*="confidentialite"]')).toBeNull();
     await aller('/connexion');
     expect(element.querySelector('main h1')?.textContent).toBe('Trouve quels cours faire en échange');
   });
@@ -124,7 +232,7 @@ describe('App', () => {
     const { element, aller } = await rendre();
     const liens = () => [...element.querySelectorAll('#menu-profil a')].map((a) => a.getAttribute('href'));
     expect(liens()).toContain('#/connexion');
-    expect(element.querySelector('.limites a[href*="confidentialite"]')).not.toBeNull();
+    expect(element.querySelector('footer a[href*="confidentialite"]')).not.toBeNull();
     await aller('/demandes');
     expect(element.querySelector('main h1')?.textContent).toBe('Se connecter');
     base.entrer();

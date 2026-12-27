@@ -1,7 +1,8 @@
 import { DOCUMENT } from '@angular/common';
-import { computed, Injectable, inject, type Signal, signal } from '@angular/core';
+import { computed, Injectable, inject, InjectionToken, type Signal, signal } from '@angular/core';
 import { type CanActivateFn, NavigationCancel, NavigationEnd, NavigationError, Router } from '@angular/router';
 import { MouvementService } from '../mouvement/mouvement';
+import { annees } from '../commun/texte';
 import { DossierService } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
@@ -28,13 +29,20 @@ export interface Carte {
   readonly dossiers: Signal<ReadonlyMap<string, AvanceeDossier> | null>;
 }
 
-/** À chaque étape finie, le train roule jusqu'à la suivante sur le plan du trajet ; « Mon trajet » montre ce plan en entier. */
+/**
+ * Le train roule-t-il entre deux étapes ? Non : il retenait la page suivante près de trois secondes à chaque étape. Le plan
+ * reste ouvert à la demande, dans « Mon trajet ». `true` remet le voyage partout.
+ */
+export const VOYAGE_ENTRE_ETAPES = new InjectionToken<boolean>('voyage entre les étapes', { providedIn: 'root', factory: () => false });
+
+/** « Mon trajet » montre le plan en entier ; avec `VOYAGE_ENTRE_ETAPES`, le train y roule d'une étape finie à la suivante. */
 @Injectable({ providedIn: 'root' })
 export class VoyageService {
   private readonly parcours = inject(ParcoursService);
   private readonly dossier = inject(DossierService);
   private readonly guide = inject(GuideService);
   private readonly mouvement = inject(MouvementService);
+  private readonly entreEtapes = inject(VOYAGE_ENTRE_ETAPES);
   private readonly routeur = inject(Router);
   private readonly racine = inject(DOCUMENT).documentElement;
   private readonly carte = signal<Carte | null>(null);
@@ -73,7 +81,7 @@ export class VoyageService {
   /** Montre le voyage de la page ouverte à `vers`, s'il avance d'un arrêt ; se termine quand le train y est. */
   async partir(vers: string): Promise<void> {
     const carte = this.carte();
-    const trajet = carte && !this.mouvement.reduit() ? this.trajet(this.routeur.url, vers) : null;
+    const trajet = carte && this.entreEtapes && !this.mouvement.reduit() ? this.trajet(this.routeur.url, vers) : null;
     if (!carte || !trajet) return;
     this.couvert.set(true);
     await carte.partir(trajet);
@@ -124,7 +132,7 @@ export class VoyageService {
       return { id, nom: noms.get(id) ?? '', cours, credits: dossier.creditsDe(id), complet: cours > 0 && guide.manqueDe(id) === 0, dossier: dossiers?.get(id) ?? null };
     });
     return {
-      profil: faites.has('profil') ? (k ? `${dossier.cohorte()?.id}, ${k.nom}` : '') : null,
+      profil: faites.has('profil') ? (k ? `${annees(dossier.cohorte()?.id ?? '')}, ${k.nom}` : '') : null,
       grille: faites.has('grille') ? `${faits} fait${faits > 1 ? 's' : ''}, ${dossier.enEchange().length} en échange` : null,
       choix,
       bilan: ((ici ?? 0) > BILAN || guide.retour()?.vers === '/dossier') && choix.length > 0 && choix.every((c) => c.complet),

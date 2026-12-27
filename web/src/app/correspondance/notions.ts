@@ -36,21 +36,12 @@ export function compteNotions(notions: readonly Notion[]): string {
       gap: var(--e1);
     }
 
-    .points::before {
-      content: '';
-      position: absolute;
-      inset: calc(50% - 1px) var(--e1) auto;
-      height: 2px;
-      background: color-mix(in srgb, var(--echange) 45%, transparent);
-    }
-
     i {
-      position: relative;
-      width: 0.75rem;
-      height: 0.75rem;
-      border: 2px solid var(--echange);
+      width: 0.625rem;
+      height: 0.625rem;
+      border: 1px solid var(--primaire);
       border-radius: 50%;
-      background: var(--echange);
+      background: var(--primaire);
     }
 
     .a-verifier {
@@ -61,12 +52,6 @@ export function compteNotions(notions: readonly Notion[]): string {
     .compte-notions {
       font-weight: 400;
       white-space: nowrap;
-    }
-
-    @media (min-width: 48em) {
-      .points {
-        gap: var(--e2);
-      }
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -110,7 +95,7 @@ export class Bande {
       top: 0.625rem;
       bottom: -0.625rem;
       width: 2px;
-      background: var(--echange);
+      background: var(--primaire);
     }
 
     li.a-verifier:not(:last-child)::before,
@@ -124,9 +109,9 @@ export class Bande {
       top: 0.25rem;
       width: 0.75rem;
       height: 0.75rem;
-      border: 2px solid var(--echange);
+      border: 2px solid var(--primaire);
       border-radius: 50%;
-      background: var(--echange);
+      background: var(--primaire);
     }
 
     .a-verifier i {

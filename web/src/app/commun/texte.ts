@@ -12,3 +12,16 @@ export const contient = (texte: string, recherche: string): boolean => {
     .split(/\s+/)
     .every((m) => t.includes(m));
 };
+
+/** « Universidad Politécnica de Madrid- Escuela… ETSIDI » : le début du nom et son sigle, pour tenir sur la carte. */
+export function nomCourt(nom: string, max = 34): string {
+  if (nom.length <= max) return nom;
+  const sigle = /(?:\(([^()]{2,14})\)|[-–]\s*([A-Z]{3,10}))\s*$/.exec(nom);
+  const fin = sigle?.[1] ?? sigle?.[2] ?? '';
+  const place = max - 1 - (fin ? fin.length + 1 : 0);
+  const debut = nom.slice(0, place).replace(/[\s,–-]+\S*$/, '');
+  return `${debut}…${fin && ` ${fin}`}`;
+}
+
+/** « A2024-H2025 » se dit « 2024-2025 ». */
+export const annees = (cohorte: string): string => cohorte.replace(/^A(\d{4})-H(\d{4})$/, '$1-$2');

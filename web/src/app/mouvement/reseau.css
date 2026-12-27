@@ -9,21 +9,11 @@ svg {
   display: block;
   width: 100%;
   overflow: visible;
-  translate: calc(var(--px, 0) * -0.375rem) calc(var(--py, 0) * -0.375rem);
-  transition: translate var(--d-ressort) var(--ressort-doux);
 }
 
 path {
   fill: none;
-  stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.poly {
-  stroke: var(--primaire);
-  stroke-width: 10;
-  stroke-dasharray: 1;
-  animation: trace var(--d-long) var(--course) backwards;
 }
 
 .touche {
@@ -32,7 +22,7 @@ path {
 }
 
 .ligne {
-  stroke: var(--echange);
+  stroke: var(--sur-profond);
   stroke-dasharray: 1;
   animation: trace var(--d-trace) calc(var(--d-moyen) + var(--i) * var(--pas)) var(--course) backwards;
   transition:
@@ -40,34 +30,20 @@ path {
     opacity var(--d-court) var(--entree);
 }
 
-.quai {
-  fill: var(--fond);
-  stroke: var(--encre);
-  stroke-width: 5;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pose var(--d-ressort) var(--d-court) var(--ressort) backwards;
+.gare {
+  fill: var(--sur-profond);
 }
 
 .arret {
-  fill: var(--fond);
-  stroke: var(--echange);
-  stroke-width: 5;
+  fill: var(--etape);
+  stroke: var(--sur-profond);
+  stroke-width: 4;
   transform-box: fill-box;
   transform-origin: center;
   animation: eclot var(--d-ressort) calc(var(--d-trace) + var(--i) * var(--pas)) var(--ressort) backwards;
   transition:
     fill var(--d-court) var(--entree),
     scale var(--d-ressort) var(--ressort);
-}
-
-/* Un train par ligne, une seule fois. */
-.train {
-  fill: var(--encre);
-  stroke: var(--fond);
-  stroke-width: 2;
-  opacity: 0;
-  animation: roule var(--d-train) calc(var(--d-trace) + var(--i) * 3 * var(--pas)) var(--course) backwards;
 }
 
 text {
@@ -84,19 +60,67 @@ text {
 }
 
 .sigle {
-  font-size: var(--t-sous-titre);
-  font-weight: 700;
-  text-anchor: end;
+  font-size: var(--t-titre-3);
+  font-stretch: var(--etroite);
+  font-weight: var(--gras-titre);
+  text-anchor: middle;
+  dominant-baseline: central;
   animation-delay: var(--d-court);
 }
 
-.sigle.dessus {
-  text-anchor: start;
+@media (max-width: 47.99em) {
+  .sigle {
+    font-size: var(--t-sous-titre);
+  }
 }
 
-/* Un pays visé : sa ligne reste, les autres s'effacent, un train repart. */
+/* L'avion du logo : il part vers le pays qui a le plus de cours, ou vers celui qu'on vise. */
+.avion {
+  offset-anchor: 0 0;
+  offset-distance: 74%;
+  offset-rotate: auto;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.avion path {
+  fill: var(--sur-profond);
+}
+
+.avion .pli {
+  fill: color-mix(in srgb, var(--sur-profond) 70%, var(--etape));
+}
+
+.avion .contour {
+  fill: none;
+  stroke: var(--etape);
+  stroke-width: 9;
+}
+
+.principale .avion,
+.branche:is(:hover, :focus-visible) .avion {
+  opacity: 1;
+  animation: vole var(--d-attente) var(--arrivee) backwards;
+}
+
+.principale .avion {
+  animation-delay: var(--d-long);
+}
+
+@keyframes vole {
+  from {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+}
+
+.branche:focus-visible {
+  outline-color: var(--encre);
+}
+
+/* Un pays visé : sa ligne reste, les autres s'effacent. */
 svg:has(.branche:is(:hover, :focus-visible)) .branche:not(:hover, :focus-visible) {
-  opacity: 0.28;
+  opacity: 0.35;
 }
 
 .branche {
@@ -104,12 +128,7 @@ svg:has(.branche:is(:hover, :focus-visible)) .branche:not(:hover, :focus-visible
 }
 
 .branche:is(:hover, :focus-visible) .arret {
-  fill: var(--echange);
-  scale: 1.25;
-}
-
-.branche:is(:hover, :focus-visible) .train {
-  animation: repart var(--d-train) var(--course);
+  scale: 1.4;
 }
 
 .branche:is(:hover, :focus-visible) text:not(.nombre) {
@@ -119,6 +138,11 @@ svg:has(.branche:is(:hover, :focus-visible)) .branche:not(:hover, :focus-visible
 
 .sort {
   animation: efface var(--d-court) var(--sortie) forwards;
+}
+
+.entete {
+  display: grid;
+  gap: var(--e3);
 }
 
 .cours {
@@ -132,8 +156,8 @@ svg:has(.branche:is(:hover, :focus-visible)) .branche:not(:hover, :focus-visible
   padding: 0 var(--e3);
   border: 1px solid transparent;
   border-radius: var(--r-controle);
-  background: none;
-  color: var(--secondaire);
+  background: color-mix(in srgb, var(--sur-profond) 45%, transparent);
+  color: var(--encre);
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -143,12 +167,11 @@ svg:has(.branche:is(:hover, :focus-visible)) .branche:not(:hover, :focus-visible
 }
 
 .cours button:hover {
-  color: var(--encre);
-  background: color-mix(in srgb, var(--encre) 7%, transparent);
+  background: color-mix(in srgb, var(--sur-profond) 75%, transparent);
 }
 
 .cours button:active {
-  scale: 0.94;
+  scale: 0.98;
 }
 
 .cours button[aria-pressed='true'] {
@@ -163,32 +186,8 @@ svg:has(.branche:is(:hover, :focus-visible)) .branche:not(:hover, :focus-visible
   }
 }
 
-/* Les mêmes images que `roule`, sous un autre nom : le train repart à chaque survol. */
-@keyframes repart {
-  0% {
-    offset-distance: 0%;
-    opacity: 0;
-  }
-
-  8%,
-  92% {
-    opacity: 1;
-  }
-
-  100% {
-    offset-distance: 100%;
-    opacity: 0;
-  }
-}
-
 @keyframes efface {
   to {
     opacity: 0;
-  }
-}
-
-@media (min-width: 64em) {
-  .cours {
-    justify-content: end;
   }
 }

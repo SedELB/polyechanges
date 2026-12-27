@@ -103,16 +103,6 @@ export function placerNoms(demandes: readonly Demande[], pris: readonly (Rectang
   return places;
 }
 
-/** « Universidad Politécnica de Madrid- Escuela… ETSIDI » : le début du nom et son sigle, pour tenir sur la carte. */
-export function nomCourt(nom: string, max = 34): string {
-  if (nom.length <= max) return nom;
-  const sigle = /(?:\(([^()]{2,14})\)|[-–]\s*([A-Z]{3,10}))\s*$/.exec(nom);
-  const fin = sigle?.[1] ?? sigle?.[2] ?? '';
-  const place = max - 1 - (fin ? fin.length + 1 : 0);
-  const debut = nom.slice(0, place).replace(/[\s,–-]+\S*$/, '');
-  return `${debut}…${fin && ` ${fin}`}`;
-}
-
 /** Plus grande distance angulaire (radians) entre deux points [lng, lat]. */
 export function etendue(points: readonly [number, number][]): number {
   let max = 0;
