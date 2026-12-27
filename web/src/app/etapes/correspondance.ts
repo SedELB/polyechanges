@@ -12,7 +12,8 @@ import { ensemble } from '../commun/lecture';
 import { MessagesService } from '../commun/messages';
 import { Suite } from '../commun/suite';
 import { type CoursLibre, CoursLibres } from '../correspondance/libres';
-import { avisCourt, PaireCours } from '../correspondance/paire';
+import { avisCourt, avisRelecture } from '../correspondance/avis';
+import { PaireCours } from '../correspondance/paire';
 import { coursRecommandes, type Recommande } from '../correspondance/recommandes';
 import { separerCorrespondances } from '../donnees/correspondances';
 import { type CoursAffiche, poser, retirer } from '../grille/auChoix';
@@ -41,8 +42,8 @@ const TEMPS_LIGNE = 800;
 /** Un cours de Poly dans la liste de gauche. */
 interface Ligne {
   cours: CoursAffiche;
-  /** Le meilleur avis, d'« élevée » à « très faible », ou `null` si le cours n'est pas comparé ici. */
-  meilleur: string | null;
+  /** L'avis du cours retenu, sinon le meilleur, d'« élevée » à « très faible » ; `null` si le cours n'est pas comparé ici. */
+  avis: string | null;
   /** Vrai pour une équivalence élevée ou moyenne. */
   solide: boolean;
   /** Ce qu'on lit sans aucun cours proposé. */
@@ -53,7 +54,7 @@ interface Ligne {
 }
 
 /**
- * Étape 4 : à gauche, les cours de Poly et leur meilleur résultat, puis les cours d'accueil recommandés ; à droite, les
+ * Étape 4 : à gauche, les cours de Poly et leur avis, puis les cours d'accueil recommandés ; à droite, les
  * cours d'accueil proposés.
  */
 @Component({
@@ -85,12 +86,13 @@ export class EtapeCorrespondance {
     const triees = [...toutes].sort(comparerPaires);
     const lignes = this.dossier.lignes();
     const mesCours = lignes.map(({ cours, retenu }): Ligne => {
-      // Les paires sont triées : la première est la meilleure.
-      const meilleure = pourquoiNonCompare(cours) ? undefined : triees.find((p) => p.sigle === cours.sigle);
+      // L'avis du cours retenu ; sans lui, celui du meilleur (les paires sont triées : la première).
+      const siennes = pourquoiNonCompare(cours) ? [] : triees.filter((p) => p.sigle === cours.sigle);
+      const montree = (retenu && siennes.find((p) => p.coursHote === retenu.coursHote)) ?? siennes[0];
       return {
         cours,
-        meilleur: meilleure ? avisCourt(meilleure) : null,
-        solide: !!meilleure && placeDe(meilleure) === 'equivalente',
+        avis: montree ? avisCourt(montree) : null,
+        solide: !!montree && placeDe(montree) === 'equivalente',
         sans: cours.libre ? '' : pourquoiNonCompare(cours) ? 'non comparé' : 'pas encore comparé',
         titre: cours.libre && retenu ? `${retenu.hote?.code ?? retenu.coursHote} ${retenu.hote?.titre ?? ''}`.trim() : cours.titre,
         retenu: !!retenu,
@@ -178,8 +180,11 @@ export class EtapeCorrespondance {
     const equivalents = [...equivalentes, ...aPart];
     const raison = pourquoiNonCompare(cours);
     const [premiere, ...autres] = raison ? [] : [...equivalents, ...tresFaibles];
+    const mien = [...autres].find((p) => this.estRetenu(p));
     return {
       cours,
+      // Le plus proche s'ouvre d'abord : si un autre est retenu, on le rappelle.
+      rappel: mien ? { code: this.hote(mien.coursHote)?.code ?? mien.coursHote, avis: avisRelecture(mien).texte.toLowerCase() } : null,
       retenuLibre: cours.libre ? (this.dossier.lignes().find((x) => x.cours.sigle === cours.sigle)?.retenu?.hote ?? null) : null,
       note: reco ? this.noteDe(reco) : '',
       raison,
@@ -261,7 +266,7 @@ export class EtapeCorrespondance {
   private readonly aChoisir = computed(() => (this.listes()?.mesCours ?? []).filter((l) => this.seChoisit(l)).map((l) => l.cours.sigle));
 
   private seChoisit(l: Ligne): boolean {
-    return !l.retenu && (!!l.cours.libre || l.meilleur !== null);
+    return !l.retenu && (!!l.cours.libre || l.avis !== null);
   }
 
   /** Sous les 12 crédits : ouvre le prochain cours à choisir ou, s'il n'y en a plus, montre comment en ajouter. */

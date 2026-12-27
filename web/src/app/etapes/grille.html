@@ -8,9 +8,6 @@
             <app-source [source]="s.source" [libelle]="s.libelle" />
           }
         </p>
-        @if (telephone()) {
-          <ng-container [ngTemplateOutlet]="aide" />
-        }
       }
     </div>
 
@@ -35,6 +32,9 @@
           </dd>
         </div>
       </dl>
+      @if (telephone()) {
+        <ng-container [ngTemplateOutlet]="aide" />
+      }
     }
   </div>
 

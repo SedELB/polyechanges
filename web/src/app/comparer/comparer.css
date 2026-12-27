@@ -64,52 +64,38 @@ tbody th {
   --part: 0;
 
   display: block;
-  height: 0.5rem;
+  height: 0.25rem;
   margin-top: var(--e1);
-  border-radius: var(--r-coche);
-  background: linear-gradient(var(--echange), var(--echange)) left / calc(var(--part) * 100%) 100% no-repeat, color-mix(in srgb, var(--echange) 18%, transparent);
+  background: linear-gradient(var(--primaire), var(--primaire)) left / calc(var(--part) * 100%) 100% no-repeat, var(--ligne);
   transform-origin: left;
   animation: allonge var(--d-trace) var(--course) backwards;
 }
 
-/* Une université est une ligne, chaque cours un arrêt : plein s'il a une bonne équivalence, vide sinon. */
+/* Un cours : rond plein et vert s'il a une bonne équivalence, vide sinon. */
 .arret {
   --i: 0;
 
   position: relative;
-  padding-left: calc(var(--e6) + var(--e3));
-}
-
-.arret::before {
-  content: '';
-  position: absolute;
-  left: calc(var(--e4) + 0.5rem);
-  top: -1px;
-  bottom: 0;
-  width: 0.25rem;
-  background: color-mix(in srgb, var(--echange) 28%, var(--surface));
-  transform-origin: top;
-  animation: descend var(--d-moyen) calc(var(--i) * 2 * var(--pas)) var(--entree) backwards;
+  padding-left: calc(var(--e6) + var(--e2));
 }
 
 .arret::after {
   content: '';
   position: absolute;
   left: var(--e4);
-  top: 0.875rem;
-  width: 1.25rem;
-  height: 1.25rem;
-  border: 4px solid var(--echange);
+  top: 1.125rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--contour);
   border-radius: 50%;
-  background: var(--surface);
   animation: pose var(--d-ressort) calc(var(--i) * 2 * var(--pas)) var(--ressort) backwards;
 }
 
 .desservi::after {
-  background: var(--echange);
+  border-color: var(--succes);
+  background: var(--succes);
 }
 
-.arret.ferme::before,
 .arret.ferme::after {
   display: none;
 }

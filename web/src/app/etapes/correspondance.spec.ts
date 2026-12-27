@@ -44,6 +44,11 @@ describe('EtapeCorrespondance', () => {
     expect(element.textContent).not.toMatch(/meilleurs équivalents|non comparés/);
   });
 
+  it('un cours retenu montre son propre avis, pas le meilleur possible', async () => {
+    const { liste } = await rendre({ aFaireEnEchange: ['EXM2000'], retenus: { EXM2000: 'h2' } });
+    expect(liste()[0]).toEqual(['Tes cours en échange', ['EXM2000 Cours d’exemple 2 équivalence non relu Retenu']]);
+  });
+
   it('sous 12 crédits, une case par cours qui manque mène à la grille, en mode échange', async () => {
     const { cases, element, cliquer } = await rendre({ aFaireEnEchange: ['EXM1000', 'EXM2000'] });
     expect(texte(element.querySelector('.manque'))).toBe('Il te manque 6 crédits : Poly en demande au moins 12.');

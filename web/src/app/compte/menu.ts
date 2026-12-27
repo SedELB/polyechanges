@@ -3,7 +3,6 @@ import { RouterLink } from '@angular/router';
 import { Icone } from '../commun/icone';
 import { DossierService } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
-import { MouvementService } from '../mouvement/mouvement';
 import { ThemeService } from '../theme/theme';
 import { VoyageService } from '../voyage/voyage';
 import { CompteService } from './compte';
@@ -17,7 +16,7 @@ import { Rond } from './rond';
   imports: [Etudes, Icone, Rond, RouterLink],
   template: `
     <button type="button" class="bouton declencheur" popovertarget="menu-profil" aria-haspopup="dialog">
-      <app-rond /><span class="nom">{{ identite.prenom() || 'Mon profil' }}</span>
+      <app-rond /><span class="nom">{{ identite.prenom() || 'Mon profil' }}</span><span class="chevron" aria-hidden="true"></span>
     </button>
     <div #panneau popover id="menu-profil" class="panneau" role="dialog" aria-label="Mon profil" (toggle)="ouvre($event)" (click)="clic($event)">
       <div class="qui">
@@ -27,49 +26,47 @@ import { Rond } from './rond';
           <span class="petit secondaire">{{ compte.ouvert() ? compte.courriel() : 'Gardé dans ce navigateur' }}</span>
         </p>
       </div>
-      <dl app-etudes></dl>
+      @if (dossier.programme()) {
+        <dl app-etudes></dl>
+      }
       <ul>
         <li>
-          <a routerLink="/moi"><app-icone nom="profil" [taille]="20" />Personnaliser mon profil</a>
-        </li>
-        <li>
-          <a routerLink="/profil"><app-icone nom="grille" [taille]="20" />{{ dossier.programme() ? 'Changer de programme' : 'Choisir mon programme' }}</a>
-        </li>
-        <li>
-          <button type="button" (click)="voyage.ouvert.set(true)"><app-icone nom="trajet" [taille]="20" />Mon trajet</button>
+          <a routerLink="/moi"><app-icone nom="profil" [taille]="20" />Mes informations</a>
         </li>
         @if (compte.ouvert()) {
           <li>
             <a routerLink="/demandes"><app-icone nom="dossier" [taille]="20" />Mes demandes</a>
           </li>
         }
-        <li>
+        @if (guide.entame()) {
+          <li>
+            <button type="button" (click)="voyage.ouvert.set(true)"><app-icone nom="trajet" [taille]="20" />Mon trajet</button>
+          </li>
+        }
+        <li class="telephone">
           <button type="button" class="theme" (click)="theme.basculer()">
             <app-icone [nom]="theme.theme() === 'sombre' ? 'soleil' : 'lune'" [taille]="20" />{{ theme.theme() === 'sombre' ? 'Thème clair' : 'Thème sombre' }}
           </button>
         </li>
-        <li>
-          <button type="button" class="theme" (click)="mouvement.choisir(mouvement.reduit())">
-            <app-icone nom="mouvement" [taille]="20" />{{ mouvement.reduit() ? 'Activer les animations' : 'Couper les animations' }}
-          </button>
-        </li>
       </ul>
-      <ul>
-        @if (dossier.programme()) {
-          <li>
-            <button type="button" (click)="guide.quitter()"><app-icone nom="valide" [taille]="20" />Enregistrer et quitter</button>
-          </li>
-        }
-        @if (compte.ouvert()) {
-          <li>
-            <a routerLink="/moi" [queryParams]="{ sortie: 1 }"><app-icone nom="sortie" [taille]="20" />Se déconnecter</a>
-          </li>
-        } @else if (compte.possible) {
-          <li>
-            <a routerLink="/connexion"><app-icone nom="droite" [taille]="20" />Se connecter</a>
-          </li>
-        }
-      </ul>
+      @if (dossier.programme() || compte.possible) {
+        <ul>
+          @if (dossier.programme()) {
+            <li>
+              <button type="button" (click)="guide.quitter()"><app-icone nom="valide" [taille]="20" />Enregistrer et quitter</button>
+            </li>
+          }
+          @if (compte.ouvert()) {
+            <li>
+              <a routerLink="/moi" [queryParams]="{ sortie: 1 }"><app-icone nom="sortie" [taille]="20" />Se déconnecter</a>
+            </li>
+          } @else if (compte.possible) {
+            <li>
+              <a routerLink="/connexion"><app-icone nom="droite" [taille]="20" />Se connecter</a>
+            </li>
+          }
+        </ul>
+      }
     </div>
   `,
   styles: `
@@ -78,10 +75,41 @@ import { Rond } from './rond';
     }
 
     .declencheur {
-      padding-inline: var(--e1) var(--e4);
+      padding-inline: var(--e1) var(--e3);
+      border-color: transparent;
+      background: none;
       font-weight: 600;
       white-space: nowrap;
       anchor-name: --menu-profil;
+    }
+
+    /* Le panneau est accroché au bouton : il garde sa taille quand on appuie. */
+    .declencheur:active:enabled {
+      scale: none;
+      transform: none;
+    }
+
+    /* Sans cadre, comme les autres outils de l'en-tête : un fond au survol, et tant que le menu est ouvert. */
+    .declencheur:hover,
+    .declencheur:has(+ :popover-open) {
+      border-color: transparent;
+      background: color-mix(in srgb, var(--encre) 8%, transparent);
+    }
+
+    .chevron {
+      width: 0.5rem;
+      height: 0.5rem;
+      margin-inline-start: var(--e1);
+      border: solid var(--secondaire);
+      border-width: 0 2px 2px 0;
+      rotate: 45deg;
+      translate: 0 -0.125rem;
+      transition: rotate var(--d-court) var(--entree);
+    }
+
+    .declencheur:has(+ :popover-open) .chevron {
+      rotate: 225deg;
+      translate: 0 0.125rem;
     }
 
     .nom {
@@ -98,6 +126,10 @@ import { Rond } from './rond';
         border-radius: 50%;
       }
 
+      .chevron {
+        display: none;
+      }
+
       .nom {
         position: absolute;
         width: 1px;
@@ -107,7 +139,7 @@ import { Rond } from './rond';
     }
 
     .panneau {
-      width: min(20rem, calc(100vw - 2 * var(--e4)));
+      width: min(21rem, calc(100vw - 2 * var(--e4)));
       max-height: calc(100dvh - var(--h-tete) - var(--e6));
       margin: auto;
       padding: var(--e4);
@@ -118,22 +150,6 @@ import { Rond } from './rond';
     .panneau:popover-open {
       display: grid;
       gap: var(--e4);
-    }
-
-    .panneau:popover-open > * {
-      animation: monte var(--d-long) var(--arrivee) backwards;
-    }
-
-    .panneau:popover-open > :nth-child(2) {
-      animation-delay: calc(2 * var(--pas));
-    }
-
-    .panneau:popover-open > :nth-child(3) {
-      animation-delay: calc(4 * var(--pas));
-    }
-
-    .panneau:popover-open > :nth-child(4) {
-      animation-delay: calc(6 * var(--pas));
     }
 
     @supports (position-area: bottom) {
@@ -157,11 +173,26 @@ import { Rond } from './rond';
       overflow-wrap: anywhere;
     }
 
+    dl {
+      padding: var(--e3) var(--e4);
+      border-radius: var(--r-bloc);
+      background: var(--surface);
+    }
+
     ul {
       display: grid;
-      gap: var(--e1);
+    }
+
+    ul + ul {
       padding-top: var(--e3);
       border-top: 1px solid var(--bord-panneau);
+    }
+
+    /* Ailleurs, la bascule du thème est dans l'en-tête. */
+    @media (min-width: 48em) {
+      .telephone {
+        display: none;
+      }
     }
 
     li a,
@@ -173,7 +204,7 @@ import { Rond } from './rond';
       min-height: var(--cible);
       padding: var(--e1) var(--e3);
       border: 0;
-      border-radius: var(--e3);
+      border-radius: var(--r-controle);
       background: none;
       color: var(--encre);
       text-align: start;
@@ -184,24 +215,15 @@ import { Rond } from './rond';
 
     li a:hover,
     li button:hover {
-      background: color-mix(in srgb, var(--primaire) 14%, var(--panneau));
+      background: color-mix(in srgb, var(--primaire) 7%, var(--panneau));
     }
 
     li app-icone {
-      color: var(--primaire);
-      transition: translate var(--d-long) var(--ressort-doux);
+      color: var(--secondaire);
     }
 
     li :is(a, button):hover app-icone {
-      translate: var(--e1) 0;
-    }
-
-    .declencheur app-rond {
-      transition: scale var(--d-ressort) var(--ressort);
-    }
-
-    .declencheur:hover app-rond {
-      scale: 1.08;
+      color: var(--encre);
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -213,7 +235,6 @@ export class MenuProfil {
   protected readonly voyage = inject(VoyageService);
   protected readonly identite = inject(IdentiteService);
   protected readonly theme = inject(ThemeService);
-  protected readonly mouvement = inject(MouvementService);
   private readonly panneau = viewChild.required<ElementRef<HTMLElement>>('panneau');
 
   /** Les noms des universités ne se téléchargent que si le menu les montre. */

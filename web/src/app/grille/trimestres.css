@@ -83,9 +83,8 @@
   padding: var(--e3) var(--e4);
   border: 1px solid var(--contour);
   border-radius: var(--r-bloc);
-  background: var(--surface);
+  background: var(--fond);
   text-align: left;
-  box-shadow: var(--o-pose);
   transition:
     background var(--d-court) var(--entree),
     border-color var(--d-court) var(--entree),
@@ -93,7 +92,7 @@
 }
 
 .fiche:active {
-  scale: 0.97;
+  scale: 0.99;
   transition-duration: var(--d-court);
 }
 
@@ -137,7 +136,7 @@ button.fiche {
 }
 
 .echange {
-  border: 3px solid var(--echange);
+  border: 2px solid var(--echange);
   background: var(--echange-fond);
   color: var(--sur-echange);
 }

@@ -69,6 +69,8 @@ import { Icone } from './icone';
     /* Sur téléphone et tablette, « Enregistrer et quitter » est dans le menu du profil. */
     .quitter {
       display: none;
+      border-color: var(--encre);
+      font-weight: 600;
     }
 
     @media (min-width: 64em) {
@@ -78,8 +80,8 @@ import { Icone } from './icone';
     }
 
     .bouton:disabled {
-      border: 1px dashed var(--contour);
-      background: none;
+      border-color: transparent;
+      background: var(--surface);
       color: var(--secondaire);
       cursor: default;
     }

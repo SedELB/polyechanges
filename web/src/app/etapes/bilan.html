@@ -131,7 +131,7 @@
               }
               <div>
                 <dt>Grille</dt>
-                <dd>{{ dossier.programme()?.nom }}, {{ dossier.cohorte()?.id }}, {{ dossier.concentration()?.nom }}</dd>
+                <dd>{{ dossier.programme()?.nom }}, {{ annees(dossier.cohorte()?.id ?? '') }}, {{ dossier.concentration()?.nom }}</dd>
                 <dd>
                   @if (dossier.grille(); as g) {
                     <app-source [source]="g.pdf" libelle="Grille officielle (PDF)" />

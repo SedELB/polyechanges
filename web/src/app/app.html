@@ -2,58 +2,76 @@
 
 <header class="tete ecran-seulement">
   <div class="page">
-    <a class="marque" routerLink="/">Polyéchanges</a>
-    <nav class="etapes" aria-label="Étapes">
-      <ol>
-        @for (etape of etapes; track etape.chemin; let i = $index) {
-          <li [class.fait]="faites().has(etape.chemin)" [class.ferme]="fermees().has(etape.chemin)">
-            <a [routerLink]="'/' + etape.chemin" routerLinkActive="active" ariaCurrentWhenActive="step">
-              <span class="numero">
-                @if (fermees().has(etape.chemin)) {
-                  <app-icone nom="cadenas" [taille]="16" />
-                } @else {
-                  {{ i + 1 }}
+    <a class="marque" routerLink="/"><img src="favicon.svg" alt="" width="32" height="32" /><span>Polyéchanges</span></a>
+    @if (avecEtapes()) {
+      <nav class="etapes" aria-label="Étapes">
+        <ol>
+          @for (etape of etapes; track etape.chemin; let i = $index) {
+            @let attente = fermees().get(etape.chemin);
+            <li [style.--i]="i" [attr.data-etape]="etape.chemin" [style.--avant]="traits()[i - 1]" [style.--ici]="traits()[i]" [style.--apres]="traits()[i + 1]" [class.fait]="faites().has(etape.chemin)" [class.ferme]="attente">
+              <a
+                [routerLink]="attente ? null : '/' + etape.chemin"
+                routerLinkActive="active"
+                ariaCurrentWhenActive="step"
+                tabindex="0"
+                [attr.role]="attente ? 'link' : null"
+                [attr.aria-disabled]="attente ? 'true' : null"
+                [appBulle]="attente ? etape.titre + ' s’ouvre ' + attente : ''"
+                (click)="attendre(etape.titre, attente)"
+              >
+                <span class="numero">
+                  @if (attente) {
+                    <app-icone nom="cadenas" [taille]="14" />
+                  } @else if (faites().has(etape.chemin) && chemin() !== '/' + etape.chemin) {
+                    <app-icone nom="valide" [taille]="16" />
+                  } @else {
+                    {{ i + 1 }}
+                  }
+                </span>
+                <span>&ngsp;{{ etape.titre }}&ngsp;</span>
+                @if (attente) {
+                  <span class="visuellement-cache">({{ attente }})</span>
                 }
-              </span>
-              {{ etape.titre }}
-              @if (fermees().has(etape.chemin)) {
-                <span class="visuellement-cache">(après 12 crédits à faire en échange)</span>
-              }
-              @if (faites().has(etape.chemin)) {
-                <span class="visuellement-cache">(fait)</span>
-              }
-            </a>
-          </li>
-        }
-      </ol>
-    </nav>
-    <a class="equivalences" routerLink="/equivalences" routerLinkActive="active" ariaCurrentWhenActive="page">Équivalences</a>
-    <button
-      type="button"
-      class="bouton icone bascule-theme"
-      aria-label="Thème sombre"
-      [attr.aria-pressed]="theme.theme() === 'sombre'"
-      (click)="theme.basculer()"
-    >
-      <app-icone [nom]="theme.theme() === 'sombre' ? 'soleil' : 'lune'" />
-    </button>
-    <app-menu-profil />
+                @if (faites().has(etape.chemin)) {
+                  <span class="visuellement-cache">(fait)</span>
+                }
+              </a>
+            </li>
+          }
+        </ol>
+      </nav>
+    }
+    <div class="outils">
+      <a class="equivalences" routerLink="/equivalences" routerLinkActive="active" ariaCurrentWhenActive="page">Équivalences</a>
+      @defer (on idle) {
+        <app-visite [chemin]="chemin() ?? '/'" />
+      }
+      <button
+        type="button"
+        class="bouton icone bascule-theme"
+        aria-label="Thème sombre"
+        [appBulle]="theme.theme() === 'sombre' ? 'Thème clair' : 'Thème sombre'"
+        [attr.aria-pressed]="theme.theme() === 'sombre'"
+        (click)="theme.basculer()"
+      >
+        <app-icone [nom]="theme.theme() === 'sombre' ? 'soleil' : 'lune'" />
+      </button>
+      <app-menu-profil />
+    </div>
   </div>
 </header>
 <app-progres />
 
 <main id="contenu" tabindex="-1">
   @if (avecFil()) {
-    <div class="page rappel">
-      <app-fil />
-      <button type="button" class="bouton trajet" (click)="voyage.ouvert.set(true)"><app-icone nom="trajet" [taille]="20" /><span>Mon trajet</span></button>
-      @defer (on idle) {
-        <app-visite [chemin]="chemin() ?? '/'" />
-      }
+    <div class="rappel ecran-seulement">
+      <div class="page"><app-fil /></div>
     </div>
   }
   <router-outlet />
 </main>
+
+<app-pied />
 
 <!-- Au plus tard après une seconde : le globe peut ne jamais laisser le navigateur au repos. -->
 @defer (on idle; on timer(1s)) {
@@ -62,11 +80,26 @@
 
 <app-message />
 
-<nav class="barre ecran-seulement" aria-label="Étapes, en bas de l’écran">
-  @for (etape of etapes; track etape.chemin) {
-    <a [routerLink]="'/' + etape.chemin" routerLinkActive="active" ariaCurrentWhenActive="step">
-      <app-icone [nom]="etape.icone" />
-      {{ etape.court }}
-    </a>
-  }
-</nav>
+@if (avecEtapes()) {
+  <nav class="barre ecran-seulement" aria-label="Étapes, en bas de l’écran">
+    @for (etape of etapes; track etape.chemin) {
+      @let attente = fermees().get(etape.chemin);
+      <a
+        [routerLink]="attente ? null : '/' + etape.chemin"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="step"
+        tabindex="0"
+        [class.ferme]="attente"
+        [attr.role]="attente ? 'link' : null"
+        [attr.aria-disabled]="attente ? 'true' : null"
+        (click)="attendre(etape.titre, attente)"
+      >
+        <app-icone [nom]="attente ? 'cadenas' : etape.icone" />
+        {{ etape.court }}
+        @if (attente) {
+          <span class="visuellement-cache">({{ attente }})</span>
+        }
+      </a>
+    }
+  </nav>
+}

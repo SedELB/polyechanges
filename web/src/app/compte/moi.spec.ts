@@ -26,9 +26,9 @@ describe('le menu du profil', () => {
     const panneau = element.querySelector('#menu-profil');
     expect(texte(panneau?.querySelector('.qui'))).toBe('CT Camille Tremblay Gardé dans ce navigateur');
     expect(texte(panneau?.querySelector('dl'))).toBe(
-      'Programme Programme d’exemple A Cheminement A2000-H2001, Concentration d’exemple En échange 3 crédits Universités 1er : Université d’exemple AA 2e : Université d’exemple BB',
+      'Programme Programme d’exemple A Cheminement 2000-2001, Concentration d’exemple En échange 3 crédits Universités 1er : Université d’exemple AA 2e : Université d’exemple BB',
     );
-    expect([...panneau!.querySelectorAll('li a')].map((a) => a.getAttribute('href'))).toEqual(['#/moi', '#/profil', '#/connexion']);
+    expect([...panneau!.querySelectorAll('li a')].map((a) => a.getAttribute('href'))).toEqual(['#/moi', '#/connexion']);
   });
 
   it('se ferme après un geste, sauf quand on change le thème', async () => {
@@ -38,14 +38,14 @@ describe('le menu du profil', () => {
     await cliquer(bouton('Thème sombre'));
     expect(TestBed.inject(ThemeService).theme()).toBe('sombre');
     expect(fermetures).toBe(0);
-    await cliquer(bouton('Personnaliser mon profil'));
+    await cliquer(bouton('Mes informations'));
     expect(fermetures).toBe(1);
   });
 
   it('sans programme ni comptes, n’offre ni de quitter ni de se connecter', async () => {
     TestBed.overrideProvider(OUVRIR_BASE, { useValue: null });
     const { element } = await monter(MenuProfil, { profil: false });
-    expect([...element.querySelectorAll('#menu-profil li')].map(texte)).toEqual(['Personnaliser mon profil', 'Choisir mon programme', 'Mon trajet', 'Thème sombre', 'Activer les animations']);
+    expect([...element.querySelectorAll('#menu-profil li')].map(texte)).toEqual(['Mes informations', 'Thème sombre']);
   });
 });
 
@@ -73,6 +73,17 @@ describe('Mes informations', () => {
       expect(localStorage.getItem(CLE_THEME)).toBe(garde);
       expect(document.documentElement.dataset['theme'] ?? null).toBe(garde);
     }
+  });
+
+  it('montre les études sans les changer : le programme se choisit à l’étape Profil', async () => {
+    const etudes = (e: HTMLElement) => e.querySelector('[aria-labelledby="t-etudes"]')!;
+    const avec = await monter(Moi);
+    expect(texte(etudes(avec.element))).toContain('Programme Programme d’exemple A');
+    expect(etudes(avec.element).querySelector('a, button')).toBeNull();
+    TestBed.resetTestingModule();
+    const sans = await monter(Moi, { profil: false });
+    expect(texte(etudes(sans.element))).toBe('Études Ton programme et tes choix s’afficheront ici une fois l’étape Profil remplie.');
+    expect(sans.element.querySelector('a[href="#/profil"]')).toBeNull();
   });
 
   it('sans compte ouvert, propose de se connecter', async () => {

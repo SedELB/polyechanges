@@ -2,29 +2,23 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { DossierService, nomPays } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 
-/** Fil d'Ariane : tes choix en clair, chacun mène à l'étape où le changer. Avec plusieurs universités, il passe de l'une à l'autre. */
+/** Passe d'une université à l'autre, quand il y en a plusieurs. Le reste se change par les étapes de l'en-tête. */
 @Component({
   selector: 'app-fil',
   imports: [RouterLink],
   template: `
-    @if (choix().length > 0) {
-      <nav aria-label="Tes choix">
-        <ol [class.plusieurs]="universites().length > 1">
-          @for (c of choix(); track c.texte) {
-            <li class="grille">
-              <a [routerLink]="c.vers">{{ c.texte }}</a>
-            </li>
-          }
+    @if (universites().length > 1) {
+      <nav aria-label="Tes universités">
+        <ol>
           @for (u of universites(); track u.id) {
             <li>
               <a
                 [routerLink]="u.vers"
                 [queryParams]="u.params"
-                [attr.aria-current]="universites().length > 1 && u.id === parcours.universite() ? 'true' : null"
+                [attr.aria-current]="u.id === parcours.universite() ? 'true' : null"
                 (click)="parcours.choisirUniversite(u.id)"
                 >{{ u.texte }}</a
               >
@@ -35,15 +29,14 @@ import { ParcoursService } from '../parcours/parcours';
     }
   `,
   styles: `
-    /* Sans choix, le titre garde la même distance de l'en-tête. */
+    /* Sans choix, rien au-dessus du titre : il reste au milieu de sa bannière. */
     :host(.sans-choix) {
-      display: block;
-      height: var(--e4);
+      display: none;
     }
 
     ol {
       display: flex;
-      column-gap: var(--e2);
+      column-gap: var(--e5);
       font-size: var(--t-petit);
     }
 
@@ -53,19 +46,11 @@ import { ParcoursService } from '../parcours/parcours';
       gap: var(--e2);
     }
 
-    li + li::before {
-      content: '';
-      flex: none;
-      width: 0.375rem;
-      height: 0.375rem;
-      border: solid var(--contour);
-      border-width: 1.5px 1.5px 0 0;
-      transform: rotate(45deg);
-    }
-
     a {
       overflow: hidden;
+      color: var(--sur-etape);
       line-height: var(--cible);
+      text-decoration: none;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
@@ -81,25 +66,13 @@ import { ParcoursService } from '../parcours/parcours';
     }
 
     a[aria-current] {
-      color: var(--encre);
       font-weight: 700;
-      text-decoration-color: var(--echange);
-      text-decoration-thickness: 3px;
+      text-decoration: underline 3px;
+      text-underline-offset: 0.5em;
     }
 
-    /* Avec plusieurs universités, un téléphone ne montre qu'elles : la grille ne change plus. */
-    @media (max-width: 47.99em) {
-      .plusieurs .grille {
-        display: none;
-      }
-
-      .plusieurs li:nth-child(1 of :not(.grille))::before {
-        content: none;
-      }
-
-      .plusieurs li {
-        flex-shrink: 1;
-      }
+    li {
+      flex-shrink: 1;
     }
 
     @media (min-width: 48em) {
@@ -109,28 +82,20 @@ import { ParcoursService } from '../parcours/parcours';
       }
     }
   `,
-  host: { class: 'ecran-seulement', '[class.sans-choix]': 'choix().length === 0' },
+  host: { class: 'ecran-seulement', '[class.sans-choix]': 'universites().length < 2' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Fil {
-  private readonly dossier = inject(DossierService);
   private readonly guide = inject(GuideService);
   protected readonly parcours = inject(ParcoursService);
   private readonly routeur = inject(Router);
   private readonly url = toSignal(this.routeur.events.pipe(filter((e) => e instanceof NavigationEnd), map((e) => e.urlAfterRedirects)), { initialValue: this.routeur.url });
 
-  protected readonly choix = computed(() => {
-    const p = this.dossier.programme();
-    const c = this.dossier.cohorte();
-    const k = this.dossier.concentration();
-    return [p && { texte: p.nom, vers: '/profil' }, c && k && { texte: `${c.id}, ${k.nom}`, vers: '/profil' }].filter((x) => !!x);
-  });
-
   protected readonly universites = computed(() => {
     const tous = this.guide.universites();
-    return tous.map(({ id, rang, nom, pays }) => ({
+    return tous.map(({ id, rang, nom }) => ({
       id,
-      texte: tous.length > 1 ? `${rang ? `${rang} : ` : ''}${nom}` : `${nom}, ${nomPays(pays)}`,
+      texte: `${rang ? `${rang} : ` : ''}${nom}`,
       ...this.guide.versChoix(id, this.url()),
     }));
   });

@@ -23,6 +23,7 @@ import { Icone } from '../commun/icone';
 import { MouvementService } from '../mouvement/mouvement';
 import { ThemeService } from '../theme/theme';
 import { VoyageService } from '../voyage/voyage';
+import { nomCourt } from '../commun/texte';
 import { type Contour, contoursDe, tracer, type Vue } from './contours';
 import { DEPART, type Etape, ligneVers, resserrer, troncons, vueDe, zoomLigne } from './route';
 import {
@@ -32,7 +33,6 @@ import {
   etendue,
   type Groupe,
   lieuxDe,
-  nomCourt,
   paysContenant,
   placerNoms,
   produit,
@@ -1079,7 +1079,7 @@ export class Globe {
   }
 }
 
-const POLICE = "600 13px Overpass, system-ui, sans-serif";
+const POLICE = "600 13px 'Archivo Variable', system-ui, sans-serif";
 const QUADRILLAGE = geoGraticule10();
 /** La même couleur, transparente : un dégradé vers `transparent` passerait par le gris. */
 const transparent = (couleur: string): string => couleur.replace(/,?\s*[\d.]+\)$/, (fin) => (fin.startsWith(',') ? ', 0)' : ' 0)'));

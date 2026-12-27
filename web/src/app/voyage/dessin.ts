@@ -1,7 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, ElementRef, input, output, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { nomCourt } from '../universite/geo';
+import { nomCourt } from '../commun/texte';
 import type { Geometrie } from './geometrie';
 import { type Arret, arretCours, BILAN, choixDe, rangDe } from './plan';
 

@@ -47,7 +47,7 @@
 }
 
 .cases a:active {
-  scale: 0.96;
+  scale: 0.99;
 }
 
 .pour {
@@ -68,13 +68,11 @@
   color: var(--secondaire);
   transition:
     color var(--d-court) var(--entree),
-    rotate var(--d-long) var(--ressort-doux),
     scale var(--d-ressort) var(--ressort);
 }
 
 .retirable .icone:hover {
-  color: var(--erreur);
-  rotate: 90deg;
+  color: var(--encre);
 }
 
 /* Sur téléphone, le bilan est dans la barre des étapes : la place va au compte des cours retenus. */
@@ -84,7 +82,7 @@
   }
 }
 
-/* Tes cours, un arrêt chacun : la ligne se remplit à mesure que tu retiens. */
+/* Tes cours : le rond se remplit quand un cours d'accueil est retenu. */
 .ligne {
   gap: 0;
 }
@@ -95,20 +93,6 @@
   padding-left: var(--e6);
 }
 
-.ligne > li::before {
-  content: '';
-  position: absolute;
-  left: 0.5rem;
-  top: 50%;
-  bottom: -50%;
-  width: 0.25rem;
-  background: color-mix(in srgb, var(--echange) 28%, var(--fond));
-}
-
-.ligne > li:last-child::before {
-  display: none;
-}
-
 .ligne > li::after {
   content: '';
   position: absolute;
@@ -116,25 +100,23 @@
   top: calc(50% - 0.625rem);
   width: 1.25rem;
   height: 1.25rem;
-  border: 3px solid var(--echange);
+  border: 2px solid var(--contour);
   border-radius: 50%;
-  outline: var(--e1) solid transparent;
-  background: var(--surface);
+  background: var(--fond);
   transition:
     background var(--d-court) var(--entree),
-    outline-color var(--d-moyen) var(--entree),
-    scale var(--d-ressort) var(--ressort);
+    border-color var(--d-court) var(--entree);
 }
 
 .ligne > .prise::after {
+  border-color: var(--echange);
   background: var(--echange);
   animation: pose var(--d-ressort) var(--ressort);
 }
 
 .ligne > li:hover::after,
 .ligne > li:has([aria-current='true'])::after {
-  outline-color: color-mix(in srgb, var(--echange) 26%, transparent);
-  scale: 1.1;
+  border-color: var(--echange);
 }
 
 .ligne > li > a::before {
@@ -201,4 +183,12 @@ h2:focus {
 .autre app-paire {
   display: block;
   padding-bottom: var(--e4);
+}
+
+/* Le cours déjà retenu, quand un autre est plus proche. */
+.rappel {
+  max-width: none;
+  padding: var(--e3) var(--e4);
+  border-left: 4px solid var(--etape);
+  background: color-mix(in srgb, var(--etape) 12%, var(--fond));
 }

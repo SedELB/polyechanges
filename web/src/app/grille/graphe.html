@@ -31,11 +31,6 @@
           <path [attr.d]="a.chemin" [class]="a.type + ' prise ' + etat" [class.relie]="relie(a.de, a.vers)" [style.--c]="rang(a.vers)" [attr.pathLength]="a.type === 'co' ? null : 1" />
         }
       }
-      @for (a of d.aretes; track a.de + a.vers + a.type) {
-        @if (relie(a.de, a.vers)) {
-          <path [attr.d]="a.chemin" class="train" pathLength="1" />
-        }
-      }
     </svg>
 
     @for (col of d.colonnes; track col.annee + col.trimestre) {

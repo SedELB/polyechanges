@@ -156,6 +156,12 @@ export class ParcoursService {
   /** Les universités où au moins un cours est retenu pour cette grille : un contrat d'études chacune. */
   readonly universitesRetenues = computed(() => universitesDe(this.cleGrille(), this.retenusEtat()));
 
+  /** Toutes les universités choisies pour cette grille, dans l'ordre, même sans cours retenu. */
+  readonly universitesChoisies = computed(() => {
+    const debut = `${this.cleGrille()}/`;
+    return Object.keys(this.retenusEtat()).flatMap((cle) => (cle.startsWith(debut) ? [cle.slice(debut.length)] : []));
+  });
+
   /** Photo des choix, à redonner à `restaurer` pour annuler ce qui a suivi. */
   photo(): EtatParcours {
     return { profil: this.profilEtat(), choix: this.choixEtat(), universite: this.universiteEtat(), retenus: this.retenusEtat(), demande: this.demandeEtat() };
@@ -259,6 +265,14 @@ export class ParcoursService {
   choisirUniversite(id: string | null): void {
     this.universiteEtat.set(id);
     this.ecrire(CLE_UNIVERSITE, id);
+  }
+
+  /** Garde une université parmi les choix, avant même d'y retenir un cours. */
+  garderUniversite(id: string): void {
+    const cle = this.cleGrille() && `${this.cleGrille()}/${id}`;
+    if (!cle || this.retenusEtat()[cle]) return;
+    this.retenusEtat.update((tous) => ({ ...tous, [cle]: {} }));
+    this.ecrire(CLE_RETENUS, JSON.stringify(this.retenusEtat()));
   }
 
   /** Les cours retenus dans une autre université, pour la grille choisie. */

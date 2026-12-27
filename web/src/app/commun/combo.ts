@@ -89,7 +89,7 @@ const MAX_VISIBLES = 60;
       padding: var(--e1) var(--e7) var(--e1) var(--e4);
       border: 1px solid var(--contour);
       border-radius: var(--r-controle);
-      background: var(--surface);
+      background: var(--fond);
       text-overflow: ellipsis;
     }
 
@@ -172,18 +172,18 @@ const MAX_VISIBLES = 60;
       gap: var(--e3);
       min-height: var(--cible);
       padding: var(--e1) var(--e3);
-      border-radius: var(--e3);
+      border-radius: var(--r-controle);
       line-height: var(--interligne-titre);
       cursor: pointer;
       transition: background var(--d-court) var(--entree);
     }
 
     li:not(.rien):hover {
-      background: color-mix(in srgb, var(--encre) 5%, var(--surface));
+      background: color-mix(in srgb, var(--encre) 5%, var(--panneau));
     }
 
     li.active {
-      background: color-mix(in srgb, var(--primaire) 14%, var(--panneau));
+      background: color-mix(in srgb, var(--primaire) 7%, var(--panneau));
     }
 
     li[aria-selected='true'] {

@@ -1,29 +1,30 @@
-<div class="page">
-  @let f = fini();
-  <section class="presentation" [class.fin]="f" data-relief>
-    <div class="annonce">
-      <h1>{{ f ? 'C’est fini, ton dossier est prêt' : 'Trouve quels cours faire en échange' }}</h1>
-      @if (f) {
-        <p class="chapeau">{{ f.depot ? 'Télécharge-le, puis dépose-le sur MoveON.' : 'Le dépôt pour ce trimestre est terminé.' }}</p>
-        <div class="actions">
-          <button type="button" class="bouton principal" [disabled]="occupe()" [attr.aria-busy]="occupe() ? 'true' : null" (click)="telecharger()">
-            {{ occupe() ? 'Préparation…' : 'Télécharger mon dossier (ZIP)' }}
-          </button>
-          <a class="bouton" routerLink="/dossier" [queryParams]="{ piece: 'apres' }">Comment le déposer</a>
+@let f = fini();
+<section #scene class="presentation" [class.fin]="f" data-etape="profil">
+  <div class="annonce">
+    <h1>{{ f ? 'C’est fini, ton dossier est prêt' : 'Trouve quels cours faire en échange' }}</h1>
+    @if (f) {
+      <p class="chapeau">{{ f.depot ? 'Télécharge-le, puis dépose-le sur MoveON.' : 'Le dépôt pour ce trimestre est terminé.' }}</p>
+      <div class="actions">
+        <button type="button" class="bouton principal" [disabled]="occupe()" [attr.aria-busy]="occupe() ? 'true' : null" (click)="telecharger()">
+          {{ occupe() ? 'Préparation…' : 'Télécharger mon dossier (ZIP)' }}
+        </button>
+        <a class="bouton" routerLink="/dossier" [queryParams]="{ piece: 'apres' }">Comment le déposer</a>
+        <ng-container [ngTemplateOutlet]="autre" />
+      </div>
+    } @else {
+      <p class="chapeau">Pars de ta grille de Poly, choisis une université, et vois quels cours ressemblent aux tiens.</p>
+      <div class="actions">
+        <a class="bouton principal" [routerLink]="depart().vers">{{ entame() ? 'Reprendre' : 'Commencer' }}</a>
+        @if (entame()) {
           <ng-container [ngTemplateOutlet]="autre" />
-        </div>
-      } @else {
-        <p class="chapeau">Pars de ta grille de Poly, choisis une université, et vois quels cours ressemblent aux tiens.</p>
-        <div class="actions">
-          <a class="bouton principal" [routerLink]="depart().vers">{{ entame() ? 'Reprendre' : 'Commencer' }}</a>
-          @if (entame()) {
-            <ng-container [ngTemplateOutlet]="autre" />
-            <span class="secondaire">Tu en es à l’étape {{ depart().titre }}</span>
-          }
-        </div>
-        <p><a routerLink="/equivalences">Chercher les équivalents d’un cours</a></p>
-      }
-    </div>
+          <span class="secondaire">Tu en es à l’étape {{ depart().titre }}</span>
+        }
+      </div>
+      <p><a routerLink="/equivalences">Chercher les équivalents d’un cours</a></p>
+    }
+  </div>
+  <div class="bandes" aria-hidden="true"><span></span><span></span></div>
+  <div class="vue" data-etape="correspondance">
     @if (f) {
       <ol class="plan vertical" aria-label="Tes dossiers">
         @for (d of f.choix; track d.id; let i = $index) {
@@ -42,33 +43,38 @@
     } @else {
       <app-reseau />
     }
-  </section>
+  </div>
+  @if (!f && ligne(); as l) {
+    <!-- La ligne de Poly : elle souligne le titre, traverse les bandes et entre dans la gare du cours. -->
+    <svg class="ligne" aria-hidden="true">
+      <path pathLength="1" [attr.d]="l.trace" />
+      <circle [attr.cx]="l.x" [attr.cy]="l.y" r="7" />
+    </svg>
+  }
+</section>
 
+<div class="page">
   <section aria-labelledby="etapes">
-    <h2 id="etapes">Le trajet, en six arrêts</h2>
-    <ol class="plan">
+    <h2 id="etapes">Six étapes, du profil au dossier</h2>
+    <ol class="plan aplats strates">
       @for (e of etapes; track e.chemin; let i = $index) {
-        <li [class.fait]="faites().has(e.chemin)" [class.prochaine]="!fini() && e.titre === depart().titre" [class.arrivee]="$last" [style.--i]="i">
-          <span class="arret"><app-icone [nom]="faites().has(e.chemin) ? 'valide' : e.icone" [taille]="20" /></span>
-          <a [routerLink]="'/' + e.chemin">{{ e.titre }}</a>
+        <li [attr.data-etape]="e.chemin" [class.fait]="faites().has(e.chemin)" [class.prochaine]="!fini() && e.titre === depart().titre" [class.arrivee]="$last" [style.--i]="i">
+          <span class="arret"><app-icone [nom]="faites().has(e.chemin) ? 'valide' : e.icone" /></span>
+          <h3>{{ e.titre }}</h3>
           <span class="secondaire">{{ e.but }}</span>
-          @if (faites().has(e.chemin)) {
-            <span class="petit succes">Fait</span>
+          @if (entame() && !fini() && e.titre === depart().titre) {
+            <span class="etat">Tu en es ici</span>
+          } @else if (faites().has(e.chemin)) {
+            <span class="etat">Fait</span>
           }
         </li>
       }
     </ol>
   </section>
 
-  <div class="petit secondaire limites">
-    <p>Les équivalences sont des estimations&nbsp;: Poly a le dernier mot. <app-source [source]="quiDecide.source" /></p>
-    @if (etendue(); as e) {
-      <p>{{ e }}.</p>
-    }
-    @if (compte.possible) {
-      <p><a routerLink="/confidentialite">Ce qui est gardé</a></p>
-    }
-  </div>
+  @if (etendue(); as e) {
+    <p class="secondaire etendue">{{ e }}.</p>
+  }
 </div>
 
 <dialog #dialogue class="confirmation" aria-labelledby="titre-dialogue" closedby="any">

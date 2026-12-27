@@ -49,7 +49,7 @@ export class GuideService {
 
   /** Une fois la demande déposée, ses choix sont ceux que Poly a reçus. */
   readonly modifiable = computed(() => (this.compte.demande()?.etape ?? 'preparation') === 'preparation');
-  private readonly gardes = computed(() => this.compte.demande()?.choix ?? this.parcours.universitesRetenues().slice(0, MAX_CHOIX));
+  private readonly gardes = computed(() => this.compte.demande()?.choix ?? this.parcours.universitesChoisies().slice(0, MAX_CHOIX));
   /** Les choix en ordre ; l'université ouverte en est un dès qu'elle est choisie, s'il reste de la place. */
   readonly choix = computed<readonly string[]>(() => {
     const ouverte = this.parcours.universite();
@@ -80,8 +80,34 @@ export class GuideService {
   readonly dossiers = signal<DossiersService | null>(null);
   /** Tout est prêt, et rien n'est encore déposé. */
   readonly fini = computed(() => this.dossiers()?.fini() ?? false);
-  /** Les étapes faites ; toutes, quand tous les dossiers sont prêts. */
-  readonly faites = computed(() => (this.fini() ? new Set(ETAPES.map((e) => e.chemin)) : this.dossier.faites()));
+  /** Vrai dès que l'étudiant a choisi un programme ou fait une étape : avant, seul « Commencer » ouvre le parcours. */
+  readonly entame = computed(() => this.parcours.profil().programme !== null || this.dossier.faites().size > 0);
+  /** Les étapes faites ; toutes, quand tous les dossiers sont prêts. Une étape qui s'est refermée ne compte plus : ses choix restent gardés. */
+  readonly faites = computed(
+    () => new Set(this.fini() ? ETAPES.map((e) => e.chemin) : [...this.dossier.faites()].filter((chemin) => !this.fermees().has(chemin))),
+  );
+
+  /**
+   * Les étapes pas encore ouvertes, et ce qu'elles attendent : chacune s'ouvre quand celle d'avant est finie. Tant que la grille n'est
+   * pas lue, on ne ferme rien ; une demande déposée se relit en entier.
+   */
+  readonly fermees = computed<ReadonlyMap<string, string>>(() => {
+    const grille = this.parcours.cleGrille() !== null;
+    if (grille && (!this.dossier.grille() || !this.modifiable() || this.fini())) return new Map();
+    const faites = this.dossier.faites();
+    const cours = `après ${CHARGE_ECHANGE.min} crédits de cours retenus`;
+    const attentes: [string, boolean, string][] = [
+      ['grille', grille, 'après ton programme, ton année et ta concentration'],
+      ['universite', faites.has('grille'), `après ${CHARGE_ECHANGE.min} crédits à faire en échange`],
+      ['correspondance', faites.has('universite'), 'après le choix d’une université'],
+      ['bilan', faites.has('correspondance'), cours],
+      ['dossier', faites.has('correspondance'), cours],
+    ];
+    const premiere = attentes.findIndex(([, prete]) => !prete);
+    return new Map(premiere < 0 ? [] : attentes.slice(premiere).map(([chemin, , raison]) => [chemin, raison]));
+  });
+  /** La première étape à finir ; toujours ouverte. */
+  readonly aFinir = computed(() => ETAPES.find((e) => !this.faites().has(e.chemin)) ?? ETAPES[0]);
 
   /** Des cours choisis dans « Équivalences », que la grille cochera dès qu'elle s'ouvre. */
   readonly prevus = signal<readonly string[]>([]);
@@ -118,8 +144,11 @@ export class GuideService {
   });
 
   private readonly derniere = signal<string | null>(this.lire());
-  /** La dernière étape ouverte, avec ce qui y était ouvert ; `null` à la première visite. */
-  readonly reprise = this.derniere.asReadonly();
+  /** La dernière étape ouverte, avec ce qui y était ouvert ; `null` à la première visite, ou si elle s'est refermée. */
+  readonly reprise = computed(() => {
+    const url = this.derniere();
+    return url && !this.fermees().has(cheminDe(url).slice(1)) ? url : null;
+  });
 
   constructor() {
     let avant = this.compte.ouverte();
@@ -163,6 +192,12 @@ export class GuideService {
     const avant = this.parcours.photo();
     const demande = this.compte.demande();
     const annuler = demande && this.place() && !demande.choix.includes(id) ? this.compte.suivre({ choix: [...demande.choix, id] }) : null;
+    // Sans compte, le navigateur garde chaque choix : en faire un deuxième ne remplace plus le premier.
+    if (!demande && (this.place() || this.choix().includes(id))) {
+      const ouverte = this.parcours.universite();
+      if (ouverte && this.choix().includes(ouverte)) this.parcours.garderUniversite(ouverte);
+      this.parcours.garderUniversite(id);
+    }
     this.parcours.choisirUniversite(id);
     return () => {
       annuler?.();

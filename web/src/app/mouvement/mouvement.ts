@@ -20,8 +20,6 @@ export class MouvementService {
   readonly prefere = this.choix.asReadonly();
   /** Moins de mouvement : rien ne bouge, tout est là tout de suite. */
   readonly reduit = computed(() => (this.choix() === null ? this.systeme() : !this.choix()));
-  /** Une vraie souris : les effets qui suivent le curseur ont un sens. */
-  readonly souris = this.fenetre?.matchMedia?.('(hover: hover) and (pointer: fine)').matches ?? false;
 
   constructor() {
     this.requete?.addEventListener?.('change', (e) => {
@@ -58,7 +56,7 @@ export class MouvementService {
   arriver(selecteur: string): void {
     if (this.reduit()) return;
     for (const e of this.document.querySelectorAll<HTMLElement>(selecteur)) {
-      e.animate?.([{ opacity: 0, transform: 'translateX(6rem)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+      e.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
     }
   }
 

@@ -1,5 +1,9 @@
 <div class="page">
-  <h1 class="titre" [class.replie]="ouverteAdresse()">{{ titre() }}</h1>
+  <div class="intro" [class.replie]="ouverteAdresse()">
+    <div>
+      <h1>{{ titre() }}</h1>
+    </div>
+  </div>
   @if (blocage(); as b) {
     <div class="vide">
       <h2>{{ b.titre }}</h2>
@@ -53,12 +57,6 @@
                     @if (nombre(u.id) < 0) {
                       <span class="detail">pas encore lue</span>
                     } @else {
-                      <!-- Un point par cours à faire en échange, plein là où un cours d'ici lui ressemble assez. -->
-                      <span class="points" aria-hidden="true">
-                        @for (c of voulusIci(u.id); track c.sigle) {
-                          <i [class.plein]="c.trouve"></i>
-                        }
-                      </span>
                       <span class="detail">{{ phraseVoulus(u.id) }}</span>
                     }
                     @if (guide.rang(u.id); as r) {
@@ -89,7 +87,7 @@
             </div>
             <div class="actions">
               @if (choisie(u.id)) {
-                <button type="button" class="bouton principal" (click)="voirCours(u.id)">Voir les cours</button>
+                <button type="button" class="bouton" (click)="voirCours(u.id)">Voir les cours</button>
                 <button type="button" class="bouton" (click)="retirer(u.id, u.nom)">Retirer de mes choix</button>
               } @else {
                 <button type="button" class="bouton principal" (click)="choisir(u.id, u.nom)">{{ guide.place() ? 'Choisir cette université' : 'Essayer cette université' }}</button>
@@ -107,6 +105,7 @@
                     <li [class.trouve]="c.trouve" [style.--i]="$index">
                       <strong>{{ c.sigle }}</strong>
                       @if (c.trouve) {
+                        <app-icone nom="valide" [taille]="16" />
                         <span class="visuellement-cache">bonne équivalence</span>
                       } @else {
                         <span class="petit">faible</span>

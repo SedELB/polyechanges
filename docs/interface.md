@@ -1,7 +1,7 @@
-# Interface « Réseau » : les 37 critères et leur preuve
+# L'interface : les 37 critères et leur preuve
 
-Le cheminement est dessiné comme un plan de métro : un cours est une station, un préalable est une ligne, l'échange a sa
-propre ligne magenta. Ce document dit, critère par critère, ce qui est fait et comment c'est vérifié.
+Aux couleurs de Polytechnique, en grands aplats : chaque étape a la sienne. Dans le contenu, le rouge est l'action de l'écran et l'échange, le bleu un lien, le vert ce qui est bon,
+l'orange ce qui est à vérifier. Dans la grille, un cours est un rond et un préalable une ligne. Ce document dit, critère par critère, ce qui est fait et comment c'est vérifié.
 
 **Lecture :** ✔ vérifié par une mesure ou un test ; ◐ appliqué, mais jugé à l'œil ou seulement en partie prouvé.
 
@@ -47,6 +47,16 @@ Mesures du 25 décembre 2026, voyage entre deux étapes et « Mon trajet », dan
 - le globe tourne encore après 50 s, avec ou sans université choisie ; immobile quand les animations sont coupées ;
 - passé au clic, à Entrée et à Échap ; bouton Précédent pendant le train, puis pendant le titre : la bonne page s'ouvre, rien ne reste dessus.
 
+Mesures du 26 décembre 2026, après le passage aux couleurs de Poly, dans le navigateur de Claude (les mesures plus haut datent d'avant) :
+
+- `axe-core` 4.10.3 sur 56 états (14 pages en clair et en sombre, à 390 et 1365 px) : un bouton du dossier en partie sous la barre du bas à
+  390 px, déjà connu ; l'aperçu du profil manque de contraste pendant son apparition, pas après ;
+- aucun défilement horizontal sur 14 pages, de 320 à 1440 px ;
+- de la grille à l'université : 36 ms. Le parcours au clavier n'a pas été refait.
+
+Puis, après les aplats de couleur et le bas de page : 12 pages à 320, 390, 768, 1024, 1280 et 1440 px sans défilement horizontal, une fois le fondu
+fini ; contrastes de chaque couleur d'étape dans `jetons.test.ts`. `axe-core` n'a pas été repassé.
+
 | Critère | Ce qui est fait | Preuve | |
 |---|---|---|---|
 | **Structure** | | | |
@@ -79,7 +89,7 @@ Mesures du 25 décembre 2026, voyage entre deux étapes et « Mon trajet », dan
 | Mouvement réduit | Animations actives à l'arrivée, à la demande de l'utilisateur ; un message propose de les couper, et le menu du profil offre Toujours, Jamais ou Comme mon appareil. Coupées, elles le sont toutes | Durée maximale mesurée : 0,01 ms ; `mouvement.spec.ts` | ✔ |
 | Textes alternatifs | Globe et plan décrits, doublés d'une liste ou de texte | `axe-core` | ✔ |
 | **Navigation** | | | |
-| Fil d'Ariane | Programme, cohorte et université, chacun mène où le changer | `app.spec.ts` | ✔ |
+| Fil d'Ariane | Avec plusieurs universités, passe de l'une à l'autre ; le reste se change par les étapes | `app.spec.ts` | ✔ |
 | En-tête fixe et barre du bas | En-tête sur ordinateur, barre des 6 étapes sur téléphone | Captures à 375 et 1440 px | ✔ |
 | Parcours guidé | Une étape finie ouvre la suivante ; Retour, Suivant et « Enregistrer et quitter » en bas ; « Reprendre » à l'accueil | `guide.spec.ts` | ✔ |
 | Patrons nommés | Étapes, liste et détail, cartes | Captures | ◐ |
@@ -93,10 +103,10 @@ Mesures du 25 décembre 2026, voyage entre deux étapes et « Mon trajet », dan
 | Reconnaître plutôt que se rappeler | Nom à côté de chaque sigle ; choix toujours visibles | Captures | ✔ |
 | **Mouvement** | | | |
 | Courbes | Ralentissement à l'entrée, accélération à la sortie | `jetons.test.ts` | ✔ |
-| Durées | 150, 300 et 400 ms pour répondre ; 700 ms pour un ressort, 900 ms pour une ligne qui se trace | `jetons.test.ts` | ✔ |
-| Vocabulaire | Une ligne se trace, une station se pose, un écran arrive du côté d'où l'on vient | `mouvement.spec.ts`, captures | ✔ |
+| Durées | 150, 300 et 400 ms pour répondre ; 450 ms pour un choix, 700 ms pour une ligne qui se trace | `jetons.test.ts` | ✔ |
+| Vocabulaire | Une ligne se trace, un choix se pose sans rebond, un écran se fond dans le suivant | `mouvement.spec.ts`, captures | ✔ |
 | Animation utile | Rien ne boucle, sauf un chargement et le globe, qui s'arrête sous la main ; un appel (« Visite », prochain arrêt) s'arrête après trois fois | Revue du code | ◐ |
-| Voyage | À chaque étape finie, le train roule jusqu'à la suivante ; il se passe d'un clic ou d'une touche | `plan.spec.ts`, `voyage.spec.ts` | ✔ |
+| Voyage | « Mon trajet » montre le plan à la demande ; le train entre deux étapes est coupé (`VOYAGE_ENTRE_ETAPES`) | `plan.spec.ts`, `voyage.spec.ts` | ✔ |
 | **Aide** | | | |
 | Visite guidée | « Visite » sur Grille, Université, Correspondance et Dossier ; 2 à 5 arrêts, une phrase chacun ; Échap la ferme | `visite.spec.ts`, essai au clavier | ✔ |
 
@@ -107,7 +117,7 @@ Mesures du 25 décembre 2026, voyage entre deux étapes et « Mon trajet », dan
 - `styles.css` : les durées (`--d-*`), les courbes et les ressorts (`--ressort`). `jetons.test.ts` refuse toute autre valeur.
 - Aucune bibliothèque d'animation : CSS, transitions de vue du navigateur et `animate.leave` d'Angular. Là où le navigateur ne sait
   pas faire, l'écran change d'un coup et tout marche.
-- `MouvementService.reduit` dit au code si le mouvement est réduit : pas d'attente, pas de transition, pas d'effet du pointeur.
+- `MouvementService.reduit` dit au code si le mouvement est réduit : pas d'attente, pas de transition.
   Il l'écrit aussi sur la page (`<html data-mouvement>`) : les feuilles de style lisent ce mot, jamais `prefers-reduced-motion`.
 - `GuideService.laisserVoir` laisse voir un choix avant d'ouvrir la suite. Si la personne part ailleurs, change ses choix ou ouvre une
   fenêtre pendant ce temps, la suite ne s'ouvre pas.

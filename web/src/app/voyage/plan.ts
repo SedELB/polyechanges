@@ -1,5 +1,5 @@
 import { CHARGE_ECHANGE } from '@shared/mvp';
-import { nomCourt } from '../universite/geo';
+import { nomCourt } from '../commun/texte';
 
 /**
  * Le trajet de l'étudiant : son profil, sa grille, puis pour chaque choix l'université et ses cours, le bilan, et une branche

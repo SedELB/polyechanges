@@ -17,11 +17,9 @@ import { GuideService, RANGS } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 import { Globe } from '../universite/globe';
 import { AVANCE } from '../voyage/plan';
-import { VoyageService } from '../voyage/voyage';
 
 /** Universités affichées avant « Voir les autres ». */
 const PREMIERES = 5;
-const TEMPS_LIGNE = 1500;
 
 /**
  * Étape 3 : choix de l'université. À gauche les filtres et la liste, au milieu le globe, à droite la fiche MoveOn. Elle
@@ -41,9 +39,6 @@ export class EtapeUniversite {
   private readonly route = inject(ActivatedRoute);
   protected readonly dossier = inject(DossierService);
   protected readonly guide = inject(GuideService);
-  private readonly voyage = inject(VoyageService);
-
-  private readonly hote = inject<ElementRef<HTMLElement>>(ElementRef);
 
   protected readonly filtres = filtresAdresse();
   protected readonly premieres = PREMIERES;
@@ -190,23 +185,15 @@ export class EtapeUniversite {
     return this.parcours.universite() === id || this.guide.rang(id) !== null;
   }
 
-  /** Choisir une université finit l'étape : sa ligne se trace, puis ses cours s'ouvrent, sauf si la personne fait autre chose. */
-  protected async choisir(id: string, nom: string): Promise<void> {
+  /** Le choix se fait ici, et on y reste : la ligne se trace, et « Suivant » mène aux cours quand on veut. */
+  protected choisir(id: string, nom: string): void {
     const annuler = this.guide.choisir(id);
     const rang = this.guide.rang(id);
-    const suite = await this.guide.laisserVoir(this.globeVisible() ? TEMPS_LIGNE : 0);
-    if (suite === 'change') return;
-    if (suite === 'avance') await this.routeur.navigate(['/correspondance'], { info: AVANCE });
-    await this.voyage.fini();
-    this.messages.dire(rang ? `${nom} : ${rang} choix` : `${nom} : essai, hors de tes choix`, () => {
-      annuler();
-      void this.routeur.navigate(['/universite'], { queryParams: { fiche: id } });
-    });
-  }
-
-  /** Sur téléphone, la fiche ouverte cache le globe : il n'y a pas de ligne à voir. */
-  private globeVisible(): boolean {
-    return this.hote.nativeElement.querySelector('app-globe')?.checkVisibility?.() ?? false;
+    // La fiche reste ouverte ; `?choix=2` a trouvé son université : la suite est ses cours, pas le bilan.
+    void this.routeur.navigate([], { relativeTo: this.route, queryParams: { fiche: id, choix: null }, queryParamsHandling: 'merge', replaceUrl: true });
+    this.messages.dire(rang ? `${nom} : ${rang} choix` : `${nom} : essai, hors de tes choix`, annuler);
+    // Le bouton cliqué disparaît : le focus reste dans la fiche.
+    this.titreFiche()?.nativeElement.focus();
   }
 
   protected voirCours(id: string): void {

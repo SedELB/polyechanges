@@ -3,7 +3,7 @@ import type { CoursHote, CoursOffert, FichierCoursLibres, Saison } from '@shared
 import { Icone } from '../commun/icone';
 import { SourceLien } from '../commun/source';
 import { contient } from '../commun/texte';
-import { languesOffertes, langueDuCours, NIVEAU } from './paire';
+import { languesOffertes, langueDuCours, NIVEAU } from './avis';
 import { type Sujet, sujetDe, SUJETS } from './sujets';
 
 /** Un cours qu'on peut prendre librement, et le cours de la grille dont il partage le domaine, s'il y en a un. */

@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--e6);
-  padding-block: var(--e5) var(--e7);
+  padding-block: 0 var(--e7);
 }
 
 .haut,
@@ -51,7 +51,7 @@
 }
 
 .onglets [aria-current] {
-  border-bottom-color: var(--echange);
+  border-bottom-color: var(--etape);
   color: var(--encre);
 }
 
@@ -75,7 +75,7 @@
     top: calc(anchor(bottom) - 0.25rem);
     height: 0.25rem;
     border-radius: var(--r-coche);
-    background: var(--echange);
+    background: var(--etape);
     transition:
       left var(--d-long) var(--ressort-doux),
       right var(--d-long) var(--ressort-doux),

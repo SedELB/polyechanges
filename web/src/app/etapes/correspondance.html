@@ -2,6 +2,9 @@
   <div class="intro" [class.replie]="coursAdresse() && listes()">
     <div>
       <h1>Choisis tes cours d’accueil</h1>
+      @if (nomUniversite(); as nom) {
+        <p class="secondaire">{{ nom }}</p>
+      }
     </div>
     <app-aide libelle="Comment ces cours sont-ils choisis ?">
       <p><strong>Un calcul</strong> trouve les descriptions les plus proches des tiennes.</p>
@@ -84,7 +87,7 @@
                         <span class="detail pour">Pour <strong>{{ r.cours.sigle }}</strong>, {{ r.cours.titre }}</span>
                       </span>
                       <span class="resultat">
-                        <span class="petit secondaire">équivalence</span>
+                        <span class="visuellement-cache">équivalence</span>
                         <span class="valeur">{{ avisCourt(r.paire) }}</span>
                       </span>
                     </a>
@@ -108,6 +111,9 @@
               <p class="secondaire">Vérifie qu’il se donne pendant ton échange.</p>
               <app-cours-libres [cours]="coursLibres()" [offre]="dossier.offre()" [retenu]="d.retenuLibre" (retenir)="retenirLibre(d.cours.sigle, $event)" />
             } @else if (d.premiere; as p) {
+              @if (d.rappel; as r) {
+                <p class="rappel avec-icone"><app-icone class="succes" nom="valide" [taille]="20" /><span>Tu as retenu <strong>{{ r.code }}</strong>, {{ r.avis }}. Voici le cours le plus proche du tien.</span></p>
+              }
               @for (x of [p]; track x.sigle + x.coursHote) {
                 <ng-container [ngTemplateOutlet]="paire" [ngTemplateOutletContext]="{ $implicit: x, d }" />
               }
@@ -189,9 +195,9 @@
       <span class="detail">{{ x.titre }}</span>
     </span>
     <span class="resultat">
-      @if (x.meilleur) {
-        <span class="petit secondaire">équivalence</span>
-        <span class="valeur" [class.basse]="!x.solide">{{ x.meilleur }}</span>
+      @if (x.avis) {
+        <span class="visuellement-cache">équivalence</span>
+        <span class="valeur" [class.basse]="!x.solide">{{ x.avis }}</span>
       } @else if (x.sans) {
         <span class="valeur nulle">{{ x.sans }}</span>
       }

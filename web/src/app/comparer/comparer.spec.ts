@@ -109,4 +109,11 @@ describe('Comparer', () => {
     expect(texte(element.querySelector('.vide'))).toContain('Aucune université à comparer');
     expect(element.querySelector('table')).toBeNull();
   });
+
+  it('propose de commencer par ses choix', async () => {
+    const { element, cliquer, bouton } = await rendre({ universite: 'exemple-bb' });
+    expect(texte(element.querySelector('.vide .actions'))).toContain('Université d’exemple BB');
+    await cliquer(bouton('Université d’exemple BB'));
+    expect(element.querySelectorAll('thead th')).toHaveLength(1);
+  });
 });

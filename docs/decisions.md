@@ -11,8 +11,49 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
   `polymtl.ca` bloque les robots : ses pages sont enregistrées à la main depuis un navigateur.
 - **Technologies gratuites**, site statique. Le compte est facultatif.
 - **Rien de nominatif** : ni contact, ni courriel.
-- **Rien qui imite Polytechnique** : ni logo, ni rouge de Poly, sauf dans le contrat d'études, qui est son formulaire. La mention « Projet étudiant non officiel » est dans le README ;
-  elle a quitté le site le 23 décembre 2026, à la demande de l'utilisateur.
+- **Les couleurs de Polytechnique, pas son identité** : ni logo, ni nom, ni police de Poly, sauf dans le contrat d'études, qui est son
+  formulaire. Depuis que le site porte ses couleurs (26 décembre 2026), le bas de page dit que c'est un projet étudiant sans lien officiel.
+
+## 26 décembre 2026 : l'interface aux couleurs de Poly
+
+L'utilisateur voulait le thème de polymtl.ca, un ton professionnel et moins de charge mentale. Remplace la palette « Réseau ».
+
+- **La couleur en grands aplats, comme sur le site de Poly.** Une première version ne la mettait qu'en traits : l'utilisateur l'a trouvée fade.
+  Seulement les quatre de Poly : rouge, orange, vert, bleu, puis orange et rouge pour Bilan et Dossier, en symétrie. Écartés, à la demande de
+  l'utilisateur : le bleu pétrole et l'ambre. Chaque étape a la sienne (`--teinte-1..4`, `data-etape`) : bannière du haut, pastille de l'en-tête, carré de l'accueil. Elle dit où l'on est.
+- **Équivalences : une matière à la fois.** Les 115 cours faisaient une page de 9 500 px. On choisit INF, MTH ou une autre matière, ou on
+  cherche ; la liste défile dans son cadre. Une université tient sur une ligne, avec son meilleur cours ; le reste s'ouvre à la demande.
+  Les cases pour chercher plusieurs cours ensemble n'apparaissent que si on les demande.
+- **Les étapes ne se montrent pas sur l'accueil** : ses six carrés les expliquent déjà, sans être des liens. Seul « Commencer », puis
+  « Reprendre », ouvre le parcours ; l'en-tête et la barre du téléphone montrent les étapes une fois commencé (`GuideService.entame`).
+- **Rien n'avance tout seul au profil ni à l'université** : après la concentration ou le choix d'une université, on reste, et « Suivant »
+  mène à la suite.
+- **Les étapes de l'en-tête sont une ligne de pastilles reliées**, le titre dessous : cochée quand c'est fait, cerclée là où l'on est.
+  Elles sont au milieu de l'en-tête, et « Visite » n'est plus qu'une icône : son apparition ne les décale pas.
+- **Le menu du profil s'ouvre d'un bloc**, en fondu : le changement de taille et l'arrivée en cascade de ses lignes le faisaient vibrer. Il
+  garde l'essentiel ; le programme et les animations se changent dans « Mes informations ». Le rond prend une des quatre couleurs de Poly.
+- **Chaque étape s'ouvre quand celle d'avant est finie** (`GuideService.fermees`) : un cadenas dit ce qu'elle attend, et un lien direct mène à
+  l'étape à finir. Avant, les six s'ouvraient, vides, avec le même bouton « Compléter mon profil ». Revenir en arrière reste possible.
+- **Le programme se choisit seulement à l'étape Profil** ; « Mes informations » le montre sans le changer.
+- **Le favicon va du magma au ciel** (rouge, orange, vert, bleu), l'ordre des couleurs de Poly selon l'utilisateur, avec un avion en papier.
+- **L'accueil est la scène du logo** : le champ rouge, une bande orange, une verte, puis le ciel. La ligne souligne le titre, traverse les bandes
+  et se divise vers les pays, en blanc ; sur téléphone, elle longe la marge ; l'avion en papier suit la plus large, ou celle qu'on vise. Avant, le plan était posé sur un fond gris, sans titre.
+- **Le logo** est dans l'en-tête et le bas de page ; sur tablette et téléphone, il remplace le nom quand les étapes sont là.
+- **Le mouvement a une signature, « L'envol »**, décrite dans [`mouvement.md`](mouvement.md) : une ligne se trace, ses stations s'allument, rien ne
+  saute. La grille du profil se remplissait d'un coup, parce que la vide et la pleine partageaient les mêmes éléments sans rien animer.
+- **Sans compte, chaque université choisie est gardée**, trois au plus (`ParcoursService.universitesChoisies`). Avant, une deuxième remplaçait la
+  première tant qu'aucun cours n'y était retenu.
+- **Un bas de page**, que le site n'avait pas : équivalences, comparateur, ses données, trois pages officielles de Poly, et la mention
+  « projet étudiant, sans lien officiel », retirée de l'accueil puisqu'elle est maintenant partout.
+- **Dans le contenu, noir sur blanc, et quatre couleurs qui ont chacune un sens** : rouge, l'action de l'écran et l'échange ; bleu, un lien ; vert, c'est bon ;
+  orange, à vérifier. Elles sont relevées sur polymtl.ca, puis foncées ou éclaircies pour rester lisibles dans les deux thèmes.
+- **Archivo**, libre, resserrée et grasse pour les titres. Écarté : Giorgio Sans, celle de Poly, qui n'est pas libre.
+- **Le train ne roule plus entre deux étapes** : il retenait la page près de trois secondes. « Mon trajet » reste dans le menu du profil.
+  `VOYAGE_ENTRE_ETAPES` (`voyage/voyage.ts`) le remet. Un écran se fond maintenant dans le suivant.
+- **Le fil d'Ariane ne reste que pour passer d'une université à l'autre** : l'en-tête disait déjà le reste. « Visite » est dans l'en-tête.
+- **Les préalables de la grille sont pâles** ; viser un cours montre les siens.
+- **Retirés** : les effets qui suivent le curseur, les lueurs du fond, les rebonds, les points de la liste des universités.
+- **La liste des cours montre l'avis du cours retenu.** Elle montrait le meilleur possible, à côté de « Retenu ».
 
 ## 25 décembre 2026 : un moteur d'appariement, mesuré
 

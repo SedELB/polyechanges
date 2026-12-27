@@ -8,7 +8,8 @@
   align-items: center;
   gap: var(--e2);
   font-size: var(--t-titre-3);
-  font-weight: 700;
+  font-stretch: var(--etroite);
+  font-weight: var(--gras-titre);
   line-height: var(--interligne-titre);
 }
 
@@ -17,6 +18,7 @@
   font-size: var(--t-titre-3);
   font-weight: 700;
   line-height: 2rem;
+  font-stretch: var(--etroite);
 }
 
 /* Le résumé des notions, à cheval sur la ligne. Les points vides laissent voir la carte. */

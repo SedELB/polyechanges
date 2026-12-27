@@ -4,7 +4,7 @@ import type { Source } from '@shared/mvp';
 /** L'adresse que le site MoveOn interroge pour ses fiches : ouverte telle quelle, elle n'affiche que « 0 ». */
 const MOVEON_DONNEES = 'https://polymtl.adv-pub.moveonca.com/ap-dashboard/admin-ajax.php';
 /** La page publique qui montre ces mêmes fiches. */
-const MOVEON_REPERTOIRE = 'https://polymtl.adv-pub.moveonca.com/report-page-3030/';
+export const MOVEON_REPERTOIRE = 'https://polymtl.adv-pub.moveonca.com/report-page-3030/';
 
 /** Lien vers la source d'une donnée ; sa date de consultation reste dans les données. */
 @Component({
@@ -22,6 +22,11 @@ const MOVEON_REPERTOIRE = 'https://polymtl.adv-pub.moveonca.com/report-page-3030
       position: relative;
       display: inline-block;
       padding-block: var(--e1);
+      text-decoration-line: var(--soulignement, underline);
+    }
+
+    a:hover {
+      text-decoration-line: underline;
     }
 
     /* Zone à toucher de 44 px, sans écarter les lignes. */

@@ -27,7 +27,7 @@ describe('EtapeProfil', () => {
     expect(texte(element.querySelector('app-suite'))).toContain('Choisis ton programme');
   });
 
-  it('enchaîne programme, cohorte et concentration, dit ce qui manque, puis ouvre la grille', async () => {
+  it('enchaîne programme, cohorte et concentration, dit ce qui manque, puis propose la grille', async () => {
     const { element, attendre } = await monter(EtapeProfil, { profil: false });
     const suite = () => texte(element.querySelector('app-suite'));
     const pilule = async (nom: string) => {
@@ -45,21 +45,19 @@ describe('EtapeProfil', () => {
     expect(element.querySelector('app-suite a.principal')?.getAttribute('href')).toContain('/grille');
   });
 
-  it('au doigt ou à la souris, le dernier choix ouvre la grille ; au clavier, on reste', async () => {
-    for (const [geste, adresse] of [['pointerdown', '/grille'], ['keydown', '/']] as const) {
-      TestBed.resetTestingModule();
-      const { element, attendre } = await monter(EtapeProfil, { profil: false });
-      choisir(element.querySelector('#programme'), 'EXA');
+  it('reste sur la page après le dernier choix : c’est le bouton qui mène à la grille', async () => {
+    const { element, attendre } = await monter(EtapeProfil, { profil: false });
+    choisir(element.querySelector('#programme'), 'EXA');
+    await attendre();
+    for (const nom of ['cohorte', 'concentration']) {
+      const choix = element.querySelector<HTMLInputElement>(`input[name="${nom}"]`)!;
+      choix.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+      choix.click();
       await attendre();
-      for (const nom of ['cohorte', 'concentration']) {
-        const choix = element.querySelector<HTMLInputElement>(`input[name="${nom}"]`)!;
-        choix.dispatchEvent(new Event(geste, { bubbles: true }));
-        choix.click();
-        await attendre();
-      }
-      expect(TestBed.inject(ParcoursService).cleGrille()).not.toBeNull();
-      expect(TestBed.inject(Router).url).toBe(adresse);
     }
+    expect(TestBed.inject(ParcoursService).cleGrille()).not.toBeNull();
+    expect(TestBed.inject(Router).url).toBe('/');
+    expect(element.querySelector('app-suite a.principal')?.getAttribute('href')).toContain('/grille');
   });
 
   it('dessine la grille à côté des choix, sans lien de source', async () => {

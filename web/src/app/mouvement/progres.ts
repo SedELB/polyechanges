@@ -23,7 +23,7 @@ const DELAI = 180;
     .ligne {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, transparent, var(--primaire) 30%, var(--echange) 70%, transparent);
+      background: linear-gradient(90deg, transparent, var(--echange) 50%, transparent);
       animation: passe var(--d-attente) var(--course) infinite;
     }
 
