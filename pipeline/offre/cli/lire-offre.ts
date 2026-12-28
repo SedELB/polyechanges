@@ -23,6 +23,7 @@ async function lireUniversite(id: string): Promise<void> {
   const offre = fichierOffre.parse({
     universite: id,
     source: { url: lecteur.page, consulteLe },
+    ...(lecteur.catalogue && { catalogue: lecteur.catalogue }),
     ...(lecteur.regle && { regle: await prouver(acces, lecteur.regle) }),
     ...(lecteur.langue && { langue: await prouver(acces, lecteur.langue) }),
     sessions: [...lecteur.sessions].sort(),

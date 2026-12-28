@@ -22,18 +22,18 @@ export interface LigneBilan {
 const CLASSIQUE = 'classique';
 
 /** Un cours connu seulement par la liste officielle : ni description, ni comparaison. */
-const hoteDe = ({ id, titre, credits, heures: [cours, laboratoire], superieur, ...langues }: CoursOffert, source: FichierCoursLibres['source']): CoursHote => ({
+const hoteDe = ({ id, titre, credits, heures: [cours, laboratoire], superieur, lien, ...langues }: CoursOffert, source: FichierCoursLibres['source']): CoursHote => ({
   id,
   code: id,
   titre,
   credits,
   heures: cours || laboratoire ? `${cours} h de cours et ${laboratoire} h de laboratoire par semaine` : null,
-  lienDescription: null,
+  lienDescription: lien ?? null,
   niveau: superieur ? 'cycles-superieurs' : 'premier-cycle',
   ...((langues.anglais || langues.francais) && { langues: languesOffertes(langues) }),
   comparaison: 'description-absente',
   descriptionGenerale: false,
-  source,
+  source: lien ? { ...source, url: lien } : source,
 });
 
 /** Les cours d'une université par identifiant : ceux qui sont comparés, puis le reste de son offre si elle est lue. */

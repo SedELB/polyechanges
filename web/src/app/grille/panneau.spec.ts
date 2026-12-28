@@ -418,7 +418,7 @@ describe('un cours choisi, dans la suite du parcours', () => {
       const m = await monter(EtapeCorrespondance, depart);
       const boutons = () => [...m.element.querySelectorAll<HTMLElement>('app-cours-libres .sujets button')];
       expect(boutons().map(texte)[0]).toMatch(/^Tous \d+$/);
-      expect(boutons().map((b) => texte(b).replace(/ \d+$/, ''))).toEqual(['Tous', 'Mathématiques', 'Autres']);
+      expect(boutons().map((b) => texte(b).replace(/ \d+$/, ''))).toEqual(['Tous', 'Mathématiques', 'Design, arts et culture']);
       await m.cliquer(boutons()[1]);
       expect(boutons()[1].getAttribute('aria-pressed')).toBe('true');
       expect(m.element.querySelector('#departement-libre')).toBeNull();
@@ -433,7 +433,7 @@ describe('un cours choisi, dans la suite du parcours', () => {
       expect(liste(m.element).map((l) => l.split(' ')[0])).toEqual(['MAT.1', 'MAT.2', 'MAT.9']);
       await m.cliquer(boutons()[0]);
       await trier('sujet');
-      expect([...m.element.querySelectorAll('app-cours-libres .titre-sujet')].map(texte)).toEqual(['Mathématiques', 'Autres']);
+      expect([...m.element.querySelectorAll('app-cours-libres .titre-sujet')].map(texte)).toEqual(['Mathématiques', 'Design, arts et culture']);
     });
 
     it('dit la langue française et la saison inconnue d’un catalogue annuel', async () => {
@@ -449,6 +449,55 @@ describe('un cours choisi, dans la suite du parcours', () => {
         'ART.1 Titre ART.1 3 crédits là-bas · Pas annoncé en anglais ni en français · Saison : Non disponible Retenir ART.1',
       ]);
       expect(texte(m.element.querySelector('app-cours-libres app-source a'))).toBe('Liste officielle : année 2026-2027 (nouvel onglet)');
+    });
+
+    describe('ou seulement son catalogue, sans dire ce qu’elle ouvre aux échanges', () => {
+      const catalogue = (change: FichierCoursLibres['catalogue']): FichierCoursLibres => ({
+        ...OFFRE,
+        catalogue: change,
+        sessions: [],
+        departements: [{ nom: 'Maths', cours: [
+          cours('MAT.8', { anglais: undefined, saisons: [], superieur: true }),
+          cours('MAT.1', { anglais: undefined, saisons: [], lien: 'https://example.org/recueil.pdf#page=7' }),
+          cours('MAT.2', { saisons: [] }),
+        ] }],
+      });
+      const avec = (change: FichierCoursLibres['catalogue']): Depart => ({ ...depart, fichiers: { ...avecOffre, 'data/cours-libres/exemple-aa.json': catalogue(change) } });
+
+      it('le dit avant la liste, avec la page où vérifier', async () => {
+        const m = await monter(EtapeCorrespondance, avec({ annees: '2024', verifier: 'https://example.org/echange' }));
+        const avis = m.element.querySelector('app-cours-libres .avis');
+        expect(texte(avis)).toBe(
+          'Ouverture aux étudiants en échange non confirmée Ces cours viennent du catalogue de l’université. Demande-lui si tu peux prendre celui que tu choisis. Où vérifier (nouvel onglet)',
+        );
+        expect(avis?.querySelector('a')?.href).toBe('https://example.org/echange');
+        expect(texte(m.element.querySelector('app-cours-libres app-source a'))).toBe('Catalogue officiel : 2024 (nouvel onglet)');
+      });
+
+      it('sans page ni années connues, n’en invente pas', async () => {
+        const m = await monter(EtapeCorrespondance, avec({}));
+        expect(m.element.querySelector('app-cours-libres .avis a')).toBeNull();
+        expect(texte(m.element.querySelector('app-cours-libres app-source a'))).toBe('Catalogue officiel (nouvel onglet)');
+      });
+
+      it('ne promet rien sur un cours, et met les cycles supérieurs en dernier', async () => {
+        const m = await monter(EtapeCorrespondance, avec({}));
+        expect(liste(m.element)).toEqual([
+          'MAT.2 Titre MAT.2 3 crédits là-bas · Donné en anglais · Saison : Non disponible Retenir MAT.2',
+          'MAT.9 Ancien cours Crédits : Non disponible · Langue : Non disponible · Saison : Non disponible Retenir MAT.9',
+          'MAT.1 Titre MAT.1 3 crédits là-bas · Langue : Non disponible · Saison : Non disponible Description de MAT.1 (nouvel onglet) Retenir MAT.1',
+          'MAT.8 Titre MAT.8 3 crédits là-bas · Cycles supérieurs · Langue : Non disponible · Saison : Non disponible Retenir MAT.8',
+        ]);
+      });
+
+      it('le bilan cite la page qui décrit le cours', async () => {
+        const m = await monter(EtapeBilan, { ...avec({}), adresse: undefined, retenus: { 'Cours libre 1': 'MAT.1' } });
+        expect(m.element.querySelector<HTMLAnchorElement>('.lignes li app-source a')?.href).toBe('https://example.org/recueil.pdf#page=7');
+      });
+
+      it('une liste officielle n’a pas cet avis', async () => {
+        expect((await monter(EtapeCorrespondance, depart)).element.querySelector('app-cours-libres .avis')).toBeNull();
+      });
     });
 
     it('entre dans le bilan avec son titre et sa source', async () => {

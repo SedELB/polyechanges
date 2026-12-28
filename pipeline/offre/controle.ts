@@ -51,7 +51,7 @@ export function resumer(offre: FichierOffre, lus: readonly CoursOffre[], ouvert:
   const sansLettre = cours.filter((c) => !/\p{L}/u.test(c.titre));
   const pas = Math.max(1, Math.floor(cours.length / 5));
   return [
-    `${offre.universite} : ${lus.length} lignes lues, ${cours.length} cours, ${n(ouvert)} ouverts à un étudiant de bac en échange`,
+    `${offre.universite} : ${lus.length} lignes lues, ${cours.length} cours, ${n(ouvert)} ${offre.catalogue ? 'proposés, ouverture non confirmée' : 'ouverts à un étudiant de bac en échange'}`,
     `  sessions : ${offre.sessions.map((s) => `${s} (${n((c) => c.sessions.includes(s))})`).join(', ')}`,
     `  cycle : bac ${n((c) => c.niveau === 'premier-cycle')}, supérieurs ${n((c) => c.niveau === 'cycles-superieurs')}, les deux ${n((c) => c.deuxCycles)}`,
     `  anglais ${n((c) => c.anglais)}, français ${n((c) => c.francais)}, avec heures ${n((c) => c.heures.some(Boolean))}, titre d'origine différent ${n((c) => c.titreOriginal !== c.titre)}`,
