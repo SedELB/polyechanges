@@ -1,60 +1,245 @@
-# Polyéchanges
+<p align="center">
+<a href="https://sedelb.github.io/polyechanges/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/accueil-sombre.webp">
+  <img src="docs/images/accueil-clair.webp" width="100%" alt="L’accueil de Polyéchanges : « Trouve quels cours faire en échange ». Un cours de Poly part vers Taïwan, Singapour, la Belgique, la France, la Lituanie, l’Inde et l’Espagne.">
+</picture></a>
+</p>
 
-Un planificateur d'échange qui montre ses preuves. Tu entres ton profil d'étudiant en génie logiciel à Polytechnique
-Montréal, tu vois où partir et quels cours y faire, et chaque chiffre mène à sa source.
+<h1 align="center">Polyéchanges</h1>
 
-> **Projet étudiant non officiel.** Polytechnique Montréal ne l'a ni publié ni validé. Un avis ou une notion « trouvée » est
-> une estimation, jamais une équivalence : c'est le Registrariat qui décide.
+<p align="center">
+  <strong>Ton échange à l’étranger, de ta grille de cours au dossier prêt à déposer.</strong><br>
+  Gratuit, sans compte, directement dans ton navigateur.
+</p>
 
-## Ce que fait l'outil
+<p align="center">
+  <a href="https://sedelb.github.io/polyechanges/"><img src="docs/images/bouton.webp" width="300" alt="Ouvrir Polyéchanges"></a>
+</p>
 
-1. **Profil.** Programme, année d'admission, concentration.
-2. **Grille.** Ta grille de cheminement officielle, dessinée avec ses préalables. Tu coches ce qui est fait et ce que tu
-   veux faire en échange ; les règles de Poly s'appliquent pendant que tu coches.
-3. **Université.** À partir de 12 crédits à faire en échange, le minimum de Poly : un globe, puis une fiche avec les places, la
-   moyenne exigée, les tests de langue et le nombre de candidats.
-4. **Correspondance.** Pour chaque cours, les cours d'accueil qui lui ressemblent, de l'équivalence élevée à la très faible, les
-   notions couvertes, celles qui manquent, et le lien vers la description officielle. Tu retiens celui que tu veux.
-5. **Bilan.** Ton plan d'échange : cours retenus, crédits, sources et prochaine démarche, à imprimer, à enregistrer
-   en PDF ou à copier en texte.
-6. **Dossier.** Le contrat d'études officiel de Poly et le tableau des descriptifs, déjà remplis. Tu ajoutes le reste (pages
-   signées, relevé, CV, lettre, preuve de langue, photo) ; le site vérifie chaque fichier, réunit tout dans un ZIP, puis montre la
-   suite. Tes fichiers restent dans ton navigateur ([preuves](data/preuves/contrat-etudes.md)).
+<p align="center">
+  <a href="https://sedelb.github.io/polyechanges/"><strong>sedelb.github.io/polyechanges</strong></a>
+</p>
 
-**Un compte, si tu veux.** Il garde ton plan d'un appareil à l'autre, permet de préparer plusieurs demandes (jusqu'à trois universités
-chacune, en ordre) et de noter où en est chacune, du dépôt au contrat approuvé. Sans compte, rien n'est envoyé.
+<br>
 
-**Couvert aujourd'hui :** génie logiciel, 5 cohortes (28 grilles), 136 universités partenaires sur le globe, dont 24
-en Asie et 58 en Europe avec leurs cours. En Asie hors Corée du Sud, seuls les cours donnés en anglais sont repris ; en Europe,
-ceux donnés en anglais ou en français ([Asie](data/preuves/langue-asie.md), [Europe](data/preuves/langue-europe.md)). Des 115 cours
-de Poly comparés, 95 ont au moins une équivalence élevée ou moyenne. La page « Équivalences » les donne toutes, cours par cours, et
-la page « Comparer » met jusqu'à trois universités côte à côte. Quand une université n'a rien de proche, le site montre quand même
-son cours le plus ressemblant, marqué « Équivalence très faible ».
+Préparer un échange, c’est fouiller des dizaines de catalogues pour trouver des cours qui ressemblent aux tiens.
+**Polyéchanges l’a déjà fait pour toi**, pour le génie logiciel de Polytechnique Montréal.
 
-## Comment ça marche
+<img src="docs/images/chiffres.webp" width="100%" alt="136 universités partenaires, 36 pays, 6 594 cours comparés, 1 662 bonnes équivalences">
+
+<br>
+
+## Pars de ta vraie grille
+
+Ta grille officielle, trimestre par trimestre, avec ses préalables. Coche ce que tu as fait, puis ce que tu veux faire ailleurs : le
+site te dit quand tu as assez de crédits pour partir.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/grille-sombre.webp">
+  <img src="docs/images/grille-clair.webp" width="100%" alt="La grille de cheminement : les cours déjà faits en noir, les quatre cours à faire en échange en rouge, reliés à leurs préalables.">
+</picture>
+
+<br>
+
+## Vois où tu peux partir
+
+Fais tourner le globe. Pour chaque université : les places, la moyenne exigée, les tests de langue, et surtout **combien de tes cours y
+ont une bonne équivalence**. Garde tes trois préférées, dans l’ordre.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/universite-sombre.webp">
+  <img src="docs/images/universite-clair.webp" width="100%" alt="Le globe avec trois trajets depuis Montréal, vers Stockholm, Singapour et Linz, et la fiche de KTH : 4 cours sur 4 ont une bonne équivalence.">
+</picture>
+
+<br>
+
+## Sache pourquoi deux cours se ressemblent
+
+Pas un pourcentage sorti de nulle part. Un avis clair, **la raison en une phrase**, les notions retrouvées, et le lien vers la page
+officielle du cours.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/correspondance-sombre.webp">
+  <img src="docs/images/correspondance-clair.webp" width="100%" alt="INF3405, Réseaux informatiques, et IK1203 à KTH : équivalence élevée, avec la raison et 5 notions sur 10 trouvées.">
+</picture>
+
+<br>
+
+## Repars avec ton dossier
+
+Ton contrat d’études officiel se remplit avec tes choix. Le site vérifie ensuite chaque pièce, de la signature à la photo, puis te donne
+un ZIP prêt à déposer sur MoveON.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dossier-sombre.webp">
+  <img src="docs/images/dossier-clair.webp" width="100%" alt="Le dossier d’échange : les sept pièces à réunir et le contrat d’études déjà rempli avec les quatre cours choisis.">
+</picture>
+
+<br>
+
+## Le même parcours sur ton téléphone
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/telephone-sombre.webp">
+  <img src="docs/images/telephone-clair.webp" width="100%" alt="Quatre écrans de téléphone : la grille en orange, l’université en vert, la correspondance en bleu et le dossier en rouge.">
+</picture>
+
+<br>
+
+## Juste curieux ?
+
+Rien à remplir pour ces deux pages.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+<a href="https://sedelb.github.io/polyechanges/#/equivalences"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/equivalences-sombre.webp">
+  <img src="docs/images/equivalences-clair.webp" width="100%" alt="Les 59 cours équivalents à INF2610, dans 43 universités.">
+</picture></a>
+
+**[Équivalences](https://sedelb.github.io/polyechanges/#/equivalences)**<br>
+Pars d’un cours de Poly et vois où le faire.
+
+</td>
+<td width="50%" valign="top">
+
+<a href="https://sedelb.github.io/polyechanges/#/comparer"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/comparer-sombre.webp">
+  <img src="docs/images/comparer-clair.webp" width="100%" alt="KTH, Singapour et Linz côte à côte, cours par cours.">
+</picture></a>
+
+**[Comparer](https://sedelb.github.io/polyechanges/#/comparer)**<br>
+Mets jusqu’à cinq universités côte à côte.
+
+</td>
+</tr>
+</table>
+
+<br>
+
+## Comment les équivalences sont trouvées
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/methode-sombre.webp">
+  <img src="docs/images/methode-clair.webp" width="100%" alt="1. Lire les descriptions officielles, à Poly et là-bas. 2. Repérer les cours proches avec un modèle de langue. 3. Juger : des juges IA lisent les deux textes, et une bonne équivalence en exige deux. 4. Expliquer : l’avis, la raison et la source.">
+</picture>
+
+- **92 fois sur 100**, quand une université a un bon équivalent, le premier cours proposé en est un
+  ([mesures](data/appariement/BANC.md)).
+- **Rien d’inventé.** Chaque donnée garde sa source et sa date. Ce qui est introuvable s’affiche « Non disponible ».
+- **Poly a le dernier mot.** Les avis viennent d’une IA, pas de l’école : ce sont des estimations, et c’est le Registrariat qui décide.
+
+<br>
+
+## Tes données restent chez toi
+
+- **Sans compte, rien n’est envoyé.** Ton plan reste dans ton navigateur.
+- **Tes fichiers n’en sortent jamais**, même avec un compte. Relevé, CV, photo : tout est vérifié sur ton appareil.
+- **Un compte, si tu veux.** Ton plan et tes coordonnées sont alors gardés en ligne, à Montréal, pour les retrouver ailleurs et suivre
+  jusqu’à dix demandes.
+  [Ce qui est gardé](https://sedelb.github.io/polyechanges/#/confidentialite)
+
+<br>
+
+<img src="docs/images/bandes.svg" width="100%" height="8" alt="">
+
+## Pour les développeurs
+
+Un site Angular sans serveur : toutes les données sont calculées à l’avance. Il faut [Node](https://nodejs.org) 22 ou 24.
+
+```sh
+git clone https://github.com/SedELB/polyechanges.git
+cd polyechanges
+npm ci
+npm run dev          # http://localhost:4200
+```
+
+Avant d’envoyer un changement : `npm test`, `npm run typecheck` et `npm run build`.
+
+<details>
+<summary><strong>Comment le site est construit</strong></summary>
+<br>
+
+Le projet a deux moitiés. Le **pipeline** prépare les données sur un ordinateur et les écrit dans des fichiers JSON. Le **site** lit ces
+fichiers et fait tout le reste dans le navigateur. Il n'y a donc aucun serveur à tenir.
 
 ```mermaid
 flowchart LR
-  A[Pages et PDF officiels<br>Poly, MoveOn, universités] --> B[pipeline/<br>collecte, transcription, contrôle]
-  B --> C[Calcul du %<br>modèle local, critère gelé]
-  C --> D[Relecture à l'aveugle]
-  D --> M[Moteur d'appariement<br>range les avis égaux,<br>trouve quoi lire ensuite]
-  M --> E
-  E[Fichiers JSON<br>web/public/data/]
-  E --> F[web/<br>site Angular statique]
+  subgraph avant["À l'avance, sur un ordinateur"]
+    direction TB
+    O["Pages et PDF officiels"] --> PI["pipeline/<br>lit, compare, contrôle"]
+    PI --> J["web/public/data/<br>fichiers JSON"]
+  end
+  subgraph visite["Pendant ta visite, dans le navigateur"]
+    direction TB
+    W["web/<br>le site Angular"] --> L["Mémoire du navigateur<br>ton plan et tes fichiers"]
+  end
+  avant -->|"GitHub Pages"| visite
+  visite -.->|"avec un compte"| F["Firebase<br>connexion et plan"]
 ```
 
-- **Aucun serveur à tenir.** Tout est calculé à l'avance et publié en JSON. Sans compte, les choix restent dans le navigateur ; avec un
-  compte, ils vont chez Firebase, protégés par [`firestore.rules`](firestore.rules).
-- **Un contrat commun.** Les types de `shared/mvp/` servent au calcul et au site.
-- **Rien d'inventé.** Chaque donnée garde son adresse et sa date de consultation. Une donnée introuvable s'affiche
-  « Non disponible », avec la preuve de la recherche dans [`data/preuves/`](data/preuves).
-- **Reproductible.** Le modèle (all-MiniLM-L6-v2) tourne en local et le critère est gelé par empreinte.
-- **Un moteur mesuré.** [`pipeline/appariement/`](pipeline/appariement) estime la chance que des juges voient une équivalence, et dit
-  pourquoi. Il range les cours de même avis d'une même université ; il n'en publie aucun. Ses mesures :
-  [`BANC.md`](data/appariement/BANC.md).
+| Dossier | Ce qu'il contient |
+|---|---|
+| [`web/`](web) | Le site, en Angular 21. Les écrans des étapes sont dans [`src/app/etapes/`](web/src/app/etapes) |
+| [`pipeline/`](pipeline) | La lecture des catalogues, le calcul, la relecture et le moteur, en TypeScript |
+| [`shared/mvp/`](shared/mvp) | Ce que les deux partagent : la forme des données, les règles et les dates de Poly |
+| [`data/`](data) | Ce que le pipeline garde : cours lus, avis des juges, réglages gelés, preuves |
+| [`docs/`](docs) | [Les décisions et leurs raisons](docs/decisions.md), [l'interface](docs/interface.md), [les animations](docs/mouvement.md) |
 
-## Étude de cas : un résultat faux, trouvé et corrigé
+**Dans le site, cinq services font le travail :**
+
+| Service | Rôle |
+|---|---|
+| [`DonneesService`](web/src/app/donnees/donnees.ts) | Télécharge les fichiers JSON, seulement quand un écran en a besoin |
+| [`ParcoursService`](web/src/app/parcours/parcours.ts) | Garde tes choix dans le navigateur |
+| [`DossierService`](web/src/app/parcours/dossier.ts) | En déduit ta grille, tes crédits et les étapes finies |
+| [`GuideService`](web/src/app/parcours/guide.ts) | Décide quelle étape est ouverte et où mène « Suivant » |
+| [`CompteService`](web/src/app/compte/compte.ts) | Envoie ton plan dans ton compte, si tu en as un |
+
+**La publication est automatique.** Un envoi sur `main` lance les tests, construit le site et le met en ligne avec GitHub Pages. Les autres
+branches sont testées sous Linux et Windows, sans rien publier.
+
+</details>
+
+<details>
+<summary><strong>Comment deux cours sont comparés</strong></summary>
+<br>
+
+Chaque cours de Poly est résumé en une dizaine de notions tirées de sa description officielle. Le calcul cherche ces notions dans chaque
+cours d’accueil pour repérer les candidats. Les juges, une IA, lisent ensuite les deux textes sans voir le pourcentage. L’avis le plus
+sévère est gardé.
+
+| Avis | Où tu le vois |
+|---|---|
+| Élevée ou moyenne | Proposé en premier. C'est ce que le site appelle une « bonne équivalence » |
+| Faible | À part : même domaine, autre contenu, ou pas de description |
+| Pas équivalent | Écarté, dans un bloc replié |
+
+**Pourquoi ne pas se fier au pourcentage ?** Voici deux vraies paires :
+
+| Cours de Poly | Cours d'accueil | Calcul | Avis | Pourquoi |
+|---|---|---:|---|---|
+| INF2705, Infographie | KAIST, Introduction à l'infographie | 10 % | Moyenne | Même matière : modèles géométriques, transformations 2D et 3D, couleurs |
+| INF2610, Noyau d'un système d'exploitation | SNU, Informatique multicœur | 63 % | Faible | Mots en commun, mais un cours de programmation parallèle |
+
+Avec le pourcentage seul, le site cacherait le bon cours et proposerait le mauvais.
+
+- **Modèle du calcul :** `all-MiniLM-L6-v2`, en local. Une notion est trouvée quand un passage lui ressemble à 0,55 ou plus ; 0,70 pour deux
+  notions presque synonymes du même cours. Ces réglages sont gelés dans [`data/criterion/v2/`](data/criterion/v2).
+- **Ce qui est publié :** les paires à 25 % ou plus, celles que la relecture juge au moins « faibles », et le cours le plus proche quand
+  une université n'a rien de mieux. Cela fait 12 683 paires, toutes relues, dont 1 662 bonnes équivalences.
+- **Moteur :** une régression logistique sur huit signaux. Dans une université qu'il n'a jamais vue, il met un bon cours en premier dans
+  92 % des recherches, contre 78 % pour le pourcentage. Mesures : [`BANC.md`](data/appariement/BANC.md).
+- **Code :** [`pipeline/mvp/partenaires/`](pipeline/mvp/partenaires) pour le calcul et la relecture,
+  [`pipeline/appariement/`](pipeline/appariement) pour le moteur, [`shared/mvp/placement.ts`](shared/mvp/placement.ts) pour l'ordre.
+
+</details>
+
+<details>
+<summary><strong>Étude de cas : un résultat faux, trouvé et corrigé</strong></summary>
+<br>
 
 **Le symptôme.** Le cours CSED232 de POSTECH (conception objet, tests unitaires) couvrait 90 % de LOG3420, un cours
 d'ingénierie des exigences. Tous les tests passaient, mais le résultat n'avait pas de sens.
@@ -75,7 +260,7 @@ notions presque synonymes d'un même cours exigent une ressemblance plus forte. 
 
 **Ce que ça ne prouve pas.** Sur les 120 paires déjà jugées, les deux critères ont le même accord (0,817) : le nouveau
 corrige un défaut précis, il n'est pas plus juste partout. Il fait aussi descendre une bonne paire de 80 à 30 %. Les
-juges sont une IA, pas Poly. Le détail, pertes comprises : [`data/criterion/v2/COMPARAISON.md`](data/criterion/v2/COMPARAISON.md).
+juges sont une IA, pas Poly. Le résumé est dans [le journal du critère](data/criterion/CHANGELOG.txt).
 
 **Le même critère sur d'autres cours.** Sur les 29 cours au choix ajoutés ensuite, 11 des 16 paires de plus de 50 % sont
 jugées au moins moyennement équivalentes (69 %). C'est moins bon que pour les cours obligatoires. La pire erreur donne
@@ -102,90 +287,155 @@ avant l'Europe, 46 en avaient au moins une dans les 24 universités d'Asie. Dans
 **Ce qui peut encore manquer.** Les juges n'ont lu que les cours que le calcul trouve les plus proches et ceux dont le titre est
 évocateur. Un bon cours très mal décrit peut rester caché.
 
-## Limites
+</details>
 
-- Un seul programme. Les cours d'accueil couvrent 82 partenaires en Asie et en Europe ; les 54 autres n'ont que leur fiche.
-- Cinq universités d'Europe listent leurs cours sans description lisible : aucun n'y est comparé, et la fiche le dit.
-- 846 descriptions dans d'autres langues que l'anglais sont traduites par une IA pour le calcul seulement. Personne n'a relu ces
-  traductions.
-- Les cours d'autres départements (physique, mécanique…) ne sont pas encore comparés : un cours comme PHS1101 n'a presque rien. Là
-  où toute l'offre a été lue, ils sont proposés pour un cours libre, avec leur titre seulement ([universités et
-  détail](data/offre/README.md)). Pour en ajouter une, suis le guide [Ajouter tous les cours d'une
-  université](pipeline/offre/README.md).
-- Une paire de cours n'est lue que si les deux descriptions se ressemblent assez : quelques équivalences peuvent manquer.
-- Le moteur d'appariement prévoit des juges IA. Aucune décision de Poly n'est connue : il ne dit pas si Poly accepterait un cours.
-- Les catalogues officiels d'Universiti Malaya, d'UTM et de Chulalongkorn datent de 2020 à 2024 : un cours peut avoir changé.
-- Les listes de cours au choix sont celles de 2026-2027 pour toutes les cohortes ; celle d'une autre année peut différer.
-- Un cours sans description n'est comparé que par son titre : jamais mieux que « faible ».
-- Les grilles PDF n'ont pas de texte lisible : elles ont été transcrites de l'image, puis contrôlées avec la page
-  officielle des cours ([écarts relevés](data/mvp/controle-grilles-LOG.md)).
-- Les places et les exigences datent de leur consultation, gardée dans les données.
+<details>
+<summary><strong>D’où viennent les données</strong></summary>
+<br>
 
-## Essayer en local
+| Donnée | Source |
+|---|---|
+| Grilles de cheminement | Les PDF officiels de Poly, recopiés de l'image puis contrôlés avec la page du programme |
+| Cours de Poly et cours au choix | La page officielle du programme |
+| Places, moyenne, tests de langue, candidats | Le répertoire MoveON de Poly |
+| Cours d'accueil | Les catalogues officiels des universités |
+| Règles, dates et pièces du dossier | Le site étudiant de Poly et le guide du Registrariat |
 
-Il faut Node 22.
+Trois règles s'appliquent partout :
 
-```sh
-npm ci
-npm run dev        # http://localhost:4200
-```
+- **Rien d'inventé.** Une donnée introuvable s'affiche « Non disponible ». Les recherches sans résultat sont notées dans
+  [`data/preuves/`](data/preuves).
+- **Toujours une source.** Chaque donnée garde son adresse et sa date de consultation.
+- **Une lecture polie.** Le programme respecte `robots.txt`, attend entre deux pages et ne contourne aucun blocage.
+
+En Asie, hors de la Corée du Sud, seuls les cours donnés en anglais sont repris. En Europe, ceux donnés en anglais ou en français.
+
+</details>
+
+<details>
+<summary><strong>Ce que le site vérifie dans chaque fichier</strong></summary>
+<br>
+
+| Pièce | Ce qui est vérifié |
+|---|---|
+| Contrat signé | La signature, la date, et que tes cours n'ont pas changé depuis |
+| Page 2 du guide des contrats | La signature, la date, et une seule des deux cases sur les 15 crédits |
+| Relevé de notes | C'est bien un relevé, complet, à ton nom, avec les notes du trimestre que Poly demande |
+| CV et lettre | C'est bien un CV ou une lettre, à ton nom, dans la langue de tes cours ; la lettre nomme ton 1er choix |
+| Preuve de langue | Le test, et ta note face à ce que l'université exige ; un cours de langue ou une lettre comptent aussi |
+| Photo | Un seul visage, assez grand, et le bon format |
+| Projet intégrateur, si tu le fais en échange | Ta signature, celle du professeur, et leurs dates |
+
+Si le site doute d'un fichier, il dit pourquoi, et tu peux le garder quand même. Il ne peut pas garantir que Poly l'acceptera.
+
+</details>
+
+<details>
+<summary><strong>Mettre les données à jour</strong></summary>
+<br>
+
+Pour modifier seulement le site, saute cette partie.
+
+Les pages lues et le modèle de calcul ne sont pas dans le dépôt : `npm run donnees` ne marche donc pas sur une copie neuve. L'ordre habituel :
+
+1. **Lire** le catalogue d'une université : `npm run lire-europe -- <universite>` ou `npm run lire-asie -- <universite>`.
+2. **Calculer** les ressemblances et écrire les fichiers du site : `npm run donnees`.
+3. **Refaire** la page « Équivalences » : `npm run base`.
+
+Pour ajouter **tous** les cours d'une université, et pas seulement ceux proches du génie logiciel, suis le guide
+[Ajouter tous les cours d'une université](pipeline/offre/README.md). C'est la meilleure façon de contribuer : 21 universités sont faites.
+
+Les périodes de dépôt et les dates limites sont écrites dans [`shared/mvp/demarche.ts`](shared/mvp/demarche.ts), avec leur source. Elles
+couvrent les départs de l'automne 2027 et de l'hiver 2028 : **il faut les changer chaque année.**
+
+</details>
+
+<details>
+<summary><strong>Toutes les commandes</strong></summary>
+<br>
 
 | Commande | Effet |
 |---|---|
-| `npm test` | Tests du calcul, des données et du site |
-| `npm run typecheck` | Vérification des types |
-| `npm run build` | Site statique dans `web/dist/web/browser` |
-| `npm run accord` | Mesure l'accord du critère avec les paires jugées |
 | `npm run donnees` | Recalcule les données (demande le modèle et les copies brutes, non versionnés) |
 | `npm run base` | Refait la base SQL des liens entre les cours (`data/base/polyechanges.sqlite`) et la page « Équivalences » |
-| `npm run banc` | Apprend le moteur d'appariement et le mesure contre l'ancienne méthode (30 s ; à lancer avant `donnees` après de nouvelles relectures) |
+| `npm run banc` | Apprend le moteur d'appariement et le mesure contre l'ancienne méthode ; à lancer avant `donnees` après de nouvelles relectures |
 | `npm run expliquer -- <sigle> <universite> [cours]` | Explique une paire : probabilité, vérifications, notions et phrases qui les prouvent |
 | `npm run candidats` | Liste les paires prometteuses que personne n'a lues, dans `data/appariement/candidats.json` |
 | `npm run corpus:recuperer` | Télécharge la base des cours d'Asie (descriptions, plans, évaluations), partagée en privé entre développeurs : voir [`pipeline/corpus`](pipeline/corpus/README.md). Le site n'en a pas besoin |
 | `npm run corpus:moteur` | Passe au moteur d'appariement les cours de cette base que le site n'a pas, et liste les paires à lire |
-| `npm run lire-offre -- <universite>` | Relit toute l'offre de cours d'une université, poliment (KAIST : `npm run offre-kaist`) |
-| `npm run offre` | Publie sur le site les offres complètes de `data/offre/` et met leur documentation à jour, sans rien télécharger |
-| `npm run lire-europe -- <universite>` | Relit le catalogue officiel d'une université d'Europe, poliment |
+| `npm run accord` | Mesure l'accord du critère avec les paires jugées |
+| `npm run lire-asie -- <universite>` | Lit le catalogue officiel d'une université d'Asie |
+| `npm run lire-europe -- <universite>` | Lit le catalogue officiel d'une université d'Europe |
+| `npm run lire-offre -- <universite>` | Lit toute l'offre de cours d'une université (KAIST : `npm run offre-kaist`) |
+| `npm run offre` | Publie les offres complètes de `data/offre/` et met leur documentation à jour, sans rien télécharger |
 | `npm run regles` | Attaque les règles de sécurité des comptes dans l'émulateur de Firebase (demande Java 25 ou plus) |
 
-## Ouvrir les comptes
+</details>
 
-Les comptes sont fermés tant que [`web/src/app/compte/config.ts`](web/src/app/compte/config.ts) dit `null` : le bouton « Se connecter »
-n'apparaît pas. Pour les ouvrir, une seule fois, dans la [console Firebase](https://console.firebase.google.com) (formule Spark, sans carte) :
+<details>
+<summary><strong>Comptes : essayer sans toucher aux vrais, ou brancher ta propre copie</strong></summary>
+<br>
 
-1. Crée un projet, sans Google Analytics. L'adresse de contact du projet se voit dans la fenêtre de Google : prends-en une du projet.
-2. **Authentication** : active « Adresse e-mail/Mot de passe » et « Google ». Dans les paramètres, règle le mot de passe comme dans
-   `web/src/app/compte/mot-de-passe.ts` (10 caractères, majuscule, minuscule, chiffre et symbole), et ajoute l'adresse du site
-   (`sedelb.github.io`) aux domaines autorisés.
-3. **Firestore** : crée la base à Montréal (`northamerica-northeast1`, définitif), en mode production. Colle le contenu de `firestore.rules`
-   dans l'onglet « Règles », puis publie-le.
-4. Ajoute une application Web, et copie sa configuration dans `config.ts` : `{ projet: { apiKey: '…', authDomain: '…', projectId: '…', appId: '…' } }`.
-   Elle est publique par nature ; ce sont les règles qui protègent les données.
-
-Pour essayer les comptes sans projet, sur ton ordinateur seulement (demande Java 25 ou plus) :
+**Essayer.** En local, « Se connecter » utilise la vraie base du site. Pour des essais, lance plutôt l'émulateur de Firebase, qui garde tout sur ton
+ordinateur. Il demande Java 25 ou plus. Dans deux terminaux :
 
 ```sh
 npx firebase-tools@16.0.1 emulators:start --project demo-polyechanges
+```
+
+```sh
 npm run start -w web -- --configuration emulateur
 ```
 
-## Où regarder
+La base est protégée seulement par [`firestore.rules`](firestore.rules). `npm run regles` attaque ces règles dans l'émulateur ; GitHub ne
+le fait pas : lance-le après chaque changement.
 
-| Dossier | Contenu |
-|---|---|
-| [`web/`](web) | Le site Angular |
-| [`pipeline/`](pipeline) | Collecte, lecture des catalogues, calcul, relecture |
-| [`shared/mvp/`](shared/mvp) | Contrat de données et règles officielles de Poly, avec leur source |
-| [`data/`](data) | Critères gelés, paires jugées, transcriptions, preuves |
-| [`docs/decisions.md`](docs/decisions.md) | Les décisions et leurs raisons |
-| [`docs/interface.md`](docs/interface.md) | L'interface : 37 critères, leur preuve et ce qui n'est pas garanti |
+**Brancher.** La configuration est dans [`web/src/app/compte/config.ts`](web/src/app/compte/config.ts). Avec `CONFIG = null`, les comptes sont fermés et
+le reste marche. Pour les ouvrir avec ton projet, dans la [console Firebase](https://console.firebase.google.com) (formule gratuite Spark) :
 
-## Qui a fait quoi
+1. Crée un projet, sans Google Analytics. Son adresse de contact se voit dans la fenêtre de Google : prends-en une du projet.
+2. **Authentication** : active « Adresse e-mail/Mot de passe » et « Google ». Règle le mot de passe comme dans
+   [`mot-de-passe.ts`](web/src/app/compte/mot-de-passe.ts), et ajoute l'adresse de ton site aux domaines autorisés.
+3. **Firestore** : crée la base à Montréal (`northamerica-northeast1`, définitif), en mode production. Colle le contenu de `firestore.rules`
+   dans l'onglet « Règles », puis publie-le.
+4. Ajoute une application Web et copie sa configuration dans `config.ts`. Elle est publique par nature : ce sont les règles qui protègent
+   les données.
 
-- **SedELB** a écrit la première version (novembre 2026) : la collecte polie, les lecteurs de catalogues, la base de
-  données, le premier critère et sa calibration, et le premier site.
-- **Rayenskill** a poursuivi : l'élargissement à d'autres partenaires, puis le MVP actuel (grilles interactives, méthode
-  des notions couvertes, critère v2, relecture, règles officielles, site Angular).
-- Une partie du code a été écrite avec Claude ; les commits concernés le portent en co-auteur.
+</details>
 
-Aucune licence n'est encore choisie : par défaut, tous droits réservés.
+<details>
+<summary><strong>Limites connues</strong></summary>
+<br>
+
+**Ce que le site couvre**
+
+- Un seul programme, le génie logiciel.
+- 81 des 136 partenaires ont des cours sur le site. Les 55 autres n'ont que leur fiche.
+- Les cours d'autres départements, comme la physique, sont peu comparés. Là où toute l'offre a été lue, ils sont proposés pour un cours
+  libre, avec leur titre seulement ([détail](data/offre/README.md)).
+- Les listes de cours au choix sont celles de 2026-2027 pour toutes les années d'admission ; la tienne peut différer un peu.
+
+**Ce qui peut être faux**
+
+- Les juges sont une IA. Aucune décision de Poly n'est connue : le site ne sait pas si elle accepterait un cours.
+- Les juges n'ont lu que les cours que le calcul trouve proches et ceux dont le titre est évocateur. Un bon cours mal décrit peut manquer.
+- Sans description publiée, un cours n'est comparé que par son titre : jamais mieux que « faible ». C'est le cas de tous
+  les cours de six universités : cinq en Europe, et Tongji en Chine.
+- Plus de 800 descriptions écrites dans une autre langue que l'anglais ont été traduites par une IA, pour le calcul seulement. Personne ne les a relues.
+- Les places et les exigences datent du jour où elles ont été lues. Les catalogues d'Universiti Malaya, d'UTM et de Chulalongkorn datent de
+  2020 à 2024.
+- Les grilles ont été recopiées de l'image des PDF, puis contrôlées ([écarts relevés](data/mvp/controle-grilles-LOG.md)).
+
+</details>
+
+<br>
+
+<p align="center">
+  <a href="https://sedelb.github.io/polyechanges/"><img src="docs/images/bouton.webp" width="300" alt="Ouvrir Polyéchanges"></a>
+</p>
+
+<p align="center">
+  Fait par <a href="https://github.com/SedELB">SedELB</a>, <a href="https://github.com/Rayenskill">Rayenskill</a> et
+  <a href="https://github.com/Aymenead">Aymenead</a>.<br>
+  <sub>Projet étudiant, sans lien officiel avec Polytechnique Montréal. Aucune licence choisie : tous droits réservés.</sub>
+</p>
