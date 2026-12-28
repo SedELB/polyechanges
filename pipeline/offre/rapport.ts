@@ -28,8 +28,13 @@ function section(id: string, offre: FichierOffre): string {
   const u = UNIVERSITES[id]!;
   return [
     `### ${nomDe.get(id) ?? id}`,
-    `${u.portee} [Liste officielle](${offre.source.url}) : ${offre.sessions.map(nomSession).join(', ')} ; lue le ${jour(offre.source.consulteLe)}.`,
-    `- **Qui peut les prendre :** ${offre.regle ? citer(offre.regle) : "aucune règle publiée n'a été trouvée : seuls les cours de bac sont proposés."}`,
+    offre.catalogue
+      ? `${u.portee} [Catalogue officiel](${offre.source.url})${offre.catalogue.annees ? ` : ${offre.catalogue.annees}` : ''} ; lu le ${jour(offre.source.consulteLe)}.`
+      : `${u.portee} [Liste officielle](${offre.source.url}) : ${offre.sessions.map(nomSession).join(', ')} ; lue le ${jour(offre.source.consulteLe)}.`,
+    `- **Qui peut les prendre :** ${[
+      ...(offre.catalogue ? ['non confirmé, et le site le dit : aucune liste des cours ouverts aux échanges n’a pu être lue.'] : []),
+      ...(offre.regle ? [citer(offre.regle)] : offre.catalogue ? [] : ["aucune règle publiée n'a été trouvée : seuls les cours de bac sont proposés."]),
+    ].join(' ')}`,
     ...(offre.langue ? [`- **Langue :** ${citer(offre.langue)}`] : []),
     `- **Ce qui manque :** ${u.manque}`,
   ].join('\n');
@@ -44,7 +49,7 @@ export function blocs(): Record<string, string> {
     tableau: [
       '| Université | Fichier | Cours | Proposés sur le site |',
       '|---|---|---:|---:|',
-      ...lues.map(({ id, offre }) => `| ${nomDe.get(id) ?? id} | \`${id}.json\` | ${mille(offre.cours.length)} | ${mille(offre.cours.filter(UNIVERSITES[id]!.ouvert).length)} |`),
+      ...lues.map(({ id, offre }) => `| ${nomDe.get(id) ?? id} | \`${id}.json\` | ${mille(offre.cours.length)} | ${mille(offre.cours.filter(UNIVERSITES[id]!.ouvert).length)}${offre.catalogue ? ', non confirmés' : ''} |`),
     ].join('\n'),
     // KAIST a sa propre section, écrite à la main.
     universites: lues.filter(({ id }) => id !== 'kaist-kr').map(({ id, offre }) => section(id, offre)).join('\n\n'),

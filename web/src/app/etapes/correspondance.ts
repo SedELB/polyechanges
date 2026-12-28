@@ -128,7 +128,7 @@ export class EtapeCorrespondance {
 
   /**
    * Pour un cours libre : les cours d'ici, sans ceux qui valent déjà un cours de la grille ni ceux déjà retenus. Ceux qui
-   * sont annoncés en anglais viennent d'abord ; ceux qui partagent le domaine d'un cours de la grille, en dernier.
+   * sont annoncés en anglais viennent d'abord, et dans un catalogue les cycles supérieurs après le bac ; ceux qui partagent le domaine d'un cours de la grille, en dernier.
    */
   protected readonly coursLibres = computed(() => {
     const paires = (this.dossier.correspondances() ?? []).filter((p) => this.dossier.parSigle().has(p.sigle));
@@ -140,7 +140,13 @@ export class EtapeCorrespondance {
     const offerts = new Map(this.dossier.offre()?.departements.flatMap((d) => d.cours.map((offert) => [offert.id, { offert, departement: d.nom }])));
     // Un cours que la liste officielle n'a plus garde le département de ses voisins : « CS. » pour l'informatique.
     const prefixes = new Map([...offerts].map(([id, o]) => [id.split('.')[0], o.departement]));
-    const rang = (c: CoursLibre): number => (c.proche ? 3 : !offerts.size || c.offert?.anglais || c.offert?.francais ? 0 : c.offert ? 1 : 2);
+    const catalogue = !!this.dossier.offre()?.catalogue;
+    const rang = ({ proche, offert, hote }: CoursLibre): number => {
+      if (proche) return 3;
+      if (catalogue && hote.niveau === 'cycles-superieurs') return 2;
+      if (!offerts.size || offert?.anglais || offert?.francais) return 0;
+      return offert || catalogue ? 1 : 2;
+    };
     return [...this.dossier.coursHotes().values()]
       .filter((h) => h.comparaison !== 'cycles-superieurs-fermes' && !pris.has(h.id))
       .map((hote): CoursLibre => {

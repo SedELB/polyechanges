@@ -6,7 +6,7 @@
 import { join } from 'node:path';
 import { createPoliteFetcher, type PoliteFetcherJson } from '../fetch/politeFetch.js';
 import { copieDe } from '../mvp/partenaires/copies.js';
-import type { CoursOffre } from './modele.js';
+import type { CoursOffre, FichierOffre } from './modele.js';
 
 export type { CoursOffre } from './modele.js';
 export { snapshotText } from '../provenance/snapshotText.js';
@@ -30,6 +30,8 @@ export interface Acces {
   demander(url: string, corps: unknown): Promise<PageLue>;
   /** Ouvre la page qui donne la session (témoin), juste avant le premier téléchargement ; elle n'est pas gardée. */
   ouvrir(url: string): void;
+  /** Les cours viennent du corpus, déjà téléchargé : la date de sa copie la plus récente compte aussi. */
+  dater(consulteLe: string): void;
 }
 
 /** Une phrase officielle, mot pour mot, et sa page. « […] » marque un passage retiré. La commande vérifie qu'elle y est. */
@@ -47,6 +49,11 @@ export interface UniversiteOffre {
   regle: Phrase | null;
   /** Ce qui dit la langue des cours, quand la liste ne la donne pas cours par cours. */
   langue?: Phrase;
+  /**
+   * L'université ne publie pas la liste des cours ouverts aux échanges : `{}`, ou les années du catalogue. Ses cours viennent
+   * de `coursDuCatalogue`, sans session (`sessions: []`), et le site écrit que leur ouverture n'est pas confirmée.
+   */
+  catalogue?: NonNullable<FichierOffre['catalogue']>;
   /** Ce qui a été lu et comment, en une à trois phrases en français. */
   portee: string;
   /** Ce qui manque ou reste incertain, en une à trois phrases en français. */
@@ -164,6 +171,9 @@ export function accesOfficiel(universite: string, { delaiMs = 1500, entetes }: P
     demander: (url, corps) => garder(`${url}#${JSON.stringify(corps)}`, url, (f) => f.postJson(url, corps)),
     ouvrir: (url) => {
       accueil = url;
+    },
+    dater: (consulteLe) => {
+      if (consulteLe > derniere) derniere = consulteLe;
     },
     derniere: () => derniere,
   };

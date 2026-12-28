@@ -134,8 +134,8 @@ export interface Corpus {
   embedder: Embedder;
 }
 
-/** Tout ce qu'il faut pour noter des paires, hors du calcul du site. */
-export async function chargerCorpus(): Promise<Corpus> {
+/** Tout ce qu'il faut pour noter des paires, hors du calcul du site. `enPlus` : des cours que le site n'a pas encore (`pipeline/corpus/moteur.ts`). */
+export async function chargerCorpus(enPlus: readonly CollecteHotes[] = []): Promise<Corpus> {
   const html = lireCopieEnregistree(PAGE_LOG);
   const page = lirePageCours(html, PAGE_LOG.url);
   const { grilles } = grillesTranscrites(lireRegistre(REGISTRE_GRILLES).grilles, DOSSIER_TRANSCRIPTIONS, PROGRAMME_ACTIF, page);
@@ -143,7 +143,8 @@ export async function chargerCorpus(): Promise<Corpus> {
   const p = chargerPoly(html, page, grilles, critere);
   const poly = [...p.poly, ...p.auChoix];
   const embedder = avecDisque(await createLocalEmbedder(critere.params.model, modelsDir()), DOSSIER_VECTEURS);
-  return { critere, page, poly, polyLus: polyLus(poly, page), hotes: coursLus(await chargerCollectes()), embedder };
+  const { collectes, ferme } = await chargerCollectes();
+  return { critere, page, poly, polyLus: polyLus(poly, page), hotes: coursLus({ collectes: [...collectes, ...enPlus], ferme }), embedder };
 }
 
 export interface CorpusNote extends Corpus {
@@ -152,8 +153,8 @@ export interface CorpusNote extends Corpus {
 }
 
 /** Le corpus et les signaux de toutes ses paires : une vingtaine de secondes, une fois les vecteurs gardés. */
-export async function noterCorpus(): Promise<CorpusNote> {
-  const corpus = await chargerCorpus();
+export async function noterCorpus(enPlus: readonly CollecteHotes[] = []): Promise<CorpusNote> {
+  const corpus = await chargerCorpus(enPlus);
   const ressemblances = await comparerNotions(corpus.poly, corpus.hotes.map((h) => h.textes), corpus.embedder);
   return { ...corpus, ressemblances, tableau: await calculerSignaux(corpus.polyLus, corpus.hotes, ressemblances, corpus.embedder) };
 }

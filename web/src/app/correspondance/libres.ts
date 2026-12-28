@@ -40,6 +40,19 @@ const SAISONS: Record<Saison, string> = { printemps: 'au printemps', automne: '�
   selector: 'app-cours-libres',
   imports: [Icone, Pages, SourceLien],
   template: `
+    @if (offre()?.catalogue; as c) {
+      <div class="avis">
+        <p class="alerte avec-icone"><app-icone nom="alerte" [taille]="20" /><strong>Ouverture aux étudiants en échange non confirmée</strong></p>
+        <p>
+          Ces cours viennent du catalogue de l’université. Demande-lui si tu peux prendre celui que tu choisis.
+          @if (c.verifier; as page) {
+            <a class="avec-icone" [href]="page" target="_blank" rel="noopener"
+              >Où vérifier<app-icone nom="externe" [taille]="16" /><span class="visuellement-cache"> (nouvel onglet)</span></a
+            >
+          }
+        </p>
+      </div>
+    }
     @if (retenu(); as r) {
       <section class="choisi" aria-label="Ton cours libre">
         <p class="succes avec-icone"><app-icone nom="valide" [taille]="20" />Cours retenu</p>
@@ -98,7 +111,7 @@ const SAISONS: Record<Saison, string> = { printemps: 'au printemps', automne: '�
     <p class="petit secondaire compte">
       <span role="status">{{ trouves().length }} cours</span>
       @if (offre(); as o) {
-        <app-source [source]="o.source" [libelle]="'Liste officielle\u00a0: ' + sessions()" />
+        <app-source [source]="o.source" [libelle]="origine()" />
       }
     </p>
     <app-pages [total]="trouves().length" [taille]="parPage" quoi="cours" [(page)]="page" [haut]="haut" />
@@ -136,6 +149,11 @@ const SAISONS: Record<Saison, string> = { printemps: 'au printemps', automne: '�
       justify-items: start;
       gap: var(--e3);
       margin-top: var(--e4);
+    }
+
+    .avis {
+      display: grid;
+      gap: var(--e1);
     }
 
     .choisi {
@@ -310,10 +328,12 @@ export class CoursLibres {
     return ordre ? trouves.sort(ordre) : trouves;
   });
   protected readonly visibles = computed(() => tranche(this.trouves(), this.page(), PAR_PAGE));
-  /** « printemps 2026, automne 2026 », ou « année 2026-2027 » */
-  protected readonly sessions = computed(() =>
-    this.offre()?.sessions.map(nomSession).join(', '),
-  );
+  /** « Liste officielle : printemps 2026, automne 2026 », ou « Catalogue officiel : 2024 » */
+  protected readonly origine = computed(() => {
+    const { catalogue, sessions = [] } = this.offre() ?? {};
+    const quand = catalogue ? catalogue.annees : sessions.map(nomSession).join(', ');
+    return `${catalogue ? 'Catalogue officiel' : 'Liste officielle'}${quand ? `\u00a0: ${quand}` : ''}`;
+  });
 
   /** L'université annonce aussi des cours en français. */
   private readonly enFrancais = computed(() => this.offre()?.departements.some((d) => d.cours.some((c) => c.francais)) ?? false);
@@ -370,16 +390,20 @@ export class CoursLibres {
 
   /** « 3 crédits là-bas · Donné en anglais, à l’automne » */
   protected details({ hote: c, offert }: CoursLibre): string {
-    const langues = offert ? languesOffertes(offert) : (c.langues ?? []);
+    // Un catalogue ne dit ni qui peut prendre le cours, ni quand il se donne : rien n'est promis.
+    const catalogue = !!this.offre()?.catalogue;
+    const offertes = offert ? languesOffertes(offert) : [];
+    const langues = offert && (offertes.length || !catalogue) ? offertes : (c.langues ?? []);
     const langue = langues.length ? `en ${langueDuCours(langues)}` : '';
     const saisons = offert?.saisons.map((s) => SAISONS[s]).join(' et ') ?? '';
     return [
       c.credits === null ? 'Crédits : Non disponible' : this.credits(c),
-      c.niveau === 'cycles-superieurs' ? (offert ? 'Cycles supérieurs, ouvert au bac' : NIVEAU[c.niveau]) : '',
+      c.niveau === 'cycles-superieurs' ? (offert && !catalogue ? 'Cycles supérieurs, ouvert au bac' : NIVEAU[c.niveau]) : '',
       langue || saisons ? `Donné ${[langue, saisons].filter(Boolean).join(', ')}` : '',
-      offert && !langue ? `Pas annoncé en anglais${this.enFrancais() ? ' ni en français' : ''}` : '',
-      offert && !saisons ? 'Saison : Non disponible' : '',
-      this.offre() && !offert ? 'Absent de la liste officielle' : '',
+      catalogue && !langue ? 'Langue : Non disponible' : '',
+      offert && !catalogue && !langue ? `Pas annoncé en anglais${this.enFrancais() ? ' ni en français' : ''}` : '',
+      (offert || catalogue) && !saisons ? 'Saison : Non disponible' : '',
+      this.offre() && !catalogue && !offert ? 'Absent de la liste officielle' : '',
     ]
       .filter(Boolean)
       .join(' · ');

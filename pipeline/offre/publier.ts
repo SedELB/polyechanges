@@ -1,4 +1,4 @@
-/** Ce que le site lit de l'offre d'une université : les cours qu'un étudiant de bac en échange peut prendre. */
+/** Ce que le site lit de l'offre d'une université : les cours qu'un étudiant de bac en échange peut prendre, ou son catalogue si elle ne les dit pas. */
 import type { CoursHote, CoursOffert, FichierCoursLibres, Saison } from '../../shared/mvp/index.js';
 import type { CoursOffre, FichierOffre, Semblables } from './modele.js';
 import { OUVERTS } from './universites/index.js';
@@ -43,12 +43,15 @@ export function versCoursLibres(offre: FichierOffre, site: readonly CoursHote[],
       ...(c.francais && { francais: true as const }),
       ...(c.niveau === 'cycles-superieurs' && { superieur: true as const }),
       ...(lu?.titre === c.titre && { semblables: lu.sigles }),
+      ...(c.lien && { lien: c.lien }),
     };
     parDepartement.set(nom, [...(parDepartement.get(nom) ?? []), publie]);
   }
+  const verifier = offre.catalogue?.verifier ?? offre.regle?.url;
   return {
     universite: offre.universite,
     source: offre.source,
+    ...(offre.catalogue && { catalogue: { ...offre.catalogue, ...(verifier && { verifier }) } }),
     sessions: offre.sessions,
     departements: [...parDepartement].sort(([a], [b]) => a.localeCompare(b, 'en')).map(([nom, cours]) => ({ nom, cours })),
   };

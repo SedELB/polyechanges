@@ -146,6 +146,8 @@ npm run dev        # http://localhost:4200
 | `npm run banc` | Apprend le moteur d'appariement et le mesure contre l'ancienne méthode (30 s ; à lancer avant `donnees` après de nouvelles relectures) |
 | `npm run expliquer -- <sigle> <universite> [cours]` | Explique une paire : probabilité, vérifications, notions et phrases qui les prouvent |
 | `npm run candidats` | Liste les paires prometteuses que personne n'a lues, dans `data/appariement/candidats.json` |
+| `npm run corpus:recuperer` | Télécharge la base des cours d'Asie (descriptions, plans, évaluations), partagée en privé entre développeurs : voir [`pipeline/corpus`](pipeline/corpus/README.md). Le site n'en a pas besoin |
+| `npm run corpus:moteur` | Passe au moteur d'appariement les cours de cette base que le site n'a pas, et liste les paires à lire |
 | `npm run lire-offre -- <universite>` | Relit toute l'offre de cours d'une université, poliment (KAIST : `npm run offre-kaist`) |
 | `npm run offre` | Publie sur le site les offres complètes de `data/offre/` et met leur documentation à jour, sans rien télécharger |
 | `npm run lire-europe -- <universite>` | Relit le catalogue officiel d'une université d'Europe, poliment |
