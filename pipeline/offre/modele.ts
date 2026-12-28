@@ -21,12 +21,14 @@ export const coursOffre = z.strictObject({
   credits: z.number().nullable(),
   /** Heures par semaine : cours, laboratoire ; deux zéros si elles ne sont pas publiées. */
   heures: z.tuple([z.number(), z.number()]),
-  /** Sessions où il est offert, parmi celles du fichier. */
-  sessions: z.array(z.string()).min(1),
+  /** Sessions où il est offert, parmi celles du fichier ; vide seulement dans un catalogue. */
+  sessions: z.array(z.string()),
   /** Annoncé en anglais dans au moins une session. */
   anglais: z.boolean(),
   /** Annoncé en français dans au moins une session. */
   francais: z.literal(true).optional(),
+  /** La page officielle qui le décrit, quand la liste vient de plusieurs documents. */
+  lien: z.url().optional(),
 });
 export type CoursOffre = z.infer<typeof coursOffre>;
 
@@ -35,17 +37,26 @@ const source = z.strictObject({ url: z.url(), consulteLe: z.iso.datetime() });
 const preuve = source.extend({ texte: z.string().min(1) });
 export type Preuve = z.infer<typeof preuve>;
 
+/** L'université ne dit pas quels cours elle ouvre aux échanges : c'est son catalogue, sans session, et le site le dit. */
+const catalogue = z.strictObject({
+  /** Les années qu'il couvre, si le document les dit : « 2024 ». */
+  annees: z.string().min(1).optional(),
+  /** Où un étudiant peut le vérifier, si ce n'est pas la page de la règle. */
+  verifier: z.url().optional(),
+});
+
 export const fichierOffre = z.strictObject({
   universite: z.string().min(1),
   source,
+  catalogue: catalogue.optional(),
   /** Qui, parmi les étudiants en échange, a le droit de prendre ces cours. */
   regle: preuve.optional(),
   /** Ce qui dit la langue des cours, quand la liste ne la donne pas cours par cours. */
   langue: preuve.optional(),
   /** « 2026-1 » : printemps ; « 2026-3 » : automne ; « 2026-2027 » : l'année, sans dire quand chaque cours se donne. */
-  sessions: z.array(z.string().regex(/^\d{4}-(?:[13]|\d{4})$/)).min(1),
+  sessions: z.array(z.string().regex(/^\d{4}-(?:[13]|\d{4})$/)),
   cours: z.array(coursOffre),
-});
+}).refine((o) => [o.sessions, ...o.cours.map((c) => c.sessions)].every((s) => (s.length === 0) === (o.catalogue !== undefined)), "une session manque, ou un catalogue en annonce une");
 export type FichierOffre = z.infer<typeof fichierOffre>;
 
 /** Cours de l'offre au même sujet qu'un cours de Poly, d'après leur titre : `data/offre/<universite>.semblables.json`. */

@@ -42,6 +42,12 @@
     "catalogue": "npm run catalogue -w pipeline --",
     "lire-offre": "npm run lire-offre -w pipeline --",
     "offre": "npm run offre -w pipeline --",
-    "offre-kaist": "npm run offre-kaist -w pipeline --"
+    "offre-kaist": "npm run offre-kaist -w pipeline --",
+    "corpus:telecharger": "npm run corpus:telecharger -w pipeline --",
+    "corpus:construire": "npm run corpus:construire -w pipeline --",
+    "corpus:moteur": "npm run corpus:moteur -w pipeline --",
+    "corpus:verifier": "npm run corpus:verifier -w pipeline --",
+    "corpus:partager": "npm run corpus:partager -w pipeline --",
+    "corpus:recuperer": "npm run corpus:recuperer -w pipeline --"
   }
 }

@@ -35,7 +35,13 @@
     "catalogue": "cd .. && tsx pipeline/catalogue/cli/catalogue.ts",
     "lire-offre": "cd .. && tsx pipeline/offre/cli/lire-offre.ts",
     "offre": "cd .. && tsx pipeline/offre/cli/offre.ts",
-    "offre-kaist": "cd .. && tsx pipeline/offre/cli/offre-kaist.ts"
+    "offre-kaist": "cd .. && tsx pipeline/offre/cli/offre-kaist.ts",
+    "corpus:telecharger": "cd .. && tsx pipeline/corpus/cli/telecharger.ts",
+    "corpus:construire": "cd .. && tsx pipeline/corpus/cli/construire.ts",
+    "corpus:moteur": "cd .. && tsx pipeline/corpus/cli/moteur.ts",
+    "corpus:verifier": "cd .. && tsx pipeline/corpus/cli/verifier.ts",
+    "corpus:partager": "cd .. && tsx pipeline/corpus/cli/partager.ts",
+    "corpus:recuperer": "cd .. && tsx pipeline/corpus/cli/recuperer.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",
