@@ -9,6 +9,9 @@
     <div>
       <h2 #titreCase id="titre-case" tabindex="-1">{{ titre() }}</h2>
       <p class="secondaire">{{ sousTitre() }}</p>
+      @if (!place().cours) {
+        <p class="petit secondaire">Le cours choisi sera {{ mode() === 'complete' ? 'marqué « Déjà complété »' : 'mis « À faire en échange »' }}.</p>
+      }
     </div>
     <button type="button" class="bouton" (click)="fermer.emit()">Fermer</button>
   </header>

@@ -68,6 +68,8 @@
 
 /* La case coche le cours, la ligne l'ouvre. */
 .cochable {
+  /* Le texte caché de la case reste dans le cadre ; sinon, il allonge la page. */
+  position: relative;
   display: flex;
   align-items: stretch;
 }
@@ -162,14 +164,15 @@ h2:focus {
   display: none;
 }
 
-.bloc {
+.rang {
   --i: 0;
 
+  max-width: none;
   border-top: 1px solid var(--ligne);
   animation: arrive var(--d-long) calc(min(var(--i), 8) * var(--pas)) var(--arrivee) backwards;
 }
 
-.bloc > details > summary {
+.rang > details > summary {
   display: grid;
   grid-template-columns: auto var(--colonnes);
   gap: 0 var(--e4);
@@ -178,7 +181,7 @@ h2:focus {
   padding-block: var(--e3);
 }
 
-.bloc > details > summary::before {
+.rang > details > summary::before {
   margin: 0;
 }
 
@@ -195,16 +198,16 @@ h2:focus {
   margin-top: var(--e1);
 }
 
-.bloc > details > ul {
+.rang > details > ul {
   display: grid;
   gap: var(--e1);
 }
 
-.bloc > details > .bouton {
+.rang > details > .bouton {
   margin-block: var(--e2) var(--e5);
 }
 
-.bloc li {
+.rang li {
   max-width: none;
 }
 
@@ -232,12 +235,12 @@ h2:focus {
   padding-block: var(--e1);
 }
 
-.bloc > details > :not(summary),
+.rang > details > :not(summary),
 .hote > :not(summary) {
   margin-left: var(--e5);
 }
 
-.bloc summary {
+.rang summary {
   margin-inline-start: calc(-1 * var(--e2));
   padding-inline: var(--e2);
   border-radius: var(--r-controle);
@@ -245,7 +248,7 @@ h2:focus {
   transition: background var(--d-court) var(--entree);
 }
 
-.bloc summary:hover {
+.rang summary:hover {
   background: color-mix(in srgb, var(--encre) 6%, transparent);
 }
 
@@ -274,21 +277,65 @@ h2:focus {
   font-weight: 700;
 }
 
-.pistes {
-  display: grid;
-  gap: var(--e4);
-  margin-top: var(--e3);
+/* À part des bonnes équivalences : un bloc gris, en retrait, aux noms maigres. */
+.faibles {
+  --sol: var(--surface);
+
+  margin-top: var(--e5);
+  padding: var(--e1) var(--e4);
+  border-radius: var(--r-bloc);
+  background: var(--surface);
 }
 
-.pistes + .bouton {
+.faibles[open] {
+  padding-bottom: var(--e4);
+}
+
+.faibles > p {
+  margin: 0 0 var(--e3) var(--e5);
+}
+
+.pistes strong {
+  font-weight: 400;
+}
+
+.pistes .rang:last-child,
+.pistes.universites {
+  border-bottom: 0;
+}
+
+/* Un bloc replié coupe ce qui dépasse : la place de la flèche. */
+.pistes {
+  padding-inline-start: var(--e1);
+}
+
+.pistes + app-pages {
   margin-top: var(--e4);
 }
 
-.pistes h3 {
-  font-size: var(--t-corps);
+.pistes .dit {
+  padding-bottom: var(--e4);
 }
 
 @media (max-width: 47.99em) {
+  /* Deux rangées de matières, et les deux filtres sur une ligne : la réponse est plus vite à l'écran. */
+  .matieres {
+    grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+  }
+
+  .filtres {
+    gap: var(--e2) var(--e4);
+  }
+
+  .filtres app-combo {
+    flex: 1 1 9rem;
+  }
+
+  .defile {
+    display: grid;
+    gap: var(--e3);
+  }
+
   .non-compares.detail-ouvert {
     display: none;
   }
@@ -329,7 +376,7 @@ h2:focus {
     min-height: var(--e6);
   }
 
-  .bloc > details > summary {
+  .rang > details > summary {
     padding-block: var(--e1);
   }
 
@@ -351,7 +398,7 @@ h2:focus {
   }
 
   .tetes > :last-child,
-  .bloc > details > summary > .avis {
+  .rang > details > summary > .avis {
     text-align: end;
   }
 }

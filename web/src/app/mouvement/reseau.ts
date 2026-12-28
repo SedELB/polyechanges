@@ -11,6 +11,7 @@ const LARGE = { l: 720, h: 420, gare: 16, centre: 146, elan: 34, fin: 556, ligne
 const MOYEN = { l: 520, h: 400, gare: 10, centre: 116, elan: 24, fin: 376, lignes: 7, ecart: 8, pas: 12, cours: 5 };
 const ETROIT = { l: 358, h: 300, gare: 0, centre: 88, elan: 14, fin: 238, lignes: 5, ecart: 8, pas: 8, cours: 3 };
 const RAYON = 12;
+const SOUS_LA_BOITE = 24;
 
 /** Une ligne de la correspondance vers un pays : à plat, une diagonale à 45°, puis à plat. */
 export function tracerBranche(x0: number, y0: number, xTour: number, y1: number, x1: number): string {
@@ -26,7 +27,8 @@ export function tracerBranche(x0: number, y0: number, xTour: number, y1: number,
 /**
  * Le plan du réseau, sur l'accueil : un vrai cours de Poly, et une ligne vers chaque pays où il a le plus d'équivalents.
  * Plus il y en a, plus la ligne est large. Un autre cours redessine le plan ; un pays ouvre ses équivalents.
- * C'est la scène du logo : la ligne vient du titre, dans le champ de Poly (`accueil.ts`), et l'avion en papier s'en va dans le ciel.
+ * C'est la scène du logo : la ligne vient du titre, dans le champ de Poly (`accueil.ts`), et des avions en papier partent sans
+ * arrêt, un pays après l'autre.
  */
 @Component({
   selector: 'app-reseau',
@@ -38,20 +40,26 @@ export function tracerBranche(x0: number, y0: number, xTour: number, y1: number,
         <h2>Où faire {{ c.sigle }}&nbsp;?</h2>
         <div class="cours" role="group" aria-label="Voir les équivalents d’un cours">
           @for (x of cours(); track x.sigle) {
-            <button type="button" [attr.aria-pressed]="x.sigle === c.sigle" [appBulle]="x.titre" (click)="voulu.set(x.sigle)">{{ x.sigle }}</button>
+            <button type="button" [attr.aria-pressed]="x.sigle === c.sigle" [appBulle]="x.titre" (click)="voulu.set(x.sigle); vise.set(null)">{{ x.sigle }}</button>
           }
         </div>
       </div>
     }
     <svg [attr.viewBox]="'0 0 ' + d.l + ' ' + d.h" role="group" [attr.aria-label]="choisi() ? 'Pays où ' + choisi()!.sigle + ' a des équivalents' : null">
       @for (b of branches(); track b.cle; let i = $index) {
-        <a class="branche" [class.principale]="b.principale" routerLink="/equivalences" [queryParams]="{ cours: b.sigle, pays: b.pays }" [style.--i]="i" animate.leave="sort">
+        <a class="branche" [class.principale]="b.principale" routerLink="/equivalences" [queryParams]="{ cours: b.sigle, pays: b.pays }" [style.--i]="i" [style.--tour]="b.tour" [style.--n]="branches().length" (pointerenter)="vise.set(b.cle)" (pointerleave)="vise.set(null)" (focus)="vise.set(b.cle)" (blur)="vise.set(null)" animate.leave="sort">
           <path class="touche" [attr.d]="b.trace" />
           <path class="ligne" pathLength="1" [attr.d]="b.trace" [attr.stroke-width]="b.largeur" />
+          <circle class="escale" [attr.cx]="d.fin" [attr.cy]="b.y" r="7" />
           <circle class="arret" [attr.cx]="d.fin" [attr.cy]="b.y" r="7" />
           <text [attr.x]="d.fin + 20" [attr.y]="b.y - 1">{{ b.nom }}</text>
           <text class="nombre" [attr.x]="d.fin + 20" [attr.y]="b.y + 15">{{ b.n }} cours</text>
-          <g class="avion" [style.offset-path]="b.vol" aria-hidden="true">
+        </a>
+      }
+      <!-- Après toutes les lignes, pour voler au-dessus ; avant la boîte du cours, pour en sortir. -->
+      @for (b of branches(); track b.cle) {
+        <g class="vol" [class.principale]="b.principale" [class.vise]="vise() === b.cle" [class.efface]="vise() && vise() !== b.cle" [style.--tour]="b.tour" [style.--n]="branches().length" aria-hidden="true" animate.leave="sort">
+          <g class="avion" [style.offset-path]="b.vol">
             <g transform="rotate(41) scale(0.92) translate(-18 -15)">
               <path class="contour" d="M0 14L34 0L28 31L16 22L10 33L11 20Z" />
               <path d="M0 14L34 0L11 20Z" />
@@ -59,7 +67,7 @@ export function tracerBranche(x0: number, y0: number, xTour: number, y1: number,
               <path d="M34 0L16 22L28 31Z" />
             </g>
           </g>
-        </a>
+        </g>
       }
       @if (choisi(); as c) {
         <rect class="gare" [attr.x]="d.gare" [attr.y]="d.h / 2 - quai() / 2" [attr.width]="d.centre - d.gare" [attr.height]="quai()" rx="8" />
@@ -89,6 +97,8 @@ export class Reseau {
     const choix = lies.filter((c) => miens.has(c.sigle));
     return (choix.length > 0 ? choix : lies.filter((c) => c.origine === 'grille')).slice(0, this.dessin().cours);
   });
+  /** La ligne sous le pointeur ou au clavier : son avion part, les autres s'effacent. */
+  protected readonly vise = signal<string | null>(null);
   protected readonly voulu = signal<string | null>(null);
   protected readonly choisi = computed(() => this.cours().find((c) => c.sigle === this.voulu()) ?? this.cours().at(0) ?? null);
 
@@ -104,6 +114,10 @@ export class Reseau {
     const rangees = pays.reduce<typeof pays>((r, p, i) => (i % 2 ? [...r, p] : [p, ...r]), []);
     const n = rangees.length;
     const plus = pays[0]?.code;
+    const premier = rangees.findIndex((p) => p.code === plus);
+    // Les départs sautent d'une ligne à l'autre au lieu de descendre une à une ; le pays qui a le plus de cours ouvre le bal.
+    const pasDeTour = n % 2 ? 2 : n - 1;
+    const tour = (i: number): number => ((((i - premier) * pasDeTour) % n) + n) % n;
     return rangees.map(({ code, n: nombre }, i) => {
       const y0 = h / 2 + (i - (n - 1) / 2) * ecart;
       const y = n === 1 ? h / 2 : 30 + (i * (h - 60)) / (n - 1);
@@ -119,8 +133,10 @@ export class Reseau {
         y,
         largeur: Math.min(8, 3 + nombre / 3),
         trace,
-        vol: `path("${trace}")`,
+        // L'avion part de sous la boîte du cours.
+        vol: `path("${trace.replace(/^M\S+/, `M${centre - SOUS_LA_BOITE}`)}")`,
         principale: code === plus,
+        tour: tour(i),
       };
     });
   });

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import type { CoursHote, CoursOffert, FichierCoursLibres, Saison } from '@shared/mvp';
 import { Icone } from '../commun/icone';
+import { Pages, tranche } from '../commun/pages';
 import { SourceLien } from '../commun/source';
 import { contient } from '../commun/texte';
 import { languesOffertes, langueDuCours, NIVEAU } from './avis';
@@ -15,9 +16,8 @@ export interface CoursLibre {
   departement: string | null;
 }
 
-/** Une longue liste ne montre d'abord que ses premiers cours, puis une suite à la fois. */
-const PREMIERS = 30;
-const SUITE = 100;
+/** Une université en a des centaines : on les tourne par pages, la recherche fait le reste. */
+const PAR_PAGE = 8;
 
 /** « 2026-1 », « 2026-3 », ou l'année entière : « 2026-2027 ». */
 const nomSession = (s: string): string =>
@@ -38,7 +38,7 @@ const SAISONS: Record<Saison, string> = { printemps: 'au printemps', automne: '�
 /** Pour un cours libre : tous les cours de l'université parmi lesquels choisir, avec une recherche. */
 @Component({
   selector: 'app-cours-libres',
-  imports: [Icone, SourceLien],
+  imports: [Icone, Pages, SourceLien],
   template: `
     @if (retenu(); as r) {
       <section class="choisi" aria-label="Ton cours libre">
@@ -101,7 +101,8 @@ const SAISONS: Record<Saison, string> = { printemps: 'au printemps', automne: '�
         <app-source [source]="o.source" [libelle]="'Liste officielle\u00a0: ' + sessions()" />
       }
     </p>
-    <ul>
+    <app-pages [total]="trouves().length" [taille]="parPage" quoi="cours" [(page)]="page" [haut]="haut" />
+    <ul #haut>
       @for (x of visibles(); track x.hote.id) {
         @let c = x.hote;
         @if (tri() === 'sujet' && sujetDe(x.departement) !== sujetDe(visibles()[$index - 1]?.departement ?? null, $first)) {
@@ -128,9 +129,6 @@ const SAISONS: Record<Saison, string> = { printemps: 'au printemps', automne: '�
         <li>Aucun cours trouvé.{{ offre() ? ' Essaie en anglais.' : '' }}</li>
       }
     </ul>
-    @if (trouves().length > visibles().length) {
-      <button type="button" class="bouton" (click)="limite.set(limite() + suite())">Voir {{ suite() < reste() ? '' : 'les ' }}{{ suite() }} autres cours</button>
-    }
   `,
   styles: `
     :host {
@@ -297,7 +295,8 @@ export class CoursLibres {
     const lues = new Set(this.cours().flatMap((c) => c.offert?.saisons ?? []));
     return (['automne', 'printemps'] as const).filter((s) => lues.has(s));
   });
-  protected readonly limite = signal(PREMIERS);
+  protected readonly page = signal(0);
+  protected readonly parPage = PAR_PAGE;
   protected readonly trouves = computed(() => {
     const saison = this.saison();
     const trouves = this.cours().filter(
@@ -310,9 +309,7 @@ export class CoursLibres {
     const ordre = this.ordre();
     return ordre ? trouves.sort(ordre) : trouves;
   });
-  protected readonly visibles = computed(() => this.trouves().slice(0, this.limite()));
-  protected readonly reste = computed(() => this.trouves().length - this.visibles().length);
-  protected readonly suite = computed(() => Math.min(SUITE, this.reste()));
+  protected readonly visibles = computed(() => tranche(this.trouves(), this.page(), PAR_PAGE));
   /** « printemps 2026, automne 2026 », ou « année 2026-2027 » */
   protected readonly sessions = computed(() =>
     this.offre()?.sessions.map(nomSession).join(', '),
@@ -323,12 +320,12 @@ export class CoursLibres {
 
   protected chercher(texte: string): void {
     this.recherche.set(texte);
-    this.limite.set(PREMIERS);
+    this.page.set(0);
   }
 
   protected filtrer(departement: string): void {
     this.departement.set(departement);
-    this.limite.set(PREMIERS);
+    this.page.set(0);
   }
 
   /** Un sujet a ses propres départements : celui d'avant ne s'applique plus. */
@@ -339,12 +336,12 @@ export class CoursLibres {
 
   protected parSaison(saison: string): void {
     this.saison.set(this.saisons().find((s) => s === saison) ?? '');
-    this.limite.set(PREMIERS);
+    this.page.set(0);
   }
 
   protected trier(tri: string): void {
     this.tri.set(TRIS.find((t) => t.id === tri)?.id ?? '');
-    this.limite.set(PREMIERS);
+    this.page.set(0);
   }
 
   /** Le sujet d'une ligne ; rien pour la ligne d'avant la première, qui prend donc toujours son titre. */

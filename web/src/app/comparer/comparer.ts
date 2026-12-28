@@ -13,14 +13,16 @@ import { DossierService, nomPays } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 
-/** Autant de colonnes qu'un téléphone peut encore montrer. */
-export const MAX_COMPAREES = 3;
+/** Ses trois choix, et deux autres à mettre en face. */
+export const MAX_COMPAREES = 5;
+/** De quoi commencer. */
+const SUGGEREES = 3;
 
 /** Un texte MoveOn plus long que ceci est replié : une colonne étroite ne doit pas cacher les autres lignes. */
 const LONG = 90;
 
 /**
- * Comparer jusqu'à trois universités, côte à côte : tes cours, les places, le GPA et les tests. Les universités sont
+ * Comparer jusqu'à cinq universités, côte à côte : tes cours, les places, le GPA et les tests. Les universités sont
  * dans l'adresse (`?u=a,b,c`) : la page se partage et le bouton Retour du navigateur défait un ajout.
  */
 @Component({
@@ -36,7 +38,7 @@ export class Comparer {
   private readonly routeur = inject(Router);
   private readonly route = inject(ActivatedRoute);
   protected readonly dossier = inject(DossierService);
-  private readonly guide = inject(GuideService);
+  protected readonly guide = inject(GuideService);
   protected readonly nomPays = nomPays;
   protected readonly max = MAX_COMPAREES;
 
@@ -68,8 +70,16 @@ export class Comparer {
     return this.autres()
       .filter((o) => choix.includes(o.valeur) || (this.equivalents(o.valeur)?.length ?? 0) > 0)
       .sort((a, b) => rang(a.valeur) - rang(b.valeur))
-      .slice(0, MAX_COMPAREES);
+      .slice(0, SUGGEREES);
   });
+  /** Ses choix qui ne sont pas encore dans la comparaison. */
+  protected readonly mesChoix = computed(() => {
+    const deja = new Set(this.comparees().map((u) => u.id));
+    return this.guide.choix().filter((id) => !deja.has(id));
+  });
+  protected ajouterMesChoix(): void {
+    this.aller([...this.guide.choix(), ...this.comparees().map((u) => u.id).filter((id) => !this.guide.choix().includes(id))]);
+  }
   protected comparerToutes(): void {
     this.aller(this.suggestions().map((o) => o.valeur));
   }
@@ -105,7 +115,7 @@ export class Comparer {
   }
 
   protected choisie(id: string): boolean {
-    return this.parcours.universite() === id;
+    return this.guide.rang(id) !== null || this.parcours.universite() === id;
   }
 
   protected ajouter(id: string | null): void {

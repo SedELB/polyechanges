@@ -2,17 +2,22 @@
   <div class="intro" [class.replie]="coursAdresse() && listes()">
     <div>
       <h1>Choisis tes cours d’accueil</h1>
-      @if (nomUniversite(); as nom) {
-        <p class="secondaire">{{ nom }}</p>
-      }
+      <div class="sous">
+        @if (nomUniversite(); as nom) {
+          <span>{{ nom }}{{ essai() ? ', à l’essai' : '' }}</span>
+        }
+        <app-aide class="methode" libelle="Comment sont-ils choisis ?" forme="lien">
+          <p><strong>Un calcul</strong> trouve les descriptions les plus proches des tiennes.</p>
+          <p><strong>Une intelligence artificielle</strong> relit chaque paire deux fois&nbsp;; l’avis le plus sévère est gardé.</p>
+          <p><strong>Faible</strong>&nbsp;: même domaine, autre contenu, ou pas de description. <strong>Très faible</strong>&nbsp;: presque rien en commun.</p>
+          <p><strong>Point plein</strong>&nbsp;: notion de ton cours trouvée là-bas. <strong>Point vide</strong>&nbsp;: à vérifier dans la description.</p>
+          <p><strong>Moins sûr</strong>&nbsp;: le calcul ne confirme pas l’avis.</p>
+        </app-aide>
+      </div>
     </div>
-    <app-aide libelle="Comment ces cours sont-ils choisis ?">
-      <p><strong>Un calcul</strong> trouve les descriptions les plus proches des tiennes.</p>
-      <p><strong>Une intelligence artificielle</strong> relit chaque paire deux fois&nbsp;; l’avis le plus sévère est gardé.</p>
-      <p><strong>Faible</strong>&nbsp;: même domaine, autre contenu, ou pas de description. <strong>Très faible</strong>&nbsp;: presque rien en commun.</p>
-      <p><strong>Point plein</strong>&nbsp;: notion de ton cours trouvée là-bas. <strong>Point vide</strong>&nbsp;: à vérifier dans la description.</p>
-      <p><strong>Moins sûr</strong>&nbsp;: le calcul ne confirme pas l’avis.</p>
-    </app-aide>
+    @if (guide.choix().length > 0) {
+      <app-mes-choix [passer]="true" />
+    }
   </div>
 
   @if (!cle()) {
@@ -34,6 +39,7 @@
     }
 
     @if (listes(); as l) {
+      <app-cheminement [class.replie]="coursAdresse()" [proposes]="proposes()" [ouvertSigle]="detail()?.cours?.sigle ?? null" />
       <div class="deux" [attr.data-vue]="coursAdresse() ? 'detail' : 'liste'">
         <div class="col-liste">
           <section aria-labelledby="mes-cours">
@@ -77,7 +83,8 @@
           @if (l.recommandes.length > 0) {
             <section aria-labelledby="recommandes">
               <h2 id="recommandes">Recommandés ici</h2>
-              <ul class="liste">
+              <app-pages [total]="l.recommandes.length" quoi="cours" [(page)]="pageRecommandes" [haut]="hautRecommandes" />
+              <ul class="liste" #hautRecommandes>
                 @for (r of recommandesVisibles(); track r.cours.sigle) {
                   <li>
                     <a routerLink="." [queryParams]="{ cours: r.cours.sigle }" [attr.aria-current]="detail()?.cours?.sigle === r.cours.sigle ? 'true' : null">
@@ -94,11 +101,6 @@
                   </li>
                 }
               </ul>
-              @if (l.recommandes.length > recommandesVisibles().length) {
-                <button type="button" class="bouton autres" (click)="toutes.set(true)">
-                  Voir les {{ l.recommandes.length - recommandesVisibles().length }} autres
-                </button>
-              }
             </section>
           }
         </div>
@@ -171,8 +173,8 @@
 @if (listes()) {
   <app-suite
     retour="/universite"
-    [agit]="dossier.nombreRetenus() > 0"
-    [libelle]="dossier.nombreRetenus() > 0 && manqueIci() > 0 ? 'Compléter' : guide.apresCours().libelle"
+    [agit]="dossier.nombreRetenus() > 0 || (manqueIci() > 0 && !!suivant())"
+    [libelle]="manqueIci() === 0 ? guide.apresCours().libelle : suivant() ? 'Suivant : ' + suivant() : 'Compléter'"
     (action)="manqueIci() > 0 ? completer() : guide.continuer()"
   >
     @if (dossier.nombreRetenus() === 0) {
@@ -182,7 +184,9 @@
     } @else {
       <strong><app-compteur [valeur]="dossier.nombreRetenus()" /></strong> cours retenu{{ dossier.nombreRetenus() > 1 ? 's' : '' }}, {{ dossier.creditsRetenus() }} crédits
     }
-    @if (dossier.nombreRetenus() > 0 && manqueIci() === 0 && guide.apresCours().vers === '/universite') {
+    @if (dossier.nombreRetenus() > 0 && manqueIci() === 0 && suivant()) {
+      <button cote type="button" class="bouton bilan" (click)="completer()">Choisir aussi {{ suivant() }}</button>
+    } @else if (dossier.nombreRetenus() > 0 && manqueIci() === 0 && guide.apresCours().vers === '/universite') {
       <a cote class="bouton bilan" routerLink="/bilan">Passer au bilan</a>
     }
   </app-suite>

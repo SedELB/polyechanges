@@ -46,6 +46,8 @@ export class Trimestres implements OnInit {
   readonly casesLibres = input<ReadonlySet<string>>(new Set());
   /** Les cases qui acceptent n'importe quel cours de l'université d'accueil. */
   readonly horsPoly = input<ReadonlySet<string>>(new Set());
+  /** Les cases au choix entre quelques cours, et lesquels. */
+  readonly courtes = input<ReadonlyMap<string, readonly string[]>>(new Map());
   readonly clic = output<string>();
   readonly clicTrimestre = output<string[]>();
   readonly ouvrirCase = output<string>();

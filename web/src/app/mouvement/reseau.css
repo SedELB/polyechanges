@@ -74,13 +74,71 @@ text {
   }
 }
 
-/* L'avion du logo : il part vers le pays qui a le plus de cours, ou vers celui qu'on vise. */
+/*
+ * Le trafic : chaque pays reçoit son avion à son tour, et recommence. Deux ou trois sont en l'air à la fois. Sans animations, un seul
+ * avion attend sur la ligne du pays qui a le plus de cours.
+ *
+ * `--tour` et `--n` viennent du dessin : quand cette ligne part, et combien il y en a.
+ */
+.branche,
+.vol {
+  --tour: 0;
+  --n: 1;
+}
+
 .avion {
   offset-anchor: 0 0;
   offset-distance: 74%;
   offset-rotate: auto;
   opacity: 0;
+}
+
+.vol {
   pointer-events: none;
+  transition: opacity var(--d-court) var(--entree);
+}
+
+.vol.efface {
+  opacity: 0.35;
+}
+
+.avion,
+.escale {
+  --attente: calc(var(--d-trace) + var(--tour) * var(--d-vol) / var(--n));
+}
+
+.avion {
+  animation: vol var(--d-vol) var(--attente) linear infinite backwards;
+}
+
+/* Petit en sortant de la boîte, où les lignes sont serrées ; à sa taille quand elles s'écartent. */
+.avion > g {
+  --taille: 1;
+
+  scale: var(--taille);
+  animation: grandit var(--d-vol) var(--attente) linear infinite backwards;
+}
+
+@media (max-width: 47.99em) {
+  .avion > g {
+    --taille: 0.72;
+  }
+}
+
+@keyframes grandit {
+  0%,
+  5% {
+    scale: calc(var(--taille) * 0.5);
+    animation-timing-function: var(--arrivee);
+  }
+
+  16% {
+    scale: var(--taille);
+  }
+}
+
+.principale .avion {
+  opacity: 1;
 }
 
 .avion path {
@@ -97,25 +155,88 @@ text {
   stroke-width: 9;
 }
 
-.principale .avion,
-.branche:is(:hover, :focus-visible) .avion {
-  opacity: 1;
-  animation: vole var(--d-attente) var(--arrivee) backwards;
-}
-
-.principale .avion {
-  animation-delay: var(--d-long);
-}
-
-@keyframes vole {
-  from {
+@keyframes vol {
+  0% {
     offset-distance: 0%;
+    opacity: 0;
+    animation-timing-function: var(--course);
+  }
+
+  0.1%,
+  32% {
+    opacity: 1;
+  }
+
+  35%,
+  100% {
+    offset-distance: 100%;
     opacity: 0;
   }
 }
 
-.branche:focus-visible {
-  outline-color: var(--encre);
+/* L'arrivée : une onde part de la station quand l'avion s'y pose. */
+.escale {
+  fill: none;
+  stroke: var(--sur-profond);
+  stroke-width: 3;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: escale var(--d-vol) var(--attente) linear infinite backwards;
+}
+
+@keyframes escale {
+  0%,
+  33% {
+    opacity: 0;
+    scale: 1;
+  }
+
+  34% {
+    opacity: 0.9;
+    animation-timing-function: var(--arrivee);
+  }
+
+  44%,
+  100% {
+    opacity: 0;
+    scale: 3.2;
+  }
+}
+
+/* Un pays visé : son avion part tout de suite, et recommence tant qu'on reste. */
+.vise .avion {
+  animation: vole var(--d-train) var(--course) infinite;
+}
+
+.vise .avion > g {
+  animation: none;
+}
+
+@keyframes vole {
+  0% {
+    offset-distance: 0%;
+  }
+
+  0%,
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+/* Un cadre autour d'une diagonale couvrirait les lignes voisines : au clavier, c'est la station qui se marque.
+ * `:focus` et non `:focus-visible` : dans un SVG, le navigateur dessine aussi son cadre au clic. */
+.branche:focus {
+  outline: none;
+}
+
+.branche:focus-visible .arret {
+  stroke: var(--encre);
 }
 
 /* Un pays visé : sa ligne reste, les autres s'effacent. */

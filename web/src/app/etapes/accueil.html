@@ -14,10 +14,19 @@
     } @else {
       <p class="chapeau">Pars de ta grille de Poly, choisis une université, et vois quels cours ressemblent aux tiens.</p>
       <div class="actions">
-        <a class="bouton principal" [routerLink]="depart().vers">{{ entame() ? 'Reprendre' : 'Commencer' }}</a>
+        <a class="bouton principal depart" appAimant [routerLink]="depart().vers">{{ entame() ? 'Reprendre' : 'Commencer' }}
+          <svg class="decolle" viewBox="16 0 37 35" aria-hidden="true">
+            <path d="M17 15L52 1L28 21Z" />
+            <path class="pli" d="M52 1L28 21L27 34Z" />
+            <path d="M52 1L33 23L46 32Z" />
+          </svg>
+        </a>
         @if (entame()) {
           <ng-container [ngTemplateOutlet]="autre" />
-          <span class="secondaire">Tu en es à l’étape {{ depart().titre }}</span>
+          <p class="secondaire ou">
+            <span>Tu en es à l’étape <strong>{{ depart().titre }}</strong></span>
+            <button type="button" class="voir" aria-haspopup="dialog" (click)="voyage.ouvert.set(true)"><app-icone nom="trajet" [taille]="20" />Voir mon trajet</button>
+          </p>
         }
       </div>
       <p><a routerLink="/equivalences">Chercher les équivalents d’un cours</a></p>

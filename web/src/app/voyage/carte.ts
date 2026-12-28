@@ -40,7 +40,10 @@ const doux = (t: number): number => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 
     <dialog #dialogue aria-labelledby="mon-trajet" (close)="voyage.ouvert.set(false)">
       @if (voyage.ouvert()) {
         <div class="tete">
-          <h2 id="mon-trajet">Mon trajet</h2>
+          <div>
+            <h2 id="mon-trajet">Mon trajet</h2>
+            <p class="petit secondaire">Clique sur un arrêt déjà atteint pour y aller.</p>
+          </div>
           <button type="button" class="bouton" (click)="voyage.ouvert.set(false)">Fermer</button>
         </div>
         <div #fenetre class="fenetre">

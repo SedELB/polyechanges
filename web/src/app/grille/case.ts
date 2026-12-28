@@ -17,7 +17,16 @@ import { titreSection } from './disposition';
       [appBulle]="p.section.libelle"
       (click)="ouvrir.emit(p.id)"
     >
-      <span class="titre">{{ titre() }}</span>
+      @if (parmi(); as sigles) {
+        <span class="titre parmi">
+          @for (s of sigles; track s) {
+            <span>{{ s }}&ngsp;</span>
+          }
+        </span>
+        <span class="titre compte">{{ sigles.length }} cours au choix</span>
+      } @else {
+        <span class="titre">{{ titre() }}</span>
+      }
       <span class="bas">
         <span>{{ p.credits === null ? 'Crédits : Non disponible' : p.credits + ' cr.' }}</span>
         <span class="action">{{ autre() ? 'Autre orientation' : 'Choisir' }}</span>
@@ -62,6 +71,22 @@ import { titreSection } from './disposition';
       font-weight: 600;
     }
 
+    /* Les sigles deux par deux ; sur une rangée basse, leur nombre. */
+    .parmi {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      font-stretch: var(--etroite);
+    }
+
+    .compte,
+    :host(.une) .parmi {
+      display: none;
+    }
+
+    :host(.une) .compte {
+      display: block;
+    }
+
     /* Rangées basses : une seule ligne de titre. */
     :host(.une) .titre {
       text-overflow: ellipsis;
@@ -94,6 +119,8 @@ export class CaseARemplir {
   readonly ouverte = input(false);
   /** Une autre orientation est commencée : cette case ne sert pas. */
   readonly autre = input(false);
+  /** Les cours entre lesquels Poly laisse le choix, quand ils tiennent dans la case. */
+  readonly parmi = input<readonly string[] | null>(null);
   readonly ouvrir = output<string>();
 
   protected readonly titre = computed(() => titreSection(this.place().section));

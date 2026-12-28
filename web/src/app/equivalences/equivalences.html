@@ -32,8 +32,8 @@
         <p class="visuellement-cache" role="status">{{ affiches().length }} cours</p>
         <div class="defile">
           @if (affiches().length > 0) {
-            <ul class="liste" appFluide>
-              @for (c of affiches(); track c.sigle) {
+            <ul class="liste" #hautListe appFluide>
+              @for (c of listeVisible(); track c.sigle) {
                 <li class="cochable">
                   @if (choixMultiple()) {
                     <label><input type="checkbox" [checked]="estCoche().has(c.sigle)" (change)="cocher(c.sigle, true)" /><span class="visuellement-cache">Cocher {{ c.sigle }}</span></label>
@@ -48,6 +48,9 @@
                 </li>
               }
             </ul>
+            @if (telephone()) {
+              <app-pages [total]="affiches().length" [taille]="parPageListe" quoi="cours" [(page)]="pageListe" [haut]="hautListe" />
+            }
           } @else {
             <p class="secondaire">Aucun cours ne répond à ces filtres.</p>
           }
@@ -82,7 +85,7 @@
         }
         @if (ouvert(); as c) {
           <h2 #titreDetail class="releve" tabindex="-1">
-            @for (s of [c.sigle]; track s) {
+            @for (s of [c.sigle]; track 'titre ' + s) {
               <span class="mot" animate.leave="mot-part">{{ s }}, {{ c.titre }}</span>
             }
           </h2>
@@ -95,11 +98,11 @@
               @if (dossier.avantUniversite(); as b) {
                 <p class="petit secondaire">{{ b.titre }}. <a [routerLink]="b.vers">{{ b.libelle }}</a></p>
               }
-              <div class="universites">
+              <div class="universites" #hautUniversites>
                 <p class="tetes petit secondaire" aria-hidden="true"><span>Université</span><span>Meilleur cours</span><span>Équivalence</span></p>
                 @for (g of visibles(); track g.cle) {
                   @let meilleur = g.cours[0];
-                  <section class="bloc" [attr.aria-label]="g.nom" [style.--i]="$index">
+                  <section class="bloc rang" [attr.aria-label]="g.nom" [style.--i]="$index">
                     <details>
                       <summary>
                         <span class="ou">
@@ -163,11 +166,7 @@
                   </section>
                 }
               </div>
-              @if (d.groupes.length > visibles().length) {
-                <button type="button" class="bouton" (click)="tousPour.set(d.cours.sigle)">
-                  Voir les {{ d.groupes.length - visibles().length }} autres universités
-                </button>
-              }
+              <app-pages [total]="d.groupes.length" quoi="universités" [(page)]="page" [haut]="hautUniversites" />
             } @else {
               <div class="vide">
                 <h3>{{ d.total > 0 ? 'Rien avec ces filtres' : 'Seulement des équivalences faibles' }}</h3>
@@ -181,30 +180,34 @@
             }
             @if (d.pistes.length > 0) {
               @for (sigle of [d.cours.sigle]; track sigle) {
-                <details [open]="d.total === 0">
+                <details class="faibles" [open]="d.total === 0">
                   <summary>Équivalences faibles&nbsp;: {{ d.pistes.length }} université{{ d.pistes.length > 1 ? 's' : '' }}</summary>
-                  <ul class="pistes">
+                  <p class="petit secondaire">Leur contenu s’éloigne trop de {{ sigle }} pour compter comme de bonnes équivalences.</p>
+                  <ul class="pistes universites" #hautPistes>
                     @for (e of pistesVisibles(); track e.universite) {
-                      <li>
-                        <h3>{{ e.nom }}, {{ nomPays(e.pays) }}</h3>
-                        <p>
-                          <strong>{{ e.code }}</strong> {{ e.titre }}
-                          <span class="avis" [class]="avis[e.avis].ton">{{ avis[e.avis].texte }}</span>
-                        </p>
-                        <p class="petit secondaire">{{ e.raison }}</p>
-                        @if (e.lien) {
-                          <a class="petit" [href]="e.lien" target="_blank" rel="noopener"
-                            >Description officielle<span class="visuellement-cache"> de {{ e.code }}, {{ e.nom }} (nouvel onglet)</span></a
-                          >
-                        }
+                      <li class="rang" [style.--i]="$index">
+                        <details>
+                          <summary>
+                            <span class="ou">
+                              <strong>{{ e.nom }}</strong>
+                              <span class="petit secondaire">{{ nomPays(e.pays) }}</span>
+                            </span>
+                            <span class="meilleur">{{ e.code }} {{ e.titre }}</span>
+                            <span class="avis" [class]="avis[e.avis].ton">{{ avis[e.avis].court }}</span>
+                          </summary>
+                          <div class="dit">
+                            <p>{{ e.raison }}</p>
+                            @if (e.lien) {
+                              <a [href]="e.lien" target="_blank" rel="noopener"
+                                >Description officielle<span class="visuellement-cache"> de {{ e.code }}, {{ e.nom }} (nouvel onglet)</span></a
+                              >
+                            }
+                          </div>
+                        </details>
                       </li>
                     }
                   </ul>
-                  @if (d.pistes.length > pistesVisibles().length) {
-                    <button type="button" class="bouton" (click)="toutesPistesPour.set(sigle)">
-                      Voir les {{ d.pistes.length - pistesVisibles().length }} autres universités
-                    </button>
-                  }
+                  <app-pages [total]="d.pistes.length" quoi="universités" [(page)]="pagePistes" [haut]="hautPistes" />
                 </details>
               }
             }

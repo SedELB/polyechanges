@@ -4,8 +4,8 @@ import type { CoursAffiche, GrilleAffichee } from './auChoix';
 
 /**
  * Règles de la grille (cahier, décisions du 14 déc. 2026) :
- * - un préalable bloque en « Déjà complété » et avertit en « À faire en échange » ; il n'est respecté que par un
- *   cours « Déjà complété » ;
+ * - un cours « Déjà complété » coche ses préalables avec lui : s'il est fait, ils le sont (`completer`) ; en « À faire en échange »,
+ *   un préalable qui manque avertit ; il n'est respecté que par un cours « Déjà complété » ;
  * - un préalable en crédits se vérifie avec le total des crédits connus « Déjà complétés » (un cours aux crédits
  *   `null` n'y compte pas) ;
  * - un corequis ne bloque jamais : il avertit tant que l'autre cours n'est pas coché aussi (« Déjà complété » pour un
@@ -115,37 +115,92 @@ export interface BasculeTrimestre {
   choix: ChoixGrille;
   coche: boolean;
   sigles: string[];
+  /** Les préalables cochés avec eux, sans avoir été demandés. */
+  ajoutes: string[];
   refuses: string[];
 }
 
+/** Ce que « Déjà complété » donne ; `manque` : les crédits qui empêchent le premier cours refusé. */
+export interface Completes extends BasculeTrimestre {
+  manque: { sigle: string; credits: number; actuels: number } | null;
+}
+
+const ORDRE = { automne: 0, hiver: 1, ete: 2 } as const;
+const quand = ({ position }: CoursAffiche): number => position.annee * 3 + ORDRE[position.trimestre];
+
+/** Ces cours et tout ce qu'il faut avoir réussi avant : leurs préalables, les préalables de ceux-ci, et les corequis d'un trimestre passé. */
+function avecPrealables(grille: GrilleAffichee, choix: ChoixGrille, sigles: readonly string[]): string[] {
+  const parSigle = new Map(grille.cours.map((c) => [c.sigle, c]));
+  const pris = new Set<string>();
+  const visiter = (sigle: string): void => {
+    const cours = parSigle.get(sigle);
+    if (!cours || pris.has(sigle)) return;
+    pris.add(sigle);
+    const avant = cours.corequis.filter((e) => e.type === 'cours' && e.sigles.some((s) => parSigle.has(s) && quand(parSigle.get(s)!) < quand(cours)));
+    for (const e of [...cours.prealables, ...avant]) {
+      if (e.type !== 'cours' || e.sigles.some((s) => pris.has(s) || choix.dejaCompletes.includes(s))) continue;
+      const premier = e.sigles.find((s) => parSigle.has(s));
+      if (premier) visiter(premier);
+    }
+  };
+  sigles.forEach(visiter);
+  return [...pris];
+}
+
+/** Coche ces cours dans `mode`, un par un ; un refusé est retenté après les autres : son préalable est peut-être parmi eux. */
+function appliquer(grille: GrilleAffichee, depart: ChoixGrille, liste: readonly string[], mode: Mode): { choix: ChoixGrille; sigles: string[]; refuses: string[] } {
+  let choix = depart;
+  const sigles: string[] = [];
+  const reste = new Set(liste);
+  for (let avant = -1; reste.size > 0 && reste.size !== avant; ) {
+    avant = reste.size;
+    for (const s of reste) {
+      const r = basculer(grille, choix, s, mode);
+      if (!r.accepte) continue;
+      choix = r.choix;
+      sigles.push(s);
+      reste.delete(s);
+    }
+  }
+  return { choix, sigles, refuses: [...reste] };
+}
+
 /**
- * Coche tous les cours d'un trimestre dans `mode` ; s'ils le sont déjà tous, les décoche. Un cours refusé est retenté
- * après les autres : son préalable est peut-être dans le même trimestre.
+ * Coche des cours « Déjà complété », et leurs préalables avec eux. Seuls des crédits peuvent encore manquer : un cours qui en demande
+ * trop est refusé, sans cocher ses préalables pour rien.
+ */
+export function completer(grille: GrilleAffichee, choix: ChoixGrille, voulus: readonly string[]): Completes {
+  let demandes = voulus.filter((s) => modeDe(s, choix) !== 'complete');
+  const refuses: string[] = [];
+  let manque: Completes['manque'] = null;
+  for (;;) {
+    const aFaire = avecPrealables(grille, choix, demandes).filter((s) => modeDe(s, choix) !== 'complete');
+    const r = appliquer(grille, choix, aFaire, 'complete');
+    const non = demandes.filter((s) => r.refuses.includes(s));
+    if (non.length === 0) {
+      return { choix: r.choix, coche: true, sigles: demandes, ajoutes: r.sigles.filter((s) => !demandes.includes(s)), refuses, manque };
+    }
+    const bloque = grille.cours.find((c) => r.refuses.includes(c.sigle) && c.prealables.some((e) => e.type === 'credits'));
+    const credits = Math.max(0, ...(bloque?.prealables ?? []).map((e) => (e.type === 'credits' ? e.credits : 0)));
+    if (bloque) manque ??= { sigle: bloque.sigle, credits, actuels: totalCredits(grille, r.choix, 'complete') };
+    refuses.push(...non);
+    demandes = demandes.filter((s) => !non.includes(s));
+  }
+}
+
+/**
+ * Coche tous les cours d'un trimestre dans `mode` (« Déjà complété » coche aussi leurs préalables) ; s'ils le sont déjà tous, les
+ * décoche.
  */
 export function basculerTrimestre(grille: GrilleAffichee, choix: ChoixGrille, sigles: readonly string[], mode: Mode): BasculeTrimestre {
   const admis = sigles.filter((s) => mode === 'complete' || !grille.cours.some((c) => c.sigle === s && jamaisAuContrat(c)));
   const aCocher = admis.filter((s) => modeDe(s, choix) !== mode);
-  const applique = (depart: ChoixGrille, liste: readonly string[]): BasculeTrimestre => {
-    let apres = depart;
-    const faits: string[] = [];
-    const reste = new Set(liste);
-    for (let avant = -1; reste.size > 0 && reste.size !== avant; ) {
-      avant = reste.size;
-      for (const s of reste) {
-        const r = basculer(grille, apres, s, mode);
-        if (!r.accepte) continue;
-        apres = r.choix;
-        faits.push(s);
-        reste.delete(s);
-      }
-    }
-    return { choix: apres, coche: true, sigles: faits, refuses: [...reste] };
-  };
-  const r = applique(choix, aCocher);
+  const r: BasculeTrimestre =
+    mode === 'complete' ? completer(grille, choix, aCocher) : { ...appliquer(grille, choix, aCocher, mode), coche: true, ajoutes: [] };
   if (r.sigles.length > 0 || admis.length === 0) return r;
   // Rien de plus à cocher : le clic décoche ce qui l'était.
   const coches = admis.filter((s) => modeDe(s, choix) === mode);
-  return coches.length > 0 ? { ...applique(choix, coches), coche: false } : r;
+  return coches.length > 0 ? { ...appliquer(grille, choix, coches, mode), coche: false, ajoutes: [] } : r;
 }
 
 /** Un cours coché dont des exigences ne sont pas respectées. */

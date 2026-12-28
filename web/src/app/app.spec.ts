@@ -17,8 +17,8 @@ const LOURDS = { ...FICHIERS_EXEMPLE, 'data/grilles/EXA/A2000-H2001/exemple.json
 
 const ECRANS = [
   ['profil', 'Quelle grille suis-tu\u00a0?', 'Profil'],
-  ['grille', 'Coche tes cours', 'Grille'],
-  ['universite', 'Choisis ton université', 'Université'],
+  ['grille', 'Qu’as-tu déjà complété ?', 'Grille'],
+  ['universite', 'Choisis ton 2e choix', 'Université'],
   ['correspondance', 'Choisis tes cours d’accueil', 'Correspondance'],
   ['bilan', 'Ton plan d’échange', 'Bilan'],
   ['dossier', 'Ton dossier d’échange', 'Dossier'],
@@ -66,6 +66,16 @@ describe('App', () => {
     expect(navs()).toBe(0);
     await aller('/profil');
     expect(navs()).toBe(2);
+  });
+
+  it('l’accueil mène aux équivalences et au trajet ; pendant le parcours, c’est le menu du profil', async () => {
+    localStorage.setItem(CLE_PROFIL, JSON.stringify({ programme: 'EXA', cohorte: 'A2000-H2001', concentration: 'exemple' }));
+    const { element, aller } = await rendre();
+    const pages = () => [...element.querySelectorAll('header .pages > *')].map(texte);
+    expect(pages()).toEqual(['Polyéchanges', 'Équivalences', 'Mon trajet']);
+    await aller('/grille');
+    expect(pages()).toEqual(['Polyéchanges']);
+    expect([...element.querySelectorAll('#menu-profil li')].slice(0, 2).map(texte)).toEqual(['Équivalences', 'Mon trajet']);
   });
 
   it('les montre hors du parcours une fois commencé, mais pas sur l’accueil', async () => {
@@ -149,13 +159,12 @@ describe('App', () => {
     element.remove();
   });
 
-  it('ouvre l’accueil par défaut, sans fil d’Ariane', async () => {
+  it('ouvre l’accueil par défaut', async () => {
     const { element } = await rendre('/inconnu');
     expect(element.querySelector('main h1')?.textContent).toBe('Trouve quels cours faire en échange');
-    expect(element.querySelector('app-fil')).toBeNull();
   });
 
-  it('ne montre pas de fil pour une seule université, et marque les étapes faites', async () => {
+  it('sur la grille, ne montre pas les universités, et marque les étapes faites', async () => {
     localStorage.setItem(CLE_PROFIL, JSON.stringify({ programme: 'EXA', cohorte: 'A2000-H2001', concentration: 'exemple' }));
     localStorage.setItem(CLE_CHOIX, JSON.stringify({ [CLE]: { dejaCompletes: [], aFaireEnEchange: ['EXM1000'] } }));
     localStorage.setItem(CLE_UNIVERSITE, 'exemple-aa');
@@ -173,11 +182,14 @@ describe('App', () => {
     localStorage.setItem(CLE_CHOIX, JSON.stringify({ [CLE]: { dejaCompletes: [], aFaireEnEchange: ['EXM1000'] } }));
     localStorage.setItem(CLE_UNIVERSITE, 'exemple-aa');
     localStorage.setItem(CLE_RETENUS, JSON.stringify({ [`${CLE}/exemple-aa`]: { EXM1000: 'h1' }, [`${CLE}/exemple-bb`]: { EXM1000: 'h1' } }));
-    const { element } = await rendre('/correspondance', LOURDS);
+    const { element, aller } = await rendre('/correspondance', LOURDS);
     const liens = [...element.querySelectorAll('nav[aria-label="Tes universités"] a')];
-    expect(liens).toHaveLength(2);
-    expect(liens.map((a) => a.getAttribute('href'))).toEqual(['#/correspondance', '#/correspondance']);
-    expect(liens.map((a) => a.getAttribute('aria-current'))).toEqual(['true', null]);
+    // La troisième place mène au choix qui manque.
+    expect(liens.map((a) => a.getAttribute('href'))).toEqual(['#/correspondance', '#/correspondance', '#/universite?choix=3']);
+    expect(liens.map((a) => a.getAttribute('aria-current'))).toEqual(['true', null, null]);
+    // Le profil et la grille valent pour les trois : ils n'y sont pas.
+    await aller('/grille');
+    expect(element.querySelector('app-mes-choix')).toBeNull();
   });
 
   it('dit en bas de chaque page que c’est un projet étudiant, et que Poly a le dernier mot', async () => {
@@ -241,6 +253,5 @@ describe('App', () => {
     expect(element.querySelector('main h1')?.textContent).toBe('Mes demandes');
     expect(liens()).toContain('#/demandes');
     expect(liens()).not.toContain('#/connexion');
-    expect(element.querySelector('app-fil')).toBeNull();
   });
 });

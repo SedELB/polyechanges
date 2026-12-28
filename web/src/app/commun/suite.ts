@@ -5,9 +5,9 @@ import { AVANCE } from '../voyage/plan';
 import { Icone } from './icone';
 
 /**
- * Barre du bas de chaque étape : revenir, où tu en es (contenu projeté ; `cote` se met à droite), quitter, et la seule action
- * principale de l'écran, un lien (`vers`) ou un bouton (`action`). Avec un libellé seul, le bouton est éteint : l'étape n'est
- * pas finie et le contenu dit ce qu'il manque.
+ * Barre du bas de chaque étape. À gauche, partir : revenir, ou quitter. À droite, avancer : où tu en es (contenu projeté ; `cote` se
+ * met avant), collé à la seule action principale de l'écran, qu'il explique : un lien (`vers`) ou un bouton (`action`). Avec un
+ * libellé seul, le bouton est éteint : l'étape n'est pas finie et le contenu dit ce qu'il manque.
  */
 @Component({
   selector: 'app-suite',
@@ -17,11 +17,11 @@ import { Icone } from './icone';
       @if (retour(); as r) {
         <a class="bouton retour" [routerLink]="r"><app-icone nom="gauche" [taille]="20" /><span>Retour</span></a>
       }
-      <div class="etat"><ng-content /></div>
-      <ng-content select="[cote]" />
       @if (retour()) {
         <button type="button" class="bouton quitter" (click)="guide.quitter()">Enregistrer et quitter</button>
       }
+      <div class="milieu"><ng-content select="[cote]" /></div>
+      <div class="etat"><ng-content /></div>
       @if (vers(); as v) {
         <a class="bouton principal" [routerLink]="v" [queryParams]="params()" [info]="avance" (click)="action.emit()">{{ libelle() }}</a>
       } @else if (agit()) {
@@ -53,13 +53,19 @@ import { Icone } from './icone';
     }
 
     .etat {
-      flex: 1;
       display: -webkit-box;
       -webkit-box-orient: vertical;
       -webkit-line-clamp: 2;
       min-width: 0;
       overflow: hidden;
       line-height: 1.3;
+      text-align: right;
+    }
+
+    .milieu {
+      display: flex;
+      gap: var(--e3);
+      margin-left: auto;
     }
 
     .bouton {

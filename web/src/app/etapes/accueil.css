@@ -91,22 +91,96 @@
 }
 
 .annonce .bouton {
-  border-color: currentColor;
-  background: none;
+  min-height: var(--e8);
+  padding-inline: var(--e5);
+  border: 0;
+  background: color-mix(in srgb, var(--sur-etape) 16%, var(--etape));
   color: var(--sur-etape);
+  font-size: var(--t-sous-titre);
+  font-weight: 600;
+  transition:
+    background var(--d-court) var(--entree),
+    box-shadow var(--d-moyen) var(--entree);
+}
+
+/* Où on en est, toujours sous les boutons. */
+.annonce .actions .secondaire {
+  flex-basis: 100%;
+}
+
+.ou {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--e4);
+}
+
+.voir {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: var(--cible);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.voir:hover {
+  text-decoration-thickness: 2px;
 }
 
 .annonce .bouton:hover {
-  background: var(--action-forte);
+  background: color-mix(in srgb, var(--sur-etape) 26%, var(--etape));
 }
 
+/* L'action de la page : la seule en blanc plein, et posée au-dessus du rouge. */
 .annonce .bouton.principal {
   background: var(--sur-etape);
+  box-shadow: var(--o-souleve);
   color: var(--etape);
+  font-weight: 700;
 }
 
 .annonce .bouton.principal:hover {
-  background: color-mix(in srgb, var(--sur-etape) 88%, var(--etape));
+  background: var(--sur-etape);
+  box-shadow: var(--o-dessus);
+}
+
+/* « Commencer » ou « Reprendre » : l'avion du logo décolle quand on le vise, et revient par l'autre côté. */
+.annonce .depart {
+  gap: var(--e4);
+  overflow: hidden;
+  font-size: var(--t-titre-3);
+}
+
+.decolle {
+  width: 1.75rem;
+  fill: currentColor;
+}
+
+.decolle .pli {
+  opacity: 0.55;
+}
+
+.depart:is(:hover, :focus-visible) .decolle {
+  animation: redecolle var(--d-trace) var(--course);
+}
+
+@keyframes redecolle {
+  45% {
+    translate: 4rem -3.5rem;
+    animation-timing-function: step-end;
+  }
+
+  46% {
+    translate: -4rem 3.5rem;
+    animation-timing-function: var(--arrivee);
+  }
 }
 
 .annonce :focus-visible {
@@ -256,6 +330,13 @@ section > h2 {
   line-height: 1.3;
 }
 
+/* Au pouce : toute la largeur. */
+@media (max-width: 47.99em) {
+  .annonce .actions .bouton {
+    width: 100%;
+  }
+}
+
 @media (min-width: 48em) {
   .aplats {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -268,8 +349,14 @@ section > h2 {
     min-height: min(44rem, calc(100dvh - var(--h-tete) - var(--e8)));
   }
 
+  /* Un peu plus d'air en haut : la ligne sous le titre arrive droit sur la boîte du cours. */
   .annonce {
+    padding-top: calc(var(--e7) + var(--e5));
     padding-left: var(--retrait);
+  }
+
+  .annonce:has(.actions .secondaire) {
+    padding-top: calc(var(--e7) + var(--e5) + var(--e6));
   }
 
   .ligne path {
@@ -306,6 +393,10 @@ section > h2 {
 }
 
 @media (min-width: 80em) {
+  .annonce .bouton {
+    padding-inline: var(--e6);
+  }
+
   .aplats li {
     padding: var(--e4);
   }

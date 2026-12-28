@@ -21,9 +21,10 @@
   position: absolute;
   z-index: 1;
   left: calc(var(--e4) + 0.6875rem);
-  top: 50%;
+  /* D'un rond au suivant, sans jamais passer dessus : même animé ou survolé, un rond n'est pas barré. */
+  top: calc(50% + var(--e5) / 2);
   width: 0.125rem;
-  height: 100%;
+  height: calc(100% - var(--e5));
   background:
     linear-gradient(var(--succes), var(--succes)) top / 100% 0 no-repeat,
     var(--ligne);

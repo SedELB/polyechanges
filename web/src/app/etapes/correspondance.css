@@ -75,8 +75,18 @@
   color: var(--encre);
 }
 
-/* Sur téléphone, le bilan est dans la barre des étapes : la place va au compte des cours retenus. */
+.sous {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--e4);
+  color: var(--sur-etape);
+  font-size: var(--t-petit);
+}
+
+/* Sur téléphone, le bilan est dans la barre des étapes, et un cours ouvert prend tout l'écran. */
 @media (max-width: 47.99em) {
+  .replie,
   .bilan {
     display: none;
   }

@@ -6,9 +6,12 @@
         <p class="secondaire">Tes {{ plans().length }} choix, en ordre de préférence.</p>
       }
     </div>
+    @if (plans().length > 0) {
+      <app-mes-choix class="ecran-seulement" [passer]="true" />
+    }
     @if (nombreRetenus() > 0) {
       <button type="button" class="bouton ecran-seulement" (click)="copier()">
-        {{ plans().length > 1 ? 'Copier mes ' + plans().length + ' choix en texte' : 'Copier mon plan en texte' }}
+        Copier en texte
       </button>
     }
   </div>
@@ -29,7 +32,8 @@
       <div class="colonnes">
         <div class="principale">
           @for (p of plans(); track p.id) {
-            <section class="carte choix" [id]="'choix-' + p.id" [attr.aria-labelledby]="'titre-' + p.id" [style.--rang]="$index">
+            @let plie = replies().has(p.id);
+            <section class="carte choix" [class.plie]="plie" [id]="'choix-' + p.id" [attr.aria-labelledby]="'titre-' + p.id" [style.--rang]="$index">
               <header>
                 <span class="rond" aria-hidden="true">{{ p.rang ? $index + 1 : '' }}</span>
                 <div>
@@ -43,8 +47,19 @@
                     p.manque > 0 ? 'il en manque ' + p.manque : p.ecart === 'au-dessus' ? 'plus que demandé' : p.ecart === 'sous' ? 'moins que demandé' : p.retenus.length + ' cours'
                   }}</span>
                 </p>
+                <button
+                  type="button"
+                  class="bouton icone plier ecran-seulement"
+                  [attr.aria-expanded]="!plie"
+                  [attr.aria-controls]="'cours-' + p.id"
+                  [attr.aria-label]="(plie ? 'Ouvrir : ' : 'Replier : ') + p.universite.nom"
+                  (click)="plier(p.id)"
+                >
+                  <app-icone nom="haut" [taille]="20" />
+                </button>
               </header>
 
+              <div class="corps" [id]="'cours-' + p.id">
               @if (p.retenus.length > 0) {
                 <ul class="lignes" [attr.aria-label]="'Cours retenus, ' + p.titre">
                   @for (r of p.retenus; track r.cours.sigle) {
@@ -105,6 +120,7 @@
                 @if (p.manque > 0 && plans().length > 1) {
                   <button type="button" class="bouton" (click)="retirer(p.id, p.universite.nom)">Retirer ce choix<span class="visuellement-cache"> : {{ p.universite.nom }}</span></button>
                 }
+              </div>
               </div>
             </section>
           }

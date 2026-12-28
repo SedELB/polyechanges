@@ -2,7 +2,12 @@
   <div class="intro" [class.replie]="ouverteAdresse()">
     <div>
       <h1>{{ titre() }}</h1>
+      <p>Poly demande trois choix, en ordre de préférence.</p>
     </div>
+    @if (!blocage() && dossier.universites().length > 0) {
+      <app-mes-choix />
+      <a class="bouton comparer" routerLink="/comparer" [queryParams]="{ u: guide.choix().join(',') || null }">Comparer</a>
+    }
   </div>
   @if (blocage(); as b) {
     <div class="vide">
@@ -45,7 +50,8 @@
       <section class="col-liste" aria-labelledby="titre-liste">
         <h2 id="titre-liste" aria-live="polite"><app-compteur [valeur]="liste().length" /> université{{ liste().length > 1 ? 's' : '' }}</h2>
         @if (liste().length > 0) {
-          <ul class="liste" appFluide>
+          <app-pages [total]="liste().length" quoi="universités" [(page)]="page" [haut]="hautListe" />
+          <ul class="liste" #hautListe appFluide>
             @for (u of visibles(); track u.id) {
               <li (mouseenter)="visee.set(u.id)" (mouseleave)="visee.set(null)" (focusin)="visee.set(u.id)" (focusout)="visee.set(null)">
                 <a routerLink="." [queryParams]="{ fiche: u.id }" queryParamsHandling="merge" [attr.aria-current]="fiche()?.id === u.id ? 'true' : null">
@@ -61,6 +67,8 @@
                     }
                     @if (guide.rang(u.id); as r) {
                       <span class="choisie succes"><app-icone nom="valide" [taille]="16" />{{ r }} choix</span>
+                    } @else if (choisie(u.id)) {
+                      <span class="detail">à l’essai</span>
                     }
                   </span>
                 </a>
@@ -69,11 +77,6 @@
           </ul>
         } @else {
           <p class="secondaire">Aucune université ne répond à ces filtres.</p>
-        }
-        @if (liste().length > premieres) {
-          <button type="button" class="bouton" (click)="complete.set(!complete())">
-            {{ complete() ? 'Voir moins' : 'Voir les ' + (liste().length - visibles().length) + ' autres' }}
-          </button>
         }
       </section>
 
@@ -85,15 +88,45 @@
               <h2 #titreFiche tabindex="-1">{{ u.nom }}</h2>
               <p class="secondaire">{{ nomPays(u.pays) }}</p>
             </div>
-            <div class="actions">
-              @if (choisie(u.id)) {
-                <button type="button" class="bouton" (click)="voirCours(u.id)">Voir les cours</button>
-                <button type="button" class="bouton" (click)="retirer(u.id, u.nom)">Retirer de mes choix</button>
-              } @else {
-                <button type="button" class="bouton principal" (click)="choisir(u.id, u.nom)">{{ guide.place() ? 'Choisir cette université' : 'Essayer cette université' }}</button>
-              }
-              <a class="bouton" routerLink="/comparer" [queryParams]="{ u: aComparer(u.id) }">Comparer</a>
-            </div>
+            @if (guide.rang(u.id); as r) {
+              <div class="actions">
+                <span class="choisie succes"><app-icone nom="valide" [taille]="20" />Ton {{ r }} choix</span>
+                @if (guide.modifiable()) {
+                  <button type="button" class="bouton" (click)="retirer(u.id, u.nom)">Retirer de mes choix</button>
+                }
+              </div>
+            } @else if (guide.place()) {
+              <div class="actions">
+                <button type="button" class="bouton principal" (click)="choisir(u.id, u.nom)">En faire mon {{ prochain() }} choix</button>
+                @if (guide.choix().length > 0) {
+                  <a class="bouton" routerLink="/comparer" [queryParams]="{ u: aComparer(u.id) }">Comparer à {{ guide.choix().length > 1 ? 'mes choix' : 'mon choix' }}</a>
+                }
+              </div>
+            } @else {
+              <!-- Les trois places sont prises : on dit ce que devient une quatrième, au lieu de la laisser s'ajouter en silence. -->
+              <section class="remplacer" aria-labelledby="remplacer">
+                @if (guide.modifiable()) {
+                  <h3 id="remplacer">Tes trois choix sont faits. La mettre à la place de&nbsp;:</h3>
+                  <ul>
+                    @for (c of guide.universites(); track c.id) {
+                      @if (c.rang) {
+                        <li>
+                          <button type="button" class="bouton" (click)="remplacer(c.id, u.id, u.nom)"><strong>{{ c.rang }}</strong> {{ c.nom }}</button>
+                        </li>
+                      }
+                    }
+                  </ul>
+                }
+                <p class="petit">
+                  @if (choisie(u.id)) {
+                    À l’essai&nbsp;: elle n’ira pas dans ta demande.
+                  } @else {
+                    <button type="button" class="lien" (click)="essayer(u.id, u.nom)">Regarder ses cours sans la choisir</button>&nbsp;: elle n’ira pas dans ta demande.
+                  }
+                  <a routerLink="/comparer" [queryParams]="{ u: aComparer(u.id) }">Comparer aux trois autres</a>
+                </p>
+              </section>
+            }
             <section aria-labelledby="equivalents-ici">
               <h3 id="equivalents-ici">Tes cours à faire en échange</h3>
               @if (equivalents(); as e) {
@@ -167,16 +200,17 @@
 </div>
 
 @if (dossier.universites().length > 0 && !blocage()) {
+  @let n = guide.choix().length;
   @if (nouveau()) {
     <app-suite retour="/correspondance" vers="/bilan" libelle="Passer au bilan">
-      <strong>{{ guide.choix().length }}</strong> choix sur 3
+      <strong>{{ n }}</strong> choix sur 3, encore {{ 3 - n }} à faire
     </app-suite>
   } @else {
-    <app-suite retour="/grille" [vers]="dossier.universite() ? '/correspondance' : null" libelle="Suivant : cours">
-      @if (dossier.universite(); as u) {
-        <strong>{{ u.nom }}</strong>
+    <app-suite retour="/grille" [vers]="suite().vers" [libelle]="suite().libelle" (action)="partir()">
+      @if (n === 0) {
+        <span class="secondaire">Aucun choix encore</span>
       } @else {
-        <span class="secondaire">Aucune université choisie</span>
+        <strong>{{ n }}</strong> choix sur 3{{ guide.place() ? ', encore ' + (3 - n) + ' à faire' : '' }}
       }
     </app-suite>
   }

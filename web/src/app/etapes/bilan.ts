@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, effect, inject, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, linkedSignal, untracked } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CHARGE_ECHANGE, QUI_DECIDE, type Universite } from '@shared/mvp';
 import { EtatLecture } from '../commun/etat-lecture';
@@ -15,6 +15,7 @@ import { creditsRetenus, DossierService, type LigneBilan, nomPays } from '../par
 import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 import { PlansService } from '../parcours/plans';
+import { MesChoix } from '../universite/mes-choix';
 
 /** Les cours retenus d'un choix, avec l'avis de la relecture. */
 const retenusDe = (lignes: readonly LigneBilan[]) =>
@@ -41,7 +42,7 @@ const sourceMoveOn = ({ moveOn: m }: Universite) => (m.places ?? m.gpa ?? m.test
 /** Étape 5 : le plan de chaque choix, à garder ou à imprimer. */
 @Component({
   selector: 'app-bilan',
-  imports: [RouterLink, EtatLecture, Icone, SourceLien, Suite],
+  imports: [RouterLink, EtatLecture, Icone, MesChoix, SourceLien, Suite],
   templateUrl: './bilan.html',
   styleUrl: './bilan.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -91,6 +92,21 @@ export class EtapeBilan {
   protected readonly aCompleter = computed(() => this.plans().find((p) => p.manque > 0) ?? null);
   protected readonly nombreRetenus = computed(() => this.plans().reduce((t, p) => t + p.retenus.length, 0));
 
+  /**
+   * Les choix repliés : au départ, seul le premier est ouvert, ou celui à compléter. À l'impression, tous s'ouvrent (`bilan.css`).
+   */
+  protected readonly replies = linkedSignal<string, ReadonlySet<string>>({
+    source: () => this.plans().map((p) => p.id).join(),
+    computation: () => {
+      const plans = untracked(this.plans);
+      const ouvert = (plans.find((p) => p.manque > 0) ?? plans[0])?.id;
+      return new Set(plans.map((p) => p.id).filter((id) => id !== ouvert));
+    },
+  });
+  protected plier(id: string): void {
+    this.replies.update((r) => (r.has(id) ? new Set([...r].filter((x) => x !== id)) : new Set([...r, id])));
+  }
+
   constructor() {
     this.service.demander();
     // Un autre choix ouvert depuis le rappel du haut : sa section vient à l'écran.
@@ -110,6 +126,7 @@ export class EtapeBilan {
   }
 
   protected montrer(id: string): void {
+    this.replies.update((r) => new Set([...r].filter((x) => x !== id)));
     const section = this.document.getElementById(`choix-${id}`);
     section?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
     section?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });

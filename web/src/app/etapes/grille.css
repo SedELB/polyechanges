@@ -1,78 +1,73 @@
+.sources app-source {
+  --secondaire: var(--sur-etape);
+  --lien: var(--sur-etape);
+}
+
 .sources {
+  color: var(--sur-etape);
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0 var(--e4);
   font-size: var(--t-petit);
 }
 
-.totaux {
-  display: flex;
-  gap: var(--e6);
+.relations {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: var(--e6);
+  cursor: pointer;
 }
 
-.totaux dt {
-  color: var(--secondaire);
-  font-size: var(--t-petit);
-  font-weight: 400;
-  line-height: 1.3;
+.relations input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--primaire);
 }
 
-.totaux .nombre {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--e2);
-  font-size: var(--t-sous-titre);
-  font-weight: 700;
-  line-height: 1.3;
+/* La clé des lignes n'apparaît qu'avec elles. */
+.cle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e1);
+  margin-left: var(--e2);
+  animation: paraitre var(--d-moyen) var(--entree);
 }
 
-/* La ligne de l'échange avance vers le minimum demandé ; son terminus se remplit quand il est atteint. */
-.vers-charge {
-  position: relative;
+.cle i {
+  width: var(--e5);
+  border-top: 2px solid;
 }
 
+.cle .co {
+  border-top-style: dotted;
+}
+
+/* La ligne de l'échange avance vers le minimum demandé, au bas de son onglet. */
 .jauge {
   --part: 0;
 
   position: absolute;
-  inset: auto 0 calc(-1 * var(--e1));
+  inset: auto 0 0;
   height: 0.25rem;
-  border-radius: var(--r-coche);
-  background: color-mix(in srgb, var(--contour) 35%, transparent);
+  background: color-mix(in srgb, currentcolor 18%, transparent);
 }
 
 .jauge::before {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: inherit;
   background: var(--echange);
   transform-origin: left;
   scale: var(--part) 1;
-  transition: scale var(--d-trace) var(--course);
-}
-
-.jauge::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 0;
-  width: var(--e3);
-  height: var(--e3);
-  border: 3px solid var(--contour);
-  border-radius: 50%;
-  background: var(--fond);
-  translate: 0 -50%;
   transition:
-    background var(--d-court) var(--d-long) var(--entree),
-    border-color var(--d-court) var(--d-long) var(--entree);
+    scale var(--d-trace) var(--course),
+    background var(--d-moyen) var(--entree);
 }
 
-.atteinte::after {
-  border-color: var(--echange);
-  background: var(--echange);
-  animation: pose var(--d-ressort) var(--d-long) var(--ressort) backwards;
+:checked ~ .jauge::before {
+  background: currentcolor;
 }
 
 .mention {
@@ -109,53 +104,50 @@
   padding-block: var(--e2);
 }
 
+/* Deux onglets, remplis de la couleur de ce qu'ils cochent : c'est la même que dans la grille. */
 .modes {
   position: relative;
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
   flex: 1;
-  gap: var(--e1);
   min-width: 0;
   margin: 0;
-  padding: var(--e1);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
   border-radius: var(--r-bloc);
   background: var(--surface);
 }
 
-/* Le mode choisi : une pastille qui glisse de l'un à l'autre, à la couleur de ce qu'on coche. */
+/* La couleur glisse d'un onglet à l'autre. */
 .modes::before {
   content: '';
   position: absolute;
-  inset-block: var(--e1);
-  left: var(--e1);
-  width: calc((100% - 3 * var(--e1)) / 2);
-  border-radius: var(--r-controle);
-  background: var(--fond);
-  box-shadow: inset 0 0 0 1px var(--primaire);
+  inset-block: 0;
+  left: 0;
+  width: 50%;
+  background: var(--primaire);
   transition:
-    translate var(--d-ressort) var(--ressort-doux),
-    background var(--d-moyen) var(--entree),
-    box-shadow var(--d-moyen) var(--entree);
+    translate var(--d-long) var(--ressort-doux),
+    background var(--d-moyen) var(--entree);
 }
 
 .modes:has([value='echange']:checked)::before {
-  box-shadow: inset 0 0 0 1px var(--echange);
-  translate: calc(100% + var(--e1)) 0;
+  background: var(--action);
+  translate: 100% 0;
 }
 
 .modes label {
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--e2);
-  min-height: var(--cible);
-  padding-inline: var(--e3);
-  border-radius: var(--r-controle);
-  line-height: var(--interligne-titre);
+  gap: var(--e3);
+  min-height: var(--e8);
+  padding: var(--e2) var(--e4);
+  line-height: 1.25;
   cursor: pointer;
-  transition: background var(--d-court) var(--entree);
+  transition: color var(--d-moyen) var(--entree);
 }
 
 .modes label:hover {
@@ -164,20 +156,20 @@
 
 .modes label:has(:checked) {
   background: none;
-  font-weight: 600;
+  color: var(--sur-primaire);
+
+  --secondaire: currentcolor;
+  --succes: currentcolor;
+  --alerte: currentcolor;
 }
 
-.modes label:has(:checked) .jeton {
-  scale: 1;
-}
-
-.modes label:active .jeton {
-  scale: 0.92;
+.modes .vers-charge:has(:checked) {
+  color: var(--sur-action);
 }
 
 .modes label:has(:focus-visible) {
-  outline: 3px solid var(--primaire);
-  outline-offset: 2px;
+  outline: 3px solid var(--encre);
+  outline-offset: -5px;
 }
 
 .modes input {
@@ -190,19 +182,67 @@
   cursor: pointer;
 }
 
+.quoi {
+  display: grid;
+  min-width: 0;
+}
+
+.nom {
+  font-weight: 600;
+}
+
+.modes .nombre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--e2);
+  font-size: var(--t-petit);
+}
+
+/* La station de la grille, telle qu'un clic la remplit. */
 .jeton {
   flex: none;
-  width: var(--e4);
-  height: var(--e4);
-  border: 4px solid var(--primaire);
+  display: grid;
+  place-items: center;
+  width: var(--e5);
+  height: var(--e5);
+  border: 2px solid var(--primaire);
   border-radius: 50%;
   background: var(--primaire);
+  color: var(--sur-primaire);
   transition: scale var(--d-ressort) var(--ressort);
 }
 
 .jeton.echange {
   border-color: var(--echange);
-  background: var(--fond);
+  background: var(--echange);
+  box-shadow: inset 0 0 0 3px var(--fond);
+}
+
+:checked + .jeton {
+  border-color: var(--fond);
+  scale: 1.1;
+}
+
+.modes label:active .jeton {
+  scale: 0.92;
+}
+
+@media (max-width: 47.99em) {
+  .modes label {
+    gap: var(--e2);
+    padding-inline: var(--e3);
+  }
+
+  .mention,
+  .annuler span {
+    display: none;
+  }
+
+  .annuler {
+    width: var(--cible);
+    padding: 0;
+  }
 }
 
 .contenu {
@@ -268,8 +308,7 @@ section h2 {
     white-space: nowrap;
   }
 
-  .sources,
-  .totaux {
+  .sources {
     white-space: nowrap;
   }
 
@@ -319,6 +358,10 @@ section h2 {
   .modes {
     flex: none;
     white-space: nowrap;
+  }
+
+  .vers-charge {
+    min-width: 17rem;
   }
 }
 

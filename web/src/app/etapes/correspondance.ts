@@ -1,4 +1,4 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Injector, signal, untracked, viewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Injector, linkedSignal, untracked, viewChild } from '@angular/core';
 import { Bulle } from '../commun/bulle';
 import { NgTemplateOutlet } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -10,9 +10,11 @@ import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
 import { ensemble } from '../commun/lecture';
 import { MessagesService } from '../commun/messages';
+import { PAR_PAGE, Pages, tranche } from '../commun/pages';
 import { Suite } from '../commun/suite';
 import { type CoursLibre, CoursLibres } from '../correspondance/libres';
 import { avisCourt, avisRelecture } from '../correspondance/avis';
+import { Cheminement } from '../correspondance/cheminement';
 import { PaireCours } from '../correspondance/paire';
 import { coursRecommandes, type Recommande } from '../correspondance/recommandes';
 import { separerCorrespondances } from '../donnees/correspondances';
@@ -24,7 +26,7 @@ import { basculer } from '../grille/regles';
 import { DossierService } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
-import { VoyageService } from '../voyage/voyage';
+import { MesChoix } from '../universite/mes-choix';
 
 /** Pourquoi un cours de Poly n'est comparé à aucun cours, ou `null`. */
 function pourquoiNonCompare(cours: CoursAffiche): string | null {
@@ -33,11 +35,8 @@ function pourquoiNonCompare(cours: CoursAffiche): string | null {
   return raison && LIBELLES_NON_COMPARE[raison];
 }
 
-/** Les recommandations montrées d'abord, et les crédits d'un cours : une case « Choisir un autre cours » par cours manquant. */
-const PREMIERES = 6;
+/** Les crédits d'un cours : une case « Choisir un autre cours » par cours manquant. */
 const CREDITS_D_UN_COURS = 3;
-/** Le temps que la ligne du cours retenu se remplisse. */
-const TEMPS_LIGNE = 800;
 
 /** Un cours de Poly dans la liste de gauche. */
 interface Ligne {
@@ -59,7 +58,7 @@ interface Ligne {
  */
 @Component({
   selector: 'app-correspondance',
-  imports: [Aide, Bulle, Compteur, CoursLibres, EtatLecture, Fluide, Icone, NgTemplateOutlet, PaireCours, RouterLink, Suite],
+  imports: [Aide, Bulle, Cheminement, Compteur, CoursLibres, EtatLecture, Fluide, Icone, MesChoix, NgTemplateOutlet, Pages, PaireCours, RouterLink, Suite],
   templateUrl: './correspondance.html',
   styleUrl: './correspondance.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -69,7 +68,6 @@ export class EtapeCorrespondance {
   private readonly messages = inject(MessagesService);
   protected readonly dossier = inject(DossierService);
   protected readonly guide = inject(GuideService);
-  private readonly voyage = inject(VoyageService);
 
   protected readonly cle = this.parcours.cleGrille;
   protected readonly idUniversite = this.parcours.universite;
@@ -102,11 +100,17 @@ export class EtapeCorrespondance {
     return { mesCours, recommandes: coursRecommandes(toutes, g, this.dossier.choix(), this.dossier.cases(), this.dossier.options(), retenus) };
   });
 
-  /** Toutes les recommandations, ou les premières et celle qui est ouverte. */
-  protected readonly toutes = signal(false);
-  protected readonly recommandesVisibles = computed(() =>
-    (this.listes()?.recommandes ?? []).filter((r, i) => this.toutes() || i < PREMIERES || r.cours.sigle === this.coursAdresse()),
-  );
+  /** Les recommandations, par pages ; celle qui est ouverte amène à la sienne. */
+  protected readonly pageRecommandes = linkedSignal<{ universite: string | null; ouvert: string | null; lues: boolean }, number>({
+    source: () => ({ universite: this.idUniversite(), ouvert: this.coursAdresse(), lues: this.listes() !== null }),
+    computation: ({ universite, ouvert }, avant) => {
+      const i = untracked(() => (this.listes()?.recommandes ?? []).findIndex((r) => r.cours.sigle === ouvert));
+      return i >= 0 ? Math.floor(i / PAR_PAGE) : avant?.source.universite === universite ? avant.value : 0;
+    },
+  });
+  protected readonly recommandesVisibles = computed(() => tranche(this.listes()?.recommandes ?? [], this.pageRecommandes()));
+  /** Une quatrième université, regardée sans être choisie. */
+  protected readonly essai = computed(() => !!this.idUniversite() && this.guide.rang(this.idUniversite()!) === null);
 
   /** Les crédits qui manquent ici pour partir, d'après les cours déjà retenus. */
   protected readonly manqueIci = computed(() => this.guide.manqueDe(this.idUniversite() ?? ''));
@@ -265,13 +269,23 @@ export class EtapeCorrespondance {
   /** Les cours qui attendent un cours d'accueil et peuvent en recevoir un ici. */
   private readonly aChoisir = computed(() => (this.listes()?.mesCours ?? []).filter((l) => this.seChoisit(l)).map((l) => l.cours.sigle));
 
+  /** Le prochain cours à choisir : après celui qui est ouvert, sinon le premier qui reste. */
+  protected readonly suivant = computed((): string | null => {
+    const ouvert = this.detail()?.cours.sigle;
+    const ordre = (this.listes()?.mesCours ?? []).map((l) => l.cours.sigle);
+    const restent = this.aChoisir().filter((s) => s !== ouvert);
+    return restent.find((s) => ordre.indexOf(s) > ordre.indexOf(ouvert ?? '')) ?? restent[0] ?? null;
+  });
+  /** Les cours de la grille recommandés ici : le cheminement les montre. */
+  protected readonly proposes = computed(() => new Set((this.listes()?.recommandes ?? []).filter((r) => !r.place).map((r) => r.cours.sigle)));
+
   private seChoisit(l: Ligne): boolean {
     return !l.retenu && (!!l.cours.libre || l.avis !== null);
   }
 
   /** Sous les 12 crédits : ouvre le prochain cours à choisir ou, s'il n'y en a plus, montre comment en ajouter. */
   protected async completer(): Promise<void> {
-    const suivant = this.aChoisir().find((s) => s !== this.detail()?.cours.sigle) ?? this.aChoisir()[0];
+    const suivant = this.suivant();
     await this.routeur.navigate([], { queryParams: suivant ? { cours: suivant } : {} });
     if (suivant) return;
     afterNextRender(
@@ -284,35 +298,9 @@ export class EtapeCorrespondance {
     );
   }
 
-  /**
-   * Retient un cours d'accueil, puis ouvre le cours suivant de la liste ; après le dernier, passe au prochain choix d'université
-   * ou au bilan. Changer un cours déjà retenu ne fait pas avancer.
-   */
-  private async poursuivre(sigle: string, id: string, avant: ReturnType<ParcoursService['photo']>, change: boolean): Promise<void> {
-    const code = this.hote(id)?.code ?? id;
-    const nom = this.nomUniversite();
-    const annuler = (): void => {
-      this.parcours.restaurer(avant);
-      if (!change) void this.routeur.navigate(['/correspondance'], { queryParams: { cours: sigle } });
-    };
-    const ordre = (this.listes()?.mesCours ?? []).map((l) => l.cours.sigle);
-    const restent = this.aChoisir();
-    // La ligne entre les deux cours se remplit sous les yeux ; ce que la personne fait entre-temps passe avant.
-    if (!change) {
-      const suite = await this.guide.laisserVoir(TEMPS_LIGNE);
-      if (suite === 'change') return;
-      if (suite === 'reste') return this.messages.dire(`${code} retenu pour ${sigle}`, annuler);
-    }
-    const suivant = restent.find((s) => ordre.indexOf(s) > ordre.indexOf(sigle)) ?? restent[0];
-    if (!change && suivant) await this.routeur.navigate([], { queryParams: { cours: suivant } });
-    else if (!change && this.manqueIci() > 0) await this.completer();
-    else if (!change) {
-      await this.guide.continuer();
-      await this.voyage.fini();
-      this.messages.dire(`${nom} : tes cours sont choisis`, annuler);
-      return;
-    }
-    this.messages.dire(`${code} retenu pour ${sigle}`, annuler);
+  /** Le cours est retenu et on reste ici : la ligne se remplit, et le bouton du bas dit où mène la suite. */
+  private direRetenu(sigle: string, id: string, avant: ReturnType<ParcoursService['photo']>): void {
+    this.messages.dire(`${this.hote(id)?.code ?? id} retenu pour ${sigle}`, () => this.parcours.restaurer(avant));
   }
 
   /** Retient un cours d'accueil pour un cours libre, ou enlève celui qui l'est. */
@@ -324,7 +312,7 @@ export class EtapeCorrespondance {
       this.messages.dire(`${this.hote(id)?.code ?? id} n’est plus retenu`, () => this.parcours.restaurer(avant));
     } else {
       this.parcours.retenir(sigle, id);
-      void this.poursuivre(sigle, id, avant, actuel !== undefined);
+      this.direRetenu(sigle, id, avant);
     }
     // Le bouton cliqué disparaît avec sa ligne : le focus reste dans le détail.
     this.titreDetail()?.nativeElement.focus();
@@ -340,7 +328,6 @@ export class EtapeCorrespondance {
       this.messages.dire(`${this.hote(p.coursHote)?.code ?? p.coursHote} n’est plus retenu`, () => this.parcours.restaurer(avant));
       return;
     }
-    const change = p.sigle in this.parcours.retenus();
     const choix = this.dossier.choix();
     const place = this.listes()?.recommandes.find((r) => r.cours.sigle === p.sigle)?.place;
     if (place) {
@@ -351,6 +338,6 @@ export class EtapeCorrespondance {
       this.parcours.majChoix(r.choix);
     }
     this.parcours.retenir(p.sigle, p.coursHote);
-    void this.poursuivre(p.sigle, p.coursHote, avant, change);
+    this.direRetenu(p.sigle, p.coursHote, avant);
   }
 }

@@ -8,10 +8,12 @@ import { CompteService } from '../compte/compte';
 import { composer, nouvelleDemande, separer, titres } from '../compte/modele';
 import { cleFichier, FichiersService } from '../demande/fichiers';
 import { DonneesService } from '../donnees/donnees';
+import { Aimant } from '../mouvement/aimant';
 import { Reseau, tracerBranche } from '../mouvement/reseau';
 import { DossierService } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
+import { VoyageService } from '../voyage/voyage';
 import { ETAPES } from './etapes';
 
 /** Sous le titre, et le rayon du virage quand la ligne longe la marge. */
@@ -22,7 +24,7 @@ const CRAN = 10;
 /** Page d'accueil : ce que fait l'outil, « Commencer » ou « Reprendre » là où on s'était arrêté, et la fin quand tout est prêt. */
 @Component({
   selector: 'app-accueil',
-  imports: [NgTemplateOutlet, RouterLink, Icone, Reseau],
+  imports: [NgTemplateOutlet, RouterLink, Icone, Aimant, Reseau],
   templateUrl: './accueil.html',
   styleUrl: './accueil.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -38,6 +40,7 @@ export class EtapeAccueil {
   protected readonly etapes = ETAPES;
   private readonly guide = inject(GuideService);
   protected readonly entame = this.guide.entame;
+  protected readonly voyage = inject(VoyageService);
   private readonly routeur = inject(Router);
   private readonly injecteur = inject(Injector);
   /** Là où l'étudiant s'était arrêté ; sinon la première étape qui reste à faire. */

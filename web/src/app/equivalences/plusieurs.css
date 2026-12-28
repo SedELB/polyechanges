@@ -54,35 +54,53 @@ h2:focus {
   font-weight: 600;
 }
 
+/* Une université par ligne : ce qui s'y fait, ce qui manque. Ses cours s'ouvrent. */
 .universites {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--e4);
   width: 100%;
+  border-bottom: 1px solid var(--ligne);
 }
 
 .universites > li {
   --i: 0;
 
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--e3);
-  justify-items: start;
   max-width: none;
+  border-top: 1px solid var(--ligne);
   animation: arrive var(--d-long) calc(min(var(--i), 8) * var(--pas)) var(--arrivee) backwards;
 }
 
-.tete {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: var(--e3);
-  width: 100%;
+.rang > .tete {
+  min-height: var(--e8);
+  padding-block: var(--e2);
 }
 
-.compte {
-  flex: none;
-  font-size: var(--t-sous-titre);
+.rang > :not(summary) {
+  margin-left: var(--e5);
+}
+
+.rang > .bouton {
+  margin-block: var(--e3) var(--e4);
+}
+
+.rang > .ligne {
+  width: auto;
+}
+
+.ou,
+.etat {
+  display: grid;
+  line-height: 1.35;
+}
+
+.ou {
+  flex: 1;
+  min-width: 0;
+}
+
+.etat {
+  flex: 0 1 auto;
+  max-width: 50%;
+  justify-items: end;
+  text-align: end;
   font-variant-numeric: tabular-nums;
 }
 

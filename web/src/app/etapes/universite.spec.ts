@@ -108,15 +108,17 @@ describe('EtapeUniversite', () => {
     expect(lignes()).toHaveLength(2);
   });
 
-  it('montre les 5 premières universités et celle qui est ouverte, puis toutes à la demande', async () => {
+  it('tourne les universités par pages de cinq, et s’ouvre à la page de celle qu’on regarde', async () => {
     const beaucoup = Array.from({ length: 30 }, (_, i) => ({ ...UNIVERSITES[0], id: `u${i}`, nom: `Université ${String(i).padStart(2, '0')}` }));
-    const { lignes, bouton, cliquer } = await rendre({ fichiers: { ...base, 'data/universites.json': beaucoup }, adresse: 'fiche=u25' });
-    expect(lignes()).toHaveLength(6);
-    expect(lignes().at(-1)).toContain('Université 25');
-    await cliquer(bouton('Voir les 24 autres'));
-    expect(lignes()).toHaveLength(30);
-    await cliquer(bouton('Voir moins'));
-    expect(lignes()).toHaveLength(6);
+    const { lignes, element, cliquer, filtrer } = await rendre({ fichiers: { ...base, 'data/universites.json': beaucoup }, adresse: 'fiche=u26' });
+    const page = () => texte(element.querySelector('app-pages p'));
+    expect(lignes()).toHaveLength(5);
+    expect(page()).toBe('26 à 30 sur 30 universités');
+    await cliquer(element.querySelector<HTMLElement>('[aria-label="Précédents, universités"]'));
+    expect(page()).toBe('21 à 25 sur 30 universités');
+    expect(lignes()[0]).toContain('Université 20');
+    await filtrer('pays', UNIVERSITES[0].pays);
+    expect(lignes()).toHaveLength(5);
   });
 
   it('dit pourquoi les cours d’une université manquent', async () => {
@@ -135,7 +137,9 @@ describe('EtapeUniversite', () => {
     const { element } = await rendre();
     expect(element.querySelector('.fiche')).toBeNull();
     expect(texte(element.querySelector('.col-detail .vide'))).toContain('Choisis dans la liste ou sur le globe');
-    expect(texte(element.querySelector('app-suite'))).toContain('Aucune université choisie');
+    expect(texte(element.querySelector('app-suite'))).toContain('Aucun choix encore');
+    expect(texte(element.querySelector('h1'))).toBe('Choisis ton 1er choix');
+    expect([...element.querySelectorAll('app-mes-choix li')].map(texte)).toEqual(['1er À choisir maintenant', '2e Ensuite', '3e Ensuite']);
   });
 
   it('retire l’université choisie, et « Annuler » la remet', async () => {
@@ -150,5 +154,22 @@ describe('EtapeUniversite', () => {
     TestBed.inject(MessagesService).annuler();
     await attendre();
     expect(localStorage.getItem(CLE_UNIVERSITE)).toBe('exemple-aa');
+  });
+
+  it('trois choix faits : une quatrième prend la place de l’un d’eux, ou se regarde sans compter', async () => {
+    const quatre = [...universites, { ...UNIVERSITES[1], id: 'u3', nom: 'Trois' }, { ...UNIVERSITES[1], id: 'u4', nom: 'Quatre' }];
+    const { element, cliquer, bouton } = await rendre({
+      fichiers: { ...base, 'data/universites.json': quatre },
+      universite: 'exemple-aa',
+      ailleurs: { 'exemple-aa': {}, 'exemple-bb': {}, u3: {} },
+      adresse: 'fiche=u4',
+    });
+    const places = () => [...element.querySelectorAll('app-mes-choix li strong')].map(texte);
+    expect(places()).toEqual(['Université d’exemple AA', 'Université d’exemple BB', 'Trois']);
+    expect(texte(element.querySelector('.remplacer'))).toContain('elle n’ira pas dans ta demande');
+    await cliquer(bouton('2e Université d’exemple BB'));
+    expect(places()).toEqual(['Université d’exemple AA', 'Quatre', 'Trois']);
+    await cliquer(element.querySelector<HTMLElement>('[aria-label="Passer avant : Quatre"]'));
+    expect(places()).toEqual(['Quatre', 'Université d’exemple AA', 'Trois']);
   });
 });

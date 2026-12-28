@@ -31,16 +31,21 @@ import { Rond } from './rond';
       }
       <ul>
         <li>
+          <a routerLink="/equivalences"><app-icone nom="cours" [taille]="20" />Équivalences</a>
+        </li>
+        @if (guide.entame()) {
+          <li>
+            <button type="button" (click)="voyage.ouvert.set(true)"><app-icone nom="trajet" [taille]="20" />Mon trajet</button>
+          </li>
+        }
+      </ul>
+      <ul>
+        <li>
           <a routerLink="/moi"><app-icone nom="profil" [taille]="20" />Mes informations</a>
         </li>
         @if (compte.ouvert()) {
           <li>
             <a routerLink="/demandes"><app-icone nom="dossier" [taille]="20" />Mes demandes</a>
-          </li>
-        }
-        @if (guide.entame()) {
-          <li>
-            <button type="button" (click)="voyage.ouvert.set(true)"><app-icone nom="trajet" [taille]="20" />Mon trajet</button>
           </li>
         }
         <li class="telephone">

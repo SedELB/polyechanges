@@ -1,10 +1,10 @@
+import { GestesService } from './gestes';
 import { TestBed } from '@angular/core/testing';
 import type { CoursOffert, CoursPolyResume, FichierCoursLibres } from '@shared/mvp';
 import { describe, expect, it, vi } from 'vitest';
 import { abrege, CORRESPONDANCES, COURS_HOTES, GRILLE_A_REMPLIR, OPTIONS } from '../../testing/donnees-exemple';
 import { CLE_EXEMPLE, type Depart, monter, texte } from '../../testing/monter';
 import { EN_PANNE, FICHIERS_EXEMPLE } from '../../testing/servir';
-import { MessagesService } from '../commun/messages';
 import { EtapeBilan } from '../etapes/bilan';
 import { EtapeCorrespondance } from '../etapes/correspondance';
 import { EtapeGrille } from '../etapes/grille';
@@ -25,7 +25,7 @@ const LIBRE = '6 cr. au choix';
 
 describe('remplir une case de la grille', () => {
   async function rendre(depart: Depart = {}) {
-    const m = await monter(EtapeGrille, { fichiers: FICHIERS, ...depart });
+    const m = await monter(EtapeGrille, { fichiers: FICHIERS, adresse: 'mode=echange', ...depart });
     const cases = () => [...m.element.querySelectorAll<HTMLElement>('[data-case]')];
     const laCase = (debut: string, rang = 0) => cases().filter((c) => c.dataset['case']!.startsWith(debut))[rang];
     const panneau = () => m.element.querySelector<HTMLElement>('app-panneau-case');
@@ -45,7 +45,7 @@ describe('remplir une case de la grille', () => {
       agir: (sigle: string) => m.cliquer(ligne(sigle)?.querySelector('button')),
       dansLePanneau: (libelle: string) => m.cliquer([...panneau()!.querySelectorAll('button')].find((b) => texte(b).startsWith(libelle))),
       garde: () => JSON.parse(localStorage.getItem(CLE_CHOIX)!)[CLE_EXEMPLE],
-      echange: () => texte(m.element.querySelectorAll('.totaux dd.nombre')[1]),
+      echange: () => texte(m.element.querySelectorAll('.modes .nombre')[1]),
     };
   }
 
@@ -54,7 +54,7 @@ describe('remplir une case de la grille', () => {
     expect(panneau()).toBeNull();
     await ouvrir(SPE);
     expect(laCase(SPE).getAttribute('aria-expanded')).toBe('true');
-    expect(texte(panneau()?.querySelector('header'))).toBe('Cours de concentration Trimestre 4, 3 cr. Fermer');
+    expect(texte(panneau()?.querySelector('header'))).toBe('Cours de concentration Trimestre 4, 3 cr. Le cours choisi sera mis « À faire en échange ». Fermer');
     expect(cours()).toEqual(['OPT2', 'OPT1', 'OPT3', 'EXM3000', 'OPT4']);
     expect(ligne('OPT1')).toContain('2 universités avec un équivalent Préalable : EXM1000 et 70 crédits');
     expect(ligne('OPT3')).toContain('Pas encore d’équivalent');
@@ -85,8 +85,8 @@ describe('remplir une case de la grille', () => {
     expect(panneau()).toBeNull();
     expect(echange()).toContain('3 cr.');
     expect(garde()).toMatchObject({ aFaireEnEchange: ['OPT1'], auChoix: { [id.split('#')[0]]: ['OPT1'] } });
-    expect(TestBed.inject(MessagesService).courant()?.texte).toBe('OPT1 choisi et ajouté à l’échange');
-    TestBed.inject(MessagesService).annuler();
+    expect(TestBed.inject(GestesService).dernier()?.texte).toBe('OPT1 choisi et ajouté à l’échange');
+    TestBed.inject(GestesService).annuler();
     await attendre();
     expect(element.querySelector('[data-sigle="OPT1"]')).toBeNull();
     expect(echange()).toContain('0 cr.');
@@ -98,7 +98,8 @@ describe('remplir une case de la grille', () => {
     await agir('OPT1');
     await ouvrir(SPE, 1);
     await agir('OPT2');
-    // Le mode est resté « Déjà complété » alors que le cours est en échange.
+    // Le mode est « Déjà complété » alors que le cours est en échange.
+    await cliquer(element.querySelector<HTMLElement>('input[value="complete"]'));
     document.body.append(element);
     await cliquer(laCase(SPE));
     expect(document.activeElement).toBe(laCase(SPE));
@@ -107,8 +108,8 @@ describe('remplir une case de la grille', () => {
     expect(laCase(SPE, 1).dataset['sigle']).toBe('OPT2');
     expect(panneau()).toBeNull();
     expect(garde()).toMatchObject({ aFaireEnEchange: ['OPT2'], dejaCompletes: [] });
-    expect(TestBed.inject(MessagesService).courant()?.texte).toBe('OPT1 retiré');
-    TestBed.inject(MessagesService).annuler();
+    expect(TestBed.inject(GestesService).dernier()?.texte).toBe('OPT1 retiré');
+    TestBed.inject(GestesService).annuler();
     await attendre();
     expect(laCase(SPE).dataset['sigle']).toBe('OPT1');
     await cliquer(element.querySelector<HTMLElement>('input[value="echange"]'));
@@ -153,7 +154,7 @@ describe('remplir une case de la grille', () => {
     await agir('OPT1');
     await ouvrir(SPE);
     await marquer('Déjà complété');
-    expect(texte(panneau()!.querySelector('[role="alert"]'))).toBe('Il faut d’abord avoir complété EXM1000 et 70 crédits.');
+    expect(texte(panneau()!.querySelector('[role="alert"]'))).toBe('Il faut d’abord avoir complété 70 crédits.');
     expect(garde().aFaireEnEchange).toEqual(['OPT1']);
     await marquer('À faire à Poly');
     expect(garde()).toMatchObject({ aFaireEnEchange: [], dejaCompletes: [] });
@@ -225,6 +226,19 @@ describe('remplir une case de la grille', () => {
     element.remove();
   });
 
+  it('pendant « Déjà complété », un cours choisi est marqué fait tout de suite, avec ses préalables', async () => {
+    const { ouvrir, agir, panneau, garde } = await rendre({ adresse: '' });
+    await ouvrir(SPE);
+    expect(texte(panneau())).toContain('sera marqué « Déjà complété »');
+    await agir('OPT2');
+    expect(garde()).toMatchObject({ aFaireEnEchange: [], dejaCompletes: ['OPT2'] });
+    // Il en faut 70 crédits : il prend sa case, sans être coché.
+    await ouvrir(SPE, 1);
+    await agir('OPT1');
+    expect(garde()).toMatchObject({ aFaireEnEchange: [], dejaCompletes: ['OPT2'] });
+    expect(Object.values(garde().auChoix)).toEqual([['OPT2', 'OPT1']]);
+  });
+
   it('dit « Non disponible » quand Poly ne publie aucune liste', async () => {
     const { ouvrir, panneau } = await rendre();
     await ouvrir('Maîtrise');
@@ -237,7 +251,7 @@ describe('remplir une case de la grille', () => {
     await agir('PRO1');
     expect(element.querySelector('[data-sigle="PRO1"]')).not.toBeNull();
     expect(echange()).toContain('0 cr.');
-    expect(TestBed.inject(MessagesService).courant()?.texte).toBe('PRO1 choisi');
+    expect(TestBed.inject(GestesService).dernier()?.texte).toBe('PRO1 choisi');
   });
 
   it('choisir, ou Échap, ferme le panneau et rend le focus à la case', async () => {
@@ -267,6 +281,7 @@ describe('remplir une case de la grille', () => {
     TestBed.inject(ParcoursService).majChoix(JSON.parse(avant)[CLE_EXEMPLE]);
     await m.attendre();
     expect(texte(m.element)).toContain('Tes cours au choix : le chargement a échoué');
+    await m.cliquer(m.element.querySelector<HTMLElement>('input[value="complete"]'));
     await m.cliquer(m.element.querySelector<HTMLElement>('[data-sigle="EXM1000"]'));
     expect(m.garde()).toMatchObject({ aFaireEnEchange: ['OPT1'], dejaCompletes: ['EXM1000'] });
     fichiers['data/options/EXA.json'] = OPTIONS;
@@ -331,9 +346,8 @@ describe('un cours choisi, dans la suite du parcours', () => {
     ]);
     await m.cliquer(m.element.querySelector<HTMLElement>('app-cours-libres li button'));
     expect(TestBed.inject(ParcoursService).retenus()).toEqual({ 'Cours libre 1': 'h3' });
-    // Le cours suivant s'ouvre tout seul ; en revenant, celui qui est retenu n'est plus proposé.
-    expect(texte(m.element.querySelector('.col-detail h2'))).toContain('EXM1000');
-    await m.cliquer([...m.element.querySelectorAll<HTMLElement>('.retirable a')][1]);
+    // On reste sur ce cours ; celui qui est retenu n'est plus proposé.
+    expect(texte(m.element.querySelector('.col-detail h2'))).toContain('cours libre 1');
     expect(cours()).toHaveLength(1);
     expect([...m.element.querySelectorAll('.retirable a')].map(texte)[1]).toBe('Cours libre 1 H3 Cours hôte d’exemple 3 Retenu');
     await m.cliquer(m.element.querySelector<HTMLElement>('button[aria-label="Retirer Cours libre 1 de l’échange"]'));

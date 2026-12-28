@@ -13,15 +13,6 @@ main {
   flex: 1;
 }
 
-/* Tes universités, quand il y en a plusieurs : le haut de la bannière. */
-.rappel {
-  background: var(--etape);
-}
-
-.rappel app-fil {
-  min-width: 0;
-}
-
 main:focus {
   outline: none;
 }
@@ -58,10 +49,19 @@ main:focus {
   min-height: 3.5rem;
 }
 
+/* À gauche, où aller : l'accueil et les équivalences. */
+.pages {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--e3);
+}
+
 .marque {
   display: inline-flex;
   align-items: center;
   gap: var(--e2);
+  align-self: stretch;
   min-height: var(--cible);
   color: var(--encre);
   font-size: var(--t-sous-titre);
@@ -70,15 +70,11 @@ main:focus {
   text-decoration: none;
 }
 
-.marque img {
-  width: 1.75rem;
-  height: 1.75rem;
-  transition: rotate var(--d-moyen) var(--entree);
-}
-
-/* L'avion du logo relève le nez. */
-.marque:hover img {
-  rotate: -8deg;
+/* La planète du logo est posée sur le bord de l'en-tête, comme sur un horizon. */
+.marque app-logo {
+  align-self: end;
+  width: 2.75rem;
+  height: 2.75rem;
 }
 
 .equivalences {
@@ -94,6 +90,12 @@ main:focus {
   transition: background var(--d-court) var(--entree);
 }
 
+.trajet {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
 .equivalences:hover {
   background: color-mix(in srgb, var(--encre) 8%, transparent);
 }
@@ -104,7 +106,7 @@ main:focus {
   border-radius: 0;
 }
 
-/* À droite, les outils : un lien, deux icônes, le profil. */
+/* À droite, ses réglages : la visite, le thème, le profil. */
 .outils {
   display: flex;
   align-items: center;
@@ -140,6 +142,20 @@ main:focus {
 @media not all and (min-width: 48em) {
   .bascule-theme {
     display: none;
+  }
+
+  /* L'accueil a déjà « Voir mon trajet », sous « Reprendre ». */
+  .trajet {
+    display: none;
+  }
+
+  .pages {
+    gap: var(--e1);
+  }
+
+  /* Le nom rapetisse un peu plutôt que de pousser le profil hors d’un très petit écran. */
+  .marque {
+    font-size: var(--t-corps);
   }
 }
 
@@ -372,13 +388,13 @@ main:focus {
     min-height: var(--h-tete);
   }
 
-  .marque {
+  .pages {
     justify-self: start;
   }
 
-  .marque img {
-    width: 2.25rem;
-    height: 2.25rem;
+  .marque app-logo {
+    width: 3.5rem;
+    height: 3.5rem;
   }
 
   .outils {
@@ -429,8 +445,11 @@ main:focus {
     padding-inline: 0;
   }
 
+  .pages {
+    gap: var(--e4);
+  }
+
   .equivalences {
-    margin-right: var(--e1);
     font-size: inherit;
   }
 }
