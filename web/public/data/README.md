@@ -27,6 +27,7 @@ Le site est **statique** : pas d'API. Le pipeline écrit ici des fichiers JSON, 
 | `cours-libres/<universite>.json` | `FichierCoursLibres` | Toute l'offre d'une université, par département, pour les cours libres : les cours ouverts à un étudiant de bac en échange, sans description. Existe si `cours-hotes/<universite>.json` porte `coursLibres: true` (KAIST). Tiré de `data/offre/`. |
 | `correspondances/<universite>.json` | `FichierCorrespondances` | Le % calculé à l'avance pour chaque paire (cours de grille de Poly, cours de l'université), notions couvertes et manquantes, crédits et heures des deux cours. Notions : critère v2 gelé (`data/criterion/v2/notions.json`, les mêmes que le v1) ou, pour les cours de grille qui n'y sont pas, `data/mvp/notions-ajoutees.json` (tirées de la description officielle, citée) ; cours sans notions : `data/preuves/notions-cours-poly.md`. Répartition des % : `data/mvp/correspondances-LOG.md`. |
 | `correspondances-choix/<universite>.json` | `FichierCorrespondances` | La même chose pour les cours au choix. Lu par `npm run base`, et par le parcours quand un cours au choix est en échange. |
+| `recherche.json` | `Record<string, MotsDuCours>` | Par cours de Poly, de quoi le trouver dans la page « Équivalences » : titre anglais (jamais affiché), notions en français et en anglais, cours d'accueil équivalents. Écrit par `npm run base`, chargé seulement quand on cherche. |
 
 ## Ce que le web en tire
 

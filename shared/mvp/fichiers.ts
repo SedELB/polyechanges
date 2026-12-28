@@ -29,6 +29,8 @@ export const FICHIERS = {
   correspondancesAuChoix: (universite: string): string => `correspondances-choix/${segment(universite)}.json`,
   equivalences: (): string => 'equivalences.json',
   equivalencesDe: (sigle: string): string => `equivalences/${segment(sigle)}.json`,
+  /** Les notions et les équivalents de chaque cours de Poly, pour les chercher. */
+  recherche: (): string => 'recherche.json',
   /** Par université : cours lus, et cours de Poly qui y ont un équivalent. */
   couverture: (): string => 'couverture.json',
   /** Les trois nombres de l'accueil, qui n'a donc pas à lire toutes les fiches. */

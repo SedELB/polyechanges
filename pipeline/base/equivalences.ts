@@ -1,5 +1,5 @@
 /** Tire de la base SQL ce que lit la page « Équivalences » : tous les cours de Poly, et les équivalents de chacun. */
-import type { Apercu, CouvertureUniversite, CoursPolyResume, Equivalent, FichierEquivalences, Universite } from '../../shared/mvp/index.js';
+import type { Apercu, CouvertureUniversite, CoursPolyResume, Equivalent, FichierEquivalences, MotsDuCours, Universite } from '../../shared/mvp/index.js';
 import { codeAffiche } from '../mvp/partenaires/coursHotes.js';
 import type { Base } from './construire.js';
 
@@ -80,6 +80,24 @@ export function fichiersEquivalences(db: Base): FichierEquivalences[] {
       .filter((p) => !vues.has(p.universite) && vues.add(p.universite));
     return { sigle, notions: notions.all(sigle) as string[], equivalents: bons.map(versEquivalent), pistes: proches.map(versPiste) };
   });
+}
+
+/** Ce que la page « Équivalences » cherche en plus du sigle et du titre. L'identifiant d'une notion est son nom anglais. */
+export function motsDeRecherche(db: Base, fichiers: readonly FichierEquivalences[], titres: Record<string, { en: string }>): Record<string, MotsDuCours> {
+  const ids = db.prepare('SELECT id FROM notions WHERE sigle = ? ORDER BY rang').pluck();
+  return Object.fromEntries(
+    fichiers.map(({ sigle, notions, equivalents }) => {
+      const anglais = ids.all(sigle) as string[];
+      return [
+        sigle,
+        {
+          titre: titres[sigle]?.en ?? '',
+          notions: notions.map((libelle, i): MotsDuCours['notions'][number] => [libelle, anglais[i].replaceAll('-', ' ')]),
+          accueil: equivalents.map((e): MotsDuCours['accueil'][number] => [e.universite, e.code, e.titre, e.langues?.includes('fr') ? 1 : 0]),
+        },
+      ];
+    }),
+  );
 }
 
 /** Par université partenaire : cours comparés et cours de Poly qui y ont un équivalent, ou pourquoi rien n'est comparé. */

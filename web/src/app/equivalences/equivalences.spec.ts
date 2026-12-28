@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import type { CoursPolyResume, Equivalent, FichierEquivalences } from '@shared/mvp';
+import type { CoursPolyResume, Equivalent, FichierEquivalences, MotsDuCours } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
 import { GRILLE, GRILLE_LOURDE } from '../../testing/donnees-exemple';
 import { type Depart, monter, texte } from '../../testing/monter';
@@ -30,6 +30,10 @@ const fichiers = {
     cours('EXM9000', 'Projet d’exemple', { raison: 'projet-ou-stage' }),
   ],
   'data/equivalences/EXM1000.json': fichier('EXM1000', [equivalent('exemple-bb', 'B1', { langues: ['fr'] }), equivalent('exemple-aa', 'A1', { trouvees: [0, 2] }), equivalent('exemple-bb', 'B2', { avis: 'moyenne', horsListe: true, trouvees: [1], moinsSur: true })]),
+  'data/recherche.json': {
+    EXM0500: { titre: '', notions: [['arbres binaires', 'binary trees']], accueil: [] },
+    EXM1000: { titre: 'Example Security', notions: [['tri', 'sorting'], ['graphes', 'graphs'], ['ensembles', 'sets']], accueil: [['exemple-bb', 'B1', 'Arbres et réseaux', 1], ['exemple-aa', 'A1', 'Network Trees', 0]] },
+  } satisfies Record<string, MotsDuCours>,
   'data/equivalences/EXM0500.json': fichier('EXM0500', [], [equivalent('exemple-aa', 'A9', { avis: 'faible' }), equivalent('exemple-bb', 'B9', { avis: 'pas-equivalent', langues: ['fr'] })]),
 };
 
@@ -120,6 +124,34 @@ describe('Équivalences par cours', () => {
     expect(liste()).toHaveLength(1);
     await chercher('zzz');
     expect(texte(element.querySelector('.col-liste'))).toContain('Aucun cours ne répond à ces filtres');
+  });
+
+  it('trouve un cours par ce qu’il enseigne, en français ou en anglais, et dit par quoi', async () => {
+    const { liste, chercher } = await rendre();
+    await chercher('graphe');
+    expect(liste()).toEqual(['EXM1000 Sécurité d’exemple Notion : graphes 3 équiv.']);
+    await chercher('sorting');
+    expect(liste()).toEqual(['EXM1000 Sécurité d’exemple Notion : tri 3 équiv.']);
+    // Une notion passe devant le titre d'un cours d'accueil.
+    await chercher('arbres');
+    expect(liste()).toEqual(['EXM0500 Cours sans équivalent Notion : arbres binaires faibles', 'EXM1000 Sécurité d’exemple B1 Arbres et réseaux, Université d’exemple BB 3 équiv.']);
+  });
+
+  it('trouve un cours de Poly par un cours d’accueil, dans le pays et la langue choisis', async () => {
+    const { liste, chercher } = await rendre({ adresse: 'pays=AA' });
+    await chercher('a1');
+    expect(liste()).toEqual(['EXM1000 Sécurité d’exemple A1 Network Trees, Université d’exemple AA 1 équiv.']);
+    await chercher('b1');
+    expect(liste()).toEqual([]);
+  });
+
+  it('cherche encore par sigle et par titre si le fichier des notions manque', async () => {
+    const { ['data/recherche.json']: _, ...sans } = fichiers;
+    const { liste, chercher } = await rendre({ fichiers: sans });
+    await chercher('securite');
+    expect(liste()).toEqual(['EXM1000 Sécurité d’exemple 3 équiv.']);
+    await chercher('graphe');
+    expect(liste()).toEqual([]);
   });
 
   it('sans bonne équivalence, montre la faible de chaque université, avec son avis et sa raison', async () => {

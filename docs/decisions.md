@@ -14,6 +14,26 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
 - **Les couleurs de Polytechnique, pas son identité** : ni logo, ni nom, ni police de Poly, sauf dans le contrat d'études, qui est son
   formulaire. Depuis que le site porte ses couleurs (26 décembre 2026), le bas de page dit que c'est un projet étudiant sans lien officiel.
 
+## 28 décembre 2026 : chercher par sujet, et les cours d'autres départements
+
+- **La recherche de la page « Équivalences » lit aussi les notions et les cours d'accueil**, en français et en anglais, dans `recherche.json`.
+  Elle ne trouvait que le sigle et le titre : sur 55 recherches courantes, 16 donnaient quelque chose ; maintenant 47. Le fichier
+  (51 Ko compressé) ne se charge que si on touche à la barre. L'ordre : sigle ou titre, puis notion, puis cours d'accueil ; une ligne dit
+  ce qui a répondu. Le titre anglais des cours de Poly, traduit par une IA, sert à chercher et ne s'affiche jamais. Écarté : une recherche
+  par le sens dans le navigateur, qui demanderait de télécharger le modèle.
+- **126 cours ajoutés depuis les catalogues complets de 14 universités d'Asie.** Le moteur y proposait 641 paires jamais lues ; 547 visent un
+  cours de l'offre officielle d'échange. Lues comme les autres (`methode` dans `relecture-LOG.json`) : 30 témoins sur 30 écartés, 176
+  équivalences confirmées par deux juges. Seuls entrent les cours de ces paires, pas les catalogues entiers.
+- **47 équivalences confirmées restent dehors.** 13 cours sont fermés aux échanges (les CT de NTU, Smart Mobility à Korea, gestion à
+  NYCU) ; un ne se donne plus en anglais à l'automne 2026 (NYCU, EEEC20060) ; 32 n'ont pas de preuve qu'ils sont donnés en anglais (Chulalongkorn hors du programme international, trois cours d'Universiti
+  Malaya) ; une est un tutorat d'un crédit.
+- **Aucun « cours le plus proche » ne s'est vidé.** Un cours ajouté peut devenir le plus proche d'un cours de Poly sans équivalent, et le site
+  ne le montre que s'il est lu : 197 paires de plus ont été lues, dont 6 équivalences.
+- **Ces cours ne sont pas dans `data/catalogue`**, qui traduit et classe l'informatique, le génie électrique et les mathématiques
+  (`pipeline/catalogue/horsCatalogue.ts`). Relancer `npm run cours-hotes`, `lire-asie` ou `cours-repris` les enlèverait : un test compte les cours.
+- **POSTECH** : le texte des fiches reste hors de git, comme les autres ; il est relu dans `textes-hors-git.json`.
+- **Le moteur n'a pas changé**, il a réappris avec les nouveaux avis : ses mesures restent les mêmes à un centième et demi près (`BANC.md`).
+
 ## 26 décembre 2026 : l'interface aux couleurs de Poly
 
 L'utilisateur voulait le thème de polymtl.ca, un ton professionnel et moins de charge mentale. Remplace la palette « Réseau ».

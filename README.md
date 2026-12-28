@@ -27,7 +27,8 @@ chacune, en ordre) et de noter où en est chacune, du dépôt au contrat approuv
 **Couvert aujourd'hui :** génie logiciel, 5 cohortes (28 grilles), 136 universités partenaires sur le globe, dont 24
 en Asie et 58 en Europe avec leurs cours. En Asie hors Corée du Sud, seuls les cours donnés en anglais sont repris ; en Europe,
 ceux donnés en anglais ou en français ([Asie](data/preuves/langue-asie.md), [Europe](data/preuves/langue-europe.md)). Des 115 cours
-de Poly comparés, 95 ont au moins une équivalence élevée ou moyenne. La page « Équivalences » les donne toutes, cours par cours, et
+de Poly comparés, 96 ont au moins une équivalence élevée ou moyenne. La page « Équivalences » les donne toutes, cours par cours, se
+cherche par sujet (« arbres binaires »), par titre ou par sigle, et
 la page « Comparer » met jusqu'à trois universités côte à côte. Quand une université n'a rien de proche, le site montre quand même
 son cours le plus ressemblant, marqué « Équivalence très faible ».
 
@@ -95,6 +96,10 @@ le dit.
 **Puis vingt autres universités.** En Asie hors Corée, 152 des 237 paires de plus de 50 % sont jugées équivalentes (64 %). Les
 juges y trouvent en tout 382 équivalences.
 
+**Puis les autres départements.** Le moteur a cherché dans les catalogues complets de 14 de ces universités (mécanique, biochimie, gestion…).
+Deux juges confirment 176 des 547 paires qu'il proposait. Les 129 dont le cours est ouvert aux échanges et donné en anglais, preuve à
+l'appui, sont sur le site, avec 6 autres trouvées en chemin. PHS1101 passe de 3 à 22 équivalences.
+
 **Dans le site.** Le calcul trouve les candidats ; l'avis de la relecture décide de ce qui est proposé et dans quel ordre.
 Chaque équivalence proposée a été lue par deux juges, et l'avis le plus sévère est gardé. Des 58 cours de Poly comparés
 avant l'Europe, 46 en avaient au moins une dans les 24 universités d'Asie. Dans les quatre de Corée du Sud, c'est 31, contre 13 avec le seuil de 50 %.
@@ -108,8 +113,8 @@ avant l'Europe, 46 en avaient au moins une dans les 24 universités d'Asie. Dans
 - Cinq universités d'Europe listent leurs cours sans description lisible : aucun n'y est comparé, et la fiche le dit.
 - 846 descriptions dans d'autres langues que l'anglais sont traduites par une IA pour le calcul seulement. Personne n'a relu ces
   traductions.
-- Les cours d'autres départements (physique, mécanique…) ne sont pas encore comparés : un cours comme PHS1101 n'a presque rien. Là
-  où toute l'offre a été lue, ils sont proposés pour un cours libre, avec leur titre seulement ([universités et
+- En Europe, les cours d'autres départements (physique, mécanique…) ne sont pas encore comparés ; en Asie, seuls ceux que le moteur trouve
+  proches l'ont été. Là où toute l'offre a été lue, les autres sont proposés pour un cours libre, avec leur titre seulement ([universités et
   détail](data/offre/README.md)). Pour en ajouter une, suis le guide [Ajouter tous les cours d'une
   université](pipeline/offre/README.md).
 - Une paire de cours n'est lue que si les deux descriptions se ressemblent assez : quelques équivalences peuvent manquer.

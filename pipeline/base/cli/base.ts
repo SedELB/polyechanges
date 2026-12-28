@@ -6,9 +6,9 @@ import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { FICHIERS, type Universite } from '../../../shared/mvp/index.js';
 import { ecrireJsonCompact } from '../../mvp/commun.js';
-import { DOSSIER_SORTIE, UNIVERSITES_NON_LUES } from '../../mvp/config.js';
+import { DOSSIER_SORTIE, TITRES_POLY_EN, UNIVERSITES_NON_LUES } from '../../mvp/config.js';
 import { construireBase } from '../construire.js';
-import { apercu, couvertureUniversites, fichiersEquivalences, resumeEquivalences } from '../equivalences.js';
+import { apercu, couvertureUniversites, fichiersEquivalences, motsDeRecherche, resumeEquivalences } from '../equivalences.js';
 
 export const FICHIER_BASE = 'data/base/polyechanges.sqlite';
 
@@ -23,7 +23,10 @@ ecrireJsonCompact(join(DOSSIER_SORTIE, FICHIERS.couverture()), couverture);
 const universites = JSON.parse(readFileSync(join(DOSSIER_SORTIE, FICHIERS.universites()), 'utf8')) as Universite[];
 ecrireJsonCompact(join(DOSSIER_SORTIE, FICHIERS.apercu()), apercu(universites, couverture));
 rmSync(join(DOSSIER_SORTIE, 'equivalences'), { recursive: true, force: true });
-for (const f of fichiersEquivalences(db)) ecrireJsonCompact(join(DOSSIER_SORTIE, FICHIERS.equivalencesDe(f.sigle)), f);
+const fichiers = fichiersEquivalences(db);
+for (const f of fichiers) ecrireJsonCompact(join(DOSSIER_SORTIE, FICHIERS.equivalencesDe(f.sigle)), f);
+const { titres } = JSON.parse(readFileSync(TITRES_POLY_EN, 'utf8')) as { titres: Record<string, { en: string }> };
+ecrireJsonCompact(join(DOSSIER_SORTIE, FICHIERS.recherche()), motsDeRecherche(db, fichiers, titres));
 
 const n = (sql: string): number => db.prepare(sql).pluck().get() as number;
 console.log(`${FICHIER_BASE} : ${n('SELECT count(*) FROM cours')} cours de ${n('SELECT count(DISTINCT universite) FROM cours')} universités, ${n('SELECT count(*) FROM liens')} liens, ${n('SELECT count(*) FROM equivalents')} équivalents`);

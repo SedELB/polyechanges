@@ -15,6 +15,7 @@ import {
   type FichierEquivalences,
   type FichierOptions,
   type Grille,
+  type MotsDuCours,
   type Programme,
   type Universite,
 } from '@shared/mvp';
@@ -114,6 +115,11 @@ export class DonneesService {
     ]);
     if (choix?.etat === 'erreur') return choix;
     return transformer(grille, (paires) => (choix?.etat === 'ok' ? [...paires, ...choix.donnees] : paires));
+  }
+
+  /** Les notions et les équivalents de chaque cours de Poly, pour les chercher. */
+  recherche(): Promise<Resultat<Record<string, MotsDuCours>>> {
+    return this.lire(() => FICHIERS.recherche());
   }
 
   /** Tous les cours de Poly, avec le nombre de leurs équivalents. */
