@@ -8,7 +8,7 @@ import { MessagesService } from '../commun/messages';
 import { Fluide } from '../mouvement/fluide';
 import { MouvementService } from '../mouvement/mouvement';
 import { DossierService, nomPays } from '../parcours/dossier';
-import { RANGS } from '../parcours/guide';
+import { GuideService, RANGS } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 import { CompteService } from './compte';
 import { type DemandeGardee, essayees, MAX_CHOIX, periodeDe } from './modele';
@@ -144,6 +144,7 @@ export class PlanDemande {
   readonly demande = input.required<DemandeGardee>();
 
   private readonly compte = inject(CompteService);
+  private readonly guide = inject(GuideService);
   private readonly dossier = inject(DossierService);
   protected readonly parcours = inject(ParcoursService);
   private readonly messages = inject(MessagesService);
@@ -285,6 +286,7 @@ export class PlanDemande {
   }
 
   protected remettre(id: string, nom: string): void {
+    if (this.guide.arreter(id)) return;
     this.messages.dire(`${nom} ajoutée à tes choix`, this.compte.suivre({ choix: [...this.demande().choix, id] }));
   }
 

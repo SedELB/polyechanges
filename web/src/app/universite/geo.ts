@@ -110,6 +110,25 @@ export function etendue(points: readonly [number, number][]): number {
   return max;
 }
 
+interface Lieu {
+  lat: number;
+  lng: number;
+}
+
+/** Le rayon moyen de la Terre. */
+const RAYON_KM = 6371;
+const KM = new Intl.NumberFormat('fr-CA');
+
+/** Distance à vol d'oiseau entre deux lieux, en kilomètres. */
+export const distanceKm = (a: Lieu, b: Lieu): number => geoDistance([a.lng, a.lat], [b.lng, b.lat]) * RAYON_KM;
+
+/** « 340 km », « 1 200 km » : la position d'une université n'est pas assez précise pour en dire plus. */
+export function enKm(km: number): string {
+  if (km < 10) return 'moins de 10\u00a0km';
+  const pas = km < 1000 ? 10 : 100;
+  return `${KM.format(Math.round(km / pas) * pas)}\u00a0km`;
+}
+
 /** Centre moyen de points [lng, lat] (moyenne simple : suffisante pour des points d'un même pays). */
 export function centre(points: readonly [number, number][]): [number, number] {
   const n = points.length || 1;

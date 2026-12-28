@@ -85,14 +85,14 @@ export const UNIVERSITES: Universite[] = [
     nom: 'Université d’exemple AA',
     pays: 'AA',
     coordonnees: null,
-    moveOn: { places: { texte: 'Texte d’exemple', source: SOURCE }, gpa: null, tests: null, candidats: null },
+    moveOn: { programmes: null, places: { texte: 'Texte d’exemple', source: SOURCE }, gpa: null, tests: null, candidats: null },
   },
   {
     id: 'exemple-bb',
     nom: 'Université d’exemple BB',
     pays: 'BB',
     coordonnees: null,
-    moveOn: { places: null, gpa: null, tests: null, candidats: null },
+    moveOn: { programmes: null, places: null, gpa: null, tests: null, candidats: null },
   },
 ];
 

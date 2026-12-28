@@ -11,8 +11,9 @@ Montréal, tu vois où partir et quels cours y faire, et chaque chiffre mène à
 1. **Profil.** Programme, année d'admission, concentration.
 2. **Grille.** Ta grille de cheminement officielle, dessinée avec ses préalables. Tu coches ce qui est fait et ce que tu
    veux faire en échange ; les règles de Poly s'appliquent pendant que tu coches.
-3. **Université.** À partir de 12 crédits à faire en échange, le minimum de Poly : un globe, puis une fiche avec les places, la
-   moyenne exigée, les tests de langue et le nombre de candidats.
+3. **Université.** À partir de 12 crédits à faire en échange, le minimum de Poly : un globe, puis une fiche avec les programmes
+   que Poly y nomme, les places, la moyenne exigée, les tests de langue et le nombre de candidats. Une université dont les cours ne sont
+   pas sur le site ne se choisit pas : sa fiche dit pourquoi et propose les plus proches.
 4. **Correspondance.** Pour chaque cours, les cours d'accueil qui lui ressemblent, de l'équivalence élevée à la très faible, les
    notions couvertes, celles qui manquent, et le lien vers la description officielle. Tu retiens celui que tu veux.
 5. **Bilan.** Ton plan d'échange : cours retenus, crédits, sources et prochaine démarche, à imprimer, à enregistrer

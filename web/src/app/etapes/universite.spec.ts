@@ -3,8 +3,9 @@ import type { Universite } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
 import { GRILLE_LOURDE, UNIVERSITES } from '../../testing/donnees-exemple';
 import { type Depart, monter, texte } from '../../testing/monter';
-import { FICHIERS_EXEMPLE } from '../../testing/servir';
+import { EN_PANNE, FICHIERS_EXEMPLE } from '../../testing/servir';
 import { MessagesService } from '../commun/messages';
+import { GuideService } from '../parcours/guide';
 import { CLE_UNIVERSITE } from '../parcours/parcours';
 import { EtapeUniversite } from './universite';
 
@@ -89,7 +90,7 @@ describe('EtapeUniversite', () => {
     const { lignes } = await rendre({ fichiers });
     expect(lignes()[0]).toContain('BB');
     expect(lignes()[0]).toContain('1 équivalent sur 1');
-    expect(lignes()[1]).toContain('pas encore lue');
+    expect(lignes()[1]).toContain('sans cours');
   });
 
   it('dit, cours par cours, ce qui a une bonne équivalence dans l’université ouverte', async () => {
@@ -129,7 +130,7 @@ describe('EtapeUniversite', () => {
   it('ouvre la fiche par l’adresse, « Non disponible » pour ce que MoveOn ne dit pas', async () => {
     const { element } = await rendre({ adresse: 'fiche=exemple-bb' });
     expect(texte(element.querySelector('.fiche h2'))).toBe('Université d’exemple BB');
-    expect(element.querySelectorAll('.fiche dd.non-disponible')).toHaveLength(4);
+    expect(element.querySelectorAll('.fiche dd.non-disponible')).toHaveLength(5);
     expect(element.querySelector('.liste a[aria-current="true"]')?.textContent).toContain('BB');
   });
 
@@ -171,5 +172,137 @@ describe('EtapeUniversite', () => {
     expect(places()).toEqual(['Université d’exemple AA', 'Quatre', 'Trois']);
     await cliquer(element.querySelector<HTMLElement>('[aria-label="Passer avant : Quatre"]'));
     expect(places()).toEqual(['Quatre', 'Université d’exemple AA', 'Trois']);
+  });
+
+  describe('la liste des programmes de Poly', () => {
+    const { source } = UNIVERSITES[0].moveOn.places!;
+    /** La première université, avec les programmes que Poly y nomme. */
+    const nommant = (...noms: string[]): Universite[] => [{ ...universites[0], moveOn: { ...universites[0].moveOn, programmes: { noms, source } } }, universites[1]];
+    const ouvrir = (liste: Universite[], depart: Depart = {}) => rendre({ fichiers: { ...base, 'data/universites.json': liste }, adresse: 'fiche=exemple-aa', ...depart });
+    const choix = () => TestBed.inject(GuideService).choix();
+
+    it('se lit dans la fiche, en premier, avec le titre de Poly', async () => {
+      const { element } = await ouvrir(nommant('Génie civil', 'Génie des mines', 'Génie informatique'));
+      expect(texte(element.querySelector('.fiche dt'))).toBe('Programmes de génie offerts (à titre indicatif)');
+      expect(texte(element.querySelector('.fiche dd'))).toBe('Génie civil, des mines et informatique');
+    });
+
+    it('sans ton programme, « Choisir » pose la question avant de choisir', async () => {
+      const { element, cliquer, bouton } = await ouvrir(nommant('Génie civil', 'Génie informatique'));
+      await cliquer(bouton('En faire mon 1er choix'));
+      expect(choix()).toEqual([]);
+      expect(texte(element.querySelector('.question h3'))).toBe('Le programme d’exemple A n’est pas dans la liste de Poly');
+      expect(texte(element.querySelector('.question p'))).toBe('Elle nomme le génie informatique. Cette liste est indicative : demande à Poly avant de bâtir ton plan ici.');
+      expect(document.activeElement).toBe(element.querySelector('.question h3'));
+      expect(bouton('En faire mon 1er choix')).toBeNull();
+      await cliquer(bouton('Choisir quand même'));
+      expect(choix()).toEqual(['exemple-aa']);
+      expect(element.querySelector('.question')).toBeNull();
+      expect(texte(element.querySelector('.fiche .actions'))).toContain('Ton 1er choix');
+    });
+
+    it('« Annuler » ne choisit rien, et rend le focus au bouton', async () => {
+      const { element, cliquer, bouton } = await ouvrir(nommant('Génie civil'));
+      await cliquer(bouton('En faire mon 1er choix'));
+      expect(texte(element.querySelector('.question p'))).not.toContain('informatique');
+      await cliquer(bouton('Annuler'));
+      expect(choix()).toEqual([]);
+      expect(document.activeElement).toBe(bouton('En faire mon 1er choix'));
+    });
+
+    it('la question ne suit pas sur une autre fiche', async () => {
+      const { element, cliquer, bouton } = await ouvrir(nommant('Génie civil'));
+      await cliquer(bouton('En faire mon 1er choix'));
+      const [aa, bb] = ['AA', 'BB'].map((nom) => [...element.querySelectorAll<HTMLElement>('.col-liste .liste a')].find((a) => texte(a).includes(nom)));
+      await cliquer(bb);
+      expect(element.querySelector('.question')).toBeNull();
+      await cliquer(aa);
+      expect(element.querySelector('.question')).toBeNull();
+    });
+
+    it('avec ton programme, ou sans liste chez Poly, on choisit d’un clic', async () => {
+      const nomme = await ouvrir(nommant('Programme d’exemple A'));
+      await nomme.cliquer(nomme.bouton('En faire mon 1er choix'));
+      expect(choix()).toEqual(['exemple-aa']);
+      TestBed.resetTestingModule();
+      const sansListe = await ouvrir(universites);
+      await sansListe.cliquer(sansListe.bouton('En faire mon 1er choix'));
+      expect(choix()).toEqual(['exemple-aa']);
+    });
+
+    it('pose aussi la question avant de remplacer un des trois choix', async () => {
+      const [aa, bb] = nommant('Génie civil');
+      const quatre = [aa, bb, { ...bb, id: 'u3', nom: 'Trois' }, { ...bb, id: 'u4', nom: 'Quatre' }];
+      const { cliquer, bouton } = await ouvrir(quatre, { universite: 'exemple-bb', ailleurs: { 'exemple-bb': {}, u3: {}, u4: {} } });
+      await cliquer(bouton('2e Trois'));
+      expect(choix()).toEqual(['exemple-bb', 'u3', 'u4']);
+      await cliquer(bouton('Annuler'));
+      expect(document.activeElement).toBe(bouton('2e Trois'));
+      await cliquer(bouton('2e Trois'));
+      await cliquer(bouton('Choisir quand même'));
+      expect(choix()).toEqual(['exemple-bb', 'exemple-aa', 'u4']);
+    });
+  });
+
+  describe('une université sans cours sur le site', () => {
+    const lieu = (lat: number, lng: number) => ({ lat, lng, source: UNIVERSITES[0].moveOn.places!.source });
+    const placees: Universite[] = [
+      { ...UNIVERSITES[0], pays: 'KR', coordonnees: lieu(37.5, 127) },
+      { ...UNIVERSITES[1], coordonnees: lieu(35.7, 139.7) },
+      { ...UNIVERSITES[1], id: 'pres', nom: 'Tout près', coordonnees: lieu(37.51, 127.01) },
+      { ...UNIVERSITES[1], id: 'sans-equivalent', nom: 'Sans équivalent', coordonnees: lieu(37.5, 127) },
+      { ...UNIVERSITES[1], id: 'loin', nom: 'Loin', coordonnees: lieu(48.8, 2.3) },
+      { ...UNIVERSITES[1], id: 'plus-loin', nom: 'Plus loin', coordonnees: lieu(-33, -70) },
+      { ...UNIVERSITES[1], id: 'nulle-part', nom: 'Nulle part' },
+    ];
+    const lue = { cours: 9, sigles: ['EXM1000'] };
+    const couverture = { ...fichiers['data/couverture.json'], 'exemple-bb': lue, pres: lue, 'sans-equivalent': { cours: 9, sigles: [] }, loin: lue, 'plus-loin': lue, 'nulle-part': lue };
+    const ouvrir = (depart: Depart = {}) => rendre({ fichiers: { ...base, 'data/universites.json': placees, 'data/couverture.json': couverture }, adresse: 'fiche=exemple-aa', ...depart });
+
+    it('ne se choisit pas, et dit pourquoi', async () => {
+      const { element, bouton } = await ouvrir();
+      expect(bouton('En faire mon')).toBeNull();
+      expect(texte(element.querySelector('.refus h3'))).toBe('Tu ne peux pas la choisir');
+      expect(texte(element.querySelector('.refus'))).toContain('Il te faut 12 crédits de cours, et les siens ne sont pas sur le site.');
+      expect(texte(element.querySelector('.refus'))).toContain('Raison d’exemple.');
+      expect(element.querySelector('.fiche .sigles')).toBeNull();
+    });
+
+    it('mène aux trois plus proches où tu as tes 12 crédits', async () => {
+      const { element, cliquer } = await ouvrir();
+      const proches = () => [...element.querySelectorAll<HTMLElement>('.proches a')];
+      expect(proches().map(texte)).toEqual([
+        'Tout près Barbade, à moins de 10 km 1 équivalent sur 1',
+        'Université d’exemple BB Barbade, à 1 200 km 1 équivalent sur 1',
+        'Loin Barbade, à 9 000 km 1 équivalent sur 1',
+      ]);
+      await cliquer(proches()[1]);
+      expect(texte(element.querySelector('.fiche h2'))).toBe('Université d’exemple BB');
+    });
+
+    it('ne propose pas une université déjà choisie', async () => {
+      const { element } = await ouvrir({ universite: 'pres' });
+      expect([...element.querySelectorAll('.proches .nom')].map(texte)).toEqual(['Université d’exemple BB', 'Loin', 'Plus loin']);
+    });
+
+    it('déjà choisie, elle se retire, et le reste est expliqué', async () => {
+      const { element, cliquer, bouton } = await ouvrir({ universite: 'exemple-aa' });
+      expect(texte(element.querySelector('.refus h3'))).toBe('Aucun cours à choisir ici');
+      await cliquer(bouton('Retirer de mes choix'));
+      expect(TestBed.inject(GuideService).choix()).toEqual([]);
+    });
+
+    it('trois choix faits : elle ne prend la place d’aucun, et ne s’essaie pas', async () => {
+      const { element, bouton } = await ouvrir({ universite: 'exemple-bb', ailleurs: { 'exemple-bb': {}, pres: {}, loin: {} } });
+      expect(element.querySelector('.remplacer')).toBeNull();
+      expect(bouton('Regarder ses cours')).toBeNull();
+      expect(element.querySelector('.refus')).not.toBeNull();
+    });
+
+    it('tant qu’on ne sait pas quelles universités ont des cours, rien n’est bloqué', async () => {
+      const { element, bouton } = await ouvrir({ fichiers: { ...base, 'data/universites.json': placees, 'data/couverture.json': EN_PANNE } });
+      expect(element.querySelector('.refus')).toBeNull();
+      expect(bouton('En faire mon 1er choix')).not.toBeNull();
+    });
   });
 });

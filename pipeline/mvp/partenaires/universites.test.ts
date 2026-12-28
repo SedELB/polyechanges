@@ -37,6 +37,17 @@ describe('universités partenaires (data/mvp/partenaires.json)', () => {
     expect(kaist.moveOn.tests?.texte).toMatch(/^Oui : TOEFL IBT 80/);
   });
 
+  it('dit quels programmes de génie Poly nomme dans chaque université, avec la source', () => {
+    const nommes = universites.filter((u) => u.moveOn.programmes);
+    expect(nommes).toHaveLength(104);
+    expect(nommes.filter((u) => u.moveOn.programmes!.noms.includes('Génie logiciel'))).toHaveLength(49);
+    expect(universites.find((u) => u.id === 'rheinisch-westfalische-technische-hochschule-aachen-de')?.moveOn.programmes).toEqual({
+      noms: ['Génie civil'],
+      source: { url: 'https://polymtl.adv-pub.moveonca.com/ap-dashboard/admin-ajax.php', consulteLe: '2026-11-25T18:41:38.357Z' },
+    });
+    expect(universites.find((u) => u.id === 'aalto-university-fi')?.moveOn.programmes).toBeNull();
+  });
+
   it('ne reprend rien de nominatif (ni contact ni commentaires)', () => {
     const texte = JSON.stringify(universites);
     expect(texte).not.toMatch(/exchangeContact|Contact|comments|Dernière mise à jour|@|mailto/);
@@ -44,7 +55,7 @@ describe('universités partenaires (data/mvp/partenaires.json)', () => {
   });
 
   it('refuse un texte MoveOn sans source', () => {
-    const brut = [{ id: 'x-kr', name: 'X', countryCode: 'KR', lat: null, lng: null, exchange: { places: '1 place', applications: null, gpa: null, languageRequirements: null }, provenance: {} }];
+    const brut = [{ id: 'x-kr', name: 'X', countryCode: 'KR', lat: null, lng: null, exchange: { places: '1 place', applications: null, gpa: null, languageRequirements: null, programs: null }, provenance: {} }];
     expect(() => versUniversites(brut)).toThrow(/sans source/);
   });
 });

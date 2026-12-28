@@ -49,6 +49,8 @@ navigateur :
   `{ type: 'cours', sigles }` est respectée par l'un de ses sigles (« ou ») ; `{ type: 'credits', credits }` est un
   préalable en crédits (« PRE : 55 crédits »).
 - `Grille.sectionsVides[].credits` : le nombre que donne le PDF, `null` s'il n'en donne pas.
+- `Universite.moveOn.programmes` : `{ noms, source }`, les programmes de génie que Poly nomme pour cette université, « à titre
+  indicatif », dans son ordre ; `null` si MoveOn n'a pas de liste. Une absence n'est pas un refus.
 - `Universite.moveOn` : `places`, `gpa`, `tests` (exigences linguistiques), `candidats`, chacun
   `{ texte, source }` repris tel quel (avec ses années), ou `null` si MoveOn ne le publie pas. Rien de nominatif.
 - `Correspondance.pourcentage` = notions couvertes ÷ notions du cours de Poly × 100, non arrondi ; c'est une

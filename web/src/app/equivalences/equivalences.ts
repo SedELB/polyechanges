@@ -272,6 +272,7 @@ export class Equivalences {
   protected choisir(g: { id: string; nom: string }, c: CoursPolyResume): void {
     const deja = this.choisie(g.id);
     if (!deja) {
+      if (this.guide.arreter(g.id)) return;
       this.messages.dire(`${g.nom} choisie`, this.guide.choisir(g.id));
     }
     if (this.dansLeParcours(c)) void this.routeur.navigate(['/correspondance'], { queryParams: { cours: c.sigle } });

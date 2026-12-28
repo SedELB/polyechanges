@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, linkedSignal, signal, untracked, viewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, effect, ElementRef, inject, Injector, linkedSignal, signal, untracked, viewChild, viewChildren } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { type FicheMoveOn, jamaisAuContrat, type Universite } from '@shared/mvp';
+import { CHARGE_ECHANGE, type FicheMoveOn, jamaisAuContrat, type TexteSource, type Universite } from '@shared/mvp';
 import { map } from 'rxjs';
 import { Combo, type OptionCombo } from '../commun/combo';
 import { EtatLecture } from '../commun/etat-lecture';
@@ -11,14 +11,23 @@ import { MessagesService } from '../commun/messages';
 import { PAR_PAGE, Pages, tranche } from '../commun/pages';
 import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
+import { programmesEnClair } from '../commun/texte';
 import { Compteur } from '../mouvement/compteur';
 import { Fluide } from '../mouvement/fluide';
+import { Souple } from '../mouvement/souple';
 import { DossierService, nomPays } from '../parcours/dossier';
 import { GuideService, RANGS } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
+import { distanceKm, enKm } from '../universite/geo';
 import { Globe } from '../universite/globe';
 import { MesChoix } from '../universite/mes-choix';
 import { AVANCE } from '../voyage/plan';
+
+/** Le programme de Poly le plus proche du génie logiciel : la question le dit quand la liste le nomme. */
+const VOISIN = 'Génie informatique';
+const TITRE_PROGRAMMES = 'Programmes de génie offerts (à titre indicatif)';
+/** Combien d'universités proposer à la place d'une qui n'a pas de cours. */
+const PROCHES = 3;
 
 /**
  * Étape 3 : choix de l'université. À gauche les filtres et la liste, au milieu le globe, à droite la fiche MoveOn. Elle
@@ -26,7 +35,7 @@ import { AVANCE } from '../voyage/plan';
  */
 @Component({
   selector: 'app-universite',
-  imports: [RouterLink, Combo, Compteur, EtatLecture, Fluide, Icone, MesChoix, Pages, SourceLien, Suite, Globe],
+  imports: [RouterLink, Combo, Compteur, EtatLecture, Fluide, Icone, MesChoix, Pages, SourceLien, Souple, Suite, Globe],
   templateUrl: './universite.html',
   styleUrl: './universite.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -127,7 +136,35 @@ export class EtapeUniversite {
   /** L'université sous le curseur dans la liste, montrée sur le globe. */
   protected readonly visee = signal<string | null>(null);
 
+  /** Le choix attend une réponse : Poly n'a pas nommé le programme de l'étudiant pour cette université. */
+  protected readonly question = computed(() => {
+    const u = this.fiche();
+    const programme = this.dossier.programme()?.nom;
+    if (!u || !programme || this.guide.aConfirmer() !== u.id) return null;
+    const voisin = programme !== VOISIN && (u.moveOn.programmes?.noms.includes(VOISIN) ?? false);
+    return { programme: minuscule(programme), voisin: voisin ? minuscule(VOISIN) : null };
+  });
+  /** Le choix dont elle prendra la place, quand les trois sont faits. */
+  private ancienne: string | null = null;
+
+  /** Les plus proches où l'étudiant peut faire ses 12 crédits, pour repartir d'une université sans cours. */
+  protected readonly proches = computed(() => {
+    const u = this.fiche();
+    const ici = u?.coordonnees;
+    if (!ici || !this.dossier.sansCours(u.id)) return [];
+    return this.dossier
+      .universites()
+      .flatMap((v) => (v.coordonnees && !this.choisie(v.id) && this.dossier.creditsPossibles(v.id) >= this.charge.min ? [{ u: v, km: distanceKm(ici, v.coordonnees) }] : []))
+      .sort((a, b) => a.km - b.km)
+      .slice(0, PROCHES);
+  });
+
+  protected readonly charge = CHARGE_ECHANGE;
+  protected readonly enKm = enKm;
   protected readonly nomPays = nomPays;
+  private readonly injecteur = inject(Injector);
+  private readonly titreQuestion = viewChild<ElementRef<HTMLElement>>('titreQuestion');
+  private readonly boutonsChoisir = viewChildren<ElementRef<HTMLElement>>('choix');
   private readonly titreFiche = viewChild<ElementRef<HTMLElement>>('titreFiche');
   private derniere: string | null = null;
 
@@ -142,6 +179,41 @@ export class EtapeUniversite {
         this.derniere = titre ? id : this.derniere;
       });
     });
+    // La question reçoit le focus en arrivant ; elle ne suit ni sur une autre fiche, ni sur un autre écran.
+    effect(() => this.titreQuestion()?.nativeElement.focus());
+    effect(() => {
+      const id = this.fiche()?.id;
+      untracked(() => {
+        if (this.guide.aConfirmer() !== id) this.oublierQuestion();
+      });
+    });
+    inject(DestroyRef).onDestroy(() => this.oublierQuestion());
+  }
+
+  private oublierQuestion(): void {
+    this.guide.aConfirmer.set(null);
+    this.ancienne = null;
+  }
+
+  /** Vrai si le choix attend une réponse : elle se donne sur place. */
+  private demander(id: string, ancienne: string | null): boolean {
+    if (this.guide.aConfirmer() === id || !this.dossier.programmeAbsent(id)) return false;
+    this.ancienne = ancienne;
+    this.guide.aConfirmer.set(id);
+    return true;
+  }
+
+  protected choisirQuandMeme(id: string, nom: string): void {
+    if (this.ancienne) this.remplacer(this.ancienne, id, nom);
+    else this.choisir(id, nom);
+    this.oublierQuestion();
+  }
+
+  /** Rien n'est choisi : le focus revient au bouton d'où l'on vient. */
+  protected renoncer(): void {
+    const i = this.ancienne ? this.guide.choix().indexOf(this.ancienne) : 0;
+    this.oublierQuestion();
+    afterNextRender(() => (this.boutonsChoisir()[i] ?? this.titreFiche())?.nativeElement.focus(), { injector: this.injecteur });
   }
 
   /** Cours qui ont un équivalent là-bas ; -1 quand les cours de l'université ne sont pas lus. */
@@ -177,9 +249,16 @@ export class EtapeUniversite {
     return premiere && sources.every((s) => s.url === premiere.url && s.consulteLe.slice(0, 10) === premiere.consulteLe.slice(0, 10)) ? premiere : null;
   });
 
-  /** Les quatre faits de la fiche, dans l'ordre du cahier. */
-  protected faits(m: FicheMoveOn) {
+  /** Les faits de la fiche : les programmes d'abord, puis l'ordre du cahier. `fort` : le mot du programme de l'étudiant, s'il est nommé. */
+  protected faits(m: FicheMoveOn): { titre: string; valeur: TexteSource | null; fort?: string }[] {
+    const p = m.programmes;
+    const programme = this.dossier.programme()?.nom ?? '';
     return [
+      {
+        titre: TITRE_PROGRAMMES,
+        valeur: p && { texte: programmesEnClair(p.noms), source: p.source },
+        ...(p?.noms.includes(programme) && { fort: programme.replace(/^Génie /, '') }),
+      },
       { titre: 'Nombre de places', valeur: m.places },
       { titre: 'GPA minimum', valeur: m.gpa },
       { titre: 'Tests préalables requis (exigences linguistiques)', valeur: m.tests },
@@ -202,6 +281,7 @@ export class EtapeUniversite {
 
   /** Le choix se fait ici, et on y reste : la ligne se trace, et « Suivant » mène aux cours quand on veut. */
   protected choisir(id: string, nom: string): void {
+    if (this.demander(id, null)) return;
     const annuler = this.guide.choisir(id);
     const rang = this.guide.rang(id);
     // La fiche reste ouverte ; `?choix=2` a trouvé son université : la suite est ses cours, pas le bilan.
@@ -220,6 +300,7 @@ export class EtapeUniversite {
   }
 
   protected remplacer(ancienne: string, id: string, nom: string): void {
+    if (this.demander(id, ancienne)) return;
     const rang = this.guide.rang(ancienne);
     this.messages.dire(`${nom} : ${rang} choix`, this.guide.remplacer(ancienne, id));
     this.titreFiche()?.nativeElement.focus();
@@ -231,3 +312,5 @@ export class EtapeUniversite {
     this.titreFiche()?.nativeElement.focus();
   }
 }
+
+const minuscule = (t: string): string => t.charAt(0).toLowerCase() + t.slice(1);

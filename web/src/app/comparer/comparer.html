@@ -121,6 +121,8 @@
                   <div class="gestes">
                     @if (choisie(u.id)) {
                       <span class="succes avec-icone valide-anime"><app-icone nom="valide" [taille]="20" />{{ guide.rang(u.id) ? guide.rang(u.id) + ' choix' : 'À l’essai' }}</span>
+                    } @else if (!dossier.avantUniversite() && dossier.sansCours(u.id)) {
+                      <a class="bouton" routerLink="/universite" [queryParams]="{ fiche: u.id }">Voir sa fiche<span class="visuellement-cache"> : {{ u.nom }}</span></a>
                     } @else if (!dossier.avantUniversite() && !guide.place()) {
                       <a class="bouton" routerLink="/universite" [queryParams]="{ fiche: u.id }">Remplacer un choix<span class="visuellement-cache"> par {{ u.nom }}</span></a>
                     } @else if (!dossier.avantUniversite()) {

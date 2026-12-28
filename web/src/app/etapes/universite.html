@@ -60,7 +60,9 @@
                     <span class="detail">{{ nomPays(u.pays) }}{{ u.coordonnees ? '' : ', pas sur le globe' }}</span>
                   </span>
                   <span class="compte">
-                    @if (nombre(u.id) < 0) {
+                    @if (dossier.sansCours(u.id)) {
+                      <span class="detail">sans cours</span>
+                    } @else if (nombre(u.id) < 0) {
                       <span class="detail">pas encore lue</span>
                     } @else {
                       <span class="detail">{{ phraseVoulus(u.id) }}</span>
@@ -88,75 +90,120 @@
               <h2 #titreFiche tabindex="-1">{{ u.nom }}</h2>
               <p class="secondaire">{{ nomPays(u.pays) }}</p>
             </div>
-            @if (guide.rang(u.id); as r) {
-              <div class="actions">
-                <span class="choisie succes"><app-icone nom="valide" [taille]="20" />Ton {{ r }} choix</span>
-                @if (guide.modifiable()) {
-                  <button type="button" class="bouton" (click)="retirer(u.id, u.nom)">Retirer de mes choix</button>
-                }
-              </div>
-            } @else if (guide.place()) {
-              <div class="actions">
-                <button type="button" class="bouton principal" (click)="choisir(u.id, u.nom)">En faire mon {{ prochain() }} choix</button>
-                @if (guide.choix().length > 0) {
-                  <a class="bouton" routerLink="/comparer" [queryParams]="{ u: aComparer(u.id) }">Comparer à {{ guide.choix().length > 1 ? 'mes choix' : 'mon choix' }}</a>
-                }
-              </div>
-            } @else {
-              <!-- Les trois places sont prises : on dit ce que devient une quatrième, au lieu de la laisser s'ajouter en silence. -->
-              <section class="remplacer" aria-labelledby="remplacer">
-                @if (guide.modifiable()) {
-                  <h3 id="remplacer">Tes trois choix sont faits. La mettre à la place de&nbsp;:</h3>
-                  <ul>
-                    @for (c of guide.universites(); track c.id) {
-                      @if (c.rang) {
-                        <li>
-                          <button type="button" class="bouton" (click)="remplacer(c.id, u.id, u.nom)"><strong>{{ c.rang }}</strong> {{ c.nom }}</button>
-                        </li>
-                      }
-                    }
-                  </ul>
-                }
-                <p class="petit">
-                  @if (choisie(u.id)) {
-                    À l’essai&nbsp;: elle n’ira pas dans ta demande.
-                  } @else {
-                    <button type="button" class="lien" (click)="essayer(u.id, u.nom)">Regarder ses cours sans la choisir</button>&nbsp;: elle n’ira pas dans ta demande.
+            <!-- Tout ce qui décide du choix, d'un état à l'autre : le bloc change de hauteur sans sauter. -->
+            <div class="decision" appSouple>
+              @if (guide.rang(u.id); as r) {
+                <div class="actions">
+                  <span class="choisie succes"><app-icone nom="valide" [taille]="20" />Ton {{ r }} choix</span>
+                  @if (guide.modifiable()) {
+                    <button type="button" class="bouton" (click)="retirer(u.id, u.nom)">Retirer de mes choix</button>
                   }
-                  <a routerLink="/comparer" [queryParams]="{ u: aComparer(u.id) }">Comparer aux trois autres</a>
-                </p>
-              </section>
-            }
-            <section aria-labelledby="equivalents-ici">
-              <h3 id="equivalents-ici">Tes cours à faire en échange</h3>
-              @if (equivalents(); as e) {
-                <p>
-                  <strong>{{ e.trouves }} sur {{ e.cours.length }}</strong> {{ e.trouves > 1 ? 'ont' : 'a' }} une bonne équivalence ici.
-                </p>
-                <ul class="sigles">
-                  @for (c of e.cours; track c.sigle) {
-                    <li [class.trouve]="c.trouve" [style.--i]="$index">
-                      <strong>{{ c.sigle }}</strong>
-                      @if (c.trouve) {
-                        <app-icone nom="valide" [taille]="16" />
-                        <span class="visuellement-cache">bonne équivalence</span>
-                      } @else {
-                        <span class="petit">faible</span>
+                </div>
+              }
+              @if (dossier.sansCours(u.id)) {
+                <section class="refus" aria-labelledby="refus">
+                  <h3 id="refus">{{ choisie(u.id) ? 'Aucun cours à choisir ici' : 'Tu ne peux pas la choisir' }}</h3>
+                  <p>Il te faut {{ charge.min }} crédits de cours, et les siens ne sont pas sur le site.</p>
+                  <p class="petit secondaire">{{ dossier.raisonNonLue(u.id) ?? 'Ses cours ne sont pas encore lus.' }}</p>
+                </section>
+              } @else if (guide.rang(u.id) || !dossier.couvertureLue()) {
+                <!-- Déjà choisie, ou on ne sait pas encore si elle a des cours. -->
+              } @else if (question(); as q) {
+                <section class="question" aria-labelledby="question">
+                  <h3 id="question" #titreQuestion data-question tabindex="-1">Le {{ q.programme }} n’est pas dans la liste de Poly</h3>
+                  <p>{{ q.voisin ? 'Elle nomme le ' + q.voisin + '. ' : '' }}Cette liste est indicative&nbsp;: demande à Poly avant de bâtir ton plan ici.</p>
+                  <div class="actions">
+                    <button type="button" class="bouton" (click)="choisirQuandMeme(u.id, u.nom)">Choisir quand même</button>
+                    <button type="button" class="bouton" (click)="renoncer()">Annuler</button>
+                  </div>
+                </section>
+              } @else if (guide.place()) {
+                <div class="actions">
+                  <button #choix type="button" class="bouton principal" (click)="choisir(u.id, u.nom)">En faire mon {{ prochain() }} choix</button>
+                  @if (guide.choix().length > 0) {
+                    <a class="bouton" routerLink="/comparer" [queryParams]="{ u: aComparer(u.id) }">Comparer à {{ guide.choix().length > 1 ? 'mes choix' : 'mon choix' }}</a>
+                  }
+                </div>
+              } @else {
+                <!-- Les trois places sont prises : on dit ce que devient une quatrième, au lieu de la laisser s'ajouter en silence. -->
+                <section class="remplacer" aria-labelledby="remplacer">
+                  @if (guide.modifiable()) {
+                    <h3 id="remplacer">Tes trois choix sont faits. La mettre à la place de&nbsp;:</h3>
+                    <ul>
+                      @for (c of guide.universites(); track c.id) {
+                        @if (c.rang) {
+                          <li>
+                            <button #choix type="button" class="bouton" (click)="remplacer(c.id, u.id, u.nom)"><strong>{{ c.rang }}</strong> {{ c.nom }}</button>
+                          </li>
+                        }
                       }
+                    </ul>
+                  }
+                  <p class="petit">
+                    @if (choisie(u.id)) {
+                      À l’essai&nbsp;: elle n’ira pas dans ta demande.
+                    } @else {
+                      <button type="button" class="lien" (click)="essayer(u.id, u.nom)">Regarder ses cours sans la choisir</button>&nbsp;: elle n’ira pas dans ta demande.
+                    }
+                    <a routerLink="/comparer" [queryParams]="{ u: aComparer(u.id) }">Comparer aux trois autres</a>
+                  </p>
+                </section>
+              }
+            </div>
+            @if (proches().length > 0) {
+              <section aria-labelledby="proches">
+                <h3 id="proches">Les plus proches où tu as tes {{ charge.min }} crédits</h3>
+                <ul class="liste proches">
+                  @for (p of proches(); track p.u.id) {
+                    <li>
+                      <a routerLink="." [queryParams]="{ fiche: p.u.id }" queryParamsHandling="merge">
+                        <span>
+                          <span class="nom">{{ p.u.nom }}</span>
+                          <span class="detail">{{ nomPays(p.u.pays) }}, à {{ enKm(p.km) }}</span>
+                        </span>
+                        <span class="compte"><span class="detail">{{ phraseVoulus(p.u.id) }}</span></span>
+                      </a>
                     </li>
                   }
                 </ul>
-              } @else {
-                <p class="secondaire">{{ dossier.raisonNonLue(u.id) ?? 'Les cours de cette université ne sont pas encore lus, donc pas comparés.' }}</p>
-              }
-            </section>
+              </section>
+            }
+            @if (!dossier.sansCours(u.id)) {
+              <section aria-labelledby="equivalents-ici">
+                <h3 id="equivalents-ici">Tes cours à faire en échange</h3>
+                @if (equivalents(); as e) {
+                  <p>
+                    <strong>{{ e.trouves }} sur {{ e.cours.length }}</strong> {{ e.trouves > 1 ? 'ont' : 'a' }} une bonne équivalence ici.
+                  </p>
+                  <ul class="sigles">
+                    @for (c of e.cours; track c.sigle) {
+                      <li [class.trouve]="c.trouve" [style.--i]="$index">
+                        <strong>{{ c.sigle }}</strong>
+                        @if (c.trouve) {
+                          <app-icone nom="valide" [taille]="16" />
+                          <span class="visuellement-cache">bonne équivalence</span>
+                        } @else {
+                          <span class="petit">faible</span>
+                        }
+                      </li>
+                    }
+                  </ul>
+                } @else {
+                  <p class="secondaire">Les cours de cette université ne sont pas encore lus, donc pas comparés.</p>
+                }
+              </section>
+            }
             <dl>
               @for (f of faits(u.moveOn); track f.titre) {
                 <div [class.long]="(f.valeur?.texte?.length ?? 0) > 80">
                   <dt>{{ f.titre }}</dt>
                   @if (f.valeur; as v) {
                     <dd>
-                      <span class="texte-moveon">{{ v.texte }}</span>
+                      @if (f.fort; as mot) {
+                        <span class="texte-moveon">{{ v.texte.split(mot)[0] }}<strong>{{ mot }}</strong>{{ v.texte.split(mot)[1] }}</span>
+                      } @else {
+                        <span class="texte-moveon">{{ v.texte }}</span>
+                      }
                       @if (!sourceCommune()) {
                         <app-source [source]="v.source" />
                       }

@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { describe, expect, it } from 'vitest';
-import { abrege, CORRESPONDANCES } from '../../testing/donnees-exemple';
+import { abrege, CORRESPONDANCES, UNIVERSITES } from '../../testing/donnees-exemple';
 import { CLE_EXEMPLE, type Depart, monter, texte } from '../../testing/monter';
 import { FICHIERS_LOURDS as lourds } from '../../testing/servir';
 import { MessagesService } from '../commun/messages';
@@ -38,6 +38,22 @@ describe('le parcours guidé', () => {
     await m.attendre();
     expect(adresse()).toBe('/?fiche=exemple-aa');
     expect(guide().choix()).toEqual([]);
+  });
+
+  it('la question d’avant choix ne se pose que pour un nouveau choix : pas pour un choix déjà fait, ni sans place', async () => {
+    const [aa, bb] = UNIVERSITES;
+    const nommant = { ...bb, moveOn: { ...bb.moveOn, programmes: { noms: ['Génie civil'], source: aa.moveOn.places!.source } } };
+    const fichiers = { ...lourds, 'data/universites.json': [aa, nommant] };
+    await monter(EtapeUniversite, { aFaireEnEchange: ['EXM1000'], fichiers, universite: 'exemple-aa', ailleurs: { 'exemple-aa': {}, 'exemple-bb': {} } });
+    expect(guide().arreter('exemple-bb')).toBe(false);
+    TestBed.resetTestingModule();
+    const m = await monter(EtapeUniversite, { aFaireEnEchange: ['EXM1000'], fichiers, universite: 'u1', ailleurs: { u1: {}, u2: {}, u3: {} } });
+    expect(guide().arreter('exemple-bb')).toBe(false);
+    guide().retirer('u3');
+    expect(guide().arreter('exemple-bb')).toBe(true);
+    await m.attendre();
+    expect(adresse()).toBe('/universite?fiche=exemple-bb');
+    expect(guide().aConfirmer()).toBe('exemple-bb');
   });
 
   it('sans compte, garde plusieurs universités choisies de suite, trois au plus, et chacune s’annule', async () => {
