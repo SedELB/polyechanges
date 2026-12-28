@@ -12,12 +12,18 @@ export function compteNotions(notions: readonly Notion[]): string {
 }
 
 /**
- * Les notions du cours de Poly en une rangée de points, toujours dans le même ordre : deux cours se comparent d'un coup d'œil.
+ * Les trouvées d'abord, celles à vérifier à la fin. Dans chaque groupe, l'ordre reste celui de la description de Poly : il ne dit ni
+ * importance ni progression, donc le mélange ne faisait que des trous. La bande et la ligne l'ont en commun, point pour point.
+ */
+const ranger = (notions: readonly Notion[]): Notion[] => [...notions.filter((n) => n.trouvee), ...notions.filter((n) => !n.trouvee)];
+
+/**
+ * Les notions du cours de Poly en une rangée de points, les pleins d'abord : deux cours se comparent d'un coup d'œil.
  * Plein : trouvée ; vide : à vérifier. Dans le `summary` d'un bloc `appDeplie`, elle devient la ligne (`Ligne`) à l'ouverture.
  */
 @Component({
   selector: 'app-bande',
-  template: `<span class="points" aria-hidden="true">@for (n of notions(); track $index) {<i [class.a-verifier]="!n.trouvee"></i>}</span
+  template: `<span class="points" aria-hidden="true">@for (n of rangees(); track $index) {<i [class.a-verifier]="!n.trouvee"></i>}</span
     ><span class="compte-notions petit secondaire">{{ compte() }}</span>`,
   styles: `
     /* En ligne : le soulignement du titre survolé s'arrête au titre. */
@@ -58,6 +64,7 @@ export function compteNotions(notions: readonly Notion[]): string {
 })
 export class Bande {
   readonly notions = input.required<readonly Notion[]>();
+  protected readonly rangees = computed(() => ranger(this.notions()));
   protected readonly compte = computed(() => compteNotions(this.notions()));
 }
 
@@ -65,7 +72,7 @@ export class Bande {
 @Component({
   selector: 'app-ligne',
   template: `<ol>
-    @for (n of notions(); track $index) {
+    @for (n of rangees(); track $index) {
       <li [class.a-verifier]="!n.trouvee">
         <i aria-hidden="true"></i><span class="nom">{{ n.libelle }}@if (!n.trouvee) {<span class="petit"> (à vérifier)</span>}</span>
       </li>
@@ -127,6 +134,7 @@ export class Bande {
 })
 export class Ligne {
   readonly notions = input.required<readonly Notion[]>();
+  protected readonly rangees = computed(() => ranger(this.notions()));
 }
 
 /** Le calcul soutient-il l'avis des juges ? Seulement pour une équivalence élevée ou moyenne. */

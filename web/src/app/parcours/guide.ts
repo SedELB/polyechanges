@@ -1,13 +1,12 @@
 import { DOCUMENT } from '@angular/common';
-import { computed, effect, Injectable, inject, signal, untracked } from '@angular/core';
-import { type CanActivateFn, NavigationStart, Router } from '@angular/router';
+import { computed, effect, Injectable, inject, linkedSignal, type Signal, signal, untracked } from '@angular/core';
+import { type CanActivateFn, Router } from '@angular/router';
 import { CHARGE_ECHANGE } from '@shared/mvp';
 import { MessagesService } from '../commun/messages';
 import { CompteService } from '../compte/compte';
 import { MAX_CHOIX } from '../compte/modele';
 import type { DossiersService } from '../demande/dossiers';
 import { ETAPES } from '../etapes/etapes';
-import { MouvementService } from '../mouvement/mouvement';
 import { AVANCE } from '../voyage/plan';
 import { DossierService } from './dossier';
 import { ParcoursService } from './parcours';
@@ -16,8 +15,6 @@ export const CLE_ETAPE = 'polyechanges.etape';
 export const RANGS = ['1er', '2e', '3e'];
 /** Les étapes qui parlent d'une seule université à la fois. */
 export const PAR_UNIVERSITE = ['/correspondance', '/dossier'];
-/** Une fenêtre, un menu ou une aide que la personne vient d'ouvrir ; pas une infobulle, qui s'ouvre au survol. */
-const OUVERT = 'dialog[open], .panneau:popover-open';
 
 const cheminDe = (url: string): string => url.split(/[?#]/)[0];
 const numero = (url: string): number => ETAPES.findIndex((e) => `/${e.chemin}` === cheminDe(url));
@@ -43,7 +40,6 @@ export class GuideService {
   private readonly compte = inject(CompteService);
   private readonly messages = inject(MessagesService);
   private readonly routeur = inject(Router);
-  private readonly mouvement = inject(MouvementService);
   private readonly document = inject(DOCUMENT);
   private readonly stockage = this.document.defaultView?.localStorage ?? null;
 
@@ -83,15 +79,18 @@ export class GuideService {
   /** Vrai dès que l'étudiant a choisi un programme ou fait une étape : avant, seul « Commencer » ouvre le parcours. */
   readonly entame = computed(() => this.parcours.profil().programme !== null || this.dossier.faites().size > 0);
   /** Les étapes faites ; toutes, quand tous les dossiers sont prêts. Une étape qui s'est refermée ne compte plus : ses choix restent gardés. */
-  readonly faites = computed(
+  readonly faites = this.enAttendantLaGrille<ReadonlySet<string>>(
     () => new Set(this.fini() ? ETAPES.map((e) => e.chemin) : [...this.dossier.faites()].filter((chemin) => !this.fermees().has(chemin))),
+    (avant) => new Set([...avant, 'profil']),
   );
 
   /**
    * Les étapes pas encore ouvertes, et ce qu'elles attendent : chacune s'ouvre quand celle d'avant est finie. Tant que la grille n'est
-   * pas lue, on ne ferme rien ; une demande déposée se relit en entier.
+   * pas lue, rien ne change (à la première visite, rien n'est fermé) ; une demande déposée se relit en entier.
    */
-  readonly fermees = computed<ReadonlyMap<string, string>>(() => {
+  readonly fermees = this.enAttendantLaGrille<ReadonlyMap<string, string>>(() => this.attentes(), (avant) => new Map([...avant].filter(([chemin]) => chemin !== 'grille')));
+
+  private attentes(): ReadonlyMap<string, string> {
     const grille = this.parcours.cleGrille() !== null;
     if (grille && (!this.dossier.grille() || !this.modifiable() || this.fini())) return new Map();
     const faites = this.dossier.faites();
@@ -105,7 +104,19 @@ export class GuideService {
     ];
     const premiere = attentes.findIndex(([, prete]) => !prete);
     return new Map(premiere < 0 ? [] : attentes.slice(premiere).map(([chemin, , raison]) => [chemin, raison]));
-  });
+  }
+
+  /**
+   * Un état des étapes qui ne clignote pas : pendant qu'une autre grille se lit, celui d'avant reste. Sans cela, les cadenas s'ouvrent
+   * et se referment à chaque concentration choisie.
+   */
+  private enAttendantLaGrille<T>(lire: () => T, garder: (avant: T) => T): Signal<T> {
+    return linkedSignal<{ attend: boolean; valeur: T }, T>({
+      source: () => ({ attend: this.parcours.cleGrille() !== null && !this.dossier.grille(), valeur: lire() }),
+      computation: ({ attend, valeur }, avant) => (attend && avant ? garder(avant.value) : valeur),
+    });
+  }
+
   /** La première étape à finir ; toujours ouverte. */
   readonly aFinir = computed(() => ETAPES.find((e) => !this.faites().has(e.chemin)) ?? ETAPES[0]);
 
@@ -205,6 +216,38 @@ export class GuideService {
     };
   }
 
+  /** Écrit les choix dans un autre ordre, ou avec une autre université ; redonne de quoi annuler. */
+  private ranger(choix: string[]): () => void {
+    const avant = this.parcours.photo();
+    const annuler = this.compte.demande() ? this.compte.suivre({ choix }) : null;
+    if (!annuler) this.parcours.ordonnerUniversites(choix);
+    return () => {
+      annuler?.();
+      this.parcours.restaurer(avant);
+    };
+  }
+
+  /** Fait passer un choix devant celui qui le précède. */
+  avancer(id: string): () => void {
+    const choix = [...this.choix()];
+    const i = choix.indexOf(id);
+    if (i > 0) [choix[i - 1], choix[i]] = [choix[i], choix[i - 1]];
+    return this.ranger(choix);
+  }
+
+  /** Trois choix sont faits : une autre université prend la place de l'un d'eux. */
+  remplacer(ancienne: string, id: string): () => void {
+    const avant = this.parcours.photo();
+    const choix = this.choix().map((c) => (c === ancienne ? id : c));
+    const annuler = this.ranger(choix);
+    if (!this.compte.demande()) this.parcours.oublierUniversite(ancienne);
+    this.parcours.choisirUniversite(id);
+    return () => {
+      annuler();
+      this.parcours.restaurer(avant);
+    };
+  }
+
   /** Enlève une université des choix ; redonne de quoi annuler. Avec un compte, ses cours restent parmi les essais. */
   retirer(id: string): () => void {
     const avant = this.parcours.photo();
@@ -216,23 +259,6 @@ export class GuideService {
       annuler?.();
       this.parcours.restaurer(avant);
     };
-  }
-
-  /**
-   * Laisse voir un choix avant d'ouvrir la suite, puis dit ce que la personne a fait pendant ce temps :
-   * - `avance` : rien, la suite peut s'ouvrir ;
-   * - `reste` : elle est partie ailleurs ou a ouvert une fenêtre ; son choix est gardé, mais on ne la déplace plus ;
-   * - `change` : ses choix ne sont plus les mêmes ; il n'y a plus rien à annoncer ni à annuler.
-   */
-  async laisserVoir(ms: number): Promise<'avance' | 'reste' | 'change'> {
-    const etat = (): string => JSON.stringify([this.parcours.photo(), this.choix()]);
-    const avant = etat();
-    let partie = false;
-    const suivi = this.routeur.events.subscribe((e) => (partie ||= e instanceof NavigationStart));
-    await this.mouvement.laisserVoir(ms);
-    suivi.unsubscribe();
-    if (etat() !== avant) return 'change';
-    return partie || this.document.querySelector(OUVERT) ? 'reste' : 'avance';
   }
 
   /** Les cours de cette université sont choisis : on passe à la suite. */

@@ -69,7 +69,10 @@
               "buildTarget": "web:build:development,emulateur"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "prebundle": { "exclude": ["pdfjs-dist"] }
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test"

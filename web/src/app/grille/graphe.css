@@ -128,13 +128,11 @@
   pointer-events: none;
 }
 
+/* Au repos, presque rien : les lignes de l'échange, en fin. Une toile de tous les préalables ne se lisait pas. */
 .lignes path {
   fill: none;
-  stroke: color-mix(in srgb, var(--contour) 34%, var(--fond));
   stroke-width: 1.5;
-  transition:
-    stroke var(--d-court) var(--entree),
-    opacity var(--d-court) var(--entree);
+  transition: opacity var(--d-court) var(--entree);
 }
 
 .lignes path.co {
@@ -143,37 +141,68 @@
   stroke-linecap: round;
 }
 
-/* La ligne en couleur se trace du préalable au cours ; un corequis, en pointillé, apparaît d'un coup. */
+/* Toutes les relations, à la demande : elles se tracent trimestre après trimestre, puis restent en retrait. */
+.lignes path.toutes {
+  stroke: color-mix(in srgb, var(--contour) 50%, var(--fond));
+}
+
+.lignes path.toutes:not(.co) {
+  stroke-dasharray: 1;
+  animation: trace var(--d-trace) calc(var(--c) * 2 * var(--pas)) var(--course) backwards;
+}
+
+.lignes path.toutes.co {
+  animation: paraitre var(--d-long) calc(var(--c) * 2 * var(--pas)) var(--entree) backwards;
+}
+
+.lignes path.toutes.faite {
+  stroke: color-mix(in srgb, var(--primaire) 55%, var(--fond));
+}
+
+/* Une ligne se trace du préalable au cours ; un corequis, en pointillé, apparaît d'un coup. */
 .lignes path.prise {
+  stroke: color-mix(in srgb, var(--echange) 45%, var(--fond));
+}
+
+.lignes path.prise:not(.co) {
   stroke-dasharray: 1;
   animation: trace var(--d-trace) var(--course) backwards;
 }
 
-.lignes path.prise.co {
-  stroke-dasharray: 1 6;
-  animation: paraitre var(--d-moyen) var(--entree) backwards;
+.focalise path:is(.prise, .toutes) {
+  opacity: 0.15;
 }
 
-.lignes path.faite {
-  stroke: color-mix(in srgb, var(--primaire) 45%, var(--fond));
-}
+/* Le chemin jusqu'au cours visé, un tronçon après l'autre ; ce que ce cours ouvre, plus pâle, en dernier. */
+.lignes path.chaine {
+  --retard: 0;
 
-.lignes path.echange {
-  stroke: color-mix(in srgb, var(--echange) 55%, var(--fond));
-}
-
-.focalise path {
-  opacity: 0.25;
-}
-
-.focalise path.relie {
   stroke: var(--encre);
   stroke-width: 2.5;
-  opacity: 1;
+  animation: paraitre var(--d-moyen) calc(var(--d-court) + var(--retard) * 4 * var(--pas)) var(--entree) backwards;
 }
 
-.focalise path.relie.echange {
-  stroke: var(--echange);
+.lignes path.chaine:not(.co) {
+  stroke-dasharray: 1;
+  animation: trace var(--d-long) calc(var(--d-court) + var(--retard) * 4 * var(--pas)) var(--course) backwards;
+}
+
+.lignes path.apres {
+  stroke: color-mix(in srgb, var(--encre) 45%, var(--fond));
+  stroke-width: 2;
+}
+
+/* Le reste pâlit, après un instant : passer la souris sur la grille ne la fait pas clignoter. */
+.toile :is(.cours, .section) {
+  transition:
+    background var(--d-court) var(--entree),
+    box-shadow var(--d-court) var(--entree),
+    opacity var(--d-moyen) var(--entree);
+}
+
+.focalise :is(.cours:not(.vise, .voisin), .section, .changer) {
+  opacity: 0.3;
+  transition-delay: var(--d-court);
 }
 
 .cours {
@@ -191,9 +220,7 @@
   line-height: 1.25;
   cursor: pointer;
   animation: paraitre var(--d-moyen) var(--entree) backwards;
-  transition:
-    background var(--d-court) var(--entree),
-    box-shadow var(--d-court) var(--entree);
+  --retard: 0;
 }
 
 /* La station dit déjà ce qu'un clic va faire ; celles qui lui sont reliées s'allument aussi. */
@@ -235,8 +262,8 @@
   outline: var(--e1) solid transparent;
   background: var(--fond);
   transition:
-    background var(--d-court) var(--entree),
-    border-color var(--d-court) var(--entree),
+    background var(--d-court) calc(var(--retard) * 3 * var(--pas)) var(--entree),
+    border-color var(--d-court) calc(var(--retard) * 3 * var(--pas)) var(--entree),
     outline-color var(--d-moyen) var(--entree),
     scale var(--d-ressort) var(--ressort);
 }
@@ -261,12 +288,12 @@
   border-color: var(--primaire);
   background: var(--primaire);
   color: var(--sur-primaire);
-  animation: pose var(--d-ressort) var(--ressort) backwards;
+  animation: pose var(--d-ressort) calc(var(--retard) * 3 * var(--pas)) var(--ressort) backwards;
 }
 
 .complete .station::after {
   background: var(--primaire);
-  animation: onde var(--d-ressort) var(--entree);
+  animation: onde var(--d-ressort) calc(var(--retard) * 3 * var(--pas)) var(--entree);
 }
 
 .echange .station::after {

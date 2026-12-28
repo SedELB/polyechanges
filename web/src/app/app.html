@@ -2,7 +2,16 @@
 
 <header class="tete ecran-seulement">
   <div class="page">
-    <a class="marque" routerLink="/"><img src="favicon.svg" alt="" width="32" height="32" /><span>Polyéchanges</span></a>
+    <div class="pages">
+      <a class="marque" routerLink="/" (click)="logo.toucher(paysChoisi())"><app-logo #logo /><span>Polyéchanges</span></a>
+      <!-- Pendant le parcours, la place va aux étapes : ces deux pages sont dans le menu du profil. -->
+      @if (!avecEtapes()) {
+        <a class="equivalences" routerLink="/equivalences" routerLinkActive="active" ariaCurrentWhenActive="page">Équivalences</a>
+        @if (entame()) {
+          <button type="button" class="equivalences trajet" aria-haspopup="dialog" (click)="voyage.ouvert.set(true)">Mon trajet</button>
+        }
+      }
+    </div>
     @if (avecEtapes()) {
       <nav class="etapes" aria-label="Étapes">
         <ol>
@@ -42,7 +51,6 @@
       </nav>
     }
     <div class="outils">
-      <a class="equivalences" routerLink="/equivalences" routerLinkActive="active" ariaCurrentWhenActive="page">Équivalences</a>
       @defer (on idle) {
         <app-visite [chemin]="chemin() ?? '/'" />
       }
@@ -63,11 +71,6 @@
 <app-progres />
 
 <main id="contenu" tabindex="-1">
-  @if (avecFil()) {
-    <div class="rappel ecran-seulement">
-      <div class="page"><app-fil /></div>
-    </div>
-  }
   <router-outlet />
 </main>
 

@@ -9,6 +9,8 @@ const TRACES = {
   cadenas: 'M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3',
   gauche: 'M15 5l-7 7 7 7',
   droite: 'M9 5l7 7-7 7',
+  annuler: 'M8 5L3.5 9.5L8 14M3.5 9.5H14a5.5 5.5 0 0 1 0 11H9',
+  haut: 'M5 15l7-7 7 7',
   fermer: 'M6 6l12 12M18 6L6 18',
   alerte: 'M12 4L2.5 20h19zM12 10v4M12 17v.1',
   aide: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9.5 9.5a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.1.9-1.1 1.7M12 16.7v.1',

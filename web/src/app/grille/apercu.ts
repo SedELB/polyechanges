@@ -1,15 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, input, linkedSignal } from '@angular/core';
 import type { Grille } from '@shared/mvp';
+import { Fluide } from '../mouvement/fluide';
 import { titreSection, trimestresDe } from './disposition';
 
 /** Le nombre de cours par trimestre du dessin affiché avant tout choix. */
 const FANTOME = [6, 6, 5, 5, 5, 6, 5, 4];
 
-/** Un trimestre dessiné ; `ancien` est ce qui s'efface à la même place. */
+/** Un trimestre dessiné. `cle` : le même cours garde son élément d'une grille à l'autre. */
 interface Colonne {
   titre: string;
-  ancien: string;
-  tuiles: { texte: string; ancien: string; libre: boolean }[];
+  tuiles: { cle: string; texte: string; libre: boolean }[];
 }
 
 /** Une tuile est étroite : « Cours de concentration » s'y lit « Concentration ». */
@@ -17,38 +17,23 @@ const court = (titre: string): string => (/concentration/i.test(titre) ? 'Concen
 
 /**
  * La grille en miniature : une ligne par trimestre, une station par cours, en pointillé quand le cours reste à choisir.
- * Sans grille, les lignes attendent, en gris. Puis une vague passe : la ligne de chaque trimestre se trace, un train la descend, et les
- * stations s'allument avec leur sigle. D'un profil à l'autre, seul ce qui change bouge.
+ * Sans grille, les lignes attendent, en gris. À la première, une vague passe : la ligne de chaque trimestre se trace, un train la
+ * descend, et les stations s'allument avec leur sigle. D'un profil à l'autre, un cours commun ne bouge pas, ou glisse à sa nouvelle
+ * place ; seuls les nouveaux arrivent. Jamais deux textes l'un sur l'autre.
  */
 @Component({
   selector: 'app-apercu-grille',
+  imports: [Fluide],
   template: `
-    <div class="plan" [class.fantome]="!grille()" [attr.role]="grille() ? 'img' : null" [attr.aria-label]="grille() ? resume() : null" [attr.aria-hidden]="!grille()">
+    <div class="plan" [class.fantome]="!grille()" [class.remplace]="remplace()" [attr.role]="grille() ? 'img' : null" [attr.aria-label]="grille() ? resume() : null" [attr.aria-hidden]="!grille()">
       @for (c of colonnes(); track $index) {
-        <div class="colonne" [style.--c]="$index">
-          @for (g of [grille()]; track g) {
-            @if (g) {
-              <i class="train"></i>
-            }
+        <div class="colonne" appFluide [style.--c]="$index">
+          @if (grille()) {
+            <i class="train"></i>
           }
-          <span class="titre releve">
-            @for (x of [c.ancien + '>' + c.titre]; track x) {
-              @if (c.ancien) {
-                <span class="mot mot-part" aria-hidden="true">{{ c.ancien }}</span>
-              }
-              <span class="mot">{{ c.titre }}</span>
-            }
-          </span>
-          @for (t of c.tuiles; track $index) {
-            <span class="tuile releve" [class.libre]="t.libre" [style.--i]="$index">
-              <!-- L'ancien sigle reste dans sa case jusqu'à ce que la vague amène le nouveau. -->
-              @for (x of [t.ancien + '>' + t.texte]; track x) {
-                @if (t.ancien) {
-                  <span class="mot mot-part" aria-hidden="true">{{ t.ancien }}</span>
-                }
-                <span class="mot">{{ t.texte }}</span>
-              }
-            </span>
+          <span class="titre">{{ c.titre }}</span>
+          @for (t of c.tuiles; track t.cle) {
+            <span class="tuile" [class.libre]="t.libre" [style.--i]="$index">{{ t.texte }}</span>
           }
         </div>
       }
@@ -123,8 +108,6 @@ const court = (titre: string): string => (/concentration/i.test(titre) ? 'Concen
     }
 
     .titre {
-      --rang: calc(var(--c) * 2);
-
       display: none;
       min-height: var(--e5);
       overflow: hidden;
@@ -150,7 +133,12 @@ const court = (titre: string): string => (/concentration/i.test(titre) ? 'Concen
       line-height: var(--e4);
       text-overflow: ellipsis;
       white-space: nowrap;
-      animation: paraitre var(--d-moyen) calc(var(--rang) * var(--pas)) var(--entree) backwards;
+      animation: arrive var(--d-long) calc(var(--rang) * var(--pas)) var(--arrivee) backwards;
+    }
+
+    /* D'une grille à l'autre, les nouveaux cours arrivent tous presque ensemble. */
+    .remplace .tuile {
+      --rang: var(--i);
     }
 
     .tuile::before {
@@ -201,7 +189,7 @@ const court = (titre: string): string => (/concentration/i.test(titre) ? 'Concen
       }
 
       .titre {
-        display: grid;
+        display: block;
       }
 
       .tuile {
@@ -222,24 +210,24 @@ const court = (titre: string): string => (/concentration/i.test(titre) ? 'Concen
 export class ApercuGrille {
   readonly grille = input<Grille | null>(null);
 
-  /** Ce qui était écrit à la même place, si c'est autre chose maintenant. */
-  protected readonly colonnes = linkedSignal<Grille | null, Colonne[]>({
-    source: this.grille,
-    computation: (g, avant) =>
-      this.dessiner(g).map((c, i) => {
-        const vieille = avant?.value[i];
-        const ancien = (a: string | undefined, b: string): string => (a && a !== b ? a : '');
-        return { ...c, ancien: ancien(vieille?.titre, c.titre), tuiles: c.tuiles.map((t, j) => ({ ...t, ancien: ancien(vieille?.tuiles[j]?.texte, t.texte) })) };
-      }),
-  });
+  /** Vrai quand une grille en remplace une autre. */
+  protected readonly remplace = linkedSignal<Grille | null, boolean>({ source: this.grille, computation: (g, avant) => !!g && !!avant?.source });
+  protected readonly colonnes = computed(() => this.dessiner(this.grille()));
 
   private dessiner(g: Grille | null): Colonne[] {
-    if (!g) return FANTOME.map((n) => ({ titre: '', ancien: '', tuiles: Array.from({ length: n }, () => ({ texte: '', ancien: '', libre: false })) }));
-    return trimestresDe(g).map((t) => ({
-      titre: t.titre,
-      ancien: '',
-      tuiles: t.elements.map((e) => (e.cours ? { texte: e.cours.sigle, ancien: '', libre: false } : { texte: court(titreSection(e.emplacement.section)), ancien: '', libre: true })),
-    }));
+    if (!g) return FANTOME.map((n) => ({ titre: '', tuiles: Array.from({ length: n }, (_, i) => ({ cle: `attente ${i}`, texte: '', libre: false })) }));
+    return trimestresDe(g).map((t) => {
+      // Deux cases « Concentration » du même trimestre se distinguent par leur rang.
+      const vus = new Map<string, number>();
+      return {
+        titre: t.titre,
+        tuiles: t.elements.map((e) => {
+          const texte = e.cours ? e.cours.sigle : court(titreSection(e.emplacement.section));
+          vus.set(texte, (vus.get(texte) ?? 0) + 1);
+          return { cle: `${texte} ${vus.get(texte)}`, texte, libre: !e.cours };
+        }),
+      };
+    });
   }
 
   /** Le nombre de cours obligatoires et de places à remplir. */

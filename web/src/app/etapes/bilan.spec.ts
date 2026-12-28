@@ -62,15 +62,27 @@ describe('EtapeBilan', () => {
     expect([...element.querySelectorAll('.resume')].map(texte)).toEqual([expect.stringContaining('12 crédits'), expect.stringContaining('12 crédits')]);
     expect(texte(element.querySelectorAll('.lignes')[1])).toMatch(/EXM2000.*Équivalence moyenne.*H1 Cours hôte d’exemple 1/);
     expect(texte(element.querySelector('app-suite'))).toContain('2 choix prêts');
-    expect([...element.querySelectorAll('app-suite button')].map(texte)).toEqual(['Imprimer', 'Enregistrer et quitter']);
+    expect([...element.querySelectorAll('app-suite button')].map(texte)).toEqual(['Enregistrer et quitter', 'Imprimer']);
     expect(element.querySelector('app-suite a.principal')?.getAttribute('href')).toContain('/dossier');
+  });
+
+  it('ouvre le premier choix, garde les autres repliés, et chacun s’ouvre et se referme', async () => {
+    const { element, cliquer } = await monter(EtapeBilan, DEUX_CHOIX);
+    const ouverts = () => [...element.querySelectorAll('.plier')].map((b) => b.getAttribute('aria-expanded'));
+    expect(ouverts()).toEqual(['true', 'false']);
+    await cliquer(element.querySelectorAll<HTMLElement>('.plier')[1]);
+    await cliquer(element.querySelectorAll<HTMLElement>('.plier')[0]);
+    expect(ouverts()).toEqual(['false', 'true']);
+    // Son nom, dans « Ton dossier », l'ouvre aussi.
+    await cliquer(element.querySelector<HTMLElement>('.resume .lien'));
+    expect(ouverts()).toEqual(['true', 'true']);
   });
 
   it('copie tous les choix d’un coup', async () => {
     const ecrire = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal('navigator', { clipboard: { writeText: ecrire } });
     const { bouton, cliquer } = await monter(EtapeBilan, DEUX_CHOIX);
-    await cliquer(bouton('Copier mes 2 choix en texte'));
+    await cliquer(bouton('Copier en texte'));
     vi.unstubAllGlobals();
     const copie = ecrire.mock.calls[0][0] as string;
     expect(copie).toMatch(/1er choix : Université d’exemple AA[^\n]*12 crédits[^\n]*\nEXM1000 [\s\S]*2e choix : Université d’exemple BB[^\n]*12 crédits[^\n]*\nEXM2000 /);
@@ -119,7 +131,7 @@ describe('EtapeBilan', () => {
       universite: 'exemple-aa',
       retenus: { EXM1000: 'h1' },
     });
-    await cliquer(bouton('Copier mon plan'));
+    await cliquer(bouton('Copier en texte'));
     vi.unstubAllGlobals();
     const copie = ecrire.mock.calls[0][0] as string;
     expect(copie).toMatch(/EXM1000 .* -> H1 /);

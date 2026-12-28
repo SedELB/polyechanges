@@ -9,6 +9,7 @@ import {
   ElementRef,
   inject,
   input,
+  linkedSignal,
   output,
   signal,
   untracked,
@@ -46,7 +47,7 @@ type Ancienne = [x: number, y: number] | string;
 
 /**
  * La grille comme un plan de lignes : un cours par station, à sa place de la grille officielle (colonnes par
- * trimestre) ; préalables en trait plein, corequis en pointillé. Un clic est remonté au parent, qui applique les règles.
+ * trimestre) ; préalables en trait plein, corequis en pointillé, montrés autour du cours visé. Un clic est remonté au parent, qui applique les règles.
  */
 @Component({
   selector: 'app-graphe-grille',
@@ -61,6 +62,8 @@ export class GrapheGrille {
   readonly mode = input.required<Mode>();
   readonly avertissements = input.required<Avertissement[]>();
   readonly refus = input<Refus | null>(null);
+  /** Montre tous les préalables et corequis, pas seulement ceux de l'échange. */
+  readonly relations = input(false);
   /** La case dont les cours sont affichés à côté, et celles d'une autre orientation que la commencée. */
   readonly caseOuverte = input<string | null>(null);
   readonly casesAutres = input<ReadonlySet<string>>(new Set());
@@ -68,6 +71,8 @@ export class GrapheGrille {
   readonly casesLibres = input<ReadonlySet<string>>(new Set());
   /** Les cases qui acceptent n'importe quel cours de l'université d'accueil. */
   readonly horsPoly = input<ReadonlySet<string>>(new Set());
+  /** Les cases au choix entre quelques cours, et lesquels. */
+  readonly courtes = input<ReadonlyMap<string, readonly string[]>>(new Map());
   readonly clic = output<string>();
   /** Un clic sur le titre d'une colonne : les cours du trimestre. */
   readonly clicTrimestre = output<string[]>();
@@ -101,17 +106,42 @@ export class GrapheGrille {
     return debuts.map((x, i) => ({ x, largeur: (debuts[i + 1] ?? largeur) - x, teintee: i % 2 === 1 }));
   });
 
-  /** Les lignes en couleur, tracées par-dessus le plan gris ; celles de l'échange en dernier. */
-  protected readonly prises = computed((): Record<string, Arete[]> => {
-    const { aretes } = this.disposition();
-    return { faite: aretes.filter((a) => this.etatLigne(a) === 'faite'), echange: aretes.filter((a) => this.etatLigne(a) === 'echange') };
-  });
+  /** Les lignes qui restent au repos : ce que demandent les cours de l'échange. */
+  protected readonly prises = computed(() => this.disposition().aretes.filter((a) => this.modeDe(a.vers) === 'echange'));
 
-  /** Les cours reliés à celui qu'on survole. */
-  protected readonly voisins = computed(() => {
-    const a = this.actif();
-    if (a === null) return new Set<string>();
-    return new Set(this.disposition().aretes.flatMap((l) => (l.de === a ? [l.vers] : l.vers === a ? [l.de] : [])));
+  /**
+   * Autour du cours visé : tout ce qu'il faut avant lui, jusqu'au premier cours, puis ce qu'il ouvre. La ligne part du plus ancien et
+   * arrive au cours ; ce qu'il ouvre se trace ensuite.
+   */
+  protected readonly chaine = computed(() => {
+    const vise = this.actif();
+    if (vise === null) return [];
+    const { aretes } = this.disposition();
+    const avant = new Map<Arete, number>();
+    let bord = [vise];
+    for (let pas = 0; bord.length > 0; pas++) {
+      const suivantes = aretes.filter((a) => bord.includes(a.vers) && !avant.has(a) && (a.type === 'pre' || pas === 0));
+      suivantes.forEach((a) => avant.set(a, pas));
+      bord = suivantes.filter((a) => a.type === 'pre').map((a) => a.de);
+    }
+    const loin = Math.max(-1, ...avant.values()) + 1;
+    return [
+      ...[...avant].map(([a, pas]) => ({ ...a, apres: false, retard: loin - 1 - pas })),
+      ...aretes.filter((a) => a.de === vise && !avant.has(a)).map((a) => ({ ...a, apres: true, retard: loin })),
+    ].map((a) => ({ ...a, cle: `${vise} ${a.de} ${a.vers} ${a.type}` }));
+  });
+  /** Les cours reliés à celui qu'on vise ; les autres pâlissent. */
+  protected readonly voisins = computed(() => new Set(this.chaine().flatMap((a) => [a.de, a.vers])));
+
+  /** Un clic qui coche plusieurs cours les prend l'un après l'autre, du premier trimestre au dernier. */
+  protected readonly retards = linkedSignal<ChoixGrille, ReadonlyMap<string, number>>({
+    source: this.choix,
+    computation: (choix, avant) => {
+      const etat = (s: string, c: ChoixGrille): Mode | null => modeDe(s, c);
+      const nouveaux = [...choix.dejaCompletes, ...choix.aFaireEnEchange].filter((s) => avant && etat(s, avant.source) !== etat(s, choix));
+      const premier = Math.min(...nouveaux.map((s) => this.rang(s)));
+      return new Map(nouveaux.length > 1 ? nouveaux.map((s) => [s, this.rang(s) - premier]) : []);
+    },
   });
 
   private readonly rangs = computed(
@@ -269,16 +299,5 @@ export class GrapheGrille {
     // En abrégé, sur une ligne : le texte complet est au survol.
     const parties = [credits, horsGraphe?.replace(/ crédits/g, ' cr.')].filter(Boolean);
     return parties.length ? parties.join(' · ') : null;
-  }
-
-  protected relie(de: string, vers: string): boolean {
-    const a = this.actif();
-    return a !== null && (a === de || a === vers);
-  }
-
-  private etatLigne(a: Arete): 'neutre' | 'faite' | 'echange' {
-    const arrivee = this.modeDe(a.vers);
-    if (arrivee === 'echange') return 'echange';
-    return arrivee === 'complete' && this.modeDe(a.de) === 'complete' ? 'faite' : 'neutre';
   }
 }

@@ -16,7 +16,7 @@ import { EcranService } from '../commun/ecran';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
 import { donneesDe, ensemble, lecture } from '../commun/lecture';
-import { MessagesService, ZoneMessage } from '../commun/messages';
+import { ZoneMessage } from '../commun/messages';
 import { SourceLien } from '../commun/source';
 import { contient } from '../commun/texte';
 import { DonneesService } from '../donnees/donnees';
@@ -27,6 +27,7 @@ import {
   coursDe,
   coursOrientation,
   dAutreOrientation,
+  enCoursAffiche,
   type Emplacement,
   estLibre,
   type EtatOption,
@@ -38,7 +39,8 @@ import {
   retirer,
 } from './auChoix';
 import { nomTrimestre, titreSection } from './disposition';
-import { basculer, modeDe, texteExigence } from './regles';
+import { GestesService } from './gestes';
+import { basculer, completer, modeDe } from './regles';
 import { phraseExigences } from './textes';
 
 /** Un cours qu'on peut mettre dans la case. */
@@ -67,11 +69,13 @@ const universites = (n: number): string => `${n} université${n > 1 ? 's' : ''}`
 export class PanneauCase {
   private readonly donnees = inject(DonneesService);
   private readonly parcours = inject(ParcoursService);
-  private readonly messages = inject(MessagesService);
+  private readonly gestes = inject(GestesService);
   protected readonly dossier = inject(DossierService);
   protected readonly telephone = inject(EcranService).telephone;
 
   readonly place = input.required<Emplacement>();
+  /** Ce que la grille coche : un cours choisi pendant « Déjà complété » l'est tout de suite. */
+  readonly mode = input<Mode>('echange');
   readonly fermer = output<void>();
 
   private readonly lectureResumes = lecture(
@@ -182,7 +186,18 @@ export class PanneauCase {
   protected choisir({ cours }: LigneOption): void {
     const c = this.laCase();
     if (!c) return;
-    const choix = poser(this.dossier.choix(), c, cours, this.orientation()?.nom ?? null, this.place().rang);
+    const { section, rang } = this.place();
+    const pose = poser(this.dossier.choix(), c, cours, this.orientation()?.nom ?? null, rang);
+    const [grille, options] = [this.dossier.grille(), this.dossier.options()];
+    if (this.mode() === 'complete' && grille && options) {
+      // Fait à Poly : lui, et ses préalables. S'il demande plus de crédits qu'il n'y en a de cochés, il attend dans sa case.
+      const sans = { ...pose, aFaireEnEchange: pose.aFaireEnEchange.filter((s) => s !== cours.sigle) };
+      const avecLui = { ...grille, cours: [...grille.cours, enCoursAffiche(cours, options, section, rang)] };
+      const r = completer(avecLui, sans, [cours.sigle]);
+      this.changer(r.choix, `${cours.sigle} choisi${r.sigles.length > 0 ? ' et marqué complété' : ''}`);
+      return this.fermer.emit();
+    }
+    const choix = pose;
     this.changer(choix, `${cours.sigle} choisi${choix.aFaireEnEchange.includes(cours.sigle) ? ' et ajouté à l’échange' : ''}`);
     this.fermer.emit();
   }
@@ -191,7 +206,7 @@ export class PanneauCase {
   protected choisirLibre(): void {
     const grille = this.dossier.grille();
     if (!grille) return;
-const { sigle, choix } = cocherCase(this.dossier.choix(), this.dossier.cases(), grille, this.place(), 'echange');
+    const { sigle, choix } = cocherCase(this.dossier.choix(), this.dossier.cases(), grille, this.place(), 'echange');
     this.changer(choix, `${sigle} ajouté à l’échange`);
     this.fermer.emit();
   }
@@ -203,11 +218,16 @@ const { sigle, choix } = cocherCase(this.dossier.choix(), this.dossier.cases(), 
     const actuel = modeDe(sigle, choix);
     const vise = mode ?? actuel;
     if (!grille || !vise || mode === actuel) return;
+    if (mode === 'complete') {
+      const r = completer(grille, choix, [sigle]);
+      this.refus.set(r.manque ? `Il faut d’abord avoir complété ${r.manque.credits} crédits.` : '');
+      if (r.sigles.length === 0) return this.parcours.majChoix({ ...choix });
+      return this.changer(r.choix, `${sigle} marqué complété`);
+    }
     const r = basculer(grille, choix, sigle, vise);
-    this.refus.set(!r.accepte && r.raison === 'prealables' ? `Il faut d’abord avoir complété ${r.prealables.map(texteExigence).join(' et ')}.` : '');
     // Le bouton radio cliqué ne reste pas coché après un refus.
     if (!r.accepte) this.parcours.majChoix({ ...choix });
-    else this.changer(r.choix, mode === 'echange' ? `${sigle} ajouté à l’échange` : mode === 'complete' ? `${sigle} marqué complété` : `${sigle} à faire à Poly`);
+    else this.changer(r.choix, mode === 'echange' ? `${sigle} ajouté à l’échange` : `${sigle} à faire à Poly`);
   }
 
   protected retirer(sigle: string): void {
@@ -224,9 +244,7 @@ const { sigle, choix } = cocherCase(this.dossier.choix(), this.dossier.cases(), 
   }
 
   private changer(choix: ChoixGrille, texte: string): void {
-    const avant = this.parcours.photo();
-    this.parcours.majChoix(choix);
-    this.messages.dire(texte, () => this.parcours.restaurer(avant));
+    this.gestes.faire(texte, choix);
   }
 
   private lignes(liste: ListeCours): LigneOption[] {

@@ -11,6 +11,7 @@ import { routes } from '../app.routes';
 import { CLE_MOUVEMENT } from '../mouvement/mouvement';
 import { CLE_CHOIX, CLE_PROFIL, CLE_RETENUS, CLE_UNIVERSITE } from '../parcours/parcours';
 import { CarteVoyage } from './carte';
+import { EtapeAccueil } from '../etapes/accueil';
 import { type Carte, type Trajet, VOYAGE_ENTRE_ETAPES, VoyageService } from './voyage';
 
 /** Une carte sans dessin : elle retient ce qu'on lui demande, et le train arrive quand on le dit. */
@@ -178,5 +179,11 @@ describe('la carte du voyage', () => {
     await m.cliquer(m.bouton('Fermer'));
     expect(voyage.ouvert()).toBe(false);
     expect(m.element.querySelector('dialog svg')).toBeNull();
+  });
+
+  it('l’accueil l’ouvre d’un clic, une fois le parcours commencé', async () => {
+    const m = await monter(EtapeAccueil, { aFaireEnEchange: ['EXM1000'] });
+    await m.cliquer(m.bouton('Voir mon trajet'));
+    expect(TestBed.inject(VoyageService).ouvert()).toBe(true);
   });
 });

@@ -1,4 +1,4 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -15,6 +15,7 @@ import {
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CHARGE_ECHANGE, type FichierOptions, REGLE_JAMAIS_AU_CONTRAT } from '@shared/mvp';
 import { Aide } from '../commun/aide';
+import { Bulle } from '../commun/bulle';
 import { EcranService } from '../commun/ecran';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
@@ -34,7 +35,8 @@ import {
 import { GrapheGrille, type Refus } from '../grille/graphe';
 import { PanneauCase } from '../grille/panneau';
 import { direPrise, prendre } from '../grille/prendre';
-import { avertissements, basculer, basculerTrimestre, ecartDeCharge, modeDe, texteExigence } from '../grille/regles';
+import { GestesService } from '../grille/gestes';
+import { avertissements, basculer, basculerTrimestre, completer, type Completes, ecartDeCharge, modeDe } from '../grille/regles';
 import { NOM_MODE, texteAvertissement } from '../grille/textes';
 import { Trimestres } from '../grille/trimestres';
 import { Compteur } from '../mouvement/compteur';
@@ -42,17 +44,24 @@ import { DossierService } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
 import { type Mode, ParcoursService } from '../parcours/parcours';
 
+/** Toutes les lignes de la grille, ou seulement celles de l'échange : gardé d'une visite à l'autre. */
+export const CLE_RELATIONS = 'polyechanges.relations';
+/** Une case au choix nomme ses cours jusqu'à ce nombre. */
+const NOMMES = 5;
+
 /** Étape 2 : grille de cheminement interactive. */
 @Component({
   selector: 'app-grille',
-  imports: [NgTemplateOutlet, RouterLink, Aide, Compteur, EtatLecture, Icone, SourceLien, Suite, GrapheGrille, PanneauCase, Trimestres],
+  imports: [NgTemplateOutlet, RouterLink, Aide, Bulle, Compteur, EtatLecture, Icone, SourceLien, Suite, GrapheGrille, PanneauCase, Trimestres],
   templateUrl: './grille.html',
   styleUrl: './grille.css',
+  host: { '(document:keydown)': 'touche($event)' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EtapeGrille {
   private readonly parcours = inject(ParcoursService);
   private readonly messages = inject(MessagesService);
+  protected readonly gestes = inject(GestesService);
   protected readonly dossier = inject(DossierService);
   protected readonly guide = inject(GuideService);
   protected readonly telephone = inject(EcranService).telephone;
@@ -64,6 +73,8 @@ export class EtapeGrille {
   protected readonly cle = this.parcours.cleGrille;
   /** `?mode=echange` : on vient de Correspondance pour choisir un cours de plus. */
   protected readonly mode = signal<Mode>(inject(ActivatedRoute).snapshot.queryParamMap.get('mode') === 'echange' ? 'echange' : 'complete');
+
+  protected readonly titre = computed(() => (this.mode() === 'complete' ? 'Qu’as-tu déjà complété ?' : 'Que feras-tu en échange ?'));
 
   protected readonly avertissements = computed(() => {
     const g = this.dossier.grille();
@@ -102,14 +113,25 @@ export class EtapeGrille {
     () => new Set(this.dossier.cases().filter((c) => dAutreOrientation(c, this.dossier.choix())).map((c) => c.cle)),
   );
   /**
-   * Les emplacements vides qu'un clic coche tout de suite : déjà complétés, ceux où le cours ne change rien ; en échange, les
-   * cours libres seulement, puisque les autres doivent être comparés.
+   * Les emplacements vides qu'un clic coche tout de suite : les cours libres et, déjà complété, le projet. Quand Poly ne laisse le
+   * choix qu'entre quelques cours, la case les nomme : c'est là qu'on dit lequel.
    */
   protected readonly casesLibres = computed(() => {
     const g = this.dossier.grille();
-    const direct = (p: Emplacement): boolean => seCoche(p.section) && (this.mode() === 'complete' || this.horsPoly().has(p.cle));
+    const direct = (p: Emplacement): boolean => seCoche(p.section) && (this.horsPoly().has(p.cle) || (this.mode() === 'complete' && p.section.type === 'projet-integrateur'));
     return new Set(g && this.dossier.cases().length > 0 ? emplacementsDe(g).filter(direct).map((p) => p.id) : []);
   });
+  /** Les cases au choix entre quelques cours, et lesquels. */
+  protected readonly courtes = computed(
+    () =>
+      new Map(
+        this.dossier.cases().flatMap((c): [string, string[]][] => {
+          const sigles = [...new Set(c.listes.flatMap((l) => l.sigles))];
+          const nommee = c.section.type === 'choix' && !c.libre && sigles.length > 1 && sigles.length <= NOMMES;
+          return nommee ? [[c.cle, sigles]] : [];
+        }),
+      ),
+  );
   /** Les cases qui acceptent n'importe quel cours de l'université d'accueil. */
   protected readonly horsPoly = computed(() => new Set(this.dossier.cases().filter((c) => c.libre).map((c) => c.cle)));
   private readonly hote = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -124,6 +146,7 @@ export class EtapeGrille {
   constructor() {
     // Les cases qui acceptent un cours libre se lisent dans la liste des cours au choix.
     this.dossier.demanderOptions();
+    this.gestes.oublier();
     // Des cours cochés dans « Équivalences » : ils prennent leur place dès que la grille et ses cases sont lues.
     effect(() => {
       const [prevus, g, options] = [this.guide.prevus(), this.dossier.grille(), this.dossier.options()];
@@ -153,21 +176,17 @@ export class EtapeGrille {
   }
 
   private cocherCase(place: Emplacement, g: GrilleAffichee): void {
-    const avant = this.parcours.photo();
     const { sigle, choix } = cocherCase(this.dossier.choix(), this.dossier.cases(), g, place, this.mode());
     this.refus.set(null);
     this.cleOuverte.set(null);
-    this.parcours.majChoix(choix);
-    this.messages.dire(`${sigle} ${this.mode() === 'complete' ? 'marqué complété' : 'ajouté à l’échange'}`, () => this.parcours.restaurer(avant));
+    this.gestes.faire(`${sigle} ${this.mode() === 'complete' ? 'marqué complété' : 'ajouté à l’échange'}`, choix);
     this.versLaCase(place.id);
   }
 
   /** Un clic sur le cours d'une case le retire, quel que soit le mode : la case redevient vide, au même endroit. */
   private viderCase(cours: CoursAffiche): void {
-    const avant = this.parcours.photo();
     this.refus.set(null);
-    this.parcours.majChoix(retirer(this.dossier.choix(), [cours.sigle], this.dossier.cases()));
-    this.messages.dire(`${cours.sigle} retiré`, () => this.parcours.restaurer(avant));
+    this.gestes.faire(`${cours.sigle} retiré`, retirer(this.dossier.choix(), [cours.sigle], this.dossier.cases()));
     this.versLaCase(`${cours.case}#${cours.rang}`);
   }
 
@@ -189,16 +208,33 @@ export class EtapeGrille {
     );
   }
 
+  private readonly stockage = inject(DOCUMENT).defaultView?.localStorage ?? null;
+  protected readonly relations = signal(this.lireRelations());
+  protected montrerRelations(oui: boolean): void {
+    this.relations.set(oui);
+    try {
+      this.stockage?.setItem(CLE_RELATIONS, oui ? 'oui' : 'non');
+    } catch {
+      // Stockage indisponible : le choix vaut pour cette visite seulement.
+    }
+  }
+  private lireRelations(): boolean {
+    try {
+      return this.stockage?.getItem(CLE_RELATIONS) === 'oui';
+    } catch {
+      return false;
+    }
+  }
+
   protected choisirMode(mode: Mode): void {
     this.mode.set(mode);
     this.refus.set(null);
   }
 
-  /** Coche tout un trimestre dans le mode choisi, ou le décoche s'il l'est déjà. */
+  /** Coche tout un trimestre dans le mode choisi (et ses préalables, s'il est fait), ou le décoche s'il l'est déjà. */
   protected basculerTrimestre(sigles: string[]): void {
     const g = this.dossier.grille();
     if (!g) return;
-    const avant = this.parcours.photo();
     const mode = this.mode();
     const r = basculerTrimestre(g, this.dossier.choix(), sigles, mode);
     if (r.sigles.length === 0) {
@@ -207,13 +243,21 @@ export class EtapeGrille {
       if (premier) this.basculer(premier);
       return;
     }
-    this.refus.set(null);
-    this.parcours.majChoix(r.choix);
     const n = r.sigles.length;
     const s = n > 1 ? 's' : '';
     const fait = r.coche ? (mode === 'complete' ? `marqué${s} complété${s}` : `ajouté${s} à l’échange`) : `décoché${s}`;
-    const reste = r.refuses.length > 0 ? `. Il manque un préalable à ${r.refuses.join(', ')}` : '';
-    this.messages.dire(`${n} cours ${fait}${reste}`, () => this.parcours.restaurer(avant));
+    this.gestes.faire(`${n} cours ${fait}${this.direPrealables(r.ajoutes)}`, r.choix);
+    const manque = 'manque' in r ? (r as Completes).manque : null;
+    this.refus.set(manque ? this.refusCredits(r.refuses[0], manque) : null);
+  }
+
+  private direPrealables(ajoutes: readonly string[]): string {
+    const n = ajoutes.length;
+    return n === 0 ? '' : `, avec ${n > 1 ? `${n} préalables` : `son préalable ${ajoutes[0]}`}`;
+  }
+
+  private refusCredits(sigle: string, { credits, actuels }: NonNullable<Completes['manque']>): Refus {
+    return { sigle, message: `${sigle} se fait après ${credits} crédits : tu en as coché ${actuels} « Déjà complété ».`, source: null };
   }
 
   protected basculer(sigle: string): void {
@@ -221,25 +265,41 @@ export class EtapeGrille {
     if (!g) return;
     const pose = g.cours.find((c) => c.sigle === sigle && c.case);
     if (pose) return this.viderCase(pose);
-    const avant = this.parcours.photo();
-    const r = basculer(g, this.dossier.choix(), sigle, this.mode());
-    if (r.accepte) {
-      this.refus.set(null);
-      this.parcours.majChoix(r.choix);
-      const mode = modeDe(sigle, r.choix);
-      const texte = mode === null ? `${sigle} décoché` : mode === 'complete' ? `${sigle} marqué complété` : `${sigle} ajouté à l’échange`;
-      this.messages.dire(texte, () => this.parcours.restaurer(avant));
+    const choix = this.dossier.choix();
+    this.messages.fermer();
+    // Un cours fait : ses préalables le sont aussi, ils se cochent avec lui.
+    if (this.mode() === 'complete' && modeDe(sigle, choix) !== 'complete') {
+      const r = completer(g, choix, [sigle]);
+      if (r.sigles.length > 0) this.gestes.faire(`${sigle} marqué complété${this.direPrealables(r.ajoutes)}`, r.choix);
+      this.refus.set(r.manque ? this.refusCredits(sigle, r.manque) : null);
       return;
     }
-    this.messages.fermer();
-    this.refus.set(
-      r.raison === 'prealables'
-        ? {
-            sigle,
-            message: `${sigle} ne peut pas être coché « Déjà complété » : il faut d’abord ${r.prealables.map(texteExigence).join(' et ')}.`,
-            source: null,
-          }
-        : { sigle, message: `${sigle} ne peut jamais faire partie d’un contrat d’études hors Québec.`, source: REGLE_JAMAIS_AU_CONTRAT.source },
-    );
+    const r = basculer(g, choix, sigle, this.mode());
+    if (r.accepte) {
+      this.refus.set(null);
+      this.gestes.faire(modeDe(sigle, r.choix) === null ? `${sigle} décoché` : `${sigle} ajouté à l’échange`, r.choix);
+      return;
+    }
+    this.refus.set({ sigle, message: `${sigle} ne peut jamais faire partie d’un contrat d’études hors Québec.`, source: REGLE_JAMAIS_AU_CONTRAT.source });
+  }
+
+  protected annuler(): void {
+    this.refus.set(null);
+    this.gestes.annuler();
+  }
+
+  /** Ctrl+Z (ou ⌘Z) défait le dernier geste, sauf dans un champ, ou si un message propose déjà d'annuler autre chose. */
+  protected touche(e: KeyboardEvent): void {
+    if (e.key.toLowerCase() !== 'z' || !(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || e.defaultPrevented) return;
+    const champ = (e.target as Element | null)?.closest?.('input:not([type="radio"], [type="checkbox"]), textarea');
+    if (champ || this.messages.courant()?.annuler || !this.gestes.dernier()) return;
+    e.preventDefault();
+    this.annuler();
+  }
+
+  /** Le mode suivant est la suite logique : ce qui est fait d'abord, puis ce qu'on part faire. */
+  protected versEchange(): void {
+    this.choisirMode('echange');
+    this.hote.nativeElement.querySelector<HTMLInputElement>('input[value="echange"]')?.focus({ preventScroll: true });
   }
 }

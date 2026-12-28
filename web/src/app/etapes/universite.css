@@ -65,6 +65,39 @@ app-globe {
   color: var(--encre);
 }
 
+.actions .choisie {
+  font-size: inherit;
+}
+
+/* Trois places, trois boutons : lequel elle remplace. */
+.remplacer ul {
+  display: grid;
+  gap: var(--e2);
+  margin-block: var(--e3);
+}
+
+.remplacer .bouton {
+  justify-content: start;
+  gap: var(--e3);
+  width: 100%;
+  text-align: left;
+}
+
+.remplacer .lien {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lien);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.intro .comparer {
+  flex: none;
+}
+
 .choisie {
   animation: pose var(--d-ressort) var(--ressort);
   display: flex;
@@ -120,6 +153,10 @@ dd {
 }
 
 @media (max-width: 47.99em) {
+  .comparer {
+    display: none;
+  }
+
   .plan[data-vue='detail'] > :not(.col-detail),
   .plan[data-vue='liste'] > .col-detail {
     display: none;

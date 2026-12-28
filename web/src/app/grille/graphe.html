@@ -14,6 +14,7 @@
     #toile
     [class.entree]="entree()"
     [class.vers-echange]="mode() === 'echange'"
+    [class.focalise]="chaine().length > 0"
     [style.width.px]="d.largeur"
     [style.height.px]="d.hauteur"
   >
@@ -22,14 +23,18 @@
         <div class="zone" [style.left.px]="z.x" [style.width.px]="z.largeur"></div>
       }
     }
-    <svg class="lignes" [attr.width]="d.largeur" [attr.height]="d.hauteur" aria-hidden="true" [class.focalise]="actif() !== null">
-      @for (a of d.aretes; track a.de + a.vers + a.type) {
-        <path [attr.d]="a.chemin" [class]="a.type" [class.relie]="relie(a.de, a.vers)" />
-      }
-      @for (etat of ['faite', 'echange']; track etat) {
-        @for (a of prises()[etat]; track a.de + a.vers + a.type) {
-          <path [attr.d]="a.chemin" [class]="a.type + ' prise ' + etat" [class.relie]="relie(a.de, a.vers)" [style.--c]="rang(a.vers)" [attr.pathLength]="a.type === 'co' ? null : 1" />
+    <!-- Au repos, seulement ce qui touche à l'échange, sauf si on demande toutes les relations ; le reste s'allume autour du cours visé. -->
+    <svg class="lignes" [attr.width]="d.largeur" [attr.height]="d.hauteur" aria-hidden="true">
+      @if (relations()) {
+        @for (a of disposition().aretes; track a.de + a.vers + a.type) {
+          <path [attr.d]="a.chemin" [class]="a.type + ' toutes'" [class.faite]="modeDe(a.vers) === 'complete'" [style.--c]="rang(a.vers)" [attr.pathLength]="a.type === 'co' ? null : 1" />
         }
+      }
+      @for (a of prises(); track a.de + a.vers + a.type) {
+        <path [attr.d]="a.chemin" [class]="a.type + ' prise'" [style.--c]="rang(a.vers)" [attr.pathLength]="a.type === 'co' ? null : 1" />
+      }
+      @for (a of chaine(); track a.cle) {
+        <path [attr.d]="a.chemin" [class]="a.type + ' chaine'" [class.apres]="a.apres" [style.--retard]="a.retard" [attr.pathLength]="a.type === 'co' ? null : 1" />
       }
     </svg>
 
@@ -72,7 +77,9 @@
           [class.ouverte]="place && caseOuverte() === place.id"
           [class.une]="titre <= 1"
           [class.basse]="titre === 0"
+          [class.vise]="actif() === n.cours.sigle"
           [class.voisin]="voisins().has(n.cours.sigle)"
+          [style.--retard]="retards().get(n.cours.sigle) ?? 0"
           [class.refuse]="refus()?.sigle === n.cours.sigle"
           [style.--c]="rang(n.cours.sigle)"
           [attr.data-sigle]="n.cours.sigle"
@@ -134,7 +141,7 @@
             Changer<span class="visuellement-cache"> {{ n.cours.sigle }}</span>
           </button>
         }
-      } @else if (seCoche(n.emplacement!.section)) {
+      } @else if (seCoche(n.emplacement!.section) && !courtes().has(n.emplacement!.cle)) {
         @let vide = n.emplacement!;
         @let direct = casesLibres().has(vide.id);
         <button
@@ -166,6 +173,7 @@
           [place]="n.emplacement!"
           [ouverte]="caseOuverte() === n.emplacement!.id"
           [autre]="casesAutres().has(n.emplacement!.cle)"
+          [parmi]="courtes().get(n.emplacement!.cle) ?? null"
           [style.left.px]="n.x"
           [style.top.px]="n.y"
           [style.width.px]="carte.largeur"

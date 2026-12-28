@@ -24,12 +24,15 @@ L'utilisateur voulait le thème de polymtl.ca, un ton professionnel et moins de 
 - **Équivalences : une matière à la fois.** Les 115 cours faisaient une page de 9 500 px. On choisit INF, MTH ou une autre matière, ou on
   cherche ; la liste défile dans son cadre. Une université tient sur une ligne, avec son meilleur cours ; le reste s'ouvre à la demande.
   Les cases pour chercher plusieurs cours ensemble n'apparaissent que si on les demande.
+  Les universités se tournent par pages de cinq (`commun/pages.ts`), comme les cours sur téléphone, par huit : la page garde la même
+  hauteur. Avant, « Voir les 34 autres universités » l'allongeait d'un coup. Plusieurs cours ensemble : une ligne par université, avec ce qui manque.
+  Les équivalences faibles sont dans un bloc gris à part, avec une phrase : en lignes pareilles aux bonnes, on les mélangeait.
 - **Les étapes ne se montrent pas sur l'accueil** : ses six carrés les expliquent déjà, sans être des liens. Seul « Commencer », puis
   « Reprendre », ouvre le parcours ; l'en-tête et la barre du téléphone montrent les étapes une fois commencé (`GuideService.entame`).
 - **Rien n'avance tout seul au profil ni à l'université** : après la concentration ou le choix d'une université, on reste, et « Suivant »
   mène à la suite.
 - **Les étapes de l'en-tête sont une ligne de pastilles reliées**, le titre dessous : cochée quand c'est fait, cerclée là où l'on est.
-  Elles sont au milieu de l'en-tête, et « Visite » n'est plus qu'une icône : son apparition ne les décale pas.
+  Les étapes sont au milieu de l'en-tête, et « Visite » n'est plus qu'une icône : son apparition ne les décale pas.
 - **Le menu du profil s'ouvre d'un bloc**, en fondu : le changement de taille et l'arrivée en cascade de ses lignes le faisaient vibrer. Il
   garde l'essentiel ; le programme et les animations se changent dans « Mes informations ». Le rond prend une des quatre couleurs de Poly.
 - **Chaque étape s'ouvre quand celle d'avant est finie** (`GuideService.fermees`) : un cadenas dit ce qu'elle attend, et un lien direct mène à
@@ -38,6 +41,10 @@ L'utilisateur voulait le thème de polymtl.ca, un ton professionnel et moins de 
 - **Le favicon va du magma au ciel** (rouge, orange, vert, bleu), l'ordre des couleurs de Poly selon l'utilisateur, avec un avion en papier.
 - **L'accueil est la scène du logo** : le champ rouge, une bande orange, une verte, puis le ciel. La ligne souligne le titre, traverse les bandes
   et se divise vers les pays, en blanc ; sur téléphone, elle longe la marge ; l'avion en papier suit la plus large, ou celle qu'on vise. Avant, le plan était posé sur un fond gris, sans titre.
+- **Le logo n'a pas de cadre dans le site** (`commun/logo.ts`) : le carré arrondi faisait application mobile. Une demi-planète en coupe est
+  posée sur le bord de l'en-tête, et l'avion en part. Une version où tout le bas de l'en-tête devenait la planète a été essayée, puis retirée.
+  Cliqué cinq fois de suite, il part en échange (`mouvement/envol.ts`) : quatre
+  timbres (départ, arrivée dans le pays choisi, cours, crédits), puis des toques. Il se charge seulement à ce moment-là.
 - **Le logo** est dans l'en-tête et le bas de page ; sur tablette et téléphone, il remplace le nom quand les étapes sont là.
 - **Le mouvement a une signature, « L'envol »**, décrite dans [`mouvement.md`](mouvement.md) : une ligne se trace, ses stations s'allument, rien ne
   saute. La grille du profil se remplissait d'un coup, parce que la vide et la pleine partageaient les mêmes éléments sans rien animer.
@@ -52,7 +59,30 @@ L'utilisateur voulait le thème de polymtl.ca, un ton professionnel et moins de 
   `VOYAGE_ENTRE_ETAPES` (`voyage/voyage.ts`) le remet. Un écran se fond maintenant dans le suivant.
 - **Le fil d'Ariane ne reste que pour passer d'une université à l'autre** : l'en-tête disait déjà le reste. « Visite » est dans l'en-tête.
 - **Les préalables de la grille sont pâles** ; viser un cours montre les siens.
-- **Retirés** : les effets qui suivent le curseur, les lueurs du fond, les rebonds, les points de la liste des universités.
+- **Un seul effet suit le curseur** : l'aimant du grand bouton de l'accueil (`mouvement/aimant.ts`). Ailleurs, un bouton reste en place.
+- **La grille pose deux questions, l'une après l'autre** : « Qu'as-tu déjà complété ? », puis « Que feras-tu en échange ? ». Les deux onglets
+  portent leur total et la couleur de la station qu'ils remplissent. Avant, le choix du mode et les totaux étaient deux blocs, et rien ne disait
+  qu'il fallait changer de mode.
+- **Un cours complété coche ses préalables** (`completer`), et les corequis des trimestres passés : s'il est fait, ils le sont. Remplace le
+  refus du 14 décembre 2026. Seuls des crédits qui manquent refusent encore.
+- **Au repos, la grille ne montre que les lignes de l'échange.** Viser un cours trace tout le chemin de ses préalables et pâlit le reste.
+  Toutes les lignes à la fois ne se lisaient pas.
+- **Pas de message à chaque clic dans la grille** : elle montre déjà le changement. « Annuler », dans la barre du bas, et Ctrl+Z remontent jusqu'à
+  50 gestes (`grille/gestes.ts`) ; le message ne laissait que trois secondes.
+- **Une case au choix entre cinq cours ou moins les nomme**, au lieu de se cocher sans dire lequel. Les listes sont celles de 2026-2027 : Poly y a
+  remplacé GBM1610 par GBM1611.
+- **Les trois choix d'université sont trois places toujours visibles** (`universite/mes-choix.ts`). Une quatrième université remplace l'un d'eux, ou
+  se regarde sans entrer dans la demande ; avant, elle s'ajoutait sans qu'on sache ce qu'elle devenait. La comparaison en prend cinq.
+- **Retenir un cours ne change plus d'écran.** Le bouton du bas nomme la suite. L'étape montre toute la grille en petit : fait, en échange, au retour.
+- **Barre du bas : à gauche, partir ; à droite, avancer.** Le compte est collé au bouton qu'il explique.
+- **Bilan : un choix ouvert, les autres repliés** ; à l'impression, tous s'ouvrent.
+- **« Équivalences » et « Mon trajet »** sont dans l'en-tête de l'accueil ; pendant le parcours, la place va aux étapes et ils sont en tête du
+  menu du profil. Essayé dans l'en-tête à chaque étape : il n'y avait plus la place du nom du site.
+- **Les trois choix se montrent partout de la même façon** : les mêmes cartes à Université (gérer), Correspondance et Bilan (passer de l'une à
+  l'autre), et au Dossier. La carte où l'on est est noire, et la seule qui bouge. Le profil et la grille valent pour les trois : rien n'y paraît.
+- **Aucune liste ne se déplie d'un coup** : universités, cours libres et recommandations se tournent par pages, avec les flèches au-dessus.
+- **« Relations entre les cours »** montre toutes les lignes de la grille, si on le demande ; le choix est gardé.
+- **Retirés** : les autres effets qui suivent le curseur, les lueurs du fond, les rebonds, les points de la liste des universités.
 - **La liste des cours montre l'avis du cours retenu.** Elle montrait le meilleur possible, à côté de « Retenu ».
 
 ## 25 décembre 2026 : un moteur d'appariement, mesuré
@@ -81,8 +111,8 @@ Le code est dans `pipeline/appariement/`, les nombres dans [`data/appariement/BA
 - **Ce qui se vérifie à part.** Crédits, niveau, langue, préalables et laboratoires ne changent pas la probabilité, et une bonne
   ressemblance ne les rachète pas. Ce qui n'est pas publié est dit manquant. Hors de l'ECTS et de la règle publiée par trois universités
   de Corée, les crédits sont « non comparables ».
-- **Le site montre les notions trouvées, plus le %** (choix de l'utilisateur). Fermé, un cours a une bande de points, un par notion, dans
-  l'ordre du cours de Poly ; ouvert, les points deviennent une ligne avec leurs noms. Le % range encore les universités, sans s'afficher.
+- **Le site montre les notions trouvées, plus le %** (choix de l'utilisateur). Fermé, un cours a une bande de points, un par notion, les
+  trouvées d'abord, celles à vérifier à la fin ; ouvert, les points deviennent une ligne avec leurs noms. Le % range encore les universités, sans s'afficher.
   - **Un point vide dit « à vérifier », jamais « absente »** : sur 142 notions ainsi marquées dans de bonnes paires étiquetées, 44 % étaient
     au moins en partie dans la description.
   - **La phrase des juges passe devant le calcul**, dans les deux sens. Sans cette règle, les points contredisaient la phrase affichée dans

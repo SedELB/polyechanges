@@ -76,7 +76,7 @@
       <section class="carte apercu" appSouple aria-labelledby="titre-apercu">
         <div class="tete">
           <h2 id="titre-apercu" class="releve">
-            @for (t of [titreApercu()]; track t) {
+            @for (t of [titreApercu()]; track 'titre ' + t) {
               <span class="mot" animate.leave="mot-part">{{ t }}</span>
             }
           </h2>

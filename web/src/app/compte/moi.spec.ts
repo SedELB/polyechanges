@@ -28,7 +28,7 @@ describe('le menu du profil', () => {
     expect(texte(panneau?.querySelector('dl'))).toBe(
       'Programme Programme d’exemple A Cheminement 2000-2001, Concentration d’exemple En échange 3 crédits Universités 1er : Université d’exemple AA 2e : Université d’exemple BB',
     );
-    expect([...panneau!.querySelectorAll('li a')].map((a) => a.getAttribute('href'))).toEqual(['#/moi', '#/connexion']);
+    expect([...panneau!.querySelectorAll('li a')].map((a) => a.getAttribute('href'))).toEqual(['#/equivalences', '#/moi', '#/connexion']);
   });
 
   it('se ferme après un geste, sauf quand on change le thème', async () => {
@@ -45,7 +45,7 @@ describe('le menu du profil', () => {
   it('sans programme ni comptes, n’offre ni de quitter ni de se connecter', async () => {
     TestBed.overrideProvider(OUVRIR_BASE, { useValue: null });
     const { element } = await monter(MenuProfil, { profil: false });
-    expect([...element.querySelectorAll('#menu-profil li')].map(texte)).toEqual(['Mes informations', 'Thème sombre']);
+    expect([...element.querySelectorAll('#menu-profil li')].map(texte)).toEqual(['Équivalences', 'Mes informations', 'Thème sombre']);
   });
 });
 

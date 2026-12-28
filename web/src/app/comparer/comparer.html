@@ -11,13 +11,17 @@
     ><app-icone nom="gauche" [taille]="20" />{{ comparees().length > 0 ? 'Retour à ' + comparees()[0].nom : 'Retour aux universités' }}</a
   >
 
+  @if (comparees().length > 0 && mesChoix().length > 0 && dossier.universites().length > 0) {
+    <button type="button" class="bouton mes-choix" (click)="ajouterMesChoix()">Ajouter {{ mesChoix().length > 1 ? 'mes ' + mesChoix().length + ' autres choix' : 'mon autre choix' }}</button>
+  }
+
   <app-etat-lecture [lecture]="dossier.lectureUniversites" quoi="Universités" forme="carte" />
 
   @if (dossier.universites().length > 0) {
     @if (comparees().length === 0) {
       <div class="vide">
         <h2>Aucune université à comparer</h2>
-        <p>Ajoute-en jusqu’à trois, en haut de la page.</p>
+        <p>Ajoute-en jusqu’à cinq, en haut de la page.</p>
         @if (suggestions().length > 0) {
           <p class="secondaire">Pour commencer&nbsp;: tes choix, ou celles qui ont le plus d’équivalents.</p>
           <div class="actions">
@@ -116,7 +120,9 @@
                 <td>
                   <div class="gestes">
                     @if (choisie(u.id)) {
-                      <span class="succes avec-icone valide-anime"><app-icone nom="valide" [taille]="20" />Choisie</span>
+                      <span class="succes avec-icone valide-anime"><app-icone nom="valide" [taille]="20" />{{ guide.rang(u.id) ? guide.rang(u.id) + ' choix' : 'À l’essai' }}</span>
+                    } @else if (!dossier.avantUniversite() && !guide.place()) {
+                      <a class="bouton" routerLink="/universite" [queryParams]="{ fiche: u.id }">Remplacer un choix<span class="visuellement-cache"> par {{ u.nom }}</span></a>
                     } @else if (!dossier.avantUniversite()) {
                       <button type="button" class="bouton" (click)="choisir(u)">
                         Choisir<span class="visuellement-cache"> {{ u.nom }}</span>

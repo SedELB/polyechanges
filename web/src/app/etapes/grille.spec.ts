@@ -5,8 +5,9 @@ import { CLE_EXEMPLE, type Depart, monter, texte } from '../../testing/monter';
 import { FICHIERS_EXEMPLE } from '../../testing/servir';
 import { MessagesService } from '../commun/messages';
 import { GuideService } from '../parcours/guide';
+import { GestesService } from '../grille/gestes';
 import { CLE_CHOIX, ParcoursService } from '../parcours/parcours';
-import { EtapeGrille } from './grille';
+import { CLE_RELATIONS, EtapeGrille } from './grille';
 
 const FICHIER_GRILLE = 'data/grilles/EXA/A2000-H2001/exemple.json';
 
@@ -19,7 +20,7 @@ describe('EtapeGrille', () => {
       carte,
       cocher: (sigle: string) => m.cliquer(carte(sigle)),
       mode: (valeur: 'complete' | 'echange') => m.cliquer(m.element.querySelector<HTMLInputElement>(`input[value="${valeur}"]`)),
-      totaux: () => [...m.element.querySelectorAll('.totaux dd')].map(texte),
+      totaux: () => [...m.element.querySelectorAll('.modes .nombre')].map(texte),
     };
   }
 
@@ -56,7 +57,7 @@ describe('EtapeGrille', () => {
   it('donne aussi la grille classique quand le PDF de la concentration n’en montre qu’une partie', async () => {
     const pdf = { url: 'https://example.org/classique', consulteLe: '2000-01-01' };
     const { element } = await rendre({ fichiers: { ...FICHIERS_EXEMPLE, 'data/grilles/EXA/A2000-H2001/classique.json': { ...GRILLE, pdf } } });
-    expect([...element.querySelectorAll('.sources a')].map((a) => [a.getAttribute('href'), texte(a)])).toEqual([
+    expect([...element.querySelectorAll('.sources > app-source a')].map((a) => [a.getAttribute('href'), texte(a)])).toEqual([
       [pdf.url, 'Grille officielle (PDF) (nouvel onglet)'],
       ['https://example.org/exemple', 'Partie Concentration d’exemple (PDF) (nouvel onglet)'],
     ]);
@@ -68,39 +69,69 @@ describe('EtapeGrille', () => {
     await cliquer(titre('Automne 1'));
     expect(carte('EXM1000')?.getAttribute('aria-pressed')).toBe('true');
     expect(titre('Automne 1')?.getAttribute('aria-pressed')).toBe('true');
-    expect(TestBed.inject(MessagesService).courant()?.texte).toBe('1 cours marqué complété');
+    // La grille le montre : pas de message, mais « Annuler » reste là.
+    expect(TestBed.inject(MessagesService).courant()).toBeNull();
+    expect(TestBed.inject(GestesService).dernier()?.texte).toBe('1 cours marqué complété');
     await cliquer(titre('Automne 1'));
     expect(carte('EXM1000')?.getAttribute('aria-pressed')).toBe('false');
-    // Rien à cocher : le cours refusé dit pourquoi.
+    // Un trimestre plus loin coche aussi les préalables d'avant.
     await cliquer(titre('Hiver 2'));
-    expect(texte(element.querySelector('.refus'))).toContain('EXM2000 ne peut pas être coché « Déjà complété »');
+    expect(element.querySelector('.refus')).toBeNull();
+    expect(carte('EXM1000')?.getAttribute('aria-pressed')).toBe('true');
+    expect(TestBed.inject(GestesService).dernier()?.texte).toBe('1 cours marqué complété, avec son préalable EXM1000');
   });
 
   it('mène à l’université à partir de 12 crédits en échange, et dit avant combien il en manque', async () => {
     const peu = await rendre({ aFaireEnEchange: ['EXM1000'] });
+    // D'abord ce qui est fait ; le bouton du bas passe à la deuxième question.
+    expect(texte(peu.element.querySelector('h1'))).toBe('Qu’as-tu déjà complété ?');
+    await peu.cliquer(peu.bouton('Suivant : cours en échange'));
+    expect(texte(peu.element.querySelector('h1'))).toBe('Que feras-tu en échange ?');
     expect(texte(peu.element.querySelector('app-suite'))).toContain('Encore 9 crédits à faire en échange');
     expect(peu.element.querySelector('app-suite a.principal')).toBeNull();
     TestBed.resetTestingModule();
     const assez = await rendre({ aFaireEnEchange: ['EXM1000'], fichiers: { ...FICHIERS_EXEMPLE, [FICHIER_GRILLE]: GRILLE_LOURDE } });
     expect(texte(assez.element.querySelector('app-suite'))).toContain('1 cours en échange, 12 cr.');
     expect(assez.element.querySelector('app-suite a.principal')?.getAttribute('href')).toContain('/universite');
-    expect(assez.totaux()[1]).toBe('12 cr. minimum atteint');
+    expect(assez.totaux()[1]).toBe('12 cr. assez pour partir');
   });
 
-  it('refuse « Déjà complété » tant qu’un préalable manque et le dit sur le cours, puis coche et décoche', async () => {
-    const { element, carte, cocher, totaux } = await rendre();
-    await cocher('EXM2000');
-    expect(texte(element.querySelector('.refus[role="alert"]'))).toContain('EXM2000 ne peut pas être coché « Déjà complété »');
-    expect(carte('EXM2000')?.getAttribute('aria-pressed')).toBe('false');
-
-    await cocher('EXM1000');
-    expect(element.querySelector('.refus')).toBeNull();
+  it('un cours complété coche ses préalables avec lui ; seuls des crédits qui manquent le refusent', async () => {
+    const credits = { ...GRILLE, cours: GRILLE.cours.map((c) => (c.sigle === 'EXM3000' ? { ...c, prealables: [{ type: 'credits' as const, credits: 60 }] } : c)) };
+    const { element, carte, cocher, totaux, cliquer, bouton } = await rendre({ fichiers: { ...FICHIERS_EXEMPLE, [FICHIER_GRILLE]: credits } });
     await cocher('EXM2000');
     expect(carte('EXM2000')?.getAttribute('aria-pressed')).toBe('true');
+    expect(carte('EXM1000')?.getAttribute('aria-pressed')).toBe('true');
     expect(totaux()[0]).toBe('6 cr.');
+    await cocher('EXM3000');
+    expect(texte(element.querySelector('.refus[role="alert"]'))).toContain('EXM3000 se fait après 60 crédits : tu en as coché');
+    expect(carte('EXM3000')?.getAttribute('aria-pressed')).toBe('false');
+    // Un seul geste, donc un seul retour en arrière.
+    await cliquer(bouton('Annuler'));
+    expect(carte('EXM1000')?.getAttribute('aria-pressed')).toBe('false');
+    expect(bouton('Annuler')).toBeNull();
+  });
 
-    await cocher('EXM2000');
-    expect(carte('EXM2000')?.getAttribute('aria-pressed')).toBe('false');
+  it('montre toutes les relations à la demande, et s’en souvient', async () => {
+    localStorage.removeItem(CLE_RELATIONS);
+    const { element, cliquer } = await rendre();
+    const lignes = () => element.querySelectorAll('.lignes path.toutes').length;
+    expect(lignes()).toBe(0);
+    await cliquer(element.querySelector<HTMLElement>('.relations input'));
+    expect(lignes()).toBeGreaterThan(0);
+    expect(texte(element.querySelector('.relations'))).toBe('Relations entre les cours préalable corequis');
+    expect(localStorage.getItem(CLE_RELATIONS)).toBe('oui');
+    localStorage.removeItem(CLE_RELATIONS);
+  });
+
+  it('viser un cours montre tout le chemin de ses préalables, et pâlit le reste', async () => {
+    const { element, carte, attendre } = await rendre();
+    expect(element.querySelectorAll('.lignes path')).toHaveLength(0);
+    carte('EXM2000')!.dispatchEvent(new MouseEvent('mouseenter'));
+    await attendre();
+    expect(element.querySelectorAll('.lignes path.chaine').length).toBeGreaterThan(0);
+    expect(carte('EXM1000')?.classList).toContain('voisin');
+    expect(element.querySelector('.toile')?.classList).toContain('focalise');
   });
 
   it('refuse en échange un cours jamais admissible, avec la règle officielle', async () => {
@@ -123,9 +154,8 @@ describe('EtapeGrille', () => {
       [CLE_EXEMPLE]: { dejaCompletes: [], aFaireEnEchange: ['EXM2000'] },
     });
 
-    const messages = TestBed.inject(MessagesService);
-    expect(messages.courant()?.texte).toBe('EXM2000 ajouté à l’échange');
-    messages.annuler();
+    expect(TestBed.inject(GestesService).dernier()?.texte).toBe('EXM2000 ajouté à l’échange');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true }));
     await attendre();
     expect(carte('EXM2000')?.getAttribute('aria-pressed')).toBe('false');
   });

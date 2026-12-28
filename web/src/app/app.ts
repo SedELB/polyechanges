@@ -2,30 +2,30 @@ import { DOCUMENT } from '@angular/common';
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, Injector, signal, untracked } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Bulle } from './commun/bulle';
-import { Fil } from './commun/fil';
 import { Icone } from './commun/icone';
+import { Logo } from './commun/logo';
 import { MessagesService, ZoneMessage } from './commun/messages';
 import { Pied } from './commun/pied';
 import { MenuProfil } from './compte/menu';
 import { ETAPES } from './etapes/etapes';
 import { MouvementService } from './mouvement/mouvement';
 import { Progres } from './mouvement/progres';
-import { DossierService } from './parcours/dossier';
+import { DossierService, nomPays } from './parcours/dossier';
 import { GuideService, PAR_UNIVERSITE } from './parcours/guide';
 import { ParcoursService } from './parcours/parcours';
 import { ThemeService } from './theme/theme';
 import { Visite } from './visite/visite';
 import { CarteVoyage } from './voyage/carte';
+import { VoyageService } from './voyage/voyage';
 
 /** Le temps de lire une proposition, plus long que pour un simple « Annuler ». */
 const DUREE_AVIS = 12_000;
 /** La couleur de chaque étape, comme `data-etape` dans `styles.css`. */
 const TEINTES = [1, 2, 3, 4, 2, 1];
-const SANS_FIL = ['/', '/connexion', '/demandes', '/moi', '/confidentialite'];
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Bulle, CarteVoyage, Fil, Icone, MenuProfil, Pied, Progres, Visite, ZoneMessage],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Bulle, CarteVoyage, Icone, Logo, MenuProfil, Pied, Progres, Visite, ZoneMessage],
   templateUrl: './app.html',
   styleUrl: './app.css',
   host: { '[attr.data-etape]': 'ecran()', '[class.sans-etapes]': '!avecEtapes()' },
@@ -39,8 +39,15 @@ export class App {
   private readonly dossier = inject(DossierService);
   private readonly messages = inject(MessagesService);
   private readonly guide = inject(GuideService);
+  protected readonly entame = this.guide.entame;
+  protected readonly voyage = inject(VoyageService);
   private readonly parcours = inject(ParcoursService);
   /** Le bilan se lit : une fois au dossier, il est fait. */
+  /** Pour le timbre d'arrivée, quand l'avion du logo part en échange. */
+  protected readonly paysChoisi = computed(() => {
+    const u = this.dossier.universite();
+    return u ? nomPays(u.pays) : null;
+  });
   protected readonly faites = computed(() => (this.ecran() === 'dossier' && this.guide.faites().has('correspondance') ? new Set([...this.guide.faites(), 'bilan']) : this.guide.faites()));
   protected readonly fermees = this.guide.fermees;
   /** La couleur du trait à chaque pastille : celle de l'étape si elle est faite ou ouverte, gris sinon. Entre deux, elles se fondent. */
@@ -56,8 +63,6 @@ export class App {
     const ecran = this.ecran();
     return ecran !== null && (this.guide.entame() || ETAPES.some((e) => e.chemin === ecran));
   });
-  /** Le rappel du plan ouvert : les pages du compte parlent de tous les plans. */
-  protected readonly avecFil = computed(() => !SANS_FIL.includes(this.chemin() ?? '/'));
 
   constructor() {
     const mouvement = inject(MouvementService);

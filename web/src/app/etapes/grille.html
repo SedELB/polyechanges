@@ -1,55 +1,63 @@
 <div class="haut">
   <div class="page intro">
     <div>
-      <h1>Coche tes cours</h1>
+      <h1 class="releve">
+        @for (t of [titre()]; track 'titre ' + t) {
+          <span class="mot" animate.leave="mot-part">{{ t }}</span>
+        }
+      </h1>
       @if (dossier.grille()) {
-        <p class="sources">
+        <div class="sources">
           @for (s of pdfs(); track s.source.url) {
             <app-source [source]="s.source" [libelle]="s.libelle" />
           }
-        </p>
+          <ng-container [ngTemplateOutlet]="aide" />
+          @if (!telephone()) {
+            <label class="relations">
+              <input type="checkbox" #lien [checked]="relations()" (change)="montrerRelations(lien.checked)" />Relations entre les cours
+              @if (relations()) {
+                <span class="cle"><i></i>préalable</span>
+                <span class="cle"><i class="co"></i>corequis</span>
+              }
+            </label>
+          }
+        </div>
       }
     </div>
 
-    @if (dossier.grille()) {
-      <dl class="totaux" aria-live="polite">
-        <div>
-          <dt>Déjà complété</dt>
-          <dd class="nombre"><span><app-compteur [valeur]="dossier.creditsCompletes()" /> cr.</span></dd>
-        </div>
-        <div class="vers-charge">
-          <dt>À faire en échange</dt>
-          <dd class="nombre" [class.alerte]="ecart() === 'au-dessus'">
-            <span><app-compteur [valeur]="dossier.creditsEchange()" /> cr.</span>
-            @if (ecart() === 'au-dessus') {
-              <span class="mention">plus que {{ charge.max }}</span>
-            } @else if (dossier.chargeAtteinte()) {
-              <span class="mention succes avec-icone valide-anime"><app-icone nom="valide" [taille]="16" />minimum atteint</span>
-            } @else {
-              <span class="mention secondaire">sur {{ charge.min }} au moins</span>
-            }
-            <span class="jauge" aria-hidden="true" [style.--part]="partCharge()" [class.atteinte]="dossier.chargeAtteinte()"></span>
-          </dd>
-        </div>
-      </dl>
-      @if (telephone()) {
-        <ng-container [ngTemplateOutlet]="aide" />
-      }
-    }
   </div>
 
   @if (dossier.grille()) {
     <div class="commande">
       <div class="page">
+        <!-- Deux questions, l'une après l'autre, chacune avec sa réponse en crédits : le choix du mode et les totaux ne font qu'un. -->
         <fieldset class="modes">
           <legend class="visuellement-cache">Ce que je coche</legend>
           <label>
             <input type="radio" name="mode" value="complete" [checked]="mode() === 'complete'" (change)="choisirMode('complete')" />
-            <span class="jeton complete"></span>Déjà complété
+            <span class="jeton complete"><app-icone nom="valide" [taille]="16" /></span>
+            <span class="quoi">
+              <span class="nom">Déjà complété</span>
+              <span class="nombre"><span><app-compteur [valeur]="dossier.creditsCompletes()" /> cr.</span></span>
+            </span>
           </label>
-          <label>
+          <label class="vers-charge">
             <input type="radio" name="mode" value="echange" [checked]="mode() === 'echange'" (change)="choisirMode('echange')" />
-            <span class="jeton echange"></span>À faire en échange
+            <span class="jeton echange"></span>
+            <span class="quoi">
+              <span class="nom">À faire en échange</span>
+              <span class="nombre" [class.alerte]="ecart() === 'au-dessus'">
+                <span><app-compteur [valeur]="dossier.creditsEchange()" /> cr.</span>
+                @if (ecart() === 'au-dessus') {
+                  <span class="mention">plus que {{ charge.max }}</span>
+                } @else if (dossier.chargeAtteinte()) {
+                  <span class="mention succes avec-icone valide-anime"><app-icone nom="valide" [taille]="16" />assez pour partir</span>
+                } @else {
+                  <span class="mention secondaire">sur {{ charge.min }} au moins</span>
+                }
+              </span>
+            </span>
+            <span class="jauge" aria-hidden="true" [style.--part]="partCharge()" [class.atteinte]="dossier.chargeAtteinte()"></span>
           </label>
         </fieldset>
         @if (graphe(); as plan) {
@@ -63,9 +71,6 @@
               </button>
             </div>
           }
-        }
-        @if (!telephone()) {
-          <ng-container [ngTemplateOutlet]="aide" />
         }
       </div>
     </div>
@@ -101,11 +106,13 @@
         [casesAutres]="casesAutres()"
         [casesLibres]="casesLibres()"
         [horsPoly]="horsPoly()"
+        [courtes]="courtes()"
         (fermerRefus)="refus.set(null)"
         (ouvrirCase)="ouvrirCase($event)"
       />
     } @else {
       <app-graphe-grille
+        [relations]="relations()"
         [grille]="g"
         [choix]="dossier.choix()"
         [mode]="mode()"
@@ -117,13 +124,14 @@
         [casesAutres]="casesAutres()"
         [casesLibres]="casesLibres()"
         [horsPoly]="horsPoly()"
+        [courtes]="courtes()"
         (fermerRefus)="refus.set(null)"
         (ouvrirCase)="ouvrirCase($event)"
       />
     }
 
     @for (p of panneaux(); track p.id) {
-      <app-panneau-case animate.leave="quitte" [place]="p" (fermer)="fermerCase()" />
+      <app-panneau-case animate.leave="quitte" [place]="p" [mode]="mode()" (fermer)="fermerCase()" />
     } @empty {
       @if (dossier.lectureOptions()?.etat === 'erreur') {
         <app-etat-lecture [lecture]="dossier.lectureOptions" quoi="Tes cours au choix" />
@@ -138,11 +146,26 @@
     }
   </div>
 
-  <app-suite retour="/profil" [vers]="dossier.chargeAtteinte() ? guide.apresGrille().vers : null" [params]="guide.apresGrille().params" [libelle]="guide.apresGrille().libelle">
-    @if (dossier.chargeAtteinte()) {
+  @let dabord = mode() === 'complete' && !dossier.chargeAtteinte();
+  <app-suite
+    retour="/profil"
+    [vers]="dossier.chargeAtteinte() ? guide.apresGrille().vers : null"
+    [params]="guide.apresGrille().params"
+    [agit]="dabord"
+    [libelle]="dabord ? 'Suivant : cours en échange' : guide.apresGrille().libelle"
+    (action)="dabord && versEchange()"
+  >
+    @if (dabord) {
+      <span class="secondaire">{{ dossier.creditsCompletes() > 0 ? 'Tout est coché ?' : 'Rien de complété ? Continue.' }}</span>
+    } @else if (dossier.chargeAtteinte()) {
       <strong>{{ dossier.enEchange().length }} cours</strong> en échange, {{ dossier.creditsEchange() }} cr.
     } @else {
       Encore <strong>{{ charge.min - dossier.creditsEchange() }} crédits</strong> à faire en échange
+    }
+    @if (gestes.dernier(); as g) {
+      <button cote type="button" class="bouton annuler" aria-keyshortcuts="Control+Z" [appBulle]="g.texte" (click)="annuler()">
+        <app-icone nom="annuler" [taille]="20" /><span>Annuler</span>
+      </button>
     }
     @if (!telephone() && avertissements().length > 0) {
       <app-aide cote class="a-verifier" icone="alerte" [libelle]="'À vérifier (' + avertissements().length + ')'">
@@ -150,6 +173,7 @@
       </app-aide>
     }
   </app-suite>
+  <p class="visuellement-cache" role="status">{{ gestes.dernier()?.texte }}</p>
 }
 
 <ng-template #aVerifier>
@@ -166,8 +190,9 @@
 </ng-template>
 
 <ng-template #aide>
-  <app-aide libelle="Lire la grille">
-    <p><strong>Titre d’un trimestre&nbsp;:</strong> coche tout le trimestre.</p>
+  <app-aide libelle="Légende" forme="lien">
+    <p><strong>Survole un cours&nbsp;:</strong> ses préalables s’allument, jusqu’au premier. « Relations entre les cours » les montre toutes à la fois.</p>
+    <p><strong>Un cours complété</strong> coche aussi ses préalables. <strong>Titre d’un trimestre&nbsp;:</strong> coche tout le trimestre.</p>
     <p><strong>Case en pointillé&nbsp;:</strong> un cours de ta concentration à choisir.</p>
     <p><strong>Cours libre&nbsp;:</strong> n’importe quel cours de l’université d’accueil.</p>
     <p><strong>Ligne pleine&nbsp;:</strong> préalable, à réussir avant.</p>

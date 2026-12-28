@@ -120,6 +120,8 @@
   --d-page: 500ms;
   --d-ressort: 450ms;
   --d-train: 2200ms;
+  /* Le ciel de l'accueil : le temps que chaque pays ait reçu son avion. */
+  --d-vol: 14s;
   --zero: 0s;
   --pas: 35ms;
   --course: cubic-bezier(0.65, 0, 0.35, 1);
@@ -447,6 +449,33 @@ main app-suite {
 @media (min-width: 64em) {
   .intro h1 {
     font-size: var(--t-titre-1);
+  }
+}
+
+/* Les trois choix dans la bannière : sous le titre, puis à côté sur un grand écran. */
+@media (min-width: 48em) {
+  .intro:has(app-mes-choix) {
+    flex-wrap: wrap;
+    padding-bottom: var(--e4);
+  }
+
+  .intro:has(app-mes-choix) > :first-child {
+    flex: 1 1 100%;
+  }
+
+  .intro > app-mes-choix {
+    flex-basis: 0;
+  }
+}
+
+@media (min-width: 80em) {
+  .intro:has(app-mes-choix) {
+    flex-wrap: nowrap;
+    padding-bottom: 0;
+  }
+
+  .intro:has(app-mes-choix) > :first-child {
+    flex: none;
   }
 }
 

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, signal, untracked, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { type FicheMoveOn, jamaisAuContrat, type Universite } from '@shared/mvp';
@@ -8,6 +8,7 @@ import { EtatLecture } from '../commun/etat-lecture';
 import { filtresAdresse } from '../commun/filtres-adresse';
 import { Icone } from '../commun/icone';
 import { MessagesService } from '../commun/messages';
+import { PAR_PAGE, Pages, tranche } from '../commun/pages';
 import { SourceLien } from '../commun/source';
 import { Suite } from '../commun/suite';
 import { Compteur } from '../mouvement/compteur';
@@ -16,10 +17,8 @@ import { DossierService, nomPays } from '../parcours/dossier';
 import { GuideService, RANGS } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 import { Globe } from '../universite/globe';
+import { MesChoix } from '../universite/mes-choix';
 import { AVANCE } from '../voyage/plan';
-
-/** Universités affichées avant « Voir les autres ». */
-const PREMIERES = 5;
 
 /**
  * Étape 3 : choix de l'université. À gauche les filtres et la liste, au milieu le globe, à droite la fiche MoveOn. Elle
@@ -27,7 +26,7 @@ const PREMIERES = 5;
  */
 @Component({
   selector: 'app-universite',
-  imports: [RouterLink, Combo, Compteur, EtatLecture, Fluide, Icone, SourceLien, Suite, Globe],
+  imports: [RouterLink, Combo, Compteur, EtatLecture, Fluide, Icone, MesChoix, Pages, SourceLien, Suite, Globe],
   templateUrl: './universite.html',
   styleUrl: './universite.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,13 +40,25 @@ export class EtapeUniversite {
   protected readonly guide = inject(GuideService);
 
   protected readonly filtres = filtresAdresse();
-  protected readonly premieres = PREMIERES;
 
   protected readonly blocage = this.dossier.avantUniversite;
 
   /** Vrai quand on vient chercher un deuxième ou un troisième choix (`?choix=2`) : la fiche du premier reste fermée. */
   protected readonly nouveau = computed(() => this.filtres.lire('choix') !== null && this.guide.place() && this.guide.choix().length > 0);
-  protected readonly titre = computed(() => (this.nouveau() ? `Choisis ton ${RANGS[this.guide.choix().length]} choix` : 'Choisis ton université'));
+  protected readonly prochain = computed(() => RANGS[this.guide.choix().length] ?? '');
+  protected readonly titre = computed(() => (this.guide.place() ? `Choisis ton ${this.prochain()} choix` : 'Tes trois choix'));
+
+  /** La suite mène aux cours du premier choix où il en manque ; quand tous en ont assez, au bilan. */
+  private readonly aCompleter = computed(() => this.guide.choix().find((id) => this.guide.manqueDe(id) > 0) ?? null);
+  protected readonly suite = computed(() => {
+    const [id, ouverte] = [this.aCompleter(), this.parcours.universite()];
+    if (this.guide.choix().length === 0) return { vers: ouverte ? '/correspondance' : null, libelle: 'Suivant : cours' };
+    return id ? { vers: '/correspondance', libelle: `Suivant : cours du ${this.guide.rang(id)} choix` } : { vers: '/bilan', libelle: 'Suivant : bilan' };
+  });
+  protected partir(): void {
+    const id = this.aCompleter();
+    if (id) this.parcours.choisirUniversite(id);
+  }
 
   /** Le pays de l'adresse, s'il est dans la liste. */
   protected readonly pays = computed(() => this.optionsPays().find((p) => p.valeur === this.filtres.lire('pays'))?.valeur ?? null);
@@ -78,11 +89,16 @@ export class EtapeUniversite {
       .filter((u) => !this.coursVoulu() || this.dossier.equivalentsParUniversite().get(u.id)?.includes(this.coursVoulu()!))
       .sort((a, b) => this.plusDeCours(a, b) || a.nom.localeCompare(b.nom, 'fr')),
   );
-  /** Les premières de la liste ; toutes à la demande. L'université ouverte et la choisie restent visibles. */
-  protected readonly complete = signal(false);
-  protected readonly visibles = computed(() =>
-    this.complete() ? this.liste() : this.liste().filter((u, i) => i < PREMIERES || u.id === this.fiche()?.id || this.choisie(u.id)),
-  );
+  /** Un filtre ramène à la première page ; une université ouverte, d'ici ou du globe, amène à la sienne. */
+  private readonly filtreListe = computed(() => [this.pays(), this.coursVoulu()].join());
+  protected readonly page = linkedSignal<{ filtre: string; ouverte: string | null; lue: boolean }, number>({
+    source: () => ({ filtre: this.filtreListe(), ouverte: this.ouverteAdresse(), lue: this.dossier.equivalentsParUniversite().size > 0 }),
+    computation: ({ filtre, ouverte }, avant) => {
+      const i = untracked(() => this.liste().findIndex((u) => u.id === ouverte));
+      return i >= 0 ? Math.floor(i / PAR_PAGE) : avant?.source.filtre === filtre ? avant.value : 0;
+    },
+  });
+  protected readonly visibles = computed(() => tranche(this.liste(), this.page()));
   /** Les cinq universités où le plus de cours ont un équivalent. */
   protected readonly meilleures = computed(() =>
     this.dossier
@@ -175,10 +191,9 @@ export class EtapeUniversite {
     void this.routeur.navigate([], { relativeTo: this.route, queryParams: { fiche: id }, queryParamsHandling: 'merge' });
   }
 
-  /** L'université choisie (si c'en est une autre), puis celle de la fiche : de quoi ouvrir la comparaison. */
+  /** Tes choix, puis celle de la fiche : de quoi ouvrir la comparaison. */
   protected aComparer(id: string): string {
-    const choisie = this.parcours.universite();
-    return choisie && choisie !== id ? `${choisie},${id}` : id;
+    return [...new Set([...this.guide.choix(), id])].join(',');
   }
 
   protected choisie(id: string): boolean {
@@ -191,14 +206,23 @@ export class EtapeUniversite {
     const rang = this.guide.rang(id);
     // La fiche reste ouverte ; `?choix=2` a trouvé son université : la suite est ses cours, pas le bilan.
     void this.routeur.navigate([], { relativeTo: this.route, queryParams: { fiche: id, choix: null }, queryParamsHandling: 'merge', replaceUrl: true });
-    this.messages.dire(rang ? `${nom} : ${rang} choix` : `${nom} : essai, hors de tes choix`, annuler);
+    this.messages.dire(`${nom} : ${rang} choix`, annuler);
     // Le bouton cliqué disparaît : le focus reste dans la fiche.
     this.titreFiche()?.nativeElement.focus();
   }
 
-  protected voirCours(id: string): void {
+  /** Une quatrième université : ses cours se regardent, sans rien changer à la demande. */
+  protected essayer(id: string, nom: string): void {
+    const avant = this.parcours.photo();
     this.parcours.choisirUniversite(id);
     void this.routeur.navigate(['/correspondance'], { info: AVANCE });
+    this.messages.dire(`${nom} : à l’essai, hors de tes choix`, () => this.parcours.restaurer(avant));
+  }
+
+  protected remplacer(ancienne: string, id: string, nom: string): void {
+    const rang = this.guide.rang(ancienne);
+    this.messages.dire(`${nom} : ${rang} choix`, this.guide.remplacer(ancienne, id));
+    this.titreFiche()?.nativeElement.focus();
   }
 
   protected retirer(id: string, nom: string): void {

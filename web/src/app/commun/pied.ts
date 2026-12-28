@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PREPARER, QUI_DECIDE, type Source } from '@shared/mvp';
 import { CompteService } from '../compte/compte';
+import { Logo } from './logo';
 import { MOVEON_REPERTOIRE, SourceLien } from './source';
 
 /** Le répertoire des universités, sur MoveON. */
@@ -10,12 +11,12 @@ const REPERTOIRE: Source = { url: MOVEON_REPERTOIRE, consulteLe: PREPARER.consul
 /** Bas de page : ce qui n'est pas une étape, les pages officielles de Poly, et qui a le dernier mot. */
 @Component({
   selector: 'app-pied',
-  imports: [RouterLink, SourceLien],
+  imports: [Logo, RouterLink, SourceLien],
   template: `
     <footer>
       <div class="page">
         <div class="marque">
-          <p class="nom"><img src="favicon.svg" alt="" width="40" height="40" />Polyéchanges</p>
+          <p class="nom"><app-logo />Polyéchanges</p>
           <p>Trouve quels cours faire en échange, à partir de ta grille de Poly.</p>
         </div>
         <nav aria-labelledby="pied-chercher">
@@ -108,6 +109,11 @@ const REPERTOIRE: Source = { url: MOVEON_REPERTOIRE, consulteLe: PREPARER.consul
       font-stretch: var(--etroite);
       font-weight: var(--gras-titre);
       line-height: 1;
+    }
+
+    app-logo {
+      width: var(--e8);
+      height: var(--e8);
     }
 
     h2 {

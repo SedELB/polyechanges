@@ -1,7 +1,7 @@
 import type { CoursGrille, Exigence, Grille } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
 import { GRILLE } from '../../testing/donnees-exemple';
-import { avertissements, basculer, basculerTrimestre, choixDansLaGrille, ecartDeCharge, exigencesManquantes, modeDe, texteExigence, totalCredits } from './regles';
+import { avertissements, basculer, basculerTrimestre, choixDansLaGrille, completer, ecartDeCharge, exigencesManquantes, modeDe, texteExigence, totalCredits } from './regles';
 
 const cours = (sigle: string, credits: number | null, prealables: Exigence[] = [], corequis: Exigence[] = []): CoursGrille => ({
   ...GRILLE.cours[0],
@@ -136,10 +136,44 @@ describe('basculerTrimestre', () => {
     expect(r.choix.dejaCompletes).toEqual(['A', 'C']);
   });
 
+  it('coche aussi les préalables des trimestres passés, et le dit', () => {
+    const r = basculerTrimestre(grille, vide, ['B'], 'complete');
+    expect(r).toMatchObject({ sigles: ['B'], ajoutes: ['A'], refuses: [] });
+    expect([...r.choix.dejaCompletes].sort()).toEqual(['A', 'B']);
+    // En échange, un préalable qui manque ne se coche pas : il avertit.
+    expect(basculerTrimestre(grille, vide, ['B'], 'echange')).toMatchObject({ sigles: ['B'], ajoutes: [], choix: { dejaCompletes: [] } });
+  });
+
   it('dit les cours refusés, et ne met jamais en échange un cours que Poly refuse', () => {
-    expect(basculerTrimestre(grille, vide, ['B', 'C'], 'complete')).toMatchObject({ sigles: ['C'], refuses: ['B'] });
+    expect(basculerTrimestre(grille, vide, ['E', 'C'], 'complete')).toMatchObject({ sigles: ['C'], refuses: ['E'], manque: { sigle: 'E', credits: 6, actuels: 3 } });
     const g: Grille = { ...grille, cours: [cours('A', 3), cours('SSH3501', 2)] };
     expect(basculerTrimestre(g, vide, ['A', 'SSH3501'], 'echange').choix.aFaireEnEchange).toEqual(['A']);
+  });
+});
+
+describe('completer', () => {
+  const loin = (c: CoursGrille, annee: number): CoursGrille => ({ ...c, position: { ...c.position, annee } });
+  const chaine: Grille = {
+    ...GRILLE,
+    cours: [
+      loin(cours('P', 3), 1),
+      loin(cours('CO', 3), 1),
+      loin(cours('Q', 3, [pre('P')], [pre('CO')]), 2),
+      loin(cours('R', 3, [pre('ABSENT', 'Q')], [pre('S')]), 3),
+      loin(cours('S', 3), 3),
+      loin(cours('T', 3, [pre('P'), { type: 'credits', credits: 60 }]), 4),
+    ],
+  };
+
+  it('remonte toute la chaîne, avec les corequis des trimestres passés, pas ceux du même trimestre', () => {
+    const r = completer(chaine, vide, ['R']);
+    expect([...r.choix.dejaCompletes].sort()).toEqual(['CO', 'P', 'Q', 'R']);
+    expect([...r.ajoutes].sort()).toEqual(['CO', 'P', 'Q']);
+  });
+
+  it('un préalable mis en échange devient fait ; un cours refusé pour ses crédits ne coche rien', () => {
+    expect(completer(chaine, { ...vide, aFaireEnEchange: ['P'] }, ['Q']).choix).toMatchObject({ aFaireEnEchange: [] });
+    expect(completer(chaine, vide, ['T'])).toMatchObject({ sigles: [], refuses: ['T'], choix: { dejaCompletes: [] }, manque: { credits: 60 } });
   });
 });
 

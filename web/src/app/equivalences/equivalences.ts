@@ -10,6 +10,7 @@ import { Icone } from '../commun/icone';
 import { filtresAdresse } from '../commun/filtres-adresse';
 import { donneesDe, lecture } from '../commun/lecture';
 import { DUREE_MESSAGE, MessagesService } from '../commun/messages';
+import { Pages, tranche } from '../commun/pages';
 import { contient } from '../commun/texte';
 import { Suite } from '../commun/suite';
 import { Bande, Ligne, Surete } from '../correspondance/notions';
@@ -36,15 +37,12 @@ interface GroupeUniversite {
   cours: EquivalentVu[];
 }
 
-/** Universités montrées d'abord. */
-const PREMIERES = 10;
-
 const matiereDe = (sigle: string): string => sigle.slice(0, 3);
 
 /** Pour chaque cours de Poly, les cours équivalents de toutes les universités, sans avoir à en choisir une d'abord. */
 @Component({
   selector: 'app-equivalences',
-  imports: [Bande, Deplie, Fluide, Ligne, RouterLink, Combo, EtatLecture, Icone, Plusieurs, Suite, Surete],
+  imports: [Bande, Deplie, Fluide, Ligne, RouterLink, Combo, EtatLecture, Icone, Pages, Plusieurs, Suite, Surete],
   templateUrl: './equivalences.html',
   styleUrl: './equivalences.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -154,22 +152,23 @@ export class Equivalences {
     return { cours, groupes: this.grouper(fichier, fichier.equivalents.filter(garde)), pistes, total: fichier.equivalents.length };
   });
 
-  /** Le cours dont toutes les universités sont demandées ; sinon, les premières seulement. */
-  protected readonly tousPour = signal<string | null>(null);
-  protected readonly visibles = computed(() => {
-    const d = this.detail();
-    if (!d) return [];
-    // Une ou deux de plus tiennent sans bouton.
-    return this.tousPour() === d.cours.sigle || d.groupes.length <= PREMIERES + 2 ? d.groupes : d.groupes.slice(0, PREMIERES);
-  });
+  /** Un autre cours ou un autre filtre ramène à la première page. */
+  private readonly demande = computed(() => [this.ouvert()?.sigle, this.pays(), this.enFrancais()].join());
+  protected readonly page = linkedSignal({ source: this.demande, computation: () => 0 });
+  protected readonly visibles = computed(() => tranche(this.detail()?.groupes ?? [], this.page()));
+  protected readonly pagePistes = linkedSignal({ source: this.demande, computation: () => 0 });
+  protected readonly pistesVisibles = computed(() => tranche(this.detail()?.pistes ?? [], this.pagePistes()));
 
-  /** Même règle pour les cours les plus proches, quand ils s'ouvrent d'eux-mêmes parce que le cours n'a aucun équivalent. */
-  protected readonly toutesPistesPour = signal<string | null>(null);
-  protected readonly pistesVisibles = computed(() => {
-    const d = this.detail();
-    if (!d) return [];
-    return d.total > 0 || this.toutesPistesPour() === d.cours.sigle || d.pistes.length <= PREMIERES + 2 ? d.pistes : d.pistes.slice(0, PREMIERES);
+  /** Sur téléphone, les cours se tournent aussi par pages ; ailleurs, ils défilent dans leur cadre. */
+  protected readonly telephone = inject(EcranService).telephone;
+  protected readonly parPageListe = 8;
+  private readonly demandeListe = computed(() => [this.matiere(), this.recherche(), this.maGrille(), this.pays(), this.enFrancais()].join());
+  /** On arrive à la page du cours ouvert, et on y reste en revenant du détail. */
+  protected readonly pageListe = linkedSignal({
+    source: this.demandeListe,
+    computation: () => untracked(() => Math.max(0, Math.floor(this.affiches().findIndex((c) => c.sigle === this.ouvert()?.sigle) / this.parPageListe))),
   });
+  protected readonly listeVisible = computed(() => (this.telephone() ? tranche(this.affiches(), this.pageListe(), this.parPageListe) : this.affiches()));
 
   protected readonly avis = AVIS;
   protected readonly horsListe = HORS_LISTE;
@@ -221,7 +220,6 @@ export class Equivalences {
   private readonly dansLeParcours = (c: CoursPolyResume): boolean =>
     this.dossier.grille() ? this.dossier.parSigle().has(c.sigle) && !this.dossier.choix().dejaCompletes.includes(c.sigle) : c.origine === 'grille';
 
-  protected readonly telephone = inject(EcranService).telephone;
   protected readonly libelleCommencer = computed(() => (this.dossier.enEchange().length > 0 ? 'Ajouter à mon échange' : 'Commencer avec ces cours'));
 
   /** Les cours cochés deviennent « À faire en échange » dans la grille ; sans profil, il faut d'abord dire laquelle. */

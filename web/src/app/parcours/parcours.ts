@@ -275,6 +275,16 @@ export class ParcoursService {
     this.ecrire(CLE_RETENUS, JSON.stringify(this.retenusEtat()));
   }
 
+  /** Met les universités choisies dans cet ordre, avec leurs cours retenus ; une nouvelle entre sans aucun. */
+  ordonnerUniversites(ids: readonly string[]): void {
+    const cles = this.cleGrille() ? ids.map((id) => `${this.cleGrille()}/${id}`) : [];
+    if (cles.length === 0) return;
+    const tous = this.retenusEtat();
+    const autres = Object.entries(tous).filter(([cle]) => !cles.includes(cle));
+    this.retenusEtat.set(Object.fromEntries([...cles.map((cle) => [cle, tous[cle] ?? {}] as const), ...autres]));
+    this.ecrire(CLE_RETENUS, JSON.stringify(this.retenusEtat()));
+  }
+
   /** Les cours retenus dans une autre université, pour la grille choisie. */
   retenusDe(id: string): Retenus {
     return this.retenusEtat()[`${this.cleGrille()}/${id}`] ?? RETENUS_VIDES;

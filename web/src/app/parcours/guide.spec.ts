@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { abrege, CORRESPONDANCES } from '../../testing/donnees-exemple';
 import { CLE_EXEMPLE, type Depart, monter, texte } from '../../testing/monter';
 import { FICHIERS_LOURDS as lourds } from '../../testing/servir';
@@ -8,7 +8,7 @@ import { MessagesService } from '../commun/messages';
 import { EtapeAccueil } from '../etapes/accueil';
 import { EtapeCorrespondance } from '../etapes/correspondance';
 import { EtapeUniversite } from '../etapes/universite';
-import { MouvementService } from '../mouvement/mouvement';
+import { DossierService } from './dossier';
 import { CLE_ETAPE, GuideService } from './guide';
 import { ParcoursService } from './parcours';
 
@@ -28,11 +28,11 @@ describe('le parcours guidé', () => {
 
   it('choisir une université en fait le prochain choix, et reste sur la page : « Suivant » mène à ses cours', async () => {
     const m = await monter(EtapeUniversite, { aFaireEnEchange: ['EXM1000'], fichiers: lourds, adresse: 'fiche=exemple-aa' });
-    await m.cliquer(m.bouton('Choisir cette université'));
+    await m.cliquer(m.bouton('En faire mon 1er choix'));
     expect(adresse()).toBe('/?fiche=exemple-aa');
     expect(message()).toBe('Université d’exemple AA : 1er choix');
     expect(guide().rang('exemple-aa')).toBe('1er');
-    expect(m.bouton('Choisir cette université')).toBeNull();
+    expect(m.bouton('En faire mon')).toBeNull();
     expect(m.element.querySelector('app-suite a.principal')?.getAttribute('href')).toBe('#/correspondance');
     TestBed.inject(MessagesService).annuler();
     await m.attendre();
@@ -60,26 +60,39 @@ describe('le parcours guidé', () => {
 
   it('le 2e choix fait, la suite est ses cours, pas le bilan', async () => {
     const m = await monter(EtapeUniversite, { aFaireEnEchange: ['EXM1000'], fichiers: lourds, universite: 'exemple-aa', retenus: { EXM1000: 'h1' }, adresse: 'choix=2&fiche=exemple-bb' });
-    await m.cliquer(m.bouton('Choisir cette université'));
+    await m.cliquer(m.bouton('En faire mon 2e choix'));
     expect(adresse()).toBe('/?fiche=exemple-bb');
     expect(message()).toBe('Université d’exemple BB : 2e choix');
     expect(m.element.querySelector('app-suite a.principal')?.getAttribute('href')).toBe('#/correspondance');
+    expect(texte(m.element.querySelector('app-suite .principal'))).toBe('Suivant : cours du 2e choix');
     expect(parcours().universite()).toBe('exemple-bb');
   });
 
-  it('un cours retenu mène au suivant ; après le dernier du 1er choix, au 2e choix', async () => {
+  it('retenir un cours ne change pas d’écran ; le bouton du bas dit où il mène, et y mène', async () => {
     const m = await monter(EtapeCorrespondance, DEUX);
     expect(texte(m.element.querySelector('app-suite'))).toContain('Retiens au moins 12 crédits de cours');
     await retenirPremier(m);
-    expect(adresse()).toBe('/correspondance?cours=EXM2000'.replace('/correspondance', '/'));
-    expect(texte(m.element.querySelector('.col-detail h2'))).toContain('EXM2000');
+    expect(adresse()).toBe('/');
+    expect(message()).toBe('H1 retenu pour EXM1000');
+    expect(texte(m.element.querySelector('.col-detail h2'))).toContain('EXM1000');
+    // Assez de crédits ici : la suite est le 2e choix, et l'autre cours reste proposé à côté.
+    expect(texte(m.element.querySelector('app-suite .principal'))).toBe('Suivant : 2e choix');
+    await m.cliquer(m.bouton('Choisir aussi EXM2000'));
+    expect(adresse()).toBe('/?cours=EXM2000');
     await retenirPremier(m);
+    expect(adresse()).toBe('/?cours=EXM2000');
+    await m.cliquer(m.bouton('Suivant : 2e choix'));
     expect(adresse()).toBe('/universite?choix=2');
-    expect(message()).toBe('Université d’exemple AA : tes cours sont choisis');
-    TestBed.inject(MessagesService).annuler();
+  });
+
+  it('les cadenas ne clignotent pas pendant qu’une autre grille se lit', async () => {
+    const m = await monter(EtapeCorrespondance, { ...DEUX, retenus: { EXM1000: 'h1' } });
+    const etapes = () => [[...guide().fermees().keys()], [...guide().faites()]];
+    const avant = etapes();
+    parcours().choisirConcentration('autre');
     await m.attendre();
-    expect(adresse()).toBe('/correspondance?cours=EXM2000');
-    expect(Object.keys(parcours().retenus())).toEqual(['EXM1000']);
+    expect(TestBed.inject(DossierService).grille()).toBeNull();
+    expect(etapes()).toEqual(avant);
   });
 
   it('changer un cours déjà retenu ne fait pas avancer', async () => {
@@ -109,11 +122,11 @@ describe('le parcours guidé', () => {
     expect(parcours().universite()).toBe('exemple-dd');
   });
 
-  it('sous 12 crédits, retenir le dernier cours ne fait pas avancer : il manque des crédits ici', async () => {
+  it('sous 12 crédits, dit combien il en manque ici, et comment compléter', async () => {
     const m = await monter(EtapeCorrespondance, { aFaireEnEchange: ['EXM1000', 'EXM2000'], universite: 'exemple-aa', retenus: { EXM1000: 'h1' }, adresse: 'cours=EXM2000' });
     await retenirPremier(m);
     expect(guide().manqueDe('exemple-aa')).toBe(6);
-    expect(adresse()).toBe('/');
+    expect(adresse()).toBe('/?cours=EXM2000');
     expect(texte(m.element.querySelector('app-suite'))).toContain('6 crédits sur 12 : il en manque 6');
     expect(m.bouton('Compléter')).not.toBeNull();
   });
@@ -178,60 +191,5 @@ describe('le parcours guidé', () => {
     await monter(EtapeAccueil, { etape: 'https://exemple.org/profil' });
     expect(guide().reprise()).toBeNull();
     expect(localStorage.getItem(`polyechanges.choix`)).toContain(CLE_EXEMPLE);
-  });
-});
-
-/** Entre un choix et l'écran suivant, un instant laisse voir le choix. Ce que la personne fait pendant ce temps passe avant. */
-describe('pendant l’instant qui laisse voir un choix', () => {
-  type Ecran = Awaited<ReturnType<typeof monter>>;
-  const parcours = () => TestBed.inject(ParcoursService);
-  const aller = async (m: Ecran, url: string) => {
-    await TestBed.inject(Router).navigateByUrl(url);
-    await m.attendre();
-  };
-  const premier = (m: Ecran) => m.element.querySelector<HTMLElement>('.col-detail > app-paire .actions button');
-
-  /** Arrête le temps au choix ; `finir` le laisse passer. */
-  function arreterLeTemps(): (m: Ecran) => Promise<void> {
-    const attentes: (() => void)[] = [];
-    vi.spyOn(TestBed.inject(MouvementService), 'laisserVoir').mockImplementation(() => new Promise((fini) => attentes.push(fini)));
-    return async (m) => {
-      expect(attentes.length).toBeGreaterThan(0);
-      for (const fini of attentes.splice(0)) fini();
-      await m.attendre();
-    };
-  }
-
-  async function retenir(depart: Depart = DEUX) {
-    const m = await monter(EtapeCorrespondance, depart);
-    const finir = arreterLeTemps();
-    await m.cliquer(premier(m));
-    return { m, finir };
-  }
-
-  it('partir ailleurs après avoir retenu un cours : l’adresse de l’autre écran ne change pas', async () => {
-    const { m, finir } = await retenir();
-    await aller(m, '/grille');
-    await finir(m);
-    expect(adresse()).toBe('/grille');
-    expect(parcours().retenus()).toEqual({ EXM1000: 'h1' });
-    expect(message()).toBe('H1 retenu pour EXM1000');
-  });
-
-  it('partir ailleurs après le dernier cours : le 2e choix ne s’ouvre pas', async () => {
-    const { m, finir } = await retenir({ ...DEUX, aFaireEnEchange: ['EXM1000'] });
-    await aller(m, '/grille');
-    await finir(m);
-    expect(adresse()).toBe('/grille');
-    expect(message()).toBe('H1 retenu pour EXM1000');
-  });
-
-  it('ne plus retenir le cours aussitôt : on reste, et le message ne dit pas le contraire', async () => {
-    const { m, finir } = await retenir();
-    await m.cliquer(premier(m));
-    await finir(m);
-    expect(adresse()).toBe('/');
-    expect(parcours().retenus()).toEqual({});
-    expect(message()).toBe('H1 n’est plus retenu');
   });
 });

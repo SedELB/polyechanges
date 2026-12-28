@@ -1,22 +1,20 @@
-import { ChangeDetectionStrategy, Component, computed, type ElementRef, inject, input, linkedSignal, output, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, type ElementRef, inject, input, linkedSignal, output, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { CoursPolyResume, FichierEquivalences } from '@shared/mvp';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
 import { donneesDe, lecture } from '../commun/lecture';
+import { Pages, tranche } from '../commun/pages';
 import { AVIS, HORS_LISTE } from '../correspondance/avis';
 import { DonneesService, type Resultat } from '../donnees/donnees';
 import { Fluide } from '../mouvement/fluide';
 import { DossierService, nomPays } from '../parcours/dossier';
 import { classer, precisions } from './classer';
 
-/** Universités montrées d'abord. */
-const PREMIERES = 6;
-
 /** Où faire plusieurs cours de Poly ensemble : une ligne par université, un arrêt par cours, plein s'il s'y fait. */
 @Component({
   selector: 'app-plusieurs',
-  imports: [EtatLecture, Fluide, Icone, RouterLink],
+  imports: [EtatLecture, Fluide, Icone, Pages, RouterLink],
   templateUrl: './plusieurs.html',
   styleUrl: './plusieurs.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -51,11 +49,12 @@ export class Plusieurs {
     const fichiers = this.fichiers();
     if (!fichiers) return [];
     return classer(this.cours(), fichiers, this.enFrancais())
-      .map((u) => ({ ...u, nom: this.universites().get(u.id)?.nom ?? u.id, pays: this.universites().get(u.id)?.pays ?? '' }))
+      .map((u) => ({ ...u, manque: u.lignes.filter((l) => !l.bon).map((l) => l.cours.sigle).join(', '), nom: this.universites().get(u.id)?.nom ?? u.id, pays: this.universites().get(u.id)?.pays ?? '' }))
       .filter((u) => !this.pays() || u.pays === this.pays());
   });
-  protected readonly toutes = signal(false);
-  protected readonly visibles = computed(() => (this.toutes() || this.classees().length <= PREMIERES + 2 ? this.classees() : this.classees().slice(0, PREMIERES)));
+  private readonly demande = computed(() => [...this.cours().map((c) => c.sigle), this.pays(), this.enFrancais()].join());
+  protected readonly page = linkedSignal({ source: this.demande, computation: () => 0 });
+  protected readonly visibles = computed(() => tranche(this.classees(), this.page()));
 
   /** La réponse en une phrase. */
   protected readonly reponse = computed(() => {

@@ -59,7 +59,7 @@ describe('Comparer', () => {
     expect(texte(element.querySelector('tbody details p'))).toBe(LONG.trim());
   });
 
-  it('ajoute jusqu’à trois universités, et en retire, par l’adresse', async () => {
+  it('ajoute des universités jusqu’à cinq, et en retire, par l’adresse', async () => {
     const { element, attendre, cliquer, bouton } = await rendre({ adresse: 'u=exemple-aa,exemple-bb' });
     const ajout = element.querySelector<HTMLInputElement>('#ajout')!;
     const proposes = () => [...element.querySelectorAll('#ajout-liste li')].map(texte);
@@ -76,7 +76,7 @@ describe('Comparer', () => {
     ajout.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
     await attendre();
     expect(element.querySelectorAll('thead th')).toHaveLength(3);
-    expect(element.querySelector('#ajout')).toBeNull();
+    expect(element.querySelector('#ajout')).not.toBeNull();
     await cliquer(bouton('Retirer'));
     expect(TestBed.inject(Router).parseUrl(TestBed.inject(Router).url).queryParams['u']).toBe('exemple-bb,exemple-cc');
     expect(element.querySelectorAll('thead th')).toHaveLength(2);
@@ -86,7 +86,14 @@ describe('Comparer', () => {
     const { element, cliquer, bouton } = await rendre({ adresse: 'u=exemple-aa' });
     await cliquer(bouton('Choisir AA') ?? bouton('Choisir'));
     expect(localStorage.getItem(CLE_UNIVERSITE)).toBe('exemple-aa');
-    expect(texte(element.querySelector('tfoot'))).toContain('Choisie');
+    expect(texte(element.querySelector('tfoot'))).toContain('1er choix');
+  });
+
+  it('ajoute d’un coup ses autres choix à la comparaison, devant', async () => {
+    const { element, cliquer, bouton } = await rendre({ adresse: 'u=exemple-cc', universite: 'exemple-bb' });
+    await cliquer(bouton('Ajouter mon autre choix'));
+    expect([...element.querySelectorAll('thead th a')].map(texte)).toEqual(['Université d’exemple BB', 'CC']);
+    expect(bouton('Ajouter mon autre choix')).toBeNull();
   });
 
   it('ne laisse pas choisir avant 12 crédits à faire en échange', async () => {

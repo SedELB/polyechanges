@@ -45,71 +45,91 @@ import type { DossierDeChoix } from './dossiers';
       margin-bottom: var(--e5);
     }
 
+    /* Les mêmes cartes que les trois choix d'université. */
     ol {
       display: grid;
       grid-auto-columns: minmax(0, 1fr);
       grid-auto-flow: column;
+      gap: var(--e2);
+      max-width: 60rem;
     }
 
     li {
-      position: relative;
-    }
-
-    li:not(:last-child)::after {
-      content: '';
-      position: absolute;
-      z-index: 1;
-      left: calc(50% + 0.75rem);
-      top: 0.625rem;
-      width: calc(100% - 1.5rem);
-      height: 0.25rem;
-      background:
-        linear-gradient(var(--echange), var(--echange)) left / 0 100% no-repeat,
-        color-mix(in srgb, var(--echange) 28%, var(--fond));
-      transition: background-size var(--d-trace) var(--course);
-    }
-
-    .prise::after {
-      background-size: 100% 100%, auto;
+      max-width: none;
     }
 
     .case {
       display: grid;
-      justify-items: center;
-      align-content: start;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0 var(--e3);
       width: 100%;
-      height: 100%;
-      padding: 0 var(--e2) var(--e2);
-      border: 0;
-      background: none;
+      min-height: var(--e8);
+      padding: var(--e2) var(--e3);
+      border: 1px solid transparent;
+      border-radius: var(--r-controle);
+      background: var(--surface);
       color: inherit;
-      text-align: center;
+      line-height: 1.25;
+      text-align: left;
+      transition: background var(--d-court) var(--entree);
+    }
+
+    div.case {
+      border: 1px dashed var(--contour);
+      background: none;
     }
 
     button {
       cursor: pointer;
     }
 
+    button:hover {
+      background: color-mix(in srgb, var(--encre) 9%, var(--surface));
+    }
+
+    [aria-current] {
+      --secondaire: currentcolor;
+      --succes: currentcolor;
+
+      background: var(--encre);
+      color: var(--fond);
+    }
+
+    [aria-current]:hover {
+      background: var(--encre);
+    }
+
+    .case > .secondaire:nth-child(2) {
+      grid-area: 1 / 2;
+    }
+
+    .nom {
+      grid-area: 2 / 2;
+      overflow: hidden;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .case > :last-child {
+      grid-area: 1 / 3 / span 2;
+    }
+
     .rond {
-      position: relative;
-      z-index: 2;
+      grid-row: 1 / span 2;
       display: grid;
       place-items: center;
       width: var(--e5);
       height: var(--e5);
-      margin-bottom: var(--e2);
       border: 2px solid var(--echange);
       border-radius: 50%;
-      outline: var(--e1) solid transparent;
-      background: var(--surface);
-      transition:
-        background var(--d-court) var(--entree),
-        outline-color var(--d-moyen) var(--entree),
-        scale var(--d-ressort) var(--ressort);
+      background: var(--fond);
     }
 
     div .rond {
-      border: 1px solid var(--contour);
+      border: 0;
+      background: none;
       color: var(--secondaire);
     }
 
@@ -119,27 +139,18 @@ import type { DossierDeChoix } from './dossiers';
       animation: pose var(--d-ressort) var(--ressort);
     }
 
-    button:hover .rond,
-    [aria-current] .rond {
-      outline-color: color-mix(in srgb, var(--echange) 26%, transparent);
-      scale: 1.15;
-    }
-
-    .nom {
-      max-width: 100%;
-      overflow-wrap: anywhere;
-    }
-
-    [aria-current] .nom {
-      font-weight: 700;
-      text-decoration: underline var(--echange) 3px;
-      text-underline-offset: 0.3em;
-    }
-
     /* Trois noms longs ne tiennent pas côte à côte sur un téléphone ; le titre du contrat dit celui qui est ouvert. */
     @media (max-width: 47.99em) {
       :host(.detail) {
         display: none;
+      }
+
+      .case {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+
+      .case > :last-child {
+        grid-area: 2 / 2;
       }
 
       .nom {

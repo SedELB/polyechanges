@@ -87,10 +87,11 @@
   }
 }
 
-/* Une strate monte du sol. */
+/* Une strate monte du sol, avec son texte : elle glisse, et le bas qui dépasserait de sa place est coupé d'autant. */
 @keyframes strate {
   from {
-    clip-path: inset(100% 0 0);
+    clip-path: inset(0 0 100%);
+    translate: 0 100%;
   }
 
   to {
@@ -184,7 +185,7 @@
   vertical-align: bottom;
 }
 
-/* L'ancien texte reste jusqu'au passage de la vague, à la même place que le nouveau. */
+/* L'ancien texte s'en va tout de suite, et le nouveau se relève à sa place : jamais l'un sur l'autre. */
 .releve {
   display: grid;
 }
@@ -194,19 +195,7 @@
 }
 
 .mot.mot-part {
-  animation: mot-part var(--d-court) calc(var(--rang, 0) * var(--pas)) var(--sortie) both;
-}
-
-/* L'un après l'autre : deux textes ne se lisent pas l'un sur l'autre. */
-.mot-part + .mot {
-  animation-delay: calc(var(--rang, 0) * var(--pas) + var(--d-court));
-}
-
-@keyframes mot-part {
-  to {
-    opacity: 0;
-    translate: 0 -0.4em;
-  }
+  display: none;
 }
 
 /* Le titre d'un écran, dans sa bannière. */

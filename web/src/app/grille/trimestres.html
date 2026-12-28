@@ -81,7 +81,7 @@
             }
           }
         </li>
-      } @else if (seCoche(e.emplacement!.section)) {
+      } @else if (seCoche(e.emplacement!.section) && !courtes().has(e.emplacement!.cle)) {
         @let vide = e.emplacement!;
         @let direct = casesLibres().has(vide.id);
         <li>
@@ -108,6 +108,7 @@
             [place]="e.emplacement!"
             [ouverte]="caseOuverte() === e.emplacement!.id"
             [autre]="casesAutres().has(e.emplacement!.cle)"
+            [parmi]="courtes().get(e.emplacement!.cle) ?? null"
             (ouvrir)="ouvrirCase.emit($event)"
           />
         </li>
