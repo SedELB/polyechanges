@@ -1,6 +1,7 @@
 import { UNIVERSITES_LUES, UNIVERSITES_REPRISES } from '../mvp/config.js';
 import { lireCollecte } from '../mvp/partenaires/coursHotes.js';
 import { type Collecteur, coursLu, net, ouNul } from './commun.js';
+import { horsCatalogue } from './horsCatalogue.js';
 import type { CoursLu } from './modele.js';
 
 /**
@@ -54,7 +55,8 @@ export const collecterAsie =
   (universite: Universite): Collecteur =>
   async () =>
     lireCollecte(`data/mvp/cours-hotes/${universite}.json`)
-      .cours.map((h) => {
+      .cours.filter((h) => !horsCatalogue(universite).has(h.code))
+      .map((h) => {
         // Pas de texte : il nomme une personne, ou vient d'une fiche d'enseignant, et reste hors du dépôt.
         const description = ouNul(h.description?.texte);
         return coursLu({

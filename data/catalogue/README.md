@@ -16,7 +16,8 @@ Tous les cours publiés par les départements d'informatique et de génie élect
 
 ## Ailleurs en Asie
 
-Seulement les cours donnés en anglais que le site a déjà lus (preuves de la langue : `data/preuves/langue-asie.md`).
+Seulement les cours donnés en anglais que le site a déjà lus (preuves de la langue : `data/preuves/langue-asie.md`). Les 126 cours
+d'autres départements ajoutés le 28 déc. 2026 n'y sont pas (`pipeline/catalogue/horsCatalogue.ts`).
 
 | Université | Fichier | Cours | Sans description |
 |---|---|---:|---:|

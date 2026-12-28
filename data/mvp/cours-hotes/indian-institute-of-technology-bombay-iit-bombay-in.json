@@ -3223,6 +3223,182 @@
         "consulteLe": "2026-12-22"
       },
       "description": null
+    },
+    {
+      "code": "EE206",
+      "titre": "Digital Circuits",
+      "credits": 8,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.ee.iitb.ac.in/academics/courses/EE206/",
+        "consulteLe": "2026-12-26T01:48:24.098Z"
+      },
+      "description": {
+        "texte": "Basics of Boolean Algebra and Minimization Techniques. Combinational and sequential circuits. Introduction to finite state machine concept. Bipolar logic families : DTL, TTLs, ECL, I squared L. MOS logic families : NMOS (EE and ED) and CMOS. Basic digital circuits : Shift register and Flip-flops and counters. Semiconductor memories. logic implementation on ROM, PAL, PLA and Gate Array. Wave generation using gates. Timing circuits. Arithmetic systems.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ee.iitb.ac.in/academics/courses/EE206/",
+          "consulteLe": "2026-12-26T01:48:24.098Z",
+          "sha256": "c916561f31c3a3a0538da73563ee01f089ffa60e10df30ac6760f005955aa90d"
+        }
+      },
+      "horsListe": true
+    },
+    {
+      "code": "EE353",
+      "titre": "Introduction to Data Science and Machine Learning",
+      "credits": 6,
+      "heures": null,
+      "niveau": null,
+      "source": {
+        "url": "https://www.ee.iitb.ac.in/academics/courses/EE353/",
+        "consulteLe": "2026-12-26T01:49:02.043Z"
+      },
+      "description": {
+        "texte": "Revision of continuous random variables, multivariate distributions, marginalization, conditional distributions; Charts and data visualization, including bar charts, line charts, error bars, pie charts, scatter plots, bubble charts, box plots, chart information elements, coherence and aesthetics; Exploratory data analysis, including statistical descriptors, correlations, QQ plots; Hypothesis testing, t-test, chi-squared test, non-parametric tests; Linear and logistic regression, derivation of loss functions, gradient descent, L2 and L1 regularization, validation, cross-validation, domain shift; Support vector machines and kernel methods for classification and regression; Shallow neural networks, importance of hidden layer, computation graphs and Jacobians, backpropagation; Feature engineering, imputation, forward selection, backward elimination; Combining models, ensembles, cascades and trees, random forests, boosting; Clustering, k-means, fuzzy c-means, DBSCAN, hierarchical, clustering metrics; Dimensionreduction, PCA, kernel PCA, t-SNE. Density estimation, maximum likelihood parameter estimate, kernel density estimation, EM-algorithm for GMM.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.ee.iitb.ac.in/academics/courses/EE353/",
+          "consulteLe": "2026-12-26T01:49:02.043Z",
+          "sha256": "37afae18005117cdf48b972f9028a3f32e04f6f90e103f2c9061ee054f4e20f3"
+        }
+      },
+      "horsListe": true
+    },
+    {
+      "code": "MA106",
+      "titre": "Linear Algebra",
+      "credits": 4,
+      "heures": "4 h de cours par semaine",
+      "niveau": null,
+      "source": {
+        "url": "https://www.math.iitb.ac.in/Academics/courses/Course-Curriculum-Booklet.pdf",
+        "consulteLe": "2026-12-26T01:48:07.314Z"
+      },
+      "description": {
+        "texte": "Vectors in Rn, linear independence and dependence, linear span of a set of vectors, vector subspaces of Rn, basis of a vector subspace. Systems of linear equations, matrices and Gauss elimination, row space, null space, and column space, rank of a matrix. Determinants and rank of a matrix in terms of determinants. Abstract vector spaces, linear transformations, matrix of a linear transformation, change of basis and similarity, rank-nullity theorem. Inner product spaces, Gram-Schmidt process, orthonormal bases, projections and least squares approximation. Eigenvalues and eigenvectors, characteristic polynomials, eigenvalues of special matrices (orthogonal, unitary, hermitian, symmetric, skew-symmetric, normal), algebraic and geometric multiplicity, diagonalization by similarity transformations, spectral theorem for real symmetric matrices, application to quadratic forms.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.math.iitb.ac.in/Academics/courses/Course-Curriculum-Booklet.pdf",
+          "consulteLe": "2026-12-26T01:48:07.314Z",
+          "sha256": "f6c9703aa75c6d2c4642017c19fce12b5a23ab19802099f466cc5fa3f7341a23"
+        }
+      },
+      "horsListe": true
+    },
+    {
+      "code": "MA110",
+      "titre": "Linear Algebra and Differential Equations",
+      "credits": 8,
+      "heures": "4 h de cours par semaine",
+      "niveau": null,
+      "source": {
+        "url": "https://www.math.iitb.ac.in/Academics/courses/Course-Curriculum-Booklet.pdf",
+        "consulteLe": "2026-12-26T01:48:07.314Z"
+      },
+      "description": {
+        "texte": "Vectors in Rn, linear independence and dependence, linear span of a set of vectors, vector subspaces of Rn, basis of a vector subspace. Systems of linear equations, matrices and Gauss elimination, row space, null space, and column space, rank of a matrix. Determinants and rank of a matrix in terms of determinants. Abstract vector spaces, linear transformations, matrix of a linear transformation, change of basis and similarity, rank-nullity theorem. Inner product spaces, Gram-Schmidt process, orthonormal bases, projections and least squares approximation. Eigenvalues and eigenvectors, characteristic polynomials, eigenvalues of special matrices (orthogonal, unitary, hermitian, symmetric, skew-symmetric, normal), algebraic and geometric multiplicity, diagonalization by similarity transformations, spectral theorem for real symmetric matrices, application to quadratic forms. Exact equations, integrating factors and Bernoulli equations. Orthogonal trajectories. Lipschitz condition, Picard‘s theorem, examples of non-uniqueness. Linear differential equations generalities. Linear dependence and Wronskians. Dimensionality of space of solutions, Abel-Liouville formula. Linear ODE with constant coefficients, characteristic equations. Cauchy-Euler equations. Method of undetermined coefficients. Method of variation of parameters. Laplace transform generalities. Shifting theorems.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.math.iitb.ac.in/Academics/courses/Course-Curriculum-Booklet.pdf",
+          "consulteLe": "2026-12-26T01:48:07.314Z",
+          "sha256": "f6c9703aa75c6d2c4642017c19fce12b5a23ab19802099f466cc5fa3f7341a23"
+        }
+      },
+      "horsListe": true
+    },
+    {
+      "code": "MA401",
+      "titre": "Linear Algebra",
+      "credits": 8,
+      "heures": "4 h de cours par semaine",
+      "niveau": null,
+      "source": {
+        "url": "https://www.math.iitb.ac.in/Academics/courses/Course-Curriculum-Booklet.pdf",
+        "consulteLe": "2026-12-26T01:48:07.314Z"
+      },
+      "description": {
+        "texte": "Vector spaces over fields, subspaces, bases and dimension. Systems of linear equations, matrices, rank, Gaussian elimination. Linear transformations, representation of linear transformations by matrices, rank-nullity theorem, duality and transpose. Determinants, Laplace expansions, cofactors, adjoint, Cramer‘s Rule. Eigenvalues and eigenvectors, characteristic polynomials, minimal polynomials, Cayley-Hamilton Theorem, triangulation, diagonalization, rational canonical form, Jordan canonical form. Inner product spaces, Gram- Schmidt ortho-normalization, orthogonal projections, linear functionals and adjoints, Hermitian, self-adjoint, unitary and normal operators, Spectral Theorem for normal operators. Bilinear forms, symmetric and skew-symmetric bilinear forms, real quadratic forms, Sylvester’s law of inertia, positive definiteness.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.math.iitb.ac.in/Academics/courses/Course-Curriculum-Booklet.pdf",
+          "consulteLe": "2026-12-26T01:48:07.314Z",
+          "sha256": "f6c9703aa75c6d2c4642017c19fce12b5a23ab19802099f466cc5fa3f7341a23"
+        }
+      },
+      "horsListe": true
+    },
+    {
+      "code": "SI404",
+      "titre": "Applied Stochastic Processes",
+      "credits": 8,
+      "heures": "4 h de cours par semaine",
+      "niveau": null,
+      "source": {
+        "url": "https://www.math.iitb.ac.in/Academics/courses/Course-Curriculum-Booklet.pdf",
+        "consulteLe": "2026-12-26T01:48:07.314Z"
+      },
+      "description": {
+        "texte": "Stochastic processes: description and definition. Markov chains with finite and countably infinite state spaces. Classification of states, irreducibility, ergodicity. Basic limit theorems. Statistical Inference. Applications to queuing models. Markov processes with discrete and continuous state spaces. Poisson process, pure birth process, birth and death process. Brownian motion. Applications to queuing models and reliability theory. Basic theory and applications of renewal processes, stationary processes. Branching processes. Markov Renewal and semiMarkov processes, regenerative processes.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.math.iitb.ac.in/Academics/courses/Course-Curriculum-Booklet.pdf",
+          "consulteLe": "2026-12-26T01:48:07.314Z",
+          "sha256": "f6c9703aa75c6d2c4642017c19fce12b5a23ab19802099f466cc5fa3f7341a23"
+        }
+      },
+      "horsListe": true
+    },
+    {
+      "code": "SI423",
+      "titre": "Linear Algebra and its Applications",
+      "credits": 8,
+      "heures": "4 h de cours par semaine",
+      "niveau": null,
+      "source": {
+        "url": "https://www.math.iitb.ac.in/Academics/courses/Course-Curriculum-Booklet.pdf",
+        "consulteLe": "2026-12-26T01:48:07.314Z"
+      },
+      "description": {
+        "texte": "Vector spaces (with emphasis over R and C): Subspaces, linear dependence and independence, basis and dimension. Linear transformations: Rank-nullity theorem, matrix representation of a linear transformation, invertibility and isomorphism, effect of change of basis on the matrix representation of a linear transformation, dual spaces. Review of elementary properties of determinants, Cramer‘s rule. Diagonalization: Eigenvalues and eigenvectors, algebraic and geometric multiplicities of an eigenvalue, diagonalizability, invariant subspaces and Cayley-Hamilton theorem. Inner product spaces: Gram-Schmidt orthogonalization, adjoint of a linear operator, normal and self-adjoint operator, orthogonal projections and the spectral theorem, singular value decomposition and pseudo-inverse, bilinear and quadratic forms. Canonical forms: Jordan canonical form (with emphasis on computation).",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.math.iitb.ac.in/Academics/courses/Course-Curriculum-Booklet.pdf",
+          "consulteLe": "2026-12-26T01:48:07.314Z",
+          "sha256": "f6c9703aa75c6d2c4642017c19fce12b5a23ab19802099f466cc5fa3f7341a23"
+        }
+      },
+      "horsListe": true
+    },
+    {
+      "code": "SI426",
+      "titre": "Algorithms",
+      "credits": 8,
+      "heures": "4 h de cours par semaine",
+      "niveau": null,
+      "source": {
+        "url": "https://www.math.iitb.ac.in/Academics/courses/Course-Curriculum-Booklet.pdf",
+        "consulteLe": "2026-12-26T01:48:07.314Z"
+      },
+      "description": {
+        "texte": "Basics: Algorithm analysis and asymptotic notation, Linked lists. Graphs: Breadth first search, Depth first search, Strongly connected components. Divide and Conquer: Merge sort, Fast Fourier transform. Greedy Algorithms: Dijkstra’s algorithm, Minimum spanning tree algorithms, Huffman codes and data compression. Dynamic programming: Longest increasing sequences, edit distance, shortest paths. Network flows: Maxflow Mincut theorem, max flow algorithms, application to bipartite matchings. Introduction to Randomized algorithms: randomized quick sort, global mincut, hashing.",
+        "plan": null,
+        "langue": "en",
+        "source": {
+          "url": "https://www.math.iitb.ac.in/Academics/courses/Course-Curriculum-Booklet.pdf",
+          "consulteLe": "2026-12-26T01:48:07.314Z",
+          "sha256": "f6c9703aa75c6d2c4642017c19fce12b5a23ab19802099f466cc5fa3f7341a23"
+        }
+      },
+      "horsListe": true
     }
   ]
 }

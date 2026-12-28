@@ -5,7 +5,7 @@ import { z } from 'zod';
 import type { ComparaisonCoursHote, CoursHote, FichierCoursHotes, Source } from '../../../shared/mvp/index.js';
 import type { TitresTraduits } from '../../catalogue/titres.js';
 import { snapshotText } from '../../provenance/snapshotText.js';
-import { lireIndex } from './copies.js';
+import { lireIndex, type TextesHorsGit } from './copies.js';
 import { langue, langueDe, lireFichePostech } from './descriptions.js';
 import type { TextesCalcul } from './traductions.js';
 
@@ -81,6 +81,8 @@ export function niveauPublie(level: string | null | undefined): CoursCollecte['n
  */
 export async function relireCopiesBrutes(collecte: CollecteHotes, dossier: string): Promise<CollecteHotes> {
   const index = lireIndex(dossier);
+  const chemin = join(dossier, 'textes-hors-git.json');
+  const textes = existsSync(chemin) ? (JSON.parse(readFileSync(chemin, 'utf8')) as TextesHorsGit) : {};
   const cours: CoursCollecte[] = [];
   for (const c of collecte.cours) {
     const d = c.description;
@@ -89,11 +91,9 @@ export async function relireCopiesBrutes(collecte: CollecteHotes, dossier: strin
       continue;
     }
     const ici = `${collecte.universite} ${c.code}`;
-    if (!d.source.url.includes('/syllabusV.php')) {
-      // Description nominative : texte gardé dans textes-hors-git.json (écrit par npm run cours-hotes).
-      const chemin = join(dossier, 'textes-hors-git.json');
-      const textes = existsSync(chemin) ? (JSON.parse(readFileSync(chemin, 'utf8')) as Record<string, { texte: string; plan: string | null }>) : {};
-      const t = textes[ici];
+    const t = textes[ici];
+    // Description nominative, ou fiche POSTECH lue en entier ailleurs : le texte est rangé dans textes-hors-git.json.
+    if (t || !d.source.url.includes('/syllabusV.php')) {
       if (!t || langueDe(t.texte) !== d.langue) throw new Error(`${ici} : texte absent de ${chemin} (npm run cours-hotes)`);
       cours.push({ ...c, description: { ...d, texte: t.texte, plan: t.plan } });
       continue;
