@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { GRILLE, GRILLE_A_REMPLIR, GRILLE_LOURDE, OPTIONS, UNIVERSITES } from '../../testing/donnees-exemple';
 import { type Depart, monter, texte } from '../../testing/monter';
 import { FICHIERS_EXEMPLE } from '../../testing/servir';
+import { GuideService } from '../parcours/guide';
 import { CLE_UNIVERSITE } from '../parcours/parcours';
 import { Comparer } from './comparer';
 
@@ -87,6 +88,23 @@ describe('Comparer', () => {
     await cliquer(bouton('Choisir AA') ?? bouton('Choisir'));
     expect(localStorage.getItem(CLE_UNIVERSITE)).toBe('exemple-aa');
     expect(texte(element.querySelector('tfoot'))).toContain('1er choix');
+  });
+
+  it('une université sans cours ne se choisit pas : sa fiche dit pourquoi', async () => {
+    const { element, bouton } = await rendre({ adresse: 'u=exemple-bb' });
+    expect(bouton('Choisir')).toBeNull();
+    expect(bouton('Voir sa fiche')?.getAttribute('href')).toContain('/universite?fiche=exemple-bb');
+    expect(texte(element.querySelector('tfoot'))).not.toContain('Remplacer');
+  });
+
+  it('dit les programmes que Poly nomme ; sans le tien, « Choisir » ouvre la fiche avec la question', async () => {
+    const nommant = { ...universites[0], moveOn: { ...universites[0].moveOn, programmes: { noms: ['Génie civil', 'Génie chimique'], source: UNIVERSITES[0].moveOn.places!.source } } };
+    const { element, cliquer, bouton } = await rendre({ adresse: 'u=exemple-aa', fichiers: { ...fichiers, 'data/universites.json': [nommant, ...universites.slice(1)] } });
+    expect(ligne(element, 'Programmes de génie offerts')).toEqual(['Génie civil et chimique']);
+    await cliquer(bouton('Choisir'));
+    expect(TestBed.inject(GuideService).choix()).toEqual([]);
+    expect(TestBed.inject(GuideService).aConfirmer()).toBe('exemple-aa');
+    expect(TestBed.inject(Router).url).toBe('/universite?fiche=exemple-aa');
   });
 
   it('ajoute d’un coup ses autres choix à la comparaison, devant', async () => {

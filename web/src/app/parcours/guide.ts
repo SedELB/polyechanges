@@ -123,6 +123,9 @@ export class GuideService {
   /** Des cours choisis dans « Équivalences », que la grille cochera dès qu'elle s'ouvre. */
   readonly prevus = signal<readonly string[]>([]);
 
+  /** L'université dont le choix attend une réponse : la question se pose sur sa fiche. */
+  readonly aConfirmer = signal<string | null>(null);
+
   /** L'étape la plus avancée que l'étudiant a quittée pour revenir corriger quelque chose. */
   private readonly quittee = signal<string | null>(null);
   /** Le bilan ou le dossier, quand on en revient : une fois la correction faite, on y retourne sans refaire le chemin. */
@@ -196,6 +199,19 @@ export class GuideService {
     } catch {
       // Stockage indisponible : rien n'y était gardé.
     }
+  }
+
+  /**
+   * Vrai si cette université ne devient pas un choix d'un clic : elle n'a pas de cours, ou Poly n'y nomme pas le programme de
+   * l'étudiant. Sa fiche s'ouvre alors, et dit pourquoi ou pose la question. Un choix déjà fait se rouvre toujours.
+   */
+  arreter(id: string): boolean {
+    if (this.rang(id)) return false;
+    const ferme = this.dossier.sansCours(id);
+    if (!ferme && !(this.place() && this.dossier.programmeAbsent(id))) return false;
+    if (!ferme) this.aConfirmer.set(id);
+    void this.routeur.navigate(['/universite'], { queryParams: { fiche: id } });
+    return true;
   }
 
   /** Fait d'une université le prochain choix ; redonne de quoi annuler. */

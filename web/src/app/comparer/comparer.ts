@@ -1,13 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import type { TexteSource, Universite } from '@shared/mvp';
+import type { Universite } from '@shared/mvp';
 import { map } from 'rxjs';
 import { Combo, type OptionCombo } from '../commun/combo';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
 import { MessagesService } from '../commun/messages';
 import { SourceLien } from '../commun/source';
+import { programmesEnClair } from '../commun/texte';
 import { Compteur } from '../mouvement/compteur';
 import { DossierService, nomPays } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
@@ -86,18 +87,19 @@ export class Comparer {
 
   /** Une ligne par fait de la fiche MoveOn. */
   protected readonly faits = computed(() => {
-    const ligne = (titre: string, lire: (u: Universite) => TexteSource | null) => ({
+    const ligne = (titre: string, lire: (u: Universite) => string | undefined) => ({
       titre,
       valeurs: this.comparees().map((u) => {
-        const texte = lire(u)?.texte ?? null;
+        const texte = lire(u) ?? null;
         return { id: u.id, texte, long: (texte?.length ?? 0) > LONG };
       }),
     });
     return [
-      ligne('Nombre de places', (u) => u.moveOn.places),
-      ligne('GPA minimum', (u) => u.moveOn.gpa),
-      ligne('Tests préalables requis', (u) => u.moveOn.tests),
-      ligne('Nombre de candidats', (u) => u.moveOn.candidats),
+      ligne('Programmes de génie offerts (à titre indicatif)', ({ moveOn: { programmes } }) => programmes ? programmesEnClair(programmes.noms) : undefined),
+      ligne('Nombre de places', (u) => u.moveOn.places?.texte),
+      ligne('GPA minimum', (u) => u.moveOn.gpa?.texte),
+      ligne('Tests préalables requis', (u) => u.moveOn.tests?.texte),
+      ligne('Nombre de candidats', (u) => u.moveOn.candidats?.texte),
     ];
   });
 
@@ -111,7 +113,7 @@ export class Comparer {
 
   protected source(u: Universite) {
     const m = u.moveOn;
-    return (m.places ?? m.gpa ?? m.tests ?? m.candidats)?.source ?? null;
+    return (m.programmes ?? m.places ?? m.gpa ?? m.tests ?? m.candidats)?.source ?? null;
   }
 
   protected choisie(id: string): boolean {
@@ -127,6 +129,7 @@ export class Comparer {
   }
 
   protected choisir(u: Universite): void {
+    if (this.guide.arreter(u.id)) return;
     this.messages.dire(`${u.nom} choisie`, this.guide.choisir(u.id));
   }
 

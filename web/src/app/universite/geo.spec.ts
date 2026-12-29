@@ -1,7 +1,7 @@
 import type { Feature, Polygon } from 'geojson';
 import { describe, expect, it } from 'vitest';
 import { nomCourt } from '../commun/texte';
-import { cadrePays, centre, dansLeCadre, etendue, lieuxDe, paysContenant, placerNoms, produit, regrouper, versLngLat, versVecteur } from './geo';
+import { cadrePays, centre, dansLeCadre, distanceKm, enKm, etendue, lieuxDe, paysContenant, placerNoms, produit, regrouper, versLngLat, versVecteur } from './geo';
 
 const RAD = Math.PI / 180;
 
@@ -93,6 +93,11 @@ describe('géographie', () => {
   it('mesure l’étendue et le centre de points', () => {
     expect(etendue([[0, 0], [0, 90]])).toBeCloseTo(Math.PI / 2);
     expect(centre([[120, 30], [130, 40]])).toEqual([125, 35]);
+  });
+
+  it('mesure une distance en kilomètres, et l’arrondit pour l’écrire', () => {
+    expect(distanceKm({ lat: 0, lng: 0 }, { lat: 90, lng: 0 })).toBeCloseTo(10_007.5, 0);
+    expect([0, 9.9, 44, 996, 1149, 7380].map((d) => enKm(d).replace(/\s/g, ' '))).toEqual(['moins de 10 km', 'moins de 10 km', '40 km', '1 000 km', '1 100 km', '7 400 km']);
   });
 
   it('trouve le pays qui contient un point et le cadre', () => {

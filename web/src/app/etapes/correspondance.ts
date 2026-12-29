@@ -8,9 +8,10 @@ import { map } from 'rxjs';
 import { Aide } from '../commun/aide';
 import { EtatLecture } from '../commun/etat-lecture';
 import { Icone } from '../commun/icone';
-import { ensemble } from '../commun/lecture';
+import { ensemble, type Lecture } from '../commun/lecture';
 import { MessagesService } from '../commun/messages';
 import { PAR_PAGE, Pages, tranche } from '../commun/pages';
+import { MOVEON_REPERTOIRE } from '../commun/source';
 import { Suite } from '../commun/suite';
 import { type CoursLibre, CoursLibres } from '../correspondance/libres';
 import { avisCourt, avisRelecture } from '../correspondance/avis';
@@ -74,8 +75,21 @@ export class EtapeCorrespondance {
   protected readonly enEcts = computed(() => PAYS_ECTS.has(this.dossier.universite()?.pays ?? ''));
   protected readonly nomUniversite = computed(() => this.dossier.universite()?.nom ?? this.idUniversite() ?? '');
 
-  /** Les correspondances et les cours d'accueil : un seul squelette, une seule erreur. */
-  protected readonly lectureCours = ensemble(this.dossier.lectureCorrespondances, this.dossier.lectureCoursHotes);
+  private readonly lectureDesCours = ensemble(this.dossier.lectureCorrespondances, this.dossier.lectureCoursHotes);
+  /**
+   * Les correspondances et les cours d'accueil : un seul squelette, une seule erreur. Une université sans cours n'a pas ces fichiers :
+   * on attend de savoir si c'en est une avant de dire qu'ils manquent.
+   */
+  protected readonly lectureCours: Lecture<unknown> = Object.assign(
+    computed(() => (this.dossier.couvertureLue() ? this.lectureDesCours() : null)),
+    { recharger: () => this.lectureDesCours.recharger() },
+  );
+  /** L'université ouverte, si le site n'a aucun de ses cours : la page dit pourquoi, et comment en sortir. */
+  protected readonly fermee = computed(() => {
+    const id = this.idUniversite();
+    if (!id || !this.dossier.sansCours(id)) return null;
+    return { id, nom: this.nomUniversite(), raison: this.dossier.raisonNonLue(id) ?? 'Ses cours ne sont pas encore lus.', choisie: this.guide.rang(id) !== null };
+  });
 
   /** Les deux listes de gauche, ou `null` tant que la grille ou les correspondances manquent. */
   protected readonly listes = computed(() => {
@@ -126,6 +140,7 @@ export class EtapeCorrespondance {
     return credits > 0 ? { credits, ici: auPlan <= 0, cases: Array.from({ length: Math.ceil(credits / CREDITS_D_UN_COURS) }, (_, i) => i + 1) } : null;
   });
   protected readonly charge = CHARGE_ECHANGE;
+  protected readonly repertoire = MOVEON_REPERTOIRE;
 
   /**
    * Pour un cours libre : les cours d'ici, sans ceux qui valent déjà un cours de la grille ni ceux déjà retenus. Ceux qui
@@ -216,6 +231,7 @@ export class EtapeCorrespondance {
 
   protected readonly avisCourt = avisCourt;
   private readonly routeur = inject(Router);
+  private readonly titrePage = viewChild.required<ElementRef<HTMLElement>>('titrePage');
   private readonly titreMesCours = viewChild<ElementRef<HTMLElement>>('titreMesCours');
   private readonly titreDetail = viewChild<ElementRef<HTMLElement>>('titreDetail');
   private readonly blocManque = viewChild<ElementRef<HTMLElement>>('blocManque');
@@ -238,6 +254,19 @@ export class EtapeCorrespondance {
         this.dernierTitre = titre.nativeElement;
       });
     });
+  }
+
+  /** Libère la place de cette université : on passe aux cours d'un autre choix, s'il y en a un. */
+  protected retirerUniversite(id: string, nom: string): void {
+    this.messages.dire(`${nom} retirée`, this.guide.retirer(id));
+    // Le bouton cliqué disparaît : le focus va au titre de la page.
+    this.titrePage().nativeElement.focus();
+  }
+
+  /** Sa fiche propose les plus proches qui ont des cours. */
+  protected changer(id: string, nom: string): void {
+    this.retirerUniversite(id, nom);
+    void this.routeur.navigate(['/universite'], { queryParams: { fiche: id } });
   }
 
   protected hote(id: string): CoursHote | null {

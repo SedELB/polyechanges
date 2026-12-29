@@ -197,6 +197,24 @@ export class DossierService {
       couverture.filter(([, c]) => c.cours > 0).map(([id, c]) => [id, c.sigles.filter((s) => !grille || (grille.has(s) && !faits.includes(s)))]),
     );
   });
+  /** Vrai dès qu'on sait quelles universités ont des cours sur le site, ou que cette lecture a échoué. */
+  readonly couvertureLue = computed(() => this.lectureCouverture() !== null);
+  /** Vrai quand le site n'a aucun cours d'une université : on ne peut pas y choisir ses crédits. Faux tant qu'on ne le sait pas. */
+  readonly sansCours = (id: string): boolean => {
+    const couverture = donneesDe(this.lectureCouverture());
+    return couverture !== null && !couverture[id]?.cours;
+  };
+  /** Vrai quand Poly nomme des programmes pour cette université, mais pas celui de l'étudiant. Sans liste, on n'en sait rien. */
+  readonly programmeAbsent = (id: string): boolean => {
+    const noms = this.universites().find((u) => u.id === id)?.moveOn.programmes?.noms;
+    const programme = this.programme()?.nom;
+    return !!noms && !!programme && !noms.includes(programme);
+  };
+  /** Les crédits en échange qui peuvent se faire là-bas : un cours libre se prend partout, les autres demandent un bon équivalent. */
+  readonly creditsPossibles = (id: string): number => {
+    const sigles = this.equivalentsParUniversite().get(id);
+    return sigles ? this.enEchange().reduce((t, c) => (c.libre || sigles.includes(c.sigle) ? t + (c.credits ?? 0) : t), 0) : 0;
+  };
   /** Pourquoi les cours d'une université ne sont pas lus ; `null` si on ne le sait pas. */
   readonly raisonNonLue = (id: string): string | null => donneesDe(this.lectureCouverture())?.[id]?.raison ?? null;
 

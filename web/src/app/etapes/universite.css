@@ -69,6 +69,26 @@ app-globe {
   font-size: inherit;
 }
 
+/* Ce qui décide du choix. La question et le refus se détachent de la fiche. */
+.decision {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e4);
+}
+
+.question,
+.refus {
+  display: grid;
+  gap: var(--e3);
+  padding: var(--e4);
+  border-radius: var(--r-bloc);
+  background: var(--fond);
+}
+
+.question {
+  border: 1px solid var(--alerte);
+}
+
 /* Trois places, trois boutons : lequel elle remplace. */
 .remplacer ul {
   display: grid;
@@ -147,8 +167,9 @@ dd {
   gap: var(--e3);
 }
 
-/* Le focus y va pour que la fiche soit lue ; ce n'est pas un contrôle. */
-.fiche h2:focus {
+/* Le focus y va pour que la fiche ou la question soit lue ; ce n'est pas un contrôle. */
+.fiche h2:focus,
+.question h3:focus {
   outline: none;
 }
 

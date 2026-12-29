@@ -2,8 +2,10 @@ import { signal, type Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { UNIVERSITES } from '../../testing/donnees-exemple';
 import { FausseBase } from '../../testing/fausse-base';
 import { CLE_EXEMPLE, type Depart, monter, texte } from '../../testing/monter';
+import { FICHIERS_EXEMPLE } from '../../testing/servir';
 import { MessagesService } from '../commun/messages';
 import { DossiersService } from '../demande/dossiers';
 import { EtapeAccueil } from '../etapes/accueil';
@@ -161,6 +163,17 @@ describe('Demandes et départ', () => {
     await cliquer(aria('Retirer b de tes choix'));
     await cliquer(bouton('Ajouter à mes choix'));
     expect(compte.demande()?.choix).toEqual(['a', 'c', 'z']);
+  });
+
+  it('ajouter une université essayée où Poly ne nomme pas ton programme ouvre sa fiche, avec la question', async () => {
+    const [aa] = UNIVERSITES;
+    const nommant = { ...aa, moveOn: { ...aa.moveOn, programmes: { noms: ['Génie civil'], source: aa.moveOn.places!.source } } };
+    const essai = { ...plan, universite: null, retenus: { [`${CLE_EXEMPLE}/exemple-aa`]: { EXA1000: 'H1' } } };
+    const { bouton, cliquer, compte } = await ouvrir({ choix: ['a'], plan: essai }, { profil: false, fichiers: { ...FICHIERS_EXEMPLE, 'data/universites.json': [nommant] } });
+    await cliquer(bouton('Ajouter à mes choix'));
+    expect(compte.demande()?.choix).toEqual(['a']);
+    expect(TestBed.inject(Router).url).toBe('/universite?fiche=exemple-aa');
+    expect(TestBed.inject(GuideService).aConfirmer()).toBe('exemple-aa');
   });
 
   it('change l’ordre en glissant un choix par son numéro ; un geste interrompu ne change rien', async () => {

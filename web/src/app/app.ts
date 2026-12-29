@@ -119,6 +119,9 @@ export class App {
     afterNextRender(
       () => {
         this.document.defaultView?.scrollTo?.({ top: 0, behavior: 'instant' });
+        // Un écran ouvert sur une question : c'est elle qu'on lit, et qu'on amène à l'écran.
+        const question = this.document.querySelector<HTMLElement>('main [data-question]');
+        if (question) return question.focus();
         const titre = this.document.querySelector<HTMLElement>('main h1');
         titre?.setAttribute('tabindex', '-1');
         titre?.focus({ preventScroll: true });

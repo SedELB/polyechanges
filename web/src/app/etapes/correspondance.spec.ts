@@ -1,9 +1,11 @@
 import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { describe, expect, it } from 'vitest';
 import { abrege, CORRESPONDANCES, GRILLE, GRILLE_LOURDE } from '../../testing/donnees-exemple';
 import { type Depart, monter, texte } from '../../testing/monter';
 import { EN_PANNE, FICHIERS_EXEMPLE } from '../../testing/servir';
 import { MessagesService } from '../commun/messages';
+import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
 import { EtapeCorrespondance } from './correspondance';
 
@@ -33,6 +35,42 @@ describe('EtapeCorrespondance', () => {
     const { element } = await monter(EtapeCorrespondance);
     expect(texte(element.querySelector('.vide'))).toContain('Il manque une université');
     expect(element.querySelector('.vide a')?.getAttribute('href')).toContain('/universite');
+  });
+
+  describe('une université sans cours sur le site, choisie avant qu’on la bloque', () => {
+    const fichiers = {
+      ...FICHIERS_EXEMPLE,
+      'data/couverture.json': { 'exemple-aa': { cours: 4, sigles: ['EXM1000'] }, 'exemple-bb': { cours: 0, sigles: [], raison: 'Raison d’exemple.' } },
+    };
+    const ouvrir = (depart: Depart = {}) => rendre({ universite: 'exemple-bb', aFaireEnEchange: ['EXM1000'], fichiers, ...depart });
+    const choix = () => TestBed.inject(GuideService).choix();
+
+    it('dit pourquoi la page est vide, au lieu de « Non disponible »', async () => {
+      const { element, bouton } = await ouvrir();
+      expect(texte(element.querySelector('.vide h2'))).toBe('Pas encore de cours pour Université d’exemple BB');
+      expect(texte(element.querySelector('.vide'))).toContain('Raison d’exemple.');
+      expect(texte(element)).not.toContain('Non disponible');
+      expect(bouton('Retirer de mes choix')).toBeNull();
+      expect(bouton('Répertoire MoveOn de Poly')?.getAttribute('href')).toBe('https://polymtl.adv-pub.moveonca.com/report-page-3030/');
+    });
+
+    it('« Changer d’université » libère sa place et ouvre sa fiche, où sont les plus proches ; « Annuler » la remet', async () => {
+      const { cliquer, bouton, attendre } = await ouvrir();
+      await cliquer(bouton('Changer d’université'));
+      expect(choix()).toEqual([]);
+      expect(TestBed.inject(Router).url).toBe('/universite?fiche=exemple-bb');
+      TestBed.inject(MessagesService).annuler();
+      await attendre();
+      expect(choix()).toEqual(['exemple-bb']);
+    });
+
+    it('« Retirer de mes choix » passe aux cours d’un autre choix', async () => {
+      const { element, cliquer, bouton, liste } = await ouvrir({ ailleurs: { 'exemple-aa': {}, 'exemple-bb': {} } });
+      await cliquer(bouton('Retirer de mes choix'));
+      expect(choix()).toEqual(['exemple-aa']);
+      expect(liste()[0][0]).toBe('Tes cours en échange');
+      expect(document.activeElement).toBe(element.querySelector('h1'));
+    });
   });
 
   it('liste les cours en échange avec leur meilleur avis, puis les cours recommandés ici', async () => {

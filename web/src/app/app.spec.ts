@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router, withHashLocation } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { GRILLE_LOURDE } from '../testing/donnees-exemple';
+import { GRILLE_LOURDE, UNIVERSITES } from '../testing/donnees-exemple';
 import { FICHIERS_EXEMPLE, servir } from '../testing/servir';
 import { FausseBase } from '../testing/fausse-base';
 import { App } from './app';
@@ -144,6 +144,21 @@ describe('App', () => {
     expect(fermees()).toEqual(['universite', 'correspondance', 'bilan', 'dossier']);
     expect([...element.querySelectorAll('nav.etapes li.fait')].map((li) => li.getAttribute('data-etape'))).toEqual(['profil']);
     expect(parcours.retenus()).toEqual({ EXM1000: 'h1' });
+  });
+
+  it('« Choisir » dans le comparateur mène à la question, pas au titre de la page', async () => {
+    localStorage.setItem(CLE_PROFIL, JSON.stringify({ programme: 'EXA', cohorte: 'A2000-H2001', concentration: 'exemple' }));
+    localStorage.setItem(CLE_CHOIX, JSON.stringify({ [CLE]: { dejaCompletes: [], aFaireEnEchange: ['EXM1000'] } }));
+    const [aa, ...autres] = UNIVERSITES;
+    const nommant = { ...aa, moveOn: { ...aa.moveOn, programmes: { noms: ['Génie civil'], source: aa.moveOn.places!.source } } };
+    const fichiers = { ...LOURDS, 'data/universites.json': [nommant, ...autres] };
+    const { element, fixture } = await rendre('/comparer?u=exemple-aa', fichiers);
+    document.body.append(element);
+    [...element.querySelectorAll<HTMLElement>('tfoot button')].find((b) => texte(b)?.startsWith('Choisir'))!.click();
+    await servir(TestBed.inject(HttpTestingController), fixture, fichiers);
+    expect(TestBed.inject(Router).url).toBe('/universite?fiche=exemple-aa');
+    expect(texte(document.activeElement)).toBe('Le programme d’exemple A n’est pas dans la liste de Poly');
+    element.remove();
   });
 
   it('mène à chaque étape, marque l’étape courante et met le focus sur son titre', async () => {

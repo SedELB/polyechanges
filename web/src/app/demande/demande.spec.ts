@@ -19,7 +19,7 @@ const ligne = (sigle: string, h: CoursHote | null, reste: Partial<LigneBilan['co
   cours: { sigle, titre: `Cours ${sigle}`, credits: 3, heures: '3-1-5', position: { annee: 3, trimestre: 'automne', libelle: null }, prealables: [], corequis: [], source, ...reste },
   retenu: h && { coursHote: h.id, paire: null, hote: h },
 });
-const universite = (pays: string): Universite => ({ id: 'u-1', nom: 'Université d’essai', pays, coordonnees: null, moveOn: { places: null, gpa: null, tests: null, candidats: null } });
+const universite = (pays: string): Universite => ({ id: 'u-1', nom: 'Université d’essai', pays, coordonnees: null, moveOn: { programmes: null, places: null, gpa: null, tests: null, candidats: null } });
 const REMPLIE: Demande = { ...DEMANDE_VIDE, nom: 'Tremblay', prenom: 'Camille', matricule: '1234567', courriel: 'camille@exemple.ca' };
 const contrat = (lignes: LigneBilan[], demande: Partial<Demande> = {}, pays = 'KR') =>
   preparerContrat({ universite: universite(pays), nomPays: 'Pays', programme: 'Génie logiciel', lignes, demande: { ...REMPLIE, ...demande }, date: '2027-01-05' });

@@ -23,5 +23,11 @@ export function nomCourt(nom: string, max = 34): string {
   return `${debut}…${fin && ` ${fin}`}`;
 }
 
+const LISTE = new Intl.ListFormat('fr');
+
+/** « Génie civil », « Génie des mines »… : « Génie civil, des mines et logiciel ». */
+export const programmesEnClair = (noms: readonly string[]): string =>
+  noms.every((n) => n.startsWith('Génie ')) ? `Génie ${LISTE.format(noms.map((n) => n.slice('Génie '.length)))}` : LISTE.format(noms);
+
 /** « A2024-H2025 » se dit « 2024-2025 ». */
 export const annees = (cohorte: string): string => cohorte.replace(/^A(\d{4})-H(\d{4})$/, '$1-$2');

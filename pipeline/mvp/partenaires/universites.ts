@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
-import type { FicheMoveOn, Source, TexteSource, Universite } from '../../../shared/mvp/index.js';
+import type { FicheMoveOn, ProgrammesOfferts, Source, TexteSource, Universite } from '../../../shared/mvp/index.js';
+import { splitPrograms } from '../../partners/moveOnDashboard.js';
 
 /**
  * Universités partenaires, depuis data/mvp/partenaires.json (faits déjà sourcés : MoveOn pour les textes de la
@@ -22,6 +23,7 @@ const schema = z.array(
         applications: z.string().nullable(),
         gpa: z.string().nullable(),
         languageRequirements: z.string().nullable(),
+        programs: z.string().nullable(),
       })
       .nullable(),
     provenance: z.record(z.string(), provenance),
@@ -32,12 +34,18 @@ type Brute = z.infer<typeof schema>[number];
 
 const source = (p: z.infer<typeof provenance>): Source => ({ url: p.url, consulteLe: p.retrievedAt });
 
-function texte(u: Brute, champ: 'places' | 'applications' | 'gpa' | 'languageRequirements'): TexteSource | null {
+function texte(u: Brute, champ: 'places' | 'applications' | 'gpa' | 'languageRequirements' | 'programs'): TexteSource | null {
   const valeur = u.exchange?.[champ] ?? null;
   if (valeur === null) return null;
   const p = u.provenance[`exchange.${champ}`];
   if (!p) throw new Error(`${u.id} : texte MoveOn « ${champ} » sans source`);
   return { texte: valeur, source: source(p) };
+}
+
+/** MoveOn sépare les programmes par « || ». */
+function programmes(u: Brute): ProgrammesOfferts | null {
+  const liste = texte(u, 'programs');
+  return liste && { noms: splitPrograms(liste.texte), source: liste.source };
 }
 
 /** MoveOn écrit « 0.0 / 0.0 » quand il n'a pas de position : ce n'est pas un lieu. */
@@ -52,6 +60,7 @@ export function versUniversites(json: unknown): Universite[] {
   if (new Set(toutes.map((u) => u.id)).size !== toutes.length) throw new Error('Une université est présente deux fois');
   return toutes.map((u) => {
     const moveOn: FicheMoveOn = {
+      programmes: programmes(u),
       places: texte(u, 'places'),
       gpa: texte(u, 'gpa'),
       tests: texte(u, 'languageRequirements'),

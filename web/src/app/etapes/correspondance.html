@@ -1,7 +1,7 @@
 <div class="page">
   <div class="intro" [class.replie]="coursAdresse() && listes()">
     <div>
-      <h1>Choisis tes cours d’accueil</h1>
+      <h1 #titrePage tabindex="-1">Choisis tes cours d’accueil</h1>
       <div class="sous">
         @if (nomUniversite(); as nom) {
           <span>{{ nom }}{{ essai() ? ', à l’essai' : '' }}</span>
@@ -31,6 +31,20 @@
       <h2>Il manque une université</h2>
       <p>Choisis où tu veux aller pour voir les cours qui ressemblent aux tiens.</p>
       <a class="bouton principal" routerLink="/universite">Choisir une université</a>
+    </div>
+  } @else if (fermee(); as f) {
+    <div class="vide">
+      <h2>Pas encore de cours pour {{ f.nom }}</h2>
+      <p>Tu ne peux pas y choisir tes {{ charge.min }} crédits. {{ f.raison }}</p>
+      <a [href]="repertoire" target="_blank" rel="noopener">Répertoire MoveOn de Poly<span class="visuellement-cache"> (nouvel onglet)</span></a>
+      @if (guide.modifiable()) {
+        <div class="actions">
+          <button type="button" class="bouton principal" (click)="changer(f.id, f.nom)">Changer d’université</button>
+          @if (f.choisie && guide.choix().length > 1) {
+            <button type="button" class="bouton" (click)="retirerUniversite(f.id, f.nom)">Retirer de mes choix</button>
+          }
+        </div>
+      }
     </div>
   } @else {
     <app-etat-lecture [lecture]="dossier.lectureGrille" quoi="Grille" forme="deux" />
@@ -170,7 +184,7 @@
   }
 </div>
 
-@if (listes()) {
+@if (listes() && !fermee()) {
   <app-suite
     retour="/universite"
     [agit]="dossier.nombreRetenus() > 0 || (manqueIci() > 0 && !!suivant())"

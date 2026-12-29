@@ -34,6 +34,21 @@ Ce qui a été décidé, pourquoi, et ce qui a été écarté. Du plus récent a
 - **POSTECH** : le texte des fiches reste hors de git, comme les autres ; il est relu dans `textes-hors-git.json`.
 - **Le moteur n'a pas changé**, il a réappris avec les nouveaux avis : ses mesures restent les mêmes à un centième et demi près (`BANC.md`).
 
+## 28 décembre 2026 : dire les obstacles avant le choix d'une université
+
+Deux obstacles ne se voyaient qu'après le choix. L'utilisateur a choisi entre trois maquettes pour chacun.
+
+- **La fiche dit les programmes de génie que Poly nomme** (« Programmes de génie offerts (à titre indicatif) », MoveOn) : 104 universités sur
+  136 ont une liste, 49 nomment le génie logiciel. Sans liste, « Non disponible », et rien n'est demandé.
+- **Si le programme de l'étudiant n'y est pas, le site pose la question avant de choisir**, sur la fiche. Il ne refuse pas : la liste est
+  indicative, et Poly a le dernier mot. Écartés : une simple ligne dans la fiche, et des groupes dans la
+  liste des universités. Depuis le comparateur, les équivalences ou une demande, « Choisir » ouvre la fiche avec la question
+  (`GuideService.arreter`).
+- **Une université sans cours sur le site ne se choisit plus** (`DossierService.sansCours`) : 55 sur 136. Avant, elle prenait une place, puis la
+  page Correspondance disait « Non disponible ». Sa fiche dit pourquoi et mène aux trois plus proches où l'étudiant a ses 12 crédits, à vol
+  d'oiseau. Si `couverture.json` ne se lit pas, rien n'est bloqué : on ne sait pas.
+- **Celle qui était déjà choisie le reste** : la page Correspondance dit pourquoi elle est vide, et propose d'en changer.
+
 ## 26 décembre 2026 : l'interface aux couleurs de Poly
 
 L'utilisateur voulait le thème de polymtl.ca, un ton professionnel et moins de charge mentale. Remplace la palette « Réseau ».

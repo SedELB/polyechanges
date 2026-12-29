@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import type { CoursPolyResume, Equivalent, FichierEquivalences, MotsDuCours } from '@shared/mvp';
 import { describe, expect, it } from 'vitest';
-import { GRILLE, GRILLE_LOURDE } from '../../testing/donnees-exemple';
+import { GRILLE, GRILLE_LOURDE, UNIVERSITES } from '../../testing/donnees-exemple';
 import { type Depart, monter, texte } from '../../testing/monter';
 import { FICHIERS_EXEMPLE } from '../../testing/servir';
 import { MessagesService } from '../commun/messages';
@@ -208,6 +208,16 @@ describe('Équivalences par cours', () => {
     await cliquer(bouton('Choisir cette université : Université d’exemple BB'));
     expect(localStorage.getItem(CLE_UNIVERSITE)).toBe('exemple-bb');
     expect(TestBed.inject(Router).url).toBe('/correspondance?cours=EXM1000');
+  });
+
+  it('si Poly n’y nomme pas ton programme, la question se pose sur sa fiche avant de choisir', async () => {
+    const [aa, bb] = UNIVERSITES;
+    const nommant = { ...bb, moveOn: { ...bb.moveOn, programmes: { noms: ['Génie civil'], source: aa.moveOn.places!.source } } };
+    const { cliquer, bouton } = await rendre({ adresse: 'cours=EXM1000', ...PRET, fichiers: { ...fichiers, 'data/universites.json': [aa, nommant] } });
+    await cliquer(bouton('Choisir cette université : Université d’exemple BB'));
+    expect(TestBed.inject(GuideService).choix()).toEqual([]);
+    expect(TestBed.inject(GuideService).aConfirmer()).toBe('exemple-bb');
+    expect(TestBed.inject(Router).url).toBe('/universite?fiche=exemple-bb');
   });
 
   it('un cours hors de la grille : choisit l’université et reste ici, sans ouvrir un autre cours', async () => {

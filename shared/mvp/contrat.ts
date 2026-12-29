@@ -190,8 +190,16 @@ export interface FichierOptions {
 // Universités partenaires
 // ---------------------------------------------------------------------------------------------------------------
 
+/** Les programmes de génie que Poly nomme pour une université (« Génie logiciel »…), dans son ordre. */
+export interface ProgrammesOfferts {
+  noms: string[];
+  source: Source;
+}
+
 /** Les textes de la fiche MoveOn, tels quels ; `null` = non publié. */
 export interface FicheMoveOn {
+  /** « Programmes de génie offerts (à titre indicatif) » : une indication de Poly, pas un refus pour les autres programmes. */
+  programmes: ProgrammesOfferts | null;
   /** Nombre de places (ex. « Aucune place restante pour 2026-2027 »). */
   places: TexteSource | null;
   /** GPA minimum. */
