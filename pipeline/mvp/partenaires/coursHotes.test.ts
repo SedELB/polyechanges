@@ -498,7 +498,8 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
       const garder = (f: FichierCoursHotes): FichierCoursHotes => ({ ...f, cours: f.cours.filter((x) => !horsGit.has(x.id)) });
       expect(garder(ecrit)).toEqual(garder(lireOffre(c.universite) ? { ...refait, coursLibres: true } : refait));
     }
-  });
+    // Avec les copies brutes, relire les 82 universités prend de 4 à 6 s.
+  }, 20_000);
 
   it('ne publie aucun cours de cycles supérieurs d’Asie ; en Europe, la maîtrise reste', () => {
     const cours = (cs: typeof collectes) =>
