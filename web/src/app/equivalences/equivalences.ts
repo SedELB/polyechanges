@@ -11,7 +11,6 @@ import { filtresAdresse } from '../commun/filtres-adresse';
 import { donneesDe, lecture } from '../commun/lecture';
 import { DUREE_MESSAGE, MessagesService } from '../commun/messages';
 import { Pages, tranche } from '../commun/pages';
-import { contient } from '../commun/texte';
 import { Suite } from '../commun/suite';
 import { Bande, Ligne, Surete } from '../correspondance/notions';
 import { AVIS, HORS_LISTE } from '../correspondance/avis';
@@ -21,6 +20,7 @@ import { Fluide } from '../mouvement/fluide';
 import { DossierService, nomPays } from '../parcours/dossier';
 import { GuideService } from '../parcours/guide';
 import { ParcoursService } from '../parcours/parcours';
+import { type Par, chercher, indexer } from './chercher';
 import { precisions } from './classer';
 import { Plusieurs } from './plusieurs';
 
@@ -63,6 +63,16 @@ export class Equivalences {
   private readonly tous = computed(() => donneesDe(this.lectureCours()) ?? []);
 
   protected readonly recherche = signal('');
+  /** Les notions et les cours d'accueil ne se téléchargent que si on va dans la barre de recherche. */
+  protected readonly barreOuverte = signal(false);
+  protected readonly lectureMots = lecture(
+    () => (this.barreOuverte() ? 'mots' : null),
+    () => this.donnees.recherche(),
+  );
+  private readonly index = computed(() => {
+    const mots = donneesDe(this.lectureMots());
+    return mots && indexer(mots);
+  });
   protected readonly filtres = filtresAdresse();
   protected readonly maGrille = computed(() => this.filtres.lire('grille') === '1');
   protected readonly enFrancais = computed(() => this.filtres.lire('fr') === '1');
@@ -86,12 +96,20 @@ export class Equivalences {
           (a.sigle < b.sigle ? -1 : 1),
       );
   });
-  protected readonly liste = computed(() => this.gardes().filter((c) => contient(`${c.sigle} ${c.titre}`, this.recherche())));
+  private readonly trouves = computed(() =>
+    chercher(
+      this.gardes(),
+      this.recherche(),
+      this.index(),
+      (a) => (!this.pays() || this.universites().get(a.universite)?.pays === this.pays()) && (!this.enFrancais() || a.enFrancais),
+    ),
+  );
+  private readonly parQuoi = computed(() => new Map(this.trouves().map((t) => [t.cours.sigle, t.par])));
   /** Les trois lettres du sigle : INF, MTH… Une seule matière se montre à la fois ; la recherche les traverse toutes. */
   protected readonly matieres = computed(() => [...new Set(this.gardes().map((c) => matiereDe(c.sigle)))].sort());
   private readonly matiereVoulue = linkedSignal(() => matiereDe(this.ouvert()?.sigle ?? this.coches().at(-1)?.sigle ?? ''));
   protected readonly matiere = computed(() => (this.matieres().includes(this.matiereVoulue()) ? this.matiereVoulue() : this.matieres().at(0)));
-  protected readonly affiches = computed(() => (this.recherche().trim() ? this.liste() : this.gardes().filter((c) => matiereDe(c.sigle) === this.matiere())));
+  protected readonly affiches = computed(() => (this.recherche().trim() ? this.trouves().map((t) => t.cours) : this.gardes().filter((c) => matiereDe(c.sigle) === this.matiere())));
   protected readonly charge = computed(() => this.tous().length > 0);
   protected readonly couverts = computed(() => this.tous().filter((c) => c.equivalents > 0).length);
   protected readonly lesPays = computed(() =>
@@ -190,6 +208,14 @@ export class Equivalences {
         this.dernier = sigle;
       });
     });
+  }
+
+  /** Ce qui a fait trouver le cours, si ce n'est ni son sigle ni son titre. */
+  protected trouvePar(sigle: string): string | null {
+    const par: Par | null = (this.recherche().trim() && this.parQuoi().get(sigle)) || null;
+    if (!par) return null;
+    if (par.genre === 'notion') return `Notion : ${par.libelle}`;
+    return `${par.code} ${par.titre}, ${this.universites().get(par.universite)?.nom ?? par.universite}`;
   }
 
   protected ouvrirMatiere(m: string): void {

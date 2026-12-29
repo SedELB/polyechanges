@@ -1,4 +1,5 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FICHIERS, type FichierCoursHotes } from '../../../shared/mvp/index.js';
@@ -30,30 +31,30 @@ const copies = existsSync(join(DOSSIER_COPIES_HOTES, 'index.json'));
 describe('cours des universités (data/mvp/cours-hotes)', () => {
   it('reprend toutes les listes publiées', () => {
     expect(asie.map((c) => [c.universite, c.cours.length])).toEqual([
-      ['kaist-kr', 366],
-      ['korea-kr', 165],
-      ['postech-kr', 179],
+      ['kaist-kr', 377],
+      ['korea-kr', 181],
+      ['postech-kr', 190],
       ['snu-kr', 94],
       ['cityu-hk', 14],
       ['doshisha-jp', 23],
       ['nagoya-jp', 36],
       ['ncku-tw', 16],
       ['ntu-tw', 96],
-      ['ntust-tw', 129],
-      ['nycu-tw', 130],
+      ['ntust-tw', 145],
+      ['nycu-tw', 134],
       ['sciencetokyo-jp', 53],
-      ['sjtu-cn', 121],
+      ['sjtu-cn', 124],
       ['tohoku-jp', 5],
       ['tongji-cn', 65],
-      ['nanyang-technological-university-sg', 220],
-      ['singapore-university-of-technology-and-design-sg', 57],
-      ['indian-institute-of-technology-delhi-iit-delhi-in', 323],
-      ['indian-institute-of-technology-guwahati-iit-guwahati-in', 103],
-      ['indian-institute-of-technology-bombay-iit-bombay-in', 158],
-      ['universiti-malaya-um-my', 91],
+      ['nanyang-technological-university-sg', 227],
+      ['singapore-university-of-technology-and-design-sg', 66],
+      ['indian-institute-of-technology-delhi-iit-delhi-in', 332],
+      ['indian-institute-of-technology-guwahati-iit-guwahati-in', 111],
+      ['indian-institute-of-technology-bombay-iit-bombay-in', 166],
+      ['universiti-malaya-um-my', 103],
       ['universiti-teknologi-malaysia-utm-my', 120],
-      ['chulalongkorn-university-th', 63],
-      ['vinuniversity-vn', 42],
+      ['chulalongkorn-university-th', 69],
+      ['vinuniversity-vn', 48],
     ]);
   });
 
@@ -113,12 +114,27 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
 
   it.skipIf(!copies)('relit le texte des fiches POSTECH dans les copies brutes de data/raw', async () => {
     const relue = await relireCopiesBrutes(de('postech-kr'), DOSSIER_COPIES_HOTES);
-    expect(relue.cours.filter((x) => (x.description?.texte?.length ?? 0) >= 20)).toHaveLength(179);
-    expect(relue.cours.filter((x) => x.description?.plan)).toHaveLength(167);
+    expect(relue.cours.filter((x) => (x.description?.texte?.length ?? 0) >= 20)).toHaveLength(190);
+    expect(relue.cours.filter((x) => x.description?.plan)).toHaveLength(173);
     const kaist = await relireCopiesBrutes(de('kaist-kr'), DOSSIER_COPIES_HOTES);
     const nominative = kaist.cours.find((x) => x.code === 'EE.49904(071)')!;
     expect(nominative.description?.texte?.length).toBeGreaterThan(20);
     expect(kaist.cours.filter((x) => x.description?.texte === undefined && x.description)).toEqual([]);
+  });
+
+  it('un texte gardé hors de git passe avant la copie brute, même pour une fiche POSTECH', async () => {
+    const dossier = mkdtempSync(join(tmpdir(), 'hors-git-'));
+    try {
+      const texte = 'Fundamentals of marketing for engineers.';
+      writeFileSync(join(dossier, 'textes-hors-git.json'), JSON.stringify({ 'postech-kr EXM100': { texte, plan: null } }));
+      const source = { url: 'https://plms.postech.ac.kr/local/ubion/course/syllabusV.php?id=1', consulteLe: '2026-12-25', sha256: 'a'.repeat(64) };
+      const cours = { code: 'EXM100', titre: 'Exemple', credits: 3, heures: null, niveau: 'premier-cycle' as const, source, description: { langue: 'en' as const, source } };
+      const relue = await relireCopiesBrutes({ universite: 'postech-kr', cours: [cours] }, dossier);
+      expect(relue.cours[0].description).toMatchObject({ texte, plan: null });
+      await expect(relireCopiesBrutes({ universite: 'postech-kr', cours: [{ ...cours, code: 'EXM200' }] }, dossier)).rejects.toThrow(/copie brute/);
+    } finally {
+      rmSync(dossier, { recursive: true });
+    }
   });
 
   it('dit pourquoi un cours n’est pas comparé : cycles supérieurs fermés, description absente ou dans une autre langue', () => {
@@ -128,30 +144,30 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
       return [c.universite, n];
     });
     expect(raisons).toEqual([
-      ['kaist-kr', { comparee: 141, 'cycles-superieurs-fermes': 220, 'description-absente': 4, 'description-coreen-seulement': 1 }],
-      ['korea-kr', { comparee: 39, 'cycles-superieurs-fermes': 88, 'description-absente': 38 }],
-      ['postech-kr', { comparee: 138, 'description-coreen-seulement': 41 }],
+      ['kaist-kr', { comparee: 152, 'cycles-superieurs-fermes': 220, 'description-absente': 4, 'description-coreen-seulement': 1 }],
+      ['korea-kr', { comparee: 55, 'cycles-superieurs-fermes': 88, 'description-absente': 38 }],
+      ['postech-kr', { comparee: 149, 'description-coreen-seulement': 41 }],
       ['snu-kr', { comparee: 71, 'description-absente': 22, 'description-coreen-seulement': 1 }],
       ['cityu-hk', { comparee: 6, 'description-absente': 8 }],
       ['doshisha-jp', { comparee: 23 }],
       ['nagoya-jp', { comparee: 36 }],
       ['ncku-tw', { comparee: 16 }],
       ['ntu-tw', { comparee: 79, 'description-absente': 14, 'description-chinois-seulement': 3 }],
-      ['ntust-tw', { comparee: 113, 'description-chinois-seulement': 16 }],
-      ['nycu-tw', { comparee: 109, 'description-absente': 14, 'description-chinois-seulement': 7 }],
+      ['ntust-tw', { comparee: 129, 'description-chinois-seulement': 16 }],
+      ['nycu-tw', { comparee: 113, 'description-absente': 14, 'description-chinois-seulement': 7 }],
       ['sciencetokyo-jp', { comparee: 45, 'description-absente': 8 }],
-      ['sjtu-cn', { comparee: 117, 'description-absente': 4 }],
+      ['sjtu-cn', { comparee: 120, 'description-absente': 4 }],
       ['tohoku-jp', { comparee: 5 }],
       ['tongji-cn', { 'description-absente': 65 }],
-      ['nanyang-technological-university-sg', { comparee: 220 }],
-      ['singapore-university-of-technology-and-design-sg', { comparee: 57 }],
-      ['indian-institute-of-technology-delhi-iit-delhi-in', { comparee: 303, 'cycles-superieurs-fermes': 20 }],
-      ['indian-institute-of-technology-guwahati-iit-guwahati-in', { comparee: 98, 'description-absente': 5 }],
-      ['indian-institute-of-technology-bombay-iit-bombay-in', { comparee: 141, 'description-absente': 17 }],
-      ['universiti-malaya-um-my', { comparee: 91 }],
+      ['nanyang-technological-university-sg', { comparee: 227 }],
+      ['singapore-university-of-technology-and-design-sg', { comparee: 66 }],
+      ['indian-institute-of-technology-delhi-iit-delhi-in', { comparee: 312, 'cycles-superieurs-fermes': 20 }],
+      ['indian-institute-of-technology-guwahati-iit-guwahati-in', { comparee: 106, 'description-absente': 5 }],
+      ['indian-institute-of-technology-bombay-iit-bombay-in', { comparee: 149, 'description-absente': 17 }],
+      ['universiti-malaya-um-my', { comparee: 103 }],
       ['universiti-teknologi-malaysia-utm-my', { comparee: 120 }],
-      ['chulalongkorn-university-th', { comparee: 63 }],
-      ['vinuniversity-vn', { comparee: 42 }],
+      ['chulalongkorn-university-th', { comparee: 69 }],
+      ['vinuniversity-vn', { comparee: 48 }],
     ]);
   });
 
@@ -482,7 +498,8 @@ describe('cours des universités (data/mvp/cours-hotes)', () => {
       const garder = (f: FichierCoursHotes): FichierCoursHotes => ({ ...f, cours: f.cours.filter((x) => !horsGit.has(x.id)) });
       expect(garder(ecrit)).toEqual(garder(lireOffre(c.universite) ? { ...refait, coursLibres: true } : refait));
     }
-  });
+    // Avec les copies brutes, relire les 82 universités prend de 4 à 6 s.
+  }, 20_000);
 
   it('ne publie aucun cours de cycles supérieurs d’Asie ; en Europe, la maîtrise reste', () => {
     const cours = (cs: typeof collectes) =>

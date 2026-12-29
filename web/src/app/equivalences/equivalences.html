@@ -13,7 +13,7 @@
         <h2 id="titre-cours" class="visuellement-cache">Cours de Poly</h2>
         <div class="champ">
           <label for="recherche">Cours de Poly</label>
-          <input id="recherche" type="search" placeholder="Sigle ou titre" autocomplete="off" #r [value]="recherche()" (input)="recherche.set(r.value)" />
+          <input id="recherche" type="search" placeholder="Sujet, titre ou sigle" autocomplete="off" #r [value]="recherche()" (focus)="barreOuverte.set(true)" (input)="barreOuverte.set(true); recherche.set(r.value)" />
         </div>
         @if (matieres().length > 1) {
           <div class="matieres" role="group" aria-label="Matière">
@@ -42,6 +42,9 @@
                     <span class="quoi">
                       <span class="nom">{{ c.sigle }}</span>
                       <span class="detail">{{ c.titre }}</span>
+                      @if (trouvePar(c.sigle); as par) {
+                        <span class="detail">{{ par }}</span>
+                      }
                     </span>
                     <span class="detail">{{ c.equivalents > 0 ? nombre(c) + ' équiv.' : 'faibles' }}</span>
                   </a>
@@ -51,7 +54,7 @@
             @if (telephone()) {
               <app-pages [total]="affiches().length" [taille]="parPageListe" quoi="cours" [(page)]="pageListe" [haut]="hautListe" />
             }
-          } @else {
+          } @else if (!barreOuverte() || lectureMots()) {
             <p class="secondaire">Aucun cours ne répond à ces filtres.</p>
           }
         </div>

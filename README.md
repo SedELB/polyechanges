@@ -25,7 +25,7 @@
 Préparer un échange, c’est fouiller des dizaines de catalogues pour trouver des cours qui ressemblent aux tiens.
 **Polyéchanges l’a déjà fait pour toi**, pour le génie logiciel de Polytechnique Montréal.
 
-<img src="docs/images/chiffres.webp" width="100%" alt="136 universités partenaires, 36 pays, 6 594 cours comparés, 1 662 bonnes équivalences">
+<img src="docs/images/chiffres.webp" width="100%" alt="136 universités partenaires, 36 pays, 6 720 cours comparés, 1 797 bonnes équivalences">
 
 <br>
 
@@ -229,9 +229,9 @@ Avec le pourcentage seul, le site cacherait le bon cours et proposerait le mauva
 - **Modèle du calcul :** `all-MiniLM-L6-v2`, en local. Une notion est trouvée quand un passage lui ressemble à 0,55 ou plus ; 0,70 pour deux
   notions presque synonymes du même cours. Ces réglages sont gelés dans [`data/criterion/v2/`](data/criterion/v2).
 - **Ce qui est publié :** les paires à 25 % ou plus, celles que la relecture juge au moins « faibles », et le cours le plus proche quand
-  une université n'a rien de mieux. Cela fait 12 683 paires, toutes relues, dont 1 662 bonnes équivalences.
+  une université n'a rien de mieux. Cela fait 12 781 paires, toutes relues, dont 1 797 bonnes équivalences.
 - **Moteur :** une régression logistique sur huit signaux. Dans une université qu'il n'a jamais vue, il met un bon cours en premier dans
-  92 % des recherches, contre 78 % pour le pourcentage. Mesures : [`BANC.md`](data/appariement/BANC.md).
+  92 % des recherches, contre 79 % pour le pourcentage. Mesures : [`BANC.md`](data/appariement/BANC.md).
 - **Code :** [`pipeline/mvp/partenaires/`](pipeline/mvp/partenaires) pour le calcul et la relecture,
   [`pipeline/appariement/`](pipeline/appariement) pour le moteur, [`shared/mvp/placement.ts`](shared/mvp/placement.ts) pour l'ordre.
 
@@ -279,6 +279,10 @@ le dit.
 
 **Puis vingt autres universités.** En Asie hors Corée, 152 des 237 paires de plus de 50 % sont jugées équivalentes (64 %). Les
 juges y trouvent en tout 382 équivalences.
+
+**Puis les autres départements.** Le moteur a cherché dans les catalogues complets de 14 de ces universités (mécanique, biochimie, gestion…).
+Deux juges confirment 176 des 547 paires qu'il proposait. Les 129 dont le cours est ouvert aux échanges et donné en anglais, preuve à
+l'appui, sont sur le site, avec 6 autres trouvées en chemin. PHS1101 passe de 3 à 22 équivalences.
 
 **Dans le site.** Le calcul trouve les candidats ; l'avis de la relecture décide de ce qui est proposé et dans quel ordre.
 Chaque équivalence proposée a été lue par deux juges, et l'avis le plus sévère est gardé. Des 58 cours de Poly comparés

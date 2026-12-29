@@ -142,15 +142,15 @@ describe('cours lus en Asie (data/mvp/cours-hotes)', () => {
       return [u.split('-').at(-1), cours.length, cours.filter((c) => c.description).length, cours.filter((c) => c.heures).length];
     });
     expect(nombres).toEqual([
-      ['sg', 220, 220, 0],
-      ['sg', 57, 57, 0],
-      ['in', 323, 323, 323],
-      ['in', 103, 98, 47],
-      ['in', 158, 141, 0],
-      ['my', 91, 91, 0],
+      ['sg', 227, 227, 0],
+      ['sg', 66, 66, 0],
+      ['in', 332, 332, 332],
+      ['in', 111, 106, 55],
+      ['in', 166, 149, 6],
+      ['my', 103, 103, 0],
       ['my', 120, 120, 0],
-      ['th', 63, 63, 63],
-      ['vn', 42, 42, 0],
+      ['th', 69, 69, 69],
+      ['vn', 48, 48, 0],
     ]);
   });
 

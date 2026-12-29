@@ -36,6 +36,18 @@ site contre les robots, ce qui n'a pas été contourné) : la phrase vient du r�
 | Chulalongkorn | « All courses taken by exchange students at each institution are taught in English » (programme international ICE) | https://www.chula.ac.th/en/programs/25490011105451/ |
 | VinUniversity | « 100% Programs taught in English » | https://vinuni.edu.vn/ |
 
+## Cours d'autres départements, ajoutés le 28 déc. 2026
+
+Consultés les 25 et 26 déc. 2026 ; l'adresse, la date et l'empreinte de chaque page sont avec le cours, dans `data/mvp/cours-hotes/`.
+
+- **KAIST, Korea University, POSTECH, Taiwan Tech, NYCU** : la liste officielle des cours marque chacun comme donné en anglais.
+- **NTU, SUTD, IIT Delhi, IIT Bombay, IIT Guwahati, VinUniversity, SJTU (Global College)** : la règle générale ci-dessus.
+- **Chulalongkorn** : 6 cours des programmes internationaux de l'ISE, tels que le recueil de la faculté de génie les range
+  (https://ee.eng.chula.ac.th/wp-content/uploads/2023/03/BT-2020-041163-4.pdf, pages 197 à 240). Les 29 autres équivalences trouvées viennent
+  de programmes dont le recueil ne dit pas la langue : elles ne sont pas sur le site.
+- **Universiti Malaya** : 12 fiches écrivent « Medium of Instruction : English » (« Bahasa Inggeris »). Les 3 dont le guide ne l'écrit
+  pas ne sont pas sur le site.
+
 ## Ce qui n'a pas pu être lu
 
 - **HCMUT (Vietnam)** : https://cse.hcmut.edu.vn a refusé la connexion ou dépassé le délai (3 essais) et

@@ -1,13 +1,13 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { type CoursPolyResume, developper, FICHIERS, type FichierCorrespondancesAbrege, type FichierCoursHotes, type FichierCoursLibres, type FichierEquivalences, type Universite } from '../../shared/mvp/index.js';
-import { DOSSIER_SORTIE, UNIVERSITES_NON_LUES } from '../mvp/config.js';
+import { type CoursPolyResume, developper, FICHIERS, type FichierCorrespondancesAbrege, type FichierCoursHotes, type FichierCoursLibres, type FichierEquivalences, type MotsDuCours, type Universite } from '../../shared/mvp/index.js';
+import { DOSSIER_SORTIE, TITRES_POLY_EN, UNIVERSITES_NON_LUES } from '../mvp/config.js';
 import { lirePhrase } from '../appariement/raisons.js';
 import { codeAffiche } from '../mvp/partenaires/coursHotes.js';
 import { lireOffre, universitesOffre } from '../offre/modele.js';
 import { construireBase } from './construire.js';
-import { apercu, couvertureUniversites, fichiersEquivalences, rangerDansChaqueUniversite, resumeEquivalences } from './equivalences.js';
+import { apercu, couvertureUniversites, fichiersEquivalences, motsDeRecherche, rangerDansChaqueUniversite, resumeEquivalences } from './equivalences.js';
 
 const lire = <T>(chemin: string): T => JSON.parse(readFileSync(join(DOSSIER_SORTIE, chemin), 'utf8')) as T;
 const { raisons } = JSON.parse(readFileSync(UNIVERSITES_NON_LUES, 'utf8')) as { raisons: Record<string, string> };
@@ -33,6 +33,19 @@ describe('base des équivalences', () => {
     expect(lire(FICHIERS.apercu())).toEqual(apercu(lire<Universite[]>(FICHIERS.universites()), couverture));
     expect(readdirSync(join(DOSSIER_SORTIE, 'equivalences')).sort()).toEqual(fichiers.map((f) => `${f.sigle}.json`).sort());
     for (const f of fichiers) expect(lire<FichierEquivalences>(FICHIERS.equivalencesDe(f.sigle)), f.sigle).toEqual(f);
+  });
+
+  it('publie de quoi chercher par notion, en français et en anglais, et par cours d’accueil', () => {
+    const { titres } = JSON.parse(readFileSync(TITRES_POLY_EN, 'utf8')) as { titres: Record<string, { en: string }> };
+    const mots = motsDeRecherche(db, fichiers, titres);
+    expect(lire<Record<string, MotsDuCours>>(FICHIERS.recherche())).toEqual(mots);
+    for (const f of fichiers) {
+      // Un cours sans notions n'a pas de titre anglais : il ne se cherche que par son titre français.
+      expect(mots[f.sigle].titre !== '', f.sigle).toBe(f.notions.length > 0);
+      expect(mots[f.sigle].notions.map(([fr]) => fr), f.sigle).toEqual(f.notions);
+      expect(mots[f.sigle].notions.every(([, en]) => /^[a-z0-9 ]+$/.test(en)), f.sigle).toBe(true);
+      expect(mots[f.sigle].accueil.map(([u, code]) => `${u}/${code}`), f.sigle).toEqual(f.equivalents.map((e) => `${e.universite}/${e.code}`));
+    }
   });
 
   it('compte pour chaque cours de Poly ce que son fichier contient', () => {

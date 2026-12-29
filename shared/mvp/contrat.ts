@@ -490,6 +490,19 @@ export interface FichierEquivalences {
   pistes: Equivalent[];
 }
 
+/**
+ * De quoi trouver un cours de Poly par ce qu'il enseigne, ou par un de ses équivalents. Fichier : `recherche.json`, par sigle.
+ * La page « Équivalences » ne le lit que si on cherche.
+ */
+export interface MotsDuCours {
+  /** Titre anglais traduit par une IA : il sert à chercher, jamais à afficher. */
+  titre: string;
+  /** Chaque notion, et son nom anglais. */
+  notions: [libelle: string, anglais: string][];
+  /** Ses équivalents, du meilleur au moins bon ; 1 si le cours est donné en français. */
+  accueil: [universite: string, code: string, titre: string, enFrancais: 0 | 1][];
+}
+
 /** Ce que le site sait des cours d'une université. Fichier : `couverture.json`, par identifiant d'université. */
 export interface CouvertureUniversite {
   /** Nombre de cours de son catalogue comparés à ceux de Poly. */
