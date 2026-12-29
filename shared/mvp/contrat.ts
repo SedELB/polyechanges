@@ -312,13 +312,23 @@ export interface CoursOffert {
   superieur?: true;
   /** Cours de Poly au même sujet, d'après le titre seulement. */
   semblables?: string[];
+  /** La page officielle qui le décrit, si la liste vient de plusieurs documents. */
+  lien?: string;
 }
 
-/** Les cours qu'un étudiant de bac en échange peut prendre, par département. Fichier : `cours-libres/<universite>.json`. */
+/**
+ * Les cours qu'un étudiant de bac en échange peut prendre, par département, ou tout le catalogue si l'université ne dit pas
+ * lesquels (`catalogue`). Fichier : `cours-libres/<universite>.json`.
+ */
 export interface FichierCoursLibres {
   universite: string;
   source: Source;
-  /** « 2026-1 » : printemps 2026 ; « 2026-3 » : automne 2026 ; « 2026-2027 » : l'année, sans dire quand chaque cours se donne. */
+  /**
+   * L'ouverture aux étudiants en échange n'est pas confirmée : à afficher. `annees` : celles du catalogue, si le document les
+   * dit ; `verifier` : la page officielle où le vérifier.
+   */
+  catalogue?: { annees?: string; verifier?: string };
+  /** Vide pour un catalogue. « 2026-1 » : printemps 2026 ; « 2026-3 » : automne 2026 ; « 2026-2027 » : l'année, sans dire quand chaque cours se donne. */
   sessions: string[];
   departements: { nom: string; cours: CoursOffert[] }[];
 }
@@ -486,6 +496,19 @@ export interface FichierEquivalences {
    * (`Correspondance.plusProche`).
    */
   pistes: Equivalent[];
+}
+
+/**
+ * De quoi trouver un cours de Poly par ce qu'il enseigne, ou par un de ses équivalents. Fichier : `recherche.json`, par sigle.
+ * La page « Équivalences » ne le lit que si on cherche.
+ */
+export interface MotsDuCours {
+  /** Titre anglais traduit par une IA : il sert à chercher, jamais à afficher. */
+  titre: string;
+  /** Chaque notion, et son nom anglais. */
+  notions: [libelle: string, anglais: string][];
+  /** Ses équivalents, du meilleur au moins bon ; 1 si le cours est donné en français. */
+  accueil: [universite: string, code: string, titre: string, enFrancais: 0 | 1][];
 }
 
 /** Ce que le site sait des cours d'une université. Fichier : `couverture.json`, par identifiant d'université. */

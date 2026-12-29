@@ -150,6 +150,11 @@ phrase exacte qui répond à ces questions :
 
 Sans règle publiée, écris `regle: null` et propose seulement les cours de bac.
 
+**L'université a un catalogue, mais ne dit pas quels cours elle ouvre aux échanges ?** Lis-le avec `coursDuCatalogue`, et déclare
+`catalogue: {}` et `sessions: []` : le site écrit « Ouverture aux étudiants en échange non confirmée » et n'annonce ni session ni droit. Mets
+dans `catalogue` les années que le document couvre (`annees`) et la page où un étudiant peut vérifier (`verifier`), si elles existent. Retire dans
+`ouvert` ce que la page d'échange ferme. `snu-kr.ts` est l'exemple le plus complet.
+
 ### Étape 3. Écrire le lecteur
 
 Crée `pipeline/offre/universites/ID.ts` (l'identifiant de la section 8). Voici un point de départ pour un tableau HTML ; adapte les colonnes et
@@ -204,6 +209,10 @@ export default lecteur;
 - **Ne devine pas une unité fermée d'après son nom.** Prends la liste officielle des unités, avec leurs codes, et regarde aussi le début du
   code des cours : à National Taiwan University, `GenEdu5023` était rangé dans « Common Courses », alors que son centre est fermé.
 - Si tous les cours se donnent dans une langue et que la liste ne le dit pas, ajoute `langue: { texte, url }` avec la phrase qui le prouve.
+
+**L'université est déjà dans le corpus ?** ([`pipeline/corpus/registre.ts`](../corpus/registre.ts)) Ne retélécharge rien : `coursDuCorpus` rend
+tous ses cours, avec leurs sessions et leur langue. Il reste à trouver la règle de l'étape 2. `nycu-tw.ts` est l'exemple le plus court. La base
+s'obtient avec `npm run corpus:recuperer`.
 
 ### Étape 4. Lancer et contrôler
 
@@ -332,7 +341,7 @@ Ton courriel est visible dans chaque commit. Pour le cacher, utilise l'adresse `
 
 ## 8. Les universités à faire
 
-Il en reste **74**. Commence par l'Asie, puis l'Europe. Celles qui sont lues, et celles qui n'ont pas pu l'être, sont dans
+Il en reste **61**. Commence par l'Asie, puis l'Europe. Celles qui sont lues, et celles qui n'ont pas pu l'être, sont dans
 [`data/offre/README.md`](../../data/offre/README.md).
 
 La colonne « Site déjà lu » donne le site d'où viennent les cours actuels. Pour l'Asie,
@@ -346,27 +355,18 @@ aussi ce qui a été lu et ce qui manque. Des lecteurs existent déjà dans `pip
 |---|---|---:|---|
 | **Japon** | | | |
 | Doshisha University | `doshisha-jp` | 4 | `syllabus.doshisha.ac.jp` |
-| Institute of Science Tokyo | `sciencetokyo-jp` | 0 | `syllabus.s.isct.ac.jp` |
-| Nagoya University | `nagoya-jp` | 20 | `syllabus.adm.nagoya-u.ac.jp` |
-| Tohoku University | `tohoku-jp` | 5 | `www.insc.tohoku.ac.jp` |
 | **Taïwan** | | | |
 | National Cheng Kung University | `ncku-tw` | 15 | `class-qry.acad.ncku.edu.tw` |
-| National Yang Ming Chiao Tung University | `nycu-tw` | 61 | `timetable.nycu.edu.tw` |
-| **Chine et Hong Kong** | | | |
-| City University of Hong Kong | `cityu-hk` | 14 | `www.cs.cityu.edu.hk` |
-| Shanghai Jiao Tong University | `sjtu-cn` | 78 | `gc.sjtu.edu.cn` |
-| Tongji University | `tongji-cn` | 30 | `see-en.tongji.edu.cn` |
-| **Singapour** | | | |
-| Nanyang Technological University | `nanyang-technological-university-sg` | 220 | `wis.ntu.edu.sg` |
-| Singapore University of Technology and Design | `singapore-university-of-technology-and-design-sg` | 57 | `www.sutd.edu.sg` |
-| **Inde** | | | |
-| Indian Institute of Technology Bombay (IIT Bombay) | `indian-institute-of-technology-bombay-iit-bombay-in` | 158 | `www.cse.iitb.ac.in` |
-| Indian Institute of Technology Guwahati (IIT Guwahati) | `indian-institute-of-technology-guwahati-iit-guwahati-in` | 103 | `www.iitg.ac.in` |
 | **Malaisie** | | | |
-| Universiti Malaya (UM) | `universiti-malaya-um-my` | 91 | `fsktm.um.edu.my` |
 | Universiti Teknologi Malaysia (UTM) | `universiti-teknologi-malaysia-utm-my` | 120 | `comp.utm.my` |
-| **Thaïlande** | | | |
-| Chulalongkorn University | `chulalongkorn-university-th` | 63 | `ee.eng.chula.ac.th` |
+
+Ces universités d'Asie sont déjà dans le [corpus](../corpus/README.md), mais leur offre reste à trouver :
+
+- **Le site interdit la lecture automatique** : Doshisha (`robots.txt` du serveur des plans). Ne contourne rien : cherche une liste officielle
+  pour les étudiants en échange, comme pour Tohoku et City University.
+
+SNU, SUTD, Bombay, Guwahati, Malaya et Chulalongkorn ne sont plus dans ce tableau : le site montre leur catalogue avec un avis. Une vraie
+liste d'échange reste meilleure : si tu en trouves une, remplace leur `catalogue` par ses sessions.
 
 ### Europe
 

@@ -121,8 +121,8 @@ function remplirCours(db: Base, universite: string): void {
         langues: [c.anglais && 'en', c.francais && 'fr'].filter(Boolean).join(',') || null,
         credits: c.credits,
         heures: c.heures.some(Boolean) ? heures(...c.heures) : null,
-        lien: null,
-        source: offre.source.url,
+        lien: c.lien ?? null,
+        source: c.lien ?? offre.source.url,
         consulteLe: offre.source.consulteLe,
         nonCompare: 'hors-du-site',
       }).lastInsertRowid;

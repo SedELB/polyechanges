@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { UNIVERSITES_ASIE } from './asie.js';
 import { empreinteDe } from './assembler.js';
 import { HANGUL } from './commun.js';
+import { horsCatalogue } from './horsCatalogue.js';
 import { type CoursCatalogue, coursCatalogue, fichierTraductions } from './modele.js';
 
 const DOSSIER = 'data/catalogue';
@@ -112,10 +113,10 @@ describe.each(UNIVERSITES)('catalogue de %s', (universite) => {
     expect(fautifs((c) => HORS_DES_16.has(c._id) && c.categories?.length === 0).sort(), 'liste à jour').toEqual(listes);
   });
 
-  it('contient tous les cours que le site affiche, sauf ceux de maths hors catalogue', () => {
+  it('contient tous les cours que le site affiche, sauf ceux de maths et ceux des catalogues complets', () => {
     const connus = new Set(catalogue.flatMap((c) => [c.code, ...c.autresCodes]));
     const site: { cours: { code: string }[] } = json(`data/mvp/cours-hotes/${universite}.json`);
-    expect(site.cours.map((c) => c.code).filter((code) => !connus.has(code) && !/^(MATH|MTH)/.test(code))).toEqual([]);
+    expect(site.cours.map((c) => c.code).filter((code) => !connus.has(code) && !/^(MATH|MTH)/.test(code)).sort()).toEqual([...horsCatalogue(universite)].sort());
   });
 
   it('ne garde pas le texte des fiches d’enseignants de POSTECH', () => {

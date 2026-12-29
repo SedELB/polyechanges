@@ -4,6 +4,7 @@ import { ajouterCatalogue } from '../mvp/partenaires/ajoutCatalogue.js';
 import { lireCollecte } from '../mvp/partenaires/coursHotes.js';
 import { collecterAsie, departementDe, heuresDe, UNIVERSITES_ASIE } from './asie.js';
 import { assembler } from './assembler.js';
+import { horsCatalogue } from './horsCatalogue.js';
 import type { CoursCatalogue } from './modele.js';
 
 const jamais = () => Promise.reject(new Error('rien à télécharger'));
@@ -32,7 +33,7 @@ describe('catalogues d’Asie hors Corée', () => {
     for (const u of UNIVERSITES_ASIE) {
       const collecte = lireCollecte(`data/mvp/cours-hotes/${u}.json`);
       const catalogue = JSON.parse(readFileSync(`data/catalogue/${u}.json`, 'utf8')) as CoursCatalogue[];
-      expect(catalogue.map((c) => c.code).sort(), u).toEqual(collecte.cours.map((c) => c.code).sort());
+      expect(catalogue.map((c) => c.code).sort(), u).toEqual(collecte.cours.map((c) => c.code).filter((code) => !horsCatalogue(u).has(code)).sort());
       expect(ajouterCatalogue(collecte, catalogue, false), u).toEqual(collecte);
     }
   });

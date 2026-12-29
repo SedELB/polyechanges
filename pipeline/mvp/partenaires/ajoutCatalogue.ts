@@ -2,7 +2,7 @@ import type { CoursCatalogue } from '../../catalogue/modele.js';
 import { DESCRIPTION_D_UN_AUTRE_COURS } from '../config.js';
 import type { CollecteHotes, CoursCollecte } from './coursHotes.js';
 
-const heures = (h: CoursCatalogue['heures']): string | null => {
+export const heures = (h: CoursCatalogue['heures']): string | null => {
   if (!h) return null;
   const parts = [h.cours > 0 && `${h.cours} h de cours`, h.laboratoire > 0 && `${h.laboratoire} h de laboratoire`].filter(Boolean);
   return parts.length > 0 ? `${parts.join(' et ')} par semaine` : null;

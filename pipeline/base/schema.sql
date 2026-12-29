@@ -50,7 +50,8 @@ CREATE TABLE cours (
 ) STRICT;
 
 -- Ce que dit en plus la liste officielle d'une université qui publie toute son offre (KAIST) : tous ses cours, de tous
--- les départements et de tous les cycles. Un cours absent des sessions lues n'y est pas.
+-- les départements et de tous les cycles. Un cours absent des sessions lues n'y est pas. Sans session, c'est le catalogue
+-- d'une université qui ne dit pas quels cours elle ouvre aux échanges : le site le montre avec un avis.
 CREATE TABLE offre (
   cours          INTEGER PRIMARY KEY REFERENCES cours(id),
   code_officiel  TEXT NOT NULL,        -- avec le numéro de variante de la liste officielle
@@ -59,7 +60,7 @@ CREATE TABLE offre (
   type           TEXT,                 -- « Major Elective », « Thesis Research(MA/phD) »…
   deux_cycles    INTEGER NOT NULL,     -- 1 : ouvert au bac et aux cycles supérieurs (« Y »)
   en_anglais     INTEGER NOT NULL,     -- 1 : annoncé en anglais dans au moins une session
-  sessions       TEXT NOT NULL,        -- « 2026-1,2026-3 » (1 : printemps, 3 : automne)
+  sessions       TEXT NOT NULL,        -- « 2026-1,2026-3 » (1 : printemps, 3 : automne) ; vide pour un catalogue
   ouvert_echange INTEGER NOT NULL      -- 1 : proposé sur le site pour un cours libre
 ) STRICT;
 
