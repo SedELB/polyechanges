@@ -93,7 +93,6 @@ Rien à remplir pour ces deux pages.
 <table>
 <tr>
 <td width="50%" valign="top">
-
 <a href="https://sedelb.github.io/polyechanges/#/equivalences"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/equivalences-sombre.webp">
   <img src="docs/images/equivalences-clair.webp" width="100%" alt="Les 59 cours équivalents à INF2610, dans 43 universités.">
@@ -104,7 +103,6 @@ Pars d’un cours de Poly et vois où le faire.
 
 </td>
 <td width="50%" valign="top">
-
 <a href="https://sedelb.github.io/polyechanges/#/comparer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/comparer-sombre.webp">
   <img src="docs/images/comparer-clair.webp" width="100%" alt="KTH, Singapour et Linz côte à côte, cours par cours.">
