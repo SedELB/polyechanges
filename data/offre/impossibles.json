@@ -10,5 +10,32 @@
     ],
     "consulteLe": "2026-12-24",
     "raison": "La seule liste des cours d'une session est la recherche de cours du système d'inscription. Une file d'attente la précède, et notre lecteur ne la contourne pas. Un étudiant peut exporter toute la recherche en Excel depuis son navigateur : un lecteur pourra alors lire ce fichier. En attendant, le site montre son catalogue de 2024, avec un avis"
+  },
+  {
+    "universite": "tecnico-lisboa-ist-pt",
+    "adresses": [
+      "https://fenix.tecnico.ulisboa.pt/api/fenix/v1/degrees?lang=en-GB",
+      "https://aai.tecnico.ulisboa.pt/en/nucleo-de-mobilidade-e-parcerias-internacionais/do-mundo-para-o-tecnico/informacao-util-2/"
+    ],
+    "consulteLe": "2026-12-28",
+    "raison": "L'interface publique donne tous les cours de 2026-2027, mais pas la langue de chacun. La page d'échange dit seulement que la maîtrise se donne en anglais et le bac en portugais, et demande plus de la moitié des cours dans un seul programme : le site ne peut pas dire à un étudiant de bac quels cours il comprendrait"
+  },
+  {
+    "universite": "uppsala-universitet-se",
+    "adresses": [
+      "https://www.uu.se/en/study/exchange-studies/courses-for-exchange-students",
+      "https://www.uu.se/robots.txt"
+    ],
+    "consulteLe": "2026-12-28",
+    "raison": "La liste des cours ouverts aux échanges existe, mais elle se remplit par une adresse (« /appresource ») que le robots.txt interdit de lire automatiquement. Un étudiant peut la consulter dans son navigateur"
+  },
+  {
+    "universite": "universite-de-technologie-de-compiegne-fr",
+    "adresses": [
+      "https://www.utc.fr/robots.txt",
+      "https://www.utc.fr/en/international-relations/international-mobility/i-am-a-foreign-exchange-student/"
+    ],
+    "consulteLe": "2026-12-28",
+    "raison": "L'école publie le guide de tous ses cours en PDF, mais son robots.txt interdit le site à plusieurs robots d'IA, dont celui d'Anthropic. Un étudiant peut l'ouvrir dans son navigateur"
   }
 ]

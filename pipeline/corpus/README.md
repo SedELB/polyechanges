@@ -1,7 +1,7 @@
 # Le corpus des cours
 
 Tout ce que les universités partenaires publient sur leurs cours, nettoyé et rangé dans une base SQLite : `data/base/corpus.sqlite`.
-Elle couvre les partenaires d'Asie : tous les départements et tous les cycles, là où l'université les publie. Ce qui a été lu, et ce qui
+Elle couvre les partenaires d'Asie et d'Europe : tous les départements et tous les cycles, là où l'université les publie. Ce qui a été lu, et ce qui
 manque, est écrit pour chacune dans [registre.ts](registre.ts) et dans la table `universites` (`couverture`).
 
 **Le site n'a pas besoin de cette base** : il ne lit que des fichiers JSON versionnés. Elle sert à entraîner et à mesurer le moteur
@@ -29,8 +29,8 @@ En Python : `sqlite3.connect('data/base/corpus.sqlite')`. Le détail des tables 
 
 | Table | Contenu |
 |---|---|
-| `cours` | un rang par cours : code, titres, département, cycle, crédits, heures, source |
-| `documents` | **le texte prêt pour l'IA** : un par cours et par langue (`en`, `ko`, `ja`, `zh`, `th`), avec `richesse` de 1 (titre seul) à 3 (description et plan) |
+| `cours` | un rang par cours : code, titres, département, cycle, crédits, heures, langues, ouverture aux échanges si l'université la dit, source |
+| `documents` | **le texte prêt pour l'IA** : un par cours et par langue (`en`, `fr`, `ko`, `ja`, `zh`, `de`, `fi`…), avec `richesse` de 1 (titre seul) à 3 (description et plan) |
 | `textes` | description, objectifs, préalables, méthode, évaluation… un par session et par langue ; `traduit = 1` si la traduction vient de ce projet |
 | `semaines` | le plan de cours, semaine par semaine |
 | `evaluations`, `manuels`, `offres` | poids des examens, livres, sessions où le cours se donne |
@@ -56,10 +56,11 @@ Avant d'entraîner : garder à part les paires d'une même université ou d'un m
 ## La passer au moteur d'appariement
 
 ```bash
-npm run corpus:moteur                  # quelques minutes ; -- --sans-notes pour les seuls fichiers de cours
+npm run corpus:moteur                  # quelques minutes, la première fois une heure ; -- --sans-notes pour les seuls fichiers de cours
 ```
 
-La commande prend les cours de bac donnés et décrits en anglais que le site n'a pas, et écrit :
+La commande prend les cours que le site n'a pas, ouverts au bac, donnés et décrits en anglais ; en Europe, aussi ceux donnés en français et
+ceux de maîtrise. Un cours que l'université ferme aux échanges ne passe pas. Elle écrit :
 
 - `data/base/moteur/<université>.json` : ces cours, dans le format de `data/mvp/cours-hotes` ;
 - `data/base/candidats.json` : les paires que [le moteur](../appariement) croit bonnes, de la plus sûre à la moins sûre.

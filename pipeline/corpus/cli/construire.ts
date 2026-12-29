@@ -15,6 +15,10 @@ mkdirSync(dirname(CHEMIN), { recursive: true });
 const brouillon = `${CHEMIN}.nouveau`;
 rmSync(brouillon, { force: true });
 const db = creerBase(brouillon);
+// Un brouillon : s'il est coupé, on le refait. Inutile d'attendre le disque à chaque écriture.
+db.pragma('synchronous = OFF');
+db.pragma('journal_mode = MEMORY');
+db.pragma('cache_size = -400000');
 const ids = Object.keys(UNIVERSITES) as IdUniversite[];
 // Un processus par université, huit à la fois : elles sont lues en même temps, et ajoutées l'une après l'autre.
 let places = 8;

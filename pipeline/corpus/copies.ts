@@ -108,6 +108,8 @@ export function ouvrirVisite(copies: Copies, { accueil, delaiMs = 1500, entetes,
       } catch (e) {
         cause = e;
       }
+      // « Cette page n'existe pas » est une réponse claire du site : elle ne compte pas parmi les échecs qui arrêtent tout.
+      if (/HTTP 4(?:04|10)\b/.test(String(cause))) throw new ReponseRefusee(`${cle} : ${String(cause)}`);
       if (++echecs < ECHECS_DE_SUITE) throw cause instanceof ReponseRefusee ? cause : new ReponseRefusee(`${cle} : ${String(cause)}`);
       for (const minutes of PAUSES_MINUTES) {
         if (!sansReponse(cause)) break;

@@ -1,6 +1,6 @@
 /** Un cours tel que l'université le publie, nettoyé : la même forme pour toutes les universités. */
 /** `mixte` : deux langues dans le même texte, qu'on ne sait pas séparer. */
-export type Langue = 'ko' | 'ja' | 'zh' | 'th' | 'en' | 'fr' | 'mixte';
+export type Langue = 'ko' | 'ja' | 'zh' | 'th' | 'en' | 'fr' | 'de' | 'es' | 'ca' | 'it' | 'nl' | 'sv' | 'no' | 'pt' | 'cs' | 'pl' | 'lt' | 'fi' | 'mixte';
 export type Nature = 'description' | 'objectifs' | 'prealables' | 'methode' | 'evaluation' | 'manuels' | 'horaire' | 'competences' | 'notes';
 export type Niveau = 'premier-cycle' | 'cycles-superieurs' | 'mixte';
 
@@ -38,7 +38,8 @@ export type NatureEvaluation = 'presence' | 'examen-intra' | 'examen-final' | 'e
 export interface Offre {
   session: string;
   sections: number;
-  sectionsEnAnglais: number;
+  /** `null` : l'université ne dit pas la langue. */
+  sectionsEnAnglais: number | null;
 }
 
 export interface Cours {
@@ -59,6 +60,10 @@ export interface Cours {
   heuresCours: number | null;
   heuresLabo: number | null;
   offres: Offre[];
+  /** Les langues d'enseignement publiées (« en », « fr »…), quand l'université les dit pour le cours et non par session. */
+  langues?: string[] | null;
+  /** L'université dit elle-même si un étudiant en échange peut le prendre ; absent quand elle ne le dit pas. */
+  ouvertEchange?: boolean;
   source: string;
   consulteLe: string;
   textes: Texte[];

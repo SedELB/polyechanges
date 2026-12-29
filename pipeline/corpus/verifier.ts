@@ -41,17 +41,19 @@ export function verifierPersonnel(db: Base): Ecart[] {
 }
 
 /** Un nom de professeur (de n'importe quel cours de l'université) resté dans un texte, hors références de livres. */
-export function verifierNoms(db: Base, noms: (universite: string) => NomsConnus = nomsPublies): Ecart[] {
+export async function verifierNoms(db: Base, noms: (universite: string) => NomsConnus | Promise<NomsConnus> = nomsPublies): Promise<Ecart[]> {
   const rangs = (db.prepare(TEXTES).all() as Rang[]).filter((r) => r.nature !== 'manuels');
-  const connus = new Map((db.prepare('SELECT id FROM universites').pluck().all() as string[]).map((u) => [u, noms(u)]));
+  const connus = new Map<string, NomsConnus>();
+  for (const u of db.prepare('SELECT id FROM universites').pluck().all() as string[]) connus.set(u, await noms(u));
   const restes = rangs.flatMap((r) => trouverNoms(r.texte, connus.get(r.universite)!).slice(0, 1).map(({ place }) => `${r.nom} (${r.nature}) : …${autour(r.texte, place)}…`));
   return [regle('noms de professeurs', [...new Set(restes)])];
 }
 
 const REQUETES: [string, string][] = [
   ['cours sans aucun titre', 'SELECT universite || " " || cle AS x FROM cours WHERE titre_original IS NULL AND titre_en IS NULL'],
+  ['valeur vide écrite en toutes lettres', "SELECT universite || ' ' || cle AS x FROM cours WHERE lower(titre_original) IN ('null', 'nan', 'undefined', '-') OR lower(titre_en) IN ('null', 'nan', 'undefined', '-') OR lower(departement) IN ('null', 'nan', 'undefined', '-') OR lower(faculte) IN ('null', 'nan', 'undefined', '-')"],
   // Une thèse va jusqu'à 74 crédits à Chulalongkorn.
-  ['crédits hors limites', 'SELECT universite || " " || cle || " : " || credits AS x FROM cours WHERE credits < 0 OR credits > 80'],
+  ['crédits hors limites', 'SELECT universite || " " || cle || " : " || credits AS x FROM cours WHERE credits < 0 OR credits > 180'],
   ['texte vide ou minuscule', "SELECT c.universite || ' ' || c.cle || ' : ' || t.texte AS x FROM textes t JOIN cours c ON c.id = t.cours_id WHERE t.nature = 'description' AND length(t.texte) < 12"],
   ['balise ou entité restée', "SELECT c.universite || ' ' || c.cle || ' : ' || substr(t.texte, 1, 60) AS x FROM textes t JOIN cours c ON c.id = t.cours_id WHERE t.texte GLOB '*&[a-z]*;*' AND t.texte LIKE '%&_____;%' OR t.texte LIKE '%</%>%'"],
   ['caractère illisible', "SELECT c.universite || ' ' || c.cle AS x FROM textes t JOIN cours c ON c.id = t.cours_id WHERE instr(t.texte, char(65533)) OR instr(t.texte, char(0))"],

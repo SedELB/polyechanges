@@ -48,7 +48,7 @@ contradictoire ; ou il faudrait changer le format des données (`modele.ts`, `sh
 Le reste de ce guide sert à l'IA comme à une personne qui préfère tout faire elle-même. Pas besoin de connaître le projet.
 
 **Le but.** Un étudiant de Poly en échange a souvent 6 crédits de cours libres : il peut prendre n'importe quel cours de son
-université d'accueil. Aujourd'hui, **7 universités** proposent tous leurs cours sur le site ([la liste](../../data/offre/README.md)). Les
+université d'accueil. Aujourd'hui, **73 universités** proposent tous leurs cours sur le site ([la liste](../../data/offre/README.md)). Les
 autres n'ont que les cours proches du génie logiciel : il faut faire pour elles la même chose.
 
 **Ce que tu n'as pas à faire.** Comparer ces cours à ceux de Poly, traduire les titres ou chercher les descriptions.
@@ -341,7 +341,7 @@ Ton courriel est visible dans chaque commit. Pour le cacher, utilise l'adresse `
 
 ## 8. Les universités à faire
 
-Il en reste **61**. Commence par l'Asie, puis l'Europe. Celles qui sont lues, et celles qui n'ont pas pu l'être, sont dans
+Il en reste **9** : 3 en Asie et 6 en Europe. Celles qui sont lues, et celles qui n'ont pas pu l'être, sont dans
 [`data/offre/README.md`](../../data/offre/README.md).
 
 La colonne « Site déjà lu » donne le site d'où viennent les cours actuels. Pour l'Asie,
@@ -371,81 +371,24 @@ liste d'échange reste meilleure : si tu en trouves une, remplace leur `catalogu
 ### Europe
 
 Beaucoup de cours s'y donnent en français : mets `francais: true` quand la page le dit. Beaucoup de partenaires sont des écoles, avec une
-centaine de cours : une seule page de programme suffit parfois.
+centaine de cours : une seule page de programme suffit parfois. Le site propose les cours donnés en anglais ou en français, et
+[`europe.ts`](europe.ts) retire pour toutes les mêmes cours : mémoires, stages et activités sans cours.
+
+- **Lisbonne** est déjà dans le [corpus](../corpus/README.md), mais son interface ne dit pas la langue de chaque cours.
+- **KU Leuven, Eindhoven et Centrale Méditerranée** étaient en panne le 28 décembre 2026 : pas de réponse, erreur 500 et page de maintenance. À réessayer.
+- **Uppsala** interdit la lecture automatique de sa recherche de cours (`robots.txt`).
+- **Compiègne** interdit à plusieurs robots d'IA de lire son site (`robots.txt`). Une personne peut ouvrir son guide des cours, en PDF.
 
 | Université | Identifiant | Cours déjà sur le site | Site déjà lu |
 |---|---|---:|---|
-| **Allemagne** | | | |
-| Karlsruher Institut für Technologie | `karlsruher-institut-fur-technologie-de` | 86 | `www.informatik.kit.edu` |
-| Technische Universität Clausthal | `technische-universitat-clausthal-de` | 22 | `www.studiengaenge.tu-clausthal.de` |
-| Technische Universität Darmstadt | `technische-universitat-darmstadt-de` | 42 | `www.informatik.tu-darmstadt.de` |
-| Technische Universität Dresden | `technische-universitat-dresden-de` | 25 | `tu-dresden.de` |
-| Technische Universität München (TUM) | `technische-universitat-munchen-tum-de` | 193 | `api.srv.nat.tum.de` |
-| **Autriche** | | | |
-| Johannes Kepler Universität Linz | `johannes-kepler-universitat-linz-at` | 170 | `studienhandbuch.jku.at` |
 | **Belgique** | | | |
-| Ghent University | `ghent-university-be` | 69 | `studiekiezer.ugent.be` |
 | Katholieke Universiteit Leuven (KU Leuven) | `katholieke-universiteit-leuven-ku-leuven-be` | 52 | `onderwijsaanbod.kuleuven.be` |
-| Université Catholique de Louvain | `universite-catholique-de-louvain-be` | 136 | `uclouvain.be` |
-| Université de Liège | `universite-de-liege-be` | 86 | `www.programmes.uliege.be` |
-| Université Libre de Bruxelles- École Polytechnique de Bruxelles | `universite-libre-de-bruxelles-ecole-polytechnique-de-bruxelles-be` | 144 | `www.ulb.be` |
-| **Espagne** | | | |
-| Universidad de Malaga | `universidad-de-malaga-es` | 26 | `www.uma.es` |
-| Universidad de Sevilla | `universidad-de-sevilla-es` | 20 | `etsi.us.es` |
-| Universidad Politécnica de Madrid- Escuela Tecnica Superior de Ingenieros de Telecomunicacion- ETSIT | `universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-de-telecomunicacion-etsit-es` | 63 | `www.etsit.upm.es` |
-| Universidad Politécnica de Madrid- Escuela Tecnica Superior de Ingenieros Industriales- ETSII | `universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-industriales-etsii-es` | 29 | `www.upm.es` |
-| Universidad Politécnica de Madrid- Escuela Tecnica Superior de Ingenieros Informaticos- ETSIINF | `universidad-politecnica-de-madrid-escuela-tecnica-superior-de-ingenieros-informaticos-etsiinf-es` | 20 | `www.upm.es` |
-| Universidad Pontificia Comillas, Madrid- ICAI School of Engineering | `universidad-pontificia-comillas-madrid-icai-school-of-engineering-es` | 42 | `intranet.comillas.edu` |
-| Universitat Politècnica de Catalunya- Escola d'Enginyeria de Barcelona Est - EEBE | `universitat-politecnica-de-catalunya-escola-d-enginyeria-de-barcelona-est-eebe-es` | 18 | `eebe.upc.edu` |
-| Universitat Politècnica de Catalunya- Escola d'Enginyeria de Telecomunicació i Aeroespacial de Castelldefels- EETAC | `universitat-politecnica-de-catalunya-escola-d-enginyeria-de-telecomunicacio-i-aeroespacial-de-castelldefels-eetac-es` | 61 | `mitra.upc.es` |
-| Universitat Politècnica de Catalunya- Escola Tècnica Superior d'Enginyeria de Telecomunicació de Barcelona- ETSETB | `universitat-politecnica-de-catalunya-escola-tecnica-superior-d-enginyeria-de-telecomunicacio-de-barcelona-etsetb-es` | 37 | `www.upc.edu` |
-| Universitat Politècnica de Catalunya-Facultat d'Informatica de Barcelona- FIB | `universitat-politecnica-de-catalunya-facultat-d-informatica-de-barcelona-fib-es` | 108 | `www.fib.upc.edu` |
-| Universitat Politècnica de València | `universitat-politecnica-de-valencia-es` | 68 | `www.upv.es` |
-| **Finlande** | | | |
-| Aalto University | `aalto-university-fi` | 122 | `sisu.aalto.fi` |
-| LUT University | `lut-university-fi` | 156 | `sis-lut.funidata.fi` |
 | **France** | | | |
 | Centrale Méditerranée (ex École Centrale Marseille) | `centrale-mediterranee-ex-ecole-centrale-marseille-fr` | 53 | `syllabus.centrale-med.fr` |
-| CentraleSupélec | `centralesupelec-fr` | 42 | `spe-info.metz.centralesupelec.fr` |
-| Ecole Centrale Nantes | `ecole-centrale-nantes-fr` | 104 | `www.ec-nantes.fr` |
-| Ecole Nationale Supérieure de Techniques Avancées | `ecole-nationale-superieure-de-techniques-avancees-fr` | 68 | `synapses.ensta-paris.fr` |
-| Ecole Polytechnique | `ecole-polytechnique-fr` | 145 | `synapses.polytechnique.fr` |
-| Eurecom | `eurecom-fr` | 68 | `www.eurecom.fr` |
-| Grenoble INP - École Nationale Supérieure d'Informatique et de Mathématiques Appliquées - ENSIMAG | `grenoble-inp-ecole-nationale-superieure-d-informatique-et-de-mathematiques-appliquees-ensimag-fr` | 107 | `ensimag.grenoble-inp.fr` |
-| Grenoble INP- École d ingénieurs de la physique, électronique, matériaux- PHELMA | `grenoble-inp-ecole-d-ingenieurs-de-la-physique-electronique-materiaux-phelma-fr` | 129 | `phelma.grenoble-inp.fr` |
-| Grenoble INP- École d'ingénieurs de la conception de produits et de services, de la gestion de production à la logistique- Génie industriel | `grenoble-inp-ecole-d-ingenieurs-de-la-conception-de-produits-et-de-services-de-la-gestion-de-production-a-la-logistique-genie-industriel-fr` | 14 | `genie-industriel.grenoble-inp.fr` |
-| Grenoble INP- École d'ingénieurs des systèmes avancés et des réseaux- ESISAR | `grenoble-inp-ecole-d-ingenieurs-des-systemes-avances-et-des-reseaux-esisar-fr` | 88 | `esisar.grenoble-inp.fr` |
-| Grenoble INP- Polytech Grenoble | `grenoble-inp-polytech-grenoble-fr` | 66 | `polytech.grenoble-inp.fr` |
-| IMT Mines Albi | `imt-mines-albi-fr` | 37 | `synapses.mines-albi.fr` |
-| IMT Mines Alès | `imt-mines-ales-fr` | 54 | `www.imt-mines-ales.fr` |
-| INP Toulouse- École Nationale Supérieure d’Électrotechnique, d’Électronique, d’Informatique, d’Hydraulique et des Télécommunications (ENSEEIHT) | `inp-toulouse-ecole-nationale-superieure-d-electrotechnique-d-electronique-d-informatique-d-hydraulique-et-des-telecommunications-enseeiht-fr` | 50 | `formations.enseeiht.fr` |
-| Institut National des Sciences Appliquees de Toulouse- Groupe des INSA | `institut-national-des-sciences-appliquees-de-toulouse-groupe-des-insa-fr` | 91 | `www.insa-toulouse.fr` |
-| Mines Saint-Etienne | `mines-saint-etienne-fr` | 129 | `syllabus.emse.fr` |
-| Télécom Paris | `telecom-paris-fr` | 157 | `synapses.telecom-paris.fr` |
-| Télécom SudParis | `telecom-sudparis-fr` | 80 | `www.telecom-sudparis.eu` |
 | Université de Technologie de Compiègne | `universite-de-technologie-de-compiegne-fr` | 83 | `www.utc.fr` |
-| **Irlande** | | | |
-| Trinity College Dublin | `trinity-college-dublin-ie` | 61 | `www.tcd.ie` |
-| **Italie** | | | |
-| Politecnico di Torino | `politecnico-di-torino-it` | 147 | `didattica.polito.it` |
-| Universita di Bologna | `universita-di-bologna-it` | 109 | `www.unibo.it` |
-| **Lituanie** | | | |
-| Vilnius Gediminas Technical University | `vilnius-gediminas-technical-university-lt` | 211 | `vilniustech.lt` |
-| **Norvège** | | | |
-| Norges Teknisk-Naturvitenskapelige Universitet | `norges-teknisk-naturvitenskapelige-universitet-no` | 140 | `www.ntnu.edu` |
 | **Pays-Bas** | | | |
 | Technische Universiteit Eindhoven | `technische-universiteit-eindhoven-nl` | 82 | `tue.osiris-student.nl` |
-| **Pologne** | | | |
-| Wroclaw University of Science and Technology | `wroclaw-university-of-science-and-technology-pl` | 77 | `wit.pwr.edu.pl` |
 | **Portugal** | | | |
 | Técnico Lisboa (IST) | `tecnico-lisboa-ist-pt` | 164 | `fenix.tecnico.ulisboa.pt` |
 | **Suède** | | | |
-| Chalmers tekniska högskola | `chalmers-tekniska-hogskola-se` | 119 | `www.chalmers.se` |
-| Kungliga Tekniska högskolan (KTH) | `kungliga-tekniska-hogskolan-kth-se` | 311 | `www.kth.se` |
-| Luleå tekniska universitet | `lulea-tekniska-universitet-se` | 53 | `www.ltu.se` |
-| Lunds universitet | `lunds-universitet-se` | 108 | `kurser.lth.se` |
 | Uppsala universitet | `uppsala-universitet-se` | 79 | `www.uu.se` |
-| **Suisse** | | | |
-| École Polytechnique Fédérale (EPF) Lausanne | `ecole-polytechnique-federale-epf-lausanne-ch` | 166 | `edu.epfl.ch` |
-| **Tchéquie** | | | |
-| Ceské Vysoké Uceni Technické v Praze | `ceske-vysoke-uceni-technicke-v-praze-cz` | 183 | `bilakniha.cvut.cz` |

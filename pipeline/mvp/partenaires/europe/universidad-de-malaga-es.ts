@@ -17,14 +17,14 @@ export function lireGuide(pages: string[][]): { code: string; titre: string; cre
     const titre = normalizeText(/^NAME (.+)$/m.exec(bloc)?.[1]?.replace(/\.\s*$/, '') ?? '');
     const credits = /^Credits (\d+(?:[.,]\d+)?)/m.exec(bloc)?.[1];
     if (!titre) return [];
-    const description = entre(/^Course Specifications\s*$/m, /^Objectives and contents|^Assessment/m);
+    const description = entre(/^Course Specifications?\s*$/m, /^Objectives and [Cc]ontents|^Assessment/m);
     return [{
       code,
       titre,
       credits: credits ? Number(credits.replace(',', '.')) : null,
       // Les paragraphes sont coupés par la mise en page : on les recolle.
       description: description?.replace(/\n/g, ' ') ?? null,
-      plan: entre(/^Objectives and contents\s*$/m, /^Assessment|^Lecturer/m)?.replace(/\n(?!\d|[•·-]|Contents)/g, ' ') ?? null,
+      plan: entre(/^Objectives and [Cc]ontents\s*$/m, /^Assessment|^Lecturer/m)?.replace(/\n(?!\d|[•·-]|Contents)/g, ' ') ?? null,
     }];
   });
 }

@@ -1,7 +1,8 @@
 /** Les universités du corpus : ce qui a été lu, comment le télécharger, le lire, et y trouver le nom des professeurs. */
 import { type Copies, ouvrirCopies } from './copies.js';
 import { completerDuSite } from './deja-lues.js';
-import type { Cours } from './modele.js';
+import type { Cours, Langue } from './modele.js';
+import { EUROPE } from './registre-europe.js';
 import { uniteDe } from './sources.js';
 import { lireChulalongkorn, telechargerChulalongkorn } from './universites/chulalongkorn.js';
 import { lireIitDelhi, telechargerIitDelhi } from './universites/iit-delhi.js';
@@ -25,13 +26,13 @@ export interface UniversiteCorpus {
   nom: string;
   pays: string;
   /** La langue du pays dans les textes publiés ; « en » si tout est publié en anglais. */
-  langue: 'ko' | 'ja' | 'zh' | 'th' | 'en';
+  langue: Exclude<Langue, 'mixte'>;
   /** Ce qui a été lu, et ce qui manque. */
   couverture: string;
   telecharger: () => Promise<void>;
   lire: (c: Copies) => Cours[] | Promise<Cours[]>;
   /** Les professeurs publiés : leurs noms sont retirés des textes de tous les cours. */
-  professeurs?: (c: Copies) => string[];
+  professeurs?: (c: Copies) => string[] | Promise<string[]>;
 }
 
 /** Le site de l'université ne se lit pas : il ne reste que les cours que notre site connaît déjà. */
@@ -161,6 +162,7 @@ export const UNIVERSITES = {
     couverture: 'Les cours de bac ouverts aux étudiants d’échange en 2026-2027, dans 15 départements : codes, titres et session. Les crédits et les descriptions sont sur le site principal, qui bloque la lecture automatique.',
     telecharger: telechargerCityu, lire: lireCityu,
   },
+  ...EUROPE,
 } satisfies Record<string, UniversiteCorpus>;
 export type IdUniversite = keyof typeof UNIVERSITES;
 

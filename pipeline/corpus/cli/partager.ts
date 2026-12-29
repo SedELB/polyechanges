@@ -12,7 +12,7 @@ const BASE = process.env['CORPUS_BASE'] ?? 'data/base/corpus.sqlite';
 const gh = (...args: string[]): string => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }).trim();
 
 const db = new Database(BASE, { readonly: true });
-const ecarts = [...verifierBase(db), ...verifierPersonnel(db), ...verifierNoms(db)].filter((e) => e.nombre > 0);
+const ecarts = [...verifierBase(db), ...verifierPersonnel(db), ...(await verifierNoms(db))].filter((e) => e.nombre > 0);
 db.close();
 if (ecarts.length) throw new Error(`La base n'est pas propre, elle n'est pas partagée : ${ecarts.map((e) => `${e.controle} (${e.nombre})`).join(', ')}. Détail : npm run corpus:verifier`);
 

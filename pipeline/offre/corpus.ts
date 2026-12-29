@@ -5,10 +5,11 @@
 import { existsSync } from 'node:fs';
 import Database from 'better-sqlite3';
 import type { Base } from '../corpus/construire.js';
+import { ASIE } from '../mvp/partenaires/coursHotes.js';
 import { type Acces, type CoursOffre, coursOffert } from './lecteur.js';
 
 /** Un cours du corpus ; `cle` y est unique, le code peut servir à plusieurs sujets. */
-export type CoursDuCorpus = CoursOffre & { cle: string; code: string; faculte: string | null; source: string };
+export type CoursDuCorpus = CoursOffre & { cle: string; code: string; faculte: string | null; source: string; /** L'université dit elle-même s'il est ouvert aux étudiants en échange ; `null` si elle ne le dit pas. */ ouvertEchange: boolean | null };
 
 interface Rang {
   cle: string;
@@ -28,9 +29,12 @@ interface Rang {
   fois: number;
   sessions: string | null;
   anglais: number;
+  /** « en,fr » ; vide pour une université qui ne le dit que par session. */
+  langues: string | null;
+  ouvert_echange: number | null;
 }
 
-/** Les cours donnés dans ces sessions ; `null` : tous, même ceux dont l'université ne dit pas quand ils se donnent. Un cours sans programme en anglais prend le nom d'origine, puis sa faculté ; sans titre, il n'est pas pris. */
+/** Les cours donnés dans ces sessions ; `null` : tous, même ceux dont l'université ne dit pas quand ils se donnent. Un cours sans programme en anglais prend le nom d'origine, puis sa faculté. En Europe, une fiche sans département reste, et le dit ; sans titre, un cours n'est pas pris. */
 export function lireCorpus(db: Base, universite: string, sessions: readonly string[] | null): { cours: CoursDuCorpus[]; consulteLe: string } {
   const rangs = db
     .prepare(
@@ -42,7 +46,7 @@ export function lireCorpus(db: Base, universite: string, sessions: readonly stri
     )
     .all(universite, ...(sessions ?? [])) as Rang[];
   const cours = rangs.flatMap((r): CoursDuCorpus[] => {
-    const [titre, departement] = [r.titre_en ?? r.titre_original, r.departement ?? r.departement_original ?? r.faculte];
+    const [titre, departement] = [r.titre_en ?? r.titre_original, r.departement ?? r.departement_original ?? r.faculte ?? (ASIE.has(universite.slice(-2)) ? null : 'Non précisé')];
     if (!titre || !departement) return [];
     return [
       {
@@ -50,11 +54,12 @@ export function lireCorpus(db: Base, universite: string, sessions: readonly stri
         code: r.code,
         faculte: r.faculte,
         source: r.source,
+        ouvertEchange: r.ouvert_echange === null ? null : r.ouvert_echange === 1,
         ...coursOffert({
           id: r.fois === 1 ? r.code : r.cle, titre, titreOriginal: r.titre_original ?? titre, departement,
           // Ouvert aux deux cycles : un étudiant de bac peut le prendre.
           niveau: r.niveau === 'cycles-superieurs' ? 'cycles-superieurs' : 'premier-cycle', deuxCycles: r.niveau === 'mixte',
-          type: r.type, credits: r.credits, heures: [r.heures_cours ?? 0, r.heures_labo ?? 0], sessions: sessions && r.sessions ? r.sessions.split(',').sort() : [], anglais: r.anglais === 1,
+          type: r.type, credits: r.credits, heures: [r.heures_cours ?? 0, r.heures_labo ?? 0], sessions: sessions && r.sessions ? r.sessions.split(',').sort() : [], anglais: r.anglais === 1 || /\ben\b/.test(r.langues ?? ''), ...(/\bfr\b/.test(r.langues ?? '') && { francais: true as const }),
         }),
       },
     ];
@@ -81,4 +86,4 @@ export function coursDuCorpus(acces: Pick<Acces, 'dater'>, universite: string, s
 }
 
 /** Le cours, dans le format de l'offre : sans les champs du corpus. */
-export const enOffre = ({ cle: _cle, code: _code, faculte: _faculte, source: _source, ...cours }: CoursDuCorpus, change: Partial<CoursOffre> = {}): CoursOffre => ({ ...cours, ...change });
+export const enOffre = ({ cle: _cle, code: _code, faculte: _faculte, source: _source, ouvertEchange: _ouvert, ...cours }: CoursDuCorpus, change: Partial<CoursOffre> = {}): CoursOffre => ({ ...cours, ...change });

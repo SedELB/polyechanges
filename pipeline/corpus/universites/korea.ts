@@ -165,7 +165,7 @@ export function lireKorea(copies: Copies, sections = lireSections()): Cours[] {
         code: s.code,
         codeAncien: null,
         titreOriginal: titreOriginal ? String(titreOriginal).replace(/\((?:영강|English)\)$/i, '') : null,
-        titreEn: s.titre.replace(/\s*\(English\)$/i, ''),
+        titreEn: s.titre.replace(/\s*\(English\)$|^-$/i, '') || null,
         faculte: s.ecole || null,
         departement: s.nomDepartement || null,
         departementOriginal: (siennes.map((i) => i.ko?.['estblDeprtNm']).find(Boolean) as string | undefined) ?? null,

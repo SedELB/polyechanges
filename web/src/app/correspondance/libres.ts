@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import type { CoursHote, CoursOffert, FichierCoursLibres, Saison } from '@shared/mvp';
+import { type CoursHote, type CoursOffert, ECTS_PAR_CREDIT, type FichierCoursLibres, type Saison, TOLERANCE_ECTS } from '@shared/mvp';
 import { Icone } from '../commun/icone';
 import { Pages, tranche } from '../commun/pages';
 import { SourceLien } from '../commun/source';
@@ -57,8 +57,8 @@ const SAISONS: Record<Saison, string> = { printemps: 'au printemps', automne: '�
       <section class="choisi" aria-label="Ton cours libre">
         <p class="succes avec-icone"><app-icone nom="valide" [taille]="20" />Cours retenu</p>
         <p><strong>{{ r.code }}</strong> {{ r.titre }}</p>
-        @if (r.credits !== null && r.credits < 3) {
-          <p class="petit alerte">{{ credits(r) }}, pour une case de 3 crédits&nbsp;: vérifie avec Poly.</p>
+        @if (r.credits !== null && r.credits < assez()) {
+          <p class="petit alerte">{{ credits(r) }}, pour une case de 3 crédits{{ ects() ? ', soit environ ' + ectsAttendus + ' ECTS' : '' }}&nbsp;: vérifie avec Poly.</p>
         }
         <button type="button" class="bouton" (click)="retenir.emit(r.id)">Enlever<span class="visuellement-cache"> {{ r.code }}</span></button>
       </section>
@@ -287,6 +287,10 @@ export class CoursLibres {
   readonly retenu = input<CoursHote | null>(null);
   /** La liste officielle de toute l'université, si elle la publie. */
   readonly offre = input<FichierCoursLibres | null>(null);
+  /** L'université compte en ECTS : deux pour un crédit de Poly, comme dans le contrat. */
+  readonly ects = input(false);
+  protected readonly ectsAttendus = 3 * ECTS_PAR_CREDIT;
+  protected readonly assez = computed(() => (this.ects() ? this.ectsAttendus * (1 - TOLERANCE_ECTS) : 3));
   /** `CoursHote.id` ; celui déjà retenu s'enlève. */
   readonly retenir = output<string>();
 
@@ -386,7 +390,7 @@ export class CoursLibres {
     return ordres[this.tri()];
   }
 
-  protected readonly credits = (c: CoursHote): string => `${c.credits} crédit${(c.credits ?? 0) >= 2 ? 's' : ''} là-bas`;
+  protected readonly credits = (c: CoursHote): string => `${String(c.credits).replace('.', ',')} crédit${(c.credits ?? 0) >= 2 ? 's' : ''} là-bas`;
 
   /** « 3 crédits là-bas · Donné en anglais, à l’automne » */
   protected details({ hote: c, offert }: CoursLibre): string {

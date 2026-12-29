@@ -43,6 +43,14 @@ describe('vecteurs gardés sur le disque', () => {
     expect(demandes).toEqual([['un'], ['deux']]);
   });
 
+  it('reprend un long calcul où il s’est arrêté', async () => {
+    const textes = Array.from({ length: 1500 }, (_, i) => `texte ${i}`);
+    const coupe: Embedder = { key: 'modele', embed: async (l, genre) => (l.length < 1000 ? Promise.reject(new Error('coupé')) : l.map((t) => vecteur(t, genre))) };
+    await expect(avecDisque(coupe, dossier).embed(textes, 'passage')).rejects.toThrow('coupé');
+    expect(await avecDisque(modele(), dossier).embed(textes, 'passage')).toEqual(textes.map((t) => vecteur(t, 'passage')));
+    expect(demandes).toEqual([textes.slice(1000)]);
+  });
+
   it('refuse un vecteur qu’il ne pourrait pas relire tel quel', async () => {
     const precis: Embedder = { key: 'p', embed: async () => [[0.1]] };
     await expect(avecDisque(precis, dossier).embed(['un'], 'notion')).rejects.toThrow(/tel quel/);

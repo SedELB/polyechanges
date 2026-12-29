@@ -10,6 +10,7 @@ import { lireCopieEnregistree } from '../mvp/commun.js';
 import { CRITERE, NOTIONS_AJOUTEES, PAGE_LOG } from '../mvp/config.js';
 import { lirePageCours } from '../mvp/poly/pageCours.js';
 import { parCle, titreNu } from './assembler.js';
+import { langueEurope } from './langue-europe.js';
 import type { CoursCatalogue } from '../catalogue/modele.js';
 import type { Cours, Langue, Nature, Texte } from './modele.js';
 import { champ, langueDe } from './nettoyage.js';
@@ -26,8 +27,12 @@ export function creerBase(chemin: string): Base {
 }
 
 /** Les langues d'un document : celle du pays et l'anglais. */
-type LangueDocument = 'ko' | 'ja' | 'zh' | 'th' | 'en';
-const RUBRIQUES: Record<LangueDocument, Record<'description' | 'objectifs' | 'prealables' | 'plan', string>> = {
+type LangueDocument = Exclude<Langue, 'mixte'>;
+const ASIE: readonly Langue[] = ['ko', 'ja', 'zh', 'th'];
+type Rubriques = Record<'description' | 'objectifs' | 'prealables' | 'plan', string>;
+/** Une langue sans traduction ici garde les étiquettes anglaises : le modèle les connaît, le texte reste d'origine. */
+const RUBRIQUES: Partial<Record<LangueDocument, Rubriques>> & { en: Rubriques } = {
+  fr: { description: 'Description', objectifs: 'Objectifs', prealables: 'Préalables', plan: 'Plan par semaine' },
   ko: { description: '교과목 개요', objectifs: '강의 목표', prealables: '선수 과목', plan: '주별 계획' },
   ja: { description: '授業の概要', objectifs: '到達目標', prealables: '履修条件', plan: '授業計画' },
   zh: { description: '課程概述', objectifs: '課程目標', prealables: '先修課程', plan: '每週進度' },
@@ -38,7 +43,7 @@ const RUBRIQUES: Record<LangueDocument, Record<'description' | 'objectifs' | 'pr
 /** Le texte d'un cours dans une langue : le plus long texte de chaque nature, puis les semaines du plan le plus complet. */
 export function document(c: Cours, langue: LangueDocument): { texte: string; richesse: number } | null {
   const [sien, autre] = langue === 'en' ? [c.titreEn, c.titreOriginal] : [c.titreOriginal, c.titreEn];
-  const rubriques = RUBRIQUES[langue];
+  const rubriques = RUBRIQUES[langue] ?? RUBRIQUES.en;
   const choisir = (nature: Nature): string | null => {
     const siens = c.textes.filter((t) => t.nature === nature);
     const dans = siens.filter((t) => t.langue === langue);
@@ -51,7 +56,8 @@ export function document(c: Cours, langue: LangueDocument): { texte: string; ric
   });
   const sessions = parCle(c.semaines, (s) => s.session ?? '');
   const plans = [...sessions.values()].filter((s) => {
-    const l: Langue = langueDe(s.map((x) => x.texte).join('\n'), langue === 'ja' ? 'ja' : 'zh');
+    const t = s.map((x) => x.texte).join('\n');
+    const l: Langue = langue === 'en' || ASIE.includes(langue) ? langueDe(t, langue === 'ja' ? 'ja' : 'zh') : langueEurope(t, 'en', ['en', langue]);
     return l === langue || l === 'mixte';
   });
   const plan = plans.sort((a, b) => new Set(b.map((s) => s.numero)).size - new Set(a.map((s) => s.numero)).size)[0];
@@ -92,8 +98,8 @@ function textesDuCatalogue(c: Cours, fiche: CoursCatalogue, han: 'zh' | 'ja', no
 export function ajouterUniversite(db: Base, id: IdUniversite, cours: readonly Cours[], noms: NomsConnus = indexer([])): number {
   const { nom, pays, langue: langueLocale, couverture } = universite(id);
   const inserer = {
-    cours: db.prepare(`INSERT INTO cours (universite, cle, code, code_ancien, titre_original, titre_en, titre_fr, faculte, departement, departement_original, niveau, type, credits, heures_cours, heures_labo, donne_en_anglais, plan_en_fichier, source, consulte_le)
-      VALUES (@universite, @cle, @code, @codeAncien, @titreOriginal, @titreEn, @titreFr, @faculte, @departement, @departementOriginal, @niveau, @type, @credits, @heuresCours, @heuresLabo, @anglais, @planEnFichier, @source, @consulteLe)`),
+    cours: db.prepare(`INSERT INTO cours (universite, cle, code, code_ancien, titre_original, titre_en, titre_fr, faculte, departement, departement_original, niveau, type, credits, heures_cours, heures_labo, donne_en_anglais, langues, ouvert_echange, plan_en_fichier, source, consulte_le)
+      VALUES (@universite, @cle, @code, @codeAncien, @titreOriginal, @titreEn, @titreFr, @faculte, @departement, @departementOriginal, @niveau, @type, @credits, @heuresCours, @heuresLabo, @anglais, @langues, @ouvert, @planEnFichier, @source, @consulteLe)`),
     offre: db.prepare('INSERT INTO offres VALUES (?, ?, ?, ?)'),
     texte: db.prepare('INSERT INTO textes (cours_id, nature, langue, texte, session, traduit, source, consulte_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'),
     semaine: db.prepare('INSERT INTO semaines VALUES (?, ?, ?, ?, ?, ?)'),
@@ -111,12 +117,14 @@ export function ajouterUniversite(db: Base, id: IdUniversite, cours: readonly Co
       const fiches = catalogue.get(c.code) ?? [];
       const fiche = c.cle === c.code ? fiches[0] : fiches.find((f) => titreNu(f.titre.original) === titreNu(c.titreOriginal ?? '') || titreNu(f.titre.original) === titreNu(c.titreEn ?? ''));
       const ajoutes = fiche ? textesDuCatalogue(c, fiche, langueLocale === 'ja' ? 'ja' : 'zh', noms) : [];
-      const { offres, textes, semaines, evaluations, manuels, ...socle } = c;
+      const { offres, textes, semaines, evaluations, manuels, ouvertEchange: _ouvert, ...socle } = c;
       const n = inserer.cours.run({
         ...socle,
         titreFr: fiche?.titre.fr ?? null,
         planEnFichier: Number(c.planEnFichier),
-        anglais: offres.length ? Number(offres.some((o) => o.sectionsEnAnglais > 0)) : null,
+        anglais: offres.some((o) => o.sectionsEnAnglais !== null) ? Number(offres.some((o) => (o.sectionsEnAnglais ?? 0) > 0)) : c.langues?.length ? Number(c.langues.includes('en')) : null,
+        langues: c.langues?.join(',') || null,
+        ouvert: lu.ouvertEchange === undefined ? null : Number(lu.ouvertEchange),
       }).lastInsertRowid;
       for (const o of offres) inserer.offre.run(n, o.session, o.sections, o.sectionsEnAnglais);
       for (const t of [...textes, ...ajoutes]) inserer.texte.run(n, t.nature, t.langue, t.texte, t.session, Number('traduit' in t && t.traduit), t.source, t.consulteLe);

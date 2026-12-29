@@ -51,6 +51,12 @@ describe('du corpus au moteur', () => {
     expect(coursNouveaux(base('singapore-university-of-technology-and-design-sg', cours(socle('50.1', { ...sansSession, universite: 'singapore-university-of-technology-and-design-sg' }))), 'singapore-university-of-technology-and-design-sg')).toHaveLength(1);
     expect(coursNouveaux(base('nycu-tw', cours(socle('CS1', sansSession))), 'nycu-tw')).toEqual([]);
   });
+  it('Europe : prend aussi le français et la maîtrise, mais pas un cours fermé aux échanges', () => {
+    const id = 'universite-catholique-de-louvain-be' as 'nycu-tw';
+    const un = (code: string, autres: Partial<Socle>) => cours(socle(code, { universite: id, titreOriginal: null, offres: [], ...autres }));
+    const db = base(id, un('A1', { langues: ['fr'] }), un('A2', { langues: ['en', 'fr'], niveau: 'cycles-superieurs' }), un('A3', { langues: ['nl'] }), un('A4', { langues: ['en'], ouvertEchange: false }));
+    expect(coursNouveaux(db, id).map((c) => [c.code, c.niveau, c.langues])).toEqual([['A1', 'premier-cycle', ['fr']], ['A2', 'cycles-superieurs', ['en', 'fr']]]);
+  });
   it('garde le titre dans le code quand un même code sert à deux sujets, et jamais un plan d’une autre langue', () => {
     const db = base('nycu-tw', cours(socle('CS9', { cle: 'CS9 [Graphs]', titreEn: 'Graphs' }), LONG, ['行程管理', '記憶體管理', '檔案系統']), cours(socle('CS9', { cle: 'CS9 [Trees]', titreEn: 'Trees' }), LONG, ['Roots', 'Leaves']));
     expect(coursNouveaux(db, 'nycu-tw').map((c) => [c.code, c.description!.plan])).toEqual([['CS9 [Graphs]', null], ['CS9 [Trees]', null]]);
@@ -70,7 +76,7 @@ describe('du corpus à l’offre du site', () => {
     expect(lireCorpus(base('nycu-tw', cours(c)), 'nycu-tw', ['2026-3']).cours.map((x) => x.departement)).toEqual(['電機工程學系']);
   });
 
-  const lu = (code: string, autres: Partial<CoursDuCorpus> = {}): CoursDuCorpus => ({ cle: code, code, faculte: null, source: p.source, id: code, titre: 'Signals', titreOriginal: 'Signals', departement: 'Engineering', niveau: 'cycles-superieurs', deuxCycles: false, type: null, credits: 2, heures: [0, 0], sessions: ['2026-3'], anglais: false, ...autres });
+  const lu = (code: string, autres: Partial<CoursDuCorpus> = {}): CoursDuCorpus => ({ cle: code, code, faculte: null, source: p.source, ouvertEchange: null, id: code, titre: 'Signals', titreOriginal: 'Signals', departement: 'Engineering', niveau: 'cycles-superieurs', deuxCycles: false, type: null, credits: 2, heures: [0, 0], sessions: ['2026-3'], anglais: false, ...autres });
 
   it('Nagoya : suit la liste officielle, et ferme les cours réservés aux cycles supérieurs', () => {
     const lien = (f: string, titre: string): string => `<td><b><a href="https://syllabus.adm.nagoya-u.ac.jp/data/2026/${f}.html" target="_blank"> ${titre}</font></b></td>`;

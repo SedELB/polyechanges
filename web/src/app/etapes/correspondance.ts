@@ -3,7 +3,7 @@ import { Bulle } from '../commun/bulle';
 import { NgTemplateOutlet } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { CHARGE_ECHANGE, comparerPaires, type Correspondance, type CoursHote, LIBELLES_NON_COMPARE, placeDe, raisonNonCompare } from '@shared/mvp';
+import { CHARGE_ECHANGE, comparerPaires, type Correspondance, type CoursHote, LIBELLES_NON_COMPARE, PAYS_ECTS, placeDe, raisonNonCompare } from '@shared/mvp';
 import { map } from 'rxjs';
 import { Aide } from '../commun/aide';
 import { EtatLecture } from '../commun/etat-lecture';
@@ -71,6 +71,7 @@ export class EtapeCorrespondance {
 
   protected readonly cle = this.parcours.cleGrille;
   protected readonly idUniversite = this.parcours.universite;
+  protected readonly enEcts = computed(() => PAYS_ECTS.has(this.dossier.universite()?.pays ?? ''));
   protected readonly nomUniversite = computed(() => this.dossier.universite()?.nom ?? this.idUniversite() ?? '');
 
   /** Les correspondances et les cours d'accueil : un seul squelette, une seule erreur. */

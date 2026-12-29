@@ -2,7 +2,7 @@ import { GestesService } from './gestes';
 import { TestBed } from '@angular/core/testing';
 import type { CoursOffert, CoursPolyResume, FichierCoursLibres } from '@shared/mvp';
 import { describe, expect, it, vi } from 'vitest';
-import { abrege, CORRESPONDANCES, COURS_HOTES, GRILLE_A_REMPLIR, OPTIONS } from '../../testing/donnees-exemple';
+import { abrege, CORRESPONDANCES, COURS_HOTES, GRILLE_A_REMPLIR, OPTIONS, UNIVERSITES } from '../../testing/donnees-exemple';
 import { CLE_EXEMPLE, type Depart, monter, texte } from '../../testing/monter';
 import { EN_PANNE, FICHIERS_EXEMPLE } from '../../testing/servir';
 import { EtapeBilan } from '../etapes/bilan';
@@ -498,6 +498,18 @@ describe('un cours choisi, dans la suite du parcours', () => {
       it('une liste officielle n’a pas cet avis', async () => {
         expect((await monter(EtapeCorrespondance, depart)).element.querySelector('app-cours-libres .avis')).toBeNull();
       });
+    });
+
+    it('en Europe, une case de 3 crédits demande environ 6 ECTS', async () => {
+      const [h] = COURS_HOTES.cours;
+      const avis = async (credits: number): Promise<string> => {
+        TestBed.resetTestingModule();
+        const libres = { ...COURS_HOTES, cours: [h, { ...h, id: 'E1', code: 'E1', titre: 'Cours E1', credits }] };
+        const europe = { ...fichiers, 'data/universites.json': UNIVERSITES.map((u) => ({ ...u, pays: 'SE' })), 'data/cours-hotes/exemple-aa.json': libres };
+        return texte((await monter(EtapeCorrespondance, { ...depart, fichiers: europe, retenus: { 'Cours libre 1': 'E1' } })).element.querySelector('app-cours-libres .choisi'));
+      };
+      expect(await avis(4)).toBe('Cours retenu E1 Cours E1 4 crédits là-bas, pour une case de 3 crédits, soit environ 6 ECTS : vérifie avec Poly. Enlever E1');
+      expect(await avis(6)).toBe('Cours retenu E1 Cours E1 Enlever E1');
     });
 
     it('entre dans le bilan avec son titre et sa source', async () => {

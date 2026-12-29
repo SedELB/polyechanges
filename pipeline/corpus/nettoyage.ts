@@ -41,7 +41,7 @@ export function lisible(brut: unknown): string {
     .trim();
 }
 
-const VIDE = /^(?:(?:無|无|なし|特に?な[しい]|特に無[しい]|無し|未定|無特殊要求|同上|指定なし|特にありません|not (?:applicable|specified|required)|(?:please )?(?:see|refer(?: to)?)(?: the)?(?: link| below| above)?|nothing(?: (?:special|in particular))?|no (?:prerequisites?|textbooks?))[\s.。]*|[\s.\-–—_*·•~/0]*|n\/?a\.?|none\.?|nil|null|없음\.?|없습니다\.?|해당\s*(?:사항\s*)?없음\.?|무|tb[ad]\.?|to be (?:announced|determined|decided)\.?|추후\s*(?:공지|공고|안내|결정)[^\n]{0,20}|미정|test|내용\s*없음)$/i;
+const VIDE = /^(?:(?:無|无|なし|特に?な[しい]|特に無[しい]|無し|未定|無特殊要求|同上|指定なし|特にありません|not (?:applicable|specified|required)|(?:please )?(?:see|refer(?: to)?)(?: the)?(?: link| below| above)?|nothing(?: (?:special|in particular))?|no (?:prerequisites?|textbooks?))[\s.。]*|[\s.\-–—_*·•~/0]*|n\/?a\.?|none\.?|nil|null|nan|undefined|없음\.?|없습니다\.?|해당\s*(?:사항\s*)?없음\.?|무|tb[ad]\.?|to be (?:announced|determined|decided)\.?|추후\s*(?:공지|공고|안내|결정)[^\n]{0,20}|미정|test|내용\s*없음)$/i;
 const RENVOI = /첨부|파일\s*참[조고]|강의\s*계획서\s*참[조고]|attach(?:ed|ment)|(?:see|refer(?: to)?|given in|check)\s+(?:the\s+)?(?:\w+\s+)?(?:syllabus|file|pdf|homepage|website|klms|lms)|syllabus\s+file|(?:e-?class|klms|lms|blackboard)\S*\s*(?:참[조고]|공지)|(?:see|refer(?: to)?|check(?: out)?|look at|visit)\s+(?:the\s+)?(?:following\s+)?(?:(?:course|class)\s+)?(?:web|home|announcement|syllabus)|^(?:tentative|full)?\s*(?:schedule|syllabus)\s*:?$|^[^\n]{0,12}(?:대외비|비공개|confidential)[^\n]{0,8}$/i;
 
 /** Un champ sans contenu : vide, « N/A », « à venir », ou un simple renvoi à un fichier joint. */

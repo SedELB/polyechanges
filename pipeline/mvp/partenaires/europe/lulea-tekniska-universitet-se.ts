@@ -25,7 +25,7 @@ export function lireListe(xml: string): string[] {
 }
 
 /** Objets que la page passe à ses composants. */
-function etats(source: string): Record<string, unknown>[] {
+export function etats(source: string): Record<string, unknown>[] {
   return [...source.matchAll(/registerInitialState\('[^']+',(\{.*?\})\);/g)].map((m) => JSON.parse(m[1]!) as Record<string, unknown>);
 }
 

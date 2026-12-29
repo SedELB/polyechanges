@@ -43,7 +43,7 @@ export function offresDe<T>(sections: readonly T[], lire: (s: T) => { session: s
     const { session, anglais } = lire(s);
     const o = offres.get(session) ?? { session, sections: 0, sectionsEnAnglais: 0 };
     o.sections++;
-    if (anglais) o.sectionsEnAnglais++;
+    if (anglais) o.sectionsEnAnglais = (o.sectionsEnAnglais ?? 0) + 1;
     offres.set(session, o);
   }
   return [...offres.values()].sort((a, b) => (a.session < b.session ? 1 : -1));
