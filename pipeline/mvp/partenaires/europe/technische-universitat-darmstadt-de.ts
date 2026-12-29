@@ -27,15 +27,15 @@ function rubrique(module: string, debut: RegExp, fin: RegExp): string | null {
   return normalizeText((f ? reste.slice(0, f.index) : reste).replace(/(\p{Ll})-\n(\p{Ll})/gu, '$1$2')) || null;
 }
 
-export function lireFiche(module: string): CoursLuAsie | null {
+export function lireFiche(module: string, hors = HORS): CoursLuAsie | null {
   /** Seulement « English » : un module « German/English » ne dit pas en quelle langue il se donnera. */
   if (!/^Language[^\n]*\nEnglish(?![/a-z])/m.test(module)) return null;
   const titre = normalizeText(module.slice(0, module.indexOf('Module nr.')));
   const entete = /\n(\d\d-[0-9A-Za-z]{2}-[0-9A-Za-z]{4}(?:\/\d+)?) (\d+(?:[.,]\d)?) CP/.exec(module);
-  if (!titre || !entete || HORS.test(titre)) return null;
+  if (!titre || !entete || hors.test(titre)) return null;
   const cours = /Teaching form[\s\S]*?(?=\n2 Teaching content)/.exec(module)?.[0] ?? '';
   const formes = normalizeText(cours.replace(/\n/g, ' '));
-  if (/\b(Seminar|Project|Internship) \d+$/.test(formes)) return null;
+  if (hors === HORS && /\b(Seminar|Project|Internship) \d+$/.test(formes)) return null;
   const parSemaine = (cours.match(/\b\d\d-\d\d-\d{4}-\w\w\b/g)?.length === 1 && /\n(\d{1,2})$/.exec(cours.trimEnd())?.[1]) || null;
   const contenu = rubrique(module, /^2 Teaching content$/m, /^3 Learning objectives$/m);
   const objectifs = rubrique(module, /^3 Learning objectives$/m, /^4 Prerequisite/m);

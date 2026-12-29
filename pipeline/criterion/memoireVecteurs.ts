@@ -12,6 +12,8 @@ import type { Embedder } from './embedder.js';
  * SHA-256 et ses nombres. Le supprimer ne perd rien : il se refait au calcul suivant.
  */
 const EMPREINTE = 32;
+/** Gardés au fur et à mesure : un long calcul interrompu reprend où il était. */
+const LOT = 1000;
 
 export const fichierVecteurs = (dossier: string, cle: string): string =>
   join(dossier, `${createHash('sha256').update(cle).digest('hex').slice(0, 16)}.bin`);
@@ -61,10 +63,14 @@ export function avecDisque(embedder: Embedder, dossier: string): Embedder {
       const cles = textes.map((t) => empreinte(t, genre));
       const manquants = new Map(textes.map((t, i) => [cles[i], t] as const).filter(([cle]) => !vus.has(cle)));
       if (manquants.size > 0) {
-        const vecteurs = await embedder.embed([...manquants.values()], genre);
-        const nouveaux = [...manquants.keys()].map((cle, i): [string, number[]] => [cle, vecteurs[i]]);
-        garder(nouveaux);
-        for (const [cle, vecteur] of nouveaux) vus.set(cle, vecteur);
+        const restants = [...manquants];
+        for (let debut = 0; debut < restants.length; debut += LOT) {
+          const lot = restants.slice(debut, debut + LOT);
+          const vecteurs = await embedder.embed(lot.map(([, texte]) => texte), genre);
+          const nouveaux = lot.map(([cle], i): [string, number[]] => [cle, vecteurs[i]]);
+          garder(nouveaux);
+          for (const [cle, vecteur] of nouveaux) vus.set(cle, vecteur);
+        }
       }
       return cles.map((cle) => vus.get(cle)!);
     },

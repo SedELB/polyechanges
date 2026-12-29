@@ -12,7 +12,7 @@ const CODE = /^([A-Z]{3}\s?\d{4}|SLR\w+|INF\d{3})$/;
 /** Langue, sciences humaines, projets et séminaires d'entreprise. */
 const HORS = /^(FRE|HUM|ENG)|internship|thesis|project|projet|french/i;
 
-export function lireMaster(page: string): (CoursLuAsie & { langues: LangueCours[] })[] {
+export function lireMaster(page: string, hors = HORS): (CoursLuAsie & { langues: LangueCours[] })[] {
   const $ = cheerio.load(page);
   let langue: LangueCours | null = null;
   const cours: (CoursLuAsie & { langues: LangueCours[] })[] = [];
@@ -28,7 +28,7 @@ export function lireMaster(page: string): (CoursLuAsie & { langues: LangueCours[
     const credits = cellules.find((c) => /^\d+([.,]\d+)?$/.test(c));
     // Les titres en deux langues sont publiés « français / anglais ».
     const titre = cellules.find((c) => c !== code && c !== credits && c)?.split(/(?<=^[^(]*)\s?\/ /).at(-1)?.trim();
-    if (!code || !titre || HORS.test(code) || HORS.test(titre)) return;
+    if (!code || !titre || hors.test(code) || hors.test(titre)) return;
     cours.push({
       code,
       titre,

@@ -345,7 +345,7 @@ Les pages lues et le modèle de calcul ne sont pas dans le dépôt : `npm run do
 3. **Refaire** la page « Équivalences » : `npm run base`.
 
 Pour ajouter **tous** les cours d'une université, et pas seulement ceux proches du génie logiciel, suis le guide
-[Ajouter tous les cours d'une université](pipeline/offre/README.md). C'est la meilleure façon de contribuer : 21 universités sont faites.
+[Ajouter tous les cours d'une université](pipeline/offre/README.md). C'est la meilleure façon de contribuer : 73 universités sont faites.
 
 Les périodes de dépôt et les dates limites sont écrites dans [`shared/mvp/demarche.ts`](shared/mvp/demarche.ts), avec leur source. Elles
 couvrent les départs de l'automne 2027 et de l'hiver 2028 : **il faut les changer chaque année.**
@@ -363,7 +363,7 @@ couvrent les départs de l'automne 2027 et de l'hiver 2028 : **il faut les chang
 | `npm run banc` | Apprend le moteur d'appariement et le mesure contre l'ancienne méthode ; à lancer avant `donnees` après de nouvelles relectures |
 | `npm run expliquer -- <sigle> <universite> [cours]` | Explique une paire : probabilité, vérifications, notions et phrases qui les prouvent |
 | `npm run candidats` | Liste les paires prometteuses que personne n'a lues, dans `data/appariement/candidats.json` |
-| `npm run corpus:recuperer` | Télécharge la base des cours d'Asie (descriptions, plans, évaluations), partagée en privé entre développeurs : voir [`pipeline/corpus`](pipeline/corpus/README.md). Le site n'en a pas besoin |
+| `npm run corpus:recuperer` | Télécharge la base des cours d'Asie et d'Europe (descriptions, plans, évaluations), partagée en privé entre développeurs : voir [`pipeline/corpus`](pipeline/corpus/README.md). Le site n'en a pas besoin |
 | `npm run corpus:moteur` | Passe au moteur d'appariement les cours de cette base que le site n'a pas, et liste les paires à lire |
 | `npm run accord` | Mesure l'accord du critère avec les paires jugées |
 | `npm run lire-asie -- <universite>` | Lit le catalogue officiel d'une université d'Asie |

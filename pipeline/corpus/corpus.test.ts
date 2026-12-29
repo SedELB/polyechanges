@@ -37,6 +37,9 @@ describe('visite d’un site', () => {
   it('attend le retour de la connexion, puis reprend la même page', async () => {
     expect(await visiter((essai) => (essai < 19 ? new TypeError('fetch failed') : null))).toEqual({ recue: 'page/7', pauses: [1, 2] });
   });
+  it('passe les pages qui n’existent pas sans s’arrêter', async () => {
+    expect(await visiter((essai) => (essai < 24 ? new Error('HTTP 404 pour une page retirée') : null))).toEqual({ recue: 'page/12', pauses: [] });
+  });
   it('s’arrête sans attendre quand le site refuse', async () => {
     expect(await visiter(() => new ReponseRefusee('page d’erreur'))).toEqual({ arret: 'Arrêt après 8 échecs de suite', pauses: [] });
   });
@@ -183,11 +186,16 @@ describe('base', () => {
     expect(db.prepare('SELECT avec_description, avec_semaines FROM couverture').get()).toEqual({ avec_description: 1, avec_semaines: 1 });
     expect([...verifierBase(db), ...verifierPersonnel(db)].filter((e) => e.nombre > 0)).toEqual([]);
   });
-  it('voit un nom ou un courriel qui aurait échappé au nettoyage', () => {
+  it('voit une valeur vide écrite « null »', () => {
+    const db = remplir('Planar graphs, colouring and network flows.');
+    db.prepare("UPDATE cours SET departement = 'null'").run();
+    expect(verifierBase(db).filter((e) => e.nombre > 0).map((e) => e.controle)).toEqual(['valeur vide écrite en toutes lettres']);
+  });
+  it('voit un nom ou un courriel qui aurait échappé au nettoyage', async () => {
     const db = remplir('Planar graphs with Gildong Hong.');
     db.prepare("INSERT INTO textes (cours_id, nature, langue, texte, source, consulte_le) VALUES (1, 'notes', 'en', 'write to a@kaist.ac.kr or 042-350-1234, 홍길동 교수', 'https://x', 'x')").run();
     const noms = indexer(['홍길동', 'Hong, Gildong']);
-    expect([...verifierPersonnel(db), ...verifierNoms(db, () => noms)].filter((e) => e.nombre > 0).map((e) => [e.controle, e.nombre])).toEqual([['personnel : courriel', 1], ['personnel : téléphone', 1], ['noms de professeurs', 2]]);
+    expect([...verifierPersonnel(db), ...(await verifierNoms(db, () => noms))].filter((e) => e.nombre > 0).map((e) => [e.controle, e.nombre])).toEqual([['personnel : courriel', 1], ['personnel : téléphone', 1], ['noms de professeurs', 2]]);
     const liste = 'Speakers: Younghee Park, Gil-Dong Hong, Seo Cheolsu. 홍길동 대면, 홍길동 교수';
     expect(retirerConnus(liste, noms)).toBe('Speakers: Younghee Park, [nom], Seo Cheolsu. [nom] 대면, [nom] 교수');
   });

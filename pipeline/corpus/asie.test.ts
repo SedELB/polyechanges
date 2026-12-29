@@ -310,8 +310,9 @@ describe('cours déjà connus du site', () => {
     const decrit = 'Planar graphs and colouring of maps.';
     writeFileSync(join(dossier, 'essai.json'), JSON.stringify({ universite: 'essai', cours: [cours('ZZ 1', 'One', decrit), cours('ZZ2', 'Two', decrit), cours('ZZ3', 'Three', decrit), cours('OLD4', 'Four', decrit)] }));
     const texte = { ...p, nature: 'description', langue: 'en', texte: 'From the university.' } as const;
-    const tous = completerDuSite('essai', [lu('ZZ1', null, [texte]), lu('ZZ2', null), lu('ZZ4', 'OLD4')], dossier);
+    const tous = completerDuSite('essai', [{ ...lu('ZZ1', null, [texte]), credits: 4 }, lu('ZZ2', null), lu('ZZ4', 'OLD4')], dossier);
     expect(tous.map((c) => [c.code, texteDe(c, 'description')])).toEqual([['ZZ1', ['From the university.']], ['ZZ2', [decrit]], ['ZZ4', [decrit]], ['ZZ3', [decrit]]]);
+    expect(tous.map((c) => c.credits)).toEqual([4, 3, 3, 3]);
     expect(completerDuSite('absente', [], dossier)).toEqual([]);
   });
 });

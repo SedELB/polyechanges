@@ -25,7 +25,7 @@ function rubrique(module: string, debut: RegExp, fin: RegExp): string | null {
   return normalizeText((f ? reste.slice(0, f.index) : reste).replace(/(\p{Ll})-\n(\p{Ll})/gu, '$1$2')) || null;
 }
 
-export function lireFiche(module: string): CoursLuAsie | null {
+export function lireFiche(module: string, hors = HORS): CoursLuAsie | null {
   const titre = rubrique(module, /^/, /\nModule number/);
   const code = /\nModule number\s+(CMS-[A-Za-z0-9-]*[A-Za-z0-9])/.exec(module)?.[1];
   /** Les intitulés varient d'une fiche à l'autre (« Contents », « Course Content », « Teaching and Learning Formats »). */
@@ -33,7 +33,7 @@ export function lireFiche(module: string): CoursLuAsie | null {
   const CONTENU = /\n(?:Course )?[Cc]ontents?\b(?: and [Qq]ualification [Oo]bjectives)?/;
   const methodes = rubrique(module, METHODES, /\nPrerequisites/) ?? '';
   /** Seulement l'anglais certain : « may be German or English » est écarté. */
-  if (!titre || !code || HORS.test(titre) || !/language of instruction[^.]*? is English/i.test(methodes)) return null;
+  if (!titre || !code || hors.test(titre) || !/language of instruction[^.]*? is English/i.test(methodes)) return null;
   const credits = /(\d+) credit points/i.exec(rubrique(module, /\nCredit[^\n]*[Gg]rades?/, /\nModule frequency/) ?? '')?.[1];
   const formes = /(?:comprises|consists of|includes) (.*?),? and (?:the )?self-study/i.exec(methodes)?.[1];
   const contenu = rubrique(module, CONTENU, METHODES);

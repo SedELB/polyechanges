@@ -12,12 +12,17 @@ export interface NomsConnus {
   en: ReadonlyMap<string, string>;
 }
 
-const nu = (t: string): string => t.toLowerCase().replace(/[^a-z]/g, '');
+/** « Günnemann » et « Gunnemann » sont le même nom. */
+const nu = (t: string): string => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z]/g, '');
+
+/** Là où l'université attend un nom, elle écrit parfois une fonction ou un département : « 指導教員 », « 醫學系 », « Academic Supervisor » ; une ligne coupée donne « VI Edition ». */
+const FONCTION =
+  /教[員授師]|講師|主任|委員|担当|スタッフ|センター|中心|工程|資訊|學[系程院]|[系所]$|\b(?:edition|programming|organisation|ingenier[ií]a|posibilidad|supervisors?|advis[eo]rs?|staffs?|faculty|cent(?:er|re)|department|committee|professors?|instructors?|lecturers?|teachers?|office|school|laborator(?:y|ies)|academia|institute?|universit[yé]|chair of)\b/iu;
 
 export function indexer(noms: Iterable<string>): NomsConnus {
-  const tous = [...new Set([...noms].flatMap(separerNoms))];
+  const tous = [...new Set([...noms].flatMap(separerNoms))].filter((n) => !FONCTION.test(n));
   const en = new Map<string, string>();
-  for (const n of tous.filter((n) => /^[A-Za-z][A-Za-z ,.'-]{6,}$/.test(n) && /[\s,]/.test(n))) {
+  for (const n of tous.filter((n) => /^\p{Script=Latin}[\p{Script=Latin}\p{M} ,.'’-]{6,}$/u.test(n) && /[\s,]/.test(n))) {
     const mots = n.split(/[\s,]+/).filter(Boolean);
     for (const cle of [mots.join(''), [...mots.slice(1), mots[0]].join('')]) if (nu(cle).length >= 8) en.set(nu(cle), n);
   }
@@ -26,28 +31,29 @@ export function indexer(noms: Iterable<string>): NomsConnus {
 }
 
 /** Lit les noms dans les copies locales, qui ne quittent pas cette machine. */
-export function professeursDe(id: string): string[] {
+export async function professeursDe(id: string): Promise<string[]> {
   const copies = ouvrirCopies(id);
   try {
-    return [...new Set(universite(id).professeurs?.(copies) ?? [])];
+    return [...new Set((await universite(id).professeurs?.(copies)) ?? [])];
   } finally {
     copies.fermer();
   }
 }
-export const nomsPublies = (id: string): NomsConnus => indexer(professeursDe(id));
+export const nomsPublies = async (id: string): Promise<NomsConnus> => indexer(await professeursDe(id));
 
 const NOM_KO = /(?<![가-힣])[가-힣]{3}(?=\s*(?:교수|강사|박사|조교|선생|대면|연구원|팀장|CTO|CEO)|\s*[(（][^)\n]*(?:교수|대학|연구|전자|포스텍|카이스트))/g;
 
-/** Les noms connus présents dans un texte, avec leur place. */
-export function trouverNoms(texte: string, noms: NomsConnus): { nom: string; place: number }[] {
-  const trouves: { nom: string; place: number }[] = [];
+/** Les noms connus présents dans un texte, avec leur place. `ecrit` : tel que le texte l'écrit, sans accent ou en majuscules. */
+export function trouverNoms(texte: string, noms: NomsConnus): { nom: string; place: number; ecrit?: string }[] {
+  const trouves: { nom: string; place: number; ecrit?: string }[] = [];
   if (noms.en.size)
-    for (const m of texte.matchAll(/(?:[A-Z][A-Za-z'-]*[\s,.]+){1,12}[A-Z][A-Za-z'-]*/g)) {
-      const mots = m[0].split(/[\s,.]+/).filter(Boolean);
+    for (const m of texte.matchAll(/(?:(?!\P{Lu})[\p{Script=Latin}\p{M}'’-]+[\s,.]+){1,400}(?!\P{Lu})[\p{Script=Latin}\p{M}'’-]+/gu)) {
+      const places = [...m[0].matchAll(/[^\s,.]+/g)];
+      const mots = places.map((x) => x[0]);
       for (let i = 0; i < mots.length; i++)
         for (let j = i + 2; j <= Math.min(mots.length, i + 4); j++) {
           const nom = noms.en.get(nu(mots.slice(i, j).join('')));
-          if (nom) trouves.push({ nom, place: m.index });
+          if (nom) trouves.push({ nom, place: m.index, ecrit: m[0].slice(places[i]!.index, places[j - 1]!.index + mots[j - 1]!.length) });
         }
     }
   for (const m of texte.matchAll(NOM_KO)) if (noms.ko.has(m[0])) trouves.push({ nom: m[0], place: m.index });
@@ -61,7 +67,10 @@ export function trouverNoms(texte: string, noms: NomsConnus): { nom: string; pla
 
 export function retirerConnus(texte: string, noms: NomsConnus): string {
   let t = texte;
-  for (const motif of motifsDesNoms(new Set(trouverNoms(texte, noms).map((x) => x.nom)))) t = t.replace(motif, NOM_RETIRE);
+  const trouves = trouverNoms(texte, noms);
+  for (const motif of motifsDesNoms(new Set(trouves.map((x) => x.nom)))) t = t.replace(motif, NOM_RETIRE);
+  // Ce que le nom publié ne retrouve pas : « Zdenka Pérot » écrit « Zdenka Perot » ou « Zdenka PEROT ».
+  for (const ecrit of new Set(trouves.map((x) => x.ecrit))) if (ecrit) t = t.replaceAll(ecrit, NOM_RETIRE);
   return t;
 }
 

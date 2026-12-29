@@ -109,7 +109,7 @@ export async function relireCopiesBrutes(collecte: CollecteHotes, dossier: strin
   return { ...collecte, cours };
 }
 
-const ASIE = new Set(['cn', 'hk', 'in', 'jp', 'kr', 'my', 'sg', 'th', 'tw', 'vn']);
+export const ASIE: ReadonlySet<string> = new Set(['cn', 'hk', 'in', 'jp', 'kr', 'my', 'sg', 'th', 'tw', 'vn']);
 
 /**
  * Sans les cours de cycles supérieurs des universités d'Asie : un étudiant de bac n'a pas le droit de les prendre (choix

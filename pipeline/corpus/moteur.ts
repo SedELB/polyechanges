@@ -2,15 +2,18 @@
  * Du corpus au moteur d'appariement (`pipeline/appariement`) et au site : les cours d'une université, dans le format des
  * collectes du site (`data/mvp/cours-hotes/<universite>.json`), sans ceux que le site a déjà.
  *
- * Un cours passe s'il est ouvert au bac, donné en anglais (choix de l'utilisateur pour l'Asie) et décrit en anglais par
- * l'université : le moteur ne lit que l'anglais, et une traduction ne compte pas comme un texte officiel.
+ * Un cours passe s'il est décrit en anglais par l'université : le moteur ne lit que l'anglais, et une traduction ne compte pas
+ * comme un texte officiel. En Asie, il est ouvert au bac et donné en anglais (choix de l'utilisateur). En Europe, il est donné
+ * en anglais ou en français, et la maîtrise reste, comme sur le site. Un cours que l'université ferme aux échanges ne passe pas.
  */
 import { heures } from '../mvp/partenaires/ajoutCatalogue.js';
-import type { CoursCollecte } from '../mvp/partenaires/coursHotes.js';
+import { ASIE, type CoursCollecte } from '../mvp/partenaires/coursHotes.js';
 import type { Base } from './construire.js';
 
 /** En dessous, un texte ne dit pas ce que le cours enseigne. */
 export const DESCRIPTION_MINIMUM = 80;
+/** Un étudiant de bac n'y prend aucun cours de maîtrise : https://www.lut.fi/en/studies/exchange-studies */
+const BAC_SEULEMENT: ReadonlySet<string> = new Set(['lut-university-fi']);
 
 interface Rang {
   id: number;
@@ -20,6 +23,9 @@ interface Rang {
   titre_original: string | null;
   titre_en: string | null;
   credits: number | null;
+  niveau: string;
+  langues: string | null;
+  donne_en_anglais: number | null;
   heures_cours: number | null;
   heures_labo: number | null;
   source: string;
@@ -40,10 +46,14 @@ export function coursNouveaux(db: Base, universite: string, connus: Iterable<str
   const langue = db.prepare('SELECT langue FROM universites WHERE id = ?').pluck().get(universite) as string | undefined;
   if (!langue) return [];
   const deja = new Set([...connus].map(nu));
+  const europe = !ASIE.has(universite.slice(-2));
   // `donne_en_anglais` est vide quand l'université ne dit pas la langue : là où tout s'enseigne en anglais, elle ne le dit pas.
   const rangs = db
-    .prepare("SELECT * FROM cours WHERE universite = ? AND niveau <> 'cycles-superieurs' AND (donne_en_anglais = 1 OR (donne_en_anglais IS NULL AND ? = 'en')) ORDER BY cle")
-    .all(universite, langue) as Rang[];
+    .prepare(
+      `SELECT * FROM cours WHERE universite = ? AND (niveau <> 'cycles-superieurs' OR ?) AND ouvert_echange IS NOT 0
+       AND (donne_en_anglais = 1 OR (donne_en_anglais IS NULL AND ? = 'en') OR (? AND ',' || langues || ',' LIKE '%,fr,%')) ORDER BY cle`,
+    )
+    .all(universite, Number(europe && !BAC_SEULEMENT.has(universite)), langue, Number(europe)) as Rang[];
   const textes = db.prepare(
     "SELECT nature, texte, source, consulte_le FROM textes WHERE cours_id = ? AND traduit = 0 AND langue IN ('en', 'mixte') AND nature IN ('description', 'objectifs') ORDER BY langue = 'en' DESC, length(texte) DESC",
   );
@@ -69,10 +79,10 @@ export function coursNouveaux(db: Base, universite: string, connus: Iterable<str
         titre,
         credits: r.credits,
         heures: heures(r.heures_cours === null ? null : { cours: r.heures_cours, laboratoire: r.heures_labo ?? 0 }),
-        niveau: 'premier-cycle',
+        niveau: r.niveau === 'cycles-superieurs' ? r.niveau : 'premier-cycle',
         source: { url: r.source, consulteLe: r.consulte_le },
         description: { texte, plan: plan.length >= 3 ? plan.join('\n') : null, langue: 'en', source: { url: principal.source, consulteLe: principal.consulte_le, sha256: null } },
-        langues: ['en'],
+        langues: europe ? (['en', 'fr'] as const).filter((l) => (r.langues ?? 'en').split(',').includes(l) || (l === 'en' && r.donne_en_anglais === 1)) : ['en'],
       },
     ];
   });

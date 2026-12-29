@@ -15,6 +15,8 @@ const HORS_SUJET = /thesis|internship|power|energy|environment|chemi|fluid|aircr
 export interface FicheSeville {
   code: string;
   titre: string;
+  /** « Bachelor's Degree in Telecommunications Engineering » */
+  diplome: string;
   description: string | null;
   plan: string | null;
 }
@@ -29,7 +31,7 @@ export function lireProgrammes(source: string): FicheSeville[] {
       if (!code) return [];
       const texte = (i: number): string | null =>
         td.eq(i).text().split('\n').map(normalizeText).filter(Boolean).join('\n').replace(/\S+@\S+/g, '') || null;
-      return [{ code, titre: normalizeText(titre!), description: texte(4), plan: texte(5) }];
+      return [{ code, titre: normalizeText(titre!), diplome: normalizeText(td.eq(0).text()).replace(/(?:\s*\([A-Z]?\d+\))+$/, ''), description: texte(4), plan: texte(5) }];
     });
 }
 

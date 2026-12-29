@@ -29,6 +29,8 @@ CREATE TABLE cours (
   heures_cours REAL,
   heures_labo REAL,
   donne_en_anglais INTEGER, -- 1 si au moins une section est annoncée en anglais, NULL si l'université ne le dit pas
+  langues TEXT, -- les langues d'enseignement publiées, « en,fr » ; NULL si l'université ne les dit pas
+  ouvert_echange INTEGER, -- 1 ou 0 si l'université dit elle-même que le cours est ouvert ou fermé aux étudiants en échange, sinon NULL
   plan_en_fichier INTEGER NOT NULL, -- 1 si un plan est un fichier joint, qui n'est pas dans la base
   source TEXT NOT NULL,
   consulte_le TEXT NOT NULL,
@@ -40,7 +42,7 @@ CREATE TABLE offres (
   cours_id INTEGER NOT NULL REFERENCES cours (id),
   session TEXT NOT NULL,
   sections INTEGER NOT NULL,
-  sections_en_anglais INTEGER NOT NULL,
+  sections_en_anglais INTEGER, -- NULL si l'université ne dit pas la langue
   PRIMARY KEY (cours_id, session)
 ) WITHOUT ROWID;
 
@@ -48,7 +50,7 @@ CREATE TABLE textes (
   id INTEGER PRIMARY KEY,
   cours_id INTEGER NOT NULL REFERENCES cours (id),
   nature TEXT NOT NULL CHECK (nature IN ('description', 'objectifs', 'prealables', 'methode', 'evaluation', 'manuels', 'horaire', 'competences', 'notes')),
-  langue TEXT NOT NULL CHECK (langue IN ('ko', 'ja', 'zh', 'th', 'en', 'fr', 'mixte')),
+  langue TEXT NOT NULL CHECK (langue IN ('ko', 'ja', 'zh', 'th', 'en', 'fr', 'de', 'es', 'it', 'nl', 'sv', 'no', 'pt', 'cs', 'pl', 'lt', 'fi', 'mixte')),
   texte TEXT NOT NULL,
   session TEXT, -- la session du plan lu ; NULL pour un recueil ou une traduction
   traduit INTEGER NOT NULL DEFAULT 0, -- 1 = traduction faite par ce projet, pas un texte officiel

@@ -155,7 +155,8 @@ describe.each(universitesOffre())('offre enregistrée de %s', (universite) => {
     expect(parId.size).toBe(offre.cours.length);
     expect(texte).toBe(texteOffre(offre));
     expect(offre.cours.flatMap((c) => c.sessions).filter((s) => !offre.sessions.includes(s))).toEqual([]);
-    expect(texte).not.toMatch(/chrgInstr|professor|\S@\S+\.\w/i);
+    // « Professorship of Machine Learning » est le nom d'un département à Munich.
+    expect(texte).not.toMatch(/chrgInstr|professor(?!ship of)|\S@\S+\.\w/i);
   });
 
   it('ne rapproche d’un cours de Poly que des cours proposés, au titre lu', () => {

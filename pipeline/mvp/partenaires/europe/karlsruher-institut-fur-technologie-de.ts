@@ -27,7 +27,7 @@ const sansPersonnes = (t: string): string =>
       .join(' '),
   );
 
-export function lireGuide(pages: readonly string[][]): FicheKit[] {
+export function lireGuide(pages: readonly string[][], exclus = EXCLUS): FicheKit[] {
   const lignes = pages.flatMap((p, i) => p.map((l) => ({ l, feuille: i + 1 }))).filter(({ l }) => !BRUIT.test(l));
   const debuts = lignes.flatMap(({ l }, i) => (DEBUT.test(l) ? [i] : []));
   return debuts.flatMap((d, k) => {
@@ -40,7 +40,7 @@ export function lireGuide(pages: readonly string[][]): FicheKit[] {
     const valeur = (nom: string): string => bloc[bloc.indexOf(nom) + 1] ?? '';
     const langue = bloc.includes('Language') ? valeur('Language') : '';
     const langues = [...(/English/.test(langue) ? ['en' as const] : []), ...(/French/.test(langue) ? ['fr' as const] : [])];
-    if (langues.length === 0 || EXCLUS.test(titre)) return [];
+    if (langues.length === 0 || exclus.test(titre)) return [];
     const sections = new Map<string, string[]>();
     let courante: string[] | null = null;
     for (const l of bloc) {
