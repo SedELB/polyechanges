@@ -119,7 +119,7 @@ describe('EtapeGrille', () => {
     expect(lignes()).toBe(0);
     await cliquer(element.querySelector<HTMLElement>('.relations input'));
     expect(lignes()).toBeGreaterThan(0);
-    expect(texte(element.querySelector('.relations'))).toBe('Relations entre les cours préalable corequis');
+    expect(texte(element.querySelector('.relations'))).toBe('Relations entre les cours');
     expect(localStorage.getItem(CLE_RELATIONS)).toBe('oui');
     localStorage.removeItem(CLE_RELATIONS);
   });

@@ -13,12 +13,10 @@
           }
           <ng-container [ngTemplateOutlet]="aide" />
           @if (!telephone()) {
-            <label class="relations">
-              <input type="checkbox" #lien [checked]="relations()" (change)="montrerRelations(lien.checked)" />Relations entre les cours
-              @if (relations()) {
-                <span class="cle"><i></i>préalable</span>
-                <span class="cle"><i class="co"></i>corequis</span>
-              }
+            <!-- La clé des traits est dans la bulle et la légende : à côté, elle poussait l'option à la ligne. -->
+            <!-- La clé des traits est dans la bulle et la légende : à côté, elle poussait l'option à la ligne. -->
+            <label class="relations" appBulle="Trait plein : préalable. Pointillé : corequis.">
+              <input type="checkbox" role="switch" #lien [checked]="relations()" (change)="montrerRelations(lien.checked)" />Relations entre les cours
             </label>
           }
         </div>

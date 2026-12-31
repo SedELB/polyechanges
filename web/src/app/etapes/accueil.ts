@@ -16,10 +16,11 @@ import { ParcoursService } from '../parcours/parcours';
 import { VoyageService } from '../voyage/voyage';
 import { ETAPES } from './etapes';
 
+/** L'air gardé au-dessus et au-dessous du schéma, quand il se cale sur la ligne. */
+const AIR = 24;
 /** Sous le titre, et le rayon du virage quand la ligne longe la marge. */
 const SOUS_TITRE = 18;
 const VIRAGE = 12;
-const CRAN = 10;
 
 /** Page d'accueil : ce que fait l'outil, « Commencer » ou « Reprendre » là où on s'était arrêté, et la fin quand tout est prêt. */
 @Component({
@@ -66,6 +67,8 @@ export class EtapeAccueil {
   private readonly scene = viewChild.required<ElementRef<HTMLElement>>('scene');
   /** Le tracé suit la mise en page : il est mesuré, et repris quand elle change. */
   protected readonly ligne = signal<{ trace: string; x: number; y: number } | null>(null);
+  /** De combien le schéma descend ou monte pour que la ligne arrive droit sur la gare. Sa hauteur change avec les cours proposés. */
+  protected readonly cale = signal(0);
 
   constructor() {
     const fin = inject(DestroyRef);
@@ -91,21 +94,31 @@ export class EtapeAccueil {
     });
   }
 
-  /** Côte à côte, la ligne souligne le titre puis file en diagonale dans les bandes ; l'un sous l'autre, elle longe la marge. */
+  /** Côte à côte, la ligne souligne le titre et file droit jusqu'à la gare, le schéma se calant sur elle ; l'un sous l'autre, elle longe la marge. */
   private mesurer(scene: HTMLElement): { trace: string; x: number; y: number } | null {
     const titre = scene.querySelector<HTMLElement>('h1');
     const bandes = scene.querySelector<HTMLElement>('.bandes');
+    const reseau = scene.querySelector<HTMLElement>('app-reseau');
     const gare = scene.querySelector('.gare')?.getBoundingClientRect();
-    if (!titre || !bandes || !gare) return null;
+    if (!titre || !bandes || !reseau || !gare) return null;
     const cadre = scene.getBoundingClientRect();
-    const [xGare, yGare] = [gare.left - cadre.left, gare.top - cadre.top + gare.height / 2];
+    // La place du schéma sans son calage ni les animations d'entrée, que `offsetTop` ignore.
+    let haut = 0;
+    for (let e: HTMLElement | null = reseau; e && e !== scene; e = e.offsetParent as HTMLElement | null) haut += e.offsetTop;
+    const milieu = gare.top - reseau.getBoundingClientRect().top + gare.height / 2;
+    const [xGare, yLibre] = [gare.left - cadre.left, haut + milieu];
     if (bandes.offsetLeft > 0) {
       const [x, sous] = [titre.offsetLeft + 7, titre.offsetTop + titre.offsetHeight + SOUS_TITRE];
-      // Presque à la même hauteur : une ligne droite plutôt qu'un petit cran.
-      const y = Math.abs(yGare - sous) <= CRAN ? yGare : sous;
-      const tour = bandes.offsetLeft + bandes.offsetWidth / 2 - Math.abs(yGare - y) / 2;
-      return { trace: tracerBranche(x, y, tour, yGare, xGare + 4), x, y };
+      const place = scene.offsetHeight - reseau.offsetHeight - AIR;
+      const cale = Math.round(Math.max(AIR, Math.min(place, haut + sous - yLibre)) - haut);
+      this.cale.set(cale);
+      // Sans assez de place pour se caler, le schéma reste entier et la ligne le rejoint par les bandes.
+      const yGare = Math.abs(yLibre + cale - sous) < 1 ? sous : yLibre + cale;
+      const tour = bandes.offsetLeft + bandes.offsetWidth / 2 - Math.abs(yGare - sous) / 2;
+      return { trace: tracerBranche(x, sous, tour, yGare, xGare + 4), x, y: sous };
     }
+    this.cale.set(0);
+    const yGare = yLibre;
     const [x, y] = [titre.offsetLeft / 2, titre.offsetTop + SOUS_TITRE];
     const r = Math.min(VIRAGE, xGare - x);
     return { trace: `M${x} ${y}V${yGare - r}Q${x} ${yGare} ${x + r} ${yGare}H${xGare + 4}`, x, y };

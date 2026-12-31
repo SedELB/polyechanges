@@ -17,31 +17,59 @@
   align-items: center;
   gap: var(--e2);
   min-height: var(--e6);
+  white-space: nowrap;
   cursor: pointer;
 }
 
+/*
+ * Un interrupteur : vide et cerclé quand c'est éteint, plein quand c'est allumé. Il garde la même place. Le reste du site dessine une
+ * case et sa coche (mouvement.css) : ici, ni l'une ni l'autre.
+ */
 .relations input {
-  width: 1rem;
-  height: 1rem;
-  accent-color: var(--primaire);
+  --primaire: currentcolor;
+
+  display: block;
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 2.25rem;
+  height: 1.25rem;
+  margin: 0;
+  border: 2px solid currentcolor;
+  border-radius: var(--e5);
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--d-moyen) var(--entree);
 }
 
-/* La clé des lignes n'apparaît qu'avec elles. */
-.cle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--e1);
-  margin-left: var(--e2);
-  animation: paraitre var(--d-moyen) var(--entree);
+.relations input::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0.125rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: currentcolor;
+  clip-path: none;
+  scale: 1;
+  translate: 0 -50%;
+  transition:
+    translate var(--d-ressort) var(--ressort-doux),
+    background var(--d-moyen) var(--entree);
 }
 
-.cle i {
-  width: var(--e5);
-  border-top: 2px solid;
+.relations input:checked {
+  background: currentcolor;
 }
 
-.cle .co {
-  border-top-style: dotted;
+.relations input:checked::before {
+  background: var(--etape);
+  translate: 1rem -50%;
+}
+
+.relations:hover input:not(:checked) {
+  background: color-mix(in srgb, currentcolor 18%, transparent);
 }
 
 /* La ligne de l'échange avance vers le minimum demandé, au bas de son onglet. */
@@ -361,7 +389,7 @@ section h2 {
   }
 
   .vers-charge {
-    min-width: 17rem;
+    min-width: 15rem;
   }
 }
 
