@@ -50,7 +50,7 @@
         </li>
       </ol>
     } @else {
-      <app-reseau />
+      <app-reseau [style.translate]="cale() ? '0 ' + cale() + 'px' : null" />
     }
   </div>
   @if (!f && ligne(); as l) {
